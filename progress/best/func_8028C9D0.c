@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 s32 func_8021E66C();
-s32 func_8021E708();
+s32 update_rgba();
 s32 func_8021E83C();
 s32 func_8021E87C();
 s32 func_8021F35C();
@@ -29,7 +29,7 @@ void func_8028C9D0(s32 arg0, s32 arg1, s32 arg2)
   func_8021F35C(0x126, 0xDC, 0, 0, 0, 0xFF, 0xCA, 7, 0xFF);
   func_8021F35C(0x19, 0xDC, 0, 0, 0, 0xFF, 0xCA, 7, 0xFF);
   func_8021FCD0();
-  func_8021E708(0, 0, 0, 0xFF);
+  update_rgba(0, 0, 0, 0xFF);
   func_8021E66C(0);
   sp3C = (func_8021E83C(arg1) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu;
   temp_t5 = ((s32) (0x140 - ((sp3C + func_8021E83C(arg2)) ^ 0))) / 2;

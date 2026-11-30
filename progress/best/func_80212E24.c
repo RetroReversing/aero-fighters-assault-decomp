@@ -22,7 +22,9 @@ s32 func_80212E24(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   unsigned long sp76;
   register void *temp_s1;
   void *temp_s0;
-  __repair_addr = (char *) ((*((s32 *) (((char *) D_8024E710) + 4))) + ((*__repair_home0) * 4));
+  s32 temp;
+  temp = *((s32 *) (((char *) D_8024E710) + 4));
+  __repair_addr = (char *) (temp + ((*__repair_home0) * 4));
   temp_s0 = *((s32 *) __repair_addr);
   if (temp_s0 == NULL)
   {
@@ -33,7 +35,7 @@ s32 func_80212E24(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   {
     return -1;
   }
-  temp_s3 = (void *) (*((s32 *) (((char *) temp_s0) + 0x28))); temp_s3 = (void *) (((char *) temp_s3) + ((s32) (sp74 * 0x4C)));
+  temp_s3 = (void *) (((char *) ((void *) (*((s32 *) (((char *) temp_s0) + 0x28))))) + ((s32) (sp74 * 0x4C)));
   temp_v0 = *((void **) (((char *) temp_s3) + 0x40));
   if (temp_v0 == NULL)
   {

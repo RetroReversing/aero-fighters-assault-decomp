@@ -1,5 +1,37 @@
 # AERO FIGHTERS ASSAUL (decompilation)
 
+<!-- decompdecomp:details:start -->
+- **Game:** AERO FIGHTERS ASSAUL
+- **Platform:** n64
+- **Compiler:** ido-7.1
+<!-- decompdecomp:details:end -->
+<!-- decompdecomp:progress:start -->
+- **Progress:** 1420 matching function(s), 1398 best attempt(s)
+- **Completion:** 1,420 / 2,819 functions (50.4%). 191 set aside, excluded from completion.
+<!-- decompdecomp:progress:end -->
+<!-- decompdecomp:visuals:start -->
+![Decompilation completion treemap](progress/decompdecomp-progress.svg)
+
+![Decompilation completion and function map](progress/decompdecomp-function-map.svg)
+
+Green: matched. Gold: attempted. Grey: open. Red: set aside.
+<!-- decompdecomp:visuals:end -->
+
+<!-- decompdecomp:port:start -->
+## Porting progress
+
+A native build of the game (Windows, Linux, macOS) needs these steps. The game's own data is never in this repository: each person's port is built from their own copy.
+
+| Step | Status | Detail |
+| :-- | :-- | :-- |
+| The game's code in C | ⬜ in progress | 1,420 of 3,010 functions in C |
+| Compiles for a PC | ⬜ in progress | not checked yet |
+| Links for a PC | ⬜ in progress | not checked yet |
+| Assets extracted | ⬜ in progress | 8 resources mapped |
+
+**Runtimes:** WebAssembly: ready to play; libultraship: needs the game's code in c, compiles for a pc, links for a pc; N64ModernRuntime: needs the game's code in c, compiles for a pc, links for a pc
+<!-- decompdecomp:port:end -->
+
 A matching decompilation of AERO FIGHTERS ASSAUL for the Nintendo 64, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
 1015 of 3011 functions are C that compiles to exactly the original code; the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.

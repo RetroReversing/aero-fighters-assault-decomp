@@ -36,8 +36,8 @@ void func_80231268(void)
   func_8021F35C(0x50, 0xF, 0, 0, 0, 0, 0x80, 0, 0xFF);
   func_8021F35C(0x50, 0x8C, 0, 0, 0, 0, 0x80, 0, 0xFF);
   func_8021F35C(0xF, 0x8C, 0, 0, 0, 0, 0x80, 0, 0xFF);
-  func_8021FCD0();
   spBA = 0;
+  func_8021FCD0();
   do
   {
     temp_s5 = 0x1F - spBA;
@@ -77,6 +77,7 @@ void func_80231268(void)
     func_8021FCD0();
     temp_s7 = spBA + 1;
     spBA = temp_s7;
+    temp_s7 = spBA;
   }
   while (0x20 > temp_s7);
   func_802230E4();

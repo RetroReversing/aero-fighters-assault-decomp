@@ -16,8 +16,8 @@ s32 func_803121C0(void *arg0, f32 arg1, f32 arg2, s32 arg3)
   void *var_s0;
   void *var_s0_2;
   var_v0 = *((s32 *) (((char *) arg0) + 0x300));
-  temp_s4 = (((((((((((*((s32 *) (((char *) arg0) + 0x374))) & 0xFFFFFF) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu;
- var_s5 = 0; var_s2 = 0; if (var_v0 > 0) { var_s0 = arg0; do { if ((temp_s4 == (*((s32 *) (((char *) var_s0) + 0x290)))) && ((*((f32 *) (((char *) var_s0) + 0x2AC))) > 0.0f)) { *((f32 *) (((char *) var_s0) + 0x2AC)) -= func_80316B10(arg0, *((s32 *) (((char *) var_s0) + 0x2C8)), arg2, arg1); if ((*((f32 *) (((char *) var_s0) + 0x2AC))) <= 0.0f) { *((f32 *) (((char *) var_s0) + 0x2AC)) = 0.0f; func_8021BA1C(*((s32 *) (((char *) var_s0) + 0x290)), 3);
+  var_s5 = 0;
+ temp_s4 = (((((((((((*((s32 *) (((char *) arg0) + 0x374))) & 0xFFFFFF) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu; var_s2 = 0; if (var_v0 > 0) { var_s0 = arg0; do { if ((temp_s4 == (*((s32 *) (((char *) var_s0) + 0x290)))) && ((*((f32 *) (((char *) var_s0) + 0x2AC))) > 0.0f)) { *((f32 *) (((char *) var_s0) + 0x2AC)) -= func_80316B10(arg0, *((s32 *) (((char *) var_s0) + 0x2C8)), arg2, arg1); if ((*((f32 *) (((char *) var_s0) + 0x2AC))) <= 0.0f) { *((f32 *) (((char *) var_s0) + 0x2AC)) = 0.0f; func_8021BA1C(*((s32 *) (((char *) var_s0) + 0x290)), 3);
           var_s5 = 2;
           if (var_s5)
           {
@@ -43,8 +43,8 @@ s32 func_803121C0(void *arg0, f32 arg1, f32 arg2, s32 arg3)
     if ((*((f32 *) (((char *) arg0) + 0x284))) <= 0.0f)
     {
       *((f32 *) (((char *) arg0) + 0x284)) = 0.0f;
-      var_s5 = 2;
       func_8021BA1C(*((s32 *) (((char *) arg0) + 0x280)), 3);
+      var_s5 = 2;
       func_802AFD80(D_8032B734, *((s32 *) (((char *) arg0) + 0x28C)), 1);
       *((s32 *) (((char *) arg0) + 0x378)) -= 1;
     }

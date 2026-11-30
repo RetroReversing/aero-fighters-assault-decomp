@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8021E66C();
-s32 func_8021E708();
+s32 update_rgba();
 s32 func_8021E87C();
 s32 func_8021F35C();
 s32 func_8021F4E4();
@@ -39,13 +39,13 @@ void func_8028C7D4(void *arg0) {
     func_8021FCD0();
     func_802233EC(0x400000);
     func_8021E66C(2);
-    func_8021E708(0, 0xFF, 0, (s32) (M2C_FIELD(arg0, f32 *, 0x12C) * 255.0f) & 0xFF);
+    update_rgba(0, 0xFF, 0, (s32) (M2C_FIELD(arg0, f32 *, 0x12C) * 255.0f) & 0xFF);
     func_8021E87C(func_802CE2E0(M2C_FIELD(arg0, s32 **, 0x1C0), 0xE3, 0x124), 0xAA, M2C_FIELD(arg0, s32 **, 0x1C0));
     temp_fv0 = M2C_FIELD(arg0, f32 *, 0x12C);
-    func_8021E708(0, 0xFF, 0, (s32) (temp_fv0 * temp_fv0 * 255.0f) & 0xFF);
+    update_rgba(0, 0xFF, 0, (s32) (temp_fv0 * temp_fv0 * 255.0f) & 0xFF);
     func_8021E87C(func_802CE2E0(M2C_FIELD(arg0, s32 **, 0x1BC), 0xE3, 0x124), 0x9B, M2C_FIELD(arg0, s32 **, 0x1BC));
     func_8021E66C(0);
-    func_8021E708(0, 0xFF, 0, 0xFF);
+    update_rgba(0, 0xFF, 0, 0xFF);
     func_8021E87C(0x1E, 0x18, D_803235A0);
     func_8021E87C(0xBE, 0x18, D_803235A4);
 }

@@ -12,6 +12,7 @@ void *func_8031E028(void *arg0)
   void *temp_a0;
   void *temp_v0;
   void *var_s0;
+  f32 temp;
   var_s0 = arg0;
   if ((arg0 != NULL) || ((temp_v0 = func_802C676C(0x5A0), var_s0 = temp_v0, temp_v0 != NULL)))
   {
@@ -20,7 +21,8 @@ void *func_8031E028(void *arg0)
     *((s32 **) (((char *) var_s0) + 0xB8)) = &D_8033A434;
     *((s16 *) (((char *) var_s0) + 0xE4)) = 0;
     *((s16 *) (((char *) var_s0) + 0xE6)) = 0x64;
-    *((f32 *) (((char *) var_s0) + 0xD4)) = (f32) D_80347828;
+    temp = (f32) D_80347828;
+    *((f32 *) (((char *) var_s0) + 0xD4)) = temp;
     *((f32 *) (0x64 + ((char *) var_s0))) = (f32) D_80347828;
     *((void **) (((char *) var_s0) + 0xB4)) = sp24;
     *((f32 *) (((char *) var_s0) + 0xE0)) = (f32) D_8034782C;

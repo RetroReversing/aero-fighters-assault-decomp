@@ -12,6 +12,10 @@ void func_802C2148(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5)
   char sp68[0x30];
   int *__repair_home2 = &arg2;
   f32 sp98[3];
+    s32 __repair_unused_frame_0;
+    s32 __repair_unused_frame_1;
+    s32 __repair_unused_frame_2;
+    s32 __repair_unused_frame_3;
   f32 sp54;
   s32 sp5C;
   f32 sp4C;

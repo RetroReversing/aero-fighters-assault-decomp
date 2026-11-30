@@ -9,8 +9,8 @@ unsigned int func_8022337C(void)
   s16 sp24;
   s32 *__base_D_8025391C;
   volatile int sp28;
-  volatile short pad;
   s32 temp_t6;
+  s32 temp;
   s32 sp1C;
   temp_t6 = D_802744B0 - 1;
   do
@@ -29,7 +29,8 @@ unsigned int func_8022337C(void)
   }
   while (0);
   __base_D_80274430 = &D_80274430;
-  sp1C = *((s32 *) ((((temp_t6 & 0xFFFF) & 0xFF) * 4) + ((s8 *) __base_D_80274430)));
+  temp = *((s32 *) ((((temp_t6 & 0xFFFF) & 0xFF) * 4) + ((s8 *) __base_D_80274430)));
+  sp1C = temp;
   func_80220C44(&sp1C, &D_802744B0);
 }
 

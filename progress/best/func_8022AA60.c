@@ -43,7 +43,8 @@ f64 __repair_operand;
     }
     if (temp_t6 < 0x136) {
         temp_fv1_3 = (f64) arg0;
-        temp_fv0 = temp_fv1_3 * D_80253F38;
+        temp_fv0 = D_80253F38;
+        temp_fv0 *= temp_fv1_3;
         if (temp_fv0 >= 0.0) {
             var_v0 = (s32) (temp_fv0 + 0.5);
         } else {

@@ -110,8 +110,8 @@ void *__repair_phase_temp_a0;
           *((s32 *) (((s8 *) temp_a0_6) + 0)) = 0xBF000000;
         }
         var_a2 = var_t4 - 1;
-      }/*__repair_loop_weight*/do {
-      var_t9 += var_t4;} while (0);
+      }
+      var_t9 += var_t4;
       var_t4 -= var_v0;
       if (var_a2 > 0)
       {

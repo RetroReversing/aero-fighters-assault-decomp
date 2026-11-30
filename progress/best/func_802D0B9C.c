@@ -1,4 +1,3 @@
-/* adapted from similar verified C in func_802D9B4C in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -8,21 +7,27 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021BAE0();
+M2C_UNK func_8021BAE0(s32, s32, void *);            /* extern */
+M2C_UNK func_8031F780(void *, M2C_UNK, void *);     /* extern */
+M2C_UNK func_80320CFC(void *, M2C_UNK);     /* extern */
 
-void func_802D0B9C(void *arg0) {
-    s32 temp_a2;
+void func_802D0B9C(u8 *arg0) {
+    s32 temp_a1;
 
-    temp_a2 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_a2 != 0xFFFF) {
-        func_8021BAE0(temp_a2, arg0);
-        func_8021BAE0(M2C_FIELD(arg0, s32 *, 0x280), arg0);
+    do { temp_a1 = M2C_FIELD(arg0, s32 *, 4);
+    if (temp_a1 != 0xFFFF) {
+        func_8021BAE0(temp_a1, temp_a1, arg0);
         M2C_FIELD(arg0, s32 *, 4) = 0xFFFF;
-        M2C_FIELD(arg0, s32 *, 0x280) = 0xFFFF;
-    }
+    } } while (0);
+    func_80320CFC(arg0, 0);
+    func_8031F780(arg0 + 0x1C0, 0, arg0);
 }

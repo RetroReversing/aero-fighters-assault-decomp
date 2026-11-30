@@ -22,8 +22,8 @@ void *func_802DA03C(void *arg0)
     *((f32 *) (((char *) var_a0) + 0x18)) = 0.0f;
     *((f32 *) (((char *) var_a0) + 0x1C)) = 0.0f;
     *((f32 *) (((char *) var_a0) + 8)) = (f32) D_803439E8;
-    arg0 = var_a0;
     func_802DA378(var_a0);
+    arg0 = var_a0;
     var_a0 = arg0;
   }
   return var_a0;

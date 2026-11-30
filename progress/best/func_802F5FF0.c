@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8021E66C(M2C_UNK);                     /* extern */
 M2C_UNK func_8021E6EC(f64, f64);                    /* extern */
-M2C_UNK func_8021E708(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8021E87C(M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_8023072C(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 M2C_UNK func_802EDD04();                            /* extern */
@@ -52,15 +52,15 @@ __repair_constant = 0x457;
         var_a2 = temp_v0;
     }
     func_8023072C(&sp24, &D_80328874, var_a2);
-    func_8021E708(0xFF, 0xFF, 0xFF, 0xFF);
+    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8021E87C(0xC8, 0x80, &sp24);
     func_8021E66C(1);
     func_8021E87C(0xA8, 0x80, &D_8032887C);
-    func_8021E708(0x58, 0x80, 0xF8, 0xFF);
+    update_rgba(0x58, 0x80, 0xF8, 0xFF);
     func_8021E87C(0x30, 0x80, &D_80328880);
     func_8021E66C(0);
     func_8021E6EC(D_80344448, D_80344448);
-    func_8021E708(0, 0, 0, 0xFF);
+    update_rgba(0, 0, 0, 0xFF);
     if (D_80348230 == 0) {
         D_80348230 = 1;
         D_80348234 = ((__repair_record_arg0*)arg0)->field_1D4;

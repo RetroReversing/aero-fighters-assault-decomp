@@ -26,11 +26,11 @@ s32 func_8029EB14(void *arg0, f32 arg1, f32 arg2, f32 arg3)
   temp_s2 = (s32) (255.0f - (arg2 * (*((f32 *) (((char *) arg0) + 0x2E4)))));
   math_mtx4Identity(arg1, arg2, temp_s1);
   temp_fv0 = 1.0f / arg1;
+  temp_fv1 = arg2 * temp_fv0;
+  *((f32 *) (((char *) arg0) + 0x2E8)) = temp_fv0;
   *((f32 *) (((char *) arg0) + 0xF0)) = (f32) (*((f32 *) (((char *) arg0) + 0xB0)));
   *((f32 *) (((char *) arg0) + 0xF4)) = (f32) (*((f32 *) (((char *) arg0) + 0xB4)));
   *((f32 *) (((char *) arg0) + 0xF8)) = (f32) (*((f32 *) (((char *) arg0) + 0xB8)));
-  temp_fv1 = arg2 * temp_fv0;
-  *((f32 *) (((char *) arg0) + 0x2E8)) = temp_fv0;
   func_8022A210(arg1, arg2, temp_s1, temp_fv1, temp_fv1, ((((((0x3F800000 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu);
   func_8022331C();
   func_802233EC(arg0, 0x04F20000);

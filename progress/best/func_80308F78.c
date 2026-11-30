@@ -43,10 +43,10 @@ void func_80308F78(void *arg0, f32 arg1, f32 arg2) {
     }
     func_8021ACB0(M2C_FIELD(arg0, s32 *, 0x64), 0xA0);
     func_8021B838(M2C_FIELD(arg0, s32 *, 0x64), 2);
-    M2C_FIELD(arg0, f32 *, 0x44) = arg1;
     M2C_FIELD(arg0, f32 *, 0x48) = arg2;
     M2C_FIELD(arg0, s8 *, 0x60) = 1;
-    M2C_FIELD(arg0, f32 *, 0x5C) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x44) = arg1;
     M2C_FIELD(arg0, f32 *, 0x4C) = (f32) D_80346594;
+    M2C_FIELD(arg0, f32 *, 0x5C) = 0.0f;
     func_8022A210(sp24, D_80346590, D_80346590, D_80346590);
 }

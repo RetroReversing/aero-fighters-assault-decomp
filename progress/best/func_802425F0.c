@@ -25,6 +25,7 @@ void func_802425F0(void *arg0)
   temp_fv1 = ((f64) ((s16) temp_v1)) / 16384.0;
   var_a2_2 = ((unsigned char *) var_a2) + 2;
   var_fv0 = temp_fv1;
+  temp_fv1 = var_fv0;
   if (var_a1 < 0x10)
   {
     do

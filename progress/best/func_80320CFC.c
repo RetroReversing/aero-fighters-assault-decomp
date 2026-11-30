@@ -25,10 +25,10 @@ extern s32 D_8033E63C;
 void func_80320CFC(u8 *arg0, u8 arg1)
 {
   s32 *__base_D_8033E63C;
+  f32 sp40;
   f32 sp38;
   volatile unsigned long long pad;
   s32 sp2C;
-  f32 sp40;
   s32 temp_s0;
   u8 *temp_s0_2;
   u8 var_a1;

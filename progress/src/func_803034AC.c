@@ -1,0 +1,9 @@
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+s32 func_80302FBC(void *, f32); /* matched callee */
+s32 func_803032EC(void *); /* matched callee */
+s32 func_803034AC(u8 *arg0, f32 arg1) {
+    if (func_80302FBC(arg0 + 0x58, arg1) == 2) {
+        return func_803032EC(arg0);
+    }
+    return 0;
+}

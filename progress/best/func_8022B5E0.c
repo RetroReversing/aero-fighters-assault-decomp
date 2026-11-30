@@ -19,7 +19,7 @@ extern s32 D_80254030;
 
 s32 func_8022B5E0(s32 arg0, u32 arg1) {
     s32 sp38[2];
-    s32 sp28;
+    char sp28[0x10];
     
     u32 temp_t1;
     s32 temp_t3_2;
@@ -27,11 +27,8 @@ s32 func_8022B5E0(s32 arg0, u32 arg1) {
     s32 temp_t7;
 s32 __repair_result_temp_t7;
     u64 temp_ret;
-    u64 temp_ret_2;
-    u64 temp_ret_3;
-    u8 temp_t2;
-    u8 temp_t3;
-    register u8 temp_t5;
+            u8 temp_t;
+        register u8 temp_t5;
     register u8 temp_t9;
 
     if ((arg1 != 1) && (arg1 != 2) && (arg1 != 4) && (arg1 != 8)) {
@@ -44,31 +41,31 @@ s32 __repair_result_temp_t7;
         sp38[1] = (u32) temp_t9;
         if (arg1 >= 2U) {
             temp_ret = __ll_lshift(0, temp_t9, 0, 8);
-            temp_t2 = (*(u8 *)((char *)(arg0) + 1));
-            sp38[1] = temp_t2 | (u32) temp_ret;
-            sp38[0] = ((s32) temp_t2 >> 0x1F) | temp_ret;
+            temp_t = (*(u8 *)((char *)(arg0) + 1));
+            sp38[1] = temp_t | (u32) temp_ret;
+            sp38[0] = ((s32) temp_t >> 0x1F) | temp_ret;
         }
         if (3U <= arg1) {
-            temp_ret_2 = __ll_lshift(sp38[0], sp38[1], 0, 0x10);
-            temp_t3 = (*(u8 *)((char *)(arg0) + 3));
+            temp_ret = __ll_lshift(sp38[0], sp38[1], 0, 0x10);
+            temp_t = (*(u8 *)((char *)(arg0) + 3));
             temp_t4 = (*(u8 *)((char *)(arg0) + 2)) << 8;
-            sp38[0] = ((s32) temp_t3 >> 0x1F) | temp_ret_2 | (temp_t4 >> 0x1F);
-            sp38[1] = temp_t3 | (u32) temp_ret_2 | temp_t4;
+            sp38[0] = ((s32) temp_t >> 0x1F) | temp_ret | (temp_t4 >> 0x1F);
+            sp38[1] = temp_t | (u32) temp_ret | temp_t4;
         }
         if (arg1 >= 5U) {
 s32 __repair_branch_temp_t7_0 = temp_t7;temp_t7=0;
 
             temp_t5 = (*(u8 *)((char *)(arg0) + 7));
-            temp_ret_3 = __ll_lshift(sp38[0], (u8) sp38[1]);
+            temp_ret = __ll_lshift(sp38[0], (u8) sp38[1]);
             temp_t1 = (*(u8 *)((char *)(arg0) + 4)) << 0x18;
             temp_t3_2 = (*(u8 *)((char *)(arg0) + 5)) << 0x10;
-            sp38[0] = ((s32) temp_t5 >> 0x1F) | temp_ret_3 | (temp_t1 >> 0x1F) | (temp_t3_2 >> 0x1F) | (__repair_branch_temp_t7_0 >> 0x1F);
-            sp38[1] = temp_t5 | (u32) temp_ret_3 | temp_t1 | temp_t3_2 | __repair_branch_temp_t7_0;
+            sp38[0] = ((s32) temp_t5 >> 0x1F) | temp_ret | (temp_t1 >> 0x1F) | (temp_t3_2 >> 0x1F) | (__repair_branch_temp_t7_0 >> 0x1F);
+            sp38[1] = temp_t5 | (u32) temp_ret | temp_t1 | temp_t3_2 | __repair_branch_temp_t7_0;
             __repair_branch_temp_t7_0 = (*(u8 *)((char *)(arg0) + 6)) << 8;
         }
     } else {
-        func_8022B460(&sp28, arg0, arg1);
-        __repair_result_temp_t7 = func_8022B5E0(&sp28, arg1);
+        func_8022B460(sp28, arg0, arg1);
+        __repair_result_temp_t7 = func_8022B5E0(sp28, arg1);
         sp38[0] = __repair_result_temp_t7;
         sp38[1] = (u32) (u64) __repair_result_temp_t7;
     }

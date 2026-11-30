@@ -8,10 +8,14 @@ extern f32 D_80343A14;
 extern f32 D_80343A18;
 
 void func_802DA328(void *arg0) {
+    f32 temp;
+    f32 temp2;
+    temp = (f32) D_80343A10;
     (*(f32 *)((char *)(arg0) + 0x84)) = (f32) D_80343A14;
-    (*(f32 *)((char *)(arg0) + 0x80)) = (f32) D_80343A10;
+    (*(f32 *)((char *)(arg0) + 0x80)) = temp;
     (*(f32 *)((char *)(arg0) + 0x7C)) = (f32) D_80343A0C;
-    (*(f32 *)((char *)(arg0) + 0x78)) = (f32) D_80343A04;
+    temp2 = (f32) D_80343A04;
+    (*(f32 *)((char *)(arg0) + 0x78)) = temp2;
     (*(f32 *)((char *)(arg0) + 0x74)) = (f32) D_80343A08;
     (*(f32 *)((char *)(arg0) + 0x88)) = (f32) D_80343A04;
     (*(f32 *)((char *)(arg0) + 0x8C)) = (f32) D_80343A18;

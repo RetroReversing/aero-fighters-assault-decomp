@@ -23,13 +23,13 @@ void func_8021E1BC(s32 arg0)
   s32 temp_v1;
   s32 var_v0;
   void *sp1C;
-  temp_a1 = (arg0 * 0x18) + D_8025C600;
+  do { temp_a1 = (arg0 * 0x18) + D_8025C600; } while (0);
   sp1C = temp_a1;
   sp1C = ((unsigned char *) temp_a1) + 8;
   *((f32 *) (((s8 *) temp_a1) + 4)) -= (*((f32 *) (((s8 *) sp1C) + 0xC))) * func_80222E50(arg0, temp_a1);
   if ((!((*((f32 *) (((s8 *) temp_a1) + 4))) > 0.0f)) && ((*((f32 *) (((s8 *) temp_a1) + 4))) <= 0.0f))
   {
-    var_v0 = *((u8 *) (((s8 *) temp_a1) + 2));
+    do { do { do { var_v0 = *((u8 *) (((s8 *) temp_a1) + 2)); } while (0); } while (0); } while (0);
     loop_3:
     temp_v1 = *((u8 *) (((s8 *) sp1C) + 8));
 
@@ -42,28 +42,16 @@ void func_8021E1BC(s32 arg0)
       }
       else
       {
-        temp_v1 = *((u8 *) (((s8 *) temp_a1) + 8));
+        do { do { do { temp_v1 = *((u8 *) (((s8 *) temp_a1) + 8)); } while (0); } while (0); } while (0);
         *((u8 *) (((s8 *) temp_a1) + 2)) = (u8) (((s32) ((var_v0 + temp_v1) - 1)) % ((s32) temp_v1));
       }
-        var_v0 = *((u8 *) (((s8 *) temp_a1) + 2));
+        do { do { do { var_v0 = *((u8 *) (((s8 *) temp_a1) + 2)); } while (0); } while (0); } while (0);
 
-      default:
-        block_25:
-      *((f32 *) (((s8 *) temp_a1) + 4)) += *((f32 *) (((s8 *) ((*((s32 *) (((s8 *) sp1C) + 4))) + (var_v0 * 8))) + 4));
-
-        if (!(((*((f32 *) (((s8 *) temp_a1) + 4))) - 1) < 0.0f))
-      {
-      }
-      else
-      {
-        goto loop_3;
-      }
-        break;
-
+      default: goto block_25;
       case 1:
-        temp_t7 = var_v0 + 1;
         if ((*((u8 *) (((s8 *) sp1C) + 9))) == 0)
       {
+        temp_t7 = var_v0 + 1;
         *((u8 *) (((s8 *) temp_a1) + 2)) = temp_t7;
         var_v0 = temp_t7 & 0xFF;
         if ((*((u8 *) (((s8 *) temp_a1) + 8))) == var_v0)
@@ -113,6 +101,18 @@ void func_8021E1BC(s32 arg0)
         goto block_25;
 
     }
+    goto after_switch_tail;
+    block_25:
+      *((f32 *) (((s8 *) temp_a1) + 4)) += *((f32 *) (((s8 *) ((*((s32 *) (((s8 *) sp1C) + 4))) + (var_v0 * 8))) + 4));
+
+        if (!(((*((f32 *) (((s8 *) temp_a1) + 4))) - 1) < 0.0f))
+      {
+      }
+      else
+      {
+        goto loop_3;
+      }
+    after_switch_tail: ;
 
   }
 }

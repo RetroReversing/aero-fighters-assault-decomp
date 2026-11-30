@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 *func_8022FF40(u8 *arg0, s32 arg1) {
+u8 *func_8022FF40(u8 *arg0, u8 arg1) {
     s32 temp_t6;
     u8 *var_a0;
     s32 var_v0;
 
     var_a0 = arg0;
     var_v0 = *var_a0;
-    temp_t6 = arg1 & 0xFF;
+    temp_t6 = arg1;
     if ((var_v0 != 0) && (temp_t6 != var_v0)) {
 loop_2:
         var_v0 = M2C_FIELD(var_a0, u8 *, 1);

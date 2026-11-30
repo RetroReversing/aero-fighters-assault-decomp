@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8021E66C();
-s32 func_8021E708();
+s32 update_rgba();
 s32 func_8021E83C();
 s32 func_8021E87C();
 s32 func_8021EC9C();
@@ -84,14 +84,14 @@ u32 __repair_phase_temp_a0;
         } else {
             var_fs0 = 0.0;
         }
-        do { func_8021E708(temp_fa0, 0, 0U, 0); } while (0);
+        do { update_rgba(temp_fa0, 0, 0U, 0); } while (0);
         func_8021E87C(var_s2 + 1, (s32) (25.0f - 1.0f));
         if (M2C_FIELD(arg0, u8 *, 0) != 0) {
             temp_a0 = (u32) (f32) var_fs0;
-            func_8021E708(M2C_BITWISE(f32, temp_a0), 0xFF, temp_a0, (s32) (255.0f - M2C_FIELD(arg0, f32 *, 8)) & 0xFF);
+            update_rgba(M2C_BITWISE(f32, temp_a0), 0xFF, temp_a0, (s32) (255.0f - M2C_FIELD(arg0, f32 *, 8)) & 0xFF);
         } else {
             __repair_phase_temp_a0 = (u32) (f32) var_fs0;
-            func_8021E708(M2C_BITWISE(f32, __repair_phase_temp_a0), 0xFF, __repair_phase_temp_a0);
+            update_rgba(M2C_BITWISE(f32, __repair_phase_temp_a0), 0xFF, __repair_phase_temp_a0);
         }
         func_8021E87C(var_s2, (s32) 25.0f, spBC);
         var_s2 += func_8021E83C(spBC);

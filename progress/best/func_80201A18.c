@@ -7,8 +7,10 @@ void func_80201A18(s32 arg0, f32 arg1)
   int *__repair_home0 = &arg0;
   s32 sp1C;
   s32 temp_v0;
+  s32 temp;
+  temp = (s32) ((*__repair_home0) & 0xFF);
   temp_v0 = D_80280BFA;
-  if (((s32) ((*__repair_home0) & 0xFF)) >= ((s32) D_80280BFA))
+  if (temp >= ((s32) D_80280BFA))
   {
     sp1C = (s32) ((*__repair_home0) & 0xFF);
     func_80231C9C("emitId < AUD_NEMITTERS", "_aobj.c", 0x1A1);

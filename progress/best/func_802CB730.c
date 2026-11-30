@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021E708();
+s32 update_rgba();
 s32 func_8021E87C();
 s32 func_8022FFC8();
 extern char D_80327678[];
@@ -20,9 +20,9 @@ extern char D_80327678[];
 void func_802CB730(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (func_8022FFC8(arg1, D_80327678) != 0) {
         if (arg5 == *(s32 *)(M2C_FIELD(arg0, s32 *, 0x28) + arg4)) {
-            func_8021E708(0, 0xFF, 0, 0xFF);
+            update_rgba(0, 0xFF, 0, 0xFF);
         } else {
-            func_8021E708(0, 0x80, 0, 0xFF);
+            update_rgba(0, 0x80, 0, 0xFF);
         }
         func_8021E87C(arg2, arg3, arg1);
     }

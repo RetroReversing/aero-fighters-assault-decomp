@@ -1,8 +1,11 @@
-void func_80218C74(s16 arg0, f32 *arg1, f32 *arg2)
+void func_80218C74(s16 arg0, f32 *arg1_in, f32 *arg2)
 {
+  f32 * arg1;
   f32 temp_fv0;
   f32 temp_fv1;
   s16 var_a0;
+  arg1 = arg1_in;
+  arg1_in = 0;
   var_a0 = arg0;
  temp_fv0 = *arg1; ; temp_fv1 = *arg2;
   if (arg0 < 0)

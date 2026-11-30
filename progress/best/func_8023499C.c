@@ -25,7 +25,7 @@ f32 func_8023499C(void)
   __base_D_80250904 = &D_80250904;
   ldiv(&m2c_initial_frame.view_sp20.value, *__base_D_80250904, 0xD1A4, __base_D_80250904);
   temp_t0 = (m2c_initial_frame.view_sp24.value * 0x9C4E) - (m2c_initial_frame.view_sp20.value * 0x2FB3);
-  *(&D_80250904) = temp_t0 & 0xFFFFu;
+  *(&D_80250904) = (temp_t0 & 0xFFFFu) & 0xFFFF;
   if (temp_t0 < 0)
   {
     do

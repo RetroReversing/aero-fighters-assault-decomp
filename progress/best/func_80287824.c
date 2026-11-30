@@ -16,7 +16,6 @@ void func_80287824(s8 *arg0, s32 arg1, f32 arg2, s32 arg3, f32 arg4) {
     f32 var_fone;
     s32 temp_ft0;
     s8 *temp_v0;
-    s8 *temp_v0_2;
     s8 *volatile temp_v1;
 
     var_fone = 1.0f;
@@ -41,8 +40,7 @@ void func_80287824(s8 *arg0, s32 arg1, f32 arg2, s32 arg3, f32 arg4) {
     temp_v1 = arg0 + 0x6C;
     func_80228DE0(arg0 + 0x70, arg1);
     *(s8 *)(temp_v1 + 0xAC) = 1;
-    temp_v0_2 = *(s8 **)(arg0 + 0x11C);
-    ((*(UnkFunc1C *)(temp_v0_2 + 0x1C)))(*(s16 *)(temp_v0_2 + 0x18) + arg0 + 0x6C, 0);
+    ((*(UnkFunc1C *)((*(s8 **)(arg0 + 0x11C)) + 0x1C)))(*(s16 *)((*(s8 **)(arg0 + 0x11C)) + 0x18) + arg0 + 0x6C, 0);
     *(s16 *)(arg0 + 0xF6) = 1;
     *(f32 *)(arg0 + 0x10) = 7.0f;
     temp_ft0 = (s32)(var_fone * 255.0f);

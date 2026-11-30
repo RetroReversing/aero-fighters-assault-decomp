@@ -1,5 +1,5 @@
 s32 func_8021E66C(s32);
-s32 func_8021E708(s32, s32, s32, s32);
+s32 update_rgba(s32, s32, s32, s32);
 s32 func_8021E87C(s32, s32, s32 *);
 s32 func_8021EC9C();
 s32 func_8022FF90(s32 *);
@@ -12,7 +12,7 @@ void func_802F3634(s32 arg0, u8 arg1, u8 arg2, s32 arg3, s32 arg4, s32 arg5, s32
   register s32 var_a2;
   s32 sp20;
   func_8021E66C(7);
-  func_8021E708(0xFF, 0xCA, 7, 0xFF);
+  update_rgba(0xFF, 0xCA, 7, 0xFF);
   var_v1 = arg4;
   if (arg3 < var_v1)
   {

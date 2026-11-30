@@ -15,18 +15,15 @@ typedef s32 M2C_UNK32;
 s32 func_8020664C();
 
 void func_802CF03C(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    union {
-        unsigned char bytes[88];
-        struct { unsigned char pad[24]; s32 value; } view_sp18;
-        struct { unsigned char pad[72]; f32 value; } view_sp48;
-        struct { unsigned char pad[76]; f32 value; } view_sp4C;
-        struct { unsigned char pad[80]; f32 value; } view_sp50;
-    } m2c_initial_frame;
+    s32 sp18[12];
+    f32 sp48;
+    f32 sp4C;
+    f32 sp50;
 
                  
 
-    func_8020664C(arg0, 1, &m2c_initial_frame.view_sp18.value);
-    *arg1 = m2c_initial_frame.view_sp48.value;
-    *arg2 = m2c_initial_frame.view_sp4C.value;
-    *arg3 = m2c_initial_frame.view_sp50.value;
+    func_8020664C(arg0, 1, sp18);
+    *arg1 = sp48;
+    *arg2 = sp4C;
+    *arg3 = sp50;
 }

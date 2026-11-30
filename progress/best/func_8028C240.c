@@ -12,24 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021B6D4(s32, s32, M2C_UNK *);         /* extern */
-M2C_UNK func_8022A4F4(M2C_UNK *, f32 *, f32 *);     /* extern */
+s32 func_8021B6D4(s32, s32, s32 *);         /* extern */
+s32 func_8022A4F4(s32 *, f32 *, f32 *);     /* extern */
 
 void func_8028C240(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    union {
-        unsigned char bytes[184];
-        struct { unsigned char pad[32]; f32 value; } view_sp20;
-        struct { unsigned char pad[36]; f32 value; } view_sp24;
-        struct { unsigned char pad[40]; f32 value; } view_sp28;
-        struct { unsigned char pad[44]; f32 value; } view_sp2C;
-        struct { unsigned char pad[48]; f32 value; } view_sp30;
-        struct { unsigned char pad[52]; f32 value; } view_sp34;
-        struct { unsigned char pad[56]; M2C_UNK value; } view_sp38;
-        struct { unsigned char pad[104]; f32 value; } view_sp68;
-        struct { unsigned char pad[108]; f32 value; } view_sp6C;
-        struct { unsigned char pad[112]; f32 value; } view_sp70;
-        struct { unsigned char pad[120]; M2C_UNK value; } view_sp78;
-    } m2c_initial_frame;
+    f32 sp20[3];
+    f32 sp2C[3];
+    s32 sp38[12];
+    f32 sp6C;
+    f32 sp68;
+    f32 sp70;
+    s32 sp78[16];
 
                  
                  
@@ -38,13 +31,13 @@ void func_8028C240(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
              
              
 
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0, &m2c_initial_frame.view_sp78.value);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), &m2c_initial_frame.view_sp38.value);
-    m2c_initial_frame.view_sp2C.value = m2c_initial_frame.view_sp68.value + M2C_FIELD(arg0, f32 *, 0xC);
-    m2c_initial_frame.view_sp30.value = m2c_initial_frame.view_sp6C.value + M2C_FIELD(arg0, f32 *, 0x10);
-    m2c_initial_frame.view_sp34.value = m2c_initial_frame.view_sp70.value + M2C_FIELD(arg0, f32 *, 0x14);
-    func_8022A4F4(&m2c_initial_frame.view_sp78.value, &m2c_initial_frame.view_sp20.value, &m2c_initial_frame.view_sp2C.value);
-    *arg1 = m2c_initial_frame.view_sp20.value;
-    *arg2 = m2c_initial_frame.view_sp24.value;
-    *arg3 = m2c_initial_frame.view_sp28.value;
+    func_8021B6D4((*(s32 *)((s8 *)arg0 + 4)), 0, sp78);
+    func_8021B6D4((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), sp38);
+    sp2C[0] = sp68 + (*(f32 *)((s8 *)arg0 + 0xC));
+    sp2C[1] = sp6C + (*(f32 *)((s8 *)arg0 + 0x10));
+    sp2C[2] = sp70 + (*(f32 *)((s8 *)arg0 + 0x14));
+    func_8022A4F4(sp78, sp20, sp2C);
+    *arg1 = sp20[0];
+    *arg2 = sp20[1];
+    *arg3 = sp20[2];
 }

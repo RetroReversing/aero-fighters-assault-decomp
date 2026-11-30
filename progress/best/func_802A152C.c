@@ -11,7 +11,7 @@ extern f32 D_803409B8;
 void func_802A152C(void *arg0, s32 arg1, f32 arg2) {
     f32 sp2C;
     f32 temp_fv0;
-    char sp30[0x40];
+    char sp30[0x38];
     f32 temp_fv1;
 
     func_80228DE0(sp30);

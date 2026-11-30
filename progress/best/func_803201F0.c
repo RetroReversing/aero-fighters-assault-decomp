@@ -1,6 +1,14 @@
 void func_803201F0(void *arg0, void *arg1, void *arg2)
 {
   f32 sp24;
+    s32 __repair_unused_frame_0;
+    s32 __repair_unused_frame_1;
+    s32 __repair_unused_frame_2;
+    s32 __repair_unused_frame_3;
+    s32 __repair_unused_frame_4;
+    s32 __repair_unused_frame_5;
+    s32 __repair_unused_frame_6;
+    s32 __repair_unused_frame_7;
   f32 temp_fa0;
   f32 sp0[2];
   f32 temp_fa1;

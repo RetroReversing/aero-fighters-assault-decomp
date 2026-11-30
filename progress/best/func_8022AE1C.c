@@ -5,7 +5,6 @@ extern f32 D_80253F68;
 extern f32 D_80253F6C;
 f32 func_8022AE1C(f32 arg0, f32 arg1)
 {
-  f32 sp8;
   f32 sp4;
   f32 temp_ft5;
   f32 var_ft4;
@@ -48,9 +47,11 @@ f32 func_8022AE1C(f32 arg0, f32 arg1)
   }
   else
   {
+    f32 sp8;
     sp8 = var_ft4_2 - var_fv0;
   }
-  var_ft4 = (sp4 * D_80253F5C) + ((D_80253F60 * __repair_sp8_1) * sp4);
+  var_ft4 = sp4 * D_80253F5C;
+  var_ft4 = var_ft4 + ((D_80253F60 * __repair_sp8_1) * sp4);
   if (arg1 >= 0.0f)
   {
     if (var_v0 != 0)

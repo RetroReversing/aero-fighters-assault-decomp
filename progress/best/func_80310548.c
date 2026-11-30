@@ -12,6 +12,7 @@ extern s8 D_8032ABFC;
 s32 func_80310548(void *arg0, void *arg1, f32 arg2)
 {
   char *__repair_addr;
+  void *temp;
   *((void **) (((char *) arg0) + 0x14)) = arg1;
   *((s32 *) (((char *) arg0) + 0x24)) = 0;
   *((s8 *) (((char *) arg0) + 0x4A30)) = 0;
@@ -37,7 +38,8 @@ s32 func_80310548(void *arg0, void *arg1, f32 arg2)
   func_80205E0C(0, 3);
   func_802AFFF8(*((void **) (((char *) arg0) + 0x14)), 0x44610000);
   *((s8 *) (((0, (char *) (*((void **) (((char *) arg0) + 0x14))))) + 0x716C)) = 1;
-  *((s8 *) (((char *) (*((void **) (((char *) arg0) + 0x14)))) + 0x716D)) = 0x46;
+  temp = *((void **) (((char *) arg0) + 0x14));
+  *((s8 *) (((char *) temp) + 0x716D)) = 0x46;
   D_8032ABF4 = 0;
   D_8032ABF8 = 0;
   D_8032ABFC = 0;

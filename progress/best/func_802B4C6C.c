@@ -27,6 +27,8 @@ void func_802B4C6C(void *arg0) {
     f32 *__base_D_80341680;
     register f32 sp5C;
     f32 *__base_D_80341688;
+    s32 temp;
+    s32 temp2;
 
     __base_D_80341688 = &D_80341688;
 
@@ -36,7 +38,8 @@ void func_802B4C6C(void *arg0) {
 
     __base_D_8034167C = &D_8034167C;
 
-    if ((*(s32 *)((char *)(arg0) + 0x78)) & 8) {
+    temp = (*(s32 *)((char *)(arg0) + 0x78)) & 8;
+    if (temp) {
         func_8022331C();
         func_8022342C(0x400000);
         if ((*(s32 *)((char *)(arg0) + 0x78)) & 0x2000) {
@@ -58,7 +61,8 @@ block_6:
         }
         func_802B8708(var_fa0, var_fa1, arg0, var_fa1, 0x16, 0xD3, 0x72, 7, 0.0f, 1.0f, 0.0f, (*__base_D_80341680), 0.0f, 0.0f, 0.0f, (*__base_D_80341680), 2);
         func_802CEE34(0x17, 0xD9, 0x89, 0xDD, 0xC, 0x11, 0xA5, 0x96);
-        if ((*(s32 *)((char *)(arg0) + 0x78)) & 0x1000) {
+        temp2 = (*(s32 *)((char *)(arg0) + 0x78)) & 0x1000;
+        if (temp2) {
             sp50 = func_80318348((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6FBC)));
             var_ft4_2 = sp50;
             temp_fv0_2 = func_80318340((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6FBC)));

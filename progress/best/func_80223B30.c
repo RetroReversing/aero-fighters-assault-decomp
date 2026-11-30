@@ -11,12 +11,10 @@ s32 func_80223B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 sp48;
     s32 var_v0;
     s32 var_v1;
-    void *temp_v0;
 
-    temp_v0 = (arg0 * 0x10) + D_80275110;
     var_s0 = 0;
-    sp3C = temp_v0;
-    sp48 = (*(s32 *)((char *)(temp_v0) + 0xC));
+    sp3C = ((arg0 * 0x10) + D_80275110);
+    sp48 = (*(s32 *)((char *)(((arg0 * 0x10) + D_80275110)) + 0xC));
     func_80223C3C(arg0, arg1, arg2, arg3);
     if (arg4 <= 0) {
         var_s1 = arg5;

@@ -14,20 +14,16 @@ extern f32 D_80341B18;
 extern f32 D_80341B1C;
 
 void func_802C4200(void *arg0, f32 arg1) {
-int __repair_literal;
-
-    s32 spA0;
+    unsigned int spA0;
     f32 sp90;
     f32 sp98;
-    f32 sp3C[4];
+    int temp_v0;
     f32 sp7C[3];
     char sp4C[0x30];
-    s32 temp_v0;
+    f32 sp3C[4];
     unsigned int temp_v0_2;
-__repair_literal = 0;
 
-
-    if (func_802AD4E8((*(s32 *)((char *)(arg0) + 0)), arg0, &spA0, &sp98, &sp90, 2, (*(f32 *)((char *)(arg0) + 0x154)), (*(f32 *)((char *)(arg0) + 0x15C)), (*(f32 *)((char *)(arg0) + 0x160)), (*(f32 *)((char *)(arg0) + 0x164))) > __repair_literal) {
+    if (func_802AD4E8((*(s32 *)((char *)(arg0) + 0)), arg0, &spA0, &sp98, &sp90, 2, (*(f32 *)((char *)(arg0) + 0x154)), (*(f32 *)((char *)(arg0) + 0x15C)), (*(f32 *)((char *)(arg0) + 0x160)), (*(f32 *)((char *)(arg0) + 0x164))) > 0) {
         func_802C5150(arg0, sp4C);
         sp3C[2] = sp7C[0];
         sp3C[1] = sp7C[1];
@@ -43,18 +39,13 @@ __repair_literal = 0;
         func_8022A0D0(sp4C, 0x40000000, 0, 0);
         temp_v0 = func_802AB448((*(s32 *)((char *)(arg0) + 0)), sp4C, 0, 0x44160000, 3.0f, 100.0f, 5.0f, (*(s32 *)((char *)(arg0) + 0x8C)), 0x11);
         if (temp_v0) {
-            sp3C[3] = temp_v0;{
-s32 __repair_call_arg0;
-int __repair_call_arg1;
-__repair_call_arg0 = temp_v0;
-__repair_call_arg1 = 0x41200000;
-func_8029FAB4(__repair_call_arg0, __repair_call_arg1);
-}
+            sp3C[3] = temp_v0;
+            func_8029FAB4(temp_v0, 0x41200000);
             func_8029F9FC(sp3C[3], 0x3F800000, 0x3F800000, 0x3F800000, 0.5f, D_80341B18, D_80341B18);
             func_8022A0D0(sp4C, 0xC0800000, 0, 0);
             temp_v0 = func_802AB448((*(s32 *)((char *)(arg0) + 0)), sp4C, 0, 0x44160000, 3.0f, 100.0f, 5.0f, (*(s32 *)((char *)(arg0) + 0x8C)), 0x11);
-            if (temp_v0 != 0) {
-                sp3C[3] = temp_v0;
+            if (temp_v0) {
+                sp3C[3] = (s32)temp_v0;
                 func_8029FAB4(temp_v0, 0x41200000);
                 func_8029F9FC(sp3C[3], 0x3F800000, 0x3F800000, 0x3F800000, 0.5f, D_80341B1C, D_80341B1C);
             }

@@ -1,5 +1,5 @@
 void *func_802C676C(s32);
-s32 func_80316F94(void *);
+s32 func_80316F94(void);
 extern s32 D_80347380;
 void *func_803172C4(void *arg0)
 {
@@ -16,7 +16,7 @@ void *func_803172C4(void *arg0)
       *((s32 *) (((char *) var_a0) + 4)) = 0xFFFF;
       *((s32 *) (((char *) var_a0) + 0)) = 0;
       arg0 = var_a0;
-      func_80316F94(var_a0);
+      func_80316F94();
       var_a0 = arg0;
     }
  if (0) { }

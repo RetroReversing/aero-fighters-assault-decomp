@@ -1,0 +1,44 @@
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK func_8021ACB0(s32, M2C_UNK);                /* extern */
+M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
+M2C_UNK func_802C49A0(void *, M2C_UNK, void *, s32); /* extern */
+M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+
+void func_802DAEBC(u8 *arg0) {
+    void *sp28;
+    void *temp_a2;
+    void *temp_v0;
+
+    func_8021ACB0(M2C_FIELD(arg0, s32 *, 4), 0x68);
+    func_8021B838(M2C_FIELD(arg0, s32 *, 4), 3);
+    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
+    M2C_FIELD(arg0, s32 *, 0x14) = 1;
+    M2C_FIELD(arg0, f32 *, 0x44) = 3.0f;
+    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(temp_v0, s16 *, 0xB8) + arg0, 0x11);
+    M2C_FIELD(arg0, s8 *, 0x5E8) = 0;
+    func_80317114(arg0, 2, 0x3F800000, 0x21, 0x22);
+    func_802D515C(arg0 + 0x1A4, 0x3F800000, 0x41000000);
+    temp_a2 = arg0 + 0x6A8;
+    sp28 = temp_a2;
+    func_802C49A0(arg0 + 0x1070, 0x29, temp_a2, M2C_FIELD(arg0, s32 *, 0x14));
+    func_802C49A0(arg0 + 0x1204, 0x2C, temp_a2, M2C_FIELD(arg0, s32 *, 0x14));
+    M2C_FIELD(arg0, s32 *, 0x664) = 0;
+    M2C_FIELD(arg0, f32 *, 0x70) = 300.0f;
+    M2C_FIELD(arg0, f32 *, 0x74) = 90.0f;
+    M2C_FIELD(arg0, f32 *, 0x78) = 600.0f;
+    M2C_FIELD(arg0, f32 *, 0x7C) = 20.0f;
+}

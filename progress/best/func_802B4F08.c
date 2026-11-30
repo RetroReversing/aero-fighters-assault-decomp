@@ -1,5 +1,5 @@
 s32 func_8021E66C();
-s32 func_8021E708();
+s32 update_rgba();
 s32 func_8021E87C();
 s32 func_8023072C();
 f32 func_802AED64();
@@ -43,10 +43,10 @@ void func_802B4F08(void *arg0, f32 arg1)
       }
       if (sp44 == 0xE)
       {
-        func_8021E708(0, 0, 0, 0x96);
+        update_rgba(0, 0, 0, 0x96);
         func_8021E87C(func_802CE2E0(sp3C, 0, 0x140) + 1, 0xD3, sp3C);
       }
-      func_8021E708(0, 0xFF, 0, 0x96);
+      update_rgba(0, 0xFF, 0, 0x96);
       func_8021E87C(func_802CE2E0(sp3C, 0, 0x140), 0xD3, sp3C);
     }
   }

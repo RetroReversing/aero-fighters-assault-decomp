@@ -24,7 +24,7 @@ extern s32 D_8032AA74;
 extern s32 D_8032B734;
 extern f32 D_8033EA30;
 extern f32 D_8033EA34;
-extern f32 D_8033EA38;
+extern f32 D_8033EA38[];
 extern f32 D_8033EA3C;
 
 void func_80288040(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
@@ -51,9 +51,9 @@ void func_80288040(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0, s16 *, 0x60) + (s8 *)arg0, sp58);
     func_802CF148(sp58, &sp50, &sp4C, &sp48, (f32 *)((s8 *)arg0 + 0xB0), (f32 *)((s8 *)arg0 + 0xB4), &sp38);
     func_802CF03C(0, &sp44, &sp40, &sp3C);
-    sp58[12] = sp50 + (D_8033EA38 * (sp44 - sp50));
-    sp58[13] = sp4C + (D_8033EA38 * (sp40 - sp4C));
-    sp58[14] = sp48 + (D_8033EA38 * (sp3C - sp48));
+    sp58[12] = sp50 + (D_8033EA38[0] * (sp44 - sp50));
+    sp58[13] = sp4C + (D_8033EA38[0] * (sp40 - sp4C));
+    sp58[14] = sp48 + (D_8033EA38[0] * (sp3C - sp48));
     func_8022A210(sp58, D_8033EA3C, D_8033EA3C, D_8033EA3C);
     func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 0, sp58);
 }

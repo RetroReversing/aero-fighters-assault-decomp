@@ -36,13 +36,15 @@ void func_80287580(void *arg0, M2C_UNK arg1, s32 arg2) {
     void *temp_v0_3;
     void *temp_v0_4;
     void *temp_v0_5;
+    s8 *temp;
 
     temp_v0 = func_8021BA90();
     M2C_FIELD(arg0, s32 *, 4) = temp_v0;
     func_8021ACB0(temp_v0, arg1);
-    func_8021B838(M2C_FIELD(arg0, s32 *, 4), 3);
+    do { func_8021B838(M2C_FIELD(arg0, s32 *, 4), 3); } while (0);
     temp_v0_2 = M2C_FIELD(arg0, void **, 0x27C);
-    temp_s1 = (s8 *)arg0 + 0x1A4;
+    temp = (s8 *)arg0 + 0x1A4;
+    temp_s1 = temp;
     M2C_FIELD(arg0, void **, 0xC) = temp_s1;
     M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0x24)(M2C_FIELD(temp_v0_2, s16 *, 0x20) + (s8 *)arg0 + 0x1A4, 1);
     temp_v0_3 = M2C_FIELD(arg0, void **, 0x27C);

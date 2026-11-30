@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8021E66C(M2C_UNK);                     /* extern */
-M2C_UNK func_8021E708(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 func_8021E83C(s32);                             /* extern */
 M2C_UNK func_8021E87C(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK func_8021EC9C();                            /* extern */
@@ -30,7 +30,7 @@ void func_8030CED8(s32 arg0) {
     func_80224CA8(7);
     func_8021E66C(1);
     func_80223E48();
-    func_8021E708(0xFF, 0xFF, 0, 0xFF);
+    update_rgba(0xFF, 0xFF, 0, 0xFF);
     func_80309CC8(0, 0, 0);
     temp_s0 = 0xA0 - (func_8021E83C(arg0) / 2);
     if (func_80223FC4(0, 0x1000) == 0) {

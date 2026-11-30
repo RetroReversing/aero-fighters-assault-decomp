@@ -98,9 +98,11 @@ s32 __repair_phase___repair_phase_var_v0_2;
     if (temp_fa1_3 < temp_ft4_2)
     {
       *arg10 = temp_fa1_3;
-      return 1;
     }
-    *arg10 = temp_ft4_2;
+    else
+    {
+      *arg10 = temp_ft4_2;
+    }
     return 1;
   }
   if (var_v0_2 != 0)

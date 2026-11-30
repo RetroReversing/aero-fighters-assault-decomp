@@ -1,6 +1,6 @@
 s32 __ll_mul(u32, s32);
 volatile long long __ull_div(s32, u32, s32, s32);
-s32 func_8023E640(s32, u32 *);
+s32 osPiRawReadIo(s32, u32 *);
 s32 func_80248010(s32);
 s32 func_80248020();
 s32 func_80248030(s32);
@@ -77,7 +77,7 @@ void func_8023E3A0(void)
   osWritebackDCache((float) 0x80000000, 0x190);
   func_802480E0(0x80000000, 0x190);
   func_80248160();
-  func_8023E640(4, &sp38);
+  osPiRawReadIo(4, &sp38);
   temp_t9 = sp38 & (~0xF);
   sp38 = temp_t9;
   if (temp_t9 != 0)

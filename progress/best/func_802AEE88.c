@@ -29,9 +29,11 @@ f32 func_802AEE88(void *arg0, f32 arg1, f32 arg2)
     if ((((s32) (temp_a1 ^ 0)) & 0xFFu) != 0)
     {
       var_s1 = 0;
+      do {
+          var_s0 = 0;
+      } while (0);
       if (temp_a1 > 0)
       {
-        var_s0 = 0;
         do
         {
           func_802129F4(temp_v0, *((s32 *) (sp6C + var_s0)), arg1, arg2, &sp74, &sp5C);

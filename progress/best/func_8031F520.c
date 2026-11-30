@@ -31,9 +31,9 @@ void *func_8031F520(void *arg0)
       *((s16 *) (((char *) var_s0) + 0xD4)) = 0;
       *((s16 *) (((char *) var_s0) + 0xD6)) = 0;
     }
+    *((s16 *) (((char *) var_s0) + 0xA6)) = 1;
     *((s16 *) (((char *) var_s0) + 0xE8)) = 0;
     *((s8 *) (((char *) var_s0) + 0x74)) = 1;
-    *((s16 *) (((char *) var_s0) + 0xA6)) = 1;
     *((s16 *) (((char *) var_s0) + 0x9C)) = 0xFFF;
     *((s16 *) (((char *) var_s0) + 0x98)) = 0;
     *((s16 *) (((char *) var_s0) + 0x9A)) = 0;
@@ -41,8 +41,8 @@ void *func_8031F520(void *arg0)
     do
     {
       *((f32 *) (((char *) var_s0) + 0xA0)) = 0.0f;
-      *((f32 *) (((char *) var_s0) + 0x64)) = 10.0f;
       *((s16 *) (((char *) var_s0) + 0xC6)) = (s16) ((s32) (1.0f * ((0, 100.0f))));
+      *((f32 *) (((char *) var_s0) + 0x64)) = 10.0f;
       func_8031F684(var_s0, &D_8033D980, 4);
     }
     while (0);

@@ -5,7 +5,7 @@ s32 func_802238F0();
 s32 func_80223B30();
 s32 func_8022B460();
 s32 func_80231A24();
-s32 func_80237F20();
+s32 alSeqpSetBank();
 extern volatile unsigned int D_8024E5B0;
 extern char D_80252934[];
 extern char D_8025B918[];
@@ -39,6 +39,6 @@ void func_80205528(s32 arg0)
   alBnkfNew(sp30, sp38);
   sp2C = *((s32 *) (((char *) sp30) + 4));
   D_8025B980 = (u32) sp2C;
-  func_80237F20(D_8024E5B0, sp2C);
+  alSeqpSetBank(D_8024E5B0, sp2C);
 }
 

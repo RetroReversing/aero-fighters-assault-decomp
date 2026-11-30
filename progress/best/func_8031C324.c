@@ -1,4 +1,4 @@
-s32 math_mtx4Identity(void *);
+s32 math_mtx4Identity(void);
 extern f32 D_8034779C;
 void func_8031C324(void *arg0)
 {
@@ -12,6 +12,6 @@ void func_8031C324(void *arg0)
     *((f32 *) (((char *) temp_a0) + 0xCC)) = 0.0f;
   }
   *((f32 *) (((char *) temp_a0) + 0xC4)) = (f32) D_8034779C;
-  math_mtx4Identity(temp_a0);
+  math_mtx4Identity();
 }
 

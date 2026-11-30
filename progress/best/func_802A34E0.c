@@ -7,12 +7,12 @@ s32 func_802A34E0(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
   s32 sp30;
   s32 __repair_phase_sp30;
   s32 __repair_phase___repair_phase_sp30;
+  u8 var_t0;
   u8 sp2F;
   s32 *temp_a0;
   s32 *sp24;
   register s32 var_t2;
   register unsigned long var_t3;
-  u8 var_t0;
   void *temp_v1;
   __repair_phase_sp30 = *arg1;
   var_t0 = 0;

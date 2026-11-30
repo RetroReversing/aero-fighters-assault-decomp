@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021E708(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8021E87C(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK func_8021EC9C();                            /* extern */
 M2C_UNK func_8021F35C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
@@ -53,7 +53,7 @@ int *__repair_home0 = &arg0;
     func_8021F35C(0x19, 0xB2, 0, 0, 0, 0, 0, 0, 0xAA);
     func_8021FCD0();
     func_802CEB1C(&D_8032639C, 0xFF, 0xFF, 0xFF, 0xFF);
-    func_8021E708(0xFF, 0xFF, 0, 0xFF);
+    update_rgba(0xFF, 0xFF, 0, 0xFF);
     func_8021E87C(func_802CE2E0(&D_803263B4, 0, 0x140), 0x9E, &D_803263B4);
     func_8021E87C(func_802CE2E0(&D_803263C4, 0, 0x140), 0x8A, &D_803263C4);
     func_8021E87C(func_802CE2E0(&D_803263C8, 0, 0x140), 0x76, &D_803263C8);

@@ -1,13 +1,15 @@
-s32 func_80000000();
-s32 func_8023D380(long long arg0, s32 arg1)
+/* Partial candidate from function #141733920894 in project #33; rechecked locally. */
+s32 func_80246C00();
+s32 func_80246C44();
+s32 osPiRawReadIo(s32, s32);
+s32 func_8023D380(s32 arg0, unsigned long long arg1)
 {
-  int *__repair_home1 = &arg1;
-  char pad;
-  int *__repair_home0 = &arg0;
+  volatile u64 scratch;
+  unsigned short pad;
   s32 temp_s0;
-  func_80000000();
-  temp_s0 = func_80000000(*__repair_home0, *__repair_home1);
-  func_80000000();
+  func_80246C00();
+  temp_s0 = osPiRawReadIo(arg0, arg1);
+  func_80246C44();
   return temp_s0;
 }
 

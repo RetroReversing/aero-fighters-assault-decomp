@@ -1,5 +1,6 @@
-void func_80290294(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4)
+void func_80290294(s32 arg0, u8 arg1, s32 arg2_in, s32 arg3, s32 arg4)
 {
+    s32 arg2;
   s16 temp_t1;
   s32 temp_t9;
   s32 temp_a0_2;
@@ -14,7 +15,10 @@ void func_80290294(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4)
   register void *temp_a0;
   void *temp_t9_2;
   register void *temp_v0;
-  temp_v0 = (void *) arg0; temp_v0 = (void *) (((char *) temp_v0) + ((s32) (arg2 * 0x3A)));
+    temp_a0_2 = arg0;
+    arg2 = arg2_in;
+    arg2_in = 0;
+  temp_v0 = (void *) temp_a0_2; temp_v0 = (void *) (((char *) temp_v0) + ((s32) (arg2 * 0x3A)));
   *((s8 *) (((char *) temp_v0) + 0x1DA)) = arg1;
   temp_a0_2 = arg3 & 0xFF;
   if ((arg1 & 0xFFFF) & 0xFF)

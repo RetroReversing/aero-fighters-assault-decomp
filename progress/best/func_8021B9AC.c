@@ -1,4 +1,4 @@
-/* adapted from similar verified C in func_8021BA1C in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
+/* draft from the matched look-alike func_8021BA1C (95% similar), tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;

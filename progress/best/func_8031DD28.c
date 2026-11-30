@@ -16,8 +16,8 @@ extern f32 D_80347814;
 
 void func_8031DD28(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0) = 0x19;
-    M2C_FIELD(arg0, s16 *, 0xA6) = 1;
     M2C_FIELD(arg0, s16 *, 0x9C) = 0x1E9;
+    M2C_FIELD(arg0, s16 *, 0xA6) = 1;
     M2C_FIELD(arg0, s16 *, 0x98) = 0x40;
     M2C_FIELD(arg0, s16 *, 0x9A) = 0x40;
     M2C_FIELD(arg0, s16 *, 0xA4) = 0;

@@ -5,21 +5,26 @@ s32 func_8021C52C(void *arg0, f32 arg1) {
     register u8 temp_v1;
     s32 var_v1;
     s32 var_a0;
+    s32 temp;
 
+    temp = *(s32 *)((char *)(arg0) + 0xC);
     temp_v1 = (*(u8 *)((char *)(arg0) + 0x10));
-    temp_v0 = (*(s32 *)((char *)(arg0) + 0xC));
-    if ((*(f32 *)((char *)((((*(s32 *)((char *)(arg0) + 0xC))) + (temp_v1 * 4))) + -4)) <= arg1) {
+    temp_v0 = temp;
+    if ((*(f32 *)((char *)((temp + (temp_v1 * 4))) + -4)) <= arg1) {
         return 0xFF;
     }
     var_a0 = (u32)temp_v1 & 0xFF;
     if ((s32) temp_v1 > 0) {
+        s32 temp2;
         var_v1 = var_a0;
 loop_4:
-        if ((*(f32 *)((char *)((temp_v0 + (var_a0 * 4))) + -4)) < arg1) {
+        temp2 = var_a0 * 4;
+        if ((*(f32 *)((char *)((temp_v0 + temp2)) + -4)) < arg1) {
             return var_a0;
         }
         var_v1 = (var_a0 - 1) & 0xFF;
         var_a0 = var_v1;
+        var_v1 = var_a0;
         if (var_v1 <= 0) {
             /* Duplicate return node #7. Try simplifying control flow for better match */
             goto __shared_return_0;

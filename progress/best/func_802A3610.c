@@ -14,8 +14,10 @@ s32 func_802A3610(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
   u8 var_t0;
   s32 var_t3;
   void *temp_v1;
-  temp_t1 = *arg1;
-  temp_t6 = (arg2 & 0xFF) & 0xFF;
+  int temp2;
+  temp_t1 = (*arg1);
+  temp2 = 0xFF & 0xFF;
+  temp_t6 = arg2 & temp2;
   var_t2 = 0;
   var_t0 = 0;
   if (((s32) (*arg1)) > 0)
@@ -55,7 +57,7 @@ s32 func_802A3610(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
   }
   else
   {
-    temp_a0 = ((unsigned) arg0) + (var_t0 * 4);
+    do { temp_a0 = ((unsigned) arg0) + (var_t0 * 4); } while (0);
     sp24 = temp_a0;
     func_802A56E8(temp_a0);
     temp_t6 = *temp_a0;

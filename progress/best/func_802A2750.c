@@ -5,23 +5,25 @@ extern char D_80324CA8[];
 s32 func_802A2750(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
 {
   s32 sp30;
+s32 __repair_phase_sp30;
   u8 sp2F;
-  register s32 *sp24;
   s32 *temp_a0;
   s32 temp_t6;
   unsigned long var_t2;
-  s32 temp_t1;
+  
   u8 var_t0;
   void *temp_v1;
+  s32 temp;
   do
   {
-    temp_t1 = *arg1;
+    __repair_phase_sp30 = *arg1;
   }
-  while (temp_t1 * 0);
+  while (__repair_phase_sp30 * 0);
+  temp = (s32) (*arg1);
   temp_t6 = arg2 & 0xFF;
-  var_t2 = 0;
   var_t0 = 0;
-  if (((s32) (*arg1)) > 0)
+  var_t2 = 0;
+  if (temp > 0)
   {
     loop_1:
     temp_v1 = *((s32 *) (arg0 + (((unsigned) var_t0) * 4)));
@@ -50,7 +52,7 @@ s32 func_802A2750(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
   {
     __repair_rows:
     {
-      func_80231A24((sp30 = 0, D_80324C88), arg4, temp_t1 + 1);
+      func_80231A24((sp30 = 0, D_80324C88), arg4, __repair_phase_sp30 + 1);
     }
 
     if (0)
@@ -63,15 +65,14 @@ s32 func_802A2750(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
   else
   {
     temp_a0 = arg0 + (var_t0 * 4);
-    sp24 = temp_a0;
     func_802A5178(temp_a0);
     var_t2 = temp_t6;
     temp_t6 = *temp_a0;
     if (!temp_t6)
     {
-      sp30 = temp_t6; temp_t6 = 0;
+      __repair_phase_sp30 = temp_t6; temp_t6 = 0;
       func_80231A24(D_80324CA8, 4);
-      var_t2 = sp30;
+      var_t2 = __repair_phase_sp30;
     }
     else
     {

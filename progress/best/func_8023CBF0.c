@@ -1,74 +1,53 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
+/* Partial candidate from function #1322849927729 in project #308; rechecked locally. */
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 extern s16 D_80250934;
 extern s32 D_80283960;
 extern s32 D_80283964;
 extern s32 D_80283968;
 extern s32 D_8028396C;
-typedef struct 
-{
-  unsigned char pad[4];
-  int value;
-} __repair_field_4;
-void func_8023CBF0(void **arg0)
-{
-  void *temp_a1;
-  void *temp_a2;
-  void *temp_a2_2;
-  void *temp_a3;
-  void *temp_a3_2;
-  void *temp_t0_2;
-  void *temp_t1;
-  void *temp_v0;
-  void *temp_v1;
-  temp_a1 = *arg0;
-  D_80250934 = 0;
-  D_80283968 = 0;
-  D_8028396C = 0;
-  D_80283960 = 0x140;
-  D_80283964 = 0xF0;
-  *((s32 *) (((s8 *) temp_a1) + 0)) = 0xE7000000;
-  ((__repair_field_4 *) temp_a1)->value = 0;
-  temp_a2 = ((unsigned char *) temp_a1) + 8;
-  temp_a3 = ((unsigned char *) temp_a2) + 8;
-  *((s32 *) (((s8 *) temp_a1) + 8)) = 0xBA001402;
-  ((__repair_field_4 *) temp_a2)->value = 0;
-  *((s32 *) (((s8 *) temp_a2) + 8)) = 0xBB000001;
-  temp_a1 = ((unsigned char *) temp_a3) + 8;
-  ((__repair_field_4 *) temp_a3)->value = 0x80008000;
-  temp_v0 = ((unsigned char *) temp_a1) + 8;
-  *((s32 *) (((s8 *) temp_a3) + 8)) = 0xB9000002;
-  ((__repair_field_4 *) temp_a1)->value = 0;
-  *((s32 *) (((s8 *) temp_a1) + 8)) = 0xBA001301;
-  ((__repair_field_4 *) temp_v0)->value = 0;
-  temp_a1 = ((unsigned char *) temp_v0) + 8;
-  *((s32 *) (((s8 *) temp_v0) + 8)) = 0xBA000C02;
-  temp_a2_2 = ((unsigned char *) temp_a1) + 8;
-  ((__repair_field_4 *) temp_a1)->value = 0x2000;
-  temp_a3_2 = ((unsigned char *) temp_a2_2) + 8;
-  ((__repair_field_4 *) temp_a2_2)->value = 0xC00;
-  *((s32 *) (((s8 *) (((unsigned char *) temp_v0) + 8)) + 8)) = 0xBA000903;
-  temp_t0_2 = ((unsigned char *) temp_a3_2) + 8;
-  *((s32 *) (((s8 *) temp_a2_2) + 8)) = 0xBA001102;
-  ((__repair_field_4 *) temp_a3_2)->value = 0;
-  temp_t1 = ((unsigned char *) temp_t0_2) + 8;
-  *((s32 *) (((s8 *) temp_a3_2) + 8)) = 0xBA001001;
-  ((__repair_field_4 *) temp_t0_2)->value = 0;
-  temp_v1 = ((unsigned char *) temp_t1) + 8;
-  *((s32 *) (((s8 *) temp_t0_2) + 8)) = 0xBA000E02;
-  ((__repair_field_4 *) temp_t1)->value = 0;
-  ((__repair_field_4 *) temp_v1)->value = 0x0F0A7008;
-  *((s32 *) (((s8 *) temp_t1) + 8)) = 0xB900031D;
-  *arg0 = ((unsigned char *) temp_v1) + 8;
-}
 
+typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
+#ifndef _SHIFTL
+#define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
+#endif
+#ifndef gDPNoParam
+#define gDPNoParam(pkt, cmd) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(cmd, 24, 8); _g->words.w1 = 0; }
+#endif
+#ifndef gDPPipeSync
+#define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)
+#endif
+#ifndef gRawWords
+#define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
+#endif
+void func_8023CBF0(void **arg0) {
+    u8 *temp_a1;
+    u8 *temp_a1_2;
+    u8 *temp_a2;
+    u8 *temp_a2_2;
+    u8 *temp_a3;
+    u8 *temp_a3_2;
+    u8 *temp_t0;
+    u8 *temp_t0_2;
+    u8 *temp_t1;
+    u8 *temp_v0;
+    u8 *temp_v1;
+
+    D_80250934 = 0;
+    D_80283968 = 0;
+    D_8028396C = 0;
+    D_80283960 = 0x140;
+    D_80283964 = 0xF0;
+    { Gfx *gfx = (*(Gfx **) arg0);
+        gDPPipeSync(gfx++);
+        gRawWords(gfx++, 0xBA001402, 0);
+        gRawWords(gfx++, 0xBB000001, 0x80008000);
+        gRawWords(gfx++, 0xB9000002, 0);
+        gRawWords(gfx++, 0xBA001301, 0);
+        gRawWords(gfx++, 0xBA000C02, 0x2000);
+        gRawWords(gfx++, 0xBA000903, 0xC00);
+        gRawWords(gfx++, 0xBA001102, 0);
+        gRawWords(gfx++, 0xBA001001, 0);
+        gRawWords(gfx++, 0xBA000E02, 0);
+        gRawWords(gfx++, 0xB900031D, 0x0F0A7008);
+        (*(Gfx **) arg0) = gfx; }
+}

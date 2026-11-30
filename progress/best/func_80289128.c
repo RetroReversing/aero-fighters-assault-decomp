@@ -55,6 +55,7 @@ void func_80289128(Obj *arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     s0->f60 = arg5;
     s0->f4C = arg4;
     s0->fC8 = arg2;
+s0->f4C = arg4;
     if (arg4 == 2 || arg4 == 4) {
         func_8021ACB0(s0->f04, 0x62);
     } else {
@@ -99,6 +100,8 @@ void func_80289128(Obj *arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5) 
         s0->fD0 = 5.0f;
         s0->fD4 = 1.0f;
         s0->fDC = 60.0f;
+        break;
+    case 5:
         break;
     }
     s0->f80 = 1;

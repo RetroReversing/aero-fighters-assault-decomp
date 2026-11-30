@@ -1,6 +1,6 @@
 s32 func_8021E66C(s32);
 s32 func_8021E6EC(f64, f64);
-s32 func_8021E708(s32, s32, s32, s32);
+s32 update_rgba(s32, s32, s32, s32);
 s32 func_8021E87C(s32, s32, s32 *);
 s32 func_8021EC9C();
 s32 func_8021F35C(s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -83,12 +83,12 @@ void func_802F37A0(void *arg0)
   func_8022337C();
   func_8021E66C(0);
   func_8021E6EC(D_803443D8, D_803443D8);
-  func_8021E708(0, 0, 0, 0xFF);
+  update_rgba(0, 0, 0, 0xFF);
   func_8021E87C(0x64, 0xCC, &D_80328794);
   func_8021E87C(0x64, 0x26, &D_803287A4);
   func_8021EC9C();
   func_8021E6EC(0.0, 1.0);
-  func_8021E708(0xFF, 0xFF, 0xFF, 0xFF);
+  update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
   func_8021E87C(0x1F, 0xB4, &D_803287B0);
   func_8021E87C(0x1F, 0x84, &D_803287B4);
   func_8021E87C(0x1F, 0x54, &D_803287B8);
@@ -96,7 +96,7 @@ void func_802F37A0(void *arg0)
   func_8023072C(&D_8034823C, &D_803287BC, D_80348B58);
   func_8021E87C(0xD5, 0xA0, &D_8034823C);
   func_8021E66C(0);
-  func_8021E708(0xFF, 0xCA, 7, 0xFF);
+  update_rgba(0xFF, 0xCA, 7, 0xFF);
   func_8022B460(&sp7C, D_80348B64, 3);
   func_8021E87C(0xF0, 0xB1, &sp7C);
   func_802F1444(arg0, 0x52, 0xA8, 0);
@@ -105,27 +105,27 @@ void func_802F37A0(void *arg0)
   if (((s32) D_80348BB7) >= 2)
   {
     func_8021E66C(7);
-    func_8021E708(0xFF, 0xFF, 0xFF, 0xFF);
+    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8023072C(&D_8034823C, &D_803287C4, D_80348B5C);
     func_8021E87C(0xD5, 0x70, &D_8034823C);
     func_8021E66C(0);
-    func_8021E708(0xFF, 0xCA, 7, 0xFF);
+    update_rgba(0xFF, 0xCA, 7, 0xFF);
     func_8022B460(&sp7C, D_80348B64 + 3, 3);
     func_8021E87C(0xF0, 0x81, &sp7C);
-    func_8021E708(0xFF, 0xFF, 0xFF, 0xFF);
+    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_802F1444(arg0, 0x52, 0x78, 1);
     func_8023413C(*((s32 *) (((char *) arg0) + 0x54)));
   }
   if (((s32) temp_v0) >= 3)
   {
     func_8021E66C(7);
-    func_8021E708(0xFF, 0xFF, 0xFF, 0xFF);
+    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8023072C(&D_8034823C, &D_803287CC, D_80348B60);
     func_8021E87C(0xD5, 0x40, &D_8034823C);
-    func_8021E708(0xFF, 0xFF, 0xFF, 0xFF);
+    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_802F1444(arg0, 0x52, 0x48, 2);
     func_8021E66C(0);
-    func_8021E708(0xFF, 0xCA, 7, 0xFF);
+    update_rgba(0xFF, 0xCA, 7, 0xFF);
     func_8022B460(&sp7C, &D_80348B6A, 3);
     func_8021E87C(0xF0, 0x51, &sp7C);
     func_8023413C(*((s32 *) (((char *) arg0) + 0x58)));

@@ -1,5 +1,5 @@
 s32 func_8021E66C();
-s32 func_8021E708();
+s32 update_rgba();
 s32 func_8021E83C();
 s32 func_8021E87C();
 s32 func_8021F6F8();
@@ -189,7 +189,7 @@ void func_802B76F4(void *arg0, f32 arg1)
     {
       func_8021E66C(4);
     }
-    func_8021E708(0xFF, 0xFF, 0xFF, 0x64);
+    update_rgba(0xFF, 0xFF, 0xFF, 0x64);
     m2c_initial_frame.view_sp4C.value = temp_ft3 - 0xD5;
     var_s0 = 0;
     do

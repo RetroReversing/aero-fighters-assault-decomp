@@ -11,11 +11,7 @@ void func_80222E98(s32 arg0, s32 arg1)
   s32 temp_v0;
   void *temp_a0;
   func_80222CBC(arg0);
-  var_a2 = 2;
-  if (arg1 != 0)
-  {
-    var_a2 = 6;
-  }
+  var_a2 = (arg1 != 0) ? 6 : 2;
   temp_v0 = osVirtualToPhysical(func_80222E24());
   temp_a0 = D_80273B90;
   D_80273B90 = ((unsigned char *) temp_a0) + 8;

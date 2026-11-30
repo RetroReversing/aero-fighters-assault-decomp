@@ -28,7 +28,6 @@ void func_802223E0(s32 arg0)
   s32 *temp_v1_15;
   s32 *temp_v1_4;
   s32 *temp_v1_5;
-  s32 *temp_v1_6;
   s32 *temp_v1_7;
   s32 *temp_v1_8;
   s32 *sp2C;
@@ -54,7 +53,7 @@ void func_802223E0(s32 arg0)
   while (0);
   D_80273B90 = ((s8 *) temp_v1_5) + 8;
   ((__repair_field_0 *) temp_v1_5)->value = 0xE7000000;
- *((s32 *) (((char *) temp_v1_5) + 4)) = 0; temp_v1_6 = D_80273B90; D_80273B90 = ((s8 *) temp_v1_6) + 8; *((s32 *) (((char *) temp_v1_6) + 4)) = 0xFFFCFFFC; ((__repair_field_0 *) temp_v1_6)->value = 0xF7000000;
+ *((s32 *) (((char *) temp_v1_5) + 4)) = 0; temp_v1_5 = D_80273B90; D_80273B90 = ((s8 *) temp_v1_5) + 8; *((s32 *) (((char *) temp_v1_5) + 4)) = 0xFFFCFFFC; ((__repair_field_0 *) temp_v1_5)->value = 0xF7000000;
   temp_v1_7 = D_80273B90;
   D_80273B90 = temp_v1_7 + 8;
   ((__repair_field_0 *) temp_v1_7)->value = 0xE7000000;

@@ -16,11 +16,9 @@ s32 func_8021B4B0();
 s32 func_80228DE0();
 
 void func_802D28A4(s32 *arg0) {
-    s32 sp1C;
     s32 temp_a2;
 
     temp_a2 = arg0; temp_a2 += 0x2C;
-    sp1C = temp_a2;
     func_80228DE0(temp_a2);
     func_8021B4B0(*arg0, 0, temp_a2);
 }

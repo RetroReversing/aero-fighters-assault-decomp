@@ -13,9 +13,8 @@ void func_80200144(unsigned short arg0, s32 arg1)
 
   ;
   ;
-  if (var_a3 > (var_a3 * 0))
+  arg0 = var_a3; if (var_a3 > (var_a3 * 0))
   {
-    arg0 = var_a3;
     func_80231C9C(D_80251B70, D_80251B84, 0x42);
     var_a3 = (s16) ((u16) arg0);
   }

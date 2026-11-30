@@ -40,6 +40,7 @@ void func_8022CB48(void) {
     char *__base_D_80278720;
     void *sp34;
     s32 temp_v0;
+    int temp;
 
     __base_D_80278720 = D_80278720;
 
@@ -115,7 +116,8 @@ loop_17:
             func_8022C620();
             goto block_35;
         }
-        if (*(s32 *)(__base_D_80278720 + (D_8027872E * 4)) != 0) {
+        temp = D_8027872E * 4;
+        if (*(s32 *)(__base_D_80278720 + temp) != 0) {
             func_8022C6A4();
         }
 block_35:

@@ -30,6 +30,7 @@ s32 func_8030A56C(s32 arg0, s32 arg1)
   temp_s0 = (*__repair_home1) & 0xFF;
   if (temp_v0 == 1)
   {
+    f64 temp;
     temp_fs0 = (f32) func_8030A850(temp_s0, D_80348BAF);
     temp_v0_2 = func_8030A850(temp_s0, D_80348BB3);
     var_ft3 = (f32) temp_s0;
@@ -42,7 +43,8 @@ s32 func_8030A56C(s32 arg0, s32 arg1)
     {
       var_ft3_2 += 4294967296.0f;
     }
-    var_fv1 = (f32) ((((f64) (var_ft3 * (1.0f - temp_fs0))) * (1.5 + ((f64) var_ft3_2))) * 2.0);
+    temp = (f64) (var_ft3 * (1.0f - temp_fs0));
+    var_fv1 = (f32) ((temp * (1.5 + ((f64) var_ft3_2))) * 2.0);
   }
   else
     if (temp_v0 == 4)

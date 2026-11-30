@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8021E66C(M2C_UNK);                     /* extern */
 M2C_UNK func_8021E6EC(f64, f64);                    /* extern */
-M2C_UNK func_8021E708(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8021E87C(M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_8021EC9C();                            /* extern */
 M2C_UNK func_8021F35C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
@@ -59,7 +59,7 @@ int *__repair_home0 = &arg0;
     func_8022337C();
     func_8021E66C(0);
     func_8021E6EC(D_803442E8, D_803442E8);
-    func_8021E708(0, 0, 0, 0xFF);
+    update_rgba(0, 0, 0, 0xFF);
     func_8021E87C(0x40, 0xCC, &D_80328548);
     func_8021EC9C();
     func_8021E6EC(0.0, 1.0);

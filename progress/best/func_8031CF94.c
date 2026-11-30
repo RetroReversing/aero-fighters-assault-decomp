@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 void func_8031CF94(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0) = 0xA;
-    M2C_FIELD(arg0, s16 *, 0xA6) = 0xC;
+    M2C_FIELD(arg0, s16 *, 0x98) = 0x20;
     M2C_FIELD(arg0, s16 *, 0x9C) = 0x18D;
     M2C_FIELD(arg0, s16 *, 0xA4) = 1;
-    M2C_FIELD(arg0, s16 *, 0x98) = 0x20;
+    M2C_FIELD(arg0, s16 *, 0xA6) = 0xC;
     M2C_FIELD(arg0, s16 *, 0x9A) = 0x20;
     M2C_FIELD(arg0, s16 *, 0x70) = 0xFA;
     M2C_FIELD(arg0, s16 *, 0xEE) = 1;

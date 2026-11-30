@@ -39,9 +39,11 @@ s32 func_803227C8(void *arg0, void *arg1, f32 arg2)
   }
   else
   {
+    void *temp;
     func_80224CA8(6.9e-440f);
     func_80205E0C(0, 7);
-    *((s32 *) (((char *) (*((void **) (((char *) arg0) + 0x14)))) + 0x7168)) = 7;
+    temp = *((void **) (((char *) arg0) + 0x14));
+    *((s32 *) (((char *) temp) + 0x7168)) = 7;
     func_80205E0C(0, 7);
     D_8032AA04 = 1;
   }

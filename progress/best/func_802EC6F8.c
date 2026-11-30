@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8021E66C(M2C_UNK);                     /* extern */
 M2C_UNK func_8021E6EC(f64, f64);                    /* extern */
-M2C_UNK func_8021E708(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8021E87C(M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_8021EC9C();                            /* extern */
 M2C_UNK func_8021F35C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
@@ -71,25 +71,25 @@ void func_802EC6F8(void *arg0) {
     func_802230E4();
     func_8022337C();
     func_8021E66C(0);
-    func_8021E708(0xFF, 0xFF, 0xFF, 0xFF);
+    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8021E87C(0x1F, 0x84, &D_8032849C);
     func_8021E6EC(D_803442C8, D_803442C8);
-    func_8021E708(0, 0, 0, 0xFF);
+    update_rgba(0, 0, 0, 0xFF);
     func_8021E87C(0x64, 0xCC, &D_803284A0);
     func_8021E87C(0x64, 0x26, &D_803284B0);
     func_8021EC9C();
     if ((s32) D_80348BBB > 0) {
         func_8021E6EC(0.0, 1.0);
         func_8021E66C(7);
-        func_8021E708(0xFF, 0xFF, 0xFF, 0xFF);
+        update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
         __base_D_80328494 = &D_80328494;
         func_8023072C((*__base_D_80328494), &D_803284BC, D_80348B90);
         func_8021E87C(0xD5, 0x70, (*__base_D_80328494));
         func_8021E66C(0);
-        func_8021E708(0xFF, 0xCA, 7, 0xFF);
+        update_rgba(0xFF, 0xCA, 7, 0xFF);
         func_8022B460(&D_80328498, &D_80348B94, 3);
         func_8021E87C(0xF0, 0x81, &D_80328498);
-        func_8021E708(0xFF, 0xFF, 0xFF, 0xFF);
+        update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
         func_802F1444(arg0, 0x52, 0x78, 0);
         func_8023413C(M2C_FIELD(arg0, s32 *, 0x50));
     }

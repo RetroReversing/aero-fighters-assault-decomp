@@ -43,7 +43,7 @@ loop_1:
         *arg3 += 1;
     } else {
         sp2C = temp_a1;
-        temp_a1 = arg0 + (var_s0 * 4);
+        temp_a1 = (void *)(arg0); temp_a1 = (void *)((char *)temp_a1 + (s32)((var_s0 * 4)));
         func_802A4CF0(temp_a1);
         temp_a0 = *temp_a1;
         sp38 = (s32)temp_a0;

@@ -8,7 +8,7 @@ void func_802096F4(f32 arg0, f32 arg1, f32 arg2, f32 *arg3, f32 *arg4, f32 *arg5
   do
   {
     var_fa0 = arg0;
-    if (arg1 <= D_802530A0)
+    if (arg1 <= 0.0001f)
     {
       *arg3 = arg2;
       *arg4 = arg2;
@@ -29,6 +29,7 @@ void func_802096F4(f32 arg0, f32 arg1, f32 arg2, f32 *arg3, f32 *arg4, f32 *arg5
   temp_ft3 = (s32) temp_fa0;
   switch (temp_ft3)
   {
+      f32 temp;
     case 0:
       *arg3 = arg2;
       *arg4 = (1.0f - ((1.0f - (temp_fa0 - ((f32) temp_ft3))) * arg1)) * arg2;
@@ -41,7 +42,8 @@ void func_802096F4(f32 arg0, f32 arg1, f32 arg2, f32 *arg3, f32 *arg4, f32 *arg5
       return;
 
     case 1:
-      *arg3 = (1.0f - (arg1 * (temp_fa0 - ((f32) temp_ft3)))) * arg2;
+      temp = temp_fa0 - ((f32) temp_ft3);
+      *arg3 = (1.0f - (arg1 * temp)) * arg2;
       *arg4 = arg2;
       *arg5 = (1.0f - arg1) * arg2;
       return;

@@ -31,12 +31,15 @@ s32 func_802088E4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         goto block_27;
       }
       temp_v0 = func_802331E0(temp_t7 & 0xFFFFFFFFFFFFFFFF);
-      if ((arg3 & 1) && (temp_v0 != arg4))
+      if (arg3 & 1)
+    {
+      var_v0 = ((__repair_record_arg0 *) arg0)->field_C;
+      if ((temp_v0 != arg4))
       {
-        var_v0 = ((__repair_record_arg0 *) arg0)->field_C;
         var_v1 = var_v0 * 0xB;
         goto block_27;
-      }
+            }
+    }
       if ((arg3 & 2) && (arg4 < temp_v0))
       {
         var_v0 = ((__repair_record_arg0 *) arg0)->field_C;

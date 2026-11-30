@@ -16,8 +16,8 @@ void func_80230FF8(void)
 {
   s32 *__base_D_80000300;
   unsigned char var_s0;
-  osCreateMesgQueue(&D_80281500, &D_802814D8, 0xA);
   var_s0 = 0x10;
+  osCreateMesgQueue(&D_80281500, &D_802814D8, 0xA);
   __base_D_80000300 = &D_80000300;
  if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } if (1) { }
   if ((*__base_D_80000300) != 0)
@@ -28,8 +28,8 @@ void func_80230FF8(void)
       var_s0 = 0x1E;
       if ((*__base_D_80000300) != 2)
       {
-        func_80231A24(&D_80254FB0, *__base_D_80000300);
         var_s0 = 0x10;
+        func_80231A24(&D_80254FB0, *__base_D_80000300);
       }
       else
         if (var_s0)

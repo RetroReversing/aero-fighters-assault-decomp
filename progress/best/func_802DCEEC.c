@@ -1,0 +1,38 @@
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK func_80303428(void *, M2C_UNK, f32, M2C_UNK); /* extern */
+extern f32 D_80343B60;
+
+void func_802DCEEC(u8 *arg0) {
+    f32 temp_fs1;
+
+    temp_fs1 = D_80343B60;
+    M2C_FIELD(arg0, s8 *, 0x968) = 1;
+    M2C_FIELD(arg0, s32 *, 0x944) = 0x78;
+    M2C_FIELD(arg0, s32 *, 0x948) = 0xB1;
+    M2C_FIELD(arg0, s32 *, 0x94C) = 0xC6;
+    func_80303428(arg0 + 0x96C, 0x3E, temp_fs1, 0x3F800000);
+    func_80303428(arg0 + 0x9E0, 0x3F, temp_fs1, 0x3F800000);
+    func_80303428(arg0 + 0xA54, 0x45, temp_fs1, 0x3F800000);
+    func_80303428(arg0 + 0xAC8, 0x41, temp_fs1, 0x3F800000);
+    func_80303428(arg0 + 0xB3C, 0x3D, temp_fs1, 0x3F800000);
+    func_80303428(arg0 + 0xBB0, 0x3C, temp_fs1, 0x3F800000);
+    func_80303428(arg0 + 0xC24, 0x44, temp_fs1, 0x3F800000);
+    func_80303428(arg0 + 0xC98, 0x44, temp_fs1, 0x3F800000);
+    func_80303428(arg0 + 0xD0C, 0x43, 0.25f, 0x3F800000);
+    func_80303428(arg0 + 0xD80, 0x45, temp_fs1, 0x3F800000);
+    func_80303428(arg0 + 0xDF4, 0x42, temp_fs1, 0x3F800000);
+    func_80303428(arg0 + 0xE68, 0x40, temp_fs1, 0x3F800000);
+}

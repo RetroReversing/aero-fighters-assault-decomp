@@ -7,20 +7,27 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_803138B4(void *arg0, s32 arg1) {
+s32 func_803138B4(u8 *arg0_in, s32 arg1) {
+  u8 * arg0;
     s32 var_v1;
-    void *var_a2;
+    u8 *var_a2;
+  arg0 = arg0_in;
+  arg0_in = 0;
 
     if (arg1 == M2C_FIELD(arg0, s16 *, 0x402)) {
         return 1;
     }
-    var_a2 = (unsigned char *) arg0 + 4;
     var_v1 = 4;
+    var_a2 = arg0 + 4;
     if (arg1 == M2C_FIELD(arg0, s16 *, 0x404)) {
         return 1;
     }
@@ -38,7 +45,7 @@ loop_4:
     if (arg1 == M2C_FIELD(var_a2, s16 *, 0x408)) {
         return 1;
     }
-    var_a2 = (unsigned char *) var_a2 + 8;
+    var_a2 += 8;
     if (var_v1 == 0x64) {
         return 0;
     }

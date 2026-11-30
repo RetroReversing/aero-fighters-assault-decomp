@@ -39,16 +39,15 @@ void func_8022B088(void)
   var_a1 = *__base_D_80275F84;
   if ((var_a1 >= 0x80125801U) && (var_a1 < ((u32) (&func_802000A0))))
   {
-    u32 __block___repair_phase_var_a1;
-    __block___repair_phase_var_a1 = var_a1;
+    __repair_phase_var_a1 = var_a1;
     if (var_a1 < ((u32) (&func_802000A0)))
     {
       do
       {
-        __block___repair_phase_var_a1 += 4;
-        *((s32 *) (((char *) __block___repair_phase_var_a1) + (-4))) = 0;
+        __repair_phase_var_a1 += 4;
+        *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;
       }
-      while (__block___repair_phase_var_a1 < ((u32) (&func_802000A0)));
+      while (__repair_phase_var_a1 < ((u32) (&func_802000A0)));
       var_a1 = *__base_D_80275F84;
     }
   }

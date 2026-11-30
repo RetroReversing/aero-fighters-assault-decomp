@@ -1,0 +1,90 @@
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 func_8022A0D0(s32 *, f32, s32, s32); /* extern */
+s32 func_802AAF98(s32, s32 *, s32, f32, f32, f32, f32, f32, s32, s32, s32, s32); /* extern */
+s32 func_802AD9D0(s32, s32 *, s32 *, s32 *, s32 *, s32, f32, f32, s32); /* extern */
+s32 func_802C5150();
+s32 func_802C57C4();
+s32 func_802D0154(s32 *, f32, s32);     /* extern */
+s32 func_802D0BFC();
+s32 func_802D0C40();
+s32 func_802D1854();
+extern f32 D_80341B04;
+extern f32 D_80341B08;
+extern f32 D_80341B0C;
+
+s32 func_802C2AE8(s32 *arg0, f32 arg1, s32 arg2) {
+    f32 __repair_pin_0;
+    s32 sp108[16];
+    s32 sp100[16];
+    u8 sp[256];
+    s32 spF8;
+    s32 spAC;
+    f32 temp_fs4;
+    f32 var_fs0;
+    f32 var_fs1;
+    s32 temp_s6;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v1;
+    s32 var_s0;
+    s32 var_s1;
+    float temp;
+
+    func_802C5150(arg0, &spAC);
+    temp_s6 = func_802AD9D0(M2C_FIELD(arg0, s32 *, 0), &spAC, (s32 *) &sp108[0], (s32 *) &sp100[0], &spF8, 2, M2C_FIELD(arg0, f32 *, 0x154), M2C_FIELD(arg0, f32 *, 0x158), M2C_FIELD(arg0, s32 *, 0x8C));
+    var_fs1 = M2C_FIELD(arg0, f32 *, 0xE0);
+    func_8022A0D0(&spAC, 0.0f, 0, 0xC0400000);
+    var_s1 = 0;
+    if (temp_s6 == 0) {
+        temp_v0 = func_802AAF98(M2C_FIELD(arg0, s32 *, 0), &spAC, 0x5C, var_fs1, D_80341B04, 4.0f, 300.0f, 6.0f, M2C_FIELD(arg0, s32 *, 0x8C), 7, 1, 0);
+        if (temp_v0 != 0) {
+            func_802D1854(temp_v0, 1);
+        }
+    } else {
+        func_802C57C4(arg0, 2);
+        temp_fs4 = D_80341B08;
+        var_s0 = 0;
+        do {
+            if ((var_s0 % 2) == 1) {
+                var_fs0 = (__repair_pin_0 = 2.0f) * (f32) var_s0;
+                var_fs1 -= var_fs0;
+            } else {
+                var_fs0 = (__repair_pin_0 = 2.0f) * (f32) -var_s0;
+                var_fs1 -= (__repair_pin_0 = 2.0f) * (f32) var_s0;
+            }
+            func_802C5150(arg0, &spAC);
+            temp = 1.0f - var_fs0;
+            func_8022A0D0(&spAC, var_fs0, 0, 0);
+            func_802D0154(&spAC, D_80341B0C * temp, 0x7A);
+            temp_v0_2 = func_802AAF98(M2C_FIELD(arg0, s32 *, 0), &spAC, 0x5C, var_fs1, temp_fs4, 4.0f, 300.0f, 6.0f, M2C_FIELD(arg0, s32 *, 0x8C), 7, 1, 0);
+            if (temp_v0_2 != 0) {
+                temp_v1 = M2C_FIELD((sp + (var_s1 * 4)), s32 *, 0xF8);
+                if (temp_v1 == 1) {
+                    func_802D0C40(temp_v0_2, (&sp108[0])[var_s1]);
+                } else if (temp_v1 == 2) {
+                    func_802D0BFC(temp_v0_2, (&sp100[0])[var_s1]);
+                }
+            }
+            var_s1 += 1;
+            var_s0 += 1;
+            if (var_s1 >= temp_s6) {
+                var_s1 = 0;
+            }
+        } while (var_s0 != 2);
+    }
+    M2C_FIELD(arg0, f32 *, 0xF4) = arg1;
+    return 1;
+}

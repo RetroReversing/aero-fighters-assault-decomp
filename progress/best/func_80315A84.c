@@ -14,13 +14,16 @@ void func_80315A84(s32 arg0, s32 arg1, s32 arg2)
   s32 sp20;
   s32 temp_t7;
   s32 temp_v0;
+  int temp;
   var_fv0 = 1.0f;
   temp_t7 = (*__repair_home2) & 0xFF;
   if (temp_t7 != 0xFF)
   {
-    if ((*__repair_home1) & 0xFF)
+    temp = *__repair_home1;
+    if (temp & 0xFF)
     {
-      if (temp_t7 == 0x37)
+      temp_v0 = 0x37;
+      if (temp_t7 == temp_v0)
       {
         var_fv0 = D_80347314;
       }

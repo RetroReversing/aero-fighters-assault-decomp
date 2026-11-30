@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK math_mtx4Identity(M2C_UNK *);                   /* extern */
 M2C_UNK func_8022A0D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8029025C(s32, M2C_UNK, void *);        /* extern */
+M2C_UNK func_8029025C(s32, M2C_UNK);        /* extern */
 M2C_UNK func_802AFFA4(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK func_802D0154(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_802F71A0(s32, M2C_UNK);                /* extern */
 M2C_UNK func_802FA1D4(s32);                         /* extern */
-M2C_UNK func_80309B08(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
+M2C_UNK func_80309B08(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern s32 D_8032AA74;
 
 void func_802FF460(void *arg0, M2C_UNK arg1, s32 arg2) {
@@ -30,7 +30,7 @@ void func_802FF460(void *arg0, M2C_UNK arg1, s32 arg2) {
     switch (arg2) {                                 /* irregular */
     case 0:
         M2C_FIELD(arg0, s8 *, 0x410) = 1;
-        func_8029025C(temp_s0 + 0x78, 3, arg0);
+        func_8029025C(temp_s0 + 0x78, 3);
         func_802FA1D4(temp_s0 + 0x10);
         math_mtx4Identity(&sp24);
         func_8022A0D0(&sp24, 0x3FAF5C29, 0x448E6000, 0x43200000);
@@ -40,7 +40,7 @@ void func_802FF460(void *arg0, M2C_UNK arg1, s32 arg2) {
         func_802F71A0(temp_s0 + 0x6D0, 0);
         return;
     case 1:
-        func_80309B08(0, 0, 0, arg0);
+        func_80309B08(0, 0, 0);
         return;
     }
 }

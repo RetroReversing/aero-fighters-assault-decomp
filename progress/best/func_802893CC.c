@@ -46,7 +46,7 @@ s32 func_802893CC(void *arg0, M2C_UNK arg1, f32 arg2) {
     spDC = 1;
     M2C_FIELD(arg0, f32 *, 0x5C) = (f32) (M2C_FIELD(arg0, f32 *, 0x5C) + arg2);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 1, &sp98);
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0x80);
+    do { temp_v0 = M2C_FIELD(arg0, u8 *, 0x80); } while (0);
     if (temp_v0 == 1) {
         temp_fa0 = M2C_FIELD(arg0, f32 *, 0x58);
         temp_fv0 = M2C_FIELD(arg0, f32 *, 0x5C);

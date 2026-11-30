@@ -22,13 +22,14 @@ void func_80317134(void *arg0, f32 arg1, s32 arg2)
     if ((*((s32 *) (((char *) arg0) + 0))) == 5)
     {
       sp28 = 1.0f;
-      var_fv1 = 1.0f;
       var_a3 = func_80305E10(func_80305E70(6), 0x1F4, 0);
+      var_fv1 = 1.0f;
     }
     else
     {
       f32 var_fa0;
- var_a3 = func_80305E10(func_80305E70(7 & 0xFFFFFFFFFFFFFFFF), 0x1F4, 0); __repair_operand = D_80347544; temp_fv0 = (D_80347540 * ((0, arg1))) + __repair_operand; var_fv1 = temp_fv0; var_fa0 = D_8034753C;
+ var_a3 = func_80305E10(func_80305E70(7 & 0xFFFFFFFFFFFFFFFF), 0x1F4, 0); __repair_operand = D_80347544; temp_fv0 = __repair_operand;
+ temp_fv0 += ((D_80347540 * ((0, arg1)))); var_fv1 = temp_fv0; var_fa0 = D_8034753C;
       if (temp_fv0 < var_fa0)
       {
         var_fv1 = var_fa0;

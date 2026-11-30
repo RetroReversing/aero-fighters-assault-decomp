@@ -21,7 +21,7 @@ s32 func_8022F378(void *arg0, f32 arg1)
     temp_a3 = -(temp_v1 & 3);
     if (temp_a3 != ((temp_v1 & 3) * 0))
     {
-      var_a1 = (*((s32 *) (((char *) arg0) + 0xC))) + (temp_v1 * 4);
+      var_a1 = (*((s32 *) (((char *) arg0) + 0xC))) + ((*((u8 *) (((char *) arg0) + 0x10))) * 4);
       loop_5:
       if ((*((f32 *) (((char *) var_a1) + (-4)))) < arg1)
       {

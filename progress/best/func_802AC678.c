@@ -1,5 +1,5 @@
 s32 func_8021E66C();
-s32 func_8021E708();
+s32 update_rgba();
 s32 func_8021E87C();
 s32 func_8021EC9C();
 s32 func_8021F35C();
@@ -45,7 +45,7 @@ void func_802AC678(void *arg0, u8 arg1)
     if (((*((s32 *) (((char *) arg0) + 0x32A4))) == 3) && ((*((u8 *) (((char *) arg0) + 0x35E0))) == 0))
     {
       func_8021E66C(7);
-      func_8021E708(0, 0xFF, 0, 0x96);
+      update_rgba(0, 0xFF, 0, 0x96);
       if ((*((u8 *) (((char *) arg0) + 0x4E38))) == 0)
       {
         if ((*((s32 *) (((char *) arg0) + 0x4C00))) & 4)

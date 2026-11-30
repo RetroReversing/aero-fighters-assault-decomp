@@ -1,28 +1,22 @@
+/* adapted from similar verified C in func_8031CD40 in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
+/* identical to func_8031C778 (matched), with its names changed by decompdecomp */
 void *func_802C676C(s32);
-s32 func_8031C3FC(void *);
-s32 func_8031E380(void *);
-extern s32 D_8033D3DC;
-void *func_8031E2B8(void *arg0)
-{
-    s32 *__base_D_8033D3DC;
-  void *var_a0;
-  void *temp_v0;
- do { var_a0 = arg0; } while (0);
-  if ((var_a0 != NULL) || ((temp_v0 = func_802C676C(0xF0), var_a0 = temp_v0, temp_v0 != NULL)))
-  {
-    arg0 = var_a0;
-    func_8031C3FC(var_a0);
-    *((s32 *) (((char *) arg0) + 0xB4)) = 0;
-    *((s16 *) (((char *) arg0) + 0xBC)) = 8;
-    __base_D_8033D3DC = &D_8033D3DC;
-    *((s32 **) (((char *) arg0) + 0xB8)) = __base_D_8033D3DC;
-    *((s16 *) (((char *) arg0) + 0xE4)) = 0;
-    *((s16 *) (((char *) arg0) + 0xE6)) = 8;
-    *((f32 *) (((char *) arg0) + 0xD4)) = 1.0f;
-    *((f32 *) (((char *) arg0) + 0x64)) = 1.0f;
-    *((f32 *) (((char *) arg0) + 0xE0)) = 10.0f;
-    func_8031E380(arg0);
-    var_a0 = arg0;
-  }
-  return var_a0;
+volatile unsigned long func_8031C3FC(void *);
+s32 func_8031CE0C(void *);
+extern s32 D_8032C120;
+
+void *func_8031E2B8(void *arg0) {
+    if ((arg0 != NULL) || ((arg0 = func_802C676C(0xF0), arg0 != NULL))) {
+        func_8031C3FC(arg0);
+        *(s32 *)((s8 *)arg0 + 0xB4) = 0;
+        *(s16 *)((s8 *)arg0 + 0xBC) = 8;
+        *(s32 **)((s8 *)arg0 + 0xB8) = &D_8032C120;
+        *(s16 *)((s8 *)arg0 + 0xE4) = 0;
+        *(s16 *)((s8 *)arg0 + 0xE6) = 0xF;
+        *(f32 *)((s8 *)arg0 + 0xD4) = 2.0f;
+        *(f32 *)((s8 *)arg0 + 0x64) = 2.0f;
+        *(f32 *)((s8 *)arg0 + 0xE0) = 2.5f;
+        func_8031CE0C(arg0);
+    }
+    return arg0;
 }

@@ -8,16 +8,18 @@ void func_80290414(void *arg0, f32 arg1)
   register long temp_v0;
   f32 sp24;
   register f32 temp_fv0;
+  f32 *temp;
   if ((*((u8 *) (((char *) arg0) + 0x10))) != 0)
   {
     if ((*((f32 *) (((char *) arg0) + 0x18C))) < 0.0f)
     {
       *((f32 *) (((char *) arg0) + 0x18C)) = arg1;
     }
+    temp = (f32 *) (((char *) arg0) + 0x194);
     temp_fv1 = arg1 - (*((f32 *) (((char *) arg0) + 0x18C)));
     sp24 = temp_fv1;
     func_8023413C(arg1, 0, *((s32 *) (((char *) arg0) + 0x358)));
-    if ((*((f32 *) (((char *) arg0) + 0x194))) > 0.0f)
+    if ((*temp) > 0.0f)
     {
       if ((*((f32 *) (((char *) arg0) + 0x190))) < 0.0f)
       {

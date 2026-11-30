@@ -7,9 +7,9 @@ int func_802000A0(void)
   do
   {
     func_802000DC(var_s0 & 0xFFFF);
-    temp_t6 = (var_s0 + 1) & (0xFFFF & 0xFFFFFFFFFFFFFFFF);
+    var_s0 = var_s0 + 1;
+    temp_t6 = var_s0 & 0xFFFF;
     var_s0 = temp_t6;
   }
   while (temp_t6 <= 0);
 }
-

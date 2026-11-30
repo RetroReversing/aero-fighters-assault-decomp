@@ -23,9 +23,9 @@ void func_8021B4B0(s32 arg0, s32 arg1, s32 arg2)
   void *sp2C;
   u32 sp28;
   s32 sp20;
+  s32 temp;
   s32 sp1C;
   f32 temp_fv0;
-  f32 temp_fv1;
   s32 temp_a2;
   char temp_t9;
   register u16 temp_v0;
@@ -36,7 +36,8 @@ void func_8021B4B0(s32 arg0, s32 arg1, s32 arg2)
     func_80231A24(D_80253290, arg0);
     return;
   }
-  temp_t0 = (arg0 * 0x24) + D_8025C3E0;
+  temp = arg0 * 0x24;
+  temp_t0 = temp + D_8025C3E0;
   sp1C = (s32) temp_v0;
   temp_v0 = *((u16 *) (((char *) temp_t0) + 0));
   if (((s32) temp_v0) >= ((s32) D_80280BD0))
@@ -64,10 +65,9 @@ void func_8021B4B0(s32 arg0, s32 arg1, s32 arg2)
   {
     case 0:
     {
-      temp_fv1 = ((__repair_record_temp_a2 *) temp_a2)->field_20;
-      if (temp_fv1 != 1.0f)
+      if ((((__repair_record_temp_a2 *) temp_a2)->field_20) != 1.0f)
       {
-        temp_fv0 = 1.0f / temp_fv1;
+        temp_fv0 = 1.0f / (((__repair_record_temp_a2 *) temp_a2)->field_20);
         func_8022A210(1.0f, D_8025C3E4 + (((*((s32 *) ((*((s32 *) (((char *) temp_t0) + 4))) + sp20))) << 2) << 4), temp_fv0, temp_fv0, temp_fv0);
       }
     }

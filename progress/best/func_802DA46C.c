@@ -52,6 +52,7 @@ loop_4:
         var_a0 = M2C_FIELD(arg0, u8 **, 0x70);
         temp_t8 = (var_s0 + 1) & 0xFF;
         var_s0 = temp_t8;
+        temp_t8 = var_s0;
         if (temp_t8 >= (s32) *var_a0) {
             goto __shared_return_0;
         }

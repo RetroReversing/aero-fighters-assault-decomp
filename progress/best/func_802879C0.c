@@ -18,11 +18,13 @@ s32 func_802879C0(s8 *arg0, s32 arg1, f32 arg2) {
     f32 var_fv1_2;
     s32 temp_ft1;
     s32 var_v1;
+    f32 temp;
 
     sp1C = 1.0f;
     sp20 = 1.0f;
     var_v1 = 1;
-    temp_ft5 = *(f32 *)(arg0 + 0x64) * *(f32 *)(arg0 + 0x68);
+    temp = *(f32 *)(arg0 + 0x64) * *(f32 *)(arg0 + 0x68);
+    temp_ft5 = temp;
     if (*(u8 *)(arg0 + 4) != 0) {
         if (temp_ft5 < 0.5f) {
             var_fv1 = 1.0f;

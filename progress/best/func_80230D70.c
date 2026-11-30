@@ -1,0 +1,83 @@
+s32 func_8020455C();
+s32 func_80205890();
+s32 func_802070A8();
+s32 func_802115D4();
+s32 func_8021BB84();
+s32 func_8021D444();
+s32 func_8021DD10();
+s32 func_8021F1B0();
+s32 func_8021FFB4();
+s32 func_80223C60();
+s32 func_80224010();
+s32 func_80228080();
+s32 func_8022AF68();
+s32 func_8022BD80();
+s32 func_8022D680();
+s32 func_80231A24();
+s32 func_80233224();
+s32 func_80233D90();
+s32 func_8023E330();
+s32 osViSetSpecialFeatures();
+extern char D_119530[];
+extern char D_66C970[];
+extern char D_8024E5A0[];
+extern s32 D_802508F8;
+extern char D_80254D54[];
+extern char D_80254D58[];
+extern char D_80254DA0[];
+extern char D_80254DCC[];
+extern char D_80254E10[];
+extern char D_80254E38[];
+extern char D_80254E60[];
+extern char D_80254EA8[];
+extern char D_80254EE0[];
+extern char D_80254F04[];
+extern char D_80254F30[];
+extern char D_80256D70[];
+extern char D_80280C58[];
+extern s32 D_80283520;
+extern s32 D_80283524;
+extern char D_803233C0[];
+extern char D_80349530[];
+extern s32 func_802000A0;
+extern s32 func_80287430;
+s32 func_80230D70(s32 arg0)
+{
+  func_80231A24(D_80254D54);
+  func_80231A24(D_80254D58);
+  func_80231A24(D_80254DA0);
+  func_80231A24(D_80254DCC);
+  func_80231A24(D_80254E10);
+  func_80231A24(D_80254E38, 0x14);
+  func_80231A24(D_80254E60);
+  func_80231A24(D_80254EA8, (&func_80287430) - ((s32) (&func_802000A0)), D_8024E5A0 - (((s32) ((0, &func_802000A0))) & 0xFFFFFFFFFFFFFFFF), D_80256D70 - ((s32) (&D_8024E5A0)), (&func_80287430) - ((s32) (&D_80256D70)));
+  func_80231A24(D_80254EE0, D_80349530 - ((s32) (&func_80287430)), D_803233C0 - ((s32) (&func_80287430)));
+  func_80231A24(D_80254F04, D_66C970 - ((s32) (&D_119530)), D_119530, D_66C970);
+  osViSetSpecialFeatures(0x40);
+  D_80283524 = 0;
+  func_8022AF68();
+  func_8021FFB4();
+  func_80224010();
+  func_802070A8();
+  func_80205890();
+  func_8021D444();
+  func_802115D4();
+  func_8021BB84();
+  func_80223C60();
+  func_8021DD10();
+  func_8021F1B0();
+  func_80233224();
+  func_80233D90();
+  func_8022D680();
+  func_80228080();
+  func_8020455C();
+  func_8022BD80();
+  D_80283520 = func_8023E330(D_80280C58);
+  if (D_80283520 == 0)
+  {
+    func_80231A24(D_80254F30);
+  }
+  D_802508F8 = 1;
+  return arg0;
+}
+

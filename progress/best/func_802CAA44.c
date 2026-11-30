@@ -1,7 +1,7 @@
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
 s32 func_8021E66C();
-s32 func_8021E708();
+s32 update_rgba();
 s32 func_8021E87C();
 s32 func_8022FF90();
 s32 func_802CB730();
@@ -55,14 +55,14 @@ loop_2:
     do {
         if (var_s2 == (*(u8 *)((char *)(arg0) + 0x1C))) {
             if (var_s2 == (*(u8 *)((char *)(arg0) + 0x1B))) {
-                func_8021E708(0xFF, 0xFF, 0x80, 0xFF);
+                update_rgba(0xFF, 0xFF, 0x80, 0xFF);
             } else {
-                func_8021E708(0xFF, 0xFF, 0, 0xFF);
+                update_rgba(0xFF, 0xFF, 0, 0xFF);
             }
         } else if (var_s2 == (*(u8 *)((char *)(arg0) + 0x1B))) {
-            func_8021E708(0xFF, 0xFF, 0xFF, 0xFF);
+            update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
         } else {
-            func_8021E708(0x80, 0x80, 0x80, 0xFF);
+            update_rgba(0x80, 0x80, 0x80, 0xFF);
         }
         func_8021E87C(0x28, var_s3, *(s32 *)var_s7_2);
         var_s0_2 = 0;

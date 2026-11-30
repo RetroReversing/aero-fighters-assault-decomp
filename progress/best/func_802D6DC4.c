@@ -5,7 +5,9 @@ void func_802D6DC4(void *arg0, s32 arg1, f32 arg2, s32 arg3)
 {
   int *__repair_home1 = &arg1;
   s32 temp_v0;
-  *((s16 *) (((char *) arg0) + 0xE2)) = *__repair_home1;
+  int temp;
+  temp = *__repair_home1;
+  *((s16 *) (((char *) arg0) + 0xE2)) = temp;
   temp_v0 = *((s16 *) (((char *) arg0) + 0xE2));
   if ((*((s16 *) (((char *) arg0) + 0xE2))) == (1 & 0xFFFFu))
   {
@@ -19,7 +21,7 @@ void func_802D6DC4(void *arg0, s32 arg1, f32 arg2, s32 arg3)
     
   }
   else
-    if (temp_v0 == 2)
+    if ((*((s16 *) (((char *) arg0) + 0xE2))) == 2)
   {
     *((f32 *) (((char *) arg0) + 0xEC)) = arg2;
     *((s32 *) (((char *) arg0) + 0xE8)) = (u32) arg3;

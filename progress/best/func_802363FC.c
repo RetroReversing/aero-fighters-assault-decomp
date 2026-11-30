@@ -1,3 +1,4 @@
+/* Partial candidate from function #141733921027 in project #33; rechecked locally. */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
 s32 __CSPPostNextSeqEvent(void *);              /* extern */
@@ -22,6 +23,9 @@ s32 func_80235BCC();                            /* extern */
 extern f32 D_80255634;
 
 void func_802363FC(void *arg0) {
+  s32 sp8C_b1_;
+    s16 __repair_narrow_0;
+  s32 sp8C_b1;
     u8 sp98;
     s32 sp94;
     s32 *sp90;
@@ -32,7 +36,6 @@ void func_802363FC(void *arg0) {
     s32 *temp_a0;
     s32 *temp_a1;
     s32 *temp_a1_2;
-    s32 *temp_s0;
     s32 *temp_s0_2;
     s32 *temp_s0_6;
     s32 *temp_s0_7;
@@ -51,14 +54,12 @@ void func_802363FC(void *arg0) {
     long temp_v0;
     unsigned int temp_v0_2;
     s32 var_s5;
-    u16 temp_t7;
     u8 temp_s0_4;
 
     sp4C[1] = (unsigned char *) arg0 + 0x38;
     var_s5 = (unsigned char *) arg0 + 0x48;
     do {
-        temp_t7 = (*(u16 *)((char *)(arg0) + 0x38));
-        switch (temp_t7) {                          /* switch 1 */
+        switch (((*(u16 *)((char *)(arg0) + 0x38)))) {                          /* switch 1 */
         case 0:                                     /* switch 1 */
             temp_a0 = (*(s32 **)((char *)(arg0) + 0x18));
             if (temp_a0 != NULL) {
@@ -92,14 +93,14 @@ void func_802363FC(void *arg0) {
             alEvtqPostEvent(var_s5, &sp8C, (*(s32 *)((char *)(arg0) + 0x5C)));
             break;
         case 5:                                     /* switch 1 */
-            temp_s0 = (*(s32 **)((char *)(arg0) + 0x3C));
-            alSynStopVoice((*(s32 *)((char *)(arg0) + 0x14)), temp_s0);
-            alSynFreeVoice((*(s32 *)((char *)(arg0) + 0x14)), temp_s0);
-            temp_s1 = (*(s32 **)((char *)(temp_s0) + 0x10));
+            temp_a1 = (*(s32 **)((char *)(arg0) + 0x3C));
+            alSynStopVoice((*(s32 *)((char *)(arg0) + 0x14)), temp_a1);
+            alSynFreeVoice((*(s32 *)((char *)(arg0) + 0x14)), temp_a1);
+            temp_s1 = (*(s32 **)((char *)(temp_a1) + 0x10));
             if ((*(u8 *)((char *)(temp_s1) + 0x37)) != 0) {
                 __seqpStopOsc(arg0, temp_s1);
             }
-            __unmapVoice(arg0, temp_s0);
+            __unmapVoice(arg0, temp_a1);
             break;
         case 6:                                     /* switch 1 */
             temp_s0_2 = (*(s32 **)((char *)(arg0) + 0x3C));
@@ -131,11 +132,11 @@ void func_802363FC(void *arg0) {
             temp_v0_2 = (*(s32 (**)(s32, f32 *))((char *)(arg0) + 0x74))(temp_s4_2, &sp78);
             (*(f32 *)((char *)(temp_s1_4) + 0x2C)) = sp78;
             alSynSetPitch((*(s32 *)((char *)(arg0) + 0x14)), temp_s1_4 + 4, (*(f32 *)((char *)(((*(s32 *)((char *)(arg0) + 0x60)) + (temp_s0_4 * 0x10))) + 0xC)) * ((*(f32 *)((char *)(temp_s1_4) + 0x28)) * (*(f32 *)((char *)(temp_s1_4) + 0x2C))));
-            sp8C = 0x17;
+            sp8C_b1_ = 0x17;
             sp90 = temp_s1_4;
             sp94 = temp_s4_2;
             sp98 = temp_s0_4;
-            alEvtqPostEvent(var_s5, &sp8C, temp_v0_2);
+            alEvtqPostEvent(var_s5, &sp8C_b1_, temp_v0_2);
             break;
         case 2:                                     /* switch 1 */
         case 21:                                    /* switch 1 */
@@ -143,12 +144,13 @@ void func_802363FC(void *arg0) {
             func_80235BCC();
             break;
         case 7:                                     /* switch 1 */
-            func_802359FC();
             sp4C[0] = var_s5;
+            func_802359FC();
             break;
         case 10:                                    /* switch 1 */
             var_s1 = (*(s32 **)((char *)(arg0) + 0x64));
-            (*(s16 *)((char *)(arg0) + 0x32)) = (s16) (*(s32 **)((char *)(arg0) + 0x3C));
+            __repair_narrow_0 = (s16) (*(s32 **)((char *)(arg0) + 0x3C));
+            (*(s16 *)((char *)(arg0) + 0x32)) = __repair_narrow_0;
             if (var_s1 != NULL) {
                 do {
                     temp_s0_3 = __vsVol(var_s1, arg0);
@@ -169,11 +171,11 @@ void func_802363FC(void *arg0) {
                     do {
                         temp_s0_6 = (*(s32 **)((char *)(arg0) + 0x64)) + 4;
                         alSynStopVoice((*(s32 *)((char *)(arg0) + 0x14)), temp_s0_6);
-                        alSynFreeVoice((*(s32 *)((char *)(arg0) + 0x14)), temp_s0_6);
+                        do { do { alSynFreeVoice((*(s32 *)((char *)(arg0) + 0x14)), temp_s0_6); } while (0); } while (0);
                         if ((*(u8 *)((char *)((*(s32 **)((char *)(arg0) + 0x64))) + 0x37)) != 0) {
-                            __seqpStopOsc(arg0, (*(s32 **)((char *)(arg0) + 0x64)));
+                            do { do { __seqpStopOsc(arg0, (*(s32 **)((char *)(arg0) + 0x64))); } while (0); } while (0);
                         }
-                        __unmapVoice(arg0, temp_s0_6);
+                        do { do { __unmapVoice(arg0, temp_s0_6); } while (0); } while (0);
                     } while ((*(s32 **)((char *)(arg0) + 0x64)) != NULL);
                 }
                 (*(s32 *)((char *)(arg0) + 0x2C)) = 0;
@@ -189,14 +191,14 @@ void func_802363FC(void *arg0) {
                     do {
                         temp_s0_7 = (void *) ((4) + (s32) var_s1_2);
                         if (__voiceNeedsNoteKill(arg0, temp_s0_7, 0xC350) != 0) {
-                            __seqpReleaseVoice(arg0, temp_s0_7, 0xC350);
+                            do { do { __seqpReleaseVoice(arg0, temp_s0_7, 0xC350); } while (0); } while (0);
                         }
                         var_s1_2 = *var_s1_2;
                     } while (var_s1_2 != NULL);
                 }
                 (*(s32 *)((char *)(arg0) + 0x2C)) = 2;
-                sp8C = 0x10;
-                alEvtqPostEvent(var_s5, &sp8C, 0x7FFFFFFF);
+                sp8C_b1 = 0x10;
+                alEvtqPostEvent(var_s5, &sp8C_b1, 0x7FFFFFFF);
             }
             break;
         case 12:                                    /* switch 1 */
@@ -204,16 +206,16 @@ void func_802363FC(void *arg0) {
             break;
         case 13:                                    /* switch 1 */
             (*(s32 **)((char *)(arg0) + 0x18)) = (s32 *) (*(s32 **)((char *)(arg0) + 0x3C));
-            func_802359C0(D_80255634, arg0);
+            do { do { func_802359C0(D_80255634, arg0); } while (0); } while (0);
             temp_a1 = (*(s32 **)((char *)(arg0) + 0x20));
             if (temp_a1 != (unsigned)NULL) {
-                __initFromBank(arg0, temp_a1);
+                do { do { __initFromBank(arg0, temp_a1); } while (0); } while (0);
             }
             break;
         case 14:                                    /* switch 1 */
             temp_a1_2 = (*(s32 **)((char *)(arg0) + 0x3C));
             (*(s32 **)((char *)(arg0) + 0x20)) = temp_a1_2;
-            __initFromBank(arg0, temp_a1_2);
+            do { do { __initFromBank(arg0, temp_a1_2); } while (0); } while (0);
             break;
         }
         temp_v0 = alEvtqNextEvent(var_s5, sp4C[1]);
