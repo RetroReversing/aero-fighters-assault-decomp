@@ -4,8 +4,10 @@ void func_802B27D4(u8 *arg0, f32 arg1)
 {
   f32 temp_fv0;
   f32 temp;
+  u8 temp2;
  dummy_label_594474: ;
-  if ((*((u8 *) (((s8 *) arg0) + ((((0xEDB6 & 0xFF) & 0xFF) & 0xFF) & 0xFF)))) == 1)
+  temp2 = *((u8 *) (((s8 *) arg0) + ((((0xEDB6 & 0xFF) & 0xFF) & 0xFF) & 0xFF)));
+  if (temp2 == 1)
   {
     do
     {

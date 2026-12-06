@@ -18,9 +18,11 @@ M2C_UNK func_802CFE58(u8, M2C_UNK, M2C_UNK, M2C_UNK, s32);
 
 void func_8028DA14(void *arg0, u8 arg1) {
     s8 *temp_t2;
+    u8 temp;
 
     M2C_FIELD(arg0, s8 *, 0x14) = arg1;
-    if (arg1 & 0xFF) {
+    temp = arg1 & 0xFF;
+    if (temp) {
         if (M2C_FIELD(arg0, u8 *, 0x230) == 0) {
             func_80205AA0(1, 0xB);
         }

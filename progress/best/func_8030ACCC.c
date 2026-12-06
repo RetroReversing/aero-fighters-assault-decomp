@@ -399,7 +399,7 @@ s32 func_8030ACCC(s32 arg0) {
         *var_v0_2 = (s32) temp_t6;
         *var_v0_2 = temp_t8;
         temp_t3 = temp_t1 << 8;
-        temp_t0_2 = M2C_FIELD(var_v1_2, u8 *, 3);
+        temp_t6 = M2C_FIELD(var_v1_2, u8 *, 3);
         *var_v0_2 = temp_t1;
         temp_t6_2 = temp_t3 | M2C_FIELD(var_v1_2, u8 *, 2);
         *var_v0_2 = temp_t3;
@@ -407,7 +407,7 @@ s32 func_8030ACCC(s32 arg0) {
         *var_v0_2 = temp_t6_2;
         var_v1_2 += 4;
         *var_v0_2 = temp_t8_2;
-        *var_v0_2 = temp_t8_2 | temp_t0_2;
+        *var_v0_2 = temp_t8_2 | temp_t6;
         var_v0_2 += 4;
     } while ((u32) var_v1_2 < (u32) &D_8034895C);
     var_v0_3 = &D_80348950;

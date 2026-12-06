@@ -1,5 +1,5 @@
 s32 func_80231A24();
-s32 func_80231C9C();
+s32 fault_assert();
 extern char D_80251BA8[];
 extern char D_80256D70[];
 void func_802001AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -18,7 +18,7 @@ void func_802001AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   void *temp_a2;
   if (((s32) (*__repair_home0)) > 0)
   {
-    func_80231C9C("earId < AUD_NEARS", "_aear.c", 0x52);
+    fault_assert("earId < AUD_NEARS", "_aear.c", 0x52);
   }
   temp_a2 = ((*__repair_home0) * 0x50) + D_80256D70;
   var_v0 = &arg1;

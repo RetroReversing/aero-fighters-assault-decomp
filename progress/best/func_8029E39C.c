@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80223FC4(M2C_UNK, M2C_UNK);                /* extern */
-M2C_UNK func_80228DE0(s32, void *);                 /* extern */
-M2C_UNK func_802333A0(f32, M2C_UNK);                /* extern */
-M2C_UNK func_802B183C(s32);                         /* extern */
+void copy_matrix(void *, void *); /* matched callee */
+s32 func_80223FC4(s32, s32); /* matched callee */
+void func_802333A0(u8); /* matched callee */
+void func_802B183C(s32); /* matched callee */
 extern s32 D_8032AA74;
 
 s32 func_8029E39C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
@@ -30,7 +30,7 @@ s32 func_8029E39C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     sp20 = 1;
     M2C_FIELD(arg0, s8 *, 0xB7) = 1;
     M2C_FIELD(arg0, f32 *, 0x1C) = (f32) (M2C_FIELD(arg0, f32 *, 0x1C) + arg2);
-    func_802333A0(arg2, 0);
+    func_802333A0(0U);
     if (func_80223FC4(0, 0x1000) != 0) {
         func_802B183C(sp24);
         if (M2C_FIELD(arg0, u8 *, 0xB4) == 2) {
@@ -55,6 +55,6 @@ s32 func_8029E39C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     if (sp20 == 0) {
         func_802B183C(sp24);
     }
-    func_80228DE0(sp24 + 0x4DD4, arg0 + 0x74);
+    copy_matrix(sp24 + 0x4DD4, arg0 + 0x74);
     return sp20;
 }

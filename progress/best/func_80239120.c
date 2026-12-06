@@ -17,6 +17,7 @@ s32 func_80245710(s32, s32, s32, s32 *);            /* extern */
 
 s32 func_80239120(void *arg0, s32 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 *arg5) {
     M2C_UNK sp60;
+    s32 __repair_unused_frame_0;
     u16 sp54;
     s32 sp50;
     s32 *var_v0;
@@ -34,13 +35,17 @@ s32 func_80239120(void *arg0, s32 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 *arg5)
     }
     var_s3 = 0;
     if (M2C_FIELD(arg0, s32 *, 0x50) > 0) {
+        s32 temp;
 loop_4:
         temp_v0 = func_80245710(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x5C) + var_s3) & 0xFFFF, &sp50);
         if (temp_v0 != 0) {
             return temp_v0;
         }
-        if (((arg1 & 0xFFFF) == sp54) && (sp50 == arg2)) {
+        temp = arg1 & 0xFFFF;
+        
             var_a0 = 0;
+        
+        if ((temp == sp54) && (sp50 == arg2)) {
             if (arg3 != NULL) {
                 var_v0 = &sp50;
                 var_v1 = arg3;

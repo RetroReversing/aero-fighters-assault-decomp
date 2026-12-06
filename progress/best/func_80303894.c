@@ -16,10 +16,10 @@ M2C_UNK func_80205640(u8);                          /* extern */
 M2C_UNK func_80205708();                            /* extern */
 M2C_UNK func_802057FC();                            /* extern */
 
-void func_80303894(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_80303894(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
     u32 temp_t6;
 
-    temp_t6 = arg3 & 0xFF;
+    temp_t6 = arg3;
     switch (temp_t6) {
     case 0:
         if (M2C_FIELD(arg0, u8 *, 0x10) != 0) {

@@ -1,6 +1,6 @@
 extern unsigned short D_80280BE6;
 extern unsigned short D_80280BD0;
-s32 func_80228DE0();
+s32 copy_matrix();
 s32 func_8022A210(void *, f32, f32, f32);
 s32 func_80231A24();
 extern void *D_8024E710;
@@ -33,7 +33,7 @@ void func_8021B6D4(s32 arg0, s32 arg1, void *arg2)
   sp2C = temp_v1;
   arg1 = temp_t1;
   __repair_addr = (char *) ((((__repair_record_temp_v1*)temp_v1)->field_4) + temp_t1);
-  func_80228DE0(arg2, D_8025C3E4 + ((*((s32 *) __repair_addr)) << 6), temp_t1 ^ 0, arg0);
+  copy_matrix(arg2, D_8025C3E4 + ((*((s32 *) __repair_addr)) << 6), temp_t1 ^ 0, arg0);
   sp2C = *((s32 *) ((*((s32 *) (((char *) D_8024E710) + 0x1C))) + ((((__repair_record_temp_v1*)temp_v1)->field_0) * 4)));
   if (arg1 == 0)
   {

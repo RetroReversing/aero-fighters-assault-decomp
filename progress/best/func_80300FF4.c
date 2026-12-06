@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80205EBC(s32, s32);            /* extern */
 s32 func_80224CA8(s32);                     /* extern */
-s32 func_80228DE0(void *, s32 *);           /* extern */
+s32 copy_matrix(void *, s32 *);           /* extern */
 s32 func_8022A0D0(s32 *, s32, s32, s32); /* extern */
 void *func_802AED6C(void *, s32);               /* extern */
 s32 func_802AFEF0(void *, void *, s32, s32, f32); /* extern */
@@ -64,7 +64,7 @@ void func_80300FF4(u8 *arg0, s32 arg1, f32 arg2) {
             func_8022A0D0(&sp38, 0x444E4000, 0, 0x42480000);
             do { temp_v0_3 = (*(s32 **)((s8 *)arg0 + 0x134)); } while (0);
             (*(s32 (**)(void *, s32))((s8 *)temp_v0_3 + 0x1C))((*(s16 *)((s8 *)temp_v0_3 + 0x18)) + arg0 + 0x84, 0);
-            func_80228DE0(arg0 + 0x88, &sp38);
+            copy_matrix(arg0 + 0x88, &sp38);
             (*(s8 *)((s8 *)arg0 + 0x130)) = 1;
             (*(s16 *)((s8 *)arg0 + 0x78)) = 4;
         }

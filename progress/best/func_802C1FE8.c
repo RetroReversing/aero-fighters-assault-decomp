@@ -12,14 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK math_mtx4Identity(M2C_UNK *, void *);           /* extern */
-M2C_UNK func_802AB390(s32, void *, s32, M2C_UNK);   /* extern */
+s32 math_mtx4Identity(s32 *, void *);           /* extern */
+s32 func_802AB390(s32, void *, s32, s32);   /* extern */
 
-void func_802C1FE8(void *arg0, f32 arg1, M2C_UNK arg2) {
-    M2C_UNK sp20;
+void func_802C1FE8(void *arg0, f32 arg1, s32 arg2) {
+int *__repair_home2 = &arg2;
 
-    math_mtx4Identity(&sp20, arg0);
-    func_802AB390(M2C_FIELD(arg0, s32 *, 0), arg0, M2C_FIELD(arg0, s32 *, 0x8C), 4);
-    M2C_FIELD(arg0, f32 *, 0xF4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x18C) = (s32) (M2C_FIELD(arg0, s32 *, 0x18C) - 1);
+    char sp20[0x40];
+
+    math_mtx4Identity(sp20, arg0);
+    func_802AB390((*(s32 *)((s8 *)arg0 + 0)), arg0, (*(s32 *)((s8 *)arg0 + 0x8C)), 4);
+    (*(f32 *)((s8 *)arg0 + 0xF4)) = arg1;
+    (*(s32 *)((s8 *)arg0 + 0x18C)) = (s32) ((*(s32 *)((s8 *)arg0 + 0x18C)) - 1);
 }

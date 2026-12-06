@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_80228CE0(void); /* matched callee */
+s32 func_80228CF0(void); /* matched callee */
+void func_80228D9C(void); /* matched callee */
 s16 func_80216534(f32, f32, s32, s32, void *);      /* extern */
-M2C_UNK func_80228CE0();                            /* extern */
-s32 func_80228CF0();                                /* extern */
 M2C_UNK func_80228D0C(M2C_UNK *);                   /* extern */
-M2C_UNK func_80228D9C();                            /* extern */
 M2C_UNK func_80228F38(M2C_UNK *);                   /* extern */
 M2C_UNK func_8022A210(M2C_UNK *, f32, f32, f32);    /* extern */
 extern void *D_8024E710;
@@ -29,9 +29,7 @@ extern s32 D_8025C394;
 s16 func_80216BD8(f32 arg0, f32 arg1, s32 arg2, u16 *arg3, f32 arg4) {
     u8 sp[256];
     void *spE0;
-    f32 spD4;
-    f32 spD0;
-    f32 spCC;
+    f32 spCC[3];
     M2C_UNK sp9C;
     f32 temp_fs1;
     f32 temp_fv0;
@@ -72,15 +70,15 @@ loop_2:
             if (var_s3 == 0) {
                 temp_fv0 = M2C_FIELD(spE0, f32 *, 0x20) / arg4;
                 func_8022A210(&sp9C, temp_fv0, temp_fv0, temp_fv0);
-                spCC /= arg4;
-                var_ft2 = spD4 / arg4;
-                spD0 /= arg4;
+                spCC[0] /= arg4;
+                var_ft2 = spCC[2] / arg4;
+                spCC[1] /= arg4;
             } else {
-                var_ft2 = spD4 * temp_fs1;
-                spCC *= temp_fs1;
-                spD0 *= temp_fs1;
+                var_ft2 = spCC[2] * temp_fs1;
+                spCC[0] *= temp_fs1;
+                spCC[1] *= temp_fs1;
             }
-            spD4 = var_ft2;
+            spCC[2] = var_ft2;
             func_80228D0C(&sp9C);
             var_s2 += 1;
             if (var_s0 != 0) {

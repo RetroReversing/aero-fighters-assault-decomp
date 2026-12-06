@@ -1,4 +1,4 @@
-s32 func_80228DE0();
+s32 copy_matrix();
 void func_8022A0D0(void *arg0, f32 arg1, f32 arg2, f32 arg3)
 {
   long long pad;
@@ -24,7 +24,7 @@ void func_8022A0D0(void *arg0, f32 arg1, f32 arg2, f32 arg3)
   sp18[15] = (*((f32 *) (((char *) arg0) + 0x3C))) + ((((float) arg3) * (*((f32 *) (((char *) arg0) + 0x2C)))) + ((arg2 * (*((f32 *) (((char *) arg0) + 0x1C)))) + (arg1 * (*((f32 *) (((char *) arg0) - (-0xC)))))));
   do
   {
-    func_80228DE0(arg0);
+    copy_matrix(arg0);
   }
   while (0);
 }

@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80228DE0();                 /* extern */
+M2C_UNK copy_matrix();                 /* extern */
 
 void func_802C6350(u8 *arg0, s32 arg1) {
-    func_80228DE0(arg0 + 8);
+    copy_matrix(arg0 + 8);
     M2C_FIELD(arg0, s8 *, 0xB0) = 1;
-    func_80228DE0(arg0 + 0x1E4, arg1);
+    copy_matrix(arg0 + 0x1E4, arg1);
     M2C_FIELD(arg0, s8 *, 0x28C) = 1;
-    func_80228DE0(arg0 + 0x3C4, arg1);
+    copy_matrix(arg0 + 0x3C4, arg1);
     M2C_FIELD(arg0, s8 *, 0x46C) = 1;
 }

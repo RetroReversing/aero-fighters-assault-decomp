@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802233EC(f32, f32, M2C_UNK, void *);   /* extern */
+M2C_UNK func_802233EC(f32, f32, M2C_UNK);   /* extern */
 extern void *D_8024E710;
 extern void *D_80273B90;
 extern s32 D_80274348;
@@ -58,8 +58,8 @@ void func_8021F6F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f
     s32 var_v1_3;
     s32 var_v1_4;
     s32 var_v1_5;
-    u16 temp_t6;
-    u16 temp_t9;
+    s32 temp_t6 ;
+    s32 temp_t9 ;
     u8 *temp_t0;
     u8 *temp_t3;
     void *temp_v0;
@@ -98,7 +98,7 @@ void func_8021F6F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f
                     sp26 = var_t2;
                     sp24 = (s16) temp_ft1;
                     sp2A = var_t5;
-                    func_802233EC(var_fa0, temp_fa1, 0x04800000, temp_v0);
+                    func_802233EC(var_fa0, temp_fa1, 0x04800000);
                     var_t4 = sp24;
                 }
                 temp_v0_2 = D_80273B90;
@@ -173,7 +173,9 @@ void func_8021F6F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f
                 }
             }
             var_v1_4 = 0;
-            if (temp_t1_2 & 0x20000000) {
+            if (!(temp_t1_2 & 0x20000000)) {
+                var_a1 = -var_t4;
+            } else {
                 var_a1 = -var_t4;
                 temp_t6_3 = var_t4 * -1;
                 if (temp_t6_3 < 0) {
@@ -190,8 +192,6 @@ void func_8021F6F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f
                     }
                     var_v1_4 = var_v1_5;
                 }
-            } else {
-                var_a1 = -var_t4;
             }
             M2C_FIELD(temp_t3, s32 *, 4) = (s32) (((var_ra - var_v1_4) & 0xFFFF) | ((var_t5 - var_t0) << 0x10));
             temp_v0_5 = D_80273B90;

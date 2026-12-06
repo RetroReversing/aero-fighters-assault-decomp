@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80228DE0(s32);                         /* extern */
+M2C_UNK copy_matrix(s32);                         /* extern */
 
 void func_802C572C(s32 arg0) {
-    func_80228DE0(arg0 + 0x48);
+    copy_matrix(arg0 + 0x48);
 }

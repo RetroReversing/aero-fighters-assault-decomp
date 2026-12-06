@@ -36,13 +36,15 @@ s32 func_802482B0(void) {
     u32 temp_t3;
     u8 *temp_t8;
     void *temp_t9;
+    u8 *temp;
 
     if (D_80251690 == 0) {
         return 0;
     }
     temp_t8 = D_802871E4 + 0x14;
     sp30 = temp_t8;
-    sp2C = temp_t8 + (M2C_FIELD(D_802871E4, u16 *, 0x1A) * 0x24) + 0x18;
+    temp = temp_t8 + 0x18;
+    sp2C = temp + (M2C_FIELD(D_802871E4, u16 *, 0x1A) * 0x24);
     sp34[1] = D_A4600010;
     if (sp34[1] & 1) {
         D_A4600010 = 3;
@@ -164,7 +166,7 @@ block_40:
             sp24 = sp30 + 0x18;
             if (M2C_FIELD(sp30, s32 *, 0x28) == 0) {
                 temp_t9 = M2C_FIELD(sp30, M2C_UNK **, 0x20);
-                if ((M2C_FIELD(temp_t9, s32 *, 0xC) | (M2C_FIELD(temp_t9, s32 *, 0) | M2C_FIELD(temp_t9, s32 *, 4) | M2C_FIELD(temp_t9, s32 *, 8))) != 0) {
+                if ((M2C_FIELD(temp_t9, s32 *, 0xC) | (M2C_FIELD(temp_t9, s32 *, 0) | (M2C_FIELD(temp_t9, s32 *, 4) | M2C_FIELD(temp_t9, s32 *, 8)))) != 0) {
                     M2C_FIELD(sp2C, s32 *, 0) = 6;
                     func_80248994();
                     goto block_63;

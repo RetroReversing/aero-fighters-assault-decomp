@@ -1,4 +1,4 @@
-void *func_802C676C(s32);
+void *SystemHeap_Malloc(s32);
 s32 func_802D18E0(void *);
 extern s32 D_80343020;
 extern f32 D_803430F0;
@@ -10,7 +10,7 @@ void *func_802D4780(void *arg0)
   if (1)
   {
     var_a0 = arg0;
-    if ((((((((var_a0 != ((int) NULL)) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) || ((temp_v0 = func_802C676C(0x1C0), var_a0 = temp_v0, temp_v0 != ((u32) NULL))))
+    if ((((((((var_a0 != ((int) NULL)) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) || ((temp_v0 = SystemHeap_Malloc(0x1C0), var_a0 = temp_v0, temp_v0 != ((u32) NULL))))
     {
       arg0 = var_a0;
       func_802D18E0(var_a0);

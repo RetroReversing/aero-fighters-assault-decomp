@@ -10,7 +10,6 @@ s32 func_8030A92C();
 s32 func_80301374(void *arg0, void *arg1, f32 arg2)
 {
   char *__repair_addr;
-  void *temp;
   *((void **) (((char *) arg0) + 0x14)) = arg1;
   *((s32 *) (((char *) arg0) + 0x24)) = 7;
   *((s8 *) (((char *) arg0) + 0x70)) = 0;
@@ -41,8 +40,7 @@ s32 func_80301374(void *arg0, void *arg1, f32 arg2)
   while (0);
   __repair_addr = (char *) (*((void **) (((char *) arg0) + 0x14)));
   *((s8 *) (((char *) __repair_addr) + 0x716C)) = 1;
-  temp = *((void **) (((char *) arg0) + 0x14));
-  *((s8 *) (((char *) temp) + 0x716D)) = 0x32;
+  *((s8 *) (((char *) (*((void **) (((char *) arg0) + 0x14)))) + 0x716D)) = 0x32;
   func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -7.0f, 0);
   *((f32 *) (((char *) (*((void **) (((char *) arg0) + 0x14)))) + 0x7160)) = 8.0f;
   func_80309B08(0, 0, 0);

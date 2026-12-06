@@ -23,7 +23,7 @@ M2C_UNK alSndpPlay(void *);                         /* extern */
 M2C_UNK alSndpStop(void *);                         /* extern */
 M2C_UNK func_802011D0(M2C_UNK *, u8, u8);           /* extern */
 M2C_UNK func_80203464(u8);                          /* extern */
-M2C_UNK func_80231C9C(); /* extern */
+M2C_UNK fault_assert(); /* extern */
 M2C_UNK func_80234E90(void *, s16);                 /* extern */
 extern void *D_8024E5B4;
 extern M2C_UNK D_80252400;
@@ -45,7 +45,7 @@ void func_8020321C(u8 arg0) {
     func_80234E90(D_8024E5B4, *(s32 *)(D_8025B988 + (M2C_FIELD((D_80256DE4 + temp_s0), u8 *, 0xAD) * 2)));
     temp_a0 = D_8024E5B4;
     if (M2C_FIELD(temp_a0, s32 *, 0x3C) == -1) {
-        func_80231C9C("sndp -> target != -1", "_aobj.c", 0x42C);
+        fault_assert("sndp -> target != -1", "_aobj.c", 0x42C);
     }
     if (alSndpGetState(temp_a0) != 0) {
         alSndpStop(D_8024E5B4);
@@ -56,12 +56,12 @@ void func_8020321C(u8 arg0) {
     if (temp_a3 == 0) {
       s32 sp28;
         sp28 = temp_a3;
-        func_80231C9C("snd", "_aobj.c", 0x43A, temp_a3);
+        fault_assert("snd", "_aobj.c", 0x43A, temp_a3);
     }
     *(s16 *)(D_8025B988 + (M2C_FIELD((D_80256DE4 + temp_s0), u8 *, 0xAD) * 2)) = alSndpAllocate(D_8024E5B4, temp_a3);
     func_80234E90(D_8024E5B4, *(s32 *)(D_8025B988 + (M2C_FIELD((D_80256DE4 + temp_s0), u8 *, 0xAD) * 2)));
     if (M2C_FIELD(D_8024E5B4, s32 *, 0x3C) == -1) {
-        func_80231C9C("sndp -> target != -1", "_aobj.c", 0x43E);
+        fault_assert("sndp -> target != -1", "_aobj.c", 0x43E);
     }
     if (*(s32 *)(D_8025B988 + (M2C_FIELD((D_80256DE4 + temp_s0), u8 *, 0xAD) * 2)) >= 0) {
         func_80203464(arg0);

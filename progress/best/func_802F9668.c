@@ -16,21 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_802238F0();
+s32 func_80234880();
+void func_802F9244();
+void * func_802F9538();
 s32 func_80223840();
-s32 func_802238F0();
 s32 func_80223B30();
 u64 func_8022B5E0();
 s32 func_80231A24();
-s32 func_80234880();
-s32 func_802F9244();
-void *func_802F9538();
 extern char D_80328CE4[];
 extern char D_80328CF8[];
 extern char D_80328D34[];
 extern char D_80328D70[];
 extern char D_80328D90[];
 
-void func_802F9668(void **arg0, s16 arg1) {
+void func_802F9668(s32 *arg0, s16 arg1) {
     s32 unset_t3;
     f32 unset_f16;
     s32 spB0;
@@ -41,7 +41,6 @@ void func_802F9668(void **arg0, s16 arg1) {
     char *var_s0_7;
     char *var_s1_6;
     s16 temp_a0;
-    s16 temp_a3;
     s16 temp_s7;
     s16 temp_t3;
     s16 temp_t3_2;
@@ -51,6 +50,8 @@ void func_802F9668(void **arg0, s16 arg1) {
     s16 var_a2;
     s16 var_a2_2;
     s16 var_v1;
+    s32 *var_v0;
+    char *var_v0_2;
     s32 temp_a0_2;
     s32 temp_a1;
     s32 temp_t0;
@@ -81,23 +82,20 @@ void func_802F9668(void **arg0, s16 arg1) {
     u32 temp_v1_7;
     u32 temp_v1_8;
     u32 temp_v1_9;
-    void **var_v0;
-    void **var_v0_2;
     void *temp_v0_2;
     char *var_s1_2;
     char *var_s1_3;
 
-    temp_a3 = arg1;
     var_v1 = -1;
-    if (arg0 == (void **)-8) {
-        func_80231A24(D_80328CE4, temp_a3);
+    if (arg0 == (s32 *)-8) {
+        func_80231A24(D_80328CE4, arg1);
         return;
     }
     var_a2 = 0;
     var_v0 = arg0;
 loop_3:
-    if (temp_a3 == M2C_FIELD(var_v0, s16 *, 8)) {
-        func_80231A24(D_80328CF8, temp_a3, var_a2, temp_a3);
+    if (arg1 == M2C_FIELD(var_v0, s16 *, 8)) {
+        func_80231A24(D_80328CF8, arg1, var_a2, arg1);
         return;
     }
     var_a2 += 1;
@@ -106,7 +104,7 @@ loop_3:
         var_a2_2 = 0;
         var_v0_2 = arg0;
 loop_7:
-        if (*var_v0_2 == NULL) {
+        if (*(s32 *)var_v0_2 == 0) {
             var_v1 = var_a2_2;
         } else {
             var_a2_2 += 1;
@@ -115,16 +113,16 @@ loop_7:
                 goto loop_7;
             }
         }
-        temp_a0 = temp_a3;
+        temp_a0 = arg1;
         if (var_v1 == -1) {
-            func_80231A24(D_80328D34, var_a2_2, temp_a3);
+            func_80231A24(D_80328D34, var_a2_2, arg1);
             return;
         }
         sp7E = var_v1;
-        arg1 = temp_a3;
-        temp_v0 = func_80223840(func_80234880(temp_a0, 2, var_a2_2, temp_a3));
+        arg1 = arg1;
+        temp_v0 = func_80223840(func_80234880((s32) temp_a0, 2));
         spB0 = temp_v0;
-        if ((func_80223B30(temp_v0, &spA4, &sp9C, 0x53435054, 0, 0) == 0x53435054) && (temp_v1 = (u32) func_8022B5E0(sp9C, 2, 0), temp_t3 = (s16) temp_v1, temp_s7 = (s16) temp_v1, sp9C += 2, temp_v0_2 = func_802F9538(arg0, temp_t3), M2C_FIELD(temp_v0_2, s16 *, 0x58) = temp_s7, func_802F9244(temp_v0_2), var_s3 = 0, (temp_s7 > 0))) {
+        if ((func_80223B30(temp_v0, &spA4, &sp9C, 0x53435054, 0, 0) == 0x53435054) && (temp_v1 = (u32) func_8022B5E0(sp9C, 2, 0), temp_t3 = (s16) temp_v1, temp_s7 = (s16) temp_v1, sp9C += 2, temp_v0_2 = func_802F9538((s32) arg0, (s32) temp_t3), M2C_FIELD(temp_v0_2, s16 *, 0x58) = temp_s7, func_802F9244(temp_v0_2), var_s3 = 0, (temp_s7 > 0))) {
 loop_15:
             temp_v1_2 = (u32) func_8022B5E0(sp9C, 2);
             temp_t4 = (s16) temp_v1_2;
@@ -362,7 +360,7 @@ block_61:
                 sp9C += 2;
                 goto block_61;
             case 2:
-                arg0[sp7E] = temp_v0_2;
+                *(arg0 + (sp7E * 4)) = temp_v0_2;
                 M2C_FIELD((arg0 + (sp7E * 2)), s16 *, 8) = arg1;
                 func_802238F0(spB0);
                 return;
@@ -373,7 +371,7 @@ block_61:
         } else {
 block_62:
             func_80231A24(D_80328D90, arg1);
-            arg0[sp7E] = NULL;
+            *(arg0 + (sp7E * 4)) = 0;
             func_802238F0(spB0);
         }
     } else {

@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802C676C(M2C_UNK);                       /* extern */
+void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
 
 void *func_802BBDF8(void *arg0) {
-    if ((arg0 != NULL) || ((arg0 = func_802C676C(588)) != NULL)) {
+    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(588)) != NULL)) {
         *(s8 *)((s8 *)arg0 + 8) = 0;
     }
     return arg0;

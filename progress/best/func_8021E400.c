@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_802238F0(s32); /* matched callee */
 s32 func_80223840(s32);                             /* extern */
-M2C_UNK func_802238F0(s32);                         /* extern */
 s32 func_8022393C(s32, u32 *, M2C_UNK **, M2C_UNK);    /* extern */
 M2C_UNK func_8022B460(void *, void *, u32);         /* extern */
 void *func_8022B948(u32, M2C_UNK);                  /* extern */
@@ -46,10 +46,12 @@ void *func_8021E400(s32 arg0) {
     void *temp_v0_7;
     void *temp_v0_8;
     void *temp_v0_9;
+    s32 temp;
 
     var_s2 = 0;
     temp_s0 = func_8022B948(0xB0U, 4);
-    temp_v0 = func_80223840(*(s32 *)(D_80275230 + (arg0 * 4)));
+    temp = arg0 * 4;
+    temp_v0 = func_80223840(*(s32 *)(D_80275230 + temp));
     var_v0 = func_8022393C(temp_v0, &sp64, &sp60, 1);
     var_fp = sp54;
     if (var_v0 != 0) {
@@ -110,9 +112,9 @@ block_17:
                 temp_v0_9 = M2C_FIELD(temp_s0, M2C_UNK **, 0xC) + var_v1_2;
                 M2C_FIELD(temp_v0_9, s32 *, 0x28) = (s32) M2C_FIELD((temp_s0 + (M2C_FIELD(temp_v0_9, s32 *, 0x28) * 4)), s32 *, 0x10);
                 temp_v0_10 = M2C_FIELD(temp_s0, M2C_UNK **, 0xC) + var_v1_2;
-                temp_t5_2 = M2C_FIELD(temp_v0_10, s32 *, 0x38);
+                temp_t5 = M2C_FIELD(temp_v0_10, s32 *, 0x38);
                 var_v1_2 += 0x40;
-                M2C_FIELD(temp_v0_10, s32 *, 0x38) = (s32) M2C_FIELD((temp_s0 + (temp_t5_2 * 4)), s32 *, 0x10);
+                M2C_FIELD(temp_v0_10, s32 *, 0x38) = (s32) M2C_FIELD((temp_s0 + (temp_t5 * 4)), s32 *, 0x10);
             } while (var_v1_2 != (sp54 * 0x10));
         }
     }

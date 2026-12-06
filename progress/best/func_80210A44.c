@@ -80,17 +80,17 @@ block_14:
             do {
                 temp_a2_2 = (var_v0 * 0x10) + arg0;
                 temp_ft4_3 = (f32) M2C_FIELD(temp_a2_2, u8 *, 0xC);
-                temp_v1 = M2C_FIELD(temp_a2_2, u16 *, 6);
+                temp_a2 = M2C_FIELD(temp_a2_2, u16 *, 6);
                 temp_t7 = var_v0 + 1;
                 var_v0 += 2;
-                if (temp_v1 != 0) {
+                if (temp_a2 != 0) {
                     var_fv0_4 = arg2 * temp_ft4_3;
                 } else {
                     var_fv0_4 = arg2 * arg2 * arg2 * temp_ft4_3;
                 }
                 M2C_FIELD(temp_a2_2, s8 *, 0xC) = (s8) (u32) var_fv0_4;
                 temp_ft4_4 = (f32) M2C_FIELD(temp_a2_2, u8 *, 0xD);
-                if (temp_v1 != 0) {
+                if (temp_a2 != 0) {
                     var_fv0_5 = arg3 * temp_ft4_4;
                 } else {
                     var_fv0_5 = arg3 * arg3 * arg3 * temp_ft4_4;
@@ -98,7 +98,7 @@ block_14:
                 temp_a3 = (temp_t7 * 0x10) + arg0;
                 M2C_FIELD(temp_a2_2, u8 *, 0xD) = (u8) (u32) var_fv0_5;
                 temp_ft4_5 = (f32) M2C_FIELD(temp_a2_2, u8 *, 0xE);
-                if (temp_v1 != 0) {
+                if (temp_a2 != 0) {
                     var_fv0_6 = arg4 * temp_ft4_5;
                 } else {
                     var_fv0_6 = arg4 * arg4 * arg4 * temp_ft4_5;

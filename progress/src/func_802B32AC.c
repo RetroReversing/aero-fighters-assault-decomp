@@ -3,7 +3,7 @@ extern s32 D_80341230;
 
 void func_8028D238(void *arg0, s32 arg1, s32 arg2);
 void func_80308654(void *arg0, s32 arg1);
-void func_802C679C(s32 arg0);
+void SystemHeap_Free(s32 arg0);
 
 void func_802B32AC(s32 arg0, s32 arg1)
 {
@@ -14,7 +14,7 @@ void func_802B32AC(s32 arg0, s32 arg1)
     func_80308654((void *)arg0, 0);
     if (arg1 & 1)
     {
-      func_802C679C(arg0);
+      SystemHeap_Free(arg0);
     }
   }
 }

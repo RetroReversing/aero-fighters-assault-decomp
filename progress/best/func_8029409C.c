@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80200B20(s32, M2C_UNK, f32);           /* extern */
 M2C_UNK func_8021B4B0(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_80228DE0(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK copy_matrix(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8022A0D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8022A614(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_80293978(M2C_UNK *);                   /* extern */
@@ -69,7 +69,7 @@ s32 func_8029409C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         sp24 = temp_a0;
         math_mtx4Identity(0, 0x3F800000, temp_a0);
         func_80304B04(temp_a0, M2C_FIELD(arg0, s32 *, 0x124), M2C_FIELD(arg0, f32 *, 0x118));
-        func_80228DE0(&sp6C, sp24);
+        copy_matrix(&sp6C, sp24);
         func_8022A0D0(&sp6C, 0, 0xC2480000, 0);
         temp_a0_2 = spEC + 0x10;
         sp20 = temp_a0_2;

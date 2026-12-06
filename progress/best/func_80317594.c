@@ -23,8 +23,8 @@ extern M2C_UNK D_8032B7C8;
 extern M2C_UNK D_8032B7DC;
 
 void func_80317594(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK sp68;
-    M2C_UNK sp28;
+    s32 sp68[16];
+    s32 sp28[16];
     u8 *temp_v0;
     u8 *temp_v0_2;
     void *temp_v1;
@@ -36,9 +36,9 @@ void func_80317594(s32 arg0, s32 arg1, s32 arg2) {
     }
     temp_v0 = func_80318350(arg1);
     temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0xD8);
-    M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + temp_v0, &sp68);
+    M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + temp_v0, sp68);
     temp_v0_2 = func_80318350(arg2);
     temp_v1_2 = M2C_FIELD(temp_v0_2, M2C_UNK **, 0xD8);
-    M2C_FIELD(temp_v1_2, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v1_2, s16 *, 0x10) + temp_v0_2, &sp28);
-    func_802CF698(&sp68, &sp28);
+    M2C_FIELD(temp_v1_2, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v1_2, s16 *, 0x10) + temp_v0_2, sp28);
+    func_802CF698(sp68, sp28);
 }

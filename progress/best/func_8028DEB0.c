@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80296F20(s32);                         /* extern */
-s32 func_802C676C(M2C_UNK);                         /* extern */
+s32 SystemHeap_Malloc(M2C_UNK);                         /* extern */
 M2C_UNK func_8031C658(s32);                         /* extern */
 
 s32 func_8028DEB0(s32 arg0) {
@@ -21,7 +21,7 @@ s32 func_8028DEB0(s32 arg0) {
     s32 var_s0;
 
     var_s0 = arg0;
-    if ((arg0 != 0) || (temp_v0 = func_802C676C(0x640), var_s0 = temp_v0, (temp_v0 != 0))) {
+    if ((arg0 != 0) || (temp_v0 = SystemHeap_Malloc(0x640), var_s0 = temp_v0, (temp_v0 != 0))) {
         func_80296F20(var_s0 + 0x364);
         func_8031C658(var_s0 + 0x458);
         func_8031C658(var_s0 + 0x548);

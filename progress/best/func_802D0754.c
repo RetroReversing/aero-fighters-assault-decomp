@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8021ACB0(s32, s32);                    /* extern */
 M2C_UNK func_8021BA1C(s32, M2C_UNK);                /* extern */
 s32 func_8021BA90();                                /* extern */
-M2C_UNK func_80228DE0();        /* extern */
+M2C_UNK copy_matrix();        /* extern */
 f32 func_8022AA40(f32);                             /* extern */
 M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_802CF148(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, f32 *, f32 *, M2C_UNK *); /* extern */
@@ -62,14 +62,16 @@ void func_802D0754(u8 *arg0, s32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f
     void *temp_s0_8;
     void *temp_s0_9;
     void *temp_v0_2;
+    s32 temp;
 
     var_s0 = arg2;
-    func_80228DE0(&sp48);
+    copy_matrix(&sp48);
     func_802CF948(&sp48);
     M2C_FIELD(arg0, s32 *, 0x19C) = 0;
     M2C_FIELD(arg0, s32 *, 0x1A0) = 1;
     M2C_FIELD(arg0, s32 *, 0x1A4) = 0;
-    if (M2C_FIELD(arg0, s32 *, 4) == 0xFFFF) {
+    temp = M2C_FIELD(arg0, s32 *, 4);
+    if (temp == 0xFFFF) {
         temp_v0 = func_8021BA90();
         M2C_FIELD(arg0, s32 *, 4) = temp_v0;
         if (temp_v0 == 0xFFFF) {
@@ -81,7 +83,7 @@ void func_802D0754(u8 *arg0, s32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f
     temp_a0 = arg0 + 0xC;
     sp34 = temp_a0;
     sp38 = temp_v0_2;
-    func_80228DE0(temp_a0, &sp48);
+    copy_matrix(temp_a0, &sp48);
     if (((arg8 == 1) || (arg8 == 3)) && (var_s0 == 0x5C)) {
         var_s0 = 0x5E;
     }

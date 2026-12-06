@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8021B6D4(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_80228DE0(void *, M2C_UNK *);           /* extern */
+M2C_UNK copy_matrix(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_8022A210(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_80231A24(M2C_UNK *, u8, M2C_UNK, f64, f64); /* extern */
 M2C_UNK func_8031C4E8(void *, M2C_UNK);             /* extern */
@@ -39,15 +39,8 @@ void func_80315224(u8 *arg0) {
 
     func_80231A24(&D_8032B640, M2C_FIELD(arg0, u8 *, 0xDB9), 0.0, (f64) M2C_FIELD(arg0, f32 *, 0xDBC), (f64) M2C_FIELD(arg0, f32 *, 0xDC0));
     temp_v0 = M2C_FIELD(arg0, u8 *, 0xDB9);
-    if (temp_v0 != 1) {
-        if (temp_v0 != 2) {
-            return;
-        }
+    if (temp_v0 == 1) {
         if (M2C_FIELD(arg0, f32 *, 0xDC0) < M2C_FIELD(arg0, f32 *, 0xDBC)) {
-            M2C_FIELD(arg0, s8 *, 0x19B) = 1;
-            M2C_FIELD(arg0, f32 *, 0x4C) = 0.0f;
-        }
-    } else if (M2C_FIELD(arg0, f32 *, 0xDC0) < M2C_FIELD(arg0, f32 *, 0xDBC)) {
         M2C_FIELD(arg0, f32 *, 0xDBC) = 0.0f;
         M2C_FIELD(arg0, f32 *, 0xDD0) = 0.0f;
         M2C_FIELD(arg0, f32 *, 0xDC0) = 4.75f;
@@ -61,7 +54,7 @@ void func_80315224(u8 *arg0) {
         M2C_FIELD(arg0, s16 *, 0xE78) = (s16) temp_ft3;
         M2C_FIELD(arg0, s16 *, 0xE74) = (s16) temp_ft0;
         M2C_FIELD(arg0, s16 *, 0xE76) = (s16) temp_ft0;
-        func_80228DE0(arg0 + 0xDF8, &sp34);
+        copy_matrix(arg0 + 0xDF8, &sp34);
         temp_a0 = arg0 + 0xDF4;
         { void *__fence_temp_a0; do { __fence_temp_a0 = temp_a0; } while (0); M2C_FIELD(__fence_temp_a0, s8 *, 0xAC) = 1; }
         func_8031C4E8(temp_a0, 0x40400000);
@@ -69,5 +62,14 @@ void func_80315224(u8 *arg0) {
         M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK, M2C_UNK), 0x24)(M2C_FIELD(temp_v0_2, s16 *, 0x20) + arg0 + 0xDF4, 3, 0x3EA8F5C3);
         temp_v0_3 = M2C_FIELD(arg0, M2C_UNK **, 0xEA4);
         M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0_3, s16 *, 0x18) + arg0 + 0xDF4, 0);
+    }
+    } else {
+        if (temp_v0 != 2) {
+            return;
+        }
+        if (M2C_FIELD(arg0, f32 *, 0xDC0) < M2C_FIELD(arg0, f32 *, 0xDBC)) {
+            M2C_FIELD(arg0, s8 *, 0x19B) = 1;
+            M2C_FIELD(arg0, f32 *, 0x4C) = 0.0f;
+        }
     }
 }

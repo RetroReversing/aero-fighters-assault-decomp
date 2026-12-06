@@ -47,8 +47,8 @@ void func_8021BE28(u8 *arg0, s32 arg1) {
     s32 var_v0;
     s32 var_v1;
     s32 var_v1_2;
-    u16 temp_v0;
-    u16 temp_v1;
+    s32 temp_v0 ;
+    s32 temp_v1 ;
     u8 temp_a0;
     void *temp_s1;
     void *temp_s2;

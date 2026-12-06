@@ -9,7 +9,7 @@ s32 func_8022337C(void);
 s32 func_802233EC();
 s32 func_8022342C();
 s32 func_80223468();
-s32 func_80228DE0();
+s32 copy_matrix();
 s32 func_8023072C();
 s32 func_8023413C();
 s32 func_802344F4();
@@ -91,7 +91,7 @@ void func_802B76F4(void *arg0, f32 arg1)
   if ((*((s32 *) (((char *) arg0) + 0x78))) & 0x80)
   {
     func_8022331C();
-    func_80228DE0(&m2c_initial_frame.view_sp7C.value, (*((s32 *) (((char *) arg0) + 0))) + 0x7174);
+    copy_matrix(&m2c_initial_frame.view_sp7C.value, (*((s32 *) (((char *) arg0) + 0))) + 0x7174);
     arg1 = (f32) (((f64) arg1) * D_803416F8);
     if (D_8032AA80 == 0xC)
     {

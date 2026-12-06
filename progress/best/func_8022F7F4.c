@@ -7,6 +7,10 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
@@ -18,6 +22,8 @@ M2C_UNK func_802230E4();                            /* extern */
 f32 func_8022AA40(f32, f32);                        /* extern */
 
 void func_8022F7F4(void *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+int *__repair_home2 = &arg2;
+
     u8 sp[256];
     s32 subroutine_arg0;
     s32 subroutine_arg1;
@@ -57,7 +63,7 @@ void func_8022F7F4(void *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg
     sp98 = M2C_FIELD(temp_fp, s32 *, 0);
     spA0 = M2C_FIELD(temp_fp, s32 *, 8);
     spB8 = M2C_FIELD(temp_fp, s32 *, 0x20);
-    temp_s6 = M2C_FIELD(arg1, s32 *, 8) + ((arg2 & 0xFF) * 8);
+    temp_s6 = M2C_FIELD(arg1, s32 *, 8) + (((*__repair_home2) & 0xFF) * 8);
     spC0 = M2C_FIELD(temp_fp, s32 *, 0x28);
     sp78 = temp_fv1;
     temp_fv0 = func_8022AA40((arg3 * arg3) + (arg4 * arg4), arg3);
@@ -110,11 +116,10 @@ loop_3:
         if (var_s0 != 0) {
             var_s0_3 = 0;
             if ((s32) M2C_FIELD(temp_s1, u8 *, 4) > 0) {
-                __repair_rows: {
+                do {
                     func_80220C44(M2C_FIELD(temp_s1, s32 *, 0) + (var_s0_3 * 0x10));
                     var_s0_3 += 1;
-                }
-if (var_s0_3 < (s32) M2C_FIELD(temp_s1, u8 *, 4)) goto __repair_rows;
+                } while (var_s0_3 < (s32) M2C_FIELD(temp_s1, u8 *, 4));
             }
         }
         if ((var_s4 + 1) == M2C_FIELD(temp_s6, u8 *, 4)) {

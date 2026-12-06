@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80223FC4(M2C_UNK, M2C_UNK);                /* extern */
-M2C_UNK func_80228DE0(void *, M2C_UNK *);           /* extern */
+M2C_UNK copy_matrix(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_8022A0D0(M2C_UNK *, M2C_UNK, f32, M2C_UNK); /* extern */
 M2C_UNK func_802D0154(); /* extern */
 M2C_UNK func_802E7838(void *, f32, f32);            /* extern */
@@ -184,7 +184,7 @@ s32 func_8030E8CC(u8 *arg0, f32 arg1, f32 arg2) {
         sp74 -= 100.0f;
         temp_v0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x1BB0);
         M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0_4, s16 *, 0x18) + arg0 + 0x1B00, 0);
-        func_80228DE0(arg0 + 0x1B04, &sp3C);
+        copy_matrix(arg0 + 0x1B04, &sp3C);
         var_ft4 = sp94;
         M2C_FIELD(arg0, s8 *, 0x1BAC) = 1;
         M2C_FIELD(arg0, u8 *, 0x1BF6) = 1U;

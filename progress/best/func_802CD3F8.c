@@ -21,7 +21,7 @@ M2C_UNK func_80205E0C(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8021CEF8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 s8 func_80223E1C(M2C_UNK);                          /* extern */
 M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
-M2C_UNK func_80228DE0(s32, M2C_UNK *);              /* extern */
+M2C_UNK copy_matrix(s32, M2C_UNK *);              /* extern */
 M2C_UNK func_802CA0CC(void *);                      /* extern */
 M2C_UNK func_80309B08(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
@@ -45,7 +45,7 @@ char *__repair_addr;
     func_80224CA8(0x33);
     func_80205AA0(0, 1);
     math_mtx4Identity(sp30);
-    func_80228DE0(M2C_FIELD(arg0, M2C_UNK **, 8) + 0x4DD4, sp30);
+    copy_matrix(M2C_FIELD(arg0, s8 **, 8) + 0x4DD4, sp30);
 do { __repair_addr = (char *)(M2C_FIELD(arg0, M2C_UNK **, 8)); } while (0);
 
     M2C_FIELD(__repair_addr, s32 *, 0x7168) = 9;

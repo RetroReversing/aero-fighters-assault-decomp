@@ -55,13 +55,13 @@ void func_802BD30C(u8 *arg0) {
     if (temp_v0 == 0xFFFF) {
         func_80231A24(D_80326874, D_80326888, D_803268A8, 0x42);
     }
-    func_8021ACB0(M2C_FIELD(arg0, s32 *, 4), 0x7F);
+    do { func_8021ACB0(M2C_FIELD(arg0, s32 *, 4), 0x7F); } while (0);
     do { func_8021B838(M2C_FIELD(arg0, s32 *, 4), 3); } while (0);
     temp_v0_2 = M2C_FIELD(arg0, s32 **, 0x27C);
     temp_v1 = (arg0 + 0x1A4);
     M2C_FIELD(arg0, s32 **, 0xC) = temp_v1;
     sp24 = temp_v1;
-    M2C_FIELD(temp_v0_2, s32 (**)(void *, s32), 0x24)(M2C_FIELD(temp_v0_2, s16 *, 0x20) + arg0 + 0x1A4, 1);
+    do { M2C_FIELD(temp_v0_2, s32 (**)(void *, s32), 0x24)(M2C_FIELD(temp_v0_2, s16 *, 0x20) + arg0 + 0x1A4, 1); } while (0);
     temp_v0_3 = M2C_FIELD(arg0, s32 **, 0x27C);
     M2C_FIELD(temp_v0_3, s32 (**)(void *, s32), 0xA4)(M2C_FIELD(temp_v0_3, s16 *, 0xA0) + arg0 + 0x1A4, M2C_FIELD(arg0, s32 *, 4));
     temp_v0_4 = M2C_FIELD(arg0, s32 **, 0x27C);

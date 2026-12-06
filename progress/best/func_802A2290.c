@@ -1,5 +1,6 @@
-s32 func_80231A24();
-s32 func_802A4FA8();
+/* Draft from identical target func_802A2160, retargeted and judged independently. */
+void func_80231A24(s32 a0, ...);
+void func_802A4FA8(s32 *arg0);
 extern char D_80324B68[];
 extern char D_80324B88[];
 s32 func_802A2290(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
@@ -8,16 +9,17 @@ s32 func_802A2290(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
   int *__repair_home2 = &arg2;
   s32 sp30;
   u8 temp_t1;
-  u8 sp2F;
   u8 var_t0;
-  s32 *sp24;
+  u8 sp2F;
   s32 *temp_a0;
   register s32 temp_t6;
   s32 var_t2;
   void *temp_v1;
+  u8 temp;
   __repair_rows:
   {
-    temp_t1 = *arg1;
+    temp = *arg1;
+    temp_t1 = temp;
   }
 
   if (0)
@@ -25,8 +27,8 @@ s32 func_802A2290(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
     goto __repair_rows;
   }
   temp_t6 = (*__repair_home2) & 0xFF;
-  var_t0 = 0;
   var_t2 = 0;
+  var_t0 = 0;
   __repair_literal = 0;
   if (((unsigned char) ((s32) temp_t1)) > __repair_literal)
   {
@@ -43,10 +45,12 @@ s32 func_802A2290(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
       }
       else
       {
-        sp30 = (var_t0 + 1) & 0xFF;
+        __repair_literal = (var_t0 + 1); sp30 = __repair_literal & 0xFF;
         dummy_label_9038:
         ;
 
+        ;
+        ;
         ;
         ;
         ;
@@ -69,16 +73,15 @@ s32 func_802A2290(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
   {
     do
     {
-      func_80231A24((sp30 = 0, D_80324B68), arg4, temp_t1 + 1);
+      func_80231A24((sp30 = 0, D_80324B68), arg4, temp_t1 + 1, temp_t6);
     }
     while (0);
     var_t2 = 0;
-    *arg3 += 1;
+    *arg3 += 1 & 0xFFFFFFFFFFFFFFFF;
   }
   else
   {
     temp_a0 = arg0 + (var_t0 * 4);
-    sp24 = temp_a0;
     func_802A4FA8(temp_a0);
     temp_t6 = *temp_a0;
     var_t2 = temp_t6;
@@ -95,4 +98,3 @@ s32 func_802A2290(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
   }
   return var_t2;
 }
-

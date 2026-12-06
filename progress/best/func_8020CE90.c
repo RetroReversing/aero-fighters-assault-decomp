@@ -139,8 +139,8 @@ void func_8020CE90(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
             do {
 loop_24:
                 temp_a2_2 = ((s32) var_v0 * 0x10) + arg0;
-                temp_v1 = M2C_FIELD(temp_a2_2, u16 *, 6);
-                if (temp_v1 != 0) {
+                temp_a2 = M2C_FIELD(temp_a2_2, u16 *, 6);
+                if (temp_a2 != 0) {
                     temp_t1_2 = M2C_FIELD(temp_a2_2, u8 *, 0xC);
                     var_ft3_3 = (f32) temp_t1_2;
                     if ((s32) temp_t1_2 < 0) {
@@ -156,7 +156,7 @@ loop_24:
                     var_fv0_4 = (temp_ft4 * var_ft0_2) + temp_fs5;
                 }
                 M2C_FIELD(temp_a2_2, u8 *, 0xC) = (u8) (s32) var_fv0_4;
-                if (temp_v1 != 0) {
+                if (temp_a2 != 0) {
                     temp_t5_2 = M2C_FIELD(temp_a2_2, u8 *, 0xD);
                     var_ft0_3 = (f32) temp_t5_2;
                     if ((s32) temp_t5_2 < 0) {
@@ -172,7 +172,7 @@ loop_24:
                     var_fv0_5 = (temp_ft5 * var_ft1_2) + sp40;
                 }
                 M2C_FIELD(temp_a2_2, u8 *, 0xD) = (u8) (s32) var_fv0_5;
-                if (temp_v1 != 0) {
+                if (temp_a2 != 0) {
                     if ((s32) M2C_FIELD(temp_a2_2, u8 *, 0xE) < 0) {
 
                     }

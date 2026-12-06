@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231C9C(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK fault_assert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_80257390;
 
 void func_80203FC4(s32 arg0, s32 arg1, s32 arg2) {
@@ -43,13 +43,13 @@ void func_80203FC4(s32 arg0, s32 arg1, s32 arg2) {
     u8 *var_v1;
 
     if (arg0 != 0) {
-        func_80231C9C("event == EVENT_FRM_BGN", "_audevent.c", 0xFF);
+        fault_assert("event == EVENT_FRM_BGN", "_audevent.c", 0xFF);
     }
     if (arg1 != 0) {
-        func_80231C9C("data == 0", "_audevent.c", 0x100);
+        fault_assert("data == 0", "_audevent.c", 0x100);
     }
     if (arg2 != 0) {
-        func_80231C9C("eventData == 0", "_audevent.c", 0x101);
+        fault_assert("eventData == 0", "_audevent.c", 0x101);
     }
     temp_t3 = (arg0 * 0x54) + &D_80257390;
     temp_s2 = M2C_FIELD(temp_t3, s32 *, 0x50);
@@ -58,8 +58,8 @@ void func_80203FC4(s32 arg0, s32 arg1, s32 arg2) {
     if (temp_s2 > 0) {
         if (temp_a0 != 0) {
             temp_t2 = 0 * 8;
-            var_s0 = temp_t2 + &sp64;
             var_v0 = temp_t3 + temp_t2;
+            var_s0 = temp_t2 + &sp64;
             do {
                 var_s1 += 1;
                 var_s0 += 8;

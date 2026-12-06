@@ -7,6 +7,10 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
@@ -31,7 +35,7 @@ u16 *func_80225EFC(s32 arg0) {
     u16 spCC;
     u16 spCA;
     s32 spC4;
-    u16 spBF;
+    s32 spBF ;
     u16 spBE;
     u16 spBC;
     u16 spBA;
@@ -108,7 +112,7 @@ u16 *func_80225EFC(s32 arg0) {
             func_80225424(temp_s1 + 0x10, &arg0, 4);
             func_80225424(temp_s1 + 0x14, &arg0, 4);
             func_80225424(temp_s1 + 0x18, &arg0, 2);
-            func_80225424(temp_s1 + 0x1A, &arg0, 2);
+            func_80225424((s8 *) temp_s1 + 0x1A, &arg0, 2);
             M2C_FIELD(temp_s1, s32 *, 0x1C) = 0;
             temp_v0_6 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x1C) + (M2C_FIELD(temp_s1, u16 *, 0) * 4));
             if ((temp_v0_6 != NULL) && (M2C_FIELD(temp_v0_6, u8 *, 0x11) & 8)) {
@@ -127,10 +131,10 @@ u16 *func_80225EFC(s32 arg0) {
         sp4C = temp_v0_7 + 6;
         sp50 = temp_v0_7 + 0x16;
         sp54 = temp_v0_7 + 0x18;
-        sp58 = temp_v0_7 + 0x1C;
-        sp5C = temp_v0_7 + 0x20;
-        sp64 = temp_v0_7 + 0x28;
-        sp60 = temp_v0_7 + 0x24;
+        sp58 = (s8 *) temp_v0_7 + 0x1C;
+        sp5C = (s8 *) temp_v0_7 + 0x20;
+        sp64 = (s8 *) temp_v0_7 + 0x28;
+        sp60 = (s8 *) temp_v0_7 + 0x24;
         sp74 = temp_v0_7;
         do {
             var_s0_2 = 0;
@@ -213,15 +217,15 @@ loop_14:
             func_80225424(sp60, &arg0, 4);
             func_80225424(sp64, &arg0, 4);
             temp_t4 = spC4 + 1;
-            sp5C += 0x2C;
-            sp60 += 0x2C;
-            sp58 += 0x2C;
-            sp64 += 0x2C;
+            sp5C += 22;
+            sp60 += 22;
+            sp58 += 22;
+            sp64 += 22;
             sp74 += 22;
-            sp48 += 0x2C;
-            sp4C += 0x2C;
-            sp50 += 0x2C;
-            sp54 += 0x2C;
+            sp48 += 22;
+            sp4C += 22;
+            sp50 += 22;
+            sp54 += 22;
             spC4 = temp_t4;
         } while (temp_t4 < (s32) spCC);
     }
@@ -233,10 +237,10 @@ loop_14:
     M2C_FIELD(temp_v0, u16 **, 0x10) = spE0;
     M2C_FIELD(temp_v0, u16 *, 0x14) = spCA;
     func_80225424(temp_v0 + 0x18, &arg0, 4);
-    func_80225424(temp_v0 + 0x1C, &arg0, 4);
-    func_80225424(temp_v0 + 0x20, &arg0, 4);
-    func_80225424(temp_v0 + 0x24, &arg0, 4);
-    func_80225424(temp_v0 + 0x28, &arg0, 4);
-    func_80225424(temp_v0 + 0x2C, &arg0, 4);
+    func_80225424((s8 *) temp_v0 + 0x1C, &arg0, 4);
+    func_80225424((s8 *) temp_v0 + 0x20, &arg0, 4);
+    func_80225424((s8 *) temp_v0 + 0x24, &arg0, 4);
+    func_80225424((s8 *) temp_v0 + 0x28, &arg0, 4);
+    func_80225424((s8 *) temp_v0 + 0x2C, &arg0, 4);
     return temp_v0;
 }

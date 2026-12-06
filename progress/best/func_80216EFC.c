@@ -3,7 +3,7 @@ s32 func_80228CE0();
 s32 func_80228CF0();
 s32 func_80228D0C();
 s32 func_80228D9C();
-s32 func_80228DE0();
+s32 copy_matrix();
 s32 func_8022A210(s32, f32, f32, f32);
 extern void *D_8024E710;
 extern s32 D_8025C394;
@@ -62,7 +62,7 @@ s16 func_80216EFC(f32 arg0, f32 arg1, s32 arg2, void *arg3)
     }
     if (var_s0 || (!((*((u8 *) (((char *) temp_v0_2) + 7))) & 2)))
     {
-      func_80228DE0(&sp6C, D_8025C3E4 + (((*((s32 *) (((__repair_record_arg3 *) arg3)->field_4 + (var_s3 * 2)))) << 5) << 1));
+      copy_matrix(&sp6C, D_8025C3E4 + (((*((s32 *) (((__repair_record_arg3 *) arg3)->field_4 + (var_s3 * 2)))) << 5) << 1));
       if (!var_s3)
       {
         temp_fv0_2 = (*((f32 *) (((char *) spB0) + 0x20))) * temp_fv0;

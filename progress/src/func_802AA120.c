@@ -21,7 +21,7 @@ M2C_UNK func_8028DF00(void *, M2C_UNK);             /* extern */
 M2C_UNK func_8029DD84(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802A9170();                            /* extern */
 M2C_UNK func_802BBE2C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C679C(void *);                      /* extern */
+M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK func_802CD3C8(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802E4394(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802E9ABC(void *, M2C_UNK);             /* extern */
@@ -67,7 +67,7 @@ void func_802AA120(u8 *arg0, s32 arg1) {
         func_8028DF00(arg0 + 0x78, 2);
         func_802F9618(arg0 + 0x10, 2);
         if (arg1 & 1) {
-            func_802C679C(arg0);
+            SystemHeap_Free(arg0);
         }
     }
 }

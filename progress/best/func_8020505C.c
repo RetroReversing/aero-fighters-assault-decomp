@@ -1,6 +1,6 @@
 s32 alLink();
 s32 alUnlink();
-s32 func_80231C9C();
+s32 fault_assert();
 s32 osPiStartDma();
 s32 osVirtualToPhysical();
 extern s32 D_8024E5A0;
@@ -53,7 +53,7 @@ s32 func_8020505C(u32 arg0, s32 arg1, s32 arg2)
 
   if (temp_s0 == NULL)
   {
-    func_80231C9C("dmaPtr", "_audiomgr.c", 0x21A);
+    fault_assert("dmaPtr", "_audiomgr.c", 0x21A);
   }
   *((void **) (((char *) D_8025B8B0) + 8)) = (void *) (*((void **) (((char *) temp_s0) + 0)));
   alUnlink(temp_s0);

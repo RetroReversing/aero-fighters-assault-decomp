@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80228DE0();
+s32 copy_matrix();
 s32 func_80231C58();
 extern s32 D_8025BEA0;
 extern char D_80280BEE[];
@@ -24,13 +24,13 @@ void func_8020664C(s32 arg0, s32 arg1, s32 arg2) {
         temp_v0 = (arg0 * 0x2D8) + D_8025BEA0;
         switch (arg1) {                             /* irregular */
         case 1:
-            func_80228DE0(arg2, temp_v0 + 0x88);
+            copy_matrix(arg2, temp_v0 + 0x88);
             return;
         case 2:
-            func_80228DE0(arg2, temp_v0 + 8);
+            copy_matrix(arg2, temp_v0 + 8);
             return;
         case 3:
-            func_80228DE0(arg2, temp_v0 + 0xC8);
+            copy_matrix(arg2, temp_v0 + 0xC8);
             break;
         }
     }

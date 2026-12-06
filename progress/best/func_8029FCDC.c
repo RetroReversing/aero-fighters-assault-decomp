@@ -1,3 +1,4 @@
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,15 +15,13 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_80228DE0();
-
-void func_8029FCDC(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
+void copy_matrix(void *, void *); /* matched callee */
+void func_8029FCDC(u8 *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     s32 var_v1;
-    char *var_v0;
+    u8 *var_v0;
 
-    func_80228DE0(arg0 + 0x80, arg0);
+    copy_matrix(arg0 + 0x80, arg1);
     var_v0 = arg0;
     M2C_FIELD(var_v0, f32 *, 0x300) = arg2;
     M2C_FIELD(var_v0, f32 *, 0x54) = arg3;
@@ -30,8 +29,8 @@ void func_8029FCDC(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
     M2C_FIELD(var_v0, f32 *, 0x50) = arg4;
     M2C_FIELD(var_v0, f32 *, 0x58) = arg5;
     M2C_FIELD(var_v0, s32 *, 0x30C) = 0;
-    M2C_FIELD(var_v0, f32 *, 0x5C) = 0.0f;
     M2C_FIELD(var_v0, f32 *, 0x304) = 10.0f;
+    M2C_FIELD(var_v0, f32 *, 0x5C) = 0.0f;
     M2C_FIELD(var_v0, f32 *, 0x308) = 5.0f;
     M2C_FIELD(var_v0, s32 *, 0x4C) = arg6;
     __repair_rows: {

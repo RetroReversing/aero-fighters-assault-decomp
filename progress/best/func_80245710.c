@@ -1,3 +1,4 @@
+/* Partial candidate from function #644245094752 in project #150; rechecked locally. */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,15 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+s32 __osSiRawStartDma(s32, void *); /* matched callee */
+void func_80245AD0(void); /* matched callee */
+void func_80245B14(void); /* matched callee */
+s32 func_8024A640(M2C_UNK *);                     /* extern */
 s32 func_80238E34(s32, s32);                        /* extern */
 M2C_UNK func_80245924(s32, s32);                    /* extern */
-M2C_UNK func_80245AD0();                            /* extern */
-M2C_UNK func_80245B14();                            /* extern */
-M2C_UNK func_802465B0(M2C_UNK, M2C_UNK *);          /* extern */
-s32 func_8024A640(M2C_UNK *);                       /* extern */
 M2C_UNK osRecvMesg(s32, M2C_UNK, M2C_UNK);          /* extern */
-extern M2C_UNK D_80283970;
 extern s8 D_80285EB0;
+extern M2C_UNK D_80283970;
 
 s32 func_80245710(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     s32 sp56;
@@ -50,11 +51,11 @@ s32 func_80245710(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     func_80245AD0();
     D_80285EB0 = 2;
     func_80245924(arg1, arg2 & 0xFFFF & 0xFFFF);
-    func_802465B0(1, &D_80283970);
+    __osSiRawStartDma(1, &D_80283970);
     osRecvMesg(arg0, 0, 1);
 loop_1:
     var_s0 = &D_80283970;
-    func_802465B0(0, &D_80283970);
+    __osSiRawStartDma(0, &D_80283970);
     osRecvMesg(arg0, 0, 1);
     var_t1 = &sp54;
     if (arg1 != 0) {

@@ -1,4 +1,4 @@
-void *func_802C676C(s32);
+void *SystemHeap_Malloc(s32);
 s32 func_8031C3FC(void *);
 extern s32 D_8033D960;
 extern f32 D_80347844;
@@ -7,13 +7,12 @@ void *func_8031E54C(void *arg0)
   f32 lit_1p0;
   f32 lit_10p0;
   f32 lit_15p0;
-  void *temp_v0;
-  void *var_a0;
+  void * var_a0 ; void * temp_v0 ;
   if (1)
   {
   }
   var_a0 = arg0;
-  if ((var_a0 != NULL) || ((temp_v0 = func_802C676C(0xF0), var_a0 = temp_v0, temp_v0 != NULL)))
+  if ((var_a0 != NULL) || ((temp_v0 = SystemHeap_Malloc(0xF0), var_a0 = temp_v0, temp_v0 != NULL)))
   {
     func_8031C3FC(var_a0);
     lit_1p0 = 1.0f;

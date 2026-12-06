@@ -25,13 +25,13 @@ void *func_8022B948();        /* extern */
 
 void *func_80227458(s32 arg0) {
     s32 unset_v0;
-    u16 sp9A;
-    u16 sp98;
-    u16 sp96;
-    u16 sp94;
-    u16 sp92;
-    u16 sp90;
-    u16 sp8E;
+    s32 sp9A ;
+    s32 sp98 ;
+    s32 sp96 ;
+    s32 sp94 ;
+    s32 sp92 ;
+    s32 sp90 ;
+    s32 sp8E ;
     s32 sp80[2];
     s32 sp74;
     s32 sp70;

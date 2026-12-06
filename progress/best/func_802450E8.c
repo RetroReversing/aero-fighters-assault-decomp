@@ -21,13 +21,15 @@ s32 func_802450E8(void *arg0) {
     UnkInfo sp60;
     UnkInfo sp40;
     u32 pad3C;
+    u8 temp;
     UnkInfo *volatile sp38;
     s32 ret;
     s32 var_a0;
     u8 *var_v1;
     u8 temp_t7;
 
-    if (*(u8 *)((u8 *)arg0 + 0x65) != 0) {
+    temp = *(u8 *)((u8 *)arg0 + 0x65);
+    if (temp != 0) {
         *(u8 *)((u8 *)arg0 + 0x65) = 0;
         ret = func_802456A0();
         if (ret != 0) {

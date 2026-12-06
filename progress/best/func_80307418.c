@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_802C490C(void *);                      /* extern */
-void *func_802C676C(M2C_UNK);                       /* extern */
+void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
 M2C_UNK func_802D4780(void *);                      /* extern */
 M2C_UNK func_803172C4(void *);                      /* extern */
 extern M2C_UNK D_80346150;
@@ -27,7 +27,7 @@ void *func_80307418(void *arg0) {
     u8 *var_s0;
 
     var_s0 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = func_802C676C(0xE10), var_s0 = temp_v0, (temp_v0 != NULL))) {
+    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0xE10), var_s0 = temp_v0, (temp_v0 != NULL))) {
         func_803172C4(var_s0);
         M2C_FIELD(var_s0, M2C_UNK **, 0x1A0) = &D_80346150;
         func_802D4780(var_s0 + 0x1A4);

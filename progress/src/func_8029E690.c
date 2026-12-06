@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802C679C(void *);                      /* extern */
+M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK func_8031C5B8(void *, M2C_UNK);             /* extern */
 M2C_UNK func_8031DCE0(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80320C08(void *, M2C_UNK);             /* extern */
@@ -29,7 +29,7 @@ void func_8029E690(u8 *arg0, s32 arg1) {
         func_8031C5B8(arg0 + 0x104, 2);
         func_80320C08(arg0, 0);
         if (arg1 & 1) {
-            func_802C679C(arg0);
+            SystemHeap_Free(arg0);
         }
     }
 }

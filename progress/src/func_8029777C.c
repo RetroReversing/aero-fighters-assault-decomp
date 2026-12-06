@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80297910();                            /* extern */
-M2C_UNK func_802C679C(s32);                         /* extern */
+M2C_UNK SystemHeap_Free(s32);                         /* extern */
 
 void func_8029777C(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         func_80297910();
         if (arg1 & 1) {
-            func_802C679C(arg0);
+            SystemHeap_Free(arg0);
         }
     }
 }

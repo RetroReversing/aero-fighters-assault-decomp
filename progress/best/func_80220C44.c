@@ -60,10 +60,10 @@ extern s32 D_80275A28;
 void func_80220C44(void *arg0) {
     void *_cur1;
     s32 sp74;
-    u16 sp72;
+    s32 sp72 ;
     void *sp6C;
     void *sp68;
-    u16 sp66;
+    s32 sp66 ;
     s32 sp60;
     s32 sp50;
     s32 sp1C;
@@ -83,8 +83,8 @@ void func_80220C44(void *arg0) {
     s32 var_ra;
     s32 var_t1;
     s32 var_t1_2;
-    u16 temp_v1;
-    u16 var_t4;
+    s32 temp_v1 ;
+    s32 var_t4 ;
     u32 temp_v0_10;
     u8 var_a2;
     void *temp_a0;

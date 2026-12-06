@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80228DE0();
+s32 copy_matrix();
 s32 math_mtx4Identity();
 extern char D_80256D70[];
 
@@ -21,7 +21,7 @@ void func_802000DC(u16 arg0) {
 
     math_mtx4Identity(sp20);
     temp_a0 = (arg0 * 0x50) + D_80256D70;
-    func_80228DE0(temp_a0, sp20);
+    copy_matrix(temp_a0, sp20);
     M2C_FIELD(temp_a0, s32 *, 0x4C) = 2;
     M2C_FIELD(temp_a0, f32 *, 0x40) = 1.0f;
     M2C_FIELD(temp_a0, f32 *, 0x44) = 1.0f;

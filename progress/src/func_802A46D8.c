@@ -1,7 +1,7 @@
 void *func_8022BE54(s32);
-s32 func_80231C9C(s32 *, s32 *, s32);
+s32 fault_assert(s32 *, s32 *, s32);
 s32 func_8028D20C(void *);
-void *func_802C676C(s32);
+void *SystemHeap_Malloc(s32);
 s32 func_803085E8(void *);
 extern s32 D_80325290;
 extern s32 D_80325298;
@@ -17,10 +17,10 @@ void func_802A46D8(void **arg0)
   *arg0 = temp_v0;
   if (temp_v0 == NULL)
   {
-    func_80231C9C(&D_80325290, &D_80325298, 0x2E);
+    fault_assert(&D_80325290, &D_80325298, 0x2E);
   }
   var_a1 = *arg0;
-  if ((var_a1 != NULL) && ((var_a1 != NULL) || ((temp_v0_2 = func_802C676C(0x2AC), var_a1 = temp_v0_2, temp_v0_2 != NULL))))
+  if ((var_a1 != NULL) && ((var_a1 != NULL) || ((temp_v0_2 = SystemHeap_Malloc(0x2AC), var_a1 = temp_v0_2, temp_v0_2 != NULL))))
   {
     func_803085E8(var_a1);
     *((s32 **) (((char *) var_a1) + 0x6C)) = &D_80344A50;

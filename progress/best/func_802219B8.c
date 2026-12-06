@@ -36,6 +36,7 @@ void func_802219B8(void *arg0) {
     s32 sp38;
     u8 *temp_v0;
     u8 *temp_v0_2;
+    char *temp;
 
     if (D_80273BC0 >= 0x1E) {
         func_80231A24(D_80253854);
@@ -46,7 +47,8 @@ void func_802219B8(void *arg0) {
     temp_v0 = D_80273B90;
     D_80273B90 = temp_v0 + 8;
     M2C_FIELD(temp_v0, s32 *, 0) = 0x03840010;
-    M2C_FIELD(temp_v0, s32 **, 4) = (void *) (D_80273BC8 + (D_8024E874 * 0x3C0) + (D_80273BC0 << 5));
+    temp = D_80273BC8 + (D_80273BC0 << 5);
+    M2C_FIELD(temp_v0, s32 **, 4) = (void *) (temp + (D_8024E874 * 0x3C0));
     temp_v0_2 = D_80273B90;
     D_80273B90 = temp_v0_2 + 8;
     M2C_FIELD(temp_v0_2, s32 *, 0) = 0x03820010;

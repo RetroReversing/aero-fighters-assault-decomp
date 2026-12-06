@@ -55,6 +55,7 @@ extern f32 D_803417F4;
 extern f32 D_803417F8;
 
 void func_802BAE3C(u8 *arg0, M2C_UNK32 arg1) {
+    f32 __repair_pin_0 = 900.0f;
     s32 sp2A4;
     s32 sp298;
     s32 sp294;
@@ -243,7 +244,7 @@ loop_19:
                 if ((s32)func_80318774(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s1), s32 *, 0x6F94)) == (s32)temp_s0_5) {
                     sp70 = sp2A4;
                 } else {
-                    if (sp15C < 900.0f) {
+                    if (sp15C < (__repair_pin_0 = 900.0f)) {
                         sp70 = sp2A4;
                     }
                     goto block_27;

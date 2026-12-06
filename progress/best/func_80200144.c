@@ -1,5 +1,5 @@
-s32 func_80228DE0();
-s32 func_80231C9C();
+s32 copy_matrix();
+s32 fault_assert();
 extern char D_80256D70[];
 extern char D_80251B70[];
 extern char D_80251B84[];
@@ -15,9 +15,9 @@ void func_80200144(unsigned short arg0, s32 arg1)
   ;
   arg0 = var_a3; if (var_a3 > (var_a3 * 0))
   {
-    func_80231C9C(D_80251B70, D_80251B84, 0x42);
+    fault_assert(D_80251B70, D_80251B84, 0x42);
     var_a3 = (s16) ((u16) arg0);
   }
-  func_80228DE0((var_a3 * 0x50) + D_80256D70, arg1);
+  copy_matrix((var_a3 * 0x50) + D_80256D70, arg1);
 }
 

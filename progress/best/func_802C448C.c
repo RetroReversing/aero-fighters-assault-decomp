@@ -8,6 +8,10 @@ s32 func_802D0C40(s32, s32);
 extern f32 D_80341B20;
 void func_802C448C(void *arg0, f32 arg1)
 {
+    int record_index_;
+    int unused_choice_;
+    int record_index;
+    int unused_choice;
   char sp70[0x30];
   s32 sp60;
   s32 sp68;
@@ -27,13 +31,17 @@ void func_802C448C(void *arg0, f32 arg1)
       sp48[3] = 800.0f;
     }
     func_802C5150(arg0, sp70);
-    sp48[2] = spA0[0];
-    sp48[1] = spA0[1];
-    sp48[0] = spA0[2];
+    record_index = 2;
+    unused_choice = arg0 ? 1 : 2;
+    sp48[record_index] = spA0[0];
+    record_index_ = 1;
+    unused_choice_ = arg0 ? 1 : 2;
+    sp48[record_index_] = spA0[record_index_];
+    sp48[0] = spA0[record_index];
     math_mtx4Identity(sp70);
-    spA0[0] = sp48[2];
-    spA0[1] = sp48[1];
-    spA0[2] = sp48[0];
+    spA0[0] = sp48[record_index];
+    spA0[record_index_] = sp48[record_index_];
+    spA0[record_index] = sp48[0];
     func_802C47CC(arg0, sp68, &sp64, &sp60, 600.0f);
     func_802D0154(sp70, sp64, 0x7A);
     func_802D0154(sp70, sp60, 0x78);

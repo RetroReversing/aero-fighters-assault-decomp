@@ -23,8 +23,10 @@ void func_80313FE0(u8 *arg0, s32 arg1) {
     s32 var_s0;
     s32 var_v0;
     u8 *var_s2;
+    int temp;
 
-    var_v0 = M2C_FIELD(arg0, s16 *, 0x400) - 1;
+    temp = M2C_FIELD(arg0, s16 *, 0x400) - 1;
+    var_v0 = temp;
     /*__repair_loop_weight*/do { do { var_s0 = 1; } while (0); } while (0);
     if (var_v0 > 0) {
         var_s2 = arg0;

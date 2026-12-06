@@ -21,7 +21,7 @@ M2C_UNK func_802230E4();                            /* extern */
 M2C_UNK func_80223108(M2C_UNK *);                   /* extern */
 M2C_UNK func_802233EC(M2C_UNK, void *);             /* extern */
 M2C_UNK func_80223468(u16, void *);                 /* extern */
-M2C_UNK func_80228DE0(M2C_UNK *, void *);           /* extern */
+M2C_UNK copy_matrix(M2C_UNK *, void *);           /* extern */
 M2C_UNK func_8022A210(M2C_UNK *, s32, s32, s32);    /* extern */
 f32 func_8022AA60(f32, void *);                     /* extern */
 f32 func_8022AC20(f32);                             /* extern */
@@ -178,7 +178,7 @@ void func_8022D794(u8 *arg0) {
             if ((s32) M2C_FIELD(arg0, u8 *, 0x27) < 0xFF) {
                 func_802233EC(0x04800000, var_a1);
             }
-            func_80228DE0(&sp60, arg0 + 0x30);
+            copy_matrix(&sp60, arg0 + 0x30);
             func_8022A210(&sp60, M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C));
             func_80223108(&sp60);
             func_8021F4E4();

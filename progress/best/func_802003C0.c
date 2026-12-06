@@ -51,9 +51,11 @@ u8 *func_802003C0(s32 arg0) {
     u8 *temp_v1;
     u8 *var_s6;
     char *var_v1;
+    s32 temp;
 
     var_s6 = NULL;
-    temp_v0 = func_80223840(*(s32 *)(D_8027522C + (arg0 * 4)));
+    temp = arg0 * 4;
+    temp_v0 = func_80223840(*(s32 *)(D_8027522C + temp));
     sp88 = temp_v0;
     var_v0 = func_8022393C(temp_v0, &sp90, &sp8C, 1);
     if (var_v0 != 0) {

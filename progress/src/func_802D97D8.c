@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802C4950(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C679C(void *);                      /* extern */
-M2C_UNK func_802C6980(void *, M2C_UNK, M2C_UNK, M2C_UNK (*)(void *, M2C_UNK), s32, s32); /* extern */
+M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK (*)(void *, M2C_UNK), s32, s32); /* extern */
 M2C_UNK func_802D3CF8(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802D9B4C();                            /* extern */
 M2C_UNK func_8031731C(void *, M2C_UNK);             /* extern */
@@ -25,11 +25,11 @@ void func_802D97D8(u8 *arg0, s32 arg1) {
         M2C_FIELD(arg0, M2C_UNK **, 0x1A0) = &D_803438B0;
         func_802D9B4C();
         func_802C4950(arg0 + 0x740, 2);
-        func_802C6980(arg0 + 0x284, 3, 0x194, func_802C4950, 0, 0);
+        SystemHeap_RunBlockFunc1Reverse(arg0 + 0x284, 3, 0x194, func_802C4950, 0, 0);
         func_802D3CF8(arg0 + 0x1A4, 2);
         func_8031731C(arg0, 0);
         if (arg1 & 1) {
-            func_802C679C(arg0);
+            SystemHeap_Free(arg0);
         }
     }
 }

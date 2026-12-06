@@ -21,9 +21,13 @@ extern s16 D_80348BC2;
 extern char D_80348BC8[];
 
 void func_8031AC94(void *arg0, s32 arg1) {
+    u8 *__base_D_80348BC8;
+    s32 __index_D_80348BC8;
     char *var_v1;
     s32 var_v0;
     void *var_a2;
+
+    __base_D_80348BC8 = 0;
 
     var_v0 = 0;
     if (D_80348BC2 > 0) {
@@ -33,7 +37,9 @@ void func_8031AC94(void *arg0, s32 arg1) {
                 s32 var_v0;
                 D_80348BC2 -= 1;
                 var_v0 = 1;
-                var_a2 = (D_80348BC2 * 4) + D_80348BC8;
+                __index_D_80348BC8 = D_80348BC2 * 4;
+                __base_D_80348BC8 = D_80348BC8;
+                var_a2 = __base_D_80348BC8 + __index_D_80348BC8;
                 M2C_FIELD(var_v1, s32 *, 0) = (s32) M2C_FIELD(var_v1, s32 *, 4);
             } else {
                 var_a2 = (D_80348BC2 * 4) + D_80348BC8;

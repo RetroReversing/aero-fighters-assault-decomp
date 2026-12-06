@@ -1,12 +1,39 @@
-f32 func_8022AA60(f32);
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+f32 func_8022AA60(f32);                             /* extern */
 extern f32 D_80344E30;
-extern s8 D_80348250[];
-void func_80300320(void)
-{
-  f32 temp_fs1;
-  f32 var_fs0;
-  s16 var_s0;
-  s32 temp_t6;
- do { var_fs0 = 0.0f; temp_fs1 = D_80344E30; var_s0 = 0; do { var_s0 += 1; ; *(D_80348250 + (var_s0 * 4)) = func_8022AA60(var_fs0); var_fs0 += temp_fs1; } while (var_s0 < 0x10); } while (0);
-  *((f32 *) (((char *) D_80348250) + 0x40)) = 1.0f;
+extern f32 D_80348250;
+
+void func_80300320(void) {
+    f32 temp_fs1;
+    f32 var_fs0;
+    s16 var_s0;
+    s32 temp_t6;
+
+    var_fs0 = 0.0f;
+    temp_fs1 = D_80344E30;
+    var_s0 = 0;
+    do {
+        temp_t6 = var_s0 * 4;
+        var_s0 += 1;
+        *(&D_80348250 + temp_t6) = func_8022AA60(var_fs0);
+        var_fs0 += temp_fs1;
+    } while (var_s0 < 0x10);
+    M2C_FIELD(&D_80348250, f32 *, 0x40) = 1.0f;
 }

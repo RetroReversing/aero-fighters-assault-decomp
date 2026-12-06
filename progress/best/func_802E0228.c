@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80228DE0(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK copy_matrix(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8022A0D0(M2C_UNK *, M2C_UNK, f32, M2C_UNK); /* extern */
 f32 func_802AEE88(void *, s32, s32);                /* extern */
 s32 func_802B1884(void *, M2C_UNK *, M2C_UNK *);    /* extern */
@@ -26,7 +26,6 @@ extern u8 D_8032AA80;
 extern void *D_8032B734;
 
 u8 func_802E0228(void *arg0, M2C_UNK *arg1, f32 arg2, f32 arg3) {
-    s32 sp80;
     s32 sp84;
     s32 sp88;
     M2C_UNK sp90;
@@ -56,8 +55,8 @@ u8 func_802E0228(void *arg0, M2C_UNK *arg1, f32 arg2, f32 arg3) {
     sp30 = (s32) D_8032AA80;
     sp2C = M2C_FIELD(D_8032B734, s32 *, 0x7168);
     sp2B = 1;
-    func_80228DE0(&sp90, arg1);
-    func_80228DE0(&sp50, &sp90);
+    copy_matrix(&sp90, arg1);
+    copy_matrix(&sp50, &sp90);
     func_802D0154(&sp50, -sp44, 0x79);
     func_802D0154(&sp50, arg2 * 3.0f, 0x7A);
     func_802D0154(&sp50, arg3 * 3.0f, 0x78);
@@ -65,6 +64,7 @@ u8 func_802E0228(void *arg0, M2C_UNK *arg1, f32 arg2, f32 arg3) {
     if ((sp2C == 5) && (sp30 != 7)) {
         var_fv1 = 0.0f;
     } else {
+      s32 sp80;
         var_fv1 = func_802AEE88(D_8032B734, sp80, sp84);
     }
     if ((sp88 <= var_fv1) && (sp2C != 4) && (sp30 != 7)) {

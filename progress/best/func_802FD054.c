@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802C676C(M2C_UNK, void *);               /* extern */
+void *SystemHeap_Malloc(M2C_UNK, void *);               /* extern */
 M2C_UNK math_mtx4Identity(void *);          /* extern */
 extern M2C_UNK D_803448F0;
 
@@ -21,7 +21,7 @@ void *func_802FD054(void *arg0) {
     u8 *var_a1;
 
     var_a1 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = func_802C676C(0xB0, var_a1), var_a1 = temp_v0, (temp_v0 != NULL))) {
+    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0xB0, var_a1), var_a1 = temp_v0, (temp_v0 != NULL))) {
         M2C_FIELD(var_a1, M2C_UNK **, 0xAC) = &D_803448F0;
         arg0 = var_a1;
         math_mtx4Identity(var_a1 + 4);

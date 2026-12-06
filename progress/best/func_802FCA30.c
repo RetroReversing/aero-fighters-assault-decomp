@@ -24,7 +24,7 @@ M2C_UNK func_80223108(M2C_UNK *);                   /* extern */
 M2C_UNK func_8022331C(void);                /* extern */
 M2C_UNK func_8022337C();                            /* extern */
 M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
-M2C_UNK func_80228DE0(M2C_UNK *, void *);           /* extern */
+M2C_UNK copy_matrix(M2C_UNK *, void *);           /* extern */
 M2C_UNK func_8022A210(M2C_UNK *, f32, f32, M2C_UNK); /* extern */
 M2C_UNK func_802FD158(void *, M2C_UNK);             /* extern */
 extern f32 D_80344910;
@@ -57,8 +57,10 @@ void func_802FCA30(u8 *arg0) {
     s32 temp_ft2;
     s32 temp_t7;
     f32 temp;
+    u8 temp2;
 
-    if (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u8 *, 0x716C) != 0) {
+    temp2 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u8 *, 0x716C);
+    if (temp2 != 0) {
         var_fa0 = D_80344910;
         temp_fv0 = var_fa0 * M2C_FIELD(arg0, f32 *, 0x9C);
         if (temp_fv0 > 0.0f) {
@@ -94,7 +96,7 @@ void func_802FCA30(u8 *arg0) {
         func_8022331C();
         func_802233EC(0xE00000);
         func_802FD158(arg0, 0);
-        func_80228DE0(&sp60, arg0 + 4);
+        copy_matrix(&sp60, arg0 + 4);
         func_8022A210(&sp60, ((M2C_FIELD(arg0, f32 *, 0x88) * 0.5f) + D_80344920) - (sp58 * 0.5f), M2C_FIELD(arg0, f32 *, 0x8C) - sp5C, 0x3F800000);
         func_80223108(&sp60);
         var_fv1_4 = 0.0f;

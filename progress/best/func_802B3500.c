@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802C676C(M2C_UNK);                         /* extern */
+s32 SystemHeap_Malloc(M2C_UNK);                         /* extern */
 M2C_UNK func_8031D79C(s32);                         /* extern */
 M2C_UNK func_8031D8D0(s32);                         /* extern */
 M2C_UNK func_8031D9FC(s32);                         /* extern */
@@ -27,7 +27,7 @@ s32 func_802B3500(s32 arg0) {
     s32 var_s0;
 
     var_s0 = arg0;
-    if ((arg0 != 0) || (temp_v0 = func_802C676C(0x1594), var_s0 = temp_v0, (temp_v0 != 0))) {
+    if ((arg0 != 0) || (temp_v0 = SystemHeap_Malloc(0x1594), var_s0 = temp_v0, (temp_v0 != 0))) {
         func_8031DD80(var_s0);
         func_8031DED8(var_s0 + 0x5A0);
         func_8031DB28(var_s0 + 0xB40);

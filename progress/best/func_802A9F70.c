@@ -21,7 +21,7 @@ M2C_UNK func_8029DD30(void *);                      /* extern */
 M2C_UNK func_802A8568(void *);                      /* extern */
 M2C_UNK func_802A99B8(void *);                      /* extern */
 M2C_UNK func_802BBDF8(void *);                      /* extern */
-void *func_802C676C(M2C_UNK);                       /* extern */
+void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
 M2C_UNK func_802CD39C(void *);                      /* extern */
 M2C_UNK func_802E429C(void *);                      /* extern */
 M2C_UNK func_802E9A90(void *);                      /* extern */
@@ -58,7 +58,7 @@ void *func_802A9F70(void *arg0) {
     u8 *temp;
 
     var_s0 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = func_802C676C(0x71E8), var_s0 = temp_v0, (temp_v0 != NULL))) {
+    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x71E8), var_s0 = temp_v0, (temp_v0 != NULL))) {
         temp = var_s0 + 0x10;
         func_802F95A8(temp);
         func_8028DEB0(var_s0 + 0x78);

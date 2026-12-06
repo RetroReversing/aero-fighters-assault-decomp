@@ -7,19 +7,23 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+s16 func_8031A360(void); /* matched callee */
+s32 func_8031A36C(s16); /* matched callee */
+void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_80231A24(M2C_UNK *, void *, s16, void *); /* extern */
 f32 func_8023499C();                                /* extern */
 s8 func_802AFD20(s32);                              /* extern */
-M2C_UNK func_802D0154(M2C_UNK *, f32, M2C_UNK);     /* extern */
-s32 func_8031A360();                                /* extern */
-void *func_8031A36C(s16);                           /* extern */
-M2C_UNK func_80320264(f32 *, f32 *, M2C_UNK *);     /* extern */
-M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
+M2C_UNK func_802D0154(f32 *, f32, M2C_UNK);         /* extern */
+M2C_UNK func_80320264(f32 *, f32 *, f32 *);         /* extern */
 extern s32 D_8032AA74;
 extern u8 D_8032BCD8;
 extern M2C_UNK D_8032BD0C;
@@ -34,10 +38,8 @@ extern M2C_UNK D_80349440;
 
 void func_8031A79C(s32 arg0) {
     s32 spD4;
-    M2C_UNK sp88;
-    f32 sp84;
-    f32 sp80;
-    f32 sp7C;
+    f32 sp88;
+    f32 sp7C[3];
     M2C_UNK *var_s1;
     M2C_UNK *var_s3;
     M2C_UNK *var_s4;
@@ -61,29 +63,29 @@ void func_8031A79C(s32 arg0) {
             temp_fs2 = func_8023499C() * 2.0f * temp_fs5;
             math_mtx4Identity(&sp88);
             func_802D0154(&sp88, temp_fs2, 0x7A);
-            sp7C = 0.0f;
-            sp84 = 0.0f;
-            sp80 = 1.0f;
-            func_80320264(&sp7C, &sp7C, &sp88);
-            temp_ft4 = sp80;
-            sp80 = -0.5f;
-            sp84 = 0.0f;
-            M2C_FIELD(var_s3, f32 *, 0) = (f32) (sp7C + 0.5f);
+            sp7C[0] = 0.0f;
+            sp7C[2] = 0.0f;
+            sp7C[1] = 1.0f;
+            func_80320264(sp7C, sp7C, &sp88);
+            temp_ft4 = sp7C[1];
+            sp7C[1] = -0.5f;
+            sp7C[2] = 0.0f;
+            M2C_FIELD(var_s3, f32 *, 0) = (f32) (sp7C[0] + 0.5f);
             M2C_FIELD(var_s3, f32 *, 4) = (f32) (temp_ft4 + 0.5f);
-            sp7C = D_803476A8;
-            func_80320264(&sp7C, &sp7C, &sp88);
-            temp_ft3 = sp80;
-            sp80 = -0.5f;
-            sp84 = 0.0f;
-            M2C_FIELD(var_s4, f32 *, 0) = (f32) (sp7C + 0.5f);
+            sp7C[0] = D_803476A8;
+            func_80320264(sp7C, sp7C, &sp88);
+            temp_ft3 = sp7C[1];
+            sp7C[1] = -0.5f;
+            sp7C[2] = 0.0f;
+            M2C_FIELD(var_s4, f32 *, 0) = (f32) (sp7C[0] + 0.5f);
             M2C_FIELD(var_s4, f32 *, 4) = (f32) (temp_ft3 + 0.5f);
-            sp7C = D_803476AC;
-            func_80320264(&sp7C, &sp7C, &sp88);
+            sp7C[0] = D_803476AC;
+            func_80320264(sp7C, sp7C, &sp88);
             var_s1 += 8;
             var_s3 += 8;
             var_s4 += 8;
-            M2C_FIELD(var_s1, f32 *, -8) = (f32) (sp7C + 0.5f);
-            M2C_FIELD(var_s1, f32 *, -4) = (f32) (sp80 + 0.5f);
+            M2C_FIELD(var_s1, f32 *, -8) = (f32) (sp7C[0] + 0.5f);
+            M2C_FIELD(var_s1, f32 *, -4) = (f32) (sp7C[1] + 0.5f);
         } while (var_s1 != &D_80349440);
     }
     var_s0 = 0;

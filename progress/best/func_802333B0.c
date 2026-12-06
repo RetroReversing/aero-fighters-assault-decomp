@@ -19,18 +19,16 @@ void func_802333B0(void)
   s32 var_a0;
   s32 var_a1;
   register f32 temp_fv0;
-  u16 *__base_D_80280BF4;
-  __base_D_80280BF4 = &D_80280BF4;
   if (D_80283954)
   {
     temp_fv0 = func_80222E50();
     var_a1 = 0;
-    var_a0 = (*__base_D_80280BF4) + D_80283948;
+    var_a0 = (*(&D_80280BF4)) + D_80283948;
     if (var_a0 > 0)
     {
       __repair_rows:
       {
-        if (var_a1 < ((s32) (*__base_D_80280BF4)))
+        if (var_a1 < ((s32) (*(&D_80280BF4))))
         {
           var_v0 = (var_a1 * 0x1C) + (*((s32 *) 0x80283948));
         }
@@ -148,7 +146,7 @@ void func_802333B0(void)
               *((u8 *) (((char *) var_v0) + 0x1A)) = 0U;
             }
           }
-          var_a0 = (*__base_D_80280BF4) + D_80283948;
+          var_a0 = (*(&D_80280BF4)) + D_80283948;
         }
       }
 

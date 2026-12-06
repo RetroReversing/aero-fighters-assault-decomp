@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 s32 func_8020664C();
 
 void func_802CF03C(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    s32 sp18[12];
     f32 sp48;
-    f32 sp4C;
     f32 sp50;
+    s32 sp18[12];
+    f32 sp4C;
 
                  
 

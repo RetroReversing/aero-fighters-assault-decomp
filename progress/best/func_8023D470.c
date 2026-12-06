@@ -2,7 +2,7 @@ s32 func_8023D604(s32);
 s32 func_8023D6E4(s32 arg0, s32 *);
 s32 func_80245AD0();
 s32 func_80245B14();
-s32 func_802465B0(s32, s32 *);
+s32 __osSiRawStartDma(s32, s32 *);
 s32 osRecvMesg(s32, s32 *, s32);
 extern s32 D_80283970;
 extern u8 D_80285EB1;
@@ -22,9 +22,9 @@ s32 func_8023D470(s32 arg0, s8 *arg1)
   do
   {
     func_8023D604((var_s0 = 0, 0));
-    func_802465B0(1, &D_80283970);
+    __osSiRawStartDma(1, &D_80283970);
     osRecvMesg(arg0, &sp68, 1);
-    sp6C = func_802465B0(0, &D_80283970);
+    sp6C = __osSiRawStartDma(0, &D_80283970);
     osRecvMesg(arg0, &sp68, 1);
     func_8023D6E4(arg0, &sp67);
     var_v0 = sp54;

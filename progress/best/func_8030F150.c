@@ -11,7 +11,7 @@ s32 func_8021E66C(s32);                     /* extern */
 s32 func_80220340();                            /* extern */
 s32 func_80221BC4();                            /* extern */
 s32 func_80224CA8(s32);                     /* extern */
-s32 func_80228DE0(s32 *, s32 *);        /* extern */
+s32 copy_matrix(s32 *, s32 *);        /* extern */
 s32 math_mtx4Identity(s32 *);                   /* extern */
 s32 func_8022A0D0(s32 *, s32, s32, s32); /* extern */
 s32 func_802D0154(s32 *, f32, s32);     /* extern */
@@ -67,7 +67,7 @@ loop_1:
     } else if (temp_fs4 > var_fs0) {
         var_fs0 += temp_fs1;
     }
-    func_80228DE0(&sp70, &spB0);
+    copy_matrix(&sp70, &spB0);
     func_802D0154(&sp70, var_fs0, 0x7A);
     func_8021B4B0(temp_v0, 0, &sp70);
     func_80220340();

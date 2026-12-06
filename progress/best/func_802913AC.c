@@ -25,14 +25,12 @@ extern f32 D_8033F11C;
 extern f32 D_8033F120;
 
 void func_802913AC(u8 *arg0) {
-    s32 sp3C;
-    void *sp30;
-    void *sp2C;
     void *sp28;
-    f32 temp_fs0;
-    s32 temp_s1;
-    s32 temp_s1_2;
+    void *sp2C;
     void *temp_a1;
+    void *sp30;
+    s32 sp3C;
+    f32 temp_fs0;
 
     sp3C = D_8032AA74;
     if (M2C_FIELD(arg0, u8 *, 0x354) != 0) {
@@ -41,24 +39,22 @@ void func_802913AC(u8 *arg0) {
     }
     if (M2C_FIELD(arg0, u8 *, 0x355) != 0) {
         M2C_FIELD(arg0, f32 *, 0x350) = (f32) (M2C_FIELD(arg0, f32 *, 0x350) * D_8033F118);
-        temp_s1 = sp3C + 0x8F4;
-        func_803025E4(temp_s1, arg0 + 0x32C, M2C_FIELD(arg0, f32 *, 0x350));
-        func_803025E4(temp_s1, arg0 + 0x334, M2C_FIELD(arg0, f32 *, 0x350) - D_8033F11C);
+        func_803025E4(((s32) (sp3C + 0x8F4)), arg0 + 0x32C, M2C_FIELD(arg0, f32 *, 0x350));
+        func_803025E4(((s32) (sp3C + 0x8F4)), arg0 + 0x334, M2C_FIELD(arg0, f32 *, 0x350) - D_8033F11C);
     }
-    temp_s1_2 = sp3C + 0x8F4;
     if (M2C_FIELD(arg0, u8 *, 0x356) != 0) {
         temp_fs0 = D_8033F120;
         temp_a1 = arg0 + 0x32C;
         sp28 = arg0 + 0x334;
         sp30 = arg0 + 0x314;
         sp2C = temp_a1;
-        func_803027C4(temp_s1_2, temp_a1, temp_fs0);
-        func_803027C4(temp_s1_2, sp30, temp_fs0);
-        func_803027C4(temp_s1_2, arg0 + 0x31C, temp_fs0);
-        func_803027C4(temp_s1_2, arg0 + 0x324, temp_fs0);
-        func_803027C4(temp_s1_2, temp_a1, temp_fs0);
-        func_803027C4(temp_s1_2, sp28, temp_fs0);
-        func_803027C4(temp_s1_2, arg0 + 0x33C, temp_fs0);
-        func_803027C4(temp_s1_2, arg0 + 0x344, temp_fs0);
+        func_803027C4(((s32) (sp3C + 0x8F4)), temp_a1, temp_fs0);
+        func_803027C4(((s32) (sp3C + 0x8F4)), sp30, temp_fs0);
+        func_803027C4(((s32) (sp3C + 0x8F4)), arg0 + 0x31C, temp_fs0);
+        func_803027C4(((s32) (sp3C + 0x8F4)), arg0 + 0x324, temp_fs0);
+        func_803027C4(((s32) (sp3C + 0x8F4)), temp_a1, temp_fs0);
+        func_803027C4(((s32) (sp3C + 0x8F4)), sp28, temp_fs0);
+        func_803027C4(((s32) (sp3C + 0x8F4)), arg0 + 0x33C, temp_fs0);
+        func_803027C4(((s32) (sp3C + 0x8F4)), arg0 + 0x344, temp_fs0);
     }
 }

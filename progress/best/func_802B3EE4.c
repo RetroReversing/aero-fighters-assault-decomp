@@ -16,23 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_8021BA1C(s32, s32); /* matched callee */
+s32 func_8021BA90(void); /* matched callee */
+void func_802C578C(void *, f32); /* matched callee */
+void func_802C5798(void *, f32); /* matched callee */
+void func_802C57A4(void *, f32); /* matched callee */
+void func_802C57B0(void *, f32); /* matched callee */
+void func_802C57BC(void *, s32); /* matched callee */
+void func_802C57CC(void *, f32); /* matched callee */
+void func_802D5074(void *, char); /* matched callee */
+void func_80318E00(void *, f32); /* matched callee */
+void func_80318E7C(void *, s32); /* matched callee */
+void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_8021ACB0(s32, s32, s32);               /* extern */
 M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8021BA1C(s32, M2C_UNK);                /* extern */
-s32 func_8021BA90(s32);                             /* extern */
-M2C_UNK func_8022A0D0(M2C_UNK *, M2C_UNK, M2C_UNK32, M2C_UNK32); /* extern */
-M2C_UNK func_802C49A0(void *, M2C_UNK, M2C_UNK *, s32); /* extern */
-M2C_UNK func_802C578C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C5798(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C57A4(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C57B0(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C57BC(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C57CC(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802D5074(void *, M2C_UNK);             /* extern */
+M2C_UNK func_8022A0D0(f32 *, M2C_UNK, M2C_UNK32, M2C_UNK32); /* extern */
+M2C_UNK func_802C49A0(void *, M2C_UNK, f32 *, s32); /* extern */
 f32 func_803096D8(f32, s32, M2C_UNK);               /* extern */
-M2C_UNK func_80318E00(void *, f32);                 /* extern */
-M2C_UNK func_80318E7C(void *, M2C_UNK);             /* extern */
-M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern M2C_UNK32 D_80341644;
 extern M2C_UNK32 D_80341648;
 extern M2C_UNK32 D_8034164C;
@@ -44,7 +44,7 @@ void func_802B3EE4(u8 *arg0, s32 arg1) {
 int *__repair_home1 = &arg1;
 
     f32 sp74;
-    M2C_UNK sp34;
+    f32 sp34;
     M2C_UNK32 sp30;
     M2C_UNK32 sp2C;
     void *sp20;
@@ -63,10 +63,12 @@ int *__repair_home1 = &arg1;
     void *temp_v0_8;
     void *temp_v0_9;
     void *temp_v1;
+    s32 temp;
 
-    var_a2 = M2C_FIELD(arg0, s32 *, 4);
+    temp = M2C_FIELD(arg0, s32 *, 4);
+    var_a2 = temp;
     if (var_a2 == 0xFFFF) {
-        temp_v0 = func_8021BA90(var_a2);
+        temp_v0 = func_8021BA90();
         M2C_FIELD(arg0, s32 *, 4) = temp_v0;
         var_a2 = temp_v0;
     }
@@ -95,8 +97,8 @@ int *__repair_home1 = &arg1;
                         temp_v0_3 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                         M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, M2C_UNK, s32), 0xBC)(M2C_FIELD(temp_v0_3, s16 *, 0xB8) + arg0, 0x1D, (*__repair_home1));
                         M2C_FIELD(arg0, f32 *, 0x44) = 7.0f;
-                        sp74 = 12.0f;
                         sp30 = D_80341650;
+                        sp74 = 12.0f;
                         sp2C = 0xBF000000;
                     }
                 } else {
@@ -155,10 +157,10 @@ block_18:
     temp_a0 = arg0 + 0x364;
     sp20 = temp_a0;
     func_802C49A0(temp_a0, 0x29, &sp34, M2C_FIELD(arg0, s32 *, 0x14));
-    func_802C578C(sp20, 0x43340000);
-    func_802C5798(sp20, 0x42340000);
-    func_802C57A4(sp20, 0xC2960000);
-    func_802C57B0(sp20, 0x443B8000);
+    func_802C578C(sp20, 180.0f);
+    func_802C5798(sp20, 45.0f);
+    func_802C57A4(sp20, -75.0f);
+    func_802C57B0(sp20, 750.0f);
     if ((*__repair_home1) == 0x54) {
         func_802C57BC(sp20, 0);
     }
@@ -170,11 +172,11 @@ block_18:
     } else {
         func_802C57BC(sp20, 0x3E8);
     }
-    func_802C57CC(sp20, 0x40800000);
-    func_802C578C(sp20, 0x43340000);
-    func_802C5798(sp20, 0x42960000);
-    func_802C57A4(sp20, 0xC2960000);
-    func_802C57B0(sp20, 0x443B8000);
+    func_802C57CC(sp20, 4.0f);
+    func_802C578C(sp20, 180.0f);
+    func_802C5798(sp20, 75.0f);
+    func_802C57A4(sp20, -75.0f);
+    func_802C57B0(sp20, 750.0f);
     if (((*__repair_home1) == 0x88) || ((*__repair_home1) == 0x54)) {
         M2C_FIELD(arg0, s8 *, 0x68C) = 0;
         return;

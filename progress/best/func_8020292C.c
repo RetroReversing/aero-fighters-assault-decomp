@@ -3,7 +3,7 @@ s32 func_802011D0();
 s32 func_802012BC();
 s32 func_80202E78();
 s32 func_80203654();
-s32 func_80231C9C();
+s32 fault_assert();
 s32 func_80234E90();
 extern void *D_8024E5B4;
 extern char D_802520A8[];
@@ -81,7 +81,7 @@ void func_8020292C(u8 arg0)
   temp_s0 = temp_t7 + D_80256DE4;
   if (D_80256DE0 >= 0x11)
   {
-    func_80231C9C(D_80252080, D_802520A0, 0x353);
+    fault_assert(D_80252080, D_802520A0, 0x353);
   }
   func_802011D0(D_802520A8, arg0);
   if ((((__repair_record_temp_s0 *) temp_s0)->field_98 & 0x10) && (((__repair_record_temp_s0 *) temp_s0)->field_A0 == 8))
@@ -92,7 +92,7 @@ void func_8020292C(u8 arg0)
     temp_a0 = D_8024E5B4;
     if ((*((s32 *) (((char *) temp_a0) + 0x3C))) == (-1))
     {
-      func_80231C9C(D_80252110, D_802520F8, 0x361);
+      fault_assert(D_80252110, D_802520F8, 0x361);
     }
     if (alSndpGetState(temp_a0) == 0)
     {

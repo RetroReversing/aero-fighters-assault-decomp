@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
 M2C_UNK func_80231A40();          /* extern */
-M2C_UNK func_8023D380(s32, u8 *);                   /* extern */
+M2C_UNK osPiReadIo(s32, u8 *);                   /* extern */
 extern M2C_UNK D_80254000;
 
 void func_8022B460(void *arg0_in, s32 arg1, u32 arg2) {
@@ -88,8 +88,8 @@ void func_8022B460(void *arg0_in, s32 arg1, u32 arg2) {
                 {
                   sp2C = temp_a3;
                 }
-                func_8023D380(var_s1, &sp3C);
-                func_8023D380(var_s1 + 4, &sp40);
+                osPiReadIo(var_s1, &sp3C);
+                osPiReadIo(var_s1 + 4, &sp40);
                 var_v0_2 = 0;
                 if ((sp2C > 0) && (var_v1_2 = var_s2, (var_s0 != 0))) {
                     var_a0_2 = &sp3C;

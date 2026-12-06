@@ -2,7 +2,7 @@ s32 alSndpGetState();
 s32 alSndpSetVol();
 s32 alSndpStop();
 s32 func_802011D0();
-s32 func_80231C9C();
+s32 fault_assert();
 s32 func_80234E90();
 extern void *D_8024E5B4;
 extern char D_80252558[];
@@ -27,7 +27,7 @@ void func_80203654(u8 arg0)
     temp_a0 = D_8024E5B4;
     if ((*((s32 *) (((char *) temp_a0) + 0x3C))) == (-1))
     {
-      func_80231C9C(D_80252584);
+      fault_assert(D_80252584);
     }
     if (alSndpGetState(temp_a0) == 1)
     {

@@ -1,6 +1,6 @@
 s32 func_80222CBC(f32);
 s32 func_80222E24();
-s32 func_80228DE0(s32 *, s32);
+s32 copy_matrix(s32 *, s32);
 s32 osVirtualToPhysical(s32);
 extern u16 D_8024E874;
 extern f32 D_80253948;
@@ -20,7 +20,7 @@ void func_80223108(s32 arg0)
   do
   {
     __base_D_80253948 = &D_80253948;
-    func_80228DE0(&sp28, arg0);
+    copy_matrix(&sp28, arg0);
     if (sp58[0] < (*__base_D_80253948))
     {
       var_fv0 = D_8025394C; sp58[0] = *__base_D_80253948;

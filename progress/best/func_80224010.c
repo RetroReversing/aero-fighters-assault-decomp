@@ -7,18 +7,22 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_802238F0(s32); /* matched callee */
+void func_802245B8(void); /* matched callee */
+void func_8022466C(void); /* matched callee */
+s32 func_8022BA58(s32); /* matched callee */
 s32 func_80223840(M2C_UNK *);                       /* extern */
-M2C_UNK func_802238F0(s32);                         /* extern */
 s32 func_8022393C(s32, u32 *, M2C_UNK **, M2C_UNK);    /* extern */
-M2C_UNK func_802245B8();                            /* extern */
-M2C_UNK func_8022466C();                            /* extern */
 M2C_UNK func_8022B780(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-s32 func_8022BA58(s32);                             /* extern */
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_118690;
 extern M2C_UNK D_119530;
@@ -31,13 +35,11 @@ extern s32 D_80275A2C;
 extern u16 D_80280C04;
 
 void func_80224010(void) {
+  s32 wide_sum;
     s32 sp74;
     u32 sp6C;
     void *sp68;
-    s32 sp5C;
-    s32 sp58;
-    s32 sp54;
-    s32 sp50;
+    s32 sp50[4];
     M2C_UNK *var_s1;
     s32 temp_t6;
     s32 temp_t7;
@@ -53,18 +55,18 @@ void func_80224010(void) {
     u8 *var_v1;
     u8 *var_v1_2;
 
-    sp5C = 0;
-    sp58 = 0;
-    sp54 = 0;
-    sp50 = 0;
+    sp50[3] = 0;
+    sp50[2] = 0;
+    sp50[1] = 0;
+    sp50[0] = 0;
     temp_v0 = func_80223840(&D_118690);
     sp74 = temp_v0;
     var_s1 = &D_119530;
     var_v0 = func_8022393C(temp_v0, &sp6C, &sp68, 1);
-    var_t0 = sp5C;
-    var_t1 = sp58;
-    var_t2 = sp54;
-    var_t3 = sp50;
+    var_t0 = sp50[3];
+    var_t1 = sp50[2];
+    var_t2 = sp50[1];
+    var_t3 = sp50[0];
     if (var_v0 != 0) {
 loop_2:
         if (var_v0 == 0x5441424C) {
@@ -96,10 +98,10 @@ loop_2:
                 func_80231A24(&D_802539F0);
                 return;
             }
-            sp5C = var_t0;
-            sp58 = var_t1;
-            sp54 = var_t2;
-            sp50 = var_t3;
+            sp50[3] = var_t0;
+            sp50[2] = var_t1;
+            sp50[1] = var_t2;
+            sp50[0] = var_t3;
             func_802245B8();
             M2C_FIELD(&D_802751E8, u16 *, 0x16) = (u16) var_t0;
             M2C_FIELD(&D_802751E8, u16 *, 0x1C) = (u16) var_t1;
@@ -124,7 +126,8 @@ loop_2:
                                                         goto block_56;
                                                     }
                                                     *(s32 *)(M2C_FIELD(&D_80275208, s32 *, 0xC) + (M2C_FIELD(&D_802751E8, u16 *, 6) * 4)) = var_s1;
-                                                    M2C_FIELD(&D_802751E8, u16 *, 6) = (u16) (M2C_FIELD(&D_802751E8, u16 *, 6) + 1);
+                                                    wide_sum = M2C_FIELD(&D_802751E8, u16 *, 6) + 1;
+                                                    M2C_FIELD(&D_802751E8, u16 *, 6) = (u16) wide_sum;
                                                 } else {
                                                     *(s32 *)(M2C_FIELD(&D_80275208, s32 *, 0x18) + (M2C_FIELD(&D_802751E8, u16 *, 0xC) * 4)) = var_s1;
                                                     M2C_FIELD(&D_802751E8, u16 *, 0xC) = (u16) (M2C_FIELD(&D_802751E8, u16 *, 0xC) + 1);
@@ -205,15 +208,15 @@ block_56:
             goto block_58;
         }
 block_58:
-        sp5C = var_t0;
-        sp58 = var_t1;
-        sp54 = var_t2;
-        sp50 = var_t3;
+        sp50[3] = var_t0;
+        sp50[2] = var_t1;
+        sp50[1] = var_t2;
+        sp50[0] = var_t3;
         var_v0 = func_8022393C(sp74, &sp6C, &sp68, 1);
-        var_t0 = sp5C;
-        var_t1 = sp58;
-        var_t2 = sp54;
-        var_t3 = sp50;
+        var_t0 = sp50[3];
+        var_t1 = sp50[2];
+        var_t2 = sp50[1];
+        var_t3 = sp50[0];
         if (var_v0 == 0) {
             goto block_59;
         }

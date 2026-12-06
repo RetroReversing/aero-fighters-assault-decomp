@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80224CA8(s32);                     /* extern */
-s32 func_80228DE0(s32);                         /* extern */
+s32 copy_matrix(s32);                         /* extern */
 s32 func_802CFE58(s32, s32, s32, s32, s32); /* extern */
 s32 func_803023CC(s32);                         /* extern */
 s32 func_80302AB0(s32);                         /* extern */
@@ -32,7 +32,7 @@ s32 func_8029DDD8(u8 *arg0) {
     
 
     sp34 = D_8032AA74;
-    func_80228DE0(arg0 + 0x74);
+    copy_matrix(arg0 + 0x74);
     (*(s8 *)((s8 *)arg0 + 0xB5)) = 0;
     (*(s8 *)((s8 *)arg0 + 0xB7)) = 0;
     (*(f32 *)((s8 *)arg0 + 0x1C)) = 0.0f;

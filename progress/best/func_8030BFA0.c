@@ -82,7 +82,7 @@ s32 func_8030BFA0(s32 arg0) {
     s32 var_a1;
     s8 temp_t1;
     u16 *var_a0_3;
-    u16 temp_t4_2;
+    s32 temp_t4_2 ;
     u8 *var_a0_2;
     u8 *var_v0;
     u8 *var_v0_2;
@@ -314,11 +314,11 @@ s32 func_8030BFA0(s32 arg0) {
     D_80348A20 = (s8) M2C_FIELD(&D_80348B50, u16 *, 0);
     var_a1 = D_80348950 + D_80348951;
     do {
-        temp_t9 = M2C_FIELD(var_v0_4, u8 *, 2);
+        temp_v0 = M2C_FIELD(var_v0_4, u8 *, 2);
         temp_t0 = M2C_FIELD(var_v0_4, u8 *, 3);
         temp_a1 = var_a1 + M2C_FIELD(var_v0_4, u8 *, 0) + M2C_FIELD(var_v0_4, u8 *, 1);
         var_v0_4 += 4;
-        var_a1 = temp_a1 + temp_t9 + temp_t0;
+        var_a1 = temp_a1 + temp_v0 + temp_t0;
     } while ((s32)var_v0_4 != (s32)&D_80348A4E);
     temp_t1 = var_a1 & 0xFF;
     D_80348A4E = temp_t1;

@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8021B4B0(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_80228DE0(M2C_UNK *, s32);              /* extern */
+M2C_UNK copy_matrix(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_802D0154(M2C_UNK *, s32, M2C_UNK);     /* extern */
 
 void func_802D9F60(u8 *arg0) {
     char sp18[0x40];
 
-    func_80228DE0(sp18, arg0 + 0x2C);
+    copy_matrix(sp18, arg0 + 0x2C);
     func_802D0154(sp18, M2C_FIELD(arg0, s32 *, 0x10), 0x7A);
     func_802D0154(sp18, M2C_FIELD(arg0, s32 *, 0x14), 0x79);
     func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x28), 0, sp18);

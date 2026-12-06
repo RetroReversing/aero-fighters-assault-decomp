@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80228DE0();         /* extern */
+M2C_UNK copy_matrix();         /* extern */
 extern f32 D_80341520;
 extern f32 D_80341524;
 
@@ -30,17 +30,17 @@ void func_802B361C(u8 *arg0, void *arg1) {
     void *temp_s1_7;
     void *temp_s1_8;
 
-    func_80228DE0(arg0 + 0x11D4);
+    copy_matrix(arg0 + 0x11D4);
     M2C_FIELD(arg0, s8 *, 0x127C) = 1;
-    func_80228DE0(arg0 + 0x12C4, arg1);
+    copy_matrix(arg0 + 0x12C4, arg1);
     M2C_FIELD(arg0, s8 *, 0x136C) = 1;
-    func_80228DE0(arg0 + 0x13B4, arg1);
+    copy_matrix(arg0 + 0x13B4, arg1);
     M2C_FIELD(arg0, s8 *, 0x145C) = 1;
-    func_80228DE0(arg0 + 0xB44, arg1);
+    copy_matrix(arg0 + 0xB44, arg1);
     M2C_FIELD(arg0, s8 *, 0xBEC) = 1;
-    func_80228DE0(arg0 + 0x14A4, arg1);
+    copy_matrix(arg0 + 0x14A4, arg1);
     M2C_FIELD(arg0, s8 *, 0x154C) = 1;
-    func_80228DE0(arg0 + 0xC34, arg1);
+    copy_matrix(arg0 + 0xC34, arg1);
     M2C_FIELD(arg0, s8 *, 0xCDC) = 1;
     temp_ft2 = (s32) (1.0f * 255.0f);
     M2C_FIELD(arg0, s16 *, 0x124E) = (s16) temp_ft2;
@@ -71,7 +71,7 @@ void func_802B361C(u8 *arg0, void *arg1) {
     M2C_FIELD(arg0, s16 *, 0xBC0) = (s16) (s32) (0.125f * 255.0f);
     M2C_FIELD(arg1, f32 *, 0x38) = (f32) (M2C_FIELD(arg1, f32 *, 0x38) + 500.0f);
     sp34 = temp_ft2;
-    func_80228DE0(arg0 + 0x5A4, arg1, temp_ft2_3);
+    copy_matrix(arg0 + 0x5A4, arg1, temp_ft2_3);
     M2C_FIELD(arg0, s8 *, 0x64C) = 1;
     M2C_FIELD(arg0, s16 *, 0x62A) = 3;
     M2C_FIELD(arg0, s16 *, 0x616) = (s16) temp_ft2;
@@ -84,7 +84,7 @@ void func_802B361C(u8 *arg0, void *arg1) {
     M2C_FIELD(arg0, s16 *, 0x78) = (s16) temp_ft2;
     M2C_FIELD(arg0, s16 *, 0x76) = (s16) temp_ft2;
     M2C_FIELD(arg0, f32 *, 0x8C) = 0.5f;
-    func_80228DE0(arg0 + 4, arg1);
+    copy_matrix(arg0 + 4, arg1);
     temp_s1 = M2C_FIELD(arg0, M2C_UNK **, 0xCE0);
     M2C_FIELD(arg0, s8 *, 0xAC) = 1;
     M2C_FIELD(temp_s1, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_s1, s16 *, 0x18) + arg0 + 0xC30, 0x40000000);

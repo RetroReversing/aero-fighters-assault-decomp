@@ -27,12 +27,12 @@ extern M2C_UNK D_80326500;
 void func_802AC504(s32 arg0) {
 int *__repair_home0 = &arg0;
 
-    M2C_UNK sp20;
+    s32 sp20[15];
 
-    func_8022A848(&sp20, 0x41800000, 0x43980000, 0x41800000, 224.0f);
-    func_80221B2C(&sp20);
-    math_mtx4Identity(&sp20);
-    func_8022149C(&sp20);
+    func_8022A848(sp20, 0x41800000, 0x43980000, 0x41800000, 224.0f);
+    func_80221B2C(sp20);
+    math_mtx4Identity(sp20);
+    func_8022149C(sp20);
     func_802CEC3C(&D_803264E8, 0xFF, 0xFF, 0xFF, 0xFF);
     func_802CEB1C(&D_80326500, 0xFF, 0xFF, 0xFF, 0xFF);
     func_8021EC9C();

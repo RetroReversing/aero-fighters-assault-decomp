@@ -3,7 +3,7 @@ s16 func_8021E83C();
 s32 func_8021E87C();
 s32 func_8022331C();
 s32 func_8022337C();
-s32 func_80228DE0();
+s32 copy_matrix();
 s32 func_8022A4F4();
 s32 func_8023072C();
 extern char D_80326830[];
@@ -69,7 +69,7 @@ void func_802B63A4(s32 *arg0, s32 arg1, s16 arg2, s32 arg3, f32 arg4)
   s32 temp_s1;
   int var_s0;
   func_8022331C();
-  func_80228DE0(&m2c_initial_frame.view_sp6C.value, (*arg0) - -0x7174);
+  copy_matrix(&m2c_initial_frame.view_sp6C.value, (*arg0) - -0x7174);
   temp_s1 = arg2 << 5;
   if (0)
   {

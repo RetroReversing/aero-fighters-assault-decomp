@@ -1,4 +1,4 @@
-s32 func_80231C9C(s32 *, s32 *, s32, s32);
+s32 fault_assert(s32 *, s32 *, s32, s32);
 extern s32 D_80256DE4;
 extern u16 D_80280BFA;
 extern char D_80251DC4[];
@@ -19,7 +19,7 @@ f32 func_80201880(u8 arg0)
   {
     sp1C = temp_v1;
     arg0 = (u8) var_a3;
- func_80231C9C(D_80251DC4, D_80251DDC, 0x184, var_a3); var_a3 = (s32) arg0;
+ fault_assert(D_80251DC4, D_80251DDC, 0x184, var_a3); var_a3 = (s32) arg0;
   }
   if (temp_v1 >= ((s32) D_80280BFA))
   {

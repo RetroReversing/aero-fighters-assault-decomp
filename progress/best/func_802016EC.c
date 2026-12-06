@@ -1,5 +1,5 @@
-s32 func_80228DE0(s32, s32);
-s32 func_80231C9C(s32 *, s32 *, s32, s32);
+s32 copy_matrix(s32, s32);
+s32 fault_assert(s32 *, s32 *, s32, s32);
 extern s32 D_80256DE4;
 extern u16 D_80280BFA;
 extern char D_80251D54[];
@@ -18,9 +18,9 @@ int func_802016EC(u8 arg0, s32 arg1)
   {
     sp1C = temp_v1;
     arg0 = (u8) var_a3;
- func_80231C9C(D_80251D54, D_80251D6C, 0x14A, var_a3); var_a3 = (s32) arg0; }
+ fault_assert(D_80251D54, D_80251D6C, 0x14A, var_a3); var_a3 = (s32) arg0; }
   if (temp_v1 < ((s32) D_80280BFA))
   {
-    func_80228DE0(*__repair_home1, D_80256DE4 + (var_a3 * 0xB4));
+    copy_matrix(*__repair_home1, D_80256DE4 + (var_a3 * 0xB4));
   }
 }

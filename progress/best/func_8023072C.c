@@ -25,27 +25,18 @@ void func_8023072C(s32 arg0, u8 *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     u8 sp[256];
     s32 spE4;
     u8 sp88;
-    s32 sp7C;
-    s32 sp78;
-    s32 sp74;
-    s32 sp5C;
+    s32 sp78 ; s32 sp7C ;
+    s32 sp5C ; s32 sp74 ;
     M2C_UNK *var_s1;
     M2C_UNK *var_v0_3;
     M2C_UNK *var_v1_3;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_s1;
-    s32 temp_s1_2;
-    s32 temp_s1_3;
-    s32 temp_s1_4;
-    s32 var_a2;
-    s32 var_a2_2;
-    s32 var_s0;
-    s32 var_s3;
-    s32 var_s4;
-    s32 var_s5;
-    s32 var_s6;
+    s32 temp_a0_2 ; s32 temp_a0 ;
+    s32 temp_s1 ; s32 temp_a0_3 ;
+    s32 temp_s1_3 ; s32 temp_s1_2 ;
+    s32 var_a2 ; s32 temp_s1_4 ;
+    s32 var_s0 ; s32 var_a2_2 ;
+    s32 var_s4 ; s32 var_s3 ;
+    s32 var_s6 ; s32 var_s5 ;
     u8 *temp_a0_4;
     u8 *var_v0_2;
     u8 *var_v0_4;
@@ -64,8 +55,8 @@ void func_8023072C(s32 arg0, u8 *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     spE4 = 0;
     var_a3 = var_a1;
     if (var_a1 != 0) {
-        var_s6 = sp78;
         var_s5 = sp74;
+        var_s6 = sp78;
         var_s4 = sp7C;
 loop_2:
         if (var_s3 == 0) {

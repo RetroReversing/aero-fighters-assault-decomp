@@ -7,16 +7,20 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_80228CE0(void); /* matched callee */
+s32 func_80228CF0(void); /* matched callee */
+void func_80228D9C(void); /* matched callee */
 M2C_UNK func_80219500(f32, f32, M2C_UNK, M2C_UNK, f32, f32, s32, void *, void *); /* extern */
-M2C_UNK func_80228CE0();                            /* extern */
-s32 func_80228CF0();                                /* extern */
 M2C_UNK func_80228D0C(M2C_UNK *);                   /* extern */
-M2C_UNK func_80228D9C();                            /* extern */
 M2C_UNK func_80228F38(M2C_UNK *);                   /* extern */
 M2C_UNK func_8022A210(M2C_UNK *, f32, f32, f32);    /* extern */
 extern void *D_8024E710;
@@ -26,9 +30,7 @@ s32 func_802175F4(f32 arg0, f32 arg1, M2C_UNK arg2, M2C_UNK arg3, f32 arg4, f32 
     u8 sp[256];
     s16 sp116;
     s32 *sp108;
-    f32 spF8;
-    f32 spF4;
-    f32 spF0;
+    f32 spF0[3];
     M2C_UNK spC0;
     f32 temp_fs1;
     f32 temp_fv0;
@@ -64,15 +66,15 @@ loop_2:
             if (var_s3 == 0) {
                 temp_fv0 = M2C_FIELD(temp_s7, f32 *, 0x20) / arg7;
                 func_8022A210(&spC0, temp_fv0, temp_fv0, temp_fv0);
-                spF0 /= arg7;
-                var_ft2 = spF8 / arg7;
-                spF4 /= arg7;
+                spF0[0] /= arg7;
+                var_ft2 = spF0[2] / arg7;
+                spF0[1] /= arg7;
             } else {
-                var_ft2 = spF8 * temp_fs1;
-                spF0 *= temp_fs1;
-                spF4 *= temp_fs1;
+                var_ft2 = spF0[2] * temp_fs1;
+                spF0[0] *= temp_fs1;
+                spF0[1] *= temp_fs1;
             }
-            spF8 = var_ft2;
+            spF0[2] = var_ft2;
             func_80228D0C(&spC0);
             var_s2 += 1;
             if (var_s0 != 0) {

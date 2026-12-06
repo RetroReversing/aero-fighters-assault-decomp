@@ -138,10 +138,10 @@ block_22:
             var_a3_5 = D_8032AAF8;
         } else {
 block_27:
-            var_a3_5 = M2C_FIELD(&D_8032AA94, s32 *, 0x30);
+            var_a3_4 = M2C_FIELD(&D_8032AA94, s32 *, 0x30);
         }
         sp64 = temp_t2;
-        temp_v0_2 = func_80223FC4(temp_a2_5, var_a3_5, temp_a2_5, var_a3_5);
+        temp_v0_2 = func_80223FC4(temp_a2_5, var_a3_4, temp_a2_5, var_a3_4);
         if (sp67 != 0) {
             if (*arg2 == 9) {
                 if (func_802AEE00(D_8032B734) != 0) {

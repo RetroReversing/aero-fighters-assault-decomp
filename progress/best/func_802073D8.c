@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void copy_matrix(void *, void *); /* matched callee */
+void func_8022A4F4(void *, void *, void *); /* matched callee */
 s32 func_8020765C(void *, void *, void *, void *);  /* extern */
 M2C_UNK func_802076D8(s32, void *, void *, void *, void *, void *); /* extern */
 M2C_UNK func_80207C20(void **, u8 *);               /* extern */
-M2C_UNK func_80228DE0(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_8022A4F4(M2C_UNK *, s32, s32);         /* extern */
 extern void *D_8024E710;
 extern f32 D_80252B00;
 
@@ -30,9 +30,7 @@ void func_802073D8(u8 *arg0) {
     void *sp9C;
     void *sp98;
     u8 *sp94;
-    f32 sp8C;
-    f32 sp88;
-    f32 sp84;
+    f32 sp84[3];
     M2C_UNK sp54;
     u8 sp52;
     void *sp38;
@@ -62,7 +60,7 @@ void func_802073D8(u8 *arg0) {
     void *temp_t1;
     void *temp_v0_4;
 
-    func_80228DE0(&sp54, arg0 + 0x88);
+    copy_matrix(&sp54, arg0 + 0x88);
     var_s0 = 0;
     do {
         temp_v0 = arg0 + (var_s0 * 0xC);
@@ -71,9 +69,9 @@ void func_802073D8(u8 *arg0) {
         var_s0 = temp_t7;
     } while (temp_t7 < 6);
     var_s0_2 = 0;
-    sp88 = 0.0f;
-    sp84 = 0.0f;
-    sp8C = 0.0f;
+    sp84[1] = 0.0f;
+    sp84[0] = 0.0f;
+    sp84[2] = 0.0f;
     do {
         temp_v0_2 = arg0 + (var_s0_2 * 0xC);
         func_8022A4F4(&sp54, temp_v0_2 + 0x218, temp_v0_2 + 0x1D0);

@@ -1,5 +1,5 @@
 s32 func_802011D0();
-s32 func_80231C9C();
+s32 fault_assert();
 extern u8 D_80251F80[];
 extern s32 D_80256DE4;
 extern u16 D_80280BFA;
@@ -11,7 +11,7 @@ void func_80201F14(u8 arg0)
   if ((((s32) (((int) arg0) & 0xFF)) + 1) > D_80280BFA)
   {
     sp1C = (s32) (arg0 & 0xFF);
-    func_80231C9C("emitId < AUD_NEMITTERS", "_aobj.c", 0x20D, arg0 & 0xFF);
+    fault_assert("emitId < AUD_NEMITTERS", "_aobj.c", 0x20D, arg0 & 0xFF);
   }
   if (((s32) (arg0 & 0xFF)) < D_80280BFA)
   {

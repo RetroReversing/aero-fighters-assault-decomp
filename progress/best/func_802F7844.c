@@ -7,13 +7,17 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_8022331C(void); /* matched callee */
 M2C_UNK func_8021EC9C();                            /* extern */
-M2C_UNK func_8022331C();                            /* extern */
 M2C_UNK func_8022337C();                            /* extern */
 M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
 M2C_UNK func_8022342C(M2C_UNK);                     /* extern */
@@ -45,9 +49,11 @@ void func_802F7844(void *arg0) {
     func_8022342C(0x400000);
     func_802233EC(0x800000);
     temp_t6 = M2C_FIELD(arg0, u8 *, 4);
-    switch (temp_t6) {                              /* switch 1 */
+    switch (temp_t6) {
+    case 3:
         func_802EB44C(arg0);
         break;
+    case 4:
         var_v0 = 0;
         if (D_8032AA80 == 0xC) {
             var_v0 = 1;
@@ -58,10 +64,13 @@ void func_802F7844(void *arg0) {
             func_802EE150(arg0);
         }
         break;
+    case 12:
         func_802F26BC(arg0);
         break;
+    case 10:
         func_802EC6F8(arg0);
         break;
+    case 5:
         var_v0_2 = 0;
         if (D_8032AA80 == 0xC) {
             var_v0_2 = 1;
@@ -72,28 +81,34 @@ void func_802F7844(void *arg0) {
             func_802F2CE4(arg0);
         }
         break;
+    case 1:
         func_802F37A0(arg0);
         break;
+    case 2:
         temp_v0 = M2C_FIELD(arg0, s32 *, 0x1BC);
-        switch (temp_v0) {                          /* switch 2; irregular */
+        if (temp_v0 != 6) {
+            if (temp_v0 != 7) {
+                func_802F45CC(arg0);
+            } else {
+                func_802EB44C(arg0);
+            }
+        } else {
             func_802F45CC(arg0);
-            break;
-            func_802EB44C(arg0);
-            break;
-            func_802F45CC(arg0);
-            break;
         }
         break;
+    case 6:
         func_802F5FF0(arg0);
         break;
+    case 9:
         temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x1BC);
-        switch (temp_v0_2) {                        /* switch 3; irregular */
+        if (temp_v0_2 != 6) {
+            if (temp_v0_2 != 7) {
+                func_802ED2B8(arg0);
+            } else {
+                func_802ECEC8(arg0);
+            }
+        } else {
             func_802ECAD8(arg0);
-            break;
-            func_802ECEC8(arg0);
-            break;
-            func_802ED2B8(arg0);
-            break;
         }
         break;
     }

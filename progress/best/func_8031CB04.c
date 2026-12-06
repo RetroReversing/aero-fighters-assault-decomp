@@ -1,4 +1,4 @@
-void *func_802C676C(s32);
+void *SystemHeap_Malloc(s32);
 volatile unsigned int func_8031C3FC(void *);
 s32 func_8031CBD0(void *);
 extern s32 D_8032D8CC;
@@ -11,7 +11,7 @@ void *func_8031CB04(void *arg0)
   {
     var_a0 = arg0;
   }
-  if ((var_a0 != NULL) || ((temp_v0 = func_802C676C(0xF0), var_a0 = temp_v0, temp_v0 != NULL)))
+  if ((var_a0 != NULL) || ((temp_v0 = SystemHeap_Malloc(0xF0), var_a0 = temp_v0, temp_v0 != NULL)))
   {
     arg0 = var_a0;
     func_8031C3FC(var_a0);

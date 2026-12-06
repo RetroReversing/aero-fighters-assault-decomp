@@ -57,8 +57,8 @@ void func_8028AD9C(s8 *arg0, f32 arg1) {
     M2C_FIELD(arg0, f32 *, 0x44) = arg1;
     M2C_FIELD(arg0, f32 *, 0x48) = arg1;
     M2C_FIELD(arg0, f32 *, 0x4C) = arg1;
-    var_s5 = 0;
     var_s1 = arg0;
+    var_s5 = 0;
     var_s4 = arg0 + 0x1194;
     var_s3 = arg0 + 0x1248;
     var_s2 = arg0;

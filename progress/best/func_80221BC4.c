@@ -57,10 +57,8 @@ extern M2C_UNK func_8024AE70;
 extern M2C_UNK func_8024AF40;
 
 void func_80221BC4(void) {
-    s32 sp20;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_v1;
+    s32 temp_a0 ; s32 sp20 ;
+    s32 temp_v1 ; s32 temp_a0_2 ;
     u8 *temp_v0;
     u8 *temp_v0_2;
     void *temp_v0_3;
@@ -78,9 +76,8 @@ void func_80221BC4(void) {
     D_80273B90 = temp_v0_2 + 8;
     M2C_FIELD(temp_v0_2, s32 *, 4) = 0;
     M2C_FIELD(temp_v0_2, s32 *, 0) = 0xB8000000;
-    temp_a0 = (s32) (D_80273B90 - *(&D_80274390 + (D_8024E874 * 4))) >> 3;
-    D_8024E878 = temp_a0;
-    if (func_80231C58(temp_a0, "DL_NELEMENTS", &D_80280BE0) != 0) {
+    D_8024E878 = (s32) (D_80273B90 - *(&D_80274390 + (D_8024E874 * 4))) >> 3;
+    if (func_80231C58(D_8024E878, "DL_NELEMENTS", &D_80280BE0) != 0) {
         *(s32 *)0 = (s32)(0);
     }
     M2C_FIELD(D_802744BC, s32 *, 0xC) = (s32) *(&D_80274380 + (D_8024E874 * 4));
@@ -123,7 +120,7 @@ void func_80221BC4(void) {
     *(&D_8024E840 + (D_8024E874 * 4)) = (f32) func_80207130(0x67);
     func_80207210(0x67);
     func_8022D560(0, 0x2A);
-    D_8024E874 ^= 1;
+    do { D_8024E874 ^= 1; } while (0);
     D_8024E884 = -1;
     temp_v1 = D_8024E874 * 4;
     D_802744BC = (D_8024E874 * 0x58) + &D_802744C0;

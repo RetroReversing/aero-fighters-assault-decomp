@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802C679C(void *);                      /* extern */
+M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK func_80308654(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80315CF8(void *, M2C_UNK);             /* extern */
 M2C_UNK func_8031DCE0(void *, M2C_UNK);             /* extern */
@@ -29,7 +29,7 @@ void func_80303CBC(u8 *arg0, s32 arg1) {
         func_80315CF8(arg0 + 0x70, 2);
         func_80308654(arg0, 0);
         if (arg1 & 1) {
-            func_802C679C(arg0);
+            SystemHeap_Free(arg0);
         }
     }
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
-M2C_UNK func_80228DE0(void *, M2C_UNK *);           /* extern */
+M2C_UNK copy_matrix(void *, M2C_UNK *);           /* extern */
 void *func_802AED18(s32);                           /* extern */
 M2C_UNK func_802AFEC8(s32, void *, M2C_UNK);        /* extern */
 M2C_UNK func_802D2950(void *);                      /* extern */
@@ -127,7 +127,7 @@ void func_802E7914(u8 *arg0) {
     temp_v0_7 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
     temp_v1_6 = M2C_FIELD(temp_v0_7, M2C_UNK **, 0xD8);
     M2C_FIELD(temp_v1_6, M2C_UNK (**)(void *, M2C_UNK *), 0xAC)(M2C_FIELD(temp_v1_6, s16 *, 0xA8) + temp_v0_7, &sp58);
-    func_80228DE0(arg0 + 0x8F4, &sp58);
+    copy_matrix(arg0 + 0x8F4, &sp58);
     if (M2C_FIELD(arg0, s32 *, 0xF0) == 5) {
         func_802AFEC8(D_8032B734, arg0, 5);
     } else {

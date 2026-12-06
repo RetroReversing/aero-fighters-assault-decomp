@@ -72,7 +72,7 @@ void func_8021BB84(void) {
     var_s0_2 = 0;
     if ((s32) M2C_FIELD(&D_80280BC0, u16 *, 0x2A) > 0) {
         do {
-            *(s32 *)(D_8025C3EC + var_s1) = 0;
+            * ( s8 * ) ( D_8025C3EC + var_s1 ) = 0 ;
             var_s1 += 1;
         } while (var_s1 < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x2A));
         var_s1 = 0;

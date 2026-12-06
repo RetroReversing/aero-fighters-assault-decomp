@@ -21,7 +21,7 @@ M2C_UNK func_802FA1D4(s32);                         /* extern */
 
 void func_802FEA2C(void *arg0) {
     void *temp_12;
-    do { func_8029025C(M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x78, 3); } while (0);
+    do { func_8029025C(M2C_FIELD(arg0, s8 **, 0x14) + 0x78, 3); } while (0);
     func_802FA1D4(M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x10);
     temp_12 = M2C_FIELD(arg0, M2C_UNK **, 0x14);
     M2C_FIELD(temp_12, s32 *, 0x7168) = -1;

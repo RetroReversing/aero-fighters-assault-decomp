@@ -1,4 +1,4 @@
-void *func_802C676C();
+void *SystemHeap_Malloc();
 extern s32 D_80347650;
 extern f32 D_803476A0;
 void *func_8031A4DC(void *arg0)
@@ -10,14 +10,14 @@ void *func_8031A4DC(void *arg0)
   void *var_a1;
   __base_D_803476A0 = &D_803476A0;
   var_a1 = arg0;
-  if ((arg0 != NULL) || ((temp_v0 = func_802C676C(0xB4), var_a1 = temp_v0, temp_v0 != NULL)))
+  if ((arg0 != NULL) || ((temp_v0 = SystemHeap_Malloc(0xB4), var_a1 = temp_v0, temp_v0 != NULL)))
   {
     *((s32 **) (0xB0 + ((char *) var_a1))) = &D_80347650;
     if (var_a1 == ((void *) (-0x44)))
     {
       arg0 = var_a1;
-      func_802C676C(0xC, var_a1);
- var_a1 = arg0; } if (var_a1 == ((void *) (-0x50))) { arg0 = var_a1; func_802C676C(0xC, var_a1); var_a1 = arg0; } *((s16 *) (((char *) var_a1) + 0x68)) = -2; *((s16 *) (((char *) var_a1) + 0x88)) = 1; *((s8 *) (((char *) var_a1) + 0xAC)) = 0; temp_ft2 = (s32) (1.0f * 255.0f); *((s16 *) (((char *) var_a1) + 0x86)) = 0;
+      SystemHeap_Malloc(0xC, var_a1);
+ var_a1 = arg0; } if (var_a1 == ((void *) (-0x50))) { arg0 = var_a1; SystemHeap_Malloc(0xC, var_a1); var_a1 = arg0; } *((s16 *) (((char *) var_a1) + 0x68)) = -2; *((s16 *) (((char *) var_a1) + 0x88)) = 1; *((s8 *) (((char *) var_a1) + 0xAC)) = 0; temp_ft2 = (s32) (1.0f * 255.0f); *((s16 *) (((char *) var_a1) + 0x86)) = 0;
     *((s16 *) (((char *) var_a1) + 0x70)) = 0x14;
     temp_ft4 = (s32) (0.0f * 255.0f);
     *((s8 *) (((char *) var_a1) + 0x74)) = 0;

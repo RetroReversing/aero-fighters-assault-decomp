@@ -27,9 +27,11 @@ void func_802A65B4(u8 *arg0) {
 
     temp_a1 = arg0 + 0x365C;
     if (M2C_FIELD(arg0, f32 *, 0x32A8) < M2C_FIELD(arg0, f32 *, 0x32B4)) {
+        u8 temp;
         p = arg0;
         __base_D_8032AA80 = &D_8032AA80;
-        if ((*__base_D_8032AA80) == 0xC) {
+        temp = *__base_D_8032AA80;
+        if (temp == 0xC) {
             M2C_FIELD(p, f32 *, 0x32B4) = 1.0f;
         }
         sp2C = (s32) (*__base_D_8032AA80);

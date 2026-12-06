@@ -31,23 +31,25 @@ extern M2C_UNK D_8032918C;
 extern M2C_UNK D_80329194;
 
 void func_802FC35C(u8 *arg0) {
-    M2C_UNK sp80;
-    M2C_UNK sp40;
+    s32 sp80[16];
+    s32 sp40[16];
     s16 temp_v0;
     s16 temp_v0_2;
+    s16 temp;
 
     func_8022331C();
-    func_8022A848(&sp80, 0x41800000, 0x43980000, 0x41800000, 224.0f);
-    func_80221B2C(&sp80);
-    math_mtx4Identity(&sp40);
-    func_8022149C(&sp40);
+    func_8022A848(sp80, 0x41800000, 0x43980000, 0x41800000, 224.0f);
+    func_80221B2C(sp80);
+    math_mtx4Identity(sp40);
+    func_8022149C(sp40);
     func_802233EC(0xC20000);
     func_802CEE34(0x19, 0x70, 0x126, 0x81, 0, 0, 0, 0xFF);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8021E66C(0);
     func_8021E87C(0x52, 0x74, &D_80329194);
     func_802CEE34(0xB9, 0x98, 0x122, 0xC5, 0, 0, 0, 0xCC);
-    temp_v0 = M2C_FIELD(arg0, s16 *, 4);
+    temp = M2C_FIELD(arg0, s16 *, 4);
+    temp_v0 = temp;
     if (temp_v0 == 1) {
         func_8023413C(M2C_FIELD(arg0, s32 *, 0xC));
         if (M2C_FIELD(arg0, s32 *, 0xB4) != M2C_FIELD(arg0, s16 *, 0xAA)) {

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_80228DE0();
+s32 copy_matrix();
 
 void func_802D1A80(s32 arg0, s32 arg1) {
-    func_80228DE0(arg1, arg0 + 0x2C);
+    copy_matrix(arg1, arg0 + 0x2C);
 }

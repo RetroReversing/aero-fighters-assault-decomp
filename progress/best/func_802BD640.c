@@ -253,8 +253,8 @@ block_41:
             func_80200B20(M2C_FIELD(arg0, s32 *, 4), 0x4C, M2C_FIELD(arg0, f32 *, 0x2A0));
             func_80200B20(M2C_FIELD(arg0, s32 *, 4), 0x4D, M2C_FIELD(arg0, f32 *, 0x2A0));
         }
-        temp_v0_7 = M2C_FIELD(arg0, u8 *, 0x28C);
-        if (temp_v0_7 == 2) {
+        temp_v0_6 = M2C_FIELD(arg0, u8 *, 0x28C);
+        if (temp_v0_6 == 2) {
             M2C_FIELD(arg0, f32 *, 0x298) = (f32) (M2C_FIELD(arg0, f32 *, 0x298) + (D_80341A44 * sp34C));
             if (M2C_FIELD(arg0, f32 *, 0x298) > 1.0f) {
                 M2C_FIELD(arg0, u8 *, 0x28F) = 1U;
@@ -270,7 +270,7 @@ block_41:
                 D_803268C4 = 1;
             }
             func_80200B20(M2C_FIELD(arg0, s32 *, 0xE14), 0x4B, M2C_FIELD(arg0, f32 *, 0x298));
-        } else if (temp_v0_7 == 3) {
+        } else if (temp_v0_6 == 3) {
             M2C_FIELD(arg0, f32 *, 0x298) = (f32) (M2C_FIELD(arg0, f32 *, 0x298) - (D_80341A48 * sp34C));
             if (M2C_FIELD(arg0, f32 *, 0x298) < 0.0f) {
                 M2C_FIELD(arg0, u8 *, 0x28F) = 0U;

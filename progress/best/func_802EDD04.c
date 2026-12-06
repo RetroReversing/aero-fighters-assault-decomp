@@ -34,14 +34,14 @@ extern f64 D_803442E8;
 void func_802EDD04(s32 arg0) {
 int *__repair_home0 = &arg0;
 
-    M2C_UNK sp30;
+    s32 sp30[15];
 
     func_8022331C();
-    math_mtx4Identity(&sp30);
-    func_8022A848(&sp30, 0x41800000, 0x43980000, 0x41800000, 224.0f);
-    func_80221B2C(&sp30);
-    math_mtx4Identity(&sp30);
-    func_8022149C(&sp30);
+    math_mtx4Identity(sp30);
+    func_8022A848(sp30, 0x41800000, 0x43980000, 0x41800000, 224.0f);
+    func_80221B2C(sp30);
+    math_mtx4Identity(sp30);
+    func_8022149C(sp30);
     func_802233EC(0x20000);
     func_8021F4E4();
     func_8021F35C(0x19, 0xC8, 0, 0, 0, 0xFF, 0xCA, 7, 0xFF);

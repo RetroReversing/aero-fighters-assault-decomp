@@ -20,13 +20,15 @@ M2C_UNK func_802F71A0(s32, M2C_UNK);                /* extern */
 M2C_UNK func_8030CAA4(u8);                          /* extern */
 extern u8 D_8032AA80;
 
-void func_802B26B0(u8 *arg0, f32 arg1) {
+void func_802B26B0(u8 *arg0, f32 arg1, f32 unused_parameter) {
     void *sp2C;
     u8 temp_v0;
     void *temp_a1;
     u8 *temp_v0_2;
+    u8 temp;
 
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0xEDB6);
+    temp = M2C_FIELD(arg0, u8 *, 0xEDB6);
+    temp_v0 = temp;
     temp_a1 = arg0 + 0x70;
     if (temp_v0 != 0xA) {
         if (temp_v0 != 0xC) {

@@ -108,19 +108,19 @@ void func_8020DB78(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, f32 arg4, f32 arg5, f
     u16 *var_a1;
     u16 *var_a1_3;
     u16 *var_a1_9;
-    u16 temp_a2_2;
-    u16 temp_t0;
-    u16 temp_t0_2;
-    u16 temp_t0_3;
-    u16 temp_t4_2;
-    u16 temp_t7_2;
-    u16 temp_v0;
-    u16 temp_v1_2;
-    u16 var_a2;
-    u16 var_a2_2;
-    u16 var_a2_3;
-    u16 var_v0_3;
-    u16 var_v1;
+    s32 temp_a2_2 ;
+    s32 temp_t0 ;
+    s32 temp_t0_2 ;
+    s32 temp_t0_3 ;
+    s32 temp_t4_2 ;
+    s32 temp_t7_2 ;
+    s32 temp_v0 ;
+    s32 temp_v1_2 ;
+    s32 var_a2 ;
+    s32 var_a2_2 ;
+    s32 var_a2_3 ;
+    s32 var_v0_3 ;
+    s32 var_v1 ;
     u8 *temp_a0_2;
     u8 *temp_a0_3;
     u8 *temp_a0_4;
@@ -217,12 +217,12 @@ block_15:
                         temp_ft4 = (f32) ((s32) (temp_a2_2 & 0x7C0) >> 6);
                         temp_ft0 = (f32) ((s32) (temp_a2_2 & 0xF800) >> 0xB) * arg4;
                         temp_t3 = temp_a2_2 & 1;
-                        temp_t0 = M2C_FIELD(var_a1_2, u16 *, 6);
+                        temp_a2_2 = M2C_FIELD(var_a1_2, u16 *, 6);
                         var_a1_2 += 8;
                         M2C_FIELD(var_a1_2, s16 *, -8) = (s16) (temp_t3 | ((s32) temp_ft0 << 0xB) | ((s32) (temp_ft4 * arg5) << 6) | ((s32) ((f32) temp_ft3 * arg6) * 2));
                         M2C_FIELD(var_a1_2, s16 *, -6) = (s16) ((temp_v0 & 1) | ((s32) ((f32) ((s32) (temp_v0 & 0xF800) >> 0xB) * arg4) << 0xB) | ((s32) ((f32) ((s32) (temp_v0 & 0x7C0) >> 6) * arg5) << 6) | ((s32) ((f32) ((s32) (temp_v0 & 0x3E) >> 1) * arg6) * 2));
                         M2C_FIELD(var_a1_2, s16 *, -4) = (s16) ((temp_v1_2 & 1) | ((s32) ((f32) ((s32) (temp_v1_2 & 0xF800) >> 0xB) * arg4) << 0xB) | ((s32) ((f32) ((s32) (temp_v1_2 & 0x7C0) >> 6) * arg5) << 6) | ((s32) ((f32) ((s32) (temp_v1_2 & 0x3E) >> 1) * arg6) * 2));
-                        M2C_FIELD(var_a1_2, s16 *, -2) = (s16) ((temp_t0 & 1) | ((s32) ((f32) ((s32) (temp_t0 & 0xF800) >> 0xB) * arg4) << 0xB) | ((s32) ((f32) ((s32) (temp_t0 & 0x7C0) >> 6) * arg5) << 6) | ((s32) ((f32) ((s32) (temp_t0 & 0x3E) >> 1) * arg6) * 2));
+                        M2C_FIELD(var_a1_2, s16 *, -2) = (s16) ((temp_a2_2 & 1) | ((s32) ((f32) ((s32) (temp_a2_2 & 0xF800) >> 0xB) * arg4) << 0xB) | ((s32) ((f32) ((s32) (temp_a2_2 & 0x7C0) >> 6) * arg5) << 6) | ((s32) ((f32) ((s32) (temp_a2_2 & 0x3E) >> 1) * arg6) * 2));
                     } while (var_a1_2 != ((temp_v1 * 2) + arg3));
                 }
             }

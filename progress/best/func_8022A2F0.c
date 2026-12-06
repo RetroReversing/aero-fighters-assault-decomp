@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80228DE0(void *, void *); /* matched callee */
+void copy_matrix(void *, void *); /* matched callee */
 M2C_UNK func_8022A0D0(M2C_UNK *, f32, f32, f32);    /* extern */
 
 void func_8022A2F0(void *arg0, u8 *arg1) {
@@ -43,7 +43,7 @@ void func_8022A2F0(void *arg0, u8 *arg1) {
     u8 *var_v0;
     u8 *var_v0_2;
 
-    func_80228DE0(&sp50, arg1);
+    copy_matrix(&sp50, arg1);
     var_t0 = 0;
     do {
         var_a2 = 0;
@@ -102,5 +102,5 @@ if (var_a2 != var_t0) goto __repair_rows;
     sp84 = 0.0f;
     sp88 = 0.0f;
     func_8022A0D0(&sp50, -M2C_FIELD(arg1, f32 *, 0x30), -M2C_FIELD(arg1, f32 *, 0x34), -M2C_FIELD(arg1, f32 *, 0x38));
-    func_80228DE0(arg0, &sp50);
+    copy_matrix(arg0, &sp50);
 }

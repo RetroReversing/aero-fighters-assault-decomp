@@ -26,7 +26,7 @@ s32 func_8028FA98(u8 *arg0) {
 
     do { temp = arg0 + (2 * 0x3A); } while (0);
     temp_a1 = temp;
-    temp4 = (*(u8 *)((s8 *)arg0 + 0x1DB)) + (*(u8 *)((s8 *)arg0 + 0x215)) + (*(u8 *)((s8 *)temp_a1 + 0x1DB));
+    temp4 = (*(u8 *)((s8 *)arg0 + 0x1DB)) + ((*(u8 *)((s8 *)arg0 + 0x215)) + (*(u8 *)((s8 *)temp_a1 + 0x1DB)));
     temp3 = temp4 + (*(u8 *)((s8 *)temp_a1 + 0x215));
     temp2 = temp3 + (*(u8 *)((s8 *)temp_a1 + 0x24F));
     if ((temp2 + (*(u8 *)((s8 *)temp_a1 + 0x289))) > 0) {

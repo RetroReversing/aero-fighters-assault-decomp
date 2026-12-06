@@ -32,9 +32,9 @@ s32 func_80305A38(void *arg0, M2C_UNK arg1, M2C_UNK arg2, u32 arg3) {
     case 2:
     case 5:
         var_fv0 = func_80316B10(arg2, arg1, arg0, 0x40000000, arg2, arg1);
-block_17:
         var_fv1 = var_fv0;
         break;
+
     case 8:
         if (M2C_FIELD(arg0, f32 *, 0xC30) > 0.0f) {
             temp_fv0 = func_80316B10(arg2, arg1, arg0, 0x40800000, arg2, arg1);
@@ -47,6 +47,7 @@ block_17:
             }
         }
         break;
+
     case 10:
         if (M2C_FIELD(arg0, f32 *, 0xC2C) > 0.0f) {
             temp_fv0_2 = func_80316B10(arg2, arg1, arg0, 0x40800000, arg2, arg1);
@@ -59,6 +60,7 @@ block_17:
             }
         }
         break;
+
     case 3:
         if (M2C_FIELD(arg0, f32 *, 0xC38) > 0.0f) {
             temp_fv0_3 = func_80316B10(arg2, arg1, arg0, 0x40400000, arg2, arg1);
@@ -71,6 +73,7 @@ block_17:
             }
         }
         break;
+
     case 6:
         if (M2C_FIELD(arg0, f32 *, 0xC34) > 0.0f) {
             temp_fv0_4 = func_80316B10(arg2, arg1, arg0, 0x40400000, arg2, arg1);
@@ -83,16 +86,21 @@ block_17:
             }
         }
         break;
+
     case 1:
         var_fv0 = func_80316B10(arg2, arg1, arg0, 0x3F800000, arg2, arg1);
-        goto block_17;
+        var_fv1 = var_fv0;
+        break;
+
     case 12:
     case 13:
     case 14:
     case 15:
         var_fv0 = func_80316B10(arg2, arg1, arg0, 0x40000000, arg2, arg1);
-        goto block_17;
-    }
+        var_fv1 = var_fv0;
+        break;
+
+}
     M2C_FIELD(arg0, f32 *, 0x4C) = (f32) (M2C_FIELD(arg0, f32 *, 0x4C) - var_fv1);
     if (M2C_FIELD(arg0, f32 *, 0x4C) < 1.0f) {
         M2C_FIELD(arg0, f32 *, 0x4C) = 1.0f;

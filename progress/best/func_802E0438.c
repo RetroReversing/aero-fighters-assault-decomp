@@ -63,7 +63,9 @@ void func_802E0438(void *arg0, s32 arg1, s32 arg2) {
     temp_v1_4 = M2C_FIELD(temp_v0_4, M2C_UNK **, 0xD8);
     M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(temp_v1_4, f32 (**)(void *), 0x44)(M2C_FIELD(temp_v1_4, s16 *, 0x40) + temp_v0_4);
     if (M2C_FIELD(arg0, f32 *, 0x98) == -1.0f) {
-        M2C_FIELD(arg0, f32 *, 0x98) = (f32) D_80343CD0;
+        f32 temp;
+        temp = (f32) D_80343CD0;
+        M2C_FIELD(arg0, f32 *, 0x98) = temp;
         M2C_FIELD(arg0, f32 *, 0x5CC) = 800.0f;
     }
     if ((M2C_FIELD(arg0, u8 *, 0x24) == 0) && (M2C_FIELD(arg0, f32 *, 0xA8) > 0.0f) && (M2C_FIELD(arg0, f32 *, 0x4C) > 0.0f)) {

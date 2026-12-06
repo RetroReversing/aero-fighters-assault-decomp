@@ -22,7 +22,7 @@ M2C_UNK func_8022331C();                            /* extern */
 M2C_UNK func_8022337C();                            /* extern */
 M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
 M2C_UNK func_8022342C(M2C_UNK);                     /* extern */
-M2C_UNK func_80228DE0(f32 *, s32);                  /* extern */
+M2C_UNK copy_matrix(f32 *, s32);                  /* extern */
 M2C_UNK func_8023413C(s32);                         /* extern */
 M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 s32 func_802AEDD4(void *, M2C_UNK);                 /* extern */
@@ -113,7 +113,7 @@ void func_802B6664(void *arg0, s32 arg1) {
         func_8022331C();
         func_802233EC(0x800000);
         func_8022342C(0x400000);
-        func_80228DE0(&sp90, M2C_FIELD(arg0, M2C_UNK **, 0) + 0x7174);
+        copy_matrix(&sp90, M2C_FIELD(arg0, M2C_UNK **, 0) + 0x7174);
         math_mtx4Identity(&spD0);
         spD0 = sp90;
         func_802233EC(0xFFF);

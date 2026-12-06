@@ -1,4 +1,4 @@
-s32 func_8023EDC0();
+s32 osContStartReadData();
 s32 osContGetReadData();
 s32 osRecvMesg();
 extern s32 D_80278740;
@@ -17,7 +17,7 @@ s32 func_80231848(void *arg0, s32 arg1)
   {
     return 0;
   }
-  if (func_8023EDC0(D_80280C58) & (~4))
+  if (osContStartReadData(D_80280C58) & (~4))
   {
     temp_t8 = (*((s32 *) (((char *) arg0) + 0x10))) & 0xFFFFFFFFFFFFFFFFu;
     *((s32 *) (((char *) arg0) + 0x10)) = 0;

@@ -92,6 +92,7 @@ void func_802BF998(u8 *arg0) {
     void *temp_v1_6;
     void *temp_v1_7;
     void *temp_v1_8;
+    M2C_UNK *temp;
 
     D_803268C4 = 0;
     D_803268C8 = 0;
@@ -156,7 +157,8 @@ void func_802BF998(u8 *arg0) {
     M2C_FIELD(arg0, f32 *, 0xF2C) = 0.0f;
     func_80200B20(M2C_FIELD(arg0, s32 *, 0xF20), 0x4E, M2C_FIELD(arg0, M2C_UNK32 *, 0x298));
     func_80200B20(M2C_FIELD(arg0, s32 *, 0xF24), 0x4F, M2C_FIELD(arg0, M2C_UNK32 *, 0x298));
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x27C);
+    temp = M2C_FIELD(arg0, M2C_UNK **, 0x27C);
+    temp_v1 = temp;
     temp_v0_7 = arg0 + 0x1A4;
     M2C_FIELD(arg0, M2C_UNK **, 0xC) = temp_v0_7;
     sp34 = temp_v0_7;

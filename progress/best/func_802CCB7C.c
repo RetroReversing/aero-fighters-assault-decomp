@@ -7,27 +7,33 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
 s32 func_80223FC4();
-s32 func_802B183C();
+void func_802B183C();
+s32 func_802CD1F4();
 s32 func_802CA0CC();
 s32 func_802CB998();
-s32 func_802CD1F4();
 extern s8 D_8032AA80;
 
 s32 func_802CCB7C(void *arg0) {
     u8 sp1F;
     s32 var_v1;
+    u8 temp_t7;
 
     sp1F = 1;
-    var_v1 = 1;
     func_802CB998(arg0, 1);
+    var_v1 = 1;
     if ((func_80223FC4(0, 0x1000) != 0) || (sp1F = 1, var_v1 = 1, (func_80223FC4(0, 0x8000) != 0))) {
-        switch (((*(u8 *)((s8 *)arg0 + 0x1B)))) {
+        temp_t7 = M2C_FIELD(arg0, u8 *, 0x1B);
+        switch (temp_t7) {
         case 0:
             D_8032AA80 = 0x10;
             var_v1 = 0;
@@ -78,13 +84,13 @@ s32 func_802CCB7C(void *arg0) {
         var_v1 = 1;
         if (func_80223FC4(0, 0x4000) != 0) {
             sp1F = 1;
-            func_802B183C((*(s32 *)((s8 *)arg0 + 8)));
+            func_802B183C(M2C_FIELD(arg0, s32 *, 8));
             func_802CA0CC(arg0);
             var_v1 = 1;
         }
     }
     if (var_v1 == 0) {
-        func_802B183C((*(s32 *)((s8 *)arg0 + 8)));
+        func_802B183C(M2C_FIELD(arg0, s32 *, 8));
         var_v1 = func_802CD1F4(arg0, 8) & 0xFF;
     }
     return var_v1 & 0xFF;

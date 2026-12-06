@@ -1,4 +1,4 @@
-s32 func_80228DE0(void *, f32 *);
+s32 copy_matrix(void *, f32 *);
 f32 func_803003A4(f32, f32);
 extern f32 D_80342A6C;
 void func_802D0154(void *arg0, f32 arg1, volatile unsigned char arg2)
@@ -76,7 +76,7 @@ void func_802D0154(void *arg0, f32 arg1, volatile unsigned char arg2)
 
       do
       {
-        func_80228DE0(arg0, sp20);
+        copy_matrix(arg0, sp20);
       }
       while (0);
     }

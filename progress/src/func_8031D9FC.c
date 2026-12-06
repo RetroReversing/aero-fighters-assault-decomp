@@ -1,12 +1,12 @@
 /* identical to func_8031D8D0 (matched), with its names changed by decompdecomp */
-void *func_802C676C(s32);
+void *SystemHeap_Malloc(s32);
 s32 func_8031C3FC(void *);
 s32 func_8031DACC(void *);
 extern s32 D_80335ADC;
 extern f32 D_803477FC;
 
 void *func_8031D9FC(void *arg0) {
-    if ((arg0 != NULL) || ((arg0 = func_802C676C(0xF0), arg0 != NULL))) {
+    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xF0), arg0 != NULL))) {
         func_8031C3FC(arg0);
         *(s32 *)((s8 *)arg0 + 0xB4) = 0;
         *(s16 *)((s8 *)arg0 + 0xBC) = 8;

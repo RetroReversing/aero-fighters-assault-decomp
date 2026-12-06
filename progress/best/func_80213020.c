@@ -46,8 +46,10 @@ s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     f32 var_fv1_2;
     f32 var_fv1_3;
     f32 var_fv1_4;
+    f32 temp;
 
-    sp74[0] = arg7 - arg4;
+    temp = arg7 - arg4;
+    sp74[0] = temp;
     sp74[1] = arg8 - arg5;
     sp74[2] = arg9 - arg6;
     sp80[0] = arg10 - arg4;

@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802C676C();
+void *SystemHeap_Malloc();
 
 void *func_80303590(void *arg0) {
     void *temp_v0;
     
-    if ((arg0 != NULL) || (temp_v0 = func_802C676C(0x18), arg0 = temp_v0, (temp_v0 != NULL))) {
+    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x18), arg0 = temp_v0, (temp_v0 != NULL))) {
         M2C_FIELD(arg0, s32 *, 0) = 0x1E;
         M2C_FIELD(arg0, u8 *, 4) = 0xFF;
         M2C_FIELD(arg0, s8 *, 0x10) = 0;

@@ -1,4 +1,4 @@
-s32 func_80228DE0();
+s32 copy_matrix();
 s32 func_802297A8();
 s32 func_80231A24();
 extern s32 D_802508C0;
@@ -18,7 +18,7 @@ void func_80228D0C(s32 arg0)
   }
   if (temp_v0 == 0)
   {
-    func_80228DE0(D_80275E60 + ((temp_v0 << 4) << 2), arg0);
+    copy_matrix(D_80275E60 + ((temp_v0 << 4) << 2), arg0);
     return;
   }
   arg0 = D_80275E60 + ((temp_v0 << 5) << 1);

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_8028BF0C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802C4950(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C679C(void *);                      /* extern */
+M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK func_803058CC();                            /* extern */
 extern M2C_UNK D_80345FD0;
 
@@ -33,7 +33,7 @@ void func_8030573C(u8 *arg0, s32 arg1) {
         func_802C4950(arg0 + 0x448, 2);
         func_8028BF0C(arg0, 0);
         if (arg1 & 1) {
-            func_802C679C(arg0);
+            SystemHeap_Free(arg0);
         }
     }
 }

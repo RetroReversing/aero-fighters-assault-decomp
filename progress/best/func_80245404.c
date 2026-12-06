@@ -21,19 +21,14 @@ s32 func_802456A0();                                /* extern */
 s32 func_80245710(s32, s32, s32, void *);           /* extern */
 s32 func_80246660(s32, s32, s32, void *, s32);      /* extern */
 
-s32 func_80245404(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+s32 func_80245404(void *arg0, u8 *arg1, u8 arg2, s32 arg3) {
 int *__repair_home3 = &arg3;
 
-    s32 sp40;
-    s32 sp38;
-    s32 temp_s0;
-    s32 temp_s1;
-    s32 temp_s4;
-    s32 temp_v0;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s0_3;
-    s32 var_s0_4;
+    s32 sp38 ; s32 sp40 ;
+    s32 temp_s1 ; s32 temp_s0 ;
+    s32 temp_v0 ; s32 temp_s4 ;
+    s32 var_s0_2 ; s32 var_s0 ;
+    s32 var_s0_4 ; s32 var_s0_3 ;
     s32 var_v0;
     u8 temp_v0_2;
     u8 *var_s1;
@@ -42,7 +37,7 @@ int *__repair_home3 = &arg3;
     u8 *var_s1_4;
 
     temp_s0 = (*__repair_home3) & 0xFF;
-    temp_s1 = arg2 & 0xFF;
+    temp_s1 = arg2;
     if (M2C_FIELD(arg0, u8 *, 0x65) != 0) {
         M2C_FIELD(arg0, u8 *, 0x65) = 0U;
         temp_v0 = func_802456A0();

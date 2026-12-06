@@ -1,4 +1,4 @@
-extern void func_80228DE0(void *arg0, void *arg1);
+extern void copy_matrix(void *arg0, void *arg1);
 extern void math_mtx4Identity(f32 *arg0);
 
 s32 func_8028B070(s8 *arg0, s32 arg1, f32 arg2) {
@@ -25,7 +25,7 @@ s32 func_8028B070(s8 *arg0, s32 arg1, f32 arg2) {
             sp60[13] = *(f32 *)(temp_v0 + 0x124C);
             temp_fv0 = *(f32 *)(arg0 + 0x12FC);
             sp60[14] = *(f32 *)(temp_v0 + 0x1250) - (var_fs0 * *(f32 *)(arg0 + 0x1300) * temp_fv0 * temp_fv0);
-            func_80228DE0(var_s0 + 0xF4, sp60);
+            copy_matrix(var_s0 + 0xF4, sp60);
             var_s3 = var_s0 + 0xF0;
             *(s8 *)(var_s3 + 0xAC) = 1;
         }

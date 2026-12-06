@@ -6,8 +6,8 @@
 - **Compiler:** ido-7.1
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1420 matching function(s), 1398 best attempt(s)
-- **Completion:** 1,420 / 2,819 functions (50.4%). 191 set aside, excluded from completion.
+- **Progress:** 1506 matching function(s), 1312 best attempt(s)
+- **Completion:** 1,506 / 2,819 functions (53.4%). 191 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)
@@ -24,7 +24,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 1,420 of 3,010 functions in C |
+| The game's code in C | ⬜ in progress | 1,506 of 3,010 functions in C |
 | Compiles for a PC | ⬜ in progress | not checked yet |
 | Links for a PC | ⬜ in progress | not checked yet |
 | Assets extracted | ⬜ in progress | 8 resources mapped |

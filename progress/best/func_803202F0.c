@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_802C676C();
+s32 SystemHeap_Malloc();
 s32 func_8031CC18();
 s32 func_8031CEA0();
 
@@ -21,7 +21,7 @@ s32 func_803202F0(s32 arg0) {
     s32 var_a1;
 
     var_a1 = arg0;
-    if ((arg0 != 0) || (temp_v0 = func_802C676C(0x310), var_a1 = temp_v0, (temp_v0 != 0))) {
+    if ((arg0 != 0) || (temp_v0 = SystemHeap_Malloc(0x310), var_a1 = temp_v0, (temp_v0 != 0))) {
         arg0 = var_a1;
         func_8031CC18(var_a1);
         func_8031CEA0(arg0 + 0xF0, arg0);

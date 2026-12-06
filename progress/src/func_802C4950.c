@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802C679C(s32);                         /* extern */
+M2C_UNK SystemHeap_Free(s32);                         /* extern */
 M2C_UNK func_803116AC(s32, M2C_UNK, s32);           /* extern */
 
 void func_802C4950(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         func_803116AC(arg0 + 0x10C, 2, arg0);
         if (arg1 & 1) {
-            func_802C679C(arg0);
+            SystemHeap_Free(arg0);
         }
     }
 }

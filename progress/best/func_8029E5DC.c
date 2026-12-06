@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802C676C(M2C_UNK);                       /* extern */
+void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
 M2C_UNK func_8031C530(void *);                      /* extern */
 M2C_UNK func_8031DC5C(void *);                      /* extern */
 M2C_UNK func_80320BB8(void *);                      /* extern */
@@ -27,7 +27,7 @@ void *func_8029E5DC(void *arg0) {
     u8 *var_s0;
 
     var_s0 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = func_802C676C(0x320), var_s0 = temp_v0, (temp_v0 != NULL))) {
+    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x320), var_s0 = temp_v0, (temp_v0 != NULL))) {
         func_80320BB8(var_s0);
         M2C_FIELD(var_s0, M2C_UNK **, 0x7C) = &D_803406B0;
         func_8031C530(var_s0 + 0x104);

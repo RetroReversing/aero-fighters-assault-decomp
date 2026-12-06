@@ -16,40 +16,42 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021B4B0(u8 *arg0, s32, s32); /* extern */
-s32 math_mtx4Identity(f32, f32, void *, void *, void *); /* extern */
+void math_mtx4Identity(float *); /* matched callee */
+M2C_UNK func_8021B4B0(s32, M2C_UNK, f32 *, void *); /* extern */
 
 void func_802D4F90(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
-    void *sp1C;
+    f32 *sp1C;
     s32 sp18;
+    f32 *temp_a2;
     s32 temp_t0;
     s32 temp_v1;
-    void *temp_a2;
     void *temp_v0;
+    s32 temp;
 
-    temp_v1 = arg1 + 1;
-    if ((*(s32 *)((s8 *)arg0 + 0xDC)) < temp_v1) {
-        (*(s32 *)((s8 *)arg0 + 0xDC)) = temp_v1;
+    temp = arg1 + 1;
+    temp_v1 = temp;
+    if (M2C_FIELD(arg0, s32 *, 0xDC) < temp_v1) {
+        M2C_FIELD(arg0, s32 *, 0xDC) = temp_v1;
     }
     temp_t0 = arg1 * 0xC;
     temp_v0 = arg0 + temp_t0;
-    (*(f32 *)((s8 *)temp_v0 + 0xE0)) = arg2;
-    (*(f32 *)((s8 *)temp_v0 + 0xE4)) = arg3;
-    (*(f32 *)((s8 *)temp_v0 + 0xE8)) = arg4;
+    M2C_FIELD(temp_v0, f32 *, 0xE0) = arg2;
+    M2C_FIELD(temp_v0, f32 *, 0xE4) = arg3;
+    M2C_FIELD(temp_v0, f32 *, 0xE8) = arg4;
     if (temp_v1 == 1) {
         temp_a2 = arg0 + 0x2C;
         sp1C = temp_a2;
         sp18 = temp_t0;
-        math_mtx4Identity(arg2, arg3, temp_a2, temp_a2, arg0);
-        (*(f32 *)((s8 *)arg0 + 0x5C)) = (f32) (*(f32 *)((s8 *)arg0 + 0xE0));
-        (*(f32 *)((s8 *)arg0 + 0x60)) = (f32) (*(f32 *)((s8 *)arg0 + 0xE4));
-        (*(f32 *)((s8 *)arg0 + 0x64)) = (f32) (*(f32 *)((s8 *)arg0 + 0xE8));
-        func_8021B4B0(arg0, (*(s32 *)((s8 *)arg0 + 0)), 0);
+        math_mtx4Identity(temp_a2);
+        M2C_FIELD(arg0, f32 *, 0x5C) = (f32) M2C_FIELD(arg0, f32 *, 0xE0);
+        M2C_FIELD(arg0, f32 *, 0x60) = (f32) M2C_FIELD(arg0, f32 *, 0xE4);
+        M2C_FIELD(arg0, f32 *, 0x64) = (f32) M2C_FIELD(arg0, f32 *, 0xE8);
+        func_8021B4B0(M2C_FIELD(arg0, s32 *, 0), 0, temp_a2, arg0);
     }
     if (temp_t0 == 0xC) {
-        (*(s32 *)((s8 *)arg0 + 0x19C)) = 1;
-        (*(f32 *)((s8 *)arg0 + 0x1A4)) = (f32) (*(f32 *)((s8 *)arg0 + 0xEC));
-        (*(f32 *)((s8 *)arg0 + 0x1A8)) = (f32) (*(f32 *)((s8 *)arg0 + 0xF0));
-        (*(f32 *)((s8 *)arg0 + 0x1AC)) = (f32) (*(f32 *)((s8 *)arg0 + 0xF4));
+        M2C_FIELD(arg0, s32 *, 0x19C) = 1;
+        M2C_FIELD(arg0, f32 *, 0x1A4) = (f32) M2C_FIELD(arg0, f32 *, 0xEC);
+        M2C_FIELD(arg0, f32 *, 0x1A8) = (f32) M2C_FIELD(arg0, f32 *, 0xF0);
+        M2C_FIELD(arg0, f32 *, 0x1AC) = (f32) M2C_FIELD(arg0, f32 *, 0xF4);
     }
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802C679C();
+s32 SystemHeap_Free();
 s32 func_8031A604();
 extern char D_80347850[];
 
@@ -21,7 +21,7 @@ void func_8031F630(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, s32 **, 0xB0) = D_80347850;
         func_8031A604(arg0, 0);
         if (arg1 & 1) {
-            func_802C679C(arg0);
+            SystemHeap_Free(arg0);
         }
     }
 }

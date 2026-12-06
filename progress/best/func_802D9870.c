@@ -16,25 +16,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+s32 func_8021BA90(void); /* matched callee */
+void func_802C578C(void *, f32); /* matched callee */
+void func_802C5798(void *, f32); /* matched callee */
+void func_802C57A4(void *, f32); /* matched callee */
+void func_802C57B0(void *, f32); /* matched callee */
+void func_802C57CC(void *, f32); /* matched callee */
+void func_802D2774(void *, unsigned char); /* matched callee */
+void func_80318E00(void *, f32); /* matched callee */
+void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_8021ACB0(s32, M2C_UNK);                /* extern */
 M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
-s32 func_8021BA90();                                /* extern */
-M2C_UNK func_8022A0D0(M2C_UNK *, s32, s32, s32);    /* extern */
-M2C_UNK func_802C49A0(void *, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_802C578C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C5798(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C57A4(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C57B0(void *, f32);                 /* extern */
-M2C_UNK func_802C57CC(void *, f32);                 /* extern */
-M2C_UNK func_802D2774(void *, M2C_UNK);             /* extern */
+M2C_UNK func_8022A0D0(f32 *, s32, s32, s32);        /* extern */
+M2C_UNK func_802C49A0(void *, M2C_UNK, f32 *, M2C_UNK); /* extern */
 f32 func_803096D8(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_80318E00(void *, f32);                 /* extern */
-M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern M2C_UNK D_80327B14;
 extern f32 D_803439C0;
 
 void func_802D9870(u8 *arg0) {
-    M2C_UNK sp90;
+    f32 sp90;
     M2C_UNK sp6C;
     f32 temp_fs2;
     s32 temp_v0;
@@ -62,7 +62,7 @@ void func_802D9870(u8 *arg0) {
     M2C_FIELD(temp_s0, M2C_UNK (**)(void *, M2C_UNK), 0x24)(M2C_FIELD(temp_s0, s16 *, 0x20) + arg0 + 0x1A4, 1);
     temp_s0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x27C);
     M2C_FIELD(temp_s0_2, M2C_UNK (**)(void *, s32), 0xA4)(M2C_FIELD(temp_s0_2, s16 *, 0xA0) + arg0 + 0x1A4, M2C_FIELD(arg0, s32 *, 4));
-    func_802D2774(temp_s1, 1);
+    func_802D2774(temp_s1, 1U);
     temp_s0_3 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_s0_3, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_s0_3, s16 *, 0xB0) + arg0, 5);
     M2C_FIELD(arg0, f32 *, 0x44) = 5.0f;
@@ -71,9 +71,9 @@ void func_802D9870(u8 *arg0) {
     func_8022A0D0(&sp90, 0, 0, 0x42600000);
     temp_s0_4 = arg0 + 0x740;
     func_802C49A0(temp_s0_4, 0x30, &sp90, 5);
-    func_802C578C(temp_s0_4, 0x43340000);
-    func_802C5798(temp_s0_4, 0x42960000);
-    func_802C57A4(temp_s0_4, 0);
+    func_802C578C(temp_s0_4, 180.0f);
+    func_802C5798(temp_s0_4, 75.0f);
+    func_802C57A4(temp_s0_4, 0.0f);
     func_802C57B0(temp_s0_4, 1000.0f);
     func_802C57CC(temp_s0_4, 12.5f);
     M2C_MEMCPY_ALIGNED(&sp6C, &D_80327B14, 0x24);
@@ -82,11 +82,11 @@ void func_802D9870(u8 *arg0) {
     var_s0 = arg0 + 0x284;
     do {
         math_mtx4Identity(&sp90);
-        func_8022A0D0(&sp90, M2C_FIELD(((M2C_UNK *)((u8 *)&sp6C + var_s2 * 48)), s32 *, 0), M2C_FIELD(((M2C_UNK *)((u8 *)&sp6C + var_s2 * 48)), s32 *, 4), M2C_FIELD(((M2C_UNK *)((u8 *)&sp6C + var_s2 * 48)), s32 *, 8));
+        func_8022A0D0(&sp90, M2C_FIELD(((M2C_UNK *)((u8 *)&sp6C + var_s2 * 12)), s32 *, 0), M2C_FIELD(((M2C_UNK *)((u8 *)&sp6C + var_s2 * 12)), s32 *, 4), M2C_FIELD(((M2C_UNK *)((u8 *)&sp6C + var_s2 * 12)), s32 *, 8));
         func_802C49A0(var_s0, 0x2E, &sp90, 5);
-        func_802C578C(var_s0, 0x43340000);
-        func_802C5798(var_s0, 0x42960000);
-        func_802C57A4(var_s0, 0x41200000);
+        func_802C578C(var_s0, 180.0f);
+        func_802C5798(var_s0, 75.0f);
+        func_802C57A4(var_s0, 10.0f);
         func_802C57B0(var_s0, temp_fs2);
         func_802C57CC(var_s0, 3.0f + ((f32) var_s2 * 3.0f));
         var_s2 += 1;

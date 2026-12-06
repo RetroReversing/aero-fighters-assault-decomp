@@ -1,16 +1,16 @@
 void *func_80311680(void *a0) {
     if (a0 == 0) {
-        a0 = (void*)func_802C676C (68);
+        a0 = (void*)SystemHeap_Malloc (68);
     }
     return a0;
 }
 
 void *WorldCourse_ctor_00001DB8(void *a0, int a1, int a2) {
     if (a0 == 0) {
-        a0 = (void*)func_802C676C (0x48);
+        a0 = (void*)SystemHeap_Malloc (0x48);
         if (a0 == 0) goto end;
     }
-    func_802C676C (a0, a1);
+    SystemHeap_Malloc (a0, a1);
     ((WorldCourse *)a0)->desc = (s32 *)a2;
 end:
     return a0;
@@ -42,27 +42,27 @@ void *WorldRegistry_create_00001E08(char *o) {
     char *pad;
     char *sub;
     if (o == 0) {
-        o = (char*)func_802C676C (0x118);
+        o = (char*)SystemHeap_Malloc (0x118);
         if (o == 0) goto end;
     }
-    func_802C676C (o, &sStr_Node_6E30);
+    SystemHeap_Malloc (o, &sStr_Node_6E30);
     ((WorldRegistry *)o)->vptr = &D_1E08_d ;
     sub = (char *)&((WorldRegistry *)o)->head;
-    func_802C676C (sub);
+    SystemHeap_Malloc (sub);
     ((Node *)(o)) ->name = (const char *)&sStr_World_Registry_6E38;  
     ((WorldRegistry *)o)->head.next = 0;
     ((WorldRegistry *)o)->numCourses = 0;
     ((WorldRegistry *)o)->tail = (WorldCourse *)sub;
-    func_802C676C (o, &sStr_One_Make_6E48, &D_1E08_a);
-    func_802C676C (o, &sStr_HalfPipe_6E54, &D_1E08_b);
-    func_802C676C (o, &sStr_Slalom_Course_6E60, &D_1E08_c);
-    func_802C676C (o, &sStr_Stunt_Course_6E70, &D_1E08_d );
-    func_802C676C (o, &sStr_Long_Course_6E80, &D_1E08_e);
-    func_802C676C (o, &sStr_New_Course_6E8C, &D_1E08_f);
-    func_802C676C (o, &sStr_Night_Course_6E98, &D_1E08_g);
-    func_802C676C (o, &sStr_Black_Diamond_6EA8, &D_1E08_h);
-    func_802C676C (o, &sStr_Practice_6EB8, &D_1E08_i);
-    func_802C676C (o, &sStr_Test_Grid_6EC4, &D_1E08_j);
+    SystemHeap_Malloc (o, &sStr_One_Make_6E48, &D_1E08_a);
+    SystemHeap_Malloc (o, &sStr_HalfPipe_6E54, &D_1E08_b);
+    SystemHeap_Malloc (o, &sStr_Slalom_Course_6E60, &D_1E08_c);
+    SystemHeap_Malloc (o, &sStr_Stunt_Course_6E70, &D_1E08_d );
+    SystemHeap_Malloc (o, &sStr_Long_Course_6E80, &D_1E08_e);
+    SystemHeap_Malloc (o, &sStr_New_Course_6E8C, &D_1E08_f);
+    SystemHeap_Malloc (o, &sStr_Night_Course_6E98, &D_1E08_g);
+    SystemHeap_Malloc (o, &sStr_Black_Diamond_6EA8, &D_1E08_h);
+    SystemHeap_Malloc (o, &sStr_Practice_6EB8, &D_1E08_i);
+    SystemHeap_Malloc (o, &sStr_Test_Grid_6EC4, &D_1E08_j);
 end:
     return o;
 }
@@ -75,7 +75,7 @@ end:
                                                                                
 void WorldRegistry_addCourse_00001F78(WorldRegistry *obj, int d1, int d2) {
     WorldCourse *n;
-    n = (WorldCourse *)func_802C676C (0, d1, d2, obj);  
+    n = (WorldCourse *)SystemHeap_Malloc (0, d1, d2, obj);  
     n->next = obj->tail->next;
     obj->tail->next = n;
     obj->tail = n;
@@ -145,7 +145,7 @@ void game_forEachPlayer_000020D8(char *a0, int a1) {
         i = 0;
         p = a0;
         do {
-            func_802C676C (a1, ((WorldRegistry *)(p)) ->players[0].rider, ((WorldRegistry *)(p)) ->players[0].arg);  
+            SystemHeap_Malloc (a1, ((WorldRegistry *)(p)) ->players[0].rider, ((WorldRegistry *)(p)) ->players[0].arg);  
             i++;
             p += 8;
         } while (i < ((WorldRegistry *)(a0)) ->numPlayers);
@@ -195,13 +195,13 @@ void boot_readIntParm_00002214(char *a0) {
 
 
 
-extern int func_802C676C();
+extern int SystemHeap_Malloc();
 int *boot_ItemType_create_00002244(int *caller_a0) {
     int *ret;
     int *target;
     int *p;
-    if ((p = (int*)func_802C676C (0x40)) != 0) {
-        func_802C676C (p);
+    if ((p = (int*)SystemHeap_Malloc (0x40)) != 0) {
+        SystemHeap_Malloc (p);
         ((Node *)(p)) ->vptr = (char *)&D_00000000 ;
         p[0x3C/4] = 0;
     }
@@ -209,7 +209,7 @@ int *boot_ItemType_create_00002244(int *caller_a0) {
     p += 0x10/4;
     if (caller_a0[0x40/4] != 0) {
         target = (int*)caller_a0[0x40/4];
-        func_802C676C (p, target);
+        SystemHeap_Malloc (p, target);
         if (target[0x14/4] != 0) {
             target[0x4/4] = 1;
         }
@@ -222,7 +222,7 @@ int *boot_ItemType_create_00002244(int *caller_a0) {
 
 void stream_readS32_000022E0(int *dst) {
     int buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -231,7 +231,7 @@ void stream_readS32_000022E0(int *dst) {
 
 void stream_readF32_0000231C(float *dst) {
     float buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -245,7 +245,7 @@ void stream_readVec3_00002358(Vec3 *dst) {
     int pad_mid[2];
     Tri3i tmp;
     int pad_bot[2];
-    func_802C676C (&D_00000000 , &raw, 12);
+    SystemHeap_Malloc (&D_00000000 , &raw, 12);
 
 
 
@@ -257,7 +257,7 @@ void stream_readVec3_00002358(Vec3 *dst) {
 
 void stream_readQuad_000023C8(Quad4 *dst) {
     Quad4 buf;
-    func_802C676C (&D_00000000 , &buf, 16);
+    SystemHeap_Malloc (&D_00000000 , &buf, 16);
 
 
 
@@ -278,10 +278,10 @@ extern char sStr_Node_731C;
  
 CamDirector *CamDirector_ctor(CamDirector *a0, int pad, int rider, int window, int cam0, int cam1) {
     if (a0 == 0) {
-        a0 = (CamDirector *)func_802C676C (0x50);
+        a0 = (CamDirector *)SystemHeap_Malloc (0x50);
         if (a0 == 0) goto end;
     }
-    func_802C676C (a0, &sStr_Node_731C);  
+    SystemHeap_Malloc (a0, &sStr_Node_731C);  
     ((Node *)(a0)) ->vptr = (char *)&D_00000000 ;  
     a0->pad = (struct RiderInput *)pad;
     a0->rider = (SnowBoarder *)rider;
@@ -424,7 +424,7 @@ void CamDirector_update(CamDirector *self) {
     self->pollTimer = (int)s0 + 1;
     if ((int)s0 >= 0x3C) {
         tb.w = sStr_cam_7324;
-        p = (char *)func_802C676C (D_24B8_tbl, tb, self->rider->dnode.vqs.trans, 0);
+        p = (char *)SystemHeap_Malloc (D_24B8_tbl, tb, self->rider->dnode.vqs.trans, 0);
         if (p != 0 && p != self->lastCamNode) {
             k2 = ((CourseCamItem *)(p)) ->kind;
             if ((u32)k2 >= 3 && (u32)k2 < 0x13) {
@@ -554,61 +554,61 @@ void *game_init(char *scene, int a1, int a2, int a3) {
     char *s4C, *s48, *s44, *s40, *s3C, *p, *g;
     int sv, m;
     f32 fd;
-    sv = (int)func_802C676C(&D_00000000);
+    sv = (int)SystemHeap_Malloc(&D_00000000);
     ((InputMgr *)scene)->gameMode = a2;
-    func_802C676C((char *)&D_00000000 + 0x7328, 0);
-    func_802C676C(&D_00000000, (char *)&D_00000000 + 0x7334);
-    func_802C676C((int)((InputMgr *)scene)->game, a2);
-    func_802C676C((char *)&D_00000000 + 0x7344, 0);
-    func_802C676C(&D_00000000, (char *)&D_00000000 + 0x7350);
-    func_802C676C(&D_00000000, (char *)&D_00000000 + 0x7360);
-    func_802C676C();
-    func_802C676C((char *)&D_00000000 + 0x7374, 0);
-    s3C = (char *)func_802C676C(0, (char *)&D_00000000 + 0x7380);
-    s4C = (char *)func_802C676C(0, (char *)&D_00000000 + 0x738C);
-    s48 = (char *)func_802C676C(0, (char *)&D_00000000 + 0x7390);
-    s44 = (char *)func_802C676C(0, (char *)&D_00000000 + 0x7394);
-    s40 = (char *)func_802C676C(0, (char *)&D_00000000 + 0x7398);
-    g = (char *)func_802C676C(0);
+    SystemHeap_Malloc((char *)&D_00000000 + 0x7328, 0);
+    SystemHeap_Malloc(&D_00000000, (char *)&D_00000000 + 0x7334);
+    SystemHeap_Malloc((int)((InputMgr *)scene)->game, a2);
+    SystemHeap_Malloc((char *)&D_00000000 + 0x7344, 0);
+    SystemHeap_Malloc(&D_00000000, (char *)&D_00000000 + 0x7350);
+    SystemHeap_Malloc(&D_00000000, (char *)&D_00000000 + 0x7360);
+    SystemHeap_Malloc();
+    SystemHeap_Malloc((char *)&D_00000000 + 0x7374, 0);
+    s3C = (char *)SystemHeap_Malloc(0, (char *)&D_00000000 + 0x7380);
+    s4C = (char *)SystemHeap_Malloc(0, (char *)&D_00000000 + 0x738C);
+    s48 = (char *)SystemHeap_Malloc(0, (char *)&D_00000000 + 0x7390);
+    s44 = (char *)SystemHeap_Malloc(0, (char *)&D_00000000 + 0x7394);
+    s40 = (char *)SystemHeap_Malloc(0, (char *)&D_00000000 + 0x7398);
+    g = (char *)SystemHeap_Malloc(0);
     *(int *)&D_00000000 = (int)g;
-    func_802C676C(s4C + 0x10, g);
+    SystemHeap_Malloc(s4C + 0x10, g);
     if (((Node *)(g)) ->parent) ((Node *)(g)) ->unk04 = 1;
     ((Node *)(g)) ->parent = (Node *)s4C;
-    func_802C676C();
-    func_802C676C((int)((InputMgr *)scene)->game, s44, s4C, s3C, s48, s40);
-    func_802C676C((int)((InputMgr *)scene)->game);
-    func_802C676C((int)((InputMgr *)scene)->game);
-    func_802C676C((int)((InputMgr *)scene)->game);
-    m = (int)func_802C676C(&D_00000000);
+    SystemHeap_Malloc();
+    SystemHeap_Malloc((int)((InputMgr *)scene)->game, s44, s4C, s3C, s48, s40);
+    SystemHeap_Malloc((int)((InputMgr *)scene)->game);
+    SystemHeap_Malloc((int)((InputMgr *)scene)->game);
+    SystemHeap_Malloc((int)((InputMgr *)scene)->game);
+    m = (int)SystemHeap_Malloc(&D_00000000);
     fd = (f32)(u32)*(int *)((char *)&D_00000000 + 0x20C);
-    func_802C676C((char *)&D_00000000 + 0x739C,
+    SystemHeap_Malloc((char *)&D_00000000 + 0x739C,
                   ((f32)(u32)m - (f32)(u32)sv) / fd);
-    sv = (int)func_802C676C(&D_00000000);
-    func_802C676C((int)((InputMgr *)scene)->game, func_802C676C((int)((InputMgr *)scene)->game, a1), a2);
+    sv = (int)SystemHeap_Malloc(&D_00000000);
+    SystemHeap_Malloc((int)((InputMgr *)scene)->game, SystemHeap_Malloc((int)((InputMgr *)scene)->game, a1), a2);
     g = ((InputMgr *)scene)->game;
-    m = (int)func_802C676C(&D_00000000);
+    m = (int)SystemHeap_Malloc(&D_00000000);
     ((WorldRegistry *)(g)) ->map = (MapProp *)m;
     fd = (f32)(u32)*(int *)((char *)&D_00000000 + 0x20C);
-    func_802C676C((char *)&D_00000000 + 0x73B4,
+    SystemHeap_Malloc((char *)&D_00000000 + 0x73B4,
                   ((f32)(u32)m - (f32)(u32)sv) / fd);
-    sv = (int)func_802C676C(&D_00000000);
-    func_802C676C((int)((InputMgr *)scene)->game, a2, a3);
-    m = (int)func_802C676C(&D_00000000);
+    sv = (int)SystemHeap_Malloc(&D_00000000);
+    SystemHeap_Malloc((int)((InputMgr *)scene)->game, a2, a3);
+    m = (int)SystemHeap_Malloc(&D_00000000);
     fd = (f32)(u32)*(int *)((char *)&D_00000000 + 0x20C);
-    func_802C676C((char *)&D_00000000 + 0x73CC,
+    SystemHeap_Malloc((char *)&D_00000000 + 0x73CC,
                   ((f32)(u32)m - (f32)(u32)sv) / fd);
     p = s48 + 0x10;
-    func_802C676C(p, s44);
+    SystemHeap_Malloc(p, s44);
     if (((Node *)(s44)) ->parent) ((Node *)(s44)) ->unk04 = 1;
     ((Node *)(s44)) ->parent = (Node *)s48;
-    func_802C676C(p, s40);
+    SystemHeap_Malloc(p, s40);
     if (((Node *)(s40)) ->parent) ((Node *)(s40)) ->unk04 = 1;
     ((Node *)(s40)) ->parent = (Node *)s48;
     p = s3C + 0x10;
-    func_802C676C(p, s4C);
+    SystemHeap_Malloc(p, s4C);
     if (((Node *)(s4C)) ->parent) ((Node *)(s4C)) ->unk04 = 1;
     ((Node *)(s4C)) ->parent = (Node *)s3C;
-    func_802C676C(p, s48);
+    SystemHeap_Malloc(p, s48);
     if (((Node *)(s48)) ->parent) ((Node *)(s48)) ->unk04 = 1;
     ((Node *)(s48)) ->parent = (Node *)s3C;
     return s3C;
@@ -664,8 +664,8 @@ void game_initDdm_00002C94(void *a0, void *a1) {
     gGfxLib_2c94_dst[0] = k;
     gGfxLib_2c94_dst[1] = k;
     gGfxLib_2c94_dst[2] = k;
-    func_802C676C (gGfxLib_2c94_src);
-    func_802C676C (gGfxLib_2c94_src, gGfxLib_2c94_dst);
+    SystemHeap_Malloc (gGfxLib_2c94_src);
+    SystemHeap_Malloc (gGfxLib_2c94_src, gGfxLib_2c94_dst);
     bu_2c94_mode = 6;
     gPolyFlags_3EEC4_2c94_x_st = gPolyFlags_3EEC4_2c94_x_ld & ~8;
     v = gPolyGeomMode_3EEC8_2c94_y_ld[1];
@@ -674,14 +674,14 @@ void game_initDdm_00002C94(void *a0, void *a1) {
     v |= 0x80000;
     gPolyGeomMode_3EEC8_2c94_y_st[1] = v;
     p = bu_2c94_tbl;
-    func_802C676C (&sStr_ddm_73E8, 0);
+    SystemHeap_Malloc (&sStr_ddm_73E8, 0);
     if (bu_2c94_gate != 0) {
         do {
-            func_802C676C (gGfxLib_2c94_ctx, p[0], p[1]);
+            SystemHeap_Malloc (gGfxLib_2c94_ctx, p[0], p[1]);
             p += 2;
         } while (p[0] != 0);
     }
-    func_802C676C ();
+    SystemHeap_Malloc ();
 }
 
 
@@ -714,7 +714,7 @@ void game_setupMode(char *arg0, s32 arg1, s32 arg2) {
     int v;
     func_00000000_2DA4_v (&sStr_ImgFileMgr_73EC, 0);
     func_00000000_2DA4_v ();
-    D_2DA4_obj = func_802C676C (0, &sStr_rom_tricks_bin_73F8);
+    D_2DA4_obj = SystemHeap_Malloc (0, &sStr_rom_tricks_bin_73F8);
     v1 = (char *)((WorldRegistry *)(arg0)) ->bgRoot;
     a1 = (char *)D_2DA4_obj_rd;
     func_00000000_2DA4_v (v1 + 0x10, a1);
@@ -809,7 +809,7 @@ void game_createLights(char *s1) {
     char *o;
     char *c;
     func_00000000_2F90_v (&sStr_Lights_741C, 0);
-    c = (char *)func_802C676C (0, &sStr_Ambient_Light_7424);
+    c = (char *)SystemHeap_Malloc (0, &sStr_Ambient_Light_7424);
     {
         float k = kRo_game_createLights_524;
         ((WorldRegistry *)(s1)) ->light0 = (s32)c;
@@ -821,7 +821,7 @@ void game_createLights(char *s1) {
     p90 = (char *)((WorldRegistry *)(s1)) ->light0; ((BaseLight *)p90)->mask = 1;
     p90 = (char *)((WorldRegistry *)(s1)) ->light0; if (1) { p90 = (char *)&((BaseLight *)p90)->flags; } *(int *)p90 |= 0x40;
     p90 = (char *)((WorldRegistry *)(s1)) ->light0; if (1) { p90 = (char *)&((BaseLight *)p90)->flags; } *(int *)p90 |= 0x80;
-    c = (char *)func_802C676C (0, &sStr_Infinite_Light_7434);
+    c = (char *)SystemHeap_Malloc (0, &sStr_Infinite_Light_7434);
     ((WorldRegistry *)(s1)) ->light1 = (s32)c;
     ((BaseLight *)c)->parms.col[3] = 1.0f;
     ((BaseLight *)c)->parms.col[2] = 1.0f;
@@ -829,7 +829,7 @@ void game_createLights(char *s1) {
     ((BaseLight *)c)->parms.col[0] = 1.0f;
     p90 = (char *)((WorldRegistry *)(s1)) ->light1; ((BaseLight *)p90)->mask = 2;
     p90 = (char *)((WorldRegistry *)(s1)) ->light1; if (1) { p90 = (char *)&((BaseLight *)p90)->flags; } *(int *)p90 |= 0x40;
-    o = (char *)func_802C676C (0, &sStr_Shadow_Light_7444);
+    o = (char *)SystemHeap_Malloc (0, &sStr_Shadow_Light_7444);
     vec[0] = 0.0f;
     vec[2] = 0.0f;
     vec[1] = kRo_game_createLights_528;
@@ -845,7 +845,7 @@ void game_createLights(char *s1) {
         ((Node *)(p90)) ->unk04 = 1;
     }
     ((Node *)(p90)) ->parent = (Node *)o;
-    o = (char *)func_802C676C (0x16C);
+    o = (char *)SystemHeap_Malloc (0x16C);
     if (o != 0) {
         func_00000000_2F90_f (o, &sStr_lighttarget_7454, 0.0f, 0.0f, 0.0f);
         k2 = kRo_game_createLights_52C;
@@ -931,15 +931,15 @@ void *game_create3DWindow(char *a0, int *a1, int a2) {
     g[1] = kRo_game_create3DWindow_53C;
     g[2] = kRo_game_create3DWindow_540;
     g[3] = 0.0f;
-    r = (char *)func_802C676C (0, 0x64, &sStr_3DWindow_74D0, 0x6D,
+    r = (char *)SystemHeap_Malloc (0, 0x64, &sStr_3DWindow_74D0, 0x6D,
                               2, 0x6E, a1[0], a1[1], 0x6F, a1[2], a1[3],
                               0x70, a1[6] | 2, 0x71, 1, 0x73, a1[4],
                               0x74, a1[5], 0);
     ((ScreenWindow *)r)->win.camera = (char *)a2;  
-    func_802C676C (&gSnowBoard_0000002C, r);
-    if ((p = ((WorldRegistry *)(a0)) ->bgRoot) != 0) func_802C676C (r, p);
-    if ((p = ((WorldRegistry *)(a0)) ->fgRoot) != 0) func_802C676C (r, p);
-    func_802C676C (a0, r);
+    SystemHeap_Malloc (&gSnowBoard_0000002C, r);
+    if ((p = ((WorldRegistry *)(a0)) ->bgRoot) != 0) SystemHeap_Malloc (r, p);
+    if ((p = ((WorldRegistry *)(a0)) ->fgRoot) != 0) SystemHeap_Malloc (r, p);
+    SystemHeap_Malloc (a0, r);
     return r;
 }
 
@@ -1012,17 +1012,17 @@ void *game_createPlayers(int *arg0, void *arg1, int arg2, int arg3, int arg4, ch
     arg8 |= 2;
     node = func_3638_node(0, arg1, arg2 + 1, arg3 + 1, arg4, arg6, arg7, arg8, arg9);
     p = node;    
-    func_802C676C(arg5 + 0x10, node);
+    SystemHeap_Malloc(arg5 + 0x10, node);
     if (*(int *)(p + 0x14) != 0) {
         *(int *)(p + 0x4) = 1;
     }
     *(char **)(p + 0x14) = arg5;    
     if (arg8 & 0xC) {
-        func_802C676C(arg0, node, 0);
+        SystemHeap_Malloc(arg0, node, 0);
     } else {
-        func_802C676C(arg0, node, 1);
+        SystemHeap_Malloc(arg0, node, 1);
     }
-    func_802C676C();
+    SystemHeap_Malloc();
     return node;
 }
 
@@ -1078,9 +1078,9 @@ void game_setupDemoSolo(char *s1, int a1) {
     char *r1, *r2, *r3, *r4;
     volatile int pad1, pad2, pad3, pad4;   
     char *p;
-    s0 = (char*)func_802C676C (0x80);
+    s0 = (char*)SystemHeap_Malloc (0x80);
     if (s0 != 0) {
-        func_802C676C (s0, 0);    
+        SystemHeap_Malloc (s0, 0);    
     }
     func_00000000_3734_v (&D_00000000 , s0);
     r1 = func_3734_r1(s1, 2, 1, gInputMgr_3734_v,
@@ -1088,16 +1088,16 @@ void game_setupDemoSolo(char *s1, int a1) {
                       (((WorldRegistry *)(s1)) ->map) ->start[0],
                       (((WorldRegistry *)(s1)) ->map) ->start[2],
                       0x58005, 0x1B);
-    r2 = (char*)func_802C676C (s1, 0, ((WorldRegistry *)(s1)) ->fgRoot, r1, s0);
-    r3 = (char*)func_802C676C (s1, 1, ((WorldRegistry *)(s1)) ->fgRoot, r1, s0);
-    r4 = (char*)func_802C676C (s1, (char*)&D_00000000  + a1 * 0x1C, r2);
-    s0 = (char*)func_802C676C (0x80);    
+    r2 = (char*)SystemHeap_Malloc (s1, 0, ((WorldRegistry *)(s1)) ->fgRoot, r1, s0);
+    r3 = (char*)SystemHeap_Malloc (s1, 1, ((WorldRegistry *)(s1)) ->fgRoot, r1, s0);
+    r4 = (char*)SystemHeap_Malloc (s1, (char*)&D_00000000  + a1 * 0x1C, r2);
+    s0 = (char*)SystemHeap_Malloc (0x80);    
     if (s0 != 0) {
-        func_802C676C (s0, 1);
+        SystemHeap_Malloc (s0, 1);
     }
-    s0 = (char*)func_802C676C (0, s0, r1, r4, r2, r3);
+    s0 = (char*)SystemHeap_Malloc (0, s0, r1, r4, r2, r3);
     p = (char *)((WorldRegistry *)(s1)) ->bgRoot;
-    func_802C676C (p + 0x10, s0);
+    SystemHeap_Malloc (p + 0x10, s0);
     if (((Node *)(s0)) ->parent != 0) ((Node *)(s0)) ->unk04 = 1;
     ((Node *)(s0)) ->parent = (Node *)p;
     ((SnowBoarder *)(r1)) ->camera = r4;
@@ -1146,24 +1146,24 @@ extern int gInputMgr_38c0_z[];
  
 extern void func_00000000_38C0_v(void *, void *, int);
 void game_setupSolo(char *s1, int a1) {
-    char *o = (char*)func_802C676C (0x80);
+    char *o = (char*)SystemHeap_Malloc (0x80);
     char *r;
     char *r2;
     int *row;
     char *res;
     if (o != 0) {
-        func_802C676C (o, 1);    
+        SystemHeap_Malloc (o, 1);    
     }
-    func_802C676C (&D_00000000 , o);           
+    SystemHeap_Malloc (&D_00000000 , o);           
     func_00000000_38C0_v (&D_00000000 , o, 0);  
     r = func_38c0_r(s1, 0, ((InputMgr *)gInputMgr_38c0_z) ->playerRider, ((InputMgr *)gInputMgr_38c0_z) ->playerBoard,
                     o, ((WorldRegistry *)(s1)) ->fgRoot,
                     (((WorldRegistry *)(s1)) ->map) ->start[0],
                     (((WorldRegistry *)(s1)) ->map) ->start[2],
                     (((InputMgr *)gInputMgr_38c0_z) ->playerFlags | 1) | 0x10000 | 0x40000, 0x1B);
-    r2 = (char*)func_802C676C (s1, 2, ((WorldRegistry *)(s1)) ->fgRoot, r, o);
+    r2 = (char*)SystemHeap_Malloc (s1, 2, ((WorldRegistry *)(s1)) ->fgRoot, r, o);
     row = (int*)((char*)&D_00000000  + a1 * 0x1C);   
-    res = (char*)func_802C676C (s1, row, r2);
+    res = (char*)SystemHeap_Malloc (s1, row, r2);
     ((SnowBoarder *)(r)) ->camera = res;
 }
 
@@ -1202,19 +1202,19 @@ void game_setupVsGhost(char *s2, int a1) {
     char *o1;
     char *o2;
     char *r1, *r2, *b3, *f1;
-    o2 = (char*)func_802C676C (0x80);   
+    o2 = (char*)SystemHeap_Malloc (0x80);   
     if (o2 != 0) {
-        func_802C676C (o2, 1);    
+        SystemHeap_Malloc (o2, 1);    
     }
-    if (0) { func_802C676C(&o1); }     
+    if (0) { SystemHeap_Malloc(&o1); }     
     o1 = o2;   
-    o2 = (char*)func_802C676C (0x80);
+    o2 = (char*)SystemHeap_Malloc (0x80);
     if (o2 != 0) {
-        func_802C676C (o2, 0);
+        SystemHeap_Malloc (o2, 0);
     }
-    func_802C676C (gInputMgr_39d8_g, o1);
-    func_802C676C (gInputMgr_39d8_g, o2);
-    func_802C676C (gInputMgr_39d8_g, o1, o2);
+    SystemHeap_Malloc (gInputMgr_39d8_g, o1);
+    SystemHeap_Malloc (gInputMgr_39d8_g, o2);
+    SystemHeap_Malloc (gInputMgr_39d8_g, o1, o2);
     r1 = func_39d8_r(s2, 0, ((InputMgr *)gInputMgr_39d8_g) ->playerRider, ((InputMgr *)gInputMgr_39d8_g) ->playerBoard,
                      o1, ((WorldRegistry *)(s2)) ->fgRoot,
                      (((WorldRegistry *)(s2)) ->map) ->start[0],
@@ -1226,8 +1226,8 @@ void game_setupVsGhost(char *s2, int a1) {
                      (((WorldRegistry *)(s2)) ->map) ->start[2],
                      (((InputMgr *)gInputMgr_39d8_g) ->ghostFlags | 0x8) | 0x8000, 0x14);
     ((SnowBoarder *)(r2)) ->dnode.unk38C = 0;
-    b3 = (char*)func_802C676C (s2, 2, ((WorldRegistry *)(s2)) ->fgRoot, r1, o1);
-    f1 = (char*)func_802C676C (s2, (char*)&D_00000000 + a1 * 0x1C, b3);
+    b3 = (char*)SystemHeap_Malloc (s2, 2, ((WorldRegistry *)(s2)) ->fgRoot, r1, o1);
+    f1 = (char*)SystemHeap_Malloc (s2, (char*)&D_00000000 + a1 * 0x1C, b3);
     ((SnowBoarder *)(r1)) ->camera = f1;
     ((SnowBoarder *)(r2)) ->camera = f1;
 }
@@ -1290,11 +1290,11 @@ void game_setupReplay(char *s1, int a1) {
     char *r1, *b2, *b3, *f1;
     volatile int pad1, pad2, pad3, pad4;   
     int v1_84;
-    o = (char*)func_802C676C (0x80);
+    o = (char*)SystemHeap_Malloc (0x80);
     if (o != 0) {
-        func_802C676C (o, 0);
+        SystemHeap_Malloc (o, 0);
     }
-    func_802C676C (gInputMgr_CFG_3b78, o);
+    SystemHeap_Malloc (gInputMgr_CFG_3b78, o);
     func_00000000_3B78_v (gInputMgr_CFG_3b78, o, 0);
     r1 = func_3b78_r(s1, 0,
                      ((InputMgr *)gInputMgr_CFG_3b78) ->ghostRider,
@@ -1302,17 +1302,17 @@ void game_setupReplay(char *s1, int a1) {
                      o, ((WorldRegistry *)(s1)) ->fgRoot,
                      (((WorldRegistry *)(s1)) ->map) ->start[0], (((WorldRegistry *)(s1)) ->map) ->start[2],
                      (((InputMgr *)gInputMgr_CFG_3b78) ->ghostFlags | 1 | 0x8000) | 0x10000 | 0x40000, 0x1B);
-    b2 = (char*)func_802C676C (s1, 0, ((WorldRegistry *)(s1)) ->fgRoot, r1, o);
-    b3 = (char*)func_802C676C (s1, 1, ((WorldRegistry *)(s1)) ->fgRoot, r1, o);
-    f1 = (char*)func_802C676C (s1, (char*)&D_00000000 + a1 * 0x1C, b2);
+    b2 = (char*)SystemHeap_Malloc (s1, 0, ((WorldRegistry *)(s1)) ->fgRoot, r1, o);
+    b3 = (char*)SystemHeap_Malloc (s1, 1, ((WorldRegistry *)(s1)) ->fgRoot, r1, o);
+    f1 = (char*)SystemHeap_Malloc (s1, (char*)&D_00000000 + a1 * 0x1C, b2);
     ((MCamera *)b2)->fov = 85.0f;
-    o = (char*)func_802C676C (0x80);
+    o = (char*)SystemHeap_Malloc (0x80);
     if (o != 0) {
-        func_802C676C (o, 1);
+        SystemHeap_Malloc (o, 1);
     }
-    o = (char*)func_802C676C (0, o, r1, f1, b2, b3);
+    o = (char*)SystemHeap_Malloc (0, o, r1, f1, b2, b3);
     v1_84 = ((WorldRegistry *)(s1)) ->bgRoot;
-    func_802C676C (v1_84 + 0x10, o);
+    SystemHeap_Malloc (v1_84 + 0x10, o);
     if (((Node *)(o)) ->parent != 0) {
         ((Node *)(o)) ->unk04 = 1;
     }
@@ -1344,15 +1344,15 @@ extern char *func_00000000_3d3cm(char *, int, int, int, char *, int, float, floa
 extern char bu_3d3c_d7294[];
 void game_setupVsCpu(char *s1, int a1) {
     char *o2, *o3, *o1, *o4, *t, *r, *cfg;
-    t = (char*)func_802C676C (0x80);
-    if (t != 0) func_802C676C (t, 1);
+    t = (char*)SystemHeap_Malloc (0x80);
+    if (t != 0) SystemHeap_Malloc (t, 1);
     o1 = t;
-    t = (char*)func_802C676C (0x80);
-    if (t != 0) func_802C676C (t, 0);
+    t = (char*)SystemHeap_Malloc (0x80);
+    if (t != 0) SystemHeap_Malloc (t, 0);
     o2 = t;
-    func_802C676C (&D_00000000 , o1);
-    func_802C676C (&D_00000000 , o2);
-    func_802C676C (&D_00000000 , o1, 0);
+    SystemHeap_Malloc (&D_00000000 , o1);
+    SystemHeap_Malloc (&D_00000000 , o2);
+    SystemHeap_Malloc (&D_00000000 , o1, 0);
     r = func_00000000_3d3cm (s1, 0, *(int*)((char*)&D_00000000 + 0x4C), *(int*)((char*)&D_00000000 + 0x54),
                              o1, ((WorldRegistry *)(s1)) ->fgRoot, (((WorldRegistry *)(s1)) ->map) ->start[0] - 500.0f, (((WorldRegistry *)(s1)) ->map) ->start[2],
                              *(int*)((char*)&D_00000000 + 0x50) | 1 | 0x10000 | 0x40000, 0x1B);
@@ -1362,7 +1362,7 @@ void game_setupVsCpu(char *s1, int a1) {
     ((SnowBoarder *)(o3)) ->health = 0x989680;
     ((SnowBoarder *)(r)) ->rival = ((SnowBoarder *)(o3)) ;
     ((SnowBoarder *)(o3)) ->rival = ((SnowBoarder *)(r)) ;
-    o4 = (char*)func_802C676C (s1, bu_3d3c_d7294 + a1 * 0x1C, func_802C676C (s1, 2, ((WorldRegistry *)(s1)) ->fgRoot, r, o1));
+    o4 = (char*)SystemHeap_Malloc (s1, bu_3d3c_d7294 + a1 * 0x1C, SystemHeap_Malloc (s1, 2, ((WorldRegistry *)(s1)) ->fgRoot, r, o1));
     ((SnowBoarder *)(r)) ->camera = o4;
     if (1) { }
     if (1) { }
@@ -1395,16 +1395,16 @@ extern char sStr_Player1_74E4[], sStr_Player2_74EC[], bu_3f00_d7294[];
 extern char *func_00000000_3d3cm(char *, int, int, int, char *, int, float, float, int, int);
 void game_setupVs2P(char *s1, int a1) {
     char *o[2], *t, *r1, *r2, *x, *y, *b4, *f2, *row;
-    t = (char*)func_802C676C (0x80);
-    if (t != 0) func_802C676C (t, 1);
+    t = (char*)SystemHeap_Malloc (0x80);
+    if (t != 0) SystemHeap_Malloc (t, 1);
     o[0] = t;
-    t = (char*)func_802C676C (0x80);
-    if (t != 0) func_802C676C (t, 2);
+    t = (char*)SystemHeap_Malloc (0x80);
+    if (t != 0) SystemHeap_Malloc (t, 2);
     o[1] = t;
     if (1) { }
-    func_802C676C (&D_00000000 , o[0]);
-    func_802C676C (&D_00000000 , t);
-    func_802C676C (&D_00000000 , o[0], t);
+    SystemHeap_Malloc (&D_00000000 , o[0]);
+    SystemHeap_Malloc (&D_00000000 , t);
+    SystemHeap_Malloc (&D_00000000 , o[0], t);
     r1 = func_00000000_3d3cm (s1, 0, *(int*)((char*)&D_00000000 + 0x4C), *(int*)((char*)&D_00000000 + 0x54),
                              o[0], ((WorldRegistry *)(s1)) ->fgRoot, (((WorldRegistry *)(s1)) ->map) ->start[0] - 500.0f, (((WorldRegistry *)(s1)) ->map) ->start[2],
                              *(int*)((char*)&D_00000000 + 0x50), 0x15);
@@ -1415,13 +1415,13 @@ void game_setupVs2P(char *s1, int a1) {
     ((Node *)(r2)) ->name = (const char *)sStr_Player2_74EC;
     ((SnowBoarder *)(r1)) ->rival = ((SnowBoarder *)(r2)) ;
     ((SnowBoarder *)(r2)) ->rival = ((SnowBoarder *)(r1)) ;
-    x = (char*)func_802C676C (s1, 2, ((WorldRegistry *)(s1)) ->fgRoot, r1, o[0]);
-    b4 = (char*)func_802C676C (s1, 2, ((WorldRegistry *)(s1)) ->fgRoot, r2, o[1]);
+    x = (char*)SystemHeap_Malloc (s1, 2, ((WorldRegistry *)(s1)) ->fgRoot, r1, o[0]);
+    b4 = (char*)SystemHeap_Malloc (s1, 2, ((WorldRegistry *)(s1)) ->fgRoot, r2, o[1]);
     ((MCamera *)x)->fov = 55.0f;
     ((MCamera *)b4)->fov = 55.0f;
     row = bu_3f00_d7294 + a1 * 0x1C;
-    y = (char*)func_802C676C (s1, row, x);
-    f2 = (char*)func_802C676C (s1, row + 0x1C, b4);
+    y = (char*)SystemHeap_Malloc (s1, row, x);
+    f2 = (char*)SystemHeap_Malloc (s1, row + 0x1C, b4);
     ((SnowBoarder *)(r1)) ->camera = y;
     ((SnowBoarder *)(r2)) ->camera = f2;
     ((ScreenWindow *)f2)->unk1B8 = (struct Window *)y;  
@@ -1492,13 +1492,13 @@ void game_setupDemoRace(char *s1, int a1) {
     char *b3, *b4, *f;
     int unused[4];   
     char *p84;
-    t = (char*)func_802C676C (0x80);
-    if (t != 0) func_802C676C (t, 0);
+    t = (char*)SystemHeap_Malloc (0x80);
+    if (t != 0) SystemHeap_Malloc (t, 0);
     o1 = t;
-    t = (char*)func_802C676C (0x80);
-    if (t != 0) func_802C676C (t, 0);
-    func_802C676C (&D_00000000 , o1);
-    func_802C676C (&gInputMgr_411c_d00_b, t);
+    t = (char*)SystemHeap_Malloc (0x80);
+    if (t != 0) SystemHeap_Malloc (t, 0);
+    SystemHeap_Malloc (&D_00000000 , o1);
+    SystemHeap_Malloc (&gInputMgr_411c_d00_b, t);
     idx1 = (int)(func_00000000_411c_f () * kRo_game_setupDemoRace_544);
     idx2 = (int)(func_00000000_411c_f () * kRo_game_setupDemoRace_548 + (float)idx1 + 1.0f) % 3;
     r[0] = func_00000000_3d3cm (s1, 0, idx1, gInputMgr_411c_t90[idx1], o1, ((WorldRegistry *)(s1)) ->fgRoot,
@@ -1506,14 +1506,14 @@ void game_setupDemoRace(char *s1, int a1) {
     r[1] = func_00000000_3d3cm (s1, 2, idx2, gInputMgr_411c_t90[idx2], t, ((WorldRegistry *)(s1)) ->fgRoot,
                              (((WorldRegistry *)(s1)) ->map) ->start[0] + 500.0f, (((WorldRegistry *)(s1)) ->map) ->start[2], 0x48024, 0x1B);
     { char *a = r[0], *b = r[1]; ((SnowBoarder *)(a)) ->rival = ((SnowBoarder *)(b)) ; ((SnowBoarder *)(b)) ->rival = ((SnowBoarder *)(a)) ;
-    b3 = (char*)func_802C676C (s1, 0, ((WorldRegistry *)(s1)) ->fgRoot, a, o1); }
-    b4 = (char*)func_802C676C (s1, 1, ((WorldRegistry *)(s1)) ->fgRoot, r[0], o1);
-    f = (char*)func_802C676C (s1, bu_411c_d7294 + a1 * 0x1C, b3);
-    t = (char*)func_802C676C (0x80);
-    if (t != 0) func_802C676C (t, 1);
-    t = (char*)func_802C676C (0, t, r[0], f, b3, b4);
+    b3 = (char*)SystemHeap_Malloc (s1, 0, ((WorldRegistry *)(s1)) ->fgRoot, a, o1); }
+    b4 = (char*)SystemHeap_Malloc (s1, 1, ((WorldRegistry *)(s1)) ->fgRoot, r[0], o1);
+    f = (char*)SystemHeap_Malloc (s1, bu_411c_d7294 + a1 * 0x1C, b3);
+    t = (char*)SystemHeap_Malloc (0x80);
+    if (t != 0) SystemHeap_Malloc (t, 1);
+    t = (char*)SystemHeap_Malloc (0, t, r[0], f, b3, b4);
     p84 = (char *)((WorldRegistry *)(s1)) ->bgRoot;
-    func_802C676C (p84 + 0x10, t);
+    SystemHeap_Malloc (p84 + 0x10, t);
     if (((Node *)(t)) ->parent != 0) ((Node *)(t)) ->unk04 = 1;
     ((Node *)(t)) ->parent = (Node *)p84;
     ((SnowBoarder *)(r[0])) ->camera = f;
@@ -1559,13 +1559,13 @@ void game_setupDemoSplit(char *s0, int a1) {
     char *t, *o1, *r[2];
     int idx1, idx2;
     char *f1, *row, *b3, *b4;
-    t = (char*)func_802C676C (0x80);
-    if (t != 0) func_802C676C (t, 0);
+    t = (char*)SystemHeap_Malloc (0x80);
+    if (t != 0) SystemHeap_Malloc (t, 0);
     o1 = t;
-    t = (char*)func_802C676C (0x80);
-    if (t != 0) func_802C676C (t, 0);
-    func_802C676C (&D_00000000 , o1);
-    func_802C676C (&gInputMgr_43d4_d00_b, t);
+    t = (char*)SystemHeap_Malloc (0x80);
+    if (t != 0) SystemHeap_Malloc (t, 0);
+    SystemHeap_Malloc (&D_00000000 , o1);
+    SystemHeap_Malloc (&gInputMgr_43d4_d00_b, t);
     idx1 = (int)(func_00000000_43d4_f () * kRo_game_setupDemoSplit_54C);
     idx2 = (int)(func_00000000_43d4_f () * kRo_game_setupDemoSplit_550 + (float)idx1 + 1.0f) % 3;
     r[0] = func_00000000_3d3cm (s0, 0, idx1, gInputMgr_43d4_t90[idx1], o1, ((WorldRegistry *)(s0)) ->fgRoot,
@@ -1573,13 +1573,13 @@ void game_setupDemoSplit(char *s0, int a1) {
     r[1] = func_00000000_3d3cm (s0, 1, idx2, gInputMgr_43d4_t90[idx2], t, ((WorldRegistry *)(s0)) ->fgRoot,
                              (((WorldRegistry *)(s0)) ->map) ->start[0] + 500.0f, (((WorldRegistry *)(s0)) ->map) ->start[2], 0x8024, 0x15);
     { char *a = r[0], *b = r[1]; ((SnowBoarder *)(a)) ->rival = ((SnowBoarder *)(b)) ; ((SnowBoarder *)(b)) ->rival = ((SnowBoarder *)(a)) ;
-    b3 = (char*)func_802C676C (s0, 2, ((WorldRegistry *)(s0)) ->fgRoot, a, o1); }
-    b4 = (char*)func_802C676C (s0, 2, ((WorldRegistry *)(s0)) ->fgRoot, r[1], t);
+    b3 = (char*)SystemHeap_Malloc (s0, 2, ((WorldRegistry *)(s0)) ->fgRoot, a, o1); }
+    b4 = (char*)SystemHeap_Malloc (s0, 2, ((WorldRegistry *)(s0)) ->fgRoot, r[1], t);
     ((MCamera *)b3)->fov = 55.0f;
     ((MCamera *)b4)->fov = 55.0f;
     row = bu_43d4_d7294 + a1 * 0x1C;
-    f1 = (char*)func_802C676C (s0, row, b3);
-    b4 = (char*)func_802C676C (s0, row + 0x1C, b4);
+    f1 = (char*)SystemHeap_Malloc (s0, row, b3);
+    b4 = (char*)SystemHeap_Malloc (s0, row + 0x1C, b4);
     ((SnowBoarder *)(r[0])) ->camera = f1;
     ((SnowBoarder *)(r[1])) ->camera = b4;
 }
@@ -1621,9 +1621,9 @@ void *boot_ItemType_create_000046EC(int *arg0) {
     int *p2;
     int *head;
     int *p1;
-    p1 = (int*)func_802C676C (0x40);
+    p1 = (int*)SystemHeap_Malloc (0x40);
     if (p1 != 0) {
-        func_802C676C (p1);
+        SystemHeap_Malloc (p1);
         ((Node *)(p1)) ->vptr = (char *)&D_00000000 ;
         ((ColourSubItem *)p1)->unk3C = 0;
     }
@@ -1631,7 +1631,7 @@ void *boot_ItemType_create_000046EC(int *arg0) {
     p1 = arg0;
     head = (int*)p1[0x40 / 4];
     if ((int*)p1[0x40 / 4] != 0) {
-        func_802C676C ((char*)p2 + 0x10, head);
+        SystemHeap_Malloc ((char*)p2 + 0x10, head);
         if (((Node *)(head)) ->parent != 0) {
             ((Node *)(head)) ->unk04 = 1;
         }
@@ -1659,12 +1659,12 @@ extern char sStr_Mountain_74F4, sStr_Pos_Y_7500, sStr_Scale_Y_7508, sStr_Scale_X
 
 extern void func_477c_reg(void *, void *, void *, float, float, int);
 void Mountain_hostioParms(char *a0) {
-    func_802C676C (&D_00000000 , &sStr_Mountain_74F4, 0);
+    SystemHeap_Malloc (&D_00000000 , &sStr_Mountain_74F4, 0);
     func_477c_reg(&D_00000000 , &sStr_Pos_Y_7500, &((Mountain *)a0)->posY, -2000.0f,  2000.0f, 0);   
     func_477c_reg(&D_00000000 , &sStr_Scale_Y_7508, &((Mountain *)a0)->scaleY,    0.01f,    1.0f, 0);  
     func_477c_reg(&D_00000000 , &sStr_Scale_XZ_7510, &((Mountain *)a0)->scaleXZ,    0.01f,    1.0f, 0);  
-    func_802C676C (&D_00000000 );
-    func_802C676C (a0);
+    SystemHeap_Malloc (&D_00000000 );
+    SystemHeap_Malloc (a0);
 }
 
  
@@ -1706,7 +1706,7 @@ void RiderCam_update_00004948(char *obj) {
 
 void stream_readS32_00004FF0(int *dst) {
     int buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -1715,7 +1715,7 @@ void stream_readS32_00004FF0(int *dst) {
 
 void stream_readS32_0000502C(int *dst) {
     int buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -1735,8 +1735,8 @@ struct OneI { int x; };
 
 
 void  item_createHel(int a0) {
-    func_802C676C (&gStrHeliUso_7D94);
-      func_802C676C (0, *(struct OneI*)&a0);  
+    SystemHeap_Malloc (&gStrHeliUso_7D94);
+      SystemHeap_Malloc (0, *(struct OneI*)&a0);  
 }
 
  
@@ -1825,16 +1825,16 @@ int item_createHem(int a0) {
   char pad[16];
   volatile int saved_a0;
   (void) pad;
-  func_802C676C (&sStr_rom_heli_uso_7DA4);
+  SystemHeap_Malloc (&sStr_rom_heli_uso_7DA4);
   buf[1] = (0, 0.0f);
   buf[2] = 0.0f;
   buf[3] = 0.0f;
   buf[4] = 0.0f;
   saved_a0 = a0;
-  p = (int *) func_802C676C (0x58);
+  p = (int *) SystemHeap_Malloc (0x58);
   if (p != 0)
   {
-    func_802C676C (p, *(S50A0*)&saved_a0, *((int *) (&D_00000000 )), &buf[1]);
+    SystemHeap_Malloc (p, *(S50A0*)&saved_a0, *((int *) (&D_00000000 )), &buf[1]);
     ((Node *)(p)) ->vptr = (char *)&D_00000000 ;
   }
   return (int) p;
@@ -1904,14 +1904,14 @@ void *item_createBal(Box5124 arg) {
     char *o2;
     volatile int p2;
     Box5124 b2;
-    func_802C676C (&sStr_rom_balloon_uso_7DB4);
+    SystemHeap_Malloc (&sStr_rom_balloon_uso_7DB4);
     b1 = arg;
-    obj = (char *)func_802C676C (0x4C);
+    obj = (char *)SystemHeap_Malloc (0x4C);
     if (obj != 0) {
         b2 = b1;
         o2 = obj;
-        if (o2 != 0 || (o2 = (char *)func_802C676C (0x48)) != 0) {
-            func_802C676C (o2, b2, 0); ((Node *)(o2)) ->vptr = (char *)(&D_00000000_a);  
+        if (o2 != 0 || (o2 = (char *)SystemHeap_Malloc (0x48)) != 0) {
+            SystemHeap_Malloc (o2, b2, 0); ((Node *)(o2)) ->vptr = (char *)(&D_00000000_a);  
         }
          
         { char *t = &D_00000000_c; ((Node *)(obj)) ->vptr = (char *)(&D_00000000_b); ((BootItemType *)obj)->vptr2 = t; }
@@ -1958,14 +1958,14 @@ void *item_createBa2(Box51D4 arg) {
     char *o2;
     volatile int p2;
     Box51D4 b2;
-    func_802C676C (&sStr_rom_balloon_uso_7DC4);
+    SystemHeap_Malloc (&sStr_rom_balloon_uso_7DC4);
     b1 = arg;
-    obj = (char *)func_802C676C (0x4C);
+    obj = (char *)SystemHeap_Malloc (0x4C);
     if (obj != 0) {
         b2 = b1;
         o2 = obj;
-        if (o2 != 0 || (o2 = (char *)func_802C676C (0x48)) != 0) {
-            func_802C676C (o2, b2, 0); ((Node *)(o2)) ->vptr = (char *)(&D_00000000_a);  
+        if (o2 != 0 || (o2 = (char *)SystemHeap_Malloc (0x48)) != 0) {
+            SystemHeap_Malloc (o2, b2, 0); ((Node *)(o2)) ->vptr = (char *)(&D_00000000_a);  
         }
          
         { char *t = &D_00000000_c; ((Node *)(obj)) ->vptr = (char *)(&D_00000000_b); ((BootItemType *)obj)->vptr2 = t; }
@@ -2011,14 +2011,14 @@ void *item_createChk(Box5284 arg) {
     char *o2;
     volatile int p2;
     Box5284 b2;
-    func_802C676C (&sStr_rom_checkpoint_uso_7DD4);
+    SystemHeap_Malloc (&sStr_rom_checkpoint_uso_7DD4);
     b1 = arg;
-    obj = (char *)func_802C676C (0x4C);
+    obj = (char *)SystemHeap_Malloc (0x4C);
     if (obj != 0) {
         b2 = b1;
         o2 = obj;
-        if (o2 != 0 || (o2 = (char *)func_802C676C (0x48)) != 0) {
-            func_802C676C (o2, b2, 0); ((Node *)(o2)) ->vptr = (char *)(&D_00000000_a);  
+        if (o2 != 0 || (o2 = (char *)SystemHeap_Malloc (0x48)) != 0) {
+            SystemHeap_Malloc (o2, b2, 0); ((Node *)(o2)) ->vptr = (char *)(&D_00000000_a);  
         }
          
         { char *t = &D_00000000_c; ((Node *)(obj)) ->vptr = (char *)(&D_00000000_b); ((BootItemType *)obj)->vptr2 = t; }
@@ -2063,14 +2063,14 @@ void *item_createGtr(Box5334 arg) {
     char *o2;
     volatile int p2;
     Box5334 b2;
-    func_802C676C (&sStr_rom_checkpoint_uso_7DE8);
+    SystemHeap_Malloc (&sStr_rom_checkpoint_uso_7DE8);
     b1 = arg;
-    obj = (char *)func_802C676C (0x50);
+    obj = (char *)SystemHeap_Malloc (0x50);
     if (obj != 0) {
         b2 = b1;
         o2 = obj;
-        if (o2 != 0 || (o2 = (char *)func_802C676C (0x48)) != 0) {
-            func_802C676C (o2, b2, 0); ((Node *)(o2)) ->vptr = (char *)(&D_00000000_a);  
+        if (o2 != 0 || (o2 = (char *)SystemHeap_Malloc (0x48)) != 0) {
+            SystemHeap_Malloc (o2, b2, 0); ((Node *)(o2)) ->vptr = (char *)(&D_00000000_a);  
         }
          
         { char *t = &D_00000000_c; ((Node *)(obj)) ->vptr = (char *)(&D_00000000_b); ((BootGateItemType *)obj)->vptr2 = t; ((BootGateItemType *)obj)->side = 0; }
@@ -2117,14 +2117,14 @@ void *item_createGtl(Box53E8 arg) {
     char *o2;
     volatile int p2;
     Box53E8 b2;
-    func_802C676C (&sStr_rom_checkpoint_uso_7DFC);
+    SystemHeap_Malloc (&sStr_rom_checkpoint_uso_7DFC);
     b1 = arg;
-    obj = (char *)func_802C676C (0x50);
+    obj = (char *)SystemHeap_Malloc (0x50);
     if (obj != 0) {
         b2 = b1;
         o2 = obj;
-        if (o2 != 0 || (o2 = (char *)func_802C676C (0x48)) != 0) {
-            func_802C676C (o2, b2, 0); ((Node *)(o2)) ->vptr = (char *)(&D_00000000_a);  
+        if (o2 != 0 || (o2 = (char *)SystemHeap_Malloc (0x48)) != 0) {
+            SystemHeap_Malloc (o2, b2, 0); ((Node *)(o2)) ->vptr = (char *)(&D_00000000_a);  
         }
          
         { char *t = &D_00000000_c; ((Node *)(obj)) ->vptr = (char *)(&D_00000000_b); ((BootGateItemType *)obj)->side = 1; ((BootGateItemType *)obj)->vptr2 = t; }
@@ -2138,8 +2138,8 @@ void *item_createGtl(Box53E8 arg) {
 
 extern char sStr_rom_fire_uso_7E10;
 void  item_createCfr(int a0) {
-    func_802C676C (&sStr_rom_fire_uso_7E10);
-      func_802C676C (0, *(struct OneI*)&a0);  
+    SystemHeap_Malloc (&sStr_rom_fire_uso_7E10);
+      SystemHeap_Malloc (0, *(struct OneI*)&a0);  
 }
 
 extern char FogTmpl_vtbl_78D8;
@@ -2157,9 +2157,9 @@ int *item_createFog(struct OneI arg0) {
     volatile int pad;
     int *p;
     int saved_a0 = arg0.x;
-    p = (int*)func_802C676C (0x58);
+    p = (int*)SystemHeap_Malloc (0x58);
     if (p == 0) goto end;
-    func_802C676C (p, *(struct OneI*)&saved_a0, *(int*)&D_54D8_init_value, &D_54D8_init_arg);
+    SystemHeap_Malloc (p, *(struct OneI*)&saved_a0, *(int*)&D_54D8_init_value, &D_54D8_init_arg);
     ((Node *)(p)) ->vptr = (char *)&FogTmpl_vtbl_78D8;
 end:
     return p;
@@ -2185,9 +2185,9 @@ int *item_createSnow(struct OneI arg0) {
     volatile int pad;
     int *p;
     int saved_a0 = arg0.x;
-    p = (int*)func_802C676C (0x58);
+    p = (int*)SystemHeap_Malloc (0x58);
     if (p == 0) goto end;
-    func_802C676C (p, *(struct OneI*)&saved_a0, *(int*)&D_553C_init_value, &D_553C_init_arg);
+    SystemHeap_Malloc (p, *(struct OneI*)&saved_a0, *(int*)&D_553C_init_value, &D_553C_init_arg);
     ((Node *)(p)) ->vptr = (char *)&SnowTmpl_vtbl_79C8;
 end:
     return p;
@@ -2202,7 +2202,7 @@ void item_registerTemplates(char *b) {
 
 void stream_readS32_00005EF8(int *dst) {
     int buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
     *dst = buf[0];
 }
 
@@ -2237,37 +2237,37 @@ void stream_readS32_00005EF8(int *dst) {
 
 extern char sStr_BGBox_7E6C;
 char *game_createBGBox(int a0, int a1, int a2, int a3, int a4, int a5, int a6) {
-  char *s1 = (char *) func_802C676C (0, &sStr_BGBox_7E6C, 0, a0);
+  char *s1 = (char *) SystemHeap_Malloc (0, &sStr_BGBox_7E6C, 0, a0);
   char *list;
   char *r;
   volatile int pad[2];
- r = (char *) func_802C676C (0, a1, 0, 0, 0); list = s1 + 0x10; func_802C676C (list, r); if ((*((int *) (r + 0x14))) != 0) {
+ r = (char *) SystemHeap_Malloc (0, a1, 0, 0, 0); list = s1 + 0x10; SystemHeap_Malloc (list, r); if ((*((int *) (r + 0x14))) != 0) {
     *((int *) (r + 0x4)) = 1;
   }
   *((void **) (r + 0x14)) = s1;
-  r = (char *) func_802C676C (0, a2, 0, 90, 0);
-  func_802C676C (list, r);
+  r = (char *) SystemHeap_Malloc (0, a2, 0, 90, 0);
+  SystemHeap_Malloc (list, r);
   if ((*((int *) (r + 0x14))) != 0)
   {
     *((int *) (r + 0x4)) = 1;
   }
   *((void **) (r + 0x14)) = s1;
-  r = (char *) func_802C676C (0, a3, 0, 180, 0);
-  func_802C676C (list, r);
+  r = (char *) SystemHeap_Malloc (0, a3, 0, 180, 0);
+  SystemHeap_Malloc (list, r);
   if ((*((int *) (r + 0x14))) != 0)
   {
     *((int *) (r + 0x4)) = 1;
   }
   *((void **) (r + 0x14)) = s1;
-  r = (char *) func_802C676C (0, a4, 0, 270, 0);
-  func_802C676C (list, r);
+  r = (char *) SystemHeap_Malloc (0, a4, 0, 270, 0);
+  SystemHeap_Malloc (list, r);
   if ((*((int *) (r + 0x14))) != 0)
   {
     *((int *) (r + 0x4)) = 1;
   }
   *((void **) (r + 0x14)) = s1;
-  r = (char *) func_802C676C (0, a5, -90, 0, 0);
-  func_802C676C (list, r);
+  r = (char *) SystemHeap_Malloc (0, a5, -90, 0, 0);
+  SystemHeap_Malloc (list, r);
   if ((*((int *) (r + 0x14))) != 0)
   {
     *((int *) (r + 0x4)) = 1;
@@ -2275,8 +2275,8 @@ char *game_createBGBox(int a0, int a1, int a2, int a3, int a4, int a5, int a6) {
   *((void **) (r + 0x14)) = s1;
   if (a6 != 0)
   {
-    r = (char *) func_802C676C (0, a6, 90, 0, 0);
-    func_802C676C (list, r);
+    r = (char *) SystemHeap_Malloc (0, a6, 90, 0, 0);
+    SystemHeap_Malloc (list, r);
     if ((*((int *) (r + 0x14))) != 0)
     {
       *((int *) (r + 0x4)) = 1;
@@ -2289,7 +2289,7 @@ char *game_createBGBox(int a0, int a1, int a2, int a3, int a4, int a5, int a6) {
 
 void stream_readF32_00006100(float *dst) {
     float buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -2298,7 +2298,7 @@ void stream_readF32_00006100(float *dst) {
 
 void stream_readQuad_0000613C(Quad4 *dst) {
     Quad4 buf;
-    func_802C676C (&D_00000000 , &buf, 16);
+    SystemHeap_Malloc (&D_00000000 , &buf, 16);
 
 
 
@@ -2312,7 +2312,7 @@ void stream_readVec3_00006194(Vec3 *dst) {
     int pad_mid[2];
     Tri3i tmp;
     int pad_bot[2];
-    func_802C676C (&D_00000000 , &raw, 12);
+    SystemHeap_Malloc (&D_00000000 , &raw, 12);
 
 
 
@@ -2336,7 +2336,7 @@ void boot_staticInit_00006204(void) {
 
 void ColourItem_readParms_00006228(char *a0) {
     stream_readS32_0000502C((int*)(a0 + 0x3C));
-    func_802C676C (a0);
+    SystemHeap_Malloc (a0);
 }
 
  
@@ -2367,32 +2367,32 @@ void *MapProp_ctor(char *a0, int a1, int a2, int a3, int a4) {
     volatile int pad[3];
     float z[3];
     volatile int pad2[1];
-    if (a0 != 0 || (a0 = (char*)func_802C676C (0xDC)) != 0) {
+    if (a0 != 0 || (a0 = (char*)SystemHeap_Malloc (0xDC)) != 0) {
     s = a0;
-    if (s != 0 || (s = (char*)func_802C676C (0xB4)) != 0) {
-        func_802C676C (s, &sStr_MNode_7E74);
+    if (s != 0 || (s = (char*)SystemHeap_Malloc (0xB4)) != 0) {
+        SystemHeap_Malloc (s, &sStr_MNode_7E74);
         ((Node *)(s)) ->vptr = (char *)(&D_00000000 );
         {
             int *c = (int*)(s + 0x2C);
-            if (c != 0 || (c = (int*)func_802C676C (4)) != 0) {
+            if (c != 0 || (c = (int*)SystemHeap_Malloc (4)) != 0) {
                 int *c2 = c;
-                if (c2 != 0 || (c2 = (int*)func_802C676C (4)) != 0) {
+                if (c2 != 0 || (c2 = (int*)SystemHeap_Malloc (4)) != 0) {
                     *c2 = 0;
                 }
             }
         }
-        func_802C676C (s);
+        SystemHeap_Malloc (s);
         z[0] = 0.0f;
-        func_802C676C (s + 0x30, (z[1] = 0.0f, z[2] = 0.0f, z));
+        SystemHeap_Malloc (s + 0x30, (z[1] = 0.0f, z[2] = 0.0f, z));
     }
     ((Node *)(a0)) ->vptr = (char *)(&D_00000000 );
     ((Node *)(a0)) ->name = (const char *)&sStr_Course_7E7C;
     ((MapProp *)a0)->shape = a1;
-    func_802C676C (a0, a1);
+    SystemHeap_Malloc (a0, a1);
      
 
     if (((BasePolyShape *)((MapProp *)a0)->shape)->collGrid == 0)
-        func_802C676C (&sStr_shp_pGrid_NULL_7E84, &sStr_mapprop_cpp_7E98, 0x3E4);
+        SystemHeap_Malloc (&sStr_shp_pGrid_NULL_7E84, &sStr_mapprop_cpp_7E98, 0x3E4);
     ((MapProp *)a0)->end = a3;
     ((MapProp *)a0)->angle = a2;
     ((MapProp *)a0)->add = a4;
@@ -2453,12 +2453,12 @@ void MapProp_display(char *obj) {
 
 extern char sStr_Map_7EA4, sStr_end_7EA8, sStr_add_7EAC, sStr_angle_7EB0;
 void MapProp_hostioParms(char *a0) {
-    func_802C676C (&D_00000000 , &sStr_Map_7EA4, 0);
-    func_802C676C (&D_00000000 , &sStr_end_7EA8, &((MapProp *)a0)->end, 0, 0x7F, 1);    
-    func_802C676C (&D_00000000 , &sStr_add_7EAC, &((MapProp *)a0)->add, 0, 0x7F, 1);    
-    func_802C676C (&D_00000000 , &sStr_angle_7EB0, &((MapProp *)a0)->angle, 0, 0x59, 0);  
-    func_802C676C (&D_00000000 );
-    func_802C676C (a0);
+    SystemHeap_Malloc (&D_00000000 , &sStr_Map_7EA4, 0);
+    SystemHeap_Malloc (&D_00000000 , &sStr_end_7EA8, &((MapProp *)a0)->end, 0, 0x7F, 1);    
+    SystemHeap_Malloc (&D_00000000 , &sStr_add_7EAC, &((MapProp *)a0)->add, 0, 0x7F, 1);    
+    SystemHeap_Malloc (&D_00000000 , &sStr_angle_7EB0, &((MapProp *)a0)->angle, 0, 0x59, 0);  
+    SystemHeap_Malloc (&D_00000000 );
+    SystemHeap_Malloc (a0);
 }
 
                                                                     
@@ -2593,15 +2593,15 @@ void *game_createMap(char *obj, char *arg1, s32 arg2) {
 extern char sStr_EnvSettings_7F84;
 void *EnvSettings_ctor(char *a0) {
     if (a0 == 0) {
-        a0 = (char*)func_802C676C (0x44);
+        a0 = (char*)SystemHeap_Malloc (0x44);
         if (a0 == 0) goto end;
     }
-    func_802C676C (a0, &sStr_EnvSettings_7F84);
+    SystemHeap_Malloc (a0, &sStr_EnvSettings_7F84);
     ((Node *)(a0)) ->vptr = (char *)(&D_00000000 );
     {
         int *v1 = (int *)(a0 + 0x2C);
         if (v1 == 0) {
-            int *r = (int *)func_802C676C (4);
+            int *r = (int *)SystemHeap_Malloc (4);
             if ((v1 = r) == 0) goto after_v1;
         }
         *v1 = 0;
@@ -2769,12 +2769,12 @@ void FallingSnow_create(char *a0) {
     char *sub;
     char *head;
     if (((InputMgr *)((char *)&gInputMgr_74e8_g - 8))  ->nextFlowMode == 8) return;  
-    func_802C676C (&sStr_FallingSnow_7FB0, 0);
-    r = (char*)func_802C676C (0x134);
+    SystemHeap_Malloc (&sStr_FallingSnow_7FB0, 0);
+    r = (char*)SystemHeap_Malloc (0x134);
     if (r != 0) {
         sub = r;
-        if (sub != 0 || (sub = (char*)func_802C676C (0x48)) != 0) {
-            func_802C676C (sub, &sStr_Node_7FBC); ((Node *)(sub)) ->vptr = (char *)(&D_00000000 );
+        if (sub != 0 || (sub = (char*)SystemHeap_Malloc (0x48)) != 0) {
+            SystemHeap_Malloc (sub, &sStr_Node_7FBC); ((Node *)(sub)) ->vptr = (char *)(&D_00000000 );
         }
         ((Node *)(r)) ->vptr = (char *)(&D_00000000 );
     }
@@ -2789,7 +2789,7 @@ void FallingSnow_create(char *a0) {
     if (1) { }
     if (1) { }
     if (1) { char **pa = &a0; }
-    func_802C676C (head + 0x10, r);
+    SystemHeap_Malloc (head + 0x10, r);
     if (((Node *)(r)) ->parent != 0) ((Node *)(r)) ->unk04 = 1;
     ((Node *)(r)) ->parent = (Node *)head;
     v = (int *)((Node *)(((EnvSettings *)(a0))->fallingSnow)) ->vptr;
@@ -2799,7 +2799,7 @@ void FallingSnow_create(char *a0) {
     v = (int *)((EnvSettings *)(a0)) ->fallingSnow; ((FallingSnow *)v)->enabled = 1;
     v = (int *)((EnvSettings *)(a0)) ->fallingSnow; ((FallingSnow *)v)->unk4C = 0.0f;
     ((EnvSettings *)(a0)) ->fallingSnow->enabled = 0;
-    func_802C676C ();
+    SystemHeap_Malloc ();
 }
 
  
@@ -2826,7 +2826,7 @@ extern float kRo_EnvSettings_setSnow_5E8;
 void EnvSettings_setSnow(char *a0, int a1) {
     int *f;
     if (((char *)((EnvSettings *)(a0)) ->fallingSnow)  == 0) return;
-    func_802C676C (a1);
+    SystemHeap_Malloc (a1);
     if (a1 == 0) {
         if (((FallingSnow *)((char *)((EnvSettings *)(a0)) ->fallingSnow) )->unkBC == 0) {
             f = (int*)(((char *)((EnvSettings *)(a0)) ->fallingSnow)  + 0x18); *f &= ~0x8;
@@ -3070,9 +3070,9 @@ void *boot_ItemType_create_00007B08(int *arg0) {
     int *p2;
     int *head;
     int *p1;
-    p1 = (int*)func_802C676C (0x40);
+    p1 = (int*)SystemHeap_Malloc (0x40);
     if (p1 != 0) {
-        func_802C676C (p1);
+        SystemHeap_Malloc (p1);
         ((Node *)(p1)) ->vptr = (char *)&D_00000000 ;
         ((ColourSubItem *)p1)->unk3C = 0;
     }
@@ -3080,7 +3080,7 @@ void *boot_ItemType_create_00007B08(int *arg0) {
     p1 = arg0;
     head = (int*)p1[0x40 / 4];
     if ((int*)p1[0x40 / 4] != 0) {
-        func_802C676C ((char*)p2 + 0x10, head);
+        SystemHeap_Malloc ((char*)p2 + 0x10, head);
         if (((Node *)(head)) ->parent != 0) {
             ((Node *)(head)) ->unk04 = 1;
         }
@@ -3097,7 +3097,7 @@ void boot_readIntParm_00007B98(char *a0) {
 
 void ColourItem_readParms_00007BC8(char *a0) {
     stream_readS32_00004FF0((int*)(a0 + 0x3C));
-    func_802C676C (a0);
+    SystemHeap_Malloc (a0);
 }
 
  
@@ -3189,15 +3189,15 @@ void *Tv1Tmpl_create(char *a0) {
     int *link;
     char *ret;
 
-    ret = (char*)func_802C676C (0x88);
+    ret = (char*)SystemHeap_Malloc (0x88);
     if (ret != 0) {
-        func_802C676C (ret);
+        SystemHeap_Malloc (ret);
         ((Node *)(ret)) ->vptr = (char *)(&D_00000000 );
     }
 
     ((Tv1 *)(ret)) ->radius = kRo_Tv1Tmpl_create_5EC;
     link = (int *)((Tv1Tmpl *)a0)->model;
-    func_802C676C (ret + 0x10, link);
+    SystemHeap_Malloc (ret + 0x10, link);
     if (link[5] != 0) {
         link[1] = 1;
     }
@@ -3284,9 +3284,9 @@ end:
     k = *(int *)&((Tv1Tmpl *)s0)->model; l = (int *)((Tv1Model *)k)->screens;
      
 
-    func_802C676C (s0, *(int *)&((BaseMat *)*l)->texels, 0, a3); if (1) {}
+    SystemHeap_Malloc (s0, *(int *)&((BaseMat *)*l)->texels, 0, a3); if (1) {}
     k = *(int *)&((Tv1Tmpl *)s0)->model; l = (int *)((Tv1Model *)k)->screens + 1;
-    func_802C676C (s0, *(int *)&((BaseMat *)*l)->texels, 1, a3);
+    SystemHeap_Malloc (s0, *(int *)&((BaseMat *)*l)->texels, 1, a3);
 
 
 
@@ -3297,7 +3297,7 @@ end:
 
 void Tv1Tmpl_update(int *a0) {
     ((Tv1Tmpl *)a0)->displayCount = 0;
-    func_802C676C (a0);
+    SystemHeap_Malloc (a0);
 }
 
 extern int D_func_00007E70_a;
@@ -3309,12 +3309,12 @@ extern int D_func_00007E70_b;
 
 void Tv1Tmpl_display(char *a0) {
     D_func_00007E70_a = 0;
-    func_802C676C (a0);
+    SystemHeap_Malloc (a0);
     if (D_func_00007E70_b != 0) {
         int counter = ((Tv1Tmpl *)a0)->displayCount + 1;
         ((Tv1Tmpl *)a0)->displayCount = counter;
         if (counter == 1) {
-            func_802C676C ( );
+            SystemHeap_Malloc ( );
         }
     }
 }
@@ -3381,27 +3381,27 @@ void Fog_display(char *s0) {
     } else {
         if (func_00000000_7ec8_t (*(int *)&((GfxLib *)(gGfxLib_7ec8_g)) ->curWindow, 3, *(int *)&((FogItem *)(s0))->pos[0] ,
                           *(int *)&((FogItem *)(s0))->pos[1] , ((FogItem *)(s0)) ->pos[2], 0, 0.0f) != 0) {
-            func_802C676C (s0);
+            SystemHeap_Malloc (s0);
         }
     }
 }
 
 void Fog_hostioParms(char *a0) {
-    func_802C676C (a0 + 0x3C, 0);
-    func_802C676C (a0 + 0x74);
-    func_802C676C (a0);
+    SystemHeap_Malloc (a0 + 0x3C, 0);
+    SystemHeap_Malloc (a0 + 0x74);
+    SystemHeap_Malloc (a0);
 }
 
 void Fog_saveData(char *a0) {
-    func_802C676C ((int*)(a0 + 0x3C));
-    func_802C676C ((int*)(a0 + 0x74));
-    func_802C676C (a0);
+    SystemHeap_Malloc ((int*)(a0 + 0x3C));
+    SystemHeap_Malloc ((int*)(a0 + 0x74));
+    SystemHeap_Malloc (a0);
 }
 
 void Fog_readParms(char *a0) {
-    func_802C676C ((int*)(a0 + 0x3C));
-    func_802C676C ((int*)(a0 + 0x74));
-    func_802C676C (a0);
+    SystemHeap_Malloc ((int*)(a0 + 0x3C));
+    SystemHeap_Malloc ((int*)(a0 + 0x74));
+    SystemHeap_Malloc (a0);
 }
 
  
@@ -3474,21 +3474,21 @@ char *FogTmpl_create(char *arg0) {
     Val8124 p;
     char *c;
 
-    o = (char *)func_802C676C(0x90);
+    o = (char *)SystemHeap_Malloc(0x90);
     if (o != 0) {
-        func_802C676C(o);
+        SystemHeap_Malloc(o);
         ((Node *)(o)) ->vptr = (char *)(&Fog_vtbl_7878);
         u = o + 0x3C;
-        if (u != 0 || (u = (char *)func_802C676C(0x38)) != 0) {
+        if (u != 0 || (u = (char *)SystemHeap_Malloc(0x38)) != 0) {
             c = u;
-            if (c != 0 || (c = (char *)func_802C676C(8)) != 0) {
+            if (c != 0 || (c = (char *)SystemHeap_Malloc(8)) != 0) {
                 *(char **)(c + 0) = &sStr_Parms_7FC4;
                 *(int *)(c + 4) = 0;
             }
             p.v = sTag_fin_7FCC; A[4] = p.v;
             c = u + 8;
-            if (c != 0 || (c = (char *)func_802C676C(0x18)) != 0) {
-                func_802C676C(w = c, u, p, 1);
+            if (c != 0 || (c = (char *)SystemHeap_Malloc(0x18)) != 0) {
+                SystemHeap_Malloc(w = c, u, p, 1);
                 c = w;
                 *(char **)(c + 0xC) = &FloatParm_vtbl_7540;
                 *(int *)(c + 0x14) = 0;
@@ -3496,8 +3496,8 @@ char *FogTmpl_create(char *arg0) {
             }
             p.v = sTag_rng_7FD0; A[3] = p.v;
             c = u + 0x20;
-            if (c != 0 || (c = (char *)func_802C676C(0x18)) != 0) {
-                func_802C676C(w = c, u, p, 1);
+            if (c != 0 || (c = (char *)SystemHeap_Malloc(0x18)) != 0) {
+                SystemHeap_Malloc(w = c, u, p, 1);
                 c = w;
                 *(char **)(c + 0xC) = &FloatParm_vtbl_7540;
                 *(int *)(c + 0x14) = 0;
@@ -3505,15 +3505,15 @@ char *FogTmpl_create(char *arg0) {
             }
         }
         u = o + 0x74;
-        if (u != 0 || (u = (char *)func_802C676C(0x18)) != 0) {
-            func_802C676C(u);
+        if (u != 0 || (u = (char *)SystemHeap_Malloc(0x18)) != 0) {
+            SystemHeap_Malloc(u);
         }
         *(int *)(o + 0x8C) = 0;
     }
     v = o;
     o = *(char **)(arg0 + 0x40);
     if (o != 0) {
-        func_802C676C(v + 0x10, o);
+        SystemHeap_Malloc(v + 0x10, o);
         if (((Node *)(o)) ->parent != 0) {
             ((Node *)(o)) ->unk04 = 1;
         }
@@ -3567,7 +3567,7 @@ void Snower_display(int *a0) {
             ((SnowItem *)(a0)) ->pos[2],
             0,
             0.0f) != 0) {
-            func_802C676C (a0);
+            SystemHeap_Malloc (a0);
         }
     }
 }
@@ -3588,11 +3588,11 @@ void Snower_display(int *a0) {
 extern char sStr_Snower_7FD4;
 extern char sStr_Snow_7FDC;
 void Snower_hostioParms(int *a0) {
-    func_802C676C (&D_00000000 , &sStr_Snower_7FD4, 0);
-    func_802C676C (&D_00000000 , &sStr_Snow_7FDC, (int)a0 + 0x6C, 1);
-    func_802C676C ((int)a0 + 0x3C, 0);
-    func_802C676C (&D_00000000 );
-    func_802C676C (a0);
+    SystemHeap_Malloc (&D_00000000 , &sStr_Snower_7FD4, 0);
+    SystemHeap_Malloc (&D_00000000 , &sStr_Snow_7FDC, (int)a0 + 0x6C, 1);
+    SystemHeap_Malloc ((int)a0 + 0x3C, 0);
+    SystemHeap_Malloc (&D_00000000 );
+    SystemHeap_Malloc (a0);
 }
  
 
@@ -3608,13 +3608,13 @@ void Snower_hostioParms(int *a0) {
 
 
 void Snower_saveData(char *a0) {
-    func_802C676C ((int*)(a0 + 0x3C));
-    func_802C676C (a0);
+    SystemHeap_Malloc ((int*)(a0 + 0x3C));
+    SystemHeap_Malloc (a0);
 }
 
 void Snower_readParms(char *a0) {
-    func_802C676C ((int*)(a0 + 0x3C));
-    func_802C676C (a0);
+    SystemHeap_Malloc ((int*)(a0 + 0x3C));
+    SystemHeap_Malloc (a0);
 }
 
  
@@ -3684,23 +3684,23 @@ char *SnowTmpl_create(char *arg0) {
 
     g = *(char **)&D_00000000;
     if (*(int *)(g + 0x40) == 0) {
-        func_802C676C(g);
+        SystemHeap_Malloc(g);
     }
-    o = (char *)func_802C676C(0x74);
+    o = (char *)SystemHeap_Malloc(0x74);
     if (o != 0) {
-        func_802C676C(o);
+        SystemHeap_Malloc(o);
         ((Node *)(o)) ->vptr = (char *)(&Snower_vtbl_7968);
         u = o + 0x3C;
-        if (u != 0 || (u = (char *)func_802C676C(0x38)) != 0) {
+        if (u != 0 || (u = (char *)SystemHeap_Malloc(0x38)) != 0) {
             s = u;
-            if (s != 0 || (s = (char *)func_802C676C(8)) != 0) {
+            if (s != 0 || (s = (char *)SystemHeap_Malloc(8)) != 0) {
                 *(char **)(s + 0) = &sStr_Parms_7FE4;
                 *(int *)(s + 4) = 0;
             }
             p.v = sTag_rng_7FEC; A[4] = p.v;
             c = u + 8;
-            if (c != 0 || (c = (char *)func_802C676C(0x18)) != 0) {
-                func_802C676C(w = c, u, p, 1);
+            if (c != 0 || (c = (char *)SystemHeap_Malloc(0x18)) != 0) {
+                SystemHeap_Malloc(w = c, u, p, 1);
                 c = w;
                 ((CourseFParm *)c)->vptr = &FloatParm_vtbl_7540;
                 ((CourseFParm *)c)->value2 = 0;
@@ -3708,8 +3708,8 @@ char *SnowTmpl_create(char *arg0) {
             }
             p.v = sTag_sta_7FF0; A[3] = p.v;
             c = u + 0x20;
-            if (c != 0 || (c = (char *)func_802C676C(0x18)) != 0) {
-                func_802C676C(w = c, u, p, 0);
+            if (c != 0 || (c = (char *)SystemHeap_Malloc(0x18)) != 0) {
+                SystemHeap_Malloc(w = c, u, p, 0);
                 c = w;
                 ((CourseParm *)c)->value = 1;
                 ((CourseParm *)c)->vptr = (char *)EnvSettings_setSnow + 0x70;
@@ -3720,7 +3720,7 @@ char *SnowTmpl_create(char *arg0) {
     v = o;
     o = *(char **)(arg0 + 0x40);
     if (o != 0) {
-        func_802C676C(v + 0x10, o);
+        SystemHeap_Malloc(v + 0x10, o);
         if (((Node *)(o)) ->parent != 0) {
             ((Node *)(o)) ->unk04 = 1;
         }
@@ -3733,7 +3733,7 @@ char *SnowTmpl_create(char *arg0) {
 
 
 void Tree_handleMsg(char *a0, int *a1) {
-    func_802C676C (a0  );
+    SystemHeap_Malloc (a0  );
     if (*a1 == 7 || *a1 == 19) {
         ((Tree *)(a0)) ->coll.obj.pos[0] = ((Tree *)(a0)) ->snode.pos[0];
         ((Tree *)(a0)) ->coll.obj.pos[1] = ((Tree *)(a0)) ->snode.pos[1];
@@ -3747,15 +3747,15 @@ void Tree_handleMsg(char *a0, int *a1) {
 
 
 
-extern int func_802C676C();
+extern int SystemHeap_Malloc();
 extern char gGfxLib_00000294;
 
 void TreeTmpl_display(char *arg0) {
     char *node;
     char *obj;
 
-    func_802C676C (&D_00000000 , ((TreeTmpl *)(arg0)) ->colour);
-    func_802C676C (((TreeTmpl *)(arg0)) ->fog);
+    SystemHeap_Malloc (&D_00000000 , ((TreeTmpl *)(arg0)) ->colour);
+    SystemHeap_Malloc (((TreeTmpl *)(arg0)) ->fog);
 
     node = (char *)((TreeTmpl *)(arg0)) ->items;
     if (node != 0) {
@@ -3768,18 +3768,18 @@ void TreeTmpl_display(char *arg0) {
             arg0 = (char *)((SNode *)arg0)->next;
         } while (arg0 != 0);
     }
-    func_802C676C (&gGfxLib_00000294);   
+    SystemHeap_Malloc (&gGfxLib_00000294);   
 }
 
 extern char gHostio_func_00008744_arg1;
 extern char gHostio_func_00008744_arg2;
 void TreeTmpl_hostioParms(char *a0) {
     int arg = (int)((Node *)(a0)) ->name;
-    func_802C676C (&gHostio_func_00008744_arg1, arg, 0);
-    func_802C676C (((TreeTmpl *)(a0)) ->colour, 0);
-    func_802C676C (((TreeTmpl *)(a0)) ->fog);
-    func_802C676C (&gHostio_func_00008744_arg2);
-    func_802C676C (a0);
+    SystemHeap_Malloc (&gHostio_func_00008744_arg1, arg, 0);
+    SystemHeap_Malloc (((TreeTmpl *)(a0)) ->colour, 0);
+    SystemHeap_Malloc (((TreeTmpl *)(a0)) ->fog);
+    SystemHeap_Malloc (&gHostio_func_00008744_arg2);
+    SystemHeap_Malloc (a0);
 }
 
 extern char sStr_tree_7FF4;
@@ -3824,15 +3824,15 @@ void *TreeTmpl_create(char *arg0) {
          
         ((int *)&gPolyGeomMode_3EEC8_87A4_cfg)[1] = 0xAA002;
         ((int *)&gPolyGeomMode_3EEC8_87A4_cfg)[0] = 0;
-        ((TreeTmpl *)(arg0)) ->shape = func_802C676C (0, &sStr_tree_7FF4, ((TreeTmpl *)(arg0)) ->shapeData, 0);
+        ((TreeTmpl *)(arg0)) ->shape = SystemHeap_Malloc (0, &sStr_tree_7FF4, ((TreeTmpl *)(arg0)) ->shapeData, 0);
     }
-    s1 = (char *)func_802C676C (0xC8);
+    s1 = (char *)SystemHeap_Malloc (0xC8);
     if (s1 != 0) {
         func_00000000_087A4 (s1);
         ((Node *)(s1)) ->vptr = (char *)(D_087A4_vtable + 0x10);
         s0 = (char *)&((Tree *)(s1)) ->coll;
         if (s0 == 0) {
-            s0 = (char *)func_802C676C (0x40);
+            s0 = (char *)SystemHeap_Malloc (0x40);
             if (s0 == 0) {
                 goto skip;
             }
@@ -3865,7 +3865,7 @@ extern char *gInputMgr_00000130;
 int game_isUsoLoaded(int a0) {
     FlowUso *p = (FlowUso *)gInputMgr_00000130;  
     while (p != 0) {
-        if (func_802C676C (p->handle, a0) == 0) {
+        if (SystemHeap_Malloc (p->handle, a0) == 0) {
             return 1;
         }
         p = p->next;
@@ -3874,8 +3874,8 @@ int game_isUsoLoaded(int a0) {
 }
 
 int game_loadUsoOnce(int arg0) {
-    if (func_802C676C (arg0) == 0) {
-        func_802C676C (&D_00000000 , arg0);
+    if (SystemHeap_Malloc (arg0) == 0) {
+        SystemHeap_Malloc (&D_00000000 , arg0);
         return 1;
     }
     return 0;
@@ -3883,7 +3883,7 @@ int game_loadUsoOnce(int arg0) {
 
 void stream_readS32_000089C0(int *dst) {
     int buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -3892,7 +3892,7 @@ void stream_readS32_000089C0(int *dst) {
 
 void stream_read16_000089FC(short *dst) {
     short buf[4];
-    func_802C676C (&D_00000000 , buf, 2);
+    SystemHeap_Malloc (&D_00000000 , buf, 2);
 
 
 
@@ -3904,7 +3904,7 @@ void boot_emptyStub_00008A38(int a0) {
 
 void stream_readF32_00008A40(float *dst) {
     float buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -3918,7 +3918,7 @@ void stream_readVec3_00008A7C(Vec3 *dst) {
     int pad_mid[2];
     Tri3i tmp;
     int pad_bot[2];
-    func_802C676C (&D_00000000 , &raw, 12);
+    SystemHeap_Malloc (&D_00000000 , &raw, 12);
 
 
 
@@ -3930,7 +3930,7 @@ void stream_readVec3_00008A7C(Vec3 *dst) {
 
 void stream_readQuad_00008AEC(Quad4 *dst) {
     Quad4 buf;
-    func_802C676C (&D_00000000 , &buf, 16);
+    SystemHeap_Malloc (&D_00000000 , &buf, 16);
 
 
 
@@ -3954,7 +3954,7 @@ void stream_readQuad_00008AEC(Quad4 *dst) {
 extern void func_8b44_init(char *, int, int , int , float);
 char* SnowBCollider_ctor(char *a0, int a1, int a2, int  a3, int  a4, float f_arg) {
     if (a0 == 0) {
-        a0 = (char*)func_802C676C (0x178);
+        a0 = (char*)SystemHeap_Malloc (0x178);
         if (a0 == 0) goto end;
     }
     func_8b44_init(a0, a1, a3, a4, f_arg);
@@ -4028,13 +4028,13 @@ extern char D_8F18_call_arg;
 char *ShpNode_ctor(char *self) {
     int handle;
     if (self == 0) {
-        self = (char*)func_802C676C (0x3D8);
+        self = (char*)SystemHeap_Malloc (0x3D8);
         if (self == 0) goto end;
     }
-    func_802C676C (self, &sStr_QNode_8708);
+    SystemHeap_Malloc (self, &sStr_QNode_8708);
     ((Node *)(self)) ->vptr = (char *)(&ShpNode_vtbl_8F18_vtable);
-    handle = func_802C676C (0, &sStr_shp_8710, &D_8F18_call_arg, 0);
-    func_802C676C (self, handle);
+    handle = SystemHeap_Malloc (0, &sStr_shp_8710, &D_8F18_call_arg, 0);
+    SystemHeap_Malloc (self, handle);
     ((ShpNode *)(self)) ->life = 100;
     ((ShpNode *)(self)) ->dnode.parms.rad.value = 50.0f;
 end:
@@ -4094,7 +4094,7 @@ void ShpNode_update(int *self) {
     ((ShpNode *)(self)) ->dnode.cvqs.quat[1] = *(float*)&scratch.b;
     ((ShpNode *)(self)) ->dnode.cvqs.quat[2] = *(float*)&scratch.c;
     ((ShpNode *)(self)) ->dnode.cvqs.quat[3] = ((ShpNode *)(self)) ->dnode.vqs.quat[3];
-    func_802C676C (self);
+    SystemHeap_Malloc (self);
     {
         int counter = ((ShpNode *)(self)) ->life;
         ((ShpNode *)(self)) ->life = counter - 1;
@@ -4102,7 +4102,7 @@ void ShpNode_update(int *self) {
             int count;
             tbl = *(int**)&D_00000000;
             if (tbl[3] >= tbl[2]) {
-                func_802C676C (&sStr_Too_many_objects_for_List_8714, self);
+                SystemHeap_Malloc (&sStr_Too_many_objects_for_List_8714, self);
             }
             count = tbl[3];
             tbl[3] = count + 1;
@@ -4362,7 +4362,7 @@ void SnowBoarder_limitSpeed(SnowBoarder *sb) {
         sb->maxSpeed = sb->parms.max.value;
     }
     if (sb->maxSpeed < sb->dnode.speed) {
-        func_802C676C (sb->dnode.vel, sb);   
+        SystemHeap_Malloc (sb->dnode.vel, sb);   
         k = sb->maxSpeed;
         sb->dnode.vel[0] = sb->dnode.vel[0] * k;
         sb->dnode.vel[1] = sb->dnode.vel[1] * k;
@@ -4565,22 +4565,22 @@ Lend:
         sb->dnode.vel[0] = (f32) (sb->dnode.vel[0] * temp_f0_2);
         sb->dnode.vel[2] = (f32) (sb->dnode.vel[2] * temp_f0_2);
     }
-    func_802C676C(sb);                   
-    func_802C676C(sb);                   
-    func_802C676C(D_BF8C_8A40 + 0x20);   
-    func_802C676C(sb);                   
+    SystemHeap_Malloc(sb);                   
+    SystemHeap_Malloc(sb);                   
+    SystemHeap_Malloc(D_BF8C_8A40 + 0x20);   
+    SystemHeap_Malloc(sb);                   
      
 
 
 
-    func_802C676C(D_BF8C_8A40 + 0x2C);   
-    func_802C676C(sb);                   
+    SystemHeap_Malloc(D_BF8C_8A40 + 0x2C);   
+    SystemHeap_Malloc(sb);                   
     if ((sb->slowdown == 0x64) && (sb->dnode.speed < 30.0f)) {
         sb->dnode.vel[0] = 0.0f;
         sb->dnode.vel[2] = 0.0f;
     }
-    func_802C676C(sb);                   
-    func_802C676C(sb);                   
+    SystemHeap_Malloc(sb);                   
+    SystemHeap_Malloc(sb);                   
 }
 
 
@@ -4742,33 +4742,33 @@ void SnowBoarder_createColliders_0000CCE0(char *st, int a1) {
     char *g4, *g3, *g2, *g1;
     volatile int pad[1];
     char *g0, *e3, *e2, *e1, *e0;
-    func_802C676C (cont, e0 = (char *)func_cce0(0, st, 2, 140.0f, D_bu_ro_pool[0x95C / 4], -350.0f));
+    SystemHeap_Malloc (cont, e0 = (char *)func_cce0(0, st, 2, 140.0f, D_bu_ro_pool[0x95C / 4], -350.0f));
     e1 = (char *)func_cce0(0, st, 8, -140.0f, D_bu_ro_pool[0x960 / 4], -350.0f);
-    func_802C676C (cont, e1);
+    SystemHeap_Malloc (cont, e1);
     e2 = (char *)func_cce0(0, st, 1, 140.0f, D_bu_ro_pool[0x964 / 4], 350.0f);
-    func_802C676C (cont, e2);
+    SystemHeap_Malloc (cont, e2);
     e3 = (char *)func_cce0(0, st, 4, -140.0f, D_bu_ro_pool[0x968 / 4], 350.0f);
-    func_802C676C (cont, e3);
-    func_802C676C (st, e0);
-    func_802C676C (st, e1);
-    func_802C676C (st, e2);
-    func_802C676C (st, e3);
+    SystemHeap_Malloc (cont, e3);
+    SystemHeap_Malloc (st, e0);
+    SystemHeap_Malloc (st, e1);
+    SystemHeap_Malloc (st, e2);
+    SystemHeap_Malloc (st, e3);
     if ((int)((SnowBoarder *)(st)) ->flags & 0x200) return;
     g0 = (char *)func_cce0(0, st, 0x00, 0.0f, D_bu_ro_pool[0x96C / 4], 0.0f);
-    func_802C676C (cont, g0);
-    func_802C676C (st, g0);
+    SystemHeap_Malloc (cont, g0);
+    SystemHeap_Malloc (st, g0);
     g1 = (char *)func_cce0(0, st, 0x20, 250.0f, -150.0f, -400.0f);
-    func_802C676C (cont, g1);
+    SystemHeap_Malloc (cont, g1);
     g2 = (char *)func_cce0(0, st, 0x80, -250.0f, -150.0f, -400.0f);
-    func_802C676C (cont, g2);
+    SystemHeap_Malloc (cont, g2);
     g3 = (char *)func_cce0(0, st, 0x10, 250.0f, -150.0f, 400.0f);
-    func_802C676C (cont, g3);
+    SystemHeap_Malloc (cont, g3);
     g4 = (char *)func_cce0(0, st, 0x40, -250.0f, -150.0f, 400.0f);
-    func_802C676C (cont, g4);
-    func_802C676C (st, g1);
-    func_802C676C (st, g2);
-    func_802C676C (st, g3);
-    func_802C676C (st, g4);
+    SystemHeap_Malloc (cont, g4);
+    SystemHeap_Malloc (st, g1);
+    SystemHeap_Malloc (st, g2);
+    SystemHeap_Malloc (st, g3);
+    SystemHeap_Malloc (st, g4);
 }
 
                                                                                        
@@ -5016,7 +5016,7 @@ void SnowBoarder_update(char *st) {
 
 
     float four = 4.0f;
-    func_802C676C(&D_00008AD0);
+    SystemHeap_Malloc(&D_00008AD0);
     fl = (int)((SnowBoarder *)(st)) ->flags; if (1) {}
     v0 = fl & 0x100;
      
@@ -5059,18 +5059,18 @@ void SnowBoarder_update(char *st) {
         }
         if (fl & 4) {
             *(int *)((char *)((SnowBoarder *)(st)) ->input + 0x3C) = 1;
-            func_802C676C(&D_00008AD8);
+            SystemHeap_Malloc(&D_00008AD8);
             sub = (char *)((SnowBoarder *)(st)) ->ai;
             vt = (char *)((Node *)(sub)) ->vptr;
             ((void (*)(char *))(((GdlVtEnt *)((char *)(vt) + 8))[ 3]) .fn)((char *)(sub + (((GdlVtEnt *)((char *)(vt) + 8))[ 3]) .delta));
-            func_802C676C(&D_00008AE0);
+            SystemHeap_Malloc(&D_00008AE0);
             fl = (int)((SnowBoarder *)(st)) ->flags;
         }
         a0_2 = st + 0x808;
         if (fl & 0x80) {
             ((SnowBoarder *)(st)) ->bumpSide = -((SnowBoarder *)(st)) ->bumpSide;
         }
-        func_802C676C(a0_2, ((SnowBoarder *)(st)) ->contactSurface);
+        SystemHeap_Malloc(a0_2, ((SnowBoarder *)(st)) ->contactSurface);
         m = (char *)((SnowBoarder *)(st)) ->anim;
         ((SnowBoarder *)(st)) ->contactSurface = 0;
         vt = (char *)((Node *)(m)) ->vptr;
@@ -5080,9 +5080,9 @@ void SnowBoarder_update(char *st) {
         ((SnowBoarder *)(st)) ->bumpUp = 0.0f;
         ((SnowBoarder *)(st)) ->bumpFwd = 0.0f;
         if ((int)((SnowBoarder *)(st)) ->flags & 0x800) {
-            func_802C676C(&D_00008AE8);
-            func_802C676C(st);
-            func_802C676C(&D_00008AF4);
+            SystemHeap_Malloc(&D_00008AE8);
+            SystemHeap_Malloc(st);
+            SystemHeap_Malloc(&D_00008AF4);
             if ((int)((SnowBoarder *)(st)) ->flags & 0x40000) {
                 f0 = ((SnowBoarder *)(st)) ->dnode.vel[1];
                 f2 = (f0 < 0.0f) ? -f0 : f0;
@@ -5091,7 +5091,7 @@ void SnowBoarder_update(char *st) {
                 if (a84 < 0) {
                     ((SnowBoarder *)(st)) ->landImpact = 0;
                 }
-                func_802C676C(a0_2, ((SnowBoarder *)(st)) ->landImpact);
+                SystemHeap_Malloc(a0_2, ((SnowBoarder *)(st)) ->landImpact);
                 if (((SnowBoarder *)(st)) ->unk8B8 & 1) {
                     *(int *)(((SnowBoarder *)(st)) ->unk81C + 0x94) = ((SnowBoarder *)(st)) ->landImpact;
                 }
@@ -5100,11 +5100,11 @@ void SnowBoarder_update(char *st) {
                 }
             }
         }
-        func_802C676C(&D_00008B00);
+        SystemHeap_Malloc(&D_00008B00);
         ((SnowBoarder *)(st)) ->fwdSpeed = ((SnowBoarder *)(st)) ->dnode.axes[2][0] * ((SnowBoarder *)(st)) ->dnode.vel[0]
                                + ((SnowBoarder *)(st)) ->dnode.axes[2][1] * ((SnowBoarder *)(st)) ->dnode.vel[1]
                                + ((SnowBoarder *)(st)) ->dnode.axes[2][2] * ((SnowBoarder *)(st)) ->dnode.vel[2];
-        func_802C676C((char *)((SnowBoarder *)(st)) ->anim);
+        SystemHeap_Malloc((char *)((SnowBoarder *)(st)) ->anim);
         if (((SnowBoarder *)(st)) ->shake != 0) {
              
 
@@ -5141,13 +5141,13 @@ void SnowBoarder_update(char *st) {
             r4 += 0x64;
             *(float *)r4 = (float)((double)fv - tf12);
         }
-        func_802C676C(&D_00008B0C);
-        func_802C676C(&D_00008B18);
-        func_802C676C(st);
-        func_802C676C(&D_00008B24);
+        SystemHeap_Malloc(&D_00008B0C);
+        SystemHeap_Malloc(&D_00008B18);
+        SystemHeap_Malloc(st);
+        SystemHeap_Malloc(&D_00008B24);
         func_d440_f0call(*(int *)((char *)&D_F0a + 0x48), (int)st, ((SnowBoarder *)(st)) ->dnode.speed / two);
-        func_802C676C(*(int *)((char *)&D_F0b + 0x48), (int)st, *(int *)(st + 0xDC), *(int *)(st + 0xE4));
-        func_802C676C(*(int *)((char *)&D_F0c + 0x48), (int)st, ((SnowBoarder *)(st)) ->health);
+        SystemHeap_Malloc(*(int *)((char *)&D_F0b + 0x48), (int)st, *(int *)(st + 0xDC), *(int *)(st + 0xE4));
+        SystemHeap_Malloc(*(int *)((char *)&D_F0c + 0x48), (int)st, ((SnowBoarder *)(st)) ->health);
         t5 = (int)((SnowBoarder *)(st)) ->camera;
         if (t5 != 0) {
             func_d440_final(a0_2, st + 0xDC, ((SnowBoarder *)(st)) ->dnode.speed,
@@ -5155,7 +5155,7 @@ void SnowBoarder_update(char *st) {
                           ((SnowBoarder *)(st)) ->groundDist + kRo_SnowBoarder_update_980,
                           (int)((SnowBoarder *)(st)) ->surface, t5, (int)((SnowBoarder *)(st)) ->flags);
         }
-        func_802C676C(&D_00008B30);
+        SystemHeap_Malloc(&D_00008B30);
     }
 }
 
@@ -5280,7 +5280,7 @@ c14:
             temp_v0_2 = *(s32 *)((char *)(arg1) + 0x4);
             temp_f2 = *(f32 *)((char *)(temp_v0_2) + 0xC);
             if (((f64) temp_f2 < kRo_SnowBoarder_handleMsg_988) && (*(u16 *)((char *)(*(s32 *)((char *)(temp_v0_2) + 0x28)) + 0xC) == 0x74)) {
-                func_802C676C(arg0 + 0x808);
+                SystemHeap_Malloc(arg0 + 0x808);
                 return;
             }
             temp_f2 = (temp_f2 < 0.0f) ? 0.0f : ((temp_f2 > 50.0f) ? 50.0f : temp_f2);
@@ -5309,7 +5309,7 @@ c14:
         }
         return;
 c9:
-        func_802C676C(arg0);
+        SystemHeap_Malloc(arg0);
         return;
 c6:
         v20 = *(Vec3 *)((char *)(*(s32 *)((char *)(arg1) + 0x4)) + 0xE0);
@@ -5326,20 +5326,20 @@ c6:
 c3E8:
         *(s32 *)((char *)(arg0) + 0xA54) = 1;
         *(s32 *)((char *)(arg0) + 0xA58) = (s32) (*(s32 *)((char *)(arg0) + 0xA58) | 4);
-        func_802C676C(*(s32 *)((char *)(arg0) + 0x804));
-        func_802C676C(bu_d900_aec + 0x4C);
+        SystemHeap_Malloc(*(s32 *)((char *)(arg0) + 0x804));
+        SystemHeap_Malloc(bu_d900_aec + 0x4C);
         return;
 c3E9:
         *(s32 *)((char *)(arg0) + 0xA54) = 2;
         *(s32 *)((char *)(arg0) + 0xA58) = (s32) (*(s32 *)((char *)(arg0) + 0xA58) | 4);
-        func_802C676C(*(s32 *)((char *)(arg0) + 0x804));
-        func_802C676C(bu_d900_aec + 0x54);
+        SystemHeap_Malloc(*(s32 *)((char *)(arg0) + 0x804));
+        SystemHeap_Malloc(bu_d900_aec + 0x54);
         return;
 c3EB:
         *(s32 *)((char *)(arg0) + 0xA54) = 3;
         *(s32 *)((char *)(arg0) + 0xA58) = (s32) (*(s32 *)((char *)(arg0) + 0xA58) | 4);
-        func_802C676C(bu_d900_b44 + 0x4);
-        func_802C676C(*(s32 *)((char *)(arg0) + 0x804));
+        SystemHeap_Malloc(bu_d900_b44 + 0x4);
+        SystemHeap_Malloc(*(s32 *)((char *)(arg0) + 0x804));
         return;
 c3EA:
         if (1) {}
@@ -5351,24 +5351,24 @@ c3EC:
         return;
 c3ED:
         *(s32 *)((char *)(arg0) + 0xA54) = 6;
-        func_802C676C(bu_d900_b44 + 0x10);
+        SystemHeap_Malloc(bu_d900_b44 + 0x10);
         if (*(s32 *)((char *)(arg0) + 0x848) == 2) {
             sp84 = (S4D900 *)(bu_d900_b44 + 0x24);
-            func_802C676C(*(s32 *)((char *)(arg0) + 0x840));
+            SystemHeap_Malloc(*(s32 *)((char *)(arg0) + 0x840));
         } else {
             sp84 = (S4D900 *)(bu_d900_b44 + 0x28);
-            func_802C676C(*(s32 *)((char *)(arg0) + 0x840));
+            SystemHeap_Malloc(*(s32 *)((char *)(arg0) + 0x840));
         }
         sp8C.w = sp84->w;
-        temp_v0_3 = func_802C676C(*(s32 *)((char *)&D_00000000 + 0), sp8C, 0, arg0);
+        temp_v0_3 = SystemHeap_Malloc(*(s32 *)((char *)&D_00000000 + 0), sp8C, 0, arg0);
         if (temp_v0_3 != 0) {
-            func_802C676C(arg0, temp_v0_3 + 0x30);
+            SystemHeap_Malloc(arg0, temp_v0_3 + 0x30);
             return;
         }
-        func_802C676C(bu_d900_b44 + 0x2C, sp84);
+        SystemHeap_Malloc(bu_d900_b44 + 0x2C, sp84);
         return;
 cdef:
-        func_802C676C(arg0);
+        SystemHeap_Malloc(arg0);
 }
 
 
@@ -5399,17 +5399,17 @@ void SnowBoarder_stub_0000DDC4(int a0) {
 void SnowBoarder_setDefaultDdms(SnowBoarder *sb) {
     unsigned int st = sb->character;
     if (st == 7 || st == 6) {
-        func_802C676C (sb);
+        SystemHeap_Malloc (sb);
         return;
     }
     if (sb->flags & 0x80 ) {
-        *sb->unk8F4[0] = *(SnowBRec3 *)func_802C676C (&D_00000000 , 0xE);
-        *sb->unk8F4[1] = *(SnowBRec3 *)func_802C676C (&D_00000000 , 0xF);
+        *sb->unk8F4[0] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , 0xE);
+        *sb->unk8F4[1] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , 0xF);
     } else {
-        *sb->unk8F4[0] = *(SnowBRec3 *)func_802C676C (&D_00000000 , 0xA);
-        *sb->unk8F4[1] = *(SnowBRec3 *)func_802C676C (&D_00000000 , 0xB);
+        *sb->unk8F4[0] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , 0xA);
+        *sb->unk8F4[1] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , 0xB);
     }
-    *sb->unk8F4[2] = *(SnowBRec3 *)func_802C676C (&D_00000000 , 0xC);
+    *sb->unk8F4[2] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , 0xC);
 }
 
  
@@ -5426,13 +5426,13 @@ void SnowBoarder_setDefaultDdms(SnowBoarder *sb) {
  
 void SnowBoarder_setReflectionDdms(SnowBoarder *sb) {
     if (sb->flags & 0x80 ) {
-        *sb->unk8F4[0] = *(SnowBRec3 *)func_802C676C (&D_00000000 , 0x11);
-        *sb->unk8F4[1] = *(SnowBRec3 *)func_802C676C (&D_00000000 , 0x12);
+        *sb->unk8F4[0] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , 0x11);
+        *sb->unk8F4[1] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , 0x12);
     } else {
-        *sb->unk8F4[0] = *(SnowBRec3 *)func_802C676C (&D_00000000 , 0x14);
-        *sb->unk8F4[1] = *(SnowBRec3 *)func_802C676C (&D_00000000 , 0x15);
+        *sb->unk8F4[0] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , 0x14);
+        *sb->unk8F4[1] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , 0x15);
     }
-    *sb->unk8F4[2] = *(SnowBRec3 *)func_802C676C (&D_00000000 , 0x16);
+    *sb->unk8F4[2] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , 0x16);
 }
  
 
@@ -5454,13 +5454,13 @@ void SnowBoarder_setReflectionDdms(SnowBoarder *sb) {
 
 void SnowBoarder_setRiderDdms(SnowBoarder *sb) {
     if (sb->flags & 0x80 ) {
-        *sb->unk8F4[0] = *(SnowBRec3 *)func_802C676C (&D_00000000 , sb->unk902);
-        *sb->unk8F4[1] = *(SnowBRec3 *)func_802C676C (&D_00000000 , 8);
+        *sb->unk8F4[0] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , sb->unk902);
+        *sb->unk8F4[1] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , 8);
     } else {
-        *sb->unk8F4[0] = *(SnowBRec3 *)func_802C676C (&D_00000000 , sb->unk900);
-        *sb->unk8F4[1] = *(SnowBRec3 *)func_802C676C (&D_00000000 , 5);
+        *sb->unk8F4[0] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , sb->unk900);
+        *sb->unk8F4[1] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , 5);
     }
-    *sb->unk8F4[2] = *(SnowBRec3 *)func_802C676C (&D_00000000 , 6);
+    *sb->unk8F4[2] = *(SnowBRec3 *)SystemHeap_Malloc (&D_00000000 , 6);
 }
 
  
@@ -5494,9 +5494,9 @@ void SnowBoarder_mirrorFlip_0000E124(SnowBoarder *sb) {
     sb->flags ^= 0x80 ;
     sb->fwdSpeed = 0.0f;
     if (sb->flags & 0x08 ) {
-        func_802C676C ( );
+        SystemHeap_Malloc ( );
     } else {
-        func_802C676C (sb);
+        SystemHeap_Malloc (sb);
     }
     sb->edgeSlope = -sb->edgeSlope;
     up[0] = 0.0f;
@@ -5507,17 +5507,17 @@ void SnowBoarder_mirrorFlip_0000E124(SnowBoarder *sb) {
         *p = *p * -1.0f;
         if (sb->boardNode != 0) {
             p = (float *)(sb->boardNode + 0x30);
-            func_802C676C (p);
+            SystemHeap_Malloc (p);
             p = (float *)(sb->boardNode + 0x30);
             r[0] = -1.0f;
             r[2] = 1.0f;
             r[1] = 1.0f;
-            func_802C676C (p, r);
+            SystemHeap_Malloc (p, r);
         }
     } else {
         p = (float *)(sb->top + 0x30);
         *p = *p * -1.0f;
-        if (sb->boardNode != 0) { p = (float *)(sb->boardNode + 0x30); func_802C676C (p); }
+        if (sb->boardNode != 0) { p = (float *)(sb->boardNode + 0x30); SystemHeap_Malloc (p); }
     }
     if (sb->flags & 0x20 ) {
         if (sb->boardNode != 0) func_00000000_e124_r (sb->boardNode + 0x30, up, 180.0f);
@@ -5633,7 +5633,7 @@ void SnowBCollider_edgeGrip_0000E2D0(char *arg0, s32 arg1, Vec3 *arg2, Vec3 *arg
     v[0].z = d * arg3->z - v[0].z;
     if (0.1 < (f64)func_00000000_4948_ff (v[0].z * v[0].z + (v[0].y * v[0].y + v[0].x * v[0].x))) {
         dot = v[1].z * v[0].z + (v[1].y * v[0].y + v[0].x * v[1].x);
-        func_802C676C (&v[0]); if (arg3) {}
+        SystemHeap_Malloc (&v[0]); if (arg3) {}
         lim = ((SnowBoarder *)(arg0)) ->edgeGrip;
         dot *= ((SnowBoarder *)(arg0)) ->edgeFriction;
         if ((((v[1].z + v[1].y) + (v[0].z * v[0].x)) - (v[0].y * v[1].x)) != lim) {} if ((((v[1].z + v[1].y) + (v[0].z * v[0].x)) - (v[0].y * v[1].x)) != dot) {}
@@ -5647,7 +5647,7 @@ void SnowBCollider_edgeGrip_0000E2D0(char *arg0, s32 arg1, Vec3 *arg2, Vec3 *arg
         v[0].x *= dot;
         v[0].y *= dot;
         v[0].z *= dot;
-        func_802C676C (arg0, arg1, &v[0]);
+        SystemHeap_Malloc (arg0, arg1, &v[0]);
     }
 }
 
@@ -5676,7 +5676,7 @@ void SnowBoarder_readParms(char *a0) {
   short *p;
   int i;
   int *v;
-  func_802C676C (a0 + 0x540);
+  SystemHeap_Malloc (a0 + 0x540);
   stream_readS32_000089C0(&n);
   i = 0;
   p = (short *) (a0 + 0x8C8);
@@ -5689,7 +5689,7 @@ void SnowBoarder_readParms(char *a0) {
  do { v = *((int **) (*((char **) (a0 + 0x840)) + 0x28)); (*((void (**)(char *)) (((char *) v) + 0x4C)))((char *) (((int) *((char **) (a0 + 0x840))) + ((int) ((short) (*((short *) (((char *) v) + 0x48))))))); } while (0);
   v = *((int **) (*((char **) (a0 + 0x804)) + 0x28));
   (*((void (**)(char *)) (((char *) v) + 0x4C)))((char *) (((int) *((char **) (a0 + 0x804))) + ((int) ((short) (*((short *) (((char *) v) + 0x48)))))));
-  func_802C676C (a0 + 0x108);
+  SystemHeap_Malloc (a0 + 0x108);
   if (v)
   {
   }
@@ -5710,11 +5710,11 @@ void boot_readVec3Parm_0000E5B8(char *a0) {
 float ShpNode_getSuc(char *a0) { return ((ShpNode *)(a0)) ->dnode.parms.suc.value; }  
 
 void ShpNode_saveData(char *a0) {
-    func_802C676C (a0 + 0x108);
+    SystemHeap_Malloc (a0 + 0x108);
 }
 
 void ShpNode_readParms(char *a0) {
-    func_802C676C (a0 + 0x108);
+    SystemHeap_Malloc (a0 + 0x108);
 }
 
 void boot_readQuadParm_0000E630(char *a0) {
@@ -5738,9 +5738,9 @@ void *boot_ItemType_create_0000E690(int *arg0) {
     int *p2;
     int *head;
     int *p1;
-    p1 = (int*)func_802C676C (0x40);
+    p1 = (int*)SystemHeap_Malloc (0x40);
     if (p1 != 0) {
-        func_802C676C (p1);
+        SystemHeap_Malloc (p1);
         ((Node *)(p1)) ->vptr = (char *)&D_00000000 ;
         ((ColourSubItem *)p1)->unk3C = 0;
     }
@@ -5748,7 +5748,7 @@ void *boot_ItemType_create_0000E690(int *arg0) {
     p1 = arg0;
     head = (int*)p1[0x40 / 4];
     if ((int*)p1[0x40 / 4] != 0) {
-        func_802C676C ((char*)p2 + 0x10, head);
+        SystemHeap_Malloc ((char*)p2 + 0x10, head);
         if (((Node *)(head)) ->parent != 0) {
             ((Node *)(head)) ->unk04 = 1;
         }
@@ -5758,7 +5758,7 @@ void *boot_ItemType_create_0000E690(int *arg0) {
 }
 
 void SnowBChild_readParms_0000E720(char *a0) {
-    func_802C676C (a0 + 0x2C);
+    SystemHeap_Malloc (a0 + 0x2C);
 }
 
  
@@ -5798,7 +5798,7 @@ void SnowBoard_ctor(void) {
 
 void stream_readS32_0000E8BC(int *dst) {
     int buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -5807,7 +5807,7 @@ void stream_readS32_0000E8BC(int *dst) {
 
 void stream_readF32_0000E8F8(float *dst) {
     float buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -5821,7 +5821,7 @@ void stream_readVec3_0000E934(Vec3 *dst) {
     int pad_mid[2];
     Tri3i tmp;
     int pad_bot[2];
-    func_802C676C (&D_00000000 , &raw, 12);
+    SystemHeap_Malloc (&D_00000000 , &raw, 12);
 
 
 
@@ -5833,7 +5833,7 @@ void stream_readVec3_0000E934(Vec3 *dst) {
 
 void stream_readQuad_0000E9A4(Quad4 *dst) {
     Quad4 buf;
-    func_802C676C (&D_00000000 , &buf, 16);
+    SystemHeap_Malloc (&D_00000000 , &buf, 16);
 
 
 
@@ -5863,23 +5863,23 @@ void SnowBoard_InitInstance(char *arg0) {
 
     (void)pad;
     ((Node *)(arg0)) ->name = (const char *)&sStr_SnowBoard_8D70;
-    func_802C676C (arg0, &sStr_rom_version_bin_8D7C);
-    saved = func_802C676C (0);
-    *(int *)&D_00000000  = func_802C676C (0, &sStr_rom_anims_bin_8D8C, 0x20, 0xC);
-    func_802C676C (saved);
+    SystemHeap_Malloc (arg0, &sStr_rom_version_bin_8D7C);
+    saved = SystemHeap_Malloc (0);
+    *(int *)&D_00000000  = SystemHeap_Malloc (0, &sStr_rom_anims_bin_8D8C, 0x20, 0xC);
+    SystemHeap_Malloc (saved);
      
-    func_802C676C (&D_00000000_a, &sStr_Node_8D9C);
-    func_802C676C (&D_00000000_b, arg0);
-    if (func_802C676C (&D_00000000 ) != 0) {
-        func_802C676C (&D_00000000_a, 1, 0);
+    SystemHeap_Malloc (&D_00000000_a, &sStr_Node_8D9C);
+    SystemHeap_Malloc (&D_00000000_b, arg0);
+    if (SystemHeap_Malloc (&D_00000000 ) != 0) {
+        SystemHeap_Malloc (&D_00000000_a, 1, 0);
     } else {
-        func_802C676C (&D_00000000_b, 0, 0);
+        SystemHeap_Malloc (&D_00000000_b, 0, 0);
     }
 }
 
 extern int gInputMgr_00000190;
 void SnowBoard_onPreNmi(int a0) {
-    func_802C676C (gInputMgr_00000190, 3, 0);
+    SystemHeap_Malloc (gInputMgr_00000190, 3, 0);
 }
 
 void boot_readFloatParm_0000EB28(char *a0) {
@@ -5926,8 +5926,8 @@ int *boot_ItemType_create_0000EBE8(int *caller_a0) {
     int *ret;
     int *target;
     int *p;
-    if ((p = (int*)func_802C676C (0x40)) != 0) {
-        func_802C676C (p);
+    if ((p = (int*)SystemHeap_Malloc (0x40)) != 0) {
+        SystemHeap_Malloc (p);
         ((Node *)(p)) ->vptr = (char *)&D_00000000 ;
         p[0x3C/4] = 0;
     }
@@ -5935,7 +5935,7 @@ int *boot_ItemType_create_0000EBE8(int *caller_a0) {
     p += 0x10/4;
     if (caller_a0[0x40/4] != 0) {
         target = (int*)caller_a0[0x40/4];
-        func_802C676C (p, target);
+        SystemHeap_Malloc (p, target);
         if (target[0x14/4] != 0) {
             target[0x4/4] = 1;
         }
@@ -5946,7 +5946,7 @@ int *boot_ItemType_create_0000EBE8(int *caller_a0) {
 
 void stream_readS32_0000EC80(int *dst) {
     int buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -5955,7 +5955,7 @@ void stream_readS32_0000EC80(int *dst) {
 
 void stream_readF32_0000ECBC(float *dst) {
     float buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -5969,7 +5969,7 @@ void stream_readVec3_0000ECF8(Vec3 *dst) {
     int pad_mid[2];
     Tri3i tmp;
     int pad_bot[2];
-    func_802C676C (&D_00000000 , &raw, 12);
+    SystemHeap_Malloc (&D_00000000 , &raw, 12);
 
 
 
@@ -5981,7 +5981,7 @@ void stream_readVec3_0000ECF8(Vec3 *dst) {
 
 void stream_readQuad_0000ED68(Quad4 *dst) {
     Quad4 buf;
-    func_802C676C (&D_00000000 , &buf, 16);
+    SystemHeap_Malloc (&D_00000000 , &buf, 16);
 
 
 
@@ -6029,10 +6029,10 @@ void *boot_ItemType_create_0000EE8C(void *caller_a0) {
   void *ret;
   void *target;
   register void *p;
-  p = (void *) func_802C676C (0x40);
+  p = (void *) SystemHeap_Malloc (0x40);
   if (p != 0)
   {
-    func_802C676C (p);
+    SystemHeap_Malloc (p);
     ((Node *)(p)) ->vptr = (char *)&D_00000000 ;
     *((int *) (((char *) p) + 0x3C)) = 0;
   }
@@ -6041,7 +6041,7 @@ void *boot_ItemType_create_0000EE8C(void *caller_a0) {
   target = *((void **) (((char *) caller_a0) + 0x40));
   if ((*((void **) (((char *) caller_a0) + 0x40))) != 0)
   {
-    func_802C676C (p, target);
+    SystemHeap_Malloc (p, target);
     if ((*((int *) (((char *) target) + 0x14))) != 0)
     {
       *((int *) (((char *) target) + 0x4)) = 1;
@@ -6053,7 +6053,7 @@ void *boot_ItemType_create_0000EE8C(void *caller_a0) {
 
 void stream_readS32_0000EF20(int *dst) {
     int buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -6062,7 +6062,7 @@ void stream_readS32_0000EF20(int *dst) {
 
 void stream_readF32_0000EF5C(float *dst) {
     float buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -6076,7 +6076,7 @@ void stream_readVec3_0000EF98(Vec3 *dst) {
     int pad_mid[2];
     Tri3i tmp;
     int pad_bot[2];
-    func_802C676C (&D_00000000 , &raw, 12);
+    SystemHeap_Malloc (&D_00000000 , &raw, 12);
 
 
 
@@ -6088,7 +6088,7 @@ void stream_readVec3_0000EF98(Vec3 *dst) {
 
 void stream_readQuad_0000F008(Quad4 *dst) {
     Quad4 buf;
-    func_802C676C (&D_00000000 , &buf, 16);
+    SystemHeap_Malloc (&D_00000000 , &buf, 16);
 
 
 
@@ -6121,7 +6121,7 @@ void boot_readIntParm_0000F0F0(char *a0) {
 
 void stream_readS32_0000F120(int *dst) {
     int buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -6130,7 +6130,7 @@ void stream_readS32_0000F120(int *dst) {
 
 void stream_readQuad_0000F15C(Quad4 *dst) {
     Quad4 buf;
-    func_802C676C (&D_00000000 , &buf, 16);
+    SystemHeap_Malloc (&D_00000000 , &buf, 16);
 
 
 

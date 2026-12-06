@@ -16,7 +16,7 @@ s32 func_8022D680();
 s32 func_80231A24();
 s32 func_80233224();
 s32 func_80233D90();
-s32 func_8023E330();
+s32 osEepromProbe();
 s32 osViSetSpecialFeatures();
 extern char D_119530[];
 extern char D_66C970[];
@@ -72,7 +72,7 @@ s32 func_80230D70(s32 arg0)
   func_80228080();
   func_8020455C();
   func_8022BD80();
-  D_80283520 = func_8023E330(D_80280C58);
+  D_80283520 = osEepromProbe(D_80280C58);
   if (D_80283520 == 0)
   {
     func_80231A24(D_80254F30);

@@ -21,15 +21,15 @@ u8 func_802FBAE0();
 s32 func_802FBE88();
 
 u8 func_802FC914(u8 *arg0) {
-    u8 sp37;
-    s32 sp30;
-    s32 sp2C;
-    s16 temp_v0_3;
-    s16 temp_v0_4;
-    s32 temp_a2;
-    s32 temp_a3;
-    u8 temp_v0;
     u8 temp_v0_2;
+    u8 temp_v0;
+    s32 temp_a3;
+    s32 temp_a2;
+    s16 temp_v0_4;
+    s16 temp_v0_3;
+    s32 sp2C;
+    s32 sp30;
+    u8 sp37;
 
     temp_a2 = arg0 + 4;
     temp_a3 = arg0 + 6;

@@ -27,14 +27,10 @@ extern s32 D_80327B78;
 extern f32 D_80343A38;
 
 void func_802DA744(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
-  s32 temp_t1_b1;
-    s32 sp88;
-    s32 sp84;
-    s32 sp64;
+  s32 sp88 ; s32 temp_t1_b1 ;
+    s32 sp64 ; s32 sp84 ;
     f32 temp_fs2;
-    s32 temp_t1;
-    
-    s32 var_s0;
+    s32 var_s0 ; s32 temp_t1 ;
     s32 var_s7;
     u8 temp_t6;
     u8 *temp_s1;

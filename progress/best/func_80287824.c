@@ -1,6 +1,6 @@
 extern f32 D_8033E910;
 
-void func_80228DE0(s8 *arg0, s32 arg1);
+void copy_matrix(s8 *arg0, s32 arg1);
 void func_80287D58(s8 *arg0, u8 arg1);
 void func_80287D64(s8 *arg0, u8 arg1);
 void func_80287D70(s8 *arg0, u16 arg1);
@@ -38,7 +38,7 @@ void func_80287824(s8 *arg0, s32 arg1, f32 arg2, s32 arg3, f32 arg4) {
     *(f32 *)(arg0 + 0x64) = var_fv1;
     ((*(UnkFunc24 *)(temp_v0 + 0x24)))(*(s16 *)(temp_v0 + 0x20) + arg0 + 0x6C, 3, temp_fv0);
     temp_v1 = arg0 + 0x6C;
-    func_80228DE0(arg0 + 0x70, arg1);
+    copy_matrix(arg0 + 0x70, arg1);
     *(s8 *)(temp_v1 + 0xAC) = 1;
     ((*(UnkFunc1C *)((*(s8 **)(arg0 + 0x11C)) + 0x1C)))(*(s16 *)((*(s8 **)(arg0 + 0x11C)) + 0x18) + arg0 + 0x6C, 0);
     *(s16 *)(arg0 + 0xF6) = 1;

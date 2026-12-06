@@ -27,7 +27,14 @@ extern s32 D_8025C3E4;
 extern s32 D_8025C3E8;
 extern s32 D_8025C3F4;
 extern u16 D_8025C3F8;
-extern void *D_80273B90;
+typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
+#ifndef _SHIFTL
+#define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
+#endif
+#ifndef gRawWords
+#define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
+#endif
+extern Gfx *D_80273B90;
 extern s32 D_802744B4;
 extern s32 D_802744B8;
 
@@ -109,10 +116,7 @@ loop_6:
             } else {
                 var_s1 = 4;
             }
-            temp_v1 = D_80273B90;
-            D_80273B90 = temp_v1 + 8;
-            M2C_FIELD(temp_v1, s32 *, 0) = (s32) (((var_s1 & 0xFF) << 0x10) | 0x01000000 | 0x40);
-            M2C_FIELD(temp_v1, s32 *, 4) = (s32) *(s32 *)(D_8025C3E8 + temp_s0);
+            gRawWords(D_80273B90++, ((var_s1 & 0xFF) << 0x10) | 0x01000000 | 0x40, *(s32 *)(D_8025C3E8 + temp_s0));
         } else {
             *(s32 *)(D_802744B8 + (D_802744B4 * 4)) = (temp_s2 * 4) + D_8025C3E8;
             D_802744B4 += 1;

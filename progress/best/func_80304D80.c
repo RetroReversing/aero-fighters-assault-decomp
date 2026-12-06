@@ -1,6 +1,9 @@
 void func_80304D80(f32 arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5)
 {
-  f32 sp48[4];
+  f32 sp48;
+  f32 sp4C;
+  f32 sp50;
+  f32 sp54;
   f64 temp_fv1;
   f64 temp_fs0;
   f32 temp_fa1;
@@ -22,19 +25,19 @@ void func_80304D80(f32 arg0, void *arg1, void *arg2, void *arg3, void *arg4, voi
   temp_ft4 = 2.0 * temp_fv0;
   temp_ft5 = (f64) (temp_fa1 * arg0);
   temp_fs2 = (f32) ((((f64) ((-temp_fa1) * temp_ft3)) + (temp_ft4 * temp_fv1)) - temp_ft5);
-  sp48[3] = temp_fs2;
+  sp54 = temp_fs2;
   temp_fs0 = (f64) temp_ft3;
   temp_fs3 = (f32) ((((2.0 - temp_fv0) * temp_fs0) + ((temp_fv0 - 3.0) * temp_fv1)) + 1.0);
-  sp48[2] = temp_fs3;
+  sp50 = temp_fs3;
   ;
-  sp48[1] = (f32) ((((temp_fv0 - 2.0) * temp_fs0) + ((3.0 - temp_ft4) * ((f64) sp40))) + temp_ft5);
+  sp4C = (f32) ((((temp_fv0 - 2.0) * temp_fs0) + ((3.0 - temp_ft4) * ((f64) sp40))) + temp_ft5);
   temp_fs5 = (temp_fa1 * temp_ft3) - (temp_fa1 * sp40);
-  sp48[0] = temp_fs5;
+  sp48 = temp_fs5;
   *((f32 *) (((char *) arg5) + 0)) = (f32) (((((*((f32 *) (((char *) arg1) + 0))) * temp_fs2) + ((*((f32 *) (((char *) arg2) + 0))) * temp_fs3)) + ((*((f32 *) (((char *) arg3) + 0))) * ((f32) ((((temp_fv0 - 2.0) * temp_fs0) + ((3.0 - temp_ft4) * ((f64) sp40))) + temp_ft5)))) + ((*((f32 *) (((char *) arg4) + 0))) * temp_fs5));
   *((f32 *) (((char *) arg5) + 4)) = (f32) (((((*((f32 *) (((char *) arg1) + 4))) * temp_fs2) + ((*((f32 *) (((char *) arg2) + 4))) * temp_fs3)) + ((*((f32 *) (((char *) arg3) + 4))) * ((f32) ((((temp_fv0 - 2.0) * temp_fs0) + ((3.0 - temp_ft4) * ((f64) sp40))) + temp_ft5)))) + ((*((f32 *) (((char *) arg4) + 4))) * temp_fs5));
   *((f32 *) (((char *) arg5) + 8)) = (f32) (((((*((f32 *) (((char *) arg1) + 8))) * temp_fs2) + ((*((f32 *) (((char *) arg2) + 8))) * temp_fs3)) + ((*((f32 *) (((char *) arg3) + 8))) * ((f32) ((((temp_fv0 - 2.0) * temp_fs0) + ((3.0 - temp_ft4) * ((f64) sp40))) + temp_ft5)))) + ((*((f32 *) (((char *) arg4) + 8))) * temp_fs5));
-  *((f32 *) (((char *) arg5) + 0xC)) = (f32) (((((*((f32 *) (((char *) arg1) + 0xC))) * sp48[3]) + ((*((f32 *) (((char *) arg2) + 0xC))) * sp48[2])) + ((*((f32 *) (((char *) arg3) + 0xC))) * sp48[1])) + ((*((f32 *) (((char *) arg4) + 0xC))) * sp48[0]));
-  *((f32 *) (((char *) arg5) + 0x10)) = (f32) (((((*((f32 *) (((char *) arg1) + 0x10))) * sp48[3]) + ((*((f32 *) (((char *) arg2) + 0x10))) * sp48[2])) + ((*((f32 *) (((char *) arg3) + 0x10))) * sp48[1])) + ((*((f32 *) (((char *) arg4) + 0x10))) * sp48[0]));
-  *((f32 *) (((char *) arg5) + 0x14)) = (f32) (((((*((f32 *) (((char *) arg1) + 0x14))) * sp48[3]) + ((*((f32 *) (((char *) arg2) + 0x14))) * sp48[2])) + ((*((f32 *) (((char *) arg3) + 0x14))) * sp48[1])) + ((*((f32 *) (((char *) arg4) + 0x14))) * sp48[0]));
+  *((f32 *) (((char *) arg5) + 0xC)) = (f32) (((((*((f32 *) (((char *) arg1) + 0xC))) * sp54) + ((*((f32 *) (((char *) arg2) + 0xC))) * sp50)) + ((*((f32 *) (((char *) arg3) + 0xC))) * sp4C)) + ((*((f32 *) (((char *) arg4) + 0xC))) * sp48));
+  *((f32 *) (((char *) arg5) + 0x10)) = (f32) (((((*((f32 *) (((char *) arg1) + 0x10))) * sp54) + ((*((f32 *) (((char *) arg2) + 0x10))) * sp50)) + ((*((f32 *) (((char *) arg3) + 0x10))) * sp4C)) + ((*((f32 *) (((char *) arg4) + 0x10))) * sp48));
+  *((f32 *) (((char *) arg5) + 0x14)) = (f32) (((((*((f32 *) (((char *) arg1) + 0x14))) * sp54) + ((*((f32 *) (((char *) arg2) + 0x14))) * sp50)) + ((*((f32 *) (((char *) arg3) + 0x14))) * sp4C)) + ((*((f32 *) (((char *) arg4) + 0x14))) * sp48));
 }
 

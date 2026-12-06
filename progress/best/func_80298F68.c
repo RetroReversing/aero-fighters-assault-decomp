@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8021B4B0(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_80228DE0(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK copy_matrix(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8022A0D0(M2C_UNK *, M2C_UNK, s32, M2C_UNK); /* extern */
 M2C_UNK func_802D0154(M2C_UNK *, f32, M2C_UNK);     /* extern */
 M2C_UNK func_802FA298(s32, M2C_UNK *);              /* extern */
@@ -86,7 +86,7 @@ s32 func_80298F68(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         temp_s0 = arg0 + 0xB8C;
         func_8022A0D0(temp_s0, 0, M2C_FIELD((sp + (M2C_FIELD(arg0, s16 *, 0xC24) * 4)), s32 *, 0xB8), 0);
         func_8021B4B0(M2C_FIELD(arg0, s32 *, 0xBD0), 0, temp_s0);
-        func_80228DE0(&sp70, temp_s0);
+        copy_matrix(&sp70, temp_s0);
         temp_v0_2 = M2C_FIELD(arg0, s16 *, 0xC22);
         if (temp_v0_2 < 8) {
             func_802D0154(temp_s0, D_8033FF44 * M2C_FIELD((sp + (temp_v0_2 * 4)), f32 *, 0x178), 0x78);
@@ -107,7 +107,7 @@ s32 func_80298F68(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         sp24 = spB0 + 0x10;
         func_802D0154(temp_s0_2, -0.349066f, 0x78);
         func_8022A0D0(temp_s0_2, 0, 0x40C00000, 0);
-        func_80228DE0(&sp28, temp_s0_2);
+        copy_matrix(&sp28, temp_s0_2);
         func_802D0154(&sp28, 3.141594f, 0x7A);
         func_8022A0D0(&sp28, 0, 0xC1F00000, 0);
         func_802FA298(sp24, &sp28);

@@ -29,7 +29,9 @@ void func_802A5EC8(u8 *arg0) {
     u8 *temp_v1_4;
 
     if (((*(u8 *)((char *)(arg0) + 0x3343)) == 0) && ((*(u8 *)((char *)(arg0) + 0x35E0)) == 0)) {
-        temp_v1 = (*(s32 **)((char *)(arg0) + 0x6F00));
+        s32 *temp;
+        temp = *(s32 **)((char *)(arg0) + 0x6F00);
+        temp_v1 = temp;
         if (temp_v1 != NULL) {
             temp_v0 = (*(s32 **)((char *)(temp_v1) + 0x1A0));
             (*(s32 (**)(void *, s32, s32))((char *)(temp_v0) + 0x54))((*(s16 *)((char *)(temp_v0) + 0x50)) + temp_v1, (*(s32 *)((char *)(arg0) + 0x32A8)), (*(s32 *)((char *)(arg0) + 0x32B0)));

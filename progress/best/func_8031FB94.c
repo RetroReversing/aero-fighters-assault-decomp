@@ -1,7 +1,7 @@
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-void *func_802C676C(s32);                       /* extern */
-s32 func_802C68B0(void *, s32, s32, s32 *); /* extern */
+void *SystemHeap_Malloc(s32);                       /* extern */
+s32 SystemHeap_RunBlockFunc8(void *, s32, s32, s32 *); /* extern */
 s32 func_8031F520(void *);                      /* extern */
 extern f32 D_80347910;
 extern s32 func_8028A440;
@@ -16,11 +16,11 @@ void *func_8031FB94(void *arg0) {
     void *temp_v1;
 
     var_s0 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = func_802C676C(0x164), var_s0 = temp_v0, (temp_v0 != NULL))) {
+    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x164), var_s0 = temp_v0, (temp_v0 != NULL))) {
         func_8031F520(var_s0);
         temp_a0 = var_s0 + 0xEC;
         sp20 = temp_a0;
-        func_802C68B0(temp_a0, 0xA, 0xC, &func_8028A440);
+        SystemHeap_RunBlockFunc8(temp_a0, 0xA, 0xC, &func_8028A440);
         (*(s16 *)((char *)(var_s0) + 0)) = 2;
         temp_v1 = (*(s32 **)((char *)(var_s0) + 0xB0));
         (*(s16 *)((char *)(var_s0) + 0xD6)) = 0xA;

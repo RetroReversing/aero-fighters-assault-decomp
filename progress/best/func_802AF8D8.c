@@ -7,74 +7,76 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80205BBC(M2C_UNK, void *);             /* extern */
-M2C_UNK func_80205F60(M2C_UNK);                     /* extern */
+void func_80205F60(s32); /* matched callee */
+f32 func_80222E50(void); /* matched callee */
+s32 func_80223FC4(s32, s32); /* matched callee */
+u8 func_80291664(void *); /* matched callee */
+void func_802A9170(u8 *); /* matched callee */
+M2C_UNK func_80205BBC(M2C_UNK, u8 *);               /* extern */
 f64 func_80207130(M2C_UNK);                         /* extern */
 M2C_UNK func_80220340();                            /* extern */
 M2C_UNK func_80221BC4();                            /* extern */
-f32 func_80222E50();                                /* extern */
 s32 func_80223E48();                                /* extern */
-s32 func_80223FC4(M2C_UNK, M2C_UNK);                /* extern */
-s32 func_80291664(void *);                          /* extern */
-M2C_UNK func_802A5EC8(void *);                      /* extern */
-M2C_UNK func_802A60DC(void *);                      /* extern */
-M2C_UNK func_802A65B4(void *);                      /* extern */
-M2C_UNK func_802A6700(void *);                      /* extern */
-M2C_UNK func_802A6B2C(void *);                      /* extern */
-M2C_UNK func_802A71CC(void *);                      /* extern */
-M2C_UNK func_802A72E4(void *);                      /* extern */
-M2C_UNK func_802A772C(void *);                      /* extern */
-M2C_UNK func_802A78B0(void *);                      /* extern */
-M2C_UNK func_802A79A0(void *);                      /* extern */
-M2C_UNK func_802A7C08(void *);                      /* extern */
-M2C_UNK func_802A8148(void *);                      /* extern */
-M2C_UNK func_802A8390(void *);                      /* extern */
-M2C_UNK func_802A89E0(void *);                      /* extern */
-M2C_UNK func_802A9170(void *);                      /* extern */
-M2C_UNK func_802AC678(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802AFC48(void *);                      /* extern */
-s32 func_802AFD20(void *);                          /* extern */
-s32 func_802AFD50(void *);                          /* extern */
-M2C_UNK func_802CD3F8(void *, void *, void *, void *); /* extern */
+M2C_UNK func_802A5EC8(u8 *);                        /* extern */
+M2C_UNK func_802A60DC(u8 *);                        /* extern */
+M2C_UNK func_802A65B4(u8 *);                        /* extern */
+M2C_UNK func_802A6700(u8 *);                        /* extern */
+M2C_UNK func_802A6B2C(u8 *);                        /* extern */
+M2C_UNK func_802A71CC(u8 *);                        /* extern */
+M2C_UNK func_802A72E4(u8 *);                        /* extern */
+M2C_UNK func_802A772C(u8 *);                        /* extern */
+M2C_UNK func_802A78B0(u8 *);                        /* extern */
+M2C_UNK func_802A79A0(u8 *);                        /* extern */
+M2C_UNK func_802A7C08(u8 *);                        /* extern */
+M2C_UNK func_802A8148(u8 *);                        /* extern */
+M2C_UNK func_802A8390(u8 *);                        /* extern */
+M2C_UNK func_802A89E0(u8 *);                        /* extern */
+M2C_UNK func_802AC678(u8 *, M2C_UNK);               /* extern */
+M2C_UNK func_802AFC48(u8 *);                        /* extern */
+s32 func_802AFD20(u8 *);                            /* extern */
+s32 func_802AFD50(u8 *);                            /* extern */
+M2C_UNK func_802CD3F8(u8 *, u8 *, u8 *, u8 *);      /* extern */
 M2C_UNK func_802E9B5C(s32);                         /* extern */
-M2C_UNK func_802FA278(void *, void *);              /* extern */
-M2C_UNK func_80302418(s32, M2C_UNK, void *);        /* extern */
+M2C_UNK func_802FA278(u8 *, u8 *);                  /* extern */
+M2C_UNK func_80302418(s32, M2C_UNK, u8 *);          /* extern */
 M2C_UNK func_80302460(s32);                         /* extern */
 M2C_UNK func_80302E54(s32, f32);                    /* extern */
-M2C_UNK func_8031762C(void *, void *, void *);      /* extern */
-s32 func_80317D90(void *);                          /* extern */
-f32 func_80318340(void *);                          /* extern */
+M2C_UNK func_8031762C(u8 *, u8 *, u8 *);            /* extern */
+s32 func_80317D90(u8 *);                            /* extern */
+f32 func_80318340(u8 *);                            /* extern */
 M2C_UNK func_8031A6A4();                            /* extern */
 extern u8 D_8032AA80;
 
 void func_802AF8D8(u8 *arg0) {
-    s32 sp3C;
-    s32 sp38;
-    s32 sp34;
-    void *sp2C;
-    void *sp28;
+    s32 sp34[3];
+    u8 *sp2C;
+    u8 *sp28;
     f32 temp_fv0;
+    u8 *temp_s1;
+    u8 *var_a0;
+    u8 *var_s1;
+    u8 *var_s2;
     u8 temp_s3;
-    void *temp_s1;
     u8 *temp_v0;
     u8 *temp_v0_2;
     void *temp_v1;
     void *temp_v1_2;
-    void *var_a0;
-    void *var_s1;
-    void *var_s2;
 
     if (func_80223E48() != 0) {
-        sp34 = arg0 + 0x3228;
-        sp38 = arg0 + 0x8F4;
-        sp3C = arg0 + 0x362C;
+        sp34[0] = arg0 + 0x3228;
+        sp34[1] = arg0 + 0x8F4;
+        sp34[2] = arg0 + 0x362C;
         do {
-            func_802E9B5C(sp3C);
+            func_802E9B5C(sp34[2]);
             func_802AFC48(arg0);
             temp_s3 = D_8032AA80;
             if (M2C_FIELD(arg0, u8 *, 0x4E38) == 0) {
@@ -82,8 +84,8 @@ void func_802AF8D8(u8 *arg0) {
                 M2C_FIELD(arg0, f32 *, 0x32B0) = temp_fv0;
                 M2C_FIELD(arg0, f32 *, 0x32A8) = (f32) (M2C_FIELD(arg0, f32 *, 0x32A8) + temp_fv0);
             }
-            func_80302460(sp38);
-            func_80302E54(sp34, (f32) func_80207130(0));
+            func_80302460(sp34[1]);
+            func_80302E54(sp34[0], (f32) func_80207130(0));
             if (func_802AFD50(arg0) != 0) {
                 func_802A89E0(arg0);
                 if (func_80318340(arg0 + 0x365C) > 0.0f) {
@@ -144,7 +146,7 @@ block_23:
                             }
 block_25:
                             func_80220340();
-                            func_80302418(sp38, 0, var_s1);
+                            func_80302418(sp34[1], 0, var_s1);
                             func_80205BBC(0, var_s1);
                             func_80205F60(0);
                             if ((func_80317D90(var_s2) != 0) && (temp_s3 == 0xC)) {

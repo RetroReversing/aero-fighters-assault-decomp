@@ -7,19 +7,23 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_80245AD0(void); /* matched callee */
+void func_80245B14(void); /* matched callee */
 s32 func_80238E34(s32, s32);                        /* extern */
 M2C_UNK func_80244B3C(u8 *, u16 *, u16 *);          /* extern */
 s32 func_80244C38(void *, u8 *, u8 *);              /* extern */
 s32 func_80244F84(void *, u8 *);                    /* extern */
 s32 func_802456A0(void *);                          /* extern */
 s32 func_80245710(s32, s32, M2C_UNK, void *);       /* extern */
-M2C_UNK func_80245AD0();                            /* extern */
-M2C_UNK func_80245B14();                            /* extern */
 s32 func_80245B40(void *);                          /* extern */
 
 s32 func_80238F10(s32 arg0, u8 *arg1, s32 arg2) {

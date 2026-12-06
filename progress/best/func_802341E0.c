@@ -79,13 +79,13 @@ void func_802341E0(u8 *arg0, s32 arg1) {
         temp_v0_4 = func_8022B948((M2C_FIELD(var_v1, s16 *, 0xE) * 0xC * 8) + 0xC0, 8, arg0, 0xC);
         M2C_FIELD(arg0, s32 *, 0x60) = temp_v0_4;
     }
-    temp_a1 = M2C_FIELD(var_v1, s16 *, 2);
-    if (temp_a1 != 0) {
+    temp_v0_2 = M2C_FIELD(var_v1, s16 *, 2);
+    if (temp_v0_2 != 0) {
         var_v0 = arg0 + 0x18;
-        if (temp_a1 != 3) {
+        if (temp_v0_2 != 3) {
             var_v0 = arg0 + 0x18;
-            if (temp_a1 != 4) {
-                func_80231A24(D_80255284, (s32) temp_a1, arg0);
+            if (temp_v0_2 != 4) {
+                func_80231A24(D_80255284, (s32) temp_v0_2, arg0);
                 var_v0 = arg0 + 0x18;
                 M2C_FIELD(var_v0, s16 *, 0x14) = 0x222;
             } else {

@@ -42,7 +42,7 @@ int *__repair_home1 = &arg1;
         temp_fs4 = D_80255190;
         var_s0 = arg3;
         do {
-            if ((*__repair_home1) & 0xFFFF & M2C_FIELD(var_s0, u16 *, 0x16)) {
+            if ((*__repair_home1) & (0xFFFF & M2C_FIELD(var_s0, u16 *, 0x16))) {
                 spA4 = M2C_FIELD(arg0, f32 *, 0x108) - M2C_FIELD(arg2, f32 *, 0x30);
                 spA0 = M2C_FIELD(arg0, f32 *, 0x10C) - M2C_FIELD(arg2, f32 *, 0x34);
                 temp_fs3 = M2C_FIELD(arg0, f32 *, 0x110) - M2C_FIELD(arg2, f32 *, 0x38);

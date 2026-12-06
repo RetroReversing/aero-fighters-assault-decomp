@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80228DE0(s32);                         /* extern */
+M2C_UNK copy_matrix(s32);                         /* extern */
 M2C_UNK func_802CF148(s32, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, f32 *); /* extern */
 M2C_UNK func_802D0154(s32, f32, M2C_UNK);           /* extern */
 
@@ -32,7 +32,7 @@ void func_8029F568(u8 *arg0, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s
     temp = arg0 + 0xC;
     temp_a0 = temp;
     sp30 = temp_a0;
-    func_80228DE0(temp_a0);
+    copy_matrix(temp_a0);
     func_802CF148(temp_a0, &sp44, &sp44, &sp44, &sp40, &sp3C, &sp38);
     func_802D0154(sp30, -sp38, 0x79);
     temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x130);

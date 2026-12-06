@@ -79,8 +79,10 @@ void func_802A60DC(u8 *arg0) {
     u8 *temp_v1_7;
     u8 *temp_v1_8;
     u8 *temp_v1_9;
+    u8 *temp;
 
-    temp_a0 = arg0 + 0x78;
+    temp = arg0 + 0x78;
+    temp_a0 = temp;
     sp28 = temp_a0;
     temp_v0 = func_8028FAFC(temp_a0);
     switch (temp_v0) {

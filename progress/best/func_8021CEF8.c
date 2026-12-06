@@ -70,7 +70,7 @@ loop_3:
                 var_s0 += 0xA;
                 var_v1 = var_s0 - 0x28;
             } else {
-                var_s0 = ((s32) (var_s0 + 7) & ~7) + 8;
+                var_s0 = ((s32) ((s8 *) var_s0 + 7) & ~7) + 8;
                 var_v1 = var_s0;
             }
             var_v0 = var_v1;
@@ -98,7 +98,7 @@ loop_3:
                 var_s0 += 0xA;
                 var_v1_2 = var_s0 - 0x28;
             } else {
-                var_s0 = ((s32) (var_s0 + 7) & ~7) + 8;
+                var_s0 = ((s32) ((s8 *) var_s0 + 7) & ~7) + 8;
                 var_v1_2 = var_s0;
             }
             var_v0_2 = var_v1_2;
@@ -113,7 +113,7 @@ loop_3:
         }
         goto loop_3;
     case 4:
-        temp_s0_2 = (s32) (var_s0 + 3) & ~3;
+        temp_s0_2 = (s32) ((s8 *) var_s0 + 3) & ~3;
         temp_s0_3 = (temp_s0_2 + 7) & ~3;
         M2C_FIELD(temp_s1, s8 *, 8) = (s8) *(s32 *)temp_s0_2;
         temp_s0_4 = (temp_s0_3 + 7) & ~3;
@@ -124,7 +124,7 @@ loop_3:
         M2C_FIELD(temp_s1, s8 *, 0xB) = (s8) *(s32 *)temp_s0_5;
         goto loop_3;
     case 1:
-        temp_s0_6 = (s32) (var_s0 + 3) & ~3;
+        temp_s0_6 = (s32) ((s8 *) var_s0 + 3) & ~3;
         temp_s0_7 = (temp_s0_6 + 7) & ~3;
         M2C_FIELD(temp_s1, s8 *, 4) = (s8) *(s32 *)temp_s0_6;
         temp_s0_8 = (temp_s0_7 + 7) & ~3;
@@ -135,7 +135,7 @@ loop_3:
         M2C_FIELD(temp_s1, s8 *, 7) = (s8) *(s32 *)temp_s0_9;
         goto loop_3;
     case 2:
-        temp_s0_10 = (s32) (var_s0 + 3) & ~3;
+        temp_s0_10 = (s32) ((s8 *) var_s0 + 3) & ~3;
         temp_s0_11 = (temp_s0_10 + 7) & ~3;
         M2C_FIELD(temp_s1, s8 *, 0) = (s8) *(s32 *)temp_s0_10;
         temp_s0_12 = (temp_s0_11 + 7) & ~3;

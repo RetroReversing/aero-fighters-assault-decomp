@@ -54,9 +54,11 @@ void func_802B23C8(u8 *arg0) {
     void *temp_v0_3;
     u8 *var_s0;
     u8 *var_s1;
+    u8 temp;
 
     do {
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0xEDAC);
+    temp = M2C_FIELD(arg0, u8 *, 0xEDAC);
+    temp_v0 = temp;
     temp_lo = temp_v0 * 5;
     spB4 = D_80341210 * (f32) temp_v0;
     } while (0);

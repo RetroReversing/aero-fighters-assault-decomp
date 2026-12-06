@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8021BA90();
-s32 func_80228DE0();
+s32 copy_matrix();
 s32 func_80231A24();
 s32 func_802CF148();
 s32 func_802D0154(void *, f32, s32);        /* extern */
@@ -35,11 +35,11 @@ void func_802E8C80(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
 
     temp_s1 = arg0 + 0xC;
     M2C_FIELD(arg0, s16 *, 0x80) = (s16) arg8;
-    func_80228DE0(temp_s1);
+    copy_matrix(temp_s1);
     func_802CF148(temp_s1, &sp4C, &sp4C, &sp4C, &sp48, &sp44, &sp40);
     func_802D0154(temp_s1, -sp40, 0x79);
-    func_80228DE0(arg0 + 0x88, temp_s1);
-    func_80228DE0(arg0 + 0xC8, temp_s1);
+    copy_matrix(arg0 + 0x88, temp_s1);
+    copy_matrix(arg0 + 0xC8, temp_s1);
     M2C_FIELD(arg0, f32 *, 0x84) = arg2;
     M2C_FIELD(arg0, f32 *, 0x10C) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x54) = arg3;

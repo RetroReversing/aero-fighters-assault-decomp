@@ -41,7 +41,7 @@ char *__repair_addr;
     if (temp_a0 != 0xFFFF) {
         func_8021BAE0(temp_a0);
     }
-    func_802FA1D4(M2C_FIELD(arg0, M2C_UNK **, 8) + 0x10);
+    func_802FA1D4(M2C_FIELD(arg0, s8 **, 8) + 0x10);
     if (M2C_FIELD(D_8032AA74, u8 *, 0x8F0) != 0) {
         func_80231A24(&D_80327724, &D_80327764);
     }

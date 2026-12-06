@@ -44,6 +44,8 @@ extern f32 D_8033FD6C;
 extern f32 D_8033FD70;
 
 s32 func_80296310(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    f32 __repair_pin_0 = 45.0f;
+    f32 __repair_pin_1 = 22.5f;
     M2C_UNK sp98;
     u8 sp97;
     f32 temp_fs0;
@@ -93,7 +95,7 @@ s32 func_80296310(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
         var_s1 = arg0;
         var_s2 = arg0 + 0x2A58;
         do {
-            temp_fs0 = D_8033FD68 * ((45.0f * (f32) var_s3) + 22.5f);
+            temp_fs0 = D_8033FD68 * (((__repair_pin_0 = 45.0f) * (f32) var_s3) + (__repair_pin_1 = 22.5f));
             temp_fs1 = (func_803003A4(temp_fs0 + D_8033FD6C) * temp_fs2) + D_8033FD70;
             temp_s0_2 = M2C_FIELD(var_s1, M2C_UNK **, 0x2BF8);
             temp_fs0_2 = func_803003A4(temp_fs0) * temp_fs2;

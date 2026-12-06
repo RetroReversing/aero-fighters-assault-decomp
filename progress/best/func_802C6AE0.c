@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_802BF76C(void *);                      /* extern */
 M2C_UNK func_802C490C(void *);                      /* extern */
-void *func_802C676C(M2C_UNK);                       /* extern */
-M2C_UNK func_802C68B0(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
+void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
+M2C_UNK SystemHeap_RunBlockFunc8(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_803085E8(void *);                      /* extern */
 extern M2C_UNK D_80341DC0;
 extern M2C_UNK func_80292C9C;
@@ -31,7 +31,7 @@ void *func_802C6AE0(void *arg0) {
     u8 *var_s0;
 
     var_s0 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = func_802C676C(0x95B8), var_s0 = temp_v0, (temp_v0 != NULL))) {
+    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x95B8), var_s0 = temp_v0, (temp_v0 != NULL))) {
         func_803085E8(var_s0);
         M2C_FIELD(var_s0, M2C_UNK **, 0x6C) = &D_80341DC0;
         func_802BF76C(var_s0 + 0x70);
@@ -39,9 +39,9 @@ void *func_802C6AE0(void *arg0) {
         func_802C490C(var_s0 + 0x12BC);
         func_802C490C(var_s0 + 0x1450);
         sp24 = &func_80292C9C;
-        func_802C68B0(var_s0 + 0x15E4, 4, 0x414, &func_80292C9C);
-        func_802C68B0(var_s0 + 0x2634, 6, 0x414, &func_80292C9C);
-        func_802C68B0(var_s0 + 0x3EAC, 0xD, 0x6A0, &func_802B3DFC);
+        SystemHeap_RunBlockFunc8(var_s0 + 0x15E4, 4, 0x414, &func_80292C9C);
+        SystemHeap_RunBlockFunc8(var_s0 + 0x2634, 6, 0x414, &func_80292C9C);
+        SystemHeap_RunBlockFunc8(var_s0 + 0x3EAC, 0xD, 0x6A0, &func_802B3DFC);
     }
     return var_s0;
 }

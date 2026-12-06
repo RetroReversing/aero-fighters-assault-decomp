@@ -20,6 +20,9 @@ s32 func_8031877C();                        /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 
 void func_802B09E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+  s32 __repair___repair___repair_temp_v0_q_q_q, __repair___repair___repair_temp_v0_q_q_arm;
+  s32 __repair___repair_temp_v0_q_q, __repair___repair_temp_v0_q_arm;
+  s32 __repair_temp_v0_q, __repair_temp_v0_arm;
 int *__repair_home0 = &arg0;
 
     s32 sp64;
@@ -27,11 +30,16 @@ int *__repair_home0 = &arg0;
     s32 temp_v0;
     u8 *temp_v0_2;
     void *temp_v1;
+/* Inferred frame reservation; original purpose unknown. */
+char __repair_stack_padding[32];
 
-    temp_v0 = func_802AEFE8();
+    temp_v0 = func_802AEFE8(); __repair_temp_v0_q = temp_v0; __repair___repair_temp_v0_q_q = __repair_temp_v0_q; __repair___repair___repair_temp_v0_q_q_q = __repair___repair_temp_v0_q_q;
     if ((temp_v0 != 0) && (arg2 == 4) && (arg1 != 0) && (arg1 != 1) && (arg1 != 5)) {
-        sp64 = temp_v0;
-        if ((func_8031877C(temp_v0, arg1) != 2) && (func_8031877C(sp64) != 4)) {
+__repair___repair___repair_temp_v0_q_q_arm = __repair___repair___repair_temp_v0_q_q_q;
+__repair___repair_temp_v0_q_arm = __repair___repair___repair_temp_v0_q_q_arm;
+__repair_temp_v0_arm = __repair___repair_temp_v0_q_arm;
+        sp64 = __repair_temp_v0_arm;
+        if ((func_8031877C(__repair___repair___repair_temp_v0_q_q_q, arg1) != 2) && (func_8031877C(sp64) != 4)) {
             math_mtx4Identity(&sp24);
             temp_v0_2 = func_80318350((*__repair_home0) + 0x365C);
             temp_v1 = M2C_FIELD(temp_v0_2, M2C_UNK **, 0xD8);

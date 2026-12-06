@@ -16,36 +16,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80294E30(s32, s32);                    /* extern */
-M2C_UNK func_802A3C20(s32 *, void *);               /* extern */
-M2C_UNK func_802A3C94(s32 *, void *);               /* extern */
-M2C_UNK func_802A3D08(s32 *, void *);               /* extern */
-M2C_UNK func_802A3D7C(s32 *, void *);               /* extern */
-M2C_UNK func_802A3DF0(s32 *, void *);               /* extern */
-M2C_UNK func_802A3E98();       /* extern */
-M2C_UNK func_802A3F0C(s32 *, void *);               /* extern */
-M2C_UNK func_802A3FB4();       /* extern */
-M2C_UNK func_802A4028(s32 *, void *);               /* extern */
-M2C_UNK func_802A40D0();       /* extern */
-M2C_UNK func_802A4144(s32 *, void *);               /* extern */
-M2C_UNK func_802A41EC();       /* extern */
-M2C_UNK func_802A4260(s32 *, void *);               /* extern */
-M2C_UNK func_802A4308(s32 *, void *);               /* extern */
-M2C_UNK func_802A437C(s32 *, void *);               /* extern */
-M2C_UNK func_802A4424(s32 *, void *);               /* extern */
-M2C_UNK func_802A449C(s32 *, void *);               /* extern */
-M2C_UNK func_802A4544(s32 *, void *);               /* extern */
-M2C_UNK func_802A45B8(s32 *, void *);               /* extern */
-M2C_UNK func_802A4660(s32 *, void *);               /* extern */
-M2C_UNK func_802A46D8(s32 *, void *);               /* extern */
-M2C_UNK func_802A4780(s32 *, void *);               /* extern */
-M2C_UNK func_802A47F8(s32 *, void *);               /* extern */
+void func_80294E30(void *, s32); /* matched callee */
+void func_802A3C20(s32 *); /* matched callee */
+void func_802A3C94(s32 *); /* matched callee */
+void func_802A3D08(s32 *); /* matched callee */
+void func_802A3D7C(s32 *); /* matched callee */
+void func_802A3DF0(void **); /* matched callee */
+void func_802A3E98(s32 *); /* matched callee */
+void func_802A3F0C(void **); /* matched callee */
+void func_802A3FB4(s32 *); /* matched callee */
+void func_802A4028(void **); /* matched callee */
+void func_802A40D0(s32 *); /* matched callee */
+void func_802A4144(void **); /* matched callee */
+void func_802A41EC(s32 *); /* matched callee */
+void func_802A4260(void **); /* matched callee */
+void func_802A4308(s32 *); /* matched callee */
+void func_802A437C(void **); /* matched callee */
+void func_802A4424(s32 *); /* matched callee */
+void func_802A449C(void **); /* matched callee */
+void func_802A4544(s32 *); /* matched callee */
+void func_802A45B8(void **); /* matched callee */
+void func_802A4660(s32 *); /* matched callee */
+void func_802A46D8(void **); /* matched callee */
+void func_802A4780(s32 *); /* matched callee */
+void func_802A47F8(void **); /* matched callee */
 M2C_UNK func_802A48A0(s32 *, void *);               /* extern */
 M2C_UNK func_802A4914(s32 *, void *);               /* extern */
 M2C_UNK func_802A4988(s32 *, void *);               /* extern */
 M2C_UNK func_802A4A30(s32 *, void *);               /* extern */
 M2C_UNK func_802A4AA4(s32 *, void *);               /* extern */
-M2C_UNK func_802A4B18(s32 *, void *);               /* extern */
+M2C_UNK func_802A4B18(void **, void *);             /* extern */
 M2C_UNK func_802A4B8C(s32 *, void *);               /* extern */
 s32 func_802CD7A0(void *, void *);                  /* extern */
 s32 func_802CD7C8(void *);                          /* extern */
@@ -54,170 +54,195 @@ M2C_UNK func_80308774(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80313D84(s32, s32);                    /* extern */
 extern u8 D_8032AA80;
 
-s32 func_802A8C48(u8 *arg0, void *arg1) {
-    s32 spBC;
-    s32 spB4;
-    s32 spA8;
-    s32 spA0;
-    s32 sp9C;
-    s32 sp98;
-    s32 sp94;
+s32 func_802A8C48(u8 *arg0) {
+    s32 spB4 ; s32 spBC ;
+    s32 spA0 ; s32 spA8 ;
+    s32 sp98 ; s32 sp9C ;
+    void *sp94;
     s32 sp90;
-    s32 sp8C;
+    void *sp8C;
     s32 sp88;
-    s32 sp84;
+    void *sp84;
     s32 sp80;
-    s32 sp7C;
+    void *sp7C;
     s32 sp78;
-    s32 sp74;
+    void *sp74;
     s32 sp70;
-    s32 sp6C;
+    void *sp6C;
     s32 sp68;
-    s32 sp64;
+    void *sp64;
     s32 sp60;
-    s32 sp5C;
+    void *sp5C;
     s32 sp58;
-    s32 sp54;
+    void *sp54;
     s32 sp50;
-    s32 sp4C;
-    s32 sp48;
-    s32 sp44;
-    s32 sp40;
-    s32 sp3C;
-    s32 sp38;
-    s32 sp34;
-    s32 sp30;
-    s32 sp2C;
-    s32 sp28;
-    s32 sp24;
-    s32 temp_v0;
+    void *sp4C;
+    s32 sp44 ; s32 sp48 ;
+    s32 sp3C ; s32 sp40 ;
+    void *sp38;
+    s32 sp30 ; s32 sp34 ;
+    s32 sp28 ; s32 sp2C ;
+    s32 temp_v0 ; s32 sp24 ;
     s32 var_a0;
-    void *var_a1;
     u8 *var_v1;
+    u32 temp;
 
-    var_a1 = arg1;
-    if ((u32) (D_8032AA80 - 1) < 0x22U) {
+    temp = (u32) (D_8032AA80 - 1);
+    if (temp < 0x22U) {
         switch (D_8032AA80) {                       /* switch 1 */
-            func_802A3C20(&spA8, arg0);
+case 35: goto switch_1_35;
+case 36: goto switch_1_36;
+case 37: goto switch_1_37;
+case 38: goto switch_1_38;
+        case 31:                                    /* switch 1 */
+            func_802A3C20(&spA8);
             spBC = spA8;
             func_80308774(spA8, 0);
             break;
-            func_802A3C94(&spA0, arg0);
+        case 32:                                    /* switch 1 */
+            func_802A3C94(&spA0);
             spBC = spA0;
             func_80308774(spA0, 0);
             break;
-            func_802A3D08(&sp9C, arg0);
+        case 33:                                    /* switch 1 */
+            func_802A3D08(&sp9C);
             spBC = sp9C;
             func_80308774(sp9C, 0);
             break;
-            func_802A3D7C(&sp98, arg0);
+        case 30:                                    /* switch 1 */
+            func_802A3D7C(&sp98);
             spBC = sp98;
             func_80308774(sp98, 0);
             break;
-            func_802A3DF0(&sp94, arg0);
+        case 16:                                    /* switch 1 */
+            func_802A3DF0(&sp94);
             spBC = sp94;
-            func_80308774(sp94, 0);
+            func_80308774((s32) sp94, 0);
             break;
-            func_802A3E98(&sp90, arg0);
+        case 1:                                     /* switch 1 */
+            func_802A3E98(&sp90);
             spBC = sp90;
             func_80308774(sp90, 0);
             break;
-            func_802A3F0C(&sp8C, arg0);
+        case 17:                                    /* switch 1 */
+            func_802A3F0C(&sp8C);
             spBC = sp8C;
-            func_80308774(sp8C, 0);
+            func_80308774((s32) sp8C, 0);
             break;
-            func_802A3FB4(&sp88, arg0);
+        case 2:                                     /* switch 1 */
+            func_802A3FB4(&sp88);
             spBC = sp88;
             func_80308774(sp88, 0);
             break;
-            func_802A4028(&sp84, arg0);
+        case 18:                                    /* switch 1 */
+            func_802A4028(&sp84);
             spBC = sp84;
-            func_80308774(sp84, 0);
+            func_80308774((s32) sp84, 0);
             break;
-            func_802A40D0(&sp80, arg0);
+        case 3:                                     /* switch 1 */
+            func_802A40D0(&sp80);
             spBC = sp80;
             func_80308774(sp80, 0);
             break;
-            func_802A4144(&sp7C, arg0);
+        case 19:                                    /* switch 1 */
+            func_802A4144(&sp7C);
             spBC = sp7C;
-            func_80308774(sp7C, 0);
+            func_80308774((s32) sp7C, 0);
             break;
-            func_802A41EC(&sp78, arg0);
+        case 4:                                     /* switch 1 */
+            func_802A41EC(&sp78);
             spBC = sp78;
             func_80308774(sp78, 0);
             break;
-            func_802A4260(&sp74, arg0);
+        case 20:                                    /* switch 1 */
+            func_802A4260(&sp74);
             spBC = sp74;
-            func_80308774(sp74, 0);
+            func_80308774((s32) sp74, 0);
             break;
-            func_802A4308(&sp70, arg0);
+        case 5:                                     /* switch 1 */
+            func_802A4308(&sp70);
             spBC = sp70;
             func_80308774(sp70, 0);
             break;
-            func_802A437C(&sp6C, arg0);
+        case 25:                                    /* switch 1 */
+            func_802A437C(&sp6C);
             spBC = sp6C;
-            func_80308774(sp6C, 0);
+            func_80308774((s32) sp6C, 0);
             break;
-            func_802A4424(&sp68, arg0);
+        case 10:                                    /* switch 1 */
+            func_802A4424(&sp68);
             spBC = sp68;
             func_80308774(sp68, 0);
             break;
-            func_802A449C(&sp64, arg0);
+        case 21:                                    /* switch 1 */
+            func_802A449C(&sp64);
             spBC = sp64;
-            func_80308774(sp64, 0);
+            func_80308774((s32) sp64, 0);
             break;
-            func_802A4544(&sp60, arg0);
+        case 6:                                     /* switch 1 */
+            func_802A4544(&sp60);
             spBC = sp60;
             func_80308774(sp60, 0);
             break;
-            func_802A45B8(&sp5C, arg0);
+        case 22:                                    /* switch 1 */
+            func_802A45B8(&sp5C);
             spBC = sp5C;
-            func_80308774(sp5C, 0);
+            func_80308774((s32) sp5C, 0);
             break;
-            func_802A4660(&sp58, arg0);
+        case 7:                                     /* switch 1 */
+            func_802A4660(&sp58);
             spBC = sp58;
             func_80308774(sp58, 0);
             break;
-            func_802A46D8(&sp54, arg0);
+        case 23:                                    /* switch 1 */
+            func_802A46D8(&sp54);
             spBC = sp54;
-            func_80308774(sp54, 0);
+            func_80308774((s32) sp54, 0);
             break;
-            func_802A4780(&sp50, arg0);
+        case 8:                                     /* switch 1 */
+            func_802A4780(&sp50);
             spBC = sp50;
             func_80308774(sp50, 0);
             break;
-            func_802A47F8(&sp4C, arg0);
+        case 24:                                    /* switch 1 */
+            func_802A47F8(&sp4C);
             spBC = sp4C;
-            func_80308774(sp4C, 0);
+            func_80308774((s32) sp4C, 0);
             break;
+        case 9:                                     /* switch 1 */
             func_802A48A0(&sp48, arg0);
             spBC = sp48;
             func_80308774(sp48, 0);
             break;
+        case 11:                                    /* switch 1 */
             func_802A4914(&sp44, arg0);
             spBC = sp44;
             func_80308774(sp44, 0);
             break;
+        case 26:                                    /* switch 1 */
             func_802A4988(&sp40, arg0);
             spBC = sp40;
             func_80308774(sp40, 0);
             break;
+        case 34:                                    /* switch 1 */
             func_802A4A30(&sp3C, arg0);
             spBC = sp3C;
             func_80308774(sp3C, 0);
             break;
+        case 15:                                    /* switch 1 */
             func_802A4AA4(&spB4, arg0);
             spBC = spB4;
             func_80308774(spB4, 0);
             break;
+        case 12:                                    /* switch 1 */
             func_802A4B18(&sp38, arg0);
             func_80294E30(sp38, func_802CD7C8(arg0 + 0x32BC));
             spBC = sp38;
-            func_80308774(sp38, 0);
+            func_80308774((s32) sp38, 0);
             break;
+        case 13:                                    /* switch 1 */
             temp_v0 = func_802CD7A0(arg0 + 0x32BC, arg0);
             var_a0 = 2;
-            var_a1 = (void *)0xA;
             M2C_FIELD(arg0, s32 *, 0x8B4) = 0;
             M2C_FIELD(arg0, s32 *, 0x8B8) = 0;
             var_v1 = arg0 + 8;
@@ -230,25 +255,34 @@ s32 func_802A8C48(u8 *arg0, void *arg1) {
                 var_v1 += 0x10;
             } while (var_a0 != 0xA);
             switch (temp_v0) {                      /* switch 2 */
-                func_802A40D0(&sp34, var_a1, arg0);
+switch_1_35:
+            case 1:                                 /* switch 2 */
+                func_802A40D0(&sp34);
                 D_8032AA80 = 0xD;
                 spBC = sp34;
                 break;
-                func_802A41EC(&sp30, var_a1, arg0);
+switch_1_36:
+            case 2:                                 /* switch 2 */
+                func_802A41EC(&sp30);
                 D_8032AA80 = 0xD;
                 spBC = sp30;
                 break;
-                func_802A3FB4(&sp2C, var_a1, arg0);
+switch_1_37:
+            case 3:                                 /* switch 2 */
+                func_802A3FB4(&sp2C);
                 D_8032AA80 = 0xD;
                 spBC = sp2C;
                 break;
-                func_802A3E98(&sp28, var_a1, arg0);
+switch_1_38:
+            case 4:                                 /* switch 2 */
+                func_802A3E98(&sp28);
                 D_8032AA80 = 0xD;
                 spBC = sp28;
                 break;
             }
             func_80308774(spBC, 1);
             break;
+        case 14:                                    /* switch 1 */
             func_802A4B8C(&sp24, arg0);
             func_80313D84(sp24, func_802CD7D0(arg0 + 0x32BC));
             spBC = sp24;

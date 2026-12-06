@@ -55,9 +55,11 @@ void func_80290790(void *arg0, M2C_UNK arg1) {
         temp_fv0 = (f64) spF8[0];
         var_ft5 = spF8[1];
         if (temp_fv0 < ((f64) M2C_FIELD(arg0, f32 *, 0xE8) - 1.0)) {
+do {
             var_fv1 = D_8033F0B0;
             sp3C[2] = (f32) (temp_fv0 + ((D_8033F0B8 - temp_fv0) * var_fv1));
-        } else {
+} while (0);
+} else {
             sp3C[2] = D_8033F0C0;
             if (M2C_FIELD(arg0, u8 *, 0x30A) == 0) {
                 M2C_FIELD(arg0, u8 *, 0x30A) = 1U;

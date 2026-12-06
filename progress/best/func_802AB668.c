@@ -28,20 +28,22 @@ void func_802AB668(const void *arg0, s32 arg1) {
     void *temp_a0_2;
     u8 *var_s0;
     u8 *var_s0_2;
+    s32 temp;
 
     switch (arg1) {
     case 1:
     case 3:
         var_s1 = 0;
         var_s0 = arg0;
-        if ((s32) M2C_FIELD(arg0, const u8 *, 0x6FB8) > 0) {
+        temp = (s32) M2C_FIELD(arg0, const u8 *, 0x6FB8);
+        if (temp > 0) {
             do {
                 temp_a0 = M2C_FIELD(var_s0, M2C_UNK **, 0x6F94);
                 if ((temp_a0 != NULL) && (func_80317D90(temp_a0) != 0) && (func_802E4544(M2C_FIELD(var_s0, M2C_UNK **, 0x6F94)) != 0)) {
                     M2C_FIELD(M2C_FIELD(var_s0, M2C_UNK **, 0x6F94), s8 *, 0xF9) = 1;
                 }
-                /*__repair_update_run*/do { do { var_s1 += 1;
-                var_s0 += 4; } while (0); } while (0);
+                var_s1 += 1;
+                var_s0 += 4;
             } while (var_s1 < (s32) M2C_FIELD(arg0, const u8 *, 0x6FB8));
             return;
         }

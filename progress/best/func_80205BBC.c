@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8020670C();
-s32 func_80228DE0();
+s32 copy_matrix();
 s32 func_80231C58();
 extern s32 D_8025BEA0;
 extern char D_80280BEE[];
@@ -27,7 +27,7 @@ void func_80205BBC(s32 arg0, void *arg1) {
 
     if (func_80231C58(arg0, "CHAN_NCHANS", D_80280BEE) == 0) {
         temp_v0 = ((arg0 * 0x2D8) + D_8025BEA0);
-        func_80228DE0(temp_v0 + 0x88, arg1);
+        copy_matrix(temp_v0 + 0x88, arg1);
         func_8020670C(temp_v0 + 0xC8, arg1);
         M2C_FIELD(temp_v0, f32 *, 0x108) = (f32) M2C_FIELD(arg1, f32 *, 0x30);
         M2C_FIELD(temp_v0, f32 *, 0x10C) = (f32) M2C_FIELD(arg1, f32 *, 0x34);

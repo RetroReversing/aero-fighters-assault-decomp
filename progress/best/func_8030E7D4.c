@@ -26,7 +26,7 @@ __repair_addr = (char *)(M2C_FIELD(arg0, M2C_UNK **, 0x14));
 
     M2C_FIELD(__repair_addr, s32 *, 0x7168) = -1;
     D_80348B9A = (s8) M2C_FIELD(arg0, s32 *, 0x1C30);
-    func_80302394(M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x8F4, arg0 + 0x1C00);
+    func_80302394(M2C_FIELD(arg0, s8 **, 0x14) + 0x8F4, arg0 + 0x1C00);
     func_80302394(M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x8F4, arg0 + 0x1C08);
     func_80302394(M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x8F4, arg0 + 0x1C10);
     func_80302394(M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x8F4, arg0 + 0x1C18);

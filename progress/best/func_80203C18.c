@@ -54,8 +54,8 @@ void func_80203C18(s32 arg0, M2C_UNK arg1) {
     if (temp_s2 > 0) {
         if (temp_a0 != 0) {
             temp_t2 = 0 * 8;
-            var_s0 = temp_t2 + &sp64;
             var_v0 = temp_t3 + temp_t2;
+            var_s0 = temp_t2 + &sp64;
             do {
                 var_s1 += 1;
                 var_s0 += 8;

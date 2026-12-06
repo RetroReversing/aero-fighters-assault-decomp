@@ -23,24 +23,18 @@ f32 func_80318194(void *);                          /* extern */
 void func_802A01E0(u8 *arg0, s32 arg1, s32 arg2) {
 int *__repair_home1 = &arg1;
 
-    M2C_UNK sp38;
+    s32 sp38[15];
     void *sp2C;
     f32 temp_fv0;
     f32 temp_fv0_2;
-    void *temp_a0;
-    void *temp_a0_2;
-    void *temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_v0, s16 *, 0x60) + arg0, &sp38);
+    M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0x1A0)), M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0x1A0)), s16 *, 0x60) + arg0, sp38);
     temp_fv0 = func_80318194(arg0);
-    temp_a0 = arg0 + 0x484;
-    sp2C = temp_a0;
-    func_802C5364(temp_a0, (*__repair_home1), arg2, &sp38, temp_fv0);
+    sp2C = (arg0 + 0x484);
+    func_802C5364((arg0 + 0x484), (*__repair_home1), arg2, sp38, temp_fv0);
     func_802C53E8(sp2C, (*__repair_home1), arg2);
     temp_fv0_2 = func_80318194(arg0);
-    temp_a0_2 = arg0 + 0x2F0;
-    sp2C = temp_a0_2;
-    func_802C5364(temp_a0_2, (*__repair_home1), arg2, &sp38, temp_fv0_2);
+    sp2C = (arg0 + 0x2F0);
+    func_802C5364((arg0 + 0x2F0), (*__repair_home1), arg2, sp38, temp_fv0_2);
     func_802C53E8(sp2C, (*__repair_home1), arg2);
 }

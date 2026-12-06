@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80228DE0();
+s32 copy_matrix();
 s32 math_mtx4Identity();
 
 void func_802012BC(void *arg0) {
@@ -27,7 +27,7 @@ void func_802012BC(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xB0) = 0;
     M2C_FIELD(arg0, s8 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0x9C) = 1.0f;
-    func_80228DE0(arg0, sp18);
+    copy_matrix(arg0, sp18);
     M2C_FIELD(arg0, u8 *, 0x8C) = 0xFF;
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;

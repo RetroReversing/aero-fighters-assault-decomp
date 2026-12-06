@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 void *func_8022BE54();
-void func_80231C9C();
-void *func_802C676C();
+void fault_assert();
+void *SystemHeap_Malloc();
 void func_803085E8();
 void func_8028D20C();
 extern u8 D_803251D0[];
@@ -31,10 +31,10 @@ void func_802A4028(void **arg0) {
     *arg0 = NULL;
     *arg0 = func_8022BE54(0x2A8);
     if (*arg0 == NULL) {
-        func_80231C9C(D_803251D0, D_803251D8, 0x2E);
+        fault_assert(D_803251D0, D_803251D8, 0x2E);
     }
     obj = *arg0;
-    if (obj != NULL && (obj != NULL || (obj = func_802C676C(0x2A8)) != NULL)) {
+    if (obj != NULL && (obj != NULL || (obj = SystemHeap_Malloc(0x2A8)) != NULL)) {
         func_803085E8(obj);
         *(void **)((char *)obj + 0x6C) = D_80344FC0;
         func_8028D20C((char *)obj + 0x70);

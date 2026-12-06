@@ -31,7 +31,7 @@ void func_80317ED4(void *arg0, s32 arg1) {
     }
     temp_v0 = M2C_FIELD(var_v1, void **, 0xD8);
     M2C_FIELD(temp_v0, M2C_UNK (**)(s8 *, f32 *, void *), 0x14)((s8 *)var_v1 + M2C_FIELD(temp_v0, s16 *, 0x10), sp70, arg0);
-    func_8028C240(arg1, &sp2C, &sp28, &sp24);
+    ;
     math_mtx4Identity(sp30);
     sp30[12] = sp2C;
     sp30[13] = sp28;

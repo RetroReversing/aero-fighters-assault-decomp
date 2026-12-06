@@ -54,7 +54,7 @@ void func_80200C28(void *arg0, s32 arg1, f32 arg2) {
     s32 var_t0;
     s32 var_t1;
     s32 var_t3;
-    u16 temp_a0;
+    s32 temp_a0 ;
     u16 temp_t5;
     u16 temp_t6;
     u16 temp_t7_2;

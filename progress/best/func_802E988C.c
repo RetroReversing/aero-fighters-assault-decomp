@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80228DE0(void *, s32);                 /* extern */
+M2C_UNK copy_matrix(void *, s32);                 /* extern */
 extern f32 D_80344090;
 extern f32 D_80344094;
 extern f32 D_80344098;
@@ -20,16 +20,19 @@ extern f32 D_8034409C;
 extern f32 D_803440A0;
 
 void func_802E988C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    f32 staged_value;
     s32 temp_ft4;
     void *temp_v0;
+    float temp;
 
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     if (arg3 == 1) {
-        M2C_FIELD(arg0, s16 *, 0x7A) = (s16) (s32) (1.0f * 255.0f);
-        M2C_FIELD(arg0, s16 *, 0x7C) = (s16) (s32) (D_80344090 * 255.0f);
+        temp = 255.0f;
+        M2C_FIELD(arg0, s16 *, 0x7A) = (s16) (s32) (1.0f * temp);
+        M2C_FIELD(arg0, s16 *, 0x7C) = (s16) (s32) (D_80344090 * temp);
         M2C_FIELD(arg0, s16 *, 0x8E) = 1;
         M2C_FIELD(arg0, f32 *, 0x90) = 0.5f;
-        M2C_FIELD(arg0, s16 *, 0x7E) = (s16) (s32) (D_80344094 * 255.0f);
+        M2C_FIELD(arg0, s16 *, 0x7E) = (s16) (s32) (D_80344094 * temp);
     } else if (arg3 == 2) {
         M2C_FIELD(arg0, s16 *, 0x7A) = (s16) (s32) (D_80344098 * 255.0f);
         M2C_FIELD(arg0, s16 *, 0x8E) = 1;
@@ -37,7 +40,8 @@ void func_802E988C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(arg0, s16 *, 0x7C) = (s16) (s32) (D_8034409C * 255.0f);
         M2C_FIELD(arg0, s16 *, 0x7E) = (s16) (s32) (1.0f * 255.0f);
     } else if (arg3 == 5) {
-        temp_ft4 = (s32) (1.0f * 255.0f);
+        staged_value = (s32) (1.0f * 255.0f);
+        temp_ft4 = staged_value;
         M2C_FIELD(arg0, s16 *, 0x7A) = (s16) temp_ft4;
         M2C_FIELD(arg0, s16 *, 0x8E) = 1;
         M2C_FIELD(arg0, s16 *, 0x7E) = (s16) temp_ft4;
@@ -46,6 +50,6 @@ void func_802E988C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0xB4);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0, s16 *, 0x18) + arg0 + 4, 0);
-    func_80228DE0(arg0 + 8, arg2);
+    copy_matrix(arg0 + 8, arg2);
     M2C_FIELD(arg0, s8 *, 0xB0) = 1;
 }

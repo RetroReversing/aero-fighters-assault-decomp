@@ -13,8 +13,8 @@ u16 func_802326D0(s32 arg0, s32 arg1, s32 arg2, u8 arg3)
   unsigned int temp_v0;
   arg3 &= 0xFF;
   temp_v0 = arg0 * 0x10;
-  temp_a1 = arg1 - temp_v0;
   temp_a2 = arg2 - temp_v0;
+  temp_a1 = arg1 - temp_v0;
   if (arg3 & 0xFF)
   {
     temp_v0_2 = temp_a2 - temp_a1;

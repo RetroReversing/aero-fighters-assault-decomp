@@ -28,6 +28,7 @@ s32 func_80307E18(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
     f32 temp_fv0_9;
     f32 var_fv1;
     s32 var_t2;
+    f32 temp;
 
     var_fv1 = 0.0f;
     sp20 = 0;
@@ -36,39 +37,43 @@ s32 func_80307E18(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
         var_fv1 = func_80316B10(arg2, arg1, arg0, 8.0f, arg2, arg1);
         M2C_FIELD(arg0, s32 *, 0x46C) = 3;
         break;
+
     case 2:
         var_fv1 = func_80316B10(arg2, arg1, arg0, 1.0f, arg2, arg1);
         M2C_FIELD(arg0, s32 *, 0x46C) = 3;
         break;
+
     case 13:
         var_fv1 = func_80316B10(arg2, arg1, arg0, 8.0f, arg2, arg1);
         M2C_FIELD(arg0, s32 *, 0x46C) = 3;
         break;
+
     case 14:
     case 15:
         var_fv1 = func_80316B10(arg2, arg1, arg0, 6.0f, arg2, arg1);
         M2C_FIELD(arg0, s32 *, 0x46C) = 4;
         break;
+
     case 16:
         temp_fv0 = func_80316B10(arg2, arg1, arg0, M2C_FIELD(arg0, f32 *, 0x454), arg2, arg1);
         var_fv1 = temp_fv0;
-        M2C_FIELD(arg0, f32 *, 0x42C) = (f32) (M2C_FIELD(arg0, f32 *, 0x42C) - temp_fv0);
+        do { temp = (f32) (M2C_FIELD(arg0, f32 *, 0x42C) - temp_fv0); M2C_FIELD(arg0, f32 *, 0x42C) = temp; } while (0);
         if ((M2C_FIELD(arg0, f32 *, 0x42C) <= 0.0f) && (M2C_FIELD(arg0, f32 *, 0x454) != 1.0f)) {
             M2C_FIELD(arg0, f32 *, 0x454) = 1.0f;
         }
         M2C_FIELD(arg0, s32 *, 0x46C) = 4;
         break;
+
     case 17:
         temp_fv0_2 = func_80316B10(arg2, arg1, arg0, M2C_FIELD(arg0, f32 *, 0x458), arg2, arg1);
         var_fv1 = temp_fv0_2;
-        var_t2 = 4;
         M2C_FIELD(arg0, f32 *, 0x430) = (f32) (M2C_FIELD(arg0, f32 *, 0x430) - temp_fv0_2);
         if ((M2C_FIELD(arg0, f32 *, 0x430) <= 0.0f) && (M2C_FIELD(arg0, f32 *, 0x458) != 1.0f)) {
             M2C_FIELD(arg0, f32 *, 0x458) = 1.0f;
         }
-block_48:
-        M2C_FIELD(arg0, s32 *, 0x46C) = var_t2;
+        M2C_FIELD(arg0, s32 *, 0x46C) = 4;
         break;
+
     case 9:
         temp_fv0_3 = func_80316B10(arg2, arg1, arg0, M2C_FIELD(arg0, f32 *, 0x464), arg2, arg1);
         var_fv1 = temp_fv0_3;
@@ -78,6 +83,7 @@ block_48:
         }
         M2C_FIELD(arg0, s32 *, 0x46C) = 1;
         break;
+
     case 10:
         temp_fv0_4 = func_80316B10(arg2, arg1, arg0, M2C_FIELD(arg0, f32 *, 0x468), arg2, arg1);
         var_fv1 = temp_fv0_4;
@@ -87,6 +93,7 @@ block_48:
         }
         M2C_FIELD(arg0, s32 *, 0x46C) = 2;
         break;
+
     case 11:
         temp_fv0_5 = func_80316B10(arg2, arg1, arg0, M2C_FIELD(arg0, f32 *, 0x45C), arg2, arg1);
         var_fv1 = temp_fv0_5;
@@ -96,6 +103,7 @@ block_48:
         }
         M2C_FIELD(arg0, s32 *, 0x46C) = 1;
         break;
+
     case 12:
         temp_fv0_6 = func_80316B10(arg2, arg1, arg0, M2C_FIELD(arg0, f32 *, 0x460), arg2, arg1);
         var_fv1 = temp_fv0_6;
@@ -105,6 +113,7 @@ block_48:
         }
         M2C_FIELD(arg0, s32 *, 0x46C) = 2;
         break;
+
     case 18:
     case 19:
     case 20:
@@ -116,6 +125,7 @@ block_48:
         }
         M2C_FIELD(arg0, s32 *, 0x46C) = 1;
         break;
+
     case 30:
     case 31:
     case 32:
@@ -127,6 +137,7 @@ block_48:
         }
         M2C_FIELD(arg0, s32 *, 0x46C) = 2;
         break;
+
     case 24:
     case 25:
     case 26:
@@ -138,6 +149,7 @@ block_48:
         }
         M2C_FIELD(arg0, s32 *, 0x46C) = 1;
         break;
+
     case 36:
     case 37:
     case 38:
@@ -149,19 +161,22 @@ block_48:
         }
         M2C_FIELD(arg0, s32 *, 0x46C) = 2;
         break;
+
     case 3:
     case 4:
     case 5:
         var_fv1 = func_80316B10(arg2, arg1, arg0, 1.0f, arg2, arg1);
         M2C_FIELD(arg0, s32 *, 0x46C) = 1;
         break;
+
     case 6:
     case 7:
     case 8:
-        var_t2 = 2;
         var_fv1 = func_80316B10(arg2, arg1, arg0, 1.0f, arg2, arg1);
-        goto block_48;
-    }
+        M2C_FIELD(arg0, s32 *, 0x46C) = 2;
+        break;
+
+}
     M2C_FIELD(arg0, f32 *, 0x4C) = (f32) (M2C_FIELD(arg0, f32 *, 0x4C) - var_fv1);
     if (M2C_FIELD(arg0, f32 *, 0x4C) < 2.0f) {
         M2C_FIELD(arg0, s8 *, 0x470) = 1;

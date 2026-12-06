@@ -16,19 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void copy_matrix(void *, void *); /* matched callee */
+void func_802FA278(s32); /* matched callee */
+void func_802FA298(s32); /* matched callee */
+void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_80200B20(M2C_UNK, s32, M2C_UNK, f32);  /* extern */
-M2C_UNK func_8021B4B0(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_8021B6D4(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_80228DE0(); /* extern */
-M2C_UNK func_8022A0D0(M2C_UNK *, M2C_UNK, f32, M2C_UNK); /* extern */
-M2C_UNK func_8022A614(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK func_8021B4B0(s32, M2C_UNK, void *);        /* extern */
+M2C_UNK func_8021B6D4(s32, M2C_UNK, void *);        /* extern */
+M2C_UNK func_8022A0D0(void *, M2C_UNK, f32, M2C_UNK); /* extern */
+M2C_UNK func_8022A614(M2C_UNK *, void *, M2C_UNK *); /* extern */
 M2C_UNK func_8028DF68(void *, s16);                 /* extern */
 M2C_UNK func_802913AC(void *);                      /* extern */
-M2C_UNK func_802975F0(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_802D0154(M2C_UNK *, f32, M2C_UNK);     /* extern */
-M2C_UNK func_802FA278(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_802FA298(); /* extern */
-M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
+M2C_UNK func_802975F0(void *, void *);              /* extern */
+M2C_UNK func_802D0154(void *, f32, M2C_UNK);        /* extern */
 extern M2C_UNK D_80323720;
 extern void *D_8032AA74;
 extern f32 D_8033F07C;
@@ -53,16 +53,12 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK sp144;
     M2C_UNK sp104;
     M2C_UNK spBC;
-    f32 spB4;
-    M2C_UNK *spB0;
-    void *spAC;
-    M2C_UNK sp7C;
+    f32 spAC[3];
+    f32 sp7C;
     M2C_UNK sp3C;
-    M2C_UNK *sp34;
-    void *sp30;
-    M2C_UNK *sp2C;
-    M2C_UNK *temp_a2;
-    M2C_UNK *temp_a2_2;
+    void *sp34;
+    s32 sp30;                                       /* compiler-managed */
+    void *sp2C;
     f32 temp_fv0;
     f32 temp_fv0_2;
     f32 temp_fv0_3;
@@ -80,6 +76,8 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s16 temp_v0;
     s16 temp_v0_2;
     s16 temp_v1;
+    void *temp_a2;
+    void *temp_a2_2;
     void *temp_a3;
     void *temp_a3_2;
 
@@ -161,7 +159,7 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
         temp_a2_2 = arg0 + 0x13C;
         sp2C = temp_a2_2;
-        func_80228DE0(temp_a2_2, sp34, temp_a2_2);
+        copy_matrix(temp_a2_2, sp34);
         temp_fv0_3 = M2C_FIELD(arg0, f32 *, 0xC);
         if (temp_fv0_3 < 1.0f) {
             M2C_FIELD(arg0, f32 *, 0xC) = (f32) (temp_fv0_3 + D_8033F08C);
@@ -171,8 +169,8 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (M2C_FIELD(arg0, u8 *, 0xC5) != 0) {
         math_mtx4Identity(&sp7C);
         temp_a3 = sp17C + 0x10;
-        sp30 = temp_a3;
-        func_802FA278(temp_a3, &spBC);
+        sp30 = (s32) temp_a3;
+        func_802FA278((s32) temp_a3);
         temp_fv1 = M2C_FIELD(arg0, f32 *, 0x118);
         var_fa1 = spF0;
         temp_fv0_4 = (f64) spEC;
@@ -189,17 +187,17 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         if (spF4 < temp_fv0_6) {
             var_ft4 = (f32) ((f64) spF4 - ((f64) (temp_fv0_6 - spF4) * D_8033F098));
         }
-        spAC = *(void **)&var_fa0;
-        spB0 = M2C_PTR_FROM_F32(M2C_UNK *, var_fa1);
-        spB4 = var_ft4;
-        func_802FA298(*(void **)&var_fa0, M2C_PTR_FROM_F32(M2C_UNK *, var_fa1), sp30, &sp7C);
+        spAC[0] = var_fa0;
+        spAC[1] = var_fa1;
+        spAC[2] = var_ft4;
+        func_802FA298((s32) temp_a3);
     }
     temp_a3_2 = sp17C + 0x10;
     if (M2C_FIELD(arg0, u8 *, 0x80) != 0) {
         sp30 = temp_a3_2;
-        func_802FA278(temp_a3_2, &sp3C);
+        func_802FA278((s32) temp_a3_2);
         func_8022A614(&sp190, sp34, &sp3C);
-        func_802FA298(sp30, &sp190);
+        func_802FA298((s32) sp30);
     }
     if (M2C_FIELD(arg0, s16 *, 0x1A) == 6) {
         temp_v1 = M2C_FIELD(arg0, s16 *, 0x2A);
@@ -232,11 +230,11 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
             M2C_FIELD(M2C_FIELD(sp17C, M2C_UNK **, 0x71C4), s16 *, 0xF2) = 1;
         }
     }
-    func_80228DE0(&sp104, sp34);
+    copy_matrix(&sp104, sp34);
     func_802975F0(arg0 + 0x364, sp34);
-    func_80228DE0(arg0 + 0x45C, &sp104);
+    copy_matrix(arg0 + 0x45C, &sp104);
     M2C_FIELD(arg0, s8 *, 0x504) = 1;
-    func_80228DE0(arg0 + 0x54C, &sp104);
+    copy_matrix(arg0 + 0x54C, &sp104);
     M2C_FIELD(arg0, s8 *, 0x5F4) = 1;
     func_8028DF68(arg0, M2C_FIELD(arg0, s16 *, 0x19E));
     return 1;

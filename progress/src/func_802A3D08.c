@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8022BE54(M2C_UNK);                         /* extern */
-M2C_UNK func_80231C9C(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK fault_assert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_8030D7A4(s32);                         /* extern */
 extern M2C_UNK D_80325170;
 extern M2C_UNK D_80325178;
@@ -27,7 +27,7 @@ void func_802A3D08(s32 *arg0) {
     temp_v0 = func_8022BE54(0xD8);
     *arg0 = temp_v0;
     if (temp_v0 == 0) {
-        func_80231C9C(&D_80325170, &D_80325178, 0x2E);
+        fault_assert(&D_80325170, &D_80325178, 0x2E);
     }
     temp_a0 = *arg0;
     if (temp_a0 != 0) {

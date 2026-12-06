@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8021B4B0();
-s32 func_80228DE0();
+s32 copy_matrix();
 s32 func_8022A0D0();
 
 void func_802979B0(void *arg0, s32 arg1) {
@@ -22,10 +22,10 @@ void func_802979B0(void *arg0, s32 arg1) {
     s32 sp58;
     s32 sp18;
 
-    func_80228DE0(&spD8);
-    func_80228DE0(&sp98, arg1);
-    func_80228DE0(&sp58, arg1);
-    func_80228DE0(&sp18, arg1);
+    copy_matrix(&spD8);
+    copy_matrix(&sp98, arg1);
+    copy_matrix(&sp58, arg1);
+    copy_matrix(&sp18, arg1);
     func_8022A0D0(&spD8, 0xC0A00000, 0, 0xC0A00000);
     func_8022A0D0(&sp98, 0x40A00000, 0, 0xC0A00000);
     func_8022A0D0(&sp58, 0xC0A00000, 0, 0x40A00000);

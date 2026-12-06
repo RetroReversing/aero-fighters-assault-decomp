@@ -35,7 +35,7 @@ s32 func_802392C0(void *arg0, s32 arg1, void *arg2) {
     s32 sp168;
     u8 sp58[0x110];
     s32 sp48;
-    u16 sp44;
+    s32 sp44 ;
     u8 sp3E;
     s32 sp38;
     s32 *var_v0;

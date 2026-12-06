@@ -22,13 +22,15 @@ void func_8028DD58(void *arg0, s16 arg1, s16 arg2, s32 *arg3) {
     void *var_v1;
     void *var_v1_2;
     void *var_v1_3;
+    s16 temp;
 
     if (arg1 == 1) {
         M2C_FIELD(arg0, s16 *, 0x124) = arg2;
         var_v0 = 0;
         var_t0 = arg3;
         var_v1 = arg0;
-        if (M2C_FIELD(arg0, s16 *, 0x124) > 0) {
+        temp = M2C_FIELD(arg0, s16 *, 0x124);
+        if (temp > 0) {
             do {
                 var_v0 += 1;
                 var_v1 = (unsigned char *) var_v1 + 4;

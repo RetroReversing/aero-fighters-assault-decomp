@@ -7,6 +7,10 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
@@ -25,7 +29,7 @@ extern s32 *D_8025C39C;
 extern f32 *D_8025C3A0;
 extern u8 *D_8025C3A4;
 extern s32 D_8025C3E0;
-extern s32 D_8025C3E4;
+extern s32 D_8025C3E4[];
 extern u16 D_80280BD8;
 extern u16 D_80280BE6;
 
@@ -66,7 +70,7 @@ s32 func_802151B8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
             temp_v0_2 = M2C_FIELD(temp_s1, u16 *, 0);
             if ((temp_v0_2 != 0xFFFF) && (M2C_FIELD(temp_s1, u8 *, 8) & 1)) {
                 temp_s4 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x1C) + (temp_v0_2 * 4));
-                temp_s0 = (*M2C_FIELD(temp_s1, u16 **, 4) << 6) + D_8025C3E4;
+                temp_s0 = (*M2C_FIELD(temp_s1, u16 **, 4) << 6) + D_8025C3E4[0];
                 if (func_80219210(arg0, arg1, arg2, arg3, arg4, arg5, M2C_FIELD(temp_s0, f32 *, 0x30), M2C_FIELD(temp_s0, f32 *, 0x34), M2C_FIELD(temp_s0, f32 *, 0x38), M2C_FIELD(temp_s1, f32 *, 0xC), &sp98) != 0) {
                     if (!(M2C_FIELD(temp_s4, u8 *, 0x11) & 6)) {
                         D_8025C39C[D_8025C398] = var_s3;

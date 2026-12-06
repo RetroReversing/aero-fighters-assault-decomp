@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80228DE0(void *, M2C_UNK *);
+M2C_UNK copy_matrix(void *, M2C_UNK *);
 M2C_UNK func_80289BDC(void *, M2C_UNK);
 M2C_UNK func_8031C4E8(void *, M2C_UNK);
 void math_mtx4Identity(f32 *);
@@ -37,7 +37,7 @@ s8 *__repair_phase_var_s1;
     *(f32 *)&sp54[14] = M2C_FIELD(arg1, f32 *, 0x38);
     temp_v0 = M2C_FIELD(arg0, void **, 0xB0);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0, s16 *, 0x18) + arg0, 0);
-    func_80228DE0(arg0 + 4, sp54);
+    copy_matrix(arg0 + 4, sp54);
     M2C_FIELD(arg0, s8 *, 0xAC) = 1;
     var_s0 = 0;
     var_s2 = arg0;
@@ -54,7 +54,7 @@ s8 *__repair_phase_var_s1;
     } while (var_s0 < 5);
     temp_v0 = M2C_FIELD(arg0, void **, 0xD58);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0, s16 *, 0x18) + arg0 + 0xCA8, 0);
-    func_80228DE0(arg0 + 0xCAC, sp54);
+    copy_matrix(arg0 + 0xCAC, sp54);
     M2C_FIELD(arg0, s8 *, 0xD54) = 1;
     var_s0 = 0;
     __repair_phase_var_s1 = arg0;

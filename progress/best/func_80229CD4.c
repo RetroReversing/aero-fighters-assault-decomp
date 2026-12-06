@@ -1,4 +1,4 @@
-s32 func_80228DE0(void *, f32 *);
+s32 copy_matrix(void *, f32 *);
 f32 func_8022AA60(f32);
 f32 func_8022AC20(f32);
 s32 func_80231A24(s32 *);
@@ -36,7 +36,7 @@ void func_80229CD4(void *arg0, f32 arg1, u8 arg2)
         sp20[14] = *((f32 *) (((char *) arg0) + 0x38));
         sp20[15] = *((f32 *) (((char *) arg0) + 0x3C));
         block_9:
-      func_80228DE0(arg0, sp20);
+      copy_matrix(arg0, sp20);
 
         break;
 

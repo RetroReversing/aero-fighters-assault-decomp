@@ -14,7 +14,9 @@ void func_802234A4(unsigned long arg0, s32 arg1)
   }
   if (arg0 == 0xFFF)
   {
-    if ((D_80274348 & 0xFFF) == 0xFFF)
+  s32 temp;
+    temp = D_80274348 & 0xFFF;
+    if (temp == 0xFFF)
     {
       if (var_v0 != 0)
       {

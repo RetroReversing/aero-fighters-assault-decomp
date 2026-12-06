@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802C676C(M2C_UNK);                       /* extern */
-M2C_UNK func_802C68B0(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
+void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
+M2C_UNK SystemHeap_RunBlockFunc8(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_8031C3FC(void *);                      /* extern */
 M2C_UNK func_8031D3B4(void *);                      /* extern */
 extern M2C_UNK D_803320A8;
@@ -26,11 +26,11 @@ void *func_8031D2C4(void *arg0) {
     void *var_s0;
 
     var_s0 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = func_802C676C(0x1E0), var_s0 = temp_v0, (temp_v0 != NULL))) {
+    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x1E0), var_s0 = temp_v0, (temp_v0 != NULL))) {
         func_8031C3FC(var_s0);
         temp_a0 = (unsigned char *) var_s0 + 0xF0;
         sp24 = temp_a0;
-        func_802C68B0(temp_a0, 0x14, 0xC, &func_8028A440);
+        SystemHeap_RunBlockFunc8(temp_a0, 0x14, 0xC, &func_8028A440);
         M2C_FIELD(var_s0, s16 *, 0xBC) = 9;
         M2C_FIELD(var_s0, M2C_UNK **, 0xB8) = &D_803320A8;
         M2C_FIELD(var_s0, s16 *, 0xE4) = 0;

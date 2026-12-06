@@ -16,7 +16,9 @@ s32 func_802CCF54(u8 *arg0)
   u8 var_a3;
   void *temp_a2;
   void *temp_v1;
-  temp_v0 = *((u8 *) (((char *) arg0) + 0x89));
+  u8 temp;
+  temp = *((u8 *) (((char *) arg0) + 0x89));
+  temp_v0 = temp;
   if (temp_v0 == 1)
   {
     var_a3 = *((u8 *) (((char *) arg0) + 0x1B));

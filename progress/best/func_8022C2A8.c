@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8024AA84();
-s32 func_8024AD44();
+s32 osMotorStop();
 extern char D_80275F90[];
 extern char D_80276130[];
 extern char D_80280C58[];
@@ -26,6 +26,6 @@ void func_8022C2A8(s32 arg0) {
         temp_a1 = (arg0 * 0x68) + D_80275F90;
         sp1C = temp_a1;
         func_8024AA84(D_80280C58, temp_a1, arg0);
-        func_8024AD44(sp1C);
+        osMotorStop(sp1C);
     }
 }

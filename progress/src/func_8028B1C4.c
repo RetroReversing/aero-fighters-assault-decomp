@@ -67,7 +67,7 @@ void camPath_read_00000724(char *a0) {
   {
     do
     {
-      int tmp = func_802C676C (0x38);
+      int tmp = SystemHeap_Malloc (0x38);
       if (1)
       {
         ((CamPath *) a0)->keys[i] = (CamKey *) tmp;
@@ -115,7 +115,7 @@ void camList_read_000007EC(int *arg0) {
 
 
 extern char game_uso_D_807FE770;
-extern int func_802C676C();
+extern int SystemHeap_Malloc();
  
 
 extern void game_uso_func_047484(int *dst, int a, int  b, int  c, float f);
@@ -123,7 +123,7 @@ extern void game_uso_func_04C774(int *dst, int flag, int arg7);
 
 int *cam_ctor_00000858(int *a0, int arg1, int arg2, int  arg3, int  arg4, float arg5, int arg6, int arg7) {
     if (a0 == 0) {
-        a0 = (int *)func_802C676C (0x27C);
+        a0 = (int *)SystemHeap_Malloc (0x27C);
         if (a0 == 0) goto out;
     }
     game_uso_func_047484 (a0, arg2, arg3, arg4, arg5);  
@@ -395,7 +395,7 @@ c18: cam_setView_00000AEC(a0, 29);
 end: ;
 }
 
-extern int func_802C676C();
+extern int SystemHeap_Malloc();
 extern int game_uso_func_04A188();
 extern char game_uso_D_807FE908, game_uso_D_807FE910, game_uso_D_807FE914,
             game_uso_D_807FE918, game_uso_D_807FE91C, game_uso_D_807FE920,
@@ -437,9 +437,9 @@ void *SnowChaseActorCamParms_ctor(char *s0) {
     int g7;
 
     if (1) { T4_18FC *q = &t2; q = &t3; q = &t4; q = &t5; q = &t6; q = &t7; q = &t8; }
-    if (s0 != 0 || (s0 = (char *)func_802C676C (0xD0)) != 0) {
+    if (s0 != 0 || (s0 = (char *)SystemHeap_Malloc (0xD0)) != 0) {
         b = s0;
-        if (b != 0 || (b = (char *)func_802C676C (8)) != 0) {
+        if (b != 0 || (b = (char *)SystemHeap_Malloc (8)) != 0) {
             ((SnowChaseActorCamParms *)b)->name = &game_uso_D_807FE908 + 0x318 ;
             ((SnowChaseActorCamParms *)b)->unk04 = 0;
         }
@@ -455,7 +455,7 @@ void *SnowChaseActorCamParms_ctor(char *s0) {
         pc = big.v;
         prm.w = big.idx.w;
         o1 = s0 + 8;
-        if (o1 != 0 || (o1 = (char *)func_802C676C (0x20)) != 0) {
+        if (o1 != 0 || (o1 = (char *)SystemHeap_Malloc (0x20)) != 0) {
             game_uso_func_04A188 (o1, s0, prm, 1);
             ((CamVec3Parm *)o1)->vptr = &game_uso_D_807FE620 + 48;
             ((CamVec3Parm *)o1)->unk1C = 0;
@@ -476,13 +476,13 @@ void *SnowChaseActorCamParms_ctor(char *s0) {
  
  
  
-          t2.w = ((T4_18FC *)(&( game_uso_D_807FE914) + ( 0x324)))->w;         prm =   t2;         o = s0 + (40);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
-          t3.w = ((T4_18FC *)(&( game_uso_D_807FE918) + ( 0x328)))->w;         prm =   t3;         o = s0 + (64);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
-          t4.w = ((T4_18FC *)(&( game_uso_D_807FE91C) + ( 0x32C)))->w;         prm =   t4;         o = s0 + (88);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
-         t5.w = ((T4_18FC *)(&( game_uso_D_807FE920) + ( 0x330)))->w;         prm =  t5;         o = s0 + (112);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
-         t6.w = ((T4_18FC *)(&( game_uso_D_807FE924) + ( 0x334)))->w;         prm =  t6;         o = s0 + (136);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
-         t7.w = ((T4_18FC *)(&( game_uso_D_807FE928) + ( 0x338)))->w;         prm =  t7;         o = s0 + (160);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
-         t8.w = ((T4_18FC *)(&( game_uso_D_807FE92C) + ( 0x33C)))->w;         prm =  t8;         o = s0 + (184);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+          t2.w = ((T4_18FC *)(&( game_uso_D_807FE914) + ( 0x324)))->w;         prm =   t2;         o = s0 + (40);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+          t3.w = ((T4_18FC *)(&( game_uso_D_807FE918) + ( 0x328)))->w;         prm =   t3;         o = s0 + (64);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+          t4.w = ((T4_18FC *)(&( game_uso_D_807FE91C) + ( 0x32C)))->w;         prm =   t4;         o = s0 + (88);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+         t5.w = ((T4_18FC *)(&( game_uso_D_807FE920) + ( 0x330)))->w;         prm =  t5;         o = s0 + (112);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+         t6.w = ((T4_18FC *)(&( game_uso_D_807FE924) + ( 0x334)))->w;         prm =  t6;         o = s0 + (136);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+         t7.w = ((T4_18FC *)(&( game_uso_D_807FE928) + ( 0x338)))->w;         prm =  t7;         o = s0 + (160);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+         t8.w = ((T4_18FC *)(&( game_uso_D_807FE92C) + ( 0x33C)))->w;         prm =  t8;         o = s0 + (184);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
 
     }
     return s0;
@@ -1104,7 +1104,7 @@ void CameraBase_update_00002FF8(void) {
 
 
 typedef struct { int w; } T4_3018;
-extern int func_802C676C();
+extern int SystemHeap_Malloc();
 extern int game_uso_func_04A188();
 extern char game_uso_D_807FE608, game_uso_D_807FE620, game_uso_D_807FE964,
             game_uso_D_807FE96C, game_uso_D_807FE970, game_uso_D_807FE974,
@@ -1132,9 +1132,9 @@ void *SnowChaseActorParms_ctor(char *s0) {
     char *b;
 
     if (1) { T4_3018 *q = &t2; q = &t3; q = &t4; q = &t5; q = &t6; q = &t7; q = &t8; q = &t9; }
-    if (s0 != 0 || (s0 = (char *)func_802C676C (0xE8)) != 0) {
+    if (s0 != 0 || (s0 = (char *)SystemHeap_Malloc (0xE8)) != 0) {
         b = s0;
-        if (b != 0 || (b = (char *)func_802C676C (8)) != 0) {
+        if (b != 0 || (b = (char *)SystemHeap_Malloc (8)) != 0) {
             ((SnowChaseActorParms *)b)->name = &game_uso_D_807FE964 + 0x374 ;
             ((SnowChaseActorParms *)b)->unk04 = 0;
         }
@@ -1150,7 +1150,7 @@ void *SnowChaseActorParms_ctor(char *s0) {
         pc = big.v;
         prm.w = big.idx.w;
         o1 = s0 + 8;
-        if (o1 != 0 || (o1 = (char *)func_802C676C (0x20)) != 0) {
+        if (o1 != 0 || (o1 = (char *)SystemHeap_Malloc (0x20)) != 0) {
             game_uso_func_04A188 (o1, s0, prm, 1);
             ((CamVec3Parm *)o1)->vptr = &game_uso_D_807FE620 + 48;
             ((CamVec3Parm *)o1)->unk1C = 0;
@@ -1168,14 +1168,14 @@ void *SnowChaseActorParms_ctor(char *s0) {
  
  
  
-          t2.w = ((T4_3018 *)(&( game_uso_D_807FE970) + ( 0x380)))->w; prm =   t2; o = s0 + (40);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
-          t3.w = ((T4_3018 *)(&( game_uso_D_807FE974) + ( 0x384)))->w; prm =   t3; o = s0 + (64);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
-          t4.w = ((T4_3018 *)(&( game_uso_D_807FE978) + ( 0x388)))->w; prm =   t4; o = s0 + (88);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
-         t5.w = ((T4_3018 *)(&( game_uso_D_807FE97C) + ( 0x38C)))->w; prm =  t5; o = s0 + (112);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
-         t6.w = ((T4_3018 *)(&( game_uso_D_807FE980) + ( 0x390)))->w; prm =  t6; o = s0 + (136);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
-         t7.w = ((T4_3018 *)(&( game_uso_D_807FE984) + ( 0x394)))->w; prm =  t7; o = s0 + (160);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
-         t8.w = ((T4_3018 *)(&( game_uso_D_807FE988) + ( 0x398)))->w; prm =  t8; o = s0 + (184);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
-         t9.w = ((T4_3018 *)(&( game_uso_D_807FE98C) + ( 0x39C)))->w; prm =  t9; o = s0 + (208);         if (o != 0 || (o = (char *) func_802C676C(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+          t2.w = ((T4_3018 *)(&( game_uso_D_807FE970) + ( 0x380)))->w; prm =   t2; o = s0 + (40);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+          t3.w = ((T4_3018 *)(&( game_uso_D_807FE974) + ( 0x384)))->w; prm =   t3; o = s0 + (64);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+          t4.w = ((T4_3018 *)(&( game_uso_D_807FE978) + ( 0x388)))->w; prm =   t4; o = s0 + (88);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+         t5.w = ((T4_3018 *)(&( game_uso_D_807FE97C) + ( 0x38C)))->w; prm =  t5; o = s0 + (112);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+         t6.w = ((T4_3018 *)(&( game_uso_D_807FE980) + ( 0x390)))->w; prm =  t6; o = s0 + (136);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+         t7.w = ((T4_3018 *)(&( game_uso_D_807FE984) + ( 0x394)))->w; prm =  t7; o = s0 + (160);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+         t8.w = ((T4_3018 *)(&( game_uso_D_807FE988) + ( 0x398)))->w; prm =  t8; o = s0 + (184);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
+         t9.w = ((T4_3018 *)(&( game_uso_D_807FE98C) + ( 0x39C)))->w; prm =  t9; o = s0 + (208);         if (o != 0 || (o = (char *) SystemHeap_Malloc(0x18)) != 0) {              game_uso_func_04A188(o, s0, prm, 1);             ((CamParm *)o)->vptr = &game_uso_D_807FE608 + 24;             ((CamParm *)o)->unk14 = 0;             ((CamParm *)o)->value = 0.0f;         } 
 
     }
     return s0;
@@ -1203,7 +1203,7 @@ extern void *SnowChaseActorParms_ctor();
 
 SnowChaseActor *SnowChaseActor_ctor(SnowChaseActor *a0, int target, int lookBody, int parmsFile) {
     if (a0 == 0) {
-        a0 = (SnowChaseActor *)func_802C676C (0x138);
+        a0 = (SnowChaseActor *)SystemHeap_Malloc (0x138);
         if (a0 == 0) goto out;
     }
     game_uso_func_04C678 ((int *)a0, (char *)&game_uso_D_807FE990 + 0x3A0 );  
@@ -1320,7 +1320,7 @@ int *game_ItemType_create_00003A28(int *arg0) {
     int *p2;
     int *head;
     int *p1;
-    p1 = (int*)func_802C676C (sizeof(ColourSubItem));
+    p1 = (int*)SystemHeap_Malloc (sizeof(ColourSubItem));
     if (p1 != 0) {
         game_uso_func_051C28 (p1);
         ((Node *)(p1)) ->vptr = (char *)&import_8006ED80;
@@ -1530,7 +1530,7 @@ extern char game_uso_D_807FE9B8;
 extern char game_uso_D_807FECB8;
 extern char game_uso_D_807FEA00;
 extern char game_uso_D_807FECBC;
-extern int func_802C676C();
+extern int SystemHeap_Malloc();
 extern int game_uso_func_051C28();
 extern int game_uso_func_04A188();
 extern int game_uso_func_07ACE0();
@@ -1556,20 +1556,20 @@ int *CourseMarkerTmpl_create(int a0) {
     T4_41C0 prm;
 
     if (1) { void *q = &t1; q = &t2; q = &t3; q = &x; }
-    if ((x = (char *)func_802C676C(0x8C)) != 0) {
+    if ((x = (char *)SystemHeap_Malloc(0x8C)) != 0) {
         game_uso_func_051C28(x);
         ((CourseMarker *)x)->vptr = &game_uso_D_807FEB68;
         obj = x + 0x3C;
-        if (obj != 0 || (obj = (char *)func_802C676C(0x50)) != 0) {
+        if (obj != 0 || (obj = (char *)SystemHeap_Malloc(0x50)) != 0) {
             b = obj;
-            if (b != 0 || (b = (char *)func_802C676C(8)) != 0) {
+            if (b != 0 || (b = (char *)SystemHeap_Malloc(8)) != 0) {
                 *(char **)(b + 0) = &game_uso_D_807FECA0 + 0x6B0 ;
                 *(int *)(b + 4) = 0;
             }
             t1.w = ((T4_41C0 *)(&game_uso_D_807FECB4 + 0x6C4 ))->w;
             prm = t1;
             s = obj + 8;
-            if (s != 0 || (s = (char *)func_802C676C(0x18)) != 0) {
+            if (s != 0 || (s = (char *)SystemHeap_Malloc(0x18)) != 0) {
                 game_uso_func_04A188(s, obj, prm, 1);
                 ((CourseParm *)s)->vptr = &game_uso_D_807FE9B8 + 0x3C8 ;
                 ((CourseParm *)s)->value2 = 0;
@@ -1578,7 +1578,7 @@ int *CourseMarkerTmpl_create(int a0) {
             t2.w = ((T4_41C0 *)(&game_uso_D_807FECB8 + 0x6C8 ))->w;
             prm = t2;
             s = obj + 0x20;
-            if (s != 0 || (s = (char *)func_802C676C(0x18)) != 0) {
+            if (s != 0 || (s = (char *)SystemHeap_Malloc(0x18)) != 0) {
                 game_uso_func_04A188(s, obj, prm, 1);
                 ((CourseParm *)s)->vptr = &game_uso_D_807FEA00 + 0x410 ;
                 ((CourseParm *)s)->value = 0;
@@ -1587,7 +1587,7 @@ int *CourseMarkerTmpl_create(int a0) {
             t3.w = ((T4_41C0 *)(&game_uso_D_807FECBC + 0x6CC ))->w;
             prm = t3;
             s = obj + 0x38;
-            if (s != 0 || (s = (char *)func_802C676C(0x18)) != 0) {
+            if (s != 0 || (s = (char *)SystemHeap_Malloc(0x18)) != 0) {
                 game_uso_func_04A188(s, obj, prm, 0);
                 ((CourseParm *)s)->vptr = &game_uso_D_807FEA00 + 0x410 ;
                 ((CourseParm *)s)->value2 = 0;
@@ -2992,7 +2992,7 @@ int SnowAI_isInSegmentWidth(a0, a1, a2)
 
     out = (int*)(unsigned)local_190;
     if (out == 0) {
-        out = (int*)func_802C676C (0xC);
+        out = (int*)SystemHeap_Malloc (0xC);
         if (out == 0) goto skip1;
     }
     {
@@ -3008,7 +3008,7 @@ skip1:;
     p = (int*)local_DC;
     out = p;
     if ((unsigned)out == 0) {
-        out = (int*)func_802C676C (0xC);
+        out = (int*)SystemHeap_Malloc (0xC);
         if (out == 0) goto skip2;
     }
     {
@@ -3024,7 +3024,7 @@ skip2:;
     *(Tri3i *)local_EC = *(Tri3i *)p; *(Tri3i *)local_19C = *(Tri3i *)local_EC; *(Tri3i *)local_144 = *(Tri3i *)local_19C;
 
     if (1) { p = (int*)local_C4; } src_vec = (float*)p; if ((unsigned)src_vec == 0) {
-        src_vec = (float*)func_802C676C (0xC);
+        src_vec = (float*)SystemHeap_Malloc (0xC);
         if (src_vec == 0) goto skip3;
     }
     {
@@ -3052,7 +3052,7 @@ skip3:;
     src_vec = ((SnowAI *)(a0)) ->rider->dnode.vqs.trans;
     out = (int*)(unsigned)local_184;
     if (out == 0) {
-        out = (int*)func_802C676C (0xC);
+        out = (int*)SystemHeap_Malloc (0xC);
         if (out == 0) goto skip4;
     }
     {
@@ -3066,7 +3066,7 @@ skip4:;
 
     p = (int*)local_B8; out = p;
     if ((unsigned)out == 0) {
-        out = (int*)func_802C676C (0xC);
+        out = (int*)SystemHeap_Malloc (0xC);
         if (out == 0) goto skip5;
     }
     {
@@ -3081,7 +3081,7 @@ skip5:;
     *(Tri3i *)local_EC = *(Tri3i *)p;
     *(Tri3i *)local_120 = *(Tri3i *)local_EC;
     do { p = (int*)local_A0; } while (0); out = p; if ((unsigned)out == 0) {
-        out = (int*)func_802C676C (0xC);
+        out = (int*)SystemHeap_Malloc (0xC);
         if (out == 0) goto skip6;
     }
     {
@@ -3097,7 +3097,7 @@ skip6:;
     *(Tri3i *)local_178 = *(Tri3i *)local_EC;
     do { p = (int*)local_88; } while (0); out = p;
     if ((unsigned)out == 0) {
-        out = (int*)func_802C676C (0xC);
+        out = (int*)SystemHeap_Malloc (0xC);
         if (out == 0) goto skip7;
     }
     {
@@ -3112,7 +3112,7 @@ skip7:;
     *(Tri3i *)local_16C = *(Tri3i *)local_94;
     do { p = (int*)local_6C; } while (0); out = p;
     if ((unsigned)out == 0) {
-        out = (int*)func_802C676C (0xC);
+        out = (int*)SystemHeap_Malloc (0xC);
         if (out == 0) goto skip8;
     }
     {
@@ -3126,7 +3126,7 @@ skip8:;
     *(Tri3i *)local_7C = *(Tri3i *)p;
     *(Tri3i *)local_160 = *(Tri3i *)local_7C;
     do { p = (int*)local_38; } while (0); out = p; if ((unsigned)out == 0) {
-        out = (int*)func_802C676C (0xC);
+        out = (int*)SystemHeap_Malloc (0xC);
         if (out == 0) goto skip9;
     }
     {
@@ -3197,7 +3197,7 @@ int SnowAI_isAboveSegmentFloor(char *a0, char *a1, char *a2) {
     *(Tri3i*)local_BC = *(Tri3i*)local_6C;
     p = (float*)(unsigned)local_A0;
     if (p == 0) {
-        p = (float*)func_802C676C (12);
+        p = (float*)SystemHeap_Malloc (12);
         if (p == 0) goto skip1;
     }
     fy = *(float*)&local_BC[0];
@@ -3215,7 +3215,7 @@ skip1:;
     *(Tri3i*)local_B0 = *(Tri3i*)local_6C;
     p = (float*)(unsigned)local_94;
     if (p == 0) {
-        p = (float*)func_802C676C (12);
+        p = (float*)SystemHeap_Malloc (12);
         if (p == 0) goto skip2;
     }
     fy = *(float*)&local_B0[0];
@@ -3323,7 +3323,7 @@ void SnowAI_pickFork(SnowAI *a0) {
     ref = a0->rider->rival->dnode.vqs.trans;
     if (1) { p = &buf1; }
     if (p == 0) {
-        p = (V3_A3C4 *)func_802C676C (12);
+        p = (V3_A3C4 *)SystemHeap_Malloc (12);
         if (p == 0) goto skip1;
     }
     fx = ref[0];
@@ -3334,7 +3334,7 @@ void SnowAI_pickFork(SnowAI *a0) {
 skip1:
     if (1) { p = &buf2; }
     if (p == 0) {
-        p = (V3_A3C4 *)func_802C676C (12);
+        p = (V3_A3C4 *)SystemHeap_Malloc (12);
         if (p == 0) goto skip2;
     }
     q = ((CourseMarker *)slots[1])->pos;
@@ -3346,7 +3346,7 @@ skip1:
 skip2:
     if (1) { p = &buf3; }
     if (p == 0) {
-        p = (V3_A3C4 *)func_802C676C (12);
+        p = (V3_A3C4 *)SystemHeap_Malloc (12);
         if (p == 0) goto skip3;
     }
     q = ((CourseMarker *)slots[0])->pos;
@@ -3570,7 +3570,7 @@ void SnowAI_scanSegments(SnowAI *obj) {
                      
                     p = (Vec3 *)(unsigned)&b1;
                     if (p == 0) {
-                        p = (Vec3 *)func_802C676C (12);
+                        p = (Vec3 *)SystemHeap_Malloc (12);
                         if (p == 0) goto skip1;
                     }
                     q = ((CourseMarker *)slots[0])->pos;
@@ -3582,7 +3582,7 @@ void SnowAI_scanSegments(SnowAI *obj) {
                 skip1:;
                     do { out = &b2; } while (0); p = out;
                     if (p == 0) {
-                        p = (Vec3 *)func_802C676C (12);
+                        p = (Vec3 *)SystemHeap_Malloc (12);
                         if (p == 0) goto skip2;
                     }
                     q = ((CourseMarker *)slots[1])->pos;
@@ -3596,7 +3596,7 @@ void SnowAI_scanSegments(SnowAI *obj) {
                      
                     p = (Vec3 *)(unsigned)&b4;
                     if (p == 0) {
-                        p = (Vec3 *)func_802C676C (12);
+                        p = (Vec3 *)SystemHeap_Malloc (12);
                         if (p == 0) goto skip4;
                     }
                     f0 = blockA.x;
@@ -3607,7 +3607,7 @@ void SnowAI_scanSegments(SnowAI *obj) {
                 skip4:;
                     do { out = &b5; } while (0); p = out;
                     if (p == 0) {
-                        p = (Vec3 *)func_802C676C (12);
+                        p = (Vec3 *)SystemHeap_Malloc (12);
                         if (p == 0) goto skip5;
                     }
                     q = ((CourseMarker *)slots[1])->pos;
@@ -3685,7 +3685,7 @@ int *game_ItemType_create_0000AC78(int *arg0) {
     int *p2;
     int *head;
     int *p1;
-    p1 = (int*)func_802C676C (sizeof(ColourSubItem));
+    p1 = (int*)SystemHeap_Malloc (sizeof(ColourSubItem));
     if (p1 != 0) {
         game_uso_func_051C28 (p1);
         ((Node *)(p1)) ->vptr = (char *)&import_8006ED80;
@@ -3785,13 +3785,13 @@ void *Sun_ctor(void *arg0) {
 
      
     if (arg0 == ((void*)0) ) {
-        arg0 = (void *)func_802C676C (0x178);
+        arg0 = (void *)SystemHeap_Malloc (0x178);
         if (arg0 == ((void*)0) ) goto end_ret;
     }
 
     s0 = arg0;
     if (s0 == ((void*)0) ) {
-        s0 = (void *)func_802C676C (0xB4);
+        s0 = (void *)SystemHeap_Malloc (0xB4);
         if (s0 == ((void*)0) ) goto skip_sub;
     }
     game_uso_func_04C678 (s0, (char *)&game_uso_D_807FF340 + 0xD50 );
@@ -3799,12 +3799,12 @@ void *Sun_ctor(void *arg0) {
 
     p = (char *)s0 + 0x2C;
     if (s0 == (void *)-0x2C) {
-        p = (void *)func_802C676C (4);
+        p = (void *)SystemHeap_Malloc (4);
         if (p == ((void*)0) ) goto after_node;
     }
     q = p;
     if (p == ((void*)0) ) {
-        q = (void *)func_802C676C (4);
+        q = (void *)SystemHeap_Malloc (4);
         if (q == ((void*)0) ) goto after_node;
     }
     *(int *)q = 0;
@@ -3818,19 +3818,19 @@ skip_sub:
 
     s0 = (char *)arg0 + 0xDC;
     if (arg0 == (void *)-0xDC) {
-        s0 = (char *)func_802C676C (0x10);
+        s0 = (char *)SystemHeap_Malloc (0x10);
         if (s0 == ((void*)0) ) goto after_o16;
     }
     {
         r = s0;
         if (s0 == ((void*)0) ) {
-            r = (char *)func_802C676C (0x10);
+            r = (char *)SystemHeap_Malloc (0x10);
             if (r == ((void*)0) ) goto o16_set;
         }
         {
             p = r;
             if (r == ((void*)0) ) {
-                p = (char *)func_802C676C (4);
+                p = (char *)SystemHeap_Malloc (4);
                 if (p == ((void*)0) ) goto o16_fill;
             }
             ((MemberCallback *)p)->vptr = (char *)&game_uso_D_807FEE38 + 0x848;
@@ -3846,11 +3846,11 @@ after_o16:
      
     s0 = (char *)arg0 + 0xEC;
     if ((arg0 != (void *)-0xEC) ||
-        (s0 = (char *)func_802C676C (140), s0 != ((void*)0) )) {
+        (s0 = (char *)SystemHeap_Malloc (140), s0 != ((void*)0) )) {
     {
         r = s0;
         if (s0 == ((void*)0) ) {
-            r = (char *)func_802C676C (8);
+            r = (char *)SystemHeap_Malloc (8);
             if (r == ((void*)0) ) goto after_o140hdr;
         }
         ((SunParms *)r)->name = (char *)&game_uso_D_807FF344 + 0xD54 ;  
@@ -3863,7 +3863,7 @@ after_o140hdr:
         idx_arg = idx0;
         nfirst = s0 + 8;
         if (s0 == (char *)-8) {
-            nfirst = (char *)func_802C676C (24);
+            nfirst = (char *)SystemHeap_Malloc (24);
             if (nfirst == ((void*)0) ) goto node1;
         }
         game_uso_func_04A188 (nfirst, s0, idx_arg, 1);
@@ -3877,7 +3877,7 @@ node1:
         idx_arg = idx1;
         n = s0 + 32;
         if (s0 == (char *)-32) {
-            n = (char *)func_802C676C (24);
+            n = (char *)SystemHeap_Malloc (24);
             if (n == ((void*)0) ) goto node2;
         }
         game_uso_func_04A188 (n, s0, idx_arg, 1);
@@ -3891,7 +3891,7 @@ node2:
         idx_arg = idx2;
         n = s0 + 56;
         if (s0 == (char *)-56) {
-            n = (char *)func_802C676C (24);
+            n = (char *)SystemHeap_Malloc (24);
             if (n == ((void*)0) ) goto node3;
         }
         game_uso_func_04A188 (n, s0, idx_arg, 1);
@@ -3905,7 +3905,7 @@ node3:
         idx_arg = idx3;
         n = s0 + 80;
         if (s0 == (char *)-80) {
-            n = (char *)func_802C676C (24);
+            n = (char *)SystemHeap_Malloc (24);
             if (n == ((void*)0) ) goto node4;
         }
         game_uso_func_04A188 (n, s0, idx_arg, 0);
@@ -3925,7 +3925,7 @@ node4:;
         idx_arg = idx4;
         if (1) { o36 = s0 + 0x68; }
         if ((s0 != (char *)-0x68) ||
-            (o36 = (char *)func_802C676C (36), o36 != ((void*)0) )) {
+            (o36 = (char *)SystemHeap_Malloc (36), o36 != ((void*)0) )) {
 
         game_uso_func_04A188 (o36, s0, idx_arg, 0);
         ((SunColorParm *)o36)->vptr = (char *)&game_uso_D_807FEE80 + 0x890;
@@ -4211,13 +4211,13 @@ void *LensFlare_create(void *arg0, int arg1, int arg2) {
 
     a2v = arg2;
     if (arg0 == ((void*)0) ) {
-        arg0 = (void *)func_802C676C (0x278);
+        arg0 = (void *)SystemHeap_Malloc (0x278);
         if (arg0 == ((void*)0) ) goto end_ret;
     }
 
     sp1 = arg0;
     if (sp1 == ((void*)0) ) {
-        sp1 = (char *)func_802C676C (0xB4);
+        sp1 = (char *)SystemHeap_Malloc (0xB4);
         if (sp1 == ((void*)0) ) goto skip_sub;
     }
     game_uso_func_04C678 ((int *)sp1, (char *)&game_uso_D_807FF360 + 0xD70 );
@@ -4225,12 +4225,12 @@ void *LensFlare_create(void *arg0, int arg1, int arg2) {
 
     p = sp1 + 0x2C;
     if (sp1 == (char *)-0x2C) {
-        p = (void *)func_802C676C (4);
+        p = (void *)SystemHeap_Malloc (4);
         if (p == ((void*)0) ) goto after_node;
     }
     q = p;
     if (p == ((void*)0) ) {
-        q = (void *)func_802C676C (4);
+        q = (void *)SystemHeap_Malloc (4);
         if (q == ((void*)0) ) goto after_node;
     }
     *(int *)q = 0;
@@ -4246,12 +4246,12 @@ skip_sub:
     ((LensFlare *)arg0)->sun = (Sun *)a2v;
     sp1 = (char *)arg0 + 0x224;
     if (arg0 == (void *)-0x224) {
-        sp1 = (char *)func_802C676C (0x50);
+        sp1 = (char *)SystemHeap_Malloc (0x50);
         if (sp1 == ((void*)0) ) goto finalize;
     }
     hdr = sp1;
     if (sp1 == ((void*)0) ) {
-        hdr = (char *)func_802C676C (8);
+        hdr = (char *)SystemHeap_Malloc (8);
         if (hdr == ((void*)0) ) goto stage_a;
     }
     ((LensFlareParms *)hdr)->name = (char *)&game_uso_D_807FF368 + 0xD78 ;  
@@ -4261,7 +4261,7 @@ stage_a:
     marsh = slot_a;
     n = sp1 + 8;
     if (sp1 == (char *)-8) {
-        n = (char *)func_802C676C (0x18);
+        n = (char *)SystemHeap_Malloc (0x18);
         if (n == ((void*)0) ) goto stage_b;
     }
     game_uso_func_04A188 (n, sp1, marsh, 1);
@@ -4273,7 +4273,7 @@ stage_b:
     marsh = slot_b;
     n = sp1 + 0x20;
     if (sp1 == (char *)-0x20) {
-        n = (char *)func_802C676C (0x18);
+        n = (char *)SystemHeap_Malloc (0x18);
         if (n == ((void*)0) ) goto stage_c;
     }
     game_uso_func_04A188 (n, sp1, marsh, 1);
@@ -4285,7 +4285,7 @@ stage_c:
     marsh = slot_c;
     n = sp1 + 0x38;
     if (sp1 == (char *)-0x38) {
-        n = (char *)func_802C676C (0x18);
+        n = (char *)SystemHeap_Malloc (0x18);
         if (n == ((void*)0) ) goto finalize;
     }
     game_uso_func_04A188 (n, sp1, marsh, 1);
@@ -4597,7 +4597,7 @@ void TrickTable_load_0000C3F8(int *a0) {
     int *p;
 
     TrickTable_readCount_0000C0F0(&game_uso_D_807FFBC4);
-    p = (int*)func_802C676C (game_uso_D_807FFBC4 << 6);
+    p = (int*)SystemHeap_Malloc (game_uso_D_807FFBC4 << 6);
     game_uso_D_807FFBC0 = p;
     i = 0;
     if (game_uso_D_807FFBC4 != 0) {
@@ -4621,7 +4621,7 @@ void TrickTable_load_0000C3F8(int *a0) {
 
 
 extern char game_uso_D_807FF568, game_uso_D_807FF5B0, game_uso_D_807FF74C, game_uso_D_807FF814, game_uso_D_807FF81C, game_uso_D_807FF820, game_uso_D_807FF824, game_uso_D_807FF828, game_uso_D_807FF82C, game_uso_D_807FF830, game_uso_D_807FF834, game_uso_D_807FF838, game_uso_D_807FF83C, game_uso_D_807FF840, game_uso_D_807FF844, game_uso_D_807FF848, game_uso_D_807FF84C, game_uso_D_807FF850, game_uso_D_807FF854, game_uso_D_807FF858, game_uso_D_807FF85C, game_uso_D_807FF860, game_uso_D_807FF864, game_uso_D_807FF868, game_uso_D_807FF86C, game_uso_D_807FF870, game_uso_D_807FF874, game_uso_D_807FF878, game_uso_D_807FF87C, game_uso_D_807FF880, game_uso_D_807FF884, game_uso_D_807FF888, game_uso_D_807FF88C, game_uso_D_807FF890, game_uso_D_807FF894, game_uso_D_807FF898;
-extern int func_802C676C();
+extern int SystemHeap_Malloc();
 extern int game_uso_func_04A188();
 extern int import_0010D33C();
 void RiderAnim_init_0000D458(s32);
@@ -4680,13 +4680,13 @@ void *RiderAnim_ctor_0000C48C(char *p, int a1, int a2) {
     int *obj;
     volatile int pd[3];
     struct C48CArg t;
-    if (p == 0) { p = (char *)func_802C676C (0x444); if (p == 0) goto end; }
+    if (p == 0) { p = (char *)SystemHeap_Malloc (0x444); if (p == 0) goto end; }
     import_0010D33C(p, a1);
     ((Node *)(p)) ->vptr = (char *)&game_uso_D_807FF74C;
     s1 = (int *)(p + 0x13C);
-    if (p == (char *)-0x13C) { s1 = (int *)func_802C676C (0x308); if (s1 == 0) goto tail; }
+    if (p == (char *)-0x13C) { s1 = (int *)SystemHeap_Malloc (0x308); if (s1 == 0) goto tail; }
     v1 = s1;
-    if (s1 == 0) { v1 = (int *)func_802C676C (8); if (v1 == 0) goto stage0; }
+    if (s1 == 0) { v1 = (int *)SystemHeap_Malloc (8); if (v1 == 0) goto stage0; }
     ((RiderAnimParms *)v1)->name = (char *)&game_uso_D_807FF814 + 0x1224 ;  
     ((RiderAnimParms *)v1)->unk04 = 0;
 stage0:;
@@ -4694,7 +4694,7 @@ stage0:;
         u1.v = *(int *)((char *)&game_uso_D_807FF81C + 0x122C );
         t = u1;
         obj = (int *)((char *)s1 + 0x8);
-        if (s1 != (int *)-0x8 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x8 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf0 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4705,7 +4705,7 @@ stage0:;
         u2.v = *(int *)((char *)&game_uso_D_807FF820 + 0x1230 );
         t = u2;
         obj = (int *)((char *)s1 + 0x20);
-        if (s1 != (int *)-0x20 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x20 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti0 + 0xfc0); ((RiderAnimParm *)(obj)) ->value.i =20;
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4715,7 +4715,7 @@ stage0:;
         u3.v = *(int *)((char *)&game_uso_D_807FF824 + 0x1234 );
         t = u3;
         obj = (int *)((char *)s1 + 0x38);
-        if (s1 != (int *)-0x38 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x38 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti1 + 0xfc0); ((RiderAnimParm *)(obj)) ->value.i =60;
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4725,7 +4725,7 @@ stage0:;
         u4.v = *(int *)((char *)&game_uso_D_807FF828 + 0x1238 );
         t = u4;
         obj = (int *)((char *)s1 + 0x50);
-        if (s1 != (int *)-0x50 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x50 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti2 + 0xfc0); ((RiderAnimParm *)(obj)) ->value.i =5;
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4735,7 +4735,7 @@ stage0:;
         u5.v = *(int *)((char *)&game_uso_D_807FF82C + 0x123C );
         t = u5;
         obj = (int *)((char *)s1 + 0x68);
-        if (s1 != (int *)-0x68 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x68 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf1 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4746,7 +4746,7 @@ stage0:;
         u6.v = *(int *)((char *)&game_uso_D_807FF830 + 0x1240 );
         t = u6;
         obj = (int *)((char *)s1 + 0x80);
-        if (s1 != (int *)-0x80 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x80 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti3 + 0xfc0); ((RiderAnimParm *)(obj)) ->value.i =20;
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4756,7 +4756,7 @@ stage0:;
         u7.v = *(int *)((char *)&game_uso_D_807FF834 + 0x1244 );
         t = u7;
         obj = (int *)((char *)s1 + 0x98);
-        if (s1 != (int *)-0x98 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x98 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf2 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4767,7 +4767,7 @@ stage0:;
         u8.v = *(int *)((char *)&game_uso_D_807FF838 + 0x1248 );
         t = u8;
         obj = (int *)((char *)s1 + 0xb0);
-        if (s1 != (int *)-0xb0 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0xb0 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf3 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4778,7 +4778,7 @@ stage0:;
         u9.v = *(int *)((char *)&game_uso_D_807FF83C + 0x124C );
         t = u9;
         obj = (int *)((char *)s1 + 0xc8);
-        if (s1 != (int *)-0xc8 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0xc8 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti4 + 0xfc0); ((RiderAnimParm *)(obj)) ->value.i =3;
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4788,7 +4788,7 @@ stage0:;
         u10.v = *(int *)((char *)&game_uso_D_807FF840 + 0x1250 );
         t = u10;
         obj = (int *)((char *)s1 + 0xe0);
-        if (s1 != (int *)-0xe0 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0xe0 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf4 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4799,7 +4799,7 @@ stage0:;
         u11.v = *(int *)((char *)&game_uso_D_807FF844 + 0x1254 );
         t = u11;
         obj = (int *)((char *)s1 + 0xf8);
-        if (s1 != (int *)-0xf8 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0xf8 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf5 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4810,7 +4810,7 @@ stage0:;
         u12.v = *(int *)((char *)&game_uso_D_807FF848 + 0x1258 );
         t = u12;
         obj = (int *)((char *)s1 + 0x110);
-        if (s1 != (int *)-0x110 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x110 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf6 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4821,7 +4821,7 @@ stage0:;
         u13.v = *(int *)((char *)&game_uso_D_807FF84C + 0x125C );
         t = u13;
         obj = (int *)((char *)s1 + 0x128);
-        if (s1 != (int *)-0x128 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x128 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf7 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4832,7 +4832,7 @@ stage0:;
         u14.v = *(int *)((char *)&game_uso_D_807FF850 + 0x1260 );
         t = u14;
         obj = (int *)((char *)s1 + 0x140);
-        if (s1 != (int *)-0x140 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x140 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf8 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4843,7 +4843,7 @@ stage0:;
         u15.v = *(int *)((char *)&game_uso_D_807FF854 + 0x1264 );
         t = u15;
         obj = (int *)((char *)s1 + 0x158);
-        if (s1 != (int *)-0x158 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x158 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf9 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4854,7 +4854,7 @@ stage0:;
         u16.v = *(int *)((char *)&game_uso_D_807FF858 + 0x1268 );
         t = u16;
         obj = (int *)((char *)s1 + 0x170);
-        if (s1 != (int *)-0x170 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x170 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf10 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4865,7 +4865,7 @@ stage0:;
         u17.v = *(int *)((char *)&game_uso_D_807FF85C + 0x126C );
         t = u17;
         obj = (int *)((char *)s1 + 0x188);
-        if (s1 != (int *)-0x188 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x188 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf11 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4876,7 +4876,7 @@ stage0:;
         u18.v = *(int *)((char *)&game_uso_D_807FF860 + 0x1270 );
         t = u18;
         obj = (int *)((char *)s1 + 0x1a0);
-        if (s1 != (int *)-0x1a0 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x1a0 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf12 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4887,7 +4887,7 @@ stage0:;
         u19.v = *(int *)((char *)&game_uso_D_807FF864 + 0x1274 );
         t = u19;
         obj = (int *)((char *)s1 + 0x1b8);
-        if (s1 != (int *)-0x1b8 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x1b8 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf13 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4898,7 +4898,7 @@ stage0:;
         u20.v = *(int *)((char *)&game_uso_D_807FF868 + 0x1278 );
         t = u20;
         obj = (int *)((char *)s1 + 0x1d0);
-        if (s1 != (int *)-0x1d0 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x1d0 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf14 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4909,7 +4909,7 @@ stage0:;
         u21.v = *(int *)((char *)&game_uso_D_807FF86C + 0x127C );
         t = u21;
         obj = (int *)((char *)s1 + 0x1e8);
-        if (s1 != (int *)-0x1e8 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x1e8 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_tf15 + 0xf78);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4920,7 +4920,7 @@ stage0:;
         u22.v = *(int *)((char *)&game_uso_D_807FF870 + 0x1280 );
         t = u22;
         obj = (int *)((char *)s1 + 0x200);
-        if (s1 != (int *)-0x200 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x200 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti5 + 0xfc0);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4931,7 +4931,7 @@ stage0:;
         u23.v = *(int *)((char *)&game_uso_D_807FF874 + 0x1284 );
         t = u23;
         obj = (int *)((char *)s1 + 0x218);
-        if (s1 != (int *)-0x218 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x218 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti6 + 0xfc0);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4942,7 +4942,7 @@ stage0:;
         u24.v = *(int *)((char *)&game_uso_D_807FF878 + 0x1288 );
         t = u24;
         obj = (int *)((char *)s1 + 0x230);
-        if (s1 != (int *)-0x230 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x230 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti7 + 0xfc0);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4953,7 +4953,7 @@ stage0:;
         u25.v = *(int *)((char *)&game_uso_D_807FF87C + 0x128C );
         t = u25;
         obj = (int *)((char *)s1 + 0x248);
-        if (s1 != (int *)-0x248 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x248 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti8 + 0xfc0);
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4964,7 +4964,7 @@ stage0:;
         u26.v = *(int *)((char *)&game_uso_D_807FF880 + 0x1290 );
         t = u26;
         obj = (int *)((char *)s1 + 0x260);
-        if (s1 != (int *)-0x260 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x260 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti9 + 0xfc0); ((RiderAnimParm *)(obj)) ->value.i =1;
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4974,7 +4974,7 @@ stage0:;
         u27.v = *(int *)((char *)&game_uso_D_807FF884 + 0x1294 );
         t = u27;
         obj = (int *)((char *)s1 + 0x278);
-        if (s1 != (int *)-0x278 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x278 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti10 + 0xfc0); ((RiderAnimParm *)(obj)) ->value.i =1;
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4984,7 +4984,7 @@ stage0:;
         u28.v = *(int *)((char *)&game_uso_D_807FF888 + 0x1298 );
         t = u28;
         obj = (int *)((char *)s1 + 0x290);
-        if (s1 != (int *)-0x290 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x290 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti11 + 0xfc0); ((RiderAnimParm *)(obj)) ->value.i =1;
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -4994,7 +4994,7 @@ stage0:;
         u29.v = *(int *)((char *)&game_uso_D_807FF88C + 0x129C );
         t = u29;
         obj = (int *)((char *)s1 + 0x2a8);
-        if (s1 != (int *)-0x2a8 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x2a8 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti12 + 0xfc0); ((RiderAnimParm *)(obj)) ->value.i =1;
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -5004,7 +5004,7 @@ stage0:;
         u30.v = *(int *)((char *)&game_uso_D_807FF890 + 0x12A0 );
         t = u30;
         obj = (int *)((char *)s1 + 0x2c0);
-        if (s1 != (int *)-0x2c0 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x2c0 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti13 + 0xfc0); ((RiderAnimParm *)(obj)) ->value.i =1;
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -5014,7 +5014,7 @@ stage0:;
         u31.v = *(int *)((char *)&game_uso_D_807FF894 + 0x12A4 );
         t = u31;
         obj = (int *)((char *)s1 + 0x2d8);
-        if (s1 != (int *)-0x2d8 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x2d8 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti14 + 0xfc0); ((RiderAnimParm *)(obj)) ->value.i =30;
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -5024,7 +5024,7 @@ stage0:;
         u32.v = *(int *)((char *)&game_uso_D_807FF898 + 0x12A8 );
         t = u32;
         obj = (int *)((char *)s1 + 0x2f0);
-        if (s1 != (int *)-0x2f0 || (obj = (int *)func_802C676C (0x18)) != 0) {
+        if (s1 != (int *)-0x2f0 || (obj = (int *)SystemHeap_Malloc (0x18)) != 0) {
         game_uso_func_04A188 (obj, s1, t, 1);
         ((RiderAnimParm *)(obj)) ->vptr = (void *)((char *)&gu_c48c_ti15 + 0xfc0); ((RiderAnimParm *)(obj)) ->value.i =100;
         ((RiderAnimParm *)(obj)) ->unk14 = 0;
@@ -7661,7 +7661,7 @@ void *game_ItemType_create_00011A94(int *arg0) {
     int *p2;
     int *head;
     int *p1;
-    p1 = (int*)func_802C676C (sizeof(ColourSubItem));
+    p1 = (int*)SystemHeap_Malloc (sizeof(ColourSubItem));
     if (p1 != 0) {
         game_uso_func_051C28 (p1);
         ((Node *)(p1)) ->vptr = (char *)&import_8006ED80;

@@ -17,6 +17,8 @@ s32 func_802AFFF8(void *, f32);                 /* extern */
 extern f32 D_80345C50[];
 
 void func_803039A0(u8 *arg0, f32 arg1) {
+    s32 sp68;
+    s32 sp6C;
     s32 sp70;
     s32 sp38;
     void *temp_a0;
@@ -25,8 +27,6 @@ void func_803039A0(u8 *arg0, f32 arg1) {
 
     temp = *(s16 *)((s8 *)arg0 + 0x140C);
     if (temp == 0xA) {
-      s32 sp6C;
-      s32 sp68;
         temp_a0 = (*(s32 **)((s8 *)arg0 + 0x14));
         func_802AFFF8(temp_a0, (*(f32 *)((s8 *)temp_a0 + 0x32AC)) + 60.0f);
         temp_v0 = (*(s32 **)((s8 *)arg0 + 0x210));

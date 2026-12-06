@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_8022818C(void); /* matched callee */
+void func_8022975C(void *); /* matched callee */
 M2C_UNK func_80203C18(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8021DDE4();                            /* extern */
 M2C_UNK func_8021F440(M2C_UNK);                     /* extern */
 M2C_UNK func_802206A0();                            /* extern */
 M2C_UNK func_802207E8(s32, s32, s32, s32);          /* extern */
-M2C_UNK func_8022818C();                            /* extern */
-M2C_UNK func_8022975C(M2C_UNK *, s32, M2C_UNK, s32 *); /* extern */
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
 M2C_UNK func_802333B0();                            /* extern */
 s32 osVirtualToPhysical(s32, s32 **);               /* extern */
@@ -71,7 +71,7 @@ void func_80220340(void) {
     M2C_FIELD(temp_v0, s32 *, 0) = 0xBC000006;
     M2C_FIELD(temp_v0, s32 *, 4) = 0;
     temp_v0_2 = D_80273B90;
-    D_80273B90 = temp_v0_2 + 8;
+    D_80273B90 = (s8 *) temp_v0_2 + 8;
     M2C_FIELD(temp_v0_2, s32 *, 0) = 0xFF10013F;
     sp50 = temp_v0_2;
     M2C_FIELD(sp50, s32 *, 4) = osVirtualToPhysical(D_8024E858, &D_80273B90);
@@ -104,7 +104,7 @@ void func_80220340(void) {
     D_802744B4 = 0;
     D_8025BEA8 = 0;
     D_8025BEA4 = 0;
-    func_8022975C(&sp58, var_a1, 0x80000000, &D_802744B4);
+    func_8022975C(&sp58);
     M2C_MEMCPY_ALIGNED(sp, &sp58, 0x3C);
     M2C_FIELD(sp, s32 *, 0x3C) = (s32) M2C_FIELD(&sp58, s32 *, 0x3C);
     func_802207E8(subroutine_arg0, subroutine_arg1, subroutine_arg2, subroutine_arg3);

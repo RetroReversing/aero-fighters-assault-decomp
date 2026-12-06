@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_80302900(s32); /* matched callee */
+void func_80302908(void *, s32, f32, f32); /* matched callee */
+void func_803029FC(s32); /* matched callee */
 f64 func_80207130(M2C_UNK);                         /* extern */
 M2C_UNK func_80231A24();         /* extern */
-M2C_UNK func_80302900(s32);                         /* extern */
-M2C_UNK func_80302908(s32, s16, f32, M2C_UNK);      /* extern */
-M2C_UNK func_803029FC(s32);                         /* extern */
 extern M2C_UNK D_80328BA4;
 extern M2C_UNK D_80328BD8;
 extern s32 D_8032AA74;
@@ -50,7 +50,7 @@ void func_802F89A4(void *arg0) {
 loop_3:
     temp_a1 = *(M2C_FIELD(arg0, M2C_UNK **, 0x48) + var_s0);
     if (temp_a1 >= 0) {
-        func_80302908(temp_s2, temp_a1, temp_fs0, 0x3F800000);
+        func_80302908((void *) temp_s2, (s32) temp_a1, temp_fs0, 1.0f);
         var_s0 += 2;
         if (var_s0 != 0x18) {
             goto loop_3;

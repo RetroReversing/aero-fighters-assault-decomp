@@ -16,9 +16,8 @@ s32 func_80239E44();
 
 s32 func_80239C40(void *arg0, s32 arg1, u8 arg2, s32 arg3, u8 arg4, u16 *arg5, s32 arg6) {
     s32 unksp4D;
-    s32 sp49;
-    u16 sp4C;
-    u16 sp48;
+    s32 sp4C ;
+    s32 sp48 ;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 var_v0;
@@ -56,6 +55,7 @@ block_12:
         return 0;
     }
     if ((s32) sp4C >= M2C_FIELD(arg0, s32 *, 0x60)) {
+      s32 sp49;
 loop_20:
         sp48 = sp4C;
         sp4C = *(u16 *)(arg1 + (unksp4D * 2));
@@ -69,11 +69,14 @@ loop_20:
         }
         if ((s32) sp4C < M2C_FIELD(arg0, s32 *, 0x60)) {
 block_26:
-            goto block_27;
+            { if ((s32) sp4C >= M2C_FIELD(arg0, s32 *, 0x60)) {
+        *(s32 *)(arg1 + (unksp4D * 2)) = 3;
+    }
+    *arg5 = sp4C;
+    return 0; }
         }
         goto loop_20;
     }
-block_27:
     if ((s32) sp4C >= M2C_FIELD(arg0, s32 *, 0x60)) {
         *(s32 *)(arg1 + (unksp4D * 2)) = 3;
     }

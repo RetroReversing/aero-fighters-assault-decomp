@@ -1,6 +1,6 @@
 s32 func_802012BC(s32);
 s32 func_80203654(u8);
-s32 func_80231C9C(s32 *, s32 *, s32);
+s32 fault_assert(s32 *, s32 *, s32);
 extern s32 D_80256DE4;
 extern u16 D_80280BFA;
 extern char D_80251CD0[];
@@ -26,7 +26,7 @@ void func_80201448(u8 arg0)
     var_a3 = arg0;
     do
     {
-      func_80231C9C(D_80251CD0, D_80251CE8, 0x115);
+      fault_assert(D_80251CD0, D_80251CE8, 0x115);
     }
     while (0);
   }

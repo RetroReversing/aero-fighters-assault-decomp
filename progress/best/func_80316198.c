@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802D6EA0(void *);                      /* extern */
+void func_802D6EA0(void *); /* matched callee */
 M2C_UNK func_803021B8(s32, void *, M2C_UNK, s32, s32); /* extern */
 s32 func_80305E10(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 f32 func_80316B10(M2C_UNK, M2C_UNK, void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
@@ -27,30 +27,45 @@ s32 func_80316198(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
     f32 var_fv0;
     f32 var_fv1;
     u8 temp_v0;
+    u8 temp;
 
     sp28 = 0;
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0xDB8);
+    temp = M2C_FIELD(arg0, u8 *, 0xDB8);
+    temp_v0 = temp;
     var_fv1 = 0.0f;
-    switch (temp_v0) {                              /* switch 1; irregular */
+    if (temp_v0 != 1) {
+        if (temp_v0 != 2) {
+            if (temp_v0 != 3) {
+
+            } else {
+                if ((arg3 == 1) || (arg3 == 0)) {
+                    var_fv0 = func_80316B10(arg2, arg1, arg0, 0x3F800000, arg2, arg1);
+                } else {
+                    var_fv0 = func_80316B10(arg2, arg1, arg0, 0x40400000, arg2, arg1);
+                }
+                goto block_14;
+            }
+        } else {
+            switch (arg3) {
+            case 2:
+            case 4:
+            case 6:
+                var_fv0 = func_80316B10(arg2, arg1, arg0, 0x40400000, arg2, arg1);
+                break;
+            case 1:
+                var_fv0 = func_80316B10(arg2, arg1, arg0, 0x40A00000, arg2, arg1);
+                break;
+            case 0:
+            default:
+                var_fv0 = func_80316B10(arg2, arg1, arg0, 0x40E00000, arg2, arg1);
+                break;
+            }
+            goto block_14;
+        }
+    } else {
         var_fv0 = func_80316B10(arg2, arg1, arg0, 0x41100000, arg2, arg1);
 block_14:
         var_fv1 = var_fv0;
-        break;
-        switch (arg3) {                             /* switch 2 */
-            var_fv0 = func_80316B10(arg2, arg1, arg0, 0x40400000, arg2, arg1);
-            break;
-            var_fv0 = func_80316B10(arg2, arg1, arg0, 0x40A00000, arg2, arg1);
-            break;
-            var_fv0 = func_80316B10(arg2, arg1, arg0, 0x40E00000, arg2, arg1);
-            break;
-        }
-        goto block_14;
-        if ((arg3 == 1) || (arg3 == 0)) {
-            var_fv0 = func_80316B10(arg2, arg1, arg0, 0x3F800000, arg2, arg1);
-        } else {
-            var_fv0 = func_80316B10(arg2, arg1, arg0, 0x40400000, arg2, arg1);
-        }
-        goto block_14;
     }
     M2C_FIELD(arg0, f32 *, 0x4C) = (f32) (M2C_FIELD(arg0, f32 *, 0x4C) - var_fv1);
     if (M2C_FIELD(arg0, f32 *, 0x4C) < 2.0f) {

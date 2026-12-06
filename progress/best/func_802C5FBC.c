@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80228DE0(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK copy_matrix(M2C_UNK *, M2C_UNK *);        /* extern */
 extern M2C_UNK D_80326AE4;
 extern f32 D_80341DA0;
 extern f32 D_80341DA4;
@@ -107,7 +107,7 @@ void func_802C5FBC(u8 *arg0, M2C_UNK *arg1) {
     M2C_FIELD(arg0, f32 *, 0x410) = 15.0f;
     M2C_FIELD(arg0, f32 *, 0x414) = 5.0f;
     M2C_FIELD(arg0, f32 *, 0x418) = -50.0f;
-    func_80228DE0(&sp50, arg1);
+    copy_matrix(&sp50, arg1);
     sp88 -= 60.0f;
     temp_s1_13 = M2C_FIELD(arg0, M2C_UNK **, 0x650);
     M2C_FIELD(temp_s1_13, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_s1_13, s16 *, 0x18) + arg0 + 0x5A0, 0);
@@ -121,6 +121,6 @@ void func_802C5FBC(u8 *arg0, M2C_UNK *arg1) {
     M2C_FIELD(arg0, f32 *, 0x5EC) = 30.0f;
     M2C_FIELD(arg0, f32 *, 0x62C) = 0.5f;
     M2C_FIELD(temp_s1_14, M2C_UNK (**)(void *, M2C_UNK, M2C_UNK), 0x24)(M2C_FIELD(temp_s1_14, s16 *, 0x20) + arg0 + 0x5A0, 3, 0x42480000);
-    func_80228DE0(arg0 + 0x5A4, &sp50);
+    copy_matrix(arg0 + 0x5A4, &sp50);
     M2C_FIELD(arg0, s8 *, 0x64C) = 1;
 }

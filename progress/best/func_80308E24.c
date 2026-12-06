@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_802C490C(s32); /* matched callee */
-void func_802C676C(s32); /* matched callee */
+void SystemHeap_Malloc(s32); /* matched callee */
 M2C_UNK func_8028B9E0(void *, void *);              /* extern */
 extern M2C_UNK D_80346470;
 
@@ -26,7 +26,7 @@ void *func_80308E24(u8 *arg0) {
     void *var_a1;
 
     var_a1 = arg0;
-    if ((arg0 != NULL) || (func_802C676C(0x484), var_a1 = unset_v0, (unset_v0 != 0))) {
+    if ((arg0 != NULL) || (SystemHeap_Malloc(0x484), var_a1 = unset_v0, (unset_v0 != 0))) {
         arg0 = var_a1;
         func_8028B9E0(var_a1, var_a1);
         M2C_FIELD(arg0, M2C_UNK **, 0x1A0) = &D_80346470;

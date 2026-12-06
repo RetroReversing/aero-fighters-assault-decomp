@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8021B4B0(s32, M2C_UNK, M2C_UNK *);
 M2C_UNK func_8021B6D4(s32, M2C_UNK, M2C_UNK *);
-M2C_UNK func_80228DE0(M2C_UNK *, void *);
+M2C_UNK copy_matrix(M2C_UNK *, void *);
 M2C_UNK func_8022A0D0(M2C_UNK *, M2C_UNK, f32, M2C_UNK);
 M2C_UNK func_8022A210(M2C_UNK *, f32, f32, f32);
 s32 func_802AF29C(s32, void *, M2C_UNK *, s32, f32, s32, s32);
@@ -85,7 +85,7 @@ s32 func_802893CC(void *arg0, M2C_UNK arg1, f32 arg2) {
         }
     }
     temp_s1_3 = (s8 *)arg0 + 0x88;
-    func_80228DE0(&sp58, temp_s1_3);
+    copy_matrix(&sp58, temp_s1_3);
     func_8022A0D0(&sp58, 0, M2C_FIELD(arg0, f32 *, 0xD8), 0);
     __base_D_8033E63C = &D_8033E63C;
     temp_v0_2 = func_802AF580((*__base_D_8033E63C), &sp58, M2C_FIELD(arg0, s32 *, 0xDC), M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x54), M2C_FIELD(arg0, s32 *, 0x4C), 1);

@@ -16,7 +16,9 @@ M2C_UNK math_mtx4Identity(void *, void *);          /* extern */
 extern f32 D_80343210;
 
 void func_802D52FC(u8 *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) D_80343210;
+    f32 temp;
+    temp = (f32) D_80343210;
+    M2C_FIELD(arg0, f32 *, 0x14) = temp;
     M2C_FIELD(arg0, f32 *, 0x10) = (f32) D_80343210;
     M2C_FIELD(arg0, f32 *, 0x8C) = (f32) D_80343210;
     M2C_FIELD(arg0, s32 *, 0xF0) = 0;

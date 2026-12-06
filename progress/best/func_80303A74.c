@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80228DE0(void *, s32 *);           /* extern */
+s32 copy_matrix(void *, s32 *);           /* extern */
 s32 func_802AFEF0(void *, void *, s32, s32, f32); /* extern */
 s32 func_802AFF60(void *, s32);             /* extern */
 s32 func_802AFFF8(void *, f32);                 /* extern */
@@ -52,7 +52,7 @@ void func_80303A74(u8 *arg0, f32 arg1) {
             temp_v0_2 = (*(s32 **)((s8 *)arg0 + 0x14C0));
             (*(s32 (**)(void *, s32))((s8 *)temp_v0_2 + 0x1C))((*(s16 *)((s8 *)temp_v0_2 + 0x18)) + arg0 + 0x1410, 0);
             (*(f32 *)((s8 *)arg0 + 0x147C)) = (f32) D_80345C64;
-            func_80228DE0(arg0 + 0x1414, sp38);
+            copy_matrix(arg0 + 0x1414, sp38);
             (*(s8 *)((s8 *)arg0 + 0x14BC)) = 1;
             (*(s16 *)((s8 *)arg0 + 0x140C)) = 3;
             (*(f32 *)((s8 *)arg0 + 0x1408)) = 0.0f;

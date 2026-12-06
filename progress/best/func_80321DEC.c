@@ -1,13 +1,13 @@
-s32 func_803084B0();
-extern f32 D_80347AC4;
-extern f32 D_80347AC8;
-extern f32 D_80347ACC;
-volatile unsigned long long func_80321DEC(volatile unsigned char arg0)
-{
-  func_803084B0((char) (((((((((6 & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF), 1, ((((((3 & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu, 2, 2, 2, 0x45480000, 3200.0, D_80347AC4, 140.0f);
-  func_803084B0(arg0, 9, 1, 4, 2, 2, 2, 0.0f, 0.0f, D_80347AC8, 140.0f);
-  func_803084B0(arg0, 0xC, 1, 4, 2, 2, 2, 0.0f, 0.0f, D_80347ACC, 140.0f);
-  func_803084B0(arg0, 0xC, 1, 4, 2, 2, 2, -1200.0f, -1200.0f, 680.0f, 140.0f);
-  return 1;
-}
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+void * func_803084B0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
+extern s32 D_80347AC4;
+extern s32 D_80347AC8;
+extern s32 D_80347ACC;
 
+s32 func_80321DEC(s32 arg0) {
+    func_803084B0(arg0, 6, 1, 3, 2, 2, 2, 0x45480000, 0x45480000, D_80347AC4, 0x430C0000);
+    func_803084B0(arg0, 9, 1, 4, 2, 2, 2, 0, 0, D_80347AC8, 0x430C0000);
+    func_803084B0(arg0, 0xC, 1, 4, 2, 2, 2, 0, 0, D_80347ACC, 0x430C0000);
+    func_803084B0(arg0, 0xC, 1, 4, 2, 2, 2, -0x3B6A0000, -0x3B6A0000, 0x442A0000, 0x430C0000);
+    return 1;
+}

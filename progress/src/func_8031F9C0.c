@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8031F630();
-s32 func_802C679C();
+s32 SystemHeap_Free();
 
 void func_8031F9C0(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         func_8031F630(arg0, 0);
         if (arg1 & 1) {
-            func_802C679C(arg0);
+            SystemHeap_Free(arg0);
         }
     }
 }

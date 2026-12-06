@@ -2,7 +2,7 @@
 
 extern f32 func_802AED10(s32 arg0);
 extern f32 func_802AED5C(s32 arg0);
-extern void func_80228DE0(void *arg0, void *arg1);
+extern void copy_matrix(void *arg0, void *arg1);
 extern void func_802CF148(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6);
 extern void func_802CF03C(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3);
 extern void func_8022A210(void *arg0, f32 arg1, f32 arg2, f32 arg3);
@@ -23,15 +23,16 @@ void func_8028B1F8(s8 *arg0, void *arg1, s32 arg2, s32 arg3) {
     f32 sp6C, sp68, sp64, sp60, sp5C, sp58;
     f32 sp54;
     f32 sp50, sp4C;
-    f32 sp3C;
     f32 temp_fa1, temp_ft5, temp_fv0, temp_fv1, var_fv1, var_fv1_2;
     s32 temp_v0_2;
     void *temp_v0;
+    f32 *temp;
 
     sp50 = func_802AED10(D_8032AA74);
     sp4C = func_802AED5C(D_8032AA74);
-    func_80228DE0(sp70, arg1);
-    func_802CF148(sp70, &sp6C, &sp68, &sp64, (f32 *)(arg0 + 0xB0), (f32 *)(arg0 + 0xB4), &sp54);
+    copy_matrix(sp70, arg1);
+    temp = (f32 *)(arg0 + 0xB0);
+    func_802CF148(sp70, &sp6C, &sp68, &sp64, temp, (f32 *)(arg0 + 0xB4), &sp54);
     func_802CF03C(0, &sp60, &sp5C, &sp58);
     if (sp64 > -50.0f) {
         sp70[12] = sp6C + (D_8033EC60 * (sp60 - sp6C));
@@ -73,6 +74,7 @@ void func_8028B1F8(s8 *arg0, void *arg1, s32 arg2, s32 arg3) {
             func_8021B240(((__repair_record_arg0*)arg0)->field_2D4, 1, 0x40140000, 0, 0);
             temp_fv0 = ((__repair_record_arg0*)arg0)->field_2D8;
             if (temp_fv0 == -1.0f) {
+      f32 sp3C;
                 temp_fv1 = D_8033EC7C + (sp64 * D_8033EC80);
                 if (temp_fv1 <= 0.0f) {
                     sp3C = 0.0f;

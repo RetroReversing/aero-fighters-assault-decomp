@@ -5516,7 +5516,7 @@ extern f32 kRo_SnowBoarder_ctor_868, kRo_SnowBoarder_ctor_86C, kRo_SnowBoarder_c
 
 
 
-func_802C676C() {
+SystemHeap_Malloc() {
 }
 
  
@@ -5527,7 +5527,7 @@ extern char D_00000000;
 
 void stream_readS32_00000008(int *dst) {
     int buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -5536,7 +5536,7 @@ void stream_readS32_00000008(int *dst) {
 
 void stream_readF32_00000044(float *dst) {
     float buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -5551,7 +5551,7 @@ void stream_readVec3_00000080(Vec3 *dst) {
     int pad_mid[2];
     Tri3i tmp;
     int pad_bot[2];
-    func_802C676C (&D_00000000 , &raw, 12);
+    SystemHeap_Malloc (&D_00000000 , &raw, 12);
 
 
 
@@ -5564,7 +5564,7 @@ void stream_readVec3_00000080(Vec3 *dst) {
 typedef struct { int a, b, c, d; } Quad4;
 void stream_readQuad_000000F0(Quad4 *dst) {
     Quad4 buf;
-    func_802C676C (&D_00000000 , &buf, 16);
+    SystemHeap_Malloc (&D_00000000 , &buf, 16);
 
 
 
@@ -5573,21 +5573,21 @@ void stream_readQuad_000000F0(Quad4 *dst) {
 
 extern char sStr_Poop_start_6538;
 void snd_seqEventDbg_00000148(int a0, int a1, int a2) {
-    func_802C676C (&sStr_Poop_start_6538);
-    func_802C676C (a0, a1, a2);
+    SystemHeap_Malloc (&sStr_Poop_start_6538);
+    SystemHeap_Malloc (a0, a1, a2);
 }
 
 extern char sStr_Poop_end_6544;
 void snd_seqEndDbg_00000188(int a0, int a1, int a2) {
-    func_802C676C (&sStr_Poop_end_6544);
-    func_802C676C (a0, a1, a2);
+    SystemHeap_Malloc (&sStr_Poop_end_6544);
+    SystemHeap_Malloc (a0, a1, a2);
 }
 
 void snd_setLevelRampTarget(int a0) {
     if (a0 != 0) {
-        func_802C676C (2);
+        SystemHeap_Malloc (2);
     } else {
-        func_802C676C (0);
+        SystemHeap_Malloc (0);
     }
 }
 
@@ -5595,69 +5595,69 @@ void snd_setLevelRampTarget(int a0) {
 
 
 void snd_setSoundOutputMode_000001FC(void ) {
-    func_802C676C ( );
+    SystemHeap_Malloc ( );
 }
 
 void snd_setPlayer1VolumeLevel(void ) {
-    func_802C676C ( );
+    SystemHeap_Malloc ( );
 }
 
 void snd_setPlayer0VolumeLevel_0000023C(void ) {
-    func_802C676C ( );
+    SystemHeap_Malloc ( );
 }
 
 void snd_setPlayer2VolumeLevel(void ) {
-    func_802C676C ( );
+    SystemHeap_Malloc ( );
 }
 
 void snd_startPlayer2Seq_0000027C(void   ) {
-    func_802C676C (   );
+    SystemHeap_Malloc (   );
 }
 
 void snd_muteAll_0000029C(void) {
-    func_802C676C ();
+    SystemHeap_Malloc ();
 }
 
 void snd_unmuteAll(void) {
-    func_802C676C ();
+    SystemHeap_Malloc ();
 }
 
 void snd_postEvent(void ) {
-    func_802C676C ( );
+    SystemHeap_Malloc ( );
 }
 
 void snd_sendEvent(void   ) {
-    func_802C676C (   );
+    SystemHeap_Malloc (   );
 }
 
 void snd_updateChannel10Emitter(int a0, int a1, int a2) {
     int local1, local2;
-    func_802C676C (a1, &local1, &local2, a2);
+    SystemHeap_Malloc (a1, &local1, &local2, a2);
 
 
 
-    func_802C676C (a0, local1, (signed char)local2);
+    SystemHeap_Malloc (a0, local1, (signed char)local2);
 
 }
 
 extern char sStr_Poop_Added_sound_heap_6550;
 void snd_addSoundHeap(void   ) {
-    func_802C676C (   );
-    func_802C676C (&sStr_Poop_Added_sound_heap_6550);
+    SystemHeap_Malloc (   );
+    SystemHeap_Malloc (&sStr_Poop_Added_sound_heap_6550);
 }
 
 extern char sStr_Poop_Removed_sound_heap_6568;
 void snd_removeSoundHeap(void) {
-    func_802C676C ();
-    func_802C676C (&sStr_Poop_Removed_sound_heap_6568);
+    SystemHeap_Malloc ();
+    SystemHeap_Malloc (&sStr_Poop_Removed_sound_heap_6568);
 }
 
 void snd_setPlayer1Channel15IO(void       ) {
-    func_802C676C (       );
+    SystemHeap_Malloc (       );
 }
 
 void snd_setPlayer3FreqScaleFromStick(void   ) {
-    func_802C676C (   );
+    SystemHeap_Malloc (   );
 }
 
                                                                                         
@@ -5729,7 +5729,7 @@ void snd_calcEmitterDistPan_000003F8(V3_3F8 *pos, f32 *dist, s32 *proj, char *ob
 
 void snd_soundObjCreate_0000057C(int *arg0, int arg1, int arg2) {
     int sel;
-    arg0[0] = (int)func_802C676C (0x64);
+    arg0[0] = (int)SystemHeap_Malloc (0x64);
     sel = 0;
     switch (arg1) {
     case 0: break;
@@ -5740,7 +5740,7 @@ void snd_soundObjCreate_0000057C(int *arg0, int arg1, int arg2) {
     ((SoundObj *)arg0[0])->surface = (char)arg2;
     ((SoundObj *)arg0[0])->unk10 = 0.0f;
     arg0[2] = 0;
-    func_802C676C (arg0[0], sel);
+    SystemHeap_Malloc (arg0[0], sel);
 }
 
  
@@ -5834,12 +5834,12 @@ void snd_updatePlayer(SndHandle *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f
         arg0->obj->fired = 1;
         arg0->obj->flags1C = (u8) ((arg8 & 0x8000) != 0);
         if (arg0->obj->flags1C != 0) {
-            func_802C676C(*(int*)&arg1, &sp28, &sp24, arg7);
-            func_802C676C(arg0->obj, *(int*)&sp28, (s8) sp24);
+            SystemHeap_Malloc(*(int*)&arg1, &sp28, &sp24, arg7);
+            SystemHeap_Malloc(arg0->obj, *(int*)&sp28, (s8) sp24);
         }
-        func_802C676C(&sStr_NA_UpdPl_6584);
-        func_802C676C(arg0->obj, 0);
-        func_802C676C();
+        SystemHeap_Malloc(&sStr_NA_UpdPl_6584);
+        SystemHeap_Malloc(arg0->obj, 0);
+        SystemHeap_Malloc();
     }
 }
 
@@ -5849,61 +5849,61 @@ void snd_updatePlayer(SndHandle *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f
 void SndHandle_start(SndHandle *h) {
     SoundObj *o = h->obj;
     if (o != 0) {
-        func_802C676C (o);
+        SystemHeap_Malloc (o);
     }
 }
 
 void SndHandle_stop(SndHandle *h) {
     SoundObj *o = h->obj;
     if (o != 0) {
-        func_802C676C (o);
+        SystemHeap_Malloc (o);
     }
 }
 
 void SndHandle_setScaleIdx15(SndHandle *h) {
-    func_802C676C (h->obj);
+    SystemHeap_Malloc (h->obj);
 }
 
 void SndHandle_setScaleIdx31(SndHandle *h) {
-    func_802C676C (h->obj);
+    SystemHeap_Malloc (h->obj);
 }
 
 void SndHandle_triggerEvent0_000008F4(SndHandle *h, int a1_orig) {
-    int ret = func_802C676C (h, h->contactSurface);
+    int ret = SystemHeap_Malloc (h, h->contactSurface);
     SoundObj *node = h->obj;
     if (node != 0) {
-        func_802C676C (node, ret, 0, a1_orig);
+        SystemHeap_Malloc (node, ret, 0, a1_orig);
     }
 }
 
 void SndHandle_triggerEvent3_00000940(SndHandle *h, int a1_orig) {
-    int ret = func_802C676C (h, h->contactSurface);
+    int ret = SystemHeap_Malloc (h, h->contactSurface);
     SoundObj *node = h->obj;
     if (node != 0) {
-        func_802C676C (node, ret, 3, a1_orig);
+        SystemHeap_Malloc (node, ret, 3, a1_orig);
     }
 }
 
 void SndHandle_triggerEvent1_0000098C(SndHandle *h, int a1_orig) {
-    int ret = func_802C676C (h, h->contactSurface);
+    int ret = SystemHeap_Malloc (h, h->contactSurface);
     SoundObj *node = h->obj;
     if (node != 0) {
-        func_802C676C (node, ret, 1, a1_orig);
+        SystemHeap_Malloc (node, ret, 1, a1_orig);
     }
 }
 
 void SndHandle_triggerEvent2_000009D8(SndHandle *h, int a1_orig) {
-    int ret = func_802C676C (h, h->contactSurface);
+    int ret = SystemHeap_Malloc (h, h->contactSurface);
     SoundObj *node = h->obj;
     if (node != 0) {
-        func_802C676C (node, ret, 2, a1_orig);
+        SystemHeap_Malloc (node, ret, 2, a1_orig);
     }
 }
 
 void SndHandle_disable(SndHandle *h) {
     SoundObj *o = h->obj;
     if (o != 0) {
-        func_802C676C (o);
+        SystemHeap_Malloc (o);
     }
 }
 
@@ -5917,7 +5917,7 @@ void SndHandle_setUnk1F_00000A50(SndHandle *h, int a1) {
 void SndHandle_setFlag1A(SndHandle *h) {
     SoundObj *o = h->obj;
     if (o != 0) {
-        func_802C676C (o);
+        SystemHeap_Malloc (o);
     }
 }
 
@@ -6062,14 +6062,14 @@ void boot_readIntParm_00000BE0(char *a0) {
 
 
 
-extern int func_802C676C();
+extern int SystemHeap_Malloc();
 void *ColourItem_create_00000C10(int *arg0) {
     int *p2;
     int *head;
     int *p1;
-    p1 = (int*)func_802C676C (0x40);
+    p1 = (int*)SystemHeap_Malloc (0x40);
     if (p1 != 0) {
-        func_802C676C (p1);
+        SystemHeap_Malloc (p1);
         ((Node *)(p1)) ->vptr = (char *)&D_00000000 ;
         ((ColourSubItem *)p1)->unk3C = 0;
     }
@@ -6077,7 +6077,7 @@ void *ColourItem_create_00000C10(int *arg0) {
     p1 = arg0;
     head = (int*)p1[0x40 / 4];
     if ((int*)p1[0x40 / 4] != 0) {
-        func_802C676C ((char*)p2 + 0x10, head);
+        SystemHeap_Malloc ((char*)p2 + 0x10, head);
         if (((Node *)(head)) ->parent != 0) {
             ((Node *)(head)) ->unk04 = 1;
         }
@@ -6167,8 +6167,8 @@ void BGBox_display(char *a0) {
     int *p;
     int on;
     if ((double)((GfxLib *)(gGfxLib_d94_g)) ->fog.colour[3] < D_bu_ro_dpool[0x70 / 8]) {
-        func_802C676C (gGfxLib_d94_g, gGfxLib_d94_src);
-        func_802C676C (a0);
+        SystemHeap_Malloc (gGfxLib_d94_g, gGfxLib_d94_src);
+        SystemHeap_Malloc (a0);
         p = &((GfxLib *)(gGfxLib_d94_g)) ->curWindow->win.flags;
         on = ((BGBox *)a0)->clearWindow;
         if (on != 0) {
@@ -6326,8 +6326,8 @@ void *U64BGWall_ctor(char *self, char *cfg, s32 arg2, s32 arg3, s32 arg4) {
     int padq[3];  
 
     if (&self) {}  
-    if ((self != 0) || (self = (char *)func_802C676C (0x4C)) != 0) {
-        func_802C676C (self, &sStr_Node_66B0);
+    if ((self != 0) || (self = (char *)SystemHeap_Malloc (0x4C)) != 0) {
+        SystemHeap_Malloc (self, &sStr_Node_66B0);
         ((Node *)(self)) ->vptr = (char *)(&D_00000000 );
         ((Node *)(self)) ->name = (const char *)(&sStr_U64BGWall_66B8);
         timg = ((BGWallTex *)cfg)->timg;
@@ -6339,7 +6339,7 @@ void *U64BGWall_ctor(char *self, char *cfg, s32 arg2, s32 arg3, s32 arg4) {
         ((U64BGWall *)self)->scale[2] = 1.0f;
         ((U64BGWall *)self)->scale[1] = 1.0f;
         ((U64BGWall *)self)->scale[0] = 1.0f;
-        buf = (VtxE68 *)func_802C676C (0x800, 16);
+        buf = (VtxE68 *)SystemHeap_Malloc (0x800, 16);
         if (arg2 != 0x123456) {}
         func_00000000_e68v (buf, 0x800, 0);
         vidx = 0;
@@ -6438,7 +6438,7 @@ void *U64BGWall_ctor(char *self, char *cfg, s32 arg2, s32 arg3, s32 arg4) {
         { GwE68 *_h = (_n = ((DlE68 *)*(s32 *)&(m2)->dl) ->count, ((DlE68 *)*(s32 *)&(m2)->dl) ->count = _n + 1, &((DlE68 *)*(s32 *)&(m2)->dl) ->buf[_n]) ;
           _h[0 * ((int)_h)].w0 = ((u32)(((u32)(0x04) & ((0x01 << ( 8)) - 1)) << ( 24)))  | ((u32)(((u32)(0) & ((0x01 << ( 8)) - 1)) << ( 16)))  | ((u32)(((u32)(((4) << 10) | (sizeof(VtxE68) * (4) - 1)) & ((0x01 << ( 16)) - 1)) << ( 0))) ;
           *(u32 *)&head = (u32)_h;
-          head->w1 = (u32)(func_802C676C (&D_e68_vtx)); }
+          head->w1 = (u32)(SystemHeap_Malloc (&D_e68_vtx)); }
         { GwE68 *_g = (GwE68 *)((_n = (m2)->dl->count, (m2)->dl->count = _n + 1, &(m2)->dl->buf[_n])); _g->w0 = ( 0xBE000000); _g->w1 = ( 6); } ;
         { GwE68 *_g = (GwE68 *)((_n = (m2)->dl->count, (m2)->dl->count = _n + 1, &(m2)->dl->buf[_n])); _g->w0 = ( 0xE7000000); _g->w1 = ( 0); } ; if (1) {}  
         { GwE68 *_g = (GwE68 *)((_n = (m2)->dl->count, (m2)->dl->count = _n + 1, &(m2)->dl->buf[_n])); _g->w0 = ( 0xBA001402); _g->w1 = ( 0); } ;
@@ -6461,7 +6461,7 @@ void *U64BGWall_ctor(char *self, char *cfg, s32 arg2, s32 arg3, s32 arg4) {
 
 
         for (i = 0; i < *(s32 *)(int)&import_8001FFA0_h[1] / 64; i++) {
-            { GwE68 *_g = (GwE68 *)((_n = (m2)->dl->count, (m2)->dl->count = _n + 1, &(m2)->dl->buf[_n])); _g->w0 = ( ((u32)(((u32)( 0x04) & ((0x01 << ( 8)) - 1)) << ( 24))) | ((u32)(((u32)( ( 0) * 2) & ((0x01 << ( 8)) - 1)) << ( 16))) | ((u32)(((u32)( (( n * 4) << 10) | (sizeof(VtxE68) * ( n * 4) - 1)) & ((0x01 << ( 16)) - 1)) << ( 0)))); _g->w1 = ( (u32)(  func_802C676C(&vp[i * (n * 4)]))); }   ; if (1) {}  
+            { GwE68 *_g = (GwE68 *)((_n = (m2)->dl->count, (m2)->dl->count = _n + 1, &(m2)->dl->buf[_n])); _g->w0 = ( ((u32)(((u32)( 0x04) & ((0x01 << ( 8)) - 1)) << ( 24))) | ((u32)(((u32)( ( 0) * 2) & ((0x01 << ( 8)) - 1)) << ( 16))) | ((u32)(((u32)( (( n * 4) << 10) | (sizeof(VtxE68) * ( n * 4) - 1)) & ((0x01 << ( 16)) - 1)) << ( 0)))); _g->w1 = ( (u32)(  SystemHeap_Malloc(&vp[i * (n * 4)]))); }   ; if (1) {}  
             for (col = 0; col < n; col++) {  
                  
                  
@@ -6543,7 +6543,7 @@ void U64BGWall_display(char *a0) {
 
 void stream_readS32_00001C10(int *dst) {
     int buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -6552,7 +6552,7 @@ void stream_readS32_00001C10(int *dst) {
 
 void stream_readF32_00001C4C(float *dst) {
     float buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -6566,7 +6566,7 @@ void stream_readVec3_00001C88(Vec3 *dst) {
     int pad_mid[2];
     Tri3i tmp;
     int pad_bot[2];
-    func_802C676C (&D_00000000 , &raw, 12);
+    SystemHeap_Malloc (&D_00000000 , &raw, 12);
 
 
 
@@ -6578,7 +6578,7 @@ void stream_readVec3_00001C88(Vec3 *dst) {
 
 void stream_readS32_00001CF8(int *dst) {
     int buf[2];
-    func_802C676C (&D_00000000 , buf, 4);
+    SystemHeap_Malloc (&D_00000000 , buf, 4);
 
 
 
@@ -6587,7 +6587,7 @@ void stream_readS32_00001CF8(int *dst) {
 
 void stream_readQuad_00001D34(Quad4 *dst) {
     Quad4 buf;
-    func_802C676C (&D_00000000 , &buf, 16);
+    SystemHeap_Malloc (&D_00000000 , &buf, 16);
 
 
 

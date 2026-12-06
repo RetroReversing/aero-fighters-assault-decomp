@@ -7,12 +7,16 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80207210(M2C_UNK);                     /* extern */
+void func_80207210(s32); /* matched callee */
 M2C_UNK func_8022D4EC();                            /* extern */
 M2C_UNK osCreateMesgQueue(void *, void *, M2C_UNK); /* extern */
 M2C_UNK osCreateThread(void *, M2C_UNK, M2C_UNK *, void *, s32, s32); /* extern */
@@ -23,7 +27,7 @@ M2C_UNK osViBlack(M2C_UNK);                         /* extern */
 M2C_UNK osViSetEvent(void *, M2C_UNK, u8);          /* extern */
 M2C_UNK osViSetMode(void *);                        /* extern */
 M2C_UNK osViSwapBuffer(M2C_UNK);                    /* extern */
-extern M2C_UNK D_80250960;
+extern u8 D_80250960[];
 extern s32 D_80278718;
 extern M2C_UNK D_80278720;
 extern s8 D_80278728;
@@ -46,8 +50,6 @@ extern M2C_UNK func_8022CA30;
 void func_8022C838(u8 *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4) {
     void *temp_s1;
     void *temp_s1_2;
-    u8 *temp;
-    int temp2;
 
     M2C_FIELD(&D_80278720, s32 *, 4) = 0;
     M2C_FIELD(&D_80278720, s32 *, 0) = 0;
@@ -77,13 +79,11 @@ void func_8022C838(u8 *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4) {
     M2C_FIELD(arg0, s32 *, 0x270) = (s32) (arg0 + 0x268);
     M2C_FIELD(arg0, s16 *, 0) = 1;
     M2C_FIELD(arg0, s16 *, 0x20) = 4;
-    temp = arg0 + 0x40;
-    temp_s1 = temp;
+    temp_s1 = arg0 + 0x40;
     osCreateMesgQueue(temp_s1, arg0 + 0x58, 8);
     osCreateMesgQueue(arg0 + 0x78, arg0 + 0x90, 8);
     osCreateViManager(0xFE);
-    temp2 = arg3 * 0x50;
-    osViSetMode(temp2 + &D_80250960);
+    osViSetMode((arg3 * 0x50) + D_80250960);
     osViSwapBuffer(0x80100000);
     osViBlack(1);
     osSetEventMesg(4, temp_s1, 0x29B);
