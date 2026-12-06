@@ -34,7 +34,6 @@ void func_802C4624(void *arg0, f32 arg1) {
     Mtx sp4C;
     void *sp48;
     f32 sp3C[3];
-    void *temp_v0;
 
     if (func_802AD4E8(M2C_FIELD(arg0, s32 *, 0), arg0, &spA0, &sp98, &sp90, 2, M2C_FIELD(arg0, f32 *, 0x154), M2C_FIELD(arg0, f32 *, 0x15C), M2C_FIELD(arg0, f32 *, 0x160), M2C_FIELD(arg0, f32 *, 0x164)) > 0) {
         func_802C5150(arg0, &sp4C);
@@ -47,10 +46,9 @@ void func_802C4624(void *arg0, f32 arg1) {
         sp4C[3][2] = sp3C[0];
         func_802D0154(&sp4C, D_80341B24 * M2C_FIELD(arg0, f32 *, 0x16C), 0x7A);
         func_802D0154(&sp4C, D_80341B28 * M2C_FIELD(arg0, f32 *, 0x170), 0x78);
-        temp_v0 = func_802AAEF0(M2C_FIELD(arg0, s32 *, 0), (s32) &sp4C, 0x44160000, 0x40000000, 200.0f, 1.0f, M2C_FIELD(arg0, s32 *, 0x8C), (s32) arg0);
-        if (temp_v0 != NULL) {
-            sp48 = temp_v0;
-            func_802E93A0(temp_v0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f);
+        sp48 = func_802AAEF0(M2C_FIELD(arg0, s32 *, 0), (s32) &sp4C, 0x44160000, 0x40000000, 200.0f, 1.0f, M2C_FIELD(arg0, s32 *, 0x8C), (s32) arg0);
+        if (sp48 != NULL) {
+            func_802E93A0(sp48, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f);
             func_802E97AC(sp48, 1.0f);
         }
         M2C_FIELD(arg0, f32 *, 0xF4) = arg1;

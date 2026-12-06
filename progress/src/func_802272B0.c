@@ -1,4 +1,3 @@
-extern int D_80280B8C;
 s32 func_80225424();
 s32 func_8022B780();
 u8 *func_8022B948();
@@ -37,7 +36,7 @@ u8 *func_802272B0(s32 arg0)
         func_80225424(temp_s0 + 0x48, &arg0, 1);
         *((s32 *) (((char *) temp_s0) + 0x44)) = 0;
         func_80225424(temp_s0 + 0x4A, &arg0, 2);
-        *((s32 *) (((char *) temp_s0) + 0x40)) = (s32) (*((s32 *) (D_80280B8C + ((*((u16 *) (((char *) temp_s0) + 0x4A))) * 4))));
+        *((s32 *) (((char *) temp_s0) + 0x40)) = (s32) ((*((s32 **) (D_80280B68 + 0x24)))[*((u16 *) (((char *) temp_s0) + 0x4A))]);
       }
       var_s1 += 1;
       var_s2 += 0x4C;
