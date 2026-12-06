@@ -16,6 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+typedef f32 Mtx[4][4];
 void * func_802AAEF0(s32, s32, s32, s32, f32, f32, s32, s32); /* matched callee */
 void func_802E93A0(void *, f32, f32, f32, f32, f32, f32); /* matched callee */
 void func_802E97AC(void *, f32); /* matched callee */
@@ -30,21 +31,20 @@ void func_802C4624(void *arg0, f32 arg1) {
     M2C_UNK spA0;
     M2C_UNK sp98;
     M2C_UNK sp90;
-    f32 sp7C[3];
-    f32 sp4C;
+    Mtx sp4C;
     void *sp48;
     f32 sp3C[3];
     void *temp_v0;
 
     if (func_802AD4E8(M2C_FIELD(arg0, s32 *, 0), arg0, &spA0, &sp98, &sp90, 2, M2C_FIELD(arg0, f32 *, 0x154), M2C_FIELD(arg0, f32 *, 0x15C), M2C_FIELD(arg0, f32 *, 0x160), M2C_FIELD(arg0, f32 *, 0x164)) > 0) {
         func_802C5150(arg0, &sp4C);
-        sp3C[2] = sp7C[0];
-        sp3C[1] = sp7C[1];
-        sp3C[0] = sp7C[2];
+        sp3C[2] = sp4C[3][0];
+        sp3C[1] = sp4C[3][1];
+        sp3C[0] = sp4C[3][2];
         math_mtx4Identity(&sp4C);
-        sp7C[0] = sp3C[2];
-        sp7C[1] = sp3C[1];
-        sp7C[2] = sp3C[0];
+        sp4C[3][0] = sp3C[2];
+        sp4C[3][1] = sp3C[1];
+        sp4C[3][2] = sp3C[0];
         func_802D0154(&sp4C, D_80341B24 * M2C_FIELD(arg0, f32 *, 0x16C), 0x7A);
         func_802D0154(&sp4C, D_80341B28 * M2C_FIELD(arg0, f32 *, 0x170), 0x78);
         temp_v0 = func_802AAEF0(M2C_FIELD(arg0, s32 *, 0), (s32) &sp4C, 0x44160000, 0x40000000, 200.0f, 1.0f, M2C_FIELD(arg0, s32 *, 0x8C), (s32) arg0);

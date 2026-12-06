@@ -19,13 +19,11 @@ s32 func_8031C530();
 
 s32 func_8028A470(s32 arg0) {
     s32 temp_v0;
-    s32 var_a1;
 
-    var_a1 = arg0;
-    if ((arg0 != 0) || (temp_v0 = SystemHeap_Malloc(0x244), var_a1 = temp_v0, (temp_v0 != 0))) {
-        func_8031E3DC(var_a1 + 4, var_a1);
-        func_8031C530(var_a1 + 0xF4, var_a1);
-        M2C_FIELD(var_a1, s32 *, 0x1E4) = 0xFFFF;
+    if ((arg0 != 0) || (temp_v0 = SystemHeap_Malloc(0x244), arg0 = temp_v0, (temp_v0 != 0))) {
+        func_8031E3DC(arg0 + 4, arg0);
+        func_8031C530(arg0 + 0xF4, arg0);
+        M2C_FIELD(arg0, s32 *, 0x1E4) = 0xFFFF;
     }
-    return var_a1;
+    return arg0;
 }

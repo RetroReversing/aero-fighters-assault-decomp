@@ -18,10 +18,11 @@ extern char D_803482A0[];
 
 void func_803049E4(s32 arg0, void *arg1) {
     u8 *temp_a2;
-    void *temp_v0;
+    u8 *temp_v0;
 
     temp_a2 = (arg0 * 0x354) + D_803482A0;
-    temp_v0 = temp_a2 + (((*(u32 *)((s8 *)temp_a2 + 0x348))) * 0x1C);
+    temp_v0 = temp_a2;
+    temp_v0 += ((*(u32 *)((s8 *)temp_a2 + 0x348))) * 0x1C;
     if (((*(u32 *)((s8 *)temp_a2 + 0x348))) >= 0x1EU) {
         func_80231A24(D_8032A8B0);
         return;

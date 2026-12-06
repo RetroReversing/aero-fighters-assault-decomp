@@ -22,25 +22,17 @@ extern s32 D_8032AA74;
 extern f32 D_8033F0EC;
 
 void func_80290E78(void *arg0) {
-    void *temp_a1;
-    void *sp28;
-    s32 temp_s0;
-    s32 temp_v0;
     s32 sp34;
-    void *temp_a1_2;
+    void *sp28;
 
     sp34 = D_8032AA74;
     func_80231A24(&D_80323770);
-    temp_s0 = sp34 + 0x8F4;
-    temp_a1 = (unsigned char *) arg0 + 0x314;
-    sp28 = temp_a1;
-    func_803025AC(temp_s0, temp_a1, 0x3F666666);
-    func_803025E4(temp_s0, temp_a1, M2C_FIELD(arg0, f32 *, 0x34C) * D_8033F0EC);
+    sp28 = (unsigned char *) arg0 + 0x314;
+    func_803025AC(sp34 + 0x8F4, sp28, 0x3F666666);
+    func_803025E4(sp34 + 0x8F4, sp28, M2C_FIELD(arg0, f32 *, 0x34C) * D_8033F0EC);
     M2C_FIELD(arg0, s8 *, 0x354) = 0;
-    temp_v0 = func_80305E10(0x1388, 0);
-    temp_a1_2 = (unsigned char *) arg0 + 0x31C;
-    sp28 = temp_a1_2;
-    func_803021B8(temp_s0, temp_a1_2, 1, temp_v0, 0x30);
-    func_803025AC(temp_s0, temp_a1_2, 0x3F333333);
-    func_803025E4(temp_s0, temp_a1_2, 0.95f);
+    sp28 = (unsigned char *) arg0 + 0x31C;
+    func_803021B8(sp34 + 0x8F4, sp28, 1, func_80305E10(0x1388, 0), 0x30);
+    func_803025AC(sp34 + 0x8F4, sp28, 0x3F333333);
+    func_803025E4(sp34 + 0x8F4, sp28, 0.95f);
 }

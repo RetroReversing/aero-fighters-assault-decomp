@@ -15,7 +15,7 @@ int *__repair_home3 = &arg3;
     
 
     temp_a0 = (void *)(arg2); temp_a0 = (void *)((char *)temp_a0 + (s32)((arg4 * 0x10)));
-    temp_v0 = arg2 + (((*__repair_home3) & 0xFFFF) * 0x10);
+    temp_v0 = &((s16(*)[8])arg2)[(u16)arg3];
     var_fv0 = (f32) (*(s16 *)((char *)(temp_v0) + 0));
     var_fv1 = (f32) (*(s16 *)((char *)(temp_v0) + 2));
     var_ft4 = (f32) (*(s16 *)((char *)(temp_a0) + 0));
