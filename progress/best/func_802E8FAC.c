@@ -21,13 +21,13 @@ f32 func_80234B48(f32); /* matched callee */
 void * func_802AA800(s32, s32, s32, s32, f32, f32, s32); /* matched callee */
 void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 void func_80302558(s32, void *, s32); /* matched callee */
+s32 func_80309D2C(void); /* matched callee */
 M2C_UNK func_8021B4B0(s32, M2C_UNK, void *);        /* extern */
 M2C_UNK func_8022A0D0(void *, M2C_UNK, f32, f32);   /* extern */
 f32 func_802AEE88(s32, s32, s32);                   /* extern */
 s32 func_802AF29C(s32, void *, void *, s32, f32, s32, s32); /* extern */
 M2C_UNK func_802E8AB0(void *, M2C_UNK);             /* extern */
 f32 func_803003A4(f32);                             /* extern */
-s32 func_80309D2C();                             /* extern */
 M2C_UNK func_803207A4(void *, M2C_UNK);             /* extern */
 M2C_UNK func_803208E4(void *, s32, void *);         /* extern */
 extern u8 D_8032AA80;
@@ -53,10 +53,8 @@ u8 func_802E8FAC(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     s32 var_a0;
     void *temp_a0;
     void *temp_a1;
-    u8 *temp;
 
-    temp = arg0 + 0x88;
-    temp_a1 = temp;
+    temp_a1 = arg0 + 0x88;
     temp_a0 = arg0 + 0xC8;
     sp7F = 1;
     sp3C = temp_a0;
@@ -85,7 +83,7 @@ u8 func_802E8FAC(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     if (temp_v0_2 != 0) {
         var_a0 = temp_v0_2 == 5;
         if (var_a0 != 0) {
-            var_a0 = func_80309D2C(var_a0) != 0;
+            var_a0 = func_80309D2C() != 0;
         }
         if (var_a0 == 0) {
             if (M2C_FIELD(arg0, s32 *, 0x60) == 0x18) {

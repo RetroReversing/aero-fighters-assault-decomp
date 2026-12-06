@@ -24,7 +24,7 @@ s32 func_802CFEC8(s32 arg0)
   s32 var_a1;
   if ((*(D_80327810 + arg0)) != 0)
   {
-    var_fv1 = func_80223F4C(arg0);
+    var_fv1 = func_80223F4C(arg0, 1);
   }
   else
   {

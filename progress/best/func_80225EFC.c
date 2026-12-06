@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+s32 func_80231C58(s32, s32, u16 *); /* matched callee */
 M2C_UNK func_80225424(u16 *, s32 *, s32);           /* extern */
 M2C_UNK func_8022B460(u16 *, s32, s32);             /* extern */
 u16 *func_8022B948(s32, M2C_UNK);                   /* extern */
-s32 func_80231C58(s32, M2C_UNK *, M2C_UNK *, s32);  /* extern */
 extern void *D_8024E710;
 extern f32 D_80253D3C;
 extern u8 *D_80275A28;
 extern s32 D_80275A2C;
-extern M2C_UNK D_80280C04;
+extern u16 D_80280C04;
 
 u16 *func_80225EFC(s32 arg0) {
     u16 *spF4;
@@ -35,7 +35,7 @@ u16 *func_80225EFC(s32 arg0) {
     u16 spCC;
     u16 spCA;
     s32 spC4;
-    s32 spBF ;
+    u16 spBF;
     u16 spBE;
     u16 spBC;
     u16 spBA;
@@ -174,7 +174,7 @@ loop_14:
                     M2C_FIELD(temp_v0_8, f32 *, 8) = (f32) ((f32) ((temp_a3 >> 8) & 0xFF) * temp_fs0);
                     temp_a0 = D_80275A2C + 1;
                     D_80275A2C = temp_a0;
-                    if (func_80231C58(temp_a0, "MTRL_NMTRLS", &D_80280C04, temp_a3) != 0) {
+                    if (func_80231C58(temp_a0, (s32) "MTRL_NMTRLS", &D_80280C04) != 0) {
                         D_80275A2C -= 1;
                     }
                 }

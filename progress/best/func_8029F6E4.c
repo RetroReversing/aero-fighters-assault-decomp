@@ -21,12 +21,12 @@ f32 func_80234B48(f32); /* matched callee */
 s32 func_802AEFE8(void *); /* matched callee */
 void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 void func_80302558(s32, void *, s32); /* matched callee */
+s32 func_80309D2C(void); /* matched callee */
 M2C_UNK func_8022A0D0(M2C_UNK *, M2C_UNK, f32, f32); /* extern */
 M2C_UNK func_8029F3C0(void *, s32, M2C_UNK *);      /* extern */
 f32 func_802AEE88(void *, s32, s32);                /* extern */
 s32 func_802AF29C(void *, M2C_UNK *, M2C_UNK *, s32, f32, s32, s32); /* extern */
 f32 func_803003A4(f32);                             /* extern */
-s32 func_80309D2C();                             /* extern */
 M2C_UNK func_803207A4(void *, M2C_UNK);             /* extern */
 M2C_UNK func_803208E4(void *, s32, M2C_UNK *);      /* extern */
 extern u8 D_8032AA80;
@@ -77,7 +77,7 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     if (temp_v0_2 != 0) {
         var_a0 = temp_v0_2 == 5;
         if (var_a0 != 0) {
-            var_a0 = func_80309D2C(var_a0) != 0;
+            var_a0 = func_80309D2C() != 0;
         }
         if (var_a0 == 0) {
             if (spB0 == 1) {
