@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_802297A8(void *, void *, void *); /* matched callee */
+void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 func_80214E7C(f32, f32, M2C_UNK32, M2C_UNK, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_8021B6D4(s32, M2C_UNK, f32 *);         /* extern */
-M2C_UNK func_802297A8(f32 *, f32 *, f32 *);         /* extern */
-M2C_UNK func_8022A0D0(f32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 void *func_802AEDD4(s32, M2C_UNK);                  /* extern */
 M2C_UNK func_802C5364(void *, M2C_UNK, M2C_UNK, f32 *, f32); /* extern */
 M2C_UNK func_802C53E8(void *, M2C_UNK, M2C_UNK);    /* extern */
@@ -33,7 +33,7 @@ extern M2C_UNK32 D_8033F274;
 void func_80291DA0(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     f32 sp1F0[3];
     f32 sp1C0;
-    f32 sp17C;
+    M2C_UNK sp17C;
     f32 sp13C;
     f32 spFC;
     f32 spBC;
@@ -90,7 +90,7 @@ void func_80291DA0(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
             spB0 = 500.0f;
             spB4 = D_8033F274;
             func_802D0154(&sp7C, M2C_FIELD(arg0, s32 *, 0x288), 0x7A);
-            func_8022A0D0(&sp7C, 0, 0x43B40000, 0);
+            func_8022A0D0(&sp7C, 0.0f, 360.0f, 0.0f);
             temp_s2 = func_802AEDD4(D_8032B734, 1);
             temp_v0 = func_80214E7C(spAC, spB0, spB4, 0x428C0000, &sp74, &sp70, &sp6C);
             var_s0 = 0;

@@ -1,11 +1,10 @@
-s32 func_80231A24(s32 *);
+void func_80231A24(void *, f64);
 extern s32 D_803293A4;
+extern f32 D_80348250[];
 void func_803005DC(void)
 {
-  short var_s0;
- dummy_label_559139: ; var_s0 = 0; do {
-    func_80231A24(&D_803293A4);
-    var_s0 += 1;
-  }
-  while (var_s0 < 0x10);
+    s16 i;
+    for (i = 0; i < 0x10; i++) {
+        func_80231A24(&D_803293A4, (f64)D_80348250[i]);
+    }
 }

@@ -17,6 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8021BA90(void); /* matched callee */
+void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 void func_802C578C(void *, f32); /* matched callee */
 void func_802C5798(void *, f32); /* matched callee */
 void func_802C57A4(void *, f32); /* matched callee */
@@ -32,7 +33,6 @@ void func_80318E7C(void *, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_8021ACB0(s32, s32);                    /* extern */
 M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8022A0D0(f32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_802C49A0(void *, M2C_UNK, f32 *, s32); /* extern */
 f32 func_803096D8(M2C_UNK, s32, M2C_UNK);           /* extern */
@@ -70,13 +70,11 @@ int *__repair_home1 = &arg1;
     temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_2, s16 *, 0xB0) + arg0, 5);
     math_mtx4Identity(&sp2C);
-    func_8022A0D0(&sp2C, 0, 0, 0x40A00000);
+    func_8022A0D0(&sp2C, 0.0f, 0.0f, 5.0f);
     if ((*__repair_home1) != 0x14) {
-  int temp;
-        temp = *__repair_home1;
-        if (temp != 0x15) {
-            sp24 = arg0 + 0x364;
+        if ((*__repair_home1) != 0x15) {
             sp20 = arg0 + 0x4F8;
+            sp24 = arg0 + 0x364;
         } else {
             sp74 = 0x82;
             sp70 = 7.0f;

@@ -1,0 +1,36 @@
+void alBnkfNew();
+void *alHeapDBAlloc();
+s32 func_80223840();
+void func_802238F0();
+void func_80223B30();
+void func_8022B460();
+void func_80231A24();
+void alSeqpSetBank();
+extern u32 D_8024E5B0;
+extern char D_80252934[];
+extern char D_8025B918[];
+extern s32 D_8025B980;
+extern s32 *D_80275240;
+extern u16 D_80280BC8;
+void func_80205528(s32 arg0)
+{
+  s32 sp3C;
+  s32 sp38;
+  s32 sp34;
+  void *sp30;
+  s32 temp;
+  if ((arg0 >= D_80280BC8) || (D_80275240[arg0] == 0))
+  {
+    func_80231A24(D_80252934, arg0, D_80280BC8);
+    return;
+  }
+  temp = func_80223840(D_80275240[arg0]);
+  func_80223B30(temp, &sp34, &sp3C, 0x2E43544C, 0, 2);
+  func_80223B30(temp, NULL, &sp38, 0x2E54424C, 0, 2);
+  func_802238F0(temp);
+  sp30 = alHeapDBAlloc(0, 0, D_8025B918, 1, sp34);
+  func_8022B460(sp30, sp3C, sp34);
+  alBnkfNew(sp30, sp38);
+  D_8025B980 = *((s32 *) ((char *) sp30 + 4));
+  alSeqpSetBank(D_8024E5B0, D_8025B980);
+}

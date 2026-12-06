@@ -41,9 +41,7 @@ void *func_80312E24(void *arg0) {
         M2C_FIELD(var_s2, s32 *, 0x3F8) = 0;
         M2C_FIELD(var_s2, s8 *, 0x548) = 0;
         M2C_FIELD(var_s2, s8 *, 0x549) = 0;
-        var_s1 = 0;
-        var_s0 = var_s2;
-        do {
+        for (var_s1 = 0, var_s0 = var_s2; var_s1 != 0x32; var_s1 += 1, var_s0 += 4) {
             M2C_FIELD(var_s0, M2C_UNK **, 0x550) = NULL;
             M2C_FIELD(var_s0, M2C_UNK **, 0x550) = func_8022BE54(0x2C);
             if (var_s2 == (void *)-0x550) {
@@ -59,9 +57,7 @@ void *func_80312E24(void *arg0) {
                     M2C_FIELD(temp_v0_2, f32 *, 0x24) = 5.0f;
                 }
             }
-            var_s1 += 1;
-            var_s0 += 4;
-        } while (var_s1 != 0x32);
+        }
     }
     return var_s2;
 }

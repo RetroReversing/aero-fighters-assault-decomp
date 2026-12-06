@@ -1,11 +1,17 @@
-s32 alEvtqPostEvent(s32, s16 *, s32);
-void alSeqpSetVol(s32 arg0, s16 arg1)
-{
-  unsigned long long sp1C;
-  unsigned short pad;
-  volatile unsigned short sp18;
-  sp18 = 0xA;
-  sp1C = arg1;
-  alEvtqPostEvent(arg0 + 0x48, &sp18, 0);
-}
+/* Same-name source lead: alSeqpSetVol in PENNY RACERS; verified ROM source. Destination verification required. */
+s32 alEvtqPostEvent(s32, void *, s32);
 
+typedef struct {
+    s16 type;
+    s16 pad;
+    s16 arg;
+} SeqpVolEvt;
+
+/* Posts a volume-change event (type 0xA) to the sequence player's event queue. */ void alSeqpSetVol(s32 seqp, s16 vol) {
+    SeqpVolEvt volEvt;
+    s32 pad[2];
+
+    volEvt.arg = vol;
+    volEvt.type = 0xA;
+    alEvtqPostEvent(seqp + 0x48, &volEvt, 0);
+}

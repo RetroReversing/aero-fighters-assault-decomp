@@ -141,8 +141,8 @@ void func_8028E3B0(u8 *arg0) {
     M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
     func_80200B20(M2C_FIELD(arg0, s32 *, 0x414), 0x10, 0);
     func_80200B20(M2C_FIELD(arg0, s32 *, 0x414), 0xF, 0);
-    temp_t2 = M2C_FIELD(arg0, s16 *, 0x1E);
-    switch (temp_t2) {
+    
+    switch ((M2C_FIELD(arg0, s16 *, 0x1E))) {
     case 0x72:
         M2C_FIELD(arg0, f32 *, 0x4AC) = (f32) D_8033EFBC;
         M2C_FIELD(arg0, f32 *, 0x4B0) = (f32) D_8033EFC0;

@@ -33,7 +33,7 @@ void func_8028EF24(u8 *arg0) {
                 var_s0 = 0;
                 do {
                     if ((*(u8 *)((s8 *)var_s2 + 0x1DA)) != 0) {
-                        if ((*(s16 *)((s8 *)(arg0 + (var_s4 * 0x3A) + var_s0) + 0x1A8)) != 0x5F) {
+                        if ((*(s16 *)((s8 *)(arg0 + (((var_s4 * 29) << 1)) + var_s0) + 0x1A8)) != 0x5F) {
                             func_8028EEC0(arg0, var_s1, (*(s16 *)((s8 *)var_s2 + 0x1A6)), (*(s16 *)((s8 *)(var_s2 + var_s0) + 0x1A8)));
                         }
                         var_s1 += 8;

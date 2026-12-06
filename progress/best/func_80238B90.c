@@ -42,7 +42,7 @@ s32 func_80238B90(void *arg0) {
     if ((sp60.unk1C != sp82) || (sp60.unk1E != sp80)) {
         ret = func_80244F84(arg0, (u8 *)&sp60);
         if (ret == 0xA) {
-            ret = func_80244C38(arg0, (u8 *)sp38, (u8 *)&sp40);
+            ret = func_80244C38(arg0, (u8 *)&sp60, (u8 *)&sp40);
             if (ret != 0) {
                 return ret;
             }

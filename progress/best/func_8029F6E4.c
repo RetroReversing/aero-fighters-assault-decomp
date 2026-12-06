@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 void copy_matrix(void *, void *); /* matched callee */
+void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 f32 func_80234B48(f32); /* matched callee */
 s32 func_802AEFE8(void *); /* matched callee */
 void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 void func_80302558(s32, void *, s32); /* matched callee */
 s32 func_80309D2C(void); /* matched callee */
-M2C_UNK func_8022A0D0(M2C_UNK *, M2C_UNK, f32, f32); /* extern */
 M2C_UNK func_8029F3C0(void *, s32, M2C_UNK *);      /* extern */
 f32 func_802AEE88(void *, s32, s32);                /* extern */
 s32 func_802AF29C(void *, M2C_UNK *, M2C_UNK *, s32, f32, s32, s32); /* extern */
@@ -68,7 +68,7 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         var_ft4 = 0.0f;
         var_fa1 = M2C_FIELD(arg0, f32 *, 0x19C) * arg2;
     }
-    func_8022A0D0(sp38, 0, var_fa1, var_ft4);
+    func_8022A0D0(sp38, 0.0f, var_fa1, var_ft4);
     copy_matrix(arg0 + 0x84, sp38);
     M2C_FIELD(arg0, s8 *, 0x12C) = 1;
     func_80302558((s32) (D_8033E63C + 0x8F4), arg0 + 0x64, (s32) &sp68);

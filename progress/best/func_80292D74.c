@@ -1,4 +1,3 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,53 +15,50 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021ACB0(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
-s32 func_8021BA90();                                /* extern */
-M2C_UNK func_802C49A0(void *, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_802C578C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C5798(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C57A4(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C57B0(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C57CC(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802D2774(void *, M2C_UNK);             /* extern */
-f32 func_803096D8(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_80318E00(void *, f32);                 /* extern */
-M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
+s32 func_8021BA90(void); /* matched callee */
+void func_802C578C(void *, f32); /* matched callee */
+void func_802C5798(void *, f32); /* matched callee */
+void func_802C57A4(void *, f32); /* matched callee */
+void func_802C57B0(void *, f32); /* matched callee */
+void func_802C57CC(void *, f32); /* matched callee */
+void func_802D2774(void *, unsigned char); /* matched callee */
+void func_80318E00(void *, f32); /* matched callee */
+void math_mtx4Identity(float *); /* matched callee */
+void func_8021ACB0(s32, s32);                /* extern */
+void func_8021B838(s32, s32);                /* extern */
+void func_802C49A0(void *, s32, f32 *, s32); /* extern */
+f32 func_803096D8(f32, M2C_UNK, M2C_UNK);       /* extern */
 
 void func_80292D74(u8 *arg0) {
-    M2C_UNK sp30;
-    s32 temp_v0;
+    f32 sp30[16];
     void *temp_s1;
-    void *temp_s1_2;
     void *temp_v0_2;
     void *temp_v0_3;
     void *temp_v0_4;
     void *temp_v0_5;
 
-    temp_v0 = func_8021BA90();
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
-    func_8021ACB0(temp_v0, 0x107);
-    do { func_8021B838(M2C_FIELD(arg0, s32 *, 4), 3); } while (0);
+    M2C_FIELD(arg0, s32 *, 4) = func_8021BA90();
+    func_8021ACB0(M2C_FIELD(arg0, s32 *, 4), 0x107);
+    func_8021B838(M2C_FIELD(arg0, s32 *, 4), 3);
     temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x27C);
     temp_s1 = arg0 + 0x1A4;
     M2C_FIELD(arg0, M2C_UNK **, 0xC) = temp_s1;
     M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0x24)(M2C_FIELD(temp_v0_2, s16 *, 0x20) + arg0 + 0x1A4, 1);
     temp_v0_3 = M2C_FIELD(arg0, M2C_UNK **, 0x27C);
     M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, s32), 0xA4)(M2C_FIELD(temp_v0_3, s16 *, 0xA0) + arg0 + 0x1A4, M2C_FIELD(arg0, s32 *, 4));
-    func_802D2774(temp_s1, 1);
+    func_802D2774(temp_s1, 1U);
     temp_v0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_4, s16 *, 0xB0) + arg0, 5);
     M2C_FIELD(arg0, f32 *, 0x44) = 5.0f;
-    func_80318E00(arg0, func_803096D8(0x41A00000, 5, 1));
-    math_mtx4Identity(&sp30);
-    temp_s1_2 = arg0 + 0x280;
-    func_802C49A0(temp_s1_2, 0x2A, &sp30, 5);
-    func_802C578C(temp_s1_2, 0x42700000);
-    func_802C5798(temp_s1_2, 0x41A00000);
-    func_802C57A4(temp_s1_2, 0xC1A00000);
-    func_802C57B0(temp_s1_2, 0x43FA0000);
-    func_802C57CC(temp_s1_2, 0x3F000000);
-    do { temp_v0_5 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0); } while (0);
+    func_80318E00(arg0, func_803096D8(20.0f, 5, 1));
+    math_mtx4Identity(sp30);
+    temp_s1 = arg0 + 0x280;
+    func_802C49A0(temp_s1, 0x2A, sp30, 5);
+    func_802C578C(temp_s1, 60.0f);
+    func_802C5798(temp_s1, 20.0f);
+    func_802C57A4(temp_s1, -20.0f);
+    func_802C57B0(temp_s1, 500.0f);
+    func_802C57CC(temp_s1, 0.5f);
+    temp_v0_5 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v0_5, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(temp_v0_5, s16 *, 0xB8) + arg0, 0x20);
 }

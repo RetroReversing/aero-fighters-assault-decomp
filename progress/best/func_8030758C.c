@@ -17,6 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8021BA90(void); /* matched callee */
+void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+s32 func_802AA424(s32, s32, s32, s32); /* matched callee */
 void func_802C578C(void *, f32); /* matched callee */
 void func_802C5798(void *, f32); /* matched callee */
 void func_802C57A4(void *, f32); /* matched callee */
@@ -27,10 +29,8 @@ void func_80318E00(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_8021ACB0(s32, M2C_UNK);                /* extern */
 M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8022A0D0(f32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_8028C384(s32, s32, s32, s32);          /* extern */
-s32 func_802AA424(s32, s32, M2C_UNK, s32);          /* extern */
 M2C_UNK func_802C49A0(void *, M2C_UNK, f32 *, s32); /* extern */
 M2C_UNK func_802D0154(f32 *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK func_803070F0(M2C_UNK, M2C_UNK, void *, M2C_UNK); /* extern */
@@ -185,12 +185,12 @@ void func_8030758C(u8 *arg0) {
     math_mtx4Identity(&spF8);
     math_mtx4Identity(&spB8);
     math_mtx4Identity(&sp78);
-    func_8022A0D0(&sp1B8, 0x41240000, 0xBFC9999A, 0x42830000);
-    func_8022A0D0(&sp178, 0xC1240000, 0xBFC9999A, 0x42830000);
-    func_8022A0D0(&sp138, 0x41400000, 0xC1A56666, 0x427A0000);
-    func_8022A0D0(&spF8, 0xC1400000, 0xC1A56666, 0x427A0000);
-    func_8022A0D0(&spB8, 0, 0x42340000, 0x42880000);
-    func_8022A0D0(&sp78, 0, 0xC1300000, 0x42880000);
+    func_8022A0D0(&sp1B8, 10.25f, -1.575f, 65.5f);
+    func_8022A0D0(&sp178, -10.25f, -1.575f, 65.5f);
+    func_8022A0D0(&sp138, 12.0f, -20.675f, 62.5f);
+    func_8022A0D0(&spF8, -12.0f, -20.675f, 62.5f);
+    func_8022A0D0(&spB8, 0.0f, 45.0f, 68.0f);
+    func_8022A0D0(&sp78, 0.0f, -11.0f, 68.0f);
     func_802D0154(&sp1B8, 0xBF6CCE6E, 0x7A);
     func_802D0154(&sp178, 0x3F6CCE6E, 0x7A);
     func_802D0154(&sp138, 0xC00103C9, 0x7A);

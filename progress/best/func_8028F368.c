@@ -141,7 +141,7 @@ void func_8028F368(void *arg0) {
     func_8021F4E4();
     temp_ft0_2 = (s32) sp6C[2];
     temp_ft2_3 = (s32) sp6C[1];
-    temp_ft5_3 = (s32) temp_ft3_2;
+    temp_ft5_3 = (s32) sp6C[0];
     temp_a0 = 0x82 - temp_ft0_2;
     temp_a1 = 0x58 - temp_ft2_3;
     sp48 = temp_a1;

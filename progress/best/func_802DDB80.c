@@ -18,6 +18,7 @@ extern f32 m2c_fbits;
 
 void copy_matrix(void *, void *); /* matched callee */
 f32 func_80223F4C(s32, s32); /* matched callee */
+void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 s32 func_802AED18(void *); /* matched callee */
 void func_802BCE94(void *); /* matched callee */
 f32 func_802D2574(void *); /* matched callee */
@@ -26,7 +27,6 @@ u8 func_802D26F0(void *); /* matched callee */
 s32 func_802D2994(void *); /* matched callee */
 s32 func_80318350(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_8022A0D0();     /* extern */
 void *func_802AED6C(void *, M2C_UNK);               /* extern */
 s32 func_802AEDD4();            /* extern */
 s32 func_802AFD20(void *);                          /* extern */
@@ -158,23 +158,23 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
         func_802D0154(20.0f, arg2, temp_fv0, 0x7A);
         func_802D0154(arg2, M2C_FIELD(arg0, f32 *, 0x5E0) + M2C_FIELD(arg0, f32 *, 0x658), M2C_BITS_F32(120U));
         func_802D0154(arg2, (M2C_FIELD(arg0, f32 *, 0x5E4) - spDC) - spD8, M2C_BITS_F32(121U));
-        func_8022A0D0(arg2, 0.0f, 10.0f, 1.0f);
+        func_8022A0D0(*(void **)&arg2, 0.0f, 10.0f, 1.0f);
         M2C_FIELD(arg0, s32 *, 0xF0) = 0xB;
         return;
     case 1:
-        func_8022A0D0(arg2, 0.0f, 60.0f, var_fv0);
+        func_8022A0D0(*(void **)&arg2, 0.0f, 60.0f, var_fv0);
         func_802D0154(arg2, 3.141594f, M2C_BITS_F32(122U));
         return;
     case 2:
-        func_8022A0D0(43.0f, arg2, 43.0f, 43.0f, var_fv0);
+        func_8022A0D0(*(void **)&arg2, 43.0f, 43.0f, var_fv0);
         func_802D0154(arg2, 2.3561954f, M2C_BITS_F32(122U));
         return;
     case 3:
-        func_8022A0D0(arg2, 75.0f, 0.0f, var_fv0);
+        func_8022A0D0(*(void **)&arg2, 75.0f, 0.0f, var_fv0);
         func_802D0154(arg2, 1.570797f, M2C_BITS_F32(122U));
         return;
     case 4:
-        func_8022A0D0(43.0f, arg2, 43.0f, -43.0f, var_fv0);
+        func_8022A0D0(*(void **)&arg2, 43.0f, -43.0f, var_fv0);
         func_802D0154(arg2, 0.7853985f, M2C_BITS_F32(122U));
         return;
     case 5:
@@ -214,23 +214,23 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
             temp_fa0 = -M2C_FIELD(temp_v0_6, f32 (**)(void *, M2C_UNK), 0x6C)(M2C_FIELD(temp_v0_6, s16 *, 0x68) + arg0 + 0x1A4, 0) * 0.5f;
             sp30 = temp_fa0;
             sp2C = func_803003A4(temp_fa0) * spD4;
-            func_8022A0D0(arg2, sp2C, spD0, func_803003A4(sp30 + D_80343BD4) * spD4);
+            func_8022A0D0(*(void **)&arg2, sp2C, spD0, func_803003A4(sp30 + D_80343BD4) * spD4);
             func_802D0154(arg2, sp30, M2C_BITS_F32(121U));
         } else {
-            func_8022A0D0(arg2, 0.0f, temp_fv1, spD4);
+            func_8022A0D0(*(void **)&arg2, 0.0f, temp_fv1, spD4);
         }
         M2C_FIELD(arg0, s32 *, 0xF0) = 5;
         return;
     case 6:
-        func_8022A0D0(arg2, -43.0f, -43.0f, var_fv0);
+        func_8022A0D0(*(void **)&arg2, -43.0f, -43.0f, var_fv0);
         func_802D0154(arg2, -0.7853985f, M2C_BITS_F32(122U));
         return;
     case 7:
-        func_8022A0D0(arg2, -75.0f, 0.0f, var_fv0);
+        func_8022A0D0(*(void **)&arg2, -75.0f, 0.0f, var_fv0);
         func_802D0154(arg2, -1.570797f, M2C_BITS_F32(122U));
         return;
     case 8:
-        func_8022A0D0(43.0f, arg2, -43.0f, 43.0f, var_fv0);
+        func_8022A0D0(*(void **)&arg2, -43.0f, 43.0f, var_fv0);
         func_802D0154(arg2, -2.3561954f, M2C_BITS_F32(122U));
         return;
     case 9:
@@ -275,7 +275,7 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
     case 12:
         temp_v0_9 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v0_9, M2C_UNK (**)(void *, f32), 0x64)(M2C_FIELD(temp_v0_9, s16 *, 0x60) + arg0, arg2);
-        func_8022A0D0(arg2, 0.0f, -50.0f, 0.0f);
+        func_8022A0D0(*(void **)&arg2, 0.0f, -50.0f, 0.0f);
         /* fallthrough */
     default:
         return;

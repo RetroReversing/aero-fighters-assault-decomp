@@ -20,6 +20,7 @@ M2C_UNK spScale(M2C_UNK *, s32, s32);               /* extern */
 extern M2C_UNK D_8024E720;
 extern s16 D_8024E724;
 extern u8 D_8024E750;
+extern u8 D_8024E751;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -41,7 +42,7 @@ void func_8021EB98(u8 *arg0) {
     M2C_FIELD(&D_8024E720, s16 *, 6) = (s16) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x48), M2C_UNK **, 0xC), s16 *, 0x1C);
     D_8024E724 = func_8021EAB4(&D_8024E720, arg0 + 0x14, M2C_FIELD(arg0, M2C_UNK **, 0x48));
     (*__base_D_8024E750) = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x48), u8 *, 8);
-    (*__base_D_8024E750) = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x48), u8 *, 9);
+    D_8024E751 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x48), u8 *, 9);
     func_8023CD40(&D_8024E720, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4));
     func_8023CD60(&D_8024E720, M2C_FIELD(arg0, u8 *, 0x10), M2C_FIELD(arg0, u8 *, 0x11), M2C_FIELD(arg0, u8 *, 0x12), (s32) M2C_FIELD(arg0, u8 *, 0x13));
     spScale(&D_8024E720, M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC));

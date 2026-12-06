@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 void copy_matrix(void *, void *); /* matched callee */
 s32 func_8021BA90(void); /* matched callee */
+void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_8021ACB0(s32, s32);                    /* extern */
 M2C_UNK func_8021B4B0(s32, M2C_UNK, f32 *);         /* extern */
 M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
 M2C_UNK func_8021B9AC(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
-M2C_UNK func_8022A0D0(f32 *, M2C_UNK, f32, M2C_UNK); /* extern */
 s32 func_80233CE8();                                /* extern */
 M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK func_802CFE58(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
@@ -89,7 +89,7 @@ s32 func_802FA5F0(void *arg0, s32 arg1) {
         func_8021ACB0(temp_v0_2, *var_s1);
         func_8021B9AC(M2C_FIELD(var_s0, s32 *, 0x14), 2);
         math_mtx4Identity(sp88);
-        func_8022A0D0(sp88, 0, var_fs0, 0x40A00000);
+        func_8022A0D0(sp88, 0.0f, var_fs0, 5.0f);
         func_802D0154(sp88, 0x407B53D8, 0x7A);
         func_8021B4B0(M2C_FIELD(var_s0, s32 *, 0x14), 0, sp88);
         var_s1 += 4;

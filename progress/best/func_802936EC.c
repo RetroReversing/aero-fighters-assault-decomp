@@ -31,7 +31,6 @@ extern M2C_UNK D_803239A8;
 extern M2C_UNK D_803239C0;
 
 void func_802936EC(void *arg0) {
-    f32 temp_fv0;
 
     func_80309D6C(0, 0, 0, 0xFF);
     func_8023413C(M2C_FIELD(arg0, s32 *, 0x7C));
@@ -44,10 +43,10 @@ void func_802936EC(void *arg0) {
     func_8021E87C(0x55, 0x14, &D_803239A8);
     func_8021E87C(func_8021E83C(&D_803239A8) + 0x55, 0x14, &D_803239C0);
     if (M2C_FIELD(arg0, f32 *, 0x8C) >= 254.0f) {
-        temp_fv0 = M2C_FIELD(arg0, f32 *, 0x84);
+        f32 temp = M2C_FIELD(arg0, f32 *, 0x84);
         M2C_FIELD(arg0, s8 *, 0x9C) = 1;
-        if (temp_fv0 < 255.0f) {
-            M2C_FIELD(arg0, f32 *, 0x84) = (f32) (temp_fv0 + 3.0f);
+        if (temp < 255.0f) {
+            M2C_FIELD(arg0, f32 *, 0x84) = M2C_FIELD(arg0, f32 *, 0x84) + 3.0f;
         }
         func_80309D6C(0xFF, 0xFF, 0xFF, (s32) M2C_FIELD(arg0, f32 *, 0x84));
     }

@@ -22,6 +22,7 @@ s16 func_8021F35C(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched calle
 void func_8021F4E4(void); /* matched callee */
 void func_802230E4(void); /* matched callee */
 void func_8022331C(void); /* matched callee */
+void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 s32 func_802AECE0(u8 *, s32); /* matched callee */
 f32 func_802E6E2C(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
@@ -30,7 +31,6 @@ M2C_UNK func_8021FCD0();                            /* extern */
 M2C_UNK func_80222E98(f32 *, M2C_UNK);              /* extern */
 M2C_UNK func_8022337C();                            /* extern */
 M2C_UNK func_80223468(M2C_UNK);                     /* extern */
-M2C_UNK func_8022A0D0(f32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_802B63A4(void *, f32 *, s16, s16 *, f32); /* extern */
 M2C_UNK func_802D0154(f32 *, f32, M2C_UNK);         /* extern */
 extern M2C_UNK D_80326810;
@@ -151,7 +151,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
         math_mtx4Identity(&spE0);
         spE0 = sp5C;
         sp110 = sp8C;
-        func_8022A0D0(&spE0, 0x43200000, 0x42F00000, 0);
+        func_8022A0D0(&spE0, 160.0f, 120.0f, 0.0f);
         temp_a1_2 = M2C_FIELD(arg0, M2C_UNK **, 4);
         temp_v0_2 = M2C_FIELD(temp_a1_2, u16 *, 0x10);
         if ((temp_v0_2 != 0) && (temp_v0_2 != 1)) {
@@ -173,7 +173,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
         math_mtx4Identity(&spE0);
         spE0 = sp5C;
         sp110 = sp8C;
-        func_8022A0D0(&spE0, 0x43200000, 0x42F00000, 0);
+        func_8022A0D0(&spE0, 160.0f, 120.0f, 0.0f);
         temp_a1_3 = M2C_FIELD(arg0, M2C_UNK **, 4);
         temp_v0_3 = M2C_FIELD(temp_a1_3, u16 *, 0x10);
         if ((temp_v0_3 != 0) && (temp_v0_3 != 1)) {
@@ -235,7 +235,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
         math_mtx4Identity(&spE0);
         spE0 = sp5C;
         spF4 = sp70;
-        func_8022A0D0(&spE0, 0x43200000, 0x42F00000, 0);
+        func_8022A0D0(&spE0, 160.0f, 120.0f, 0.0f);
         temp_a1_4 = M2C_FIELD(arg0, M2C_UNK **, 4);
         temp_v0_4 = M2C_FIELD(temp_a1_4, u16 *, 0x10);
         if ((temp_v0_4 != 0) && (temp_v0_4 != 1)) {

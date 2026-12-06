@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 void func_8022ADA8(f32, f32); /* matched callee */
 void func_802CF8D4(void *, void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_8021B4B0(s32, M2C_UNK, f32 *);         /* extern */
-M2C_UNK func_8022A0D0(f32, f32 *, M2C_UNK, f32, f32); /* extern */
 f32 func_8022AE1C(f32, f32);                        /* extern */
 void *func_802AEDD4(s32, M2C_UNK);                  /* extern */
 f32 func_802AEE88(s32, f32, f32);                   /* extern */
@@ -203,10 +203,10 @@ block_39:
         func_802D0154(sp34, M2C_FIELD(arg0, f32 *, 0x20), M2C_BITS_F32(122U));
         if (M2C_FIELD(arg0, u8 *, 0x198) == 0) {
             if (M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
-                func_8022A0D0(var_fa0, sp34, 0, M2C_FIELD(arg0, f32 *, 0x10) * arg2, 0.0f);
+                func_8022A0D0(sp34, 0.0f, M2C_FIELD(arg0, f32 *, 0x10) * arg2, 0.0f);
             } else {
                 sp60 = var_fa0;
-                func_8022A0D0(var_fa0, sp34, 0, spAC[7], spAC[6]);
+                func_8022A0D0(sp34, 0.0f, spAC[7], spAC[6]);
                 temp_fv0_8 = (-var_fa0 * 3.0f * M2C_FIELD(arg0, f32 *, 0x10)) / M2C_FIELD(arg0, f32 *, 0xC);
                 M2C_FIELD(arg0, f32 *, 0x28) = temp_fv0_8;
                 func_802D0154(M2C_PTR_FROM_F32(f32 *, var_fa0), M2C_BITS_F32(sp34), temp_fv0_8, 0x79);

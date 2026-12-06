@@ -39,7 +39,7 @@ void func_8028EDBC(u8 *arg0) {
         func_8021BAE0(temp_a0_2);
     }
     temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x508);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0x54)(M2C_FIELD(temp_v0, s16 *, 0x50) + arg0 + 0x458, 0);
+    M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x54)(M2C_FIELD(temp_v0, s16 *, 0x50) + arg0 + 0x458);
     temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x5F8);
     M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0x54)(M2C_FIELD(temp_v0_2, s16 *, 0x50) + arg0 + 0x548, 0);
     func_80291524(arg0);

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 f32 func_8022AA60(f32);                             /* extern */
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+void func_80231A24(void *, f64);                    /* extern */
 f32 func_80234B48(f32);                             /* extern */
 f32 func_803003A4(f32);                             /* extern */
 extern M2C_UNK D_80329364;
@@ -43,5 +43,5 @@ void func_80300520(void) {
             }
         } while (var_fs0 < temp_fs4);
     }
-    func_80231A24(&D_80329364);
+    func_80231A24(&D_80329364, (f64) var_fs3);
 }

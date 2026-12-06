@@ -16,19 +16,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 void * func_802AA2EC(s32, s32, s32, u8, s32, s32); /* matched callee */
 void * func_802AB064(s32, s32, s32); /* matched callee */
 void func_802D7C6C(s32, s16, f32, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_8022A0D0(f32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-
 s32 func_802C2F60(void *arg0, f32 arg1, M2C_UNK arg2) {
     void *sp74;
     f32 sp30;
     void *temp_v0;
 
     math_mtx4Identity(&sp30);
-    func_8022A0D0(&sp30, 0, 0x41200000, 0);
+    func_8022A0D0(&sp30, 0.0f, 10.0f, 0.0f);
     temp_v0 = func_802AB064(M2C_FIELD(arg0, s32 *, 0), (s32) arg0, (s32) &sp30);
     sp74 = temp_v0;
     func_802D7C6C((s32) temp_v0, 0, 1.0f, 1.0f, 1.0f, 0.75f);
