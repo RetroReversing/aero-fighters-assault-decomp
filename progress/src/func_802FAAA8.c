@@ -46,7 +46,7 @@ char *__repair_addr;
     func_80233D58(M2C_FIELD(arg0, s32 *, 0xAC));
     func_80233D58(M2C_FIELD(arg0, s32 *, 0xB0));
     func_802CFEC0(0);
-    func_802FA1D4(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x10);
+    func_802FA1D4((s32)M2C_FIELD(arg0, s32 *, 0) + 0x10);
     if (M2C_FIELD(D_8032AA74, u8 *, 0x8F0) != 0) {
         func_80231A24(&D_80328F70, &D_80328FB0);
     }
