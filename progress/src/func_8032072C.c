@@ -1,4 +1,4 @@
-extern f32 D_8033E670;
+extern f32 D_8033E670[];
 f32 func_8032072C(s32 arg0, s32 arg1)
 {
     f32 fv1;
@@ -19,5 +19,5 @@ f32 func_8032072C(s32 arg0, s32 arg1)
             fv1 *= h;
         } while (arg1 < -0xB);
     }
-    return fv1 * (&D_8033E670)[arg1];
+    return D_8033E670[arg1] * (&fv1)[0];
 }

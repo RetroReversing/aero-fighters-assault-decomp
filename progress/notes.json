@@ -4844,15 +4844,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:70edef41e168731164afd0e428c7a8cbeff8aec176ceb4dca96f326d8a281b94"
  },
  {
-  "function": "func_8032072C",
-  "text": "Near-match (score 5). Shape matches: fv1=1.0f; if(arg1>=12){h=2.0f; do{arg1-=12; fv1*=h;}while(arg1>=12);} if(arg1<-11){h=0.5f; do{arg1+=12; fv1*=h;}while(arg1<-11);} return fv1 * (&D_8033E670)[arg1]; \u2014 target has no andi for arg1 (drop the &0xFFFF). Remaining diff: operand order of final mul.s: target `mul.s $f0,$f2,$f4` with the table load in $f4. Best revision 86b3ec795d6b5dba1ae2 (`return (&D_8033E670)[arg1] * fv1;`) gives load in $f4 but mul operands swapped (score 5). `fv1 * t` with t temp gives load in $f12 (score 10). Tried: decl reorder, h-as-temp, (t+0.0f) (all 10 or 5). Next step: try an unusual fv1 declaration type or put the table load before the loops (t declared at top, assigned before first if), or try the 0.5f/2.0f constant hoisting used in func_80301784 (f32 c=2.0f local) for the loop constants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796592813.9497118,
-  "score_before": 105,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6070b8b8b12fd5888dd7424b05e6e89258ff7bc6b1063f2256d4c1ade5cd6ece"
- },
- {
   "function": "func_80301E20",
   "text": "Best 410 (revision 8d88e16b8e19db025a39): s32 t = *(u8*)(arg1+4); if (t==0xFF) return 0; if (t>=0x80){func_80302B48(); func_80302074(arg0); return 0;} if (*(f32*)arg1 == *(f32*)(arg0 + (t<<5))) return 1; return 0; Signature: s32 func_80301E20(s32 arg0, void *arg1). Target: lbu v0 is the byte; bne v0,0xFF with delay slot `move v1,v0` (copy made BEFORE the 0xFF test, in the delay slot), then slti v1,0x80 for the >=0x80 check; the index uses v0 (sll t6,v0,5). Mine branches with bnel/slti on v0 instead. Tried: u8 raw + s32 t copy after check (415), copy before check (415), s32 t direct (410). Next step: make the copy t=raw happen in the 0xFF test: e.g. `if ((t = raw) == 0xFF)` form, or declare t as s32 and test `t != 0xFF` with an else block, to get bne-not-likely with the move in the delay slot.",
   "by": "api-claude-haiku-5-5-20",
@@ -6581,5 +6572,14 @@
   "score_before": 1119,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a72e6d353ae36c4def0dd53c2a95b1ea8cdb90e62bbaa6d5a3ccb0f6c253f2a"
+ },
+ {
+  "function": "func_8032072C",
+  "text": "Near-match (score 5). Shape matches: fv1=1.0f; if(arg1>=12){h=2.0f; do{arg1-=12; fv1*=h;}while(arg1>=12);} if(arg1<-11){h=0.5f; do{arg1+=12; fv1*=h;}while(arg1<-11);} return fv1 * (&D_8033E670)[arg1]; \u2014 target has no andi for arg1 (drop the &0xFFFF). Remaining diff: operand order of final mul.s: target `mul.s $f0,$f2,$f4` with the table load in $f4. Best revision 86b3ec795d6b5dba1ae2 (`return (&D_8033E670)[arg1] * fv1;`) gives load in $f4 but mul operands swapped (score 5). `fv1 * t` with t temp gives load in $f12 (score 10). Tried: decl reorder, h-as-temp, (t+0.0f) (all 10 or 5). Next step: try an unusual fv1 declaration type or put the table load before the loops (t declared at top, assigned before first if), or try the 0.5f/2.0f constant hoisting used in func_80301784 (f32 c=2.0f local) for the loop constants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796592813.9497118,
+  "score_before": 105,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6070b8b8b12fd5888dd7424b05e6e89258ff7bc6b1063f2256d4c1ade5cd6ece"
  }
 ]
