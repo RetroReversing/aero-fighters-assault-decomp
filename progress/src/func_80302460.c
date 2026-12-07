@@ -51,7 +51,7 @@ void func_80302460(u8 *arg0) {
                 }
             }
         }
-        temp_t0 = (var_s1 + 1) & 0xFF;
-        var_s1 = (u8) temp_t0;
+        var_s1 = (u8) (var_s1 + 1);
+        temp_t0 = var_s1;
     } while (temp_t0 < 0xFF);
 }

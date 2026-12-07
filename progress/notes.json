@@ -4793,15 +4793,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a61f339d48712dafc68ae1f86ef0bf7704120fa3f8dabb00adcaaff00947d99"
  },
  {
-  "function": "func_80302460",
-  "text": "Best is ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the unedited candidate C c430bb13d1275c2d7306: score 230 (96.3%), saved best 235. Under the function's own ido-7.1 profile it is 435 at best. Remaining diff on 5.3: loop counter register. Target keeps `s1` for the loop increment (`addiu $s1,$s1,1` at each continue) and uses `$t0` for `andi $t0,$s1,0xff` then `move $s1,$t0` at the loop bottom; ours does `addiu $v0,$s1,1` and `andi $t0,$v0,0xff`, then `andi $s1,$t0,0xff`. Tried on the default profile: `var_s1 = temp_t0;` (drop the (u8) cast): 435 (worse). Next step: under the ido-5.3 profile, try the pattern `temp_t0 = (var_s1 + 1) & 0xFF; var_s1 = temp_t0;` with the `(u8)` cast kept, and separately the `(s32)` cast on var_s1 in the comparison at line 49, judged with try_compiler, not compile_patch (default profile).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796597215.6634722,
-  "score_before": 235,
-  "score_after": 235,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1979287e6e71f7660d3a5b1dec6f5b6a8a0dc6c711e486f0d33aa37175dd3db8"
- },
- {
   "function": "func_80313FE0",
   "text": "Best 340 (94.5%) is the draft C under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul); default ido-7.1 is 410. Remaining diff under 5.3: register allocation of the loop counter and bound (target: `addiu $v0,$v0,-1; blez $v0` then `move $v1,$s0` before the `slt $at,$v1,$v0` loop test; ours uses `slt $v0,$s0,$v1`). A plain for-loop rewrite (`i=1; p=arg0; do {...} while (i<last)`) scored 485 on ido-7.1, worse: it drops the target's `move $v1,$s0` (the saved counter for the bound test) and reorders the `s2 = a0` move. Next step: keep the draft's __repair_rows goto structure, and under ido-5.3 try writing the back-edge test as `temp_at = var_v0 > var_s0` (or saving `var_s0` into a `s32 prev` before the `i++`) so the `move $v1,$s0` appears.",
   "by": "api-claude-haiku-5-5-20",
@@ -7331,5 +7322,14 @@
   "created_at": 1796674183.817711,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "func_80302460",
+  "text": "Best is ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the unedited candidate C c430bb13d1275c2d7306: score 230 (96.3%), saved best 235. Under the function's own ido-7.1 profile it is 435 at best. Remaining diff on 5.3: loop counter register. Target keeps `s1` for the loop increment (`addiu $s1,$s1,1` at each continue) and uses `$t0` for `andi $t0,$s1,0xff` then `move $s1,$t0` at the loop bottom; ours does `addiu $v0,$s1,1` and `andi $t0,$v0,0xff`, then `andi $s1,$t0,0xff`. Tried on the default profile: `var_s1 = temp_t0;` (drop the (u8) cast): 435 (worse). Next step: under the ido-5.3 profile, try the pattern `temp_t0 = (var_s1 + 1) & 0xFF; var_s1 = temp_t0;` with the `(u8)` cast kept, and separately the `(s32)` cast on var_s1 in the comparison at line 49, judged with try_compiler, not compile_patch (default profile).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796597215.6634722,
+  "score_before": 235,
+  "score_after": 235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1979287e6e71f7660d3a5b1dec6f5b6a8a0dc6c711e486f0d33aa37175dd3db8"
  }
 ]
