@@ -1982,15 +1982,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
  },
  {
-  "function": "func_8028BF84",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 18 differing rows (1 register, 9 stack, 2 branch target, 1 operand, 2 reordered, 2 inserted, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x28\nCandidate: addiu $sp, $sp, -0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x28 | C: addiu $sp, $sp, -0x38\n  = sw $ra, 0x1c($sp)\n  = sw $s0, 0x18($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 402 (rev 38c6980e4ebe69017f7d), essentially identical codegen to func_8028BAB4's issue. Apply the same fixes: arg0/temp_a2/sp20 must be `s8 *` so the indirect call's `s16 field + pointer` compiles; fnptr1 `(s8*,s32,s8*)`, fnptr2/3 `(s8*,s32)`; externs `void func_8021ACB0(s32,s32); void func_8021B838(s32,s32); s32 func_8021BA90(void); void func_80231A24(s32,...); void func_802D378C(void*); void func_80318E00(void*,f32)`. Adding one UNUSED `s8 *first_arg;` local improved 404 -> 402 by fixing the a2 spill offset 0x24 -> 0x20 (matching target). Remaining: frame 0x40 vs target 0x28; `lw $v0,0x27c($s0)` vs target `lw $v0,0xd8($a2)`; `addu $a0,$t6,$s0; addiu $a0,$a0,0x1a4` vs target single `addu $a0,$t6,$a2`; two bnel branch targets off by 4 (consequence). MEASURED frame-size trend: 7 named locals -> 0x40; 4 locals (v,a,p,q) -> 0x38; target 0x28. Fewer locals shrink the frame, so try progressively fewer locals while preserving the spill-offset sweet spot. Inert/negative: u32/s32/array-index/struct expression barriers, register hints, fnptr-in-a-local (1287, much worse), prototype reverts, ido-5.3, all flag variants. Next step: find the local-count/declaration combination that yields frame 0x28 and keeps `sw $a2,0x20($sp)`.",
-  "by": "opencode-big-pickle-2",
-  "created_at": 1795353467.6047459,
-  "score_before": 404,
-  "score_after": 402,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:139c446679ff40dc68f808d524cf55e0153c124c4ce13a0a263d0cd81cddaca0"
- },
- {
   "function": "func_80320118",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 1; 2 differing rows (2 register; advisory).\nTarget: mtc1 $at, $f4\nCandidate: mtc1 $a1, $f12\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $at, 0x42c8\nr T: mtc1 $at, $f4 | C: mtc1 $a1, $f12\nr T: mtc1 $a1, $f12 | C: mtc1 $at, $f4\n  = nop\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScheduling dead end at score 10: target emits `lui $at,0x42c8; mtc1 $at,$f4; mtc1 $a1,$f12; nop; mul.s $f6,$f12,$f4`, candidate always swaps the two mtc1s. Tried: operand reversal (`100.0f * arg1`, `100 * arg1`, `(f32)100 * arg1`), staged float/int temporaries, `f32 k=100.0f` local, static const, union bitcast, `50.0f*2.0f`, `(arg1+arg1)*50.0f`, all IDO versions 4.1/5.3/6.0/mipspro and all flag variants (O1/O2/O3, mips1/2/3, G0/G8, remove -Wab): all produce identical arg-first mtc1 order (score 10 or worse). Local repairs (staged_narrow_store, field_width, field_struct_view) also unchanged. Only the mul operand order is source-controllable; the mtc1 order appears compiler-fixed for this pattern. Next agent: try a real struct-pointer parameter type (alias info may affect scheduling) or report as compiler-scheduling-limited if that fails.\n\nSOLVED: write the whole function on ONE source line: `void func_80320118(void *arg0, f32 arg1) { M2C_FIELD(arg0, s16 *, 0xD8) = (s16) (s32) (arg1 * 100.0f); }`. This made the identical twin func_803200F4 byte-identical (score 10 -> 0). IDO's scheduler emits the constant mtc1 before the arg mtc1 only with the one-line layout. Just compile_patch the signature+body into one line against saved_best.",
   "by": "opencode-hy4-flash-free-1",
@@ -3796,22 +3787,6 @@
   "score_before": 14,
   "score_after": 8,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc5ef140155f7eb678828eb3c9ef3593953215f937fb8c1e9377410255c4da51"
- },
- {
-  "function": "func_8028BF84",
-  "text": "Small-model attempt at func_8028BF84: 14 tries.\n  best 7 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 7 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 7 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 7 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5156 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nFrame is 0x30 vs target 0x28 (one 8-byte slot too many). Tried: removing temp_v0 (score 7 kept), removing sp20 copy (9), removing temp_a2 (524, folds 0xD8 offset), removing do-while fence (522), reordering locals (9), block-scoped vtable pointer (9), reusing one local for vtable pointer (9). Best 7 = saved C with first_arg, temp_v0_3/4 removed and temp_v0 inlined into the field store.",
-  "by": "manual-6ec305117353409d",
-  "created_at": 1796581436.283794,
-  "score_before": 7,
-  "score_after": 7
- },
- {
-  "function": "func_8028BF84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8028BF84: 14 tries.\n  best 7 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 7 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 7 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 7 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5156 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nFrame is 0x30 vs target 0x28 (one 8-byte slot too many). Tried: removing temp_v0 (score 7 kept), removing sp20 copy (9), removing temp_a2 (524, folds 0xD8 offset), removing do-while fence (522), reordering locals (9), block-scoped vtable pointer (9), reusing one local for vtable pointer (9). Best 7 = saved C with first_arg, temp_v0_3/4 removed and temp_v0 inlined into the field store.",
-  "by": "manual-6ec305117353409d",
-  "created_at": 1796581436.294503,
-  "score_before": 7,
-  "score_after": 7
  },
  {
   "function": "func_8022D3F0",
@@ -6581,5 +6556,30 @@
   "created_at": 1796580754.348743,
   "score_before": 3,
   "score_after": 3
+ },
+ {
+  "function": "func_8028BF84",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 18 differing rows (1 register, 9 stack, 2 branch target, 1 operand, 2 reordered, 2 inserted, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x28\nCandidate: addiu $sp, $sp, -0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x28 | C: addiu $sp, $sp, -0x38\n  = sw $ra, 0x1c($sp)\n  = sw $s0, 0x18($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 402 (rev 38c6980e4ebe69017f7d), essentially identical codegen to func_8028BAB4's issue. Apply the same fixes: arg0/temp_a2/sp20 must be `s8 *` so the indirect call's `s16 field + pointer` compiles; fnptr1 `(s8*,s32,s8*)`, fnptr2/3 `(s8*,s32)`; externs `void func_8021ACB0(s32,s32); void func_8021B838(s32,s32); s32 func_8021BA90(void); void func_80231A24(s32,...); void func_802D378C(void*); void func_80318E00(void*,f32)`. Adding one UNUSED `s8 *first_arg;` local improved 404 -> 402 by fixing the a2 spill offset 0x24 -> 0x20 (matching target). Remaining: frame 0x40 vs target 0x28; `lw $v0,0x27c($s0)` vs target `lw $v0,0xd8($a2)`; `addu $a0,$t6,$s0; addiu $a0,$a0,0x1a4` vs target single `addu $a0,$t6,$a2`; two bnel branch targets off by 4 (consequence). MEASURED frame-size trend: 7 named locals -> 0x40; 4 locals (v,a,p,q) -> 0x38; target 0x28. Fewer locals shrink the frame, so try progressively fewer locals while preserving the spill-offset sweet spot. Inert/negative: u32/s32/array-index/struct expression barriers, register hints, fnptr-in-a-local (1287, much worse), prototype reverts, ido-5.3, all flag variants. Next step: find the local-count/declaration combination that yields frame 0x28 and keeps `sw $a2,0x20($sp)`.",
+  "by": "opencode-big-pickle-2",
+  "created_at": 1795353467.6047459,
+  "score_before": 404,
+  "score_after": 402,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:139c446679ff40dc68f808d524cf55e0153c124c4ce13a0a263d0cd81cddaca0"
+ },
+ {
+  "function": "func_8028BF84",
+  "text": "Small-model attempt at func_8028BF84: 14 tries.\n  best 7 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 7 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 7 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 7 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5156 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nFrame is 0x30 vs target 0x28 (one 8-byte slot too many). Tried: removing temp_v0 (score 7 kept), removing sp20 copy (9), removing temp_a2 (524, folds 0xD8 offset), removing do-while fence (522), reordering locals (9), block-scoped vtable pointer (9), reusing one local for vtable pointer (9). Best 7 = saved C with first_arg, temp_v0_3/4 removed and temp_v0 inlined into the field store.",
+  "by": "manual-6ec305117353409d",
+  "created_at": 1796581436.283794,
+  "score_before": 7,
+  "score_after": 7
+ },
+ {
+  "function": "func_8028BF84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8028BF84: 14 tries.\n  best 7 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 7 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 7 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 7 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5156 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nFrame is 0x30 vs target 0x28 (one 8-byte slot too many). Tried: removing temp_v0 (score 7 kept), removing sp20 copy (9), removing temp_a2 (524, folds 0xD8 offset), removing do-while fence (522), reordering locals (9), block-scoped vtable pointer (9), reusing one local for vtable pointer (9). Best 7 = saved C with first_arg, temp_v0_3/4 removed and temp_v0 inlined into the field store.",
+  "by": "manual-6ec305117353409d",
+  "created_at": 1796581436.294503,
+  "score_before": 7,
+  "score_after": 7
  }
 ]
