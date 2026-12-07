@@ -6581,5 +6581,14 @@
   "score_before": 14,
   "score_after": 8,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc5ef140155f7eb678828eb3c9ef3593953215f937fb8c1e9377410255c4da51"
+ },
+ {
+  "function": "func_802E7E68",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 3; 3 differing rows (3 register; advisory).\nTarget: sltu $t6, $zero, $v1\nCandidate: sltu $v0, $zero, $v1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $ra, 0x14($sp)\n  = lbu $v1, 0x968($a0)\nr T: sltu $t6, $zero, $v1 | C: sltu $v0, $zero, $v1\nr T: beqz $t6, 0x24 | C: beqz $v0, 0x24\nr T: move $v1, $t6 | C: move $v1, $v0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest candidate 7ef9d895febb6f6fab2d (score 15, only register diff). Source: s32 func(u8 *arg0){ s32 temp_t6; s32 var_v1; var_v1 = arg0[0x968]; temp_t6 = var_v1 != 0; var_v1 = temp_t6; if (temp_t6 != 0) { var_v1 = func_803034F8(arg0+0xA54) != 0; } return var_v1 & 0xFF; }. Target wants temp in t6 (sltu t6,zero,v1; beqz t6; move v1,t6); ours uses v0. Tried: try_local_repairs (declaration_order, signedness, casts etc.) no change; swapping decl order / u8 temp / u32 temp gave 310 or 410. Next step: find a way to make the temp live in t6 (e.g. temp used only in the branch, or a call-free scope).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796601824.427083,
+  "score_before": 410,
+  "score_after": 15,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:57ca8b4fe70f7bb7578dc7b4bc6e9f9c7687530ad808981660ae8100c70b8f65"
  }
 ]
