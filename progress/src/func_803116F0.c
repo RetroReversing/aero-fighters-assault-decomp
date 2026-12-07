@@ -10,5 +10,6 @@ f32 func_803116F0(s8 *arg0) {
             ptr += 4;
         } while (__repair_loop_limit = (u32)(arg0 + count * 4), (u32)ptr < __repair_loop_limit);
     }
-    return sum + *(f32 *)(arg0 + 0x284);
+    sum += *(f32 *)(arg0 + 0x284);
+    return sum;
 }

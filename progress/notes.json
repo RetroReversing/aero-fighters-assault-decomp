@@ -4154,15 +4154,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
  },
  {
-  "function": "func_803116F0",
-  "text": "Best 165 (revision 70d667725ef8a142e201, the clean loop: sum over ptr from arg0 to arg0+count*4 with lwc1 0x2AC, then sum + f(0x284)). Remaining: target computes the final add.s into $f2 (add.s $f2,$f2,$f6) and then mov.s $f0,$f2; ours does add.s $f0,$f6,$f2 with no mov. Tried: named return local `f32 ret` (165, no change). Next step: try `sum = sum + *(f32*)(arg0+0x284); return sum;` so the accumulator itself is returned, which should reuse $f2 and emit the mov.s.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796590384.385992,
-  "score_before": 205,
-  "score_after": 165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422268f50fbe5dfc5c89fc5e237f743acfa0b60ba04f85e4721636878f6ed13d"
- },
- {
   "function": "func_80302EE0",
   "text": "Not matched. Clean rewrite (var_a0 = arg0 & 0xFF; if (var_a0 != 0 || (temp = SystemHeap_Malloc(0x1C)) != 0) { var_a0 = temp; func_80302F68(var_a0, arg1); } return var_a0;) scores 953, worse than saved 200. Target frame is 0x18 with sw $ra at 0x14, arg1 saved at 0x1C, and the result is reloaded from 0x18; our frame is 0x20. Target has no separate andi before the null test: it tests a0 directly (bnez $a0). Next step: take the saved-best (200) source via get_candidate(base=\"saved_best\") and adjust only the frame size (drop the andi / use arg0 directly in the null test) before further rewrites.",
   "by": "api-claude-haiku-5-5-20",
@@ -7307,5 +7298,14 @@
   "score_before": 2325,
   "score_after": 305,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6e7415d2a1b7ace9f349bfdd8ecc720264a4677dab4c6ebd0d3ba52edf1ce23"
+ },
+ {
+  "function": "func_803116F0",
+  "text": "Best 165 (revision 70d667725ef8a142e201, the clean loop: sum over ptr from arg0 to arg0+count*4 with lwc1 0x2AC, then sum + f(0x284)). Remaining: target computes the final add.s into $f2 (add.s $f2,$f2,$f6) and then mov.s $f0,$f2; ours does add.s $f0,$f6,$f2 with no mov. Tried: named return local `f32 ret` (165, no change). Next step: try `sum = sum + *(f32*)(arg0+0x284); return sum;` so the accumulator itself is returned, which should reuse $f2 and emit the mov.s.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796590384.385992,
+  "score_before": 205,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422268f50fbe5dfc5c89fc5e237f743acfa0b60ba04f85e4721636878f6ed13d"
  }
 ]
