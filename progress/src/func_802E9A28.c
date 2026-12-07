@@ -18,8 +18,10 @@ extern f32 m2c_fbits;
 
 void func_802E9A28(u8 *arg0) {
     void *temp_v0;
+    M2C_UNK *temp;
 
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0xB4);
+    temp = M2C_FIELD(arg0, M2C_UNK **, 0xB4);
+    temp_v0 = temp;
     M2C_FIELD(arg0, s16 *, 0x274) = 0;
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0x54)(M2C_FIELD(temp_v0, s16 *, 0x50) + arg0 + 4, 0);
+    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, f32), 0x54)(M2C_FIELD(temp_v0, s16 *, 0x50) + arg0 + 4, 0.0f);
 }
