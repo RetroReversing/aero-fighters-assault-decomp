@@ -1127,15 +1127,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:e0ae5926f24c350ea355fbbaca0b3400819ef7a8e302cdcf8644ec203fcafbd0"
  },
  {
-  "function": "func_80287580",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 19 differing rows (12 register, 7 stack; advisory).\nTarget: addiu $sp, $sp, -0x70\nCandidate: addiu $sp, $sp, -0x88\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x70 | C: addiu $sp, $sp, -0x88\n  = sw $ra, 0x1c($sp)\n  = sw $s1, 0x18($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 67, revision efe2aee3b8cf85727e56 (f32 sp30[0x10] at sp+0x48, sp30[14]=31.0f, (s8*) casts on arg0 ptr math). Body is essentially complete (91 insns each); only 12 register diffs (target uses $v0 for repeated 0x27C/0x1A0 pointer loads, ours uses $v1) + 7 stack diffs. Frame -0x88 vs target -0x70; matrix base sp+0x48 vs target sp+0x30 (store sp+0x80 vs target sp+0x68); arg2 spill 0x90 vs 0x78. Tried with NO placement change: struct Mtx4 wrapper, s32[0x10], char[0x40], f32[0xE], inlining temp_v0/temp_v0_5, casting store via s32*, try_local_repairs stack families (none applicable), search_flags (O2/O3 both 67, O1 far worse). Same 16-byte-alignment placement issue seen in func_80287430 (sp28@0x30 vs 0x28). Next step: find why IDO places this 0x40 local at a 16-byte-aligned offset 0x18 too high here (or 8 too high there); possibly a different original local shape or a compiler setting for this unit.",
-  "by": "opencode-big-pickle-3",
-  "created_at": 1795347287.022272,
-  "score_before": 426,
-  "score_after": 67,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:2059b8f773b3cbb06d0bbf75170dc785a60056d1e2c62bf68140d601785f4185"
- },
- {
   "function": "func_80287824",
   "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 19 differing rows (1 opcode, 8 register, 6 stack, 2 operand, 2 reordered; advisory).\nTarget: addiu $sp, $sp, -0x38\nCandidate: addiu $sp, $sp, -0x48\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x38 | C: addiu $sp, $sp, -0x48\n  = mtc1 $a2, $f12\n  = sw $ra, 0x24($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 326 (96.3%), 89 insns, revision dce5f9fcee3c73a252b5. Key findings: (1) func_80287E54 must be declared (f32, s32) \u2014 2 args, else an extra a2 arg appears; (2) keep 1.0f in a local `var_fone` reused for stores, the divide and `(s32)(var_fone * 255.0f)` \u2014 needed the saved float register and runtime 1*255 computation; (3) UnkFunc24 (offset 0x24) 3rd param must be f32 (avoids a spill, emits mfc1); (4) func_80287DF8 must be declared (s8*, f32) and called with literal 7.0f (emits the mfc1 raw-bits pass); (5) s8 *volatile temp_v1 reproduces the sw/lw spill pair, moving `arg0[7]=0;` after the 0x60 store improved 931->751. Remaining: frame 0x48 vs target 0x38, spill 0x2c vs 0x28, `move $a1,$zero` vs `addiu $a1,$zero,0`, c.eq.s operand order, lui %hi(D_8033E910) placement, and a chain of temp-register shifts (v1/t7/t8/t1). Next step: try to obtain the spill with a non-volatile construct at 0x28 (target frame 0x38 implies 16 fewer bytes than volatile gives).",
   "by": "opencode-big-pickle-2",
@@ -4636,22 +4627,6 @@
   "score_after": 20
  },
  {
-  "function": "func_80287580",
-  "text": "Small-model attempt at func_80287580: 14 tries.\n  best 52 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 52 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 52 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 52 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 6590 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nMatched frame size and matrix offset (0x70, sp30 at 0x30) by one shared pointer temp and dropping temp_v0; left 12 regalloc rows: target keeps the 0x27C/0x1A0 pointer in v0, ours in v1. Tried: s8*/s32/void* pointer type, declaration order, void return on func_8021B838, pointer load after s1 store, first return in the shared temp: all still v1.",
-  "by": "manual-071f2c08d0c041f5",
-  "created_at": 1796585939.194759,
-  "score_before": 52,
-  "score_after": 52
- },
- {
-  "function": "func_80287580",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80287580: 14 tries.\n  best 52 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 52 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 52 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 52 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 6590 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nMatched frame size and matrix offset (0x70, sp30 at 0x30) by one shared pointer temp and dropping temp_v0; left 12 regalloc rows: target keeps the 0x27C/0x1A0 pointer in v0, ours in v1. Tried: s8*/s32/void* pointer type, declaration order, void return on func_8021B838, pointer load after s1 store, first return in the shared temp: all still v1.",
-  "by": "manual-071f2c08d0c041f5",
-  "created_at": 1796585939.207897,
-  "score_before": 52,
-  "score_after": 52
- },
- {
   "function": "func_802AB0D4",
   "text": "claude-feadf1: struct rewrite (Mgr{objs[4] at 0x67AC,u8 n}, Obj{u8 b4 at 4, VT* at 0xB8}, VT{s16 o48; fn f4C}) reaches the same 15 cleanly; vtable pointer always gets $v0 (target $v1). No change from: void/s32 call return, u8/s32/u16 count locals (u8 swaps n into $v1: 35), decl orders (24), block-scoped/named vt/off/fn locals, cfront __mptr entries, base subobject at +8, pointer walks, comma forms, fences on each statement, register, flags -mips1/-g3/-O3/ido-5.3. prove_chain all (+combine 2): nothing. See docs/learnings/finding/ido-discarded-indirect-call-void-return.md.",
   "by": "manual-41ea7413561944a8",
@@ -6554,5 +6529,30 @@
   "created_at": 1796591210.310722,
   "score_before": 38,
   "score_after": 38
+ },
+ {
+  "function": "func_80287580",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 19 differing rows (12 register, 7 stack; advisory).\nTarget: addiu $sp, $sp, -0x70\nCandidate: addiu $sp, $sp, -0x88\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x70 | C: addiu $sp, $sp, -0x88\n  = sw $ra, 0x1c($sp)\n  = sw $s1, 0x18($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 67, revision efe2aee3b8cf85727e56 (f32 sp30[0x10] at sp+0x48, sp30[14]=31.0f, (s8*) casts on arg0 ptr math). Body is essentially complete (91 insns each); only 12 register diffs (target uses $v0 for repeated 0x27C/0x1A0 pointer loads, ours uses $v1) + 7 stack diffs. Frame -0x88 vs target -0x70; matrix base sp+0x48 vs target sp+0x30 (store sp+0x80 vs target sp+0x68); arg2 spill 0x90 vs 0x78. Tried with NO placement change: struct Mtx4 wrapper, s32[0x10], char[0x40], f32[0xE], inlining temp_v0/temp_v0_5, casting store via s32*, try_local_repairs stack families (none applicable), search_flags (O2/O3 both 67, O1 far worse). Same 16-byte-alignment placement issue seen in func_80287430 (sp28@0x30 vs 0x28). Next step: find why IDO places this 0x40 local at a 16-byte-aligned offset 0x18 too high here (or 8 too high there); possibly a different original local shape or a compiler setting for this unit.",
+  "by": "opencode-big-pickle-3",
+  "created_at": 1795347287.022272,
+  "score_before": 426,
+  "score_after": 67,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:2059b8f773b3cbb06d0bbf75170dc785a60056d1e2c62bf68140d601785f4185"
+ },
+ {
+  "function": "func_80287580",
+  "text": "Small-model attempt at func_80287580: 14 tries.\n  best 52 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 52 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 52 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 52 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 6590 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nMatched frame size and matrix offset (0x70, sp30 at 0x30) by one shared pointer temp and dropping temp_v0; left 12 regalloc rows: target keeps the 0x27C/0x1A0 pointer in v0, ours in v1. Tried: s8*/s32/void* pointer type, declaration order, void return on func_8021B838, pointer load after s1 store, first return in the shared temp: all still v1.",
+  "by": "manual-071f2c08d0c041f5",
+  "created_at": 1796585939.194759,
+  "score_before": 52,
+  "score_after": 52
+ },
+ {
+  "function": "func_80287580",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80287580: 14 tries.\n  best 52 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 52 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 52 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 52 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 6590 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nMatched frame size and matrix offset (0x70, sp30 at 0x30) by one shared pointer temp and dropping temp_v0; left 12 regalloc rows: target keeps the 0x27C/0x1A0 pointer in v0, ours in v1. Tried: s8*/s32/void* pointer type, declaration order, void return on func_8021B838, pointer load after s1 store, first return in the shared temp: all still v1.",
+  "by": "manual-071f2c08d0c041f5",
+  "created_at": 1796585939.207897,
+  "score_before": 52,
+  "score_after": 52
  }
 ]
