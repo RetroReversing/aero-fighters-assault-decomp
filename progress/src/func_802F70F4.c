@@ -1,0 +1,14 @@
+void *SystemHeap_Malloc(s32);
+s32 func_803031A4(s32, void *);
+extern s32 D_8033FC10;
+
+void *func_802F70F4(void *arg0)
+{
+    if (arg0 != NULL || (arg0 = SystemHeap_Malloc(0x1E4)) != NULL) {
+        func_803031A4((s32)arg0 + 0x180, arg0);
+        *((s8 *)((char *)arg0 + 0xBC)) = 0;
+        *((s32 *)((char *)arg0 + 0x114)) = -1;
+        *((s32 *)((char *)arg0 + 0xA0)) = 0;
+    }
+    return arg0;
+}
