@@ -1,3 +1,4 @@
+/* adapted from similar verified C in func_802DAB10 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,23 +20,15 @@ s32 func_80305E10(s32, M2C_UNK, M2C_UNK);           /* extern */
 s32 func_80305E70(s32);                             /* extern */
 extern s32 D_8032B734;
 
-void func_802DABD0(u8 *arg0, s32 arg1) {
-int *__repair_home1 = &arg1;
-
+void func_802DABD0(u8 *arg0, u8 arg1) {
     s32 temp_a3;
-    void *temp_a1;
-    int temp;
 
-    if (M2C_FIELD(arg0, u8 *, 0xB9) != 0xFF) {
-        int temp2;
-        temp2 = *__repair_home1;
-        temp = temp2 & 0xFF;
-        if (temp) {
+    if (arg0[0xB9] != 0xFF) {
+        if (arg1) {
             temp_a3 = func_80305E10(func_80305E70(M2C_FIELD(arg0, s32 *, 0x14)), 0x190, 0);
-            temp_a1 = arg0 + 0xC4;
-            if (M2C_FIELD(arg0, u8 *, 0x24) == 0) {
-                if (func_803021B8(D_8032B734 + 0x8F4, temp_a1, M2C_FIELD(arg0, u8 *, 0xB9), temp_a3, 8) != 0) {
-                    func_803026EC(D_8032B734 + 0x8F4, temp_a1, 0);
+            if (arg0[0x24] == 0) {
+                if (func_803021B8(D_8032B734 + 0x8F4, arg0 + 0xC4, arg0[0xB9], temp_a3, 8) != 0) {
+                    func_803026EC(D_8032B734 + 0x8F4, arg0 + 0xC4, 0);
                 }
             }
         } else {
