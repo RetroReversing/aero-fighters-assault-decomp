@@ -4737,15 +4737,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc5a1aaa13e188cdd1269cc606f81eb990817594e452cc44556fcf6ae1f26e42"
  },
  {
-  "function": "func_8029ED40",
-  "text": "Best 122 (rev 687574d693370e9986ee): `s32 func_8029ED40(s32 arg0){ s32 var_s0; var_s0=arg0; if ((arg0!=0)||((var_s0=SystemHeap_Malloc(0x1394))!=0)) { SystemHeap_RunBlockFunc8(var_s0,0xA,0x1DC,&func_8031FD00); SystemHeap_RunBlockFunc8(var_s0+0x1298,0xA,0xC,(s32*)func_8028A440); SystemHeap_RunBlockFunc8(var_s0+0x1310,0xA,0xC,(s32*)func_8028A440);} return var_s0; }`. Same shape as func_802B3500 (prologue: target does sw s0 / move s0,a0 / bnez / sw ra in delay slot; ours hoists sw ra). Frame is 0x28 in target but our ours is 0x28 with a3 spill at 0x20 vs target 0x24: one extra word of locals is needed. Adding temp_v0 gives frame 0x30 (wrong). Next step: find the 4-byte extra local (maybe a temp for the malloc result or a function-pointer local) that keeps frame 0x28 and moves spill to 0x24.\nadded temp_v0 local (frame 0x30, no gain)\nframe grows to 0x30; spill still wrong",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796598894.304675,
-  "score_before": 122,
-  "score_after": 122,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:815099860cef5f96c3a9cfba7e6bac0291406ca01d12fe8f81733e1112660067"
- },
- {
   "function": "func_80295C30",
   "text": "Best 120 (rev ab000577601823a32477): `void *func_80295C30(void *arg0){ u8 *var_s0; var_s0=arg0; if ((arg0!=NULL)||((var_s0=SystemHeap_Malloc(0x5B54))!=0)) { func_803085E8(var_s0); *(s32*)(var_s0+0x6C)=(s32)&D_8033FC50; func_80307418(var_s0+0x70); func_802CD8F0(var_s0+0xE80); func_8029C0AC(var_s0+0x152C); SystemHeap_RunBlockFunc8(var_s0+0x2A58,8,0x618,&func_802A0378); *(s32*)(var_s0+0x5B44)=-1; } return var_s0; }`. Body matches. Only remaining diff is the same prologue scheduling as func_802B3500: target has `move s0,a0` as a separate instruction BEFORE `bnez a0`, with `sw ra` in the bnez delay slot; ours puts move in bnez delay slot and sw ra in prologue. Tried: var_s0==NULL nested-if form (560), var_s0 in the || lhs (120, same). Next step: a source form where var_s0 is assigned before the test and the test is on a different value (e.g., a temp copy of arg0 used only in the branch).\nnested if on var_s0 == NULL with malloc; || with var_s0 lhs\nnested-if 560 (worse); var_s0 lhs 120 (same)",
   "by": "api-claude-haiku-5-5-20",
@@ -17658,5 +17649,14 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:208088a86bf4f91a702763574438595c59f79f4b1676b6ea6d60b95ec83a82bc"
+ },
+ {
+  "function": "func_8029ED40",
+  "text": "Best 122 (rev 687574d693370e9986ee): `s32 func_8029ED40(s32 arg0){ s32 var_s0; var_s0=arg0; if ((arg0!=0)||((var_s0=SystemHeap_Malloc(0x1394))!=0)) { SystemHeap_RunBlockFunc8(var_s0,0xA,0x1DC,&func_8031FD00); SystemHeap_RunBlockFunc8(var_s0+0x1298,0xA,0xC,(s32*)func_8028A440); SystemHeap_RunBlockFunc8(var_s0+0x1310,0xA,0xC,(s32*)func_8028A440);} return var_s0; }`. Same shape as func_802B3500 (prologue: target does sw s0 / move s0,a0 / bnez / sw ra in delay slot; ours hoists sw ra). Frame is 0x28 in target but our ours is 0x28 with a3 spill at 0x20 vs target 0x24: one extra word of locals is needed. Adding temp_v0 gives frame 0x30 (wrong). Next step: find the 4-byte extra local (maybe a temp for the malloc result or a function-pointer local) that keeps frame 0x28 and moves spill to 0x24.\nadded temp_v0 local (frame 0x30, no gain)\nframe grows to 0x30; spill still wrong",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796598894.304675,
+  "score_before": 122,
+  "score_after": 122,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:815099860cef5f96c3a9cfba7e6bac0291406ca01d12fe8f81733e1112660067"
  }
 ]
