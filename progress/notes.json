@@ -1440,15 +1440,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b8ed217c02cd1a2fb42db8031a75f4260986ca38c9d4e32a2f187d57577a0c3"
  },
  {
-  "function": "func_8029DB34",
-  "text": "Only 1 of 18 insns differs: target addiu $a1,$zero,0 vs candidate or $a1,$zero,$zero (move). ~20 C variants/flags/layout probes all identical, score 200. Matched twins func_802E9E14/8028939C emit or(move) for literal-0 s32 arg. Need a different source construct.\ntypes void*/s32/s16/u16/u8, cast/folded/local zeros, donor-style cast, one-line body, pointer_block_scope\nAll identical: only diff addiu vs or(move) on a1; score 200 throughout",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795350422.6915221,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9298ca1e7d17fafaf06166638ad65345b996ff0b95a7488754f1b4814175d827"
- },
- {
   "function": "func_803173C4",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 10 differing rows (10 stack; advisory).\nTarget: addiu $sp, $sp, -0xa8\nCandidate: addiu $sp, $sp, -0xc0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0xa8 | C: addiu $sp, $sp, -0xc0\n  = sw $ra, 0x14($sp)\ns T: sw $a1, 0xac($sp) | C: sw $a1, 0xc4($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNEAR-MATCH score 10 (99.7%) \u2014 opencode-hy4-flash-free-2. Source that achieved it: replace the two `s32 sp68/sp28` locals with two 64-byte structs (`typedef struct { s32 data[16]; } UnkBuf; UnkBuf sp68; UnkBuf sp28;`), declare `f32 func_802CF734(s32 *arg0, s32 *arg1)`, call the two function pointers DIRECTLY as `(*(void (**)(...))((u8*)temp_v0 + 0x14))(call_arg, &sp68, arg0);` (this produces `lw t9,0x14($v0); jalr $t9` instead of the candidate's a3/a2), and pass `&sp68.data[0], &sp28.data[0]` to func_802CF734 (target passes ADDRESSES, not the s32 values). That fixes 27 of 37 rows at once (427 \u2192 10). REMAINING: only 10 stack-offset rows. Target frame -0xA8, ra 0x14, a1 spill 0xAC, a2 spill 0xA8, buffers at 0x28 and 0x68. Candidate frame -0xB0, a1 0xB4, a2 0xB0, buffers at 0x20 and 0x60. Everything is exactly 8 bytes too low, and the frame is 8 too big. The gap after ra is 8 bytes in the candidate (0x18-0x1F) vs 16 in the target (0x18-0x27). Adding an 8-byte dummy local (`s64 pad;` or `s32 pad[2];`) grows the frame to -0xB8 and shifts only the a-spills, NOT the buffers \u2014 so that is not the fix. Also tried: single `s32 buf[32]` with `&buf[16]`/`&buf[0]`, struct\u2192union, s32 data[17], `&sp68` instead of `&sp68.data[0]` \u2014 all give the identical instruction stream (score 10). NEXT STEP: find what makes IDO place the two 64-byte locals at 0x28/0x68 with frame 0xA8 instead of 0x20/0x60 with frame 0xB0; likely a declaration-order change (try declaring sp28 before sp68) or the real struct type/alignment from the original unit. Saved best revision 30ddc0f20457bd609a39.",
   "by": "opencode-hy4-flash-free-2",
@@ -4151,15 +4142,6 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa365252552bb90639471f998ccb8b94d4658bc3efe4cdb2365d51d13273c33"
- },
- {
-  "function": "func_8029DB34",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796588152.445775,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9298ca1e7d17fafaf06166638ad65345b996ff0b95a7488754f1b4814175d827"
  },
  {
   "function": "func_80309F58",
@@ -7150,5 +7132,23 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9759c04531600668d956abb6fbebc9393510844472c391fb9471a6ee24f417b3"
+ },
+ {
+  "function": "func_8029DB34",
+  "text": "Only 1 of 18 insns differs: target addiu $a1,$zero,0 vs candidate or $a1,$zero,$zero (move). ~20 C variants/flags/layout probes all identical, score 200. Matched twins func_802E9E14/8028939C emit or(move) for literal-0 s32 arg. Need a different source construct.\ntypes void*/s32/s16/u16/u8, cast/folded/local zeros, donor-style cast, one-line body, pointer_block_scope\nAll identical: only diff addiu vs or(move) on a1; score 200 throughout",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795350422.6915221,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9298ca1e7d17fafaf06166638ad65345b996ff0b95a7488754f1b4814175d827"
+ },
+ {
+  "function": "func_8029DB34",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796588152.445775,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9298ca1e7d17fafaf06166638ad65345b996ff0b95a7488754f1b4814175d827"
  }
 ]
