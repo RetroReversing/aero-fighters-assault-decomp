@@ -1,0 +1,37 @@
+#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#line 1 "func.c"
+s32 func_8022B2F4(s32, s32);
+s32 func_8022B374(s32 *);
+s32 func_8022B80C(s32, s32);
+s32 func_80231A24(s32 *);
+extern s32 D_802540D0;
+extern s32 D_80275E78;
+extern u32 D_80275ED0;
+extern u32 D_80275F7C[];
+extern u32 D_80275F80[];
+extern s32 D_80275F88;
+
+s32 func_8022B948(s32 arg0, s32 arg1) {
+    s32 sp24;
+    u32 temp_t2;
+
+    sp24 = ((D_80275F7C[0] + arg1) - 1) & ~(arg1 - 1);
+    if (D_80275F88 != 0) {
+        return func_8022B80C(arg0, arg1);
+    }
+    if (func_8022B2F4(sp24, arg0) == 0) {
+        sp24 += arg0;
+        func_8022B374(&sp24);
+    }
+    temp_t2 = sp24 + arg0;
+    D_80275F7C[0] = temp_t2;
+    if (D_80275F7C[0] >= D_80275F80[0]) {
+        do { func_80231A24(&D_802540D0); } while (0);
+        D_80275F7C[0] = D_80275ED0;
+        D_80275F88 += arg0;
+        D_80275E78 = 0;
+        return func_8022B80C(arg0, arg1);
+    }
+    return sp24;
+}
+
