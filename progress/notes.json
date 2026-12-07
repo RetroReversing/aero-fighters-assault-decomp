@@ -4138,15 +4138,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
  },
  {
-  "function": "func_80302EE0",
-  "text": "Not matched. Clean rewrite (var_a0 = arg0 & 0xFF; if (var_a0 != 0 || (temp = SystemHeap_Malloc(0x1C)) != 0) { var_a0 = temp; func_80302F68(var_a0, arg1); } return var_a0;) scores 953, worse than saved 200. Target frame is 0x18 with sw $ra at 0x14, arg1 saved at 0x1C, and the result is reloaded from 0x18; our frame is 0x20. Target has no separate andi before the null test: it tests a0 directly (bnez $a0). Next step: take the saved-best (200) source via get_candidate(base=\"saved_best\") and adjust only the frame size (drop the andi / use arg0 directly in the null test) before further rewrites.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796590473.556155,
-  "score_before": 290,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:733e8580e197c5d05a194a31f8f798cf462aac15adcdf1bc6640c2c37067f469"
- },
- {
   "function": "func_8031C324",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session capacity reached). Inherited draft has undefined D_8034779C (declared extern f32 here, check the data type) and an `if (1)` wrapper that should be removed. Next step: compile a clean version of the 5 stores (0xC0 f32 0, 0xE8 s16 0, 0xEA s8 1, 0xCC f32 0 via temp_a0=arg0+4, 0xC4 f32 D_8034779C) then math_mtx4Identity(), and compare the frame/order.",
   "by": "api-claude-haiku-5-5-20",
@@ -7331,5 +7322,23 @@
   "score_before": 235,
   "score_after": 235,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1979287e6e71f7660d3a5b1dec6f5b6a8a0dc6c711e486f0d33aa37175dd3db8"
+ },
+ {
+  "function": "func_80302EE0",
+  "text": "Not matched. Clean rewrite (var_a0 = arg0 & 0xFF; if (var_a0 != 0 || (temp = SystemHeap_Malloc(0x1C)) != 0) { var_a0 = temp; func_80302F68(var_a0, arg1); } return var_a0;) scores 953, worse than saved 200. Target frame is 0x18 with sw $ra at 0x14, arg1 saved at 0x1C, and the result is reloaded from 0x18; our frame is 0x20. Target has no separate andi before the null test: it tests a0 directly (bnez $a0). Next step: take the saved-best (200) source via get_candidate(base=\"saved_best\") and adjust only the frame size (drop the andi / use arg0 directly in the null test) before further rewrites.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796590473.556155,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:733e8580e197c5d05a194a31f8f798cf462aac15adcdf1bc6640c2c37067f469"
+ },
+ {
+  "function": "func_80302EE0",
+  "text": "Not matched. Current best 690 (revision 8f5c212ce1819d1fc9e2, the `arg0 = arg0 & 0xFF;` version with stack frame 0x20) vs saved best 100 (use get_candidate saved_best). Target frame is 0x18 (sw ra 0x14, sw a1 0x1c) with no andi before the bnez on a0. Tried this session: dropping the andi line (1548-worse/845), u8 arg0 param (845 or worse), extra unused s32 local (690, no change). Next step: restore saved_best and try a form whose frame is 0x18: a single s32 temp for the return value (the target reloads 0x18($sp) for the result), and check whether arg1 must be spilled at 0x1c by keeping it live across the malloc call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796673745.554591,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:733e8580e197c5d05a194a31f8f798cf462aac15adcdf1bc6640c2c37067f469"
  }
 ]
