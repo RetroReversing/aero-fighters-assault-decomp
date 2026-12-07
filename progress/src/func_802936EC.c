@@ -30,18 +30,23 @@ extern M2C_UNK D_8032399C;
 extern M2C_UNK D_803239A8;
 extern M2C_UNK D_803239C0;
 
+#define PRINT(x, y, s) do { func_8021E87C(x, y, s); } while (0)
+
 void func_802936EC(void *arg0) {
+    s32 x;
 
     func_80309D6C(0, 0, 0, 0xFF);
     func_8023413C(M2C_FIELD(arg0, s32 *, 0x7C));
     func_8023413C(M2C_FIELD(arg0, s32 *, 0x80));
     func_8021E66C(2);
     update_rgba(0xFF, 0xFF, 0xFF, M2C_FIELD(arg0, u8 *, 0x7B));
-    func_8021E87C(func_802CE2E0(&D_8032396C, 0, 0x140), 0x28, &D_8032396C);
-    func_8021E87C(0x50, 0x1E, &D_80323984);
-    func_8021E87C(func_8021E83C(&D_80323984) + 0x55, 0x1E, &D_8032399C);
-    func_8021E87C(0x55, 0x14, &D_803239A8);
-    func_8021E87C(func_8021E83C(&D_803239A8) + 0x55, 0x14, &D_803239C0);
+    PRINT(func_802CE2E0(&D_8032396C, 0, 0x140), 0x28, &D_8032396C);
+    PRINT(0x50, 0x1E, &D_80323984);
+    x = func_8021E83C(&D_80323984) + 0x55;
+    PRINT(x, 0x1E, &D_8032399C);
+    PRINT(0x55, 0x14, &D_803239A8);
+    x = func_8021E83C(&D_803239A8) + 0x55;
+    PRINT(x, 0x14, &D_803239C0);
     if (M2C_FIELD(arg0, f32 *, 0x8C) >= 254.0f) {
         f32 temp = M2C_FIELD(arg0, f32 *, 0x84);
         M2C_FIELD(arg0, s8 *, 0x9C) = 1;
