@@ -7081,5 +7081,14 @@
   "created_at": 1796662144.1949508,
   "score_before": 245,
   "score_after": 50
+ },
+ {
+  "function": "func_80300D94",
+  "text": "Best candidate 557e4905347607ba398a scores 500 (96.7%). Uses inline (s8*)*(s32*)(arg0+0x14)+0x8F4 per call (no p local; a local gives wrong regs), float args as s32 for func_802AFEF0 (a2,a3 are lw integer loads) and f32 for 5th, 0x3D4CCCCD/0x3F800000 as integer constants. Only remaining diff: first branch. Target is `beq $v0,0xA` jumping OUT-OF-LINE to the 0xA block (which follows the 0xB-check and its `b END`), while mine falls through into the 0xA block (bne). Tried and worse: `if(t!=0xA){B-check}else{A}` (2425), `if(t==0xA){A}else if(t==0xB){body}` (1310), `if(t!=0xA){if(t!=0xB){}else if..}else{A}` (2425), branch_orientation local repair on the 0xA if (720 or 2425). Next step: try a structure where the 0xA block is an else-branch containing an extra nested condition, or try the saved-best draft with the 0x78 check written as `if (temp_v0_2 == 0xA) { if (f>=2.5f) ... }` with the else containing both the 0xB-check and its body in a single `if (t == 0xB && f >= 11.0f)`.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796652130.5642729,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:989860949355bdd353ad114008545c9f0d236d49a007ae8ec1ef1a51df4d16c4"
  }
 ]
