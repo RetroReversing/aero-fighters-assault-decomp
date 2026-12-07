@@ -5507,15 +5507,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:17105c7a06550d199850b811f9a352ab473b8622eb4681d051a234503941d853"
  },
  {
-  "function": "func_802FA368",
-  "text": "Best 290 (revision e755ba05e8da91d5f48e): `void func_802FA368(u8 *arg0, s16 arg1)`, loop `s32 i=0; u8 *p=arg0; do { if (arg1 == *(s16*)(p+8)) { s32 sp1C=i; func_80231A24(D_80328E3C-as-void-array, arg1, arg0); func_802F9214(*(s32*)((u8*)arg0+sp1C*4)); return; } i++; p+=2; } while (i != 2);`. Remaining: target does `sll t6,a1,16; sra a1,t6,16` (sign-extend arg1 via temp t6, spill arg1 to 0x24) and then `lh t8,8(v1)` with v0 as loop counter; ours does in-place sll on a1 and loop regs v0/v1 swapped. Tried: swapping decl order, `< 2` vs `!= 2`, compare-order flip (worse 292), s32 arg1 signature (465-845), (s16) cast in call, local_list/temps via try_local_repairs (all 290 or worse). Next step: write the sign-extension as a separate s16 local initialized from arg1 used for the comparison (so the sra lands in a1 via temp) and check the register of the lh base (v1 vs v0).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796605398.943323,
-  "score_before": 670,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0a96043604d54bdb62bfe83b421382ad7368bfa05f2d6ce55c893a995071451c"
- },
- {
   "function": "func_802FA148",
   "text": "Best 595 (revision 1d12321dd892038a8dc8): loop form `s16 var_a2=-1; u8 *p=arg0; s32 i=0; do { if (arg1 == *(s16*)(p+8)) { var_a2=(s16)i; break; } i++; p+=2; } while (i!=2); if (var_a2==-1) { func_80231A24(D_80328DCC, arg1, var_a2, arg0); return; } func_802F91D4(*(s32*)(arg0+var_a2*4), arg1, var_a2, arg0);`. Remaining: target's found-path does `sll a2,v0,16; sra t9,a2,16; b; or a2,t9,0` (sign-extend through a temp, then move to a2) and loop-exit ordering; ours uses `break` (b .L4c) and `sra a2,a2,16` in place; the loop's bnel/lh registers are v0/t8 in target vs t6 in ours. Tried: t9 temp local (595), decl order swap (595), s32 var_a2 + goto (1010), var_a2=i without cast (595). Same family as func_802FA368 (290). Next step: restructure as the target's explicit flag-less loop (if-else with i++ in else, check i!=2 at bottom) and add arg1 sign-extension as a separate s16 local.",
   "by": "api-claude-haiku-5-5-20",
@@ -6817,14 +6808,6 @@
   "created_at": 1796473809.0644321,
   "score_before": 657,
   "score_after": 562
- },
- {
-  "function": "func_802FA368",
-  "text": "Profile probe: this saved C scores 450 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473811.010674,
-  "score_before": 660,
-  "score_after": 450
  },
  {
   "function": "func_802BA8A4",
@@ -9274,22 +9257,6 @@
   "created_at": 1796615719.2340841,
   "score_before": 280,
   "score_after": 20
- },
- {
-  "function": "func_802FA368",
-  "text": "Compiler detection: func_802FA368's saved C scores 60 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 290 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "restored",
-  "created_at": 1796615772.250665,
-  "score_before": 290,
-  "score_after": 60
- },
- {
-  "function": "func_802FA368",
-  "text": "Profile probe: this saved C scores 60 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (51 functions of this project were built with it), 290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796615775.824942,
-  "score_before": 290,
-  "score_after": 60
  },
  {
   "function": "func_8030F364",
@@ -17634,5 +17601,38 @@
   "created_at": 1796676379.571732,
   "score_before": 5,
   "score_after": 5
+ },
+ {
+  "function": "func_802FA368",
+  "text": "Best 290 (revision e755ba05e8da91d5f48e): `void func_802FA368(u8 *arg0, s16 arg1)`, loop `s32 i=0; u8 *p=arg0; do { if (arg1 == *(s16*)(p+8)) { s32 sp1C=i; func_80231A24(D_80328E3C-as-void-array, arg1, arg0); func_802F9214(*(s32*)((u8*)arg0+sp1C*4)); return; } i++; p+=2; } while (i != 2);`. Remaining: target does `sll t6,a1,16; sra a1,t6,16` (sign-extend arg1 via temp t6, spill arg1 to 0x24) and then `lh t8,8(v1)` with v0 as loop counter; ours does in-place sll on a1 and loop regs v0/v1 swapped. Tried: swapping decl order, `< 2` vs `!= 2`, compare-order flip (worse 292), s32 arg1 signature (465-845), (s16) cast in call, local_list/temps via try_local_repairs (all 290 or worse). Next step: write the sign-extension as a separate s16 local initialized from arg1 used for the comparison (so the sra lands in a1 via temp) and check the register of the lh base (v1 vs v0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796605398.943323,
+  "score_before": 670,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0a96043604d54bdb62bfe83b421382ad7368bfa05f2d6ce55c893a995071451c"
+ },
+ {
+  "function": "func_802FA368",
+  "text": "Profile probe: this saved C scores 450 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473811.010674,
+  "score_before": 660,
+  "score_after": 450
+ },
+ {
+  "function": "func_802FA368",
+  "text": "Compiler detection: func_802FA368's saved C scores 60 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 290 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1796615772.250665,
+  "score_before": 290,
+  "score_after": 60
+ },
+ {
+  "function": "func_802FA368",
+  "text": "Profile probe: this saved C scores 60 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (51 functions of this project were built with it), 290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796615775.824942,
+  "score_before": 290,
+  "score_after": 60
  }
 ]
