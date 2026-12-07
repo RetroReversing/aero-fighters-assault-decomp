@@ -4683,15 +4683,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e8cfde9a758ba7ddc840bde6012a3ec4229c27215920600c3494b358357b37da"
  },
  {
-  "function": "func_802AFF60",
-  "text": "Target: sp18 (0x38 bytes) at 0x18 passed as a0/a2 to math_mtx4Identity and func_802AFFA4(arg0,arg1,sp18); sp50 = 500.0f stored as lui 0x43FA0000/mtc1/swc1 0x50(sp) and must survive (not optimized out). Best C (score 360, char sp18[0x38] + __repair_home0 hack) and f32 sp18[14] variant (362, rev 491c76b8) both get the sp18 offset wrong (0x1c) and drop the sp50 store. Declaration order swap of sp50/sp18 not retested via patch (anchor revision drift). The machine-draft profile note (ido-7.1 -O1 scores 7) was not tried: try_compiler with the draft needs a valid source, the M2C_UNK prototype failed to compile in -O1, so retry with plain 's32' prototypes. Next step: keep sp50 live (e.g. read it back or pass its address) so IDO keeps the store, and test -O1 via try_compiler with plain prototypes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796598008.843592,
-  "score_before": 362,
-  "score_after": 362,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:afe0b264f403529dfd69ff43251542b5b50e3a283b63f0e73989de29dafcbfcf"
- },
- {
   "function": "func_802AB584",
   "text": "Best score 5 (rev 0fd5beb51fcd34cd5f41): if-chain with f32 arg2 passed to func_802E9BFC(s32,s32,f32) as mfc1 a2; first compare uses `temp = arg0 + 0x365C; if (arg1 == temp)` (this orientation gives bne a1,t6 as target). Only remaining diff: second compare `bne $a1,$t7` with t7 = arg0+0x4E3C; ours emits bne $t7,$a1 (operand swap) for `arg1 == arg0 + 0x4E3C` and also for `arg1 == (arg0+0x4E3C)`. Target also keeps arg0 in a3 (move a3,a0) for the second-branch address. Tried without gain: temp2 local for second compare (score 1635, rewrites register flow badly), swapped compare orientation on the first (10). Next step: try declaring the second address as a local `s32 temp2 = arg0 + 0x4E3C;` placed BEFORE the first `if` (so it gets a t7 in the target register order), or compare via `temp2 - arg1` style.",
   "by": "api-claude-haiku-5-5-20",
@@ -6509,14 +6500,6 @@
   "created_at": 1796473644.433375,
   "score_before": 359,
   "score_after": 591
- },
- {
-  "function": "func_802AFF60",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473645.042644,
-  "score_before": 360,
-  "score_after": 7
  },
  {
   "function": "func_8031D650",
@@ -14305,14 +14288,6 @@
   "score_after": 22860
  },
  {
-  "function": "func_802AFF60",
-  "text": "Profile probe: this saved C scores 7 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796660910.334194,
-  "score_before": 360,
-  "score_after": 7
- },
- {
   "function": "func_802C78E0",
   "text": "Profile probe: this saved C scores 560 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 927 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -15103,14 +15078,6 @@
   "created_at": 1796666898.17435,
   "score_before": 25654,
   "score_after": 22860
- },
- {
-  "function": "func_802AFF60",
-  "text": "Profile probe: this saved C scores 7 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796660910.334194,
-  "score_before": 360,
-  "score_after": 7
  },
  {
   "function": "func_802C78E0",
@@ -17658,5 +17625,38 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:240a9fe58ec191529e4f190fcbf133ac26f662e7d16a38ab3dc3637a8806f697"
+ },
+ {
+  "function": "func_802AFF60",
+  "text": "Target: sp18 (0x38 bytes) at 0x18 passed as a0/a2 to math_mtx4Identity and func_802AFFA4(arg0,arg1,sp18); sp50 = 500.0f stored as lui 0x43FA0000/mtc1/swc1 0x50(sp) and must survive (not optimized out). Best C (score 360, char sp18[0x38] + __repair_home0 hack) and f32 sp18[14] variant (362, rev 491c76b8) both get the sp18 offset wrong (0x1c) and drop the sp50 store. Declaration order swap of sp50/sp18 not retested via patch (anchor revision drift). The machine-draft profile note (ido-7.1 -O1 scores 7) was not tried: try_compiler with the draft needs a valid source, the M2C_UNK prototype failed to compile in -O1, so retry with plain 's32' prototypes. Next step: keep sp50 live (e.g. read it back or pass its address) so IDO keeps the store, and test -O1 via try_compiler with plain prototypes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796598008.843592,
+  "score_before": 362,
+  "score_after": 362,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:afe0b264f403529dfd69ff43251542b5b50e3a283b63f0e73989de29dafcbfcf"
+ },
+ {
+  "function": "func_802AFF60",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473645.042644,
+  "score_before": 360,
+  "score_after": 7
+ },
+ {
+  "function": "func_802AFF60",
+  "text": "Profile probe: this saved C scores 7 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796660910.334194,
+  "score_before": 360,
+  "score_after": 7
+ },
+ {
+  "function": "func_802AFF60",
+  "text": "Profile probe: this saved C scores 7 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796660910.334194,
+  "score_before": 360,
+  "score_after": 7
  }
 ]
