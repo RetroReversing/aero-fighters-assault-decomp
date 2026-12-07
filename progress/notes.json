@@ -5298,15 +5298,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a3acb658cd5bfba968cdcac62af5a73202de6a6e5024635b3749dd01a0ef550a"
  },
  {
-  "function": "func_803204C0",
-  "text": "Best 400 (revision dd1f48b40044159e195f): structure is right (sh 0 to 0x30C; call via *(arg0->0xB0)+0x54 with (lh 0x50 + arg0, 0, arg0); second call via *(arg0->0x1A0)+0x54 with (arg0 + lh 0x50 + 0xF0, 0, arg0)). Only diff: both zero args are emitted as `move $a1,$zero` by IDO, target has `addiu $a1,$zero,0`. Tried: s16/u32/NULL/(s32)0/s32 z=0 arg types (all 400). Next step: find what makes IDO emit addiu for a constant 0 argument (maybe the callee type is void(*)(void*, s32, void*) where the constant is computed as a s16 from a struct field that is then zeroed), or try a different ordering where the second arg is a1 loaded before the lw of a2; both twins func_802D709C and func_802B3474 also sit at 400, so check whether they are the same pattern.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796592057.010658,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e3ff734e35f6553ced1b2ba752e1d6e5d162740de7e18a4d37984df0e87af0e9"
- },
- {
   "function": "func_80309CC8",
   "text": "Not matched; best saved 995 (restore with get_candidate saved_best). Target: loop over t2 from D_80100002 (lui/addiu t2 inside loop, sltu against a3=0x80125800), stores temp to 0(t0) (t0 starts 0x800DA800, +2 per iter) and -2(t2) (t2 +2 per iter). Ours with var_t2=0x80100000 gives address mismatches (t2 base must be D_80100002 symbol, not constant). Best attempts: var_t2 = (u32)D_80100002 + loop with s16 temp: 1245 (regalloc/ordering wrong, lui t2 hoisted outside loop in target is not present). Tried: term-based increments (1690, 2385). Next step: write the loop as `s16 *p = (s16*)D_80100002; ... p++` with a0-derived temp computed in an s32 variable, and check the lui/addiu of D_80100002 sits inside the loop label (target has addiu t2 at loop head, so the symbol load is repeated each iteration: try a non-hoisted extern reference inside the do body).",
   "by": "api-claude-haiku-5-5-20",
@@ -6502,5 +6493,14 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:96888477cfbbb5f71d2b5878970b5f1e804b48b0065f3455ab546e699f165592"
+ },
+ {
+  "function": "func_803204C0",
+  "text": "Best 400 (revision dd1f48b40044159e195f): structure is right (sh 0 to 0x30C; call via *(arg0->0xB0)+0x54 with (lh 0x50 + arg0, 0, arg0); second call via *(arg0->0x1A0)+0x54 with (arg0 + lh 0x50 + 0xF0, 0, arg0)). Only diff: both zero args are emitted as `move $a1,$zero` by IDO, target has `addiu $a1,$zero,0`. Tried: s16/u32/NULL/(s32)0/s32 z=0 arg types (all 400). Next step: find what makes IDO emit addiu for a constant 0 argument (maybe the callee type is void(*)(void*, s32, void*) where the constant is computed as a s16 from a struct field that is then zeroed), or try a different ordering where the second arg is a1 loaded before the lw of a2; both twins func_802D709C and func_802B3474 also sit at 400, so check whether they are the same pattern.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796592057.010658,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e3ff734e35f6553ced1b2ba752e1d6e5d162740de7e18a4d37984df0e87af0e9"
  }
 ]
