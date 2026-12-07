@@ -5516,15 +5516,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1dcc9dcdc4ec643f594a33518f481b7c482a188bbe635255e63217948fa347d5"
  },
  {
-  "function": "func_802D19EC",
-  "text": "Under project flags (-O2): best saved 525 is the m2c draft shape; my hand rewrites (temp_fv0/temp_fv1/temp_ft4/var_fa0 with explicit arg0+offset stores) score 615 with a spurious `sw $a1,4($sp)` spill of arg1 and reloads of 4($sp) instead of mtc1 $a1,$f14 \u2014 arg1 is kept in a register in the target. Under ido-7.1 -O3 the same source scores 40 (98.9%, only regalloc: mtc1 a1 into f14 vs f16, mul/add operand order), so the project -O2 profile is not right for this; -O3 is only a diagnostic. Operand-order swaps under -O3 gave no change. Next step: at -O2, try removing the var_fa0 ternary (use fabs-style pair of conditionals inline) or write arg1 use as a single mul shared by both branches, to stop the arg1 spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796605688.919013,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:77a9cf6f4d08edc1b89612fa8ef506af211b971a32cb8c99d7f129ab7de077e0"
- },
- {
   "function": "func_802D0C40",
   "text": "Score 460-462 (near match, 88%). Target frame 0x28: ra 0x1c, s0 0x18, sp20 local at 0x20 (mine lands at 0x24 \u2014 the local's slot is off by 4). Tried: `&&` condition (beql + ra restore in delay slot, wrong), nested `if (x==2) { if (arg1!=0) {...} }` (same beql), early `return` (same). Target uses `beqz a1` with `or a0,a1,0` in its delay slot and a single shared epilogue; func_802D4034(arg0+0x80, func_80318350(arg1)) then `jal 80318350` before `jal 802D4034`. Protos used: s32 func_802AEDD4(s32,s32), void func_802D4034(void*,s32), s32 func_80318350(s32), s32 func_80318784(s32), void func_80318C84(s32,void*). Next step: force sp20 to 0x20 by declaring it before a different-sized local, or write the ra/s0 saves with s0 = arg0 used after the first call; check stack with try_local_repairs(families declaration_order).",
   "by": "api-claude-haiku-5-5-20",
@@ -6678,14 +6669,6 @@
   "created_at": 1796473721.4363499,
   "score_before": 515,
   "score_after": 125
- },
- {
-  "function": "func_802D19EC",
-  "text": "Profile probe: this saved C scores 40 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 525 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473725.106795,
-  "score_before": 525,
-  "score_after": 40
  },
  {
   "function": "func_802C9904",
@@ -17658,5 +17641,22 @@
   "created_at": 1796678019.257462,
   "score_before": 120,
   "score_after": 120
+ },
+ {
+  "function": "func_802D19EC",
+  "text": "Under project flags (-O2): best saved 525 is the m2c draft shape; my hand rewrites (temp_fv0/temp_fv1/temp_ft4/var_fa0 with explicit arg0+offset stores) score 615 with a spurious `sw $a1,4($sp)` spill of arg1 and reloads of 4($sp) instead of mtc1 $a1,$f14 \u2014 arg1 is kept in a register in the target. Under ido-7.1 -O3 the same source scores 40 (98.9%, only regalloc: mtc1 a1 into f14 vs f16, mul/add operand order), so the project -O2 profile is not right for this; -O3 is only a diagnostic. Operand-order swaps under -O3 gave no change. Next step: at -O2, try removing the var_fa0 ternary (use fabs-style pair of conditionals inline) or write arg1 use as a single mul shared by both branches, to stop the arg1 spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796605688.919013,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:77a9cf6f4d08edc1b89612fa8ef506af211b971a32cb8c99d7f129ab7de077e0"
+ },
+ {
+  "function": "func_802D19EC",
+  "text": "Profile probe: this saved C scores 40 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 525 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473725.106795,
+  "score_before": 525,
+  "score_after": 40
  }
 ]
