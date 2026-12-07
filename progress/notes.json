@@ -6572,5 +6572,14 @@
   "created_at": 1796580482.857454,
   "score_before": 2,
   "score_after": 2
+ },
+ {
+  "function": "func_80292F0C",
+  "text": "Best candidate 458f9adad8728ba1dcc0 scores 20 (99.7%). Key fixes: f32 params (arg1/arg2 are f32 in $fa0/$fa1), func_80316B10(arg0, *(s32*)(arg0+0x44), arg2, arg1) call, `if (D_8033F3A4 != *(f32*)(arg0+0x4C))` guard, indirect call via temp_v0 with (u8*)arg0 + (s16)t[0x60]. Remaining diff is ONLY stack: target frame 0x78 (ra 0x1C, s0 0x18, a3 spill 0x84, sp74 at 0x74 = the func_80316B10 result temp, sp2C = 0x2c..0x74 block of 0x48 bytes passed as &sp2C). Mine frame 0x38: sp2C at 0x28-ish, sp74 at 0x28. Tried: sp2C[18] before sp74 (23), sp2C[18/20/22/24] after sp74 (23 or worse), sp2C[17] (20). The 0x48 buffer and sp74 need to sit at 0x2c and 0x74 \u2014 the big buffer is likely a struct-sized local (e.g. a 0x48-byte struct or an f64 array) that IDO places above the scalar; try `f64 sp2C[9]` or `s32 sp2C[18]` declared AFTER `s32 sp74` and with `sp74` being the function-result temp. Next step: test f64 array of 9 and a struct-like union. Alternatively ask for ido-7.1 -O3 closer result (837 earlier, now superseded).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796601309.679231,
+  "score_before": 900,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7d453cdaa30e813b42c27df7eab6160c5ccb2bb897e5e84b7beed5907d41262a"
  }
 ]
