@@ -26,18 +26,18 @@ void func_80320CFC(u8 *arg0, u8 arg1)
 {
   s32 *__base_D_8033E63C;
   f32 sp40;
+  s32 temp_s0;
   f32 sp38;
   volatile unsigned long long pad;
   s32 sp2C;
-  s32 temp_s0;
   u8 *temp_s0_2;
   u8 var_a1;
   temp_s0 = func_80320640(arg0, 0) & 0xFF;
   sp40 = func_80320670(arg0, 0);
   func_803206A8(arg0, 0);
   sp38 = func_8032072C(arg0, func_803206F4(arg0, 0));
-  var_a1 = arg1 & 0xFF;
   *arg0 = arg1;
+  var_a1 = *arg0;
   if ((var_a1 == 1) && (temp_s0 != 0xFF))
   {
     sp2C = temp_s0; temp_s0 = 0;
@@ -57,4 +57,5 @@ void func_80320CFC(u8 *arg0, u8 arg1)
   }
   func_803207A4(arg0, var_a1);
 }
+
 
