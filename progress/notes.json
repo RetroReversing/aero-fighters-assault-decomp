@@ -4266,15 +4266,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a232d68fd9fe6444c31a3f4954ce1cb0fa15413fe914a9df01fff335a7f08248"
  },
  {
-  "function": "func_8031C844",
-  "text": "Best 30 (revision 0425e597af7a7e4a0da9 or 8e44f2cddb71870b5c88): stores in target order: sh 6@0; sw D_803477B0 to 0x64 (lui/lwc1 hoisted); sh 1@0xA4; sh 0xC@0xA6; sh 0x18D@0x9C; sh 0x20@0x98; sh 0x20@0x9A; swc1 10.0f x3 at 0x4C/0x48/0x44; 15.0f@0xA0. Only diff: register swap of the two immediates: target t7=0x18D (li first), t9=1 for the 0xA4 store; ours t7=1, t9=0x18D. Tried: temp s16 k=0x18D declared first (30, unchanged), s16 one=1 (compile error on the second patch). Same register-swap pattern as func_8031DD28 (best 20). Next step: try the int-typed temps (s32 k = 0x18D; s32 one = 1) or reorder the 0x18D line so it is the first non-zero immediate computed (e.g. store 0x9C before 0xA4 but after the 6 store, then compare).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796591949.501545,
-  "score_before": 530,
-  "score_after": 30,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:27255d3dfc14514cd6a1740b3b4c9c64b6a42c4a6967967c018f10493e8fb817"
- },
- {
   "function": "func_8028C9D0",
   "text": "Small-model attempt at func_8028C9D0: 12 tries.\n  best 55 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 260 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 260 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 266 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 465 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\nNear-miss 55 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul kept as compiler trial 94157fd11c701ad4abf6 (not applied).\n12 tries, no match. Clean rewrite from target asm: 266 (-O1), 780 own. Saved C (170 own) keeps arg0 home (__repair_home0) and do/while fence; it omits arg1 in the first func_8021E87C call. Adding arg1 gives 260-265 own: lw $a2 right but the midpoint is reloaded (volatile) or regalloc shifts t2/t4 vs t5/t7. Dropping volatile: ido-5.3 65, own 265. Frame 0x40 needs the arg0 home. Untried: a non-scaffold way to spill arg0.",
   "by": "manual-42c371d1c8dd4301",
@@ -7150,5 +7141,14 @@
   "score_before": 262,
   "score_after": 145,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a89781a8485a5b92d6194485fe3a6c544218deed291411651da381a720f5ac2"
+ },
+ {
+  "function": "func_8031C844",
+  "text": "Best 30 (revision 0425e597af7a7e4a0da9 or 8e44f2cddb71870b5c88): stores in target order: sh 6@0; sw D_803477B0 to 0x64 (lui/lwc1 hoisted); sh 1@0xA4; sh 0xC@0xA6; sh 0x18D@0x9C; sh 0x20@0x98; sh 0x20@0x9A; swc1 10.0f x3 at 0x4C/0x48/0x44; 15.0f@0xA0. Only diff: register swap of the two immediates: target t7=0x18D (li first), t9=1 for the 0xA4 store; ours t7=1, t9=0x18D. Tried: temp s16 k=0x18D declared first (30, unchanged), s16 one=1 (compile error on the second patch). Same register-swap pattern as func_8031DD28 (best 20). Next step: try the int-typed temps (s32 k = 0x18D; s32 one = 1) or reorder the 0x18D line so it is the first non-zero immediate computed (e.g. store 0x9C before 0xA4 but after the 6 store, then compare).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796591949.501545,
+  "score_before": 530,
+  "score_after": 30,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:27255d3dfc14514cd6a1740b3b4c9c64b6a42c4a6967967c018f10493e8fb817"
  }
 ]
