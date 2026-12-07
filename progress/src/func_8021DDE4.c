@@ -1,0 +1,20 @@
+s32 func_8021E1BC();
+extern s32 D_8025C600;
+extern u16 D_80280BF6;
+
+void func_8021DDE4(void)
+{
+    s32 var_s1;
+
+    var_s1 = 0;
+    if ((s32) D_80280BF6 > 0) {
+        
+        do {
+            if (*(u8 *) ((s8 *) D_8025C600 + var_s1 * 0x18) != 0) {
+                func_8021E1BC(var_s1);
+            }
+            var_s1 += 1;
+            
+        } while (var_s1 < (s32) D_80280BF6);
+    }
+}
