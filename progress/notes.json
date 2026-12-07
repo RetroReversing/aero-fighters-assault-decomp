@@ -4370,15 +4370,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
  },
  {
-  "function": "func_80307418",
-  "text": "Best 120 (97.5%). Needed u8 cast for the three `sb $zero` stores (0x470, 0xE0C, 0x47C) and s32 types for the extern decls (M2C_UNK typedefs are not in this header for compile_and_diff). Remaining diff is prologue: target does `addiu sp; sw s0,0x18(sp); move s0,a0; bnez a0; ... sw ra,0x1c(sp)` but candidate emits `sw ra` and `bnez` before the s0 save. Tried `(var_s0 = SystemHeap_Malloc(0xE10)) != NULL` form: no change (120). Next step: try a version where the null-check uses arg0 directly with the s0 variable declared as the parameter (no separate var), or move the func_803172C4 call before the if to change which value is live across the call.\nu8* var_s0 with sb casts; logical-OR null check with var_s0 assignment inside\nscore 120 unchanged; only prologue order differs (sw ra/bnez before sw s0)",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796595437.333065,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7d289a21119d78088b277bef6457976114c7d771c75b7a2363ccc82de63b857b"
- },
- {
   "function": "func_80311A44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session turn/context budget nearly used. Machine draft is a messy repair-phase draft (score 5908 under ido-7.1, 573 under ido-5.3). Next step: rewrite cleanly as a plain loop from scratch, with the func_802C676C allocation null-check in the logical-OR form, then try_compiler with ido-5.3 flags.",
   "by": "api-claude-haiku-5-5-20",
@@ -17096,14 +17087,6 @@
   "score_after": 130
  },
  {
-  "function": "func_80307418",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. Saved best 120 (97.5%). Remaining diff is the prologue: target does addiu sp; sw s0,0x18(sp); move s0,a0; bnez a0 ... sw ra,0x1c(sp), while the candidate emits sw ra and bnez before the s0 save. Next step: try an early assignment var_s0 = arg0 with the null check written as a separate if around the malloc, judged with compile_patch on the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674645.3940322,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_80311A44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. The saved C is a messy m2c-style loop rewrite (saved 5908 under its own profile; 573 under ido-5.3 -O2). Next step: rewrite the 7-iteration loop over 0x290/0x2AC/0x2C8 as a plain for loop and the 0x304..0x310 rows as a separate block, then judge with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -17642,5 +17625,38 @@
   "created_at": 1796676829.97262,
   "score_before": 50,
   "score_after": 50
+ },
+ {
+  "function": "func_80307418",
+  "text": "Best 120 (97.5%). Needed u8 cast for the three `sb $zero` stores (0x470, 0xE0C, 0x47C) and s32 types for the extern decls (M2C_UNK typedefs are not in this header for compile_and_diff). Remaining diff is prologue: target does `addiu sp; sw s0,0x18(sp); move s0,a0; bnez a0; ... sw ra,0x1c(sp)` but candidate emits `sw ra` and `bnez` before the s0 save. Tried `(var_s0 = SystemHeap_Malloc(0xE10)) != NULL` form: no change (120). Next step: try a version where the null-check uses arg0 directly with the s0 variable declared as the parameter (no separate var), or move the func_803172C4 call before the if to change which value is live across the call.\nu8* var_s0 with sb casts; logical-OR null check with var_s0 assignment inside\nscore 120 unchanged; only prologue order differs (sw ra/bnez before sw s0)",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796595437.333065,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7d289a21119d78088b277bef6457976114c7d771c75b7a2363ccc82de63b857b"
+ },
+ {
+  "function": "func_80307418",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. Saved best 120 (97.5%). Remaining diff is the prologue: target does addiu sp; sw s0,0x18(sp); move s0,a0; bnez a0 ... sw ra,0x1c(sp), while the candidate emits sw ra and bnez before the s0 save. Next step: try an early assignment var_s0 = arg0 with the null check written as a separate if around the malloc, judged with compile_patch on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674645.3940322,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80307418",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). Saved best 120 kept. Next step: the prologue order (target: sw s0 at 0x18 right after addiu sp, then move s0,a0 before the bnez; candidate emits sw ra and bnez first). Try the early assignment `var_s0 = arg0` as the first statement with the null-check as the `||` form, using the lean arg0-only form that gave frame 0x28 on func_8031CEA0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676279.505122,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80307418",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent: released at session end to avoid holding the claim. Saved best 120 (per previous handoffs). Remaining diff per handoff: prologue order (target does sw s0 at 0x18 right after addiu sp, move s0,a0 before bnez; candidate emits sw ra and bnez first). Next step: compile the var_s0 = arg0 first-statement variant with the || null-check form and check the prologue.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678019.257462,
+  "score_before": 120,
+  "score_after": 120
  }
 ]
