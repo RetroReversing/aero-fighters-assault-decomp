@@ -19,23 +19,15 @@ s32 func_80305E10(s32, M2C_UNK, M2C_UNK);           /* extern */
 s32 func_80305E70(s32);                             /* extern */
 extern s32 D_8032B734;
 
-void func_802DAB10(u8 *arg0, s32 arg1) {
-int *__repair_home1 = &arg1;
-
+void func_802DAB10(u8 *arg0, u8 arg1) {
     s32 temp_a3;
-    void *temp_a1;
-    int temp;
-    int temp2;
 
-    if (M2C_FIELD(arg0, u8 *, 0xBA) != 0xFF) {
-        temp2 = *__repair_home1;
-        temp = temp2 & 0xFF;
-        if (temp) {
+    if (arg0[0xBA] != 0xFF) {
+        if (arg1) {
             temp_a3 = func_80305E10(func_80305E70(M2C_FIELD(arg0, s32 *, 0x14)), 0x15E, 0);
-            temp_a1 = arg0 + 0xCC;
-            if (M2C_FIELD(arg0, u8 *, 0x24) == 0) {
-                if (func_803021B8(D_8032B734 + 0x8F4, temp_a1, M2C_FIELD(arg0, u8 *, 0xBA), temp_a3, 8) != 0) {
-                    func_803026EC(D_8032B734 + 0x8F4, temp_a1, 0);
+            if (arg0[0x24] == 0) {
+                if (func_803021B8(D_8032B734 + 0x8F4, arg0 + 0xCC, arg0[0xBA], temp_a3, 8) != 0) {
+                    func_803026EC(D_8032B734 + 0x8F4, arg0 + 0xCC, 0);
                 }
             }
         } else {
