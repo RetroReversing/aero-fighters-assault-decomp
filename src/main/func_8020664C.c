@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80228DE0();
+s32 copy_matrix();
 s32 func_80231C58();
 extern s32 D_8025BEA0;
 extern char D_80280BEE[];
@@ -26,14 +26,15 @@ void func_8020664C(s32 arg0, s32 arg1, s32 arg2) {
         temp_v0 = (arg0 * 0x2D8) + D_8025BEA0;
         switch (arg1) {                             /* irregular */
         case 1:
-            func_80228DE0(arg2, temp_v0 + 0x88);
+            copy_matrix(arg2, temp_v0 + 0x88);
             return;
         case 2:
-            func_80228DE0(arg2, temp_v0 + 8);
+            copy_matrix(arg2, temp_v0 + 8);
             return;
         case 3:
-            func_80228DE0(arg2, temp_v0 + 0xC8);
+            copy_matrix(arg2, temp_v0 + 0xC8);
             break;
         }
     }
 }
+

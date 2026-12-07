@@ -1,5 +1,5 @@
-#include "common_local_source_51539609527.h"
-
+#include "decompdecomp_sync_40e7ce6c378ce2bcd5b8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,3 +30,4 @@ void func_80318F88(void *arg0, s32 arg1) {
     }
     func_802D2910(var_a2,  arg1);
 }
+

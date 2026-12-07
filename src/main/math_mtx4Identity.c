@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#line 1 "func.c"
 /* identical to func_80072E58 in 1080 SNOWBOARDING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to math_mtx4Identity in 1080-decomp (matched), with its names changed by decompdecomp */
 void math_mtx4Identity(float *a0) {
@@ -20,3 +20,4 @@ void math_mtx4Identity(float *a0) {
     a0[13] = 0.0f;
     a0[14] = 0.0f;
 }
+

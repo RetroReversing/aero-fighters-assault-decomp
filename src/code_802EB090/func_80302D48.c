@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,3 +19,4 @@ extern char D_803294EC[];
 f32 func_80302D48(s32 arg0, s32 arg1) {
     return *(f32 *)(D_803294EC + (arg1 * 0x10));
 }
+

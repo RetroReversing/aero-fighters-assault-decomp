@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,12 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8024AC1C();
+s32 osMotorStart();
 extern char D_80275F90[];
 extern char D_80276130[];
 
 void func_8022C254(s32 arg0) {
     if (*(s16 *)(D_80276130 + (arg0 * 2)) == 2) {
-        func_8024AC1C((arg0 * 0x68) + D_80275F90);
+        osMotorStart((arg0 * 0x68) + D_80275F90);
     }
 }
+

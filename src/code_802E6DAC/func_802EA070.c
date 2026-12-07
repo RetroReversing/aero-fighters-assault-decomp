@@ -1,3 +1,3 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#line 1 "func.c"
 void func_802EA070(char *p, int value) { *(char *)(p + (458)) = value; }

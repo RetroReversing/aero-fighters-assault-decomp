@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,3 +19,4 @@ M2C_UNK func_802297A8(M2C_UNK, s32, s32, s32);      /* extern */
 void func_802C5150(s32 arg0, M2C_UNK arg1) {
     func_802297A8(arg1, arg0 + 8, arg0 + 0x48, arg0);
 }
+

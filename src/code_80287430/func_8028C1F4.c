@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ void func_8028C1F4(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
 }
+

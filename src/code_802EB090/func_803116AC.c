@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#line 1 "func.c"
 /* identical to func_8028D238 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,10 +15,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802C679C();                            /* extern */
+M2C_UNK SystemHeap_Free();                            /* extern */
 
 void func_803116AC(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg1 & 1)) {
-        func_802C679C();
+        SystemHeap_Free();
     }
 }
+
