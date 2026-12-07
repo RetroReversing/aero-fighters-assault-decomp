@@ -4868,15 +4868,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83855f243a2bd91e1d99b3c086d3ba6638d5b3984ea8beedd405fc9a01690b4e"
  },
  {
-  "function": "func_802992C0",
-  "text": "Target frame is 0x20: sw a0 at 0x20(sp) and sw a1 at 0x24(sp) at entry (args spilled), lw t3/t1 0x20(sp) reloads arg0 in the case-2/3 stores. Case 1 loads a3 = D_8032AA74 (lui/lw) into the 0x1C(sp) slot before the func_80309B08(0,0,0) call (delay-slot sw a3,0x1C). Case order in target: arg2==1 is tested first (beq a2,at,0x40 with at=1), then ==2 (beq ...0x98), then ==3 (beq ...0xa4). Best C so far scores 2086 (saved); my 3-arg variant scores 2740 because it has no entry spill of a0/a1 and its switch order is different. Next step: write the entry spills explicitly (keep arg0/arg1 live across the calls by using them after the func_80309B08 call), and check the if-chain order: nested `if (arg2==1) {...} else if (arg2==2)` vs the reverse.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796599694.808201,
-  "score_before": 2307,
-  "score_after": 2307,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e77224c5cfe486644ac798dc2afc2ca81cfdc7e73eb93dba7ba0fff62e102e7d"
- },
- {
   "function": "func_8023169C",
   "text": "Small-model attempt at func_8023169C: 11 tries.\n  best 200 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 200 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 200 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 200 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1149 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nHead matches with osCreateMesgQueue given a third argument (addiu $a2,$zero,1 in the delay slot), but the call with a trailing infinite loop adds 7 nops after the loop (score 700); the 2-argument saved C stays at 260 (head differs by the delay slot only). Tried: goto loop, while(1), for(;;), do/while(1), while(1);, void prototype, dropping the loop (200, not a valid function). Left: why ido emits 7 nops after the self-loop once the queue call has three args.",
   "by": "manual-b1bc76a871a54f5f",
@@ -17658,5 +17649,14 @@
   "score_before": 122,
   "score_after": 122,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac873dad57c3f8b5d3f84e9ebbb46c1818ce52363bc90aa81da17ef4cadcc63"
+ },
+ {
+  "function": "func_802992C0",
+  "text": "Target frame is 0x20: sw a0 at 0x20(sp) and sw a1 at 0x24(sp) at entry (args spilled), lw t3/t1 0x20(sp) reloads arg0 in the case-2/3 stores. Case 1 loads a3 = D_8032AA74 (lui/lw) into the 0x1C(sp) slot before the func_80309B08(0,0,0) call (delay-slot sw a3,0x1C). Case order in target: arg2==1 is tested first (beq a2,at,0x40 with at=1), then ==2 (beq ...0x98), then ==3 (beq ...0xa4). Best C so far scores 2086 (saved); my 3-arg variant scores 2740 because it has no entry spill of a0/a1 and its switch order is different. Next step: write the entry spills explicitly (keep arg0/arg1 live across the calls by using them after the func_80309B08 call), and check the if-chain order: nested `if (arg2==1) {...} else if (arg2==2)` vs the reverse.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796599694.808201,
+  "score_before": 2307,
+  "score_after": 2307,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e77224c5cfe486644ac798dc2afc2ca81cfdc7e73eb93dba7ba0fff62e102e7d"
  }
 ]
