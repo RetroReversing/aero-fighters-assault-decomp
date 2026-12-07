@@ -28,11 +28,11 @@ void func_8029FCDC(u8 *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
     var_v1 = 0;
     M2C_FIELD(var_v0, f32 *, 0x50) = arg4;
     M2C_FIELD(var_v0, f32 *, 0x58) = arg5;
-    M2C_FIELD(var_v0, s32 *, 0x30C) = 0;
-    M2C_FIELD(var_v0, f32 *, 0x304) = 10.0f;
-    M2C_FIELD(var_v0, f32 *, 0x5C) = 0.0f;
-    M2C_FIELD(var_v0, f32 *, 0x308) = 5.0f;
     M2C_FIELD(var_v0, s32 *, 0x4C) = arg6;
+    M2C_FIELD(var_v0, f32 *, 0x5C) = 0.0f;
+    M2C_FIELD(var_v0, f32 *, 0x304) = 10.0f;
+    M2C_FIELD(var_v0, s32 *, 0x30C) = 0;
+    M2C_FIELD(var_v0, f32 *, 0x308) = 5.0f;
     __repair_rows: {
         var_v1 += 4;
         M2C_FIELD(var_v0, s32 *, 0xC0) = 0;
