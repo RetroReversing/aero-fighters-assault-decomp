@@ -4110,15 +4110,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7ecc100c909a9d534d36b399ca024d8e373f446511e02fccf828e11ad0dc0940"
  },
  {
-  "function": "func_8020854C",
-  "text": "Not matched. Target: jal func_80208230; beqz $v0 to call block (0x24); fallthrough is `b` to epilogue with lw $ra in delay slot; call block does addiu $a0 and jal func_8023A5D0 with a1/a2 reloaded from stack. Tried: `if (f(arg0) == 0) {call}` (score 400, emits bnez skipping call, fallthrough calls); `if (f(arg0) != 0) {} else {call}` (400, same); `if (f(arg0) != 0) {return;} call` (400, same bnez); `if (f(arg0)) {return;}` (same). The compiler always lays out the call as fallthrough. Next step: try an explicit goto/flag form or a different else-return layout (e.g. `if (f(arg0) == 0) { call; return; }` with a void return inside the body) to get the taken-branch-to-call layout; the saved_best (210) is from an older source not re-checked here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796588120.981715,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa365252552bb90639471f998ccb8b94d4658bc3efe4cdb2365d51d13273c33"
- },
- {
   "function": "func_80309F58",
   "text": "Not matched (best under own profile 2330 historical; my re-tries worse: 3125-4790). Target: arg0 is andi'd to $t6 then moved to $a0 before jal func_8030CEA8 (u8 arg0 copy); after call, lbu arg1 from 0x1F($sp) into $t7; jump table on arg1-1 with sltiu 4 (cases 1..4, default out of range), each case `lui/lbu D_8034 8BBn; and $v1,reg,$v0; andi 0xff into temp; move $v1,temp`; the 4 cases fall to shared return with andi $v0,$v1,0xff. Tried: u8 ret with 4 cases (switch becomes compare chain, 3630); int ret with case 0 + default (table range 0..4 -> sltiu 5, 3125); 4 cases no case 0 (compare chain, 4790). ido-5.3 profile 2220 is not exact either. Next step: find a source form giving a 4-entry jump table with a range 1..4 (e.g. ret declared u8 with (u8) casts on each case plus a case-0 comment-free default), and a u8 copy of arg0 passed to the call.",
   "by": "api-claude-haiku-5-5-20",
@@ -7264,5 +7255,14 @@
   "score_before": 1451,
   "score_after": 435,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:110419e66a58ef8c60dd678931f36e795ef7b242a27156899a004af64cbbea0d"
+ },
+ {
+  "function": "func_8020854C",
+  "text": "Not matched. Target: jal func_80208230; beqz $v0 to call block (0x24); fallthrough is `b` to epilogue with lw $ra in delay slot; call block does addiu $a0 and jal func_8023A5D0 with a1/a2 reloaded from stack. Tried: `if (f(arg0) == 0) {call}` (score 400, emits bnez skipping call, fallthrough calls); `if (f(arg0) != 0) {} else {call}` (400, same); `if (f(arg0) != 0) {return;} call` (400, same bnez); `if (f(arg0)) {return;}` (same). The compiler always lays out the call as fallthrough. Next step: try an explicit goto/flag form or a different else-return layout (e.g. `if (f(arg0) == 0) { call; return; }` with a void return inside the body) to get the taken-branch-to-call layout; the saved_best (210) is from an older source not re-checked here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796588120.981715,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa365252552bb90639471f998ccb8b94d4658bc3efe4cdb2365d51d13273c33"
  }
 ]
