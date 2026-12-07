@@ -1,0 +1,21 @@
+typedef struct {
+    u8 flag;
+    u8 pad[3];
+    s32 a;
+    s32 b;
+} Blk80205204;
+
+extern Blk80205204 D_8025B8B0;
+extern s32 D_8025B8BC;
+extern s32 func_8020505C;
+
+s32 *func_80205204(s32 **arg0)
+{
+    if (D_8025B8B0.flag == 0) {
+        D_8025B8B0.a = 0;
+        D_8025B8B0.b = D_8025B8BC;
+        D_8025B8B0.flag = 1;
+    }
+    *arg0 = (s32 *)&D_8025B8B0;
+    return &func_8020505C;
+}
