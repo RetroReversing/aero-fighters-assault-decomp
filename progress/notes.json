@@ -4737,15 +4737,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc5a1aaa13e188cdd1269cc606f81eb990817594e452cc44556fcf6ae1f26e42"
  },
  {
-  "function": "func_802B3500",
-  "text": "Best 120 (rev 8ed3c340c5f8d62cffe3): `s32 var_s0; var_s0 = arg0; if ((var_s0 != 0) || ((var_s0 = SystemHeap_Malloc(0x1594)) != 0)) { 8 calls on var_s0+offsets } return var_s0;`. Matches body; remaining diff is prologue scheduling: target does addiu sp; sw s0; move s0,a0; bnez a0; sw ra in delay slot, while ours hoists sw ra before the branch. Tried: arg0==0 nested-if form (560), early-return form (1035), try_local_repairs families (no gain). Next step: try declaring var_s0 with arg0 and computing malloc into a separate temp before the if, or a goto-based join so the ra store lands in the bnez delay slot.\nnested if (arg0==0) malloc; early return on null; compile-variant of the || form\nno improvement; best remains 120 with sw ra hoisted",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796598789.528944,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:208088a86bf4f91a702763574438595c59f79f4b1676b6ea6d60b95ec83a82bc"
- },
- {
   "function": "func_8029ED40",
   "text": "Best 122 (rev 687574d693370e9986ee): `s32 func_8029ED40(s32 arg0){ s32 var_s0; var_s0=arg0; if ((arg0!=0)||((var_s0=SystemHeap_Malloc(0x1394))!=0)) { SystemHeap_RunBlockFunc8(var_s0,0xA,0x1DC,&func_8031FD00); SystemHeap_RunBlockFunc8(var_s0+0x1298,0xA,0xC,(s32*)func_8028A440); SystemHeap_RunBlockFunc8(var_s0+0x1310,0xA,0xC,(s32*)func_8028A440);} return var_s0; }`. Same shape as func_802B3500 (prologue: target does sw s0 / move s0,a0 / bnez / sw ra in delay slot; ours hoists sw ra). Frame is 0x28 in target but our ours is 0x28 with a3 spill at 0x20 vs target 0x24: one extra word of locals is needed. Adding temp_v0 gives frame 0x30 (wrong). Next step: find the 4-byte extra local (maybe a temp for the malloc result or a function-pointer local) that keeps frame 0x28 and moves spill to 0x24.\nadded temp_v0 local (frame 0x30, no gain)\nframe grows to 0x30; spill still wrong",
   "by": "api-claude-haiku-5-5-20",
@@ -17658,5 +17649,14 @@
   "score_before": 410,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af2b8acd25978e71bda206b403dd4c815d9769736e1895630d0f6ae141609f1f"
+ },
+ {
+  "function": "func_802B3500",
+  "text": "Best 120 (rev 8ed3c340c5f8d62cffe3): `s32 var_s0; var_s0 = arg0; if ((var_s0 != 0) || ((var_s0 = SystemHeap_Malloc(0x1594)) != 0)) { 8 calls on var_s0+offsets } return var_s0;`. Matches body; remaining diff is prologue scheduling: target does addiu sp; sw s0; move s0,a0; bnez a0; sw ra in delay slot, while ours hoists sw ra before the branch. Tried: arg0==0 nested-if form (560), early-return form (1035), try_local_repairs families (no gain). Next step: try declaring var_s0 with arg0 and computing malloc into a separate temp before the if, or a goto-based join so the ra store lands in the bnez delay slot.\nnested if (arg0==0) malloc; early return on null; compile-variant of the || form\nno improvement; best remains 120 with sw ra hoisted",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796598789.528944,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:208088a86bf4f91a702763574438595c59f79f4b1676b6ea6d60b95ec83a82bc"
  }
 ]
