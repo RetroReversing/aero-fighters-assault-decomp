@@ -1,9 +1,9 @@
-s32 func_80290790(s32 *, s32);
+s32 func_80290790(s32 *, f32);
 s32 func_803021B8();
 s32 func_80305E10();
 extern u8 D_80323650;
 
-void func_8028FBA4(s32 *arg0, s32 arg1) {
+void func_8028FBA4(s32 *arg0, f32 arg1) {
     func_80290790(arg0, arg1);
     if (D_80323650 == 0) {
         func_803021B8(*arg0 + 0x8F4, (s8 *)arg0 + 0x300, 0x28, func_80305E10(0x3A98, 0), 0x38);

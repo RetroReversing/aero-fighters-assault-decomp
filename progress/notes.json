@@ -4737,15 +4737,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc5a1aaa13e188cdd1269cc606f81eb990817594e452cc44556fcf6ae1f26e42"
  },
  {
-  "function": "func_8028FBA4",
-  "text": "Best score 200 (saved best, rev 35f4626742a498fbbce6): `void func_8028FBA4(s32 *arg0, s32 arg1){ func_80290790(arg0,arg1); if(D_80323650==0){ func_803021B8(*arg0+0x8F4,(s8*)arg0+0x300,0x28,func_80305E10(0x3A98,0),0x38); D_80323650=1; } }` with `s32 func_80290790(s32 *, s32);`. Remaining diff: target does `mtc1 $a1,$f12` at entry and `mfc1 $a1,$f12` before the call (float param round-tripped through FPU, no spill of a1). Tried: f32 arg1 with unprototyped callee (cvt.d.s promotion, 365); f32 arg1 passed as `*(s32*)&arg1` (spills a1 to 0x24(sp), 310); `f32 f=arg1` local variant (worse); `(s32)arg1` cast (cvt.w.s, 300). Next step: find a source form where f32 param is copied through a float register with no stack spill, e.g. callee declared as taking f32 in slot 2 but with a1-register convention, or a union-based bitcast local.\nf32 arg1 bit-cast via *(s32*)&arg1 and local copy; unprototyped callee; (s32) cast\nall variants worse than s32-arg1 baseline (200); the mtc1/mfc1 round trip not reproduced",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796598636.512564,
-  "score_before": 410,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af2b8acd25978e71bda206b403dd4c815d9769736e1895630d0f6ae141609f1f"
- },
- {
   "function": "func_802B3500",
   "text": "Best 120 (rev 8ed3c340c5f8d62cffe3): `s32 var_s0; var_s0 = arg0; if ((var_s0 != 0) || ((var_s0 = SystemHeap_Malloc(0x1594)) != 0)) { 8 calls on var_s0+offsets } return var_s0;`. Matches body; remaining diff is prologue scheduling: target does addiu sp; sw s0; move s0,a0; bnez a0; sw ra in delay slot, while ours hoists sw ra before the branch. Tried: arg0==0 nested-if form (560), early-return form (1035), try_local_repairs families (no gain). Next step: try declaring var_s0 with arg0 and computing malloc into a separate temp before the if, or a goto-based join so the ra store lands in the bnez delay slot.\nnested if (arg0==0) malloc; early return on null; compile-variant of the || form\nno improvement; best remains 120 with sw ra hoisted",
   "by": "api-claude-haiku-5-5-20",
@@ -17658,5 +17649,14 @@
   "created_at": 1796660910.334194,
   "score_before": 360,
   "score_after": 7
+ },
+ {
+  "function": "func_8028FBA4",
+  "text": "Best score 200 (saved best, rev 35f4626742a498fbbce6): `void func_8028FBA4(s32 *arg0, s32 arg1){ func_80290790(arg0,arg1); if(D_80323650==0){ func_803021B8(*arg0+0x8F4,(s8*)arg0+0x300,0x28,func_80305E10(0x3A98,0),0x38); D_80323650=1; } }` with `s32 func_80290790(s32 *, s32);`. Remaining diff: target does `mtc1 $a1,$f12` at entry and `mfc1 $a1,$f12` before the call (float param round-tripped through FPU, no spill of a1). Tried: f32 arg1 with unprototyped callee (cvt.d.s promotion, 365); f32 arg1 passed as `*(s32*)&arg1` (spills a1 to 0x24(sp), 310); `f32 f=arg1` local variant (worse); `(s32)arg1` cast (cvt.w.s, 300). Next step: find a source form where f32 param is copied through a float register with no stack spill, e.g. callee declared as taking f32 in slot 2 but with a1-register convention, or a union-based bitcast local.\nf32 arg1 bit-cast via *(s32*)&arg1 and local copy; unprototyped callee; (s32) cast\nall variants worse than s32-arg1 baseline (200); the mtc1/mfc1 round trip not reproduced",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796598636.512564,
+  "score_before": 410,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af2b8acd25978e71bda206b403dd4c815d9769736e1895630d0f6ae141609f1f"
  }
 ]
