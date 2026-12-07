@@ -1333,15 +1333,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:200942da01efd7d034c92dca3de61265b23fdaa33143b6ac681b4f406c021888"
  },
  {
-  "function": "func_8029DB7C",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 4; 1 differing rows (1 opcode; advisory).\nTarget: addiu $a1, $zero, 0\nCandidate: move $a1, $zero\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $v0, 0xb0($a0)\n  = sh $zero, 0xf0($a0)\n| T: addiu $a1, $zero, 0 | C: move $a1, $zero\n  = lw $t9, 0x54($v0)\n  = lh $t6, 0x50($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: score 200, 1 differing instruction: target `addiu $a1,$zero,0` vs compiled `move $a1,$zero` (i.e. `or $a1,$zero,$zero`). Best C: `void func_8029DB7C(s8 *arg0){ void *temp_v0 = *(void **)(arg0 + 0xB0); *(s16 *)(arg0 + 0xF0) = 0; ((s32 (*)(s8 *, s32))(*(s32 **)((s8 *)temp_v0 + 0x54)))(*(s16 *)((s8 *)temp_v0 + 0x50) + arg0, 0); }`. TRIED, no change (all score 200, same single diff): second arg as 0U/0L/0UL/(s16)0/(u16)0/(s8)0/NULL/(void*)0/+0/-0/0+0/1-1/0*1/!1, local `s32 zero=0`, changing the function-pointer's second param to s16/u16/void*, `(s8*)(arg0+field)` form, u16 store. WORSE: reordering store after call (845), first-arg temp (525), fp variable (405). search_flags: O2/O3 both 200, O1 1042, -g 1342 \u2014 flags not the issue. NOTE: near-identical func_8028939C (no store) matched with plain 0 giving `or $a1,$zero,$zero`, so the addiu is specific to this function's original source. Next step: find a matched function in the game whose asm has `addiu $aN,$zero,0` and inspect its C to learn the source construct that forces addiu; or try compiler_experiments with other compilers. The addiu may come from a struct field / enum constant zero rather than a literal.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795349257.800556,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:0406551730a348bd8ea4991d9f8af9961325e26a868d69f55f1de735975048e0"
- },
- {
   "function": "func_80289128",
   "text": "BEST C (score 3160, ~79%): see saved_best revision 7bfa1a6a70bf2ea65f01. Signature: `void func_80289128(Obj *arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5)` \u2014 arg1 (a1)\u2192s0+0x84, arg2 (a2, float)\u2192s0+0xC8, arg3 (a3) low byte\u2192s0+0x81 and switch selector, arg4 (stack 0x30)\u2192s0+0x4C, arg5 (stack 0x34)\u2192s0+0x60. Initial field 0x4 compared to 0xFFFF (NOT -1; target uses `ori at,zero,0xffff`). func_8021BA90() result stored to f04; if == 0xFFFF call func_80231A24(&D_80323434,&D_80323448,&D_80323468,0x4A). Then `if (arg4==2||arg4==4) func_8021ACB0(f04,0x62); else func_8021ACB0(f04,0x61); func_8021B838(f04,2);`.\n\nMAIN BLOCKER: target switch dispatch at ~line 49 uses a real jump table:\n`lbu t0,0x2f(sp); andi t1,t0,0xff; addiu t2,t1,-1; sltiu at,t2,4; beqz at,end; sb t0,0x81(s0); sll t2,t2,2; lui at,%hi(jtbl_8033EAB8); addu at,at,t2; lw t2,%lo(jtbl_8033EAB8)(at); jr t2; nop`\nwith 4 inline case bodies (constants: 3/1/0/10, 6/2/0.5/20, 9/4/0.75/40, 9/5/1/60; fCC=1, fCD=1/2/3/3; f50=D_8033EAC8/EACC/EAD0/EAD4; f54=first, fD0=second, fD4=third, fDC=fourth). End: `f80=1; f58=(f32)(u32)fCC; f5C=0.0f; math_mtx4Identity(&mtx[0xC])`.\n\nMy normal `switch` (4 cases, u8/s32 arg3, cases 1-4 or 0-3, with/without default, goto-label dispatch, materialized index local) ALWAYS compiles to `beq` comparison chains \u2014 IDO 7.1 -O2 refuses a jump table here. search_flags confirmed -O3/-O1/-g don't help. Renamed the table D_8033EAB8\u2192jtbl_8033EAB8 (m2c still can't draft: table has no ROM bytes, segment not loaded). Cannot use computed goto (not C/pure). jtbl_8033EAB8 + the four float globals are in an unloaded RAM segment (.bss-like).\n\nNext step: find a matched function in this game with the same `lui %hi(jtbl)/addu/lw/jr` switch codegen and copy its exact source switch spelling (or its data-declaration context). If none exists, investigate whether a compiler range/profile difference (compiler_map showed IDO 5.3 runs at other addresses) produces this table; otherwise this is an IDO switch-lowering case source edits cannot reproduce.\n\nBlocked: IDO 7.1 emits comparison chains, not the target's jump table, for this 4-case switch. Best score 3160 (79%) with correct signature/fields/constants. Full analysis in add_note. Key facts: field 0x4 compares to 0xFFFF (ori, not addiu -1); func_8021BA90 result stored; if ==0xFFFF call func_80231A24(&D_80323434,&D_80323448,&D_80323468,0x4A); arg roles a1\u21920x84, a2 float\u21920xC8, a3 low byte\u21920x81+switch, stack 0x30\u21920x4C, stack 0x34\u21920x60; jtbl_8033EAB8 renamed from D_8033EAB8.\nNormal switch (u8/s32 arg3), cases 1-4 and 0-3, explicit/missing default, goto-label dispatch, materialized idx local, compile_variants with 4 forms, search_flags (-O1/-O2/-O3/-g), try_local_repairs (entry_parameter_copy/store_value_lifetime/signedness), redraft with jtbl declaration, try_compiler ido-5.3\nAll switch forms compiled to `beq` comparison chains; best score 3160 (79%). IDO 7.1 -O2 never emitted the target's `lui %hi(jtbl)/addu/lw/jr` dispatch. Renamed D_8033EAB8\u2192jtbl_8033EAB8 (no matches affected).",
   "by": "opencode-big-pickle-2",
@@ -1492,15 +1483,6 @@
   "score_before": 25,
   "score_after": 0,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:be0fdbac62bc11d16f5392a25938a71b035e176f38c575f8bf15f9ba9ab1fd7d"
- },
- {
-  "function": "func_8029DB7C",
-  "text": "Stalled at score 200 (single diff: expected addiu $a1,$zero,0 vs compiled move $a1,$zero = or $a1,$zero,$zero). Verified identical twin func_80308C0C (100% similar, same offsets 0xB0/0xF0/0x54/0x50, same size/insn count) has retargeted C that likely holds the true source; pivoting there to learn the source construct that forces addiu.",
-  "by": "opencode-flint-40b-free-3",
-  "created_at": 1795350670.4601321,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0406551730a348bd8ea4991d9f8af9961325e26a868d69f55f1de735975048e0"
  },
  {
   "function": "func_8028987C",
@@ -7098,5 +7080,23 @@
   "created_at": 1796655236.7622578,
   "score_before": 120,
   "score_after": 120
+ },
+ {
+  "function": "func_8029DB7C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 4; 1 differing rows (1 opcode; advisory).\nTarget: addiu $a1, $zero, 0\nCandidate: move $a1, $zero\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $v0, 0xb0($a0)\n  = sh $zero, 0xf0($a0)\n| T: addiu $a1, $zero, 0 | C: move $a1, $zero\n  = lw $t9, 0x54($v0)\n  = lh $t6, 0x50($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: score 200, 1 differing instruction: target `addiu $a1,$zero,0` vs compiled `move $a1,$zero` (i.e. `or $a1,$zero,$zero`). Best C: `void func_8029DB7C(s8 *arg0){ void *temp_v0 = *(void **)(arg0 + 0xB0); *(s16 *)(arg0 + 0xF0) = 0; ((s32 (*)(s8 *, s32))(*(s32 **)((s8 *)temp_v0 + 0x54)))(*(s16 *)((s8 *)temp_v0 + 0x50) + arg0, 0); }`. TRIED, no change (all score 200, same single diff): second arg as 0U/0L/0UL/(s16)0/(u16)0/(s8)0/NULL/(void*)0/+0/-0/0+0/1-1/0*1/!1, local `s32 zero=0`, changing the function-pointer's second param to s16/u16/void*, `(s8*)(arg0+field)` form, u16 store. WORSE: reordering store after call (845), first-arg temp (525), fp variable (405). search_flags: O2/O3 both 200, O1 1042, -g 1342 \u2014 flags not the issue. NOTE: near-identical func_8028939C (no store) matched with plain 0 giving `or $a1,$zero,$zero`, so the addiu is specific to this function's original source. Next step: find a matched function in the game whose asm has `addiu $aN,$zero,0` and inspect its C to learn the source construct that forces addiu; or try compiler_experiments with other compilers. The addiu may come from a struct field / enum constant zero rather than a literal.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795349257.800556,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:0406551730a348bd8ea4991d9f8af9961325e26a868d69f55f1de735975048e0"
+ },
+ {
+  "function": "func_8029DB7C",
+  "text": "Stalled at score 200 (single diff: expected addiu $a1,$zero,0 vs compiled move $a1,$zero = or $a1,$zero,$zero). Verified identical twin func_80308C0C (100% similar, same offsets 0xB0/0xF0/0x54/0x50, same size/insn count) has retargeted C that likely holds the true source; pivoting there to learn the source construct that forces addiu.",
+  "by": "opencode-flint-40b-free-3",
+  "created_at": 1795350670.4601321,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0406551730a348bd8ea4991d9f8af9961325e26a868d69f55f1de735975048e0"
  }
 ]
