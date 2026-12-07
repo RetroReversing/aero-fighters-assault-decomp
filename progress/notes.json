@@ -4180,14 +4180,6 @@
   "score_after": 662
  },
  {
-  "function": "func_80302B48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Draft is a list walk: var_s0 starts at arg0+0x2924 and loops (var_s0 = *(var_s0+0x1C)) until it equals arg0+0x2928 (the list sentinel), with func_80231A24 called before and after the loop and func_80302D90(arg0, var_s0->+8) inside. The draft's `(s32)` casts on pointer comparisons are invalid, so write the loop as s32-typed comparisons. The float/double args (0.0, +0xC, +0x10) are a call-signature guess; check the target's float arg registers before fixing the prototype. Next step: compile_and_diff with the loop rewritten, then fix the prototype for func_80231A24 from the callee's argument registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796593726.399711,
-  "score_before": 1681,
-  "score_after": 1681
- },
- {
   "function": "func_8031694C",
   "text": "Best candidate revision 308ed2a27ea6f7f88333 scores 1 (all 40 instructions match). Recovered the switch as a 6-entry jump table (sltiu $a1,6) by adding explicit `case 3: case 4: return;` labels between case 2 and case 5 (cases 0..5 plus default). Remaining diff is link-only: the jump table D_8034735C is not in the loaded ROM (read_data says not loaded; get_data_unit says .bss, 36 bytes, used as s32 by this function only), so the linker notes differ and no C fixes it. Next step: only if the jump table's rodata gets split/loaded (or its segment/address is confirmed), define it with compile_data as 6 jump-table entries pointing to the case labels, or accept score 1 as the blocker.",
   "by": "api-claude-haiku-5-5-20",
@@ -17065,14 +17057,6 @@
   "score_after": 60
  },
  {
-  "function": "func_80302B48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session allowance. The draft's pointer comparisons need an s32 or pointer-typed loop (its (s32) casts failed). Next step: write var_s0 as a typed pointer walking the list at arg0+0x2924 until it equals arg0+0x2928, with func_80231A24 before and after the loop, and func_80302D90(arg0, var_s0->+8) inside.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674197.5967748,
-  "score_before": 1681,
-  "score_after": 1681
- },
- {
   "function": "func_8031D650",
   "text": "Best candidate c67d98df7bb121f97b61 scores 731 (saved best 362 from older form). Uses the `||` form: `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x258)) != NULL))`, frame 0x28 matches. Remaining diff: target spills sp24 (a0+0xF0) at 0x24($sp), candidate at 0x20; target also reorders the 2.0f constant load (lui $at,0x4000 / mtc1) after the RunBlockFunc8 call and the stores are in a different register order. Tried: spill_normalization/stack_padding (no applicable repairs); adding unused s32/void*/f32 locals before sp24 (scores 732/733/733, no gain; unused locals are dropped). Next step: try a 4-byte-larger first local that is actually used (e.g. store arg0 to a local before the malloc branch) so sp24 lands at 0x24, then re-check the float constant ordering.",
   "by": "api-claude-haiku-5-5-20",
@@ -17626,5 +17610,21 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:92f3d3a7145ff16edd43afb81f68dad7f19f8053b017e843e4482384f7737ffc"
+ },
+ {
+  "function": "func_80302B48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Draft is a list walk: var_s0 starts at arg0+0x2924 and loops (var_s0 = *(var_s0+0x1C)) until it equals arg0+0x2928 (the list sentinel), with func_80231A24 called before and after the loop and func_80302D90(arg0, var_s0->+8) inside. The draft's `(s32)` casts on pointer comparisons are invalid, so write the loop as s32-typed comparisons. The float/double args (0.0, +0xC, +0x10) are a call-signature guess; check the target's float arg registers before fixing the prototype. Next step: compile_and_diff with the loop rewritten, then fix the prototype for func_80231A24 from the callee's argument registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796593726.399711,
+  "score_before": 1681,
+  "score_after": 1681
+ },
+ {
+  "function": "func_80302B48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session allowance. The draft's pointer comparisons need an s32 or pointer-typed loop (its (s32) casts failed). Next step: write var_s0 as a typed pointer walking the list at arg0+0x2924 until it equals arg0+0x2928, with func_80231A24 before and after the loop, and func_80302D90(arg0, var_s0->+8) inside.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674197.5967748,
+  "score_before": 1681,
+  "score_after": 1681
  }
 ]
