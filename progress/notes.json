@@ -6536,5 +6536,14 @@
   "created_at": 1796610282.896081,
   "score_before": 65,
   "score_after": 50
+ },
+ {
+  "function": "func_8022FF40",
+  "text": "Best: score 15 on revision 45b378a6942a94ca1c1c (ido-7.1). Source: same as the m2c draft but `temp_t6 = arg1;` and the loop uses `*(arg0 + 1)` and `arg0 += 1` directly (no var_a0 copy), return arg0. Only remaining diff: target does `andi $t6,$a1,0xff` into a fresh reg (t6) while mine does `andi $a1,$a1,0xff` in place. Tried and worse: `temp_t6 = arg1 & 0xFF` (310), `(u8)arg1` (310), `u32 temp_t6` (215 / 345 variants), swapping declaration order (20/345), `c = arg1 & 0xFF` with `arr[0]` style (640). Under ido-5.3 the same family reached 93.5% with var_a0 kept (target uses a0 as pointer, v1 as c). Next step: try a version where the masked char is a separate u8/s32 local declared before temp_t6 and assigned `= arg1 & 0xFF` only, or `temp_t6 = (s32)arg1 & 0xFF` so the andi writes a new reg.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796611233.3470871,
+  "score_before": 140,
+  "score_after": 15,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ea13a2c91dd751603de5a4d98ff661ece74a68c28827cdf0a32c9047a44aa52a"
  }
 ]
