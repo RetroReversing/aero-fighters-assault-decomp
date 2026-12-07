@@ -11,18 +11,17 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-
 extern f32 D_8032BCD4;
-
 void func_8031AD8C(void *arg0, s16 arg1, f32 arg2) {
     switch (arg1) {
+        case 1:
+            M2C_FIELD(arg0, f32 *, 0x60) = D_8032BCD4 - arg2;
+            break;
         case 3:
             M2C_FIELD(arg0, f32 *, 0x64) = arg2;
-            return;
-        case 1:
-            M2C_FIELD(arg0, f32 *, 0x60) = (f32) (D_8032BCD4 - arg2);
+            break;
+        default:
+            M2C_FIELD(arg0, f32 *, 0x60) = arg2;
             break;
     }
-    M2C_FIELD(arg0, f32 *, 0x60) = arg2;
-    return;
 }
