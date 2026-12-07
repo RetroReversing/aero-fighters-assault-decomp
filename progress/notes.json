@@ -6723,5 +6723,14 @@
   "score_before": 790,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5bfa952ff32a61c33b722e3cb5e2d4571d70057a183527c5adc23210717a29f3"
+ },
+ {
+  "function": "func_80231790",
+  "text": "Best score 10 (revision a7b3af293b240ff1b4a9). Frame and call arguments now match. Working shape: locals declared in order `s32 sp68[2]; s32 sp50[6]; s32 sp30[8]; s32 sp2C;` and `osSetTimer` prototype `s32 osSetTimer(s32 *, u64, u64, s32 *, s32 *)` called as `osSetTimer(sp30, 0x1388, 0, sp50, sp68)`. The a1 register is untouched because the u64 pair lands in a2:a3. Only remaining diff: target does `lui $v1,%hi(D_80280D04)` then `lbu $v0,%lo(..)($v1)` for the final return; mine reuses v0 for both. Tried and not better: `return *(u8*)&D_80280D04;`, a `u8 *p` temp, `return D_80280D04 + 0;`, and try_local_repairs families (score 10 kept, others 15-19). Next step: try making the final read go through a separately computed address (e.g. a shared pointer variable declared before the osContInit call, or a volatile-free second reference to D_80280D04 that the compiler CSEs) to force the lui into a different register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796613763.597085,
+  "score_before": 1219,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba3ca9ab6ca3553b4931d09b010f3cdab107db49f622c9d5f8fc46d73ca0ba1e"
  }
 ]
