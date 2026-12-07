@@ -7159,5 +7159,14 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e86f88c75b18111511415bed01b302d58807fe45dcddcb4c80136c0a23203e"
+ },
+ {
+  "function": "func_802FEB38",
+  "text": "Score 402 (near-match). Body structure matches: `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x9B34)) != NULL))` form, calls func_803085E8, sw &D_80344970 at 0x6C, func_802FFC88(arg0+0x70), three SystemHeap_RunBlockFunc8 calls. Remaining diff is the frame: target has frame 0x28 with `sw $a3,0x24($sp)` after the second call's a3 (lui/addiu of &func_8030D26C) and `lw $a3,0x24($sp)` before the third call. Mine uses frame 0x20 and recomputes lui/addiu. Tried: local `s32 *sp24 = &func_8030D26C` reused in calls 2 and 3 (still 0x20, IDO folds the constant); `s32 *volatile sp24` (same 402); extra `s32 pad` (same 402); `s32 *volatile` with call2 literal (655, worse). Next step: find a non-constant-foldable way to keep a3 live across call 2 (e.g. a local pointer that is set from a struct field or a 4-byte local that forces a 0x28 frame), or check whether an extra 8-byte local array raises the frame to 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796606256.625754,
+  "score_before": 522,
+  "score_after": 402,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d91e6005a941480a549b5f171a0ade581fbe1c5cbc9af079b6adf4f0b977bcd1"
  }
 ]
