@@ -17,7 +17,6 @@ extern f32 D_80342E44;
 extern f32 D_80342E48;
 
 void func_802D3BE4(void *arg0, s32 arg1) {
-    f32 temp_ft3;
     f32 temp_fv1;
     f32 var_fv0;
 
@@ -34,8 +33,7 @@ void func_802D3BE4(void *arg0, s32 arg1) {
         return;
     }
     if (arg1 == 0x2A) {
-        temp_ft3 = (func_8023499C() - 0.5f) * D_80342E48;
+        M2C_FIELD(arg0, f32 *, 0xB4) = (func_8023499C() - 0.5f) * D_80342E48;
         M2C_FIELD(arg0, f32 *, 0xBC) = 1.5f;
-        M2C_FIELD(arg0, f32 *, 0xB4) = temp_ft3;
     }
 }
