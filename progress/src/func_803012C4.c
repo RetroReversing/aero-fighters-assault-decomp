@@ -30,7 +30,7 @@ void func_803012C4(u8 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x134);
         M2C_FIELD(arg0, M2C_UNK **, 0x6C) = &D_80344E50;
-        M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0x54)(M2C_FIELD(temp_v0, s16 *, 0x50) + arg0 + 0x84, 0);
+        M2C_FIELD(temp_v0, M2C_UNK (**)(void *, f32), 0x54)(M2C_FIELD(temp_v0, s16 *, 0x50) + arg0 + 0x84, 0.0f);
         SystemHeap_RunBlockFunc1Reverse(arg0 + 0xE10, 0xC, 0x448, &func_8028BF0C, 0, 0);
         func_8030573C(arg0 + 0x1B4, 2);
         func_8031DCE0(arg0 + 0x84, 2);

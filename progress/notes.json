@@ -4766,15 +4766,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:33686551733448bde87a8240fefc4d92eaf1a50489039f70ed7658d6655796a8"
  },
  {
-  "function": "func_803012C4",
-  "text": "Best 200 (revision c7956c231ed9838ec13c). Only remaining diff: target `addiu $a1,$zero,0` for the constant-0 second arg of the indirect call through temp_v0+0x54 (candidate emits `move $a1,$zero`). Tried: (s32)0, 0L, 0x0, (s16)0, (u8)0, extra s32 local (all 200 / no change). Fix of the call was: `(*(void (**)(void *, s32))((s8 *)temp_v0 + 0x54))(...)` (no extra deref). Next step: try making the constant come from a local assigned 0 after the first store, or a different call-arg order so IDO uses addiu rather than move for the zero; also check the sibling functions' zero-arg calls for a working form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796594846.668942,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f631d22b1450845c1ff1d3de1ad2f8bf6bbd59c88f2da6feeb060904a0456ba3"
- },
- {
   "function": "func_80307368",
   "text": "Best under own profile: 686 (saved). Structure is right (branch on arg0[0x381]!=0xFF, arg1&0xFF, call 0x80305E10(0x1F4,0xFA,0,arg0), then func_803021B8 with lbu 0x381 and 8, optional func_803025E4 with 0x3F4B020C; else func_80302394). Problem: target keeps arg0 in $a3 (move $a3,$a0 early) and spills it to 0x28(sp) after the first call, reloading into $v1; the frame is 0x28 with ra at 0x1C and arg1 at 0x2c, no s0 saved. Candidates that use a local var for arg0 across the call put it in $s0 and grow the frame to 0x38 (696). -O3 profile (try_compiler) gives 279: same frame problem (0x38 vs 0x28) plus reg differences. Next step: make the post-call use of arg0 come from a reloaded copy of the incoming argument (e.g., use arg0 directly in the calls with no separate var, so IDO spills a3 rather than keeping s0), or compare with find_similar matched twins for the 0x3F4B020C float-constant call pattern.",
   "by": "api-claude-haiku-5-5-20",
@@ -6823,5 +6814,14 @@
   "created_at": 1796613341.558822,
   "score_before": 4420,
   "score_after": 200
+ },
+ {
+  "function": "func_803012C4",
+  "text": "Best 200 (revision c7956c231ed9838ec13c). Only remaining diff: target `addiu $a1,$zero,0` for the constant-0 second arg of the indirect call through temp_v0+0x54 (candidate emits `move $a1,$zero`). Tried: (s32)0, 0L, 0x0, (s16)0, (u8)0, extra s32 local (all 200 / no change). Fix of the call was: `(*(void (**)(void *, s32))((s8 *)temp_v0 + 0x54))(...)` (no extra deref). Next step: try making the constant come from a local assigned 0 after the first store, or a different call-arg order so IDO uses addiu rather than move for the zero; also check the sibling functions' zero-arg calls for a working form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796594846.668942,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f631d22b1450845c1ff1d3de1ad2f8bf6bbd59c88f2da6feeb060904a0456ba3"
  }
 ]
