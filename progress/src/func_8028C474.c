@@ -31,6 +31,7 @@ void func_8028C474(void *arg0) {
     
     s32 var_s1_3;
     s32 var_s2;
+    s32 alpha;
     void *var_s0;
     
     
@@ -50,7 +51,8 @@ void func_8028C474(void *arg0) {
     func_8021F35C(0xE3, 0x7D, 0, 0, 0, 0, 0x30, 0, 0xFF);
     func_8021FCD0();
     func_802233EC(0x400000);
-    update_rgba(0, 0xFF, 0, (s32) (M2C_FIELD(arg0, f32 *, 0x12C) * 255.0f) & 0xFF);
+    alpha = M2C_FIELD(arg0, f32 *, 0x12C) * 255.0f;
+    update_rgba(0, 0xFF, 0, alpha & 0xFF);
     func_8021E66C(1);
     var_s2 = 0xB1;
     if (M2C_FIELD(arg0, s16 *, 0x12A) == 0) {
@@ -97,3 +99,4 @@ void func_8028C474(void *arg0) {
     func_8021E87C(0x1E, 0x18, D_8032358C);
     func_8021E87C(0xBE, 0x18, D_80323590);
 }
+
