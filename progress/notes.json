@@ -4737,15 +4737,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc5a1aaa13e188cdd1269cc606f81eb990817594e452cc44556fcf6ae1f26e42"
  },
  {
-  "function": "func_80295C30",
-  "text": "Best 120 (rev ab000577601823a32477): `void *func_80295C30(void *arg0){ u8 *var_s0; var_s0=arg0; if ((arg0!=NULL)||((var_s0=SystemHeap_Malloc(0x5B54))!=0)) { func_803085E8(var_s0); *(s32*)(var_s0+0x6C)=(s32)&D_8033FC50; func_80307418(var_s0+0x70); func_802CD8F0(var_s0+0xE80); func_8029C0AC(var_s0+0x152C); SystemHeap_RunBlockFunc8(var_s0+0x2A58,8,0x618,&func_802A0378); *(s32*)(var_s0+0x5B44)=-1; } return var_s0; }`. Body matches. Only remaining diff is the same prologue scheduling as func_802B3500: target has `move s0,a0` as a separate instruction BEFORE `bnez a0`, with `sw ra` in the bnez delay slot; ours puts move in bnez delay slot and sw ra in prologue. Tried: var_s0==NULL nested-if form (560), var_s0 in the || lhs (120, same). Next step: a source form where var_s0 is assigned before the test and the test is on a different value (e.g., a temp copy of arg0 used only in the branch).\nnested if on var_s0 == NULL with malloc; || with var_s0 lhs\nnested-if 560 (worse); var_s0 lhs 120 (same)",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796598926.119013,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:adeb3f7c7c2b56d6d806722e2d743417dde4928982245ef266a19912f95f3492"
- },
- {
   "function": "func_8028A8E0",
   "text": "Best 122 (rev 0ce2305f44ce3e7eaf00): `s32 func_8028A8E0(s32 arg0){ s32 var_s0; var_s0=arg0; if ((arg0!=0)||((var_s0=SystemHeap_Malloc(0x1308))!=0)) { func_8031E188(var_s0); SystemHeap_RunBlockFunc8(var_s0+0xF0,0xF,0x11C,&func_8031FA08); SystemHeap_RunBlockFunc8(var_s0+0x1194,0xF,0xC,(s32*)func_8028A440); SystemHeap_RunBlockFunc8(var_s0+0x1248,0xF,0xC,(s32*)func_8028A440);} return var_s0; }`. Two diffs: (1) same prologue scheduling as func_802B3500/func_80295C30 (sw ra hoisted vs target's delay-slot sw ra after move s0 + bnez); (2) target frame 0x28 with a3 spill at 0x24 (ours spills at 0x20). Tried: temp_a3 local of func_8028A440 and extra pad local: no change. Next step: test whether the spill slot moves to 0x24 if the first call's arg is passed through a temp declared before var_s0.\ntemp_a3 local pointer; pad local\nno change (122)",
   "by": "api-claude-haiku-5-5-20",
@@ -17658,5 +17649,14 @@
   "score_before": 122,
   "score_after": 122,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:815099860cef5f96c3a9cfba7e6bac0291406ca01d12fe8f81733e1112660067"
+ },
+ {
+  "function": "func_80295C30",
+  "text": "Best 120 (rev ab000577601823a32477): `void *func_80295C30(void *arg0){ u8 *var_s0; var_s0=arg0; if ((arg0!=NULL)||((var_s0=SystemHeap_Malloc(0x5B54))!=0)) { func_803085E8(var_s0); *(s32*)(var_s0+0x6C)=(s32)&D_8033FC50; func_80307418(var_s0+0x70); func_802CD8F0(var_s0+0xE80); func_8029C0AC(var_s0+0x152C); SystemHeap_RunBlockFunc8(var_s0+0x2A58,8,0x618,&func_802A0378); *(s32*)(var_s0+0x5B44)=-1; } return var_s0; }`. Body matches. Only remaining diff is the same prologue scheduling as func_802B3500: target has `move s0,a0` as a separate instruction BEFORE `bnez a0`, with `sw ra` in the bnez delay slot; ours puts move in bnez delay slot and sw ra in prologue. Tried: var_s0==NULL nested-if form (560), var_s0 in the || lhs (120, same). Next step: a source form where var_s0 is assigned before the test and the test is on a different value (e.g., a temp copy of arg0 used only in the branch).\nnested if on var_s0 == NULL with malloc; || with var_s0 lhs\nnested-if 560 (worse); var_s0 lhs 120 (same)",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796598926.119013,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:adeb3f7c7c2b56d6d806722e2d743417dde4928982245ef266a19912f95f3492"
  }
 ]
