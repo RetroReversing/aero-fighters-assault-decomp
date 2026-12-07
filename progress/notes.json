@@ -4452,15 +4452,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:70edef41e168731164afd0e428c7a8cbeff8aec176ceb4dca96f326d8a281b94"
  },
  {
-  "function": "func_80301E20",
-  "text": "Best 410 (revision 8d88e16b8e19db025a39): s32 t = *(u8*)(arg1+4); if (t==0xFF) return 0; if (t>=0x80){func_80302B48(); func_80302074(arg0); return 0;} if (*(f32*)arg1 == *(f32*)(arg0 + (t<<5))) return 1; return 0; Signature: s32 func_80301E20(s32 arg0, void *arg1). Target: lbu v0 is the byte; bne v0,0xFF with delay slot `move v1,v0` (copy made BEFORE the 0xFF test, in the delay slot), then slti v1,0x80 for the >=0x80 check; the index uses v0 (sll t6,v0,5). Mine branches with bnel/slti on v0 instead. Tried: u8 raw + s32 t copy after check (415), copy before check (415), s32 t direct (410). Next step: make the copy t=raw happen in the 0xFF test: e.g. `if ((t = raw) == 0xFF)` form, or declare t as s32 and test `t != 0xFF` with an else block, to get bne-not-likely with the move in the delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796592954.7776902,
-  "score_before": 1300,
-  "score_after": 410,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4d0ba94784a4e756018cf7d92ad3408cd7cdf3f934d747b628a261655241c3a0"
- },
- {
   "function": "func_80222818",
   "text": "Small-model attempt at func_80222818: 12 tries.\n  best 80 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 80 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 80 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 500 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 6265 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 tries from the saved C (80). Clean rewrite from asm: 215. Every change to the saved C was worse: splitting/reordering the path B stores (110, 760), u8/s32 temp types (no change), swapping temp declarations (no change), dropping __base_D_8024E85C (80 -> 150 once flattened the if(1)), one-line path A stores (130), a shared temp (195). Remaining diff: register v0 vs v1 for the temp in both halves, and path B lui/ori constant order (target: lui t4=0xB900 first, ori t5 (0x2048) before ori t4).",
   "by": "manual-dd1ecd44e4354996",
@@ -7132,5 +7123,14 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fb5b6f054df3d55e7fcb76d503105e5244260fef076c583ed7f7940be9510225"
+ },
+ {
+  "function": "func_80301E20",
+  "text": "Best 410 (revision 8d88e16b8e19db025a39): s32 t = *(u8*)(arg1+4); if (t==0xFF) return 0; if (t>=0x80){func_80302B48(); func_80302074(arg0); return 0;} if (*(f32*)arg1 == *(f32*)(arg0 + (t<<5))) return 1; return 0; Signature: s32 func_80301E20(s32 arg0, void *arg1). Target: lbu v0 is the byte; bne v0,0xFF with delay slot `move v1,v0` (copy made BEFORE the 0xFF test, in the delay slot), then slti v1,0x80 for the >=0x80 check; the index uses v0 (sll t6,v0,5). Mine branches with bnel/slti on v0 instead. Tried: u8 raw + s32 t copy after check (415), copy before check (415), s32 t direct (410). Next step: make the copy t=raw happen in the 0xFF test: e.g. `if ((t = raw) == 0xFF)` form, or declare t as s32 and test `t != 0xFF` with an else block, to get bne-not-likely with the move in the delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796592954.7776902,
+  "score_before": 1300,
+  "score_after": 410,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4d0ba94784a4e756018cf7d92ad3408cd7cdf3f934d747b628a261655241c3a0"
  }
 ]
