@@ -17,7 +17,7 @@ M2C_UNK func_8029C46C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_8029C89C(void *, void *);              /* extern */
 M2C_UNK func_802AA418(s32, void *, void *);         /* extern */
 M2C_UNK func_80318C08(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318C1C(void *, M2C_UNK);             /* extern */
+M2C_UNK func_80318C1C(void *, f32);             /* extern */
 M2C_UNK func_80318D84(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_80318F88(void *, M2C_UNK);             /* extern */
 extern s32 D_8032AA74;
@@ -38,7 +38,7 @@ void func_802D803C(u8 *arg0) {
     temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x210);
     M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(temp_v0_2, s16 *, 0xB8) + arg0 + 0x70, 0x28);
     func_80318D84(temp_s2, 0x45098000, 0x43160000, 0xC0400000);
-    func_80318C1C(temp_s2, 0);
+    func_80318C1C(temp_s2, 0.0f);
     func_80318F88(temp_s2, 0x41000000);
     func_8029C248(temp_s2);
     temp_s0 = arg0 + 0x159C;
