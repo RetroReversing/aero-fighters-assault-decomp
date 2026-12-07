@@ -19,9 +19,11 @@ extern s32 D_8032AA74;
 
 void func_802F8BB8(void *arg0) {
     s32 sp1C;
+    f32 d;
 
     sp1C = D_8032AA74;
-    if (M2C_FIELD(arg0, f32 *, 0x3C) <= (f32) (func_80207130(0) - (f64) M2C_FIELD(arg0, f32 *, 0x5C))) {
+    d = func_80207130(0) - M2C_FIELD(arg0, f32 *, 0x5C);
+    if (M2C_FIELD(arg0, f32 *, 0x3C) <= d) {
         M2C_FIELD(arg0, f32 *, 0x5C) = (f32) func_80207130(0);
         func_80290650(sp1C + 0x78);
     }
