@@ -24,7 +24,7 @@ void func_80303CBC(u8 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x14C0);
         M2C_FIELD(arg0, M2C_UNK **, 0x6C) = &D_80345B80;
-        M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0x54)(M2C_FIELD(temp_v0, s16 *, 0x50) + arg0 + 0x1410, 0);
+        M2C_FIELD(temp_v0, M2C_UNK (**)(void *, f32), 0x54)(M2C_FIELD(temp_v0, s16 *, 0x50) + arg0 + 0x1410, 0.0f);
         func_8031DCE0(arg0 + 0x1410, 2);
         func_80315CF8(arg0 + 0x70, 2);
         func_80308654(arg0, 0);
