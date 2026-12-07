@@ -1991,15 +1991,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e409cbd711542880951130944512ee957fc7b555034dc4398065da79cdb1c350"
  },
  {
-  "function": "func_8028C3E0",
-  "text": "Best 29 (rev 1614e5c87b0655183f92, 99.2%). Logic matches; only stack frame/layout differs: target -0x20, candidate -0x30. Extra locals (sp1C, temp_a0, base/temp_v0 arrangement) inflate frame and shift saved arg0/reg usage ($a3 vs $a1, sp offsets 0x20 vs 0x30). Tried removing sp1C, inlining base, reordering locals, and pointer-type tweaks; no improvement. Need to reduce locals/register pressure to match 0x20 frame while preserving call/arg order.",
-  "by": "opencode-big-pickle-3",
-  "created_at": 1795353563.1388311,
-  "score_before": 29,
-  "score_after": 29,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ead753bd69b2830ddb257695429b4e1f5c11f87d165c20aa4715a4eba9a560b7"
- },
- {
   "function": "func_8028CDB4",
   "text": "Large switch (6 cases, jump table at D_8033EDD4 unresolved by tools/read_data). Wrote a structural draft from asm; compiles at 2816 (86%). Major issues: jump table symbol not declared/recognized (m2c failed with \"Unable to determine jump table\"), case 1/2 control flow is tangled (goto/case2 hack), missing/guessed field unk12C (added at 0x12C based on asm), arg1 saved as a2 in prologue in my build vs target saves a1,a2; many regalloc/branch-target diffs follow. Needs proper jump table declaration (jtbl_*/D_8033EDD4 as void* array or extern) and careful case restructuring to match target.",
   "by": "opencode-big-pickle-3",
@@ -4070,22 +4061,6 @@
   "created_at": 1796582590.449861,
   "score_before": 23,
   "score_after": 23
- },
- {
-  "function": "func_8028C3E0",
-  "text": "Small-model attempt at func_8028C3E0: 7 tries.\n  best 13 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 13 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 13 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 453 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1425 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nFrame 0x20 matched only when temp_v0 and the scratch/arg0_in juggling are dropped (score 13); the remaining diff is the temp_a0 spill at 0x18 instead of 0x1c and the regalloc of the addu operands. Saved 12 (own) kept. Tried: temp_v0 local (frame 0x28), copied arg pointer local (15), inline all (13).",
-  "by": "manual-a1c6eeb7157143c1",
-  "created_at": 1796582614.101278,
-  "score_before": 12,
-  "score_after": 12
- },
- {
-  "function": "func_8028C3E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8028C3E0: 7 tries.\n  best 13 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 13 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 13 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 453 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1425 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nFrame 0x20 matched only when temp_v0 and the scratch/arg0_in juggling are dropped (score 13); the remaining diff is the temp_a0 spill at 0x18 instead of 0x1c and the regalloc of the addu operands. Saved 12 (own) kept. Tried: temp_v0 local (frame 0x28), copied arg pointer local (15), inline all (13).",
-  "by": "manual-a1c6eeb7157143c1",
-  "created_at": 1796582614.109613,
-  "score_before": 12,
-  "score_after": 12
  },
  {
   "function": "func_80223E48",
@@ -6581,5 +6556,30 @@
   "created_at": 1796581231.085638,
   "score_before": 5,
   "score_after": 5
+ },
+ {
+  "function": "func_8028C3E0",
+  "text": "Best 29 (rev 1614e5c87b0655183f92, 99.2%). Logic matches; only stack frame/layout differs: target -0x20, candidate -0x30. Extra locals (sp1C, temp_a0, base/temp_v0 arrangement) inflate frame and shift saved arg0/reg usage ($a3 vs $a1, sp offsets 0x20 vs 0x30). Tried removing sp1C, inlining base, reordering locals, and pointer-type tweaks; no improvement. Need to reduce locals/register pressure to match 0x20 frame while preserving call/arg order.",
+  "by": "opencode-big-pickle-3",
+  "created_at": 1795353563.1388311,
+  "score_before": 29,
+  "score_after": 29,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ead753bd69b2830ddb257695429b4e1f5c11f87d165c20aa4715a4eba9a560b7"
+ },
+ {
+  "function": "func_8028C3E0",
+  "text": "Small-model attempt at func_8028C3E0: 7 tries.\n  best 13 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 13 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 13 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 453 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1425 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nFrame 0x20 matched only when temp_v0 and the scratch/arg0_in juggling are dropped (score 13); the remaining diff is the temp_a0 spill at 0x18 instead of 0x1c and the regalloc of the addu operands. Saved 12 (own) kept. Tried: temp_v0 local (frame 0x28), copied arg pointer local (15), inline all (13).",
+  "by": "manual-a1c6eeb7157143c1",
+  "created_at": 1796582614.101278,
+  "score_before": 12,
+  "score_after": 12
+ },
+ {
+  "function": "func_8028C3E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8028C3E0: 7 tries.\n  best 13 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 13 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 13 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 453 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1425 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nFrame 0x20 matched only when temp_v0 and the scratch/arg0_in juggling are dropped (score 13); the remaining diff is the temp_a0 spill at 0x18 instead of 0x1c and the regalloc of the addu operands. Saved 12 (own) kept. Tried: temp_v0 local (frame 0x28), copied arg pointer local (15), inline all (13).",
+  "by": "manual-a1c6eeb7157143c1",
+  "created_at": 1796582614.109613,
+  "score_before": 12,
+  "score_after": 12
  }
 ]
