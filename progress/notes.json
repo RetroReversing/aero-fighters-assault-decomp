@@ -6545,5 +6545,14 @@
   "score_before": 140,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ea13a2c91dd751603de5a4d98ff661ece74a68c28827cdf0a32c9047a44aa52a"
+ },
+ {
+  "function": "func_802233EC",
+  "text": "Best score 4 (99.7%), revision faca635f3bd3b86033d5: arg0 is s32 (a0 only, not u64); body: s32 buf[4]; s32 temp; temp = arg0 | D_80274348; if (temp != D_80274348) { buf[0]=temp; *(u16*)&buf[2]=0xFFFF; buf[3]=0; func_80220C44(buf); }. Only remaining diff: the local block sits at sp+0x20 instead of sp+0x1c (all four stack offsets +4; frame 0x30 correct, ra at 0x14 correct). Tried and worse: struct locals (16 bytes, a/p1/b/p2/c) also +4; adding pad s32 before buf -> frame 0x38 (score 6); buf[5] -> frame 0x38 (6); removing temp -> beq operand swap and +4 still (9); buf[3]/s16 temp variants (204 or worse). Target 8-byte-aligned-looking local at 0x1c suggests an align-4 aggregate of size 0x0d..0x10 or a different local set. Next step: find a local layout (align-4 struct of ~0x10 bytes, or 3 scalars with an s16) that IDO places at 0x1c within the 0x30 frame, without adding a dummy that grows the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796611117.9941928,
+  "score_before": 561,
+  "score_after": 4,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e06188e39cadc291f09f2b70238feb304bd3538eeabc453930bd5f94fd2314a"
  }
 ]
