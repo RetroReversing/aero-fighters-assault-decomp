@@ -109,7 +109,7 @@ switch_1_12:
             var_a1 = &D_80348B6D;
             var_v1_3 = &sp54[0];
             if ((s32) var_a0 > 0) {
-                do {
+                loop_0: {
                     temp_v0_2 = *var_a1;
                     if (temp_v0_2 & 1) {
                         *var_v1_3 = 0x17;
@@ -140,7 +140,7 @@ switch_1_12:
                     }
                     var_v1_3 += 1;
                     var_a1 += 1;
-                } while ((u32) var_v1_3 < (u32) var_v0);
+                } if ((u32) var_v1_3 < (u32) var_v0) { goto loop_0; }
             }
             if ((s32) var_a0 > 0) {
                 temp_t7 = M2C_FIELD(arg0, u8 **, 0x50);

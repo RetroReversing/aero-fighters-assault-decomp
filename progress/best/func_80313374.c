@@ -47,9 +47,9 @@ s32 func_80313374(void *arg0, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     s32 temp_v1;
     void *temp_v0;
     void *temp_v0_2;
+    s32 temp;
 
-    temp_t6 = M2C_FIELD(arg0, s32 *, 0x3F8);
-    switch (temp_t6) {                              /* switch 1 */
+    switch (M2C_FIELD(arg0, s32 *, 0x3F8)) {                              /* switch 1 */
     case 3:                                         /* switch 1 */
         sp2C = D_803470F8;
         sp28 = D_803470FC;
@@ -93,7 +93,8 @@ s32 func_80313374(void *arg0, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     func_80318C1C(arg3, sp20);
     M2C_FIELD(func_802AEDD4(M2C_FIELD(arg0, s32 *, 0x14), 1), s8 *, 0x968) = 0;
     temp_v0_2 = func_802AED6C(M2C_FIELD(arg0, s32 *, 0x14), 1);
-    M2C_FIELD(temp_v0_2, s32 *, 0x78) = (s32) (M2C_FIELD(temp_v0_2, s32 *, 0x78) & ~0x6000);
+    temp = (s32) (M2C_FIELD(temp_v0_2, s32 *, 0x78) & ~0x6000);
+    M2C_FIELD(temp_v0_2, s32 *, 0x78) = temp;
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x3F8);
     switch (temp_v1) {                              /* switch 2 */
     case 1:                                         /* switch 2 */

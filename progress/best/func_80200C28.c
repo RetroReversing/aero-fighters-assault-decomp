@@ -22,6 +22,8 @@ extern void *D_8024E710;
 extern M2C_UNK D_80251C4C;
 
 void func_80200C28(void *arg0, s32 arg1, f32 arg2) {
+    M2C_UNK * __repair_hoisted;
+
     void *sp9C;
     s32 sp90;
     s32 sp8C;
@@ -54,8 +56,9 @@ void func_80200C28(void *arg0, s32 arg1, f32 arg2) {
     s32 var_t0;
     s32 var_t1;
     s32 var_t3;
+    s32 var_t3_entry;
     s32 temp_a0 ;
-    u16 temp_t5;
+    s32 temp_t5;
     u16 temp_t6;
     u16 temp_t7_2;
     void *temp_s4;
@@ -96,11 +99,12 @@ void func_80200C28(void *arg0, s32 arg1, f32 arg2) {
     var_s0 = M2C_FIELD(arg0, M2C_UNK **, 0);
     var_s1 = M2C_FIELD(arg0, M2C_UNK **, 4);
     var_s2 = M2C_FIELD(arg0, M2C_UNK **, 8);
+    __repair_hoisted = M2C_FIELD(arg0, M2C_UNK **, 0);
     if (var_t4 != NULL) {
-        var_t3 = sp5C;
+        var_t3_entry = sp5C;
         do {
             temp_t5 = M2C_FIELD(var_t4, u16 *, 6);
-            temp_s4 = M2C_FIELD(arg0, M2C_UNK **, 0);
+            temp_s4 = __repair_hoisted;
             if (temp_t5 == M2C_FIELD(temp_s7, u16 *, 2)) {
                 var_a1 = (s32) temp_fs3;
             } else {
@@ -114,7 +118,7 @@ void func_80200C28(void *arg0, s32 arg1, f32 arg2) {
                     var_t0 = temp_ra;
                     if (temp_ra >= 0) {
                         temp_ft3 = (s32) temp_fs3;
-loop_14:
+do {
                         temp_t7 = (s32) (var_a3 + var_t0) / 2;
                         temp_v1 = M2C_FIELD(var_t4, s32 *, 0xC) + (temp_t7 * 2);
                         temp_a0 = M2C_FIELD(temp_v1, u16 *, 0);
@@ -126,9 +130,7 @@ loop_14:
                         } else {
                             var_a3 = var_t3 + 1;
                         }
-                        if ((var_t0 >= var_a3) && (var_t1 == 0)) {
-                            goto loop_14;
-                        }
+                        } while ((var_t0 >= var_a3) && (var_t1 == 0));
                     }
                     if (var_t1 != 0) {
                         var_a1 = var_t3;

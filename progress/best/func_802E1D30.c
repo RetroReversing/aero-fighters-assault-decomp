@@ -83,7 +83,6 @@ void func_802E1D30(u8 *arg0, f32 arg1, s32 arg2) {
     f32 temp_fv0_2;
     f32 temp_fv0_3;
     s32 temp_a1;
-    s32 temp_t2;
     s32 temp_v0;
     s32 temp_v0_3;
     void *temp_v0_2;
@@ -94,9 +93,7 @@ void func_802E1D30(u8 *arg0, f32 arg1, s32 arg2) {
     } else if (temp_v0 == 1) {
         (((Rec_func_802E1D30_arg0 *) arg0)->m38) = (f32) ((D_8032AA7C * 0.5f) + ((f32) (((Rec_func_802E1D30_arg0 *) arg0)->m34) * 0.25f));
     }
-    temp_a1 = (((Rec_func_802E1D30_arg0 *) arg0)->mE0);
-    (((Rec_func_802E1D30_arg0 *) arg0)->m40) = 0;
-    (((Rec_func_802E1D30_arg0 *) arg0)->m3C) = (f32) (((((Rec_func_802E1D30_arg0 *) arg0)->m38) * D_80343D34) + D_80343D38);
+    (((Rec_func_802E1D30_arg0 *) arg0)->m3C) = (f32) (((((Rec_func_802E1D30_arg0 *) arg0)->m38) * D_80343D34) + D_80343D38); (((Rec_func_802E1D30_arg0 *) arg0)->m40) = 0; temp_a1 = (((Rec_func_802E1D30_arg0 *) arg0)->mE0);
     if (temp_a1 != 0) {
         sp74 = func_80318490(arg0, temp_a1);
         temp_fv0 = func_80317E40(arg0, (((Rec_func_802E1D30_arg0 *) arg0)->mE0));
@@ -137,8 +134,7 @@ void func_802E1D30(u8 *arg0, f32 arg1, s32 arg2) {
             if ((temp_v0_3 != 0x11) && (temp_v0_3 != 0xE) && (temp_v0_3 != 0xF) && (temp_v0_3 != 0x10) && (func_802C53E8(arg0 + 0xEDC, arg1, arg2) != 0)) {
                 (((Rec_func_802E1D30_arg0 *) arg0)->mF9) = 1;
                 if ((((Rec_func_802E1D30_arg0 *) arg0)->m8) != 0) {
-                    temp_t2 = (((Rec_func_802E1D30_arg0 *) arg0)->m18);
-                    switch (temp_t2) {
+                    switch ((((Rec_func_802E1D30_arg0 *) arg0)->m18)) {
                     case 1:
                     case 2:
                     case 3:

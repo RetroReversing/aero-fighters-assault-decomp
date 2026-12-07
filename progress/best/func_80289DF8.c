@@ -20,7 +20,7 @@ void func_80289DF8(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
   temp_ft3 = (s32) (arg3 * 255.0f);
   var_v0 = arg0;
   temp_ft1 = (s32) (1.0f * 255.0f);
-  temp_ft5_2 = (s32) (arg4 * 255.0f);
+  temp_ft5_2 = (s32) (255.0f * arg4);
   temp_ft3_2 = (s32) (arg5 * 255.0f);
  if (0) { }
   var_s1 = 0;

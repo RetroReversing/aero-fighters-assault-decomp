@@ -1,6 +1,5 @@
 f32 func_802D054C(f32 arg0, f32 arg1, f32 arg2)
 {
-  f32 temp_ft4;
   f32 var_fa0;
   f32 var_fa1;
   f32 var_fv0_3;
@@ -18,9 +17,9 @@ f32 func_802D054C(f32 arg0, f32 arg1, f32 arg2)
   var_fa1 = var_fv0_3;
   if (var_fv1 < var_fa0)
   {
-    temp_ft4 = var_fv1;
+    var_fa1 = var_fv1;
     var_fv1 = var_fa0;
-    var_fa0 = temp_ft4;
+    var_fa0 = var_fa1;
   }
   if (var_fv1 < var_fv0_3)
   {

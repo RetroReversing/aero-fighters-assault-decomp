@@ -20,7 +20,7 @@ void func_802116AC(s32, s32, void *); /* matched callee */
 M2C_UNK func_8021B4B0(s32, u8, M2C_UNK *);          /* extern */
 M2C_UNK func_8022A210(M2C_UNK *, s32, s32, s32);    /* extern */
 M2C_UNK func_8022A918(M2C_UNK *, s32, s32, s32, f32); /* extern */
-extern s32 D_8025C3E0;
+extern s32 D_8025C3E0[];
 
 void func_802009A8(s32 arg0, void *arg1) {
     f32 sp90[3];
@@ -34,12 +34,12 @@ void func_802009A8(s32 arg0, void *arg1) {
     u8 *var_s2;
 
     temp_s6 = M2C_FIELD(arg1, u8 *, 0x10);
-    temp_s7 = *(u16 *)(D_8025C3E0 + (arg0 * 0x24));
+    temp_s7 = *(u16 *)(D_8025C3E0[0] + (((arg0 * 9) << 2)));
     var_s0 = M2C_FIELD(arg1, M2C_UNK **, 0);
     var_s1 = M2C_FIELD(arg1, f32 **, 4);
     var_s2 = M2C_FIELD(arg1, M2C_UNK **, 8);
-    var_s4 = 0;
     if ((s32) temp_s6 > 0) {
+        var_s4 = 0;
         do {
             func_802116AC((s32) temp_s7, (s32) *(s32 *)(M2C_FIELD(arg1, s32 *, 0xC) + var_s4), &sp60);
             if ((M2C_FIELD(arg1, u8 *, 0x11) & 1) && (var_s0 != NULL)) {
@@ -48,7 +48,7 @@ void func_802009A8(s32 arg0, void *arg1) {
             }
             if ((M2C_FIELD(arg1, u8 *, 0x11) & 2) && (var_s1 != NULL)) {
                 temp_ft2 = *var_s1;
-                var_s1 += 0xC;
+                var_s1 += 3;
                 sp90[0] += temp_ft2;
                 sp90[1] += M2C_FIELD(var_s1, f32 *, -8);
                 sp90[2] += M2C_FIELD(var_s1, f32 *, -4);

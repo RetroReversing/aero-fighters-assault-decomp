@@ -21,7 +21,7 @@ void func_802B4438(s32, s32); /* matched callee */
 void func_802B4464(s32, s32); /* matched callee */
 M2C_UNK func_802AB22C(s32, s32);                    /* extern */
 M2C_UNK func_802B3EE4(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318C1C(void *, M2C_UNK);             /* extern */
+M2C_UNK func_80318C1C(void *, f32);             /* extern */
 extern f32 D_80347A6C;
 extern f32 D_80347A70;
 extern f32 D_80347A74;
@@ -74,7 +74,7 @@ s32 func_80320FCC(u8 *arg0) {
     func_802B43FC(temp_s0, 0xC, 346.0f, 2.0f, 270.0f);
     func_802B43FC(temp_s0, 0xD, -306.0f, 434.0f, 396.0f);
     func_802B43FC(temp_s0, 0xE, -1008.0f, 1298.0f, D_80347A6C);
-    func_80318C1C(temp_s0, 0x43870000);
+    func_80318C1C(temp_s0, 270.0f);
     temp_s0_2 = arg0 + 0x332C;
     func_802B3EE4(temp_s0_2, 0x86);
     func_802B43FC(temp_s0_2, 0, -3958.0f, 1000.0f, 50.0f);
@@ -92,7 +92,7 @@ s32 func_80320FCC(u8 *arg0) {
     func_802B43FC(temp_s0_2, 0xC, -413.0f, -696.0f, 237.0f);
     func_802B43FC(temp_s0_2, 0xD, -116.0f, 232.0f, 244.0f);
     func_802B43FC(temp_s0_2, 0xE, -4.0f, 1129.0f, D_80347A84);
-    func_80318C1C(temp_s0_2, 0);
+    func_80318C1C(temp_s0_2, 0.0f);
     temp_s0_3 = arg0 + 0x39CC;
     func_802B3EE4(temp_s0_3, 0x87);
     func_802B43FC(temp_s0_3, 0, -2198.0f, 2582.0f, 169.0f);
@@ -110,25 +110,26 @@ s32 func_80320FCC(u8 *arg0) {
     func_802B43FC(temp_s0_3, 0xC, -1000.0f, 1298.0f, D_80347A88);
     func_802B43FC(temp_s0_3, 0xD, -1000.0f, 1298.0f, D_80347A8C);
     func_802B43FC(temp_s0_3, 0xE, -1000.0f, 298.0f, D_80347A90);
-    func_80318C1C(temp_s0_3, 0x43870000);
-    temp_s0_4 = arg0 + 0x406C;
-    func_802B3EE4(temp_s0_4, 0x87);
-    func_802B43FC(temp_s0_4, 0, 2613.0f, -2305.0f, D_80347A94);
-    func_802B43FC(temp_s0_4, 1, 368.0f, -3810.0f, 346.0f);
-    func_802B43FC(temp_s0_4, 2, -248.0f, -3359.0f, 314.0f);
-    func_802B43FC(temp_s0_4, 3, 170.0f, -1153.0f, 234.0f);
-    func_802B43FC(temp_s0_4, 4, -168.0f, -322.0f, D_80347A98);
-    func_802B43FC(temp_s0_4, 5, -489.0f, -722.0f, 245.0f);
-    func_802B43FC(temp_s0_4, 6, 702.0f, -1951.0f, D_80347A9C);
-    func_802B43FC(temp_s0_4, 7, 2967.0f, -1044.0f, 234.0f);
-    func_802B43FC(temp_s0_4, 8, 1876.0f, -1250.0f, 330.0f);
-    func_802B43FC(temp_s0_4, 9, 1181.0f, -1694.0f, 148.0f);
-    func_802B43FC(temp_s0_4, 0xA, 452.0f, -1773.0f, 202.0f);
-    func_802B43FC(temp_s0_4, 0xB, -76.0f, -377.0f, 192.0f);
-    func_802B43FC(temp_s0_4, 0xC, 359.0f, 3849.0f, D_80347AA0);
-    func_802B43FC(temp_s0_4, 0xD, 1692.0f, -686.0f, D_80347AA4);
-    func_802B43FC(temp_s0_4, 0xE, -1267.0f, 951.0f, 500.0f);
-    func_80318C1C(temp_s0_4, 0x43340000);
+    func_80318C1C(temp_s0_3, 270.0f);
+    arg0 += 0x406C;
+    temp_s0_4 = arg0;
+    func_802B3EE4(arg0, 0x87);
+    func_802B43FC(arg0, 0, 2613.0f, -2305.0f, D_80347A94);
+    func_802B43FC(arg0, 1, 368.0f, -3810.0f, 346.0f);
+    func_802B43FC(arg0, 2, -248.0f, -3359.0f, 314.0f);
+    func_802B43FC(arg0, 3, 170.0f, -1153.0f, 234.0f);
+    func_802B43FC(arg0, 4, -168.0f, -322.0f, D_80347A98);
+    func_802B43FC(arg0, 5, -489.0f, -722.0f, 245.0f);
+    func_802B43FC(arg0, 6, 702.0f, -1951.0f, D_80347A9C);
+    func_802B43FC(arg0, 7, 2967.0f, -1044.0f, 234.0f);
+    func_802B43FC(arg0, 8, 1876.0f, -1250.0f, 330.0f);
+    func_802B43FC(arg0, 9, 1181.0f, -1694.0f, 148.0f);
+    func_802B43FC(arg0, 0xA, 452.0f, -1773.0f, 202.0f);
+    func_802B43FC(arg0, 0xB, -76.0f, -377.0f, 192.0f);
+    func_802B43FC(arg0, 0xC, 359.0f, 3849.0f, D_80347AA0);
+    func_802B43FC(arg0, 0xD, 1692.0f, -686.0f, D_80347AA4);
+    func_802B43FC(arg0, 0xE, -1267.0f, 951.0f, 500.0f);
+    func_80318C1C(arg0, 180.0f);
     temp_s0_5 = arg0 + 0x470C;
     func_802B3EE4(temp_s0_5, 0x86);
     func_802B43FC(temp_s0_5, 0, -2679.0f, -686.0f, 144.0f);
@@ -146,7 +147,7 @@ s32 func_80320FCC(u8 *arg0) {
     func_802B43FC(temp_s0_5, 0xC, -200.0f, -440.0f, 426.0f);
     func_802B43FC(temp_s0_5, 0xD, 50.0f, -27.0f, 255.0f);
     func_802B43FC(temp_s0_5, 0xE, 67.0f, 750.0f, 236.0f);
-    func_80318C1C(temp_s0_5, 0x435C0000);
+    func_80318C1C(temp_s0_5, 220.0f);
     temp_s0_6 = arg0 + 0x4DAC;
     func_802B3EE4(temp_s0_6, 0x86);
     func_802B43FC(temp_s0_6, 0, -3072.0f, 3692.0f, D_80347AB4);
@@ -164,7 +165,7 @@ s32 func_80320FCC(u8 *arg0) {
     func_802B43FC(temp_s0_6, 0xC, -186.0f, 1861.0f, 249.0f);
     func_802B43FC(temp_s0_6, 0xD, 172.0f, -95.0f, D_80347ABC);
     func_802B43FC(temp_s0_6, 0xE, -34.0f, -1064.0f, D_80347AC0);
-    func_80318C1C(temp_s0_6, 0x43340000);
+    func_80318C1C(temp_s0_6, 180.0f);
     var_s1 = arg0;
     var_s2 = 0;
     var_s0 = var_s1 + 0x2C8C;

@@ -50,7 +50,7 @@ void func_802F1878(void *arg0) {
     s32 temp_a2_7;
     s32 temp_a2_8;
     s32 temp_a2_9;
-    u8 temp_t0;
+    s32 k_2710;
 
     func_8021E66C(1);
     func_802344F4(M2C_FIELD(arg0, s32 *, 0x38), 9, 0x14, 0xB, 1, 2, 0x9C, 0xD4, 0);
@@ -65,8 +65,8 @@ void func_802F1878(void *arg0) {
     func_8023413C(M2C_FIELD(arg0, s32 *, 0x48));
     func_802344F4(M2C_FIELD(arg0, s32 *, 0x4C), 9, 0x14, 0xB, 1, 2, 0x9C, 0x41, 0);
     func_8023413C(M2C_FIELD(arg0, s32 *, 0x4C));
-    temp_t0 = M2C_FIELD(arg0, u8 *, 0x1CA);
-    switch (temp_t0) {
+    
+    switch (M2C_FIELD(arg0, u8 *, 0x1CA)) {
     case 0:
         M2C_FIELD(arg0, s32 *, 0x158) = 0x1F4;
         func_802F3F2C(arg0, 1, M2C_FIELD(arg0, s32 *, 0x64), 0xC8, 0xD7, M2C_FIELD(arg0, s32 *, 8), 0);
@@ -101,7 +101,7 @@ void func_802F1878(void *arg0) {
         break;
     case 2:
         temp_a2_3 = M2C_FIELD(arg0, s32 *, 0x64);
-        M2C_FIELD(arg0, s32 *, 0x158) = 0x2710;
+        M2C_FIELD(arg0, s32 *, 0x158) = (10000);
         func_802F3F2C(arg0, 1, temp_a2_3, 0xC8, 0xD7, temp_a2_3, 0);
         temp_a2_4 = M2C_FIELD(arg0, s32 *, 0x88);
         func_802F3F2C(arg0, 1, temp_a2_4, 0xC8, 0x6F, temp_a2_4, 0);
@@ -120,7 +120,7 @@ void func_802F1878(void *arg0) {
         break;
     case 3:
         temp_a2_7 = M2C_FIELD(arg0, s32 *, 0x64);
-        M2C_FIELD(arg0, s32 *, 0x158) = 0x2710;
+        M2C_FIELD(arg0, s32 *, 0x158) = (10000);
         func_802F3F2C(arg0, 1, temp_a2_7, 0xC8, 0xD7, temp_a2_7, 0);
         temp_a2_8 = M2C_FIELD(arg0, s32 *, 0x88);
         func_802F3F2C(arg0, 1, temp_a2_8, 0xC8, 0x6F, temp_a2_8, 0);
@@ -139,9 +139,9 @@ void func_802F1878(void *arg0) {
         func_802F3634(arg0, 0xA8, 0xA0, M2C_FIELD(arg0, s32 *, 0x6C), 0x1869F, 0x2710, 0x4E20);
         func_802F3634(arg0, 0xA8, 0x38, M2C_FIELD(arg0, s32 *, 0x90), 0x1869F, 0x2710, 0x4E20);
         break;
-    default:
+    case 4: default:
         temp_a2_13 = M2C_FIELD(arg0, s32 *, 0x64);
-        M2C_FIELD(arg0, s32 *, 0x158) = 0x2710;
+        M2C_FIELD(arg0, s32 *, 0x158) = (10000);
         func_802F3F2C(arg0, 1, temp_a2_13, 0xC8, 0xD7, temp_a2_13, 0);
         temp_a2_14 = M2C_FIELD(arg0, s32 *, 0x88);
         func_802F3F2C(arg0, 1, temp_a2_14, 0xC8, 0x6F, temp_a2_14, 0);

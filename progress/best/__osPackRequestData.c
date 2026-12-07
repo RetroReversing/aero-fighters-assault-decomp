@@ -1,42 +1,35 @@
-/* Same-name source lead: __osPackRequestData in BLUES BROTHERS 2000; verified ROM source. Destination verification required. */
-/* identical to __osPackRequestData in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPackRequestData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-extern char D_8017C970[];
-extern u8 gMaxControllers;
+extern s32 D_80285E70[];
+extern s32 D_80285EAC;
+extern u8 D_80285EB1;
 
-typedef struct {
-    u8 b[8];
-} Pkt;
+void __osPackRequestData(u8 arg0) {
+    s32 i;
+    u8 pkt[8];
+    s32 *spC;
 
-/* Clears the 15 slot words in the request buffer, then writes one 8-byte request
- * packet (0xFF, 1, 3, cmd, 0xFF x4) for each controller and ends the list with 0xFE. */
-/* Clears the 15 request-slot words, marks the list start, then writes one 8-byte request per controller and an 0xFE end marker. */ void __osPackRequestData(u8 cmd)
-{
-    Pkt packet;
-    s32 n;
-    s32 *clearWord;
-    Pkt *reqSlot;
-
-    n = 0xE;
-    clearWord = (s32 *) (D_8017C970 + 0x1288);
+    i = 0;
     do {
-        *clearWord = 0;
-        n -= 1;
-        clearWord -= 1;
-    } while (n >= 0);
-    *(s32 *) (D_8017C970 + 0x128C) = 1;
-    reqSlot = (Pkt *) (D_8017C970 + 0x128C - 0x3C);
-    packet.b[0] = 0xFF;
-    packet.b[1] = 1;
-    packet.b[2] = 3;
-    packet.b[3] = cmd;
-    packet.b[4] = 0xFF;
-    packet.b[5] = 0xFF;
-    packet.b[6] = 0xFF;
-    packet.b[7] = 0xFF;
-    for (n = 0; n < gMaxControllers; n++) {
-        *reqSlot = packet;
-        reqSlot += 1;
+        D_80285E70[i] = 0;
+        i++;
+    } while (i < 0x10);
+    D_80285EAC = 1;
+    spC = D_80285E70;
+    pkt[0] = 0xFF;
+    pkt[1] = 1;
+    pkt[2] = 3;
+    pkt[3] = arg0;
+    pkt[4] = 0xFF;
+    pkt[5] = 0xFF;
+    pkt[6] = 0xFF;
+    pkt[7] = 0xFF;
+    i = 0;
+    if ((s32) D_80285EB1 > 0) {
+        do {
+            spC[0] = *(s32 *) pkt;
+            spC[1] = *(s32 *) (pkt + 4);
+            i++;
+            spC += 2;
+        } while (i < (s32) D_80285EB1);
     }
-    *(u8 *) reqSlot = 0xFE;
+    *(u8 *) spC = 0xFE;
 }

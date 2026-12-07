@@ -8,8 +8,10 @@ extern char D_8025B8B0[];
 extern s32 D_8025B8C0;
 extern s32 D_8025B8D0;
 extern char D_8025B8D8[];
-s32 func_8020505C(u32 arg0, s32 arg1, s32 arg2)
+s32 func_8020505C(u32 arg0_in_in, s32 arg1, s32 arg2)
 {
+  u32 arg0_in;
+  u32 arg0;
   register s32 temp_s1;
   register s32 sp30;
   void *temp_s0;
@@ -19,11 +21,13 @@ s32 func_8020505C(u32 arg0, s32 arg1, s32 arg2)
   long temp_a3;
   void *temp_v0_2;
   long temp_v0;
-  s32 *__base_D_8024E5A0;
-  s32 *__base_D_8025B8C0;
-  __base_D_8025B8C0 = &D_8025B8C0;
-  __base_D_8024E5A0 = &D_8024E5A0;
-  temp_s0 = *((void **) (((char *) D_8025B8B0) + 4));
+  void *temp;
+  arg0_in = arg0_in_in;
+  arg0_in_in = 0;
+  arg0 = arg0_in;
+  arg0_in = 0;
+  temp = *((void **) (((char *) D_8025B8B0) + 4));
+  temp_s0 = temp;
   temp_v0_2 = NULL;
   if (temp_s0 != NULL)
   {
@@ -36,8 +40,8 @@ s32 func_8020505C(u32 arg0, s32 arg1, s32 arg2)
       temp_v0_2 = temp_s0;
       if ((temp_v0 + 0x800) >= (((int) arg0) + arg1))
       {
-        *((s32 *) (((char *) temp_s0) + 0xC)) = (s32) (*__base_D_8025B8C0);
-        return osVirtualToPhysical(((*((s32 *) (((char *) temp_s0) + 0x10))) + arg0) - temp_v0);
+        *((s32 *) (((char *) temp_s0) + 0xC)) = (s32) (*(&D_8025B8C0));
+        return osVirtualToPhysical(arg0, ((*((s32 *) (((char *) temp_s0) + 0x10))) + arg0) - temp_v0);
       }
       temp_s0 = *((void **) (((char *) temp_s0) + 0));
       if (temp_s0 == NULL)
@@ -63,13 +67,14 @@ s32 func_8020505C(u32 arg0, s32 arg1, s32 arg2)
   }
   else
   {
-    temp_v0_2 = *((void **) (((char *) D_8025B8B0) + 4));
-    if (temp_v0_2 != NULL)
+    void *temp_v0_2_a1;
+    temp_v0_2_a1 = *((void **) (((char *) D_8025B8B0) + 4));
+    if (temp_v0_2_a1 != NULL)
     {
       *((void **) (((char *) D_8025B8B0) + 4)) = temp_s0;
-      *((void **) (((char *) temp_s0) + 0)) = temp_v0_2;
+      *((void **) (((char *) temp_s0) + 0)) = temp_v0_2_a1;
       *((s32 *) (((char *) temp_s0) + 4)) = 0;
-      *((void **) (((char *) temp_v0_2) + 4)) = temp_s0;
+      *((void **) (((char *) temp_v0_2_a1) + 4)) = temp_s0;
     }
     else
     {
@@ -83,9 +88,9 @@ s32 func_8020505C(u32 arg0, s32 arg1, s32 arg2)
   sp30 = temp_v0_3;
   temp_a3 = arg0 - ((unsigned) temp_v0_3);
   *((s32 *) (((char *) temp_s0) + 8)) = temp_a3;
-  *((s32 *) (((char *) temp_s0) + 0xC)) = (s32) (*__base_D_8025B8C0);
-  __repair_temp_v0_3_1 = (*__base_D_8024E5A0) * 0x18;
-  *__base_D_8024E5A0 += 1;
+  *((s32 *) (((char *) temp_s0) + 0xC)) = (s32) (*(&D_8025B8C0));
+  __repair_temp_v0_3_1 = (D_8024E5A0) * 0x18;
+  D_8024E5A0 += 1;
   osPiStartDma(__repair_temp_v0_3_1 + D_8025B8D0, 1, 0, temp_a3, temp_s1, 0x800, D_8025B8D8);
   return osVirtualToPhysical(temp_s1) + sp30;
 }

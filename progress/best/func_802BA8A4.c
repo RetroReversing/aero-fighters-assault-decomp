@@ -6,8 +6,10 @@ s32 func_8022337C();
 s32 func_802233EC(s32);
 s32 func_8022342C(s32);
 s32 func_80223468(s32);
-void func_802BA8A4(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, f32 arg11)
+void func_802BA8A4(void **arg0, s32 arg1_in, s32 arg2_in, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, f32 arg11)
 {
+  s32 arg1;
+  s32 arg2;
   s32 sp60;
   f32 sp64;
   f32 sp54;
@@ -36,6 +38,11 @@ void func_802BA8A4(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
   register s32 temp_t9;
   unsigned int temp_v0;
   s32 var_v0;
+    { long long phantom_wide = arg1_in; }
+  arg1 = arg1_in;
+  arg1_in = 0;
+  arg2 = arg2_in;
+  arg2_in = 0;
   if (((((unsigned) arg3) == 0x72) || (arg3 == 0x73)) || (arg3 == 0x70))
   {
     do
@@ -44,15 +51,11 @@ void func_802BA8A4(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     }
     while (0);
     func_80223468(arg3);
-    var_v0 = 0x13;
     sp64 = 1.0f / (*((f32 *) (((char *) (*arg0)) + 0x7188)));
-    if (arg3 == 0x73)
-    {
-      var_v0 = 0x40;
-    }
+    var_v0 = (arg3 == 0x73) ? 0x40 : 0x13;
     sp60 = var_v0;
-    func_8021F4E4();
     temp_fv0 = 9.0f * arg11;
+    func_8021F4E4();
     temp_a1 = arg2 - ((s32) (temp_fv0 * sp64));
     temp_fv1 = (f32) arg1;
     sp54 = temp_fv1;
@@ -79,7 +82,8 @@ void func_802BA8A4(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
       func_8021F4E4();
       temp_a0 = arg1 - 0x22;
       sp54 = temp_a0;
-      temp_a1_3 = arg2 + ((s32) (1 * sp64));
+      temp_a1_3 = arg2;
+      temp_a1_3 += ((s32) (1 * sp64));
       sp50 = temp_a1_3;
       func_8021F35C(temp_a0, temp_a1_3, 0, 0, 0, 0xFF, 0xFF, 0xFF, arg10);
       temp_a0_2 = arg1 - 9;

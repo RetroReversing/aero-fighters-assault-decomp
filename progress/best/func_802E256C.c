@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8022ADA8(f32, f32); /* matched callee */
+f32 func_8022ADA8(f32, f32); /* matched callee */
 f32 func_8022AE1C(f32, f32);                        /* extern */
 f32 func_802CF450(f32, f32);                        /* extern */
 f32 func_802D054C(f32, f32, f32, void *);           /* extern */
@@ -54,8 +54,10 @@ void func_802E256C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *temp_v0;
     void *temp_v0_2;
     void *temp_v1;
+    u8 temp;
 
-    if (M2C_FIELD(arg0, u8 *, 0x8F0) == 0) {
+    temp = M2C_FIELD(arg0, u8 *, 0x8F0);
+    if (temp == 0) {
         temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *, void *), 0x64)(M2C_FIELD(temp_v0, s16 *, 0x60) + arg0, &sp38, arg0);
         sp84[1] = sp68;
@@ -66,7 +68,7 @@ void func_802E256C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
             var_fv1 = D_80343D84;
         }
         sp7C = var_fv1;
-        func_8022ADA8(M2C_FIELD(arg0, f32 *, 0x8D8) - sp84[1], M2C_FIELD(arg0, f32 *, 0x8DC) - sp84[0]);
+        unset_f0 = func_8022ADA8(M2C_FIELD(arg0, f32 *, 0x8D8) - sp84[1], M2C_FIELD(arg0, f32 *, 0x8DC) - sp84[0]);
         var_fv1_2 = unset_f0;
         if (unset_f0 <= 0.0f) {
             var_fv1_2 = D_80343D88;
@@ -120,11 +122,11 @@ void func_802E256C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
             M2C_FIELD(arg0, s32 *, 0x7E4) = temp_a0;
             if (M2C_FIELD(arg0, s32 *, 0x7E0) == temp_a0) {
                 M2C_FIELD(arg0, u8 *, 0x8F0) = 1U;
-                M2C_FIELD(arg0, s8 *, 0x19B) = 1;
+                M2C_FIELD(arg0, u8 *, 0x19B) = 1;
             } else {
-                temp_v0_2 = arg0 + (temp_a0 * 0xC);
+                sp68 = (temp_a0 * 0xC); temp_v0_2 = arg0 + sp68;
                 M2C_FIELD(arg0, f32 *, 0x8D8) = (f32) M2C_FIELD(temp_v0_2, f32 *, 0x7E8);
-                temp_v1 = arg0 + (temp_a0 * 4);
+                sp6C = (temp_a0 * 4); temp_v1 = arg0 + sp6C;
                 M2C_FIELD(arg0, f32 *, 0x8DC) = (f32) M2C_FIELD(temp_v0_2, f32 *, 0x7EC);
                 M2C_FIELD(arg0, f32 *, 0x8E0) = (f32) M2C_FIELD(temp_v0_2, f32 *, 0x7F0);
                 M2C_FIELD(arg0, f32 *, 0x8EC) = (f32) D_80343D94;

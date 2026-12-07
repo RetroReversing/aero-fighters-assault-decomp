@@ -63,10 +63,11 @@ void func_802073D8(u8 *arg0) {
     copy_matrix(&sp54, arg0 + 0x88);
     var_s0 = 0;
     do {
-        temp_v0 = arg0 + (var_s0 * 0xC);
+        temp_lo = (var_s0 * 0xC); temp_v0 = arg0 + temp_lo;
         func_8022A4F4(&sp54, temp_v0 + 0x188, temp_v0 + 0x140);
         temp_t7 = (var_s0 + 1) & 0xFF;
         var_s0 = temp_t7;
+        temp_t7 = var_s0;
     } while (temp_t7 < 6);
     var_s0_2 = 0;
     sp84[1] = 0.0f;
@@ -79,7 +80,7 @@ void func_802073D8(u8 *arg0) {
         var_s0_2 = temp_t9;
     } while (temp_t9 < 6);
     if (*(s32 *)(M2C_FIELD(D_8024E710, s32 *, 4) + (M2C_FIELD(arg0, u16 *, 4) * 4)) != 0) {
-        temp_fv1 = M2C_FIELD(arg0, f32 *, 0xE0);
+        do { do { do { do { temp_fv1 = M2C_FIELD(arg0, f32 *, 0xE0); } while (0); } while (0); } while (0); } while (0);
         temp_a2 = arg0 + 0x188;
         temp_a3 = temp_a2 + 0xC;
         temp_t0 = temp_a2 + 0x18;
@@ -91,8 +92,8 @@ void func_802073D8(u8 *arg0) {
             var_fv0 = -temp_fv1;
         }
         temp_s0 = arg0 + 0x188;
-        temp_s1 = temp_s0 + 0xC;
         if (var_fv0 <= D_80252B00) {
+            temp_s1 = temp_s0 + 0xC;
             temp_a2_2 = temp_s0 + 0x18;
             temp_a3_2 = temp_s0 + 0x24;
             sp34 = temp_a3_2;
@@ -140,11 +141,13 @@ void func_802073D8(u8 *arg0) {
                 temp_lo = var_s0_3 * 0xC;
                 temp_v1 = &sp94 + (var_s0_3 * 4);
                 temp_t5 = (var_s0_3 + 1) & 0xFF;
-                temp_ft2 = M2C_FIELD(*temp_v1, f32 *, 0);
+                { void **m = temp_v1;
+                temp_ft2 = M2C_FIELD(*m, f32 *, 0);
                 var_s0_3 = temp_t5;
                 temp_v0_4 = arg0 + temp_lo;
                 M2C_FIELD(temp_v0_4, f32 *, 0x260) = temp_ft2;
-                M2C_FIELD(temp_v0_4, f32 *, 0x264) = (f32) M2C_FIELD(*temp_v1, f32 *, 4);
+                M2C_FIELD(temp_v0_4, f32 *, 0x264) = (f32) M2C_FIELD(*m, f32 *, 4);
+                }
             } while (temp_t5 < (s32) sp52);
         }
         M2C_FIELD(arg0, u8 *, 0x2A8) = sp52;

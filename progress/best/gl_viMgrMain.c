@@ -3,7 +3,7 @@
 u32 func_80238B80();                                /* extern */
 s32 func_8024711C();                            /* extern */
 void *func_802474B0();                              /* extern */
-s32 func_802474C0();                            /* extern */
+s32 __osViSwapContext();                            /* extern */
 s32 osRecvMesg(s32);           /* extern */
 s32 osSendMesg(s32, s32, s32);              /* extern */
 extern u16 D_80284C00;
@@ -51,7 +51,7 @@ loop_3:
     goto loop_3;
 }
     else {
-        func_802474C0();
+        __osViSwapContext();
         temp_t3 = (*__base_D_80284C00) - 1;
         (*__base_D_80284C00) = temp_t3;
         if (!(temp_t3 & 0xFFFF)) {

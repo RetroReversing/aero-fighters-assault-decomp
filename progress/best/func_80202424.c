@@ -93,8 +93,6 @@ void func_80202424(s32 arg0, s32 arg1) {
     u8 *sp2C;
     s32 sp28;
     s32 sp24;
-    s32 sp20;
-    f32 temp_ft0;
     f32 temp_ft1;
     f32 temp_ft3;
     f32 temp_fv0;
@@ -111,7 +109,7 @@ void func_80202424(s32 arg0, s32 arg1) {
     void *temp_a1;
     void *temp_v0;
 
-    temp_a1 = ((arg1 & 0xFFFF) * 0x50) + &D_80256D70;
+    temp_a1 = ((arg1 & 0xFFFF) * 0x50) + (u8 *)&D_80256D70;
     temp_v1 = (arg0 & 0xFF) * 0xB4;
     sp30 = (f32) (((Rec_func_80202424_temp_a1 *) temp_a1)->m4C);
     sp38 = (((Rec_func_80202424_temp_a1 *) temp_a1)->m40);
@@ -123,13 +121,12 @@ void func_80202424(s32 arg0, s32 arg1) {
     copy_matrix(&sp3C, temp_a1);
     if (sp28 & 8) {
         temp_t2 = sp28 & 2;
-        sp20 = temp_t2;
         spA0 = sp3C;
         spA4 = sp40;
         spA8 = sp44;
         if (temp_t2 != 0) {
-            sp94 = sp6C - (((Rec_func_80202424_sp2C *) sp2C)->m40);
             sp98 = sp70 - (((Rec_func_80202424_sp2C *) sp2C)->m44);
+            sp94 = sp6C - (((Rec_func_80202424_sp2C *) sp2C)->m40);
             spB4 = sp74;
             spB0 = sp70;
             spAC = sp6C;
@@ -138,8 +135,8 @@ void func_80202424(s32 arg0, s32 arg1) {
                 var_fa1 = (sp94 * sp94) + (sp98 * sp98) + (sp9C * sp9C);
             } else {
                 sp88 = -(((Rec_func_80202424_sp2C *) sp2C)->m58);
-                sp8C = -(((Rec_func_80202424_sp2C *) sp2C)->m5C);
                 sp90 = -(((Rec_func_80202424_sp2C *) sp2C)->m60);
+                sp8C = -(((Rec_func_80202424_sp2C *) sp2C)->m5C);
                 sp94 = spAC - (((Rec_func_80202424_sp2C *) sp2C)->m4C);
                 sp98 = spB0 - (((Rec_func_80202424_sp2C *) sp2C)->m50);
                 sp9C = spB4 - (((Rec_func_80202424_sp2C *) sp2C)->m54);
@@ -149,11 +146,11 @@ void func_80202424(s32 arg0, s32 arg1) {
                 } else {
                     temp_ft3 = spAC - ((temp_fv0 * sp88) + (((Rec_func_80202424_sp2C *) sp2C)->m4C));
                     sp94 = temp_ft3;
-                    temp_ft0 = spB0 - ((temp_fv0 * sp8C) + (((Rec_func_80202424_sp2C *) sp2C)->m50));
-                    sp98 = temp_ft0;
+                    sp94 = spB0 - ((temp_fv0 * sp8C) + (((Rec_func_80202424_sp2C *) sp2C)->m50));
+                    sp98 = sp94;
                     temp_ft1 = spB4 - ((temp_fv0 * sp90) + (((Rec_func_80202424_sp2C *) sp2C)->m54));
                     sp9C = temp_ft1;
-                    var_fa1 = (temp_ft3 * temp_ft3) + (temp_ft0 * temp_ft0) + (temp_ft1 * temp_ft1);
+                    var_fa1 = (temp_ft3 * temp_ft3) + (sp94 * sp94) + (temp_ft1 * temp_ft1);
                 }
             }
         } else if (sp28 & 1) {
@@ -166,9 +163,9 @@ void func_80202424(s32 arg0, s32 arg1) {
         }
         temp_fv0_2 = (((Rec_func_80202424_sp2C *) sp2C)->m94);
         if (temp_fv0_2 < var_fa1) {
+            (((Rec_func_80202424_sp2C *) sp2C)->m9C) = (f32) M2C_FIELD((D_80256DE4 + sp24), f32 *, 0x74);
             (((Rec_func_80202424_sp2C *) sp2C)->mAE) = 0x40;
             (((Rec_func_80202424_sp2C *) sp2C)->mA4) = 0;
-            (((Rec_func_80202424_sp2C *) sp2C)->m9C) = (f32) M2C_FIELD((D_80256DE4 + sp24), f32 *, 0x74);
             return;
         }
         temp_fv1 = (((Rec_func_80202424_sp2C *) sp2C)->m90);
@@ -182,12 +179,12 @@ void func_80202424(s32 arg0, s32 arg1) {
             spB8 = var_ft4;
             temp_fv0_3 = func_80234C30((s32) &sp94, (s32) &spA0);
             var_ft4 = spB8;
-            temp_fv1_2 = (((Rec_func_80202424_sp2C *) sp2C)->m90);
+            spB8 = (((Rec_func_80202424_sp2C *) sp2C)->m90);
             var_fa0 = temp_fv0_3;
-            if (sp84 < temp_fv1_2) {
-                var_fa0 = temp_fv0_3 * (sp84 / temp_fv1_2);
+            if (sp84 < spB8) {
+                var_fa0 = temp_fv0_3 * (sp84 / spB8);
             }
-            if (sp20 != 0) {
+            if (temp_t2 != 0) {
                 var_fa0 *= -1.0f;
             }
             var_a0 = (s32) ((1.0f + var_fa0) * 64.0f);

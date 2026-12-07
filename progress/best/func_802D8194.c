@@ -2,7 +2,7 @@
 
 s32 func_802AB22C(s32, void *);                 /* extern */
 f32 func_803003A4(f32);                             /* extern */
-f32 func_803096D8(s32, s32, s32);       /* extern */
+f32 func_803096D8(float, s32, s32);       /* extern */
 s32 func_80318C08(void *, s32);             /* extern */
 s32 func_80318C1C(void *, s32);             /* extern */
 s32 func_80318D84(void *, f32, f32, s32);   /* extern */
@@ -40,9 +40,9 @@ void func_802D8194(u8 *arg0) {
     u8 *var_s2;
     u8 *var_s2_2;
 
+    temp_fs2 = D_80343570;
     (*(s32 *)((char *)(arg0) + 0x14)) = (s32) D_8032AA74;
     temp_fs4 = D_8034356C;
-    temp_fs2 = D_80343570;
     var_s1 = arg0;
     var_s2 = arg0 + 0x2AC8;
     /*__repair_loop_weight*/do { var_s3 = 0; } while (0);
@@ -56,7 +56,7 @@ void func_802D8194(u8 *arg0) {
         (*(s32 (**)(void *, s32))((char *)(temp_s0_2) + 0xB4))((*(s16 *)((char *)(temp_s0_2) + 0xB0)) + var_s1 + 0x2AC8, 5);
         temp_s0_3 = (*(s32 **)((char *)(var_s1) + 0x2C68));
         (*(s32 (**)(void *, s32))((char *)(temp_s0_3) + 0xBC))((*(s16 *)((char *)(temp_s0_3) + 0xB8)) + var_s1 + 0x2AC8, 0x17);
-        func_80318E00(var_s2, func_803096D8(0x42800000, 5, 0));
+        func_80318E00(var_s2, func_803096D8(64.0f, 5, 0));
         func_80318C08(var_s2, 0x40E00000);
         func_80318C1C(var_s2, 0);
         func_80318D84(var_s2, temp_fs1, temp_fs0_2, 0);
@@ -81,7 +81,7 @@ if (var_s3 < 8) { do { goto __repair_rows; } while (0); }
         (*(s32 (**)(void *, s32))((char *)(temp_s0_5) + 0xB4))((*(s16 *)((char *)(temp_s0_5) + 0xB0)) + var_s1_2 + 0x5B88, 5);
         temp_s0_6 = (*(s32 **)((char *)(var_s1_2) + 0x5D28));
         (*(s32 (**)(void *, s32))((char *)(temp_s0_6) + 0xBC))((*(s16 *)((char *)(temp_s0_6) + 0xB8)) + var_s1_2 + 0x5B88, 0x16);
-        func_80318E00(var_s2_2, func_803096D8(0x42000000, 5, 0));
+        func_80318E00(var_s2_2, func_803096D8(32.0f, 5, 0));
         func_80318C08(var_s2_2, 0x40800000);
         func_80318D84(var_s2_2, temp_fs1_2, temp_fs0_4, 0xC0000000);
         func_80318C1C(var_s2_2, 0);

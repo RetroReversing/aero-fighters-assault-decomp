@@ -28,6 +28,12 @@ extern char D_802743B0[];
 
 void func_802219B8(void *arg0) {
     s32 sp68;
+    s32 __repair_unused_frame_0;
+    s32 __repair_unused_frame_1;
+    s32 __repair_unused_frame_2;
+    s32 __repair_unused_frame_3;
+    s32 __repair_unused_frame_4;
+    s32 __repair_unused_frame_5;
     s32 sp6C;
     s32 sp70;
     s32 sp48;
@@ -37,6 +43,7 @@ void func_802219B8(void *arg0) {
     u8 *temp_v0;
     u8 *temp_v0_2;
     char *temp;
+    char *temp2;
 
     if (D_80273BC0 >= 0x1E) {
         func_80231A24(D_80253854);
@@ -48,10 +55,11 @@ void func_802219B8(void *arg0) {
     D_80273B90 = temp_v0 + 8;
     M2C_FIELD(temp_v0, s32 *, 0) = 0x03840010;
     temp = D_80273BC8 + (D_80273BC0 << 5);
-    M2C_FIELD(temp_v0, s32 **, 4) = (void *) (temp + (D_8024E874 * 0x3C0));
+    M2C_FIELD(temp_v0, s32 **, 4) = (void *) (temp + (((D_8024E874 << 4) - D_8024E874) << 6));
     temp_v0_2 = D_80273B90;
     D_80273B90 = temp_v0_2 + 8;
     M2C_FIELD(temp_v0_2, s32 *, 0) = 0x03820010;
-    M2C_FIELD(temp_v0_2, s32 **, 4) = (void *) (D_80273BC8 + (D_8024E874 * 0x3C0) + (D_80273BC0 << 5) + 0x10);
+    temp2 = D_80273BC8 + (D_8024E874 * 0x3C0);
+    M2C_FIELD(temp_v0_2, s32 **, 4) = (void *) ((temp2 + (D_80273BC0 << 5)) + 0x10);
     D_80273BC0 += 1;
 }

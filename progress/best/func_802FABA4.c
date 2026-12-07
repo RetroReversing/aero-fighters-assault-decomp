@@ -13,7 +13,7 @@ s32 func_8022331C();                            /* extern */
 s32 func_8022337C();                            /* extern */
 s32 func_802233EC(s32);                     /* extern */
 s32 math_mtx4Identity(s32 *);                   /* extern */
-s32 func_8022A848(s32 *, s32, s32, s32, f32); /* extern */
+s32 func_8022A848(s32 *, f32, f32, f32, f32); /* extern */
 s32 func_8023413C(s32);                         /* extern */
 s32 func_802CE2E0(s32 *, s32, s32);     /* extern */
 s32 func_802CE3B4(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
@@ -23,19 +23,19 @@ extern s32 D_80329018;
 extern s32 D_8032901C;
 
 void func_802FABA4(void *arg0) {
-    unsigned long sp98;
     register f32 temp_fv0_3;
+    unsigned long sp98;
     f32 temp_fv0;
-    s32 sp58;
+    s32 sp58[15];
     f32 temp_fv0_4;
     f32 temp_fv0_2;
     f32 temp_fv0_5;
 
     func_8022331C();
-    func_8022A848(&sp98, 0x41800000, 0x43980000, 0x41800000, 224.0f);
+    func_8022A848(&sp98, 16.0f, 304.0f, 16.0f, 224.0f);
     func_80221B2C(&sp98);
-    math_mtx4Identity(&sp58);
-    func_8022149C(&sp58);
+    math_mtx4Identity(sp58);
+    func_8022149C(sp58);
     func_802233EC(0xC20000);
     func_802CE7E0(0x19, 0x15, 0xD7, 0xC0);
     func_8021F4E4();

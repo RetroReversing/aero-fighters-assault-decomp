@@ -30,18 +30,18 @@ extern f32 D_8034730C;
 extern f32 D_80347310;
 
 void func_80315544(u8 *arg0) {
-    s32 sp2C;
+    s32 sp2C[15];
     f32 var_ft3;
     f32 var_ft4;
     s32 temp_v1;
     u8 temp_t0;
     u8 temp_t3;
-    u8 var_v0;
+    
 
     if ((*(f32 *)((s8 *)arg0 + 0xDC0)) < (*(f32 *)((s8 *)arg0 + 0xDBC))) {
         (*(u8 *)((s8 *)arg0 + 0xDBA)) = (*(u8 *)((s8 *)arg0 + 0xDBA)) + 1;
-        var_v0 = ((*(u8 *)((s8 *)arg0 + 0xDBA))) & 0xFF;
-        if (var_v0 == 0x15) {
+        temp_t0 = (u8)((*(u8 *)((s8 *)arg0 + 0xDBA)));
+        if (temp_t0 == 0x15) {
             (*(s8 *)((s8 *)arg0 + 0xDB8)) = 2;
             (*(u8 *)((s8 *)arg0 + 0xDBA)) = 0U;
             temp_t0 = *(D_8032B594 + (0 & 0xFF));
@@ -51,22 +51,22 @@ void func_80315544(u8 *arg0) {
             if ((s32) (*(D_8032B5B4 + (temp_t0 & 0xFF))) < 0) {
                 var_ft3 += 4294967296.0f;
             }
-            (*(f32 *)((s8 *)arg0 + 0xDC0)) = var_ft3;
             (*(f32 *)((s8 *)arg0 + 0xDC8)) = 0.0f;
             (*(f32 *)((s8 *)arg0 + 0xDC4)) = (f32) D_8034730C;
-            func_8021B6D4((*(s32 *)((s8 *)arg0 + 4)), 0, &sp2C);
+            (*(f32 *)((s8 *)arg0 + 0xDC0)) = var_ft3;
+            func_8021B6D4((*(s32 *)((s8 *)arg0 + 4)), 0, sp2C);
             func_8021ACB0((*(s32 *)((s8 *)arg0 + 4)), 0x12F);
             func_8021B838((*(s32 *)((s8 *)arg0 + 4)), 3);
-            func_8021B4B0((*(s32 *)((s8 *)arg0 + 4)), 0, &sp2C);
+            func_8021B4B0((*(s32 *)((s8 *)arg0 + 4)), 0, sp2C);
             func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 1, (*(s32 *)((s8 *)arg0 + 0x14)));
             func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 2, (*(s32 *)((s8 *)arg0 + 0x14)));
             func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 4, (*(s32 *)((s8 *)arg0 + 0x14)));
             func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 6, (*(s32 *)((s8 *)arg0 + 0x14)));
-            var_v0 = (*(u8 *)((s8 *)arg0 + 0xDBA));
+            temp_t0 = (*(u8 *)((s8 *)arg0 + 0xDBA));
         }
-        temp_t3 = *(D_8032B564 + var_v0);
-        temp_v1 = temp_t3 & 0xFF;
-        (*(u8 *)((s8 *)arg0 + 0xDB9)) = temp_t3;
+        temp_t0 = *(D_8032B564 + temp_t0);
+        temp_v1 = temp_t0 & 0xFF;
+        (*(u8 *)((s8 *)arg0 + 0xDB9)) = temp_t0;
         if (temp_v1 == 3) {
             func_802D6DC4(arg0 + 0x1A4, 1, 0x44FA0000, D_8032B5EC);
             (*(f32 *)((s8 *)arg0 + 0xDCC)) = 0.0f;

@@ -42,17 +42,13 @@ extern f32 D_8034400C;
 extern void *D_80344010;
 
 void func_802E7914(u8 *arg0) {
-    f32 sp90;
-    f32 sp8C;
-    f32 sp88;
+    f32 sp88[3];
     M2C_UNK sp58;
     u8 sp57;
-    f32 sp50;
-    f32 sp4C;
+    f32 sp4C[2];
     s32 sp44;
     u8 *sp38;
     s32 temp_t5;
-    u8 temp_v0;
     u8 *temp_a1;
     u8 *temp_a1_2;
     u8 *temp_v0_2;
@@ -82,9 +78,8 @@ void func_802E7914(u8 *arg0) {
     M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_v1, s16 *, 0x60) + arg0, &sp58);
     func_802D2950(M2C_FIELD(arg0, M2C_UNK **, 0xC));
     func_8021B838(M2C_FIELD(arg0, s32 *, 4), 3);
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0x1D);
     M2C_FIELD(arg0, s8 *, 0x77D) = 1;
-    if ((temp_v0 != 0) && (sp44 == 7)) {
+    if (((M2C_FIELD(arg0, u8 *, 0x1D)) != 0) && (sp44 == 7)) {
         temp_v0_2 = func_802AED18(D_8032B734);
         temp_v1_2 = M2C_FIELD(temp_v0_2, M2C_UNK **, 0x6C);
         M2C_FIELD(temp_v1_2, M2C_UNK (**)(void *, M2C_UNK *), 0x9C)(M2C_FIELD(temp_v1_2, s16 *, 0x98) + temp_v0_2, &sp58);
@@ -98,7 +93,7 @@ void func_802E7914(u8 *arg0) {
             M2C_FIELD(temp_v1_4, M2C_UNK (**)(void *, M2C_UNK *, void *), 0x9C)(M2C_FIELD(temp_v1_4, s16 *, 0x98) + sp38, &sp58, sp38);
             sp57 = 1;
         }
-    } else if ((temp_v0 != 0) && (sp44 == 0xB)) {
+    } else if (((M2C_FIELD(arg0, u8 *, 0x1D)) != 0) && (sp44 == 0xB)) {
         temp_v0_4 = func_802AED18(D_8032B734);
         temp_v1_5 = M2C_FIELD(temp_v0_4, M2C_UNK **, 0x6C);
         M2C_FIELD(temp_v1_5, M2C_UNK (**)(void *, M2C_UNK *), 0x9C)(M2C_FIELD(temp_v1_5, s16 *, 0x98) + temp_v0_4, &sp58);
@@ -117,12 +112,12 @@ void func_802E7914(u8 *arg0) {
         M2C_FIELD(temp_v0_6, M2C_UNK (**)(void *, void *), 0x7C)(M2C_FIELD(temp_v0_6, s16 *, 0x78) + temp_a1_2 + 0x50, temp_a1_2);
     }
     if (sp57 == 0) {
-        sp50 = sp88;
-        sp4C = sp8C;
+        sp4C[1] = sp88[0];
+        sp4C[0] = sp88[1];
         math_mtx4Identity(&sp58);
-        sp88 = sp50;
-        sp8C = sp4C;
-        sp90 = D_80343FA8;
+        sp88[0] = sp4C[1];
+        sp88[1] = sp4C[0];
+        sp88[2] = D_80343FA8;
     }
     temp_v0_7 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
     temp_v1_6 = M2C_FIELD(temp_v0_7, M2C_UNK **, 0xD8);

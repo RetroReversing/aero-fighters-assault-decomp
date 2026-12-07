@@ -3,7 +3,7 @@ f32 func_802CF450(f32, f32);
 f32 func_802D25D8(s32);
 f32 func_80317E40(void *, s32);
 f32 func_8031801C(void *, s32);
-f32 func_803185F8(s32);
+f32 func_803185F8(void *, s32);
 extern f32 D_8032AA78;
 extern f32 D_8032AA7C;
 extern f32 D_80343D70;
@@ -34,7 +34,7 @@ void func_802E2164(void *arg0, s32 arg1, f32 arg2)
   s32 var_v1;
   register f32 temp_fv0;
   f32 temp_fv1;
-  sp3C = func_803185F8(*((s32 *) (((char *) arg0) + 0xD8)));
+  sp3C = func_803185F8(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
   temp_v0 = *((s32 *) (((char *) arg0) + 0x14));
   temp_fa1 = func_80317E40(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
   if ((*((s32 *) (((char *) arg0) + 0x14))) == 2)
@@ -69,10 +69,13 @@ void func_802E2164(void *arg0, s32 arg1, f32 arg2)
       {
         var_v0 = 1;
       }
-      var_v1 = -var_v0;
       if (((f32) var_v0) > 0.0f)
       {
         var_v1 = var_v0;
+      }
+      else
+      {
+        var_v1 = -var_v0;
       }
     }
     while (0);

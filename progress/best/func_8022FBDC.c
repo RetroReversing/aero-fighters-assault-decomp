@@ -24,6 +24,7 @@ void func_8022FBDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   temp_v1_2 = temp_v1 + 4;
   switch ((*((s32 *) temp_v1)))
   {
+      int temp;
     case 0:
       break;
 
@@ -35,7 +36,8 @@ void func_8022FBDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 
     case 2:
       temp_v1_4 = (temp_v1_2 + 3) & (~3);
-      *((s32 *) (((char *) temp_v0) + 0x1C)) &= ~(1 << (*((s32 *) temp_v1_4)));
+      temp = ~(1 << (*((s32 *) temp_v1_4)));
+      *((s32 *) (((char *) temp_v0) + 0x1C)) &= temp;
       var_v1 = temp_v1_4 + 4;
       goto loop_3;
 

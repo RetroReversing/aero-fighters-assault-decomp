@@ -97,7 +97,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
     s32 var_s4;
     s32 var_s4_2;
     s32 var_s4_3;
-    s32 var_s5;
+    
     s32 var_s5_2;
     s32 var_s5_3;
     s32 var_s5_4;
@@ -121,11 +121,11 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
         func_80222E98(&sp134, 1);
         temp_fs0 = func_80318348(M2C_FIELD(arg0, s32 *, 4));
         temp_fv0 = func_80318340(M2C_FIELD(arg0, s32 *, 4));
-        temp_fv1 = temp_fv0 / temp_fs0;
-        var_fa0 = temp_fv1;
-        if (temp_fv1 < 0.0f) {
+        temp_fs0 = temp_fv0 / temp_fs0;
+        var_fa0 = temp_fs0;
+        if (temp_fs0 < 0.0f) {
             var_fa0 = 0.0f;
-        } else if (temp_fv1 > 100.0f) {
+        } else if (temp_fs0 > 100.0f) {
             var_fa0 = 100.0f;
         }
         if ((var_fa0 <= D_80341708) && (temp_fv0 > 0.0f)) {
@@ -148,30 +148,30 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
         }
         var_s4 = 0x3B;
         if (var_v0 != 0) {
-            var_s5 = 0x59;
+            var_v0 = 0x59;
         } else {
             var_s4 = 0x1F;
-            var_s5 = 0x3C;
+            var_v0 = 0x3C;
         }
         func_80223468(0x90);
         func_8021F4E4();
         temp_ft5 = (s32) (42.0f - var_fs0);
         func_8021F35C(var_s4, temp_ft5, 0, 0, 0, 0, 0xFF, 0, 0x64);
-        func_8021F35C(var_s5, temp_ft5, 0, 0x3C0, 0, 0, 0xFF, 0, 0x64);
+        func_8021F35C(var_v0, temp_ft5, 0, 0x3C0, 0, 0, 0xFF, 0, 0x64);
         temp_fv0_2 = 38.0f * sp1B4;
         sp74[1] = temp_fv0_2;
-        temp_ft0 = (s32) ((f32) temp_ft5 + temp_fv0_2);
+        temp_ft5 = (s32) ((f32) temp_ft5 + temp_fv0_2);
         temp_t2 = (s32) temp_fv0_2 << 5;
-        func_8021F35C(var_s5, temp_ft0, 0, 0x3C0, temp_t2, 0, 0xFF, 0, 0x64);
-        func_8021F35C(var_s4, temp_ft0, 0, 0, temp_t2, 0, 0xFF, 0, 0x64);
+        func_8021F35C(var_v0, temp_ft5, 0, 0x3C0, temp_t2, 0, 0xFF, 0, 0x64);
+        func_8021F35C(var_s4, temp_ft5, 0, 0, temp_t2, 0, 0xFF, 0, 0x64);
         func_8021FCD0();
         if (sp1B4 < 1.0f) {
             func_8021F4E4();
             temp_ft3 = (s32) ((42.0f + sp74[1]) - var_fs0);
             func_8021F35C(var_s4, temp_ft3, 0, 0, temp_t2, 0, 0, 0, 0x64);
-            func_8021F35C(var_s5, temp_ft3, 0, 0x3C0, temp_t2, 0, 0, 0, 0x64);
+            func_8021F35C(var_v0, temp_ft3, 0, 0x3C0, temp_t2, 0, 0, 0, 0x64);
             temp_ft1 = (s32) (80.0f - var_fs0);
-            func_8021F35C(var_s5, temp_ft1, 0, 0x3C0, 0x4C0, 0, 0, 0, 0x64);
+            func_8021F35C(var_v0, temp_ft1, 0, 0x3C0, 0x4C0, 0, 0, 0, 0x64);
             func_8021F35C(var_s4, temp_ft1, 0, 0, 0x4C0, 0, 0, 0, 0x64);
             func_8021FCD0();
         }
@@ -233,7 +233,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
                 var_s4_3 = 0x1C;
             }
             sp120 = var_s4_3 + 8;
-            if (func_802AEDD4(M2C_BITWISE(f32, M2C_FIELD(arg0, s32 *, 0)), 1) == M2C_FIELD(arg0, s32 *, 4)) {
+            if (func_802AEDD4(1) == M2C_FIELD(arg0, s32 *, 4)) {
                 if (D_8032AA80 == 0xC) {
                     var_fs0_2 = 10.0f;
                 } else {
@@ -242,16 +242,16 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
             } else {
                 var_fs0_2 = 10.0f;
             }
-            temp_ft1_2 = (s32) ((f32) var_s4_3 - var_fs0_2);
+            var_s4_3 = (s32) ((f32) var_s4_3 - var_fs0_2);
             sp120 = (s32) ((f32) sp120 - var_fs0_2);
             func_80223468(0x89);
             func_8021F4E4();
-            func_8021F35C(var_s5_3, temp_ft1_2, 0, 0, 0, 0, 0xFF, 0, 0x64);
+            func_8021F35C(var_s5_3, var_s4_3, 0, 0, 0, 0, 0xFF, 0, 0x64);
             temp_t0 = arg1 * 4;
+            temp_s3 = var_s5_3 + temp_t0;
             temp_s1 = temp_t0 - 1;
             temp_s2 = temp_s1 << 5;
-            temp_s3 = var_s5_3 + temp_t0;
-            func_8021F35C(temp_s3, temp_ft1_2, 0, temp_s2, 0, 0, 0xFF, 0, 0x64);
+            func_8021F35C(temp_s3, var_s4_3, 0, temp_s2, 0, 0, 0xFF, 0, 0x64);
             func_8021F35C(temp_s3, sp120, 0, temp_s2, 0xE0, 0, 0xFF, 0, 0x64);
             func_8021F35C(var_s5_3, sp120, 0, 0, 0xE0, 0, 0xFF, 0, 0x64);
             func_8021FCD0();
@@ -263,8 +263,8 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
                     var_s5_4 = (s32) ((f64) (temp_t0 + 0x1A) + D_80341718);
                 }
                 func_8021F4E4();
-                func_8021F35C(var_s5_4, temp_ft1_2, 0, 0, 0, 0, 0, 0, 0x64);
-                func_8021F35C(var_s1_2, temp_ft1_2, 0, 0, 0, 0, 0, 0, 0x64);
+                func_8021F35C(var_s5_4, var_s4_3, 0, 0, 0, 0, 0, 0, 0x64);
+                func_8021F35C(var_s1_2, var_s4_3, 0, 0, 0, 0, 0, 0, 0x64);
                 func_8021F35C(var_s1_2, sp120, 0, 0, 0, 0, 0, 0, 0x64);
                 func_8021F35C(var_s5_4, sp120, 0, 0, 0, 0, 0, 0, 0x64);
                 func_8021FCD0();

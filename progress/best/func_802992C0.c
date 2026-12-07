@@ -22,22 +22,23 @@ void func_802992C0(void *arg0, M2C_UNK arg1, s32 arg2) {
     u8 *temp_v0;
     void *temp_v1;
 
-    if (arg2 != 1) {
-        if (arg2 != 2) {
-            if (arg2 != 3) {
-                return;
-            }
-            M2C_FIELD(arg0, s16 *, 0xB82) = 0x13;
-            return;
-        }
+    switch (arg2) {
+    case 1:
+        arg2 = D_8032AA74;
+        func_80309B08(0, 0, 0);
+        M2C_FIELD(arg0, s8 *, 0xC28) = 0;
+        temp_v0 = func_802AEDD4(arg2, 1);
+        temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
+        M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK), 0xAC)(M2C_FIELD(temp_v1, s16 *, 0xA8) + temp_v0, 0);
+        func_8021B838(M2C_FIELD(arg0, s32 *, 0xB78), 0);
+        break;
+    case 2:
         M2C_FIELD(arg0, s16 *, 0xB82) = 5;
         return;
+    case 3:
+        M2C_FIELD(arg0, s16 *, 0xB82) = 0x13;
+        return;
+    default:
+        return;
     }
-    arg2 = D_8032AA74;
-    func_80309B08(0, 0, 0);
-    M2C_FIELD(arg0, s8 *, 0xC28) = 0;
-    temp_v0 = func_802AEDD4(arg2, 1);
-    temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
-    M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK), 0xAC)(M2C_FIELD(temp_v1, s16 *, 0xA8) + temp_v0, 0);
-    func_8021B838(M2C_FIELD(arg0, s32 *, 0xB78), 0);
 }

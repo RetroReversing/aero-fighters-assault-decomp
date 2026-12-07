@@ -11,10 +11,8 @@ void func_802333B0(void)
   f32 temp_fv1;
   void *var_v0;
   register f32 *__base_D_80255350;
-  f32 temp_fv1_2;
   f32 temp_fv1_3;
   f32 temp_fv1_4;
-  f32 temp_fv1_5;
   register f32 temp_fv1_6;
   s32 var_a0;
   s32 var_a1;
@@ -34,7 +32,7 @@ void func_802333B0(void)
         }
         else
         {
-          var_v0 = *((s32 *) ((D_8028394C + ((var_a1 * 4) & 0xFFu)) + (-((*(&D_80280BF4)) * 4))));
+          var_v0 = *((s32 *) ((D_8028394C + ((var_a1 * 4) & 0xFFu)) + ((-(*(&D_80280BF4))) * 4)));
         }
         var_a1 += 1;
         if ((*((u8 *) (((char *) var_v0) + 0x1A))) != 0)
@@ -55,10 +53,10 @@ void func_802333B0(void)
             }
             if ((*((f32 *) (((char *) var_v0) + 8))) < 0.0f)
             {
-              temp_fv1_2 = *((f32 *) (((char *) var_v0) + 0x10));
-              if (temp_fv1_2 <= 0.0f)
+              temp_fv1 = *((f32 *) (((char *) var_v0) + 0x10));
+              if (temp_fv1 <= 0.0f)
               {
-                *((f32 *) (((char *) var_v0) + 0x10)) = (f32) (temp_fv1_2 + 1.0f);
+                *((f32 *) (((char *) var_v0) + 0x10)) = (f32) (temp_fv1 + 1.0f);
               }
             }
           }
@@ -68,8 +66,8 @@ void func_802333B0(void)
             temp_fv1_3 = *((f32 *) (((char *) var_v0) + 0x10));
             if (temp_fv1_3 >= 1.0f)
             {
-              *((f32 *) (((char *) var_v0) + 0x10)) = (f32) D_80255354;
               *((f32 *) (((char *) var_v0) + 8)) = (f32) (-(*((f32 *) (((char *) var_v0) + 8))));
+              *((f32 *) (((char *) var_v0) + 0x10)) = (f32) D_80255354;
             }
             else
               if (temp_fv1_3 <= 0.0f)
@@ -109,10 +107,10 @@ void func_802333B0(void)
             }
             if ((*((f32 *) (((char *) var_v0) + 0xC))) < 0.0f)
             {
-              temp_fv1_5 = *((f32 *) (((char *) var_v0) + 0x14));
-              if (temp_fv1_5 <= 0.0f)
+              temp_fv1_4 = *((f32 *) (((char *) var_v0) + 0x14));
+              if (temp_fv1_4 <= 0.0f)
               {
-                *((f32 *) (((char *) var_v0) + 0x14)) = (f32) (temp_fv1_5 + 1.0f);
+                *((f32 *) (((char *) var_v0) + 0x14)) = (f32) (temp_fv1_4 + 1.0f);
               }
             }
           }

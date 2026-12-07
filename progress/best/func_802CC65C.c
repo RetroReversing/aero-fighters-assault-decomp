@@ -45,15 +45,14 @@ u8 func_802CC65C(void *arg0) {
     s32 sp18;
     s32 temp_t8_2;
     s32 var_v1;
-    u8 temp_t8;
 
     sp1F = 1;
     sp18 = D_8032AA74;
     func_802CB998(arg0, 1);
     if ((func_80223FC4(0, 0x1000) != 0) || (func_80223FC4(0, 0x8000) != 0)) {
         func_802B183C(sp18);
-        temp_t8 = M2C_FIELD(arg0, u8 *, 0x1B);
-        switch (temp_t8) {
+        
+        switch (M2C_FIELD(arg0, u8 *, 0x1B)) {
         case 0:
             func_802CA350(arg0);
             break;
@@ -93,7 +92,7 @@ u8 func_802CC65C(void *arg0) {
             if ((D_80348BA2 != 0) && !(D_80348BA2 & 0x400) && (temp_t8_2 = (D_80348BA2 & 0x40) != 0, (D_8032AA90 == 0))) {
                 var_v1 = temp_t8_2;
                 if (temp_t8_2 != 0) {
-                    var_v1 = ((D_80348BA2 & 0x200) != 0) == 0;
+                    sp18 = ((D_80348BA2 & 0x200) != 0); var_v1 = sp18 == 0;
                 }
                 if (var_v1 == 0) {
                     D_8032AA80 = func_8030A2A8();

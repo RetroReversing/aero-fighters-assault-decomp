@@ -14,9 +14,7 @@ void *func_8029E5DC(void *arg0) {
         *(s32 **)(var_s0 + 0x7C) = &D_803406B0;
         func_8031C530(var_s0 + 0x104);
         func_8031DC5C(var_s0 + 0x1F4);
-        *(s16 *)(var_s0 + 0x1A0) = 0x199;
-        *(s16 *)(var_s0 + 0x1AA) = 0xE;
-        *(s16 *)(var_s0 + 0x1A8) = 1;
+        *(s16 *)(var_s0 + 0x1A0) = 0x199; *(s16 *)(var_s0 + 0x1AA) = 0xE; *(s16 *)(var_s0 + 0x1A8) = 1;
         *(s16 *)(var_s0 + 0x19C) = 0x20;
         *(s16 *)(var_s0 + 0x19E) = 0x20;
         *(f32 *)(var_s0 + 0x1A4) = 30.0f;

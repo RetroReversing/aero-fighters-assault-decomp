@@ -27,25 +27,28 @@ void func_80290F60(void *arg0) {
     void *sp28;
 void *__repair_phase_sp28;
     s32 temp_s0;
-    s32 sp34;
+    s32 __repair_result_temp_v0;
     s32 temp_v0;
+s32 sp34;
     
     void *temp_a1_2;
+    M2C_UNK32 temp;
 
     sp34 = D_8032AA74;
     func_80231A24(&D_80323784);
-    temp_v0 = func_80305E10(0x1388, 0);
+    __repair_result_temp_v0 = func_80305E10(0x1388, 0);
     temp_a1 = (unsigned char *) arg0 + 0x314;
     sp28 = temp_a1;
     temp_s0 = sp34 + 0x8F4;
-    M2C_FIELD(arg0, s8 *, 0x354) = func_803021B8(temp_s0, temp_a1, 0x37, temp_v0, 0);
-    M2C_FIELD(arg0, M2C_UNK32 *, 0x34C) = (M2C_UNK32) D_8033F0F0;
+    M2C_FIELD(arg0, s8 *, 0x354) = func_803021B8(temp_s0, temp_a1, 0x37, __repair_result_temp_v0, 0);
+    temp = (M2C_UNK32) D_8033F0F0;
+    M2C_FIELD(arg0, M2C_UNK32 *, 0x34C) = temp;
     func_803025AC(temp_s0, temp_a1, 0x3F800000);
     func_803025E4(temp_s0, temp_a1, M2C_FIELD(arg0, M2C_UNK32 *, 0x34C));
-    temp_v0 = func_80305E10(0x1388, 0);
+    __repair_result_temp_v0 = func_80305E10(0x1388, 0);
     temp_a1_2 = (unsigned char *) arg0 + 0x31C;
     __repair_phase_sp28 = temp_a1_2;
-    func_803021B8(temp_s0, temp_a1_2, 0x22, temp_v0, 0x30);
+    func_803021B8(temp_s0, temp_a1_2, 0x22, __repair_result_temp_v0, 0x30);
     func_803025AC(temp_s0, __repair_phase_sp28, 0x3F4CCCCD);
     func_803025E4(temp_s0, __repair_phase_sp28, 0x3F266666);
     func_80231A24(&D_80323798);

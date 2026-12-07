@@ -25,7 +25,7 @@ s32 func_802C2410(void *arg0, f32 arg1, s32 arg2) {
     s32 spF8[16];
     u8 sp[256];
     s32 spF4;
-    char spA8[0x4C];
+    char spA8[0x3C];
     f32 var_fs0;
     f32 var_fv1;
     s32 temp_s5;
@@ -55,7 +55,11 @@ s32 func_802C2410(void *arg0, f32 arg1, s32 arg2) {
             func_8022A0D0(spA8, var_fv1, 0, 0.0f);
             do { temp_v0 = func_802AAF98(M2C_FIELD(arg0, s32 *, 0), spA8, 0x5B, var_fs0, 600.0f, 2.0f, 300.0f, 4.0f, M2C_FIELD(arg0, s32 *, 0x8C), 6, 1, 0);
             if (temp_v0 != 0) {
-                temp_v1 = M2C_FIELD((sp + (var_s1 * 4)), s32 *, 0xF4);
+                do
+                {
+                  temp_v1 = M2C_FIELD((sp + (var_s1 * 4)), s32 *, 0xF4);
+                }
+                while (0);
                 if (temp_v1 == 1) {
                     func_802D0C40(temp_v0, (&spFC[0])[var_s1]);
                 } else if (temp_v1 == 2) {

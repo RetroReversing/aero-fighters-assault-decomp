@@ -16,29 +16,29 @@ extern f32 m2c_fbits;
 #endif
 s32 func_80208650();
 s32 func_802331E0();
+typedef struct { unsigned char pad_0[8]; int field_8; unsigned char pad_C[4]; unsigned char field_10; } __repair_record_arg0;
 s32 func_802086CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-  s32 __repair_operand;
+  s32 sp60[2];
   register void *sp50;
-  void *temp_t1;
   void *__repair_phase_temp_t1;
   void *__repair_phase_temp_t1_1;
+  void *temp_t1;
   register s32 temp_t6;
-  s32 temp_t7;
+  u16 temp_t7;
   s32 sp44;
   char var_s6;
-  s32 sp60[2];
   register s32 temp_v0;
   u8 var_v1;
   register void *temp_s3;
   u8 var_v0;
   sp60[1] = 0;
-  var_v0 = *((u8 *) (((char *) arg0) + 0x10));
+  var_v0 = ((__repair_record_arg0*)arg0)->field_10;
   if (var_v0 > 0)
   {
     for (;;)
     {
-      __repair_operand = *((s32 *) (((char *) arg0) + 8));
+      s32 __repair_operand = ((__repair_record_arg0*)arg0)->field_8;
       sp60[0] = 0;
       temp_t1 = __repair_operand + (sp60[1] * 8);
       sp50 = temp_t1;
@@ -110,13 +110,14 @@ s32 func_802086CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
           var_s6 += 1;
 
 
-          if (((var_s6 & 0xFF) & 0xFF) >= ((s32) (*((u8 *) (((char *) __repair_phase_temp_t1) + 4)))))
+          if (((var_s6 & 0xFF) & 0xFF) < ((s32) (*((u8 *) (((char *) __repair_phase_temp_t1) + 4)))))
           {
-            var_v1 = (unsigned short) (*((u8 *) (((char *) sp50) + 4)));
-            goto block_30;
-          }
           goto loop_4;
         }
+          else {
+            var_v1 = (unsigned short) (*((u8 *) (((char *) sp50) + 4)));
+            goto block_30;
+          }}
         block_30:
         sp44 += 0x24;
 
@@ -124,7 +125,7 @@ s32 func_802086CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         sp60[0] = temp_t6;
         if (temp_t6 >= ((s32) var_v1))
         {
-          var_v0 = *((u8 *) (((char *) arg0) + 0x10));
+          var_v0 = ((__repair_record_arg0*)arg0)->field_10;
           goto block_32;
         }
         goto loop_3;

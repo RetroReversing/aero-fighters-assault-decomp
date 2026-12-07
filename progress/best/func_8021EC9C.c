@@ -22,15 +22,15 @@ void func_8021EC9C(void) {
 
     if (D_8024E78C) {
         __base_D_8024E794 = &D_8024E794;
-        if ((*__base_D_8024E794) != D_8024E874) {
-            (((__repair_record_D_8024E720*)D_8024E720)->field_3C) = (s32) (((unsigned)D_8024E874 * 0xA4A0) + (((__repair_record_D_8024E720*)D_8024E720)->field_38));
+        if (D_8024E874 != (*(&D_8024E794))) {
+            (((__repair_record_D_8024E720*)D_8024E720)->field_3C) = (s32) (((unsigned)((D_8024E874 * 1317) << 5)) + (((__repair_record_D_8024E720*)D_8024E720)->field_38));
             (*(&D_8024E790)) = 0;
             (*__base_D_8024E794) = (s32) D_8024E874;
         }
         func_8023CBF0(&D_80273B90);
-        var_s1 = &D_802710E0;
         if (0 < D_8024E78C) {
             var_s0 = 0;
+            var_s1 = &D_802710E0;
             do {
                 func_8021EB98(var_s1);/*__repair_loop_weight*/do {
                 ++var_s0;} while (0);

@@ -41,7 +41,6 @@ void func_802363FC(void *arg0) {
     s32 *temp_s0_7;
     s32 *temp_s1;
     s32 *temp_s1_2;
-    s32 *temp_s1_3;
     s32 *temp_s1_4;
     s32 *var_s1;
     s32 *var_s1_2;
@@ -115,13 +114,13 @@ void func_802363FC(void *arg0) {
             break;
         case 22:                                    /* switch 1 */
             temp_s4 = (*(s32 *)((char *)(arg0) + 0x40));
-            temp_s1_3 = (*(s32 **)((char *)(arg0) + 0x3C));
+            temp_s1_2 = (*(s32 **)((char *)(arg0) + 0x3C));
             temp_s3 = (*(s32 (**)(s32, f32 *))((char *)(arg0) + 0x74))(temp_s4, &sp78);
-            (*(s8 *)((char *)(temp_s1_3) + 0x36)) = (s8) (u32) sp78;
-            temp_s0_3 = __vsVol(temp_s1_3, arg0);
-            alSynSetVol((*(s32 *)((char *)(arg0) + 0x14)), temp_s1_3 + 4, temp_s0_3, __vsDelta(temp_s1_3, (*(s32 *)((char *)(arg0) + 0x1C))));
+            (*(s8 *)((char *)(temp_s1_2) + 0x36)) = (s8) (u32) sp78;
+            temp_s0_3 = __vsVol(temp_s1_2, arg0);
+            alSynSetVol((*(s32 *)((char *)(arg0) + 0x14)), temp_s1_2 + 1, temp_s0_3, __vsDelta(temp_s1_2, (*(s32 *)((char *)(arg0) + 0x1C))));
             sp8C = 0x16;
-            sp90 = temp_s1_3;
+            sp90 = temp_s1_2;
             sp94 = temp_s4;
             alEvtqPostEvent(var_s5, &sp8C, temp_s3);
             break;
@@ -131,7 +130,7 @@ void func_802363FC(void *arg0) {
             temp_s0_4 = (*(u8 *)((char *)(arg0) + 0x44));
             temp_v0_2 = (*(s32 (**)(s32, f32 *))((char *)(arg0) + 0x74))(temp_s4_2, &sp78);
             (*(f32 *)((char *)(temp_s1_4) + 0x2C)) = sp78;
-            alSynSetPitch((*(s32 *)((char *)(arg0) + 0x14)), temp_s1_4 + 4, (*(f32 *)((char *)(((*(s32 *)((char *)(arg0) + 0x60)) + (temp_s0_4 * 0x10))) + 0xC)) * ((*(f32 *)((char *)(temp_s1_4) + 0x28)) * (*(f32 *)((char *)(temp_s1_4) + 0x2C))));
+            alSynSetPitch((*(s32 *)((char *)(arg0) + 0x14)), temp_s1_4 + 1, (*(f32 *)((char *)(((*(s32 *)((char *)(arg0) + 0x60)) + (temp_s0_4 * 0x10))) + 0xC)) * ((*(f32 *)((char *)(temp_s1_4) + 0x28)) * (*(f32 *)((char *)(temp_s1_4) + 0x2C))));
             sp8C_b1_ = 0x17;
             sp90 = temp_s1_4;
             sp94 = temp_s4_2;
@@ -154,7 +153,7 @@ void func_802363FC(void *arg0) {
             if (var_s1 != NULL) {
                 do {
                     temp_s0_3 = __vsVol(var_s1, arg0);
-                    alSynSetVol((*(s32 *)((char *)(arg0) + 0x14)), var_s1 + 4, temp_s0_3, __vsDelta(var_s1, (*(s32 *)((char *)(arg0) + 0x1C))));
+                    alSynSetVol((*(s32 *)((char *)(arg0) + 0x14)), var_s1 + 1, temp_s0_3, __vsDelta(var_s1, (*(s32 *)((char *)(arg0) + 0x1C))));
                     var_s1 = *var_s1;
                 } while (var_s1 != NULL);
             }

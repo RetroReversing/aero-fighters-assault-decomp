@@ -65,6 +65,7 @@ s32 func_802F7A50(u8 *arg0, M2C_UNK arg1, f32 arg2) {
 
     spA4 = 1;
     temp_v0 = M2C_FIELD(arg0, u8 *, 4);
+    (void)0;
     M2C_FIELD(arg0, f32 *, 0xC8) = (f32) (M2C_FIELD(arg0, f32 *, 0xC8) + arg2);
     M2C_FIELD(arg0, f32 *, 0xCC) = (f32) (M2C_FIELD(arg0, f32 *, 0xCC) - arg2);
     if (temp_v0 == 0xC) {

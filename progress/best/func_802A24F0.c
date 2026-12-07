@@ -7,7 +7,7 @@ extern char D_80324C18[];
 
 s32 func_802A24F0(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4) {
     s32 sp30;
-    u8 sp2F;
+    u8 temp_t1;
     s32 *sp24;
     s32 *temp_a0;
     
@@ -15,7 +15,7 @@ s32 func_802A24F0(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4) {
     
     s32 var_t2;
     
-    u8 temp_t1;
+    u8 sp2F;
     u8 var_t0;
     void *temp_v1;
 

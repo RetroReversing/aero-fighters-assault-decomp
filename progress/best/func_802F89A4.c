@@ -36,8 +36,7 @@ void func_802F89A4(void *arg0) {
 
     temp_s0 = D_8032AA74;
     func_80207130(0);
-    temp_fa0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x48), f32 *, 0x18);
-    if (temp_fa0 < (f32) (func_80207130(0) - (f64) M2C_FIELD(arg0, f32 *, 0x28))) {
+    if ((f32) (func_80207130(0) - (f64) M2C_FIELD(arg0, f32 *, 0x28)) > (temp_fa0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x48), f32 *, 0x18))) {
         func_80231A24(temp_fa0, &D_80328BA4, (f64) temp_fa0);
         M2C_FIELD(arg0, s8 *, 0x24) = 0;
         return;
@@ -45,10 +44,10 @@ void func_802F89A4(void *arg0) {
     func_80231A24(temp_fa0, &D_80328BD8);
     temp_s2 = temp_s0 + 0x8F4;
     func_80302900(temp_s2);
-    temp_fs0 = D_80344580;
+    temp_fs0 = 0.05f;
     var_s0 = 0;
 loop_3:
-    temp_a1 = *(M2C_FIELD(arg0, M2C_UNK **, 0x48) + var_s0);
+    temp_a1 = *(M2C_FIELD(arg0, s8 **, 0x48) + var_s0);
     if (temp_a1 >= 0) {
         func_80302908((void *) temp_s2, (s32) temp_a1, temp_fs0, 1.0f);
         var_s0 += 2;

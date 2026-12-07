@@ -73,11 +73,11 @@ s32 func_802392C0(void *arg0, s32 arg1, void *arg2) {
         return 5;
     }
     var_s3 = (u8) sp4E;
+    var_t1 = unksp4F;
     var_v1 = 0;
     if ((s32) sp4E < M2C_FIELD(arg0, s32 *, 0x60)) {
         return 3;
     }
-    var_t1 = unksp4F;
     var_t0 = var_s3;
     if ((s32) var_s3 < (s32) M2C_FIELD(arg0, u8 *, 0x64)) {
 loop_21:
@@ -96,21 +96,21 @@ loop_25:
             var_v1 += 1;
             sp44 = (&sp68[0])[unksp45];
             if (sp38 != (u8) sp44) {
-                var_t1 = unksp45;
                 var_s3 = (u8) sp44;
             } else if ((s32) sp44 >= M2C_FIELD(arg0, s32 *, 0x60)) {
                 goto loop_25;
             }
         }
-        if (sp44 != 1) {
+        if (sp44 == 1) {
+        goto block_32;
+    }
+        else {
             var_t0 = var_s3;
             if ((s32) var_s3 >= (s32) M2C_FIELD(arg0, u8 *, 0x64)) {
                 goto block_31;
             }
             goto loop_21;
-        }
-        goto block_32;
-    }
+        }}
 block_31:
 block_32:
     if (sp44 != 1) {

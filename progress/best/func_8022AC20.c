@@ -22,7 +22,7 @@ extern f64 D_80253F40;
 extern f64 D_80253F48;
 extern f32 D_80253F58;
 
-f32 func_8022AC20(f32 arg0) {
+f32 func_8022AC20(f32 arg0, f32 unused_parameter) {
   f32 var_fv0;
   f64 temp_fa1;
   f64 temp_fa1_2;
@@ -47,7 +47,7 @@ f32 func_8022AC20(f32 arg0) {
     }
     else
     {
-      var_v0 = (s32) (temp_fa1_2 - 0.5);
+      var_v0 = (s32) (temp_fa1_2 + -0.5);
     }
     temp_fv0 = (f64) var_v0 - 0.5;
     temp_fv1 = ((f64) var_fv0) - (temp_fv0 * D_80253F40);

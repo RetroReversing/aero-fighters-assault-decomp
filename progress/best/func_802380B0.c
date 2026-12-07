@@ -1,5 +1,5 @@
 /* Partial candidate from function #141733921043 in project #33; rechecked locally. */
-u8 func_802380B0(s32 arg0, s32 arg1)
+int func_802380B0(s32 arg0, s32 arg1)
 {
   u8 ret;
   u8 *temp_a3;
@@ -9,7 +9,6 @@ u8 func_802380B0(s32 arg0, s32 arg1)
   void *__fence_temp_a2;
   void *temp_a2_2;
   u8 *temp_a3_2;
-  u8 *temp_t6;
   u8 *temp_t7;
   u8 *temp_t8;
   u8 *temp_t9;
@@ -48,9 +47,8 @@ u8 func_802380B0(s32 arg0, s32 arg1)
       *((s32 **) (((char *) temp_a2) + 0x18)) = temp_t9;
       if (temp_a0 != 0xFE)
       {
-        temp_t6 = temp_t9 + 1;
-        *((s32 **) (((char *) temp_a2) + 0x18)) = temp_t6;
-        temp_t7 = temp_t6 + 1;
+        *((s32 **) (((char *) temp_a2) + 0x18)) = temp_t9 + 1;
+        temp_t7 = *((s32 **) (((char *) temp_a2) + 0x18)) + 1;
         *((u8 **) (((char *) temp_a2) + 0x58)) = (u8 *) ((temp_t7 - ((temp_a0 << 8) + ((*((u8 *) (((char *) temp_t8) + 1))) & 0xFFFFFFFFFFFFFFFF))) - 4);
         *((u8 *) (((char *) temp_v0) + 0x98)) = (u8) (*((u8 *) (((char *) temp_t9) + 1)));
         temp_a3_3 = *((u8 **) (((char *) temp_a2) + 0x58));

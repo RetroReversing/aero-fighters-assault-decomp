@@ -6,8 +6,8 @@
 - **Compiler:** ido-7.1
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1656 matching function(s), 1162 best attempt(s)
-- **Completion:** 1,656 / 2,819 functions (58.7%). 191 set aside, excluded from completion.
+- **Progress:** 1879 matching function(s), 940 best attempt(s)
+- **Completion:** 1,879 / 2,819 functions (66.7%). 191 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)
@@ -24,7 +24,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 1,656 of 3,010 functions in C |
+| The game's code in C | ⬜ in progress | 1,879 of 3,010 functions in C |
 | Compiles for a PC | ⬜ in progress | not checked yet |
 | Links for a PC | ⬜ in progress | not checked yet |
 | Assets extracted | ⬜ in progress | 8 resources mapped |
@@ -41,7 +41,13 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 ## Build
 
 1. Put your own copy of the game here as `baserom.z64` (it is in `.gitignore`; never commit it).
-2. `python3 build.py` (it uses decompdecomp's period compiler and assembler, so decompdecomp must be installed).
+2. `python3 -m pip install -r requirements.txt` (Python 3.9 or later), unless decompdecomp is installed.
+3. `python3 build.py`. With decompdecomp installed it uses decompdecomp's period compiler and assembler; without it,
+   the first build downloads the same pinned compiler and binutils (checked against their SHA-256) into
+   `~/.cache/decompdecomp-build` (`DECOMP_TOOLS` picks another folder). On macOS the MIPS binutils are built from
+   their pinned source, as some compilers are on Apple Silicon: that needs Xcode's command line tools, and Intel
+   programs run under Rosetta. Before it downloads proprietary software the build asks; `DECOMP_ACCEPT_LICENSES=1`
+   answers yes. Only `python3 build.py check NAME`, which uses its matcher, needs decompdecomp.
 
 ## Layout
 

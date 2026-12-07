@@ -6,11 +6,13 @@ s32 func_8021C52C(void *arg0, f32 arg1) {
     s32 var_v1;
     s32 var_a0;
     s32 temp;
+    int temp3;
 
     temp = *(s32 *)((char *)(arg0) + 0xC);
     temp_v1 = (*(u8 *)((char *)(arg0) + 0x10));
     temp_v0 = temp;
-    if ((*(f32 *)((char *)((temp + (temp_v1 * 4))) + -4)) <= arg1) {
+    temp3 = temp_v1 * 4;
+    if ((*(f32 *)((char *)((temp + temp3)) + -4)) <= arg1) {
         return 0xFF;
     }
     var_a0 = (u32)temp_v1 & 0xFF;

@@ -10,6 +10,8 @@ extern f32 D_8033EB1C;
 extern f32 D_8033EB20;
 
 void func_8028A9D0(s8 *arg0, s8 *arg1) {
+    s16 loop_literal0;
+    s32 __repair_unused_frame_0;
     f32 sp74;
     f32 sp70;
     f32 temp_fa0_2;
@@ -52,6 +54,7 @@ void func_8028A9D0(s8 *arg0, s8 *arg1) {
     temp_ft2 = (s32)(one * 255.0f);
     var_s3 = var_s2 + 0xF0;
     var_s5 = var_s2 + 0xF4;
+    loop_literal0 = 0xB4;
     do {
         temp_fa1 = func_8023499C() * D_8033EB20;
         var_fs2 += temp_fa1;
@@ -62,8 +65,8 @@ void func_8028A9D0(s8 *arg0, s8 *arg1) {
         temp_fv0 = (f64)temp_fa1;
         temp_fa0 = temp_fv0 * 0.5;
         temp_fv1 = temp_fv0 * 0.25;
-        var_fs3 = (f32)((f64)var_fs3 + temp_fa0);
         var_fs4 = (f32)((f64)var_fs4 + temp_fv1);
+        var_fs3 = (f32)((f64)var_fs3 + temp_fa0);
         sp74 = (f32)((f64)sp74 + temp_fa0);
         if (var_fs3 > one) {
             var_fs3 = one;
@@ -103,6 +106,6 @@ void func_8028A9D0(s8 *arg0, s8 *arg1) {
         var_s3 += 0x11C;
         var_s5 += 0x11C;
         var_s2 += 0xC;
-    } while (var_s6 != 0xB4);
+    } while (var_s6 != loop_literal0);
     func_8028AD9C(arg0, 0x41A00000);
 }

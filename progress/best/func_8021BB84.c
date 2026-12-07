@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022B780(s32, M2C_UNK, u16);           /* extern */
+void func_8022B780(s32, M2C_UNK, u16);           /* extern */
 s32 func_8022BA58(u16);                             /* extern */
 M2C_UNK math_mtx4Identity(s32);                     /* extern */
 extern s32 D_8025C3E0;
@@ -31,8 +31,8 @@ extern M2C_UNK D_80280BC0;
 void func_8021BB84(void) {
     s32 var_s0;
     s32 var_s0_2;
-    s32 var_s1;
-    s32 var_v0;
+    s32 var_s1, d;
+    
     u16 temp_v0;
 
     D_8025C3E0 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x26) * 0x24);
@@ -52,7 +52,7 @@ void func_8021BB84(void) {
     var_s0 = 0;
     if ((s32) temp_v0 > 0) {
         do {
-            *(s32 *)(D_8025C3E0 + var_s0) = 0xFFFF;
+            *(u16 *)(D_8025C3E0 + var_s0) = 0xFFFF;
             M2C_FIELD((D_8025C3E0 + var_s0), s32 *, 4) = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x28) * 2);
             func_8022B780(M2C_FIELD((D_8025C3E0 + var_s0), s32 *, 4), 0, M2C_FIELD(&D_80280BC0, u16 *, 0x28) * 2);
             var_s1 += 1;
@@ -60,29 +60,30 @@ void func_8021BB84(void) {
         } while (var_s1 < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x26));
         var_s1 = 0;
     }
+    d = var_s1;
     if ((s32) temp_v0 > 0) {
-        var_v0 = 0;
+        var_s0 = 0;
         do {
-            var_s1 += 1;
-            *(s32 *)(D_8025C3F0 + var_v0) = 0xFFFF;
-            var_v0 += 2;
-        } while (var_s1 < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x26));
-        var_s1 = 0;
+            d += 1;
+            *(u16 *)(D_8025C3F0 + var_s0) = 0xFFFF;
+            var_s0 += 2;
+        } while (d < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x26));
+        d = 0;
     }
     var_s0_2 = 0;
     if ((s32) M2C_FIELD(&D_80280BC0, u16 *, 0x2A) > 0) {
         do {
-            * ( s8 * ) ( D_8025C3EC + var_s1 ) = 0 ;
-            var_s1 += 1;
-        } while (var_s1 < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x2A));
-        var_s1 = 0;
+            * ( s8 * ) ( D_8025C3EC + d ) = 0 ;
+            d += 1;
+        } while (d < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x2A));
+        d = 0;
     }
     if ((s32) M2C_FIELD(&D_80280BC0, u16 *, 0x2A) > 0) {
         do {
             math_mtx4Identity(D_8025C3E4 + var_s0_2);
-            var_s1 += 1;
+            d += 1;
             var_s0_2 += 0x40;
-        } while (var_s1 < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x2A));
+        } while (d < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x2A));
     }
     D_8025C3FA = 0;
 }

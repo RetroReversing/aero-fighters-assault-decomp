@@ -33,19 +33,18 @@ extern s32 D_8025B988;
 
 void func_8020321C(u8 arg0) {
     s32 temp_a3;
-    s32 temp_s0;
-    u8 temp_a1;
     void *temp_a0;
+    s32 temp_s0;
 
-    do { temp_a1 = arg0 & 0xFF; } while (0);
-    do { arg0 = temp_a1; } while (0);
-    temp_s0 = temp_a1 * 0xB4;
-    func_802011D0(&D_80252400, temp_a1, M2C_FIELD((D_80256DE4 + temp_s0), u8 *, 0xAD));
+    do {  } while (0);
+    do {  } while (0);
+    temp_s0 = arg0 * 0xB4;
+    func_802011D0(&D_80252400, arg0, M2C_FIELD((D_80256DE4 + temp_s0), u8 *, 0xAD));
     M2C_FIELD((D_80256DE4 + temp_s0), s32 *, 0xA0) = 1;
     func_80234E90(D_8024E5B4, *(s32 *)(D_8025B988 + (M2C_FIELD((D_80256DE4 + temp_s0), u8 *, 0xAD) * 2)));
     temp_a0 = D_8024E5B4;
     if (M2C_FIELD(temp_a0, s32 *, 0x3C) == -1) {
-        fault_assert("sndp -> target != -1", "_aobj.c", 0x42C);
+        fault_assert("sndp -> target != -1", 0x42C);
     }
     if (alSndpGetState(temp_a0) != 0) {
         alSndpStop(D_8024E5B4);

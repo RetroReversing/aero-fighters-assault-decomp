@@ -15,11 +15,18 @@ typedef s32 M2C_UNK32;
 s32 func_80287C54();
 s32 func_80287E54();
 
-void func_8029583C(void *arg0, s32 arg1, s32 arg2) {
-    if (M2C_FIELD(arg0, s16 *, 0x80) == 1) {
-        func_80287E54(M2C_FIELD(arg0, s32 *, 0xF0));
-        if (M2C_FIELD(arg0, u8 *, 0) != 0) {
-            func_80287C54(M2C_FIELD(arg0, s32 *, 0xF0), 1, arg0);
+typedef struct { unsigned char field_0; unsigned char pad_1[127]; short field_80; unsigned char pad_82[110]; int field_F0; } __repair_record_arg0;
+void func_8029583C(void *arg0_in_in, s32 arg1, s32 arg2) {
+  void * arg0_in;
+  void * arg0;
+  arg0_in = arg0_in_in;
+  arg0_in_in = 0;
+  arg0 = arg0_in;
+  arg0_in = 0;
+    if (((__repair_record_arg0*)arg0)->field_80 == 1) {
+        func_80287E54(((__repair_record_arg0*)arg0)->field_F0);
+        if (((__repair_record_arg0*)arg0)->field_0 != 0) {
+            func_80287C54(((__repair_record_arg0*)arg0)->field_F0, 1, arg0);
         }
     }
 }

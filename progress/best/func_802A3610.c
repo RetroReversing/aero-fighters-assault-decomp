@@ -7,13 +7,13 @@ s32 func_802A3610(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
   register s32 sp30;
   s32 *temp_a0;
   s32 *sp24;
-  u8 sp2F;
+  void *temp_v1;
   register s32 temp_t6;
   s32 var_t2;
   u8 temp_t1;
   u8 var_t0;
   s32 var_t3;
-  void *temp_v1;
+  u8 sp2F;
   int temp2;
   temp_t1 = (*arg1);
   temp2 = 0xFF & 0xFF;
@@ -45,7 +45,8 @@ s32 func_802A3610(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
   }
   if (var_t2 != 0)
   {
-    var_t3 = *((s32 *) (arg0 + (sp2F * 4)));
+    temp2 = sp2F * 4;
+    var_t3 = *((s32 *) (arg0 + temp2));
   }
   else
     if (((s32) var_t0) >= ((temp_t6 & 0xFFFFFFFFu) & 0xFFFFFFFFu))

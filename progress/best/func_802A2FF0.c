@@ -6,7 +6,7 @@ s32 func_802A2FF0(s32 arg0, u8 *arg1, volatile unsigned long arg2, u8 *arg3, s32
 {
   int __repair_literal;
   register s32 *temp_a0;
-  u8 sp2F;
+  void *temp_v1;
   s32 sp30;
   s32 *sp24;
   s32 temp_t6;
@@ -14,9 +14,9 @@ s32 func_802A2FF0(s32 arg0, u8 *arg1, volatile unsigned long arg2, u8 *arg3, s32
   s32 var_t2;
   register u8 temp_t1;
   u8 var_t0;
-  void *temp_v1;
+  u8 sp2F;
   temp_v1_2 = (u8) (*arg1);
-  temp_t6 = (arg2 & 0xFF) ^ 0;
+  var_t2 = (arg2 & 0xFF); temp_t6 = var_t2 ^ 0;
   var_t0 = 0;
   var_t2 = 0;
   __repair_literal = 0;
@@ -42,7 +42,8 @@ s32 func_802A2FF0(s32 arg0, u8 *arg1, volatile unsigned long arg2, u8 *arg3, s32
   }
   if (var_t2 != 0)
   {
-    var_t2 = *((s32 *) (arg0 + (sp2F * 4)));
+    __repair_literal = sp2F * 4;
+    var_t2 = *((s32 *) (arg0 + __repair_literal));
   }
   else
     if (((s32) var_t0) >= temp_t6)

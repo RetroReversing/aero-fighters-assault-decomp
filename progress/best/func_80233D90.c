@@ -1,5 +1,5 @@
 s32 func_8022B780(s32, s32, s32, s32 *);
-s32 func_8022BA58(s32, s32 *);
+s32 func_8022BA58(s32);
 extern s32 D_80280BC0;
 extern volatile unsigned int D_80283950;
 void func_80233D90(void)
@@ -11,7 +11,7 @@ void func_80233D90(void)
   void *temp_v0_2;
   if (D_80283950 == 0)
   {
-    temp_v0 = func_8022BA58(((0, *((u16 *) (((char *) (&D_80280BC0)) + 0x2C)))) * 0x64, &D_80283950);
+    temp_v0 = func_8022BA58(((0, *((u16 *) (((char *) (&D_80280BC0)) + 0x2C)))) * 0x64);
     D_80283950 = temp_v0;
     func_8022B780(temp_v0, 0, ((0, *((u16 *) (((char *) (&D_80280BC0)) + 0x2C)))) * 0x64, &D_80283950);
   }
@@ -43,4 +43,3 @@ void func_80233D90(void)
     while (var_a0 < ((s32) (*((u16 *) (((char *) (&D_80280BC0)) + 0x2C)))));
   }
 }
-

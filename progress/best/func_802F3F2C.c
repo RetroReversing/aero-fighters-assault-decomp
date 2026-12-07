@@ -28,17 +28,18 @@ extern M2C_UNK D_803287D4;
 extern M2C_UNK D_803287D8;
 
 s32 func_802F3F2C(s8 *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6) {
-int *__repair_home1 = &arg1;
+    s32 __repair_store_0;
 
-    M2C_UNK sp2C;
-    s32 var_a2 ; s32 sp28 ;
+    f32 __repair_store_1;
+
+    M2C_UNK sp2C; s32 sp28 ;
 
     func_8021E66C(7);
-    var_a2 = arg5;
-    if (var_a2 < 0) {
-        var_a2 = 0;
+    
+    if (arg5 < 0) {
+        arg5 = 0;
     }
-    if (arg2 < var_a2) {
+    if (arg2 < arg5) {
         M2C_FIELD(arg0, s32 *, 8) = 0;
         M2C_FIELD(arg0, f32 *, 0xC8) = 0.0f;
         M2C_FIELD(arg0, f32 *, 0xCC) = 0.0f;
@@ -46,25 +47,27 @@ int *__repair_home1 = &arg1;
             M2C_FIELD(arg0, s32 *, 0x158) = (s32) (arg2 * 0);
         }
         arg5 = arg2;
-        func_802EA070(arg0, (*__repair_home1));
-        var_a2 = arg5;
+        func_802EA070(arg0, (*(&arg1)));
+        
     }
-    if (var_a2 == arg2) {
+    if (arg5 == arg2) {
         func_8023072C(&sp2C, &D_803287D4, arg6);
     } else {
-        func_8023072C(&sp2C, &D_803287D8, var_a2);
+        func_8023072C(&sp2C, &D_803287D8, arg5);
     }
-    sp28 = 8 - (func_8022FF90(&sp2C) % 8);
+    __repair_store_0 = (func_8022FF90(&sp2C) % 8); sp28 = 8 - __repair_store_0;
     update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-    func_8021E87C(arg3 + (sp28 * 9), arg4 - 7, &sp2C);
+    func_8021E87C((sp28 * 9) + arg3, arg4 - 7, &sp2C);
     func_8021EC9C();
     if ((M2C_FIELD(arg0, f32 *, 0xC8) > 1.0f) && ((f64) M2C_FIELD(arg0, f32 *, 0xCC) <= 0.0)) {
         M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + M2C_FIELD(arg0, s32 *, 0x158));
         if (M2C_FIELD(arg0, u8 *, 0xC0) != 0) {
             func_803032A8((s32) (arg0 + 0x180));
         }
-        M2C_FIELD(arg0, s32 *, 0xA0) = (s32) (M2C_FIELD(arg0, s32 *, 0xA0) + M2C_FIELD(arg0, s32 *, 0x158));
-        M2C_FIELD(arg0, f32 *, 0xCC) = (f32) M2C_FIELD(arg0, f32 *, 0xD0);
+        sp28 = (s32) (M2C_FIELD(arg0, s32 *, 0xA0) + M2C_FIELD(arg0, s32 *, 0x158));
+        __repair_store_1 = (f32) M2C_FIELD(arg0, f32 *, 0xD0);
+        M2C_FIELD(arg0, s32 *, 0xA0) = sp28;
+        M2C_FIELD(arg0, f32 *, 0xCC) = __repair_store_1;
     }
     return 1;
 }

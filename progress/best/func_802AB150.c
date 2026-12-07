@@ -13,19 +13,19 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_802A3610(void *, void *, M2C_UNK, void *, M2C_UNK *); /* extern */
-M2C_UNK func_802E8784(void *, s32, void *);         /* extern */
+void func_802E8784(void *, s32);         /* extern */
 extern M2C_UNK D_803261FC;
 
 void *func_802AB150(void *arg0, s32 arg1) {
-    u8 *sp28;
-    s32 var_a2_2;
-    u8 temp_a3;
-    u8 *temp_s1;
     void *temp_v0;
     void *temp_v0_2;
+    s32 var_a2_2;
+    u8 temp_a3;
     void *temp_v0_3;
     u8 *var_a0;
     void *var_a2;
+    u8 *sp28;
+    u8 *temp_s1;
 
     var_a0 = arg0;
     temp_a3 = M2C_FIELD(var_a0, u8 *, 0x67BC);
@@ -52,9 +52,9 @@ block_7:
     var_a2 = temp_v0_2;
     if (temp_v0_2 != NULL) {
         sp28 = temp_v0_2;
-        func_802E8784(temp_v0_2, arg1, var_a2);
+        func_802E8784(temp_v0_2, arg1);
         temp_v0_3 = M2C_FIELD(sp28, M2C_UNK **, 0xB8);
-        M2C_FIELD(sp28, s8 *, 4) = 1;
+        M2C_FIELD(sp28, u8 *, 4) = 1;
         M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *), 0x4C)(M2C_FIELD(temp_v0_3, s16 *, 0x48) + sp28 + 8);
         var_a2 = sp28;
     }

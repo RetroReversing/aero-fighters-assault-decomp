@@ -15,13 +15,17 @@ extern f32 D_8034750C;
 extern f32 D_80347510;
 
 f32 func_80316B10(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
-int *__repair_home0 = &arg0;
+    f32 arg3_entry = arg3;
+    f32 arg2_entry = arg2;
+    f32 arg1_entry = arg1;
+    s32 arg0_entry = arg0;
+int *__repair_home0 = &arg0_entry;
 
     f32 sp0;
     f32 var_fv1;
     s32 temp_ft2;
 
-    temp_ft2 = (s32) (arg2 - arg1);
+    temp_ft2 = (s32) (arg2_entry - arg1_entry);
     switch (temp_ft2) {
     case 9:
         sp0 = (1.0f);
@@ -100,8 +104,8 @@ int *__repair_home0 = &arg0;
         break;
 
 }
-    var_fv1 = sp0;
-    var_fv1 *= arg3;
+    var_fv1 = arg3_entry;
+    var_fv1 *= sp0;
     if (var_fv1 <= 0.0f) {
         var_fv1 = 1.0f;
     }

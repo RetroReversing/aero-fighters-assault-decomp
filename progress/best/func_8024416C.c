@@ -26,7 +26,7 @@ f32 func_8024416C(unsigned short arg0, s32 arg1_in_in, s32 arg2)
   } while (0);
   if ((__repair_phase_temp_t9 == 0) & 0xFFFFFFFFFFFFFFFFu)
   {
-    return unset_f12;
+    return;
   }
   var_v0 = 0;
   var_fv0 = (((f32) (((s16) arg1) << 0x10)) + ((f32) ((temp_a2 & 0xFFFF) & 0xFFu))) / 65536.0f;

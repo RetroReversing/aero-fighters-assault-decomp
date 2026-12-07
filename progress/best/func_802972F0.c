@@ -32,6 +32,7 @@ extern f32 D_8033FDB8[];
 extern f32 D_8033FDBC;
 
 void func_802972F0(u8 *arg0) {
+    s32 temp_t6;
     M2C_UNK sp60;
     f32 sp5C;
     f32 sp58;
@@ -48,16 +49,16 @@ void func_802972F0(u8 *arg0) {
     f32 var_fv1_3;
     f32 var_fv1_4;
     s32 temp_ft0;
-    u8 temp_t6;
 
-    temp_fv0 = D_8033FDB4 * M2C_FIELD(arg0, f32 *, 0x9C);
+    temp_fv0 = 57.29578f;
+    temp_fv0 *= M2C_FIELD(arg0, f32 *, 0x9C);
     if (temp_fv0 > 0.0f) {
         var_fv1 = temp_fv0;
     } else {
         var_fv1 = -temp_fv0;
     }
     sp5C = M2C_FIELD(arg0, f32 *, 0x90) * (var_fv1 * D_8033FDB8[0]);
-    temp_fv0_2 = D_8033FDB4 * M2C_FIELD(arg0, f32 *, 0xA0);
+    temp_fv0_2 = 57.29578f * M2C_FIELD(arg0, f32 *, 0xA0);
     if (temp_fv0_2 > 0.0f) {
         var_fv1_2 = temp_fv0_2;
     } else {

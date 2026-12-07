@@ -37,18 +37,14 @@ void func_80228080(void) {
     D_80275A4C = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x42) * 0x10);
     D_80275A50 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x40) * 8);
     D_80275A54 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x40) * 8);
-    var_v1 = 0;
-    var_v0 = 0;
+    /*__repair_loop_weight*/do {do {do { var_v1 = 0; } while (0);} while (0); var_v0 = 0; } while (0);
     if ((s32) M2C_FIELD(&D_80280BC0, u16 *, 0x3E) > 0) {
         do {
             var_v1 += 1;
-            temp = (s32 *)(D_80275A44 + var_v0);
-            *temp = 0;
+            *((s32 *)(D_80275A44 + var_v0)) = 0;
             M2C_FIELD((D_80275A44 + var_v0), s8 *, 1) = 0;
             var_v0 += 0x20;
         } while (var_v1 < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x3E));
     }
-    D_80275A5C = 0;
-    D_80275A30 = 0;
-    D_80275A58 = 0;
+    D_80275A58 = D_80275A30 = D_80275A5C = 0;
 }

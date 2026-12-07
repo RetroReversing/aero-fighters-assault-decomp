@@ -24,9 +24,10 @@ s32 func_80317D90(void *);                          /* extern */
 extern s32 D_8032AA74;
 extern u8 D_8032B704;
 
-void func_803169EC(s32 arg0, u8 arg1) {
-    s32 sp74;
-    s32 __repair_unused_frame_0;
+void func_803169EC(s32 arg0_in, u8 arg1) {
+  s32 sp74;
+    s32 arg0;
+                                
     s32 __repair_unused_frame_1;
     s32 __repair_unused_frame_2;
     s32 __repair_unused_frame_3;
@@ -44,6 +45,7 @@ void func_803169EC(s32 arg0, u8 arg1) {
     u8 *temp_v0;
     void *temp_v1;
     u8 *__base_D_8032B704;
+  arg0 = arg0_in;
 
     __base_D_8032B704 = &D_8032B704;
 

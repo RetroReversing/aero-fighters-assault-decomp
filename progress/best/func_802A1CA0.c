@@ -14,7 +14,6 @@ s32 func_802A1CA0(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
   u32 var_t2;
   u8 temp_t1;
   u8 var_t0;
-  void *temp_v1;
   __repair_rows:
   {
     temp_t1 = (unsigned long long) ((*arg1) & 0xFFu);
@@ -31,8 +30,8 @@ s32 func_802A1CA0(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
   {
     for (;;)
     {
-      temp_v1 = *((s32 *) (arg0 + (var_t0 * 4)));
-      if ((temp_v1 != NULL) && ((*((u8 *) (((char *) temp_v1) + 0x1891))) == 0))
+      __repair_phase_sp30 = (u32) (*((s32 *) (arg0 + (var_t0 * 4))));
+      if ((((void *) __repair_phase_sp30) != NULL) && ((*((u8 *) (((char *) ((void *) __repair_phase_sp30)) + 0x1891))) == 0))
       {
         sp2F = var_t0;
         var_t2 = 1;

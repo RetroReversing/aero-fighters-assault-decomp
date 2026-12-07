@@ -65,7 +65,7 @@ case 13: goto switch_1_13;
                 break;
             case 3:                                 /* switch 1 */
                 sp54 = D_8032B4D8;
-                func_802BCE4C(sp58, 0);
+                func_802BCE4C(arg0);
                 do { func_80309D6C(0, 0, 0, M2C_FIELD(arg0, s16 *, 0x46A)); } while (0);
                 temp_v0 = M2C_FIELD(arg0, s32 *, 0x468) + 3;
                 M2C_FIELD(arg0, s32 *, 0x468) = temp_v0;

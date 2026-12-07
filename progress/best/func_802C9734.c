@@ -34,6 +34,7 @@ extern f32 D_803422F8;
 extern u8 D_80348B9F;
 
 s32 func_802C9734(void *arg0, void *arg1, f32 arg2) {
+    f32 sp7C[2];
     s32 sp24[16];
     s32 __repair_unused_frame_0;
     s32 __repair_unused_frame_1;
@@ -41,7 +42,6 @@ s32 func_802C9734(void *arg0, void *arg1, f32 arg2) {
     s32 __repair_unused_frame_3;
     s32 __repair_unused_frame_4;
     s32 __repair_unused_frame_5;
-    f32 sp7C[2];
     s32 sp48;
 
     math_mtx4Identity(&sp48);
@@ -56,8 +56,8 @@ s32 func_802C9734(void *arg0, void *arg1, f32 arg2) {
     func_80205EBC(0, 4);
     (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x70)) + 0x7168)) = 5;
     func_80205E0C(0, 5);
-    sp7C[1] = D_803422F8;
-    sp7C[0] = D_803422F4;
+    sp7C[1] = 206.9f;
+    sp7C[0] = 2064.36f;
     func_802D0154(&sp48, 0x3DC71899, 0x7A);
     func_802D0154(&sp48, 0xBC0C1E2E, 0x78);
     copy_matrix((*(s32 **)((s8 *)arg0 + 0x70)) + 0x4DD4, &sp48);

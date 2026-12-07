@@ -16,6 +16,7 @@ s32 func_80318784(M2C_UNK);                 /* extern */
 
 s32 func_802C5D68(void *arg0, M2C_UNK arg1, void *arg2) {
     s32 temp_v0;
+    s8 k_1;
 
     temp_v0 = func_80318784(arg1);
     switch (temp_v0) {
@@ -23,19 +24,20 @@ s32 func_802C5D68(void *arg0, M2C_UNK arg1, void *arg2) {
     case 4:
         if (M2C_FIELD(arg2, s32 *, 4) == 0) {
             if ((M2C_FIELD(arg2, s32 *, 0x18C) + 1) != 0) {
-                M2C_FIELD(arg0, s8 *, 0x185) = 1;
-                return 1;
+                k_1 = 1;
+                M2C_FIELD(arg0, s8 *, 0x185) = k_1;
+                goto __shared_return_1;
             }
             M2C_FIELD(arg0, s8 *, 0x185) = 0;
-            return 0;
+            return 1;
         }
         M2C_FIELD(arg0, s8 *, 0x185) = 0;
         return 0;
     case 10:
         if (M2C_FIELD(arg2, s32 *, 4) == 1) {
             if ((M2C_FIELD(arg2, s32 *, 0x18C) + 1) != 0) {
-                M2C_FIELD(arg0, s8 *, 0x186) = 1;
-                return 1;
+                M2C_FIELD(arg0, s8 *, 0x186) = k_1;
+                goto __shared_return_1;
             }
             M2C_FIELD(arg0, s8 *, 0x186) = 0;
             return 0;
@@ -44,21 +46,23 @@ s32 func_802C5D68(void *arg0, M2C_UNK arg1, void *arg2) {
         return 0;
     case 1:
         if (M2C_FIELD(arg2, s32 *, 4) == 3) {
-            if ((M2C_FIELD(arg2, s32 *, 0x18C) + 1) != 0) {
-                M2C_FIELD(arg0, s8 *, 0x188) = 1;
-                return 1;
-            }
+            if ((M2C_FIELD(arg2, s32 *, 0x18C) + 1) == 0) {
             M2C_FIELD(arg0, s8 *, 0x188) = 0;
             return 0;
         }
+            else {
+                M2C_FIELD(arg0, s8 *, 0x188) = k_1;
+                goto __shared_return_1;
+            }}
         M2C_FIELD(arg0, s8 *, 0x188) = 0;
         return 0;
     case 2:
     case 11:
         if (M2C_FIELD(arg2, s32 *, 4) == 2) {
             if ((M2C_FIELD(arg2, s32 *, 0x18C) + 1) != 0) {
-                M2C_FIELD(arg0, s8 *, 0x187) = 1;
-                return 1;
+                M2C_FIELD(arg0, s8 *, 0x187) = k_1;
+                __shared_return_1:
+    return 1;
             }
             M2C_FIELD(arg0, s8 *, 0x187) = 0;
             return 0;

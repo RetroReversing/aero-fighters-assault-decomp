@@ -75,28 +75,28 @@ void func_802F926C(void *arg0, s32 arg1) {
     temp = *var_a2;
     if (temp <= var_fs0) {
 loop_12:
-        if (func_802F8CD0(arg0, var_a2 + 4) == 0) {
-            goto block_21;
+        if (func_802F8CD0(arg0, var_a2 + 1) == 0) {
+            { ((__repair_record_arg0*)arg0)->field_A = 0; return; }
         }
         temp_v1_2 = ((__repair_record_arg0*)arg0)->field_8;
-        temp_v0_2 = ((__repair_record_arg0*)arg0)->field_54;
+        do { temp_v0_2 = ((__repair_record_arg0*)arg0)->field_54;
         temp_t6 = temp_v1_2 + 1;
         do { } while (0);
         ((__repair_record_arg0*)arg0)->field_8 = temp_t6;
         do { var_fs0 -= *(s32 *)(temp_v0_2 + (temp_v1_2 * 0x24)); } while (0);
         ((__repair_record_arg0*)arg0)->field_0 = temp_fs1;
-        var_a2 = temp_v0_2 + ((temp_t6 & 0xFFFF) * 0x24);
-        if (!(*var_a2 <= var_fs0)) {
-            goto block_15;
-        }
+        var_a2 = temp_v0_2 + ((temp_t6 & 0xFFFF) * 0x24); } while (0);
+        if (*var_a2 <= var_fs0) {
         goto loop_12;
     }
+        else {
+            goto block_15;
+        }}
 block_15:
     if ((((__repair_record_arg0*)arg0)->field_34 != 0) && (func_8028E184(sp40 + 0x78) != 0)) {
         func_802F8C3C(arg0, arg1);
     }
     if ((func_80223F70(0, 0xD000) != 0) && (D_8032AA80 == 0x10) && (D_8032AA80 != 0xF)) {
-block_21:
         ((__repair_record_arg0*)arg0)->field_A = 0;
     }
 }

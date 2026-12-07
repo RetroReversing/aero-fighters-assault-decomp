@@ -100,7 +100,6 @@ void func_802F45CC(void *arg0) {
     s32 sp4C;
     M2C_UNK sp40;
     s32 temp_a2;
-    s32 temp_a2_10;
     s32 temp_a2_11;
     s32 temp_a2_12;
     s32 temp_a2_13;
@@ -180,8 +179,7 @@ void func_802F45CC(void *arg0) {
             func_802F3634(arg0, 0x98, 0x90, (((Rec_func_802F45CC_arg0 *) arg0)->mB8), 0, 0x2710, 0x13880);
             func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0, 0x3E8, 0x2710);
             func_802F3634(arg0, 0x98, 0x60, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0, 0x2710, 0x4E20);
-            temp_a2 = (((Rec_func_802F45CC_arg0 *) arg0)->m1C0);
-            func_802F3F2C(arg0, 1, temp_a2, 0xC8, 0xB7, (((Rec_func_802F45CC_arg0 *) arg0)->m8), temp_a2 + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
+            func_802F3F2C(arg0, 1, (((Rec_func_802F45CC_arg0 *) arg0)->m1C0), 0xC8, 0xB7, (((Rec_func_802F45CC_arg0 *) arg0)->m8), (((Rec_func_802F45CC_arg0 *) arg0)->m1C0) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
             temp_a2_2 = (((Rec_func_802F45CC_arg0 *) arg0)->mB8);
             func_802F3F2C(arg0, 2, temp_a2_2, 0xC8, 0x9F, 0, temp_a2_2 + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
             func_802F3F2C(arg0, 3, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0xC8, 0x87, 0, 0);
@@ -227,8 +225,7 @@ void func_802F45CC(void *arg0) {
             func_802F3F2C(arg0, 1, temp_a2_8, 0xC8, 0xB7, temp_a2_8, temp_a2_8 + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
             temp_a2_9 = (((Rec_func_802F45CC_arg0 *) arg0)->mB8);
             func_802F3F2C(arg0, 2, temp_a2_9, 0xC8, 0x9F, temp_a2_9, temp_a2_9 + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
-            temp_a2_10 = (((Rec_func_802F45CC_arg0 *) arg0)->m68);
-            func_802F3F2C(arg0, 3, temp_a2_10, 0xC8, 0x87, temp_a2_10, temp_a2_10 + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
+            func_802F3F2C(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), ((((Rec_func_802F45CC_arg0 *) arg0)->m68)) + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
             temp_a2_11 = (((Rec_func_802F45CC_arg0 *) arg0)->m6C);
             func_802F3F2C(arg0, 4, temp_a2_11, 0xC8, 0x6F, (((Rec_func_802F45CC_arg0 *) arg0)->m8), temp_a2_11);
             break;
@@ -306,7 +303,7 @@ void func_802F45CC(void *arg0) {
         func_8021E87C(0x28, 0x80, &D_80328800);
         func_8021E87C(0x28, 0x68, &D_80328810);
         func_8021E66C(0);
-        func_8021E6EC(D_80344418, D_80344418);
+        func_8021E6EC(0.8999999761581421, 0.8999999761581421);
         update_rgba(0U, 0U, 0U, 0xFFU);
         func_8021E87C(0x28, 0x26, &D_80328820);
         func_8021EC9C();

@@ -40,9 +40,11 @@ void func_8028E210(void *arg0) {
     s32 temp_v0;
 
     if (D_8032AA80 == 0x10) {
+        int temp;
         M2C_FIELD(arg0, f32 *, 0xCC) = 0.0f;
         M2C_FIELD(arg0, f32 *, 0xD0) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 0xD4) = *(f32 *)((u8 *)&D_80323614 + (D_8032AA80 * 4));
+        temp = D_8032AA80 * 4;
+        M2C_FIELD(arg0, f32 *, 0xD4) = *(f32 *)((u8 *)&D_80323614 + temp);
         M2C_FIELD(arg0, f32 *, 0xD8) = *(f32 *)((u8 *)&D_8032363C + (D_8032AA80 * 4));
     } else {
         M2C_FIELD(arg0, f32 *, 0xCC) = 0.0f;

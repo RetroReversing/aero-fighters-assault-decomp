@@ -182,7 +182,7 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
         func_802D68AC(arg0 + 0x1A4, 0U);
         temp_v0 = (((Rec_func_802BEAD0_arg0 *) arg0)->m1A0);
         (((Rec_func_802BEAD0_arg0 *) arg0)->m28E) = 1U;
-        M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *), 0x64)((((Rec_func_802BEAD0_temp_v0 *) temp_v0)->m60) + arg0, &sp14C);
+        do { M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *), 0x64)((((Rec_func_802BEAD0_temp_v0 *) temp_v0)->m60) + arg0, &sp14C); } while (0);
         temp_v0_2 = (((Rec_func_802BEAD0_arg0 *) arg0)->mED8);
         M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0x1C)((((Rec_func_802BEAD0_temp_v0_2 *) temp_v0_2)->m18) + arg0 + 0xE28, 0);
         copy_matrix(arg0 + 0xE2C, &sp14C);
@@ -192,8 +192,8 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
     if (((((Rec_func_802BEAD0_arg0 *) arg0)->m290) != 0) && (var_v0 == 1)) {
         (((Rec_func_802BEAD0_arg0 *) arg0)->m28E) = 2U;
         (((Rec_func_802BEAD0_arg0 *) arg0)->m290) = 0U;
-        (((Rec_func_802BEAD0_arg0 *) arg0)->m29C) = 0.0f;
         (((Rec_func_802BEAD0_arg0 *) arg0)->m2AC) = (f32) (arg1 + 5.0f);
+        (((Rec_func_802BEAD0_arg0 *) arg0)->m29C) = 0.0f;
         func_8021B838((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3);
         func_8021B240((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3, 2, 0);
         func_8021B240((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3, 6, 0);

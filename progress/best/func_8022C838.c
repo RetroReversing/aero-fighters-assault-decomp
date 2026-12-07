@@ -83,7 +83,7 @@ void func_8022C838(u8 *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4) {
     osCreateMesgQueue(temp_s1, arg0 + 0x58, 8);
     osCreateMesgQueue(arg0 + 0x78, arg0 + 0x90, 8);
     osCreateViManager(0xFE);
-    osViSetMode((arg3 * 0x50) + D_80250960);
+    osViSetMode(((arg3 + (arg3 << 2)) << 4) + D_80250960);
     osViSwapBuffer(0x80100000);
     osViBlack(1);
     osSetEventMesg(4, temp_s1, 0x29B);

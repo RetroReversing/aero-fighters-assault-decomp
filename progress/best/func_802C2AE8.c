@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022A0D0(s32 *, f32, s32, s32); /* extern */
+s32 func_8022A0D0(s32 *, f32, s32, f32); /* extern */
 s32 func_802AAF98(s32, s32 *, s32, f32, f32, f32, f32, f32, s32, s32, s32, s32); /* extern */
 s32 func_802AD9D0(s32, s32 *, s32 *, s32 *, s32 *, s32, f32, f32, s32); /* extern */
 s32 func_802C5150();
@@ -46,7 +46,7 @@ s32 func_802C2AE8(s32 *arg0, f32 arg1, s32 arg2) {
     func_802C5150(arg0, &spAC);
     temp_s6 = func_802AD9D0(M2C_FIELD(arg0, s32 *, 0), &spAC, (s32 *) &sp108[0], (s32 *) &sp100[0], &spF8, 2, M2C_FIELD(arg0, f32 *, 0x154), M2C_FIELD(arg0, f32 *, 0x158), M2C_FIELD(arg0, s32 *, 0x8C));
     var_fs1 = M2C_FIELD(arg0, f32 *, 0xE0);
-    func_8022A0D0(&spAC, 0.0f, 0, 0xC0400000);
+    func_8022A0D0(&spAC, 0.0f, 0, -3.0f);
     var_s1 = 0;
     if (temp_s6 == 0) {
         temp_v0 = func_802AAF98(M2C_FIELD(arg0, s32 *, 0), &spAC, 0x5C, var_fs1, D_80341B04, 4.0f, 300.0f, 6.0f, M2C_FIELD(arg0, s32 *, 0x8C), 7, 1, 0);
@@ -62,13 +62,14 @@ s32 func_802C2AE8(s32 *arg0, f32 arg1, s32 arg2) {
                 var_fs0 = (__repair_pin_0 = 2.0f) * (f32) var_s0;
                 var_fs1 -= var_fs0;
             } else {
-                var_fs0 = (__repair_pin_0 = 2.0f) * (f32) -var_s0;
+                do { do { var_fs0 = (__repair_pin_0 = 2.0f) * (f32) -var_s0; } while (0); } while (0);
                 var_fs1 -= (__repair_pin_0 = 2.0f) * (f32) var_s0;
             }
             func_802C5150(arg0, &spAC);
             temp = 1.0f - var_fs0;
-            func_8022A0D0(&spAC, var_fs0, 0, 0);
+            func_8022A0D0(&spAC, var_fs0, 0, 0.0f);
             func_802D0154(&spAC, D_80341B0C * temp, 0x7A);
+            var_s0 += 1;
             temp_v0_2 = func_802AAF98(M2C_FIELD(arg0, s32 *, 0), &spAC, 0x5C, var_fs1, temp_fs4, 4.0f, 300.0f, 6.0f, M2C_FIELD(arg0, s32 *, 0x8C), 7, 1, 0);
             if (temp_v0_2 != 0) {
                 temp_v1 = M2C_FIELD((sp + (var_s1 * 4)), s32 *, 0xF8);
@@ -79,7 +80,6 @@ s32 func_802C2AE8(s32 *arg0, f32 arg1, s32 arg2) {
                 }
             }
             var_s1 += 1;
-            var_s0 += 1;
             if (var_s1 >= temp_s6) {
                 var_s1 = 0;
             }

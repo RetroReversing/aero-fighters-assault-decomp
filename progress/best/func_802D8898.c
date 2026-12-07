@@ -8,7 +8,7 @@ s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 s32 func_80309B08(s32, s32, s32);
 s32 func_8030A92C(f32);
 extern void *D_8032AA74;
-extern volatile int D_803435B8;
+extern int D_803435B8;
 s32 func_802D8898(void *arg0, void *arg1, f32 arg2)
 {
   char *__repair_addr;
@@ -37,8 +37,7 @@ s32 func_802D8898(void *arg0, void *arg1, f32 arg2)
   func_80224CA8(0x23);
   func_80205AA0(0, 3);
   func_80205EBC(0, *((s32 *) (((char *) arg0) + 0x24)));
-  __repair_addr = (char *) (*((void **) (((char *) arg0) + 0x14)));
-  *((s32 *) (((char *) __repair_addr) + 0x7168)) = 6;
+  *((s32 *) (((char *) (__repair_addr = (char *) (*((void **) (((char *) arg0) + 0x14))))) + 0x7168)) = 6;
   func_80205E0C(0, 6);
   func_8021CEF8(6, 3, D_803435B8, D_803435B8, 0);
   func_802AFFF8(*((void **) (((char *) arg0) + 0x14)), 0x45610000);

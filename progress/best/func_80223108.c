@@ -52,9 +52,8 @@ void func_80223108(s32 arg0)
       sp58[2] = var_fv0;
     }
     func_80222CBC(sp58[2]);
-    temp_v0 = osVirtualToPhysical(func_80222E24()); temp_a0 = D_80273B90; D_80273B90 = ((unsigned char *) temp_a0) + 8;
-  }
-  while (0);
+    temp_v0 = osVirtualToPhysical(func_80222E24()); temp_a0 = D_80273B90; }
+  while (0); D_80273B90 = ((unsigned char *) temp_a0) + 8;
   *((s32 *) (((char *) temp_a0) + 4)) = temp_v0;
   *((s32 *) (((char *) temp_a0) + 0)) = 0x01060040;
   temp_v0 = (((((((((D_8024E874 * 4) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu;

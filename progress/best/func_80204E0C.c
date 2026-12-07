@@ -55,8 +55,7 @@ s32 func_80204E0C(u8 *arg0, void *arg1) {
     }
     temp_v0 = alAudioFrame(*(&D_80257628 + D_8024E5A4), &sp34, sp3C, M2C_FIELD(arg0, s16 *, 4));
     var_a3 = temp_v0;
-    if ((s32) D_80280BF8 < sp34) {
-        sp38 = temp_v0;
+    sp38 = temp_v0; if ((s32) D_80280BF8 < sp34) {
         fault_assert((s32) "cmdLen <= AUD_DL_SIZE", (s32) "_audiomgr.c", 0x1AE);
         var_a3 = sp38;
     }
@@ -69,9 +68,7 @@ s32 func_80204E0C(u8 *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = 1;
     M2C_FIELD(arg0, s32 *, 0x48) = (s32) *(&D_80257628 + D_8024E5A4);
     M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (((s32) (var_a3 - *(&D_80257628 + D_8024E5A4)) >> 3) * 8);
-    M2C_FIELD(arg0, s32 *, 0x18) = 2;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &func_8024AE70;
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) (&func_8024AF40 - (s32) &func_8024AE70);
+    M2C_FIELD(arg0, s32 *, 0x24) = (s32) (&func_8024AF40 - (s32) &func_8024AE70); M2C_FIELD(arg0, M2C_UNK **, 0x20) = &func_8024AE70; M2C_FIELD(arg0, s32 *, 0x18) = 2;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, M2C_UNK **, 0x28) = &D_8024D780;
     M2C_FIELD(arg0, M2C_UNK **, 0x30) = &D_80256AB0;

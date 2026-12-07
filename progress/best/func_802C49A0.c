@@ -37,7 +37,6 @@ void func_802C49A0(u8 *arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0) = (s32) D_8032AA74;
     temp_a0 = arg0 + 0x48;
     M2C_FIELD(temp_a0, s32 *, -0x44) = arg1;
-    sp30 = temp_a0;
     copy_matrix(temp_a0, arg2);
     M2C_FIELD(arg0, s32 *, 0x8C) = arg3;
     func_802CF148(temp_a0, &sp34, &sp34, &sp34, arg0 + 0x88, &sp34, &sp34);
@@ -103,16 +102,16 @@ void func_802C49A0(u8 *arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
         M2C_FIELD(arg0, f32 *, 0x150) = 0.5f;
         M2C_FIELD(arg0, f32 *, 0x154) = 600.0f;
         M2C_FIELD(arg0, f32 *, 0x158) = 15.0f;
-        M2C_FIELD(arg0, s8 *, 0x180) = 0;
         M2C_FIELD(arg0, f32 *, 0x168) = (f32) D_80341BFC;
+        M2C_FIELD(arg0, s8 *, 0x180) = 0;
         return;
     case 0xC:
         M2C_FIELD(arg0, s32 *, 0x18C) = 0x3E8;
         M2C_FIELD(arg0, f32 *, 0x150) = 0.75f;
         M2C_FIELD(arg0, f32 *, 0x154) = 480.0f;
         M2C_FIELD(arg0, f32 *, 0x158) = 15.0f;
-        M2C_FIELD(arg0, s8 *, 0x181) = 0;
         M2C_FIELD(arg0, f32 *, 0x168) = (f32) D_80341C00;
+        M2C_FIELD(arg0, s8 *, 0x181) = 0;
         return;
     case 0xD:
         M2C_FIELD(arg0, s32 *, 0x18C) = 0x3E8;
@@ -144,8 +143,8 @@ void func_802C49A0(u8 *arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
         M2C_FIELD(arg0, f32 *, 0x150) = 5.0f;
         M2C_FIELD(arg0, f32 *, 0x154) = (f32) D_80341C04;
         M2C_FIELD(arg0, f32 *, 0x158) = 20.0f;
-        M2C_FIELD(arg0, s8 *, 0x176) = 0;
         M2C_FIELD(arg0, f32 *, 0x168) = (f32) D_80341C08;
+        M2C_FIELD(arg0, s8 *, 0x176) = 0;
         return;
     case 0x16:
         M2C_FIELD(arg0, s32 *, 0x18C) = 2;
@@ -169,8 +168,8 @@ void func_802C49A0(u8 *arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
         M2C_FIELD(arg0, f32 *, 0x150) = 2.5f;
         M2C_FIELD(arg0, f32 *, 0x154) = 600.0f;
         M2C_FIELD(arg0, f32 *, 0x158) = 15.0f;
-        M2C_FIELD(arg0, s8 *, 0x17A) = 0;
         M2C_FIELD(arg0, f32 *, 0x168) = (f32) D_80341C0C;
+        M2C_FIELD(arg0, s8 *, 0x17A) = 0;
         return;
     case 0x1F:
         M2C_FIELD(arg0, s32 *, 0x18C) = 0x3E8;
@@ -269,14 +268,13 @@ void func_802C49A0(u8 *arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
         M2C_FIELD(arg0, f32 *, 0x160) = 60.0f;
         return;
     case 0x30:
-        var_ft0 = 90.0f;
         M2C_FIELD(arg0, s32 *, 0x18C) = 0x3E8;
         M2C_FIELD(arg0, f32 *, 0x164) = 5.0f;
         M2C_FIELD(arg0, f32 *, 0x150) = 12.0f;
         M2C_FIELD(arg0, f32 *, 0x154) = 600.0f;
         M2C_FIELD(arg0, f32 *, 0x15C) = 160.0f;
-block_31:
-        M2C_FIELD(arg0, f32 *, 0x160) = var_ft0;
+        M2C_FIELD(arg0, f32 *, 0x160) = 90.0f;
+        return;
     default:
         return;
     case 0x31:
@@ -290,12 +288,12 @@ block_31:
         M2C_FIELD(arg0, f32 *, 0x170) = 40.0f;
         return;
     case 0x32:
-        var_ft0 = 30.0f;
         M2C_FIELD(arg0, s32 *, 0x18C) = 0x3E8;
         M2C_FIELD(arg0, f32 *, 0x150) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 0x164) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 0x15C) = 180.0f;
         M2C_FIELD(arg0, f32 *, 0x154) = 1000.0f;
-        goto block_31;
+        M2C_FIELD(arg0, f32 *, 0x15C) = 180.0f;
+        M2C_FIELD(arg0, f32 *, 0x160) = 30.0f;
+        M2C_FIELD(arg0, f32 *, 0x164) = 0.0f;
+        return;
     }
 }

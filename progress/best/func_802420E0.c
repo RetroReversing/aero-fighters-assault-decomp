@@ -1,4 +1,4 @@
-s32 func_802474C0();
+s32 __osViSwapContext();
 s32 func_802481C0(s32 *, s32);
 extern s32 D_80000300;
 extern s32 D_80251710;
@@ -49,6 +49,6 @@ void func_802420E0(void)
     while (0xBU <= D_A4400010);
   }
   D_A4400000 = 0;
-  func_802474C0();
+  __osViSwapContext();
 }
 

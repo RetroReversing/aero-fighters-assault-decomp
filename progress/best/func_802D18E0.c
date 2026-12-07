@@ -1,46 +1,28 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void *SystemHeap_Malloc(M2C_UNK, void *);               /* extern */
-M2C_UNK math_mtx4Identity(void *, void *);          /* extern */
-extern M2C_UNK D_80342AE0;
+void *SystemHeap_Malloc(s32, void *);
+void math_mtx4Identity(void *, void *);
+extern s32 D_80342AE0;
 extern f32 D_80342BB0;
 extern f32 D_80342BB4;
 
 void *func_802D18E0(void *arg0) {
-    void *temp_v0;
-    u8 *var_a1;
-
-    var_a1 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0xDC, var_a1), var_a1 = temp_v0, (temp_v0 != NULL))) {
-        M2C_FIELD(var_a1, M2C_UNK **, 0xD8) = &D_80342AE0;
-        M2C_FIELD(var_a1, s32 *, 0) = 0;
-        M2C_FIELD(var_a1, s8 *, 0x1C) = 0;
-        M2C_FIELD(var_a1, s8 *, 0x1D) = 0;
-        M2C_FIELD(var_a1, s8 *, 0x1E) = 0;
-        M2C_FIELD(var_a1, s8 *, 0xA8) = 0;
-        M2C_FIELD(var_a1, s8 *, 0x1F) = 0;
-        M2C_FIELD(var_a1, s8 *, 0xC9) = 0;
-        M2C_FIELD(var_a1, f32 *, 0x88) = M2C_FIELD(var_a1, f32 *, 0x84) = M2C_FIELD(var_a1, f32 *, 0x80) = M2C_FIELD(var_a1, f32 *, 0x7C) = M2C_FIELD(var_a1, f32 *, 0x78) = M2C_FIELD(var_a1, f32 *, 0x74) = M2C_FIELD(var_a1, f32 *, 0x70) = M2C_FIELD(var_a1, f32 *, 0x6C) = M2C_FIELD(var_a1, f32 *, 0x28) = M2C_FIELD(var_a1, f32 *, 0x24) = M2C_FIELD(var_a1, f32 *, 0x20) = M2C_FIELD(var_a1, f32 *, 0x18) = M2C_FIELD(var_a1, f32 *, 0x14) = M2C_FIELD(var_a1, f32 *, 0x10) = M2C_FIELD(var_a1, f32 *, 0xC) = 0.0f;
-        M2C_FIELD(var_a1, f32 *, 0xB4) = (f32) D_80342BB0;
-        M2C_FIELD(var_a1, f32 *, 0xB8) = 0.0f;
-        M2C_FIELD(var_a1, s16 *, 0xC4) = 0;
-        M2C_FIELD(var_a1, f32 *, 0xD0) = M2C_FIELD(var_a1, f32 *, 0xCC) = 0.0f;
-        M2C_FIELD(var_a1, f32 *, 0xBC) = (f32) D_80342BB4;
-        arg0 = var_a1;
-        math_mtx4Identity(var_a1 + 0x2C, var_a1);
-        var_a1 = arg0;
+    f32 temp_copy;
+    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xDC, arg0)) != NULL)) {
+        *(s32 **)((s8 *)arg0 + 0xD8) = &D_80342AE0;
+        *(s32 *)((s8 *)arg0 + 0) = 0;
+        *(s8 *)((s8 *)arg0 + 0x1C) = 0;
+        *(s8 *)((s8 *)arg0 + 0x1D) = 0;
+        *(s8 *)((s8 *)arg0 + 0x1E) = 0;
+        *(s8 *)((s8 *)arg0 + 0xA8) = 0;
+        *(s8 *)((s8 *)arg0 + 0x1F) = 0;
+        *(s8 *)((s8 *)arg0 + 0xC9) = 0;
+        *(f32 *)((s8 *)arg0 + 0x88) = *(f32 *)((s8 *)arg0 + 0x84) = *(f32 *)((s8 *)arg0 + 0x80) = *(f32 *)((s8 *)arg0 + 0x7C) = *(f32 *)((s8 *)arg0 + 0x78) = *(f32 *)((s8 *)arg0 + 0x74) = *(f32 *)((s8 *)arg0 + 0x70) = *(f32 *)((s8 *)arg0 + 0x6C) = *(f32 *)((s8 *)arg0 + 0x28) = *(f32 *)((s8 *)arg0 + 0x24) = *(f32 *)((s8 *)arg0 + 0x20) = *(f32 *)((s8 *)arg0 + 0x18) = *(f32 *)((s8 *)arg0 + 0x14) = *(f32 *)((s8 *)arg0 + 0x10) = *(f32 *)((s8 *)arg0 + 0xC) = 0.0f;
+        *(f32 *)((s8 *)arg0 + 0xB4) = D_80342BB0;
+        *(f32 *)((s8 *)arg0 + 0xB8) = 0.0f;
+        temp_copy = D_80342BB4;
+        *(s16 *)((s8 *)arg0 + 0xC4) = 0;
+        *(f32 *)((s8 *)arg0 + 0xCC) = *(f32 *)((s8 *)arg0 + 0xD0) = 0.0f;
+        *(f32 *)((s8 *)arg0 + 0xBC) = temp_copy;
+        math_mtx4Identity((s8 *)arg0 + 0x2C, arg0);
     }
-    return var_a1;
+    return arg0;
 }

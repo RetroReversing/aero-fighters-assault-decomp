@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 void func_802957F8(void *, f32); /* matched callee */
 void func_80295804(void *, f32); /* matched callee */
-void * func_802AA674(s32, s32, s32, s32, f32, f32, s32, s32, s32); /* matched callee */
+void * func_802AA674(s32, s32, s32, f32, f32, f32, s32, s32, s32); /* matched callee */
 s32 func_8031877C();
 s32 func_8029583C();
 s32 func_802AB668();
@@ -29,18 +29,18 @@ extern f32 D_80341AE8;
 
 void func_802C1A54(void *arg0, f32 arg1, s32 arg2) {
     s32 sp48;
-    void *sp44;
-    void *sp40;
     void *sp3C;
     void *temp_v0;
+    void *sp40;
+    void *sp44;
 
     func_802C5150(arg0, &sp48);
     func_8022A0D0(&sp48, 0.0f, -18.0f, -0.5f);
-    sp44 = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 0x3F800000, 1.0f, 2.0f, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
+    sp44 = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, 2.0f, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
     func_8022A0D0(&sp48, 1.0f, 0.0f, 1.0f);
-    sp40 = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 0x3F800000, 1.0f, 1.5f, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
+    sp40 = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, 1.5f, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
     func_8022A0D0(&sp48, -1.5f, 0.0f, -1.5f);
-    temp_v0 = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 0x3F800000, 1.0f, D_80341AE8, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
+    temp_v0 = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, D_80341AE8, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
     sp3C = temp_v0;
     if ((sp44 != NULL) && (sp40 != NULL) && (temp_v0 != NULL)) {
         func_8029583C(sp44, 0x1A7, 0);
@@ -60,6 +60,6 @@ void func_802C1A54(void *arg0, f32 arg1, s32 arg2) {
     if ((func_802AEDD4(M2C_FIELD(arg0, s32 *, 0), 2) != NULL) && (func_8031877C(func_802AEDD4(M2C_FIELD(arg0, s32 *, 0), 2)) == M2C_FIELD(arg0, s32 *, 0x8C))) {
         M2C_FIELD(func_802AEDD4(M2C_FIELD(arg0, s32 *, 0), 2), s8 *, 0xF9) = 1;
     }
-    M2C_FIELD(arg0, s32 *, 0x18C) -= 1;
     M2C_FIELD(arg0, f32 *, 0xF4) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x18C) -= 1;
 }

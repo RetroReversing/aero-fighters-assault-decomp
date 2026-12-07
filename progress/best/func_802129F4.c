@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80212C84(s32, u16, u16, u16, void *);      /* extern */
-s32 func_802160EC(void *, f32, f32, s32, f32 *, f32 *, f32 *, s32 *, s32 *, s32); /* extern */
-s32 func_80218C74(f32, f32, s16, void *, void *); /* extern */
+s32 func_802160EC(void *, f32, f32, f32, f32 *, f32 *, f32 *, s32 *, s32 *, s32); /* extern */
+s32 func_80218C74(f32, f32, s32, void *, void *); /* extern */
 s32 func_80231A24(); /* extern */
 extern void *D_8024E710;
 extern s32 D_80252E10;
@@ -22,13 +22,13 @@ extern s32 D_80252E34;
 extern s32 D_80252E64;
 
 void func_802129F4(s32 arg0, u32 arg1, f32 arg2, f32 arg3, f32 *arg4, u8 *arg5) {
-  void *sp78;
-  s32 sp68;
-  f32 sp64;
-  f32 sp60;
-  f32 sp5C;
-  s32 sp5A;
   s32 sp58;
+  s32 sp5A;
+  f32 sp5C;
+  f32 sp60;
+  f32 sp64;
+  s32 sp68;
+  void *sp78;
   f32 temp_fa0;
   f32 temp_fa1;
   f32 temp_fv0;
@@ -53,10 +53,10 @@ void func_802129F4(s32 arg0, u32 arg1, f32 arg2, f32 arg3, f32 *arg4, u8 *arg5) 
   sp78 = temp_t0;
   temp_s3 = (*(s32 *)((s8 *)((*(s32 *)((s8 *)temp_s1 + 8)) + (((arg1 >> 0xC) & 0x3FF) * 0x2C)) + 0x10)) + ((arg1 & 0xFFF) * 8);
   sp68 = (*(s32 *)((s8 *)temp_s1 + 0));
-  func_802160EC(temp_a0, arg2, arg3, 0, &sp64, &sp60, &sp5C, &sp5A, &sp58, 0);
+  func_802160EC(temp_a0, arg2, arg3, 0.0f, &sp64, &sp60, &sp5C, &sp5A, &sp58, 0);
   sp64 *= (*(f32 *)((s8 *)temp_s1 + 0x2C));
   sp60 *= (*(f32 *)((s8 *)temp_s1 + 0x2C));
-  sp5C *= (*(f32 *)((s8 *)temp_s1 + 0x2C));
+  sp5C = sp5C * ((*(f32 *)((s8 *)temp_s1 + 0x2C)));
   if (func_80212C84(sp68, (*(u16 *)((s8 *)temp_s3 + 0)), (*(u16 *)((s8 *)temp_s3 + 2)), (*(u16 *)((s8 *)temp_s3 + 4)), arg5) == 0)
   {
     func_80231A24(&D_80252E64, arg0, arg1, (f64) arg2, (f64) arg3);
@@ -76,7 +76,7 @@ void func_802129F4(s32 arg0, u32 arg1, f32 arg2, f32 arg3, f32 *arg4, u8 *arg5) 
   temp_v0_2 = (*(u8 *)((s8 *)sp78 + 0x48));
   if (temp_v0_2 != 0)
   {
-    func_80218C74(temp_fa0, temp_fa1, (s16) ((s32) temp_v0_2 * -1), arg5, arg5 + 4);
+    func_80218C74(temp_fa0, temp_fa1, ((s32) temp_v0_2 * -1), arg5, arg5 + 4);
   }
 }
 

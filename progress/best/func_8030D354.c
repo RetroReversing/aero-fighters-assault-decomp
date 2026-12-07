@@ -41,7 +41,6 @@ extern M2C_UNK D_8032AB48;
 extern M2C_UNK D_8032AB68;
 
 void func_8030D354(u8 *arg0, s32 arg1) {
-int *__repair_home1 = &arg1;
 
     s32 sp74;
     f32 sp70;
@@ -59,7 +58,9 @@ int *__repair_home1 = &arg1;
     void *temp_v0_4;
     void *temp_v0_5;
     void *temp_v1;
+    f32 k_5p0;
 
+    { long long phantom_wide = arg1; }
     if (M2C_FIELD(arg0, s32 *, 4) == 0xFFFF) {
         temp_v0 = func_8021BA90();
         M2C_FIELD(arg0, s32 *, 4) = temp_v0;
@@ -70,9 +71,10 @@ int *__repair_home1 = &arg1;
     temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_2, s16 *, 0xB0) + arg0, 5);
     math_mtx4Identity(&sp2C);
-    func_8022A0D0(&sp2C, 0.0f, 0.0f, 5.0f);
-    if ((*__repair_home1) != 0x14) {
-        if ((*__repair_home1) != 0x15) {
+    k_5p0 = 5.0f;
+    func_8022A0D0(&sp2C, 0.0f, 0.0f, k_5p0);
+    if ((*(&arg1)) != 0x14) {
+        if ((*(&arg1)) != 0x15) {
             sp20 = arg0 + 0x4F8;
             sp24 = arg0 + 0x364;
         } else {
@@ -111,7 +113,7 @@ int *__repair_home1 = &arg1;
     temp_v1 = arg0 + 0x1A4;
     M2C_FIELD(arg0, M2C_UNK **, 0xC) = temp_v1;
     sp24 = temp_v1;
-    M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *), 0x1C)(M2C_FIELD(temp_v0_3, s16 *, 0x18) + arg0 + 0x1A4);
+    M2C_FIELD(temp_v0_3, void (**)(void *), 0x1C)(M2C_FIELD(temp_v0_3, s16 *, 0x18) + arg0 + 0x1A4);
     temp_v0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x27C);
     M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, s32), 0xA4)(M2C_FIELD(temp_v0_4, s16 *, 0xA0) + arg0 + 0x1A4, M2C_FIELD(arg0, s32 *, 4));
     func_802D2910(sp24, 4.0f);
@@ -122,7 +124,7 @@ int *__repair_home1 = &arg1;
     M2C_FIELD(arg0, f32 *, 0x44) = sp70;
     func_80318E00(arg0, sp6C);
     temp_v0_5 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-    M2C_FIELD(temp_v0_5, M2C_UNK (**)(void *, s32), 0xBC)(M2C_FIELD(temp_v0_5, s16 *, 0xB8) + arg0, (*__repair_home1));
+    M2C_FIELD(temp_v0_5, M2C_UNK (**)(void *, s32), 0xBC)(M2C_FIELD(temp_v0_5, s16 *, 0xB8) + arg0, (*(&arg1)));
     func_80318E7C(arg0, 0);
     func_80318E74(arg0, 2);
 }

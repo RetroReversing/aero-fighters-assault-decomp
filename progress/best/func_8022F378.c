@@ -11,7 +11,7 @@ s32 func_8022F378(void *arg0, f32 arg1)
   {
     return 0xFF;
   }
-  var_a0 = (((((((((((temp_v1 & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu;
+  temp_a3 = (((((((((((temp_v1 & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu); var_a0 = temp_a3 & 0xFFFFFFFFFFFFFFFFu;
   if (((s32) temp_v1) <= 0)
   {
     goto __shared_return_0;
@@ -19,7 +19,7 @@ s32 func_8022F378(void *arg0, f32 arg1)
   else
   {
     temp_a3 = -(temp_v1 & 3);
-    if (temp_a3 != ((temp_v1 & 3) * 0))
+    if (temp_a3 != (((*((u8 *) (((char *) arg0) + 0x10))) & 3) * 0))
     {
       var_a1 = (*((s32 *) (((char *) arg0) + 0xC))) + ((*((u8 *) (((char *) arg0) + 0x10))) * 4);
       loop_5:

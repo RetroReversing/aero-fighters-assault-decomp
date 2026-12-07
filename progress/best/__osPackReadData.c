@@ -1,47 +1,40 @@
-/* Same-name source lead: __osPackReadData in BLUES BROTHERS 2000; verified ROM source. Destination verification required. */
-extern char D_8017C970[];
-extern u8 gMaxControllers;
-
 typedef struct {
-    u8 b[6];
-    s8 tail[2];
+    unsigned char b[8];
 } Buf8;
 
-/* Clears the 15 slot words at the request buffer, then writes one 8-byte read-request
- * packet (0xFF, 1, 4, 1, 0xFFFF, 0xFF, 0xFF) for each controller and ends the list with 0xFE. */
+extern unsigned int D_80285E70[];
+extern int D_80285EAC;
+extern unsigned char D_80285EB1;
+
 void __osPackReadData(void)
 {
     Buf8 pattern;
-    register s32 i;
-    s32 n;
-    s32 *slot;
-    u8 *packet;
-    u8 count;
+    volatile s32 i;
+    unsigned char *slot;
+    unsigned char *temp;
 
-    packet = (u8 *)(D_8017C970 + 0x1250);
-    i = 0xE;
-    slot = (s32 *)(packet + 0x38);
+    i = 0;
     do {
-        *slot = 0;
-        i -= 1;
-        slot -= 1;
-    } while (i >= 0);
-
-    count = gMaxControllers;
-    n = 0;
-    *(s32 *)(D_8017C970 + 0x128C) = 1;
-
-    pattern.b[0] = 0xFF;
+        D_80285E70[i] = 0;
+    } while (++i < 16);
+    (*(int *)((s8 *)D_80285E70 + 0x3C)) = 1;
+    temp = pattern.b;
+    temp[0] = 0xFF;
     pattern.b[1] = 1;
     pattern.b[2] = 4;
-    *(u16 *)&pattern.b[4] = 0xFFFF;
     pattern.b[3] = 1;
-    pattern.tail[0] = -1;
-    pattern.tail[1] = -1;
+    *(u16 *)&pattern.b[4] = 0xFFFF;
+    pattern.b[6] = 0xFF;
+    pattern.b[7] = 0xFF;
 
-    for (i = 0; i < gMaxControllers; i++) {
-        *(Buf8 *)packet = pattern;
-        packet += 8;
+    slot = (unsigned char *)D_80285E70;
+    i = 0;
+    if ((s32)D_80285EB1 > 0) {
+        do {
+            *(Buf8 *)slot = pattern;
+            i = i;
+            slot += 8;
+        } while (++i < (s32)D_80285EB1);
     }
-    *packet = 0xFE;
+    *slot = 0xFE;
 }

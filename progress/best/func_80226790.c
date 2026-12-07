@@ -21,6 +21,8 @@ extern void *D_802751E0;
 extern s32 D_8027524C;
 
 u16 *func_80226790(s32 arg0) {
+char *__repair_addr;
+
 int __repair_constant = 2;
 
     void **__base_D_802751E0;
@@ -29,26 +31,24 @@ int __repair_constant = 2;
     s32 sp60;
     u16 sp54;
     u16 sp52;
-    u16 *sp4C;
     u16 *sp48;
-    s32 sp44;
-    s32 sp40;
-    s32 temp_t0;
-    
-    
-    s32 var_a3_2;
+    u16 *sp4C;
+    f32 sp44;
+    f32 sp40;
+    s32 var_a3_2 ; s32 temp_t0 ;
     
     u16 *temp_v0;
     u16 *temp_v0_2;
     u16 *temp_v0_3;
     u16 *temp_v0_4;
     char *var_v0;
-    u16 temp_a0;
+    
     u16 temp_t2;
     u16 var_a1;
     void *temp_v1;
     void *temp_v1_2;
 
+    { long long phantom_wide = arg0; }
     func_80225424(&sp52, &arg0, 2);
     if ((s32) sp52 >= 0x1001) {
         func_80231A24(D_80253BE4, sp52);
@@ -64,8 +64,7 @@ int __repair_constant = 2;
         M2C_FIELD(temp_v0_2, f32 *, 4) = 1.0f;
         M2C_FIELD(temp_v0_2, f32 *, 8) = (f32) sp44;
         M2C_FIELD(temp_v0_2, s8 *, 0x1A) = 1;
-        M2C_FIELD(temp_v0_2, f32 *, 0x10) = 0.0f;
-        M2C_FIELD(temp_v0_2, f32 *, 0x14) = 0.0f;
+        M2C_FIELD(temp_v0_2, f32 *, 0x14) = M2C_FIELD(temp_v0_2, f32 *, 0x10) = 0.0f;
         M2C_FIELD(temp_v0_2, f32 *, 0xC) = (f32) sp40;
     } else {
         sp4C = NULL;
@@ -87,33 +86,33 @@ int __repair_constant = 2;
     }
     arg0 += sp52;
     temp_v0_4 = func_8022B948(sp54 * 8, 8);
-    sp68 = temp_v0_4;
     func_80225424(temp_v0_4, &arg0, sp54 * 8);
+    sp68 = temp_v0_4;
     temp_v0 = func_8022B948(0x2C, 4);
-    func_80225424(temp_v0 + 0xA, &arg0, 2);
-    func_80225424((s8 *) temp_v0 + 0xC, &arg0, 2);
-    func_80225424(temp_v0 + 0xE, &arg0, 1);
-    func_80225424((s8 *) temp_v0 + 0xF, &arg0, 1);
-    func_80225424(temp_v0 + 0x10, &arg0, 1);
-    func_80225424(temp_v0 + 0x12, &arg0, 2);
+    func_80225424(((s8 *)temp_v0 + 0xA), &arg0, 2);
+    func_80225424((s8 *) (s8 *) temp_v0 + 0xC, &arg0, 2);
+    func_80225424((u16 *) ((s8 *) temp_v0 + 0xE), &arg0, 1);
+    func_80225424((s8 *) (s8 *) temp_v0 + 0xF, &arg0, 1);
+    func_80225424((u16 *) ((s8 *) temp_v0 + 0x10), &arg0, 1);
+    func_80225424((u16 *) ((s8 *) temp_v0 + 0x12), &arg0, 2);
     func_80225424(temp_v0 + 0x14, &arg0, 2);
     func_80225424(temp_v0 + 0x20, &arg0, 2);
     func_80225424(temp_v0 + 0x22, &arg0, 1);
-    func_80225424((s8 *) temp_v0 + 0x23, &arg0, 1);
-    func_80225424(temp_v0 + 0x24, &arg0, 1);
-    func_80225424(temp_v0 + 0x25, &arg0, 1);
-    func_80225424(temp_v0 + 0x26, &arg0, 1);
-    func_80225424(temp_v0 + 0x28, &arg0, 4);
-    func_80225424(temp_v0 + 0x27, &arg0, 1);
+    func_80225424((s8 *) (s8 *) temp_v0 + 0x23, &arg0, 1);
+    func_80225424((s8 *) temp_v0 + 0x24, &arg0, 1);
+    func_80225424((s8 *) temp_v0 + 0x25, &arg0, 1);
+    func_80225424((s8 *) temp_v0 + 0x26, &arg0, 1);
+    func_80225424((s8 *) temp_v0 + 0x28, &arg0, 4);
+    func_80225424((s8 *) temp_v0 + 0x27, &arg0, 1);
     M2C_FIELD(temp_v0, u16 *, 8) = sp52;
     temp_t2 = M2C_FIELD(temp_v0, u16 *, 0x12);
     var_a1 = temp_t2 & 0xFFF;
     __base_D_802751E0 = &D_802751E0;
     if ((*__base_D_802751E0) != NULL) {
-        temp_a0 = M2C_FIELD(D_802751E0, u16 *, 0);
+        temp_t2 = M2C_FIELD(D_802751E0, u16 *, 0);
         temp_t0 = 0;
         sp6C = 0;
-        if ((s32) temp_a0 > 0) {
+        if ((s32) temp_t2 > 0) {
             var_v0 = M2C_FIELD(D_802751E0, u16 **, 8);
             for (;;) {/*__repair_loop_weight*/__repair_rows: {
                 sp6C += 1;}
@@ -123,7 +122,7 @@ if (0) goto __repair_rows;
                     var_a1 = *(u16 *)(M2C_FIELD(D_802751E0, s32 *, 4) + temp_t0);
                 } else {
                     temp_t0 += __repair_constant;
-                    if (sp6C < (s32) temp_a0) {
+                    if (sp6C < (s32) temp_t2) {
                         continue;
                     }
                 }
@@ -131,12 +130,14 @@ if (0) goto __repair_rows;
             }
         }
     }
-    temp_t0 = *(s32 *)(D_8027524C + (var_a1 * 4));
+__repair_addr = (char *)(D_8027524C + (var_a1 * 4));
+
+    temp_t0 = *(s32 *)(__repair_addr);
     var_a3_2 = 0;
     if (temp_t0 == 0) {
         
         sp6C = temp_t0;
-        func_80231A24((sp60 = 0, D_80253C20), var_a1, temp_t2, 0);
+        func_80231A24((sp60 = 0, D_80253C20), var_a1);
         var_a3_2 = sp60;
     }
     M2C_FIELD(temp_v0, u16 **, 4) = temp_v0_4;

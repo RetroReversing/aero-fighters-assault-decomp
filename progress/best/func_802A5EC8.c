@@ -13,11 +13,11 @@ extern u8 D_8032AA80;
 extern u8 D_8032AA84;
 
 void func_802A5EC8(u8 *arg0) {
-    void *sp2C;
+    
     void *sp24;
     void *sp20;
     register u8 *temp_v1_2;
-    u8 temp_v0_5;
+    s32 temp_v0_5;
     void *temp_a0;
     void *temp_v0;
     void *temp_v0_2;
@@ -43,6 +43,8 @@ void func_802A5EC8(u8 *arg0) {
                     var_v0 = D_8032AA84 == 3;
                 }
                 if ((D_8032AA80 != 2) && !(var_v0 & 0xFF)) {
+void *sp2C;
+
                     func_80231A24(&D_80325AA0, D_8032AA84);
                     temp_a0 = arg0 + 0x3570;
                     func_802F71A0((arg0 + 0x6D0), 0);
@@ -61,6 +63,8 @@ void func_802A5EC8(u8 *arg0) {
             temp_v1_4 = (*(s32 **)((char *)(arg0) + 0x6FBC));
             { u8 *__fence_temp_v1_4; do { __fence_temp_v1_4 = temp_v1_4; } while (0); temp_v0_4 = (*(s32 **)((char *)(__fence_temp_v1_4) + 0x1A0)); }
             if (!((*(s32 (**)(void *, s32, s32))((char *)(temp_v0_4) + 0x9C))((*(s16 *)((char *)(temp_v0_4) + 0x98)) + temp_v1_4, (*(s32 *)((char *)(arg0) + 0x32A8)), (*(s32 *)((char *)(arg0) + 0x32B0))) & 0xFF)) {
+void *sp2C;
+
                 sp20 = arg0 + 0x4DD4;
                 sp24 = arg0 + 0x6D0;
                 sp2C = arg0 + 0x3570;
@@ -76,12 +80,12 @@ void func_802A5EC8(u8 *arg0) {
                         goto block_16;
                     }
 block_15:
-                    if ((unsigned)temp_v0_5 == 0xB) {
+                    if ((unsigned)D_8032AA80 == 0xB) {
                         goto block_16;
                     }
                 } else {
 block_16:
-                    func_802F6BA4(sp24, (*(s32 *)((char *)(arg0) + 0x8A4)) + (*(s32 *)((char *)(arg0) + 0x8A0)) + (*(s32 *)((char *)(arg0) + 0x89C)));
+                    func_802F6BA4(sp24, (*(s32 *)((char *)(arg0) + 0x89C)) + ((*(s32 *)((char *)(arg0) + 0x8A0)) + (*(s32 *)((char *)(arg0) + 0x8A4))));
                 }
                 func_8029DDD8(sp2C, sp20);
                 (*(s8 *)((char *)(arg0) + 0x3624)) = 1;

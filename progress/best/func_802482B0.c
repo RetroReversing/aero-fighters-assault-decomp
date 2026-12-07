@@ -27,16 +27,17 @@ extern s32 D_A4600010;
 extern s32 D_A5000508;
 extern s32 D_A5000510;
 
+typedef struct { unsigned char pad[16]; int value; } __repair_field_10;
+typedef struct { int value; } __repair_field_0;
 s32 func_802482B0(void) {
     s32 sp34[3];
-    u8 *sp30;
+int __repair_load_C;
     u8 *sp2C;
-    u32 sp28;
-    void *sp24;
     u32 temp_t3;
     u8 *temp_t8;
     void *temp_t9;
     u8 *temp;
+    u8 *sp30;
 
     if (D_80251690 == 0) {
         return 0;
@@ -62,11 +63,11 @@ s32 func_802482B0(void) {
                     sp34[1] = D_A4600010;
                 } while (sp34[1] & 2);
             }
-            D_A5000510 = M2C_FIELD(sp30, s32 *, 0x10) | 0x01000000;
+            D_A5000510 = ((__repair_field_10 *)sp30)->value | 0x01000000;
         }
-        M2C_FIELD(sp2C, s32 *, 0) = 0x4B;
+        ((__repair_field_0 *)sp2C)->value = 0x4B;
         func_80248994();
-        goto block_63;
+        { return 1; }
     }
     sp34[1] = D_A4600010;
     if (sp34[1] & 2) {
@@ -82,26 +83,26 @@ s32 func_802482B0(void) {
                 sp34[1] = D_A4600010;
             } while (sp34[1] & 2);
         }
-        D_A5000510 = M2C_FIELD(sp30, s32 *, 0x10) | 0x01000000;
-        M2C_FIELD(sp2C, s32 *, 0) = 0;
+        D_A5000510 = ((__repair_field_10 *)sp30)->value | 0x01000000;
+        ((__repair_field_0 *)sp2C)->value = 0;
         return 0;
     }
     if (sp34[2] & 0x08000000) {
-        M2C_FIELD(sp2C, s32 *, 0) = 3;
-        __osLeoResume();
+        ((__repair_field_0 *)sp2C)->value = 3;
         D_A4600010 = 2;
+        __osLeoResume();
         D_8025168C |= 0x100401;
-        goto block_63;
+        { return 1; }
     }
-    if (M2C_FIELD(sp30, s32 *, 0) == 1) {
+    if (((__repair_field_0 *)sp30)->value == 1) {
         if (!(sp34[2] & 0x40000000)) {
             if ((M2C_FIELD(sp30, s32 *, 8) + 1) != (M2C_FIELD(sp30, u16 *, 4) * 0x55)) {
-                M2C_FIELD(sp2C, s32 *, 0) = 6;
+                ((__repair_field_0 *)sp2C)->value = 6;
                 func_80248994();
             } else {
                 D_A4600010 = 2;
                 D_8025168C |= 0x100401;
-                M2C_FIELD(sp2C, s32 *, 0) = 0;
+                ((__repair_field_0 *)sp2C)->value = 0;
                 __osLeoResume();
             }
         } else {
@@ -109,19 +110,19 @@ s32 func_802482B0(void) {
             M2C_FIELD(sp30, s32 *, 8) = (s32) (M2C_FIELD(sp30, s32 *, 8) + 1);
             func_80248C50(D_802871E4, 1, 0x05000400, M2C_FIELD(sp2C, s32 *, 4), M2C_FIELD(sp2C, s32 *, 0xC));
         }
-        goto block_63;
+        { return 1; }
     }
-    if (M2C_FIELD(sp30, s32 *, 0) == 0) {
+    if (((__repair_field_0 *)sp30)->value == 0) {
         if (M2C_FIELD(sp30, u16 *, 4) == 3) {
-            if ((M2C_FIELD(sp2C, u32 *, 0x10) + 0x11) < M2C_FIELD(sp30, s32 *, 8)) {
-                M2C_FIELD(sp2C, s32 *, 0) = 0;
+            if ((((__repair_field_10 *)sp2C)->value + 0x11) < M2C_FIELD(sp30, s32 *, 8)) {
+                ((__repair_field_0 *)sp2C)->value = 0;
                 func_80248994();
-                goto block_63;
+                { return 1; }
             }
             if (!(sp34[2] & 0x40000000)) {
-                M2C_FIELD(sp2C, s32 *, 0) = 0x11;
+                ((__repair_field_0 *)sp2C)->value = 0x11;
                 func_80248994();
-                goto block_63;
+                { return 1; }
             }
             goto block_31;
         }
@@ -129,50 +130,50 @@ s32 func_802482B0(void) {
 block_31:
         sp34[0] = D_A5000510;
         if (((sp34[0] & 0x200000) && (sp34[0] & 0x400000)) || (sp34[0] & 0x02000000)) {
-            if ((u32) M2C_FIELD(sp2C, u32 *, 0x10) >= 4U) {
+            if ((u32) ((__repair_field_10 *)sp2C)->value >= 4U) {
                 if ((M2C_FIELD(sp30, u16 *, 4) != 3) || (M2C_FIELD(sp30, s32 *, 8) >= 0x53)) {
-                    M2C_FIELD(sp2C, s32 *, 0) = 0x11;
+                    ((__repair_field_0 *)sp2C)->value = 0x11;
                     func_80248994();
-                    goto block_63;
+                    { return 1; }
                 }
                 goto block_39;
             }
-            temp_t3 = M2C_FIELD(sp2C, u32 *, 0x10);
-            sp28 = temp_t3;
+            temp_t3 = ((__repair_field_10 *)sp2C)->value;
             M2C_FIELD((sp2C + (temp_t3 * 4)), s32 *, 0x14) = (s32) (M2C_FIELD(sp30, s32 *, 8) + 1);
 block_39:
-            M2C_FIELD(sp2C, u32 *, 0x10) = (u32) (M2C_FIELD(sp2C, u32 *, 0x10) + 1);
+            ((__repair_field_10 *)sp2C)->value = (u32) (((__repair_field_10 *)sp2C)->value + 1);
             goto block_40;
         }
 block_40:
         if (sp34[2] & 0x10000000) {
             if (M2C_FIELD(sp30, s32 *, 8) != 0x57) {
-                M2C_FIELD(sp2C, s32 *, 0) = 6;
+                ((__repair_field_0 *)sp2C)->value = 6;
                 func_80248994();
-            }
+            M2C_FIELD(sp30, s32 *, 8) = -1;
+                }
             if ((M2C_FIELD(sp30, u16 *, 4) == 2) && (M2C_FIELD(sp30, u16 *, 6) == 0)) {
                 M2C_FIELD(sp30, u16 *, 6) = 1U;
-                M2C_FIELD(sp30, s32 *, 8) = -1;
                 M2C_FIELD(sp30, s32 *, 0x40) = (s32) (M2C_FIELD(sp30, s32 *, 0x40) - M2C_FIELD(sp30, s32 *, 0x48));
             } else {
                 D_A4600010 = 2;
                 D_8025168C |= 0x100401;
             }
             func_80248C50(D_802871E4, 0, 0x05000000, M2C_FIELD(sp2C, s32 *, 8), M2C_FIELD(sp2C, s32 *, 0xC) * 4);
-            M2C_FIELD(sp2C, s32 *, 0) = 0;
+            ((__repair_field_0 *)sp2C)->value = 0;
             return 1;
         }
         if ((M2C_FIELD(sp30, s32 *, 8) == -1) && (M2C_FIELD(sp30, u16 *, 4) == 2) && (M2C_FIELD(sp30, u16 *, 6) == 1)) {
-            sp24 = sp30 + 0x18;
+            void *sp24 = sp30 + 0x18;
             if (M2C_FIELD(sp30, s32 *, 0x28) == 0) {
                 temp_t9 = M2C_FIELD(sp30, M2C_UNK **, 0x20);
-                if ((M2C_FIELD(temp_t9, s32 *, 0xC) | (M2C_FIELD(temp_t9, s32 *, 0) | (M2C_FIELD(temp_t9, s32 *, 4) | M2C_FIELD(temp_t9, s32 *, 8)))) != 0) {
-                    M2C_FIELD(sp2C, s32 *, 0) = 6;
+                __repair_load_C = M2C_FIELD(temp_t9, s32 *, 0xC);
+if ((__repair_load_C | (((__repair_field_0 *)temp_t9)->value | (M2C_FIELD(temp_t9, s32 *, 4) | M2C_FIELD(temp_t9, s32 *, 8)))) != 0) {
+                    ((__repair_field_0 *)sp2C)->value = 6;
                     func_80248994();
-                    goto block_63;
+                    { return 1; }
                 }
             }
-            M2C_FIELD(sp2C, s32 *, 0) = 0;
+            ((__repair_field_0 *)sp2C)->value = 0;
             __osLeoResume();
             goto block_55;
         }
@@ -180,22 +181,21 @@ block_55:
         M2C_FIELD(sp30, s32 *, 8) = (s32) (M2C_FIELD(sp30, s32 *, 8) + 1);
         if (sp34[2] & 0x40000000) {
             if (M2C_FIELD(sp30, s32 *, 8) >= 0x55) {
-                M2C_FIELD(sp2C, s32 *, 0) = 6;
+                ((__repair_field_0 *)sp2C)->value = 6;
                 func_80248994();
-                goto block_63;
+                { return 1; }
             }
             func_80248C50(D_802871E4, 0, 0x05000400, M2C_FIELD(sp2C, s32 *, 4), M2C_FIELD(sp2C, s32 *, 0xC));
-            M2C_FIELD(sp2C, s32 *, 0) = 0;
+            ((__repair_field_0 *)sp2C)->value = 0;
             return 1;
         }
         if (M2C_FIELD(sp30, s32 *, 8) < 0x55) {
-            M2C_FIELD(sp2C, s32 *, 0) = 6;
+            ((__repair_field_0 *)sp2C)->value = 6;
             func_80248994();
         }
-        goto block_63;
+        { return 1; }
     }
-    M2C_FIELD(sp2C, s32 *, 0) = 0x4B;
+    ((__repair_field_0 *)sp2C)->value = 0x4B;
     func_80248994();
-block_63:
     return 1;
 }

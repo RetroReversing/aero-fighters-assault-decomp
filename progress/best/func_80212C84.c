@@ -9,22 +9,26 @@ extern char D_80252EE4[];
 extern char D_80252EF8[];
 extern char D_80252F0C[];
 
-s32 func_80212C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+typedef struct { short field_0; short field_2; short field_4; } __repair_record_temp_v1;
+s32 func_80212C84(s32 arg0_in, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     f32 sp44[3];
+  s32 arg0;
     f32 sp38[3];
     void *sp28;
     f32 temp_fa0;
     f32 temp_fv0;
     f32 temp_fv1;
+    void *temp_v1;
     void *temp_s0;
     void *temp_s1;
-    void *temp_v1;
 
-    temp_v1 = (unsigned)arg0 + (arg1 * 0x10);
-    temp_fv0 = (f32) (*(s16 *)((char *)(temp_v1) + 0));
+    temp_v1 = (unsigned)arg0_in + (arg1 * 0x10);
+  arg0 = arg0_in;
+  arg0_in = 0;
+    temp_fv0 = (f32) (((__repair_record_temp_v1*)temp_v1)->field_0);
     temp_s1 = arg0 + ((u32)arg3 * 0x10);
-    temp_fv1 = (f32) (*(s16 *)((char *)(temp_v1) + 2));
-    temp_fa0 = (f32) (*(s16 *)((char *)(temp_v1) + 4));
+    temp_fv1 = (f32) (((__repair_record_temp_v1*)temp_v1)->field_2);
+    temp_fa0 = (f32) (((__repair_record_temp_v1*)temp_v1)->field_4);
     temp_s0 = (void *)(arg0); temp_s0 = (void *)((char *)temp_s0 + (s32)((arg2 * 0x10)));
     sp44[0] = (f32) (*(s16 *)((char *)(temp_s0) + 0)) - temp_fv0;
     sp44[1] = (f32) (*(s16 *)((char *)(temp_s0) + 2)) - temp_fv1;

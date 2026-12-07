@@ -16,6 +16,11 @@ M2C_UNK func_80231C9C(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern s32 D_80256DE4;
 extern u16 D_80280BFA;
 
+typedef struct {
+    char pad0[0x70];
+    f32 m70;
+} Rec_func_8020178C___repair_addr;
+
 void func_8020178C(s32 arg0, f32 arg1) {
 char *__repair_addr;
 
@@ -25,13 +30,13 @@ int *__repair_home0 = &arg0;
     s32 temp_v0;
     s32 temp;
 
-    temp = (s32) ((*__repair_home0) & 0xFF);
+    temp = (s32) ((u8)arg0);
     temp_v0 = D_80280BFA;
     if (temp >= (s32) D_80280BFA) {
         sp1C = (s32) ((*__repair_home0) & 0xFF);
         func_80231C9C("emitId < AUD_NEMITTERS", "_aobj.c", 0x176);
     }
-    if ((s32) ((*__repair_home0) & 0xFF) < (s32) D_80280BFA) {
+    if ((s32) ((u8)arg0) < (s32) D_80280BFA) {
         if (!(arg1 >= 0.0f)) {
             func_80231C9C("volume >= 0.0f", "_aobj.c", 0x178);
         }
@@ -40,6 +45,6 @@ int *__repair_home0 = &arg0;
         }
 __repair_addr = (char *)((D_80256DE4 + (((*__repair_home0) & 0xFF) * 0xB4)));
 
-        M2C_FIELD(__repair_addr, f32 *, 0x70) = arg1;
+        (((Rec_func_8020178C___repair_addr *) __repair_addr)->m70) = arg1;
     }
 }

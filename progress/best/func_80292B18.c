@@ -24,12 +24,14 @@ s32 func_80305E10(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 extern s32 D_8032B734;
 
 void func_80292B18(u8 *arg0, s32 arg1, s32 arg2) {
+int *__repair_home1 = &arg1;
+
     void *sp20;
     s32 temp_v0;
     void *temp_a1;
 
     if (M2C_FIELD(arg0, u8 *, 0xAD1) != 0xFF) {
-        if (arg1 & 0xFF) {
+        if ((*__repair_home1) & 0xFF) {
             temp_v0 = func_80305E10(0x1F4, 0xFA, 0, arg0);
             temp_a1 = arg0 + 0xADC;
             sp20 = temp_a1;

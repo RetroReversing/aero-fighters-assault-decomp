@@ -29,11 +29,11 @@ s32 func_8029F24C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     f32 temp;
 
     math_mtx4Identity(&sp58);
+    loop_literal0 = 0xA;
     var_s0 = arg0;
     var_s1 = 0;
     temp = (f32) (M2C_FIELD(arg0, f32 *, 0x1388) + arg2);
     M2C_FIELD(arg0, f32 *, 0x1388) = temp;
-    loop_literal0 = 0xA;
     do {
         if (M2C_FIELD(var_s0, s16 *, 0x68) >= 0) {
             temp_v0 = arg0 + (var_s1 * 0xC);

@@ -1,7 +1,7 @@
 s32 func_80223FC4(s32, s32);
 s32 copy_matrix(s32, s32 *);
 s32 math_mtx4Identity(s32 *);
-s32 func_8022A0D0(f32, s32 *, s32, f32, f32);
+s32 func_8022A0D0(f32, s32 *, s32, f32);
 f32 func_8022AA40(f32);
 s32 func_8030DC9C(void *, s32);
 extern f32 D_803468B0;
@@ -14,6 +14,7 @@ s32 func_8030D9DC(void *arg0, f32 arg1, f32 arg2)
   unsigned int sp34;
   f32 var_fa0;
   f32 temp_fv0_2;
+  float temp;
   if (func_80223FC4(0, 2) != 0)
   {
     func_8030DC9C(arg0, 4);
@@ -49,7 +50,8 @@ s32 func_8030D9DC(void *arg0, f32 arg1, f32 arg2)
   math_mtx4Identity(&sp34);
   if (arg1 <= 1.0f)
   {
-    temp_fv0_2 = func_8022AA40(1.0f - arg1);
+    temp = 1.0f - arg1;
+    temp_fv0_2 = func_8022AA40(temp);
     var_fv1 = (temp_fv0_2 * 130.0f) - 130.0f;
     var_fa0 = (temp_fv0_2 * 15.0f) + D_803468B0;
   }
@@ -58,7 +60,7 @@ s32 func_8030D9DC(void *arg0, f32 arg1, f32 arg2)
     var_fv1 = -130.0f;
     var_fa0 = D_803468B4;
   }
-  func_8022A0D0(var_fa0, &sp34, 0, var_fv1, var_fa0);
+  func_8022A0D0(var_fa0, &sp34, 0, var_fv1);
   copy_matrix((((__repair_record_arg0*)arg0)->field_14) + 0x4DD4, &sp34);
   return 1;
 }

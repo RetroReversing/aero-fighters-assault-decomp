@@ -12,32 +12,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+typedef struct {
+    char pad0[0x10];
+    f32 m10;
+    f32 m14;
+    f32 m18;
+    char pad1C[0x6C];
+    f32 m88;
+} Rec_func_802D19EC_arg0;
+
 void func_802D19EC(void *arg0, f32 arg1) {
-    f32 temp_ft4;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv1;
     f32 var_fa0;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x14);
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0x10);
-    M2C_FIELD(arg0, f32 *, 0x88) = (f32) (temp_fv0 - temp_fv1);
-    if (temp_fv0 != temp_fv1) {
-        temp_fv0_2 = M2C_FIELD(arg0, f32 *, 0x88);
-        if (temp_fv0_2 > 0.0f) {
-            var_fa0 = temp_fv0_2;
+    (((Rec_func_802D19EC_arg0 *) arg0)->m88) = (f32) (((((Rec_func_802D19EC_arg0 *) arg0)->m14)) - ((((Rec_func_802D19EC_arg0 *) arg0)->m10)));
+    if (((((Rec_func_802D19EC_arg0 *) arg0)->m14)) != ((((Rec_func_802D19EC_arg0 *) arg0)->m10))) {
+        if (((((Rec_func_802D19EC_arg0 *) arg0)->m88)) > 0.0f) {
+            var_fa0 = ((((Rec_func_802D19EC_arg0 *) arg0)->m88));
         } else {
-            var_fa0 = -temp_fv0_2;
+            var_fa0 = -((((Rec_func_802D19EC_arg0 *) arg0)->m88));
         }
-        temp_ft4 = M2C_FIELD(arg0, f32 *, 0x18) * arg1;
-        if (temp_ft4 < var_fa0) {
-            if (temp_fv0_2 > 0.0f) {
-                M2C_FIELD(arg0, f32 *, 0x10) = (f32) (temp_fv1 + temp_ft4);
+        if (((((Rec_func_802D19EC_arg0 *) arg0)->m18) * arg1) < var_fa0) {
+            if (((((Rec_func_802D19EC_arg0 *) arg0)->m88)) > 0.0f) {
+                (((Rec_func_802D19EC_arg0 *) arg0)->m10) = (f32) (((((Rec_func_802D19EC_arg0 *) arg0)->m10)) + ((((Rec_func_802D19EC_arg0 *) arg0)->m18) * arg1));
                 return;
             }
-            M2C_FIELD(arg0, f32 *, 0x10) = (f32) (temp_fv1 - temp_ft4);
+            (((Rec_func_802D19EC_arg0 *) arg0)->m10) = (f32) (((((Rec_func_802D19EC_arg0 *) arg0)->m10)) - ((((Rec_func_802D19EC_arg0 *) arg0)->m18) * arg1));
             return;
         }
-        M2C_FIELD(arg0, f32 *, 0x10) = (f32) (temp_fv1 + (temp_fv0_2 * arg1));
+        (((Rec_func_802D19EC_arg0 *) arg0)->m10) = (f32) (((((Rec_func_802D19EC_arg0 *) arg0)->m10)) + (((((Rec_func_802D19EC_arg0 *) arg0)->m88)) * arg1));
     }
 }

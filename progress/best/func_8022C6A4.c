@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022D560(M2C_UNK, M2C_UNK);            /* extern */
+void func_8022D560(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023D92C(s32);                         /* extern */
 s32 func_8023DAE0();                                /* extern */
@@ -37,17 +37,16 @@ void func_8022C6A4(void) {
     
 s32 __repair_phase_temp_a0;
 s32 __repair_phase___repair_phase_temp_a0;
-    s32 temp_v1;
 
-    temp_v1 = *(&D_80278720 + D_8027872E);
+    sp20 = *(&D_80278720 + D_8027872E);
     if ((D_80278740 == 0) || (D_8027872C != 0)) {
-        if (temp_v1 == 0) {
+        if (sp20 == 0) {
             __base_D_80254448 = &D_80254448;
             func_80231A24(__base_D_80254448);
             return;
         }
         if ((D_80278729 != 0x67) && ((D_8027872C != 0) || (D_8027872A != 0x67))) {
-            sp24 = temp_v1;
+            sp24 = sp20;
             __repair_phase_temp_a0 = func_8023DAE0();
             if (func_8023DB20() == __repair_phase_temp_a0) {
                 D_80278729 = 0x67;
@@ -56,8 +55,7 @@ s32 __repair_phase___repair_phase_temp_a0;
                     D_8027872A = 0x67;
                 }
                 func_8022D560(1, 0x2A);
-                D_8027872B = 0;
-                D_8027872C = 0;
+                D_8027872C = D_8027872B = 0;
                 osWritebackDCacheAll();
                 __repair_phase___repair_phase_temp_a0 = sp24 + 0x10;
                 sp24 = __repair_phase___repair_phase_temp_a0;

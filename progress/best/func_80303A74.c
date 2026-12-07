@@ -25,18 +25,23 @@ s32 func_80316184(void *);                      /* extern */
 s32 func_80318D84(void *, s32, s32, s32); /* extern */
 extern f32 D_80345C64;
 
-void func_80303A74(u8 *arg0, f32 arg1) {
-    char sp38[0x48];
+void func_80303A74(u8 *arg0_in, f32 arg1) {
+  u8 * arg0;
+    f32 staged_value;
+    
     void *sp30;
     void *temp_a0;
     void *temp_a1;
     void *temp_v0;
     void *temp_v0_2;
+  arg0 = arg0_in;
 
     switch (((*(s16 *)((s8 *)arg0 + 0x140C)))) {
     case 1:
         temp_a0 = (*(s32 **)((s8 *)arg0 + 0x14));
-        func_802AFFF8(temp_a0, (*(f32 *)((s8 *)temp_a0 + 0x32AC)) + 60.0f);
+        staged_value = 60.0f;
+        staged_value += ((*(f32 *)((s8 *)temp_a0 + 0x32AC)));
+        func_802AFFF8(temp_a0, staged_value);
         temp_a1 = (arg0 + 0x70);
         sp30 = temp_a1;
         func_802AFEF0((*(s32 **)((s8 *)arg0 + 0x14)), temp_a1, 0x44FA0000, 0xC4FA0000, 300.0f);
@@ -47,6 +52,7 @@ void func_80303A74(u8 *arg0, f32 arg1) {
         break;
     case 2:
         if ((*(f32 *)((s8 *)arg0 + 0x1408)) >= 15.0f) {
+      char sp38[0x48];
             temp_v0 = (*(s32 **)((s8 *)arg0 + 0x210));
             (*(s32 (**)(void *, s32 *))((s8 *)temp_v0 + 0x64))((*(s16 *)((s8 *)temp_v0 + 0x60)) + arg0 + 0x70, sp38);
             temp_v0_2 = (*(s32 **)((s8 *)arg0 + 0x14C0));

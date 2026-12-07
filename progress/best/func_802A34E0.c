@@ -16,7 +16,7 @@ s32 func_802A34E0(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
   void *temp_v1;
   __repair_phase_sp30 = *arg1;
   var_t0 = 0;
-  __repair_phase___repair_phase_sp30 = arg2 & 0xFF;
+  __repair_phase___repair_phase_sp30 = (u8)arg2;
   var_t2 = 0;
   if (((s32) (*arg1)) > 0)
   {

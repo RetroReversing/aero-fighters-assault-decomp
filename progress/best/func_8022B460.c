@@ -40,18 +40,17 @@ void func_8022B460(void *arg0_in, s32 arg1, u32 arg2) {
     u8 *var_v1;
     u8 *var_v1_2;
     unsigned int temp;
-  arg0 = arg0_in;
+  var_s2 = arg0_in;
   arg0_in = 0;
 
     var_s0 = arg2;
-    var_s2 = arg0;
     var_s1 = arg1;
     temp = arg1 & 0x80000000;
     if (temp) {
         var_v0 = 0;
         if (arg2 != 0) {
             sp2C = arg1;
-            var_v1 = arg0;
+            var_v1 = var_s2;
             do {
                 temp_t7 = *(u8 *)sp2C;
                 var_v0 += 1;
@@ -81,7 +80,7 @@ void func_8022B460(void *arg0_in, s32 arg1, u32 arg2) {
                 temp_a3 = (s32)temp_t2 - (s32)var_s2;
                 if (var_s0 != temp_a3) {
                     sp2C = temp_a3;
-                    func_80231A40(temp_t2, var_s1 + temp_a3, var_s0 - temp_a3, temp_a3);
+                    func_80231A40(temp_t2, var_s1 + temp_a3, var_s0 - ((s32)temp_t2 - (s32)var_s2), temp_a3);
                   sp2C = temp_a3;
                 }
                 else

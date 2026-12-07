@@ -13,8 +13,7 @@ void *func_8031F520(void *arg0)
   if ((arg0 != NULL) || ((temp_v0 = SystemHeap_Malloc(0xEC), var_s0 = temp_v0, temp_v0 != NULL)))
   {
     func_8031A4DC(var_s0);
-    *((u16 *) (((char *) var_s0) + 0xC0)) = 1;
-    *((s32 **) (((char *) var_s0) + 0xB0)) = &D_80347850;
+    *((s32 **) (((char *) var_s0) + 0xB0)) = &D_80347850; *((u16 *) (((char *) var_s0) + 0xC0)) = 1;
     *((s16 *) (((char *) var_s0) - (-0xB4))) = 0;
     *((s16 *) (((char *) var_s0) + 0xBE)) = 0;
     *((s16 *) (((char *) var_s0) + 0xC4)) = 0;
@@ -28,8 +27,8 @@ void *func_8031F520(void *arg0)
     *((s16 *) (((char *) var_s0) + 0xD8)) = 0xC8;
     if (1)
     {
-      *((s16 *) (((char *) var_s0) + 0xD4)) = 0;
       *((s16 *) (((char *) var_s0) + 0xD6)) = 0;
+      *((s16 *) (((char *) var_s0) + 0xD4)) = 0;
     }
     *((s16 *) (((char *) var_s0) + 0xA6)) = 1;
     *((s16 *) (((char *) var_s0) + 0xE8)) = 0;

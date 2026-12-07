@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_80223FC4(s32, s32, s32, s32);               /* extern */
+s32 func_80223FC4(s32, s32, s32, s32);               /* extern */
 M2C_UNK func_8022A0D0(s32, s32, s32, s32);          /* extern */
 s32 func_802AECD8(s32);                             /* extern */
 void *func_802AED18(s32);                           /* extern */
 s32 func_802AEE00(s32);                             /* extern */
 M2C_UNK func_802CF148(s32, s32 *, s32 *, s32 *, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_802D0154(s32, s32, M2C_UNK);           /* extern */
-s32 func_80319298(void *, s32, M2C_UNK);            /* extern */
+s32 func_80319298(void);            /* extern */
 s32 func_803195E0(void *);                          /* extern */
 s32 func_803198D0(void *);                          /* extern */
 M2C_UNK math_mtx4Identity(s32);                     /* extern */
@@ -36,7 +36,9 @@ extern s32 D_8032AAF4;
 extern s32 D_8032AAF8;
 extern s32 D_8032B734;
 
-void func_8031762C(u8 *arg0, s32 arg1, s32 *arg2) {
+void func_8031762C(u8 *arg0_in, s32 arg1, s32 *arg2) {
+  u8 * arg0;
+    M2C_UNK *hoist_D_8032AA94;
     u8 sp67;
     u8 sp66;
     u8 sp65;
@@ -78,19 +80,22 @@ void func_8031762C(u8 *arg0, s32 arg1, s32 *arg2) {
     void *temp_a3_2;
     u8 *temp_v0_6;
     void *temp_v1;
+  arg0 = arg0_in;
 
     temp_v0 = *arg2;
     if ((temp_v0 != 0xA) && (temp_v0 != 0xC)) {
         temp_a2 = M2C_FIELD(arg0, s32 *, 0x20);
         temp_a0 = temp_a2 & 0xFF;
         if (temp_a0 == 0) {
-            goto block_7;
-        }
-        if (temp_a0 == 1) {
-            var_a3 = D_8032AAE8;
+            hoist_D_8032AA94 = &D_8032AA94;
+            var_a3 = M2C_FIELD(hoist_D_8032AA94, s32 *, 0x20);
         } else {
-block_7:
-            var_a3 = M2C_FIELD(&D_8032AA94, s32 *, 0x20);
+            if (temp_a0 == 1) {
+                var_a3 = D_8032AAE8;
+            } else {
+                hoist_D_8032AA94 = &D_8032AA94;
+                var_a3 = M2C_FIELD(hoist_D_8032AA94, s32 *, 0x20);
+            }
         }
         sp67 = func_80223FC4(temp_a2, var_a3, temp_a2, var_a3);
         temp_a2_2 = M2C_FIELD(arg0, s32 *, 0x20);
@@ -102,7 +107,7 @@ block_7:
             var_a3_2 = D_8032AAF4;
         } else {
 block_12:
-            var_a3_2 = M2C_FIELD(&D_8032AA94, s32 *, 0x2C);
+            var_a3_2 = M2C_FIELD(hoist_D_8032AA94, s32 *, 0x2C);
         }
         sp66 = func_80223FC4(temp_a2_2, var_a3_2, temp_a2_2, var_a3_2);
         temp_a2_3 = M2C_FIELD(arg0, s32 *, 0x20);
@@ -114,7 +119,7 @@ block_12:
             var_a3_3 = D_8032AAEC;
         } else {
 block_17:
-            var_a3_3 = M2C_FIELD(&D_8032AA94, s32 *, 0x24);
+            var_a3_3 = M2C_FIELD(hoist_D_8032AA94, s32 *, 0x24);
         }
         sp65 = func_80223FC4(temp_a2_3, var_a3_3, temp_a2_3, var_a3_3);
         temp_a2_4 = M2C_FIELD(arg0, s32 *, 0x20);
@@ -126,7 +131,7 @@ block_17:
             var_a3_4 = D_8032AAF0;
         } else {
 block_22:
-            var_a3_4 = M2C_FIELD(&D_8032AA94, s32 *, 0x28);
+            var_a3_4 = M2C_FIELD(hoist_D_8032AA94, s32 *, 0x28);
         }
         temp_a2_5 = M2C_FIELD(arg0, s32 *, 0x20);
         temp_t2 = func_80223FC4(temp_a2_4, var_a3_4, temp_a2_4, var_a3_4) & 0xFF;
@@ -138,7 +143,7 @@ block_22:
             var_a3_5 = D_8032AAF8;
         } else {
 block_27:
-            var_a3_4 = M2C_FIELD(&D_8032AA94, s32 *, 0x30);
+            var_a3_4 = M2C_FIELD(hoist_D_8032AA94, s32 *, 0x30);
         }
         sp64 = temp_t2;
         temp_v0_2 = func_80223FC4(temp_a2_5, var_a3_4, temp_a2_5, var_a3_4);
@@ -168,7 +173,7 @@ block_27:
             if ((temp_a1 == 5) || (temp_a1 == 0xB)) {
                 *arg2 = 9;
                 if ((M2C_FIELD(arg0, u8 *, 0xEC) != 0) || (var_v1 = M2C_FIELD(arg0, s32 *, 0xE8), (var_v1 == 0))) {
-                    temp_v0_4 = func_80319298(arg0, temp_a1, 5);
+                    temp_v0_4 = func_80319298();
                     var_v1 = temp_v0_4;
                     M2C_FIELD(arg0, s32 *, 0xE8) = temp_v0_4;
                 }

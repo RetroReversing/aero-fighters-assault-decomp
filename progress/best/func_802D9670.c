@@ -17,9 +17,9 @@ void func_802D9670(u8 *arg0, f32 arg1, s32 arg2) {
         { void *__fence_temp_s0; do { do { __fence_temp_s0 = temp_s0; } while (0); } while (0); func_802C5364(__fence_temp_s0, arg1, arg2, &sp58, 0.0f); }
         { void *__fence_temp_s0; do { do { { void *__fence_temp_s0; do { __fence_temp_s0 = temp_s0; } while (0); __fence_temp_s0 = __fence_temp_s0; } } while (0); } while (0); func_802C53E8(__fence_temp_s0, arg1, arg2); }
         var_s0 = arg0 + 0x284;
-        var_s1 = 0;
+        
         do {
-            func_802C5364(var_s0, arg1, arg2, &sp58, 0.0f);
+            func_802C5364((var_s1 = 0, var_s0), arg1, arg2, &sp58, 0.0f);
             func_802C53E8(var_s0, arg1, arg2);
             var_s1 += 0x194;
             var_s0 += 0x194;

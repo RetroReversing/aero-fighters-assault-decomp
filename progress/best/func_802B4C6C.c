@@ -16,11 +16,9 @@ void func_802B4C6C(void *arg0) {
     register f32 var_fa1_2;
     register f32 sp50;
     register f32 *__base_D_8034167C;
-    f32 temp_fv0_2;
     f32 var_fa0;
     f32 *__base_D_80341684;
     f32 var_fa1;
-    f32 var_fa0_2;
     register f32 var_ft4;
     f32 var_ft4_2;
     f32 temp_fv0;
@@ -65,21 +63,21 @@ block_6:
         if (temp2) {
             sp50 = func_80318348((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6FBC)));
             var_ft4_2 = sp50;
-            temp_fv0_2 = func_80318340((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6FBC)));
-            if (temp_fv0_2 < 0.0f) {
+            temp_fv0 = func_80318340((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6FBC)));
+            if (temp_fv0 < 0.0f) {
                 goto block_15;
             }
-            var_fa0_2 = temp_fv0_2;
+            var_fa0 = temp_fv0;
         } else {
             var_ft4_2 = 1.0f;
 block_15:
-            var_fa0_2 = 0.0f;
+            var_fa0 = 0.0f;
         }
-        var_fa1_2 = var_fa0_2 / var_ft4_2;
-        if ((var_fa1_2 <= (*__base_D_80341684)) && (var_fa0_2 > 0.0f)) {
+        var_fa1_2 = var_fa0 / var_ft4_2;
+        if ((var_fa1_2 <= (*__base_D_80341684)) && (var_fa0 > 0.0f)) {
             var_fa1_2 = (*__base_D_80341684);
         }
-        func_802B8708(var_fa0_2, var_fa1_2, arg0, var_fa1_2, 0xB7, 0xD3, 0x72, 7, 0.0f, 1.0f, 0.0f, (*__base_D_80341688), 0.0f, 0.0f, 0.0f, (*__base_D_80341688), 1);
+        func_802B8708(var_fa0, var_fa1_2, arg0, var_fa1_2, 0xB7, 0xD3, 0x72, 7, 0.0f, 1.0f, 0.0f, (*__base_D_80341688), 0.0f, 0.0f, 0.0f, (*__base_D_80341688), 1);
         func_802CEE34(0xB7, 0xD9, 0x129, 0xDD, 0xA5, 0x11, 0xC, 0x96);
         func_8022337C();
     }

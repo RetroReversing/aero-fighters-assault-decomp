@@ -5,8 +5,8 @@ s32 func_80301C20(void *, u8);
 extern f32 D_80345804;
 void func_80301D60(u8 *arg0, u8 arg1)
 {
+  float limit;
   u8 i;
-  s32 v;
   if (func_8020372C(arg1) != 0)
   {
     func_80201FB8(arg1);
@@ -17,8 +17,18 @@ void func_80301D60(u8 *arg0, u8 arg1)
   {
     for (i = 0; i < 0xFF; i++)
     {
-      v = *(s32 *)(arg0 + (i << 5) + 0x18);
-      if (v >= 0 && (f32) v < D_80345804)
+  int temp;
+      do
+      {
+        do
+        {
+          limit = 99999.0f;
+        }
+        while (0);
+      }
+      while (0);
+      temp = i << 5;
+      if (((*(s32 *)(arg0 + temp + 0x18))) >= 0 && (f32) ((*(s32 *)(arg0 + (i << 5) + 0x18))) < limit)
       {
         arg0[0x2020] = i;
         return;

@@ -24,7 +24,12 @@ M2C_UNK func_802D0154(f32 *, s32, M2C_UNK);         /* extern */
 extern void *D_8032AA74;
 extern f32 D_80344968;
 
-void func_802FD264(u8 *arg0, void *arg1) {
+typedef struct { s16 off; s16 pad; void (*fn)(); } M2C_VTableEntry;
+void func_802FD264(u8 *arg0_in, void *arg1_in) {
+  void * arg1;
+    float limit;
+    void **__base_D_8032AA74;
+  u8 * arg0;
     f32 unset_f0;
     f32 sp4C;
     f32 sp48;
@@ -32,36 +37,37 @@ void func_802FD264(u8 *arg0, void *arg1) {
     f32 *sp38;
     f32 *temp_a0;
     f32 *temp_a0_2;
-    f32 temp_fv1;
     f32 var_fv0;
     s8 var_v0;
-    void *temp_v0;
     u8 *temp_v1;
     void *temp;
+  arg1 = arg1_in;
+  arg0 = arg0_in;
 
-    temp = (void *) D_8032AA74;
+    __base_D_8032AA74 = &D_8032AA74;
+    temp = (void *) (*__base_D_8032AA74);
     M2C_FIELD(arg0, M2C_UNK **, 0) = temp;
     if (M2C_FIELD(arg0, u8 *, 0xA9) != 0) {
         temp_a0 = arg0 + 0x44;
-        if (M2C_FIELD(D_8032AA74, u8 *, 0x716C) != 0) {
+        if (M2C_FIELD((*__base_D_8032AA74), u8 *, 0x716C) != 0) {
             sp38 = temp_a0;
             math_mtx4Identity(temp_a0);
             temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 0xC);
-            temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 0xD8);
-            M2C_FIELD(temp_v0, M2C_UNK (**)(void *, f32 *), 0x14)(M2C_FIELD(temp_v0, s16 *, 0x10) + temp_v1, sp38);
+            do { M2C_FIELD(temp_v1, M2C_VTableEntry **, 0xD8)[2].fn(temp_v1 + M2C_FIELD(temp_v1, M2C_VTableEntry **, 0xD8)[2].off, sp38); } while (0);
             func_802CF148(temp_a0, &sp4C, &sp48, &sp44, arg0 + 0x98, arg0 + 0x9C, arg0 + 0xA0);
             sp44 = func_802AEE88(M2C_FIELD(arg0, M2C_UNK **, 0), sp4C, sp48);
             func_80317D28(arg1);
             var_v0 = 1;
             M2C_FIELD(arg0, f32 *, 0xA4) = (f32) (unset_f0 - sp44);
-            temp_fv1 = M2C_FIELD(arg0, f32 *, 0xA4);
-            if (temp_fv1 < 0.0f) {
+            unset_f0 = M2C_FIELD(arg0, f32 *, 0xA4);
+            do { do { limit = 0.0f; } while (0); } while (0);
+            if (unset_f0 < limit) {
                 var_v0 = 0;
             }
             M2C_FIELD(arg0, s8 *, 0xA8) = var_v0;
-            if (temp_fv1 < 0.0f) {
+            if (unset_f0 < 0.0f) {
                 M2C_FIELD(arg0, f32 *, 0xA4) = 0.0f;
-            } else if (D_80344968 < temp_fv1) {
+            } else if (D_80344968 < unset_f0) {
                 M2C_FIELD(arg0, f32 *, 0xA4) = (f32) D_80344968;
             }
             if (M2C_FIELD(arg0, f32 *, 0xA4) <= 3.0f) {

@@ -40,7 +40,7 @@ typedef struct {
     f32 fDC;
 } Obj;
 
-void func_80289128(Obj *arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void func_80289128(Obj *arg0, s32 arg1, f32 arg2, f32 unused_parameter, s32 arg3, s32 arg4, s32 arg5) {
     Obj *s0 = arg0;
     s32 v0;
 

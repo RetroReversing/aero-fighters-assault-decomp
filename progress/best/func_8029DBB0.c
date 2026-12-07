@@ -32,11 +32,12 @@ extern f32 D_80340594;
 s32 func_8029DBB0(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     f32 unset_f0;
     void *sp80;
-    f32 sp70[3];
-    f32 sp40;
+    f32 sp70[4];
+    f32 sp40[12];
     f32 sp3C;
     f32 sp38;
     f32 sp34;
+    f32 padC[2];
     f32 sp28;
     f32 temp_fv0;
     f32 var_fa0;
@@ -48,14 +49,16 @@ s32 func_8029DBB0(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     func_80318418(sp80, (s32) &sp3C, (s32) &sp38, (s32) &sp34);
     temp_fv0 = func_802D2618(M2C_FIELD(sp80, M2C_UNK **, 0xC));
     if ((temp_fv0 < 60.0f) && (temp_fv0 > 0.0f)) {
-        var_fa0 = 1.0f - (temp_fv0 * D_80340590);
+        float temp;
+        temp = 1.0f - (temp_fv0 * D_80340590);
+        var_fa0 = temp;
         if (D_80340594 < var_fa0) {
             var_fa0 = 1.0f;
         }
         sp28 = var_fa0;
         math_mtx4Identity(&sp40);
         func_8031823C(sp80);
-        func_802D0154(&sp40, unset_f0, 0x7A);
+        func_802D0154(&sp40, 0.0f, 0x7A);
         sp70[0] = sp3C;
         sp70[1] = sp38;
         sp70[2] = sp34;

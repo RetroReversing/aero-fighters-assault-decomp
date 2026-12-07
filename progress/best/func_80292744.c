@@ -5,11 +5,10 @@ s32 func_80292744(void *arg0, s32 arg1)
   s32 var_v1;
   void *var_t0;
   void *var_t0_2;
-  temp_v0 = arg1 & 0xFFFFFF;
   var_v1 = 0;
-  if ((*((s32 *) (((char *) arg0) + 4))) == temp_v0)
+  if ((*((s32 *) (((char *) arg0) + 4))) == (temp_v0 = arg1 & 0xFFFFFF))
   {
-    *((s32 *) (((char *) arg0) + 0xAC4)) = arg1;
+    shared_tail_1: *((s32 *) (((char *) arg0) + 0xAC4)) = arg1;
     return 1 & 0xFF;
   }
   var_t0 = arg0;
@@ -37,8 +36,7 @@ s32 func_80292744(void *arg0, s32 arg1)
 
   if (temp_v0 == (*((s32 *) (((char *) var_t0_2) + 0x28C))))
   {
-    *((s32 *) (((char *) arg0) + 0xAC4)) = arg1;
-    return 1 & 0xFF;
+    goto shared_tail_1;
   }
   var_t0_2 = ((unsigned char *) var_t0_2) + 4;
   if (var_a3 == 0xC)

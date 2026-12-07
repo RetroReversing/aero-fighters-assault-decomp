@@ -28,6 +28,7 @@ extern s32 D_8025C3A4;
 extern u16 D_80280BD8;
 
 s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 arg5, M2C_UNK *arg6, u8 *arg7, void *arg8) {
+    s32 *__g_D_80280BD8 = &D_80280BD8;
     s32 sp98[16];
     M2C_UNK sp110;
     M2C_UNK32 sp10C;
@@ -40,20 +41,18 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
     f32 spF0;
     f32 spEC;
     f32 spE8;
-    s16 spE6;
-    s16 spE4;
+    s16 spE4[2];
     s16 spE0;
     s16 spDE;
     M2C_UNK *var_a0;
     f32 *temp_a1_2;
-    s16 temp_t6;
     s16 temp_v0_2;
     s16 temp_v0_4;
     s16 temp_v1;
     s16 var_v0;
     s16 var_v0_2;
     s16 var_v0_3;
-    s32 temp_a1;
+    
     s32 temp_a2;
     s32 temp_s1;
     s32 temp_s2;
@@ -78,7 +77,7 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
     sp100 = arg5;
     func_8022A4F4(&sp110, &sp104, &sp104);
     func_8022A4F4(&sp110, &spF8, &spF8);
-    spE6 = (s16) D_8025C398;
+    spE4[1] = (s16) D_8025C398;
     if (M2C_FIELD(arg8, u8 *, 0x11) & 2) {
         temp_v0 = func_80219B84(sp104, sp108, sp10C, spF8, spFC, sp100, arg7 + 8, &spEC, &spE8, &spE0, &spDE);
         spF7 = temp_v0;
@@ -97,8 +96,8 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
             temp_t9 = D_8025C398 + 1;
             D_8025C398 = temp_t9;
             var_s1_2 = temp_t9;
-            if (temp_t9 >= (s32) D_80280BD8) {
-                func_80231C58(temp_t9, "DB_NQUERIES", &D_80280BD8);
+            if (temp_t9 >= (s32) (*__g_D_80280BD8)) {
+                func_80231C58(temp_t9, "DB_NQUERIES", __g_D_80280BD8);
                 var_s1_2 = D_8025C398 - 1;
                 D_8025C398 = var_s1_2;
             }
@@ -111,42 +110,43 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
         temp_t7 = D_8025C398 + 1;
         var_s1 = temp_t7;
         D_8025C398 = temp_t7;
-        if (temp_t7 >= (s32) D_80280BD8) {
-            func_80231C58(temp_t7, "DB_NQUERIES", &D_80280BD8);
+        if (temp_t7 >= (s32) (*__g_D_80280BD8)) {
+            func_80231C58(temp_t7, "DB_NQUERIES", __g_D_80280BD8);
             var_s1 = D_8025C398 - 1;
             D_8025C398 = var_s1;
         }
-        return (s16) (var_s1 - spE6);
+        return (s16) (var_s1 - spE4[1]);
     }
     do {
         temp_v0_2 = var_v0_2 + 1;
         (&sp98[0])[var_v0_2] = -1;
         var_v0_2 = temp_v0_2;
     } while (temp_v0_2 < 0x10);
-    spE4 = 0;
+    spE4[0] = 0;
     var_a0 = &D_80000000;
     if ((s32) M2C_FIELD(arg7, u8 *, 4) > 0) {
+      s16 temp_t6;
         do {
-            var_s4 = M2C_FIELD((M2C_FIELD(arg7, s32 *, 0) + (spE4 * 0x10)), s32 *, 0xC) | (s32) var_a0;
+            var_s4 = M2C_FIELD((M2C_FIELD(arg7, s32 *, 0) + (spE4[0] * 0x10)), s32 *, 0xC) | (s32) var_a0;
 loop_19:
             temp_a2 = *(s32 *)var_s4;
-            temp_t0 = *(s32 *)var_s4;
             temp_v0_3 = temp_a2 & 0xFF000000;
+            temp_t0 = *(s32 *)var_s4;
             if (temp_v0_3 == 0xB8000000) {
-            temp_t6 = spE4 + 1;
-            spE4 = temp_t6;
+            temp_t6 = spE4[0] + 1;
+            spE4[0] = temp_t6;
         }
             else {
                 temp_t1 = M2C_FIELD(arg8, s32 *, 0);
                 if (temp_v0_3 == 0x04000000) {
-                    temp_a1 = ((s32) (temp_a2 & 0xF00000) >> 0x14) + 1;
+                    temp_v0_3 = ((s32) (temp_a2 & 0xF00000) >> 0x14) + 1;
                     var_v0_3 = 0;
-                    if (temp_a1 > 0) {
+                    if (temp_v0_3 > 0) {
                         do {
                             temp_v0_4 = var_v0_3 + 1;
                             (&(&sp98[0])[var_v0_3])[(s32) (temp_a2 & 0xF0000) >> 0x10] = var_v0_3 + ((u32) ((temp_t0 - temp_t1) + 0x80000000) >> 4);
                             var_v0_3 = temp_v0_4;
-                        } while (temp_v0_4 < temp_a1);
+                        } while (temp_v0_4 < temp_v0_3);
                         var_a0 = (M2C_UNK *)0x80000000;
                     } else {
                         goto block_29;
@@ -166,8 +166,8 @@ loop_19:
                         func_8022A4F4(arg6, temp_a1_2, temp_a1_2);
                         temp_t3 = D_8025C398 + 1;
                         D_8025C398 = temp_t3;
-                        if (temp_t3 >= (s32) D_80280BD8) {
-                            func_80231C58(temp_t3, "DB_NQUERIES", &D_80280BD8);
+                        if (temp_t3 >= (s32) (*__g_D_80280BD8)) {
+                            func_80231C58(temp_t3, "DB_NQUERIES", __g_D_80280BD8);
                             D_8025C398 -= 1;
                         }
                     }
@@ -178,7 +178,7 @@ block_29:
             }} while (temp_t6 < (s32) M2C_FIELD(arg7, u8 *, 4));
     }
     var_v0 = -1;
-    temp_v1 = D_8025C398 - spE6;
+    temp_v1 = D_8025C398 - spE4[1];
     if (temp_v1 != 0) {
         var_v0 = temp_v1;
     }

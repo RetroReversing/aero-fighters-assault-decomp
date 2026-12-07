@@ -27,7 +27,6 @@ extern M2C_UNK D_80327B44;
 void func_802DA1B0(u8 *arg0) {
     f32 sp2C;
     f32 sp28;
-    f32 sp24;
     void *sp20;
     f32 temp_fv0;
     s32 var_v0;
@@ -42,9 +41,9 @@ void func_802DA1B0(u8 *arg0) {
     temp = (s32) temp_v0;
     } while (0);
     if (temp > 0) {
-        temp_t7 = M2C_FIELD(arg0, u8 *, 0x24);
+        
         M2C_FIELD(arg0, u8 *, 0x6C) = 0U;
-        switch (temp_t7) {
+        switch ((M2C_FIELD(arg0, u8 *, 0x24))) {
         case 1:
             func_802D9C80(arg0);
             func_802D9FEC(arg0);
@@ -74,6 +73,7 @@ void func_802DA1B0(u8 *arg0) {
         }
         var_v0 = M2C_FIELD(arg0, s32 *, 0x20);
         if (var_v0 >= 0x5DC) {
+      f32 sp24;
             temp_a0 = arg0 + 0x2C;
             sp2C = M2C_FIELD(arg0, f32 *, 0x5C);
             sp28 = M2C_FIELD(arg0, f32 *, 0x60);

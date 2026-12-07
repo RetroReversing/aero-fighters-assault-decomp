@@ -28,15 +28,14 @@ void func_8028EF24(u8 *arg0) {
     var_s2 = arg0;
     do {
         if ((*(u8 *)((s8 *)var_s2 + 0x1DB)) != 0) {
-            var_s1 = (*(s16 *)((s8 *)var_s2 + 0x1A4));
+            do { do { do { do { var_s1 = (*(s16 *)((s8 *)var_s2 + 0x1A4)); } while (0); } while (0); } while (0); } while (0);
             if ((*(s16 *)((s8 *)var_s2 + 0x1D8)) >= 0) {
                 var_s0 = 0;
                 do {
                     if ((*(u8 *)((s8 *)var_s2 + 0x1DA)) != 0) {
-                        if ((*(s16 *)((s8 *)(arg0 + (((var_s4 * 29) << 1)) + var_s0) + 0x1A8)) != 0x5F) {
+                        do { if ((*(s16 *)((s8 *)(arg0 + (((var_s4 * 29) << 1)) + var_s0) + 0x1A8)) != 0x5F) {
                             func_8028EEC0(arg0, var_s1, (*(s16 *)((s8 *)var_s2 + 0x1A6)), (*(s16 *)((s8 *)(var_s2 + var_s0) + 0x1A8)));
-                        }
-                        var_s1 += 8;
+                        } var_s1 += 8; } while (0);
                     } else {
                         func_8028EEAC(arg0, var_s1, (*(s16 *)((s8 *)var_s2 + 0x1A6)), (*(s16 *)((s8 *)(var_s2 + var_s0) + 0x1A8)));
                         var_s1 += 0x10;

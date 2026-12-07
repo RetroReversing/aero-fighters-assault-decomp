@@ -138,7 +138,7 @@ void func_8020292C(u8 arg0)
     {
       var_s2 = &D_80256DC0;
       loop_15:
-      func_802011D0(D_802521D4, var_s0, (u8) var_a2);
+      func_802011D0(D_802521D4, var_s0);
 
       temp_v0 = D_80256DE4 + ((*((u8 *) var_s2)) * 0xB4);
       temp_s1 = ((__repair_record_temp_v0 *) temp_v0)->field_88 + ((__repair_record_temp_v0 *) temp_v0)->field_A4;

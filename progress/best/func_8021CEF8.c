@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021CD80(f32, M2C_UNK *, u32);         /* extern */
-M2C_UNK func_80220534(f32, M2C_UNK *, u32);         /* extern */
+M2C_UNK func_8021CD80(f32);         /* extern */
+M2C_UNK func_80220534(f32);         /* extern */
 M2C_UNK func_80231A24(); /* extern */
 extern void *D_8024E710;
 extern M2C_UNK D_80253480;
@@ -33,7 +33,6 @@ void func_8021CEF8(u32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_UNK *var_v1;
     M2C_UNK *var_v1_2;
     f32 temp_fs0;
-    f32 temp_fs0_2;
     s32 temp_s0;
     s32 temp_s0_10;
     s32 temp_s0_11;
@@ -68,7 +67,7 @@ loop_3:
         } else {
             if ((s32) var_s0 & 2) {
                 var_s0 += 0xA;
-                var_v1 = var_s0 - 0x28;
+                var_v1 = var_s0 - 0xA;
             } else {
                 var_s0 = ((s32) ((s8 *) var_s0 + 7) & ~7) + 8;
                 var_v1 = var_s0;
@@ -79,7 +78,7 @@ loop_3:
         if ((temp_fs0 > 1.0f) || (temp_fs0 < 0.0f)) {
             func_80231A24(&D_802534A4, temp_a1, 0.0, (f64) temp_fs0);
         } else {
-            func_80220534(temp_fs0, &D_80253504, temp_a1);
+            func_80220534(temp_fs0);
             if (temp_fs0 == 0.0f) {
                 M2C_FIELD(temp_s1, s8 *, 0x1C) = 0;
             } else {
@@ -103,13 +102,13 @@ loop_3:
             }
             var_v0_2 = var_v1_2;
         }
-        temp_fs0_2 = (f32) M2C_FIELD(var_v0_2, f64 *, -8);
-        if ((temp_fs0_2 > 1.0f) || (temp_fs0_2 < 0.0f)) {
-            func_80231A24(&D_802534D0, temp_a1, 0.0, (f64) temp_fs0_2);
+        temp_fs0 = (f32) M2C_FIELD(var_v0_2, f64 *, -8);
+        if ((temp_fs0 > 1.0f) || (temp_fs0 < 0.0f)) {
+            func_80231A24(&D_802534D0, temp_a1, 0.0, (f64) temp_fs0);
         } else {
-            M2C_FIELD(temp_s1, f32 *, 0x3C) = temp_fs0_2;
+            M2C_FIELD(temp_s1, f32 *, 0x3C) = temp_fs0;
             M2C_FIELD(temp_s1, M2C_UNK **, 0x40) = &D_8025C400;
-            func_8021CD80(temp_fs0_2, &D_80253504, temp_a1);
+            func_8021CD80(temp_fs0);
         }
         goto loop_3;
     case 4:
@@ -145,6 +144,7 @@ loop_3:
         var_s0 = temp_s0_13 + 4;
         M2C_FIELD(temp_s1, s8 *, 3) = (s8) *(s32 *)temp_s0_13;
         goto loop_3;
+    case 0:
     default:
         func_80231A24(&D_80253504, temp_a1);
         goto loop_3;

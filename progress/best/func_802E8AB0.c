@@ -40,11 +40,11 @@ void func_802E8AB0(void *arg0, s32 arg1) {
             temp_v0 = 1;
         }
     } else {
-        temp_v0 = 2;
+        
     }
-    func_802CEF48(0, (*(s32 *)((s8 *)arg0 + 0xF8)), (*(s32 *)((s8 *)arg0 + 0xFC)), (*(s32 *)((s8 *)arg0 + 0x100)), &sp34, &sp30);
+    func_802CEF48((temp_v0 = 2, 0), (*(s32 *)((s8 *)arg0 + 0xF8)), (*(s32 *)((s8 *)arg0 + 0xFC)), (*(s32 *)((s8 *)arg0 + 0x100)), &sp34, &sp30);
     math_mtx4Identity(&sp38);
-    sp68 = (*(volatile s32 *)((s8 *)arg0 + 0xF8));
+    sp68 = (*(s32 *)((s8 *)arg0 + 0xF8));
     sp6C = (*(volatile s32 *)((s8 *)arg0 + 0xFC));
     sp70 = (*(s32 *)((s8 *)arg0 + 0x100));
     func_802D0154(&sp38, sp34, 0x7A);

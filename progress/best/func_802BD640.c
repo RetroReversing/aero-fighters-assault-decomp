@@ -81,6 +81,7 @@ void func_802BD640(u8 *arg0, M2C_UNK *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     f32 var_fa0;
     f32 var_ft4;
     f32 var_fv0;
+f32 __repair_var_fv0_2;
     f32 var_fv1;
     s32 temp_a0;
     s32 temp_a0_2;
@@ -128,7 +129,9 @@ void func_802BD640(u8 *arg0, M2C_UNK *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     sp34C = func_802AED5C(M2C_FIELD(arg0, s32 *, 0x2E8));
     sp348 = func_802AED10(M2C_FIELD(arg0, s32 *, 0x2E8));
     if (M2C_FIELD(arg0, u8 *, 0xF1C) == 0) {
-        temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
+        M2C_UNK *temp;
+        temp = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
+        temp_v0 = temp;
         M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_v0, s16 *, 0x60) + arg0, &sp2E4);
         func_802CF03C(0, &sp2A0, &sp29C, &sp298);
         temp_fv0 = sp31C - sp298;
@@ -223,11 +226,10 @@ void func_802BD640(u8 *arg0, M2C_UNK *arg1, M2C_UNK arg2, M2C_UNK arg3) {
         } else if (temp_v0_6 == 4) {
             if (M2C_FIELD(arg0, u8 *, 0x291) != 0) {
                 var_ft4 = M2C_FIELD(arg0, f32 *, 0x2A0) - (sp34C * 5.0f);
-                goto block_41;
-            }
+                M2C_FIELD(arg0, f32 *, 0x2A0) = var_ft4;
+            } else
             if (M2C_FIELD(arg0, f32 *, 0x2A8) < sp348) {
                 var_ft4 = M2C_FIELD(arg0, f32 *, 0x2A0) + (sp34C * 5.0f);
-block_41:
                 M2C_FIELD(arg0, f32 *, 0x2A0) = var_ft4;
             }
             if ((M2C_FIELD(arg0, f32 *, 0x2A8) < sp348) && (M2C_FIELD(arg0, u8 *, 0x293) != 0)) {
@@ -322,15 +324,15 @@ block_41:
                 var_fv0 = 0.0f;
             }
             if (var_fv0 > 1.0f) {
-                var_fv0 = 1.0f;
+                __repair_var_fv0_2 = 1.0f;
             }
             if (var_fa0 < 0.0f) {
                 var_fa0 = 0.0f;
             }
-            if (var_fv0 < var_fa0) {
+            if (__repair_var_fv0_2 < var_fa0) {
                 var_fv1 = var_fa0;
             } else {
-                var_fv1 = var_fv0;
+                var_fv1 = __repair_var_fv0_2;
             }
             sp1C4 = var_fv1;
             func_80200B20(M2C_BITWISE(s32, var_fa0), 0, M2C_BITWISE(f32, M2C_FIELD(arg0, s32 *, 0xE0C)), 0x54, var_fv1);

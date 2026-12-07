@@ -20,14 +20,15 @@ extern void *D_8024E710;
 typedef struct { s32 w0; s32 w1; } CursorRec8;
 extern CursorRec8 *D_80273B90;
 
+typedef struct { unsigned char field_0; unsigned char field_1; unsigned char field_2; unsigned char pad_3[61]; int field_40; } __repair_record_temp_s0;
 void func_8021D44C(s32 arg0, s32 arg1) {
     s32 sp34[3];
-    s32 temp_t1;
-    s32 temp_t6;
+    s32 var_s7;
+    s32 var_ra;
     s32 temp_t7;
     s32 temp_t8;
-    s32 var_ra;
-    s32 var_s7;
+    s32 temp_t6;
+    s32 temp_t1;
     void *temp_s0;
     CursorRec8 *temp_v0;
     CursorRec8 *temp_v0_10;
@@ -71,9 +72,8 @@ void func_8021D44C(s32 arg0, s32 arg1) {
     CursorRec8 *temp_v0_9;
     s32 temp;
 
+    do { temp_s0 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x14) + (arg1 * 4)); } while (0);
     temp_v0 = D_80273B90++;
-    temp = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x14) + (arg1 * 4));
-    temp_s0 = temp;
     temp_v0->w0 = 0xE7000000;
     temp_v0->w1 = 0;
     temp_v0_2 = D_80273B90++;
@@ -102,7 +102,7 @@ void func_8021D44C(s32 arg0, s32 arg1) {
     temp_v0_9->w0 = 0xBA001402;
     temp_v0_10 = D_80273B90++;
     temp_v0_10->w0 = 0xFD100000;
-    temp_v0_10->w1 = (s32) (M2C_FIELD(temp_s0, s32 *, 0x40) + 0x80000000);
+    temp_v0_10->w1 = (s32) (((__repair_record_temp_s0*)temp_s0)->field_40 + 0x80000000);
     temp_v0_11 = D_80273B90++;
     temp_v0_11->w1 = 0;
     temp_v0_11->w0 = 0xE8000000;
@@ -123,7 +123,7 @@ void func_8021D44C(s32 arg0, s32 arg1) {
     temp_v0_16->w0 = 0xBA000E02;
     temp_v0_17 = D_80273B90++;
     temp_v0_17->w0 = 0xF8000000;
-    temp_v0_17->w1 = (s32) ((M2C_FIELD(temp_s0, u8 *, 0) << 0x18) | (M2C_FIELD(temp_s0, u8 *, 1) << 0x10) | (M2C_FIELD(temp_s0, u8 *, 2) << 8) | 0xFF);
+    temp_v0_17->w1 = (s32) ((((__repair_record_temp_s0*)temp_s0)->field_0 << 0x18) | (*((unsigned char *)((char *)temp_s0 + 1)) << 0x10) | (((__repair_record_temp_s0*)temp_s0)->field_2 << 8) | 0xFF);
     temp_v0_18 = D_80273B90++;
     temp_v0_18->w1 = 0x3C1841C8;
     temp_v0_18->w0 = 0xB900031D;
@@ -133,11 +133,11 @@ void func_8021D44C(s32 arg0, s32 arg1) {
     temp_v0_20 = D_80273B90++;
     temp_v0_20->w0 = 0xF5500000;
     temp_v0_20->w1 = 0x07088290;
-    sp34[0] = 0x3FE200;
-    sp34[1] = 0x3FE980;
-    sp34[2] = 0x3FF100;
     var_ra = 0x3FF880;
     var_s7 = 0;
+    sp34[2] = 0x3FF100;
+    sp34[1] = 0x3FE980;
+    sp34[0] = 0x3FE200;
     do {
         temp_v0_21 = D_80273B90++;
         temp_t1 = 0xF0 - var_s7;
@@ -146,15 +146,14 @@ void func_8021D44C(s32 arg0, s32 arg1) {
         temp_v0_22 = D_80273B90++;
         temp_v0_22->w1 = 0x073BF01A;
         temp_v0_22->w0 = 0xF3000000;
-        temp_v0_23 = D_80273B90++;
-        temp_t7 = (temp_t1 - 3) * 4;
-        temp_v0_23->w1 = (s32) ((temp_t7 & 0xFFF) | 0x01000000);
+        do { temp_v0_23 = D_80273B90++; } while (0);
+        temp_v0_23->w1 = (s32) ((((temp_t1 - 3) * 4) & 0xFFF) | 0x01000000);
         temp_v0_23->w0 = (s32) (((temp_t1 * 4) & 0xFFF) | 0xE44FC000);
         temp_v0_24 = D_80273B90++;
         temp_v0_24->w1 = 0;
         temp_v0_24->w0 = 0xB4000000;
-        temp_v0_25 = D_80273B90++;
         var_s7 += 0xC;
+        temp_v0_25 = D_80273B90++;
         var_ra -= 0x1E00;
         temp_v0_25->w1 = 0x04000400;
         temp_v0_25->w0 = 0xB3000000;
@@ -167,7 +166,7 @@ void func_8021D44C(s32 arg0, s32 arg1) {
         temp_v0_28 = D_80273B90++;
         temp_t8 = (temp_t1 - 6) * 4;
         temp_v0_28->w1 = (s32) ((temp_t8 & 0xFFF) | 0x01000000);
-        temp_v0_28->w0 = (s32) ((temp_t7 & 0xFFF) | 0xE44FC000);
+        temp_v0_28->w0 = (s32) ((((temp_t1 - 3) * 4) & 0xFFF) | 0xE44FC000);
         temp_v0_29 = D_80273B90++;
         temp_v0_29->w1 = 0;
         temp_v0_29->w0 = 0xB4000000;

@@ -21,33 +21,34 @@ s32 func_80234880(s32, s32); /* matched callee */
 s32 func_80223840(s32);                             /* extern */
 s32 func_80223B30(s32, M2C_UNK *, s32 *, M2C_UNK, s32, s32); /* extern */
 u64 func_8022B5E0(s32, M2C_UNK);                    /* extern */
-M2C_UNK func_80231A24(M2C_UNK *, s32, s32);         /* extern */
+M2C_UNK func_80231A24(M2C_UNK *, s32);         /* extern */
 extern M2C_UNK D_8032B518;
 
 void func_80313D8C(u8 *arg0, s16 arg1) {
-    s32 sp88;
-    M2C_UNK sp7C;
-    s32 sp74;
+  s32 sentinel_const0 = 6;
+  s32 sentinel_const1 = 6;
     u32 sp6C;
-    s16 temp_s6;
+    s32 sp74;
+    M2C_UNK sp7C;
+    s32 sp88;
+    int temp_s6 ;
     s32 temp_a0;
-    s32 temp_a0_2;
+    s16 temp_a0_2;
     s32 temp_a2;
     s32 temp_t1;
     s32 temp_t4;
-    s32 temp_v0;
     s32 var_s0;
     s32 var_s0_2;
     u32 temp_v1;
-    u32 temp_v1_2;
+    
     u8 *var_s1;
     u8 *var_s1_2;
     u8 *var_s4;
     void *var_s5;
 
-    temp_v0 = func_80223840(func_80234880((s32) arg1, 2));
-    sp88 = temp_v0;
-    if (func_80223B30(temp_v0, &sp7C, &sp74, 0x47415445, 0, 0) == 0x47415445) {
+    var_s0_2 = func_80223840(func_80234880((s32) arg1, 2));
+    sp88 = var_s0_2;
+    if (func_80223B30(var_s0_2, &sp7C, &sp74, 0x47415445, 0, 0) == 0x47415445) {
         temp_v1 = (u32) func_8022B5E0(sp74, 2);
         temp_a0 = sp74 + 2;
         temp_s6 = (s16) temp_v1;
@@ -56,18 +57,18 @@ void func_80313D8C(u8 *arg0, s16 arg1) {
             var_s4 = arg0;
             sp74 = temp_a0;
 loop_3:
-            temp_v1_2 = (u32) func_8022B5E0(sp74, 2);
-            temp_a2 = temp_v1_2 << 0x10;
-            temp_a0_2 = temp_v1_2 << 0x10;
+            temp_a0 = (u32) func_8022B5E0(sp74, 2);
+            temp_a2 = temp_a0 << 0x10;
+            temp_a0_2 = temp_a0;
             sp74 += 2;
             temp_t1 = temp_a2 >> 0x10;
-            temp_t4 = temp_a0_2 >> 0x10;
+            temp_t4 = temp_a0_2;
             M2C_FIELD(M2C_FIELD(var_s4, M2C_UNK **, 0x550), s8 *, 0x18) = (s8) temp_t4;
             if (temp_t4 != 0) {
                 var_s0 = 0;
                 if (temp_t4 != 1) {
                     if (temp_t4 != 2) {
-                        func_80231A24(&D_8032B518, temp_t1, temp_t1);
+                        func_80231A24(&D_8032B518, temp_t1);
                         return;
                     }
                     func_802238F0(sp88);
@@ -81,19 +82,24 @@ loop_3:
                     var_s1 += 4;
                     M2C_FIELD(var_s1, u32 *, -4) = (u32) sp6C;
                     sp74 += 4;
-                } while (var_s0 != 6);
+                } while (var_s0 != sentinel_const1);
                 goto block_15;
             }
             var_s1_2 = M2C_FIELD(var_s4, M2C_UNK **, 0x550);
             var_s5 = ((temp_s6 - 1) * 4) + arg0;
             var_s0_2 = 0;
-            do {
+            loop_goto_1:
+            {
                 sp6C = (u32) func_8022B5E0(sp74, 4);
                 var_s0_2 += 1;
                 var_s1_2 += 4;
                 M2C_FIELD(var_s1_2, u32 *, -4) = (u32) sp6C;
                 sp74 += 4;
-            } while (var_s0_2 != 6);
+            }
+            if (var_s0_2 != sentinel_const0)
+            {
+                goto loop_goto_1;
+            }
 block_15:
             var_s4 += 4;
             if ((u32) var_s4 >= (u32) var_s5) {

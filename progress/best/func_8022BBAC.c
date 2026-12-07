@@ -13,7 +13,7 @@ void func_8022BBAC(s32 arg0, s32 arg1)
     temp_a1 = arg1 - arg0;
     if (D_80275E74 >= 0x14)
     {
-      func_80231A24(D_80254198);
+      func_80231A24(arg0, D_80254198);
       return;
     }
     if (func_8022B2F4() != 0)

@@ -16,7 +16,7 @@ void func_8021F1B0(void)
   s32 __repair_operand;
   int __repair_constant = 0xFF;
   s32 temp_t6;
-  short temp_t8;
+  s32 temp_t8;
   s32 var_a0;
   void *temp_v0;
   void *temp_v0_2;
@@ -56,10 +56,9 @@ void func_8021F1B0(void)
   {
     do
     {
-      temp_t8 = var_a0 * 0x10;
       var_a0 += 1;
       __repair_operand = *((s32 *) (((char *) (&D_80271B50)) + 4));
-      temp_v0_2 = __repair_operand + temp_t8;
+      temp_v0_2 = __repair_operand + (var_a0 * 0x10);
       *((s16 *) (((char *) temp_v0_2) + 0)) = 0;
       *((s16 *) (((char *) temp_v0_2) + 2)) = 0;
       *((s16 *) (((char *) temp_v0_2) + 4)) = 0;
@@ -68,7 +67,7 @@ void func_8021F1B0(void)
       *((s16 *) (((char *) temp_v0_2) + 0xA)) = 0;
       *((s8 *) (((char *) temp_v0_2) + 0xC)) = __repair_constant;
       *((s8 *) (((char *) temp_v0_2) + 0xD)) = __repair_constant;
-      *((s8 *) (((char *) temp_v0_2) + 0xE)) = 0xFF;
+      *((u8 *) (((char *) temp_v0_2) + 0xE)) = 0xFF;
       *((s8 *) (((char *) temp_v0_2) + 0xF)) = 0xFF;
     }
     while (var_a0 < ((s32) (*((u16 *) (((char *) (&D_80280BC0)) + 0x24)))));

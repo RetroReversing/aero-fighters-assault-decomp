@@ -19,7 +19,8 @@ f32 func_8022AA40(f32);                             /* extern */
 M2C_UNK func_802331C0(void *);                      /* extern */
 extern f32 D_80255190;
 
-void func_80232FE0(u8 *arg0, s32 arg1, void *arg2, void *arg3, u16 arg4, u8 arg5) {
+void func_80232FE0(u8 *arg0, s32 arg1, void *arg2, void *arg3, u16 arg4_in, u8 arg5) {
+  u16 arg4;
     int arg4_flag;
 int *__repair_home1 = &arg1;
 
@@ -35,6 +36,8 @@ int *__repair_home1 = &arg1;
     f32 temp_fv1;
     s32 var_s4;
     u8 *var_s0;
+  arg4 = arg4_in;
+  arg4_in = 0;
 
     var_s4 = 0;
     do { arg4_flag = arg4; } while (0);
@@ -50,10 +53,8 @@ int *__repair_home1 = &arg1;
                 temp_fs0 = M2C_FIELD(var_s0, f32 *, 0x1C) - spA4;
                 temp_fs1 = M2C_FIELD(var_s0, f32 *, 0x20) - spA0;
                 temp_fs2 = M2C_FIELD(var_s0, f32 *, 0x24) - temp_fs3;
-                spAC = temp_fs0;
-                spA8 = temp_fs1;
-                func_80218C74((s16) ((s16) arg5 * -1), &spAC, &spA8);
-                if (func_8020802C(arg0 + 0x218, spAC, spA8, temp_fs2, M2C_FIELD(var_s0, f32 *, 0x28)) != 0) {
+                func_80218C74((s16) ((s16) arg5 * -1), (spA4 = temp_fs0, spA8 = temp_fs1, &spA4), &spA8);
+                if (func_8020802C(arg0 + 0x218, spA4, spA8, temp_fs2, M2C_FIELD(var_s0, f32 *, 0x28)) != 0) {
                     temp_fv1 = M2C_FIELD(var_s0, f32 *, 0x28);
                     if ((temp_fv1 / (func_8022AA40((temp_fs0 * temp_fs0) + (temp_fs1 * temp_fs1) + (temp_fs2 * temp_fs2)) + temp_fv1)) < temp_fs4) {
                         func_8022363C(1);

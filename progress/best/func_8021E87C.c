@@ -8,7 +8,7 @@ extern u8 D_8024E76C;
 extern u8 D_8024E770;
 extern f32 D_8024E77C;
 extern f32 D_8024E780;
-extern s32 D_8024E784;
+extern s32 D_8024E784[];
 extern s32 D_8024E78C;
 extern char D_802536D4[];
 extern char D_802710E0[];
@@ -26,13 +26,14 @@ void func_8021E87C(s32 arg0, s32 arg1, u8 *arg2)
   void *temp_s3;
   void *temp_v0;
   u8 *temp_v0_4;
-  __base_D_802710E0 = 0;
-  temp_s3 = *((s32 *) ((*((s32 *) (((char *) D_8024E710) + 0x44))) + (D_8024E784 * 4)));
   temp_v0 = D_802710E0 + (D_8024E78C * 0x4C);
+  __base_D_802710E0 = 0;
+  temp_s3 = *((s32 *) ((*((s32 *) (((char *) D_8024E710) + 0x44))) + (D_8024E784[0] * 4)));
   *((s32 *) (((char *) temp_v0) + 0)) = arg0;
   do
   {
-    temp_a1 = 0xF0 - (arg1 + ((s32) (((f32) (*((s16 *) (((char *) (*((s32 **) (((char *) temp_s3) + 0xC)))) + 0x1C)))) * D_8024E780)));
+    temp_a1 = 0xF0;
+    temp_a1 -= (arg1 + ((s32) (((f32) (*((s16 *) (((char *) (*((s32 **) (((char *) temp_s3) + 0xC)))) + 0x1C)))) * D_8024E780)));
   }
   while (0);
   *((s32 *) (((char *) temp_v0) + 4)) = temp_a1;
@@ -85,9 +86,9 @@ void func_8021E87C(s32 arg0, s32 arg1, u8 *arg2)
     }
     while (var_s1 != var_s7);
   }
-  temp_v0_4 = D_802710E0 + (D_8024E78C * 0x4C);
+  temp_v0_3 = (D_8024E78C * 0x4C); temp_v0_4 = D_802710E0 + temp_v0_3;
   *((s16 *) (((char *) (temp_v0_4 + (var_s7 * 2))) + 0x14)) = -1;
-  *((s32 *) (((char *) temp_v0_4) + 0x48)) = (s32) (*((s32 *) ((*((s32 *) (((char *) D_8024E710) + 0x44))) + (D_8024E784 * 4))));
+  *((s32 *) (((char *) temp_v0_4) + 0x48)) = (s32) (*((s32 *) ((*((s32 *) (((char *) D_8024E710) + 0x44))) + (D_8024E784[0] * 4))));
   if (D_8024E78C >= 0x22)
   {
     func_80231A24(D_802536D4);

@@ -18,9 +18,11 @@ extern f32 m2c_fbits;
 
 extern f32 D_80347704;
 extern s16 D_80348BC2;
+extern u8 D_80347BC8[];
 extern char D_80348BC8[];
 
 void func_8031AC94(void *arg0, s32 arg1) {
+    s16 staged_global0;
     u8 *__base_D_80348BC8;
     s32 __index_D_80348BC8;
     char *var_v1;
@@ -29,9 +31,10 @@ void func_8031AC94(void *arg0, s32 arg1) {
 
     __base_D_80348BC8 = 0;
 
+    staged_global0 = D_80348BC2;
     var_v0 = 0;
-    if (D_80348BC2 > 0) {
-        var_v1 = D_80348BC8;
+    if (staged_global0 > 0) {
+        var_v1 = (D_80347BC8 + 0x1000);
         do {
             if ((s32)arg0 == (s32)M2C_FIELD(var_v1, s32 *, 0)) {
                 s32 var_v0;
@@ -39,7 +42,7 @@ void func_8031AC94(void *arg0, s32 arg1) {
                 var_v0 = 1;
                 __index_D_80348BC8 = D_80348BC2 * 4;
                 __base_D_80348BC8 = D_80348BC8;
-                var_a2 = __base_D_80348BC8 + __index_D_80348BC8;
+                var_a2 = __index_D_80348BC8 + __base_D_80348BC8;
                 M2C_FIELD(var_v1, s32 *, 0) = (s32) M2C_FIELD(var_v1, s32 *, 4);
             } else {
                 var_a2 = (D_80348BC2 * 4) + D_80348BC8;

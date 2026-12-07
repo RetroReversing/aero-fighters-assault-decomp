@@ -58,7 +58,8 @@ s32 func_802893CC(void *arg0, M2C_UNK arg1, f32 arg2) {
             temp_fa1 = temp_fv0 / temp_fa0;
             temp_s1 = (M2C_UNK *)((s8 *)arg0 + 0x88);
             temp_fv1 = temp_fa1 * M2C_FIELD(arg0, f32 *, 0xD0);
-            sp44 = 1.0f + (M2C_FIELD(arg0, f32 *, 0xD4) * arg2);
+            sp44 = 1.0f;
+            sp44 += (M2C_FIELD(arg0, f32 *, 0xD4) * arg2);
             M2C_FIELD(arg0, f32 *, 0xD8) = (f32) (200.0f * temp_fv1);
             sp4C = temp_fa1;
             sp48 = temp_fv1;

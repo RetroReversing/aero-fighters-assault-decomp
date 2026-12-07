@@ -19,7 +19,7 @@ s32 func_802C18E0(f32, f32, f32, f32);
 s32 func_802C1A54(f32, f32, f32, f32);
 s32 func_802C1CE4(f32, f32, void *, f32, f32);
 s32 func_802C1FE8(f32, f32, f32, f32);
-s32 func_802C2048(f32, f32, f32, f32);
+s32 func_802C2048(f32, f32, f32);
 s32 func_802C2410(f32, f32, f32, f32);
 s32 func_802C26D0(f32, f32, f32, f32);
 s32 func_802C2AE8(f32, f32, f32, f32);
@@ -38,13 +38,14 @@ s32 func_802C4200(f32, f32, f32);
 s32 func_802C448C(f32, f32, f32);
 s32 func_802C4624(f32, f32, f32);
 s32 func_802C47AC(f32, f32, f32);
+typedef struct { unsigned char pad_0[4]; unsigned int field_4; unsigned char pad_8[220]; int field_E4; int field_E8; int field_EC; unsigned char pad_F0[4]; float field_F4; int field_F8; unsigned char pad_FC[84]; float field_150; unsigned char pad_154[56]; int field_18C; } __repair_record_arg0;
 void func_802C53E8(void *arg0, f32 arg1, f32 arg2)
 {
   u8 sp1F;
   sp1F = 0;
-  if ((((*((s32 *) (((s8 *) arg0) + 0x18C))) > 0) && (((*((f32 *) (((s8 *) arg0) + 0xF4))) + (*((f32 *) (((s8 *) arg0) + 0x150)))) < arg1)) != 0)
+  if ((((((__repair_record_arg0*)arg0)->field_18C) > 0) && (((((__repair_record_arg0*)arg0)->field_F4) + (((__repair_record_arg0*)arg0)->field_150)) < arg1)) != 0)
   {
-    switch (*((u32 *) (((s8 *) arg0) + 4)))
+    switch (((__repair_record_arg0*)arg0)->field_4)
     {
       case 0x0:
         func_802C18E0(arg1, arg2, arg1, arg2);
@@ -56,31 +57,31 @@ void func_802C53E8(void *arg0, f32 arg1, f32 arg2)
 
       case 0x2:
         func_802C18E0(arg1, arg2, arg1, arg2);
-        *((s32 *) (((s8 *) arg0) + 0x18C)) = (s32) ((*((s32 *) (((s8 *) arg0) + 0x18C))) + 1);
+        ((__repair_record_arg0*)arg0)->field_18C = (s32) ((((__repair_record_arg0*)arg0)->field_18C) + 1);
         func_802C1660(arg1, arg2, arg0, arg1, arg2);
         break;
 
       case 0x3:
         func_802C18E0(arg1, arg2, arg1, arg2);
-        *((s32 *) (((s8 *) arg0) + 0x18C)) = (s32) ((*((s32 *) (((s8 *) arg0) + 0x18C))) + 1);
+        ((__repair_record_arg0*)arg0)->field_18C = (s32) ((((__repair_record_arg0*)arg0)->field_18C) + 1);
         func_802C1CE4(arg1, arg2, arg0, arg1, arg2);
         break;
 
       case 0xA:
-        *((s32 *) (((s8 *) arg0) + 0xE4)) = 1;
+        ((__repair_record_arg0*)arg0)->field_E4 = 1;
         break;
 
       case 0xB:
-        *((s32 *) (((s8 *) arg0) + 0xE4)) = 8;
+        ((__repair_record_arg0*)arg0)->field_E4 = 8;
         break;
 
       case 0xC:
-        *((s32 *) (((s8 *) arg0) + 0xE4)) = 6;
-        *((s32 *) (((s8 *) arg0) + 0xF8)) = 0;
+        ((__repair_record_arg0*)arg0)->field_E4 = 6;
+        ((__repair_record_arg0*)arg0)->field_F8 = 0;
         break;
 
       case 0xD:
-        func_802C2048(arg1, arg2, arg1, arg2);
+        func_802C2048(arg1, arg2, arg1);
         break;
 
       case 0xE:
@@ -92,7 +93,7 @@ void func_802C53E8(void *arg0, f32 arg1, f32 arg2)
         break;
 
       case 0x15:
-        *((s32 *) (((s8 *) arg0) + 0xEC)) = 5;
+        ((__repair_record_arg0*)arg0)->field_EC = 5;
         sp1F = 1;
         break;
 
@@ -105,7 +106,7 @@ void func_802C53E8(void *arg0, f32 arg1, f32 arg2)
         break;
 
       case 0x1E:
-        *((s32 *) (((s8 *) arg0) + 0xE8)) = 4;
+        ((__repair_record_arg0*)arg0)->field_E8 = 4;
         break;
 
       case 0x1F:

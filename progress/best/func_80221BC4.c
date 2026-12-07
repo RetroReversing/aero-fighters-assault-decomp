@@ -28,7 +28,7 @@ M2C_UNK osSendMesg(s32, void *, M2C_UNK);           /* extern */
 M2C_UNK osViBlack(M2C_UNK);                         /* extern */
 M2C_UNK osWritebackDCache(s32, M2C_UNK);            /* extern */
 extern M2C_UNK D_8024C360;
-extern M2C_UNK D_8024E840;
+extern f32 D_8024E840[];
 extern s32 D_8024E858;
 extern s32 D_8024E868;
 extern s32 D_8024E86C;
@@ -60,7 +60,8 @@ void func_80221BC4(void) {
     s32 temp_a0 ; s32 sp20 ;
     s32 temp_v1 ; s32 temp_a0_2 ;
     u8 *temp_v0;
-    u8 *temp_v0_2;
+u8 *__repair_phase_temp_v0;
+    
     void *temp_v0_3;
 
     if (D_8024E86C == 0) {
@@ -72,20 +73,20 @@ void func_80221BC4(void) {
     D_80273B90 = temp_v0 + 8;
     M2C_FIELD(temp_v0, s32 *, 4) = 0;
     M2C_FIELD(temp_v0, s32 *, 0) = 0xE9000000;
-    temp_v0_2 = D_80273B90;
-    D_80273B90 = temp_v0_2 + 8;
-    M2C_FIELD(temp_v0_2, s32 *, 4) = 0;
-    M2C_FIELD(temp_v0_2, s32 *, 0) = 0xB8000000;
-    D_8024E878 = (s32) (D_80273B90 - *(&D_80274390 + (D_8024E874 * 4))) >> 3;
+    __repair_phase_temp_v0 = D_80273B90;
+    D_80273B90 = __repair_phase_temp_v0 + 8;
+    M2C_FIELD(__repair_phase_temp_v0, s32 *, 4) = 0;
+    M2C_FIELD(__repair_phase_temp_v0, s32 *, 0) = 0xB8000000;
+    D_8024E878 = (s32) (D_80273B90 - *((M2C_UNK *)((s8 *)&D_80274390 + (D_8024E874 * 4)))) >> 3;
     if (func_80231C58(D_8024E878, "DL_NELEMENTS", &D_80280BE0) != 0) {
         *(s32 *)0 = (s32)(0);
     }
-    M2C_FIELD(D_802744BC, s32 *, 0xC) = (s32) *(&D_80274380 + (D_8024E874 * 4));
+    M2C_FIELD(D_802744BC, s32 *, 0xC) = (s32) *((M2C_UNK *)((s8 *)&D_80274380 + (D_8024E874 * 4)));
     M2C_FIELD(D_802744BC, s32 *, 0) = 0;
     M2C_FIELD(D_802744BC, M2C_UNK **, 0x50) = &D_80281500;
     M2C_FIELD(D_802744BC, M2C_UNK **, 0x54) = &D_802508F0;
     M2C_FIELD(D_802744BC, s32 *, 8) = 0x53;
-    temp_v0_3 = (D_8024E874 * 0x58) + 0x10 + &D_802744C0;
+    temp_v0_3 = (((D_8024E874 * 11) << 3)) + 0x10 + (u8 *)&D_802744C0;
     M2C_FIELD(temp_v0_3, s32 *, 0) = 1;
     M2C_FIELD(temp_v0_3, s32 *, 4) = 0;
     M2C_FIELD(temp_v0_3, M2C_UNK **, 8) = &func_8024AE70;
@@ -94,7 +95,7 @@ void func_80221BC4(void) {
     M2C_FIELD(temp_v0_3, s32 *, 0x1C) = 0x800;
     M2C_FIELD(temp_v0_3, M2C_UNK **, 0x20) = &D_80275A60;
     M2C_FIELD(temp_v0_3, s32 *, 0x24) = 0x400;
-    M2C_FIELD(temp_v0_3, s32 *, 0x30) = (s32) *(&D_80274390 + (D_8024E874 * 4));
+    M2C_FIELD(temp_v0_3, s32 *, 0x30) = (s32) *((M2C_UNK *)((s8 *)&D_80274390 + (D_8024E874 * 4)));
     M2C_FIELD(temp_v0_3, s32 *, 0x34) = (s32) (D_8024E878 * 8);
     M2C_FIELD(temp_v0_3, M2C_UNK **, 0x38) = &D_80274570;
     M2C_FIELD(temp_v0_3, s32 *, 0x3C) = 0xBA0;
@@ -111,20 +112,20 @@ void func_80221BC4(void) {
         func_80230F68(4);
     }
     D_8024E868 = 1;
-    temp_a0_2 = *(&D_80274380 + ((D_8024E874 ^ 1) * 4));
+    temp_a0_2 = *((M2C_UNK *)((s8 *)&D_80274380 + ((D_8024E874 ^ 1) * 4)));
     if (D_8024E8A8 != NULL) {
         sp20 = temp_a0_2;
         D_8024E8A8(temp_a0_2, D_80274388);
         osWritebackDCache(temp_a0_2, 0x25800);
     }
-    *(&D_8024E840 + (D_8024E874 * 4)) = (f32) func_80207130(0x67);
+    D_8024E840[D_8024E874] = (f32) func_80207130(0x67);
     func_80207210(0x67);
     func_8022D560(0, 0x2A);
     do { D_8024E874 ^= 1; } while (0);
     D_8024E884 = -1;
     temp_v1 = D_8024E874 * 4;
-    D_802744BC = (D_8024E874 * 0x58) + &D_802744C0;
-    D_8024E858 = *(&D_80274380 + temp_v1);
-    D_80273B90 = *(&D_80274390 + temp_v1);
+    D_802744BC = (((D_8024E874 * 11) << 3)) + (u8 *)&D_802744C0;
+    D_8024E858 = *((M2C_UNK *)((s8 *)&D_80274380 + (D_8024E874 * 4)));
+    D_80273B90 = *((M2C_UNK *)((s8 *)&D_80274390 + temp_v1));
     D_8024E87C += 1;
 }

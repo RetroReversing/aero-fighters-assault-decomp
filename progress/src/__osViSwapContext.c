@@ -1,4 +1,4 @@
-void func_802474C0(void) {
+void __osViSwapContext(void) {
     register OSViMode* mode;
     register OSViContext* context;
     u32 origin;

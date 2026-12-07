@@ -65,14 +65,13 @@ void func_802DE408(void *arg0) {
     }
     break;
   }
-  temp_fv0_4 = (*(f32 *)((s8 *)arg0 + 0x2B4));
+  temp = (temp_fv0_4 = (*(f32 *)((s8 *)arg0 + 0x2B4))) * D_80343C08;
   (*(f32 *)((s8 *)arg0 + 0x304)) = 1.5f;
   (*(f32 *)((s8 *)arg0 + 0x2FC)) = 1.5f;
   (*(f32 *)((s8 *)arg0 + 0x3F4)) = 1.5f;
   (*(f32 *)((s8 *)arg0 + 0x3EC)) = 1.5f;
   (*(f32 *)((s8 *)arg0 + 0x300)) = temp_fv0_4;
   (*(f32 *)((s8 *)arg0 + 0x3F0)) = temp_fv0_4;
-  temp = temp_fv0_4 * D_80343C08;
   temp *= 255.0f;
   temp_ft4 = (s32) temp;
   (*(s16 *)((s8 *)arg0 + 0x334)) = (s16) temp_ft4;

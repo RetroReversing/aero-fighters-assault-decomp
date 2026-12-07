@@ -20,22 +20,22 @@ s32 func_80223FC4(s32, s32); /* matched callee */
 void func_802B183C(s32); /* matched callee */
 void func_8030AA50(void *); /* matched callee */
 M2C_UNK func_802CA21C(void *);                      /* extern */
-M2C_UNK func_802CB998(u8);                          /* extern */
+M2C_UNK func_802CB998(u8 *, u8);                          /* extern */
 M2C_UNK func_802CCF54(void *);                      /* extern */
 M2C_UNK func_8030BFA0(M2C_UNK, void *);             /* extern */
 extern M2C_UNK D_8032AA94;
 extern M2C_UNK D_8032AAC8;
 
 s32 func_802CC190(u8 *arg0) {
+    u8 var_a3;
     u8 sp20;
     s32 temp_a0;
     s32 temp_v1;
     s32 var_v0;
     u8 temp_v0;
-    u8 var_a3;
     u8 *var_a1;
 
-    func_802CB998(M2C_FIELD(arg0, u8 *, 0x89));
+    func_802CB998(arg0, M2C_FIELD(arg0, u8 *, 0x89));
     temp_v0 = M2C_FIELD(arg0, u8 *, 0x89);
     if (temp_v0 == 1) {
         var_a3 = M2C_FIELD(arg0, u8 *, 0x1B);

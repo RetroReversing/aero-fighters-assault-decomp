@@ -2,8 +2,9 @@ s32 func_80231A24();
 s32 func_802A5178();
 extern char D_80324C88[];
 extern char D_80324CA8[];
-s32 func_802A2750(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
+s32 func_802A2750(s32 arg0_in, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
 {
+  s32 arg0;
   s32 sp30;
 s32 __repair_phase_sp30;
   u8 sp2F;
@@ -14,13 +15,14 @@ s32 __repair_phase_sp30;
   u8 var_t0;
   void *temp_v1;
   s32 temp;
+  arg0 = arg0_in;
   do
   {
     __repair_phase_sp30 = *arg1;
   }
   while (__repair_phase_sp30 * 0);
   temp = (s32) (*arg1);
-  temp_t6 = arg2 & 0xFF;
+  temp_t6 = arg2;
   var_t0 = 0;
   var_t2 = 0;
   if (temp > 0)
@@ -52,7 +54,7 @@ s32 __repair_phase_sp30;
   {
     __repair_rows:
     {
-      func_80231A24((sp30 = 0, D_80324C88), arg4, __repair_phase_sp30 + 1);
+      func_80231A24((sp30 = 0, D_80324C88), arg4, __repair_phase_sp30 + 1, arg3);
     }
 
     if (0)
@@ -76,7 +78,12 @@ s32 __repair_phase_sp30;
     }
     else
     {
-      *arg1 += 1;
+      {
+          u8 rmw_v;
+          rmw_v = *arg1 + 1;
+          do { } while (0);
+          *arg1 = rmw_v;
+      }
     }
   }
   return var_t2;

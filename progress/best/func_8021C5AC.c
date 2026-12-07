@@ -23,7 +23,7 @@ M2C_UNK func_802230E4();                            /* extern */
 s32 func_80223108(s32);                             /* extern */
 M2C_UNK func_80223648();                            /* extern */
 extern s32 D_8025C3E0;
-extern s32 D_8025C3E4;
+extern s32 D_8025C3E4[];
 extern s32 D_8025C3E8;
 extern s32 D_8025C3F4;
 extern u16 D_8025C3F8;
@@ -38,7 +38,9 @@ extern Gfx *D_80273B90;
 extern s32 D_802744B4;
 extern s32 D_802744B8;
 
-void func_8021C5AC(u8 *arg0, void *arg1, s32 arg2) {
+void func_8021C5AC(u8 *arg0, void *arg1, u8 arg2) {
+s32 __repair_operand;
+
     void *sp74;
     s32 sp44;
     M2C_UNK (*temp_v0)(s32);
@@ -75,7 +77,8 @@ void func_8021C5AC(u8 *arg0, void *arg1, s32 arg2) {
         func_80223648();
     }
     var_s4 = 0;
-    temp_t9 = M2C_FIELD(arg1, s32 *, 8) + ((arg2 & 0xFF) * 8);
+    __repair_operand = M2C_FIELD(arg1, s32 *, 8);
+    temp_t9 = (char *)__repair_operand + (((u8)arg2) * 8);
     sp74 = temp_t9;
     var_v1 = M2C_FIELD(temp_t9, u8 *, 4);
     var_s6 = 0;
@@ -111,26 +114,26 @@ loop_6:
         temp_s2 = *(s32 *)(M2C_FIELD(arg0, s32 *, 4) + (M2C_FIELD(temp_s3, u8 *, 5) * 2));
         temp_s0 = temp_s2 * 4;
         if (*(s32 *)(D_8025C3E8 + temp_s0) != 0) {
-            if (var_s6 == 0) {
+            switch (var_s6){case 0:{
                 var_s1 = 6;
-            } else {
+            }break;default:{
                 var_s1 = 4;
-            }
+            }break;}
             gRawWords(D_80273B90++, ((var_s1 & 0xFF) << 0x10) | 0x01000000 | 0x40, *(s32 *)(D_8025C3E8 + temp_s0));
         } else {
             *(s32 *)(D_802744B8 + (D_802744B4 * 4)) = (temp_s2 * 4) + D_8025C3E8;
             D_802744B4 += 1;
             if (var_s6 == 0) {
-                *(s32 *)(D_8025C3E8 + temp_s0) = func_80223108(D_8025C3E4 + (temp_s2 << 6));
+                *(s32 *)(D_8025C3E8 + temp_s0) = func_80223108(D_8025C3E4[0] + (temp_s2 << 6));
             } else {
-                *(s32 *)(D_8025C3E8 + temp_s0) = func_80222F30(D_8025C3E4 + (temp_s2 << 6), 1);
+                *(s32 *)(D_8025C3E8 + temp_s0) = func_80222F30(D_8025C3E4[0] + (temp_s2 << 6), 1);
             }
         }
         var_s4 += 1;
         if (var_s5 != 0) {
             var_s0_2 = 0;
             if (M2C_FIELD(temp_s3, u8 *, 0x20) != 0) {
-                func_802219B8(D_8025C3E4 + (temp_s2 << 6));
+                func_802219B8(D_8025C3E4[0] + (temp_s2 << 6));
             }
             if ((s32) M2C_FIELD(temp_s3, u8 *, 4) > 0) {
                 do {

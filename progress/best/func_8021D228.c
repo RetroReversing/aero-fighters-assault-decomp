@@ -6,7 +6,6 @@ void func_8021D228(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 *var_s0;
   register f32 *temp_t4;
-  f32 temp_fv0;
   s32 temp_s0;
   f32 var_fv1;
   s32 temp_s0_10;
@@ -42,11 +41,10 @@ void func_8021D228(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
   switch (temp_a1)
   {
     case 3:
-      temp_fv0 = *((f32 *) (((char *) temp_s1) + 0x18));
       temp_s0_2 = ((s32) (((s8 *) var_s0) + 3)) & (~3);
-      if (temp_fv0 != 0.0f)
+      if ((*((f32 *) (((char *) temp_s1) + 0x18))) != 0.0f)
     {
-      var_fv1 = (*((f32 *) (((char *) temp_s1) + 0x14))) / temp_fv0;
+      var_fv1 = (*((f32 *) (((char *) temp_s1) + 0x14))) / (*((f32 *) (((char *) temp_s1) + 0x18)));
     }
     else
     {

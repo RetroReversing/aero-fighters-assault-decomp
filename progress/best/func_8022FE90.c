@@ -22,27 +22,32 @@ extern void *D_8024E710;
 extern M2C_UNK D_80254B4C;
 extern M2C_UNK D_80254B74;
 
-void func_8022FE90(s32 arg1) {
+void func_8022FE90(s32 arg1_in) {
+  s32 arg1;
+char *__repair_addr;
+
     s32 temp_a0;
     u16 *temp_v0;
     void *temp_v1;
+  arg1 = arg1_in;
+  arg1_in = 0;
 
     temp_v0 = func_8022FB4C();
     if (temp_v0 != NULL) {
         if (arg1 == 0xFFFF) {
-            goto block_7;
+            { *temp_v0 = (u16) arg1; return; }
         }
-        temp_a0 = M2C_FIELD(D_8024E710, s32 *, 0x1C);
-        temp_v1 = *(s32 *)(temp_a0 + (arg1 * 4));
+        temp_v1 = *(s32 *)((temp_a0 = M2C_FIELD(D_8024E710, s32 *, 0x1C)) + (arg1 * 4));
         if (temp_v1 == NULL) {
             func_80231A24(&D_80254B4C, arg1);
             return;
         }
-        if (M2C_FIELD(M2C_FIELD(temp_v1, M2C_UNK **, 8), u8 *, 4) != M2C_FIELD(M2C_FIELD(*(s32 *)(temp_a0 + (*temp_v0 * 4)), M2C_UNK **, 8), u8 *, 4)) {
+__repair_addr = (char *)(M2C_FIELD(temp_v1, M2C_UNK **, 8));
+
+        if (M2C_FIELD(__repair_addr, u8 *, 4) != M2C_FIELD(M2C_FIELD(*(s32 *)(temp_a0 + (*temp_v0 * 4)), M2C_UNK **, 8), u8 *, 4)) {
             func_80231A24(&D_80254B74, arg1);
             return;
         }
-block_7:
         *temp_v0 = (u16) arg1;
     }
 }

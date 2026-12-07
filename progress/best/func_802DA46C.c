@@ -20,7 +20,6 @@ int __repair_literal;
     f32 sp54[2];
     f32 temp_fs0;
     f32 temp_fs1;
-    s32 temp_t8;
     s32 var_s0;
     u8 *temp_v0;
     u8 *var_a0;
@@ -50,10 +49,9 @@ loop_4:
             }
         }
         var_a0 = M2C_FIELD(arg0, u8 **, 0x70);
-        temp_t8 = (var_s0 + 1) & 0xFF;
-        var_s0 = temp_t8;
-        if (temp_t8 >= (s32) *var_a0) {
-            goto __shared_return_0;
+        var_s0 = (var_s0 + 1) & 0xFF;
+        if (var_s0 >= (s32) *var_a0) {
+            return 0;
         }
         goto loop_4;
     }

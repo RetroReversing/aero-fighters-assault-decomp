@@ -18,36 +18,36 @@ extern f32 m2c_fbits;
 
 void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 void func_80302558(s32, void *, s32); /* matched callee */
-M2C_UNK func_803207A4(f32, void *, M2C_UNK);        /* extern */
-M2C_UNK func_803208E4(); /* extern */
-extern void *D_803246D4;
+void func_803208E4(u8 *, s32, s32); /* matched callee */
+M2C_UNK func_803207A4(f32, u8 *, M2C_UNK);          /* extern */
+extern s32 D_803246D4;
 extern s32 D_8033E63C;
 
 u8 func_8029E9BC(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     u8 sp2F;
     void *sp20;
     s32 var_v1;
-    s32 var_v1_2;
-    void *temp_a0;
-    void *temp_v0;
+    
     u8 *var_a0;
     u8 *var_v0;
+    void *temp_a0;
+    void *temp_v0;
 
     sp2F = 1;
-    temp_a0 = arg0 + 0x80;
+    temp_a0 = (void *) ((s32) arg0 + (0x80));
     sp20 = temp_a0;
     func_8022A0D0(temp_a0, 0.0f, M2C_FIELD(arg0, f32 *, 0x100) * arg2, 0.0f);
     if (M2C_FIELD(arg0, f32 *, 0x58) < M2C_FIELD(arg0, f32 *, 0x5C)) {
         func_803207A4(arg2, arg0, 0);
-        func_803208E4(arg0, NULL, sp20);
+        func_803208E4(arg0, 0, (s32) sp20);
         sp2F = 0;
     }
     func_80302558(D_8033E63C + 0x8F4, arg0 + 0x64, (s32) sp20);
-    var_v1 = 2;
-    var_v0 = arg0 + 8;
+    /*__repair_loop_weight*/do {do {do { var_v1 = 2; } while (0);} while (0);} while (0);
+    var_v0 = (void *) ((s32) arg0 + (8));
 loop_3:
     if (M2C_FIELD(var_v0, f32 *, 0x2F0) < M2C_FIELD(arg0, f32 *, 0x5C)) {
-        M2C_FIELD((arg0 + var_v1), s8 *, 0x2EC) = 1;
+        M2C_FIELD(&arg0[var_v1], s8 *, 0x2EC) = 1;
     } else {
         var_v1 -= 1;
         var_v0 -= 4;
@@ -55,19 +55,19 @@ loop_3:
             goto loop_3;
         }
     }
-    var_v1_2 = 0;
+    var_v1 = 0;
     var_a0 = arg0;
-    do {
-        temp_v0 = arg0 + (var_v1_2 * 4);
+    do { do {
+        temp_v0 = (void *) ((s32) arg0 + ((var_v1 * 4)));
         if (M2C_FIELD(var_a0, u8 *, 0x2EC) != 0) {
             M2C_FIELD(temp_v0, f32 *, 0x308) = (f32) (M2C_FIELD(temp_v0, f32 *, 0x308) + arg2);
         }
-        var_v1_2 += 1;
+        var_v1 += 1;
         var_a0 += 1;
-    } while (var_v1_2 != 3);
+    } while (var_v1 != 3); } while (0);
     M2C_FIELD(arg0, f32 *, 0x5C) = (f32) (M2C_FIELD(arg0, f32 *, 0x5C) + arg2);
-    if (D_803246D4 != NULL) {
-        func_803208E4(*(void **)&arg2, arg0, D_803246D4, sp20);
+    if (D_803246D4 != 0) {
+        func_803208E4(arg0, D_803246D4, (s32) sp20);
     }
     return sp2F;
 }

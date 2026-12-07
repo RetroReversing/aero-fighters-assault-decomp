@@ -33,7 +33,7 @@ M2C_UNK func_8022149C(f32 *);                       /* extern */
 M2C_UNK func_80221B2C(M2C_UNK *);                   /* extern */
 M2C_UNK func_8022337C();                            /* extern */
 M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
-M2C_UNK func_8022A848(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, f32); /* extern */
+M2C_UNK func_8022A848(M2C_UNK *, f32, f32, f32, f32); /* extern */
 extern M2C_UNK D_803263F4;
 extern M2C_UNK D_80326404;
 extern M2C_UNK D_80326418;
@@ -54,15 +54,15 @@ void func_802ABF54(void *arg0, u8 arg1) {
     s32 unkspBF;
     s32 unkspBB;
     s32 spB8[2];
-    M2C_UNK sp70;
-    f32 sp30;
+    s32 sp70[16];
+    s32 sp30[16];
     s32 temp_a0;
 
     func_8022331C();
-    func_8022A848(&sp70, 0x41800000, 0x43980000, 0x41800000, 224.0f);
-    func_80221B2C(&sp70);
-    math_mtx4Identity(&sp30);
-    func_8022149C(&sp30);
+    func_8022A848(sp70, 16.0f, 304.0f, 16.0f, 224.0f);
+    func_80221B2C(sp70);
+    math_mtx4Identity(sp30);
+    func_8022149C(sp30);
     func_802233EC(0x04C20000);
     func_8021E66C(0);
     if (M2C_FIELD(arg0, u8 *, 0x8DD) == 0) {

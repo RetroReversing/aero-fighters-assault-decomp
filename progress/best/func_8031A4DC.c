@@ -25,8 +25,8 @@ void *func_8031A4DC(void *arg0)
     *((s16 *) (((char *) var_a1) + 0x8A)) = 0;
     *((f32 *) (((char *) var_a1) + 0x48)) = 1;
     *((f32 *) (((char *) var_a1) + 0x60)) = (f32) (*__base_D_803476A0);
-    *((f32 *) (((char *) var_a1) + 0x64)) = (f32) (*__base_D_803476A0);
     *((f32 *) (((char *) var_a1) + 0x44)) = 1.0f;
+    *((f32 *) (((char *) var_a1) + 0x64)) = (f32) (*__base_D_803476A0);
     *((f32 *) (((char *) var_a1) + 0x5C)) = 0.0f;
     *((f32 *) (((char *) var_a1) + 0xA8)) = 0.0f;
     *((f32 *) (((char *) var_a1) + 0x94)) = 0.0f;

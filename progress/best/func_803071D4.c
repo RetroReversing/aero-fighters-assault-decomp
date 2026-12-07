@@ -20,9 +20,10 @@ M2C_UNK func_802C5364(void *, M2C_UNK, M2C_UNK, M2C_UNK *, f32); /* extern */
 M2C_UNK func_802C53E8(void *, M2C_UNK, M2C_UNK);    /* extern */
 f32 func_80318194(void *);                          /* extern */
 
-void func_803071D4(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+void func_803071D4(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2) {
+  u8 * arg0;
     M2C_UNK sp58;
-    void *sp4C;
+    
     void *sp48;
     void *sp44;
     void *sp40;
@@ -34,6 +35,9 @@ void func_803071D4(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *temp_a0_5;
     void *temp_a0_6;
     void *temp_v0;
+    { long long phantom_wide = 0; }
+  arg0 = arg0_in;
+  arg0_in = 0;
 
     if (M2C_FIELD(arg0, u8 *, 0x47C) == 0) {
         temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
@@ -41,18 +45,26 @@ void func_803071D4(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         temp_fs2 = func_80318194(arg0);
         temp_a0 = arg0 + 0xC78;
         if (M2C_FIELD(arg0, u8 *, 0x47D) != 0) {
+void *sp4C;
+
             sp4C = temp_a0;
             func_802C5364(temp_a0, arg1, arg2, &sp58, temp_fs2);
             func_802C53E8(sp4C, arg1, arg2);
         }
         temp_a0_2 = arg0 + 0xAE4;
         if (M2C_FIELD(arg0, u8 *, 0x47E) != 0) {
+void *sp4C;
+
             sp4C = temp_a0_2;
             func_802C5364(temp_a0_2, arg1, arg2, &sp58, temp_fs2);
             func_802C53E8(sp4C, arg1, arg2);
         }
         temp_a0_3 = arg0 + 0x494;
         if (M2C_FIELD(arg0, u8 *, 0x47F) != 0) {
+void *sp4C;
+u8 *temp;
+
+            temp = arg0 + 0x950;
             sp4C = temp_a0_3;
             func_802C5364(temp_a0_3, arg1, arg2, &sp58, temp_fs2);
             temp_a0_4 = arg0 + 0x628;
@@ -61,7 +73,7 @@ void func_803071D4(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
             temp_a0_5 = arg0 + 0x7BC;
             sp44 = temp_a0_5;
             func_802C5364(temp_a0_5, arg1, arg2, &sp58, temp_fs2);
-            temp_a0_6 = arg0 + 0x950;
+            temp_a0_6 = temp;
             sp40 = temp_a0_6;
             func_802C5364(temp_a0_6, arg1, arg2, &sp58, temp_fs2);
             func_802C53E8(sp4C, arg1, arg2);

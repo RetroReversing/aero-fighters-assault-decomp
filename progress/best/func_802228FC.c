@@ -65,7 +65,7 @@ void func_802228FC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     temp_a2 = (*(s16 *)((char *)(arg0) + 2)) - temp_v0_4;
     temp_a3 = (*(s16 *)((char *)(arg0) + 6)) - ((*(s16 *)((char *)(arg0) + 4)));
     (*(s16 *)((char *)(arg0) + 0x18)) = (s16) ((temp_v0_4 + (temp_a2 >> 1)) * 4);
-    (*(s16 *)((char *)(arg0) + 0x10)) = (s16) (temp_a2 * 2);
+    (*(s16 *)((char *)(arg0) + 0x10)) = (s16) (temp_a2 + (temp_a2 * 1));
     (*(s16 *)((char *)(arg0) + 0x16)) = 0;
     (*(s16 *)((char *)(arg0) + 0x12)) = (s16) (temp_a3 * 2);
     (*(s16 *)((char *)(arg0) + 0x1E)) = 0;

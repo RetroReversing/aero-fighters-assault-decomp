@@ -25,7 +25,7 @@ void func_8020D790(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
   f32 sp9C;
   f32 sp90;
   register void *temp_s0;
-  temp_fv0 = (1.0f - arg5) * arg2;
+  do { do { temp_fv0 = (1.0f - arg5) * arg2; } while (0); } while (0);
   temp_fv1 = (1.0f - arg6) * arg3;
   temp_fs4 = (arg7 * arg7) * arg7;
   sp98 = temp_fv0;
@@ -55,12 +55,12 @@ void func_8020D790(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
       {
         var_ft2 += 4294967296.0f;
       }
-      func_80209914(var_ft1 / 255.0f, var_ft4 / 255.0f, var_ft2 / 255.0f, &spBC, &spB8, &spB4);
+      do { func_80209914(var_ft1 / 255.0f, var_ft4 / 255.0f, var_ft2 / 255.0f, &spBC, &spB8, &spB4); } while (0);
       if ((*((u16 *) (((char *) temp_s0) + 6))) != 0)
       {
         var_fv0 = (arg7 * spB4) + arg4;
         var_fa1 = (arg6 * spB8) + arg3;
-        var_fa0 = (arg5 * spBC) + temp_fv0;
+        do { var_fa0 = (arg5 * spBC) + temp_fv0; } while (0);
       }
       else
       {

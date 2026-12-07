@@ -35,14 +35,14 @@ void func_802E8C80(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
 
     temp_s1 = arg0 + 0xC;
     M2C_FIELD(arg0, s16 *, 0x80) = (s16) arg8;
-    copy_matrix(temp_s1);
+    copy_matrix(temp_s1, arg1);
     func_802CF148(temp_s1, &sp4C, &sp4C, &sp4C, &sp48, &sp44, &sp40);
     func_802D0154(temp_s1, -sp40, 0x79);
     copy_matrix(arg0 + 0x88, temp_s1);
     copy_matrix(arg0 + 0xC8, temp_s1);
-    M2C_FIELD(arg0, f32 *, 0x84) = arg2;
     M2C_FIELD(arg0, f32 *, 0x10C) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x54) = arg3;
+    M2C_FIELD(arg0, f32 *, 0x84) = arg2;
     M2C_FIELD(arg0, f32 *, 0x5C) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x58) = arg5;
     M2C_FIELD(arg0, s32 *, 0x4C) = arg6;
@@ -52,9 +52,9 @@ void func_802E8C80(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
     M2C_FIELD(arg0, s32 *, 0x11C) = 0;
     M2C_FIELD(arg0, s32 *, 0x120) = 0xFF;
     M2C_FIELD(arg0, s32 *, 0x124) = 0xFF;
+    M2C_FIELD(arg0, s32 *, 0x60) = arg7;
     M2C_FIELD(arg0, s32 *, 0x128) = 0xFF;
     M2C_FIELD(arg0, f32 *, 0x110) = 0.5f;
-    M2C_FIELD(arg0, s32 *, 0x60) = arg7;
     if (M2C_FIELD(arg0, s16 *, 0x80) == 3) {
         temp_v0 = func_8021BA90();
         M2C_FIELD(arg0, s32 *, 4) = temp_v0;

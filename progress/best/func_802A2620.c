@@ -26,14 +26,14 @@ s32 func_802A2620(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
       temp_v1 = *((s32 *) (arg0 + (((u32) var_t0) * 4)));
       if ((temp_v1 != NULL) && ((*((u8 *) (((char *) temp_v1) + 0x349))) == 0))
       {
-        sp2F = (var_t0 & 0xFFFF) & 0xFFFF;
+        sp2F = var_t0 & (0xFFFF & 0xFFFF);
         var_t2 = 1;
       }
       else
       {
         sp30 = (var_t0 + 1) & 0xFF;
         var_t0 = (u8) sp30;
-        if (sp30 < temp_t1)
+        if (sp30 < (*arg1))
         {
           continue;
         }
@@ -56,7 +56,7 @@ s32 func_802A2620(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
   }
   else
   {
-    temp_a0 = arg0 + (var_t0 * 4);
+    temp_a0 = (void *)(arg0); temp_a0 = (void *)((char *)temp_a0 + (s32)((var_t0 * 4)));
     sp24 = temp_a0;
     func_802A5104(temp_a0);
     temp_t6 = *temp_a0;

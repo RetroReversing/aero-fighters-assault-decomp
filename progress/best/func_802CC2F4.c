@@ -29,8 +29,11 @@ extern M2C_UNK D_80348B50;
 extern M2C_UNK D_80348B58;
 extern M2C_UNK D_80348B70;
 
-s32 func_802CC2F4(void *arg0) {
+s32 func_802CC2F4(void *arg0_in) {
+  void * arg0;
     u8 var_v0;
+  arg0 = arg0_in;
+  arg0_in = 0;
 
     func_802CB998(1);
     if ((func_80223FC4(0, 0x1000) != 0) || (func_80223FC4(0, 0x8000) != 0)) {

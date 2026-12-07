@@ -47,16 +47,14 @@ void func_8022BE80(void)
     var_s4 = temp_v0;
     switch (temp_v0)
     {
-      case 1:
-
-      case 4:
-        break;
-
       case 0:
-        *((s16 *) var_s2) = 1;
         break;
 
       case 10:
+        *((s16 *) var_s2) = 1;
+        return;
+
+      case 11:
         func_80231A24(D_80254258, __repair_phase_temp_v0, func_80238B90(temp_s0_2));
         if (func_80238B90(temp_s0_2) != 0xA)
       {
@@ -77,7 +75,7 @@ void func_8022BE80(void)
       }
         break;
 
-      case 11:
+      case 1: case 4:
         *((s16 *) var_s2) = 2;
         if (func_8024AA84(D_80280C58, temp_s0_2, __repair_phase_temp_v0) != 0)
       {
@@ -86,20 +84,6 @@ void func_8022BE80(void)
         break;
 
       default:
-
-      case 2:
-
-      case 3:
-
-      case 5:
-
-      case 6:
-
-      case 7:
-
-      case 8:
-
-      case 9:
         func_80231A24(D_80254280, var_s4);
         break;
 

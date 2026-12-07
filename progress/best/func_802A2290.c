@@ -81,7 +81,7 @@ s32 func_802A2290(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
   }
   else
   {
-    temp_a0 = arg0 + (var_t0 * 4);
+    temp_a0 = (void *)(arg0); temp_a0 = (void *)((char *)temp_a0 + (s32)((var_t0 * 4)));
     func_802A4FA8(temp_a0);
     temp_t6 = *temp_a0;
     var_t2 = temp_t6;

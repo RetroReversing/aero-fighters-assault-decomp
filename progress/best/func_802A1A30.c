@@ -4,10 +4,10 @@ extern char D_80324970[];
 extern char D_80324990[];
 s32 func_802A1A30(s32 arg0, u8 *arg1, volatile unsigned char arg2, u8 *arg3, s32 arg4)
 {
+    s32 kc_;
   s32 *sp24;
   register u8 sp2F;
   s32 sp30;
-  s32 __repair_phase_sp30;
   s32 *temp_a0;
   int temp_t6;
   int __repair_phase_temp_t6;
@@ -29,7 +29,8 @@ s32 func_802A1A30(s32 arg0, u8 *arg1, volatile unsigned char arg2, u8 *arg3, s32
     loop_1:
     temp_v1 = *((s32 *) (arg0 + (((u32) var_t0) * 4)));
 
-    if ((temp_v1 != NULL) && ((*((u8 *) (((char *) temp_v1) + 0x18))) == 0))
+    kc_ = 0;
+    if ((temp_v1 != NULL) && ((*((u8 *) (((char *) temp_v1) + 0x18))) == kc_))
     {
       sp2F = var_t0;
       var_t2 = 1;
@@ -72,7 +73,7 @@ s32 func_802A1A30(s32 arg0, u8 *arg1, volatile unsigned char arg2, u8 *arg3, s32
     sp30 = __repair_phase_temp_v1_2_b1;
     if (__repair_phase_temp_v1_2_b1 == 0)
     {
-      __repair_phase_sp30 = __repair_phase_temp_v1_2_b1; temp_t6 = 0;
+      s32 __repair_phase_sp30 = __repair_phase_temp_v1_2_b1; temp_t6 = 0;
       sp30 = __repair_phase_sp30;
       func_80231A24(D_80324990, 4, arg4);
     }

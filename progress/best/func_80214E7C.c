@@ -33,6 +33,10 @@ extern M2C_UNK D_80280BC0;
 extern M2C_UNK D_80280BD8;
 
 s32 func_80214E7C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
+char *__repair_addr;
+
+    f32 __repair_fzero = 0.0f;
+
     f32 temp_fa1;
     f32 temp_fv0;
     f32 temp_fv0_2;
@@ -40,7 +44,6 @@ s32 func_80214E7C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 *arg4, s32 *arg5, 
     f32 temp_fv1_2;
     f32 var_fs0;
     s32 temp_a0;
-    s32 temp_t3;
     s32 var_s4;
     u16 temp_v0;
     void *temp_s0;
@@ -53,7 +56,7 @@ s32 func_80214E7C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 *arg4, s32 *arg5, 
     var_s4 = 0;
     if ((s32) M2C_FIELD(&D_80280BC0, u16 *, 0x26) > 0) {
 loop_2:
-        temp_s0 = (var_s4 * 0x24) + D_8025C3E0;
+        temp_s0 = (((var_s4 * 9) << 2)) + D_8025C3E0;
         temp_v0 = M2C_FIELD(temp_s0, u16 *, 0);
         if ((temp_v0 != 0xFFFF) && (M2C_FIELD(temp_s0, u8 *, 8) & 1) && (temp_s2 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x1C) + (temp_v0 * 4)), (temp_s2 != NULL))) {
             temp_fv0 = M2C_FIELD(temp_s0, f32 *, 0xC);
@@ -80,9 +83,11 @@ loop_2:
                     temp_fa1 = M2C_FIELD(temp_s0_2, f32 *, 8);
                     temp_fv1_2 = (M2C_FIELD(temp_s2, f32 *, 0x1C) - func_8022AA40((temp_fv0_2 * temp_fv0_2) + (temp_fv1 * temp_fv1) + (temp_fa1 * temp_fa1), temp_fa1)) / var_fs0;
                     if (temp_fv1_2 < 0.0f) {
-                        *(s32 *)(D_8025C3A0 + (D_8025C398 * 4)) = temp_fv1_2;
+__repair_addr = (char *)(D_8025C3A0 + (D_8025C398 * 4));
+
+                        *(s32 *)(__repair_addr) = temp_fv1_2;
                     } else {
-                        *(s32 *)(D_8025C3A0 + (D_8025C398 * 4)) = 0.0f;
+                        *(s32 *)(D_8025C3A0 + (D_8025C398 * 4)) = __repair_fzero;
                     }
                     temp_a0 = D_8025C398 + 1;
                     D_8025C398 = temp_a0;
@@ -98,9 +103,8 @@ block_14:
             }
         } else {
 block_15:
-            temp_t3 = (var_s4 + 1) & 0xFFFF;
-            var_s4 = temp_t3;
-            if (temp_t3 < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x26)) {
+            var_s4 = (var_s4 + 1) & 0xFFFF;
+            if (var_s4 < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x26)) {
                 goto loop_2;
             }
         }

@@ -27,10 +27,10 @@ void *func_802D4780(void *arg0)
       *((s8 *) (((char *) var_a0) + 0x198)) = 0;
       *((s8 *) (((char *) var_a0) + 0x197)) = 0;
       *((f32 *) (((char *) var_a0) + 0x1AC)) = 0.0f;
+      *((f32 *) (((char *) var_a0) + 0x1BC)) = (f32) D_803430F0;
       *((f32 *) (((char *) var_a0) + 0x1A8)) = 0.0f;
       *((f32 *) (((char *) var_a0) + 0x20)) = 0.0f;
       *((f32 *) (((char *) var_a0) + 0x1A4)) = 0.0f;
-      *((f32 *) (((char *) var_a0) + 0x1BC)) = (f32) D_803430F0;
       *((f32 *) (((char *) var_a0) + 0x1A0)) = (f32) D_803430F4;
       *((f32 *) (((char *) var_a0) + 0x1B0)) = 0.0f;
     }

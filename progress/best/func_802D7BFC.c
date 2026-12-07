@@ -11,7 +11,7 @@ s32 func_802D7BFC(void *arg0, s32 arg1, f32 arg2)
       {
         *((u8 *) (((char *) arg0) + 0x58)) = 0U;
         *((f32 *) (((char *) arg0) + 0x64)) = 0.0f;
-        return 1;
+        return 0;
       }
       while (0);
     }

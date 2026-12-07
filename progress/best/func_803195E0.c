@@ -53,11 +53,9 @@ void *func_803195E0(void *arg0) {
     }
     if (var_v0 != 0) {
         if (M2C_FIELD(arg0, s32 *, 0x14) == 4) {
-            var_v0_2 = D_8032B734;
-            var_s3 = var_v0_2 + 0x4E3C;
+            { u8 *var_v0_2_site_1 = D_8032B734; var_s3 = var_v0_2_site_1 + 0x4E3C; }
         } else {
-            var_v0_2 = D_8032B734;
-            var_s3 = var_v0_2 + 0x365C;
+            { u8 *var_v0_2_site_2 = D_8032B734; var_s3 = var_v0_2_site_2 + 0x365C; }
         }
     } else {
         var_v0_2 = D_8032B734;

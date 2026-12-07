@@ -13,7 +13,7 @@ s32 func_80238E34(s32 arg0, s32 arg1)
   s32 temp_a0;
   s32 temp_v0;
   int temp;
-  u8 temp2;
+  s32 temp2;
   func_8023D604(0);
   __osSiRawStartDma(1, &D_80283970);
   osRecvMesg(arg0, &sp38, 1);
@@ -23,7 +23,7 @@ s32 func_80238E34(s32 arg0, s32 arg1)
   do
   {
     temp_v1 = &(&sp24[0])[arg1];
-    temp_v0 = *((u8 *) (((s8 *) temp_v1) + 2));
+    do { temp_v0 = *((u8 *) (((s8 *) temp_v1) + 2)); } while (0);
     temp = temp_v0 & 1;
     temp_a0 = temp;
   }
@@ -32,8 +32,8 @@ s32 func_80238E34(s32 arg0, s32 arg1)
   {
     return 2;
   }
-  temp2 = *((u8 *) (((s8 *) temp_v1) + 3));
-  if ((temp2 != 0) || (temp_a0 == 0))
+  do { temp2 = *((u8 *) (((s8 *) temp_v1) + 3)); } while (0);
+  if ((((u8) temp2) != 0) || (temp_a0 == 0))
   {
     return 1;
   }

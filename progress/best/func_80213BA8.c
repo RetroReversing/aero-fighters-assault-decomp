@@ -61,9 +61,8 @@ s32 func_80213BA8(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
   void *temp_s5;
   void *temp_t0;
   __repair_addr = (char *) ((*((s32 *) (((char *) D_8024E710) + 4))) + ((*__repair_home0) * 4));
-  temp_t0 = *((s32 *) __repair_addr);
-  spB4 = temp_t0;
-  if (temp_t0 == ((s32) NULL))
+  spB4 = *((s32 *) __repair_addr);
+  if (spB4 == ((s32) NULL))
   {
     func_80231A24(D_80252F8C);
     return 0;
@@ -191,8 +190,8 @@ s32 func_80213BA8(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
                         {
                           *((f32 *) (D_8025C3A0 + (D_8025C398 * 4))) = 0.0f;
                         }
-                        D_8025C398 = temp_t2;
                         temp_t2 = D_8025C398 + 1;
+                        D_8025C398 = temp_t2;
                         if (temp_t2 >= ((s32) D_80280BD8))
                         {
                           do

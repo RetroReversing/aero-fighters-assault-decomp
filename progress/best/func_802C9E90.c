@@ -4,8 +4,10 @@ extern char D_803270A4[];
 extern s32 D_803270BC;
 extern char D_8032AA94[];
 extern char D_8032AAC8[];
-void func_802C9E90(void *arg0)
+void func_802C9E90(void *arg0_in)
 {
+  s32 wide_sum;
+  void * arg0;
   char *var_a1;
   s32 temp_a1;
   s32 var_a2;
@@ -13,6 +15,8 @@ void func_802C9E90(void *arg0)
   s32 var_v1;
   s32 var_t0;
   void *var_a3;
+  arg0 = arg0_in;
+  arg0 = 0;
   *((s8 *) (((char *) arg0) + 0x18)) = 3;
   *((s8 *) (((char *) arg0) + 0x19)) = 0x10;
   *((s8 *) (((char *) arg0) + 0x1A)) = 0x10;
@@ -20,7 +24,8 @@ void func_802C9E90(void *arg0)
   *((s8 *) (((char *) arg0) + 0x1C)) = 0xF;
   *((s32 **) (((char *) arg0) + 0x20)) = D_80327014;
   *((s32 **) (((char *) arg0) + 0x24)) = D_80327014;
-  *((u8 *) (((char *) arg0) + 0x89)) = (u8) ((*((u8 *) (((char *) (*((s32 **) (((char *) arg0) + 0x28)))) + 5))) + 1);
+  wide_sum = (*((u8 *) (((char *) (*((s32 **) (((char *) arg0) + 0x28)))) + 5))) + 1;
+  *((u8 *) (((char *) arg0) + 0x89)) = (u8) wide_sum;
   *((s32 **) (((char *) arg0) + 0x2C)) = D_803270A4;
   if (1)
   {
@@ -43,8 +48,10 @@ void func_802C9E90(void *arg0)
   var_a3 = arg0;
   do
   {
+    int temp;
+    temp = ((*((u8 *) (((char *) arg0) + 0x89))) - 1) & 0xFF;
     var_t0 = 0;
-    temp_a1 = ((*((u8 *) (((char *) arg0) + 0x89))) - 1) & 0xFF;
+    temp_a1 = temp;
     if (temp_a1 == 0)
     {
       var_v1 = *((s32 *) (((s8 *) D_8032AA94) + var_a2));
@@ -59,11 +66,12 @@ void func_802C9E90(void *arg0)
       var_v1 = *((s32 *) (((s8 *) D_8032AA94) + var_a2));
     }
     *((s32 *) (((char *) var_a3) + 0x38)) = var_v1;
-    var_a1 = &D_803270BC;
+    var_a1 = (*(s32 *)((s8 *)D_803270A4 + 0x18));
     loop_7:
     if ((*((s32 *) var_a1)) == var_v1)
     {
       *((*((s32 **) (((char *) arg0) + 0x28))) + var_v0) = var_t0 & 0xFFFFFFFFFFFFFFFFu;
+        var_v0 += 1;
     }
     else
     {
@@ -73,9 +81,8 @@ void func_802C9E90(void *arg0)
       {
         goto loop_7;
       }
+        var_v0 += 1;
     }
-
-    var_v0 += 1;
     var_a2 += 4;
     var_a3 = ((unsigned char *) var_a3) + 4;
   }

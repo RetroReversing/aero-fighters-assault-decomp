@@ -30,10 +30,15 @@ M2C_UNK func_80309A98();                            /* extern */
 M2C_UNK func_80318C1C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80318D84(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-s32 func_802FED98(u8 *arg0, s32 arg1, M2C_UNK arg2, u8 *arg3) {
+s32 func_802FED98(u8 *arg0_in_in, s32 arg1, M2C_UNK arg2, f32 unused_parameter, u8 *arg3) {
+  u8 * arg0_in;
+  u8 * arg0;
     s32 temp_v0_3;
     void *temp_v0;
     void *temp_v0_2;
+  arg0_in = arg0_in_in;
+  arg0 = arg0_in;
+  arg0_in = 0;
 
     func_802FD654();
     func_802FD728(arg0);

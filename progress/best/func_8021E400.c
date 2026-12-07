@@ -23,7 +23,11 @@ M2C_UNK func_8022B460(void *, void *, u32);         /* extern */
 void *func_8022B948(u32, M2C_UNK);                  /* extern */
 extern s32 D_80275230;
 
-void *func_8021E400(s32 arg0) {
+struct __table_10_M2C_UNK_p { char pad[0x10]; M2C_UNK * a[1]; };
+struct __table_10_s32 { char pad[0x10]; s32 a[1]; };
+void *func_8021E400(s32 arg0, f32 unused_parameter) {
+M2C_UNK * __repair_operand;
+
     u32 sp64;
     void *sp60;
     s32 sp54;
@@ -53,8 +57,8 @@ void *func_8021E400(s32 arg0) {
     temp = arg0 * 4;
     temp_v0 = func_80223840(*(s32 *)(D_80275230 + temp));
     var_v0 = func_8022393C(temp_v0, &sp64, &sp60, 1);
-    var_fp = sp54;
     if (var_v0 != 0) {
+        var_fp = sp54;
         do {
             if (var_v0 != 0x4249544D) {
                 if (var_v0 != 0x46524D54) {
@@ -66,7 +70,7 @@ void *func_8021E400(s32 arg0) {
                         }
                     } else {
                         temp_v0_3 = func_8022B948(sp64, 8);
-                        M2C_FIELD((temp_s0 + (var_s2 * 4)), M2C_UNK **, 0x10) = temp_v0_3;
+                        ((struct __table_10_M2C_UNK_p *)(temp_s0))->a[var_s2] = temp_v0_3;
                         func_8022B460(temp_v0_3, sp60, sp64);
                         var_s2 += 1;
                     }
@@ -92,10 +96,11 @@ void *func_8021E400(s32 arg0) {
             var_v1 = 0 * 0x10;
             __repair_rows: {
                 var_a0 += 1;
-                temp_v0_6 = M2C_FIELD(temp_s0, M2C_UNK **, 0xC) + var_v1;
-                temp_t5 = M2C_FIELD(temp_v0_6, s32 *, 8);
+                __repair_operand = M2C_FIELD(temp_s0, M2C_UNK **, 0xC);
+                temp_v0_6 = (void *) ((var_v1) + (s32) __repair_operand);
+                
                 var_v1 += 0x10;
-                M2C_FIELD(temp_v0_6, s32 *, 8) = (s32) M2C_FIELD((temp_s0 + (temp_t5 * 4)), s32 *, 0x10);
+                { s32 __word_first = M2C_FIELD(temp_v0_6, s32 *, 8); M2C_FIELD(temp_v0_6, s32 *, 8) = (s32) ((struct __table_10_s32 *)(temp_s0))->a[__word_first]; }
             }
 if (temp_v0_5 != var_a0) goto __repair_rows;
             if (var_a0 != sp54) {
@@ -103,19 +108,17 @@ if (temp_v0_5 != var_a0) goto __repair_rows;
             }
         } else {
 block_17:
-            var_v1_2 = var_a0 * 0x10;
-            do {
-                temp_v0_7 = M2C_FIELD(temp_s0, M2C_UNK **, 0xC) + var_v1_2;
-                M2C_FIELD(temp_v0_7, s32 *, 8) = (s32) M2C_FIELD((temp_s0 + (M2C_FIELD(temp_v0_7, s32 *, 8) * 4)), s32 *, 0x10);
-                temp_v0_8 = M2C_FIELD(temp_s0, M2C_UNK **, 0xC) + var_v1_2;
-                M2C_FIELD(temp_v0_8, s32 *, 0x18) = (s32) M2C_FIELD((temp_s0 + (M2C_FIELD(temp_v0_8, s32 *, 0x18) * 4)), s32 *, 0x10);
-                temp_v0_9 = M2C_FIELD(temp_s0, M2C_UNK **, 0xC) + var_v1_2;
-                M2C_FIELD(temp_v0_9, s32 *, 0x28) = (s32) M2C_FIELD((temp_s0 + (M2C_FIELD(temp_v0_9, s32 *, 0x28) * 4)), s32 *, 0x10);
-                temp_v0_10 = M2C_FIELD(temp_s0, M2C_UNK **, 0xC) + var_v1_2;
-                temp_t5 = M2C_FIELD(temp_v0_10, s32 *, 0x38);
-                var_v1_2 += 0x40;
-                M2C_FIELD(temp_v0_10, s32 *, 0x38) = (s32) M2C_FIELD((temp_s0 + (temp_t5 * 4)), s32 *, 0x10);
-            } while (var_v1_2 != (sp54 * 0x10));
+            var_a0 = var_a0 * 0x10;
+            loop_1: {
+                temp_v0_7 = M2C_FIELD(temp_s0, s8 **, 0xC) + var_a0;
+                { s32 __word_first = M2C_FIELD(temp_v0_7, s32 *, 8); M2C_FIELD(temp_v0_7, s32 *, 8) = (s32) ((struct __table_10_s32 *)(temp_s0))->a[__word_first]; }
+                M2C_FIELD((M2C_FIELD(temp_s0, M2C_UNK **, 0xC) + var_a0), s32 *, 0x18) = (s32) ((struct __table_10_s32 *)(temp_s0))->a[M2C_FIELD((M2C_FIELD(temp_s0, M2C_UNK **, 0xC) + var_a0), s32 *, 0x18)];
+                M2C_FIELD((M2C_FIELD(temp_s0, M2C_UNK **, 0xC) + var_a0), s32 *, 0x28) = (s32) ((struct __table_10_s32 *)(temp_s0))->a[M2C_FIELD((M2C_FIELD(temp_s0, M2C_UNK **, 0xC) + var_a0), s32 *, 0x28)];
+                temp_v0_10 = M2C_FIELD(temp_s0, M2C_UNK **, 0xC) + var_a0;
+                
+                var_a0 += 0x40;
+                M2C_FIELD(temp_v0_10, s32 *, 0x38) = (s32) ((struct __table_10_s32 *)(temp_s0))->a[M2C_FIELD(temp_v0_10, s32 *, 0x38)];
+            } if (var_a0 != (sp54 * 0x10)) { goto loop_1; }
         }
     }
     return temp_s0;

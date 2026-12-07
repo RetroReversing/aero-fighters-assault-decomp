@@ -28,13 +28,15 @@ M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
 M2C_UNK func_8022342C(M2C_UNK);                     /* extern */
 M2C_UNK func_80223468(M2C_UNK);                     /* extern */
 
-s32 func_8029EB14(u8 *arg0, f32 arg1, f32 arg2, f32 arg3) {
+s32 func_8029EB14(u8 *arg0, f32 arg1, f32 arg2, f32 arg3_in) {
+  f32 arg3;
     f32 *temp_s1;
     f32 temp_fv0;
     f32 temp_fv1;
     s32 temp_ft0;
     s32 temp_ft5;
     s32 temp_s2;
+  arg3 = arg3_in;
 
     M2C_FIELD(arg0, f32 *, 0x2E4) = (f32) (255.0f / arg1);
     if (arg1 < arg2) {

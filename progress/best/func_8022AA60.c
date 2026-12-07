@@ -18,7 +18,7 @@ extern f64 D_80253F40;
 extern f64 D_80253F48;
 extern f32 D_80253F54;
 
-f32 func_8022AA60(f32 arg0) {
+f32 func_8022AA60(f32 arg0, f32 unused_parameter) {
 f64 __repair_operand;
 
     f64 temp_fa0;
@@ -37,14 +37,13 @@ f64 __repair_operand;
         temp_fv1_2 = (f64) arg0;
         if (temp_t6 >= 0xE6) {
             temp_fa0_2 = temp_fv1_2 * temp_fv1_2;
-            return (f32) ((temp_fv1_2 * temp_fa0_2 * (M2C_FIELD(&D_80253F10, f64 *, 8) + (((((M2C_FIELD(&D_80253F10, f64 *, 0x20) * temp_fa0_2) + M2C_FIELD(&D_80253F10, f64 *, 0x18)) * temp_fa0_2) + M2C_FIELD(&D_80253F10, f64 *, 0x10)) * temp_fa0_2))) + temp_fv1_2);
+            return (f32) ((temp_fv1_2 * temp_fa0_2 * ((((((M2C_FIELD(&D_80253F10, f64 *, 0x20) * temp_fa0_2) + M2C_FIELD(&D_80253F10, f64 *, 0x18)) * temp_fa0_2) + M2C_FIELD(&D_80253F10, f64 *, 0x10)) * temp_fa0_2) + M2C_FIELD(&D_80253F10, f64 *, 8))) + temp_fv1_2);
         }
         return arg0;
     }
     if (temp_t6 < 0x136) {
         temp_fv1_3 = (f64) arg0;
-        temp_fv0 = D_80253F38;
-        temp_fv0 *= temp_fv1_3;
+        temp_fv0 = D_80253F38 * temp_fv1_3;
         if (temp_fv0 >= 0.0) {
             var_v0 = (s32) (temp_fv0 + 0.5);
         } else {

@@ -15,7 +15,8 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 f32 func_80316B10(M2C_UNK, M2C_UNK, void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-s32 func_80305A38(void *arg0, M2C_UNK arg1, M2C_UNK arg2, u32 arg3) {
+s32 func_80305A38(void *arg0, M2C_UNK arg1, M2C_UNK arg2_in, u32 arg3) {
+  M2C_UNK arg2;
     f32 sp24;
     s32 sp20;
     f32 temp_fv0;
@@ -24,6 +25,8 @@ s32 func_80305A38(void *arg0, M2C_UNK arg1, M2C_UNK arg2, u32 arg3) {
     f32 temp_fv0_4;
     f32 var_fv0;
     f32 var_fv1;
+  do { arg2 = arg2_in; } while (0);
+  arg2_in = 0;
 
     var_fv1 = 0.0f;
     sp20 = 0;

@@ -32,58 +32,66 @@ void func_802FBC84(void *arg0) {
     s32 var_s3;
 
     sp44 = func_8030A0C8();
-    temp_s0 = func_8030A814(0xA) & 0xFF;
+    temp_s0 = func_8030A814(arg0, 0xA) & 0xFF;
     temp_s3 = func_8030A814(0xB) & 0xFF;
     func_802FBE2C(arg0, 0, 0);
     func_802FBE2C(arg0, 1, 1);
     func_802FBE2C(arg0, 2, 2);
     func_802FBE2C(arg0, 3, 3);
     var_s2 = 4;
-    if (temp_s0 != 0) {
+    if (temp_s0 != 0)
+    {
         func_802FBE2C(arg0, 4, 4);
         var_s2 = 5;
     }
     var_s1 = 6;
-    if (temp_s3 != 0) {
+    var_s1 = 6;
+    if (temp_s3 != 0)
+    {
         
         func_802FBE2C(arg0, 5, var_s2);
         var_s2 += 1;
-    } else {
-        var_s1 = 6;
     }
-    switch (sp44) {
+    switch (sp44)
+    {
     case 0:
         sp34 = 0;
         break;
     case 1:
         var_s3 = 1;
-block_15:
         sp34 = var_s3;
         break;
     case 2:
     case 9:
         var_s3 = 2;
-        goto block_15;
+        sp34 = var_s3;
+        break;
     case 3:
         var_s3 = 3;
-        goto block_15;
+        sp34 = var_s3;
+        break;
     case 4:
     case 8:
         var_s3 = 4;
-        goto block_15;
+        sp34 = var_s3;
+        break;
     case 5:
     case 10:
         var_s3 = 5;
-        goto block_15;
+        sp34 = var_s3;
+        break;
     case 6:
     case 7:
     case 11:
         var_s3 = 6;
-        goto block_15;
+        sp34 = var_s3;
+        break;
     }
     var_s0 = 0;
-    if (sp34 > 0) {
-        do {
+    if (sp34 > 0)
+    {
+        do
+        {
             func_802FBE2C(arg0, var_s1, var_s2);
             var_s0 += 1;
             var_s1 += 1;

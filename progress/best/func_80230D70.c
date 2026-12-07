@@ -21,6 +21,14 @@ s32 osViSetSpecialFeatures();
 extern char D_119530[];
 extern char D_66C970[];
 extern char D_8024E5A0[];
+extern char data_8024E5A0[];
+extern char data2_8024E5A0[];
+extern char data_80287430[];
+extern char data2_80287430[];
+extern char data_80256D70[];
+extern char data2_80256D70[];
+extern char data_802000A0[];
+extern char data2_802000A0[];
 extern s32 D_802508F8;
 extern char D_80254D54[];
 extern char D_80254D58[];
@@ -39,8 +47,8 @@ extern s32 D_80283520;
 extern s32 D_80283524;
 extern char D_803233C0[];
 extern char D_80349530[];
-extern s32 func_802000A0;
-extern s32 func_80287430;
+extern char func_802000A0[];
+extern char func_80287430[];
 s32 func_80230D70(s32 arg0)
 {
   func_80231A24(D_80254D54);
@@ -50,9 +58,9 @@ s32 func_80230D70(s32 arg0)
   func_80231A24(D_80254E10);
   func_80231A24(D_80254E38, 0x14);
   func_80231A24(D_80254E60);
-  func_80231A24(D_80254EA8, (&func_80287430) - ((s32) (&func_802000A0)), D_8024E5A0 - (((s32) ((0, &func_802000A0))) & 0xFFFFFFFFFFFFFFFF), D_80256D70 - ((s32) (&D_8024E5A0)), (&func_80287430) - ((s32) (&D_80256D70)));
-  func_80231A24(D_80254EE0, D_80349530 - ((s32) (&func_80287430)), D_803233C0 - ((s32) (&func_80287430)));
-  func_80231A24(D_80254F04, D_66C970 - ((s32) (&D_119530)), D_119530, D_66C970);
+  func_80231A24(D_80254EA8, func_80287430 - func_802000A0, data_8024E5A0 - data_802000A0, data_80256D70 - D_8024E5A0, data2_80287430 - D_80256D70);
+  func_80231A24(D_80254EE0, D_80349530 - func_80287430, D_803233C0 - func_80287430);
+  func_80231A24(D_80254F04, D_66C970 - D_119530, D_119530, D_66C970);
   osViSetSpecialFeatures(0x40);
   D_80283524 = 0;
   func_8022AF68();
@@ -80,4 +88,3 @@ s32 func_80230D70(s32 arg0)
   D_802508F8 = 1;
   return arg0;
 }
-

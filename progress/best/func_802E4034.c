@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 void copy_matrix(void *, void *); /* matched callee */
 void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
-void math_mtx4Identity(float *); /* matched callee */
+void math_mtx4Identity(u8 *, float *); /* matched callee */
 f32 func_802AEE88(s32, M2C_UNK32, M2C_UNK32);       /* extern */
-s32 func_802AF29C(s32, f32 *, M2C_UNK *, M2C_UNK, f32, s32, s32); /* extern */
+s32 func_802AF29C(s32, f32 *, M2C_UNK *, f32, f32, s32, s32); /* extern */
 M2C_UNK func_802D0154(f32 *, f32, M2C_UNK);         /* extern */
 extern s32 D_8032B734;
 
@@ -45,10 +45,10 @@ void func_802E4034(u8 *arg0, void *arg1) {
 
     copy_matrix(&sp98, arg1);
     copy_matrix(&sp58, arg1);
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
+    do { temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xC); } while (0);
     temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 0xD8);
     func_802D0154(&sp98, -M2C_FIELD(temp_v0, f32 (**)(void *), 0x6C)(M2C_FIELD(temp_v0, s16 *, 0x68) + temp_v1), 0x79);
-    temp_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
+    do { temp_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 0xC); } while (0);
     temp_v0_2 = M2C_FIELD(temp_v1_2, M2C_UNK **, 0xD8);
     func_802D0154(&sp98, -M2C_FIELD(temp_v0_2, f32 (**)(void *), 0x4C)(M2C_FIELD(temp_v0_2, s16 *, 0x48) + temp_v1_2), 0x78);
     func_8022A0D0(&sp98, 200.0f, -300.0f, 75.0f);
@@ -56,7 +56,7 @@ void func_802E4034(u8 *arg0, void *arg1) {
     if ((spD0 - temp_fv0) < 50.0f) {
         spD0 = temp_fv0 + 50.0f;
     }
-    temp_v0_3 = func_802AF29C(D_8032B734, &sp98, &sp58, 0, 2.0f, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    temp_v0_3 = func_802AF29C(D_8032B734, &sp98, &sp58, 0.0f, 2.0f, M2C_FIELD(arg0, s32 *, 0x14), 1);
     if ((temp_v0_3 != 0) && (temp_v0_3 != 2)) {
         func_8022A0D0(&sp98, -400.0f, 0.0f, 0.0f);
         temp_fv0_2 = func_802AEE88(D_8032B734, spC8, spCC);
@@ -75,7 +75,7 @@ void func_802E4034(u8 *arg0, void *arg1) {
     sp54 = spC8;
     sp50 = spCC;
     sp4C = spD0;
-    math_mtx4Identity(&sp98);
+    math_mtx4Identity(arg0, &sp98);
     spC8 = sp54;
     spCC = sp50;
     spD0 = sp4C;

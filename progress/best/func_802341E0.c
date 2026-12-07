@@ -37,8 +37,8 @@ void func_802341E0(u8 *arg0, s32 arg1) {
         M2C_FIELD(arg0, s32 *, 0x5C) = 0;
         M2C_FIELD(arg0, s32 *, 0x60) = 0;
     }
-    M2C_FIELD(arg0, u16 *, 0xC) = 0xFFFFU;
     M2C_FIELD(arg0, s32 *, 0x4C) = (s32) M2C_FIELD(var_v1, s32 *, 0x14);
+    M2C_FIELD(arg0, u16 *, 0xC) = 0xFFFFU;
     M2C_FIELD(arg0, s16 *, 4) = (s16) M2C_FIELD(var_v1, s16 *, 6);
     M2C_FIELD(arg0, s16 *, 6) = (s16) M2C_FIELD(var_v1, s16 *, 8);
     M2C_FIELD(arg0, s16 *, 0x1C) = (s16) M2C_FIELD(var_v1, s16 *, 6);
@@ -80,28 +80,32 @@ void func_802341E0(u8 *arg0, s32 arg1) {
         M2C_FIELD(arg0, s32 *, 0x60) = temp_v0_4;
     }
     temp_v0_2 = M2C_FIELD(var_v1, s16 *, 2);
-    if (temp_v0_2 != 0) {
-        var_v0 = arg0 + 0x18;
-        if (temp_v0_2 != 3) {
+    switch (temp_v0_2) {
+        case 0:
             var_v0 = arg0 + 0x18;
-            if (temp_v0_2 != 4) {
-                func_80231A24(D_80255284, (s32) temp_v0_2, arg0);
+            if (M2C_FIELD(var_v1, s16 *, 4) == 0x10) {
                 var_v0 = arg0 + 0x18;
-                M2C_FIELD(var_v0, s16 *, 0x14) = 0x222;
+                { void *__fence_var_v0; do { __fence_var_v0 = var_v0; } while (0); M2C_FIELD(__fence_var_v0, s16 *, 0x14) = 0x222; }
             } else {
-                M2C_FIELD(var_v0, s16 *, 0x14) = 0x200;
+                M2C_FIELD(var_v0, s16 *, 0x14) = 2;
             }
-        } else {
-            M2C_FIELD(var_v0, s16 *, 0x14) = 0x202;
-        }
-    } else {
-        var_v0 = arg0 + 0x18;
-        if (M2C_FIELD(var_v1, s16 *, 4) == 0x10) {
+            break;
+        case 3:
             var_v0 = arg0 + 0x18;
+            M2C_FIELD(var_v0, s16 *, 0x14) = 0x202;
+            break;
+        case 4:
+            var_v0 = arg0 + 0x18;
+            var_v0 = arg0 + 0x18;
+            M2C_FIELD(var_v0, s16 *, 0x14) = 0x200;
+            break;
+        default:
+            var_v0 = arg0 + 0x18;
+            var_v0 = arg0 + 0x18;
+            func_80231A24(D_80255284, (s32) temp_v0_2, arg0);
+            do { var_v0 = arg0 + 0x18; } while (0);
             M2C_FIELD(var_v0, s16 *, 0x14) = 0x222;
-        } else {
-            M2C_FIELD(var_v0, s16 *, 0x14) = 2;
-        }
+            break;
     }
     M2C_FIELD(var_v0, s16 *, 0x10) = 0;
     M2C_FIELD(var_v0, s16 *, 0x12) = 0;

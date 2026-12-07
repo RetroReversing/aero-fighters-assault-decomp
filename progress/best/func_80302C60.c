@@ -12,7 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80302C60(u8 *arg0) {
+void func_80302C60(u8 *arg0_in) {
+  u8 * arg0;
     s32 temp_at;
     s32 temp_lo;
     s32 temp_lo_2;
@@ -28,17 +29,18 @@ void func_80302C60(u8 *arg0) {
     void *temp_v1;
     void *temp_v1_2;
     u8 *temp;
+  arg0 = arg0_in;
 
     var_v1 = 1;
     var_v0 = 1;
-    do {
-        temp = arg0 + (var_v1 * 0x24) + 0x2000;
-        temp_t8 = temp;
+    loop_0: {
+        temp_t8 = (temp = arg0 + (var_v1 * 0x24) + 0x2000);
         temp_lo = var_v0 * 0x24;
         var_v1 = (var_v0 + 1) & 0xFF;
         var_v0 = var_v1;
+        var_v1 = var_v0;
         M2C_FIELD((arg0 + temp_lo), s32 *, 0x2044) = temp_t8;
-    } while (var_v1 < 0x40);
+    } if (var_v1 < 0x40) { goto loop_0; }
     M2C_FIELD(arg0, s32 *, 0x2044) = (s32) (arg0 + 0x2900);
     var_v1_2 = 0;
     var_v0_2 = 0;
@@ -56,9 +58,9 @@ void func_80302C60(u8 *arg0) {
     var_v0_3 = 0;
     do {
         temp_t0 = (var_v0_3 + 1) & 0xFF;
-        temp_at = temp_t0 < 0x40;
+        do { temp_at = temp_t0 < 0x40;
         temp_lo_3 = var_v0_3 * 0x24;
-        var_v0_3 = temp_t0;
+        var_v0_3 = temp_t0; } while (0);
         temp_v1_2 = arg0 + temp_lo_3;
         M2C_FIELD(temp_v1_2, s32 *, 0x202C) = 0;
         M2C_FIELD(temp_v1_2, f32 *, 0x2030) = 1.0f;

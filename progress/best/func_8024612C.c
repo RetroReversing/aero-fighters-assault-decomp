@@ -36,17 +36,17 @@ s32 func_8024612C(void *arg0, u8 *arg1) {
     void *temp_v0_2;
     void *temp_v0_3;
     void *temp_v0_4;
-    char *var_v1;
+    
 
     var_s0 = 0;
-    var_v1 = arg1;
+    var_a0 = arg1;
     /*__repair_hoisted_constant*/do { do {
         var_s0 += 4;
-        (*(s8 *)((s8 *)var_v1 + 0x102)) = 0;
-        (*(s8 *)((s8 *)var_v1 + 0x103)) = 0;
-        (*(s8 *)((s8 *)var_v1 + 0x104)) = 0;
-        var_v1 += 4;
-        (*(s8 *)((s8 *)var_v1 + 0xFD)) = 0;
+        (*(s8 *)((s8 *)var_a0 + 0x102)) = 0;
+        (*(s8 *)((s8 *)var_a0 + 0x103)) = 0;
+        (*(s8 *)((s8 *)var_a0 + 0x104)) = 0;
+        var_a0 += 4;
+        (*(s8 *)((s8 *)var_a0 + 0xFD)) = 0;
     } while (var_s0 != 0x100); } while (0);
     (*(u8 *)((s8 *)arg1 + 0x100)) = 0xFF;
     var_s7 = 0;
@@ -60,8 +60,8 @@ loop_4:
         }
         temp_v0 = func_80245404(arg0, (u16 *) &sp58[0], 0, var_s7 & 0xFF);
         if (temp_v0 != 0) {
-            var_at = var_s1 < 0x80;
             if (temp_v0 != 3) {
+                var_at = var_s1 < 0x80;
                 return temp_v0;
             }
             goto block_11;
@@ -107,6 +107,7 @@ block_17:
         }
         var_s0 = (var_s7 + 1) & 0xFF;
         var_s7 = var_s0;
+        var_s0 = var_s7;
         if (var_s0 >= (s32) (*(u8 *)((s8 *)arg0 + 0x64))) {
             goto block_26;
         }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802C676C(M2C_UNK, void *);               /* extern */
+void *func_802C676C(M2C_UNK);               /* extern */
 M2C_UNK func_802D3CB0(void *);                      /* extern */
 M2C_UNK func_803172C4(void *);                      /* extern */
 extern M2C_UNK D_80346EA0;
@@ -29,15 +29,15 @@ s32 __repair_phase_var_a0;
     u8 *var_a2;
     u8 *var_v1;
     u8 *var_v1_2;
-    u8 *temp;
+    
 
     var_a2 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = func_802C676C(0x380, var_a2), var_a2 = temp_v0, (temp_v0 != NULL))) {
+    if ((arg0 != NULL) || (temp_v0 = func_802C676C(0x380), var_a2 = temp_v0, (temp_v0 != NULL))) {
         arg0 = var_a2;
         func_803172C4(var_a2);
         M2C_FIELD(arg0, M2C_UNK **, 0x1A0) = &D_80346EA0;
-        temp = arg0 + 0x1A4;
-        func_802D3CB0(temp);
+        var_a2 = arg0 + 0x1A4;
+        func_802D3CB0(var_a2);
         var_a2 = arg0;
         __repair_phase_var_a0 = 0;
         var_v1 = var_a2;

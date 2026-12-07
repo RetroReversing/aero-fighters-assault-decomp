@@ -19,6 +19,7 @@ extern s16 D_8027439C;
 extern s16 D_8027439E;
 extern s16 D_802743A0;
 extern s16 D_802743A2;
+typedef struct { unsigned char pad_0[8]; short field_8; short field_A; short field_C; short field_E; } __repair_record_temp_v0;
 void func_80222B90(s32 arg0)
 {
   u8 *temp_a1;
@@ -26,15 +27,15 @@ void func_80222B90(s32 arg0)
   s16 temp;
   temp_v0 = (arg0 << 5) + D_80274398;
   gRawWords(D_80273B90++, 0x03800010, temp_v0 + 0x80000010);
-  gRawWords(D_80273B90++, (0xED000000 | ((((s32) (((f32) (*((s16 *) (((s8 *) temp_v0) + 8)))) * 4.0f)) & 0xFFF) << 0xC)) | (((s32) (((f32) (0xF0 - (*((s16 *) (((s8 *) temp_v0) + 0xE))))) * 4.0f)) & 0xFFF), ((((unsigned short) ((s32) (((f32) (*((s16 *) (((s8 *) temp_v0) + 0xA)))) * 4.0f))) & 0xFFF) << 0xC) | (((s32) (((f32) (0xF0 - (*((s16 *) (((s8 *) temp_v0) + 0xC))))) * 4.0f)) & 0xFFF));
+  gRawWords(D_80273B90++, (0xED000000 | ((((s32) (((f32) (((__repair_record_temp_v0*)temp_v0)->field_8)) * 4.0f)) & 0xFFF) << 0xC)) | (((s32) (((f32) (0xF0 - (((__repair_record_temp_v0*)temp_v0)->field_E))) * 4.0f)) & 0xFFF), ((((unsigned short) ((s32) (((f32) (((__repair_record_temp_v0*)temp_v0)->field_A)) * 4.0f))) & 0xFFF) << 0xC) | (((s32) (((f32) (0xF0 - (((__repair_record_temp_v0*)temp_v0)->field_C))) * 4.0f)) & 0xFFF));
   do
   {
     u8 *temp_a1_2;
-    temp = *((s16 *) (((s8 *) temp_v0) + 8)); D_8027439C = temp;
+    temp = ((__repair_record_temp_v0*)temp_v0)->field_8; D_8027439C = temp;
   }
   while (0);
-  D_8027439E = *((s16 *) (((s8 *) temp_v0) + 0xA));
-  D_802743A0 = *((s16 *) (((s8 *) temp_v0) + 0xC));
-  D_802743A2 = *((s16 *) (((s8 *) temp_v0) + 0xE));
+  D_8027439E = ((__repair_record_temp_v0*)temp_v0)->field_A;
+  D_802743A0 = ((__repair_record_temp_v0*)temp_v0)->field_C;
+  D_802743A2 = ((__repair_record_temp_v0*)temp_v0)->field_E;
 }
 

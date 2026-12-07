@@ -4,16 +4,6 @@ s32 func_80218EAC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
 {
   u16 sp5A;
   u16 sp58;
-  f32 sp50;
-  f32 sp4C;
-  f32 sp40;
-  f32 sp38;
-  f32 temp_fa0;
-  f32 temp_fa1;
-  f32 temp_ft0;
-  f32 temp_ft2;
-  f32 temp_ft4;
-  f32 temp_fv0;
   f32 var_fs0;
   f32 var_fs1;
   f32 var_fs2;
@@ -26,6 +16,7 @@ s32 func_80218EAC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
   s32 var_v0_2;
   u16 var_a0;
   u16 var_a1;
+  f32 temp;
   var_a0 = 0;
   var_a1 = 0;
   if (arg4 < arg6)
@@ -38,8 +29,6 @@ s32 func_80218EAC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     var_ft5 = arg6;
     var_fs0 = arg4;
   }
-  temp_ft2 = arg9 - arg8;
-  temp_fa0 = 0.25f * temp_ft2;
   if (arg5 < arg7)
   {
     var_fs1 = arg5;
@@ -50,44 +39,37 @@ s32 func_80218EAC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     var_fs1 = arg7;
     var_fs2 = arg5;
   }
-  sp50 = temp_ft2;
-  temp_ft4 = 2.0f * temp_fa0;
-  sp38 = -temp_fa0;
-  var_fv0 = sp38;
-  temp_ft0 = arg10 - arg11;
+  temp = arg9 - arg8;
+  var_fv0 = (-(0.25f * temp));
   var_v0 = 0;
-  temp_fa1 = 0.25f * temp_ft0;
-  sp4C = temp_ft0;
-  sp40 = -temp_fa1;
-  var_fv1_2 = sp40;
-  if (var_fv0 <= temp_ft4)
+  var_fv1_2 = (-(0.25f * (arg10 - arg11)));
+  if (var_fv0 <= (2.0f * (0.25f * (arg9 - arg8))))
   {
     loop_7:
-    if ((var_ft5 <= var_fv0) && ((var_fv0 - temp_fa0) <= var_fs0))
+    if ((var_ft5 <= var_fv0) && ((var_fv0 - (0.25f * (arg9 - arg8))) <= var_fs0))
     {
       var_a1 = (var_a1 | ((0x8888 >> var_v0) & 0xFFFF)) & 0xFFFF;
     }
 
-    var_fv0 += temp_fa0;
+    var_fv0 += (0.25f * (arg9 - arg8));
     var_v0 += 1;
-    if ((var_fv0 <= temp_ft4) && (var_v0 != 4))
+    if ((var_fv0 <= (2.0f * (0.25f * (arg9 - arg8)))) && (var_v0 != 4))
     {
       goto loop_7;
     }
   }
-  temp_fv0 = 2.0f * temp_fa1;
   var_v0_2 = 0;
-  if (sp40 <= temp_fv0)
+  if ((-(0.25f * (arg10 - arg11))) <= (2.0f * (0.25f * (arg10 - arg11))))
   {
     loop_13:
-    if ((var_fs1 <= var_fv1_2) && ((var_fv1_2 - temp_fa1) <= var_fs2))
+    if ((var_fs1 <= var_fv1_2) && ((var_fv1_2 - (0.25f * (arg10 - arg11))) <= var_fs2))
     {
       var_a0 = (var_a0 | (0xF000 >> (var_v0_2 * 4))) & 0xFFFF;
     }
 
-    var_fv1_2 += temp_fa1;
+    var_fv1_2 += (0.25f * (arg10 - arg11));
     var_v0_2 += 1;
-    if ((var_fv1_2 <= temp_fv0) && (var_v0_2 != 4))
+    if ((var_fv1_2 <= (2.0f * (0.25f * (arg10 - arg11)))) && (var_v0_2 != 4))
     {
       goto loop_13;
     }
@@ -104,6 +86,6 @@ s32 func_80218EAC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
   }
   sp5A = var_a0;
   sp58 = var_a1;
-  return (((var_a0 & var_a1) & 0xFFFFFFFFFFFFFFFF) & func_802190E8(sp50, sp4C, var_a0, var_a1, arg12, var_fv1, var_ft4)) & 0xFFFF;
+  return (((var_a0 & var_a1) & 0xFFFFFFFFFFFFFFFF) & func_802190E8((arg9 - arg8), (arg10 - arg11), var_a0, var_a1, arg12, var_fv1, var_ft4)) & 0xFFFF;
 }
 

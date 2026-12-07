@@ -42,25 +42,32 @@ void func_802F7844(void *arg0) {
     s32 temp_v0_2;
     s32 var_v0;
     s32 var_v0_2;
-    u8 temp_t6;
 
     func_80309D6C(0, 0, 0, 0x80);
     func_8022331C();
     func_8022342C(0x400000);
     func_802233EC(0x800000);
-    temp_t6 = M2C_FIELD(arg0, u8 *, 4);
-    switch (temp_t6) {
+    
+    switch (M2C_FIELD(arg0, u8 *, 4))
+    {
     case 3:
         func_802EB44C(arg0);
         break;
     case 4:
-        var_v0 = 0;
-        if (D_8032AA80 == 0xC) {
+        if (D_8032AA80 == 0xC)
+        {
             var_v0 = 1;
         }
-        if (var_v0 != 0) {
+        else
+        {
+          var_v0 = 0;
+        }
+        if (var_v0 != 0)
+        {
             func_802F1878(arg0);
-        } else {
+        }
+        else
+        {
             func_802EE150(arg0);
         }
         break;
@@ -71,13 +78,20 @@ void func_802F7844(void *arg0) {
         func_802EC6F8(arg0);
         break;
     case 5:
-        var_v0_2 = 0;
-        if (D_8032AA80 == 0xC) {
+        if (D_8032AA80 == 0xC)
+        {
             var_v0_2 = 1;
         }
-        if (var_v0_2 != 0) {
+        else
+        {
+          var_v0_2 = 0;
+        }
+        if (var_v0_2 != 0)
+        {
             func_802F31B0(arg0);
-        } else {
+        }
+        else
+        {
             func_802F2CE4(arg0);
         }
         break;
@@ -86,13 +100,19 @@ void func_802F7844(void *arg0) {
         break;
     case 2:
         temp_v0 = M2C_FIELD(arg0, s32 *, 0x1BC);
-        if (temp_v0 != 6) {
-            if (temp_v0 != 7) {
+        if (temp_v0 != 6)
+        {
+            if (temp_v0 != 7)
+            {
                 func_802F45CC(arg0);
-            } else {
+            }
+            else
+            {
                 func_802EB44C(arg0);
             }
-        } else {
+        }
+        else
+        {
             func_802F45CC(arg0);
         }
         break;
@@ -101,14 +121,16 @@ void func_802F7844(void *arg0) {
         break;
     case 9:
         temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x1BC);
-        if (temp_v0_2 != 6) {
-            if (temp_v0_2 != 7) {
-                func_802ED2B8(arg0);
-            } else {
+        switch (temp_v0_2) {
+            case 6:
+                func_802ECAD8(arg0);
+                break;
+            case 7:
                 func_802ECEC8(arg0);
-            }
-        } else {
-            func_802ECAD8(arg0);
+                break;
+            default:
+                func_802ED2B8(arg0);
+                break;
         }
         break;
     }

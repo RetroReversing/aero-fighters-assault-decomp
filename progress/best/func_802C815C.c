@@ -60,57 +60,54 @@ typedef struct {
     f32 mFAC;
 } Rec_func_802C815C_temp_v0;
 
-void func_802C815C(u8 *arg0, void *arg1) {
-    s32 sp3C;
-    f32 sp34;
+void func_802C815C(u8 *arg0_in, void *arg1, s32 arg2) {
     s32 sp20;
-    f32 temp_fv1;
     s32 temp_v0_2;
+    f32 temp_fv1;
     s32 var_v1;
-    void *temp_v0;
 
-    sp3C = func_802AEDD4((((Rec_func_802C815C_arg0 *) arg0)->m14), 1, arg1);
-    if (func_80318490(sp3C, func_802AEE00((((Rec_func_802C815C_arg0 *) arg0)->m14))) < 1920.0f) {
-        if ((((Rec_func_802C815C_arg0 *) arg0)->m95AD) == 0) {
-            temp_fv1 = func_802AED10((((Rec_func_802C815C_arg0 *) arg0)->m14));
-            if ((((Rec_func_802C815C_arg0 *) arg0)->m95AC) == 0) {
+    sp20 = func_802AEDD4((((Rec_func_802C815C_arg0 *) arg0_in)->m14), 1, arg2);
+    if (func_80318490(sp20, func_802AEE00((((Rec_func_802C815C_arg0 *) arg0_in)->m14))) < 1920.0f) {
+        if ((((Rec_func_802C815C_arg0 *) arg0_in)->m95AD) == 0) {
+            temp_fv1 = func_802AED10((((Rec_func_802C815C_arg0 *) arg0_in)->m14));
+            if ((((Rec_func_802C815C_arg0 *) arg0_in)->m95AC) == 0) {
+      f32 sp34;
                 sp34 = temp_fv1;
-                func_802AFEC8((((Rec_func_802C815C_arg0 *) arg0)->m14), sp3C, 1);
-                (((Rec_func_802C815C_arg0 *) arg0)->m95AC) = 1U;
-                (((Rec_func_802C815C_arg0 *) arg0)->m95B0) = temp_fv1;
+                func_802AFEC8((((Rec_func_802C815C_arg0 *) arg0_in)->m14), sp20, 1);
+                (((Rec_func_802C815C_arg0 *) arg0_in)->m95AC) = 1U;
+                (((Rec_func_802C815C_arg0 *) arg0_in)->m95B0) = temp_fv1;
             }
-            if (((((Rec_func_802C815C_arg0 *) arg0)->m95B0) + 3.0f) < temp_fv1) {
-                if (func_802AECE0((((Rec_func_802C815C_arg0 *) arg0)->m14), sp3C) == 1) {
-                    if (func_802E7904((void *) sp3C) == 0xB) {
-                        func_802AFEC8((((Rec_func_802C815C_arg0 *) arg0)->m14), sp3C, 0xB);
+            if (((((Rec_func_802C815C_arg0 *) arg0_in)->m95B0) + 3.0f) < temp_fv1) {
+                if (func_802AECE0((((Rec_func_802C815C_arg0 *) arg0_in)->m14), sp20) == 1) {
+                    if (func_802E7904((void *) sp20) == 0xB) {
+                        func_802AFEC8((((Rec_func_802C815C_arg0 *) arg0_in)->m14), sp20, 0xB);
                     }
-                    if (func_802E7904((void *) sp3C) == 5) {
-                        func_802AFEC8((((Rec_func_802C815C_arg0 *) arg0)->m14), sp3C, 5);
+                    if (func_802E7904((void *) sp20) == 5) {
+                        func_802AFEC8((((Rec_func_802C815C_arg0 *) arg0_in)->m14), sp20, 5);
                     }
                 }
-                (((Rec_func_802C815C_arg0 *) arg0)->m95AD) = 1U;
+                (((Rec_func_802C815C_arg0 *) arg0_in)->m95AD) = 1U;
             }
         }
     } else {
-        var_v1 = (((Rec_func_802C815C_arg0 *) arg0)->m1120) + 1;
+        var_v1 = (((Rec_func_802C815C_arg0 *) arg0_in)->m1120) + 1;
         if ((var_v1 == 0xF) || (var_v1 == 0x13)) {
             var_v1 = 6;
         }
-        temp_v0 = arg0 + (var_v1 * 0xC);
         sp20 = var_v1;
-        if (actorCheckPlayerSmallerThanAttacker((((Rec_func_802C815C_arg1 *) arg1)->m30) - (((Rec_func_802C815C_temp_v0 *) temp_v0)->mFA4), (((Rec_func_802C815C_arg1 *) arg1)->m34) - (((Rec_func_802C815C_temp_v0 *) temp_v0)->mFA8), (((Rec_func_802C815C_arg1 *) arg1)->m38) - (((Rec_func_802C815C_temp_v0 *) temp_v0)->mFAC), arg1) < 500.0f) {
-            (((Rec_func_802C815C_arg0 *) arg0)->m1120) = var_v1;
+        if (actorCheckPlayerSmallerThanAttacker((((Rec_func_802C815C_arg1 *) arg1)->m30) - (((Rec_func_802C815C_temp_v0 *) (arg0_in + (var_v1 * 0x7FFF)))->mFA4), (((Rec_func_802C815C_arg1 *) arg1)->m34) - (((Rec_func_802C815C_temp_v0 *) (arg0_in + (var_v1 * 0x7FFF)))->mFA8), (((Rec_func_802C815C_arg1 *) arg1)->m38) - (((Rec_func_802C815C_temp_v0 *) (arg0_in + (var_v1 * 0x7FFF)))->mFAC), arg1) < 500.0f) {
+            (((Rec_func_802C815C_arg0 *) arg0_in)->m1120) = var_v1;
         }
-        temp_v0_2 = (((Rec_func_802C815C_arg0 *) arg0)->m1120);
+        temp_v0_2 = (((Rec_func_802C815C_arg0 *) arg0_in)->m1120);
         if (temp_v0_2 == 0) {
-            if (actorCheckPlayerSmallerThanAttacker((((Rec_func_802C815C_arg1 *) arg1)->m30) - (((Rec_func_802C815C_arg0 *) arg0)->m1058), (((Rec_func_802C815C_arg1 *) arg1)->m34) - (((Rec_func_802C815C_arg0 *) arg0)->m105C), (((Rec_func_802C815C_arg1 *) arg1)->m38) - (((Rec_func_802C815C_arg0 *) arg0)->m1060), arg1) < 200.0f) {
-                (((Rec_func_802C815C_arg0 *) arg0)->m1120) = 0xF;
+            if (actorCheckPlayerSmallerThanAttacker((((Rec_func_802C815C_arg1 *) arg1)->m30) - (((Rec_func_802C815C_arg0 *) arg0_in)->m1058), (((Rec_func_802C815C_arg1 *) arg1)->m34) - (((Rec_func_802C815C_arg0 *) arg0_in)->m105C), (((Rec_func_802C815C_arg1 *) arg1)->m38) - (((Rec_func_802C815C_arg0 *) arg0_in)->m1060), arg1) < 200.0f) {
+                (((Rec_func_802C815C_arg0 *) arg0_in)->m1120) = 0xF;
             }
-        } else if ((temp_v0_2 == 1) && (actorCheckPlayerSmallerThanAttacker((((Rec_func_802C815C_arg1 *) arg1)->m30) - (((Rec_func_802C815C_arg0 *) arg0)->mFF8), (((Rec_func_802C815C_arg1 *) arg1)->m34) - (((Rec_func_802C815C_arg0 *) arg0)->mFFC), (((Rec_func_802C815C_arg1 *) arg1)->m38) - (((Rec_func_802C815C_arg0 *) arg0)->m1000), arg1) < 200.0f)) {
-            (((Rec_func_802C815C_arg0 *) arg0)->m1120) = 7;
+        } else if ((temp_v0_2 == 1) && (actorCheckPlayerSmallerThanAttacker((((Rec_func_802C815C_arg1 *) arg1)->m30) - (((Rec_func_802C815C_arg0 *) arg0_in)->mFF8), (((Rec_func_802C815C_arg1 *) arg1)->m34) - (((Rec_func_802C815C_arg0 *) arg0_in)->mFFC), (((Rec_func_802C815C_arg1 *) arg1)->m38) - (((Rec_func_802C815C_arg0 *) arg0_in)->m1000), arg1) < 200.0f)) {
+            (((Rec_func_802C815C_arg0 *) arg0_in)->m1120) = 7;
         }
-        if (actorCheckPlayerSmallerThanAttacker((((Rec_func_802C815C_arg1 *) arg1)->m30) - (((Rec_func_802C815C_arg0 *) arg0)->mFEC), (((Rec_func_802C815C_arg1 *) arg1)->m34) - (((Rec_func_802C815C_arg0 *) arg0)->mFF0), (((Rec_func_802C815C_arg1 *) arg1)->m38) - (((Rec_func_802C815C_arg0 *) arg0)->mFF4), arg1) < 500.0f) {
-            (((Rec_func_802C815C_arg0 *) arg0)->m1120) = 6;
+        if (actorCheckPlayerSmallerThanAttacker((((Rec_func_802C815C_arg1 *) arg1)->m30) - (((Rec_func_802C815C_arg0 *) arg0_in)->mFEC), (((Rec_func_802C815C_arg1 *) arg1)->m34) - (((Rec_func_802C815C_arg0 *) arg0_in)->mFF0), (((Rec_func_802C815C_arg1 *) arg1)->m38) - (((Rec_func_802C815C_arg0 *) arg0_in)->mFF4), arg1) < 500.0f) {
+            (((Rec_func_802C815C_arg0 *) arg0_in)->m1120) = 6;
         }
     }
 }

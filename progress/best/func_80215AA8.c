@@ -154,7 +154,7 @@ s32 func_80215AA8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
   register void *temp_a0;
   register void *temp_v0;
   void *temp_v1;
-  temp_v0 = arg6 + (arg7 * 0x10);
+  temp_v0 = arg6 + (arg7 + (arg7 * 0xF));
   temp_v1 = arg6 + (arg8 * 0x10);
   temp_fv1 = (f32) (*((s16 *) (((char *) temp_v0) + 0)));
   temp_a0 = arg6 + (arg9 * 0x10);
@@ -162,8 +162,8 @@ s32 func_80215AA8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
   temp_ft4 = (f32) (*((s16 *) (((char *) temp_v0) + 2)));
   m2c_initial_frame.view_spBC.value = (f32) (*((s16 *) (((char *) temp_v1) + 2)));
   temp_ft5 = (f32) (*((s16 *) (((char *) temp_v0) + 4)));
-  m2c_initial_frame.view_spB4.value = (f32) (*((s16 *) (((char *) temp_a0) + 0)));
   m2c_initial_frame.view_spB8.value = (f32) (*((s16 *) (((char *) temp_v1) + 4)));
+  m2c_initial_frame.view_spB4.value = (f32) (*((s16 *) (((char *) temp_a0) + 0)));
   m2c_initial_frame.view_spB0.value = (f32) (*((s16 *) (((char *) temp_a0) + 2)));
   m2c_initial_frame.view_spC4.value = (f32) (*((s16 *) (((char *) temp_v0) + 4)));
   m2c_initial_frame.view_spC8.value = (f32) (*((s16 *) (((char *) temp_v0) + 2)));
@@ -187,7 +187,9 @@ s32 func_80215AA8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
   var_fv0 = arg2;
   m2c_initial_frame.view_sp78.value = var_ft4;
   var_fa1 = var_fa0;
+  var_fa0 = var_fa1;
   var_fv1 = var_fv0;
+  var_fv0 = var_fv1;
   if (arg3 >= var_ft4)
   {
     var_ft5 = arg3;

@@ -6,14 +6,26 @@ typedef struct
   int field_8;
   unsigned short field_C;
 } __repair_record_arg0;
-s32 func_802088E4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+s32 func_802088E4(void *arg0_in, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
+  void *arg0_in_copy;
+  s32 arg1_copy;
+  s32 arg2_copy;
+  s32 arg3_copy;
+  s32 arg4_copy;
+  void * arg0;
   s32 temp_t7;
   s32 temp_v0;
   s32 var_s6;
   s32 var_v1;
   s32 var_v0;
   void *temp_s5;
+  arg0_in_copy = arg0_in;
+  arg1_copy = arg1;
+  arg2_copy = arg2;
+  arg3_copy = arg3;
+  arg4_copy = arg4;
+  arg0 = arg0_in_copy;
   var_v0 = ((__repair_record_arg0 *) arg0)->field_C;
   if (((s32) var_v0) > 0)
   {
@@ -22,8 +34,8 @@ s32 func_802088E4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     temp_s5 = (void *) ((__repair_record_arg0 *) arg0)->field_8;
 
     temp_s5 = (void *) (((char *) temp_s5) + ((s32) var_s6));
-    temp_t7 = (*((s32 *) (((char *) temp_s5) + 0))) & 0xFFF;
-    if (((unsigned short) arg2) & 0x200)
+    temp_v0 = (*((s32 *) (((char *) temp_s5) + 0))); temp_t7 = temp_v0 & 0xFFF;
+    if (((unsigned short) arg2_copy) & 0x200)
     {
       if (temp_t7 == 0xFFF)
       {
@@ -31,22 +43,22 @@ s32 func_802088E4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         goto block_27;
       }
       temp_v0 = func_802331E0(temp_t7 & 0xFFFFFFFFFFFFFFFF);
-      if (arg3 & 1)
+      if (arg3_copy & 1)
     {
       var_v0 = ((__repair_record_arg0 *) arg0)->field_C;
-      if ((temp_v0 != arg4))
+      if ((temp_v0 != arg4_copy))
       {
         var_v1 = var_v0 * 0xB;
         goto block_27;
             }
     }
-      if ((arg3 & 2) && (arg4 < temp_v0))
+      if ((arg3_copy & 2) && (arg4_copy < temp_v0))
       {
         var_v0 = ((__repair_record_arg0 *) arg0)->field_C;
         var_v1 = var_v0 * 0xB;
         goto block_27;
       }
-      if ((arg3 & 4) && (temp_v0 < arg4))
+      if ((arg3_copy & 4) && (temp_v0 < arg4_copy))
       {
         var_v0 = ((__repair_record_arg0 *) arg0)->field_C;
         var_v1 = var_v0 * 0xB;
@@ -55,21 +67,21 @@ s32 func_802088E4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
       goto block_14;
     }
     block_14:
-    if (arg2 & 0x400)
+    if (arg2_copy & 0x400)
     {
-      if ((arg3 & 1) && (temp_t7 != arg4))
+      if ((arg3_copy & 1) && (temp_t7 != arg4_copy))
       {
         var_v0 = ((__repair_record_arg0 *) arg0)->field_C;
         var_v1 = var_v0 * 0xB;
         goto block_27;
       }
-      if ((arg3 & 2) && (arg4 < temp_t7))
+      if ((arg3_copy & 2) && (arg4_copy < temp_t7))
       {
         var_v0 = ((__repair_record_arg0 *) arg0)->field_C;
         var_v1 = var_v0 * 0xB;
         goto block_27;
       }
-      if ((arg3 & 4) && (temp_t7 < arg4))
+      if ((arg3_copy & 4) && (temp_t7 < arg4_copy))
       {
         var_v0 = ((__repair_record_arg0 *) arg0)->field_C;
         var_v1 = var_v0 * 0xB;
@@ -79,7 +91,7 @@ s32 func_802088E4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     }
 
     block_24:
-    if (func_80208650(arg1, *((s32 *) (((char *) temp_s5) + 0xC))) != 0)
+    if (func_80208650(arg1_copy, *((s32 *) (((char *) temp_s5) + 0xC))) != 0)
     {
       return 1;
     }

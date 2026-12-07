@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 s16 func_8031A360(void); /* matched callee */
-s32 func_8031A36C(s16); /* matched callee */
+s32 func_8031A36C(int); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_80231A24(M2C_UNK *, void *, s16, void *); /* extern */
+M2C_UNK func_80231A24(); /* extern */
 f32 func_8023499C();                                /* extern */
 s8 func_802AFD20(s32);                              /* extern */
 M2C_UNK func_802D0154(f32 *, f32, M2C_UNK);         /* extern */
@@ -27,9 +27,7 @@ M2C_UNK func_80320264(f32 *, f32 *, f32 *);         /* extern */
 extern s32 D_8032AA74;
 extern u8 D_8032BCD8;
 extern M2C_UNK D_8032BD0C;
-extern f32 D_803476A4;
-extern f32 D_803476A8;
-extern f32 D_803476AC;
+extern f32 D_803476A4[3];
 extern s8 D_80348BC0;
 extern M2C_UNK D_803493C8;
 extern M2C_UNK D_803493F0;
@@ -37,6 +35,9 @@ extern M2C_UNK D_80349418;
 extern M2C_UNK D_80349440;
 
 void func_8031A79C(s32 arg0) {
+  f32 __repair_entry_temp_fs2;
+    int record_index;
+    int unused_choice;
     s32 spD4;
     f32 sp88;
     f32 sp7C[3];
@@ -55,37 +56,40 @@ void func_8031A79C(s32 arg0) {
     spD4 = D_8032AA74;
     if (D_8032BCD8 == 0) {
         D_8032BCD8 = 1;
-        temp_fs5 = D_803476A4;
+        do { do { temp_fs5 = D_803476A4[0]; } while (0); } while (0);
+        var_s3 = &D_803493C8;
         var_s1 = &D_80349418;
         var_s4 = &D_803493F0;
-        var_s3 = &D_803493C8;
         do {
-            temp_fs2 = func_8023499C() * 2.0f * temp_fs5;
-            math_mtx4Identity(&sp88);
-            func_802D0154(&sp88, temp_fs2, 0x7A);
+            __repair_entry_temp_fs2 = temp_fs2;
+            do { do { temp_fs2 = func_8023499C() * 2.0f * temp_fs5; } while (0); } while (0);
+            do { math_mtx4Identity(&sp88);
+            func_802D0154(&sp88, __repair_entry_temp_fs2, 0x7A); } while (0);
             sp7C[0] = 0.0f;
             sp7C[2] = 0.0f;
-            sp7C[1] = 1.0f;
+            record_index = 1;
+            unused_choice = arg0 ? 1 : 2;
+            sp7C[record_index] = 1.0f;
             func_80320264(sp7C, sp7C, &sp88);
-            temp_ft4 = sp7C[1];
-            sp7C[1] = -0.5f;
+            temp_ft4 = sp7C[record_index];
+            sp7C[record_index] = -0.5f;
             sp7C[2] = 0.0f;
             M2C_FIELD(var_s3, f32 *, 0) = (f32) (sp7C[0] + 0.5f);
             M2C_FIELD(var_s3, f32 *, 4) = (f32) (temp_ft4 + 0.5f);
-            sp7C[0] = D_803476A8;
+            sp7C[0] = D_803476A4[record_index];
             func_80320264(sp7C, sp7C, &sp88);
-            temp_ft3 = sp7C[1];
-            sp7C[1] = -0.5f;
+            temp_ft3 = sp7C[record_index];
+            sp7C[record_index] = -0.5f;
             sp7C[2] = 0.0f;
             M2C_FIELD(var_s4, f32 *, 0) = (f32) (sp7C[0] + 0.5f);
             M2C_FIELD(var_s4, f32 *, 4) = (f32) (temp_ft3 + 0.5f);
-            sp7C[0] = D_803476AC;
+            sp7C[0] = D_803476A4[2];
             func_80320264(sp7C, sp7C, &sp88);
-            var_s1 += 8;
-            var_s3 += 8;
-            var_s4 += 8;
+            var_s1 += 2;
+            var_s3 += 2;
+            var_s4 += 2;
             M2C_FIELD(var_s1, f32 *, -8) = (f32) (sp7C[0] + 0.5f);
-            M2C_FIELD(var_s1, f32 *, -4) = (f32) (sp7C[1] + 0.5f);
+            M2C_FIELD(var_s1, f32 *, -4) = (f32) (sp7C[record_index] + 0.5f);
         } while (var_s1 != &D_80349440);
     }
     var_s0 = 0;
@@ -94,7 +98,7 @@ void func_8031A79C(s32 arg0) {
             temp_v0 = func_8031A36C(var_s0);
             temp_v1 = M2C_FIELD(temp_v0, s16 *, 0);
             if ((temp_v1 < 0) || (temp_v1 >= 0x21)) {
-                func_80231A24(&D_8032BD0C, temp_v0, M2C_FIELD(temp_v0, s16 *, 0), temp_v0);
+                func_80231A24(&D_8032BD0C, temp_v0, M2C_FIELD(temp_v0, s16 *, 0));
             } else if (M2C_FIELD(temp_v0, s16 *, 0x68) > 0) {
                 temp_v0_2 = M2C_FIELD(temp_v0, M2C_UNK **, 0xB0);
                 M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, s32), 0x14)(M2C_FIELD(temp_v0_2, s16 *, 0x10) + temp_v0, arg0);

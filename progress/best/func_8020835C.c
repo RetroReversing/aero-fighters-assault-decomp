@@ -24,7 +24,6 @@ extern char D_8025C320[];
 void func_8020835C(s32 arg0, u8 *arg1, s32 arg2, s32 *arg3)
 {
   int __repair_literal;
-  int *__repair_home1 = &arg2;
   s32 sp84;
   s32 sp64;
   s32 *sp60;
@@ -32,8 +31,7 @@ void func_8020835C(s32 arg0, u8 *arg1, s32 arg2, s32 *arg3)
   char sp20[0x14];
   char *var_a0;
   s32 *var_a3;
-  s32 temp_a3;
-  char *var_a0_3;
+  
   u32 temp_t0;
   u32 temp_v0;
   u32 var_a1;
@@ -48,19 +46,19 @@ void func_8020835C(s32 arg0, u8 *arg1, s32 arg2, s32 *arg3)
     var_a3 = &sp84;
   }
   arg3 = var_a3;
-  if (func_80208230(arg0, arg1, arg2, arg0, arg1) != 0)
+  if (func_80208230(arg0) != 0)
   {
     *arg3 = 0;
     return;
   }
-  temp_v0 = func_8020833C(*__repair_home1);
+  temp_v0 = func_8020833C(*(&arg2));
   temp_t0 = temp_v0;
   var_a1 = 0;
   __repair_literal = 0;
-  if ((*__repair_home1) > __repair_literal)
+  if ((*(&arg2)) > __repair_literal)
   {
-    temp_a3 = (*__repair_home1) & 3;
-    if (temp_a3 != 0)
+    __repair_literal = (*(&arg2)) & 3;
+    if (__repair_literal != 0)
     {
       var_v1 = arg1;
       var_a0 = sp20;
@@ -72,11 +70,11 @@ void func_8020835C(s32 arg0, u8 *arg1, s32 arg2, s32 *arg3)
         *((u8 *) (((s8 *) var_a0) + (-1))) = temp_t2;
       }
 
-      if (temp_a3 != var_a1)
+      if (__repair_literal != var_a1)
       {
         goto __repair_rows;
       }
-      if (var_a1 != (*__repair_home1))
+      if (var_a1 != (*(&arg2)))
       {
         goto block_9;
       }
@@ -92,14 +90,14 @@ void func_8020835C(s32 arg0, u8 *arg1, s32 arg2, s32 *arg3)
         var_a1 += 4;
         var_a0_2 = ((unsigned char *) var_a0_2) + 4;
         *((u8 *) (((s8 *) var_a0_2) + (-4))) = (u8) (*((u8 *) (((s8 *) var_v1_2) + 0)));
-        temp_a3 = (u8) (*((u8 *) (((s8 *) var_v1_2) + 1)));
+        __repair_literal = (u8) (*((u8 *) (((s8 *) var_v1_2) + 1)));
         var_v1_2 = ((unsigned char *) var_v1_2) + 4;
-        *((u8 *) (((s8 *) var_a0_2) + (-3))) = temp_a3;
+        *((u8 *) (((s8 *) var_a0_2) + (-3))) = __repair_literal;
         *((u8 *) (((s8 *) var_a0_2) + (-2))) = (u8) (*((u8 *) (((s8 *) var_v1_2) + (-2))));
         *((u8 *) (((s8 *) var_a0_2) + (-1))) = (u8) (*((u8 *) (((s8 *) var_v1_2) + (-1))));
       }
 
-      if (var_a1 != (*__repair_home1))
+      if (var_a1 != (*(&arg2)))
       {
         goto __repair_rows_;
       }
@@ -107,18 +105,21 @@ void func_8020835C(s32 arg0, u8 *arg1, s32 arg2, s32 *arg3)
   }
   if (var_a1 < temp_v0)
   {
-    var_a0_3 = sp20 + var_a1;
+    var_a0 = sp20 + var_a1;
     do
     {
       var_a1 += 1;
-      *((s8 *) var_a0_3) = 0;
-      var_a0_3 += 1;
+      *((s8 *) var_a0) = 0;
+      var_a0 += 1;
     }
     while (var_a1 < temp_v0);
   }
   sp60 = sp20;
   sp58[1] = temp_t0;
-  func_80239120(D_8025C320, 0x1000, D_8024E704, D_8024E6F0, D_8024E700, sp58);
+  do { {
+    s32 D_8024E704_held = D_8024E704;
+    func_80239120(D_8025C320, 0x1000, D_8024E704_held, D_8024E6F0, D_8024E700, sp58);
+} } while (0);
   func_802399C0(D_8025C320, 0x1000, D_8024E704, D_8024E6F0, D_8024E700);
   func_80239F30(D_8025C320, 0x1000, D_8024E704, D_8024E6F0, D_8024E700, sp58[1], sp58);
   func_80239650(D_8025C320, sp58[0], 1, 0, sp58[1], sp60);

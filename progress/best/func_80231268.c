@@ -10,7 +10,7 @@ s32 func_802233EC();
 s32 func_8022342C();
 s32 func_8022970C();
 s32 func_8022A848(s32, s32, s32, s32, f32);
-extern s32 D_80280C8C;
+extern s32 D_80280C8C[];
 void func_80231268(void)
 {
   register s16 spBA;
@@ -21,7 +21,7 @@ void func_80231268(void)
   s16 temp_s3;
   long temp_s7;
   s32 temp_s5;
-  char sp74[0x46];
+  char sp74[0x2E];
   s32 var_s7;
   unsigned var_s6;
   func_8022331C();
@@ -42,7 +42,7 @@ void func_80231268(void)
   {
     temp_s5 = 0x1F - spBA;
     var_s6 = 0;
-    if ((1 << temp_s5) & D_80280C8C)
+    if ((1 << temp_s5) & D_80280C8C[0])
     {
       var_s6 = 0xFF;
       var_s7 = 0xFF;

@@ -23,29 +23,22 @@ f32 func_80316B10(M2C_UNK, M2C_UNK, void *, M2C_UNK, M2C_UNK, M2C_UNK); /* exter
 extern s32 D_8032B734;
 
 s32 func_80316198(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
+    s32 arg3_late;
     s32 sp28;
     f32 var_fv0;
     f32 var_fv1;
     u8 temp_v0;
     u8 temp;
 
+    arg3_late = arg3;
     sp28 = 0;
     temp = M2C_FIELD(arg0, u8 *, 0xDB8);
     temp_v0 = temp;
     var_fv1 = 0.0f;
     if (temp_v0 != 1) {
-        if (temp_v0 != 2) {
-            if (temp_v0 != 3) {
-
-            } else {
-                if ((arg3 == 1) || (arg3 == 0)) {
-                    var_fv0 = func_80316B10(arg2, arg1, arg0, 0x3F800000, arg2, arg1);
-                } else {
-                    var_fv0 = func_80316B10(arg2, arg1, arg0, 0x40400000, arg2, arg1);
-                }
-                goto block_14;
-            }
-        } else {
+        switch (temp_v0)
+        {
+          case 2:
             switch (arg3) {
             case 2:
             case 4:
@@ -61,6 +54,16 @@ s32 func_80316198(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
                 break;
             }
             goto block_14;
+            break;
+
+          case 3:
+            if ((arg3_late == 1) || (arg3_late == 0)) {
+                var_fv0 = func_80316B10(arg2, arg1, arg0, 0x3F800000, arg2, arg1);
+            } else {
+                var_fv0 = func_80316B10(arg2, arg1, arg0, 0x40400000, arg2, arg1);
+            }
+            goto block_14;
+            break;
         }
     } else {
         var_fv0 = func_80316B10(arg2, arg1, arg0, 0x41100000, arg2, arg1);

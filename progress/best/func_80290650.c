@@ -18,7 +18,8 @@ extern f32 m2c_fbits;
 
 extern s8 D_80323650;
 
-void func_80290650(u8 *arg0) {
+void func_80290650(u8 *arg0_in) {
+  u8 * arg0;
     s16 temp_v0;
     s16 temp_v0_2;
     s16 temp_v0_3;
@@ -26,6 +27,8 @@ void func_80290650(u8 *arg0) {
     s16 temp_v1;
     s16 temp_v1_2;
     void *temp_v1_3;
+  arg0 = arg0_in;
+  arg0_in = 0;
 
     if (M2C_FIELD(arg0, u8 *, 0x1DB) != 0) {
         temp_v1 = M2C_FIELD(arg0, s16 *, 0x1D8);
@@ -35,13 +38,20 @@ void func_80290650(u8 *arg0) {
         }
     }
     if (M2C_FIELD(arg0, u8 *, 0x215) != 0) {
-        temp_v1_2 = M2C_FIELD(arg0, s16 *, 0x212);
-        if (temp_v1_2 < (M2C_FIELD(arg0, s16 *, 0x1DC) - 1)) {
-            M2C_FIELD(arg0, s16 *, 0x212) = (s16) (temp_v1_2 + 1);
+        s16 temp_v1_2_a1;
+        int temp;
+        temp = M2C_FIELD(arg0, s16 *, 0x1DC) - 1;
+        temp_v1 = M2C_FIELD(arg0, s16 *, 0x212);
+        if (temp_v1 < temp) {
+            M2C_FIELD(arg0, s16 *, 0x212) = (s16) (temp_v1 + 1);
             D_80323650 = 0;
         }
+      temp_v1_3 = arg0 + (2 * 0x3A);
     }
-    temp_v1_3 = arg0 + (2 * 0x3A);
+    else
+    {
+      temp_v1_3 = arg0 + (2 * 0x3A);
+    }
     if (M2C_FIELD(temp_v1_3, u8 *, 0x1DB) != 0) {
         temp_v1_2 = M2C_FIELD(temp_v1_3, s16 *, 0x1D8);
         if (temp_v1_2 < (M2C_FIELD(temp_v1_3, s16 *, 0x1A2) - 1)) {

@@ -20,28 +20,18 @@ void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_8021B4B0(s32, M2C_UNK, f32 *, void *); /* extern */
 
 void func_802D4F90(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
-    f32 *sp1C;
-    s32 sp18;
     f32 *temp_a2;
     s32 temp_t0;
-    s32 temp_v1;
-    void *temp_v0;
-    s32 temp;
 
-    temp = arg1 + 1;
-    temp_v1 = temp;
-    if (M2C_FIELD(arg0, s32 *, 0xDC) < temp_v1) {
-        M2C_FIELD(arg0, s32 *, 0xDC) = temp_v1;
+    if (M2C_FIELD(arg0, s32 *, 0xDC) < (arg1 + 1)) {
+        M2C_FIELD(arg0, s32 *, 0xDC) = (arg1 + 1);
     }
     temp_t0 = arg1 * 0xC;
-    temp_v0 = arg0 + temp_t0;
-    M2C_FIELD(temp_v0, f32 *, 0xE0) = arg2;
-    M2C_FIELD(temp_v0, f32 *, 0xE4) = arg3;
-    M2C_FIELD(temp_v0, f32 *, 0xE8) = arg4;
-    if (temp_v1 == 1) {
+    M2C_FIELD((arg0 + temp_t0), f32 *, 0xE0) = arg2;
+    M2C_FIELD((arg0 + temp_t0), f32 *, 0xE4) = arg3;
+    M2C_FIELD((arg0 + temp_t0), f32 *, 0xE8) = arg4;
+    if ((arg1 + 1) == 1) {
         temp_a2 = arg0 + 0x2C;
-        sp1C = temp_a2;
-        sp18 = temp_t0;
         math_mtx4Identity(temp_a2);
         M2C_FIELD(arg0, f32 *, 0x5C) = (f32) M2C_FIELD(arg0, f32 *, 0xE0);
         M2C_FIELD(arg0, f32 *, 0x60) = (f32) M2C_FIELD(arg0, f32 *, 0xE4);

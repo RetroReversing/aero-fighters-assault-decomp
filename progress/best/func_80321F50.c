@@ -21,10 +21,10 @@ void func_80318E74(void *, s32); /* matched callee */
 void func_80318E7C(void *, s32); /* matched callee */
 void func_80318E84(void *, s32); /* matched callee */
 void func_80318E94(void *, s32); /* matched callee */
-void func_80318F88(void *, s32); /* matched callee */
+void func_80318F88(void *, f32); /* matched callee */
 M2C_UNK func_802AB22C(s32, void *);                 /* extern */
 M2C_UNK func_802BD30C(void *);                      /* extern */
-M2C_UNK func_80318C1C(void *, M2C_UNK);             /* extern */
+M2C_UNK func_80318C1C(void *, f32);             /* extern */
 
 void func_80321F50(u8 *arg0) {
     s32 var_s2;
@@ -36,24 +36,25 @@ void func_80321F50(u8 *arg0) {
     u8 *var_s0;
     u8 *var_s1;
 
-    temp_s0 = arg0 + 0xC0C;
-    func_802BD30C(temp_s0);
-    func_802BD5EC(temp_s0, 0, 35.0f, -3460.0f, 170.0f);
-    func_802BD5EC(temp_s0, 1, -43.0f, -2800.0f, 170.0f);
-    func_802BD5EC(temp_s0, 2, -10.0f, -1560.0f, 170.0f);
-    func_802BD5EC(temp_s0, 3, -40.0f, -900.0f, 170.0f);
-    func_802BD5EC(temp_s0, 4, -260.0f, -760.0f, 170.0f);
-    func_802BD5EC(temp_s0, 5, -350.0f, -515.0f, 170.0f);
-    func_802BD5EC(temp_s0, 6, -350.0f, -240.0f, 170.0f);
-    func_802BD5EC(temp_s0, 7, -100.0f, 80.0f, 170.0f);
-    func_802BD5EC(temp_s0, 8, 60.0f, -670.0f, 170.0f);
-    func_802BD5EC(temp_s0, 9, 240.0f, -1780.0f, 170.0f);
-    func_802BD5EC(temp_s0, 0xA, 230.0f, -2710.0f, 170.0f);
-    func_802BD5EC(temp_s0, 0xB, -17.0f, -2720.0f, 170.0f);
-    func_802BD5EC(temp_s0, 0xC, -20.0f, -1365.0f, 170.0f);
-    func_802BD5EC(temp_s0, 0xD, -6.0f, 1575.0f, 170.0f);
-    func_802BD5EC(temp_s0, 0xE, 124.0f, 3200.0f, 170.0f);
-    func_80318C1C(temp_s0, 0);
+    arg0 += 0xC0C;
+    temp_s0 = arg0;
+    func_802BD30C(arg0);
+    func_802BD5EC(arg0, 0, 35.0f, -3460.0f, 170.0f);
+    func_802BD5EC(arg0, 1, -43.0f, -2800.0f, 170.0f);
+    func_802BD5EC(arg0, 2, -10.0f, -1560.0f, 170.0f);
+    func_802BD5EC(arg0, 3, -40.0f, -900.0f, 170.0f);
+    func_802BD5EC(arg0, 4, -260.0f, -760.0f, 170.0f);
+    do { do { func_802BD5EC(arg0, 5, -350.0f, -515.0f, 170.0f); } while (0); } while (0);
+    do { do { func_802BD5EC(arg0, 6, -350.0f, -240.0f, 170.0f); } while (0); } while (0);
+    do { do { func_802BD5EC(arg0, 7, -100.0f, 80.0f, 170.0f); } while (0); } while (0);
+    do { do { func_802BD5EC(arg0, 8, 60.0f, -670.0f, 170.0f); } while (0); } while (0);
+    do { do { func_802BD5EC(arg0, 9, 240.0f, -1780.0f, 170.0f); } while (0); } while (0);
+    do { do { func_802BD5EC(arg0, 0xA, 230.0f, -2710.0f, 170.0f); } while (0); } while (0);
+    do { do { func_802BD5EC(arg0, 0xB, -17.0f, -2720.0f, 170.0f); } while (0); } while (0);
+    do { do { func_802BD5EC(arg0, 0xC, -20.0f, -1365.0f, 170.0f); } while (0); } while (0);
+    do { do { func_802BD5EC(arg0, 0xD, -6.0f, 1575.0f, 170.0f); } while (0); } while (0);
+    do { do { func_802BD5EC(arg0, 0xE, 124.0f, 3200.0f, 170.0f); } while (0); } while (0);
+    do { do { func_80318C1C(arg0, 0.0f); } while (0); } while (0);
     temp_s0_2 = arg0 + 0x142C;
     func_802BD30C(temp_s0_2);
     func_802BD5EC(temp_s0_2, 0, -100.0f, 80.0f, 170.0f);
@@ -71,7 +72,7 @@ void func_80321F50(u8 *arg0) {
     func_802BD5EC(temp_s0_2, 0xC, 230.0f, -2710.0f, 170.0f);
     func_802BD5EC(temp_s0_2, 0xD, -17.0f, -2720.0f, 170.0f);
     func_802BD5EC(temp_s0_2, 0xE, -20.0f, -1365.0f, 170.0f);
-    func_80318C1C(temp_s0_2, 0x43340000);
+    func_80318C1C(temp_s0_2, 180.0f);
     temp_s0_3 = arg0 + 0x1C4C;
     func_802BD30C(temp_s0_3);
     func_802BD5EC(temp_s0_3, 0, 60.0f, -670.0f, 170.0f);
@@ -89,7 +90,7 @@ void func_80321F50(u8 *arg0) {
     func_802BD5EC(temp_s0_3, 0xC, -17.0f, -2720.0f, 170.0f);
     func_802BD5EC(temp_s0_3, 0xD, -20.0f, -1365.0f, 170.0f);
     func_802BD5EC(temp_s0_3, 0xE, 100.0f, 2000.0f, 170.0f);
-    func_80318C1C(temp_s0_3, 0x43340000);
+    func_80318C1C(temp_s0_3, 180.0f);
     temp_s0_4 = arg0 + 0x246C;
     func_802BD30C(temp_s0_4);
     func_802BD5EC(temp_s0_4, 0, -43.0f, -2800.0f, 170.0f);
@@ -107,19 +108,19 @@ void func_80321F50(u8 *arg0) {
     func_802BD5EC(temp_s0_4, 0xC, -6.0f, 1575.0f, 170.0f);
     func_802BD5EC(temp_s0_4, 0xD, 50.0f, 2500.0f, 170.0f);
     func_802BD5EC(temp_s0_4, 0xE, 200.0f, 2100.0f, 170.0f);
-    func_80318C1C(temp_s0_4, 0);
+    func_80318C1C(temp_s0_4, 0.0f);
     var_s1 = arg0;
-    var_s2 = 0;
+    
     var_s0 = var_s1 + 0xC0C;
     do {
         temp_v0 = M2C_FIELD(var_s1, M2C_UNK **, 0xDAC);
         M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0, s16 *, 0xB0) + var_s1 + 0xC0C, 5);
-        func_80318F88(var_s0, 0x41A00000);
+        func_80318F88((var_s2 = 0, var_s0), 20.0f);
         func_80318E7C(var_s0, 0);
         func_80318E84(var_s0, 0);
         func_80318E94(var_s0, 0);
         func_80318E74(var_s0, 4);
-        func_802AB22C(M2C_FIELD(arg0, s32 *, 0x14), var_s0);
+        do { do { func_802AB22C(M2C_FIELD(arg0, s32 *, 0x14), var_s0); } while (0); } while (0);
         var_s2 += 0x820;
         var_s1 += 0x820;
         var_s0 += 0x820;

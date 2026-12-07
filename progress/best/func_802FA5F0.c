@@ -49,6 +49,7 @@ extern f32 D_80344828;
 extern f32 D_8034482C;
 extern u8 D_80348B9F;
 
+typedef struct { s32 w[7]; } __repair_block7;
 s32 func_802FA5F0(void *arg0, s32 arg1) {
     s32 sp60[16];
     f32 sp88[16];
@@ -73,8 +74,13 @@ s32 func_802FA5F0(void *arg0, s32 arg1) {
     func_80224CA8(0x18);
     func_80224CA8(0xB);
     temp_v0 = func_8021BA90();
-    M2C_FIELD(arg0, s32 *, 0x10) = temp_v0;
-    func_8021ACB0(temp_v0, 0x51);
+    M2C_FIELD(arg0, s32 *, 0x10) = temp_v0;{
+s32 __repair_call_arg0;
+int __repair_call_arg1;
+__repair_call_arg0 = temp_v0;
+__repair_call_arg1 = 0x51;
+func_8021ACB0(__repair_call_arg0, __repair_call_arg1);
+}
     func_8021B838(M2C_FIELD(arg0, s32 *, 0x10), 2);
     math_mtx4Identity(sp88);
     func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x10), 0, sp88);
@@ -92,9 +98,9 @@ s32 func_802FA5F0(void *arg0, s32 arg1) {
         func_8022A0D0(sp88, 0.0f, var_fs0, 5.0f);
         func_802D0154(sp88, 0x407B53D8, 0x7A);
         func_8021B4B0(M2C_FIELD(var_s0, s32 *, 0x14), 0, sp88);
-        var_s1 += 4;
         var_fs0 -= 40.0f;
         var_s0 += 4;
+        var_s1 += 1;
     } while (var_s1 != &D_80328F3C);
     M2C_FIELD(arg0, s32 *, 0x2C) = (s32) D_80328E7C;
     M2C_FIELD(arg0, s32 *, 0x30) = (s32) D_80328E94;
@@ -130,13 +136,7 @@ s32 func_802FA5F0(void *arg0, s32 arg1) {
         func_8021B838(M2C_FIELD(arg0, s32 *, 0x28), 0);
     }
     func_802CFE58(6, 0, 1, 0, 0);
-    M2C_FIELD(&sp60[0], M2C_UNK32 *, 0) = M2C_FIELD(&D_80328F54, M2C_UNK32 *, 0);
-    M2C_FIELD(&sp60[0], s32 *, 4) = (s32) M2C_FIELD(&D_80328F54, s32 *, 4);
-    M2C_FIELD(&sp60[0], s32 *, 8) = (s32) M2C_FIELD(&D_80328F54, s32 *, 8);
-    M2C_FIELD(&sp60[0], s32 *, 0xC) = (s32) M2C_FIELD(&D_80328F54, s32 *, 0xC);
-    M2C_FIELD(&sp60[0], s32 *, 0x10) = (s32) M2C_FIELD(&D_80328F54, s32 *, 0x10);
-    M2C_FIELD(&sp60[0], s32 *, 0x14) = (s32) M2C_FIELD(&D_80328F54, s32 *, 0x14);
-    M2C_FIELD(&sp60[0], s32 *, 0x18) = (s32) M2C_FIELD(&D_80328F54, s32 *, 0x18);
+    *(__repair_block7 *) &sp60[0] = *(__repair_block7 *) &D_80328F54;
     func_803036F8(M2C_FIELD(arg0, s32 *, 0) + 0x6B8, 0x18, (&sp60[0])[D_80348B9F]);
     M2C_FIELD(arg0, f32 *, 0x58) = 35.0f;
     M2C_FIELD(arg0, f32 *, 0x60) = 35.0f;

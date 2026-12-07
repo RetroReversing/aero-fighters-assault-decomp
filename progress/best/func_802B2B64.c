@@ -60,14 +60,14 @@ typedef struct {
     f32 m32AC;
 } Rec_func_802B2B64_temp_a0_4;
 
-s32 func_802B2B64(u8 *arg0, f32 arg1, f32 arg2) {
+s32 func_802B2B64(u8 *arg0, f32 arg1, f32 arg2, f32 unused_parameter) {
+    void *temp_a0_2;
+    u8 *temp_a0;
     u8 sp33;
     s32 sp20;
     s32 var_v1;
     u8 var_a1;
     u8 var_v0_2;
-    u8 *temp_a0;
-    void *temp_a0_2;
     u8 *temp_a0_3;
     void *temp_a0_4;
     u8 *var_s0;
@@ -77,7 +77,7 @@ s32 func_802B2B64(u8 *arg0, f32 arg1, f32 arg2) {
         if ((((Rec_func_802B2B64_arg0 *) arg0)->mEDB0) >= 30.0f) {
             (((Rec_func_802B2B64_arg0 *) arg0)->mEDAC) = (u8) ((((Rec_func_802B2B64_arg0 *) arg0)->mEDAC) + 1);
             (((Rec_func_802B2B64_arg0 *) arg0)->mEDB0) = 0.0f;
-            func_802B23C8();
+            do { func_802B23C8(); } while (0);
             if ((((Rec_func_802B2B64_arg0 *) arg0)->mEDAC) == 6) {
                 (((Rec_func_802B2B64_arg0 *) arg0)->mEDB4) = 1U;
             }
@@ -88,11 +88,12 @@ s32 func_802B2B64(u8 *arg0, f32 arg1, f32 arg2) {
         goto block_16;
     }
     var_v0_2 = (((Rec_func_802B2B64_arg0 *) arg0)->mEDB5);
+    /*__repair_loop_weight*/do {do {do { var_v1 = 0; } while (0);} while (0);} while (0);
     if (var_v0_2 == 0) {
         var_a1 = 1;
-        var_v1 = 0;
-        var_s0 = arg0 + 0x5C8;
+        
         if ((((Rec_func_802B2B64_arg0 *) arg0)->mEDB8) > 5.0f) {
+            var_s0 = arg0 + 0x5C8;
             do {
                 sp20 = var_v1;
                 sp33 = var_a1;

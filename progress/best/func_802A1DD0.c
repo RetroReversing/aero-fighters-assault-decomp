@@ -45,13 +45,15 @@ s32 func_802A1DD0(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
   }
   if (var_t2 != 0)
   {
-    var_t3 = *((s32 *) (arg0 + (sp2F * 4)));
+    
+    var_t2 = sp2F * 4;
+    var_t3 = *((s32 *) (arg0 + var_t2));
   }
   else
     if (((s32) var_t0) >= temp_t6)
   {
     sp30 = 0;
-    var_t3 = (arg2 & 0xFF) * 0;
+    var_t3 = (arg2 % 256) * 0;
     if (0)
     {
       func_80231A24(D_80324A48, arg4, temp_t1 + 1);

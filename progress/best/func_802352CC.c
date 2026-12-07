@@ -96,7 +96,7 @@ void func_802352CC(void *arg0_in) {
                         do { do { var_v1 = 0; } while (0); } while (0);
                     }
                     if (var_v1 < 0x7F) {
-                        do { do { do { var_t0 = var_v1 & 0xFF; } while (0); } while (0); } while (0);
+                        do { do { do { var_t0 = (u8)var_v1; } while (0); } while (0); } while (0);
                     }
                     spD0 = ((__repair_record_temp_s5*)temp_s5)->field_24;
                     temp_s0 = (*(s32 *)((s8 *)temp_a3 + 0));
@@ -126,7 +126,7 @@ void func_802352CC(void *arg0_in) {
                     } else {
                         var_a3 = (s32) temp_fv0_2;
                     }
-                    alSynSetVol((*(s32 *)((s8 *)arg0 + 0x38)), temp_s5, 0, var_a3);
+                    alSynSetVol((*(s32 *)((s8 *)arg0 + 0x38)), temp_s5, 0);
                     if (var_a3 != 0) {
                         spC0 = 7;
                         spC4 = temp_s5;
@@ -154,7 +154,7 @@ void func_802352CC(void *arg0_in) {
                     if (var_v1_2 < 0x7F) {
                         var_t0_2 = var_v1_2 & 0xFF;
                     }
-                    alSynSetPan((*(s32 *)((s8 *)arg0 + 0x38)), temp_s5, var_t0_2 & 0xFF);
+                    alSynSetPan(temp_s5, var_t0_2 & 0xFF);
                 }
                 break;
             case 4:

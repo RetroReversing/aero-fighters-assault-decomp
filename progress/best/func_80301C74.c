@@ -31,9 +31,11 @@ int *__repair_home3 = &arg3;
     u8 temp_v0_2;
     u8 var_s0;
     void *temp_v1;
+    s32 temp2;
 
     temp_v0 = func_80201388();
-    var_s0 = temp_v0 & 0xFF;
+    temp2 = (u8)temp_v0;
+    var_s0 = temp2;
     if (temp_v0 == 0xFF) {
         u8 temp;
         temp = M2C_FIELD(arg0, u8 *, 0x2020);
@@ -50,7 +52,7 @@ int *__repair_home3 = &arg3;
     }
 block_5:
     func_80301C20((s32) arg0, var_s0);
-    temp_v1 = arg0 + (var_s0 << 5);
+    temp_v1 = (void *)(arg0); temp_v1 = (void *)((char *)temp_v1 + (s32)((var_s0 << 5)));
     M2C_FIELD(temp_v1, f32 *, 0) = (f32) func_80207130(0);
     M2C_FIELD(temp_v1, s16 *, 0x1C) = (s16) arg2;
     M2C_FIELD(temp_v1, s32 *, 0x18) = (*__repair_home3);

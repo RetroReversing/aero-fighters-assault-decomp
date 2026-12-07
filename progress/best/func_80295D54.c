@@ -40,7 +40,7 @@ extern s32 D_803240A8;
 extern s32 D_803240C4;
 extern u8 D_8032AA88;
 extern s32 D_8033FD48;
-extern s32 D_80348B50;
+extern u8 D_80348B50;
 extern u8 D_80348B9F;
 
 s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
@@ -58,11 +58,11 @@ s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
     temp_v0 = func_80233CE8();
     (*(s32 *)((s8 *)arg0 + 0x5B44)) = temp_v0;
     func_802344F4(temp_v0, 9, 0x21, 2, 0x14, 0xD7, 7, 0xFF, 0xFF, 0xFF, 0x64, 0xA, 0, 0xB, 1, 0);
+    (*(u8 *)((s8 *)arg0 + 0x5B20)) = (u8) D_8032AA88;
     (*(s32 *)((s8 *)arg0 + 0x5B18)) = 0;
     (*(s8 *)((s8 *)arg0 + 0x5B2D)) = 0;
     (*(s8 *)((s8 *)arg0 + 0x5B2C)) = 0;
     (*(s8 *)((s8 *)arg0 + 0x5B41)) = 0;
-    (*(u8 *)((s8 *)arg0 + 0x5B20)) = (u8) D_8032AA88;
     (*(f32 *)((s8 *)arg0 + 0x5B4C)) = 0.0f;
     (*(s32 *)((s8 *)arg0 + 0x5B38)) = (s32) (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x5B34)) + 0x7168));
     func_8023499C();

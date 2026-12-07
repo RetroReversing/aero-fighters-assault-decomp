@@ -23,7 +23,7 @@ M2C_UNK func_80221B2C(M2C_UNK *);                   /* extern */
 M2C_UNK func_8022331C();                            /* extern */
 M2C_UNK func_8022337C();                            /* extern */
 M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
-M2C_UNK func_8022A848(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, f32); /* extern */
+M2C_UNK func_8022A848(M2C_UNK *, f32, f32, f32, f32); /* extern */
 M2C_UNK func_8023072C(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 s32 func_802CE2E0(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK func_802CEB1C(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
@@ -51,25 +51,24 @@ extern s32 D_803406A0;
 extern u8 D_80348B98;
 
 void func_8029DF08(void *arg0) {
+    M2C_UNK sp24;
     M2C_UNK sp88;
     M2C_UNK sp48;
     u8 sp47;
-    M2C_UNK sp24;
-    u8 temp_t8;
 
     sp47 = D_8032AA80;
     if (func_80309D2C() != 0) {
         func_8021CEF8(4, 3, 0, 0, 0);
     }
     func_8022331C();
-    func_8022A848(&sp88, 0x41800000, 0x43980000, 0x41800000, 224.0f);
+    func_8022A848(&sp88, 16.0f, 304.0f, 16.0f, 224.0f);
     func_80221B2C(&sp88);
     math_mtx4Identity(&sp48);
     func_8022149C(&sp48);
     func_802233EC(0x04C20000);
     func_8021E66C(0);
-    temp_t8 = M2C_FIELD(arg0, u8 *, 0xB4);
-    switch (temp_t8) {
+    
+    switch (M2C_FIELD(arg0, u8 *, 0xB4)) {
     case 1:
         func_802CEC3C(&D_80324618, 0xFF, 0xFF, 0xFF, 0xFF);
         func_802CEB1C(D_80324614, 0, 0xFF, 0, 0xFF);
@@ -80,7 +79,7 @@ void func_8029DF08(void *arg0) {
             func_80309D6C(0xFF, 0xFF, 0xFF, 0xFF);
         }
         func_802CEC3C(&D_80324630, 0xFF, 0xFF, 0xFF, 0xFF);
-        if ((M2C_FIELD(arg0, f32 *, 0x1C) < 11.0f) && ((s32) D_80348B98 > 0)) {
+        do { if ((M2C_FIELD(arg0, f32 *, 0x1C) < 11.0f) && ((s32) D_80348B98 > 0)) {
             func_802CED5C();
             update_rgba(0, 0xFF, 0, 0xFF);
             func_8021E87C(func_802CE2E0(&D_8032463C, 0, 0x140), 0x7D, &D_8032463C);
@@ -92,7 +91,7 @@ void func_8029DF08(void *arg0) {
             func_8021E87C(0x121 - func_8021E83C(&sp24), 0x41, &sp24);
         } else {
             M2C_FIELD(arg0, u8 *, 0xB4) = 5U;
-        }
+        } } while (0);
         func_802CEB1C(D_80324614, 0, 0xFF, 0, 0xFF);
         break;
     case 3:

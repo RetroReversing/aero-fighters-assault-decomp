@@ -26,7 +26,7 @@ void func_80203464(s32 arg0)
   s32 temp_s0;
   u8 var_v1;
   void *temp_a0;
-  temp_a2 = arg0 & 0xFF;
+  temp_a2 = 0xFF & arg0;
   arg0 = temp_a2 * 0xB4;
   __base_D_80256DE4 = &D_80256DE4;
   func_802011D0(D_80252474, *((u8 *) (((char *) ((*__base_D_80256DE4) + arg0)) + 0xAD)));
@@ -39,7 +39,7 @@ void func_80203464(s32 arg0)
     var_v1 = ((__repair_record_temp_a0 *) temp_a0)->field_AD;
   }
   __base_D_8025B988 = &D_8025B988;
-  if ((*((s32 *) ((*__base_D_8025B988) + (var_v1 * 2)))) < (temp_a2 * 0))
+  if ((*((s16 *) ((*__base_D_8025B988) + (var_v1 * 2)))) < (temp_a2 * 0))
   {
     fault_assert("sfxId[ _aemits[ object ]. playVoice] >= 0", "_aobj.c", 0x454);
     temp_a0 = (*__base_D_80256DE4) + arg0;
@@ -51,13 +51,13 @@ void func_80203464(s32 arg0)
   else
   {
     fault_assert("( ALPan ) _aemits[ object ]. playPan <= 127", "_aobj.c", 0x456);
-    var_a1 = *((s16 *) ((*__base_D_8025B988) + ((*((u8 *) (((char *) ((*__base_D_80256DE4) + arg0)) + 0xAD))) * 2)));
+    var_a1 = *((s16 *) (((*((u8 *) (((char *) ((*__base_D_80256DE4) + arg0)) + 0xAD))) * 2) + (*__base_D_8025B988)));
   }
   func_80234E90(D_8024E5B4, var_a1);
   temp_a0 = D_8024E5B4;
   if (((__repair_record_temp_a0 *) temp_a0)->field_3C == (-1))
   {
-    fault_assert("sndp -> target != -1", "_aobj.c", 0x45A);
+    fault_assert("sndp -> target != -1", 0x45A);
   }
   alSndpSetVol(temp_a0, *((s16 *) (((char *) ((*__base_D_80256DE4) + arg0)) + 0xA6)));
   alSndpSetPitch(D_8024E5B4, *((s32 *) (((char *) ((*__base_D_80256DE4) + arg0)) + 0x9C)));

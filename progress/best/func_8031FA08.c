@@ -1,61 +1,65 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+void *SystemHeap_Malloc(s32);
+s32 SystemHeap_RunBlockFunc8(void *, s32, s32, void *);
+s32 func_8031F520(void *);
+extern s32 func_8028A440;
 
-void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
-M2C_UNK SystemHeap_RunBlockFunc8(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_8031F520(void *);                      /* extern */
-extern M2C_UNK func_8028A440;
-
-void *func_8031FA08(void *arg0) {
+void *func_8031FA08(void *arg0)
+{
+  f32 lit_15p0;
+  f32 lit_1p0;
+  f32 lit_255p0;
+  f32 lit_0p5;
+  f32 lit_0p25;
+    u8 *var_s0;
     void *sp20;
-    s32 temp_ft2;
-    void *temp_a0;
-    void *temp_v0;
     void *temp_v1;
     void *temp_v1_2;
-    u8 *var_s0;
+    s32 temp_ft2;
+    
+    s32 temp_ft6;
+    f32 one;
+    f32 half;
+    f32 quarter;
+    f32 scale;
 
     var_s0 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x11C), var_s0 = temp_v0, (temp_v0 != NULL))) {
+    if ((arg0 != NULL) || ((var_s0 = SystemHeap_Malloc(0x11C)) != NULL)) {
         func_8031F520(var_s0);
-        temp_a0 = var_s0 + 0xEC;
-        sp20 = temp_a0;
-        SystemHeap_RunBlockFunc8(temp_a0, 4, 0xC, &func_8028A440);
-        M2C_FIELD(var_s0, s16 *, 0) = 1;
-        temp_v1 = M2C_FIELD(var_s0, M2C_UNK **, 0xB0);
-        M2C_FIELD(var_s0, s16 *, 0xB4) = 4;
-        M2C_FIELD(var_s0, s16 *, 0xD6) = 8;
-        M2C_FIELD(var_s0, s16 *, 0xA6) = 0xE;
-        M2C_FIELD(var_s0, s16 *, 0x98) = 0x20;
-        M2C_FIELD(var_s0, s16 *, 0x9A) = 0x20;
-        M2C_FIELD(var_s0, s16 *, 0x9C) = 0x199;
-        M2C_FIELD(var_s0, s16 *, 0xA4) = 1;
-        M2C_FIELD(var_s0, M2C_UNK **, 0xDC) = sp20;
-        M2C_FIELD(var_s0, f32 *, 0xA0) = 15.0f;
-        M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK, M2C_UNK, M2C_UNK), 0x54)(M2C_FIELD(temp_v1, s16 *, 0x50) + var_s0, 0x40400000, 1, 0x20);
-        temp_v1_2 = M2C_FIELD(var_s0, M2C_UNK **, 0xB0);
-        M2C_FIELD(var_s0, s16 *, 0x8A) = 1;
-        temp_ft2 = (s32) (1.0f * 255.0f);
-        M2C_FIELD(var_s0, s16 *, 0x7C) = (s16) temp_ft2;
-        M2C_FIELD(var_s0, s16 *, 0xE0) = (s16) temp_ft2;
-        M2C_FIELD(var_s0, s16 *, 0xE2) = (s16) temp_ft2;
-        M2C_FIELD(var_s0, s16 *, 0xE4) = (s16) temp_ft2;
-        M2C_FIELD(var_s0, s16 *, 0xE6) = (s16) temp_ft2;
-        M2C_FIELD(var_s0, s16 *, 0x76) = (s16) temp_ft2;
-        M2C_FIELD(var_s0, s16 *, 0x78) = (s16) (s32) (0.5f * 255.0f);
-        M2C_FIELD(var_s0, s16 *, 0x7A) = (s16) (s32) (0.25f * 255.0f);
-        M2C_FIELD(temp_v1_2, M2C_UNK (**)(void *, M2C_UNK), 0x6C)(M2C_FIELD(temp_v1_2, s16 *, 0x68) + var_s0, 0x3F800000);
+        lit_15p0 = 15.0f;
+        lit_1p0 = 1.0f;
+        lit_255p0 = 255.0f;
+        lit_0p5 = 0.5f;
+        lit_0p25 = 0.25f;
+        sp20 = var_s0 + 0xEC;
+        SystemHeap_RunBlockFunc8(sp20, 4, 0xC, &func_8028A440);
+        *(s16 *) (var_s0 + 0x0) = 1; temp_v1 = *(void **) (var_s0 + 0xB0); *(s16 *) (var_s0 + 0xB4) = 4;
+        *(s16 *) (var_s0 + 0xD6) = 8;
+        *(s16 *) (var_s0 + 0xA6) = 0xE;
+        *(s16 *) (var_s0 + 0x98) = 0x20;
+        *(s16 *) (var_s0 + 0x9A) = 0x20;
+        *(s16 *) (var_s0 + 0xA4) = 1;
+        *(s16 *) (var_s0 + 0x9C) = 0x199;
+        *(void **) (var_s0 + 0xDC) = sp20;
+        *(f32 *) (var_s0 + 0xA0) = lit_15p0;
+        ((void (*)(void *, s32, s32, s32)) (*(void **) ((s8 *) temp_v1 + 0x54)))((s8 *) (*(s16 *) ((s8 *) temp_v1 + 0x50)) + (s32) var_s0, 0x40400000, 1, 0x20);
+        temp_v1_2 = *(void **) (var_s0 + 0xB0);
+        *(s16 *) (var_s0 + 0x8A) = 1;
+        one = lit_1p0;
+        scale = lit_255p0;
+        temp_ft2 = (s32) (one * scale);
+        *(s16 *) (var_s0 + 0x7C) = (s16) temp_ft2;
+        *(s16 *) (var_s0 + 0xE0) = (s16) temp_ft2;
+        *(s16 *) (var_s0 + 0xE2) = (s16) temp_ft2;
+        *(s16 *) (var_s0 + 0xE4) = (s16) temp_ft2;
+        *(s16 *) (var_s0 + 0xE6) = (s16) temp_ft2;
+        *(s16 *) (var_s0 + 0x76) = (s16) temp_ft2;
+        half = lit_0p5;
+        temp_ft2 = (s32) (half * scale);
+        *(s16 *) (var_s0 + 0x78) = (s16) temp_ft2;
+        quarter = lit_0p25;
+        temp_ft6 = (s32) (quarter * scale);
+        *(s16 *) (var_s0 + 0x7A) = (s16) temp_ft6;
+        ((void (*)(void *, f32)) (*(void **) ((s8 *) temp_v1_2 + 0x6C)))((s8 *) (*(s16 *) ((s8 *) temp_v1_2 + 0x68)) + (s32) var_s0, 1.0f);
     }
     return var_s0;
 }

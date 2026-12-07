@@ -10,7 +10,7 @@ void func_80300320(void) {
 
     base = D_80348250;
     var_fs0 = 0.0f;
-    temp_fs1 = D_80344E30;
+    temp_fs1 = 0.09817477f;
     i = 0;
     do {
         base[i] = func_8022AA60(var_fs0);

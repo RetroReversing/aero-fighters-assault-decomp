@@ -17,8 +17,7 @@ f32 func_80234B48();
 extern char D_80326834[];
 extern u8 D_8032AA80;
 extern f64 D_803416F8;
-extern f32 D_80341700;
-extern f32 D_80341704;
+extern f32 D_80341700[2];
 void func_802B76F4(void *arg0, f32 arg1)
 {
   union 
@@ -90,6 +89,7 @@ void func_802B76F4(void *arg0, f32 arg1)
   volatile short temp_v0;
   if ((*((s32 *) (((char *) arg0) + 0x78))) & 0x80)
   {
+    s32 var_v0_3_c;
     func_8022331C();
     copy_matrix(&m2c_initial_frame.view_sp7C.value, (*((s32 *) (((char *) arg0) + 0))) + 0x7174);
     arg1 = (f32) (((f64) arg1) * D_803416F8);
@@ -173,15 +173,19 @@ void func_802B76F4(void *arg0, f32 arg1)
     {
     }
     var_v0_3 = 0;
-    if (func_80234B48() < D_80341700)
+    if (func_80234B48() < D_80341700[0])
     {
-      var_fs1_2 = D_80341700;
+      var_fs1_2 = D_80341700[0];
     }
     if (D_8032AA80 == 0xC)
     {
-      var_v0_3 = 1;
+      var_v0_3_c = 1;
     }
-    if (var_v0_3 != 0)
+    else
+    {
+      var_v0_3_c = var_v0_3;
+    }
+    if (var_v0_3_c != 0)
     {
       func_8021E66C(5);
     }
@@ -197,7 +201,7 @@ void func_802B76F4(void *arg0, f32 arg1)
       if ((var_s0 >= m2c_initial_frame.view_sp4C.value) && ((temp_ft3 + 0xE1) >= var_s0))
       {
         func_8023072C(&m2c_initial_frame.view_spCC.value, D_80326834, var_s0);
-        func_8021E87C((s32) ((((f32) (0x43 - ((s32) (((f32) func_8021E83C(&m2c_initial_frame.view_spCC.value)) * (1.0f / var_fs1_2))))) * m2c_initial_frame.view_sp78.value) + m2c_initial_frame.view_spAC.value), (s32) (((119.0f + ((((f32) (var_s0 - temp_ft3)) * 16.0f) * D_80341704)) * var_fs1_2) + m2c_initial_frame.view_spB0.value), &m2c_initial_frame.view_spCC.value);
+        func_8021E87C((s32) ((((f32) (0x43 - ((s32) (((f32) func_8021E83C(&m2c_initial_frame.view_spCC.value)) * (1.0f / var_fs1_2))))) * m2c_initial_frame.view_sp78.value) + m2c_initial_frame.view_spAC.value), (s32) (((119.0f + ((((f32) (var_s0 - temp_ft3)) * 16.0f) * D_80341700[1])) * var_fs1_2) + m2c_initial_frame.view_spB0.value), &m2c_initial_frame.view_spCC.value);
       }
       var_s0 += 0x64;
     }

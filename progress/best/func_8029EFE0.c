@@ -37,9 +37,9 @@ void func_8029EFE0(u8 *arg0, f32 arg1) {
     var_s3 = 0;
     var_s4 = arg0 + 0x1298;
     var_s5 = arg0 + 0x129C;
-    var_s6 = arg0 + 0x12A0;
+    do { var_s6 = arg0 + 0x12A0; } while (0);
     do {
-        temp_s0 = M2C_FIELD(var_s1, s32 **, 0xB0);
+        do { do { do { do { temp_s0 = M2C_FIELD(var_s1, s32 **, 0xB0); } while (0); } while (0); } while (0); } while (0);
         do { do { M2C_FIELD(temp_s0, s32 (**)(void *, f32), 0x54)(M2C_FIELD(temp_s0, s16 *, 0x50) + var_s1, arg1 * 2.0f); } while (0); } while (0);
         temp_s0_2 = M2C_FIELD(var_s1, s32 **, 0xB0);
         M2C_FIELD(temp_s0_2, s32 (**)(void *, f32), 0x6C)(M2C_FIELD(temp_s0_2, s16 *, 0x68) + var_s1, temp_fs2);
@@ -50,7 +50,7 @@ void func_8029EFE0(u8 *arg0, f32 arg1) {
         var_s1 += 0x1DC;
         var_s4 += 0xC;
         var_s5 += 0xC;
-        var_s6 += 0xC;
+        do { var_s6 += 0xC; } while (0);
         *temp_s0_3 = (func_8023499C() + (__repair_pin_0 = 0.5f)) * M2C_FIELD(arg0, f32 *, 0x138C);
     } while (var_s3 != 0x78);
 }

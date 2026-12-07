@@ -5,16 +5,18 @@ extern char D_80324BD0[];
 s32 func_802A23C0(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
 {
   int sp30;
-  u8 sp2F;
+  u8 temp_t1;
   s32 *sp24;
   s32 *temp_a0;
   s32 temp_t6;
   s32 var_t2;
-  u8 temp_t1;
+  u8 sp2F;
   u8 var_t0;
+  u8 temp2;
   void *temp_v1;
   temp_t6 = (arg2 & 0xFF) & 0xFF;
-  temp_t1 = *arg1;
+  temp2 = *arg1;
+  temp_t1 = temp2;
   var_t2 = 0;
   var_t0 = temp_t6 * (temp_t6 * 0);
   if (((s32) temp_t1) > 0)
@@ -29,9 +31,11 @@ s32 func_802A23C0(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
     }
     else
     {
+      s32 temp;
+      temp = (s32) (*arg1);
       sp30 = (var_t0 + 1) & 0xFF;
       var_t0 = (u8) sp30;
-      if (sp30 < ((s32) (*arg1)))
+      if (sp30 < temp)
       {
         goto loop_1;
       }

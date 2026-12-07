@@ -36,11 +36,10 @@ void func_8021DF38(u32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 temp_t8;
     s32 temp_v0;
     u32 temp_a1;
-    void *temp_s1;
     u8 *temp_s3;
 
-    temp_s3 = (arg0 * 0x18) + D_8025C600;
-    if ((temp_s3 == NULL) || (temp_s1 = temp_s3 + 8, var_s0 = &arg1, (temp_s1 == NULL))) {
+    temp_s3 = D_8025C600 + (((arg0 * 3) << 3));
+    if ((temp_s3 == NULL) || (var_s0 = &arg1, ((temp_s3 + 8) == NULL))) {
         func_80231A24(&D_802535FC, arg0);
         return;
     }
@@ -69,13 +68,13 @@ loop_4:
         temp_s0_4 = (s32) ((s8 *) var_s0 + 3) & ~3;
         temp_t6 = *(s32 *)temp_s0_4;
         var_s0 = temp_s0_4 + 4;
-        M2C_FIELD(temp_s1, s8 *, 8) = (s8) temp_t6;
+        M2C_FIELD((temp_s3 + 8), s8 *, 8) = (s8) temp_t6;
         goto loop_4;
     case 5:
         temp_s0_5 = (s32) ((s8 *) var_s0 + 3) & ~3;
         temp_t8 = *(s32 *)temp_s0_5;
         var_s0 = temp_s0_5 + 4;
-        M2C_FIELD(temp_s1, s8 *, 9) = (s8) temp_t8;
+        M2C_FIELD((temp_s3 + 8), s8 *, 9) = (s8) temp_t8;
         M2C_FIELD(temp_s3, s8 *, 2) = (s8) (M2C_FIELD(temp_s3, u8 *, 8) - 1);
         goto loop_4;
     case 4:
@@ -85,15 +84,16 @@ loop_4:
         } else {
             if ((s32) var_s0 & 2) {
                 var_s0 += 0xA;
-                var_v1 = var_s0 - 0x28;
+                var_v1 = var_s0 - 0xA;
             } else {
                 var_s0 = ((s32) ((s8 *) var_s0 + 7) & ~7) + 8;
                 var_v1 = var_s0;
             }
             var_v0 = var_v1;
         }
-        M2C_FIELD(temp_s1, f32 *, 0xC) = (f32) M2C_FIELD(var_v0, f64 *, -8);
+        M2C_FIELD((temp_s3 + 8), f32 *, 0xC) = (f32) M2C_FIELD(var_v0, f64 *, -8);
         goto loop_4;
+    case 0:
     default:
         func_80231A24(&D_80253644, temp_a1);
         goto loop_4;

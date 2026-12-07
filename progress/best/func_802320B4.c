@@ -173,7 +173,7 @@ void func_802320B4(u8 *arg0, s32 arg1) {
                     *(f32 *)var_s4 = 1.0f / temp_fv0_2;
                     *(f32 *)var_s5 = temp_fa1 - (temp_fv0_2 * temp_fv1_2);
                 }
-                var_s3 += 4;
+                do { var_s3 += 4; } while (0);
                 var_s4 += 4;
                 var_s5 += 4;
                 var_s1 += 1;
@@ -218,8 +218,8 @@ void func_802320B4(u8 *arg0, s32 arg1) {
                                     temp_fv1_3 = M2C_FIELD(temp_s2, f32 *, 0x34);
                                     temp_fa1_2 = 0.5f * sp164;
                                     spDE = 0xFFFF;
-                                    var_s6 = 0;
                                     var_s7_2 = 0;
+                                    var_s6 = 0;
                                     temp_fs2_2 = temp_fv0_4 - temp_fa0_2;
                                     temp_fs3 = temp_fv0_4 + temp_fa0_2;
                                     temp_fs4 = temp_fv1_3 + temp_fa1_2;

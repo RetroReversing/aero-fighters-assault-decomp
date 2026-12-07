@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 void *func_802AEDD4(s32, M2C_UNK);                  /* extern */
-M2C_UNK func_802CF280(f32, f32, M2C_UNK, void *);   /* extern */
+M2C_UNK func_802CF280(f32, f32, f32, void *);   /* extern */
 f32 func_802CF450(f32, f32);                        /* extern */
 f32 func_802CF768(void *, M2C_UNK *);               /* extern */
 f32 func_802CF808(void *, M2C_UNK *);               /* extern */
@@ -37,11 +37,11 @@ void func_802D6698(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     f32 temp_fa0;
     f32 temp_fa0_2;
     f32 temp_fa1;
+    f32 var_ft5;
     f32 temp_fv0;
     f32 temp_fv1;
     f32 temp_fv1_2;
     f32 var_fa1;
-    f32 var_ft5;
     void *temp_v0;
     u8 *temp_v1;
 
@@ -83,8 +83,8 @@ void func_802D6698(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 sp40[5] = temp_fv1_2;
             }
         }
-        var_fa1 = M2C_FIELD(arg0, f32 *, 0x24) + sp40[5];
         temp_fa0_2 = M2C_FIELD(arg0, f32 *, 0x20) + var_ft5;
+        var_fa1 = sp40[5] + M2C_FIELD(arg0, f32 *, 0x24);
         if (D_8034336C < var_fa1) {
             var_fa1 = D_8034336C;
         }
@@ -93,7 +93,7 @@ void func_802D6698(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         }
         sp40[1] = temp_fa0_2;
         sp40[0] = var_fa1;
-        func_802CF280(temp_fa0_2, var_fa1, 0, sp3C);
+        func_802CF280(temp_fa0_2, var_fa1, 0.0f, sp3C);
         M2C_FIELD(arg0, f32 *, 0x5C) = sp40[4];
         M2C_FIELD(arg0, f32 *, 0x60) = sp40[3];
         M2C_FIELD(arg0, f32 *, 0x20) = temp_fa0_2;

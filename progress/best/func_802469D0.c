@@ -19,14 +19,13 @@ s32 func_802469D0(void *arg0, s32 *arg1) {
     s32 sp48[16];
     M2C_UNK sp148;
     s32 temp_t9;
-    s32 temp_t9_2;
+    u8 temp_t9_2;
     s32 temp_v0;
     s32 var_a1;
     s32 var_s0;
     s32 var_s3;
     s32 var_v1;
     u16 *var_v0;
-    u16 *var_v0_2;
     u16 temp_t8;
 
     var_s0 = 0;
@@ -53,38 +52,38 @@ loop_6:
             temp_t9 = (0x80 - var_a1) & 3;
             if (temp_t9 != 0) {
                 var_v0 = &(&sp48[0])[var_a1];
-                do {
+                loop_0: {
                     var_v1 += 1;
                     if (*var_v0 == 3) {
                         var_s0 += 1;
                     }
-                    var_v0 += 2;
-                } while ((temp_t9 + var_a1) != var_v1);
+                    var_v0 += 1;
+                } if ((temp_t9 + var_a1) != var_v1) { goto loop_0; }
                 if (var_v1 != 0x80) {
                     goto block_18;
                 }
             } else {
 block_18:
-                var_v0_2 = &(&sp48[0])[var_v1];
-                do {
-                    if (M2C_FIELD(var_v0_2, u16 *, 0) == 3) {
+                var_v0 = &(&sp48[0])[var_v1];
+                loop_1: {
+                    if (M2C_FIELD(var_v0, u16 *, 0) == 3) {
                         var_s0 += 1;
                     }
-                    if (M2C_FIELD(var_v0_2, u16 *, 2) == 3) {
+                    if (M2C_FIELD(var_v0, u16 *, 2) == 3) {
                         var_s0 += 1;
                     }
-                    if (M2C_FIELD(var_v0_2, u16 *, 4) == 3) {
+                    if (M2C_FIELD(var_v0, u16 *, 4) == 3) {
                         var_s0 += 1;
                     }
-                    temp_t8 = M2C_FIELD(var_v0_2, u16 *, 6);
-                    var_v0_2 += 8;
+                    temp_t8 = M2C_FIELD(var_v0, u16 *, 6);
+                    var_v0 += 4;
                     if (temp_t8 == 3) {
                         var_s0 += 1;
                     }
-                } while ((s32)var_v0_2 != (s32)&sp148);
+                } if ((s32)var_v0 != (s32)&sp148) { goto loop_1; }
             }
         }
-        temp_t9_2 = (var_s3 + 1) & 0xFF;
+        temp_t9_2 = (var_s3 + 1);
         var_s3 = temp_t9_2;
         if (temp_t9_2 >= (s32) M2C_FIELD(arg0, u8 *, 0x64)) {
             goto block_29;

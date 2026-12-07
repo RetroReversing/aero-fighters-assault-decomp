@@ -215,8 +215,7 @@ void func_80220C44(void *arg0) {
                 sp50 = var_t1_2;
                 sp66 = var_t4;
                 func_80233748(var_a3);
-                temp_v0_6 = (D_8024E874 * 4) + &D_80273BA8;
-                *temp_v0_6 += 1;
+                *((D_8024E874) + &D_80273BA8) += 1;
             }
         }
         if (var_t0 != NULL) {

@@ -55,9 +55,9 @@ M2C_UNK func_80313D84(s32, s32);                    /* extern */
 extern u8 D_8032AA80;
 
 s32 func_802A8C48(u8 *arg0) {
-    s32 spB4 ; s32 spBC ;
-    s32 spA0 ; s32 spA8 ;
-    s32 sp98 ; s32 sp9C ;
+    s32 spBC ; s32 spB4 ;
+    s32 spA8 ; s32 spA0 ;
+    s32 sp9C ; s32 sp98 ;
     void *sp94;
     s32 sp90;
     void *sp8C;
@@ -77,19 +77,24 @@ s32 func_802A8C48(u8 *arg0) {
     void *sp54;
     s32 sp50;
     void *sp4C;
-    s32 sp44 ; s32 sp48 ;
-    s32 sp3C ; s32 sp40 ;
+    s32 sp48 ; s32 sp44 ;
+    s32 sp40 ; s32 sp3C ;
     void *sp38;
-    s32 sp30 ; s32 sp34 ;
-    s32 sp28 ; s32 sp2C ;
-    s32 temp_v0 ; s32 sp24 ;
+    s32 sp34 ; s32 sp30 ;
+    s32 sp2C ; s32 sp28 ;
+    s32 sp24 ; s32 temp_v0 ;
     s32 var_a0;
     u8 *var_v1;
     u32 temp;
+    u8 *__base_D_8032AA80;
 
-    temp = (u32) (D_8032AA80 - 1);
+    __base_D_8032AA80 = &D_8032AA80;
+
+    temp = (u32) ((*__base_D_8032AA80) - 1);
     if (temp < 0x22U) {
-        switch (D_8032AA80) {                       /* switch 1 */
+        switch ((*__base_D_8032AA80)) {
+case 0: break;
+                       /* switch 1 */
 case 35: goto switch_1_35;
 case 36: goto switch_1_36;
 case 37: goto switch_1_37;
@@ -248,36 +253,37 @@ case 38: goto switch_1_38;
             var_v1 = arg0 + 8;
             do {
                 var_a0 += 4;
-                M2C_FIELD(var_v1, s32 *, 0x8B4) = 0;
+                { u8 *__fence_var_v1; do { __fence_var_v1 = var_v1; } while (0); M2C_FIELD(__fence_var_v1, s32 *, 0x8B4) = 0; }
                 M2C_FIELD(var_v1, s32 *, 0x8B8) = 0;
                 M2C_FIELD(var_v1, s32 *, 0x8BC) = 0;
                 M2C_FIELD(var_v1, s32 *, 0x8C0) = 0;
                 var_v1 += 0x10;
             } while (var_a0 != 0xA);
             switch (temp_v0) {                      /* switch 2 */
+case 16:
 switch_1_35:
             case 1:                                 /* switch 2 */
                 func_802A40D0(&sp34);
-                D_8032AA80 = 0xD;
                 spBC = sp34;
+                (*__base_D_8032AA80) = 0xD;
                 break;
 switch_1_36:
             case 2:                                 /* switch 2 */
                 func_802A41EC(&sp30);
-                D_8032AA80 = 0xD;
                 spBC = sp30;
+                (*__base_D_8032AA80) = 0xD;
                 break;
 switch_1_37:
             case 3:                                 /* switch 2 */
                 func_802A3FB4(&sp2C);
-                D_8032AA80 = 0xD;
                 spBC = sp2C;
+                (*__base_D_8032AA80) = 0xD;
                 break;
 switch_1_38:
             case 4:                                 /* switch 2 */
                 func_802A3E98(&sp28);
-                D_8032AA80 = 0xD;
                 spBC = sp28;
+                (*__base_D_8032AA80) = 0xD;
                 break;
             }
             func_80308774(spBC, 1);

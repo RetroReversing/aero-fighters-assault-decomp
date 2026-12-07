@@ -34,9 +34,11 @@ extern u8 *D_8032B734;
 extern f32 D_80346FC0;
 
 void func_80311EA8(void *arg0) {
+s32 __repair_operand;
+
     s32 unset_at;
     f32 unset_f0;
-    s32 spA8;
+    
     s32 spAC;
     s32 spB0;
     M2C_UNK sp158;
@@ -58,10 +60,10 @@ void func_80311EA8(void *arg0) {
     u8 *var_s1;
 
     func_8022331C();
-    temp_fv0 = unset_at;
+    temp_fv0 = __repair_operand;
     func_8022A848(&sp158, temp_fv0, 0x43980000, temp_fv0, 224.0f);
     func_80221B2C(&sp158);
-    math_mtx4Identity(&sp118);
+    do { math_mtx4Identity(&sp118); } while (0);
     func_8022149C(&sp118);
     func_802233EC(0x04E20000);
     temp_v0 = func_802AEDD4(D_8032B734, 1);
@@ -76,26 +78,29 @@ void func_80311EA8(void *arg0) {
         var_s1 = arg0;
         if (M2C_FIELD(arg0, s32 *, 0x370) > 0) {
             temp_fs0 = D_80346FC0;
-            do {
-                if (M2C_FIELD(var_s1, s32 *, 0x304) != 0xFFFF) {
+            loop_0: {
+                if (M2C_FIELD(var_s1, s32 *, var_s2 * 4 + 0x304) != 0xFFFF) {
                     temp_lo = var_s2 * 0xC;
-                    temp_v0_3 = M2C_FIELD(arg0, s32 *, 0x37C) + temp_lo;
-                    func_8022ADA8(M2C_FIELD(temp_v0_3, f32 *, 0) - spA8, M2C_FIELD(temp_v0_3, f32 *, 4) - spAC);
+                    __repair_operand = M2C_FIELD(arg0, s32 *, 0x37C);
+                    temp_v0_3 = __repair_operand + temp_lo;
+                    func_8022ADA8(M2C_FIELD(temp_v0_3, f32 *, 0) - __repair_operand, M2C_FIELD(temp_v0_3, f32 *, 4) - spAC);
                     if (unset_f0 < temp_fs0) {
                         var_s3 = 0;
                         if (spB0 < M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x37C) + temp_lo), f32 *, 8)) {
-                            var_s3 = 1;
+                            
                         }
-                        math_mtx4Identity(&spB8);
+                        math_mtx4Identity((var_s3 = 1, &spB8));
                         spE8[0] = *(s32 *)(M2C_FIELD(arg0, s32 *, 0x37C) + temp_lo);
                         spE8[1] = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x37C) + temp_lo), f32 *, 4);
                         spE8[2] = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x37C) + temp_lo), f32 *, 8);
                         func_802B70F0(sp108, &sp78, &spB8, &sp104, 0xC0, 0, 0xC0, 0, 0, var_s3 & 0xFF);
                     }
                 }
+                else
+                {
+                }
                 var_s2 += 1;
-                var_s1 += 4;
-            } while (var_s2 < M2C_FIELD(arg0, s32 *, 0x370));
+            } if (var_s2 < M2C_FIELD(arg0, s32 *, 0x370)) { goto loop_0; }
         }
     }
     func_802230E4();

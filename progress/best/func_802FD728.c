@@ -21,10 +21,10 @@ void func_80318E74(void *, s32); /* matched callee */
 void func_80318E7C(void *, s32); /* matched callee */
 void func_80318E84(void *, s32); /* matched callee */
 void func_80318E94(void *, s32); /* matched callee */
-void func_80318F88(void *, s32); /* matched callee */
+void func_80318F88(void *, f32); /* matched callee */
 M2C_UNK func_802AB22C(s32, void *);                 /* extern */
 M2C_UNK func_802B3EE4(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318C1C(void *, M2C_UNK);             /* extern */
+M2C_UNK func_80318C1C(void *, f32);             /* extern */
 
 void func_802FD728(u8 *arg0) {
     s32 var_s3;
@@ -49,7 +49,7 @@ void func_802FD728(u8 *arg0) {
     func_802B43FC(temp_s0, 8, -2530.0f, -1640.0f, 150.0f);
     func_802B43FC(temp_s0, 9, -1630.0f, -2750.0f, 150.0f);
     func_802B43FC(temp_s0, 0xA, -280.0f, -3260.0f, 150.0f);
-    func_80318C1C(temp_s0, 0);
+    func_80318C1C(temp_s0, 0.0f);
     temp_s0_2 = arg0 + 0xAB4;
     func_802B3EE4(temp_s0_2, 0x68);
     func_802B43FC(temp_s0_2, 0, -3850.0f, 3790.0f, 150.0f);
@@ -63,7 +63,7 @@ void func_802FD728(u8 *arg0) {
     func_802B43FC(temp_s0_2, 8, -1000.0f, -3770.0f, 150.0f);
     func_802B43FC(temp_s0_2, 9, -2440.0f, -3560.0f, 150.0f);
     func_802B43FC(temp_s0_2, 0xA, -3490.0f, -2600.0f, 150.0f);
-    func_80318C1C(temp_s0_2, 0x439F8000);
+    func_80318C1C(temp_s0_2, 319.0f);
     temp_s0_3 = arg0 + 0x1154;
     func_802B3EE4(temp_s0_3, 0x68);
     func_802B43FC(temp_s0_3, 0, -3820.0f, 430.0f, 150.0f);
@@ -77,7 +77,7 @@ void func_802FD728(u8 *arg0) {
     func_802B43FC(temp_s0_3, 8, 1430.0f, 3310.0f, 150.0f);
     func_802B43FC(temp_s0_3, 9, 110.0f, 3790.0f, 150.0f);
     func_802B43FC(temp_s0_3, 0xA, -1480.0f, 3670.0f, 150.0f);
-    func_80318C1C(temp_s0_3, 0x43B08000);
+    func_80318C1C(temp_s0_3, 353.0f);
     var_s3 = 0;
     var_s2 = arg0;
     var_s1 = arg0 + 0x414;
@@ -86,14 +86,14 @@ void func_802FD728(u8 *arg0) {
         M2C_FIELD(temp_s0_4, M2C_UNK (**)(void *, M2C_UNK), 0xAC)(M2C_FIELD(temp_s0_4, s16 *, 0xA8) + var_s2 + 0x414, 1);
         temp_s0_5 = M2C_FIELD(var_s2, M2C_UNK **, 0x5B4);
         M2C_FIELD(temp_s0_5, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_s0_5, s16 *, 0xB0) + var_s2 + 0x414, 5);
-        func_80318F88(var_s1, 0x41280000);
+        func_80318F88(var_s1, 10.5f);
         func_80318E7C(var_s1, 0);
         func_80318E84(var_s1, 0);
         func_80318E94(var_s1, 2);
         func_80318E74(var_s1, 2);
         func_802AB22C(M2C_FIELD(arg0, s32 *, 0x14), var_s1);
+        var_s1 += 0x6A0;
         var_s3 += 0x6A0;
         var_s2 += 0x6A0;
-        var_s1 += 0x6A0;
     } while (var_s3 != 0x13E0);
 }

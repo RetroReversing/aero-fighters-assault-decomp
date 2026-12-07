@@ -96,11 +96,10 @@ void func_802B63A4(s32 *arg0, s32 arg1, s16 arg2, s32 arg3, f32 arg4)
     m2c_initial_frame.view_spD4.value = (__repair_pin_0 = 54.0f) * ((f32) var_s0);
     m2c_initial_frame.view_spDC.value = 1.0f;
     func_8022A4F4(arg1, &m2c_initial_frame.view_spC8.value, &m2c_initial_frame.view_spD4.value);
-    temp_fv1 = m2c_initial_frame.view_spCC.value + m2c_initial_frame.view_spA0.value;
     temp_fv0 = m2c_initial_frame.view_spC8.value + m2c_initial_frame.view_sp9C.value;
     m2c_initial_frame.view_spC8.value = temp_fv0;
-    m2c_initial_frame.view_spCC.value = temp_fv1;
-    func_8021E87C((s32) (temp_fv0 - temp_fs0), (s32) (((0, temp_fv1)) - (__repair_pin_1 = 5.0f)), &m2c_initial_frame.view_spC0.value);
+    m2c_initial_frame.view_spCC.value = (m2c_initial_frame.view_spCC.value + m2c_initial_frame.view_spA0.value);
+    func_8021E87C((s32) (m2c_initial_frame.view_spC8.value - temp_fs0), (s32) (((0, m2c_initial_frame.view_spCC.value)) - (__repair_pin_1 = 5.0f)), &m2c_initial_frame.view_spC0.value);
     var_s0 += 2;
   }
   while (var_s0 != 3);

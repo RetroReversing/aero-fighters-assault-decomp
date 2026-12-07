@@ -6,7 +6,6 @@ extern s32 D_80257390;
 void func_80203AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 *var_s0;
-  s32 temp_a1;
   s32 temp_s0;
   s32 temp_v1;
   s32 temp_v1_2;
@@ -21,14 +20,12 @@ void func_80203AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   temp = ((s32) (((s8 *) var_s0) + 3)) & (~3);
 
   temp_s0 = temp;
-  temp_a1 = *((s32 *) temp_s0);
   var_s0 = temp_s0 + 4;
-  if ((temp_a1 != 0x24) && (temp_a1 < 0x24))
+  if (((*((s32 *) temp_s0)) != 0x24) && ((*((s32 *) temp_s0)) < 0x24))
   {
-    if (temp_a1 < 5)
+    if ((*((s32 *) temp_s0)) < 5)
     {
-      temp2 = temp_a1 * 0x54;
-      temp_v0 = temp2 + (&D_80257390);
+      temp_v0 = (void *)((u32)((&D_80257390)) + (u32)((*((s32 *) temp_s0)) * 0x54));
       temp_v1 = *((s32 *) (((char *) temp_v0) + 0x50));
       if (temp_v1 < 0xA)
       {
@@ -40,12 +37,12 @@ void func_80203AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
       }
       else
       {
-        func_80231A24(&D_802526C0, temp_a1);
+        func_80231A24(&D_802526C0, (*((s32 *) temp_s0)));
       }
     }
     else
     {
-      temp_v0_2 = (&D_80256EA0) + (temp_a1 * 0x24);
+      temp_v0_2 = (&D_80256EA0) + ((*((s32 *) temp_s0)) * 0x24);
       temp_v1_2 = *((s32 *) (((char *) temp_v0_2) + 0x20));
       if (temp_v1_2 < 4)
       {
@@ -64,7 +61,7 @@ void func_80203AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
       }
       else
       {
-        func_80231A24(&D_802526F0, temp_a1);
+        func_80231A24(&D_802526F0, (*((s32 *) temp_s0)));
       }
     }
     goto loop_1;

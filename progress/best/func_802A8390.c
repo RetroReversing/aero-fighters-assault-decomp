@@ -28,6 +28,7 @@ void func_802A8390(u8 *arg0) {
     void *temp_v0;
     u8 *temp_v1;
 
+    if (arg0 != 0) temp_v0 = *(void * *)arg0;
     sp27 = D_8032AA80;
     temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x65FC);
     temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 0x6C);

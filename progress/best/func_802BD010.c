@@ -24,10 +24,11 @@ M2C_UNK func_8021B4B0(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK func_802CF03C(M2C_UNK, f32 *, f32 *, f32 *); /* extern */
 extern void *D_8032AA74;
 extern void *D_8032B734;
-extern f32 D_80341920;
+extern f32 D_80341920[];
 extern f32 D_80341924;
 
-void func_802BD010(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+void func_802BD010(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+  u8 * arg0;
     f32 sp88[3];
     f64 sp58[6];
     f32 sp54;
@@ -38,6 +39,7 @@ void func_802BD010(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     f32 sp40;
     f32 sp3C;
     void *temp_v0;
+  arg0 = arg0_in;
 
     func_802AED5C(D_8032B734);
     func_802AED10(D_8032AA74);
@@ -45,9 +47,9 @@ void func_802BD010(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_v0, s16 *, 0x60) + arg0, sp58);
     func_802CF148(sp58, &sp54, &sp50, &sp4C, arg0 + 0xB0, arg0 + 0xB4, &sp3C);
     func_802CF03C(0, &sp48, &sp44, &sp40);
-    sp88[0] = sp54 + (D_80341920 * (sp48 - sp54));
-    sp88[1] = sp50 + (D_80341920 * (sp44 - sp50));
-    sp88[2] = sp4C + (D_80341920 * (sp40 - sp4C));
+    sp88[0] = sp54 + (D_80341920[0] * (sp48 - sp54));
+    sp88[1] = sp50 + (D_80341920[0] * (sp44 - sp50));
+    sp88[2] = sp4C + (D_80341920[0] * (sp40 - sp4C));
     func_8022A210(sp58, D_80341924, D_80341924, D_80341924);
     func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 0, sp58);
 }

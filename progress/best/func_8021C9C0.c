@@ -26,14 +26,10 @@ extern s32 D_8025C3E4;
 extern s32 D_8025C3F4;
 extern u16 D_8025C3F8;
 
-void func_8021C9C0(u8 *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4) {
+void func_8021C9C0(u8 *arg0, void *arg1, u8 arg2, f32 arg3, f32 arg4) {
     f32 unset_f0;
     void *sp60;
-    f32 sp5C;
-    f32 sp58;
-    f32 sp54;
-    f32 sp50;
-    f32 sp4C;
+    f32 sp4C[5];
     f32 sp44;
     M2C_UNK (*temp_v0)(f32, s32);
     M2C_UNK (*temp_v0_5)(s32);
@@ -63,25 +59,25 @@ void func_8021C9C0(u8 *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4) {
     temp = M2C_FIELD(arg1, f32 *, 0x20);
     temp_ft4 = temp;
     if (temp_v0 != NULL) {
-        sp5C = temp_ft4;
+        sp4C[4] = temp_ft4;
         temp_v0(arg3, M2C_FIELD(arg0, s32 *, 0x1C));
     }
     *(s32 *)(D_8025C3F4 + (D_8025C3F8 * 4)) = (s32) ((s32) arg0 - (s32) D_8025C3E0) / 36;
     D_8025C3F8 += 1;
-    temp_s6 = M2C_FIELD(arg1, s32 *, 8) + ((arg2 & 0xFF) * 8);
+    temp_s6 = M2C_FIELD(arg1, s32 *, 8) + (((u8)arg2) * 8);
     temp_v1 = (*M2C_FIELD(arg0, u16 **, 4) << 6) + D_8025C3E4;
-    sp58 = M2C_FIELD(temp_v1, f32 *, 0);
-    sp54 = M2C_FIELD(temp_v1, f32 *, 4);
-    sp50 = M2C_FIELD(temp_v1, f32 *, 0x10);
-    sp5C = temp_ft4;
+    sp4C[3] = M2C_FIELD(temp_v1, f32 *, 0);
+    sp4C[2] = M2C_FIELD(temp_v1, f32 *, 4);
+    sp4C[1] = M2C_FIELD(temp_v1, f32 *, 0x10);
+    sp4C[4] = temp_ft4;
     sp60 = temp_v1;
-    sp4C = M2C_FIELD(temp_v1, f32 *, 0x14);
+    sp4C[0] = M2C_FIELD(temp_v1, f32 *, 0x14);
     sp44 = (arg3 * arg3) + (arg4 * arg4);
     func_8022AA40();
     if (unset_f0 < 1.0f) {
         var_fv1 = 1.0f;
     } else {
-        sp5C = temp_ft4;
+        sp4C[4] = temp_ft4;
         func_8022AA40();
         var_fv1 = unset_f0;
     }
@@ -97,9 +93,11 @@ void func_8021C9C0(u8 *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4) {
     if ((s32) M2C_FIELD(temp_s6, u8 *, 4) > 0) {
 loop_6:
         temp_a0 = M2C_FIELD(temp_s6, s32 *, 0);
-        temp_s1 = temp_a0 + var_s5;
-        if ((M2C_FIELD(arg0, s32 *, 0x10) & (1 << var_s4)) || (var_s0 = 1, ((M2C_FIELD(temp_s1, u8 *, 7) & 1) != 0))) {
+        temp_s1 = (void *)(temp_a0); temp_s1 = (void *)((char *)temp_s1 + (s32)(var_s5));
+        if ((M2C_FIELD(arg0, s32 *, 0x10) & (1 << var_s4)) || ((M2C_FIELD(temp_s1, u8 *, 7) & 1) != 0)) {
             var_s0 = 0;
+        } else {
+            var_s0 = 1;
         }
         if ((var_s0 == 0) && (M2C_FIELD(temp_s1, u8 *, 7) & 2)) {
             temp_v0_2 = temp_a0 + var_s5;
@@ -107,17 +105,17 @@ loop_6:
                 var_s0_2 = 0;
                 temp_a0 = M2C_FIELD(temp_v0_2, u8 *, 6) - M2C_FIELD(temp_v0_2, u8 *, 0x2A);
                 if (temp_a0 > 0) {
-                    do {
+                    loop_0: {
                         func_802230E4();
                         var_s0_2 += 1;
                         var_s3 -= 1;
-                    } while (var_s0_2 != temp_a0);
+                    } if (var_s0_2 != temp_a0) { goto loop_0; }
                 }
             }
             goto block_26;
         }
-        temp_v0_3 = var_s4 * 2;
         if (var_s4 == 0) {
+            temp_v0_3 = var_s4 * 2;
             func_80223108(D_8025C3E4 + (*(M2C_FIELD(arg0, u16 **, 4) + temp_v0_3) << 6));
         } else {
             func_80222F30(D_8025C3E4 + (*(M2C_FIELD(arg0, u16 **, 4) + temp_v0_3) << 6), 1);
@@ -126,10 +124,10 @@ loop_6:
         if (var_s0 != 0) {
             var_s0_3 = 0;
             if ((s32) M2C_FIELD(temp_s1, u8 *, 4) > 0) {
-                do {
+                loop_1: {
                     func_80220C44(M2C_FIELD(temp_s1, s32 *, 0) + (var_s0_3 * 0x10));
                     var_s0_3 += 1;
-                } while (var_s0_3 < (s32) M2C_FIELD(temp_s1, u8 *, 4));
+                } if (var_s0_3 < (s32) M2C_FIELD(temp_s1, u8 *, 4)) { goto loop_1; }
             }
         }
         if ((var_s4 + 1) == M2C_FIELD(temp_s6, u8 *, 4)) {
@@ -160,10 +158,10 @@ block_26:
             var_s4 += 1;
         } while (var_s4 != var_s3);
     }
-    M2C_FIELD(sp60, f32 *, 0) = sp58;
-    M2C_FIELD(sp60, f32 *, 4) = sp54;
-    M2C_FIELD(sp60, f32 *, 0x10) = sp50;
-    M2C_FIELD(sp60, f32 *, 0x14) = sp4C;
+    M2C_FIELD(sp60, f32 *, 0) = sp4C[3];
+    M2C_FIELD(sp60, f32 *, 4) = sp4C[2];
+    M2C_FIELD(sp60, f32 *, 0x10) = sp4C[1];
+    M2C_FIELD(sp60, f32 *, 0x14) = sp4C[0];
     temp_v0_5 = M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x18);
     if (temp_v0_5 != NULL) {
         temp_v0_5(M2C_FIELD(arg0, s32 *, 0x20));

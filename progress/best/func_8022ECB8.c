@@ -34,16 +34,16 @@ s32 func_8022ECB8(void) {
         var_v1 = D_802508D0;
 loop_2:
         if (M2C_FIELD(var_v1, u8 *, 1) == 0) {
-            M2C_FIELD(var_v1, s8 *, 0) = 2;
+            M2C_FIELD(var_v1, u8 *, 0) = 2;
             M2C_FIELD(var_v1, u8 *, 1) = 1U;
-            M2C_FIELD(var_v1, s8 *, 3) = 1;
-            M2C_FIELD(var_v1, s16 *, 0xA) = 0xFFF;
-            M2C_FIELD(var_v1, s16 *, 8) = 0xFF;
+            M2C_FIELD(var_v1, u8 *, 3) = 1;
+            M2C_FIELD(var_v1, u16 *, 0xA) = 0xFFF;
+            M2C_FIELD(var_v1, u16 *, 8) = 0xFF;
             M2C_FIELD(var_v1, u8 *, 0x27) = 0xFF;
             M2C_FIELD(var_v1, u8 *, 0x26) = 0xFF;
             M2C_FIELD(var_v1, u8 *, 0x25) = 0xFF;
             M2C_FIELD(var_v1, u8 *, 0x24) = 0xFF;
-            M2C_FIELD(var_v1, s8 *, 4) = 0;
+            M2C_FIELD(var_v1, u8 *, 4) = 0;
             M2C_FIELD(var_v1, s32 *, 0x28) = 0;
             M2C_FIELD(var_v1, f32 *, 0x1C) = 1.0f;
             M2C_FIELD(var_v1, f32 *, 0x18) = 1.0f;
@@ -51,14 +51,14 @@ loop_2:
             sp1C = var_a3;
             sp18 = var_v1;
             M2C_FIELD(var_v1, f32 *, 0xC) = func_8022AA40();
-            M2C_FIELD(var_v1, s8 *, 5) = 0;
-            M2C_FIELD(var_v1, s8 *, 6) = 0;
+            M2C_FIELD(var_v1, u8 *, 5) = 0;
+            M2C_FIELD(var_v1, u8 *, 6) = 0;
             M2C_FIELD(var_v1, f32 *, 0x10) = 0.0f;
-            M2C_FIELD(var_v1, s8 *, 2) = 1;
-            M2C_FIELD(var_v1, s16 *, 0x2C) = 0;
+            M2C_FIELD(var_v1, f32 *, 0x20) = (f32) D_80254A34;
+            M2C_FIELD(var_v1, u8 *, 2) = 1;
+            M2C_FIELD(var_v1, u16 *, 0x2C) = 0;
             M2C_FIELD(var_v1, s32 *, 0x74) = 0;
             M2C_FIELD(var_v1, s32 *, 0x70) = 0;
-            M2C_FIELD(var_v1, f32 *, 0x20) = (f32) D_80254A34;
             math_mtx4Identity(var_v1 + 0x30);
             return sp1C;
         }

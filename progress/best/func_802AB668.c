@@ -22,6 +22,8 @@ s32 func_80317D90(void *);                          /* extern */
 extern M2C_UNK D_8032623C;
 
 void func_802AB668(const void *arg0, s32 arg1) {
+char *__repair_addr;
+
     s32 var_s1;
     s32 var_s1_2;
     void *temp_a0;
@@ -56,7 +58,9 @@ void func_802AB668(const void *arg0, s32 arg1) {
             do {
                 temp_a0_2 = M2C_FIELD(var_s0_2, M2C_UNK **, 0x6EEC);
                 if ((temp_a0_2 != NULL) && (func_80317D90(temp_a0_2) != 0) && (func_802E4544(M2C_FIELD(var_s0_2, M2C_UNK **, 0x6EEC)) != 0)) {
-                    M2C_FIELD(M2C_FIELD(var_s0_2, M2C_UNK **, 0x6EEC), s8 *, 0xF9) = 1;
+__repair_addr = (char *)(M2C_FIELD(var_s0_2, M2C_UNK **, 0x6EEC));
+
+                    M2C_FIELD(__repair_addr, s8 *, 0xF9) = 1;
                 }
                 var_s1_2 += 1;
                 var_s0_2 += 4;

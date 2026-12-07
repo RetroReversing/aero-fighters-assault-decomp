@@ -16,6 +16,7 @@ extern u8 D_80256DD0;
 extern s32 D_80256DE0;
 extern s32 D_80256DE4;
 extern s32 D_8025B988;
+extern u8 D_802513E0[];
 extern char D_802523E0[];
 extern char D_802523C8[];
 void func_80202F38(void)
@@ -28,7 +29,6 @@ void func_80202F38(void)
   char *var_s3;
   s32 temp_s2;
   u8 temp_s2_2;
-  u8 temp_s2_3;
   u8 temp_t2;
   void *temp_a0;
   u8 *__base_D_80256DD0;
@@ -53,6 +53,7 @@ void func_80202F38(void)
           loop_5:
           temp_t2 = *((u8 *) (((char *) var_s0) + 1));
 
+          var_s0 += 1;
           do
           {
             do
@@ -66,7 +67,6 @@ void func_80202F38(void)
             while (0);
           }
           while (0);
-          var_s0 += 1;
           if (temp_t2 != 0xFF)
           {
             if (var_s1 != 0xF)
@@ -95,19 +95,18 @@ void func_80202F38(void)
         temp_a0 = D_8024E5B4;
         if ((*((s32 *) (((char *) temp_a0) + 0x3C))) == (-1))
         {
-          fault_assert(D_802523E0);
+          fault_assert(D_802523E0, (D_802513E0 + 0x1000), 0x411);
         }
-        if (alSndpGetState(temp_a0) == 1)
+        if (alSndpGetState(D_8024E5B4) == 1)
         {
           func_802011D0(D_802523E8, (s32) (*((u8 *) var_s3)));
           *((s32 *) (((char *) (D_80256DE4 + ((*((u8 *) var_s3)) * 0xB4))) + 0xA0)) = 8;
           *((s8 *) (((char *) (D_80256DE4 + ((*((u8 *) var_s3)) * 0xB4))) + 0xB0)) = 0;
         }
       }
-      temp_s2_3 = *((u8 *) var_s3);
-      if ((*((s32 *) (((char *) (((int) D_80256DE4) + (temp_s2_3 * 0xB4))) + 0xA0))) == 8)
+      if ((*((s32 *) (((char *) (((int) D_80256DE4) + ((*((u8 *) var_s3)) * 0xB4))) + 0xA0))) == 8)
       {
-        func_80203464(temp_s2_3 & 0xFF);
+        func_80203464((*((u8 *) var_s3)) & 0xFF);
       }
       var_fp += 1;
       var_s3 += 1;

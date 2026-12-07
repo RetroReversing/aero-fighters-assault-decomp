@@ -21,13 +21,13 @@ s32 func_8022B5E0(s32 arg0, u32 arg1) {
     s32 sp38[2];
     char sp28[0x10];
     
-    u32 temp_t1;
-    s32 temp_t3_2;
-    s32 temp_t4;
-    s32 temp_t7;
-s32 __repair_result_temp_t7;
+    u8 temp_t;
     u64 temp_ret;
-            u8 temp_t;
+    s32 __repair_result_temp_t7;
+    s32 temp_t7;
+s32 temp_t4;
+    s32 temp_t3_2;
+            u32 temp_t1;
         register u8 temp_t5;
     register u8 temp_t9;
 
@@ -69,5 +69,5 @@ s32 __repair_branch_temp_t7_0 = temp_t7;temp_t7=0;
         sp38[0] = __repair_result_temp_t7;
         sp38[1] = (u32) (u64) __repair_result_temp_t7;
     }
-    return __repair_result_temp_t7;
+    return sp38[0];
 }

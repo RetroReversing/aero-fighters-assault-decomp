@@ -48,12 +48,11 @@ void func_802CEF48(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5)
 
     func_8020664C(arg0, 1, &m2c_initial_frame.view_sp38.value);
     temp_fa0 = m2c_initial_frame.view_sp68.value - arg1;
-    temp_fa1 = m2c_initial_frame.view_sp6C.value - arg2;
-    m2c_initial_frame.view_sp34.value = temp_fa0;
+    m2c_initial_frame.view_sp34.value = temp_fa0; temp_fa1 = m2c_initial_frame.view_sp6C.value - arg2;
     m2c_initial_frame.view_sp30.value = temp_fa1;
     m2c_initial_frame.view_sp2C.value = m2c_initial_frame.view_sp70.value - arg3;
     m2c_initial_frame.view_sp24.value = func_8022ADA8(temp_fa0, temp_fa1);
-    temp_fv1 = 1.0f / func_802D054C(temp_fa0, temp_fa1, m2c_initial_frame.view_sp2C.value);
+    temp_fv1 = 1.0f / func_802D054C(m2c_initial_frame.view_sp34.value, temp_fa1, m2c_initial_frame.view_sp2C.value);
     *arg5 = D_80342A10 - func_8022AE1C(m2c_initial_frame.view_sp2C.value * temp_fv1, m2c_initial_frame.view_sp24.value * temp_fv1);
     temp_fv1_2 = 1.0f / m2c_initial_frame.view_sp24.value;
     *arg4 = func_8022AE1C(m2c_initial_frame.view_sp30.value * temp_fv1_2, m2c_initial_frame.view_sp34.value * temp_fv1_2) + D_80342A14;

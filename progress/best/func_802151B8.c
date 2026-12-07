@@ -34,10 +34,11 @@ extern u16 D_80280BD8;
 extern u16 D_80280BE6;
 
 s32 func_802151B8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 **arg6, f32 **arg7, void **arg8) {
+    s32 *__g_D_80280BD8 = &D_80280BD8;
     f32 sp98;
     s32 temp_a0;
     s32 temp_t3;
-    s32 temp_v0;
+    u16 temp_v0;
     s32 var_s3;
     u16 temp_v0_2;
     void *temp_s0;
@@ -46,14 +47,14 @@ s32 func_802151B8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
 
     D_8025C398 = 0;
     if ((arg0 == arg3) && (arg1 == arg4) && (arg2 == arg5)) {
-        temp_v0 = func_80214CE0(arg2);
-        if ((temp_v0 & 0xFFFF) == 0xFFFF) {
+        temp_v0 = func_80214CE0(arg0);
+        if (temp_v0 == 0xFFFF) {
             *arg6 = NULL;
             *arg7 = NULL;
             *arg8 = NULL;
             return 0;
         }
-        *D_8025C39C = temp_v0 & 0xFFFF;
+        *D_8025C39C = temp_v0;
         *D_8025C3A0 = 0.0f;
         M2C_FIELD(D_8025C3A4, f32 *, 0) = 0.0f;
         M2C_FIELD(D_8025C3A4, f32 *, 4) = 0.0f;
@@ -78,8 +79,8 @@ s32 func_802151B8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
                         func_8021A370(arg0, arg1, arg2, arg3, arg4, arg5, sp98, M2C_FIELD(temp_s0, f32 *, 0x30), M2C_FIELD(temp_s0, f32 *, 0x34), M2C_FIELD(temp_s0, f32 *, 0x38), (D_8025C398 * 0xC) + D_8025C3A4);
                         temp_a0 = D_8025C398 + 1;
                         D_8025C398 = temp_a0;
-                        if (temp_a0 >= (s32) D_80280BD8) {
-                            func_80231C58(temp_a0, "DB_NQUERIES", &D_80280BD8);
+                        if (temp_a0 >= (s32) (*__g_D_80280BD8)) {
+                            func_80231C58(temp_a0, "DB_NQUERIES", __g_D_80280BD8);
                             D_8025C398 -= 1;
                         }
                     } else {

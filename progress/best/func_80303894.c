@@ -3,9 +3,11 @@ void func_80205708(void);
 void func_802057FC(void);
 
 void func_80303894(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
-    switch (arg3) {
+  u8 temp;
+    switch (arg3 & 0xFF) {
     case 0:
-        if (*(u8 *)((s8 *)arg0 + 0x10) != 0) {
+        temp = *(u8 *)((s8 *)arg0 + 0x10);
+        if (temp != 0) {
             func_802057FC();
         }
         *(u8 *)((s8 *)arg0 + 0x10) = 1;

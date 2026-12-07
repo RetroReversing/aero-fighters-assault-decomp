@@ -35,7 +35,7 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
   s32 *temp_s5;
   s32 temp_s4;
   s32 var_s0;
-  u8 temp_fp;
+  s32 temp_fp;
   void *temp_s7;
   void *temp_v0;
   temp_s7 = *((s32 *) ((unsigned long long) ((*((s32 *) (((char *) D_8024E710) + 0x1C))) + (((__repair_record_arg4 *) arg4)->field_0 * 4))));
@@ -56,7 +56,7 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
   }
   var_s2 = 0;
   var_s3 = 0;
-  if (((s32) temp_fp) > 0)
+  if (((s32) ((u8) temp_fp)) > 0)
   {
     loop_2:
     temp_s4 = var_s3 * 0x24;
@@ -106,7 +106,7 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
         D_8025C394 = (D_8025C394 & 0xFFFFFF) | (var_s3 << 0x18);
         spE4 += func_80217940(arg0, arg1, arg2, arg3, func_80228CF0(), (*((s32 *) (((char *) temp_s5) + 0))) + (temp_s4 & 0xFFFFu), temp_s7);
       }
-      if (var_s3 == (temp_fp - 1))
+      if (var_s3 == (((u8) temp_fp) - 1))
       {
       }
       else
@@ -132,15 +132,15 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
       block_17:
       var_s3 += 1;
 
-      if (var_s3 >= ((s32) temp_fp))
+      if (var_s3 < ((s32) ((u8) temp_fp)))
+      {
+        goto loop_2;
+      }
+      else
       {
         if (0)
         {
         }
-      }
-      else
-      {
-        goto loop_2;
       }
     }
     var_s3 = 0;

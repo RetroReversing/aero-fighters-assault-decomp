@@ -1,33 +1,25 @@
-s32 func_802456A0();
-s32 func_80246660();
-void func_8023A524(void *arg0, s32 arg1, s32 arg2, s32 arg3)
+s32 func_802456A0(void *);
+s32 func_80246660(s32, s32, s32, s32, s32);
+void func_8023A524(void *arg0, s32 arg1, s32 arg2, f32 unused_parameter, s32 arg3)
 {
-  int *__repair_home3 = &arg3;
-  s32 var_s0;
-  s32 var_s1;
-  var_s0 = 0;
-  *((s8 *) (((char *) arg0) + 0x65)) = *__repair_home3;
-  if (func_802456A0() != 0)
-  {
-    return;
-  }
-  var_s1 = arg1 * 8;
- if (1) { } if (1) { } if (1) { } if (1) { }
-  loop_3:
-  var_s0 += 1;
+    s32 idx;
+    s32 i;
 
-  if (func_80246660(*((s32 *) (((char *) arg0) + 4)), *((s32 *) (((char *) arg0) + 8)), var_s1 & 0xFFFF, arg2, 0) == 0)
-  {
-    do
+    *(u8 *)((u8 *)arg0 + 0x65) = arg3;
+    if (func_802456A0(arg0) == 0)
     {
-      var_s1 += 1;
+        i = 0;
+        idx = arg1 << 3;
+        do
+        {
+            if (func_80246660(*(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8), idx & 0xFFFF, arg2, 0) != 0)
+            {
+                break;
+            }
+            i++;
+            idx++;
+        } while (i != 8);
+        *(u8 *)((u8 *)arg0 + 0x65) = 0;
+        func_802456A0(arg0);
     }
-    while (0);
-    if (var_s0 != 8)
-    {
-      goto loop_3;
-    }
-  }
-  func_802456A0(arg0);
-  *((s8 *) (((char *) arg0) + 0x65)) = 0;
 }

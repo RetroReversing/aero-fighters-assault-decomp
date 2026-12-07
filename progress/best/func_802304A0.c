@@ -10,7 +10,7 @@ void func_802304A0(f32 arg0, s32 *arg1, s32 arg2)
   unsigned long var_s0_3;
   s32 temp_ft4;
   unsigned temp_t4;
-  unsigned char temp_hi;
+  u16 temp_hi;
   unsigned temp_s4;
   s32 var_s0;
   s32 var_s0_2;
@@ -22,17 +22,17 @@ void func_802304A0(f32 arg0, s32 *arg1, s32 arg2)
   s32 var_s4_2;
   char *var_s2_2;
   register s8 temp_v0;
-  var_fa0 = arg0;
-  if (var_fa0 < 0.0f)
+  
+  if (arg0 < 0.0f)
   {
     sp5E = 1;
-    var_fa0 = -var_fa0;
+    arg0 = -arg0;
   }
   else
   {
     sp5E = 0;
   }
-  temp_ft1 = (s32) var_fa0;
+  temp_ft1 = (s32) arg0;
   var_v0 = 0;
   var_s0 = 1;
   var_s3 = temp_ft1;
@@ -55,7 +55,7 @@ void func_802304A0(f32 arg0, s32 *arg1, s32 arg2)
   temp_s4 = *arg1; temp_s4 += var_v0 + sp5E;
   *((s8 *) (arg2 + temp_s4)) = 0x2E;
   temp_s4 = temp_s4 + 1;
-  var_fs0 = var_fa0 - ((f32) temp_ft1);
+  var_fs0 = arg0 - ((f32) temp_ft1);
   var_s2 = arg2 + temp_s4;
   sp4C = (s32) sp5E;
   var_s0_2 = 0;
@@ -71,7 +71,7 @@ void func_802304A0(f32 arg0, s32 *arg1, s32 arg2)
         var_ft0 += 4294967296.0f;
       }
       var_fs0 = temp_fs0 - var_ft0;
-      *((s8 *) var_s2) = func_802306D0((temp_ft4 & 0xFFFF) & 0xFFFF);
+      *((s8 *) var_s2) = func_802306D0(temp_ft4 & (0xFFFF & 0xFFFF));
       ++var_s0_2;
       ++temp_s4;
       var_s2 += 1;

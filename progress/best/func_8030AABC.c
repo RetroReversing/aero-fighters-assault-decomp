@@ -1,6 +1,5 @@
 void func_8030AABC(volatile unsigned char arg0, s32 *arg1, s32 *arg2, s32 arg3)
 {
-  s32 temp_t0;
   register s32 temp_t1_3;
   register int temp_t1;
   unsigned int temp_t0_2;
@@ -23,9 +22,8 @@ void func_8030AABC(volatile unsigned char arg0, s32 *arg1, s32 *arg2, s32 arg3)
       {
         __repair_rows:
         {
-          temp_t0 = *arg1;
-          temp_t1 = ((u32) temp_t0) % 32;
-          *arg2 |= (((s32) ((*((s32 *) (arg0 + (temp_t0 / 32)))) & (1 << temp_t1))) >> ((int) temp_t1)) << var_v0;
+          temp_t1 = ((u32) (*arg1)) % 32;
+          *arg2 |= (((s32) ((*((s32 *) (((*arg1) / 32) + arg0))) & (1 << temp_t1))) >> ((int) (((u32) (*arg1)) % 32))) << var_v0;
           var_v0++;
           *arg1 += 1;
         }
@@ -47,7 +45,7 @@ void func_8030AABC(volatile unsigned char arg0, s32 *arg1, s32 *arg2, s32 arg3)
           temp_t0_2 = *arg1;
 
           temp_t1_2 = temp_t0_2 % 32;
-          *arg2 |= (((s32) ((*((s32 *) (arg0 + (((s32) temp_t0_2) / 32)))) & (1 << temp_t1_2))) >> ((u32) temp_t1_2)) << var_v0;
+          *arg2 |= (((s32) ((*((s32 *) ((((s32) temp_t0_2) / 32) + arg0))) & (1 << temp_t1_2))) >> ((u32) temp_t1_2)) << var_v0;
           temp_t5 = (*arg1) + 1;
           *arg1 = temp_t5;
           temp_t1_3 = ((u32) temp_t5) % 32;

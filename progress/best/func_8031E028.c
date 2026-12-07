@@ -22,12 +22,12 @@ void *func_8031E028(void *arg0)
     *((s32 **) (((char *) var_s0) + 0xB8)) = &D_8033A434;
     *((s16 *) (((char *) var_s0) + 0xE4)) = 0;
     *((s16 *) (((char *) var_s0) + 0xE6)) = 0x64;
-    temp = (f32) D_80347828;
+    temp = (f32) 4.95f;
     *((f32 *) (((char *) var_s0) + 0xD4)) = temp;
-    *((f32 *) (0x64 + ((char *) var_s0))) = (f32) D_80347828;
+    *((f32 *) (0x64 + ((char *) var_s0))) = (f32) 4.95f;
     *((void **) (((char *) var_s0) + 0xB4)) = sp24;
     *((f32 *) (((char *) var_s0) + 0xE0)) = (f32) D_8034782C;
-    func_8031E118(var_s0);
+    do { func_8031E118(var_s0); } while (0);
   }
   return var_s0;
 }

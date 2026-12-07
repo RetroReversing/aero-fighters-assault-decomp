@@ -35,17 +35,17 @@ void func_802CF9F8(void *arg0, void *arg1, void *arg2)
   func_8022AE1C(-(*((f32 *) (((char *) arg1) + 0x10))), *((f32 *) (((char *) arg1) + 0x14)));
   func_8022AE1C(*((f32 *) (((char *) arg1) - (-0x18))), sp2C);
   func_8022AE1C(-(*((f32 *) (((char *) arg1) + 8))), *((f32 *) (((char *) arg1) + 0x28)));
-  sp64 = *((f32 *) (((char *) arg1) + 0x30));
   sp5C = *((f32 *) (((char *) arg1) + 0x38));
   sp60 = *((f32 *) (((char *) arg1) + 0x34));
-  temp_fa1 = -(sp60 - (*((f32 *) (((char *) arg2) + 0x34))));
-  temp_ft0 = sp5C - (*((f32 *) (((char *) arg2) + 0x38)));
+  sp64 = *((f32 *) (((char *) arg1) + 0x30));
+  temp_fa1 = -((*((f32 *) (((char *) arg1) + 0x34))) - (*((f32 *) (((char *) arg2) + 0x34))));
   temp_fa0 = (*((f32 *) (((char *) arg1) + 0x30))) - (*((f32 *) (((char *) arg2) + 0x30)));
+  temp_ft0 = sp5C - (*((f32 *) (((char *) arg2) + 0x38)));
   sp20 = temp_ft0;
   sp28 = temp_fa0;
   sp24 = temp_fa1;
   sp34 = func_802D054C(temp_fa0, temp_fa1, temp_ft0);
-  temp_fv1_2 = func_8022ADA8(temp_fa0, temp_fa1);
+  temp_fv1 = func_8022ADA8(temp_fa0, temp_fa1);
   if ((sp24 == 0.0f) && (sp28 >= 0.0f))
   {
     var_ft5 = 0.0f;
@@ -57,22 +57,22 @@ void func_802CF9F8(void *arg0, void *arg1, void *arg2)
   }
   else
   {
-    sp30 = temp_fv1_2;
-    var_ft5 = func_8022AE1C(sp28 / temp_fv1_2, sp24 / temp_fv1_2);
+    sp30 = temp_fv1;
+    var_ft5 = func_8022AE1C(sp28 / temp_fv1, sp24 / temp_fv1);
   }
-  if ((temp_fv1_2 == 0.0f) && (sp20 >= 0.0f))
+  if ((temp_fv1 == 0.0f) && (sp20 >= 0.0f))
   {
     var_fv1 = D_80342A4C;
   }
   else
-    if (temp_fv1_2 == 0.0f)
+    if (temp_fv1 == 0.0f)
   {
     var_fv1 = D_80342A50;
  dummy_label_350225: ;
   }
   else
   {
-    sp6C = var_ft5; var_fv1 = -func_8022AE1C(sp20 / sp34, temp_fv1_2 / sp34);
+    sp6C = var_ft5; var_fv1 = -func_8022AE1C(sp20 / sp34, temp_fv1 / sp34);
   }
   sp68 = var_fv1; sp6C = var_ft5;
   math_mtx4Identity(arg0);

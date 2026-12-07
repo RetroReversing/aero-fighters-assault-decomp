@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80205D70(s16, s32, s32, s32, s32);     /* extern */
-s32 func_8022B780(s32, s32, u16);           /* extern */
-s32 func_8022BA58(u16);                             /* extern */
+s32 func_80205D70(s32, s32, s32, s32, s32);     /* extern */
+s32 func_8022B780(s32, s32, s32);           /* extern */
+s32 func_8022BA58(s32);                             /* extern */
 s32 math_mtx4Identity(void *);                  /* extern */
 extern s32 D_8025BEA0;
 extern s32 D_8025BEAC;

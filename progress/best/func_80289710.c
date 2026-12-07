@@ -9,6 +9,7 @@ void func_8031FD00(void);
 
 void *func_80289710(void *arg0) {
     void *sp24;
+    void *sp20;
     void *temp_v0;
     u8 *var_s0;
 

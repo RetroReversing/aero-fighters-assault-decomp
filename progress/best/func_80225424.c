@@ -18,7 +18,7 @@ void func_80225424(void *arg0, s32 *arg1, u32 arg2)
         return;
 
       case 2:
-        *((u32 *) (((char *) arg0) + 0)) = ((s16) temp_v1) & 0xFFFF;
+        *((u16 *) arg0) = (u16) temp_v1;
         return;
 
       case 1:

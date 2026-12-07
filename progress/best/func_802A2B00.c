@@ -15,7 +15,7 @@ s32 func_802A2B00(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
   register u8 temp_t1;
   register u8 var_t0;
   temp_t1 = *arg1;
-  temp_t6 = arg2;
+  
   var_t0 = 0;
   __repair_phase_sp30 = 0;
   if (((s32) (*arg1)) > 0)
@@ -46,7 +46,7 @@ s32 func_802A2B00(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
     var_t3 = *((s32 *) (arg0 + (sp2F * 4)));
   }
   else
-    if (((s32) var_t0) >= temp_t6)
+    if (((s32) var_t0) >= arg2)
   {
     __repair_phase___repair_phase_sp30 = 0;
     var_t3 = 0;
@@ -58,11 +58,11 @@ s32 func_802A2B00(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
     temp_a0 = arg0 + ((var_t0 * 4) & 0xFFFFFFFFFFFFFFFF);
     func_802A52D4(temp_a0);
     sp24 = temp_a0;
-    temp_t6 = *temp_a0;
-    var_t3 = temp_t6;
-    if (!temp_t6)
+    arg2 = *temp_a0;
+    var_t3 = arg2;
+    if (!arg2)
     {
-      __repair_phase___repair_phase_sp30 = temp_t6; temp_t6 = 0;
+      __repair_phase___repair_phase_sp30 = arg2; arg2 = 0;
       var_t3 = __repair_phase___repair_phase_sp30;
       func_80231A24(D_80324D80, 4, arg4);
     }

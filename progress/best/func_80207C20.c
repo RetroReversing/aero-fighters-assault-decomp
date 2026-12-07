@@ -41,7 +41,6 @@ void func_80207C20(s32 arg0, u8 *arg1) {
     s32 sp80;
     s32 sp7C;
     s32 sp64;
-    f32 **var_v1;
     f32 *temp_v0_2;
     f32 *temp_v0_3;
     f32 temp_fv0;
@@ -63,7 +62,6 @@ void func_80207C20(s32 arg0, u8 *arg1) {
     u8 temp_v1;
     void **var_a1;
     void **var_v0;
-    void **var_v0_2;
     void *temp_s0;
     void *temp_t5;
     void *temp_t8;
@@ -73,7 +71,7 @@ void func_80207C20(s32 arg0, u8 *arg1) {
     void *var_s4;
     u8 *var_v1_2;
     u8 *var_v1_3;
-    u8 *var_v1_4;
+    s32 var_v1_index = 0;
 
     M2C_FIELD(&sp104, M2C_UNK **, 0) = M2C_FIELD(&D_8024E6D0, M2C_UNK **, 0);
     M2C_FIELD(&sp104, s32 *, 4) = (s32) M2C_FIELD(&D_8024E6D0, s32 *, 4);
@@ -91,20 +89,20 @@ void func_80207C20(s32 arg0, u8 *arg1) {
     sp84 = 0;
     sp88 = 0;
     sp8C = 0;
-    var_a2 = 0;
+    /*__repair_loop_weight*/do {do {do { var_a2 = 0; } while (0);} while (0);} while (0);
     if ((s32) temp_v1 > 0) {
         temp_v0 = temp_v1 & 3;
         if (temp_v0 != 0) {
-            var_v1 = arg0 + (0 * 4);
-            do {
-                temp_v0_2 = *var_v1;
+            do {  } while (0);
+            loop_0: {
+                temp_v0_2 = ((f32 **)arg0)[var_v1_index];
                 if (*temp_v0_2 < var_fs0) {
                     var_fs0 = *temp_v0_2;
                     var_fp = var_a2;
                 }
                 var_a2 += 1;
-                var_v1 += 4;
-            } while (temp_v0 != var_a2);
+                var_v1_index++;
+            } if (temp_v0 != var_a2) { goto loop_0; }
             if (var_a2 != temp_v1) {
                 goto block_7;
             }
@@ -146,8 +144,7 @@ if (var_a2 != temp_v1) goto __repair_rows;
     spB4 = 0.0f;
     spBC = 0.0f;
     spB8 = 1.0f;
-    if ((s32) temp_v1 >= 2) {
-        spA4 = 1;
+    spA4 = 1; if ((s32) temp_v1 >= 2) {
         sp64 = (s32) temp_v1;
 loop_19:
         var_fs0_2 = D_80252B0C;
@@ -155,11 +152,11 @@ loop_19:
         if (sp64 > 0) {
             var_s2 = 0;
             var_s3 = &sp7C;
-            do {
+            loop_1: {
                 if (*var_s3 == 0) {
                     temp_v0_4 = *(s32 *)(arg0 + var_s2);
                     spA8 = M2C_FIELD(temp_v0_4, f32 *, 0) - M2C_FIELD(var_s4, f32 *, 0);
-                    temp_s0 = &spC0 + (var_s1 * 0xC);
+                    temp_s0 = &spC0 + (((var_s1 * 3) << 2));
                     spB0 = 0.0f;
                     spAC = M2C_FIELD(temp_v0_4, f32 *, 4) - M2C_FIELD(var_s4, f32 *, 4);
                     if (func_80234D30(temp_s0, &spA8) != 0) {
@@ -173,22 +170,24 @@ loop_19:
                 var_s1 += 1;
                 var_s2 += 4;
                 var_s3 += 4;
-            } while (var_s1 != sp64);
+            } if (var_s1 != sp64) { goto loop_1; }
             var_a0 = var_fp * 4;
             var_a1 = arg0 + var_a0;
         }
         temp_v1_2 = *var_a1;
         if (temp_v1_2 != sp104) {
+            f32 spB8_a1;
+            f32 spBC_a1;
             M2C_FIELD((sp + (spA4 * 4)), M2C_UNK **, 0x104) = temp_v1_2;
             M2C_FIELD((sp + var_a0), s32 *, 0x7C) = 1;
-            temp_v0_5 = &spC0 + (var_fp * 0xC);
+            temp_v0_5 = &spC0 + (((var_fp * 3) << 2));
             temp_t4 = spA4 + 1;
             var_s4 = temp_v1_2;
             spB4 = -M2C_FIELD(temp_v0_5, f32 *, 0);
             spA4 = temp_t4;
-            spBC = 0.0f;
+            spBC_a1 = 0.0f;
             sp9B += 1;
-            spB8 = -M2C_FIELD(temp_v0_5, f32 *, 4);
+            spB8_a1 = -M2C_FIELD(temp_v0_5, f32 *, 4);
             if (temp_t4 != sp64) {
                 goto loop_19;
             }
@@ -201,30 +200,30 @@ loop_19:
             var_v0 = &(&sp104)[0];
             var_a1_2 = 0;
             var_v1_3 = arg0 + (0 * 4);
-            do {
+            loop_2: {
                 temp_t8 = *var_v0;
                 var_a1_2 += 1;
                 var_v1_3 += 4;
                 var_v0 += 4;
                 M2C_FIELD(var_v1_3, M2C_UNK **, -4) = temp_t8;
-            } while (temp_t0 != var_a1_2);
+            } if (temp_t0 != var_a1_2) { goto loop_2; }
             spA4 = var_a1_2;
             if (var_a1_2 != sp9B) {
                 goto block_34;
             }
         } else {
 block_34:
-            var_v0_2 = &(&sp104)[spA4];
-            var_v1_4 = arg0 + (spA4 * 4);
-            do {
-                temp_t5 = *var_v0_2;
-                var_v0_2 += 0x10;
-                var_v1_4 += 0x10;
-                M2C_FIELD(var_v1_4, M2C_UNK **, -0x10) = temp_t5;
-                M2C_FIELD(var_v1_4, s32 *, -0xC) = (s32) M2C_FIELD(var_v0_2, s32 *, -0xC);
-                M2C_FIELD(var_v1_4, s32 *, -8) = (s32) M2C_FIELD(var_v0_2, s32 *, -8);
-                M2C_FIELD(var_v1_4, s32 *, -4) = (s32) M2C_FIELD(var_v0_2, s32 *, -4);
-            } while (var_v0_2 != &(&sp104)[sp9B]);
+            var_v0 = &(&sp104)[spA4];
+            var_v1_3 = arg0 + (spA4 * 4);
+            loop_3: {
+                temp_t5 = *var_v0;
+                var_v0 += 4;
+                var_v1_3 += 0x10;
+                M2C_FIELD(var_v1_3, M2C_UNK **, -0x10) = temp_t5;
+                M2C_FIELD(var_v1_3, s32 *, -0xC) = (s32) M2C_FIELD(var_v0, s32 *, -0xC);
+                M2C_FIELD(var_v1_3, s32 *, -8) = (s32) M2C_FIELD(var_v0, s32 *, -8);
+                M2C_FIELD(var_v1_3, s32 *, -4) = (s32) M2C_FIELD(var_v0, s32 *, -4);
+            } if (var_v0 != &(&sp104)[sp9B]) { goto loop_3; }
         }
     }
     *arg1 = sp9B;

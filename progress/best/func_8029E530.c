@@ -13,10 +13,10 @@ s32 func_8029E530(u8 *arg0, f32 arg1, f32 arg2) {
     temp_v0 = func_802AF580(D_8033E63C, arg0 + 0xC0, temp_fa0, *(f32 *)(arg0 + 0x50) / 3.0f, *(f32 *)(arg0 + 0x54), *(s32 *)(arg0 + 0x4C), 1);
     var_s0 = temp_v0;
     if (temp_v0 == 0) {
-        return var_s0;
+        return;
     }
     if (temp_v0 == 5) {
-        return var_s0;
+        return;
     }
     if (func_80309D2C() != 0) {
         return var_s0;

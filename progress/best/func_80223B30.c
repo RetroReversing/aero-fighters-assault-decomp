@@ -36,7 +36,7 @@ block_8:
             var_v0 = func_8022393C(arg0, arg1, arg2, var_s1);
             var_v1 = var_v0;
             if (var_v0 != 0) {
-                goto loop_4;
+                do { goto loop_4; } while (0);
             }
         }
     }

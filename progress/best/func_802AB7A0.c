@@ -16,10 +16,14 @@ int *__repair_home0 = &arg0;
     sp1F = temp_a1;
     func_80231A24(D_80326270, temp_a1);
     sp18 = temp_a1;
-    var_v1 = 0;
-    if ((s32) temp_a1 > 0) {
+    if ((s32) temp_a1 > 0)
+    {
         D_80348B98 = (unsigned)sp1F - 1;
         var_v1 = 1;
+    }
+    else
+    {
+      var_v1 = 0;
     }
     return var_v1 & 0xFF;
 }

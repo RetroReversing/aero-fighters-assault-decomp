@@ -14,7 +14,8 @@ typedef s32 M2C_UNK32;
 
 s32 func_80245404();
 
-s32 func_80246410(void *arg0, u8 arg1, u8 *arg2) {
+s32 func_80246410(void *arg0_in, s32 arg1, u8 *arg2) {
+  void * arg0;
     s32 temp_v0;
     s32 var_at;
     s32 var_s0;
@@ -23,16 +24,17 @@ s32 func_80246410(void *arg0, u8 arg1, u8 *arg2) {
     s32 var_v0_2;
     char *var_v1;
     u8 var_s2;
+  do { arg0 = arg0_in; } while (0);
 
     var_s0 = 0;
     var_s2 = 0;
     if ((s32) M2C_FIELD(arg0, u8 *, 0x64) > 0) {
         var_v0 = 0;
 loop_2:
-        if (var_v0 > 0) {
-            var_s1 = 1;
-        } else {
+        if (var_v0 <= 0) {
             var_s1 = M2C_FIELD(arg0, s32 *, 0x60);
+        } else {
+            var_s1 = 1;
         }
         if ((arg1 == var_v0) || (M2C_FIELD((arg2 + (((s32) arg1 / 4) + (((s32) arg1 % 8) << 5))), u8 *, 0x101) & (1 << (var_v0 % 8)))) {
             if (M2C_FIELD(arg2, u8 *, 0x100) != var_v0) {
@@ -45,8 +47,8 @@ loop_2:
             }
 block_12:
             if (var_s0 < 2) {
-                var_v0_2 = var_s1 * 2;
                 if (var_s1 < 0x80) {
+                    var_v0_2 = var_s1 * 2;
                     var_v1 = arg2 + var_v0_2;
 loop_15:
                     var_v0_2 += 2;
