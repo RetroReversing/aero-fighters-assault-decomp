@@ -7237,5 +7237,14 @@
   "score_before": 404,
   "score_after": 404,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f69beb43cdfd7635e96c99e7bff25060ed3873050294686aea557f203a54700"
+ },
+ {
+  "function": "func_802C6B94",
+  "text": "Not matched. Best 404 (rev f9d3bf30832609a39de4 or 97041e4bb68e7244b750, same score). Structure is right; the diff is the frame and one spill. Target: frame 0x30, sw ra 0x24, sw s0 0x20, sw a1 0x34 (caller home slot), and the function-pointer value &func_80292CF8 is computed once (lui/addiu a3), stored to 0x2C($sp) (sw a3,0x2c) after the first RunBlockFunc1Reverse call, and reloaded (lw a3,0x2c) for the third call. Ours rematerialises the constant (lui/addiu) for the third call and has frame 0x28. A local `s32 *sp2C` assigned once does not force the spill (IDO rematerialises the address constant). Next step: try making the stored value non-constant-looking, e.g. take it from a global (`extern s32 func_80292CF8;` and pass `(void *)&func_80292CF8` via a volatile temp or an intermediate `void *tmp = &func_80292CF8;` declared at the top with a use after the first call), or compile with the 0x2C slot as an s32 array local of size 2 to make the frame 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796609183.994486,
+  "score_before": 404,
+  "score_after": 404,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eb4ac6545e26c70241a7bace37da7edf33c0db70d94b41394f49ea8c4c5183b"
  }
 ]

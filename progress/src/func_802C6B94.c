@@ -19,17 +19,15 @@ M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32
 M2C_UNK func_802C78E0();                            /* extern */
 M2C_UNK func_80308654(void *, M2C_UNK);             /* extern */
 extern M2C_UNK D_80341DC0;
-extern M2C_UNK func_80292CF8;
+extern void func_80292CF8(void);
 extern M2C_UNK func_802B3E60;
 
 void func_802C6B94(u8 *arg0, s32 arg1) {
-    M2C_UNK *sp2C;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, M2C_UNK **, 0x6C) = &D_80341DC0;
-        func_802C78E0();
+        do { func_802C78E0(); } while (0);
         SystemHeap_RunBlockFunc1Reverse(arg0 + 0x3EAC, 0xD, 0x6A0, &func_802B3E60, 0, 0);
-        sp2C = &func_80292CF8;
         SystemHeap_RunBlockFunc1Reverse(arg0 + 0x2634, 6, 0x414, &func_80292CF8, 0, 0);
         SystemHeap_RunBlockFunc1Reverse(arg0 + 0x15E4, 4, 0x414, &func_80292CF8, 0, 0);
         func_802C4950(arg0 + 0x1450, 2);
