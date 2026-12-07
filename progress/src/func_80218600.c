@@ -33,8 +33,9 @@ void func_80218600(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 arg4, f32 arg
             var_fa1 = arg7;
         }
         *arg0 = var_fv0;
-        *arg2 = var_fa0;
         *arg1 = var_fv1;
+        *arg2 = var_fa0;
+        *arg3 = var_fa1;
     } else {
         temp_ft5 = (var_fa1 - var_fv1) / (var_fa0 - var_fv0);
         sp10 = var_fa1 - (temp_ft5 * var_fa0);
@@ -81,6 +82,6 @@ void func_80218600(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 arg4, f32 arg
         *arg0 = var_fv0;
         *arg1 = var_fv1;
         *arg2 = var_fa0;
+        *arg3 = var_fa1;
     }
-    *arg3 = var_fa1;
 }
