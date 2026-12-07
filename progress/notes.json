@@ -5542,15 +5542,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7e3a282c84e08f22448b56ba8fdf1e4be02870884d7723d23915968a513226a4"
  },
  {
-  "function": "func_80301FF0",
-  "text": "Best saved 410 at revision 0ff439c727eeabbb2a42: loop var s32 var_s0 (in $s0), `if (0.0f <= *(f32 *)((s8 *)arg0 + (var_s0 * 32))) { func_80201FB8(var_s0); func_80201448(var_s0); }`, `func_80301C20(arg0, var_s0);`, `var_s0 = (var_s0 + 1) & 0xFF;` in do/while(var_s0 < 0xFF). Remaining diffs: (1) addu $t7,$s1,$t6 operand order (ours t6,s1); (2) target ends loop with `andi $t8,$s0,0xff; slti $at,$t8,0xff; bnez; move $s0,$t8` but ours uses bnel + andi in place; the temp_t8 variant (temp_t8 = (var_s0+1)&0xFF; var_s0=temp_t8; while(temp_t8<0xFF)) gives 415 and makes IDO use addiu v0 instead of addiu s0, so still off. Judged: the if-guard uses bc1fl with the arg0 reload in its delay slot, which the do-while shape with a plain guard does not reproduce. Next step: try a for-loop or rewrite the guard as `if (!(x < 0.0f))` / with an explicit `if (x >= 0.0f) ... ` inside a `while (1)` with `break` on var_s0==0xFF, to get bnez back-edge with move s0,t8 in delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796593278.540838,
-  "score_before": 925,
-  "score_after": 410,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0cabfce4c94b404d4a00bbf1ef714366e9e5c5d7b51645750ae8a1b7b69ffd49"
- },
- {
   "function": "func_8030363C",
   "text": "Best candidate 01d99a11f2f1fe5eb0ef scores 10 (saved): only 2 register diffs left. Structure: func_803036F0(arg0) called first; index*12 into D_8032A4FC (f32 table, extern f32 D_8032A4FC; access via (s8*)&D_8032A4FC + idx*12); arg1 * tbl * (f32)1.0 (the *1.0 is NOT folded when written as `(f32)1.0`, this was the key fix); f32 result stored to arg0+8; func_8022AA40 declared `f32 func_8022AA40(f32)` returns f32 in fv0 and is passed the reloaded field; func_802001AC(s32,s32,f64,s32) called as (0, 2, (f64)temp, 0). Target loads table value into f6 and arg1 into f4 (ours swapped). Tried without gain: operand order swaps, `f32 a1 = arg1;` copy, pointer_integer_phase_union / paired_integer_lifetimes / split_integer_lifetime (no applicable repairs or worse). Next step: try computing the table value into a local `f32 tbl = *(f32*)(...)` before multiplying by arg1, or move the func_803036F0 call into a separate statement after reading arg1.",
   "by": "api-claude-haiku-5-5-20",
@@ -6469,5 +6460,14 @@
   "created_at": 1796599902.767842,
   "score_before": 210,
   "score_after": 210
+ },
+ {
+  "function": "func_80301FF0",
+  "text": "Best saved 410 at revision 0ff439c727eeabbb2a42: loop var s32 var_s0 (in $s0), `if (0.0f <= *(f32 *)((s8 *)arg0 + (var_s0 * 32))) { func_80201FB8(var_s0); func_80201448(var_s0); }`, `func_80301C20(arg0, var_s0);`, `var_s0 = (var_s0 + 1) & 0xFF;` in do/while(var_s0 < 0xFF). Remaining diffs: (1) addu $t7,$s1,$t6 operand order (ours t6,s1); (2) target ends loop with `andi $t8,$s0,0xff; slti $at,$t8,0xff; bnez; move $s0,$t8` but ours uses bnel + andi in place; the temp_t8 variant (temp_t8 = (var_s0+1)&0xFF; var_s0=temp_t8; while(temp_t8<0xFF)) gives 415 and makes IDO use addiu v0 instead of addiu s0, so still off. Judged: the if-guard uses bc1fl with the arg0 reload in its delay slot, which the do-while shape with a plain guard does not reproduce. Next step: try a for-loop or rewrite the guard as `if (!(x < 0.0f))` / with an explicit `if (x >= 0.0f) ... ` inside a `while (1)` with `break` on var_s0==0xFF, to get bnez back-edge with move s0,t8 in delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796593278.540838,
+  "score_before": 925,
+  "score_after": 410,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0cabfce4c94b404d4a00bbf1ef714366e9e5c5d7b51645750ae8a1b7b69ffd49"
  }
 ]
