@@ -15,7 +15,7 @@ void func_802B4F08(void *arg0, f32 arg1)
   s32 var_v1;
   u8 *__base_D_8032AA80;
   __base_D_8032AA80 = D_8032AA80;
-  if (((*((s32 *) (((char *) arg0) + 0x78))) & 0xFFFFu) & 0x8000)
+  if ((*((s32 *) (((char *) arg0) + 0x78))) & 0x8000)
   {
     if ((*D_8032AA80) == 0xC)
     {
@@ -28,7 +28,7 @@ void func_802B4F08(void *arg0, f32 arg1)
     if (var_v1 == 0)
     {
       sp44 = (s32) (*D_8032AA80);
-      if ((*D_8032AA80) != 0xE)
+      if (sp44 != 0xE)
       {
         func_802CEE34(0x89, 0xD1, 0xB7, 0xDD, 0, 0, 0, 0x96);
       }
@@ -51,4 +51,5 @@ void func_802B4F08(void *arg0, f32 arg1)
     }
   }
 }
+
 
