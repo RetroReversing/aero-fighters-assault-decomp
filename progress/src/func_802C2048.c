@@ -17,10 +17,7 @@ void func_802C2048(void *arg0, f32 arg1, s32 arg2) {
         func_8029FAB4(sp3C, 0x40D00000);
         func_8029F9FC(sp3C, 0x3F59999A, 0x3EE66666, 0x3D4CCCCD, 1.0f, 1.0f, D_80341AF4);
     }
-    temp_t9 = *(s32 *)((u8 *)arg0 + 0xF8);
-    temp_t9 = temp_t9 + 1;
-    *(s32 *)((u8 *)arg0 + 0xF8) = temp_t9;
-    if (temp_t9 > 0) {
+    if (++*(s32 *)((u8 *)arg0 + 0xF8) > 0) {
         *(f32 *)((u8 *)arg0 + 0xF4) = arg1;
         *(s32 *)((u8 *)arg0 + 0xF8) = 0;
     }
