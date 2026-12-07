@@ -5197,15 +5197,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a232d68fd9fe6444c31a3f4954ce1cb0fa15413fe914a9df01fff335a7f08248"
  },
  {
-  "function": "func_8031DD28",
-  "text": "Near match, best score 20 (revision 97971c6de59bca8bba9c): one-line stores as *(s16*)(arg0+off)= for 0x19@0, 0x1E9@0x9C first, then 1@0xA6, 0x40@0x98, 0x40@0x9A, 0@0xA4, three 200.0f floats at 0x44/0x48/0x4C, 0.0f@0xA0, D_80347814 (extern f32) to 0x6C, 0@0x88 at end. Only diff: target loads li 0x1E9 into t7 first and stores t7 to 0x9C after the 1@0xA6 store (sh t8,0xa6 then sh t7,0x9c); ours swaps the registers. Tried swapping store order (score 30), a temp s16 k=0x1E9 (30), k declared then stored later (30/55). Next step: try s32 temps or a volatile-free local `s16 one = 1` declared before the 0x1E9 temp, to force t7=0x1E9 register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796591874.643544,
-  "score_before": 80,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f0b61aab6b81d63057e4fcb2dfe0670a5ff8f4709c13a1354f8d551f120c99a5"
- },
- {
   "function": "func_80308E24",
   "text": "Best 145 (revision f30c67f8158780180822): arg0-reuse form, mirrors matched func_803172C4 (if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x484)) != NULL)) { func_8028B9E0(arg0,arg0); *(s32*)(arg0+0x1A0)=(s32)&D_80346470; func_802C490C(arg0+0x2F0); } return arg0;). Frame size is right, but IDO uses a2 instead of target's a1 for the working pointer (target: or a1,a0 before the branch; a1 carries the value, malloc result goes to a1 via or a1,v0 in delay slot). Tried var_a1 local copy (162: frame grows to 0x20 because the copy plus spill adds a slot). Next step: find a declaration that keeps only ONE stack spill (0x18) and puts the copy in a1, e.g. try SystemHeap_Malloc declared as returning void* with the copy declared as the parameter itself, or an s32 temp.",
   "by": "api-claude-haiku-5-5-20",
@@ -6511,5 +6502,14 @@
   "score_before": 2566,
   "score_after": 750,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:57fd32827682a981d4d76c773af03f28bf2f6a87750d0dbecad5b462776bc164"
+ },
+ {
+  "function": "func_8031DD28",
+  "text": "Near match, best score 20 (revision 97971c6de59bca8bba9c): one-line stores as *(s16*)(arg0+off)= for 0x19@0, 0x1E9@0x9C first, then 1@0xA6, 0x40@0x98, 0x40@0x9A, 0@0xA4, three 200.0f floats at 0x44/0x48/0x4C, 0.0f@0xA0, D_80347814 (extern f32) to 0x6C, 0@0x88 at end. Only diff: target loads li 0x1E9 into t7 first and stores t7 to 0x9C after the 1@0xA6 store (sh t8,0xa6 then sh t7,0x9c); ours swaps the registers. Tried swapping store order (score 30), a temp s16 k=0x1E9 (30), k declared then stored later (30/55). Next step: try s32 temps or a volatile-free local `s16 one = 1` declared before the 0x1E9 temp, to force t7=0x1E9 register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796591874.643544,
+  "score_before": 80,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f0b61aab6b81d63057e4fcb2dfe0670a5ff8f4709c13a1354f8d551f120c99a5"
  }
 ]
