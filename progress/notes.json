@@ -5089,15 +5089,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f69beb43cdfd7635e96c99e7bff25060ed3873050294686aea557f203a54700"
  },
  {
-  "function": "func_802BD12C",
-  "text": "Best candidate d5ae3b1b4b1c4ff6a1cb scores 564 (\u224890%). Key fix: arg1/arg2 are f32 params (target does mtc1 a1->$fs0, a2->$fs1 and reuses them as f32 args), and the 0x1A0/0x60/0x64 indirect call is written as ((void(*)(u8*,s32*))(*(s32*)((u8*)t+0x64)))((u8*)arg0 + (s16)t[0x60], &sp40). Calls to func_802C5364(sp38, arg1, arg2, &sp40, 0.0f) and func_802C53E8(sp38, arg1, arg2) follow the target. Remaining: frame. Target frame 0x80, sp40 (0x40 bytes) at 0x40, sp38 at 0x38, ra 0x34, s0 0x30, fs1 0x28, fs0 0x20. Mine: `s32 sp40; s32 sp44[14];` gives frame 0x80 but sp40 lands at 0x7c (top), so the address of the 0x40 block is wrong; `s32 sp40[16];` gives frame 0x88. Also the 2nd and 3rd sp38 stores are wrong (target stores a0 to 0x38 before the call, fine, but the 3rd block with no trailing func_802C53E8 call is correct). Next step: make the 0x40-byte block the bottom local (e.g., declare it as the first local with an 8-aligned f64 array like f64 sp40[8] and keep sp38 as a separate void* local), and test whether the fs0/fs1 spill slots move with it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796601241.4774988,
-  "score_before": 4070,
-  "score_after": 564,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24237e77353629d94a520cdeebfe0ccf420de1b02d192521a5b23bca5ff80021"
- },
- {
   "function": "func_80292F0C",
   "text": "Best candidate 458f9adad8728ba1dcc0 scores 20 (99.7%). Key fixes: f32 params (arg1/arg2 are f32 in $fa0/$fa1), func_80316B10(arg0, *(s32*)(arg0+0x44), arg2, arg1) call, `if (D_8033F3A4 != *(f32*)(arg0+0x4C))` guard, indirect call via temp_v0 with (u8*)arg0 + (s16)t[0x60]. Remaining diff is ONLY stack: target frame 0x78 (ra 0x1C, s0 0x18, a3 spill 0x84, sp74 at 0x74 = the func_80316B10 result temp, sp2C = 0x2c..0x74 block of 0x48 bytes passed as &sp2C). Mine frame 0x38: sp2C at 0x28-ish, sp74 at 0x28. Tried: sp2C[18] before sp74 (23), sp2C[18/20/22/24] after sp74 (23 or worse), sp2C[17] (20). The 0x48 buffer and sp74 need to sit at 0x2c and 0x74 \u2014 the big buffer is likely a struct-sized local (e.g. a 0x48-byte struct or an f64 array) that IDO places above the scalar; try `f64 sp2C[9]` or `s32 sp2C[18]` declared AFTER `s32 sp74` and with `sp74` being the function-result temp. Next step: test f64 array of 9 and a struct-like union. Alternatively ask for ido-7.1 -O3 closer result (837 earlier, now superseded).",
   "by": "api-claude-haiku-5-5-20",
@@ -17658,5 +17649,14 @@
   "score_before": 2307,
   "score_after": 2307,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e77224c5cfe486644ac798dc2afc2ca81cfdc7e73eb93dba7ba0fff62e102e7d"
+ },
+ {
+  "function": "func_802BD12C",
+  "text": "Best candidate d5ae3b1b4b1c4ff6a1cb scores 564 (\u224890%). Key fix: arg1/arg2 are f32 params (target does mtc1 a1->$fs0, a2->$fs1 and reuses them as f32 args), and the 0x1A0/0x60/0x64 indirect call is written as ((void(*)(u8*,s32*))(*(s32*)((u8*)t+0x64)))((u8*)arg0 + (s16)t[0x60], &sp40). Calls to func_802C5364(sp38, arg1, arg2, &sp40, 0.0f) and func_802C53E8(sp38, arg1, arg2) follow the target. Remaining: frame. Target frame 0x80, sp40 (0x40 bytes) at 0x40, sp38 at 0x38, ra 0x34, s0 0x30, fs1 0x28, fs0 0x20. Mine: `s32 sp40; s32 sp44[14];` gives frame 0x80 but sp40 lands at 0x7c (top), so the address of the 0x40 block is wrong; `s32 sp40[16];` gives frame 0x88. Also the 2nd and 3rd sp38 stores are wrong (target stores a0 to 0x38 before the call, fine, but the 3rd block with no trailing func_802C53E8 call is correct). Next step: make the 0x40-byte block the bottom local (e.g., declare it as the first local with an 8-aligned f64 array like f64 sp40[8] and keep sp38 as a separate void* local), and test whether the fs0/fs1 spill slots move with it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796601241.4774988,
+  "score_before": 4070,
+  "score_after": 564,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24237e77353629d94a520cdeebfe0ccf420de1b02d192521a5b23bca5ff80021"
  }
 ]
