@@ -29,15 +29,11 @@ typedef struct {
 } Rec_func_802FD654_arg0;
 
 void func_802FD654(u8 *arg0) {
-    s32 sp18;
-    f32 temp_fv0;
-    s32 temp_a0;
+    f32 f;
 
-    temp_a0 = arg0 + 0x70;
-    sp18 = temp_a0;
-    func_802FFDC0(temp_a0);
-    func_802AA418((((Rec_func_802FD654_arg0 *) arg0)->m14), sp18, 0);
-    temp_fv0 = func_80318348((void *) temp_a0);
-    (((Rec_func_802FD654_arg0 *) arg0)->m9B00) = temp_fv0;
-    (((Rec_func_802FD654_arg0 *) arg0)->m9B04) = (f32) (temp_fv0 - 100.0f);
+    func_802FFDC0((s32)(arg0 + 0x70));
+    func_802AA418(((Rec_func_802FD654_arg0 *) arg0)->m14, (s32)(arg0 + 0x70), 0);
+    f = func_80318348(arg0 + 0x70);
+    ((Rec_func_802FD654_arg0 *) arg0)->m9B00 = f;
+    ((Rec_func_802FD654_arg0 *) arg0)->m9B04 = f - 100.0f;
 }
