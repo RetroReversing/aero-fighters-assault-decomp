@@ -4266,15 +4266,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a232d68fd9fe6444c31a3f4954ce1cb0fa15413fe914a9df01fff335a7f08248"
  },
  {
-  "function": "func_80308E24",
-  "text": "Best 145 (revision f30c67f8158780180822): arg0-reuse form, mirrors matched func_803172C4 (if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x484)) != NULL)) { func_8028B9E0(arg0,arg0); *(s32*)(arg0+0x1A0)=(s32)&D_80346470; func_802C490C(arg0+0x2F0); } return arg0;). Frame size is right, but IDO uses a2 instead of target's a1 for the working pointer (target: or a1,a0 before the branch; a1 carries the value, malloc result goes to a1 via or a1,v0 in delay slot). Tried var_a1 local copy (162: frame grows to 0x20 because the copy plus spill adds a slot). Next step: find a declaration that keeps only ONE stack spill (0x18) and puts the copy in a1, e.g. try SystemHeap_Malloc declared as returning void* with the copy declared as the parameter itself, or an s32 temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796591903.8916538,
-  "score_before": 262,
-  "score_after": 145,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a89781a8485a5b92d6194485fe3a6c544218deed291411651da381a720f5ac2"
- },
- {
   "function": "func_8031C844",
   "text": "Best 30 (revision 0425e597af7a7e4a0da9 or 8e44f2cddb71870b5c88): stores in target order: sh 6@0; sw D_803477B0 to 0x64 (lui/lwc1 hoisted); sh 1@0xA4; sh 0xC@0xA6; sh 0x18D@0x9C; sh 0x20@0x98; sh 0x20@0x9A; swc1 10.0f x3 at 0x4C/0x48/0x44; 15.0f@0xA0. Only diff: register swap of the two immediates: target t7=0x18D (li first), t9=1 for the 0xA4 store; ours t7=1, t9=0x18D. Tried: temp s16 k=0x18D declared first (30, unchanged), s16 one=1 (compile error on the second patch). Same register-swap pattern as func_8031DD28 (best 20). Next step: try the int-typed temps (s32 k = 0x18D; s32 one = 1) or reorder the 0x18D line so it is the first non-zero immediate computed (e.g. store 0x9C before 0xA4 but after the 6 store, then compare).",
   "by": "api-claude-haiku-5-5-20",
@@ -7150,5 +7141,14 @@
   "score_before": 530,
   "score_after": 30,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a3acb658cd5bfba968cdcac62af5a73202de6a6e5024635b3749dd01a0ef550a"
+ },
+ {
+  "function": "func_80308E24",
+  "text": "Best 145 (revision f30c67f8158780180822): arg0-reuse form, mirrors matched func_803172C4 (if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x484)) != NULL)) { func_8028B9E0(arg0,arg0); *(s32*)(arg0+0x1A0)=(s32)&D_80346470; func_802C490C(arg0+0x2F0); } return arg0;). Frame size is right, but IDO uses a2 instead of target's a1 for the working pointer (target: or a1,a0 before the branch; a1 carries the value, malloc result goes to a1 via or a1,v0 in delay slot). Tried var_a1 local copy (162: frame grows to 0x20 because the copy plus spill adds a slot). Next step: find a declaration that keeps only ONE stack spill (0x18) and puts the copy in a1, e.g. try SystemHeap_Malloc declared as returning void* with the copy declared as the parameter itself, or an s32 temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796591903.8916538,
+  "score_before": 262,
+  "score_after": 145,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a89781a8485a5b92d6194485fe3a6c544218deed291411651da381a720f5ac2"
  }
 ]
