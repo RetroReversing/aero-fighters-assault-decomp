@@ -6944,5 +6944,14 @@
   "score_before": 315,
   "score_after": 315,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f3b036b0e83be5760b98ab5d88a125d89d6fbf8e75382a0ec5feb2f340fd9e34"
+ },
+ {
+  "function": "func_8029E39C",
+  "text": "Near match, score 930 (87.7%), rev 75a8bbb10c5dfe5346aa, clean C with plain *(s8*)(arg0+off) accesses. Remaining diff is only in the second block `if (func_80223FC4(0,0x8000) != 0) { sp20 = 0; if (B4==2) {...} }`: target emits `beql $v0,$zero,L498` with `lw $t5,0x20($sp)` in the delay slot (join load hoisted), then the body with constants re-materialised (`addiu at,zero,2; bne t2,at`, and `addiu t3,zero,2; t4,zero,3`), whereas candidate emits `beqz` and reuses v1=2 (CSE across blocks). Tried: moving sp20=0 after the inner if (same 930), branch_orientation variants (worse 1270-1290), declaration_order sp20 as u32 (944). Next step: try making the second block's inner comparisons use a different expression form (e.g. `*(s8*)(arg0+0xB5)` assigned via a temp, or `if (B4 != 2) {} else {...}`) to stop cross-block constant CSE of 2/3; or try sp20 as a u8/s8 typed local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796640461.8985898,
+  "score_before": 955,
+  "score_after": 930,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7d96049f5a71f6aec59cdd7f0b7ded3a0527feb9a63ce4083b8b20f83449aeb1"
  }
 ]
