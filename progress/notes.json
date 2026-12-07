@@ -4197,15 +4197,6 @@
   "score_after": 95
  },
  {
-  "function": "func_8031F7C8",
-  "text": "Not matched. Target: frame 0x18 (ra at 0x14), entry spills a0->0x18 and a1->0x1c, then or a1,a0 with sw a1,0x18 (arg0 copy reused slot), reload lw a0,0x18 for final sb 0xAC. Best saved 124 (source with arg0_in/arg0 local copy + __repair_home1=&arg1): frame comes out 0x20 (ra at 0x14, extra spill at 0x24). Plain (void*arg0, s32 arg1) version scores 230: frame correct but extra move $a2,$a0 and register shuffle. Tried: homing arg0 via &arg0 (340), dropping home1 (563/131), local arg0_c copy (230). Next step: find a source where arg0 copy is an independent local whose address is not taken and arg1 is homed without enlarging the frame, e.g. use arg1 twice so IDO keeps it in a spill slot without a pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796591695.807931,
-  "score_before": 124,
-  "score_after": 124,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1548b38c52d5fda7c9930719b28d2453cc84f805bdea698e4f48922851fcc80d"
- },
- {
   "function": "func_803030A8",
   "text": "Best 80 (5ffeb5a5 / 70ecd9e3): reads cleanly: if (func_80303100(arg0)!=0) { temp=*(void**)arg0; if (*(f32*)(temp+4) < *(f32*)(arg0+0x14)) return 1; return 0xFF; } return 0. Remaining diff is control-flow layout only: target beqz goes to a tail \"b end; or v0,zero,zero\" at 0x40 (ours 0x44), and the 0xFF/1 returns are laid out as bc1f->end with 0xFF in the delay path, 'b end' with addiu v0,1 in its delay slot. Tried: var_v0=0xFF before the if (425, worse: produces move $v0,$v1), var_v0 assigned then if-return (80, same). Next step: try an explicit var with `if (lt) var=1; else var=0xFF;` structure, or a goto-free form with the float compare inverted (`if (!(temp+4 >= arg0+0x14))`) to change the branch sense and the number of return paths.",
   "by": "api-claude-haiku-5-5-20",
@@ -7307,5 +7298,14 @@
   "score_before": 205,
   "score_after": 165,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422268f50fbe5dfc5c89fc5e237f743acfa0b60ba04f85e4721636878f6ed13d"
+ },
+ {
+  "function": "func_8031F7C8",
+  "text": "Not matched. Target: frame 0x18 (ra at 0x14), entry spills a0->0x18 and a1->0x1c, then or a1,a0 with sw a1,0x18 (arg0 copy reused slot), reload lw a0,0x18 for final sb 0xAC. Best saved 124 (source with arg0_in/arg0 local copy + __repair_home1=&arg1): frame comes out 0x20 (ra at 0x14, extra spill at 0x24). Plain (void*arg0, s32 arg1) version scores 230: frame correct but extra move $a2,$a0 and register shuffle. Tried: homing arg0 via &arg0 (340), dropping home1 (563/131), local arg0_c copy (230). Next step: find a source where arg0 copy is an independent local whose address is not taken and arg1 is homed without enlarging the frame, e.g. use arg1 twice so IDO keeps it in a spill slot without a pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796591695.807931,
+  "score_before": 124,
+  "score_after": 124,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1548b38c52d5fda7c9930719b28d2453cc84f805bdea698e4f48922851fcc80d"
  }
 ]
