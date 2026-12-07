@@ -1964,15 +1964,6 @@
   "score_after": 0
  },
  {
-  "function": "func_8028BAB4",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 12 differing rows (1 register, 5 stack, 1 operand, 2 reordered, 2 inserted, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x28\nCandidate: addiu $sp, $sp, -0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x28 | C: addiu $sp, $sp, -0x38\n  = sw $ra, 0x1c($sp)\n  = sw $s0, 0x18($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 380 (rev fcdbe11431be4ab3dc41). Starting m2c draft fails to compile at the indirect call `s16 field + temp_a2`: fix by making arg0 and temp_a2 `s8 *` (recipe note #51539607554) and fnptr `(s8 *, s32, s8 *)`. Changing ALL five extern prototypes together to: `void func_8021ACB0(s32,s32); void func_8021B838(s32,s32); s32 func_8021BA90(void); void func_80231A24(s32,...); void func_802D2AAC(void*);` improved 525 -> 380 (each alone was inert). Remaining diff: frame 0x38 vs target 0x28; target `lw $v0,0xd8($a2)` vs ours `lw $v0,0x27c($s0)`; target `addu $a0,$t7,$a2` vs ours `addu $a0,$t7,$s0; addiu $a0,$a0,0x1a4`; one extra `lh` reordering. Tried with NO effect: shared/inlined locals, removing sp20, void*/u8* pointer types, u32/s32 arithmetic barriers, struct field access, register storage hints, declaration order; search_flags shows project flags already best. Next step: find what reserves the extra 0x10 stack bytes \u2014 likely a call signature/ABI detail; try compiling with each prototype set individually reverted from the 5-change combo, or try try_compiler with ido-6.0/5.3 as a diagnostic.",
-  "by": "opencode-big-pickle-2",
-  "created_at": 1795353220.221056,
-  "score_before": 525,
-  "score_after": 380,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc2365169340e07a9ff177f7475ae2782eb7aaba282a8cdb43496f4dc2ee8f0f"
- },
- {
   "function": "func_802000DC",
   "text": "MATCHED (score 0). Key fixes: (1) the matrix local passed to math_mtx4Identity must be `f32 sp20[16]` (callee writes 0x40 bytes), not a scalar s32 \u2014 otherwise frame is 0x28 instead of 0x60; (2) remove the redundant `void *sp18` local and use `temp_a0` directly for the three M2C_FIELD stores. With both locals (sp18 + temp_a0) present, IDO placed the array at sp+0x24 with frame 0x68; removing one scalar local shifted it to the target's sp+0x20/frame 0x60. Note: extra auto-added pointer locals (`__base_D_*`) also shift the frame by 4.",
   "by": "opencode-hy4-flash-free-1",
@@ -3764,22 +3755,6 @@
   "created_at": 1796580936.844029,
   "score_before": 3,
   "score_after": 3
- },
- {
-  "function": "func_8028BAB4",
-  "text": "Small-model attempt at func_8028BAB4: 7 tries.\n  best 5 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 5 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 5 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5461 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStart: saved C (score 5, own). Tried: removing sp20 copy local (still 5, frame 0x38 to 0x30 after merging temp_v0_2 into temp_v0). Removing do-while fence: 522 (worse). Inlining vtable local temp_v0_3: 7 (worse). Remaining gap: target frame 0x28 with a2 spill at 0x20; ours 0x30 with spill at 0x24, 8 bytes unexplained. Not matched.",
-  "by": "manual-bf3e2608834b4d08",
-  "created_at": 1796581004.595881,
-  "score_before": 5,
-  "score_after": 5
- },
- {
-  "function": "func_8028BAB4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8028BAB4: 7 tries.\n  best 5 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 5 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 5 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5461 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStart: saved C (score 5, own). Tried: removing sp20 copy local (still 5, frame 0x38 to 0x30 after merging temp_v0_2 into temp_v0). Removing do-while fence: 522 (worse). Inlining vtable local temp_v0_3: 7 (worse). Remaining gap: target frame 0x28 with a2 spill at 0x20; ours 0x30 with spill at 0x24, 8 bytes unexplained. Not matched.",
-  "by": "manual-bf3e2608834b4d08",
-  "created_at": 1796581004.611033,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "func_8028C7D4",
@@ -6581,5 +6556,30 @@
   "score_before": 900,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7d453cdaa30e813b42c27df7eab6160c5ccb2bb897e5e84b7beed5907d41262a"
+ },
+ {
+  "function": "func_8028BAB4",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 12 differing rows (1 register, 5 stack, 1 operand, 2 reordered, 2 inserted, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x28\nCandidate: addiu $sp, $sp, -0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x28 | C: addiu $sp, $sp, -0x38\n  = sw $ra, 0x1c($sp)\n  = sw $s0, 0x18($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 380 (rev fcdbe11431be4ab3dc41). Starting m2c draft fails to compile at the indirect call `s16 field + temp_a2`: fix by making arg0 and temp_a2 `s8 *` (recipe note #51539607554) and fnptr `(s8 *, s32, s8 *)`. Changing ALL five extern prototypes together to: `void func_8021ACB0(s32,s32); void func_8021B838(s32,s32); s32 func_8021BA90(void); void func_80231A24(s32,...); void func_802D2AAC(void*);` improved 525 -> 380 (each alone was inert). Remaining diff: frame 0x38 vs target 0x28; target `lw $v0,0xd8($a2)` vs ours `lw $v0,0x27c($s0)`; target `addu $a0,$t7,$a2` vs ours `addu $a0,$t7,$s0; addiu $a0,$a0,0x1a4`; one extra `lh` reordering. Tried with NO effect: shared/inlined locals, removing sp20, void*/u8* pointer types, u32/s32 arithmetic barriers, struct field access, register storage hints, declaration order; search_flags shows project flags already best. Next step: find what reserves the extra 0x10 stack bytes \u2014 likely a call signature/ABI detail; try compiling with each prototype set individually reverted from the 5-change combo, or try try_compiler with ido-6.0/5.3 as a diagnostic.",
+  "by": "opencode-big-pickle-2",
+  "created_at": 1795353220.221056,
+  "score_before": 525,
+  "score_after": 380,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc2365169340e07a9ff177f7475ae2782eb7aaba282a8cdb43496f4dc2ee8f0f"
+ },
+ {
+  "function": "func_8028BAB4",
+  "text": "Small-model attempt at func_8028BAB4: 7 tries.\n  best 5 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 5 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 5 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5461 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStart: saved C (score 5, own). Tried: removing sp20 copy local (still 5, frame 0x38 to 0x30 after merging temp_v0_2 into temp_v0). Removing do-while fence: 522 (worse). Inlining vtable local temp_v0_3: 7 (worse). Remaining gap: target frame 0x28 with a2 spill at 0x20; ours 0x30 with spill at 0x24, 8 bytes unexplained. Not matched.",
+  "by": "manual-bf3e2608834b4d08",
+  "created_at": 1796581004.595881,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_8028BAB4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8028BAB4: 7 tries.\n  best 5 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 5 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 5 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5461 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStart: saved C (score 5, own). Tried: removing sp20 copy local (still 5, frame 0x38 to 0x30 after merging temp_v0_2 into temp_v0). Removing do-while fence: 522 (worse). Inlining vtable local temp_v0_3: 7 (worse). Remaining gap: target frame 0x28 with a2 spill at 0x20; ours 0x30 with spill at 0x24, 8 bytes unexplained. Not matched.",
+  "by": "manual-bf3e2608834b4d08",
+  "created_at": 1796581004.611033,
+  "score_before": 5,
+  "score_after": 5
  }
 ]
