@@ -4387,22 +4387,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e1630fe801b3f704be3d21db5a30f8bd15b0859471bdd1fbe2dbe32fcd8bb4ac"
  },
  {
-  "function": "func_802E429C",
-  "text": "Small-model attempt at func_802E429C: 10 tries.\n  best 120 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 120 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 120 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 120 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 3431 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStuck at 120 under own profile (ido-7.1 -O2). Only diff: prologue sw $ra and the bnez/move delay-slot order; target fills the bnez delay slot with sw $ra, ours with the s0 move (and the epilogue lw $ra also moves). Tried: || form with assignment inside, nested if (560), early return after malloc (worse), s32/void/u8 pointer locals, typed SystemHeap_Malloc prototype, assignment-first condition. Nothing moved the scheduler; the bnez shape is right.",
-  "by": "manual-651e63755889409a",
-  "created_at": 1796595524.329194,
-  "score_before": 120,
-  "score_after": 120
- },
- {
-  "function": "func_802E429C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_802E429C: 10 tries.\n  best 120 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 120 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 120 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 120 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 3431 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStuck at 120 under own profile (ido-7.1 -O2). Only diff: prologue sw $ra and the bnez/move delay-slot order; target fills the bnez delay slot with sw $ra, ours with the s0 move (and the epilogue lw $ra also moves). Tried: || form with assignment inside, nested if (560), early return after malloc (worse), s32/void/u8 pointer locals, typed SystemHeap_Malloc prototype, assignment-first condition. Nothing moved the scheduler; the bnez shape is right.",
-  "by": "manual-651e63755889409a",
-  "created_at": 1796595524.350493,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_803120FC",
   "text": "Not matched. Best this session: 2170 (55.7%) at revision 808ae00f5971817cc891 (do-while first loop, `(arg1&0xFFFFFF)==` without the &0xFF hack, which the saved 800 version had wrongly). Tried: declaration-order permutations (no effect), try_local_repairs families (scratch_role_reuse declined, others none applicable), splitting the `var_v1==0 && ...` into nested ifs (no change). Remaining diff: target keeps temp_a3 in a3, mask in v0, pointer in t0, and uses bnez (not branch-likely) at the post-loop v1 test; candidate emits `bnel $v1` and `move $a3,$a1`. Next step: rewrite the post-loop block so the 0x280 compare is a separate `if` after an explicit `if (!var_v1)` with the mask as a named local computed after the blez, to try to force mask into v0.",
   "by": "api-claude-haiku-5-5-20",
@@ -14305,15 +14289,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
  },
  {
-  "function": "func_802E429C",
-  "text": "Best 120 (revision 26663be4dad5aac9a6c9, the || form with s32 prototypes; M2C_UNK is not in the shared header, use s32). Target prologue: addiu sp,-0x20; sw s0,0x18; move s0,a0 BEFORE the bnez; sw ra,0x1c in delay slot of bnez. Candidate puts sw ra first and bnez before move s0. Tried explicit nested `if (var_s0==NULL){alloc; if(temp==NULL) return}` form: 890 (worse, branch shape wrong). Next step: keep the || form but make the arg0 copy an unconditional first statement (e.g. s0 declared as a separate var assigned from arg0 before the if) so IDO emits move s0,a0 ahead of the bnez.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796664526.148559,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:240a9fe58ec191529e4f190fcbf133ac26f662e7d16a38ab3dc3637a8806f697"
- },
- {
   "function": "func_8020CE90",
   "text": "Profile probe: this saved C scores 51321 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 61318 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-51539609911",
@@ -17658,5 +17633,30 @@
   "created_at": 1796473725.106795,
   "score_before": 525,
   "score_after": 40
+ },
+ {
+  "function": "func_802E429C",
+  "text": "Small-model attempt at func_802E429C: 10 tries.\n  best 120 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 120 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 120 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 120 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 3431 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStuck at 120 under own profile (ido-7.1 -O2). Only diff: prologue sw $ra and the bnez/move delay-slot order; target fills the bnez delay slot with sw $ra, ours with the s0 move (and the epilogue lw $ra also moves). Tried: || form with assignment inside, nested if (560), early return after malloc (worse), s32/void/u8 pointer locals, typed SystemHeap_Malloc prototype, assignment-first condition. Nothing moved the scheduler; the bnez shape is right.",
+  "by": "manual-651e63755889409a",
+  "created_at": 1796595524.329194,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_802E429C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_802E429C: 10 tries.\n  best 120 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 120 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 120 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 120 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 3431 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStuck at 120 under own profile (ido-7.1 -O2). Only diff: prologue sw $ra and the bnez/move delay-slot order; target fills the bnez delay slot with sw $ra, ours with the s0 move (and the epilogue lw $ra also moves). Tried: || form with assignment inside, nested if (560), early return after malloc (worse), s32/void/u8 pointer locals, typed SystemHeap_Malloc prototype, assignment-first condition. Nothing moved the scheduler; the bnez shape is right.",
+  "by": "manual-651e63755889409a",
+  "created_at": 1796595524.350493,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_802E429C",
+  "text": "Best 120 (revision 26663be4dad5aac9a6c9, the || form with s32 prototypes; M2C_UNK is not in the shared header, use s32). Target prologue: addiu sp,-0x20; sw s0,0x18; move s0,a0 BEFORE the bnez; sw ra,0x1c in delay slot of bnez. Candidate puts sw ra first and bnez before move s0. Tried explicit nested `if (var_s0==NULL){alloc; if(temp==NULL) return}` form: 890 (worse, branch shape wrong). Next step: keep the || form but make the arg0 copy an unconditional first statement (e.g. s0 declared as a separate var assigned from arg0 before the if) so IDO emits move s0,a0 ahead of the bnez.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796664526.148559,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:240a9fe58ec191529e4f190fcbf133ac26f662e7d16a38ab3dc3637a8806f697"
  }
 ]
