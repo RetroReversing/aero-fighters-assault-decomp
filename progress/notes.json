@@ -1154,15 +1154,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:e5a55432e075f2a5c9d48fe300b1a9f172394e199b615a059781b3ee4ed23ea7"
  },
  {
-  "function": "func_80287C54",
-  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 3; 8 differing rows (2 opcode, 6 register; advisory).\nTarget: andi $t7, $a1, 0xff\nCandidate: andi $t6, $a1, 0xff\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $ra, 0x14($sp)\n  = sw $a1, 0x1c($sp)\nr T: andi $t7, $a1, 0xff | C: andi $t6, $a1, 0xff\n  = move $a2, $a0\nr T: bnez $t7, 0x40 | C: bnez $t6, 0x40\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nKEY FIX: change the second parameter from `s32 arg1` to `u8 arg1`. This makes IDO emit the missing argument-home spill `sw $a1, 0x1C($sp)` and lowers score 365 -> 240. `s8` sign-extends (bad, per earlier note); `s32` omits the spill; `u8` is correct. Best candidate revision 7294f6161721bbf15f6e (saved score 240). REMAINING (8 rows): target uses `andi $t7` / `lh $t8` / `lh $t0` where candidate uses t6/t7/t8 (one extra live temporary in target); both callbacks need `addiu $a1, $zero, 0` but candidate has `addiu -1` (from `~1 + 1`) and `move $a1, $zero` (from literal `0`). Changing `~1+1` to plain `0` on this revision SCORED WORSE (430) \u2014 do not repeat. `~0 + 1` also 430. Next step: find a source expression yielding `addiu $a1,$zero,0` (e.g. a zero-valued local, enum constant, or different call-prototype type for arg2) and re-check whether the register allocation follows.",
-  "by": "opencode-big-pickle-3",
-  "created_at": 1795347843.9522,
-  "score_before": 365,
-  "score_after": 240,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:5a40a97078d40ef30c302ea4055362b1089a32b19916199309977292a549f4c8"
- },
- {
   "function": "func_802879C0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 123 differing rows (4 opcode, 66 register, 9 stack, 12 branch target, 8 operand, 9 reordered, 6 inserted, 9 deleted; advisory).\nTarget: addiu $sp, $sp, -0x28\nCandidate: addiu $sp, $sp, -0x50\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x28 | C: addiu $sp, $sp, -0x50\n  = lui $at, 0x3f80\nr T: mtc1 $at, $f0 | C: mtc1 $at, $f14\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHard stack/frame mismatch: target frame addiu $sp,-0x28; every source variant so far gives -0x50 (or -0x38 after removing locals). Best score 3023 (saved_best revision 02538c3bfa97a3a9c413 plus two edits: temp_ft5 = *(f32*)(arg0+0x64) * *(f32*)(arg0+0x68) [swap operands, 3043\u21923023] and u32 sp24 [no effect]). Compiler is ido-7.1 -O2; ido-5.3 diagnostic scored 2369 (project has 17 ido-5.3 functions, so a per-function compiler switch may be worth suggesting once source is right). Tried and worse: adding volatile to sp1C/sp20 (4450), sp1C only (3554), sp20 only (3559); removing most locals (5849, frame 0x38 but lost target instructions); swapping sp1C/sp20 init order (3089); declaration_order family (no change); branch reversal (worse). Target keeps both 1.0 stores (0x20 and 0x1C) early and reloads sp1C/sp20 from stack in the min block; candidate keeps sp1C in a register. Target's final branch is bc1f with `or $v1,$zero,$zero` delay slot; candidate uses bc1fl. Next step: find a source construct that makes IDO allocate only ~6 words of local stack (perhaps a local array/struct for sp1C/sp20, or fewer named FP temps) while retaining all target instructions, or confirm ido-5.3 with a corrected source.",
   "by": "opencode-big-pickle-2",
@@ -7168,5 +7159,23 @@
   "score_before": 522,
   "score_after": 402,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d91e6005a941480a549b5f171a0ade581fbe1c5cbc9af079b6adf4f0b977bcd1"
+ },
+ {
+  "function": "func_80287C54",
+  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 3; 8 differing rows (2 opcode, 6 register; advisory).\nTarget: andi $t7, $a1, 0xff\nCandidate: andi $t6, $a1, 0xff\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $ra, 0x14($sp)\n  = sw $a1, 0x1c($sp)\nr T: andi $t7, $a1, 0xff | C: andi $t6, $a1, 0xff\n  = move $a2, $a0\nr T: bnez $t7, 0x40 | C: bnez $t6, 0x40\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nKEY FIX: change the second parameter from `s32 arg1` to `u8 arg1`. This makes IDO emit the missing argument-home spill `sw $a1, 0x1C($sp)` and lowers score 365 -> 240. `s8` sign-extends (bad, per earlier note); `s32` omits the spill; `u8` is correct. Best candidate revision 7294f6161721bbf15f6e (saved score 240). REMAINING (8 rows): target uses `andi $t7` / `lh $t8` / `lh $t0` where candidate uses t6/t7/t8 (one extra live temporary in target); both callbacks need `addiu $a1, $zero, 0` but candidate has `addiu -1` (from `~1 + 1`) and `move $a1, $zero` (from literal `0`). Changing `~1+1` to plain `0` on this revision SCORED WORSE (430) \u2014 do not repeat. `~0 + 1` also 430. Next step: find a source expression yielding `addiu $a1,$zero,0` (e.g. a zero-valued local, enum constant, or different call-prototype type for arg2) and re-check whether the register allocation follows.",
+  "by": "opencode-big-pickle-3",
+  "created_at": 1795347843.9522,
+  "score_before": 365,
+  "score_after": 240,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:5a40a97078d40ef30c302ea4055362b1089a32b19916199309977292a549f4c8"
+ },
+ {
+  "function": "func_80287C54",
+  "text": "Best 30 (revision bdb0b8e6df8b6d233b8e): both calls use 0.0f as the middle f32 arg (the cast-to-f32 trick from func_8029DB7C; the first call with s32 0 or -1 mismatched: ido-5.3 with -1 gives 'addiu $a1,$zero,-1'). Remaining diff is register-only: target uses t7 for the andi mask and t8/t0 for the two lh loads, with 'move $a2,$a0' before the second call (arg0 copy kept live for the second call); candidate uses t6/t7/t8 and has no a2 copy. try_local_repairs (entry_copy_cse_barrier, reused_temp_own_local, mask_to_narrow_cast, inline_two_use_ptr_temp, param_tail_copy_split, narrow_parameter_wide_copy): none improved. Next step: write the second call's base as a separate `s8 *base2 = arg0;`-style copy so IDO keeps arg0 in a2 across the lh chain; untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796668150.622528,
+  "score_before": 380,
+  "score_after": 30,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a40a97078d40ef30c302ea4055362b1089a32b19916199309977292a549f4c8"
  }
 ]
