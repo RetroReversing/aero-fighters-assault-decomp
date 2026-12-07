@@ -7298,5 +7298,14 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cd59dd0cba72d4ff91c487ffccf973f9c51b76bfaeb931e85f26bfd1f4f167f8"
+ },
+ {
+  "function": "func_802234A4",
+  "text": "Best = revision 50f6be75065b7a6be36f (score 305, 96%+). Structure now right: if (arg0==0xFFF) { if ((D_80274348&0xFFF)==0xFFF && flag==0) return; store {p=D_80273B90; D_80273B90+=8; p[0]=((arg1&0xFF)<<16)|0xBB000000; p[1]=0;} return; } then the arg1!=0 arm (q = chain from D_8024E710+0x2C, p[0]=(q[0]&0xFF00FFFF)|((arg1&0xFF)<<16), p[1]=q[1], D_80273B90+=8) and the flag arm. Remaining: target has a `nop` in the delay slot of the first bne (arg0/temp compare), which our C does not produce, plus register allocation (target: andi a0 for temp, t7/t8 for arg1 shift, t0/t1 for D_8024E710). Tried: flag==0 early return (1515 -> 315), p_own scaffolding (315 -> 305). Next step: try making the temp compare a separate local (s32 temp = D_80274348 & 0xFFF; if (temp == 0xFFF)) to get andi into a0 and see whether the delay-slot nop follows; also check whether the 0xFFF branch structure should be `if (arg0 != 0xFFF) goto generic`.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796648765.939179,
+  "score_before": 2325,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6e7415d2a1b7ace9f349bfdd8ecc720264a4677dab4c6ebd0d3ba52edf1ce23"
  }
 ]
