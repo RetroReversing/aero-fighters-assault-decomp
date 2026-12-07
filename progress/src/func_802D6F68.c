@@ -26,8 +26,8 @@ extern s32 D_8032AA74;
 extern f32 D_80343470;
 
 void func_802D6F68(u8 *arg0, void *arg1) {
-    f32 sp68[3];
-    s64 sp38[6];
+    f32 sp68[4];
+    f32 sp38[12];
     s32 sp34;
     void *temp_v0;
 
@@ -42,7 +42,7 @@ void func_802D6F68(u8 *arg0, void *arg1) {
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0, s16 *, 0x18) + arg0 + 0x258, 0xBF4CCCCD);
     copy_matrix(arg0 + 4, sp38);
     M2C_FIELD(arg0, s8 *, 0xAC) = 1;
-    func_802D0154((f32 *)sp38, D_80343470 * func_8023499C(), 0x7A);
+    { f32 t = func_8023499C(); func_802D0154((f32 *)sp38, D_80343470 * t, 0x7A); }
     copy_matrix(arg0 + 0x25C, sp38);
     M2C_FIELD(arg0, s8 *, 0x304) = 1;
     func_803021B8(sp34 + 0x8F4, arg0 + 0x34C, 0x13, func_80305E10(0x2710, 0), 0x38);
