@@ -5499,15 +5499,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6070b8b8b12fd5888dd7424b05e6e89258ff7bc6b1063f2256d4c1ade5cd6ece"
  },
  {
-  "function": "func_803005DC",
-  "text": "Loop calling func_80231A24(&D_803293A4, (f64)D_80348250[i]) 16 times; callee takes (void*, f64) (double in a2/a3, a1 padding). Best score 10 (revision 826499d04b8c9947be8a, for-loop with s16 i and i=(s16)(i+1)). Remaining: target computes addiu s0 then `sll t8,s0,16; sra s0,t8,16` (truncation through a temp), mine does in-place sll/sra on s0. Tried: do-while with s16 var (70; init-move scheduling differs), s32 i with (s16) index (10), ++ vs =+1 variants, u16 (1068), while-form (530), struct index (70). Next step: find a loop form where the short increment is computed into a separate temp (e.g. int tmp = i + 1; i = (s16)tmp in a do-while with the counter compared after truncation), or use compile_patch on the best revision with a dedicated s16 temp for the increment.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796592897.633544,
-  "score_before": 1988,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba1217e4f02ead6069bd0e480880ea848963ba52dc28a48aaff2b71ddcac58a3"
- },
- {
   "function": "func_80301E20",
   "text": "Best 410 (revision 8d88e16b8e19db025a39): s32 t = *(u8*)(arg1+4); if (t==0xFF) return 0; if (t>=0x80){func_80302B48(); func_80302074(arg0); return 0;} if (*(f32*)arg1 == *(f32*)(arg0 + (t<<5))) return 1; return 0; Signature: s32 func_80301E20(s32 arg0, void *arg1). Target: lbu v0 is the byte; bne v0,0xFF with delay slot `move v1,v0` (copy made BEFORE the 0xFF test, in the delay slot), then slti v1,0x80 for the >=0x80 check; the index uses v0 (sll t6,v0,5). Mine branches with bnel/slti on v0 instead. Tried: u8 raw + s32 t copy after check (415), copy before check (415), s32 t direct (410). Next step: make the copy t=raw happen in the 0xFF test: e.g. `if ((t = raw) == 0xFF)` form, or declare t as s32 and test `t != 0xFF` with an else block, to get bne-not-likely with the move in the delay slot.",
   "by": "api-claude-haiku-5-5-20",
@@ -6469,5 +6460,14 @@
   "score_before": 925,
   "score_after": 410,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0cabfce4c94b404d4a00bbf1ef714366e9e5c5d7b51645750ae8a1b7b69ffd49"
+ },
+ {
+  "function": "func_803005DC",
+  "text": "Loop calling func_80231A24(&D_803293A4, (f64)D_80348250[i]) 16 times; callee takes (void*, f64) (double in a2/a3, a1 padding). Best score 10 (revision 826499d04b8c9947be8a, for-loop with s16 i and i=(s16)(i+1)). Remaining: target computes addiu s0 then `sll t8,s0,16; sra s0,t8,16` (truncation through a temp), mine does in-place sll/sra on s0. Tried: do-while with s16 var (70; init-move scheduling differs), s32 i with (s16) index (10), ++ vs =+1 variants, u16 (1068), while-form (530), struct index (70). Next step: find a loop form where the short increment is computed into a separate temp (e.g. int tmp = i + 1; i = (s16)tmp in a do-while with the counter compared after truncation), or use compile_patch on the best revision with a dedicated s16 temp for the increment.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796592897.633544,
+  "score_before": 1988,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba1217e4f02ead6069bd0e480880ea848963ba52dc28a48aaff2b71ddcac58a3"
  }
 ]
