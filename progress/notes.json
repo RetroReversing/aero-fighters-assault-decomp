@@ -2647,14 +2647,6 @@
   "score_after": 1395
  },
  {
-  "function": "func_802AB584",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1435 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2017 under its own settings (the saved C: 235); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796473603.578144,
-  "score_before": 235,
-  "score_after": 1435
- },
- {
   "function": "func_802903BC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -6164,15 +6156,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:afe0b264f403529dfd69ff43251542b5b50e3a283b63f0e73989de29dafcbfcf"
  },
  {
-  "function": "func_802AB584",
-  "text": "Best score 5 (rev 0fd5beb51fcd34cd5f41): if-chain with f32 arg2 passed to func_802E9BFC(s32,s32,f32) as mfc1 a2; first compare uses `temp = arg0 + 0x365C; if (arg1 == temp)` (this orientation gives bne a1,t6 as target). Only remaining diff: second compare `bne $a1,$t7` with t7 = arg0+0x4E3C; ours emits bne $t7,$a1 (operand swap) for `arg1 == arg0 + 0x4E3C` and also for `arg1 == (arg0+0x4E3C)`. Target also keeps arg0 in a3 (move a3,a0) for the second-branch address. Tried without gain: temp2 local for second compare (score 1635, rewrites register flow badly), swapped compare orientation on the first (10). Next step: try declaring the second address as a local `s32 temp2 = arg0 + 0x4E3C;` placed BEFORE the first `if` (so it gets a t7 in the target register order), or compare via `temp2 - arg1` style.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796598112.464088,
-  "score_before": 1575,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:647af90a86ad8eafa9fb179595bd3a0ef846db8e8cfd7582bdba686d681a033e"
- },
- {
   "function": "func_8029583C",
   "text": "Best 120 (rev e38937132917 or a45bad8180cbf1590f4a, typed s32 arg2 version). Target prologue: addiu sp,-0x18; sw ra,0x14; sw a0,0x18; sw a2,0x20 (a2 spilled to the caller arg slot, not a1); then or a2,a0,0 and lh t6,0x80(a0), bnel t6,at with `lw ra` in delay slot. Ours spills a1 at 0x1c (extra store). Tried: arg2 as void*, var_a2 copy of arg0 (both 120, no change). Dropping arg1 usage or making arg2 the copy source did not produce the a2 spill. Next step: make the compiler keep arg2 live across the call (e.g. use arg2 after the if so it is spilled to 0x20 not 0x1c), or try the same frame with arg1 unused and arg2 reassigned: `arg2 = arg0;` then use arg2 in the callee call.",
   "by": "api-claude-haiku-5-5-20",
@@ -6469,5 +6452,22 @@
   "score_before": 1988,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba1217e4f02ead6069bd0e480880ea848963ba52dc28a48aaff2b71ddcac58a3"
+ },
+ {
+  "function": "func_802AB584",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1435 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2017 under its own settings (the saved C: 235); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796473603.578144,
+  "score_before": 235,
+  "score_after": 1435
+ },
+ {
+  "function": "func_802AB584",
+  "text": "Best score 5 (rev 0fd5beb51fcd34cd5f41): if-chain with f32 arg2 passed to func_802E9BFC(s32,s32,f32) as mfc1 a2; first compare uses `temp = arg0 + 0x365C; if (arg1 == temp)` (this orientation gives bne a1,t6 as target). Only remaining diff: second compare `bne $a1,$t7` with t7 = arg0+0x4E3C; ours emits bne $t7,$a1 (operand swap) for `arg1 == arg0 + 0x4E3C` and also for `arg1 == (arg0+0x4E3C)`. Target also keeps arg0 in a3 (move a3,a0) for the second-branch address. Tried without gain: temp2 local for second compare (score 1635, rewrites register flow badly), swapped compare orientation on the first (10). Next step: try declaring the second address as a local `s32 temp2 = arg0 + 0x4E3C;` placed BEFORE the first `if` (so it gets a t7 in the target register order), or compare via `temp2 - arg1` style.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796598112.464088,
+  "score_before": 1575,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:647af90a86ad8eafa9fb179595bd3a0ef846db8e8cfd7582bdba686d681a033e"
  }
 ]
