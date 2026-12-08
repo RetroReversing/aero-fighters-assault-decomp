@@ -4568,15 +4568,6 @@
   "score_after": 2886
  },
  {
-  "function": "func_803057D8",
-  "text": "Best 435 (92.8%) at revision 19f8801892e9b7e39fa3: draft structure with typed `u8 *arg0`, `s32` externs, `*(s32*)(arg0+4)`, `*(void**)(arg0+0x1A0)` indirect call with (s32)0x2A. Remaining diffs: the else branch reads 1.0f as $f0 and reuses it for the func_80200B20 call (target: `mtc1 $at,$f0; swc1 $f0,0xC3C; mfc1 $a2,$f0`), and the if-branch uses `beqz` not `beql`. Tried a `f32 one = 1.0f` local passed through `*(s32*)&one`: worse (967), because it adds a stack slot (frame 0x28 vs target 0x20) and stores/reloads through the stack. Next step: keep 435 base, pass `1.0f` directly as the third arg using a float-typed parameter for func_80200B20 (f32 third arg) so IDO emits the mfc1 from $f0 without a stack temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796597204.260253,
-  "score_before": 435,
-  "score_after": 435,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a61f339d48712dafc68ae1f86ef0bf7704120fa3f8dabb00adcaaff00947d99"
- },
- {
   "function": "func_80302460",
   "text": "Best is ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the unedited candidate C c430bb13d1275c2d7306: score 230 (96.3%), saved best 235. Under the function's own ido-7.1 profile it is 435 at best. Remaining diff on 5.3: loop counter register. Target keeps `s1` for the loop increment (`addiu $s1,$s1,1` at each continue) and uses `$t0` for `andi $t0,$s1,0xff` then `move $s1,$t0` at the loop bottom; ours does `addiu $v0,$s1,1` and `andi $t0,$v0,0xff`, then `andi $s1,$t0,0xff`. Tried on the default profile: `var_s1 = temp_t0;` (drop the (u8) cast): 435 (worse). Next step: under the ido-5.3 profile, try the pattern `temp_t0 = (var_s1 + 1) & 0xFF; var_s1 = temp_t0;` with the `(u8)` cast kept, and separately the `(s32)` cast on var_s1 in the comparison at line 49, judged with try_compiler, not compile_patch (default profile).",
   "by": "api-claude-haiku-5-5-20",
@@ -17032,15 +17023,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fb5d5cf5aa543e454c0d1f0a0bc389f6420055888770fde0b689e09c241471"
  },
  {
-  "function": "func_803057D8",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675330.404586,
-  "score_before": 110,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a61f339d48712dafc68ae1f86ef0bf7704120fa3f8dabb00adcaaff00947d99"
- },
- {
   "function": "func_8030361C",
   "text": "Best 20 on revision 96b622295359488ea1fc: `temp_t7 = *(u8*)(arg0+4); temp_t6 = arg1 & 0xFF; *(u8*)(arg0+4) = temp_t6 & 0xFF; return ((temp_t6 ^ temp_t7) != 0) & 0xFF;`. Remaining diff is register-only: target uses t7 for old byte, v1 for xor, t8 for sltu, v0 for andi; ours uses v1 for old byte and v0 for xor/sltu. Tried this session: return as u8 local x = (...)!=0 (compile error, decl-after-stmt); declaring u8 x at top then x = (t6^t7)!=0 (score 20, no change); x = t6^t7 then (x!=0)&0xFF (score 20); swapping load/assign order (20 or worse); (u8)arg1 cast (20); try_local_repairs families entry_parameter_clobber, unused_parameter_insert, declaration_order, param_in_place_update, mask_to_narrow_cast, embedded_assign_first_use: none below 20. Next step: force the xor result into a separate s32 at top (s32 r; r = t6 ^ t7; return (r != 0) & 0xFF) so the allocator must give it its own register apart from the old byte.",
   "by": "api-claude-haiku-5-5-20",
@@ -17702,5 +17684,32 @@
   "score_before": 630,
   "score_after": 180,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d523dd89073a8cbeab1ca26eb6012f1c7a64a32e7afaa4b79fa9df9ee2d2197a"
+ },
+ {
+  "function": "func_803057D8",
+  "text": "Best 435 (92.8%) at revision 19f8801892e9b7e39fa3: draft structure with typed `u8 *arg0`, `s32` externs, `*(s32*)(arg0+4)`, `*(void**)(arg0+0x1A0)` indirect call with (s32)0x2A. Remaining diffs: the else branch reads 1.0f as $f0 and reuses it for the func_80200B20 call (target: `mtc1 $at,$f0; swc1 $f0,0xC3C; mfc1 $a2,$f0`), and the if-branch uses `beqz` not `beql`. Tried a `f32 one = 1.0f` local passed through `*(s32*)&one`: worse (967), because it adds a stack slot (frame 0x28 vs target 0x20) and stores/reloads through the stack. Next step: keep 435 base, pass `1.0f` directly as the third arg using a float-typed parameter for func_80200B20 (f32 third arg) so IDO emits the mfc1 from $f0 without a stack temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796597204.260253,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a61f339d48712dafc68ae1f86ef0bf7704120fa3f8dabb00adcaaff00947d99"
+ },
+ {
+  "function": "func_803057D8",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675330.404586,
+  "score_before": 110,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a61f339d48712dafc68ae1f86ef0bf7704120fa3f8dabb00adcaaff00947d99"
+ },
+ {
+  "function": "func_803057D8",
+  "text": "Score 60 (99%) is the best; saved_best bbe3688ef651a8bfeb70. Only remaining difference: target hoists `lui $at,0x3f80` (1.0f) before `addiu $t7,$zero,1` and the beqz, while ours emits it later on the else path. Tried without effect: a local `f32 one = 1.0f;` used in both stores (score 60, same instructions), swapping the C0xC3C store and the C0xC55=0 store (60), moving the 1.0f store before the 0xC55=0 store (60). Next step: try a non-float 1.0 source (e.g. store 1.0f via a separate local declared before the if) or a compile with the if/else reversed (if (C54 == 0) {...} else {...}) so the branch sense flips and the lui lands before the addiu.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676765.219541,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a61f339d48712dafc68ae1f86ef0bf7704120fa3f8dabb00adcaaff00947d99"
  }
 ]

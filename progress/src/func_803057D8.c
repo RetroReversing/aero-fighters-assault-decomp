@@ -21,8 +21,8 @@ void func_803057D8(u8 *arg0)
         *(arg0 + 0xC55) = 1;
     } else {
         *(arg0 + 0xC55) = 0;
-        *(f32 *)(arg0 + 0xC3C) = 1.0f;
-        func_80200B20(*(s32 *)(arg0 + 4), 0x37, 1.0f);
+        do { *(f32 *)(arg0 + 0xC3C) = 1.0f;
+        func_80200B20(*(s32 *)(arg0 + 4), 0x37, 1.0f); } while (0);
     }
     temp_v0 = *(void **)(arg0 + 0x1A0);
     ((void (*)(void *, s32))(*(s32 *)((s8 *)temp_v0 + 0xBC)))(*(s16 *)((s8 *)temp_v0 + 0xB8) + arg0, 0x2A);
