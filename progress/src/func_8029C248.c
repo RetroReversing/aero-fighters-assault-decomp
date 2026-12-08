@@ -19,12 +19,11 @@ s32 func_80305E10(s32, s32, s32);
 extern s32 D_8032AA74;
 extern s32 D_8032B734;
 
-void func_8029C248(u8 *arg0_in) {
-  u8 * arg0;
+void func_8029C248(u8 *arg0) {
     void *a;
     s32 t;
+    s32 r;
     Vec3F v;
-  arg0 = arg0_in;
 
     func_802AED10(D_8032AA74);
     func_802AED5C(D_8032AA74);
@@ -49,9 +48,10 @@ void func_8029C248(u8 *arg0_in) {
     func_802AA424(D_8032B734, *(s32 *)(arg0 + 4), 6, 1);
     func_802AA424(D_8032B734, *(s32 *)(arg0 + 4), 1, 1);
     func_802AA424(D_8032B734, *(s32 *)(arg0 + 4), 4, 1);
+    r = func_802AA424(D_8032B734, *(s32 *)(arg0 + 4), 0xF, 1);
     v.x = 0.0f;
     v.y = 0.0f;
     v.z = 15.0f;
-    func_8028C384(func_802AA424(D_8032B734, *(s32 *)(arg0 + 4), 0xF, 1), v);
+    func_8028C384(r, v);
     func_8028C384(func_802AA424(D_8032B734, *(s32 *)(arg0 + 4), 0x10, 1), v);
 }

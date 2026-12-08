@@ -11303,15 +11303,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8930fb797acee0d8275b58927832e51c75c497f5368a11c141f7493d94d0bc19"
  },
  {
-  "function": "func_8029C248",
-  "text": "Best 684 at revision 0eb212ff64fe255e9a65. Key findings: the 0x30..0x38 block is a 12-byte struct Vec3F {f32 x,y,z} = {0,0,15} passed by value as a1..a3 (copied via lw/sw) to func_8028C384(s32, Vec3F); the 0x38 literal is the 5th arg; func_803021B8/func_803025E4 take s32 args with float bit-pattern constants 0x3D4CCCCD, 0x3F800000, 0x3F63D70A. Remaining diff: stack slot for 'void *a' (sp+0x2c, target 0x28) and the struct placed at sp+0x3c instead of 0x30, i.e. local frame layout is 0xC too high. Tried: reordering decls (a/t/v permutations) -> 824 or worse; removing t -> same 684. Next step: make the struct/temporaries smaller or change where 'a' is taken, e.g. pass arg0+0x1510 inline into func_803021B8 and drop 'a' entirely, so only v (12 bytes) and the call temp occupy the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796654148.20332,
-  "score_before": 2367,
-  "score_after": 684,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5284e1e61a0b75cdc5576473421eae47cae2b1601d471edc354fa566e48f04a1"
- },
- {
   "function": "func_802934B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started; session context nearly used. Machine draft has undefined D_80347DA0 (f32 table indexed by float->int), D_80348B9F (u8 index into sp38 array) and an sp38[16] local array; needs declarations before any compile. Next step: declare D_80347DA0 as s32[] table and D_80348B9F as u8, then compile the draft as-is and diff the frame (sp5C vs sp38 layout).",
   "by": "api-claude-haiku-5-5-20",
@@ -17737,5 +17728,14 @@
   "created_at": 1796649406.847295,
   "score_before": 1755,
   "score_after": 1755
+ },
+ {
+  "function": "func_8029C248",
+  "text": "Best 684 at revision 0eb212ff64fe255e9a65. Key findings: the 0x30..0x38 block is a 12-byte struct Vec3F {f32 x,y,z} = {0,0,15} passed by value as a1..a3 (copied via lw/sw) to func_8028C384(s32, Vec3F); the 0x38 literal is the 5th arg; func_803021B8/func_803025E4 take s32 args with float bit-pattern constants 0x3D4CCCCD, 0x3F800000, 0x3F63D70A. Remaining diff: stack slot for 'void *a' (sp+0x2c, target 0x28) and the struct placed at sp+0x3c instead of 0x30, i.e. local frame layout is 0xC too high. Tried: reordering decls (a/t/v permutations) -> 824 or worse; removing t -> same 684. Next step: make the struct/temporaries smaller or change where 'a' is taken, e.g. pass arg0+0x1510 inline into func_803021B8 and drop 'a' entirely, so only v (12 bytes) and the call temp occupy the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796654148.20332,
+  "score_before": 2367,
+  "score_after": 684,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5284e1e61a0b75cdc5576473421eae47cae2b1601d471edc354fa566e48f04a1"
  }
 ]
