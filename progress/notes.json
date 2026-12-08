@@ -4595,15 +4595,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1979287e6e71f7660d3a5b1dec6f5b6a8a0dc6c711e486f0d33aa37175dd3db8"
  },
  {
-  "function": "func_80313FE0",
-  "text": "Best 340 (94.5%) is the draft C under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul); default ido-7.1 is 410. Remaining diff under 5.3: register allocation of the loop counter and bound (target: `addiu $v0,$v0,-1; blez $v0` then `move $v1,$s0` before the `slt $at,$v1,$v0` loop test; ours uses `slt $v0,$s0,$v1`). A plain for-loop rewrite (`i=1; p=arg0; do {...} while (i<last)`) scored 485 on ido-7.1, worse: it drops the target's `move $v1,$s0` (the saved counter for the bound test) and reorders the `s2 = a0` move. Next step: keep the draft's __repair_rows goto structure, and under ido-5.3 try writing the back-edge test as `temp_at = var_v0 > var_s0` (or saving `var_s0` into a `s32 prev` before the `i++`) so the `move $v1,$s0` appears.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796597227.459007,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85b9c477087d532845bc1ff5848c948ba7635f0176f3d323120debb2aa8f9e37"
- },
- {
   "function": "func_80303894",
   "text": "Best score 655 (saved_best rev 80953725c93e1780c919): switch(arg3) with a dummy `case 4: break;` added to get a jump table. Its sltiu is 5, but the ROM uses sltiu 4 and its jump table at D_80345B70 has exactly 4 entries (the word at 0x80345B80 is 0), so the dummy case is wrong and blocks an exact match. Without the dummy, 4 cases compile to a beq chain (score 3095). `u32 temp_t6 = arg3; switch(temp_t6)` gives no change (655). `default: break;` in place of case 4 gives 3095. Remaining diffs: the frame is 0x20 in the target and 0x18 in ours; the target saves s0 at 0x18, ra at 0x1c and args at 0x24-0x2c; the target has `andi $t6,$a3,0xff` as a separate temp. Untested next step: the target is a 4-case jump table with no table entry for default, so try a switch with exactly cases 0-3 where arg3 is first copied to a u8 temp and the case-3 body is moved earlier, or use ido-5.3 (compiler_experiments was blocked by a changed revision, not run).",
   "by": "api-claude-haiku-5-5-20",
@@ -6421,14 +6412,6 @@
   "created_at": 1796473642.2503748,
   "score_before": 340,
   "score_after": 456
- },
- {
-  "function": "func_80313FE0",
-  "text": "Profile probe: this saved C scores 345 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473643.324828,
-  "score_before": 410,
-  "score_after": 345
  },
  {
   "function": "func_8029EDC0",
@@ -14383,14 +14366,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80313FE0",
-  "text": "Profile probe: this saved C scores 340 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796662093.604575,
-  "score_before": 410,
-  "score_after": 340
- },
- {
   "function": "func_80303894",
   "text": "Profile probe: this saved C scores 350 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -15173,14 +15148,6 @@
   "created_at": 1796662093.4927738,
   "score_before": 340,
   "score_after": 35
- },
- {
-  "function": "func_80313FE0",
-  "text": "Profile probe: this saved C scores 340 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796662093.604575,
-  "score_before": 410,
-  "score_after": 340
  },
  {
   "function": "func_80303894",
@@ -17658,5 +17625,56 @@
   "score_before": 404,
   "score_after": 50,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4941819398303dbc2b41becf935f3184ef863754cf9fe12c8b5c67b0387cec4a"
+ },
+ {
+  "function": "func_80313FE0",
+  "text": "Best 340 (94.5%) is the draft C under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul); default ido-7.1 is 410. Remaining diff under 5.3: register allocation of the loop counter and bound (target: `addiu $v0,$v0,-1; blez $v0` then `move $v1,$s0` before the `slt $at,$v1,$v0` loop test; ours uses `slt $v0,$s0,$v1`). A plain for-loop rewrite (`i=1; p=arg0; do {...} while (i<last)`) scored 485 on ido-7.1, worse: it drops the target's `move $v1,$s0` (the saved counter for the bound test) and reorders the `s2 = a0` move. Next step: keep the draft's __repair_rows goto structure, and under ido-5.3 try writing the back-edge test as `temp_at = var_v0 > var_s0` (or saving `var_s0` into a `s32 prev` before the `i++`) so the `move $v1,$s0` appears.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796597227.459007,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85b9c477087d532845bc1ff5848c948ba7635f0176f3d323120debb2aa8f9e37"
+ },
+ {
+  "function": "func_80313FE0",
+  "text": "Profile probe: this saved C scores 345 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473643.324828,
+  "score_before": 410,
+  "score_after": 345
+ },
+ {
+  "function": "func_80313FE0",
+  "text": "Profile probe: this saved C scores 340 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796662093.604575,
+  "score_before": 410,
+  "score_after": 340
+ },
+ {
+  "function": "func_80313FE0",
+  "text": "Profile probe: this saved C scores 340 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796662093.604575,
+  "score_before": 410,
+  "score_after": 340
+ },
+ {
+  "function": "func_80313FE0",
+  "text": "Saved best remains the m2c-style draft (score 340 under ido-7.1 settings per history; 410 default). Rewrites tried this session were worse: (a) clean do-while with f32 cursor s2 = arg0 and i counter: 580 (target keeps arg0 in s1, cursor s2 = arg0+4*(i-1) and i in s0, plus `move $v1,$s0` in the bc1tl delay slot on the skip path); (b) for-loop with arr[i] indexing: 1535 (compiler inserted slti/bnez guard and lost the cursor). Target structure: last=s16@0x400-1; if last>0: s0=i=1, s1=arg0, s2=arg0 cursor; loop body: if (f32@0x484(cursor) != 0) { if ((f32@0x480+4i - f32@0x480(cursor)) > 5.0f) { func(arg0, i==arg1) } else func(arg0,0); last=s16@0x400-1 } ; i++ ; cursor+=4; loop while i<last. Next step: keep the saved m2c draft and try the v1 copy (`or $v1,$s0`) via a separate loop-variable local, or try ido-5.3 as noted in the handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676788.148143,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85b9c477087d532845bc1ff5848c948ba7635f0176f3d323120debb2aa8f9e37"
+ },
+ {
+  "function": "func_80313FE0",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest candidate revision 36567971c3c06cb7b08f scores 50 (99%). Structure matches: loop uses n=lh(arg0+0x400)-1 (recomputed only in the flag!=0 path), i from 1, cur=arg0 advanced by 4, j=i copy as loop condition (j<n) then i+=1. Remaining diff is pure register allocation: target n in $v0 and j in $v1; ours swapped (n in $v1, j in $v0). Tried: declaration order swap (no change), loop_weight wrapper variants (115, worse), equal_value_increment (50, no change). Next step: try making the loop test use the other value, e.g. compare as `j = i; i += 1; ... while (j < n)` with n declared via a temp `s32 t = *(s16*)...-1` or try the `i++` post-increment inside the condition with a separate counter; or try casting n to u16/s16 differences.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678282.72445,
+  "score_before": 340,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85b9c477087d532845bc1ff5848c948ba7635f0176f3d323120debb2aa8f9e37"
  }
 ]
