@@ -7546,15 +7546,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
  },
  {
-  "function": "func_8022FB4C",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 215 at revision 81a87b60111d5d718a84. Control flow matches with t6=(arg0&0xFFF000)>>12 used as table index and as a1/a2 of the NULL-branch call func_80231A24(D_80254AAC,t6,t6); v1=*(v0+0x10)+(a1<<5); if(v1!=0) return v1; else func_80231A24(D_80254AD0,a1,t6); return 0. Remaining diff is register allocation only (target: t7 global, t8 table, a2 AND temp, t6 shift result; mine: t6/t7/a3 with a3 shared). Tried: split AND temp (230), t6=x&..;t6>>=12 (230), explicit t6<<2 (not better), signedness/declaration_order local families (215). Next: try the dual-deref ordering trick or a table-load temp declared first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796612808.083466,
-  "score_before": 280,
-  "score_after": 215,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d05edd440af5c23ba7684d7fbec8513378923aefe2e1beb836158fe1eb69042"
- },
- {
   "function": "func_8022B7B4",
   "text": "Matched (0): parameters indexed by the counter, reads inline, ++i at the exit test, inside if(n){i=0; for(;;)}. Cursor copies p/q can never give IDO strength-reduced registers. decomp-repair param_cursor_counter_index (#2751).",
   "by": "manual-f7ab694e9fcd4afc",
@@ -17786,5 +17777,31 @@
   "created_at": 1796697436.9052448,
   "score_before": 112,
   "score_after": 112
+ },
+ {
+  "function": "func_8022FB4C",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 215 at revision 81a87b60111d5d718a84. Control flow matches with t6=(arg0&0xFFF000)>>12 used as table index and as a1/a2 of the NULL-branch call func_80231A24(D_80254AAC,t6,t6); v1=*(v0+0x10)+(a1<<5); if(v1!=0) return v1; else func_80231A24(D_80254AD0,a1,t6); return 0. Remaining diff is register allocation only (target: t7 global, t8 table, a2 AND temp, t6 shift result; mine: t6/t7/a3 with a3 shared). Tried: split AND temp (230), t6=x&..;t6>>=12 (230), explicit t6<<2 (not better), signedness/declaration_order local families (215). Next: try the dual-deref ordering trick or a table-load temp declared first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796612808.083466,
+  "score_before": 280,
+  "score_after": 215,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d05edd440af5c23ba7684d7fbec8513378923aefe2e1beb836158fe1eb69042"
+ },
+ {
+  "function": "func_8022FB4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under ido-7.1 (best 215, rev 81a87b60111d5d718a84). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the same source scores 40 (98.9%): only register allocation differs (t7/t8 vs lui for D_8024E710, t8 vs t9 for the 0x24 load, t7/t9 vs t8/t9 for the sll and addu, t1/t2 swaps for the 0x10 load and sll). Next step: under ido-5.3 try declaration order (declare v0 before t6 or a1 first) and statement order of the a1 computation vs the t6 table lookup via compile_patch on that profile; if exact, suggest(function, compiler=ido-5.3, flags above, source) for this function only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688359.896564,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_8022FB4C",
+  "text": "Under ido-7.1 still not matched; best stays 135 (rev 81a87b60111d5d718a84, saved_best). This session tried t6 = (arg0&0xFFF000)>>12 computed before the table load, a1 = arg0&0xFFF computed after the null check, and passing (a1,t6)/(t6,t6) to func_80231A24: 230 (worse). Remaining ido-7.1 diff is register allocation: target loads D_8024E710 into t7 and table entry into t8/t9 with the index in t6, ours shifts registers by one. Under ido-5.3 the same source scores 40 (see the recorded brief C). Next step: try the saved_best source with the index as a separate statement order variant, or try_compiler ido-5.3 to confirm the profile mismatch before suggesting it to the user.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697587.663807,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d05edd440af5c23ba7684d7fbec8513378923aefe2e1beb836158fe1eb69042"
  }
 ]
