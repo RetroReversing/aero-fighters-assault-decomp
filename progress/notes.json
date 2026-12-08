@@ -9174,15 +9174,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c02ef3a5dd861592bff220e53c7bdaeb0a162372459c01a7073f8cacf3b91fc0"
  },
  {
-  "function": "func_802CD3F8",
-  "text": "Best candidate b5b81e519694834e9da1 scores 215 (96.7%). Key fixes found: copy_matrix arg via temp_v0 reloaded from arg0+8 before and after the call (not CSE'd); func_8021CEF8 prototype with (s32,s32,f32,f32,s32) so the literal 0 args become addiu $zero (not move). Remaining diff: target keeps the constant 1 in $v1 for the two byte stores (sb $v1,0x89 / 0x34) and uses $v0 only for the final return 1; ours uses $v0 for the stores. Tried without change: temp_v1 = 1 local assigned then stored (compile error, then same v0), s32 temp_v1 declared unused (same). try_local_repairs families gave 215 at best. Next step: try declaring the stored value as `s8 one = 1;` (typed local before the stores, after func_80309B08) or moving return 1 into a separate statement so v0 is reserved for the return.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796644321.219645,
-  "score_before": 627,
-  "score_after": 215,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:43ad97c6450e4ed8aef4d4d28446e66868a95195de697f17120299a4ca006318"
- },
- {
   "function": "func_802DD3D4",
   "text": "Best candidate c20542e6eead65cda6bb scores 305 (95.5%). Same wall as func_802DD4E8: target keeps 1.0f in $f20 and D_80343B70 (temp) in $f22; ours swaps them. Sibling of that function (same 9-call shape, 0x968 flag, 0.25f instead of 0.4f). Tried without change: `f32 one = 1.0f` local before/after temp and in either declaration order (305), 0.25f via local (305), inline D_ load (worse), try_local_repairs families (worse or equal). Next step: a different lever than declarations, e.g. compile_and_diff with the 1.0f passed as a float-typed literal in a helper (`static f32 one_const() {...}` not allowed) or compiler_experiments with -O1 on this one only; otherwise leave it as a known FP-allocation wall.",
   "by": "api-claude-haiku-5-5-20",
@@ -17958,5 +17949,31 @@
   "score_before": 720,
   "score_after": 261,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6603a650c4d4dda98a2acc864128b7935d280ea3fd5677fde60829c927845ac5"
+ },
+ {
+  "function": "func_802CD3F8",
+  "text": "Best candidate b5b81e519694834e9da1 scores 215 (96.7%). Key fixes found: copy_matrix arg via temp_v0 reloaded from arg0+8 before and after the call (not CSE'd); func_8021CEF8 prototype with (s32,s32,f32,f32,s32) so the literal 0 args become addiu $zero (not move). Remaining diff: target keeps the constant 1 in $v1 for the two byte stores (sb $v1,0x89 / 0x34) and uses $v0 only for the final return 1; ours uses $v0 for the stores. Tried without change: temp_v1 = 1 local assigned then stored (compile error, then same v0), s32 temp_v1 declared unused (same). try_local_repairs families gave 215 at best. Next step: try declaring the stored value as `s8 one = 1;` (typed local before the stores, after func_80309B08) or moving return 1 into a separate statement so v0 is reserved for the return.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796644321.219645,
+  "score_before": 627,
+  "score_after": 215,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:43ad97c6450e4ed8aef4d4d28446e66868a95195de697f17120299a4ca006318"
+ },
+ {
+  "function": "func_802CD3F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Handoff: saved best 215 (rev b5b81e519694834e9da1, per prior notes). Remaining diff: target keeps constant 1 in $v1 for the two byte stores (sb $v1,0x89 / 0x34) and uses $v0 only for the final return. Next step: try writing the final stores via a shared local `s32 one = 1;` and returning it, and check the copy_matrix temp_v0 reload order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691370.741628,
+  "score_before": 215,
+  "score_after": 215
+ },
+ {
+  "function": "func_802CD3F8",
+  "text": "Best 215 (revision d087733f440e83575b1f, reverified). Remaining diff: the target loads the constant 1 into $v1 for the two byte stores (addiu $v1,$zero,1; sb $v1,0x89; sb $v1,0x34) and uses $v0 only for the final return. Tried this session: a block-scoped `s32 one = 1;` used for both stores (still 215, same registers); the plain literal form again 215. Next step: try a declaration at function top, `s32 one = 1;` before the first call, and use `one` in the two stores and literal 1 in return, or try try_local_repairs with scratch_role_reuse / parameter_carriers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767808.361902,
+  "score_before": 215,
+  "score_after": 215,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:43ad97c6450e4ed8aef4d4d28446e66868a95195de697f17120299a4ca006318"
  }
 ]

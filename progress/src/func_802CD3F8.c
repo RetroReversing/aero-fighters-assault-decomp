@@ -38,7 +38,7 @@ s32 func_802CD3F8(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
     func_802CA0CC(arg0);
     *(s8 *)(arg0 + 0x7C) = func_80223E1C(1);
     func_80309B08(0, 0, 0);
-    *(s8 *)(arg0 + 0x89) = 1;
-    *(s8 *)(arg0 + 0x34) = 1;
+    *(u8 *)(arg0 + 0x89) = 1;
+    *(u8 *)(arg0 + 0x34) = 1;
     return 1;
 }
