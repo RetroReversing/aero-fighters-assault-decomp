@@ -3988,15 +3988,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
  },
  {
-  "function": "func_8030E2C8",
-  "text": "Score 60 with the arg0-direct OR form (revision 131bcfbdb55339f586e1 / b73100437883f2e8070c). Only diff: target places `sw t6,0x6C(s0)` AFTER `lui a3/addiu a3` (the &func_802B3DFC address setup), immediately before `addiu a0,s0,0x80`; candidate stores it before the a3 setup. Tried: a local `s32 *fp = &func_802B3DFC` (decl must be at block top; decl after statement is a syntax error) and placing the store after the call: no change in the instruction order. Next step: keep the store and pass &func_802B3DFC directly, but try try_local_repairs (families debug_statement_boundary / one_shot_scope) on b73100437883f2e8070c to move the store past the a3 setup.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796592534.442687,
-  "score_before": 180,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36a7f5848d8b684a923a0b14bd447671e38984ee8910510763ddc11b7f2a8df4"
- },
- {
   "function": "func_80309A98",
   "text": "Best so far: revision 835a0c1e7591c8c502d8 (score 795). Source: `f32 a = 40.0f; D_8032AA78 = ((0.5f * a) + ((((f32)(D_80348B9A - 1)) / 2.0f) * a) + (1.0f * 20.0f)) / 100.0f;`. Target constants: 40.0 (0x4220) is loaded into $f2 and reused, 2.0 (0x4000) is a div divisor, 1.0 (0x3F80) and 20.0 (0x41A0) are loaded separately, 100.0 (0x42C8) is the final divisor, 0.5 (0x3F00) is loaded too. Compile of the literal-fold form (0.5f*40.0f) folds constants and scores 1065. Remaining diff: register choice for the 40.0 (target $f2 vs candidate $f0) and constant load order. Next step: add a separate f32 local for the 1.0*20 term (`f32 b = 20.0f;`) and for 100.0f, or try_local_repairs on revision 835a0c1e7591c8c502d8 (families scratch_role_reuse, parameter_carriers).",
   "by": "api-claude-haiku-5-5-20",
@@ -16403,15 +16394,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
  },
  {
-  "function": "func_8030E2C8",
-  "text": "Still 60 (revision 131bcfbdb55339f586e1). Only diff: target issues sw t6,0x6C(s0) after lui a3/addiu a3 (&func_802B3DFC setup), just before addiu a0,s0,0x80; ours stores it right after func_803085E8. Tried this session: moving the store after the SystemHeap_RunBlockFunc8 call (480, worse, the call's setup then moves). Nothing else tried. Next step: keep the 60 source and try a local `s32 **slot = (s32 **)((s8 *)arg0 + 0x6C);` declared at block top with the store through it after the call, or try_local_repairs with the scheduling families.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796673936.431496,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36a7f5848d8b684a923a0b14bd447671e38984ee8910510763ddc11b7f2a8df4"
- },
- {
   "function": "func_803140D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (claim handed over at the session turn limit). Prior notes: about 190 compiles across sessions, best 35; target keeps arg1 homed raw at 0x24 with a masked copy stored at 0x1c, plain u8/s32 forms keep the frame at 0x18. Next step: a struct-free test that stores the raw arg1 into a local before masking, as listed in the earlier handoff.",
   "by": "api-claude-haiku-5-5-20",
@@ -16860,15 +16842,6 @@
   "score_before": 475,
   "score_after": 475,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
- },
- {
-  "function": "func_8030E2C8",
-  "text": "Best 60 (revision 131bcfbdb55339f586e1, re-verified this claim). Only diff: target stores `sw t6,0x6C(s0)` after the `lui a3`/`addiu a3` setup of &func_802B3DFC and just before `addiu a0,s0,0x80`; ours stores it right after func_803085E8, before the a3 setup. Tried earlier: store after the SystemHeap_RunBlockFunc8 call (480, worse); local s32 *fp declared at top (no effect). Next step: try the store as the last statement before the SystemHeap_RunBlockFunc8 call's argument setup, e.g. compute `s32 **slot = (s32 **)((s8 *)arg0 + 0x6C);` at top and assign `*slot = &D_803468C0;` after the func_803085E8 call but with the call `SystemHeap_RunBlockFunc8` arguments built from a temp `s8 *blk = (s8*)arg0 + 0x80;` declared first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675533.413368,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36a7f5848d8b684a923a0b14bd447671e38984ee8910510763ddc11b7f2a8df4"
  },
  {
   "function": "func_803140D8",
@@ -17923,5 +17896,58 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc5a1aaa13e188cdd1269cc606f81eb990817594e452cc44556fcf6ae1f26e42"
+ },
+ {
+  "function": "func_8030E2C8",
+  "text": "Score 60 with the arg0-direct OR form (revision 131bcfbdb55339f586e1 / b73100437883f2e8070c). Only diff: target places `sw t6,0x6C(s0)` AFTER `lui a3/addiu a3` (the &func_802B3DFC address setup), immediately before `addiu a0,s0,0x80`; candidate stores it before the a3 setup. Tried: a local `s32 *fp = &func_802B3DFC` (decl must be at block top; decl after statement is a syntax error) and placing the store after the call: no change in the instruction order. Next step: keep the store and pass &func_802B3DFC directly, but try try_local_repairs (families debug_statement_boundary / one_shot_scope) on b73100437883f2e8070c to move the store past the a3 setup.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796592534.442687,
+  "score_before": 180,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36a7f5848d8b684a923a0b14bd447671e38984ee8910510763ddc11b7f2a8df4"
+ },
+ {
+  "function": "func_8030E2C8",
+  "text": "Still 60 (revision 131bcfbdb55339f586e1). Only diff: target issues sw t6,0x6C(s0) after lui a3/addiu a3 (&func_802B3DFC setup), just before addiu a0,s0,0x80; ours stores it right after func_803085E8. Tried this session: moving the store after the SystemHeap_RunBlockFunc8 call (480, worse, the call's setup then moves). Nothing else tried. Next step: keep the 60 source and try a local `s32 **slot = (s32 **)((s8 *)arg0 + 0x6C);` declared at block top with the store through it after the call, or try_local_repairs with the scheduling families.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796673936.431496,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36a7f5848d8b684a923a0b14bd447671e38984ee8910510763ddc11b7f2a8df4"
+ },
+ {
+  "function": "func_8030E2C8",
+  "text": "Best 60 (revision 131bcfbdb55339f586e1, re-verified this claim). Only diff: target stores `sw t6,0x6C(s0)` after the `lui a3`/`addiu a3` setup of &func_802B3DFC and just before `addiu a0,s0,0x80`; ours stores it right after func_803085E8, before the a3 setup. Tried earlier: store after the SystemHeap_RunBlockFunc8 call (480, worse); local s32 *fp declared at top (no effect). Next step: try the store as the last statement before the SystemHeap_RunBlockFunc8 call's argument setup, e.g. compute `s32 **slot = (s32 **)((s8 *)arg0 + 0x6C);` at top and assign `*slot = &D_803468C0;` after the func_803085E8 call but with the call `SystemHeap_RunBlockFunc8` arguments built from a temp `s8 *blk = (s8*)arg0 + 0x80;` declared first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675533.413368,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36a7f5848d8b684a923a0b14bd447671e38984ee8910510763ddc11b7f2a8df4"
+ },
+ {
+  "function": "func_8030E2C8",
+  "text": "Not matched. Best 60 (revision 59d81f11ecfdd046851d, equivalent to the saved 60 source). Remaining diff: the sw t6,0x6C(s0) lands one slot too early (ours right after func_803085E8, target after the lui/addiu of the &func_802B3DFC setup, before addiu a0,s0,0x80). Tried: store after SystemHeap_RunBlockFunc8 (480: the function-pointer setup then moves before the store); a local `s32 *val = &D_803468C0;` hoisted before the call (60, no change). Next step: keep the 60 source and try the store with an explicit pointer local for the target slot (s32 **slot = (s32 **)((s8 *)arg0 + 0x6C); *slot = &D_803468C0;) placed after the func_802B3DFC address is taken, or a single &func_802B3DFC local declared at top.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677555.777926,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36a7f5848d8b684a923a0b14bd447671e38984ee8910510763ddc11b7f2a8df4"
+ },
+ {
+  "function": "func_8030E2C8",
+  "text": "Not matched; best 60 (revision 131bcfbdb55339f586e1). Still the only diff: sw t6,0x6C(s0) is placed one slot too early. Tried this claim: store after the SystemHeap_RunBlockFunc8 call (480); call moved before the store (600); local s32 *fp = &func_802B3DFC assigned before the store and passed to the call (60, no change). Next step: try a source form where the function-address load is written before func_803085E8 with the store after it, or try an `if` split around the store, since the scheduler keeps the store next to func_803085E8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796679124.122593,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36a7f5848d8b684a923a0b14bd447671e38984ee8910510763ddc11b7f2a8df4"
+ },
+ {
+  "function": "func_8030E2C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; session budget nearly used. Best 60 at revision 131bcfbdb55339f586e1. Only diff: sw t6,0x6C(s0) sits one slot too early. Next step: write the function-address load (lui/addiu for &func_802B3DFC) into a separate local before the store, and place the 0x6C store after that local's assignment, using compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681172.116521,
+  "score_before": 60,
+  "score_after": 60
  }
 ]
