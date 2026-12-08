@@ -9,20 +9,21 @@ void func_80318C1C(void *, s32);
 void func_80318D84(void *, s32, f32, s32);
 
 void func_80300AA0(u8 *arg0) {
-    
-    
     u8 *temp_s0;
     u8 *temp_v0;
+    f32 sp44[7];
+    f32 sp28[7];
+    f32 fv;
 
     if (*(u8 *)(arg0 + 0x28) != 0) {
-      f32 sp44[7];
         *(s8 *)(arg0 + 0xE08) = 1;
         *(Blk7 *)sp44 = *(Blk7 *)&D_803293B4;
-        func_803036F8(*(u8 **)(arg0 + 0x14) + 0x6B8, 0x13, sp44[D_80348B9F]);
+        fv = sp44[D_80348B9F];
+        func_803036F8(*(u8 **)(arg0 + 0x14) + 0x6B8, 0x13, fv);
     } else {
-      f32 sp28[7];
         *(Blk7 *)sp28 = *(Blk7 *)&D_803293D0;
-        func_803036F8(*(u8 **)(arg0 + 0x14) + 0x6B8, 7, sp28[D_80348B9F]);
+        fv = sp28[D_80348B9F];
+        func_803036F8(*(u8 **)(arg0 + 0x14) + 0x6B8, 7, fv);
     }
     temp_s0 = arg0 + 0x1B4;
     func_803057D8(temp_s0, 0x8C);

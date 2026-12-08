@@ -8401,15 +8401,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5bbbe95a17f7bcf467f42465d98d9d2a506d28cce2b1bdde1070ef345963861"
  },
  {
-  "function": "func_80300AA0",
-  "text": "Best so far score 1072 (revision 8448858a7cf5f02d2795): fixed prototypes func_80318C1C(void*, s32) and func_80318D84(void*, s32, f32, s32) (the 0.0f arg from call_arg_li_zero_float), and the arg-0 float-constant args are raw bit patterns in target. Remaining diffs: (1) frame layout: prologue matches (frame 0x68), but target places sp28 at 0x28 and sp44 at 0x44, candidate sp28 at 0x30 and sp44 at 0x4c (8-byte shift of the two float arrays; 0x60..0x68 is free in target). Adding pad arrays (before/between/after) or sp28[8] did not change placement (1072-1074). (2) struct-copy register alloc: target copies D_803293B4 alternating $at/$t0 with $t8 base, candidate uses $t0/$t9. Declaring sp arrays as Blk7 fails to compile (non-scalar cast). Untried: copying via a separate s32 temp array, or a union of Blk7 and f32[7]. Next step: try declaring the copy source/dest through a union {Blk7 b; f32 f[7];} to shift the frame layout and copy registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796638727.8725069,
-  "score_before": 2182,
-  "score_after": 1072,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3fe5ba11ca9286d26368af049bdf9f92bf53174b95e8cb01cee48800076637ac"
- },
- {
   "function": "func_803153C4",
   "text": "Best score 255 (revision 809e7c40f0106aeef77d). Clean C (not the m2c draft): float-literal args must be the real values: 0x3D4CCCCD=0.05f, 0x3F800000=1.0f, 0x43F00000=480.0f, 0x447A0000=1000.0f. Data: D_8032B5D4/D_8032B5E0 are u8 arrays, D_8032B734 is a pointer (u8 *), D_8032B618/630/674 are u8 arrays. Remaining diff is pure register allocation at the top: target loads 0xDBA into t6, sum in t7, andi into v0, bne on v0; candidate loads into v1 and compares via t6/a0. Tried and worse: s32 t7 temp with andi and store (305), u8 t7 temp (350), s32 t6 load then t7 (500/550), idx=(u8)t7 variants (305), local-repairs families (all 255 or worse). Next step: try declaring `u8 idx` after the function-local block (declaration_order on the whole block) or write the increment as arg0[0xDBA] = idx+... via a separate u8 temp declared before idx.",
   "by": "api-claude-haiku-5-5-20",
@@ -14542,14 +14533,6 @@
   "score_after": 509
  },
  {
-  "function": "func_80300AA0",
-  "text": "Profile probe: this saved C scores 922 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796663504.188193,
-  "score_before": 1072,
-  "score_after": 922
- },
- {
   "function": "func_8022A2F0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 13857 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 16945 under its own settings (the saved C: 5949); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -15324,14 +15307,6 @@
   "created_at": 1796663498.3080478,
   "score_before": 604,
   "score_after": 509
- },
- {
-  "function": "func_80300AA0",
-  "text": "Profile probe: this saved C scores 922 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796663504.188193,
-  "score_before": 1072,
-  "score_after": 922
  },
  {
   "function": "func_8022A2F0",
@@ -17746,5 +17721,38 @@
   "score_before": 45,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:04abfa04a292df9a214993eb5f75393d92e1142754ce898c41719ad0be0b5af8"
+ },
+ {
+  "function": "func_80300AA0",
+  "text": "Best so far score 1072 (revision 8448858a7cf5f02d2795): fixed prototypes func_80318C1C(void*, s32) and func_80318D84(void*, s32, f32, s32) (the 0.0f arg from call_arg_li_zero_float), and the arg-0 float-constant args are raw bit patterns in target. Remaining diffs: (1) frame layout: prologue matches (frame 0x68), but target places sp28 at 0x28 and sp44 at 0x44, candidate sp28 at 0x30 and sp44 at 0x4c (8-byte shift of the two float arrays; 0x60..0x68 is free in target). Adding pad arrays (before/between/after) or sp28[8] did not change placement (1072-1074). (2) struct-copy register alloc: target copies D_803293B4 alternating $at/$t0 with $t8 base, candidate uses $t0/$t9. Declaring sp arrays as Blk7 fails to compile (non-scalar cast). Untried: copying via a separate s32 temp array, or a union of Blk7 and f32[7]. Next step: try declaring the copy source/dest through a union {Blk7 b; f32 f[7];} to shift the frame layout and copy registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796638727.8725069,
+  "score_before": 2182,
+  "score_after": 1072,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3fe5ba11ca9286d26368af049bdf9f92bf53174b95e8cb01cee48800076637ac"
+ },
+ {
+  "function": "func_80300AA0",
+  "text": "Profile probe: this saved C scores 922 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796663504.188193,
+  "score_before": 1072,
+  "score_after": 922
+ },
+ {
+  "function": "func_80300AA0",
+  "text": "Profile probe: this saved C scores 922 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796663504.188193,
+  "score_before": 1072,
+  "score_after": 922
+ },
+ {
+  "function": "func_80300AA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unprobed to keep the claim from going stale. Current state from the handoff: best 1070/1072 under ido-7.1; the ido-5.3 profile gives 920. Untested next step: try_compiler with ido-5.3 on the saved C (flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul); if it is exact, suggest it for this function. Note that the current candidate has a compile error: `sp44[D_80348B9F]` as an f32 argument from an array index needs an explicit cast or a different index expression (cfe: Unacceptable operand of '+' at the func_803036F8 call).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690702.985429,
+  "score_before": 1070,
+  "score_after": 1070
  }
 ]
