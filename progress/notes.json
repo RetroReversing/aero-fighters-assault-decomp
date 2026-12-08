@@ -4675,15 +4675,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28e5c35f11a196bb272eaac0f3c6a8ef206602418b3bcd87b48acf69924d7fec"
  },
  {
-  "function": "func_80299C3C",
-  "text": "Best 60 (b695586fe6b57d25d054 or b750d7b5973db601b8c5). Everything matches except ordering: target computes D_80340130 (lui/addiu t6), func_802E429C (lui/addiu a3) and only then stores t6 to 0x6C(s0); C puts the store first. Tried: fp local before store (same 60), tbl local + fp local (60), fp declared first (480 when declared mid-block, syntax error). Next step: try moving the store after SystemHeap_RunBlockFunc8's arg setup via an explicit ordering trick, or the function-pointer argument as a typed extern (void (*)()) variable so the lui/addiu of a3 is emitted before the store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796598465.909492,
-  "score_before": 180,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc5a1aaa13e188cdd1269cc606f81eb990817594e452cc44556fcf6ae1f26e42"
- },
- {
   "function": "func_8029206C",
   "text": "Best score 120 (one mismatch: target puts `sw $ra,0x1c($sp)` in the delay slot of `bnez $a0,.L80292090` after `or $s0,$a0,$zero`; ours hoists sw $ra before the branch). Tried: logical-OR form with temp_v0 (120, saved best), `(var_s0 = Malloc) != NULL` variants (560/120), early-return if form (880, worse). Next step: find a source shape where IDO schedules the ra save into the branch delay slot (e.g. ra save appearing only on the alloc path), or accept 120.\ntry_local_repairs families structured_backedge/guard_forward_jump/branch_orientation (blocked: budget exhausted on this claim)\nnot measured",
   "by": "api-claude-haiku-5-5-20",
@@ -17914,5 +17905,23 @@
   "score_before": 460,
   "score_after": 460,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85d4f837424cb59d9a13f3601e7130243642a46e05ee31987543a539eafe6ac4"
+ },
+ {
+  "function": "func_80299C3C",
+  "text": "Best 60 (b695586fe6b57d25d054 or b750d7b5973db601b8c5). Everything matches except ordering: target computes D_80340130 (lui/addiu t6), func_802E429C (lui/addiu a3) and only then stores t6 to 0x6C(s0); C puts the store first. Tried: fp local before store (same 60), tbl local + fp local (60), fp declared first (480 when declared mid-block, syntax error). Next step: try moving the store after SystemHeap_RunBlockFunc8's arg setup via an explicit ordering trick, or the function-pointer argument as a typed extern (void (*)()) variable so the lui/addiu of a3 is emitted before the store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796598465.909492,
+  "score_before": 180,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc5a1aaa13e188cdd1269cc606f81eb990817594e452cc44556fcf6ae1f26e42"
+ },
+ {
+  "function": "func_80299C3C",
+  "text": "Still 60 (only ordering differs): target emits lui/addiu t6 (&D_80340130), then lui/addiu a3 (func_802E429C), then sw t6,0x6C(s0). Candidate always schedules sw right after t6 addiu. Tried this session, all 60 (no change): fp local before store (in block and at function top), tbl+fp locals assigned in order fp-then-tbl, casts on both addresses, extra pad local. Declaring locals mid-block is a syntax error (C89). Next step: find a source form where the fp value is produced before the store's address value is consumed, e.g. store through a struct pointer typed local computed after fp; untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796683409.003455,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc5a1aaa13e188cdd1269cc606f81eb990817594e452cc44556fcf6ae1f26e42"
  }
 ]
