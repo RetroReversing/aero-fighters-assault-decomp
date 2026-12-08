@@ -8516,15 +8516,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f229cead4e256be7be5c217fe577fd3f8dcd8c7658e2e5c5750455d9fdd216d"
  },
  {
-  "function": "func_803227C8",
-  "text": "Best score 45 (99.5%) at revision 0bd93036bf8163491475. Key fixes: the func_80224CA8 / func_80205E0C / func_80205AA0 arguments are plain integer constants (0x45, 0x49, 0x1B, 0x15, 0x20, 0x13, 0x11, 0x3F, 0x23, 0x30, 0x31, 6, 7), not float literals as in the draft; the 1400.0f compare is lui 0x44AF0000; -7.0f and 8.0f are the float constants; func_802AFFF8 takes 0x44160000 as an integer. Remaining 9 register diffs are all in the tail: target reloads arg0->0x14 into $v0 for each store (lw v0 / sb t0 0x716C(v0), lw v0 / sb t1 0x716D(v0), lw v0 / swc1 0x7160(v0)), and the constants t0=1, t1=0x64 are computed before the 0x716C store. Tried: a temp_v0 reload around the tail gave 280 (worse, lui/sb reordering). Next step: on the 45 revision, keep the three original *(arg0+0x14) loads (not a temp) and try declaring a temp only for the 0x7160 store, or try compile_variants with the 0x716C/0x716D stores swapped.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796639302.325851,
-  "score_before": 5473,
-  "score_after": 45,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:04abfa04a292df9a214993eb5f75393d92e1142754ce898c41719ad0be0b5af8"
- },
- {
   "function": "func_80309B08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: the machine draft is a 16x-unrolled VRAM/framebuffer fill with a D_80100000 extern that does not compile as written (the draft's `&(&D_80100000)[i]` form is invalid). Next step: model the fill as byte offsets from a u8 base (`(s8 *)&D_80100000 + off`) and check the 0x800DA800 store stride against the target before tuning register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -17737,5 +17728,23 @@
   "score_before": 2367,
   "score_after": 684,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5284e1e61a0b75cdc5576473421eae47cae2b1601d471edc354fa566e48f04a1"
+ },
+ {
+  "function": "func_803227C8",
+  "text": "Best score 45 (99.5%) at revision 0bd93036bf8163491475. Key fixes: the func_80224CA8 / func_80205E0C / func_80205AA0 arguments are plain integer constants (0x45, 0x49, 0x1B, 0x15, 0x20, 0x13, 0x11, 0x3F, 0x23, 0x30, 0x31, 6, 7), not float literals as in the draft; the 1400.0f compare is lui 0x44AF0000; -7.0f and 8.0f are the float constants; func_802AFFF8 takes 0x44160000 as an integer. Remaining 9 register diffs are all in the tail: target reloads arg0->0x14 into $v0 for each store (lw v0 / sb t0 0x716C(v0), lw v0 / sb t1 0x716D(v0), lw v0 / swc1 0x7160(v0)), and the constants t0=1, t1=0x64 are computed before the 0x716C store. Tried: a temp_v0 reload around the tail gave 280 (worse, lui/sb reordering). Next step: on the 45 revision, keep the three original *(arg0+0x14) loads (not a temp) and try declaring a temp only for the 0x7160 store, or try compile_variants with the 0x716C/0x716D stores swapped.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796639302.325851,
+  "score_before": 5473,
+  "score_after": 45,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:04abfa04a292df9a214993eb5f75393d92e1142754ce898c41719ad0be0b5af8"
+ },
+ {
+  "function": "func_803227C8",
+  "text": "Best score 10 at rev 6995f7c9da6ec848a316 (from 45). Change that helped: the three stores through the 0x14 pointer use a shared temp_v0 (temp_v0 = *(arg0+0x14) before the 0x716C store, before the 0x716D store), and the 0x7160 store uses the inline form *(f32*)((s8*)(*(void**)((s8*)arg0+0x14))+0x7160)=8.0f after func_8030888C. Remaining diff: the last 0x14 load (before func_80309B08) is allocated $t3 while target uses $v0. Tried without gain: temp_v0 assigned before the 8.0f store (score 60, then 10 with the inline form), a separate temp_v0_own, the temp load moved after func_80309B08 (735), do-while wrapping, D_8032AA04 -= 1, the 8.0f stored via a temp before the 0x4100 constant (60). try_local_repairs families all gave 10 or worse. Next step: try declaring the last pointer as a fresh local (e.g. void *temp_v1 used only for the 0x7160 store) or a compile_variants pass that reorders the 0x716D store relative to func_8030888C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690940.897996,
+  "score_before": 45,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:04abfa04a292df9a214993eb5f75393d92e1142754ce898c41719ad0be0b5af8"
  }
 ]
