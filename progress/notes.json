@@ -4506,15 +4506,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:02ecf01723eea3b9a222d77b69aaff5be9567f050e247267d37751ad6e242a30"
  },
  {
-  "function": "func_80309088",
-  "text": "Best 331 (94%) at revision 336bfac3f024951e2295. Only the frame size differs: target frame 0x28 (ra at 0x24, a0 home at 0x28), ours 0x30 (ra 0x2c, a0 at 0x30). Instruction content matches. Key facts: func_80221F44 takes (f32, f32, s32, s32) (f12/f14 floats, a2/a3 ints; a0/a1 unset); func_8021F6F8 takes (f32, f32, s32 x4, f32 x4) with the four stack floats at 0x10..0x1c. Tried: inline loads instead of fv1/fv0/fa0 locals (331, same); adding an unused s32 pad local (341, worse). Next step: find what adds the extra 8 bytes (try declaring the float locals as one-use inline expressions, or check whether the 1.0f/-1.0f stack args are typed as s32 in the prototype of func_8021F6F8, which can change the outgoing area).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796596188.316221,
-  "score_before": 1154,
-  "score_after": 331,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:177cae559e0601f9fdcc33d9e54c039efedc99c48297a21d21836e5ce5289ae6"
- },
- {
   "function": "func_80315CF8",
   "text": "Best 200 (about 97%) at revision 6d2bcad952e6aca08dd4. Two differences left: (1) the zero first arg to the function-pointer call is emitted as `move $a1,$zero` but the target has `addiu $a1,$zero,0` (the literal 0 cast to (s32)0x0 or 0x00000000 did not change it); (2) frame is 0x38 with arg1 spill at 0x3c; target frame 0x30 with arg1 at 0x34 and the fn spill at 0x28. Tried: adding an s32 pad local (204, worse), fn as s32 (score 375 with the void* pointer spelling, s32 spelling same 200), fn as void* (same 200). The extra 8 bytes come from the fn local plus the temp; the next step is to test removing the braces-scoped temp_v0 block by reading the pointer inline (already done in the 200 version) and then a 0x30 frame via a 4-byte struct local or moving `fn` to be a file-scope-free expression.",
   "by": "api-claude-haiku-5-5-20",
@@ -16836,15 +16827,6 @@
   "score_after": 438
  },
  {
-  "function": "func_80309088",
-  "text": "Best 331 at revision 953f4cca44c36748d245 (adds unused s32 pad to 336bfac3f024951e2295). Still frame 0x30 vs target 0x28: sw ra at 0x2c vs 0x24, a0 home 0x30 vs 0x28, floats stored at 0x10/0x14/0x18/0x1c in target vs 0x18/0x1c/0x20/0x24 in ours. So the extra 8 bytes are below the callee's stack-arg area; the local frame needs to shrink by 8 with the four stack floats at 0x10..0x1c. Next step: remove the pad and the fv1/fv0/fa0 locals in favour of inline reads to see whether IDO's frame drops to 0x28; the pad alone changed nothing in the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675221.786388,
-  "score_before": 331,
-  "score_after": 331,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:177cae559e0601f9fdcc33d9e54c039efedc99c48297a21d21836e5ce5289ae6"
- },
- {
   "function": "func_80315CF8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session and not worked; released unchanged (best 200 at 6d2bcad952e6aca08dd4). Remaining: target uses addiu $a1,$zero,0 for the zero first call arg where ours uses move, and the frame is 0x38 vs 0x30 with the arg1 spill at 0x34 in target. Next step: try a volatile or separately declared zero for the function-pointer call and drop the pad local to shrink the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -17819,5 +17801,58 @@
   "created_at": 1796697964.545815,
   "score_before": 380,
   "score_after": 380
+ },
+ {
+  "function": "func_80309088",
+  "text": "Best 331 (94%) at revision 336bfac3f024951e2295. Only the frame size differs: target frame 0x28 (ra at 0x24, a0 home at 0x28), ours 0x30 (ra 0x2c, a0 at 0x30). Instruction content matches. Key facts: func_80221F44 takes (f32, f32, s32, s32) (f12/f14 floats, a2/a3 ints; a0/a1 unset); func_8021F6F8 takes (f32, f32, s32 x4, f32 x4) with the four stack floats at 0x10..0x1c. Tried: inline loads instead of fv1/fv0/fa0 locals (331, same); adding an unused s32 pad local (341, worse). Next step: find what adds the extra 8 bytes (try declaring the float locals as one-use inline expressions, or check whether the 1.0f/-1.0f stack args are typed as s32 in the prototype of func_8021F6F8, which can change the outgoing area).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796596188.316221,
+  "score_before": 1154,
+  "score_after": 331,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:177cae559e0601f9fdcc33d9e54c039efedc99c48297a21d21836e5ce5289ae6"
+ },
+ {
+  "function": "func_80309088",
+  "text": "Best 331 at revision 953f4cca44c36748d245 (adds unused s32 pad to 336bfac3f024951e2295). Still frame 0x30 vs target 0x28: sw ra at 0x2c vs 0x24, a0 home 0x30 vs 0x28, floats stored at 0x10/0x14/0x18/0x1c in target vs 0x18/0x1c/0x20/0x24 in ours. So the extra 8 bytes are below the callee's stack-arg area; the local frame needs to shrink by 8 with the four stack floats at 0x10..0x1c. Next step: remove the pad and the fv1/fv0/fa0 locals in favour of inline reads to see whether IDO's frame drops to 0x28; the pad alone changed nothing in the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675221.786388,
+  "score_before": 331,
+  "score_after": 331,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:177cae559e0601f9fdcc33d9e54c039efedc99c48297a21d21836e5ce5289ae6"
+ },
+ {
+  "function": "func_80309088",
+  "text": "Not matched. Saved best 331 (revision 953f4cca44c36748d245, with an unused s32 pad). This session: inlining the four f32 field loads into the func_8021F6F8 call (no locals, revision d160e9638fc14a10c7ad) scores 341: instructions match but frame is 0x30 vs target 0x28 (ra 0x2c vs 0x24, a0 home 0x30 vs 0x28, stack floats at 0x18..0x24 vs 0x10..0x1c). Target add.s operand order is f2+f0 and the a2 mfc1 uses $a0 in target. Next step: find the 8-byte local that is extra (likely from the (s32) temporaries or the func_80221F44 call) and remove it; the outgoing area must be 0x20 total so the stack floats sit at 0x10.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676504.476674,
+  "score_before": 331,
+  "score_after": 331,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:177cae559e0601f9fdcc33d9e54c039efedc99c48297a21d21836e5ce5289ae6"
+ },
+ {
+  "function": "func_80309088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session turn budget nearly used. Start from the saved best (revision 953f4cca44c36748d245, score 331; it adds an unused s32 pad). Remaining diff: frame 0x30 vs target 0x28 (sw ra at 0x2c vs 0x24, a0 home at 0x30 vs 0x28, stack floats at 0x18..0x24 vs 0x10..0x1c). Next step: remove the pad and keep the four float values in locals declared after the call argument temporaries, so the frame shrinks by 8, then check with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678163.9533281,
+  "score_before": 331,
+  "score_after": 331
+ },
+ {
+  "function": "func_80309088",
+  "text": "Not matched; best still 331 (instructions for the calls match; frame is 0x30 vs target 0x28: ra at 0x2c vs 0x24, a0 home at 0x30 vs 0x28). Tried this session: reordering the three f32 local declarations (no change, 331), removing the locals (compile error as written; the inlined form was already tried earlier at 341), try_local_repairs spill_normalization/stack_padding (no applicable repairs). Target keeps a0 spilled at 0x28 and ra at 0x24 in a 0x28 frame, so the extra 8 bytes come from the locals/arg area. Next step: try the inlined four-field-load form with the func_8021F6F8 float args (stack args 0x10..0x1c) and check whether removing one of the f32 locals (fa0 or fv0) drops the frame to 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680484.6113138,
+  "score_before": 331,
+  "score_after": 331,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:177cae559e0601f9fdcc33d9e54c039efedc99c48297a21d21836e5ce5289ae6"
+ },
+ {
+  "function": "func_80309088",
+  "text": "Not matched; best still 331 (rev 953f4cca44c36748d245 with the pad). Observed: target frame 0x28 (ra at 0x24, a0 home at 0x28). The swc1 of 1.0f/-1.0f at 0x10..0x1c are the outgoing stack args (args 5-10) of func_8021F6F8, so the outgoing area should sit at sp+0x10; ours is at 0x18..0x24 and frame 0x30. Floats/locals must not occupy extra space; the 4 stack args likely need to be the constant floats directly (not locals). Next step: try passing the four stack constants so that only 16 bytes of outgoing area exist and no spill slots for fv0/fv1/fa0 are needed (e.g. recompute the subtractions inline in the call args instead of locals), and check whether the lw of arg0 at 0x28 means arg0 is kept live across the calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765910.963079,
+  "score_before": 331,
+  "score_after": 331,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:177cae559e0601f9fdcc33d9e54c039efedc99c48297a21d21836e5ce5289ae6"
  }
 ]

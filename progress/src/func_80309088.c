@@ -3,7 +3,7 @@ void func_802233EC(s32);
 void func_8022342C(s32);
 void func_80223468(s32);
 void func_80221F44(f32, f32, s32, s32);
-void func_8021F6F8(f32, f32, s32, s32, s32, s32, f32, f32, f32, f32);
+void func_8021F6F8(s32, s32, s32, s32, f32, f32, f32, f32);
 void func_8022337C(void);
 
 void func_80309088(u8 *arg0) {
@@ -20,7 +20,7 @@ void func_80309088(u8 *arg0) {
         fv1 = *(f32 *)(arg0 + 0x50);
         fv0 = *(f32 *)(arg0 + 0x5C);
         fa0 = *(f32 *)(arg0 + 0x54);
-        func_8021F6F8(fa0, -1.0f, (s32)(fv1 - fv0), (s32)(fv1 + fv0), (s32)(fa0 - fv0), (s32)(fa0 + fv0), -1.0f, 1.0f, -1.0f, 1.0f);
+        func_8021F6F8((s32)(fv1 - fv0), (s32)(fv1 + fv0), (s32)(fa0 - fv0), (s32)(fa0 + fv0), -1.0f, 1.0f, -1.0f, 1.0f);
         func_8022337C();
     }
 }
