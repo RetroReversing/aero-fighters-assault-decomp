@@ -8525,15 +8525,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:04abfa04a292df9a214993eb5f75393d92e1142754ce898c41719ad0be0b5af8"
  },
  {
-  "function": "func_803054F8",
-  "text": "Best 6059 (45.9%) at revision 9b95bcda47d69111f339 (s32 arg1/arg2, no M2C macros). The draft's M2C_UNK/M2C_FIELD macros do not compile; plain s8/s16/void* casts work. Target has a 0x88 frame with f20/f22 doubles and ra at 0x34, s0 at 0x30, and it keeps arg1/arg2 in $f20/$f22 via mtc1 at entry and mfc1 before each func_802C5364 / func_802C53E8 call. Changing the params to f32 made it much worse (10383): the bit-pattern round-trip is not a plain f32 parameter. Next step: model the entry as f32 locals initialised from the int args (e.g. f32 f20 = *(f32*)&arg1) and use f32 locals in the four call pairs; the 0x88 frame also implies more locals (sp48 and sp3C are only part of it), so look for extra stack temps before the calls. Also the target calls func_80318194 and stores its result in f0 before the first call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796639354.449867,
-  "score_before": 6059,
-  "score_after": 6059,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fbe85657da21a87a95df9b8dc2585d711a26b9c3f1603ac471a1d28636cdbeb9"
- },
- {
   "function": "func_80309B08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: the machine draft is a 16x-unrolled VRAM/framebuffer fill with a D_80100000 extern that does not compile as written (the draft's `&(&D_80100000)[i]` form is invalid). Next step: model the fill as byte offsets from a u8 base (`(s8 *)&D_80100000 + off`) and check the 0x800DA800 store stride against the target before tuning register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -17737,5 +17728,14 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a5f182636650ad7dc9c1b13a2c49209823ef35801fbb33e3ed6f774581854e1"
+ },
+ {
+  "function": "func_803054F8",
+  "text": "Best 6059 (45.9%) at revision 9b95bcda47d69111f339 (s32 arg1/arg2, no M2C macros). The draft's M2C_UNK/M2C_FIELD macros do not compile; plain s8/s16/void* casts work. Target has a 0x88 frame with f20/f22 doubles and ra at 0x34, s0 at 0x30, and it keeps arg1/arg2 in $f20/$f22 via mtc1 at entry and mfc1 before each func_802C5364 / func_802C53E8 call. Changing the params to f32 made it much worse (10383): the bit-pattern round-trip is not a plain f32 parameter. Next step: model the entry as f32 locals initialised from the int args (e.g. f32 f20 = *(f32*)&arg1) and use f32 locals in the four call pairs; the 0x88 frame also implies more locals (sp48 and sp3C are only part of it), so look for extra stack temps before the calls. Also the target calls func_80318194 and stores its result in f0 before the first call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796639354.449867,
+  "score_before": 6059,
+  "score_after": 6059,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fbe85657da21a87a95df9b8dc2585d711a26b9c3f1603ac471a1d28636cdbeb9"
  }
 ]
