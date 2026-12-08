@@ -72,8 +72,7 @@ void func_802DE408(void *arg0) {
   (*(f32 *)((s8 *)arg0 + 0x3EC)) = 1.5f;
   (*(f32 *)((s8 *)arg0 + 0x300)) = temp_fv0_4;
   (*(f32 *)((s8 *)arg0 + 0x3F0)) = temp_fv0_4;
-  temp *= 255.0f;
-  temp_ft4 = (s32) temp;
+  temp_ft4 = (s32) (temp * 255.0f);
   (*(s16 *)((s8 *)arg0 + 0x334)) = (s16) temp_ft4;
   (*(s16 *)((s8 *)arg0 + 0x424)) = (s16) temp_ft4;
 }

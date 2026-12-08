@@ -9473,15 +9473,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c00dd584f8dcd77019221cae6bd7d626f8dcfdbfc482b7374af3199ad41bf13"
  },
  {
-  "function": "func_802DE408",
-  "text": "Jump-table switch (5 cases, table D_80343BDC) with float thresholds; best candidate b743ae5dd95210d9a073 scores 505 (switch, clamps and stores all match in structure). Remaining diffs are register/order in the tail: target computes temp = fv0*D_80343C08 then *255.0f as two muls with 255 constant loaded after D08 (lui 0x437f, mtc1 $f8); the 1.5f constant lives in $f12 (fa0) in the target and ours puts it in $f2 (temp's register) or $f14. Tried: fused `(s32)(temp_fv0_4*D*255.0f)` = 830 (worse); `temp = D*fv0` = 505-equal; reloading fv0 for the mul = 705 (worse, uses f14 for 1.5). Next step: keep the two-step form and try declaring the temp as a separate variable from the 1.5 store temp, or write the 1.5 stores through a local f32 const (f32 c = 1.5f) before the switch so IDO allocates it to fa0.\nfused mul by 255 in one expression; reloading fv0 from 0x2B4 for the mul; swapping mul operand order\nfused: 830; reload: 705; operand swap: 505 (no change)",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796645536.8295228,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a0e4c0920c4e88207dff9944c1efea32e2b9e6a53f147aeddf24b458e82456a"
- },
- {
   "function": "func_802FD4E4",
   "text": "Best candidate 274dfc55f59eda73ba6c (score 1043, 88.6%). Loop over 4 entries (arg0+0x8000 flag byte, struct at arg0+temp_s0+0x9B0C, vtable call, func_8022ADA8 distance check, then func_8022EE60/math_mtx4Identity/func_802AF1D4). Frame in target is 0xC0 with s7=sp+0x7C (sp7C is 0x7C-offset array, 0x68 is sp68 out-pointer), ours is 0xE0-ish with s7=sp+0x78/a2=sp+0xB0. Key fixes that helped: `volatile f32 spAC/spB0` (2040->1043), sp7C[12]. Target keeps arg0+0x8000 as s2 (addu s2,a0,at with ori at,0x8000 before loop) and ours recomputes via fp. Tried: sp7C sizes 8/16 (no better), pad arrays (1325/1045), 'arg0+0x8000+0x1B0C' form (not tested in full). Next step: make the struct pointer offset and var_s2 use a single base (s2) like target, e.g. declare var_s2 as u8* initialised before the loop and index var_s2[0x1B1C]; then tune sp7C size to get s7=sp+0x7C and a2=sp+0x68.",
   "by": "api-claude-haiku-5-5-20",
@@ -17896,5 +17887,23 @@
   "created_at": 1796691611.6190112,
   "score_before": 313,
   "score_after": 313
+ },
+ {
+  "function": "func_802DE408",
+  "text": "Jump-table switch (5 cases, table D_80343BDC) with float thresholds; best candidate b743ae5dd95210d9a073 scores 505 (switch, clamps and stores all match in structure). Remaining diffs are register/order in the tail: target computes temp = fv0*D_80343C08 then *255.0f as two muls with 255 constant loaded after D08 (lui 0x437f, mtc1 $f8); the 1.5f constant lives in $f12 (fa0) in the target and ours puts it in $f2 (temp's register) or $f14. Tried: fused `(s32)(temp_fv0_4*D*255.0f)` = 830 (worse); `temp = D*fv0` = 505-equal; reloading fv0 for the mul = 705 (worse, uses f14 for 1.5). Next step: keep the two-step form and try declaring the temp as a separate variable from the 1.5 store temp, or write the 1.5 stores through a local f32 const (f32 c = 1.5f) before the switch so IDO allocates it to fa0.\nfused mul by 255 in one expression; reloading fv0 from 0x2B4 for the mul; swapping mul operand order\nfused: 830; reload: 705; operand swap: 505 (no change)",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796645536.8295228,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a0e4c0920c4e88207dff9944c1efea32e2b9e6a53f147aeddf24b458e82456a"
+ },
+ {
+  "function": "func_802DE408",
+  "text": "Not matched. Saved best 15 (autopilot C, 99.6%+). Best measured this session: 35 (revision 6b201c59fdd3acd61b41: `temp_fv0_4 = *(f32*)(arg0+0x2B4); temp = temp_fv0_4 * D_80343C08;` separate statement). Swapping operands (D_80343C08 * temp_fv0_4) gave 40 with mul.s operands $f6,$f0 vs target $f0,$f6. Remaining diff: the target loads D_80343C08 (lwc1 $f6, lui $at) BEFORE reloading 0x2B4 (lwc1 $f0), i.e. the constant load is scheduled first and the field load second; in our version the field load comes first. Also the 255.0f mul result goes to $f10 in target (ours $f2). Next step: keep the 15 saved best as base; try writing `temp = (f32)(D_80343C08 * (*(f32*)(arg0+0x2B4)))`-style or declare temp_fv0_4 after temp so the constant is loaded first. Frame and structure match.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691878.5393238,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a0e4c0920c4e88207dff9944c1efea32e2b9e6a53f147aeddf24b458e82456a"
  }
 ]
