@@ -5567,15 +5567,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efbd9a05197f56b3069ca45a08c2978278ed94e94b2d48511ef820073964b2f3"
  },
  {
-  "function": "func_802D2628",
-  "text": "Best 224 (rev 6643386e45bf4703c57c; f32 arg2 version, body otherwise matches; only frame differs: candidate frame 0x30 vs target 0x28). Target: func_802D19EC(arg0, a2 bits) is called with a0 still = arg0 and a1 = arg2 bits (so arg2 is passed as an integer/s32 word, NOT f32 in $f14); arg2 is used as float via lwc1 from its home 0x30($sp) (home = caller area, frame 0x28). Locals in target: ra 0x1c, s0 0x18, sp20 0x20 only. Tried: s32 arg2 + *(f32*)&arg2 inline (509/512, frame 0x30, sp20 at 0x24); local arg2f (541). Next step: find what makes candidate allocate an extra 4-byte slot (maybe the sp20 temp or temp_fv0); try declaring sp20 as the only local with arg2 as f32 param and func_802D19EC(void*, f32) variants via compile_patch to see if the frame drops to 0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796607569.748186,
-  "score_before": 224,
-  "score_after": 224,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6c1478f6ac0bd51a5ab2b10f1fdfde37f2cd672e9862e4ec9058f464e6afef6"
- },
- {
   "function": "func_802FF58C",
   "text": "Best 415 (rev 895ed57cca2c103deb33 / 5d7737284f500db82d60). Target frame 0x30: ra 0x24, s0 0x20, sp2C local at 0x2c holding &func_8030D2D0 (sw a3,0x2c right after lui/addiu a3; reloaded `lw a3,0x2c` for the 2nd call), a1 home 0x34, arg5/6 zeros at 0x10/0x14. Candidate frame 0x28 because the sp2C local is folded into an immediate. Tried: sp2C local passed to both calls (same 415), volatile s32* sp2C (same 415). Next step: force a 0x2c stack local, e.g. `s32 sp2C; ... sp2C = (s32)&func_8030D2D0; ... (void*)sp2C` with a non-foldable use, or keep the local live across the three calls so IDO spills it; the target 2nd call reloads a3 from 0x2c, not from lui.",
   "by": "api-claude-haiku-5-5-20",
@@ -6425,14 +6416,6 @@
   "created_at": 1796473649.438859,
   "score_before": 372,
   "score_after": 8059
- },
- {
-  "function": "func_802D2628",
-  "text": "Profile probe: this saved C scores 375 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 509 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473651.436895,
-  "score_before": 509,
-  "score_after": 375
  },
  {
   "function": "func_802FFFB0",
@@ -17754,5 +17737,38 @@
   "created_at": 1796690702.985429,
   "score_before": 1070,
   "score_after": 1070
+ },
+ {
+  "function": "func_802D2628",
+  "text": "Best 224 (rev 6643386e45bf4703c57c; f32 arg2 version, body otherwise matches; only frame differs: candidate frame 0x30 vs target 0x28). Target: func_802D19EC(arg0, a2 bits) is called with a0 still = arg0 and a1 = arg2 bits (so arg2 is passed as an integer/s32 word, NOT f32 in $f14); arg2 is used as float via lwc1 from its home 0x30($sp) (home = caller area, frame 0x28). Locals in target: ra 0x1c, s0 0x18, sp20 0x20 only. Tried: s32 arg2 + *(f32*)&arg2 inline (509/512, frame 0x30, sp20 at 0x24); local arg2f (541). Next step: find what makes candidate allocate an extra 4-byte slot (maybe the sp20 temp or temp_fv0); try declaring sp20 as the only local with arg2 as f32 param and func_802D19EC(void*, f32) variants via compile_patch to see if the frame drops to 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796607569.748186,
+  "score_before": 224,
+  "score_after": 224,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6c1478f6ac0bd51a5ab2b10f1fdfde37f2cd672e9862e4ec9058f464e6afef6"
+ },
+ {
+  "function": "func_802D2628",
+  "text": "Profile probe: this saved C scores 375 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 509 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473651.436895,
+  "score_before": 509,
+  "score_after": 375
+ },
+ {
+  "function": "func_802D2628",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used). Start from the saved best 224 at revision 6643386e45bf4703c57c (f32 arg2 version). Per the earlier handoff: arg2 should be passed to func_802D19EC as an integer word (s32 bits), not f32 in $f14, and read as float from its home 0x30($sp); the only remaining diff is the frame (0x30 vs target 0x28). Next step: change the call to pass the bits and keep arg2 as f32 for the later uses, then check the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681727.617989,
+  "score_before": 6,
+  "score_after": 6
+ },
+ {
+  "function": "func_802D2628",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for turn budget). Next step: start from saved best revision 6643386e45bf4703c57c (224, f32 arg2). Pass arg2 to func_802D19EC as integer bits (s32), not f32 in $f14; keep arg2 read as float from its home 0x30($sp). Only remaining diff is frame 0x30 vs target 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696873.2483358,
+  "score_before": 6,
+  "score_after": 6
  }
 ]
