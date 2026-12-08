@@ -9895,15 +9895,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26d0c88a79185795e9202f93fb4dc2f3aba736c8f07690c6120744b4b9cebe30"
  },
  {
-  "function": "func_8022C480",
-  "text": "Best candidate b9a6df1e1dcd5c7290fb scores 460 (saved best before was 530). Key findings: func_8022D560 RETURNS a pointer (s32 *func_8022D560(s32,s32)); the target calls it before osSendMesg, and osSendMesg(ptr[0x50/4], ptr[0x54/4], 1). The first print branch passes (D_802543E0, D_80278729, D_8027872A) to func_80231A24 (variadic). Remaining diff: register only at the top: target loads D_80278720 pointer into $v0 (ours $v1), and target stores/reloads the func_8022D560 result via a stack slot at 0x1c. Tried: separate sp1C variable (score 596 or 605, worse), try_local_repairs families (no better). Next step: try declaring the result temp so IDO gives v0 to the first load (e.g. swap which of temp/sp1C is declared first, applied as a single patch per variant, since variants are independent).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796647981.322829,
-  "score_before": 810,
-  "score_after": 460,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85d4f837424cb59d9a13f3601e7130243642a46e05ee31987543a539eafe6ac4"
- },
- {
   "function": "func_80200B20",
   "text": "Not matched; no compiling candidate yet (the draft has an undefined-symbol/type mess). Structure from asm: frame uses $fp; temp = ((u8**)(*(s32*)(D_8024E710+0x3C)))[arg1]; if NULL: func_80231A24(D_80251C10, arg1) and return. Else n = temp[9] (lbu 0x9) and four variable-length stack blocks are allocated in order: p0 = n*16, p1 = n*12, p2 = n*12, p3 = n (each rounded up to 8 with (x+7)&~7 and subu $sp), stored into a struct at fp+0x34..0x3F (4 pointers), then fp+0x44 = 0 (u8), fp+0x45 = 7 (u8), fp+0x46 = n (u16). Calls func_80200C28(arg2 f32 via mtc1 a2->fa0, &struct, arg2, 0xC) then func_802009A8(arg0, &struct). IDO rejects VLA arrays in this C mode (\"missing size for array\"), so this needs an alloca-style construct or another way to produce the dynamic frame. Next step: find how the project expresses alloca (search similar functions with $fp-based dynamic stack, e.g. search_rom for 'subu $sp, $sp' ) before writing C.",
   "by": "api-claude-haiku-5-5-20",
@@ -17905,5 +17896,23 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e45b50f96e3302969e04bbc8fecb7657cf1db0b1b17fd7c88ad1ada38e33c8b2"
+ },
+ {
+  "function": "func_8022C480",
+  "text": "Best candidate b9a6df1e1dcd5c7290fb scores 460 (saved best before was 530). Key findings: func_8022D560 RETURNS a pointer (s32 *func_8022D560(s32,s32)); the target calls it before osSendMesg, and osSendMesg(ptr[0x50/4], ptr[0x54/4], 1). The first print branch passes (D_802543E0, D_80278729, D_8027872A) to func_80231A24 (variadic). Remaining diff: register only at the top: target loads D_80278720 pointer into $v0 (ours $v1), and target stores/reloads the func_8022D560 result via a stack slot at 0x1c. Tried: separate sp1C variable (score 596 or 605, worse), try_local_repairs families (no better). Next step: try declaring the result temp so IDO gives v0 to the first load (e.g. swap which of temp/sp1C is declared first, applied as a single patch per variant, since variants are independent).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796647981.322829,
+  "score_before": 810,
+  "score_after": 460,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85d4f837424cb59d9a13f3601e7130243642a46e05ee31987543a539eafe6ac4"
+ },
+ {
+  "function": "func_8022C480",
+  "text": "Best candidate a106ad6e72319b0482fc scores 460 (64 vs 65 insns). Remaining diff: register allocation at the top (target loads D_80278720 base into v0, ours v1) plus a scheduling difference after the func_8022D560 call: target does `jal func_8022D560; sw v0,0x1c(sp)` (spill in delay slot), `lw v0,0x1c(sp)`, `addiu a2,zero,1`, `lw a0,0x50(v0)`, `jal osSendMesg; lw a1,0x54(v0)`; ours loads a1 before the spill and sets a1=0x32 after. Tried: local repairs (6 families: no gain except worse variants); splitting the temp_v0 assignment into the if-branch (460, no change); cast/shift forms of the indexed load (460, no change); separate temp for the post-call pointer (596, worse). Untested next step: make the spilled pointer a separate variable declared after the if-chain (e.g. `s32 *p = func_8022D560(0,0x32);` used only in osSendMesg/osViSwapBuffer) so the first load's register is not tied to the reused temp_v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694452.650155,
+  "score_before": 460,
+  "score_after": 460,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85d4f837424cb59d9a13f3601e7130243642a46e05ee31987543a539eafe6ac4"
  }
 ]
