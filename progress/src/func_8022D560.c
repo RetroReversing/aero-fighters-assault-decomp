@@ -20,8 +20,9 @@ void func_8022D560(u8 arg0, s32 arg1)
         if (*(s32 *)(D_802786C0 + idx * 4) < 0x3C) {
             if (*(s32 *)(D_802786D8 + idx * 4) < 0x3C) {
                 switch (arg0){default:{
-                    dst = D_80277400 + (*(s32 *)(D_802786D8 + idx * 4) * 0x10 + idx * 0x3C0);
-                    *(s32 *)(D_802786D8 + idx * 4) += 1;
+                    {
+do { dst = D_80277400 + (*(s32 *)(D_802786D8 + idx * 4) * 0x10 + idx * 0x3C0); *(s32 *)(D_802786D8 + idx * 4) += 1; } while (0);
+                    }
                 }break;case 0:{
                     dst = D_80276140 + (*(s32 *)(D_802786C0 + idx * 4) * 0x10 + idx * 0x3C0);
                     *(s32 *)(D_802786C0 + idx * 4) += 1;

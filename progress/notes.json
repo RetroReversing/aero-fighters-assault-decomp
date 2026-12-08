@@ -10191,15 +10191,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4085b794dfd2fffd62e386ce8750a95465c2f2e24c2cea34a52ba1cf72fe33ac"
  },
  {
-  "function": "func_8022D560",
-  "text": "Best = revision 0fb37af80156b6937e2d (score 180, ~97.5%). Clean base is eef69dfb88aa4afb8839 (182): idx = D_80278738 loaded before the D_80278748 test; the if-chain on *(s32*)(D_802786C0+idx*4) < 0x3C and D_802786D8 likewise; arg0==0 branch writes dst = D_80276140 + (n*0x10 + idx*0x3C0), else D_80277400 with m; the f64 call result is stored with *(f64*)dst, arg1 at +8, packed flags at +0xC. Remaining: (1) target spills dst at 0x1C($sp) but we spill at 0x18 (frame is 0x20 in both; the spill slot choice is register/declaration-order dependent); (2) in the arg0==0 arm the target stores n+1 BEFORE computing dst (addu t2 after sw t4). The 180 revision uses `*(pa)+=1` first and a `- 0x10` compensation so the arithmetic is equivalent but the code is ugly; prefer a cleaner form such as `int n1 = n + 1; ... dst = base + (n1*0x10 - 0x10 + ...)` only if it stays exact. Next step: keep the ordering (increment first) and try declaring dst before idx (order in the 182 base) or move the dst assignment after the increment in each arm with a separate local n_old.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796648727.22962,
-  "score_before": 630,
-  "score_after": 180,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d523dd89073a8cbeab1ca26eb6012f1c7a64a32e7afaa4b79fa9df9ee2d2197a"
- },
- {
   "function": "func_802234A4",
   "text": "Best = revision 50f6be75065b7a6be36f (score 305, 96%+). Structure now right: if (arg0==0xFFF) { if ((D_80274348&0xFFF)==0xFFF && flag==0) return; store {p=D_80273B90; D_80273B90+=8; p[0]=((arg1&0xFF)<<16)|0xBB000000; p[1]=0;} return; } then the arg1!=0 arm (q = chain from D_8024E710+0x2C, p[0]=(q[0]&0xFF00FFFF)|((arg1&0xFF)<<16), p[1]=q[1], D_80273B90+=8) and the flag arm. Remaining: target has a `nop` in the delay slot of the first bne (arg0/temp compare), which our C does not produce, plus register allocation (target: andi a0 for temp, t7/t8 for arg1 shift, t0/t1 for D_8024E710). Tried: flag==0 early return (1515 -> 315), p_own scaffolding (315 -> 305). Next step: try making the temp compare a separate local (s32 temp = D_80274348 & 0xFFF; if (temp == 0xFFF)) to get andi into a0 and see whether the delay-slot nop follows; also check whether the 0xFFF branch structure should be `if (arg0 != 0xFFF) goto generic`.",
   "by": "api-claude-haiku-5-5-20",
@@ -17702,5 +17693,14 @@
   "created_at": 1796681135.9288452,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "func_8022D560",
+  "text": "Best = revision 0fb37af80156b6937e2d (score 180, ~97.5%). Clean base is eef69dfb88aa4afb8839 (182): idx = D_80278738 loaded before the D_80278748 test; the if-chain on *(s32*)(D_802786C0+idx*4) < 0x3C and D_802786D8 likewise; arg0==0 branch writes dst = D_80276140 + (n*0x10 + idx*0x3C0), else D_80277400 with m; the f64 call result is stored with *(f64*)dst, arg1 at +8, packed flags at +0xC. Remaining: (1) target spills dst at 0x1C($sp) but we spill at 0x18 (frame is 0x20 in both; the spill slot choice is register/declaration-order dependent); (2) in the arg0==0 arm the target stores n+1 BEFORE computing dst (addu t2 after sw t4). The 180 revision uses `*(pa)+=1` first and a `- 0x10` compensation so the arithmetic is equivalent but the code is ugly; prefer a cleaner form such as `int n1 = n + 1; ... dst = base + (n1*0x10 - 0x10 + ...)` only if it stays exact. Next step: keep the ordering (increment first) and try declaring dst before idx (order in the 182 base) or move the dst assignment after the increment in each arm with a separate local n_old.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796648727.22962,
+  "score_before": 630,
+  "score_after": 180,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d523dd89073a8cbeab1ca26eb6012f1c7a64a32e7afaa4b79fa9df9ee2d2197a"
  }
 ]
