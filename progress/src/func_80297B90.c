@@ -10,10 +10,11 @@ void func_803036F8(void *, s32, f32);
 void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 void func_80309B08(s32, s32, s32);
 
-typedef struct { s32 w[6]; } Blk;
+typedef struct { s32 w[7]; } Blk;
 
 s32 func_80297B90(u8 *arg0, void *arg1, f32 arg2) {
-    s32 pad[3];
+    f32 f;
+    s32 pad[1];
     Blk sp34;
 
     *(void **)(arg0 + 0x14) = arg1;
@@ -47,7 +48,8 @@ s32 func_80297B90(u8 *arg0, void *arg1, f32 arg2) {
     *(u8 *)(arg0 + 0xB75) = 0;
     func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -7.0f, 0);
     sp34 = *(Blk *)D_80324204;
-    func_803036F8(*(u8 **)(arg0 + 0x14) + 0x6B8, 0x10, *(f32 *)((s8 *)&sp34 + D_80348B9F * 4));
+    f = *(f32 *)((s8 *)&sp34 + D_80348B9F * 4);
+    func_803036F8(*(u8 **)(arg0 + 0x14) + 0x6B8, 0x10, f);
     func_80309B08(0, 0, 0);
     return 1;
 }
