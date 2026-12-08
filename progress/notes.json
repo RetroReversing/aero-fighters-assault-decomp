@@ -10317,14 +10317,6 @@
   "score_after": 4293
  },
  {
-  "function": "func_802009A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: ending this session for context budget. Saved C is an m2c draft: loops over a count byte at arg1+0x10 (temp_s6), calls func_802116AC, then conditionally func_8022A918 / func_8022A210 depending on flag bits at arg1+0x11, and func_8021B4B0 at the end of each iteration. Its sp90 accumulation and var_s1 += 0xC pointer arithmetic look wrong (the sp90 vector update has no matching target shape yet). Next step: compile once for a baseline, then compare the loop's delay-slot and s-register use against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796649406.847295,
-  "score_before": 1755,
-  "score_after": 1755
- },
- {
   "function": "func_80203930",
   "text": "Not matched. Structure: two zeroing loops over D_80256EA0 (0x24-byte stride, 9 words/iter, loop test on a0 vs &D_802572D8 computed BEFORE the stores; v1 is a copy of a0 used only for the -4 store), then a nested loop over D_80257390 (0x54 stride, inner 2 iters over 0x20 blocks), then func-pointer tail stores. Best score here is 1435 (rev 47e17375f833210f6d3b: single pointer a0 for first loop, no v1). Saved best 810 is a different source. Tried: v1 copy with a0 init first (1640), separate v1 init from D_80256EA0 (1650), a flag variable lt computed before stores with while(lt) (no change). Remaining diff: compiler computes the loop-end compare (sltu) at the top of the loop body after addiu a0, and the constant &D_802572D8 is held in v0; the target keeps v1=a0 copy. Next step: try writing the first loop so the compare reads a0 right after the += 9 and before stores, with the constant as a local s32 end pointer (e.g. `u32 end = (u32)&D_802572D8;` declared before loop), or try_local_repairs(scratch_role_reuse) on rev 47e17375f833210f6d3b.",
   "by": "api-claude-haiku-5-5-20",
@@ -17737,5 +17729,13 @@
   "created_at": 1796639497.63292,
   "score_before": 2037,
   "score_after": 2037
+ },
+ {
+  "function": "func_802009A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: ending this session for context budget. Saved C is an m2c draft: loops over a count byte at arg1+0x10 (temp_s6), calls func_802116AC, then conditionally func_8022A918 / func_8022A210 depending on flag bits at arg1+0x11, and func_8021B4B0 at the end of each iteration. Its sp90 accumulation and var_s1 += 0xC pointer arithmetic look wrong (the sp90 vector update has no matching target shape yet). Next step: compile once for a baseline, then compare the loop's delay-slot and s-register use against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796649406.847295,
+  "score_before": 1755,
+  "score_after": 1755
  }
 ]
