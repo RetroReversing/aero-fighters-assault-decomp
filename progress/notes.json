@@ -8548,14 +8548,6 @@
   "score_after": 900
  },
  {
-  "function": "func_80290F60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; ending session for capacity. The draft is a setup routine: calls func_80231A24 with two data addresses, func_80305E10(0x1388, 0), func_803021B8 with a stored s8 result, and two func_803025AC/func_803025E4 calls passing float bit patterns (0x3F800000, 0x3F4CCCCD, 0x3F266666). Those float constants must be f32 literals (1.0f, 0.8f, 0.6f), not integer hex, and func_803021B8 must be declared with the matching u8 argument list. Next step: rewrite the float constants as f32 literals and compile once; check the stored byte at +0x354 and the word at +0x34C against the asm.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796639512.264857,
-  "score_before": 417,
-  "score_after": 417
- },
- {
   "function": "func_8030361C",
   "text": "Target: sw a1; lbu t7,4(a0); andi t6,a1,0xff; sb t6; xor v1,t6,t7; sltu t8,zero,v1; andi v0,t8,0xff. A u8 setter returning whether the byte changed. Remaining 10 is registers only: the xor result must be in v1 (a variable) while old byte and truncated arg stay temps t7/t6 and the != result a temp t8. Tried ~250 C forms (u8/s32/u32 param, return u8/s32, old as local or inline, xor-local d s32/u32/u8/s16 before or after the store, (u8) casts, & 0xFF masks): plain forms give 25-30 (andi into a1 or locals in v0/v1), the saved best's u8 temp locals give 10-20. NCC (C++) direct compile of natural setters gives the same andi-into-a1 shape. prove_chain all families: nothing. Next step: find what keeps the truncated param in a temp (t6) while xor lands in v1; maybe an inline accessor in the original C++.",
   "by": "manual-05e111d2469c41a0",
@@ -17854,5 +17846,22 @@
   "score_before": 331,
   "score_after": 331,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:177cae559e0601f9fdcc33d9e54c039efedc99c48297a21d21836e5ce5289ae6"
+ },
+ {
+  "function": "func_80290F60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; ending session for capacity. The draft is a setup routine: calls func_80231A24 with two data addresses, func_80305E10(0x1388, 0), func_803021B8 with a stored s8 result, and two func_803025AC/func_803025E4 calls passing float bit patterns (0x3F800000, 0x3F4CCCCD, 0x3F266666). Those float constants must be f32 literals (1.0f, 0.8f, 0.6f), not integer hex, and func_803021B8 must be declared with the matching u8 argument list. Next step: rewrite the float constants as f32 literals and compile once; check the stored byte at +0x354 and the word at +0x34C against the asm.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796639512.264857,
+  "score_before": 417,
+  "score_after": 417
+ },
+ {
+  "function": "func_80290F60",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest = score 4 (revision 829bbe0df24ea535bdba). Only diff: frame 0x40 vs target 0x38; saves and body match. Key facts: D_8033F0F0 is f32 (lwc1/swc1 to arg0+0x34C); func_803025AC/E4 take integer bit patterns (u32 params, literal 0x3F800000/0x3F4CCCCD/0x3F266666), and the 0x34C field reloads as u32 into a2. sp34 = D_8032AA74 spilled to 0x34(sp) early. Tried, all same frame 0x40 or worse: removing p2 local, removing v local, inlining func_80305E10 into args, removing sp34 local, u32/void* retypes of locals (score 4 unchanged), try_local_repairs spill_normalization/stack_padding (no applicable). Next step: find the extra 8 bytes of locals (sp34 sits at 0x3c, target 0x34); try a different scope for p/p2 (e.g. separate blocks) or an unused-looking temp for the f32 store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692948.922656,
+  "score_before": 407,
+  "score_after": 4,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:594defd645ac4794ee8d5b353d582b619b2391d73298d0082508ade1dc4b8e63"
  }
 ]
