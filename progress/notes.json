@@ -8178,15 +8178,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9d687ca0a14e35869e3e89fd528b92e6afc83a4f7e605ac46ecc10cae956d4d"
  },
  {
-  "function": "func_80205C7C",
-  "text": "Not matched. Best 1370 (saved_best, revision cbe1e7bd5f586ed7e674). Findings: frame is 0x30; args are a0 s32, a1-a3 s32 (spilled to 0x34-0x3C and reloaded with lwc1 as f32 bit patterns for the stores), arg4-arg6 are f32 on the caller's stack (lwc1 0x40/0x44/0x48). Second call to func_8022A784 passes a1-a3 via lw (integer), first call passes them via mfc1 of the lwc1 values; both calls share the callee, so the prototype type mix is unresolved. Target loads all six values before the six stores (12C,120,124,128,130,134 order), then calls. Statement permutations of the six stores gave best 1370; local repairs (signedness, copies, temps) were all worse. Next step: make the first call's a1-a3 come from float locals loaded before the stores (so mfc1 is emitted), and force all loads ahead of stores (e.g. declare f32 locals f1,f2,f3 from *(f32*)&argN at the top, then use them in both stores and the first call).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796616143.889245,
-  "score_before": 5039,
-  "score_after": 1370,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c65445b4aa4e1d2de7ef4eb6e1f17a8ca365a94d5f4af24f6d66c8c6de42e88d"
- },
- {
   "function": "__osPackRequestData",
   "text": "Not matched. The claimed candidate (revision 78b891\u2026) uses wrong global names (D_8017C970 etc.); the target uses D_80285E70 (16-word clear array), D_80285EAC (=1), D_80285EB1 (u8 count), and a fixed packet at sp+4..11 with the copy loop via addiu t1,sp,4 + lw/swl/swr. Frame is 0x10: i at 0(sp), packet 4..11, spC at 0xC. Tried at -O1 (try_compiler, ido-7.1): several C forms (s32 array clear, Pkt struct copy, u8 pkt[8] with s32 copies, u8* spC): best 5145, all with the packet rebuilt at a different address each time (addiu t,sp,4 per byte) and the loop counter in a register instead of 0(sp). Next step: make pkt a local whose address is taken for the copy (e.g. pass &pkt via a pointer copy `s32 *src = (s32*)&pkt;`) and declare i after pkt so it lands at 0(sp); keep the 16-entry clear loop first, then D_80285EAC=1 store before the packet bytes.",
   "by": "api-claude-haiku-5-5-20",
@@ -17711,5 +17702,23 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a61f339d48712dafc68ae1f86ef0bf7704120fa3f8dabb00adcaaff00947d99"
+ },
+ {
+  "function": "func_80205C7C",
+  "text": "Not matched. Best 1370 (saved_best, revision cbe1e7bd5f586ed7e674). Findings: frame is 0x30; args are a0 s32, a1-a3 s32 (spilled to 0x34-0x3C and reloaded with lwc1 as f32 bit patterns for the stores), arg4-arg6 are f32 on the caller's stack (lwc1 0x40/0x44/0x48). Second call to func_8022A784 passes a1-a3 via lw (integer), first call passes them via mfc1 of the lwc1 values; both calls share the callee, so the prototype type mix is unresolved. Target loads all six values before the six stores (12C,120,124,128,130,134 order), then calls. Statement permutations of the six stores gave best 1370; local repairs (signedness, copies, temps) were all worse. Next step: make the first call's a1-a3 come from float locals loaded before the stores (so mfc1 is emitted), and force all loads ahead of stores (e.g. declare f32 locals f1,f2,f3 from *(f32*)&argN at the top, then use them in both stores and the first call).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796616143.889245,
+  "score_before": 5039,
+  "score_after": 1370,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c65445b4aa4e1d2de7ef4eb6e1f17a8ca365a94d5f4af24f6d66c8c6de42e88d"
+ },
+ {
+  "function": "func_80205C7C",
+  "text": "Matched. Key: declare arg1-arg3 as f32 params (ABI passes them in int regs, reloaded via lwc1), store arg1->0x120 before arg2->0x124.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689893.655172,
+  "score_before": 1370,
+  "score_after": 0,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c65445b4aa4e1d2de7ef4eb6e1f17a8ca365a94d5f4af24f6d66c8c6de42e88d"
  }
 ]
