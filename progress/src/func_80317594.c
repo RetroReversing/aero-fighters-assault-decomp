@@ -31,8 +31,7 @@ void func_80317594(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_v1_2;
 
     if (arg1 == 0) {
-        func_80231A24(&D_8032B7C8, &D_8032B7DC, arg2);
-        *(s32 *)0 = (s32)(0x29A);
+        do { func_80231A24(&D_8032B7C8, &D_8032B7DC, arg2); *(s32 *)0 = (s32)(0x29A); } while (0);
     }
     temp_v0 = func_80318350(arg1);
     temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0xD8);

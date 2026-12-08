@@ -4155,14 +4155,6 @@
   "score_after": 420
  },
  {
-  "function": "func_80317594",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Draft has an invalid `0 = 0x29A` line (a store to absolute address 0 under arg1 == 0, probably a `*(s32 *)0 = 0x29A` write that needs a cast-based form). Two virtual calls through the vtable at +0xD8 and +0x14 using two 16-element s32 stack arrays (sp68, sp28), followed by func_802CF698. Next step: write the arg1==0 branch as a raw pointer store and check the stack arrays' sizes and the vtable call shape with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796593712.762781,
-  "score_before": 160,
-  "score_after": 160
- },
- {
   "function": "func_8031C3FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The draft is noisy (a __fence_var_a1 block that should be dropped) and is a close relative of func_8031E188 (matched, same SystemHeap_Malloc(0xF0) null-check idiom with `arg0 = ...` inside the || form). Next step: rewrite as the clean `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xF0)) != NULL)) { ... } return arg0;` form from func_8031E188, then fill the stores: s32 +0xB4 style fields with 0xBC/0xB0/0xC0/0xEA/0xEE/0xEC/0xE8/0xD8/0xDC/0xD0/0xC8, the float zeros, and math_mtx4Identity(arg0+4, arg0) at the end. Check the float constant D_803477A0 against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -16512,14 +16504,6 @@
   "score_after": 20
  },
  {
-  "function": "func_80317594",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session allowance. The draft has an invalid `0 = 0x29A` line (store to absolute address 0 when arg1 == 0), needing a cast-based form such as *(s32 *)0 = 0x29A, which the compiler rejects as an lvalue. Next step: write the arg1 == 0 branch with a cast, then the two vtable calls at +0xD8/+0x14 with sp68 and sp28 arrays.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674186.864056,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_8031C3FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session allowance. The draft is noisy (drop the __fence_var_a1 block). It is a close relative of func_8031E188 (matched, same SystemHeap_Malloc(0xF0) null-check idiom). Next step: rewrite as `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xF0)) != NULL)) { ... } return arg0;` and mirror func_8031E188.",
   "by": "api-claude-haiku-5-5-20",
@@ -16966,15 +16950,6 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
- },
- {
-  "function": "func_80317594",
-  "text": "Best 60 (revision c7febed26258bf6b9a94): clean C with `s32 sp68[16]; s32 sp28[16]; s32 pad[2];` (pad after the arrays gives the 0xA8 frame), typed `*(s32*)0 = 0x29A` store, vtable calls via `*(void **)((s8*)temp_v1+0x14)`. Only remaining diff: the `lw $a3,0xac($sp)` reload after the arg1==0 call is placed before `addiu t6/sw t6,0` in ours, but after the store in target (target: jal; sw a3 in delay slot; addiu t6; sw t6,0($zero); lw a3). Tried: volatile store, extra arg2 uses, do-while wrap, pad before arrays (210), arrays swapped (210), try_local_repairs families (none better). Next step: put the store to address 0 before the func_80231A24 call (order change) or use a separate `s32 v = 0x29A` temp, then check the a3 reload position.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675724.2467132,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e45b50f96e3302969e04bbc8fecb7657cf1db0b1b17fd7c88ad1ada38e33c8b2"
  },
  {
   "function": "func_8030347C",
@@ -17905,5 +17880,30 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a0e4c0920c4e88207dff9944c1efea32e2b9e6a53f147aeddf24b458e82456a"
+ },
+ {
+  "function": "func_80317594",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Draft has an invalid `0 = 0x29A` line (a store to absolute address 0 under arg1 == 0, probably a `*(s32 *)0 = 0x29A` write that needs a cast-based form). Two virtual calls through the vtable at +0xD8 and +0x14 using two 16-element s32 stack arrays (sp68, sp28), followed by func_802CF698. Next step: write the arg1==0 branch as a raw pointer store and check the stack arrays' sizes and the vtable call shape with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796593712.762781,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_80317594",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session allowance. The draft has an invalid `0 = 0x29A` line (store to absolute address 0 when arg1 == 0), needing a cast-based form such as *(s32 *)0 = 0x29A, which the compiler rejects as an lvalue. Next step: write the arg1 == 0 branch with a cast, then the two vtable calls at +0xD8/+0x14 with sp68 and sp28 arrays.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674186.864056,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_80317594",
+  "text": "Best 60 (revision c7febed26258bf6b9a94): clean C with `s32 sp68[16]; s32 sp28[16]; s32 pad[2];` (pad after the arrays gives the 0xA8 frame), typed `*(s32*)0 = 0x29A` store, vtable calls via `*(void **)((s8*)temp_v1+0x14)`. Only remaining diff: the `lw $a3,0xac($sp)` reload after the arg1==0 call is placed before `addiu t6/sw t6,0` in ours, but after the store in target (target: jal; sw a3 in delay slot; addiu t6; sw t6,0($zero); lw a3). Tried: volatile store, extra arg2 uses, do-while wrap, pad before arrays (210), arrays swapped (210), try_local_repairs families (none better). Next step: put the store to address 0 before the func_80231A24 call (order change) or use a separate `s32 v = 0x29A` temp, then check the a3 reload position.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675724.2467132,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e45b50f96e3302969e04bbc8fecb7657cf1db0b1b17fd7c88ad1ada38e33c8b2"
  }
 ]
