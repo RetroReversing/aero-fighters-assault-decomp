@@ -3961,15 +3961,6 @@
   "score_after": 270
  },
  {
-  "function": "func_8031DE74",
-  "text": "Straight-line init: sh 0x00=0x1A, sh 0xA6=1, sh 0x9C=0x18D, sh 0x98=0x20, sh 0x9A=0x20, sh 0xA4=0, float stores 0x44=100.0, 0x48=100.0, 0xA0=0.0, 0x4C=1.0, sb 0x74=1, swc1 0x6C=D_8034781C. Best C (revision f89054683fe1eece5ea5) scores 300. Remaining diff is constant register allocation: target has t6=0x1A, t7=0x18D, t8=1 and stores sh t8,0xA6 before sh t7,0x9C, with v0=0x20 loaded first; the store order I use matches but the constant temps come out swapped (t7=1, t8=0x18D). Tried making 0x20 a local (s16 v), and swapping the 0x9C/0xA6 statement order: no improvement. Next step: declare the 0x18D and 1 constants so IDO creates t7=0x18D before t8=1 (e.g. with separate s16/u16 locals in that order), or try_local_repairs on f89054683fe1eece5ea5.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796592362.125205,
-  "score_before": 170,
-  "score_after": 170,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c81e5d309768db5be7b945f0e21a3ae947d7d07ee80eb85e1fc3ba7d8db5029"
- },
- {
   "function": "func_8028E210",
   "text": "Small-model attempt at func_8028E210: 12 tries.\n  best 75 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 75 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 75 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 275 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 7579 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nBest 75 (own, ido-7.1 -O2). Start was saved C at 190. Changes: frame fixed by four f32[16] matrices (a 4x4 each, translation stored into the 0xA8 one), func_802FA298 given its second arg, locals declared E8,A8,68,28. Left: 15 register picks on the D_8032AA80 byte-load chain (target keeps address in $v1 and reloads into $v0); tried shift, u8 cast, pointer local, array decls, temp removal, store reordering: none moved it.",
   "by": "manual-aef5b475207c495f",
@@ -16619,15 +16610,6 @@
   "score_after": 270
  },
  {
-  "function": "func_8031DE74",
-  "text": "Not matched. Best 150 (revision 90396b918e5de6808ada, the saved C: straight-line halfword/float stores). Target: constant regs loaded in the order v0=0x20, t6=0x1A, t7=0x18D, t8=1, with float regs fv0=100.0, ft0=0.0, ft1=1.0; stores sh t6@0, sh t8@A6, sh t7@9C, sh v0@98, sh v0@9A, sh zero@A4, float stores, sb t9@74 (t9=1 loaded late), swc1 D_8034781C@6C last. Tried: moving 0x98=0x20 to the top (720, worse); reordering 0xA6 before 0x9C (150, no change, but then register order changes); 0x74 sb moved after 0x9A (190). Current candidate with straight-line stores in target order: 300. Next step: write the first three stores in the target order (0x1A, then 0xA6=1, then 0x9C=0x18D) with the 0x20 halfword stores placed after the 0x74 byte store, and declare the float literal 0.0f before 100.0f to change which fp reg gets zero.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796673913.861155,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c81e5d309768db5be7b945f0e21a3ae947d7d07ee80eb85e1fc3ba7d8db5029"
- },
- {
   "function": "func_8031D0BC",
   "text": "Not matched. Best saved 455 (the struct-field version in the brief, restore with get_candidate saved_best). Straight-line rewrite in target store order (0xE, A4=1, A6=4, 9C=0x1FF, 98/9A=0x20, float stores 4C/48/44 with 50.0, 64=D_803477C4, A0=30.0, 6C=D_803477C8) scores 680: the compiler loads the halfword constants in the wrong register order and puts the 0xE store first. Target: lui 0x4248 -> mtc1 $f0 is loaded before the integer constants; sh t6(0xE)@0 comes after the 0x20 constants. Next step: start from the 455 C and move only the float initialisers (50.0 block) to the top of the function, then check the integer constants' order with try_local_repairs.",
   "by": "api-claude-haiku-5-5-20",
@@ -17247,15 +17229,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
  },
  {
-  "function": "func_8031DE74",
-  "text": "Best stays 150 (revision 90396b918e5de6808ada). Target order: lui/mtc1 fv0=100.0 first, then ft0=0.0 and ft1=1.0 loaded, v0=0x20, t6=0x1A, t7=0x18D, t8=1; stores sh t6@0, sh t8@A6 before sh t7@9C, sh v0@98/9A, sh zero@A4, float stores, sb t9@74 last-ish, swc1 D_8034781C@6C. Tried this session: moving the A6 store to after 0x00 (150), moving 0xA4 store among floats (150 or 190). Constant-register allocation and float constant order still differ. Next step: write the float zero/one stores before the halfword block so the mtc1 order matches, or try a `u16` local for 0x1A/0x18D/1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675900.6754482,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c81e5d309768db5be7b945f0e21a3ae947d7d07ee80eb85e1fc3ba7d8db5029"
- },
- {
   "function": "func_803201F0",
   "text": "Best stays 935 (saved C, revision 0fc1df84cc0a04aa3896; frame 0x30 with sp0[2] + sp24, the struct-field rewrite scored 3050 and was abandoned). Remaining diff is register allocation of the four operand loads (target: a1[1]->$f2, a2[2]->$f12, a1[2]->$f14, a2[1]->$f16; mul.s result in $f4) and the sub.s order. local repairs: same_line_store_reverse / signedness 935; arg0_in alias 1096; extra unused f32 param 1095. Next step: reorder the four loads so that temp_fa1 (field_8) is loaded before temp_fv1 in the sp0 setup, or give sp0 entries their own locals to shift the virtual register numbering.",
   "by": "api-claude-haiku-5-5-20",
@@ -17676,5 +17649,58 @@
   "score_before": 340,
   "score_after": 50,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85b9c477087d532845bc1ff5848c948ba7635f0176f3d323120debb2aa8f9e37"
+ },
+ {
+  "function": "func_8031DE74",
+  "text": "Straight-line init: sh 0x00=0x1A, sh 0xA6=1, sh 0x9C=0x18D, sh 0x98=0x20, sh 0x9A=0x20, sh 0xA4=0, float stores 0x44=100.0, 0x48=100.0, 0xA0=0.0, 0x4C=1.0, sb 0x74=1, swc1 0x6C=D_8034781C. Best C (revision f89054683fe1eece5ea5) scores 300. Remaining diff is constant register allocation: target has t6=0x1A, t7=0x18D, t8=1 and stores sh t8,0xA6 before sh t7,0x9C, with v0=0x20 loaded first; the store order I use matches but the constant temps come out swapped (t7=1, t8=0x18D). Tried making 0x20 a local (s16 v), and swapping the 0x9C/0xA6 statement order: no improvement. Next step: declare the 0x18D and 1 constants so IDO creates t7=0x18D before t8=1 (e.g. with separate s16/u16 locals in that order), or try_local_repairs on f89054683fe1eece5ea5.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796592362.125205,
+  "score_before": 170,
+  "score_after": 170,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c81e5d309768db5be7b945f0e21a3ae947d7d07ee80eb85e1fc3ba7d8db5029"
+ },
+ {
+  "function": "func_8031DE74",
+  "text": "Not matched. Best 150 (revision 90396b918e5de6808ada, the saved C: straight-line halfword/float stores). Target: constant regs loaded in the order v0=0x20, t6=0x1A, t7=0x18D, t8=1, with float regs fv0=100.0, ft0=0.0, ft1=1.0; stores sh t6@0, sh t8@A6, sh t7@9C, sh v0@98, sh v0@9A, sh zero@A4, float stores, sb t9@74 (t9=1 loaded late), swc1 D_8034781C@6C last. Tried: moving 0x98=0x20 to the top (720, worse); reordering 0xA6 before 0x9C (150, no change, but then register order changes); 0x74 sb moved after 0x9A (190). Current candidate with straight-line stores in target order: 300. Next step: write the first three stores in the target order (0x1A, then 0xA6=1, then 0x9C=0x18D) with the 0x20 halfword stores placed after the 0x74 byte store, and declare the float literal 0.0f before 100.0f to change which fp reg gets zero.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796673913.861155,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c81e5d309768db5be7b945f0e21a3ae947d7d07ee80eb85e1fc3ba7d8db5029"
+ },
+ {
+  "function": "func_8031DE74",
+  "text": "Best stays 150 (revision 90396b918e5de6808ada). Target order: lui/mtc1 fv0=100.0 first, then ft0=0.0 and ft1=1.0 loaded, v0=0x20, t6=0x1A, t7=0x18D, t8=1; stores sh t6@0, sh t8@A6 before sh t7@9C, sh v0@98/9A, sh zero@A4, float stores, sb t9@74 last-ish, swc1 D_8034781C@6C. Tried this session: moving the A6 store to after 0x00 (150), moving 0xA4 store among floats (150 or 190). Constant-register allocation and float constant order still differ. Next step: write the float zero/one stores before the halfword block so the mtc1 order matches, or try a `u16` local for 0x1A/0x18D/1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675900.6754482,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c81e5d309768db5be7b945f0e21a3ae947d7d07ee80eb85e1fc3ba7d8db5029"
+ },
+ {
+  "function": "func_8031DE74",
+  "text": "Not matched. Keep saved best 150 (the do{...}while(0) block form, revision 90396b918e5de6808ada). Tried a straight-line version with the float constant D_8034781C loaded last (495, worse): IDO then loads constants in a different order (v0=1, v1=0x20) and the 0x74 sb takes v0. Remaining diff is the constant-register allocation order: target loads v0=0x20, t6=0x1a, t7=0x18d, t8=1 (the 1 for 0xA6 comes last of the four), fv0=100.0, ft0=0.0, ft1=1.0, and the sb of t9=1 comes after the float stores. Next step: keep the do-while block and try declaring a separate s32 for the 0x20 and 1 constants so IDO allocates v0 for 0x20 first, or try_local_repairs on the saved 150 revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677514.831379,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c81e5d309768db5be7b945f0e21a3ae947d7d07ee80eb85e1fc3ba7d8db5029"
+ },
+ {
+  "function": "func_8031DE74",
+  "text": "Not matched. Best 20 on revision b390d020db754a5e0ca3: stores in source order 0x1A@0, 0x18D@9C, 1@A6 (u16), 0x20@98, 0x20@9A, 0@A4, floats 44/48/A0/4C, 6C from D_8034781C, sb 1@74. Remaining diff is 2 operand rows: target stores 1 at A6 and 0x18D at 9C in that order with t8=1, t7=0x18D; ours has the two constants swapped in register role (sh t8@9C, sh t7@A6 in ours vs target sh t8@A6 then sh t7@9C). Tried: 1 before 0x18D (30), 0x1A moved after A6 (55), 0x20 moved (390), float reorders (55-740), try_local_repairs (20 best). Next step: make the 0x18D store a separate local `s16 k = 0x18D` declared before the 1 store so IDO allocates it to t7 and orders stores A6 then 9C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796679052.6853278,
+  "score_before": 150,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c81e5d309768db5be7b945f0e21a3ae947d7d07ee80eb85e1fc3ba7d8db5029"
+ },
+ {
+  "function": "func_8031DE74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; session budget nearly used. Handoff from the claim brief stands: best 20 at revision b390d020db754a5e0ca3 (stores in source order). Remaining diff is constant-register allocation order (target loads v0=0x20, t6=0x1a, t7=0x18d, t8=1; the 1 for 0xA6 comes from a shared register). Next step: from b390d020db754a5e0ca3, try declaring the 0x18D and 1 constants as separate s16/u16 locals in the order the target uses them, judged with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681135.9288452,
+  "score_before": 20,
+  "score_after": 20
  }
 ]
