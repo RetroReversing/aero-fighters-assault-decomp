@@ -4343,15 +4343,6 @@
   "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:430af24c26b5ccf09138ce243ed700081633b620e9ba998cc5838ef92d8cf43b"
  },
  {
-  "function": "func_80300520",
-  "text": "Score 60 (47 insns, 2 rows differ). Fixed: func_80231A24 is void(void*, f64) and is called with (&D_80329364, (f64)var_fs3) (a2/a3 = double). Remaining diff: target saves $f28 (temp_fs4 spill, sdc1 0x30) AFTER lui D_80344E44 / before lwc1 $f28; candidate emits the sdc1 right after lwc1 $f20 (before lui E44). Tried reorderings of var_fs0/temp_fs4/var_fs3 decls and assignments, temp_fs2 hoisting, self-assign: all score 60 or worse (250, 780, 1052). Next step: try declaring temp_fs4 as an f32 local initialized in a separate statement after an if-guarded block, or make the loop use D_80344E44 via a different variable type (f64 temp).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796595338.953424,
-  "score_before": 360,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a5f182636650ad7dc9c1b13a2c49209823ef35801fbb33e3ed6f774581854e1"
- },
- {
   "function": "func_80301D60",
   "text": "Best 580 (saved_best 8a5fa36ec92841c1c645): for-loop with u8 i, `if (arg0[0x2020] != 0xFF) { for (i=0;i<0xFF;i++){ v=*(s32*)(arg0+(i<<5)+0x18); if (v>=0 && (f32)v<D_80345804){arg0[0x2020]=i;return;} } arg0[0x2020]=0xFF; }`. Remaining diff is register allocation: target keeps loop index in $v1 and loads D_80345804 via $at into $f0 before the loop (lui $at + lwc1 $f0 before the do body); candidate puts index in $v0 and loads the float inside the loop. Tried: do-while with u8 i (585), s32 i (880, worse, lui into $a0). Next step: try hoisting a local `f32 f = D_80345804;` before the loop, or compare the loop via try_local_repairs on saved_best.",
   "by": "api-claude-haiku-5-5-20",
@@ -16837,14 +16828,6 @@
   "score_after": 115
  },
  {
-  "function": "func_80300520",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. Saved best is 60 (2 rows differ). Next step: the target saves $f28 (sdc1 0x30) after lui D_80344E44 and before lwc1 $f28; the candidate emits the sdc1 right after lwc1 $f20. Try declaring temp_fs4 after the first D_80344E40 load or moving its assignment, judging with compile_patch on the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674635.641133,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_80301D60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. Saved best 580 under its own profile (saved_best 8a5fa36ec928); the ido-5.3 -O2 profile scored 120 on the candidate C but was not verified exact. Next step: try_compiler with ido-5.3 -O2 on the saved best, then fix the loop register allocation (target keeps the index in $v1 and loads D_80345804 into $f0 before the loop).",
   "by": "api-claude-haiku-5-5-20",
@@ -17720,5 +17703,39 @@
   "score_before": 1370,
   "score_after": 0,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c65445b4aa4e1d2de7ef4eb6e1f17a8ca365a94d5f4af24f6d66c8c6de42e88d"
+ },
+ {
+  "function": "func_80300520",
+  "text": "Score 60 (47 insns, 2 rows differ). Fixed: func_80231A24 is void(void*, f64) and is called with (&D_80329364, (f64)var_fs3) (a2/a3 = double). Remaining diff: target saves $f28 (temp_fs4 spill, sdc1 0x30) AFTER lui D_80344E44 / before lwc1 $f28; candidate emits the sdc1 right after lwc1 $f20 (before lui E44). Tried reorderings of var_fs0/temp_fs4/var_fs3 decls and assignments, temp_fs2 hoisting, self-assign: all score 60 or worse (250, 780, 1052). Next step: try declaring temp_fs4 as an f32 local initialized in a separate statement after an if-guarded block, or make the loop use D_80344E44 via a different variable type (f64 temp).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796595338.953424,
+  "score_before": 360,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a5f182636650ad7dc9c1b13a2c49209823ef35801fbb33e3ed6f774581854e1"
+ },
+ {
+  "function": "func_80300520",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. Saved best is 60 (2 rows differ). Next step: the target saves $f28 (sdc1 0x30) after lui D_80344E44 and before lwc1 $f28; the candidate emits the sdc1 right after lwc1 $f20. Try declaring temp_fs4 after the first D_80344E40 load or moving its assignment, judging with compile_patch on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674635.641133,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_80300520",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). Saved best 60 kept. Next step: the handoff's sdc1 $f28 spill ordering (target spills after lui D_80344E44, before lwc1 $f28); try hoisting the D_80344E44 load into temp_fs4 after the var_fs3 init.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676272.0630558,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_80300520",
+  "text": "Best stays 60 (only diff: one sdc1 $f28,0x30($sp) spill scheduled right after lwc1 of D_80344E40 instead of after lui D_80344E44 and before lwc1 $f28). Tried this session, all still 60 or worse: reordering temp_fs4 load vs var_fs3=0.0f init (60); inlining D_80344E44 in the if condition (362); declaring temp_fs4 with different declaration position (60). Next step: the spill placement looks scheduler-driven; try declaring temp_fs4 AFTER the if (e.g. loop-only use via a second variable loaded inside the if), or try_local_repairs with one_shot_scope/narrow_load_subtraction on revision 1d656c25d62928aed675.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678007.2721128,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a5f182636650ad7dc9c1b13a2c49209823ef35801fbb33e3ed6f774581854e1"
  }
 ]

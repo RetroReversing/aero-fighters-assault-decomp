@@ -29,8 +29,8 @@ void func_80300520(void) {
     f32 var_fs3;
     f64 temp_fs2;
 
-    var_fs0 = D_80344E40;
-    temp_fs4 = D_80344E44;
+    var_fs0 = (-6.2831855f);
+    temp_fs4 = 6.2831855f;
     var_fs3 = 0.0f;
     if (var_fs0 < temp_fs4) {
         temp_fs2 = D_80344E48;
