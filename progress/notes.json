@@ -8100,14 +8100,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
  },
  {
-  "function": "func_8020178C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released for context budget. Same shape as func_80201448 (idx = arg0 & 0xFF compared against D_80280BFA, with an assert call and an element at D_80256DE4 + idx*0xB4). The brief's machine draft has a cast error (`*(f32*)` on a non-integral expression) and the __repair_home hack; write it fresh: f32 arg1 stored at element +0x70 after two float range asserts (`!(arg1 >= 0.0f)` -> assert \"volume >= 0.0f\", `!(arg1 <= 1.0f)` -> \"volume <= 1.0f\", file \"_aobj.c\" lines 0x178/0x179). Next step: compile a clean C with a s32 idx and the element pointer, then check the assert-reload stack shape as in func_80201448's notes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796615799.292039,
-  "score_before": 1435,
-  "score_after": 1435
- },
- {
   "function": "func_80201B0C",
   "text": "Best candidate 4e08ebc7b1a5cf2046d5 scores 409 (saved best; was 1347 with the old s32/&arg0 hack). Source: u8 arg0 with `u8 *home = &arg0;` used for all reads of arg0, f32 arg1, clean fxmix asserts. The target keeps arg0 in memory (sw a0,0x20; lbu 0x23) and has frame 0x20, arg1 at 0x24, spill of byte at 0x1c across the first fault_assert. Mine has frame 0x18 (a1 at 0x1c). Tried: unused pad locals (optimised away, no change); `s32 sp1C` and `s32 sp1C[2]` unused (no change); a split `idx = *home` local (no change or worse). Next step: find a 4-byte-larger frame that keeps the 0x1c spill, e.g. a used s32 local declared before home so that the spill lands at 0x1c and the frame becomes 0x20; also try a `s32 arg0_w = arg0` style local that is read after the first call.",
   "by": "api-claude-haiku-5-5-20",
@@ -17863,5 +17855,38 @@
   "score_before": 407,
   "score_after": 4,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:594defd645ac4794ee8d5b353d582b619b2391d73298d0082508ade1dc4b8e63"
+ },
+ {
+  "function": "func_8020178C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released for context budget. Same shape as func_80201448 (idx = arg0 & 0xFF compared against D_80280BFA, with an assert call and an element at D_80256DE4 + idx*0xB4). The brief's machine draft has a cast error (`*(f32*)` on a non-integral expression) and the __repair_home hack; write it fresh: f32 arg1 stored at element +0x70 after two float range asserts (`!(arg1 >= 0.0f)` -> assert \"volume >= 0.0f\", `!(arg1 <= 1.0f)` -> \"volume <= 1.0f\", file \"_aobj.c\" lines 0x178/0x179). Next step: compile a clean C with a s32 idx and the element pointer, then check the assert-reload stack shape as in func_80201448's notes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796615799.292039,
+  "score_before": 1435,
+  "score_after": 1435
+ },
+ {
+  "function": "func_8020178C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget); returning unchanged. Same shape as func_80201448: idx = arg0 & 0xFF compared with D_80280BFA (u16), an assert call with string args (\"emitId < AUD_NEMITTERS\", \"_aobj.c\", 0x176), then a store of the f32 arg1 at D_80256DE4 + idx*0xB4 + 0x70 under two range asserts (\"volume >= 0.0f\" line 0x178, \"volume <= 1.0f\" line 0x179). The machine draft's `__repair_home0` hack and the `*(f32*)` cast error should be dropped. Next step: write it with `f32 arg1` as a parameter, an s8/u8 idx local, and a struct with `f32 m70` at 0x70 inside a 0xB4-byte element, then compare the assert ordering.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689766.935728,
+  "score_before": 927,
+  "score_after": 927
+ },
+ {
+  "function": "func_8020178C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Same shape as func_80201448: idx = arg0 & 0xFF vs D_80280BFA (u16), assert call with string args, then f32 arg1 stored at D_80256DE4 + idx*0xB4 + 0x70 under range asserts. Next step: write it fresh with u8 idx and a typed struct pointer (no __repair_home hack), and check the frame size and idx spill against the target assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697962.0294342,
+  "score_before": 927,
+  "score_after": 927
+ },
+ {
+  "function": "func_8020178C",
+  "text": "Best score 60 (was 927). Key finding: arg0 is read as a byte at 0x23($sp) in the target, so the working form is `s32 temp; u8 *p = (u8 *)&arg0 + 3;` (address-taken arg, byte at +3). Remaining diff: target loads lhu D_80280BFA (v0) BEFORE lbu v1,0x23($sp); candidate loads the byte first (`temp = *p;` at top). Tried and worse: `temp = D_80280BFA; if (*p >= temp)` (175), `if (*p >= D_80280BFA)` without temp (615), pad locals (209/211/177). Stack frame now matches 0x20. Next step: find a source form where the D_80280BFA load precedes the byte load but a0 is still spilled at 0x20 and temp at 0x1c, e.g. try `temp = *p` placed after a dummy read of D_80280BFA, or compare via `(s32)*p < (s32)D_80280BFA` inline.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766705.9506292,
+  "score_before": 1361,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eda3b953dfb3dc4b50b8d8ce75ac0e0f429e955b22ec5e1e1fb9178f88a2d6d4"
  }
 ]
