@@ -9369,15 +9369,6 @@
   "score_after": 1025
  },
  {
-  "function": "func_802C8E54",
-  "text": "Stalled at score 333 (best candidate f26515e92c8369f1a68f). Frame now matches (f32 sp40[16] local, 0x80 frame). Remaining diffs: (1) regalloc in temp_fv1/temp_fv0 chain: target loads m20 into $f2 and computes f0=f2*f2, we load into f0 and compute f2=f0*f0; local repairs and reordering didn't flip it. (2) Tail call func_80205C7C: target is a0=0, a1..a3 = float BITS via mfc1 (int regs), then 3 float stack args (0x10 = B8*10, 0x14 = 10.0f, 0x18 = 2000.0f), so the callee's params 1..3 are integer-typed; the prototype s32(s32,s32,f32x6) puts a1 as zeroed extra arg. Tried: unprototyped/variadic (worse, 1935), (s32,f32x7) (extra move a1,0 remains). Next step: find a prototype where args 1-3 are 4-byte ints taking float bit patterns (e.g. s32 x4 then f32 x3) and a way to pass float bits without cvt (union/pun), then re-check the regalloc chain.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796645071.6479921,
-  "score_before": 347,
-  "score_after": 333,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f77215958ff1041a6d1b823fd02cdcbcb2dfa1f3d2394dadd13877f13aca9d6a"
- },
- {
   "function": "func_802CA660",
   "text": "Stalled. Target is a flat beq chain on a3 (no range check): order of compares is 8,4,2,1,0x2000,0x8000(ori),0x4000,0x10,0x20,0x800,0x400,0x200,0x100, each beq jumps to a block that does lui/addiu of the D_ address then b to a common tail calling func_8021E87C(arg1,arg2,var_s0) if non-NULL. Tried: nested-if form from draft (saved_best 2880, best so far, keep it); else-if chain in target order (7010, worse: IDO emits bne/bnel layout); switch with default (4060, slti range check emitted because switch form). Next step: restore saved_best and try reproducing the target beq chain with nested if(arg3 != K) guards in the target's case order, or a switch with exactly the same 13 cases ordered 8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100 with the var assignments as separate statements.",
   "by": "api-claude-haiku-5-5-20",
@@ -17888,5 +17879,22 @@
   "score_before": 1361,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eda3b953dfb3dc4b50b8d8ce75ac0e0f429e955b22ec5e1e1fb9178f88a2d6d4"
+ },
+ {
+  "function": "func_802C8E54",
+  "text": "Stalled at score 333 (best candidate f26515e92c8369f1a68f). Frame now matches (f32 sp40[16] local, 0x80 frame). Remaining diffs: (1) regalloc in temp_fv1/temp_fv0 chain: target loads m20 into $f2 and computes f0=f2*f2, we load into f0 and compute f2=f0*f0; local repairs and reordering didn't flip it. (2) Tail call func_80205C7C: target is a0=0, a1..a3 = float BITS via mfc1 (int regs), then 3 float stack args (0x10 = B8*10, 0x14 = 10.0f, 0x18 = 2000.0f), so the callee's params 1..3 are integer-typed; the prototype s32(s32,s32,f32x6) puts a1 as zeroed extra arg. Tried: unprototyped/variadic (worse, 1935), (s32,f32x7) (extra move a1,0 remains). Next step: find a prototype where args 1-3 are 4-byte ints taking float bit patterns (e.g. s32 x4 then f32 x3) and a way to pass float bits without cvt (union/pun), then re-check the regalloc chain.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796645071.6479921,
+  "score_before": 347,
+  "score_after": 333,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f77215958ff1041a6d1b823fd02cdcbcb2dfa1f3d2394dadd13877f13aca9d6a"
+ },
+ {
+  "function": "func_802C8E54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (context nearly used). Keep the best saved candidate (score 313, revision f26515e92c8369f1a68f) as the starting point, not the current draft. Remaining per the earlier handoff: f0/f2 register chain for m20 squared (target loads m20 into $f2 and computes f0=f2*f2); and the tail call to func_80205C7C needs float-bit arguments. Next step: compile the 313 revision and try the float-bit argument form for the tail call before reordering the squared term.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691611.6190112,
+  "score_before": 313,
+  "score_after": 313
  }
 ]

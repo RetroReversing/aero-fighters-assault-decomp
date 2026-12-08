@@ -1,6 +1,6 @@
 void copy_matrix(void *, void *);
 void func_8022A0D0(void *, f32, f32, f32);
-s32 func_80205C7C(s32, s32, f32, f32, f32, f32, f32, f32);
+s32 func_80205C7C(s32, f32, f32, f32, f32, f32, f32);
 f32 func_802CF808(f32 *, void *);
 s32 func_802D0154(void *, f32, s32);
 extern f32 D_80341FA4;
@@ -28,6 +28,6 @@ void func_802C8E54(void *arg0, void *arg1, f32 arg2) {
     func_802D0154(arg1, func_802CF808(sp40, arg1) + D_80341FA4, 0x78);
     if (((((Rec_func_802C8E54_arg0 *) arg0)->m95B4) == 0) && ((((Rec_func_802C8E54_arg0 *) arg0)->m20) < D_80341FA8)) {
         (((Rec_func_802C8E54_arg0 *) arg0)->m95B4) = 1U;
-        func_80205C7C(0, 0, D_80341FAC * 10.0f, D_80341FB0 * 10.0f, D_80341FB4 * 10.0f, D_80341FB8 * 10.0f, 10.0f, 2000.0f);
+        func_80205C7C(0, D_80341FAC * 10.0f, D_80341FB0 * 10.0f, D_80341FB4 * 10.0f, D_80341FB8 * 10.0f, 10.0f, 2000.0f);
     }
 }
