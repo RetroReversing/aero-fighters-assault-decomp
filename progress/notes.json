@@ -8117,14 +8117,6 @@
   "score_after": 1435
  },
  {
-  "function": "func_80201A18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released to end the session on context budget. Sibling of func_8020178C: idx = arg0 & 0xFF against D_80280BFA (assert \"emitId < AUD_NEMITTERS\", \"_aobj.c\", 0x1A1), element at D_80256DE4 + idx*0xB4, f32 arg1 stored at +0x74 after asserts \"pitch > 0.0f\" (0x1A3) and \"pitch <= 2.0f\" (0x1A4). The brief's draft has undefined-symbol and __repair hacks; write it fresh with the same shape as func_80201448 and check the stack reload of idx after the assert call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796615802.265325,
-  "score_before": 937,
-  "score_after": 937
- },
- {
   "function": "func_80201B0C",
   "text": "Best candidate 4e08ebc7b1a5cf2046d5 scores 409 (saved best; was 1347 with the old s32/&arg0 hack). Source: u8 arg0 with `u8 *home = &arg0;` used for all reads of arg0, f32 arg1, clean fxmix asserts. The target keeps arg0 in memory (sw a0,0x20; lbu 0x23) and has frame 0x20, arg1 at 0x24, spill of byte at 0x1c across the first fault_assert. Mine has frame 0x18 (a1 at 0x1c). Tried: unused pad locals (optimised away, no change); `s32 sp1C` and `s32 sp1C[2]` unused (no change); a split `idx = *home` local (no change or worse). Next step: find a 4-byte-larger frame that keeps the 0x1c spill, e.g. a used s32 local declared before home so that the spill lands at 0x1c and the frame becomes 0x20; also try a `s32 arg0_w = arg0` style local that is read after the first call.",
   "by": "api-claude-haiku-5-5-20",
@@ -17803,5 +17795,29 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d05edd440af5c23ba7684d7fbec8513378923aefe2e1beb836158fe1eb69042"
+ },
+ {
+  "function": "func_80201A18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released to end the session on context budget. Sibling of func_8020178C: idx = arg0 & 0xFF against D_80280BFA (assert \"emitId < AUD_NEMITTERS\", \"_aobj.c\", 0x1A1), element at D_80256DE4 + idx*0xB4, f32 arg1 stored at +0x74 after asserts \"pitch > 0.0f\" (0x1A3) and \"pitch <= 2.0f\" (0x1A4). The brief's draft has undefined-symbol and __repair hacks; write it fresh with the same shape as func_80201448 and check the stack reload of idx after the assert call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796615802.265325,
+  "score_before": 937,
+  "score_after": 937
+ },
+ {
+  "function": "func_80201A18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget); returning unchanged. Sibling of func_8020178C and func_80201448: idx = (u8)arg0 against D_80280BFA (u16) with the assert \"emitId < AUD_NEMITTERS\" (line 0x1A1), then f32 arg1 stored at element +0x74 after \"pitch > 0.0f\" (0x1A3) and \"pitch <= 2.0f\" (0x1A4). The shared fix from func_8020178C applies: drop the __repair_home0 hack and the sp1C copy, use `f32 arg1` and a 0xB4-byte element struct. Next step: write it fresh and check the assert ordering against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689774.14223,
+  "score_before": 380,
+  "score_after": 380
+ },
+ {
+  "function": "func_80201A18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Sibling of func_8020178C / func_80201448 (idx = (u8)arg0 vs D_80280BFA, assert with \"emitId < AUD_NEMITTERS\" line 0x1A1, then f32 arg1 stored at element +0x74 after pitch asserts). Next step: write fresh with u8 idx, a typed element pointer, and no __repair_home hack; match the frame and idx spill to the target first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697964.545815,
+  "score_before": 380,
+  "score_after": 380
  }
 ]
