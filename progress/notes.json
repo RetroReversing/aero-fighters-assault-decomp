@@ -4317,15 +4317,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
-  "function": "func_8031ABE4",
-  "text": "Saved best 115 (autopilot form) remains better than anything I got. My rewrite with `s16 n = D_80348BC2` local, do-while-free goto loop, and `(&D_80348BC8)[n]` reached 510 (revision 147cef7b9c10f20854f9). Remaining diffs: IDO loads D_80348BC2 into a2 but target uses a2 as the address base and a1 for the count (so the lh result lives in a1, address in a2); the target also does mtc1 a1->f12 before the lh, and the early-return branch layout is `bnez $at` to the append path. Tried: declaring n as s32 (1015 worse), reversing comparison (no change), named `n` with two gotos (6340 first attempt). Next step: keep the 115 saved form and attack only the arg1 mtc1 placement (move `f32 f = arg1` use before the first D_80348BC2 read) or try an explicit `s16 *cnt = &D_80348BC2;` pointer so the lh uses cnt and lui/addiu are on a2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796594935.645375,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:430af24c26b5ccf09138ce243ed700081633b620e9ba998cc5838ef92d8cf43b"
- },
- {
   "function": "func_80301D60",
   "text": "Best 580 (saved_best 8a5fa36ec92841c1c645): for-loop with u8 i, `if (arg0[0x2020] != 0xFF) { for (i=0;i<0xFF;i++){ v=*(s32*)(arg0+(i<<5)+0x18); if (v>=0 && (f32)v<D_80345804){arg0[0x2020]=i;return;} } arg0[0x2020]=0xFF; }`. Remaining diff is register allocation: target keeps loop index in $v1 and loads D_80345804 via $at into $f0 before the loop (lui $at + lwc1 $f0 before the do body); candidate puts index in $v0 and loads the float inside the loop. Tried: do-while with u8 i (585), s32 i (880, worse, lui into $a0). Next step: try hoisting a local `f32 f = D_80345804;` before the loop, or compare the loop via try_local_repairs on saved_best.",
   "by": "api-claude-haiku-5-5-20",
@@ -16596,14 +16587,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
-  "function": "func_8031ABE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. Saved best 115 (autopilot form) is retained; the prior agent's 510 rewrite is not better. Next step: start from the saved best and fix the a1/a2 register roles for the D_80348BC2 load.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674629.218648,
-  "score_before": 115,
-  "score_after": 115
- },
- {
   "function": "func_80301D60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. Saved best 580 under its own profile (saved_best 8a5fa36ec928); the ido-5.3 -O2 profile scored 120 on the candidate C but was not verified exact. Next step: try_compiler with ido-5.3 -O2 on the saved best, then fix the loop register allocation (target keeps the index in $v1 and loads D_80345804 into $f0 before the loop).",
   "by": "api-claude-haiku-5-5-20",
@@ -17975,5 +17958,55 @@
   "score_before": 215,
   "score_after": 215,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:43ad97c6450e4ed8aef4d4d28446e66868a95195de697f17120299a4ca006318"
+ },
+ {
+  "function": "func_8031ABE4",
+  "text": "Saved best 115 (autopilot form) remains better than anything I got. My rewrite with `s16 n = D_80348BC2` local, do-while-free goto loop, and `(&D_80348BC8)[n]` reached 510 (revision 147cef7b9c10f20854f9). Remaining diffs: IDO loads D_80348BC2 into a2 but target uses a2 as the address base and a1 for the count (so the lh result lives in a1, address in a2); the target also does mtc1 a1->f12 before the lh, and the early-return branch layout is `bnez $at` to the append path. Tried: declaring n as s32 (1015 worse), reversing comparison (no change), named `n` with two gotos (6340 first attempt). Next step: keep the 115 saved form and attack only the arg1 mtc1 placement (move `f32 f = arg1` use before the first D_80348BC2 read) or try an explicit `s16 *cnt = &D_80348BC2;` pointer so the lh uses cnt and lui/addiu are on a2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796594935.645375,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:430af24c26b5ccf09138ce243ed700081633b620e9ba998cc5838ef92d8cf43b"
+ },
+ {
+  "function": "func_8031ABE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. Saved best 115 (autopilot form) is retained; the prior agent's 510 rewrite is not better. Next step: start from the saved best and fix the a1/a2 register roles for the D_80348BC2 load.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674629.218648,
+  "score_before": 115,
+  "score_after": 115
+ },
+ {
+  "function": "func_8031ABE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). Keep the saved best (115). Next step: start from the saved best and fix the a1/a2 register roles for the D_80348BC2 load, as the previous handoff suggests.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676262.7190888,
+  "score_before": 115,
+  "score_after": 115
+ },
+ {
+  "function": "func_8031ABE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Keep saved best 115. Next step: start from the saved best and fix the a1/a2 register roles for the D_80348BC2 load, as the previous handoff suggests.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677922.090533,
+  "score_before": 115,
+  "score_after": 115
+ },
+ {
+  "function": "func_8031ABE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used); released so the claim is not held. Saved best 115 kept. Next step: from the saved best, fix the a1/a2 register roles for the D_80348BC2 load as the earlier handoff suggests, and check with one compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796679727.860374,
+  "score_before": 115,
+  "score_after": 115
+ },
+ {
+  "function": "func_8031ABE4",
+  "text": "Best 115 (rev 7bbe883d3c9600ad60eb): arg1 is passed in a1 as bits (mtc1 $a1,$f12 later), the call passes f12=arg1, a0=&D_8032BE74, a1=count, a2=&D_80348BC2. The remaining diff is register roles: candidate puts &D_80348BC2 in a3 and count in a2, target has address in a2 and count in a1 (lh a1,(a2) right after lui/addiu a2, before mtc1). Tried: local `s16 *cnt = &D_80348BC2` with *cnt everywhere -> 2185 (worse, reloads count). Not tried yet: variants of the `if (D_80348BC2 > 0)` form (0 < x), (s16*) cast in the call. Next step: from rev 7bbe883d3c9600ad60eb compile_variants with those small patches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773204.6048179,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:430af24c26b5ccf09138ce243ed700081633b620e9ba998cc5838ef92d8cf43b"
  }
 ]
