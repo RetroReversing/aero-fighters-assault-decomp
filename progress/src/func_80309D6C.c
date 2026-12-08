@@ -1,4 +1,4 @@
-s32 func_8021CEF8(s32, s32, f32, f64, s32);
+s32 func_8021CEF8(s32, s32, f64, s32);
 s32 func_8021D228(s32, s32, f32 *, s32);
 s32 func_8021F35C(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8021F4E4();
@@ -18,12 +18,14 @@ void func_80309D6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
   s32 temp_t6;
   f32 sp38;
   s32 sp3C;
-  temp_t6 = *((s32 *) (((char *) D_8032AA74) + 0x7168));
+  void *temp_v0;
+  temp_v0 = D_8032AA74;
+  temp_t6 = *((s32 *) (((char *) temp_v0) + 0x7168));
   sp3C = temp_t6;
   if (temp_t6 >= 0)
   {
     func_8021D228(temp_t6, 3, &sp38, 0);
-    func_8021CEF8(sp3C, 3, 0.0f, 0.0, 0);
+    func_8021CEF8(sp3C, 3, 0.0, 0);
   }
   func_8022331C();
   math_mtx4Identity(sp40);
@@ -40,9 +42,8 @@ void func_80309D6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
   func_8021FCD0();
   func_802230E4();
   func_8022337C();
-  if (sp3C >= (0 & 0xFFu))
+  if (sp3C >= 0)
   {
-    func_8021CEF8(sp3C, 3, 0.0, (f64) sp38, 0);
+    func_8021CEF8(sp3C, 3, (f64) sp38, 0);
   }
 }
-
