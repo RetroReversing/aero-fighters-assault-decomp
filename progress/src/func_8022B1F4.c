@@ -10,21 +10,19 @@ typedef struct {
 } Range;
 
 void func_8022B1F4(void) {
-    Range *base;
     u32 i;
     u32 j;
     s32 n;
 
-    base = (Range *) D_80275E80;
     i = 0;
     if (D_80275E70 > 0) {
         do {
             j = 0;
             if (D_80275E70 > 0) {
                 for (;;) {
-                    if (i != j && base[j].a < base[i].b && base[i].a < base[j].b) {
+                    if (i != j && ((Range *) D_80275E80)[j].a < ((Range *) D_80275E80)[i].b && ((Range *) D_80275E80)[i].a < ((Range *) D_80275E80)[j].b) {
                         func_80231A24(D_80253F70, i, j);
-                        func_80231A24(D_80253FA4, base[i].a, base[i].b, base[j].a, base[j].b);
+                        func_80231A24(D_80253FA4, ((Range *) D_80275E80)[i].a, ((Range *) D_80275E80)[i].b, ((Range *) D_80275E80)[j].a, ((Range *) D_80275E80)[j].b);
                         break;
                     }
                     j++;

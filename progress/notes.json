@@ -8258,15 +8258,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e7c1d48b36f3d6c3bf5cdccb60bb6f962fb92d79438013dc2b533a63d2d6c002"
  },
  {
-  "function": "func_8022B1F4",
-  "text": "Not matched. Best 50 (99.2%), revision 02ba16b9d47deff27d87. Source: `Range {u32 a; u32 b;}` with base=(Range*)D_80275E80; `i`, `j` u32; outer do/while on i < D_80275E70 guarded by if (D_80275E70 > 0); inner `if (D_80275E70 > 0) for(;;)` with j++ and `if ((s32)j >= D_80275E70) break;`, condition `i != j && base[j].a < base[i].b && base[i].a < base[j].b`, then two func_80231A24 calls and break. Remaining diff is only register allocation of the two element pointers: target has s1 = &base[j] (addu s1,s2,t7 with t7 = i*8) and s0 = &base[i]... i.e. the pointer for base[i] is s1 and base[j] is s0 in the target's loads (lw t8,(s0) = base[j].a). Ours has them swapped. Tried: named Range *pi/pj locals in both orders: score 110 (worse). Next step: swap the roles of i and j in the index expressions (write base[i] via a pointer computed from j-major ordering) or rename so the first-compared element is the one at s1, e.g. compare `base[i].a < base[j].b` order changes. Also the first-iteration init in the target uses s3 for i (move s3,zero) and s2 for base, which matches ours.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796637773.740153,
-  "score_before": 404,
-  "score_after": 50,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4941819398303dbc2b41becf935f3184ef863754cf9fe12c8b5c67b0387cec4a"
- },
- {
   "function": "func_8022FBDC",
   "text": "Not matched. Best 277 (saved_best, revision 97f4e29a629792aaf823): the m2c-style aligned-pointer walk (temp_v1=((var_v1+3)&~3), temp_v1_2=temp_v1+4, case 1/2/3 each re-align). Frame is 0x20 in target, ours 0x18: arg0..arg3 stored at 0x20..0x2C. Rewrite with a `for(;;) switch` over `*ap++` scored 2098 (worse; target re-aligns the pointer per op). local_repairs on saved: variant 5 (call-arity change) 587, variant 1 (split var_v1_2) 1987, others equal 277. Next step: keep the aligned-walk form and find a used local that forces frame 0x20 (e.g. declare temp_v1_5 and use it in case 3 as a copy), then re-check the case-3 register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -17658,5 +17649,14 @@
   "score_before": 421,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e100f0ab7eebef9ff939b7eda687cd4b27c8b4ee729c571af1cc5c1c8812926f"
+ },
+ {
+  "function": "func_8022B1F4",
+  "text": "Not matched. Best 50 (99.2%), revision 02ba16b9d47deff27d87. Source: `Range {u32 a; u32 b;}` with base=(Range*)D_80275E80; `i`, `j` u32; outer do/while on i < D_80275E70 guarded by if (D_80275E70 > 0); inner `if (D_80275E70 > 0) for(;;)` with j++ and `if ((s32)j >= D_80275E70) break;`, condition `i != j && base[j].a < base[i].b && base[i].a < base[j].b`, then two func_80231A24 calls and break. Remaining diff is only register allocation of the two element pointers: target has s1 = &base[j] (addu s1,s2,t7 with t7 = i*8) and s0 = &base[i]... i.e. the pointer for base[i] is s1 and base[j] is s0 in the target's loads (lw t8,(s0) = base[j].a). Ours has them swapped. Tried: named Range *pi/pj locals in both orders: score 110 (worse). Next step: swap the roles of i and j in the index expressions (write base[i] via a pointer computed from j-major ordering) or rename so the first-compared element is the one at s1, e.g. compare `base[i].a < base[j].b` order changes. Also the first-iteration init in the target uses s3 for i (move s3,zero) and s2 for base, which matches ours.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796637773.740153,
+  "score_before": 404,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4941819398303dbc2b41becf935f3184ef863754cf9fe12c8b5c67b0387cec4a"
  }
 ]
