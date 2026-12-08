@@ -7607,15 +7607,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:717a2824e46eb77e4df58be1c31b74dc1485d0c212466ce0ad16e22c8f193c6d"
  },
  {
-  "function": "func_80228EB0",
-  "text": "Best 100 at rev 39b21576f9f276f4df37. Signature: void f(void *arg0, s32 dummy, Pair8 arg1 /*a2:a3 struct {s32 a,b}*/, s32 arg4..arg17) where the 8-byte struct arg lands in a2/a3 and args 4.. are stack 0x10+ (target stores: a2->8(sp), a3->0xc(sp) spills, then [0]=a2, [4]=a3 via reload, then [8..]=stack 0x10.. ->[8..0x3c]). Stores: ((s32*)arg0)[0]=arg1.a; [1]=arg1.b; then [2..15]=arg4..arg17 as s32. Remaining diff: one extra spill 'sw $a1,4($sp)' from the unused dummy param (no other diff). Tried: void* dummy/ f32 / s64 dummy (worse), *(Pair8*)arg0 = arg1 (648), u64 param (590/830), no dummy (965/ args shift). Next step: find a way to keep a2:a3 pair without spilling a1 (e.g., a different unused-param type or a dummy that is a1-aliased struct), or check whether the target's a1 spill absent suggests arg1 is a pointer-sized value used by an earlier path.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796612727.537812,
-  "score_before": 421,
-  "score_after": 100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e100f0ab7eebef9ff939b7eda687cd4b27c8b4ee729c571af1cc5c1c8812926f"
- },
- {
   "function": "func_8020802C",
   "text": "Not matched. My simple float-loop rewrite (rev a21d9ce42a78) scored 7290: target is a loop of up to 5 iterations with index u16 (addiu v0,1; andi t7,v0,0xffff; slti at,t7,5), stride 12 via multu/mflo, and f32 params arriving in a1/a2/a3 (mtc1 $a1,$f12; mtc1 $a3,$f20; mtc1 $a2,$f14), so params are passed as ints and converted; sum = p0*a1 + p1*a2 + p2*a3 + a4 with return 0 if sum<0 (c.lt.s vs 0.0f), returns index on early exit (or $v0,$t7) and 1 at end. Next step: start from the m2c draft's structure (typedef record of 3 floats, u16 index, temp_t7 = (i+1)&0xFFFF, return var_v0 on negative) and fix param types so mtc1 order matches, then check register assignment.",
   "by": "api-claude-haiku-5-5-20",
@@ -17658,5 +17649,14 @@
   "score_before": 4070,
   "score_after": 564,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24237e77353629d94a520cdeebfe0ccf420de1b02d192521a5b23bca5ff80021"
+ },
+ {
+  "function": "func_80228EB0",
+  "text": "Best 100 at rev 39b21576f9f276f4df37. Signature: void f(void *arg0, s32 dummy, Pair8 arg1 /*a2:a3 struct {s32 a,b}*/, s32 arg4..arg17) where the 8-byte struct arg lands in a2/a3 and args 4.. are stack 0x10+ (target stores: a2->8(sp), a3->0xc(sp) spills, then [0]=a2, [4]=a3 via reload, then [8..]=stack 0x10.. ->[8..0x3c]). Stores: ((s32*)arg0)[0]=arg1.a; [1]=arg1.b; then [2..15]=arg4..arg17 as s32. Remaining diff: one extra spill 'sw $a1,4($sp)' from the unused dummy param (no other diff). Tried: void* dummy/ f32 / s64 dummy (worse), *(Pair8*)arg0 = arg1 (648), u64 param (590/830), no dummy (965/ args shift). Next step: find a way to keep a2:a3 pair without spilling a1 (e.g., a different unused-param type or a dummy that is a1-aliased struct), or check whether the target's a1 spill absent suggests arg1 is a pointer-sized value used by an earlier path.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796612727.537812,
+  "score_before": 421,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e100f0ab7eebef9ff939b7eda687cd4b27c8b4ee729c571af1cc5c1c8812926f"
  }
 ]
