@@ -4659,15 +4659,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f1909a1446b2e59cab92333a06b6cb455b1d6298888b7922fc8f338e00896510"
  },
  {
-  "function": "func_802956FC",
-  "text": "Not matched (best saved 830; current 910). Layout learned from target: func_80320CFC(arg0,arg1) first; then `if (arg1 != 0) { if (arg1 != 1) {} }` as the non-zero branch (returns, no-op); else branch reads h(arg0+0x80): v0==1 -> func_80287C54(arg0->F0, 0, arg0) placed at the END (beq v0,at with delay `move a1,zero`, jumping forward); v0==2 -> func_8021BAE0(arg0->4); arg0->4=0xFFFF (beql, delay `lw a0,4(a2)`), then `b` return. Tried: plain if/else-if chains (1625/1440/910), the `!=1` nested form (830, best), `return` after call (variants no better). The compiler keeps emitting bnel/beql where the target has beq/beql with the call-1 block far away; the `addiu at,1`-first and `move a1,zero` in the delay slot are the key. Next step: try the nested form `if (temp_v0 != 1) { if (temp_v0 != 2) return; ...; return; } call80287C54` with the 2-branch using `== 2` ordering, or try_local_repairs(branch_orientation) on the 830 revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796599207.340896,
-  "score_before": 1195,
-  "score_after": 830,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2363c72137a5212903a3518f2746b6d372b9926ef628075732e24e99f42c0a79"
- },
- {
   "function": "func_802BF76C",
   "text": "Best 120 (same shape/mismatch as sibling func_8029206C): target prologue `addiu sp; sw s0; or s0,a0; bnez a0,.Lskip; sw ra,0x1C(sp)` i.e. ra save sits in the bnez delay slot; ours hoists sw ra before the bnez. Tried: temp_v0 OR form (120), `(var_s0=Malloc)!=NULL` (120), negated-and form (120), early-return form (worse, 880+). try_local_repairs families had nothing untried. Next step: find a form where the ra store is scheduled after the branch, possibly by making the Malloc path call-free before the branch or by declaring var_s0 as the only local.",
   "by": "api-claude-haiku-5-5-20",
@@ -18424,5 +18415,47 @@
   "created_at": 1796801860.47648,
   "score_before": 475,
   "score_after": 475
+ },
+ {
+  "function": "func_802956FC",
+  "text": "Not matched (best saved 830; current 910). Layout learned from target: func_80320CFC(arg0,arg1) first; then `if (arg1 != 0) { if (arg1 != 1) {} }` as the non-zero branch (returns, no-op); else branch reads h(arg0+0x80): v0==1 -> func_80287C54(arg0->F0, 0, arg0) placed at the END (beq v0,at with delay `move a1,zero`, jumping forward); v0==2 -> func_8021BAE0(arg0->4); arg0->4=0xFFFF (beql, delay `lw a0,4(a2)`), then `b` return. Tried: plain if/else-if chains (1625/1440/910), the `!=1` nested form (830, best), `return` after call (variants no better). The compiler keeps emitting bnel/beql where the target has beq/beql with the call-1 block far away; the `addiu at,1`-first and `move a1,zero` in the delay slot are the key. Next step: try the nested form `if (temp_v0 != 1) { if (temp_v0 != 2) return; ...; return; } call80287C54` with the 2-branch using `== 2` ordering, or try_local_repairs(branch_orientation) on the 830 revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796599207.340896,
+  "score_before": 1195,
+  "score_after": 830,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2363c72137a5212903a3518f2746b6d372b9926ef628075732e24e99f42c0a79"
+ },
+ {
+  "function": "func_802956FC",
+  "text": "Best 830 at revision 62e9454121c1f3026c3e (u8 arg1 signature; func_80320CFC(arg0,arg1) first; `if (arg1 != 0) return;` branch; else-branch on temp=arg0->0x80 with ==2 block (func_8021BAE0(arg0->4); arg0->4=0xFFFF) and ==1 block (func_80287C54(arg0->0xF0,0,arg0))). Target layout: the ==1 block is placed AFTER the ==2 block at the end of the function (beq to it with delay `move a1,zero`), and the ==2 block uses beql with lw a0,4(a2) in its delay slot; ours still has a 'b .L7c' extra and the wrong branch sense. Also the spill layout (sw a1 at 0x1C, lbu from 0x1F, frame 0x18) is not reproduced: the u8 signature already gives frame 0x18. Tried: s32 arg1 with (u8) casts (1831, stack-size mismatch), reorder of the 1/2 blocks (830 vs 910). Next step: try `if (temp==1) {...} else if (temp==2) {...}` with the 1-block on the else side, or put the 1-block last with a trailing return, to reproduce the beq-forward layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796684180.273015,
+  "score_before": 830,
+  "score_after": 830,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2363c72137a5212903a3518f2746b6d372b9926ef628075732e24e99f42c0a79"
+ },
+ {
+  "function": "func_802956FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; saved best 830 (rev 62e9454121c1f3026c3e) stands. Layout per the handoff: func_80320CFC(arg0,arg1) first; the ==1 block is emitted at the end of the function (beq with delay move a1,zero), the ==2 block precedes it. Next step: reproduce that block order by putting the ==1 call in the last branch of the else-chain, and check the ==2 store (0xFFFF) order against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697168.533538,
+  "score_before": 830,
+  "score_after": 830
+ },
+ {
+  "function": "func_802956FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session; saved best 830 (rev 62e9454121c1f3026c3e) stands. Layout note from the handoff: the ==1 block must come after the ==2 block at the end of the function (beq with delay move a1,zero). Next step: reorder the else-branch so the func_80287C54 call is the last branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765685.4222631,
+  "score_before": 830,
+  "score_after": 830
+ },
+ {
+  "function": "func_802956FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Existing handoff stands: best 830 (rev 62e9454121c1f3026c3e). Layout: func_80320CFC(arg0,arg1) first; the ==1 block (func_80287C54 call) must be emitted last (beq with delay move a1,zero), the ==2 block before it. Next step: rewrite the else branch so the func_80287C54 call is the final branch, and check the ==2 block's func_8021BAE0 call ordering with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796777910.181483,
+  "score_before": 830,
+  "score_after": 830
  }
 ]
