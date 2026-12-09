@@ -7650,15 +7650,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
  },
  {
-  "function": "func_8021BAE0",
-  "text": "Not matched. Target: func(arg0) with a2 = arg0 kept live (move a2,a0 at entry) and the 3-arg-looking calls func_80231A24(D_802533F4, arg0, arg0) / (D_80253410, arg0, arg0) (a2 is not written, so the callee's 3rd arg is just arg0 already in a2); func_8021ACB0 gets a1=0xFFFF (ori before the bnez, dead on the other path). Best 442 at 5f1219ade2b967fc25ee used 2-arg func_80231A24(ptr,arg0) and sp1C=temp_v0; frame 0x28 vs target 0x20 (target spills temp at 0x1c). 3-arg prototypes with func_8021ACB0(arg0,0xFFFF) scored 532 (extra move a3 copies). Dropping sp1C gave 532 with spill at 0x18. Next step: keep 5f1219 shape, but change the frame by making temp_v0 the only local (no sp1C) and call func_8021ACB0 with (arg0, 0xFFFF) while keeping arg0 copy in a2 (declare s32 a2 = arg0 used in the calls).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796613470.1606631,
-  "score_before": 287,
-  "score_after": 287,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6202eeb959822b9b9af680601c74d14f3d79a7703c137419c941a8ba4e8a0a14"
- },
- {
   "function": "func_8022FE90",
   "text": "Not matched; saved best stays 501 (other revision). Facts from target: 2-arg signature (a0 unused, arg1 = a1), frame 0x18, ra at 0x14, arg1 spilled to 0x1c across func_8022FB4C() call (jal in first slot, sw a1 in delay). If v0 == NULL return; if arg1 == 0xFFFF then sh a1,0(v0) (store on fallthrough of bne). Otherwise: temp_a0 = *(s32*)(D_8024E710+0x1C); temp_v1 = temp_a0[arg1]; lhu t1 = *temp_v0 is executed (in bnel delay) before the v1==0 test; if v1==0 call func_80231A24(&D_80254B4C, arg1) return; then compare byte at (*(s32*)(v1+8))+4 with byte at (*(s32*)(temp_a0[t1]) +8)+4; if differ call func_80231A24(&D_80254B74, arg1) return; else sh arg1. Attempts with the t1 load placed before/after the v1 test and arg0 signature variants scored 1671-1960 (worse than 501). Next step: write the else-path as a separate pointer local (s32 p = *(s32*)(temp_a0 + t1*4)) computed after the v1 test, and check the 0xFFFF path first with a single shared sh.",
   "by": "api-claude-haiku-5-5-20",
@@ -18154,5 +18145,32 @@
   "score_before": 560,
   "score_after": 505,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:81a27fe36e616edd5b46db9a1c8b7a13f30b490cdc3aa256499d354e5bbc2fe3"
+ },
+ {
+  "function": "func_8021BAE0",
+  "text": "Not matched. Target: func(arg0) with a2 = arg0 kept live (move a2,a0 at entry) and the 3-arg-looking calls func_80231A24(D_802533F4, arg0, arg0) / (D_80253410, arg0, arg0) (a2 is not written, so the callee's 3rd arg is just arg0 already in a2); func_8021ACB0 gets a1=0xFFFF (ori before the bnez, dead on the other path). Best 442 at 5f1219ade2b967fc25ee used 2-arg func_80231A24(ptr,arg0) and sp1C=temp_v0; frame 0x28 vs target 0x20 (target spills temp at 0x1c). 3-arg prototypes with func_8021ACB0(arg0,0xFFFF) scored 532 (extra move a3 copies). Dropping sp1C gave 532 with spill at 0x18. Next step: keep 5f1219 shape, but change the frame by making temp_v0 the only local (no sp1C) and call func_8021ACB0 with (arg0, 0xFFFF) while keeping arg0 copy in a2 (declare s32 a2 = arg0 used in the calls).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796613470.1606631,
+  "score_before": 287,
+  "score_after": 287,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6202eeb959822b9b9af680601c74d14f3d79a7703c137419c941a8ba4e8a0a14"
+ },
+ {
+  "function": "func_8021BAE0",
+  "text": "Not matched. Best saved remains 287 (rev 19afcc61254275c5bbde, 2-arg calls, frame 0x28). Best scoring current: 5ad3a940d188a2346248 at 532 (no sp1C local, `func_80231A24(D_802533F4, arg0, arg0)`, `func_8021ACB0(arg0, 0xFFFF)`, `func_80231A24()` unprototyped). That one gets the 0x20 frame right, but the target copies arg0 into $a2 at entry (`or $a2,$a0,0` in the slt delay slot) and uses $a2 for the 3rd arg and the temp; the candidate uses $a3 instead. Also the target keeps temp (x36) spilled at 0x1C; ours lands at 0x18. Tried: adding a 1-arg/2-arg variant of func_8021ACB0 (567/442), arg0_in copy (289), u8* pointer (lbu fix needed), sp1C kept with a 3-arg call (0x28 frame, 532-732). Next step: force arg0 into a2 by making the 3rd call argument the only use of arg0 after the test, e.g. a local `s32 a2 = arg0;` declared after the bounds check, and keep sp1C declared AFTER temp_v0 so the spill lands at 0x1C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688800.8263109,
+  "score_before": 287,
+  "score_after": 287,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6202eeb959822b9b9af680601c74d14f3d79a7703c137419c941a8ba4e8a0a14"
+ },
+ {
+  "function": "func_8021BAE0",
+  "text": "Best 132 (rev 44a486b87c3bb34a10ed): s32 func_8021ACB0(s32,s32) called as func_8021ACB0(arg0, 0xFFFF) (this gave the big drop 287->132); sp1C=temp_v0 spill; func_80231A24 unprototyped. Remaining: frame 0x28 vs target 0x20 (drops with sp1C removed? no: removing sp1C gave 132 still), and register: target keeps arg0 in $a2 (move a2,a0 in slt delay slot) and uses a2 for the 3-arg call and the sll/addu index; ours uses a3 (because the 4th-ish temp). Tried: dropping sp1C (still 132, same frame 0x28). Next step: make arg0 be the third argument by writing func_80231A24(D_802533F4, arg0, arg0) after introducing a dummy copy `s32 a2v = arg0;` declared before temp_v0, or move the `temp_v0 = arg0*0x24` after the first if so the register allocator gives a2 to arg0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780276.802903,
+  "score_before": 287,
+  "score_after": 132,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6202eeb959822b9b9af680601c74d14f3d79a7703c137419c941a8ba4e8a0a14"
  }
 ]
