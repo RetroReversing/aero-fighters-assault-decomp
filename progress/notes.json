@@ -8752,14 +8752,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
  },
  {
-  "function": "func_80319024",
-  "text": "Not yet measured. My first full C (m2c draft cleaned up, last revision a6991418d49f5b8d9b60) failed to compile: pointer arithmetic on s16 offsets must go through (u8 *) casts, e.g. `(u8 *)arg0 + *(s16 *)(temp_v0 + 0xC0)` and the indirect calls `(*(s32 *)(temp_v0_2 + 0x94))` with the callee taking (void *). Fix those casts, then compile to see the first mismatch. Also the target's arg2 is passed twice to func_80316B10 (the draft shows arg2 twice, check against the asm); the float compare on +0x50 and the 0x4C update are the main structure to verify.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796639486.12467,
-  "score_before": 1481,
-  "score_after": 1481
- },
- {
   "function": "func_8031FD00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started; ending the session for capacity. Draft is an allocator-style init (SystemHeap_Malloc on null, then many s16/f32 field stores and indirect calls through the vtable at +0xB0). Its C is still m2c-style M2C_FIELD macros, which do not compile as written. Next step: rewrite field accesses as *(s16 *)((u8 *)var_s0 + off) and the indirect calls as ((void (*)(void *, s32))(*(s32 *)(temp_s1 + 0x54)))(...), then check the vtable-call register order against the target. The ido-7.1 -O3 variant reportedly scores 5434 vs 5654 for -O2, not an exact match.",
   "by": "api-claude-haiku-5-5-20",
@@ -20421,15 +20413,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
  },
  {
-  "function": "func_80319024",
-  "text": "Not matched. Best 543 (revision 445cb4a2ef16fedbcfc4; clean C, all control flow and calls right; 16 diff rows). Remaining diff: frame is 0x30 but target is 0x28. Locals sp24/sp20 sit 8 bytes too high (target sp20 at 0x20, sp24 at 0x24, ra 0x1c, s0 0x18, a3 home 0x34); something of 8 bytes is allocated below the locals. Removing the f64 temp_fv1 local (inlining the f64 product) did not change the frame. Also target loads field 0x4C into $f18 for the second reload while ours uses mtc1 $zero,$f0 (compare-with-zero register order), and the arg4 byte is read at 0x3b($sp) in target vs 0x43 ours (same frame cause). Tried: try_local_repairs (branch_orientation, reload_temp_inline, call_arity, narrow_widening, statement_into_next_block, in_struct_rmw_hoist: none better); declaration reorder of temp_v0/temp_v1/temp_v0_2 (no change). Next step: check whether the indirect call through the 0xC4 function pointer at 0x1A0/0xD8 needs an extra 8-byte stack temp (try a non-void function-pointer type with f32 arg passed in a stack slot), or look at how func_80316B10's f32 return is stored.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691152.168792,
-  "score_before": 781,
-  "score_after": 543,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7b682bfff1a8463773535429f54bcde838c4508c9f59a0b77c6fa541cd42f4f4"
- },
- {
   "function": "func_8031FD00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet; released for session capacity. Draft uses M2C_FIELD macros that do not compile. Rewrite field accesses as *(s16 *)((u8 *)var + off) and indirect calls through the vtable at +0xB0 with casts to (void (*)(void *, ...)). The `(arg0 != NULL) || (temp = SystemHeap_Malloc(0x1DC))` idiom from the share proposals applies here. Next step: compile the cleaned C once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -29222,15 +29205,6 @@
   "created_at": 1796782429.3018959,
   "score_before": 30,
   "score_after": 30
- },
- {
-  "function": "func_80319024",
-  "text": "Not matched; best 543 (revision 445cb4a2ef16fedbcfc4, also 777cc8e188478a35cd6f in this session). Control flow and calls match. Remaining diff: frame 0x30 vs target 0x28 (target: ra 0x1c, s0 0x18, sp20 0x20, sp24 0x24, a3 home 0x34, arg4 at 0x3b). Tried this session without change in frame size: inlining temp_fv1 f64 product (variant still 0x30), dropping temp_fv1 entirely, reordering local declarations (sp20/sp24, temp_v0 order), extra unused s32 local, reversed temp_fv0/var_fa0 assignment (all 543 or worse 546). Also target has lwc1 $f18,0x4c(s0) re-loads where candidate uses mtc1 $zero,$f0 (the &&-with-0x4c/zero comparison is scheduled differently). Next step: find which local causes the extra 8 bytes below sp20/sp24 (try removing temp_v0_2 / temp_v1 locals, or moving arg4 use before the first call), not the declaration order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782482.599922,
-  "score_before": 543,
-  "score_after": 543,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7b682bfff1a8463773535429f54bcde838c4508c9f59a0b77c6fa541cd42f4f4"
  },
  {
   "function": "func_8031FD00",
@@ -38379,14 +38353,6 @@
   "score_after": 664
  },
  {
-  "function": "func_80319024",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget, ending). Carried over: best 445cb4a2ef16fedbcfc4 (score 543): control flow and calls match; only frame differs (0x30 vs target 0x28). Target: ra 0x1c, s0 0x18, sp20 0x20, sp24 0x24, a3 home 0x34, arg4 at 0x3b. Next step: remove one 4-byte-or-more local (e.g. the f64 temp_fv1 scope into an inner block) so the locals fit in 0x28 total, or make sp24 an s32 declared after sp20 to shift its slot to 0x24.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808565.750675,
-  "score_before": 543,
-  "score_after": 543
- },
- {
   "function": "func_80303EEC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget, ending). Carried over: best revision 3835e069d562e6f8f578 saved 520 (5-arg with unused f32 a3), earlier 1179 with 4 args (u8 *arg3). Target frame 0x58, only s0 saved (s0 at 0x40, f20 at 0x38, ra 0x44), arg3 home at 0x64($sp) reloaded before each use (lw $a2,0x64 before the 0x1A0 load; lw $a0,0x64 before func_80318D84/func_80318C1C). Next step: 4-arg signature with arg3 as a real local copy kept live across calls (not a fresh cast each time), then check frame 0x58.",
   "by": "api-claude-haiku-5-5-20",
@@ -38633,15 +38599,6 @@
   "score_before": 1885,
   "score_after": 1885,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:351245727453eeff13ef611ce3f813f226ab5e8390aef63176a480dccbdfbc61"
- },
- {
-  "function": "func_80319024",
-  "text": "Best rev 445cb4a2ef16fedbcfc4 (score 543): control flow and calls match; frame is 0x30 vs target 0x28. Target layout: sw ra 0x1c, s0 0x18, sp20(f32) 0x20, sp24 0x24, a3 home 0x34, arg4 at 0x3b. Ours: a3 home 0x3c, sp24 0x2c, arg4 at 0x43, i.e. an extra 8 bytes sit between the locals and the top of the frame. Tried this session without change (543): sp24 self-assign no-op; inlining the f64 product (no temp_fv1 local, duplicate multiply); swapping sp20/sp24 declaration order; moving temp_fv1 to the front. Note also the target compares 0x50 via lwc1 $ft0 with mtc1 $zero,$fv0 (ours loads zero into $f0 twice, a register/schedule difference). Next step: check whether the 8 extra bytes come from the f64 temp being spilled (try a pure f32 path, e.g. (f32)(...) compare in f32 if the target's c.lt.d is replaced by a float compare is not possible here, so instead try declaring temp_fv1 inside the if block scope) or from a second 8-byte temp in the outgoing call (the 0x3DA3D70A literal passed in a2 may need a local).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809521.877964,
-  "score_before": 543,
-  "score_after": 543,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7b682bfff1a8463773535429f54bcde838c4508c9f59a0b77c6fa541cd42f4f4"
  },
  {
   "function": "func_8031FD00",
@@ -45690,5 +45647,73 @@
   "created_at": 1796838349.9676402,
   "score_before": 41,
   "score_after": 41
+ },
+ {
+  "function": "func_80319024",
+  "text": "Not yet measured. My first full C (m2c draft cleaned up, last revision a6991418d49f5b8d9b60) failed to compile: pointer arithmetic on s16 offsets must go through (u8 *) casts, e.g. `(u8 *)arg0 + *(s16 *)(temp_v0 + 0xC0)` and the indirect calls `(*(s32 *)(temp_v0_2 + 0x94))` with the callee taking (void *). Fix those casts, then compile to see the first mismatch. Also the target's arg2 is passed twice to func_80316B10 (the draft shows arg2 twice, check against the asm); the float compare on +0x50 and the 0x4C update are the main structure to verify.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796639486.12467,
+  "score_before": 1481,
+  "score_after": 1481
+ },
+ {
+  "function": "func_80319024",
+  "text": "Not matched. Best 543 (revision 445cb4a2ef16fedbcfc4; clean C, all control flow and calls right; 16 diff rows). Remaining diff: frame is 0x30 but target is 0x28. Locals sp24/sp20 sit 8 bytes too high (target sp20 at 0x20, sp24 at 0x24, ra 0x1c, s0 0x18, a3 home 0x34); something of 8 bytes is allocated below the locals. Removing the f64 temp_fv1 local (inlining the f64 product) did not change the frame. Also target loads field 0x4C into $f18 for the second reload while ours uses mtc1 $zero,$f0 (compare-with-zero register order), and the arg4 byte is read at 0x3b($sp) in target vs 0x43 ours (same frame cause). Tried: try_local_repairs (branch_orientation, reload_temp_inline, call_arity, narrow_widening, statement_into_next_block, in_struct_rmw_hoist: none better); declaration reorder of temp_v0/temp_v1/temp_v0_2 (no change). Next step: check whether the indirect call through the 0xC4 function pointer at 0x1A0/0xD8 needs an extra 8-byte stack temp (try a non-void function-pointer type with f32 arg passed in a stack slot), or look at how func_80316B10's f32 return is stored.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691152.168792,
+  "score_before": 781,
+  "score_after": 543,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7b682bfff1a8463773535429f54bcde838c4508c9f59a0b77c6fa541cd42f4f4"
+ },
+ {
+  "function": "func_80319024",
+  "text": "Not matched; best 543 (revision 445cb4a2ef16fedbcfc4, also 777cc8e188478a35cd6f in this session). Control flow and calls match. Remaining diff: frame 0x30 vs target 0x28 (target: ra 0x1c, s0 0x18, sp20 0x20, sp24 0x24, a3 home 0x34, arg4 at 0x3b). Tried this session without change in frame size: inlining temp_fv1 f64 product (variant still 0x30), dropping temp_fv1 entirely, reordering local declarations (sp20/sp24, temp_v0 order), extra unused s32 local, reversed temp_fv0/var_fa0 assignment (all 543 or worse 546). Also target has lwc1 $f18,0x4c(s0) re-loads where candidate uses mtc1 $zero,$f0 (the &&-with-0x4c/zero comparison is scheduled differently). Next step: find which local causes the extra 8 bytes below sp20/sp24 (try removing temp_v0_2 / temp_v1 locals, or moving arg4 use before the first call), not the declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782482.599922,
+  "score_before": 543,
+  "score_after": 543,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7b682bfff1a8463773535429f54bcde838c4508c9f59a0b77c6fa541cd42f4f4"
+ },
+ {
+  "function": "func_80319024",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget, ending). Carried over: best 445cb4a2ef16fedbcfc4 (score 543): control flow and calls match; only frame differs (0x30 vs target 0x28). Target: ra 0x1c, s0 0x18, sp20 0x20, sp24 0x24, a3 home 0x34, arg4 at 0x3b. Next step: remove one 4-byte-or-more local (e.g. the f64 temp_fv1 scope into an inner block) so the locals fit in 0x28 total, or make sp24 an s32 declared after sp20 to shift its slot to 0x24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808565.750675,
+  "score_before": 543,
+  "score_after": 543
+ },
+ {
+  "function": "func_80319024",
+  "text": "Best rev 445cb4a2ef16fedbcfc4 (score 543): control flow and calls match; frame is 0x30 vs target 0x28. Target layout: sw ra 0x1c, s0 0x18, sp20(f32) 0x20, sp24 0x24, a3 home 0x34, arg4 at 0x3b. Ours: a3 home 0x3c, sp24 0x2c, arg4 at 0x43, i.e. an extra 8 bytes sit between the locals and the top of the frame. Tried this session without change (543): sp24 self-assign no-op; inlining the f64 product (no temp_fv1 local, duplicate multiply); swapping sp20/sp24 declaration order; moving temp_fv1 to the front. Note also the target compares 0x50 via lwc1 $ft0 with mtc1 $zero,$fv0 (ours loads zero into $f0 twice, a register/schedule difference). Next step: check whether the 8 extra bytes come from the f64 temp being spilled (try a pure f32 path, e.g. (f32)(...) compare in f32 if the target's c.lt.d is replaced by a float compare is not possible here, so instead try declaring temp_fv1 inside the if block scope) or from a second 8-byte temp in the outgoing call (the 0x3DA3D70A literal passed in a2 may need a local).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809521.877964,
+  "score_before": 543,
+  "score_after": 543,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7b682bfff1a8463773535429f54bcde838c4508c9f59a0b77c6fa541cd42f4f4"
+ },
+ {
+  "function": "func_80319024",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); released without a new compile. Best stays score 543 at revision 445cb4a2ef16fedbcfc4: control flow and calls match, only the frame differs (0x30 vs target 0x28). Target layout: ra 0x1c, s0 0x18, sp20 0x20, sp24 0x24, a3 home 0x34, arg4 at 0x3b. Previously tried without change: sp24 self-assign, inlining the f64 product, 17 explicit patches, 6 local repairs. Next step: remove one 4-byte-or-more local (for example move the f64 temp_fv1 into a narrower scope) and check whether the 8 extra bytes disappear.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830022.9867141,
+  "score_before": 543,
+  "score_after": 543
+ },
+ {
+  "function": "func_80319024",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, so no compile. Best revision 445cb4a2ef16fedbcfc4 (score 543): control flow and calls match, only the frame differs (0x30 vs target 0x28). Target layout: sw ra 0x1c, s0 0x18, sp20 (f32) 0x20, sp24 0x24, a3 home 0x34, arg4 at 0x3b. Ours: a3 home 0x3c, sp24 0x2c, arg4 at 0x43. Next step: shrink the locals by 8 bytes, e.g. drop one of the f32 temporaries so sp20/sp24 land at 0x20/0x24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836126.929033,
+  "score_before": 543,
+  "score_after": 543
+ },
+ {
+  "function": "func_80319024",
+  "text": "Still score 543 at best (revision 445cb4a2ef16fedbcfc4). This session: try_local_repairs 6 variants (branch swap 828, sp24 unsigned 543, typed temp 553, call arity 933, split var 973: all worse or equal). Inlined the f64 temp (fa3754d0017c2df18d5f): still 543. Remaining diff: target uses lwc1 of 0x4c twice (f32 compare against 0.0f loaded from memory-style), ours uses mtc1 $zero,$f0; frame 0x30 vs 0x28 comes from an extra 8-byte slot. Next step: express the two 0x4c > 0.0f / == 0.0f comparisons as loaded f32 field compares (e.g. local f32 y = *(f32*)(arg0+0x4C) reused) to get lwc1 instead of mtc1 zero, then recheck the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840297.334979,
+  "score_before": 543,
+  "score_after": 543,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7b682bfff1a8463773535429f54bcde838c4508c9f59a0b77c6fa541cd42f4f4"
  }
 ]

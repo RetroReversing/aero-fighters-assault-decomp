@@ -10,9 +10,9 @@ extern f32 D_80347600;
 
 s32 func_80319024(void *arg0, f32 arg1, f32 arg2, s32 arg3, u8 arg4) {
     s32 sp24;
+    f32 var_fa0;
     f32 sp20;
     f32 temp_fv0;
-    f32 var_fa0;
     f64 temp_fv1;
     void *temp_v0;
     void *temp_v0_2;
@@ -43,13 +43,13 @@ s32 func_80319024(void *arg0, f32 arg1, f32 arg2, s32 arg3, u8 arg4) {
             func_80309964();
             func_802AB584(D_8032B734, arg0, 0x3DA3D70A);
             temp_v1 = *(void **)((s8 *)arg0 + 0xC);
-            temp_v0 = *(void **)((s8 *)temp_v1 + 0xD8);
+            { void *__fence_temp_v1; do { __fence_temp_v1 = temp_v1; } while (0); temp_v0 = *(void **)((s8 *)__fence_temp_v1 + 0xD8); }
             ((void (*)(void *, f32))(*(s32 *)((s8 *)temp_v0 + 0xC4)))((s8 *)temp_v1 + *(s16 *)((s8 *)temp_v0 + 0xC0), sp20 * D_80347600);
         }
-        temp_v0_2 = *(void **)((s8 *)arg0 + 0x1A0);
+        do { temp_v0_2 = *(void **)((s8 *)arg0 + 0x1A0);
         if (((s32 (*)(void *))(*(s32 *)((s8 *)temp_v0_2 + 0x94)))((s8 *)arg0 + *(s16 *)((s8 *)temp_v0_2 + 0x90)) != 0 && (*(u8 *)((s8 *)arg0 + 0x24) == 0) && (*(f32 *)((s8 *)arg0 + 0x4C) > 0.0f)) {
             func_802AB150(D_8032B734, arg0);
-        }
+        } } while (0);
     }
     if (*(f32 *)((s8 *)arg0 + 0x4C) <= 0.0f) {
         sp24 = *(s32 *)arg0;
