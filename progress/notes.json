@@ -7322,14 +7322,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c85f95865154166be7216f2bf5fdadb9150a464773b070a5d594f4a75aeae949"
  },
  {
-  "function": "func_802080BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Starting point is the machine draft (float dot-product test, args f32 arg2..arg5 and void* arg0/arg1 with +0x30/+0x34/+0x38 f32 fields). Next step: compile the draft as-is, then check f32 parameter order and the (0, x) comma expression in the draft against the assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796611449.861532,
-  "score_before": 545,
-  "score_after": 545
- },
- {
   "function": "func_802021EC",
   "text": "Not matched. Target: call func_802011D0(D_80252030); then a0=&D_80256DC0, v1=&D_80256DD0, a1=&D_80256DE0 (all three lui/addiu pairs before the loop), loop body v=0xFF stores: sb a0+1, v1-3 (after v1+=4), a0+2, v1-2, a0+3, v1-1, a0+=4, a0-4, v1-4; loop `bne v1,a1`; then sw zero to D_80256DE0. Tried (all worse than saved 160): do-while with u8* pointers and v1+=4 at top (5520); same with explicit end pointer (5610); while-loop with v1[1..4] stores (6115); s32/integer pointer version (5705). In every do-while variant IDO inserts a pointer-difference trick (subu (end-v1), andi 0xf, beqz, move) that the target does not have, so the loop shape is different from a plain pointer loop. Next step: try a loop whose induction variable is an integer index (i += 4 with a0/v1 computed as base+i) or a goto-based loop like the saved 160 candidate, and check that the target's 3 pre-loop address loads are emitted in order DC0, DD0, DE0.",
   "by": "api-claude-haiku-5-5-20",
@@ -18102,5 +18094,48 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fc491740081b5a057dc4880d46a87e700ca561957cad3000706a4de56f38d0af"
+ },
+ {
+  "function": "func_802080BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Starting point is the machine draft (float dot-product test, args f32 arg2..arg5 and void* arg0/arg1 with +0x30/+0x34/+0x38 f32 fields). Next step: compile the draft as-is, then check f32 parameter order and the (0, x) comma expression in the draft against the assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796611449.861532,
+  "score_before": 545,
+  "score_after": 545
+ },
+ {
+  "function": "func_802080BC",
+  "text": "Not matched. Best saved remains 545 (machine draft). My rewrite (revision c4fddbb72a55020593de) scores 680: flattened expression `if (arg5 < (arg2-a0->0x30)*a1->0x30 + (arg3-a0->0x34)*a1->0x34 + a1->0x38*(arg4-a0->0x38)) return 0; return 1;`. Target loads arg5 from the stack (lwc1 0x10($sp)) late and a1->0x30 is loaded into $f4 before sub.s $f0 = f12 - a0->0x30; the term order (a0->0x34 fetched before a1->0x30) differs. Next step: write the three products as separate locals in the order the target uses (f0 = arg2 - a0->0x30 first, then the a1->0x30 product, then f2 = arg4-... ) and check the cross-term order with compile_patch; the stored arg5 needs a spill reload at 0x10($sp).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688106.677069,
+  "score_before": 890,
+  "score_after": 680,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:15289a37697d2da1e211911554847a5ae23e34fb4817d3552a841dbedb5a3a0e"
+ },
+ {
+  "function": "func_802080BC",
+  "text": "Not matched. Saved best 545 (machine draft). Tried a sequential-accumulate form t = (arg2-a0[0x30])*a1[0x30]; t += (arg3-a0[0x34])*a1[0x34]; t += a1[0x38]*(arg4-a0[0x38]); if (arg5 < t) return 0; return 1; -> 740 (worse). Target structure: arg4 (0x10($sp)) and arg5 (0x14($sp)) are stack-loaded f32s; arg2/arg3 in a2/a3 via mtc1; target loads a0+0x30, a0+0x34, a0+0x38 and a1+0x30/0x34/0x38 interleaved with sub.s/mul.s, and c.lt.s arg5 vs sum at the end. Compiler schedules the sum differently; needs term-order/temp-order work on the float expression. Next step: take the 680 flattened expression (revision c4fddbb72a55020593de) and try the order `(arg2 - a0->0x30) * a1->0x30` first then the arg4 term before the arg3 term.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697504.680445,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:15289a37697d2da1e211911554847a5ae23e34fb4817d3552a841dbedb5a3a0e"
+ },
+ {
+  "function": "func_802080BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort budget ended). Inherited state: best 545 (machine draft); flattened-expression rewrites score 680/740 (worse). Target is a float dot-product-like test: loads arg0 +0x30/+0x34/+0x38 and arg1 +0x30/+0x34/+0x38 interleaved with sub.s/mul.s, arg4/arg5 are stack f32s. Next step: write the three products as separate f32 statements in the target's load order and compare the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765932.201893,
+  "score_before": 545,
+  "score_after": 545
+ },
+ {
+  "function": "func_802080BC",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 0; 13 differing rows (1 opcode, 4 register, 4 operand, 2 reordered, 1 inserted, 1 deleted; advisory).\nTarget: \nCandidate: mtc1 $a2, $f12\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n> T:  | C: mtc1 $a2, $f12\nr T: mtc1 $a2, $f12 | C: mtc1 $a3, $f14\n  = lwc1 $f4, 0x30($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796779454.9717069,
+  "score_before": 680,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:15289a37697d2da1e211911554847a5ae23e34fb4817d3552a841dbedb5a3a0e"
  }
 ]
