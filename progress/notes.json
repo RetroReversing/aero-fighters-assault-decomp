@@ -8122,15 +8122,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2ec53a627fb75af8a6fbc71fb756dfa7215027e67047038b74f7d268858ed2a5"
  },
  {
-  "function": "func_803071D4",
-  "text": "Best 7169 (29%) with s32 arg1/arg2 (revision 6a172df6586511badad2); f32 params made it worse (10130). Target frame is 0x98 with sdc1 of $f20/$f22/$f24 saved; arg1/arg2 are moved in as mtc1 $a1,$f20 / mtc1 $a2,$f22 and used via mfc1 for every call, and temp_fs2 lives in $f24. So the arguments are kept in callee-saved FP regs across the calls: a float-typed local copy of the bit pattern is probably needed (e.g. `f32 fs0 = *(f32*)&arg1` style via a union), and the stack frame needs about 0x40 more bytes than the C produces (sp58 array-like locals at 0x58..). Next step: try a union {s32 i; f32 f;} copy of arg1/arg2 into locals declared before the if, and check that the frame becomes 0x98.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796638879.629289,
-  "score_before": 7169,
-  "score_after": 7169,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4b6dc7760760980daa73fda3bcc6c405876e5a99203e59c1a1d655781f3d5415"
- },
- {
   "function": "func_80303D4C",
   "text": "Best is 2910 at revision 402fe678a3bffa92bc38 (frame now 0x58 via sp34[9]; func_802AFFF8 gets 0x43AA0000 as integer bits; func_80224CA8 takes integer args 0x51,0x36,0x15,0x13,0x11,0x3F,0x23,0x27, not floats as the m2c draft had). Remaining diffs are register allocation only: target loads 0x14($s0) into v0 for the 0x716C/0x716D stores and the 0x7160 store, and uses t1 as the base of the D_8032A674 copy; ours uses t9/t1/t3/v0. Tried and worse: a single temp for the 0x716C/716D pair (3235), a local src pointer for the copy (2912, frame grows to 0x60), sp34[10]/extra pad not tested to completion. Next step: try_local_repairs on 402fe678a3bffa92bc38 for register-only families, or reorder the 0x716C/0x716D/0x7160 stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -18584,5 +18575,48 @@
   "created_at": 1796780574.0393732,
   "score_before": 1011,
   "score_after": 1011
+ },
+ {
+  "function": "func_803071D4",
+  "text": "Best 7169 (29%) with s32 arg1/arg2 (revision 6a172df6586511badad2); f32 params made it worse (10130). Target frame is 0x98 with sdc1 of $f20/$f22/$f24 saved; arg1/arg2 are moved in as mtc1 $a1,$f20 / mtc1 $a2,$f22 and used via mfc1 for every call, and temp_fs2 lives in $f24. So the arguments are kept in callee-saved FP regs across the calls: a float-typed local copy of the bit pattern is probably needed (e.g. `f32 fs0 = *(f32*)&arg1` style via a union), and the stack frame needs about 0x40 more bytes than the C produces (sp58 array-like locals at 0x58..). Next step: try a union {s32 i; f32 f;} copy of arg1/arg2 into locals declared before the if, and check that the frame becomes 0x98.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796638879.629289,
+  "score_before": 7169,
+  "score_after": 7169,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4b6dc7760760980daa73fda3bcc6c405876e5a99203e59c1a1d655781f3d5415"
+ },
+ {
+  "function": "func_803071D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released to free the claim. Handoff state: best 6a172df6586511badad2 (score 7169 / 7161 later, s32 arg1/arg2). The target keeps arg1/arg2 in callee-saved FP regs ($f20/$f22) via mtc1/mfc1 across calls, and temp_fs2 in $f24, with a 0x98 frame. The m2c draft is far off (the candidate also has broken phantom/sp scaffolding). Untested next step: rewrite cleanly with f32 locals for the saved args (f32 f20 = bit-cast of arg1 via a union), keep the 4 func_802C5364 calls and the 0x47C..0x47F flag branches as in the draft, and compare the prologue first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690713.1480582,
+  "score_before": 7161,
+  "score_after": 7161
+ },
+ {
+  "function": "func_803071D4",
+  "text": "Best score 9 at revision 1cda980ee3bcbc7b2e03: f32 arg1/arg2, callees prototyped with f32 args, sp4C/sp48/sp44/sp40 pointer locals, s32 sp58, indirect call via *(s32*)(temp_v0+0x64) with s16 offset 0x60. Only stack layout differs: target frame 0x98, ours 0x70; target &sp58 at 0x58, ours at 0x6c; target pointer slots 0x40-0x4C, ours 0x44-0x50. Changing sp58 to s32 sp58[0x10] gave frame 0xb0 (score 21), so arrays go to the top of the frame. Next step: find the extra ~0x28 bytes of locals (target has about 0x3C unused above sp58) by declaring an address-taken local so it lands above sp58 and gives frame 0x98.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767390.519804,
+  "score_before": 7169,
+  "score_after": 9,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4b6dc7760760980daa73fda3bcc6c405876e5a99203e59c1a1d655781f3d5415"
+ },
+ {
+  "function": "func_803071D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget is nearly used, so I am releasing without a compile. Saved best per the brief is score 9 (revision 1cda980ee3bcbc7b2e03, per the earlier handoff). Next step: start from that best, keep f32 arg1/arg2, and fix the stack layout first (target frame 0x98, target &sp58 at 0x58); the FP-register save of arg1/arg2 across calls (mtc1/mfc1 into $f20/$f22) is the other open difference.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770524.124157,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_803071D4",
+  "text": "Best stays 2 at revision b7aad702190d7daa9f87 (saved_best C: f32 arg1/arg2, callees prototyped, pointer locals sp40-sp4C, s32 sp58, indirect call via *(s32*)(temp_v0+0x64)). Only remaining diff is the stack frame: target frame 0x98 (ra at 0x3c, s0 at 0x38, &sp58 = sp+0x58, pointer slots sw at 0x40/0x44/0x48/0x4C); ours frame 0x70 with sp58 at 0x5c and slots at 0x44..0x50. Tried this session: `s32 sp58[16]` (frame 0xB0, worse, 21). Next step: the target needs ~0x28 more frame and 4 bytes less before sp58; try adding a local that occupies 0x50-0x57 (e.g. an extra 8-byte struct/f32 local declared after the pointer locals, or a second f32 temp) and check that sp58 lands at 0x58 and the frame becomes 0x98.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782274.56455,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4b6dc7760760980daa73fda3bcc6c405876e5a99203e59c1a1d655781f3d5415"
  }
 ]
