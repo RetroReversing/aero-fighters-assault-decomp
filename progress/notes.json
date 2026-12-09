@@ -5621,14 +5621,6 @@
   "score_after": 965
  },
  {
-  "function": "func_802D9670",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending session for context budget. Draft has fence-temp junk; clean up to: if (arg1 > 10.0f) { call func_802C5364 on (arg0+0x740) and func_802C53E8 on it, then a loop over arg0+0x284 with step 0x194 for 0x4BC bytes calling the same two functions; sp58 is filled by the vtable call at 0x64 of *(arg0+0x1A0). Check the frame and the 0.0f argument first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796609194.4734468,
-  "score_before": 1737,
-  "score_after": 1737
- },
- {
   "function": "func_802E8784",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending session for context budget. Draft is m2c output with M2C_FIELD casts and an undefined extern D_80344040 (declared, compiles). Start by replacing M2C_FIELD with s8-cast struct access, then check the early-return branch structure.",
   "by": "api-claude-haiku-5-5-20",
@@ -18084,5 +18076,22 @@
   "created_at": 1796774651.527182,
   "score_before": 5,
   "score_after": 5
+ },
+ {
+  "function": "func_802D9670",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending session for context budget. Draft has fence-temp junk; clean up to: if (arg1 > 10.0f) { call func_802C5364 on (arg0+0x740) and func_802C53E8 on it, then a loop over arg0+0x284 with step 0x194 for 0x4BC bytes calling the same two functions; sp58 is filled by the vtable call at 0x64 of *(arg0+0x1A0). Check the frame and the 0.0f argument first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796609194.4734468,
+  "score_before": 1737,
+  "score_after": 1737
+ },
+ {
+  "function": "func_802D9670",
+  "text": "Best 60 (99%, 2 reordered rows). Key fix: arg2 is f32 (target keeps it in f22 via mtc1/mfc1 and passes it as f32 to func_802C5364 and func_802C53E8); sp58 is a 16-element s32 array (frame 0x98, &sp58 = sp+0x58). Remaining diff: target emits `addiu $s0,$s2,0x284; addiu $s2,$zero,0x4BC; or $s1,$zero,$zero` (s1=0 comes AFTER the 0x4BC constant load), we emit `move $s1,$zero` before the s0 setup. Tried: moving var_s1=0 after var_s0 (still 60, same order); adding a dummy var_s1=0x4BC before the zero (60, no change). Next step: try a loop-end local `s32 end = 0x4BC;` used in `while (var_s1 != end)` declared after var_s0 so IDO materialises the constant before the zero, or move the zeroing into the first statement of the loop via a for-loop form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796682512.716671,
+  "score_before": 1787,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:84fbdf198240dc35e302d4b058625337799be83a9c8cc8868bb863f447aeeb88"
  }
 ]
