@@ -4421,14 +4421,6 @@
   "score_after": 305
  },
  {
-  "function": "func_803039A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session budget nearly used, released unworked. Next step: compile the saved draft after fixing the undefined D_80345C50 (declare it as an f32 array or float symbol) and the sp68/sp6C/sp70 locals (they should be the f32 offsets 225.0f/250.0f adds, not uninitialised reads); check the vtable call at offset 0x64 and the 0x140C/0x1408 field types against the assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796595811.68139,
-  "score_before": 1678,
-  "score_after": 1678
- },
- {
   "function": "func_8031D1F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session budget nearly used, released unworked. The saved C is a broken draft (do/while(0) wrappers, a `(0, D_803477DC)` comma expression, and an s16 store at 0x7A that needs checking). Next step: rewrite cleanly as a plain function with the stores in source order, the f32 constants D_803477D0/D4/D8/DC/E0 as externs, and the 255.0f colour scale as in the assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -16580,15 +16572,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65040b17dcb5c11b339cd5c17f7fb00bd3b00d609ce1f26ab4d50ac9fe2d6ec8"
  },
  {
-  "function": "func_803039A0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 4; 27 differing rows (26 register, 1 stack; advisory).\nTarget: lh $v0, 0x140c($a0)\nCandidate: lh $t6, 0x140c($a0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x20($sp)\n  = sw $a1, 0x7c($sp)\nr T: lh $v0, 0x140c($a0) | C: lh $t6, 0x140c($a0)\n  = addiu $at, $zero, 0xa\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nProgress (score 131, best): the frame is 0x78 via `s32 pad[1]; f32 sp68[3]; s32 sp38[13];` (pad[2] gives 146; sp38[12] with pad[1] gives 146/154). Remaining diff: target sp38 is at 0x38 (we get 0x34, sp38 13 words ends at 0x68 with the floats at 0x68 matching), plus register/schedule differences (mtc1 $at,$f4 vs $f6; lh $v0 vs $t6). try_local_repairs gave nothing better. Next step: find a declaration arrangement that puts sp38 at 0x38 while keeping sp68 at 0x68 and frame 0x78 (e.g. pad as a float or a struct member), then re-run try_local_repairs on the register rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675024.373947,
-  "score_before": 1699,
-  "score_after": 131,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af4afc700d78b31349206e0edb7484e80816dda80de89209a207dd7b3cb34f14"
- },
- {
   "function": "func_8031D1F0",
   "text": "Best 985 (revision 94e44d5ed11de15e4c0f) with stores in the order 0xF,0xC(A6),... ; first-diff: IDO hoists `li 1` into v0 first and loads D_803477D0/0x41F00000 constants before the 0xF store in target order. Source-order reshuffles (ab06af..) regressed to 2635 because the lwc1 D0 load was then emitted in the wrong spot. Target stores in order: 0(0xF), A6(0xC), 9C(0x18D), A4(1), 98(0x20), 9A(0x20), 4C/48/44 (50.0f), 64(D0), A0(30.0f), 76(D4*255), 78(D8*255), 7A(DC*255), 8A(1), 8C(0.5f), 6C(E0). Target keeps the 0.5f and 30.0f constants in separate lui/mtc1 loads. Untested next step: use a local float per constant (f32 c50=50.0f etc.) or try_local_repairs on the 985 revision; also the 0x7A/0x8C block order differs from the source.",
   "by": "api-claude-haiku-5-5-20",
@@ -18050,5 +18033,56 @@
   "score_before": 55,
   "score_after": 55,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7edf14aaaf7af8fb68e33ff9e0f5a6f2d8d3b06391b96ca56b017a0b7c57d1d5"
+ },
+ {
+  "function": "func_803039A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session budget nearly used, released unworked. Next step: compile the saved draft after fixing the undefined D_80345C50 (declare it as an f32 array or float symbol) and the sp68/sp6C/sp70 locals (they should be the f32 offsets 225.0f/250.0f adds, not uninitialised reads); check the vtable call at offset 0x64 and the 0x140C/0x1408 field types against the assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796595811.68139,
+  "score_before": 1678,
+  "score_after": 1678
+ },
+ {
+  "function": "func_803039A0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 4; 27 differing rows (26 register, 1 stack; advisory).\nTarget: lh $v0, 0x140c($a0)\nCandidate: lh $t6, 0x140c($a0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x20($sp)\n  = sw $a1, 0x7c($sp)\nr T: lh $v0, 0x140c($a0) | C: lh $t6, 0x140c($a0)\n  = addiu $at, $zero, 0xa\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nProgress (score 131, best): the frame is 0x78 via `s32 pad[1]; f32 sp68[3]; s32 sp38[13];` (pad[2] gives 146; sp38[12] with pad[1] gives 146/154). Remaining diff: target sp38 is at 0x38 (we get 0x34, sp38 13 words ends at 0x68 with the floats at 0x68 matching), plus register/schedule differences (mtc1 $at,$f4 vs $f6; lh $v0 vs $t6). try_local_repairs gave nothing better. Next step: find a declaration arrangement that puts sp38 at 0x38 while keeping sp68 at 0x68 and frame 0x78 (e.g. pad as a float or a struct member), then re-run try_local_repairs on the register rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675024.373947,
+  "score_before": 1699,
+  "score_after": 131,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af4afc700d78b31349206e0edb7484e80816dda80de89209a207dd7b3cb34f14"
+ },
+ {
+  "function": "func_803039A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: turn budget nearly used. Best is score 131 (revision saved by the previous agent). The saved C above is from a draft with an undefined-symbol problem fixed by declaring D_80345C50 as f32[]. Next step: from the best revision, check the stack layout first (frame and sp68 placement); the handoff reports 26 register diffs, so register work comes after the frame matches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676405.9900749,
+  "score_before": 131,
+  "score_after": 131
+ },
+ {
+  "function": "func_803039A0",
+  "text": "Best stays at score 131 (revision 1086b7d4f4ae3d41fde6). Remaining diffs are register allocation: target loads the 0x140C halfword into $v0 (candidate $t6), and the func_802AFFF8 arg computation uses different regs (target mtc1 $at,$f4 / lwc1 $f0,0x32ac). Stack: target places sp38 at 0x38 (candidate 0x34). Tried: sp38 as s32[12] with/without pad, reordered locals (all 154, worse); local repairs reload_temp_inline/in_struct_rmw_hoist/inline_two_use_ptr_temp (131 no change), address_temporary (146). Next step: try declaring the 0x140C load as its own temp (s16 t = *(s16*)(arg0+0x140C); if (t == 0xA)) so the compare value gets v0, and check whether the sp38 slot needs an extra 4-byte local ahead of sp68 to shift it to 0x38.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678101.1631172,
+  "score_before": 131,
+  "score_after": 131,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af4afc700d78b31349206e0edb7484e80816dda80de89209a207dd7b3cb34f14"
+ },
+ {
+  "function": "func_803039A0",
+  "text": "Best 20 at revision 6c1185e9d0d1d53d309e (sp38[16] f32 Mtx-sized buffer for the vtable call; s16 temp = *(s16*)(arg0+0x140C) compared to 0xA; temp2 = f32 load + 60.0f). Remaining diff is float register allocation only: target lwc1 $f0,0x32ac; mtc1 $at,$f4 (60.0); add.s $f6,$f0,$f4; mfc1 $a1,$f6. Ours loads into f4, const into f6, sum into f0. Tried: operand swap 60.0f + load (28, worse); extra unused locals (20, no change); sp38 as separate scalars (910/135/72, worse). Also the target loads 0x140C into $v0 (we use $t6), and D_80345C50 needs an extern f32 scalar (not array) to match the lui/lwc1 pattern. Next step: try declaring temp2 as a float local used once inline, or split the sum into two statements (temp2 = load; temp2 += 60.0f) to change the lifetime of the constant.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773581.3783522,
+  "score_before": 131,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af4afc700d78b31349206e0edb7484e80816dda80de89209a207dd7b3cb34f14"
+ },
+ {
+  "function": "func_803039A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used). Released unchanged. Best saved is score 20 at revision 6c1185e9d0d1d53d309e. Remaining diff is float register allocation: target lwc1 $f0,0x32ac; mtc1 $at,$f4 (60.0); add.s $f6,$f0,$f4; mfc1 $a1,$f6, ours loads 60.0 into f4 and sums into f0. Also the sp38 buffer offset: target addiu $a1,$sp,0x38 vs ours 0x34. Next step: fix sp38 offset to 0x38 (adjust the pad/sp68 layout) and then retry the float temp order from the score-20 revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774651.527182,
+  "score_before": 5,
+  "score_after": 5
  }
 ]
