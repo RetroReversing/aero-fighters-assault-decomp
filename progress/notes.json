@@ -4163,14 +4163,6 @@
   "score_after": 160
  },
  {
-  "function": "func_8031C3FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The draft is noisy (a __fence_var_a1 block that should be dropped) and is a close relative of func_8031E188 (matched, same SystemHeap_Malloc(0xF0) null-check idiom with `arg0 = ...` inside the || form). Next step: rewrite as the clean `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xF0)) != NULL)) { ... } return arg0;` form from func_8031E188, then fill the stores: s32 +0xB4 style fields with 0xBC/0xB0/0xC0/0xEA/0xEE/0xEC/0xE8/0xD8/0xDC/0xD0/0xC8, the float zeros, and math_mtx4Identity(arg0+4, arg0) at the end. Check the float constant D_803477A0 against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796593721.781548,
-  "score_before": 662,
-  "score_after": 662
- },
- {
   "function": "func_80302B48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Draft is a list walk: var_s0 starts at arg0+0x2924 and loops (var_s0 = *(var_s0+0x1C)) until it equals arg0+0x2928 (the list sentinel), with func_80231A24 called before and after the loop and func_80302D90(arg0, var_s0->+8) inside. The draft's `(s32)` casts on pointer comparisons are invalid, so write the loop as s32-typed comparisons. The float/double args (0.0, +0xC, +0x10) are a call-signature guess; check the target's float arg registers before fixing the prototype. Next step: compile_and_diff with the loop rewritten, then fix the prototype for func_80231A24 from the callee's argument registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -16813,14 +16805,6 @@
   "score_after": 60
  },
  {
-  "function": "func_8031C3FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session allowance. The draft is noisy (drop the __fence_var_a1 block). It is a close relative of func_8031E188 (matched, same SystemHeap_Malloc(0xF0) null-check idiom). Next step: rewrite as `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xF0)) != NULL)) { ... } return arg0;` and mirror func_8031E188.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674189.8574982,
-  "score_before": 442,
-  "score_after": 442
- },
- {
   "function": "func_803138B4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session allowance. Best 60 from earlier sessions, unchanged. Next step: write the loop as an s16 pointer walk over fields 0x402..0x408 with the 0x64 bound, then compare register assignment with the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -17346,15 +17330,6 @@
   "score_before": 935,
   "score_after": 935,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:70edef41e168731164afd0e428c7a8cbeff8aec176ceb4dca96f326d8a281b94"
- },
- {
-  "function": "func_8031C3FC",
-  "text": "Best 335 (revision 8008667435742116a453: the null-check idiom from func_8031E188 with the two field stores 0xBC/0xB0 on one line). Target keeps arg0 in $a1 (`move $a1,$a0` after the bnez, `move $a1,$v0` after malloc) and calls func_8031A4DC with $a0=$a1; ours uses $a2 for the copy, and there is an extra `move $a1,$a2` in the call setup. Tried: var_a1 copy form (345 / 833 / 370), statement reorder of 0xBC and 0xB0 (345), float literal 0.033f (worse). Next step: write the copy as `void *var_a1 = arg0;` with arg0 reassigned only inside the if, so the copy lands in $a1 rather than $a2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675945.741198,
-  "score_before": 862,
-  "score_after": 335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
  },
  {
   "function": "func_803138B4",
@@ -17956,15 +17931,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
  },
  {
-  "function": "func_8031C3FC",
-  "text": "Best stays 335 (rev 8008667435742116a453). Remaining diff: target keeps arg0 in $a1 (move $a1,$a0 after bnez; move $a1,$v0 after malloc), frame is 0x18; ours uses $a2 copy, extra move $a1,$a2 before func_8031A4DC, and 0x20 frame. Tried: local `void *v = arg0` version with same if-or idiom (348, frame 0x20 worse); earlier var_a1 copies (345/370/833). Next step: try a parameter-copy declared after the malloc result type, or a `void *a1 = arg0;` declared after the if, so the copy lands in $a1 and the frame shrinks to 0x18; mirror func_8031E188.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677731.633246,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
- },
- {
   "function": "func_803138B4",
   "text": "Best stays 60 (m2c form, rev f9e7277e1031d1b2db7a). Target structure: head tests *(s16*)(a0+0x402) then `move v0,a0` and tests 0x404 via v0; then sets v0=0x64 (bound) and v1=4, a2=a0+4; the loop tests 0x402,0x404,0x406,0x408 off a2 with bnel guards, v1+=8 and a2+=8 each iteration, bottom `bne v1,v0`. My clean do-while with pre-tests (rev 2eccd2a6aa6d41140e12) scored 6650: the compiler emitted the four tests with the early returns inline and dropped the v0=0x64 preload and the move-v0 shape. Next step: write the pre-test on the 0x404 field through a separate pointer variable p = arg0 (so the first compare uses a pointer register that is then reused as the bound register), and keep the loop's bound constant in a local set before the loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -18372,14 +18338,6 @@
   "score_before": 122,
   "score_after": 122,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9570bdf8c56ae2e6ff1529971d91e1d0d8cb5deddbaa495632ef7ee3552d9d11"
- },
- {
-  "function": "func_8031C3FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing unworked so the next agent starts clean. Best stays 335 (rev 8008667435742116a453). Remaining diff per prior handoff: target keeps arg0 in $a1 (move $a1,$a0 after bnez, move $a1,$v0 after malloc) and calls func_8031A4DC with $a0=$a1; ours copies to $a2 and adds an extra move, frame 0x20 vs 0x18. Next step: try a single parameter copy `void *v = arg0` declared before the if and used only for the calls, with the frame kept at 0x18 by dropping the extra local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796679433.569012,
-  "score_before": 335,
-  "score_after": 335
  },
  {
   "function": "func_803138B4",
@@ -26274,15 +26232,6 @@
   "score_after": 360
  },
  {
-  "function": "func_8031C3FC",
-  "text": "Best stays 335 (rev 8008667435742116a453). Key insight: target's frame is 0x18 with only ra at 0x14; the `sw $a1,0x18($sp)` in the jal delay slot is the caller-arg home slot for a1, so the variable kept in $a1 behaves like a SECOND PARAMETER. Tried: (1) local v with || idiom: 348 (frame 0x20). (2) `void *func(void *arg0, void *arg1){ arg1 = arg0; if ((arg1!=NULL)||((arg1=SystemHeap_Malloc(0xF0))!=NULL)) {...arg1...} return arg1; }`: score 346, frame 0x18 now correct, but the copy goes to $a2 (move $a2,$a0; $a1 reloaded from 0x1c) and an extra move $a1,$a2 before func_8031A4DC. (3) if/else form with arg1: 1241 (wrong branch layout). (4) two-level nested if-arg1 variant: 1872. Next step: keep the 2-param signature (variant 2, 346) and fix only the register: find a way to make arg1 get $a1 rather than $a2 (e.g. drop the self-assignment `arg1 = arg0` and instead write the bnez-null test on arg0 with arg1 assigned only in both branches, or declare the parameter as arg0 and use arg1 as the carrier name).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796772481.2016351,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
- },
- {
   "function": "func_803138B4",
   "text": "Structure found: a 4-test unrolled-by-8 loop search. Best structural candidate rev 671751c75221b459c4e0 scores 185 (95%), better structurally than the saved m2c 60 (which is the saved best by score). Source: if (a1==lh(a0+0x402)) return 1; if (a1==lh(a0+0x404)) return 1; v1=4; a2=a0+4; for(;;){ 4 tests lh(a2+0x402/0x404/0x406/0x408)==a1 -> return 1; v1+=8; a2+=8; if (v1==0x64) return 0; }. Remaining diff: target keeps the arg pointer in v0 for the 0x404 test (move v0,a0 at start) and the counter in v1, with the bound 0x64 in v0 set after that test; ours uses v0 as counter and a0 for the bound/pointer. Tried: pointer copy p=arg0 with separate end variable (185, no change); swapping increment order (no change); removing the v1=0x64 preset (no change). Do-while with while(v1!=0x64) form was 6650 (duplicated returns, bad). Next step: make the counter the variable declared first (s32 v1 before the pointer) with a named pointer p = arg0 used for the 0x404 test and the loop pointer declared after; or try try_local_repairs on rev 671751c75221b459c4e0 (register families).",
   "by": "api-claude-haiku-5-5-20",
@@ -28037,15 +27986,6 @@
   "score_before": 935,
   "score_after": 935,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:70edef41e168731164afd0e428c7a8cbeff8aec176ceb4dca96f326d8a281b94"
- },
- {
-  "function": "func_8031C3FC",
-  "text": "Best stays 335 (rev 8008667435742116a453). This round: renaming the pointer local to var_a1 (|| idiom, return var_a1) gives 348 (rev 9dd094fb56b67c0aef07): frame 0x20 vs target 0x18, and the target keeps arg0 in $a1 (move $a1,$a0; move $a1,$v0; move $a0,$a1 before jal func_8031A4DC) while ours copies into $a2 and adds 'move $a1,$a2' after the call setup. Next step: write the pre-call copy explicitly as a second parameter: 'void *a1 = arg0;' then 'func_8031A4DC(a1, a1)' with the malloc result assigned to the same variable, and check the frame drops to 0x18 (the target stores a1 to 0x18(sp) in the jal delay slot as the arg home).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796778450.011182,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
  },
  {
   "function": "func_803138B4",
@@ -34530,15 +34470,6 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
- },
- {
-  "function": "func_8031C3FC",
-  "text": "Saved best stays 335 (rev 8008667435742116a453). Target keeps the pointer in $a1 from entry: bnez a0 / or a1,a0 in delay slot, malloc path or a1,v0, then or a0,a1 before jal func_8031A4DC, and sw a1,0x18(sp) in the jal delay slot, frame 0x18 with ra at 0x14. Tried this session: (void*arg0, void*arg1){arg1=arg0; ...} -> 346 (frame now 0x18 correct, spill at 0x18 correct, but the copy/malloc result still goes to $a2 and the post-call reload is a2); var_a1 local -> 348 (frame 0x20); s32 second param -> 1016; nested if (arg0!=NULL) arg1=arg0 -> compile-invalid/worse. Next step: the copy register is the allocator's choice; try writing the copy as the function's second param with the malloc result assigned to arg1 and the first test on arg0 only (no ||), e.g. if (arg0 == NULL) { arg1 = SystemHeap_Malloc(0xF0); if (arg1 == NULL) return arg1; } else arg1 = arg0;, to see whether the allocator then picks $a1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798972.771889,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
  },
  {
   "function": "func_803138B4",
@@ -44274,15 +44205,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
  },
  {
-  "function": "func_8031C3FC",
-  "text": "Still 335 (rev 8008667435742116a453). Target: entry bnez a0 with 'or a1,a0' in delay slot; malloc path 'or a1,v0'; then 'or a0,a1' before jal func_8031A4DC(p,p); delay slot sw a1,0x18(sp); frame 0x18. Our candidate copies into a2 ('move $a2,$a0') at entry. Tried this session: local var p=arg0 with || idiom -> 335 (no change); explicit if-block form with early return -> 1200; second param arg1 with arg1=arg0 -> 705; var_a1 naming -> 348 earlier. try_local_repairs (parameter_carriers, dead_copy_source, scratch_role_reuse): nothing applicable. Next step: try a two-stage form where the pointer is copied to a1 via an extra unused-later local declared after arg0 (e.g. void *a = arg0; with the malloc result assigned to a separate local then merged) so IDO allocates the entry copy to $a1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796825924.268063,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
- },
- {
   "function": "func_803138B4",
   "text": "Not matched. Best measured score 60 (saved m2c-style revision f9e7277e1031d1b2db7a, goto loop_4 form). Clean-typed equivalent in u8* form scores 185 (rev 40e3d11e1966c2ca43a1); swapping declaration order of var_a2/var_v1 gives 175 (rev 2eddeca6fa85ba1d5b13) \u2014 lower is better, so 60 remains best. Target structure: lh a0+0x402 test -> return 1; `or v0,a0` copy then lh v0+0x404 test; then v0=0x64 (limit kept in register), v1=4, a2=a0+4; loop: v1+=8, tests a2+0x402/404/406/408, a2+=8, bne v1,v0 -> loop; return 0. Remaining diff is pure register allocation: IDO puts i in v1, limit in v0, pointer in a2; ours swaps i/pointer (v0/v1) and the 0x404 test uses a0 not v0. Tried: do-while with literal 0x64 (9890, loop bottom bad), local limit (9830), separate q=arg0 alias (no effect, copy eliminated). Next step: try a for-loop with `for (i = 4; i != 0x64; i += 8)` style where the 0x404 test uses a separate alias declared before var_v1, or try_local_repairs(structured_backedge, branch_orientation) on rev 40e3d11e1966c2ca43a1.",
   "by": "api-claude-haiku-5-5-20",
@@ -45748,5 +45670,101 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fa6c6f554dfec9f9231f3dda90fe8547ca7c8ed3445ef07efb4476fc3313b179"
+ },
+ {
+  "function": "func_8031C3FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The draft is noisy (a __fence_var_a1 block that should be dropped) and is a close relative of func_8031E188 (matched, same SystemHeap_Malloc(0xF0) null-check idiom with `arg0 = ...` inside the || form). Next step: rewrite as the clean `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xF0)) != NULL)) { ... } return arg0;` form from func_8031E188, then fill the stores: s32 +0xB4 style fields with 0xBC/0xB0/0xC0/0xEA/0xEE/0xEC/0xE8/0xD8/0xDC/0xD0/0xC8, the float zeros, and math_mtx4Identity(arg0+4, arg0) at the end. Check the float constant D_803477A0 against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796593721.781548,
+  "score_before": 662,
+  "score_after": 662
+ },
+ {
+  "function": "func_8031C3FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session allowance. The draft is noisy (drop the __fence_var_a1 block). It is a close relative of func_8031E188 (matched, same SystemHeap_Malloc(0xF0) null-check idiom). Next step: rewrite as `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xF0)) != NULL)) { ... } return arg0;` and mirror func_8031E188.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674189.8574982,
+  "score_before": 442,
+  "score_after": 442
+ },
+ {
+  "function": "func_8031C3FC",
+  "text": "Best 335 (revision 8008667435742116a453: the null-check idiom from func_8031E188 with the two field stores 0xBC/0xB0 on one line). Target keeps arg0 in $a1 (`move $a1,$a0` after the bnez, `move $a1,$v0` after malloc) and calls func_8031A4DC with $a0=$a1; ours uses $a2 for the copy, and there is an extra `move $a1,$a2` in the call setup. Tried: var_a1 copy form (345 / 833 / 370), statement reorder of 0xBC and 0xB0 (345), float literal 0.033f (worse). Next step: write the copy as `void *var_a1 = arg0;` with arg0 reassigned only inside the if, so the copy lands in $a1 rather than $a2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675945.741198,
+  "score_before": 862,
+  "score_after": 335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
+ },
+ {
+  "function": "func_8031C3FC",
+  "text": "Best stays 335 (rev 8008667435742116a453). Remaining diff: target keeps arg0 in $a1 (move $a1,$a0 after bnez; move $a1,$v0 after malloc), frame is 0x18; ours uses $a2 copy, extra move $a1,$a2 before func_8031A4DC, and 0x20 frame. Tried: local `void *v = arg0` version with same if-or idiom (348, frame 0x20 worse); earlier var_a1 copies (345/370/833). Next step: try a parameter-copy declared after the malloc result type, or a `void *a1 = arg0;` declared after the if, so the copy lands in $a1 and the frame shrinks to 0x18; mirror func_8031E188.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677731.633246,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
+ },
+ {
+  "function": "func_8031C3FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing unworked so the next agent starts clean. Best stays 335 (rev 8008667435742116a453). Remaining diff per prior handoff: target keeps arg0 in $a1 (move $a1,$a0 after bnez, move $a1,$v0 after malloc) and calls func_8031A4DC with $a0=$a1; ours copies to $a2 and adds an extra move, frame 0x20 vs 0x18. Next step: try a single parameter copy `void *v = arg0` declared before the if and used only for the calls, with the frame kept at 0x18 by dropping the extra local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796679433.569012,
+  "score_before": 335,
+  "score_after": 335
+ },
+ {
+  "function": "func_8031C3FC",
+  "text": "Best stays 335 (rev 8008667435742116a453). Key insight: target's frame is 0x18 with only ra at 0x14; the `sw $a1,0x18($sp)` in the jal delay slot is the caller-arg home slot for a1, so the variable kept in $a1 behaves like a SECOND PARAMETER. Tried: (1) local v with || idiom: 348 (frame 0x20). (2) `void *func(void *arg0, void *arg1){ arg1 = arg0; if ((arg1!=NULL)||((arg1=SystemHeap_Malloc(0xF0))!=NULL)) {...arg1...} return arg1; }`: score 346, frame 0x18 now correct, but the copy goes to $a2 (move $a2,$a0; $a1 reloaded from 0x1c) and an extra move $a1,$a2 before func_8031A4DC. (3) if/else form with arg1: 1241 (wrong branch layout). (4) two-level nested if-arg1 variant: 1872. Next step: keep the 2-param signature (variant 2, 346) and fix only the register: find a way to make arg1 get $a1 rather than $a2 (e.g. drop the self-assignment `arg1 = arg0` and instead write the bnez-null test on arg0 with arg1 assigned only in both branches, or declare the parameter as arg0 and use arg1 as the carrier name).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796772481.2016351,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
+ },
+ {
+  "function": "func_8031C3FC",
+  "text": "Best stays 335 (rev 8008667435742116a453). This round: renaming the pointer local to var_a1 (|| idiom, return var_a1) gives 348 (rev 9dd094fb56b67c0aef07): frame 0x20 vs target 0x18, and the target keeps arg0 in $a1 (move $a1,$a0; move $a1,$v0; move $a0,$a1 before jal func_8031A4DC) while ours copies into $a2 and adds 'move $a1,$a2' after the call setup. Next step: write the pre-call copy explicitly as a second parameter: 'void *a1 = arg0;' then 'func_8031A4DC(a1, a1)' with the malloc result assigned to the same variable, and check the frame drops to 0x18 (the target stores a1 to 0x18(sp) in the jal delay slot as the arg home).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778450.011182,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
+ },
+ {
+  "function": "func_8031C3FC",
+  "text": "Saved best stays 335 (rev 8008667435742116a453). Target keeps the pointer in $a1 from entry: bnez a0 / or a1,a0 in delay slot, malloc path or a1,v0, then or a0,a1 before jal func_8031A4DC, and sw a1,0x18(sp) in the jal delay slot, frame 0x18 with ra at 0x14. Tried this session: (void*arg0, void*arg1){arg1=arg0; ...} -> 346 (frame now 0x18 correct, spill at 0x18 correct, but the copy/malloc result still goes to $a2 and the post-call reload is a2); var_a1 local -> 348 (frame 0x20); s32 second param -> 1016; nested if (arg0!=NULL) arg1=arg0 -> compile-invalid/worse. Next step: the copy register is the allocator's choice; try writing the copy as the function's second param with the malloc result assigned to arg1 and the first test on arg0 only (no ||), e.g. if (arg0 == NULL) { arg1 = SystemHeap_Malloc(0xF0); if (arg1 == NULL) return arg1; } else arg1 = arg0;, to see whether the allocator then picks $a1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798972.771889,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
+ },
+ {
+  "function": "func_8031C3FC",
+  "text": "Still 335 (rev 8008667435742116a453). Target: entry bnez a0 with 'or a1,a0' in delay slot; malloc path 'or a1,v0'; then 'or a0,a1' before jal func_8031A4DC(p,p); delay slot sw a1,0x18(sp); frame 0x18. Our candidate copies into a2 ('move $a2,$a0') at entry. Tried this session: local var p=arg0 with || idiom -> 335 (no change); explicit if-block form with early return -> 1200; second param arg1 with arg1=arg0 -> 705; var_a1 naming -> 348 earlier. try_local_repairs (parameter_carriers, dead_copy_source, scratch_role_reuse): nothing applicable. Next step: try a two-stage form where the pointer is copied to a1 via an extra unused-later local declared after arg0 (e.g. void *a = arg0; with the malloc result assigned to a separate local then merged) so IDO allocates the entry copy to $a1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796825924.268063,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
+ },
+ {
+  "function": "func_8031C3FC",
+  "text": "Not matched; best stays 335 (rev 8008667435742116a453). Remaining diff is register allocation at entry: target keeps the pointer in $a1 (bnez a0 / or a1,a0 in delay slot; malloc path or a1,v0; then or a0,a1 before jal func_8031A4DC; sw a1,0x18(sp) in delay slot; lw a1 reload), while candidate copies to $a2 (move $a2,$a0). Tried this session: local p=arg0 with || idiom (335), p assigned after if (335), second param a1 with arg0=a1 copy (816/705 variants, worse). Next step: try a pointer-typed second parameter that is the real variable (func(void *a0, void *a1) with a1 as the working pointer and a0 only tested for NULL), or try_local_repairs with parameter_carriers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832068.384445,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
+ },
+ {
+  "function": "func_8031C3FC",
+  "text": "Best 335 at rev 8008667435742116a453 (also fb648d7d057c841a9ab7, same source). Residual: pointer copy register: target keeps the pointer in $a1 from entry (bnez a0 with or a1,a0 in delay slot; malloc path or a1,v0; or a0,a1 before jal func_8031A4DC; sw a1,0x18 spill; lw a1 reload), ours copies to $a2. Tried this session: local p=arg0 with the || idiom (358, frame 0x20 and a2 copies); saved-form recheck (335); moving the sh 0xBC store before func_8031A4DC (870). Frame already matches at 0x18 in the saved form. Next step: try a second-parameter form (void *arg1 unused-or-copied) to push the carrier into a1, or an earlier-created dup-expression temp (the CSE trick from proposal #51539607571) so the pointer takes the a1 virtual register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833074.497613,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
  }
 ]
