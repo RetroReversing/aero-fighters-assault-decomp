@@ -10808,15 +10808,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
  },
  {
-  "function": "func_802DBC90",
-  "text": "Best 375 (revision 1b00503ccbb34d770f93, typed-C from m2c with s32 var_a1, direct pointers for temps). Remaining: frame 0x58 vs target 0x48 (16 extra bytes); the stack slots are shifted by 4 (target spill of a0 at 0x34, ours 0x38). Removing temp_a0_4/temp_a0_5 locals (direct arg0+0x728/0x1398) did not change the score. Untested: drop temp_a0 / temp_a0_2 / temp_a0_3 pointer locals in favour of direct arg0+offset expressions for the func_802FD* and math_mtx4Identity calls, and check whether the 0x1A0 callee pointer temp_v0 needs to be a direct expression. Next step: try those removals one by one and look for the frame to drop to 0x48.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796653338.2571871,
-  "score_before": 375,
-  "score_after": 375,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22d48a06779e99e3e57561bbb32f80ab6655626f548cffdbfb75679bd5f1f46d"
- },
- {
   "function": "func_802E4034",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget is nearly used. The m2c draft is unverified (its spC8/spCC/spD0 locals are uninitialised in places, and the func_802AF29C call and the arg types need checking against the target). Next step: compile the draft once, then fix the stack layout first (target frame size via get_assembly), then the call argument types.",
   "by": "api-claude-haiku-5-5-20",
@@ -18189,5 +18180,23 @@
   "created_at": 1796694540.207045,
   "score_before": 210,
   "score_after": 210
+ },
+ {
+  "function": "func_802DBC90",
+  "text": "Best 375 (revision 1b00503ccbb34d770f93, typed-C from m2c with s32 var_a1, direct pointers for temps). Remaining: frame 0x58 vs target 0x48 (16 extra bytes); the stack slots are shifted by 4 (target spill of a0 at 0x34, ours 0x38). Removing temp_a0_4/temp_a0_5 locals (direct arg0+0x728/0x1398) did not change the score. Untested: drop temp_a0 / temp_a0_2 / temp_a0_3 pointer locals in favour of direct arg0+offset expressions for the func_802FD* and math_mtx4Identity calls, and check whether the 0x1A0 callee pointer temp_v0 needs to be a direct expression. Next step: try those removals one by one and look for the frame to drop to 0x48.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796653338.2571871,
+  "score_before": 375,
+  "score_after": 375,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22d48a06779e99e3e57561bbb32f80ab6655626f548cffdbfb75679bd5f1f46d"
+ },
+ {
+  "function": "func_802DBC90",
+  "text": "Best 2 (revision 79c95799b1a51a9c8bdc; 6b4cce4e10d6ca59c9fc equivalent). Only remaining difference: prologue/epilogue frame size 0x50 vs target 0x48 (addiu sp,-0x50 vs -0x48); all instruction offsets, saves (s0 at 0x20, ra at 0x24), local spill slots (0x28..0x34) and calls already match. Key C ingredients: sp34 reused for arg0+0x498 (FD calls) then arg0+0x548; sp30=arg0+0x588; sp28=arg0+0x1398; direct arg0+0x728 call args; temp_v0 for 0x1A0 pointer; var_a1 if/else 0x74/0x6E. Tried, frame unchanged at 0x50: removing sp28 (direct), removing temp_v0 (compile error), ternary for var_a1, adding pad locals (no effect), removing sp2C (no effect). Dropping sp30 (direct arg0+0x588) worsens to 17 and shifts slots. Next step: the extra 8 bytes are not local slots; try making the 5-arg call func_80317114 with a different arg typing (e.g. 5th arg as (s32) cast or call it via a 4-arg prototype with explicit stack arg) or check whether a local 8-byte struct/double is being reserved (e.g. a `f64` or unused local) that IDO drops in the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696291.576152,
+  "score_before": 368,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22d48a06779e99e3e57561bbb32f80ab6655626f548cffdbfb75679bd5f1f46d"
  }
 ]
