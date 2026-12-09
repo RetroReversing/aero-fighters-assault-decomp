@@ -4862,15 +4862,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a76bd1d5eeedeb74b4d56bf17ded63782b077a6b1a17beeb13cabb916b5509d3"
  },
  {
-  "function": "func_8028EDBC",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796599349.5851579,
-  "score_before": 815,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4df730af4560078551e109de08367fa3b2d2317694a4b44aa378bf545f480b1e"
- },
- {
   "function": "func_8029E530",
   "text": "Best now 830 (rev 8ca39ba4e2d263884bc3). Fixed the call: prototype s32 func_802AF580(s32, void *, f32, f32, f32, s32, s32), called with D_8033E63C, arg0+0xC0, arg1*temp, arg0[0x50]/3.0f, arg0[0x54], arg0[0x4C], 1. Early-return form (if ==0 return; if ==5 return; if (func80309D2C()!=0) return; return) gave 830. Remaining: target branches on v0 with beqz (s0=v0 in delay slot), and float params come in f12=arg1/f14=arg2 in target but candidate swaps them (mtc1 a2->f12). Tried variants: nested != form (885/1090/1030 worse), func80309D2C() bare (worse). Next step: try swapping the float parameter order/usage so arg2 is the first-used operand (temp = arg0[0x2E8]*arg2 should use f14), or try temp_v0 declared as var with `if (temp_v0 != 0)` wrapper around early return.",
   "by": "api-claude-haiku-5-5-20",
@@ -19402,14 +19393,6 @@
   "score_after": 55
  },
  {
-  "function": "func_8028EDBC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released to end the session cleanly). Saved best 400 is the current candidate. Next step: start from the saved best, check the three `!= 0xFFFF` guards against the target's branch sense, then the indirect calls through the 0x508 and 0x5F8 vtable-like pointers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796684297.487339,
-  "score_before": 115,
-  "score_after": 115
- },
- {
   "function": "func_8029E530",
   "text": "Best this session: 830 (rev 7489718f7045dcdad0ed, var_s0 form with the three early returns and func_80309D2C() != 0). The 1090 rev 9519bf715ca1d5bd2c33 (func_80309D2C() called unconditionally) is worse. Target control flow: v=call; s0=v; beqz v -> ret; beql v==5 -> ret; call func_80309D2C; return s0 (all returns are v0=s0). Main unresolved diff: float arg registers. Target does mtc1 $a2,$f14 first, then mtc1 $a1,$f12, and mul.s f6=field*f14 (arg2 times 0x2E8 field), then temp_fa0 = f12*f6 (arg1*temp). Every source-order variant (swap names of arg1/arg2, reassociating the product) keeps the multiplied param in $f12 and the other in $f14, so the mtc1 ordering does not match. Tried: compile_variants of 3 product forms on 9519bf (all 1090, no change). Next step: check whether the caller passes arg1/arg2 as f32 params (get_callers) or try a signature with the float params typed differently, then compile against the early-return form (830).",
   "by": "api-claude-haiku-5-5-20",
@@ -23421,15 +23404,6 @@
   "score_before": 55,
   "score_after": 55,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3717137385af73226e9b8140e6fb6f13c5d5ec2b12159a13b6c7761ca77a7f9"
- },
- {
-  "function": "func_8028EDBC",
-  "text": "Best 400 (revision 5f2c8707a13d534036c6). Structure now matches: three `if (x != 0xFFFF) func_8021BAE0(x)` blocks with 0x63C/0x414/0x638 loads, then two calls through *(v+0x54) with arg0 + *(s16*)(v+0x50) + 0x458 / +0x548 and a 0 second arg, then func_80291524(arg0). Only remaining diff: target does `addiu $a1,$zero,0` before the first pointer call, ours `move $a1,$zero` (2 rows). Tried without gain: (s32)0 / 0x0 / (s16)0 / (u8)0 casts on the 0 arg (400), try_local_repairs families (none better; declaration-order and signature changes worse: 615, 505, 1395). Next step: try the second call's 0 argument as an s32 local declared inside the block, or reorder the 0x5F8 block so the constant is materialised by addiu before the lh.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697303.855243,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4df730af4560078551e109de08367fa3b2d2317694a4b44aa378bf545f480b1e"
  },
  {
   "function": "func_8029F9FC",
@@ -28278,14 +28252,6 @@
   "created_at": 1796777985.927799,
   "score_before": 55,
   "score_after": 55
- },
- {
-  "function": "func_8028EDBC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (ending at context budget). Saved best 400 (rev 5f2c8707a13d534036c6) is the structure-matching candidate; remaining diff is 2 rows: target `addiu $a1,$zero,0` before the first vtable-style call (ours `move $a1,$zero`), and the arg ordering of the first indirect call. Next step: write the 0 second argument of the first indirect call as an explicit s32 constant expression (e.g. `(s32)0`) or drop it in favour of a 2-arg prototype, then check the three `!= 0xFFFF` guards' branch sense.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796778001.250301,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "func_8029E530",
@@ -36806,14 +36772,6 @@
   "score_after": 55
  },
  {
-  "function": "func_8028EDBC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further (ending at context budget). Best structure is revision 5f2c8707a13d534036c6 (score 400; the saved_best view here returned the machine draft at 075fbcd0, so use the 5f2c revision explicitly). Only remaining diff: target does addiu $a1,$zero,0 before the first vtable-style call (ours move $a1,$zero), plus the arg order of that indirect call. Next step: on 5f2c8707, write the second argument as a literal 0 in the first pointer call and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803930.6552582,
-  "score_before": 100,
-  "score_after": 100
- },
- {
   "function": "func_8029E530",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Saved best 245 (rev 064c5354bc5dbc258e04); the 830 variant (rev 7489718f7045dcdad0ed) is the var_s0 form with three early returns. Next step: fix the float argument registers first: target does mtc1 $a2 into $f14 and $a1 into $f12, but the candidate swaps them, so declare the arg order so arg2 lands in f12.",
   "by": "api-claude-haiku-5-5-20",
@@ -37210,15 +37168,6 @@
   "score_before": 55,
   "score_after": 55,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3717137385af73226e9b8140e6fb6f13c5d5ec2b12159a13b6c7761ca77a7f9"
- },
- {
-  "function": "func_8028EDBC",
-  "text": "Best 200 (rev 6dc06fde776ba255cfc4): plain if-chain with direct *(s32*)(arg0+off) reloads per block, vtable calls via casted fn pointers. Only diff: target `addiu $a1,$zero,0` before the vtable call's lh, ours `move $a1,$zero`. Literal 0, (s32)0, 0+0, u8/s16 param types all still give move. Next step: find a way to make the 0 a literal addiu (e.g. call through a typed pointer local, or emit the 0 arg before arg0 expression).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804983.9732091,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4df730af4560078551e109de08367fa3b2d2317694a4b44aa378bf545f480b1e"
  },
  {
   "function": "func_8029E530",
@@ -45631,5 +45580,64 @@
   "created_at": 1796827695.6007419,
   "score_before": 280,
   "score_after": 280
+ },
+ {
+  "function": "func_8028EDBC",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796599349.5851579,
+  "score_before": 815,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4df730af4560078551e109de08367fa3b2d2317694a4b44aa378bf545f480b1e"
+ },
+ {
+  "function": "func_8028EDBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released to end the session cleanly). Saved best 400 is the current candidate. Next step: start from the saved best, check the three `!= 0xFFFF` guards against the target's branch sense, then the indirect calls through the 0x508 and 0x5F8 vtable-like pointers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796684297.487339,
+  "score_before": 115,
+  "score_after": 115
+ },
+ {
+  "function": "func_8028EDBC",
+  "text": "Best 400 (revision 5f2c8707a13d534036c6). Structure now matches: three `if (x != 0xFFFF) func_8021BAE0(x)` blocks with 0x63C/0x414/0x638 loads, then two calls through *(v+0x54) with arg0 + *(s16*)(v+0x50) + 0x458 / +0x548 and a 0 second arg, then func_80291524(arg0). Only remaining diff: target does `addiu $a1,$zero,0` before the first pointer call, ours `move $a1,$zero` (2 rows). Tried without gain: (s32)0 / 0x0 / (s16)0 / (u8)0 casts on the 0 arg (400), try_local_repairs families (none better; declaration-order and signature changes worse: 615, 505, 1395). Next step: try the second call's 0 argument as an s32 local declared inside the block, or reorder the 0x5F8 block so the constant is materialised by addiu before the lh.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697303.855243,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4df730af4560078551e109de08367fa3b2d2317694a4b44aa378bf545f480b1e"
+ },
+ {
+  "function": "func_8028EDBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (ending at context budget). Saved best 400 (rev 5f2c8707a13d534036c6) is the structure-matching candidate; remaining diff is 2 rows: target `addiu $a1,$zero,0` before the first vtable-style call (ours `move $a1,$zero`), and the arg ordering of the first indirect call. Next step: write the 0 second argument of the first indirect call as an explicit s32 constant expression (e.g. `(s32)0`) or drop it in favour of a 2-arg prototype, then check the three `!= 0xFFFF` guards' branch sense.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778001.250301,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8028EDBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further (ending at context budget). Best structure is revision 5f2c8707a13d534036c6 (score 400; the saved_best view here returned the machine draft at 075fbcd0, so use the 5f2c revision explicitly). Only remaining diff: target does addiu $a1,$zero,0 before the first vtable-style call (ours move $a1,$zero), plus the arg order of that indirect call. Next step: on 5f2c8707, write the second argument as a literal 0 in the first pointer call and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803930.6552582,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8028EDBC",
+  "text": "Best 200 (rev 6dc06fde776ba255cfc4): plain if-chain with direct *(s32*)(arg0+off) reloads per block, vtable calls via casted fn pointers. Only diff: target `addiu $a1,$zero,0` before the vtable call's lh, ours `move $a1,$zero`. Literal 0, (s32)0, 0+0, u8/s16 param types all still give move. Next step: find a way to make the 0 a literal addiu (e.g. call through a typed pointer local, or emit the 0 arg before arg0 expression).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804983.9732091,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4df730af4560078551e109de08367fa3b2d2317694a4b44aa378bf545f480b1e"
+ },
+ {
+  "function": "func_8028EDBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Best structure is rev 6dc06fde776ba255cfc4 (score 200): plain if-chain with direct *(s32*)(arg0+off) reloads, vtable calls via casted fn pointers. Only known diff: target uses `addiu $a1,$zero,0` before the vtable call's lh, ours `move $a1,$zero`. Use the 6dc0 revision explicitly, not the saved_best view. Next step: make the 0 argument a literal addiu (e.g. call through a typed pointer local), then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827852.028672,
+  "score_before": 100,
+  "score_after": 100
  }
 ]
