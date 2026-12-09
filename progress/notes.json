@@ -11198,14 +11198,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78f3d4d6c623cead2bc7e78a00a5de6306fb02332abe4fb4234fc33a2a7d566c"
  },
  {
-  "function": "func_802DB810",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile run. Machine draft is an init function with arg0 field stores (0x14, 0x44, 0x70-0x84, 0x2A0-0x2B0, 0x5E8, 0x968), calls to func_8021ACB0/8021B838, func_802FD40x/418/424/430 setters with float literals, a call through a function pointer at arg0+0x1A0 (+0xBC), and math_mtx4Identity on arg0+0x548/0x588. It uses an undefined D_80343B58 and an invalid 'arg0 + 0x498' on u8*. Next step: rewrite with u8 *arg0 pointer arithmetic, verify the constants (D_80343B58 via get_data_unit) and the call through the pointer table, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796653001.917797,
-  "score_before": 655,
-  "score_after": 655
- },
- {
   "function": "func_802DD944",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction shape; first differing row 49; 6 differing rows (6 reordered; advisory).\nTarget: \nCandidate: lui $a1, %hi(D_8032AAB0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sb $zero, 0x792($s0)\n  = lw $a0, 0x20($s0)\no T:  | C: lui $a1, %hi(D_8032AAB0)\n  = addiu $at, $zero, 1\no T: lui $a1, %hi(D_8032AAB0) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 180 at revision 6b903f94cdc1d98061e6 (u8 t, four sel blocks written as `if (t==0) sel=AAxx; else if (t==1) sel=AAyy; else sel=AAxx;`). Remaining diff: in the second sel block (AAB0/AAE4) the target puts `lui $a1,%hi(AAB0)` after `addiu $at,1` (before andi), candidate hoists it before `lw a0,0x20`. Tried: reordering sel=AAB0 first then if t==1 (score 1550/worse), `if (t!=1)` form (worse), duplicating t-block (no change). Next step: try declaring the second block's t as separate local or reading arg0[0x20] inline in the second block only.",
   "by": "api-claude-haiku-5-5-20",
@@ -22661,14 +22653,6 @@
   "score_after": 714
  },
  {
-  "function": "func_802DB810",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly used). The draft is an init function with arg0 field stores, calls to func_802FD40x setters and a call through a function pointer at arg0+0x1A0 (+0xBC). Its temp_a0_4 block and the D_80343B58 cast are draft artifacts. Next step: compile the draft once, then fix the frame size first (stack offsets) and the register order of the func_802FD4xx calls.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696084.6592672,
-  "score_before": 233,
-  "score_after": 233
- },
- {
   "function": "func_802DD944",
   "text": "Best 180 at revision 6b903f94cdc1d98061e6 (only 6 reordered rows, all around the second `sel = D_8032AAB0` lui). try_local_repairs this session: call_one_shot_scope/narrowing/sentinel/padding variants all equal or worse (180-1850). Next step: hoist or sink the second block's `sel` selection (the D_8032AAB0 / D_8032AAE4 branch) relative to the first `*(s8*)(arg0+0x792)` store, e.g. by writing the second selection as its own statement before the first func_802C5974 call, and compare the reorder rows.",
   "by": "api-claude-haiku-5-5-20",
@@ -31390,14 +31374,6 @@
   "created_at": 1796789408.373541,
   "score_before": 714,
   "score_after": 714
- },
- {
-  "function": "func_802DB810",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session effort budget reached). Machine draft is an init function (arg0 field stores, setter calls func_802FD400-430 with float literals, call through arg0+0x1A0 function pointer, math_mtx4Identity on arg0+0x548/0x588). Start from the saved best (score 233). Next step: compile the draft once, fix the stack frame first, then the temp_a0_4 block and the D_80343B58 cast.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789418.0231628,
-  "score_before": 233,
-  "score_after": 233
  },
  {
   "function": "func_802DD944",
@@ -41093,14 +41069,6 @@
   "score_after": 714
  },
  {
-  "function": "func_802DB810",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; budget nearly used. Saved best 233 at 302f764b7f7961aa72ea. The draft has artifacts (temp_a0_4 block, D_80343B58 cast). Next step: compile the draft once, then fix the frame size first, then the setter-call order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815872.499224,
-  "score_before": 233,
-  "score_after": 233
- },
- {
   "function": "func_802DD944",
   "text": "Still 180 at 6b903f94cdc1d98061e6. Tried 3 more block-2 sel rewrites this session (default-then-if = 1550, t!=1 inverted = 1055, direct *(arg0+0x20)==0 without t = 910); all worse. Remaining diff: target places `addiu $at,$zero,1` before the second block's `lui $a1,%hi(D_8032AAB0)`; candidate emits lui earlier (rows 49/51, 78/80, 110/112). Next step: try hoisting the block-2 t/sel computation above block 1's `if (func_80223FC4...)` (watch that callees could alter arg0+0x20), or try a sel selection written with `t == 1` tested first (`if (t == 1) sel = AAE4; else sel = AAB0;`) combined with the block-3 form.",
   "by": "api-claude-haiku-5-5-20",
@@ -45715,5 +45683,37 @@
   "score_before": 543,
   "score_after": 543,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7b682bfff1a8463773535429f54bcde838c4508c9f59a0b77c6fa541cd42f4f4"
+ },
+ {
+  "function": "func_802DB810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile run. Machine draft is an init function with arg0 field stores (0x14, 0x44, 0x70-0x84, 0x2A0-0x2B0, 0x5E8, 0x968), calls to func_8021ACB0/8021B838, func_802FD40x/418/424/430 setters with float literals, a call through a function pointer at arg0+0x1A0 (+0xBC), and math_mtx4Identity on arg0+0x548/0x588. It uses an undefined D_80343B58 and an invalid 'arg0 + 0x498' on u8*. Next step: rewrite with u8 *arg0 pointer arithmetic, verify the constants (D_80343B58 via get_data_unit) and the call through the pointer table, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796653001.917797,
+  "score_before": 655,
+  "score_after": 655
+ },
+ {
+  "function": "func_802DB810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly used). The draft is an init function with arg0 field stores, calls to func_802FD40x setters and a call through a function pointer at arg0+0x1A0 (+0xBC). Its temp_a0_4 block and the D_80343B58 cast are draft artifacts. Next step: compile the draft once, then fix the frame size first (stack offsets) and the register order of the func_802FD4xx calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696084.6592672,
+  "score_before": 233,
+  "score_after": 233
+ },
+ {
+  "function": "func_802DB810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session effort budget reached). Machine draft is an init function (arg0 field stores, setter calls func_802FD400-430 with float literals, call through arg0+0x1A0 function pointer, math_mtx4Identity on arg0+0x548/0x588). Start from the saved best (score 233). Next step: compile the draft once, fix the stack frame first, then the temp_a0_4 block and the D_80343B58 cast.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789418.0231628,
+  "score_before": 233,
+  "score_after": 233
+ },
+ {
+  "function": "func_802DB810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; budget nearly used. Saved best 233 at 302f764b7f7961aa72ea. The draft has artifacts (temp_a0_4 block, D_80343B58 cast). Next step: compile the draft once, then fix the frame size first, then the setter-call order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815872.499224,
+  "score_before": 233,
+  "score_after": 233
  }
 ]
