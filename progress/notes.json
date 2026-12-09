@@ -7881,15 +7881,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fca3b8b96ccce2f8063728cec9db934beb173180661afb8d33ea31fafbc44956:fc8e69a206c01a3fd941b8e0f2c0a9e14c0da890bd5b8ae301a3a9bd0020932e"
  },
  {
-  "function": "func_80201920",
-  "text": "Not matched. Best 409 (93%), revision 77a7c1cfb98b031a21d4: signature (u8 arg0, f32 arg1), `u8 *home = &arg0;` with every arg0 read via *home (this is what produces the target's lbu from 0x23(sp)), `s32 sp1C;` assigned `sp1C = *home;` before the first fault_assert. Remaining: frame is 0x20 in target, ours 0x18 (a1 spill at 0x24 vs ours 0x1c, sp1C at 0x1c vs ours 0x18). Tried adding unused locals (s32, s32[2], f64, used s32 = arg1): unused ones are optimised away, used ones change the code (509 or no change). Also the target loads D_80280BFA into v0 and compares slt $at,v1,v0 while ours uses v1 for the lui; register order differs. Next step: find a used 8-byte-extra local (e.g., second home pointer or a local set from arg1 that the target keeps on stack at 0x18) to reach frame 0x20 while keeping sp1C at 0x1c; then reorder the first compare to get lui v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796616629.4271412,
-  "score_before": 2414,
-  "score_after": 409,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91e666d30faba02b93df66f7cd341d3282b7ec96bd0763152ec0ef4097c487b6"
- },
- {
   "function": "func_80208128",
   "text": "Best 245 (96%), revision 58e7dd2fc83697bf2401. Source: c10/c14 locals loaded from D_80252B10/B14 before any store (fixes the CSE of the constants), stores arg1[0] then arg1[1] first, `base = arg0 + 0x260` assigned before the loop (u8 *base declared at top), p = (f32*)(base + i*0xC), i & n loop. Remaining diff is register allocation only: target has n in a2 (lbu a2,0x2a8(a0); blez a2), i in v1 (move v1,zero; addiu v1,1; andi t7,v1,0xffff; slt at,t7,a2), base in v0 (addiu v0,a0,0x260; addu a0,v0,t6). Ours: n in v0, i in a2, base in v1. Tried: local_repairs (signedness, declaration_order, narrowing, != 0 compare, statement move): all worse or equal; declaration reorders of i/n/base gave equal or compile errors. Next step: make the loop index a u16 (`u16 i`) or move `n` into the loop-bound position (e.g. compare `i < arg0[0x2A8]` through a fresh local declared after base), or try compiler_experiments with a `s32 n` declared last.",
   "by": "api-claude-haiku-5-5-20",
@@ -18641,6 +18632,48 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled on this claim. Inherited best 370 at rev 0089ff4ddcbf8d64f484 stands. Target frame 0x20 (a0 home at 0x20(sp), byte arg read from 0x23, a1 at 0x24, index spill at 0x1c across the first fault_assert, ra at 0x14); candidate frame is 0x18. Tried earlier (all no gain): extra unused s32 locals, s32 arrays, f32 locals, block-local idx. Next step: compile the 370 revision once and fix the frame size first (add a 0x8-byte block of locals before the home so the spill lands at 0x1c), then the register order.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796806802.230025,
+  "score_before": 370,
+  "score_after": 370
+ },
+ {
+  "function": "func_80201920",
+  "text": "Not matched. Best 409 (93%), revision 77a7c1cfb98b031a21d4: signature (u8 arg0, f32 arg1), `u8 *home = &arg0;` with every arg0 read via *home (this is what produces the target's lbu from 0x23(sp)), `s32 sp1C;` assigned `sp1C = *home;` before the first fault_assert. Remaining: frame is 0x20 in target, ours 0x18 (a1 spill at 0x24 vs ours 0x1c, sp1C at 0x1c vs ours 0x18). Tried adding unused locals (s32, s32[2], f64, used s32 = arg1): unused ones are optimised away, used ones change the code (509 or no change). Also the target loads D_80280BFA into v0 and compares slt $at,v1,v0 while ours uses v1 for the lui; register order differs. Next step: find a used 8-byte-extra local (e.g., second home pointer or a local set from arg1 that the target keeps on stack at 0x18) to reach frame 0x20 while keeping sp1C at 0x1c; then reorder the first compare to get lui v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796616629.4271412,
+  "score_before": 2414,
+  "score_after": 409,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91e666d30faba02b93df66f7cd341d3282b7ec96bd0763152ec0ef4097c487b6"
+ },
+ {
+  "function": "func_80201920",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (context budget nearly used). Start from the best recorded candidate (score 370, per the handoff; 409 superseded), not the machine draft, which fails to compile (f32 cast into pointer). Handoff note: frame is 0x20 in target, ours 0x18; the a1 spill is at 0x24 vs ours 0x1c. Next step: check the 0x20 frame with an extra s32 local before the arg copy, and compare the stack offsets with the mismatch view.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689977.354591,
+  "score_before": 370,
+  "score_after": 370
+ },
+ {
+  "function": "func_80201920",
+  "text": "Not matched. Saved best 370 (rev 575e46a6cba39a8aebf2, u8 *home=&arg0 with the do-while, sp1C local). Remaining diff is the stack frame: target frame 0x20 (a0 home at 0x20, a1 at 0x24, ra at 0x14, sp1C spilled at 0x1c, lbu of arg0 from 0x23); ours 0x18. Tried this session: unused extra s32/f32 locals (no effect, 370); f64 unused local (no effect); a dead self-assignment sp1C=sp1C (1740, worse); `home = &arg0;` without do-while (409). Target's first-branch call stores sp1C=arg0 in the jal delay slot, and the second test reloads v1 from 0x1c, so sp1C is live across the call. Next step: find a local whose live range spans the call and sits at 0x18 (so sp1C lands at 0x1c and the frame grows to 0x20), e.g. a second 4-byte value used after the call, rather than unused locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796698012.05175,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91e666d30faba02b93df66f7cd341d3282b7ec96bd0763152ec0ef4097c487b6"
+ },
+ {
+  "function": "func_80201920",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: context budget reached after claiming; nothing compiled on this claim. Sibling of func_80201B0C (same u8 arg0 / f32 arg1 pattern with two fault_assert range checks, frame 0x20 in target vs 0x18 in the candidate). Inherited best 370 at revision 575e46a6cba39a8aebf2 is the starting point. Next step: compile that best once, then test the frame change with the same idea as the sibling (keep arg0 in memory via home pointer, add a 4-byte local so the a1 spill lands at 0x24).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796781449.327564,
+  "score_before": 370,
+  "score_after": 370
+ },
+ {
+  "function": "func_80201920",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget reached). No compile on this claim. Saved best 370 (rev 575e46a6cba39a8aebf2). Remaining diff is the frame: target frame 0x20 (arg0 home at 0x20, arg1 at 0x24, ra at 0x14), ours 0x18. Next step: compile the saved best once, then test a local s32 spill of arg1 declared before home, or move home's declaration after the sp1C local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806960.6008599,
   "score_before": 370,
   "score_after": 370
  }
