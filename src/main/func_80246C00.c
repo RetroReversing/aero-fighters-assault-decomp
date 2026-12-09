@@ -17,14 +17,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80246BB0();                            /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern s32 D_80251A60;
-extern M2C_UNK D_80285F28;
+extern s32 __osPiAccessQueueEnabled;
+extern M2C_UNK __osPiAccessQueue;
 
 void func_80246C00(void) {
     M2C_UNK sp1C;
 
-    if (D_80251A60 == 0) {
+    if (__osPiAccessQueueEnabled == 0) {
         func_80246BB0();
     }
-    osRecvMesg(&D_80285F28, &sp1C, 1);
+    osRecvMesg(&__osPiAccessQueue, &sp1C, 1);
 }

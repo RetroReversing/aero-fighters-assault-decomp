@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_fd12b7d2f92391d82bc8.h"
+#include "decompdecomp_sync_18b7aa4cffeb46d72288.h"
 #line 1 "func.c"
 void func_8023EBF8(u8* pattern, OSContStatus* data) {
     u8* ptr;
@@ -6,8 +6,8 @@ void func_8023EBF8(u8* pattern, OSContStatus* data) {
     int i;
     u8 bits = 0;
 
-    ptr = (u8*)&D_80285E70;
-    for (i = 0; i < D_80285EB1; i++, ptr += sizeof(format), data++) {
+    ptr = (u8*)&__osContPifRam;
+    for (i = 0; i < __osMaxControllers; i++, ptr += sizeof(format), data++) {
         format = *(OSContRequestFormat*)ptr;
         data->errno = (((format).rxsize & 0xC0) >> 4) ;
         if (data->errno == 0) {
@@ -25,10 +25,10 @@ void __osPackRequestData(u8 command) ;
           
 
                               
-                                   
+                                       
      
-                              
-                           
+                                  
+                               
                          
                        
                        
@@ -37,7 +37,7 @@ void __osPackRequestData(u8 command) ;
                          
                           
                           
-                                      
+                                              
                                             
                               
      

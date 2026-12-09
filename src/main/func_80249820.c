@@ -18,8 +18,8 @@ M2C_UNK __osDequeueThread(s32, void *);             /* extern */
 s32 func_80241760();                                /* extern */
 M2C_UNK func_80241780(s32);                         /* extern */
 M2C_UNK func_80241F54();                            /* extern */
-extern void *D_802516DC;
-extern void *D_802516E0;
+extern void *__osActiveQueue;
+extern void *__osRunningThread;
 
 void func_80249820(void *arg0) {
     register s32 temp_s0;
@@ -28,14 +28,14 @@ void func_80249820(void *arg0) {
 
     temp_s0 = func_80241760();
     if (arg0 == NULL) {
-        arg0 = D_802516E0;
+        arg0 = __osRunningThread;
     } else if (M2C_FIELD(arg0, u16 *, 0x10) != 1) {
         __osDequeueThread(M2C_FIELD(arg0, s32 *, 8), arg0);
     }
-    if (D_802516DC == arg0) {
-        D_802516DC = M2C_FIELD(D_802516DC, void **, 0xC);
+    if (__osActiveQueue == arg0) {
+        __osActiveQueue = M2C_FIELD(__osActiveQueue, void **, 0xC);
     } else {
-        var_s1 = D_802516DC;
+        var_s1 = __osActiveQueue;
         var_s2 = M2C_FIELD(var_s1, void **, 0xC);
         if (var_s2 != NULL) {
 loop_7:
@@ -50,7 +50,7 @@ loop_7:
             }
         }
     }
-    if (arg0 == D_802516E0) {
+    if (arg0 == __osRunningThread) {
         func_80241F54();
     }
     func_80241780(temp_s0);
