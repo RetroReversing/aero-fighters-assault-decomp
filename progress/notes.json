@@ -10125,15 +10125,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1eeb45e473d50cc7feaaf2f4ef494fc57d558dbf64c5643825bafe4cacd55b2a"
  },
  {
-  "function": "func_802F7844",
-  "text": "Unmatched, score 705 (94%), revision 1bedf8079a0341d040f8. Structure is right: 9-case switch on u8 at +4 (jump table, sltiu 0xC, min case 1), D_8032AA80==0xC flag in cases 4 and 5, s32 +0x1BC compares in cases 2 and 9. Remaining diffs: (1) register: target keeps the switch value in t6 (lbu t6; addiu t7,t6,-1), ours uses v0; (2) D_8034450C jump table entries for cases 1 and 2 are 8 bytes later in target (0x802F7968/78) and case 5 is 4 bytes later, so case 4's body is one instruction short in ours (target has an extra `b .L94` in the else path of the D_8032AA80 check); (3) case 9 and case 2 compare-branch order (target has case-9 beq 0x1b4 vs ours 0x1bc). try_local_repairs families (signedness, declaration_order, clamp_copy_locals, flag_predicate_inline, param_copy_label_guard, switch_case_break_to_return) gave no improvement (one worse at 915). Next step: make case 4's else branch end with an explicit break that is not the last label, e.g. reorder the else-path of the D_8032AA80 test so the compiler emits the extra `b .L94`, then recheck the jump table entries; also try declaring temp_t6 as u8 used directly in the switch (no separate var) to pull it into t6.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796647479.302476,
-  "score_before": 705,
-  "score_after": 705,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a8cb6d32fe817cac0bd6bfbae718910c2ebde8da90c64c53675b7e659e743d5"
- },
- {
   "function": "__osPackEepReadData",
   "text": "Unmatched. My best this claim is 7530 (revision 83e6b7beced435856ba6), worse than the saved 5681 start, so restore saved_best first. Target facts: frame 0x18; the loop counter lives at 0x4(sp) and the output cursor at 0x14(sp), both reloaded from memory on every iteration; a 12-byte command at 0x8(sp) is built as sb 2,8,4,arg (0x8..0xB), then the 8-iteration zero loop writes 0xC+i (i<8) and the 4-iteration loop writes zeros through the cursor starting at &D_80285F80 (sp14 advances 1 per iteration). The 12-byte copy to the cursor is lw/swl/swr (unaligned, so a byte-alignment-1 struct copy), then 0xFE at cursor+12. First loop: 16 words of 0xFF at D_80285F80 (sw with lui/addu index), then D_80285FBC = 1. My struct-copy C gets a 0x28 frame and register-held counters, so it differs in every row. Next step: keep the counters and cursor in memory (e.g. declare the loop variables so IDO spills them, or use a single address-taken local) and make the 12-byte command a plain u8 array at 0x8 with the 0xC+i zero loop, so the frame shrinks to 0x18. Do not copy the same-name library candidate text; write the C from the assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -21292,14 +21283,6 @@
   "score_after": 630
  },
  {
-  "function": "func_802F7844",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping because the session context budget is nearly used. Best saved 210 (revision noted in the brief history; the 705 candidate is superseded). Remaining per handoff: the switch value should stay in t6 (lbu t6; addiu t7,t6,-1) rather than v0, and the jump-table entries for cases 1 and 2 differ. Next step: compile the saved best once, then try declaring the switch value as a separate local before the switch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692861.319235,
-  "score_before": 210,
-  "score_after": 210
- },
- {
   "function": "func_80290F60",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest = score 4 (revision 829bbe0df24ea535bdba). Only diff: frame 0x40 vs target 0x38; saves and body match. Key facts: D_8033F0F0 is f32 (lwc1/swc1 to arg0+0x34C); func_803025AC/E4 take integer bit patterns (u32 params, literal 0x3F800000/0x3F4CCCCD/0x3F266666), and the 0x34C field reloads as u32 into a2. sp34 = D_8032AA74 spilled to 0x34(sp) early. Tried, all same frame 0x40 or worse: removing p2 local, removing v local, inlining func_80305E10 into args, removing sp34 local, u32/void* retypes of locals (score 4 unchanged), try_local_repairs spill_normalization/stack_padding (no applicable). Next step: find the extra 8 bytes of locals (sp34 sits at 0x3c, target 0x34); try a different scope for p/p2 (e.g. separate blocks) or an unused-looking temp for the f32 store.",
   "by": "api-claude-haiku-5-5-20",
@@ -25874,14 +25857,6 @@
   "score_after": 630
  },
  {
-  "function": "func_802F7844",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Best saved 210 (revision noted in history; the 705 candidate is superseded). Next step: keep the switch value in t6 (lbu t6; addiu t7,t6,-1) rather than v0, then fix the jump-table entries for cases 1 and 2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768876.5206568,
-  "score_before": 210,
-  "score_after": 210
- },
- {
   "function": "func_8029DDD8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Best saved 157 (revision 451baa277a62ace7c3a2). Residual: temp_a0 spill at 0x28(sp) in candidate vs 0x2c in target (frame 0x38 matches), plus byte-counter block register shape (target: lbu t1; addiu t2,t1,1; andi a0,t2,0xff; move v0,a0). Next step: change the spill-slot hypothesis (declaration order of sp34 vs temp_a0) and try the byte-counter as a t2 temporary.",
   "by": "api-claude-haiku-5-5-20",
@@ -30314,14 +30289,6 @@
   "created_at": 1796784144.854236,
   "score_before": 630,
   "score_after": 630
- },
- {
-  "function": "func_802F7844",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session budget nearly used); released unchanged. Best saved 210 (the 705 candidate is superseded). Current C is the raw m2c draft. Next step: restore the saved best, keep the switch value in t6 (lbu t6; addiu t7,t6,-1) rather than v0, then fix the jump-table entries for cases 1 and 2, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784149.901088,
-  "score_before": 210,
-  "score_after": 210
  },
  {
   "function": "func_8029DDD8",
@@ -39837,15 +39804,6 @@
   "score_after": 630
  },
  {
-  "function": "func_802F7844",
-  "text": "Best now 210 (98.3%) at revision 9ac3792473838e19d6de. Jump table at D_8034450C is indexed by (byte at +4)-1 over cases 1..12; cases 7, 8, 11 go to the common exit. Source must list cases in code order: 3, 4, 12, 10, 5, 1, 2, 6, 9. Cases 4 and 5 need `var=0; if (D==0xC) var=1` written as an if/else pair (`if (D==0xC){var=1}else{var=0}`), which fixed the table offsets. Remaining diff: case 2 (lw 0x1BC; beq v0,6 -> 0x154 block; beq v0,7; target has `b .L174` and nop after the 7 check) and the case 9 inner dispatch (target: beq 6 -> ECAD8, beq 7 -> ECEC8, b default, nop). Tried and judged: case 2 as `if(==6)45CC else if(==7)EB44C else 45CC` 250; `if(==7)EB44C else 45CC` 760; nested `!=7`/`!=6` 1150; case 9 as if/else chain instead of switch 970 (worse than 210 switch form). Next step: from 9ac3, keep the case-9 switch and try making case 2 a nested if with `!=6` outer and separate `==7`/else calls (the 45CC call duplicated in both branches) and check whether IDO wants the 6-branch to jump to a shared 45CC block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810650.105433,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a8cb6d32fe817cac0bd6bfbae718910c2ebde8da90c64c53675b7e659e743d5"
- },
- {
   "function": "func_802C8FA0",
   "text": "Score 4235 (best measured, several revisions). Draft rewritten with plain casts (no M2C macros): Elem w[6] x 18 table `Table tbl` copied from D_80326BC8 via struct assign, loop over p with stride 0x18 ending at tbl+0x1B0. Compiles. Mismatches: (1) target copies the 0x1B0 block as a 12-byte-per-iteration loop (lw/addiu/sw x3, src t7 / dst t6 / end t0 = src+0x1B0) and the copy loop is not what struct assignment produces; (2) our loop end pointer (s2 = sp+0x1E4) is hoisted to the prologue, while target computes s2 = sp+0x1E4 after the func_80304978 call; (3) arg0 base is re-materialised as addiu $at,s1,0x7FFF / ori 0x8000 folding differently. Tried: explicit for-loop int copy (score 5952, worse), end-pointer as tbl+0x1B0 (no change), p=&tbl.e[0] (no change), stride-as-byte-add (no change). Next step: try writing the copy as a loop over s32 with a 3-word unroll (or Elem-typed copy of 12-byte chunks) so the copy loop is emitted with t6/t7/t0 pointers, and try declaring the end pointer after the func_80304978 call.",
   "by": "api-claude-haiku-5-5-20",
@@ -45580,5 +45538,47 @@
   "created_at": 1796807766.5380921,
   "score_before": 230,
   "score_after": 230
+ },
+ {
+  "function": "func_802F7844",
+  "text": "Unmatched, score 705 (94%), revision 1bedf8079a0341d040f8. Structure is right: 9-case switch on u8 at +4 (jump table, sltiu 0xC, min case 1), D_8032AA80==0xC flag in cases 4 and 5, s32 +0x1BC compares in cases 2 and 9. Remaining diffs: (1) register: target keeps the switch value in t6 (lbu t6; addiu t7,t6,-1), ours uses v0; (2) D_8034450C jump table entries for cases 1 and 2 are 8 bytes later in target (0x802F7968/78) and case 5 is 4 bytes later, so case 4's body is one instruction short in ours (target has an extra `b .L94` in the else path of the D_8032AA80 check); (3) case 9 and case 2 compare-branch order (target has case-9 beq 0x1b4 vs ours 0x1bc). try_local_repairs families (signedness, declaration_order, clamp_copy_locals, flag_predicate_inline, param_copy_label_guard, switch_case_break_to_return) gave no improvement (one worse at 915). Next step: make case 4's else branch end with an explicit break that is not the last label, e.g. reorder the else-path of the D_8032AA80 test so the compiler emits the extra `b .L94`, then recheck the jump table entries; also try declaring temp_t6 as u8 used directly in the switch (no separate var) to pull it into t6.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796647479.302476,
+  "score_before": 705,
+  "score_after": 705,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a8cb6d32fe817cac0bd6bfbae718910c2ebde8da90c64c53675b7e659e743d5"
+ },
+ {
+  "function": "func_802F7844",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping because the session context budget is nearly used. Best saved 210 (revision noted in the brief history; the 705 candidate is superseded). Remaining per handoff: the switch value should stay in t6 (lbu t6; addiu t7,t6,-1) rather than v0, and the jump-table entries for cases 1 and 2 differ. Next step: compile the saved best once, then try declaring the switch value as a separate local before the switch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692861.319235,
+  "score_before": 210,
+  "score_after": 210
+ },
+ {
+  "function": "func_802F7844",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Best saved 210 (revision noted in history; the 705 candidate is superseded). Next step: keep the switch value in t6 (lbu t6; addiu t7,t6,-1) rather than v0, then fix the jump-table entries for cases 1 and 2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768876.5206568,
+  "score_before": 210,
+  "score_after": 210
+ },
+ {
+  "function": "func_802F7844",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session budget nearly used); released unchanged. Best saved 210 (the 705 candidate is superseded). Current C is the raw m2c draft. Next step: restore the saved best, keep the switch value in t6 (lbu t6; addiu t7,t6,-1) rather than v0, then fix the jump-table entries for cases 1 and 2, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784149.901088,
+  "score_before": 210,
+  "score_after": 210
+ },
+ {
+  "function": "func_802F7844",
+  "text": "Best now 210 (98.3%) at revision 9ac3792473838e19d6de. Jump table at D_8034450C is indexed by (byte at +4)-1 over cases 1..12; cases 7, 8, 11 go to the common exit. Source must list cases in code order: 3, 4, 12, 10, 5, 1, 2, 6, 9. Cases 4 and 5 need `var=0; if (D==0xC) var=1` written as an if/else pair (`if (D==0xC){var=1}else{var=0}`), which fixed the table offsets. Remaining diff: case 2 (lw 0x1BC; beq v0,6 -> 0x154 block; beq v0,7; target has `b .L174` and nop after the 7 check) and the case 9 inner dispatch (target: beq 6 -> ECAD8, beq 7 -> ECEC8, b default, nop). Tried and judged: case 2 as `if(==6)45CC else if(==7)EB44C else 45CC` 250; `if(==7)EB44C else 45CC` 760; nested `!=7`/`!=6` 1150; case 9 as if/else chain instead of switch 970 (worse than 210 switch form). Next step: from 9ac3, keep the case-9 switch and try making case 2 a nested if with `!=6` outer and separate `==7`/else calls (the 45CC call duplicated in both branches) and check whether IDO wants the 6-branch to jump to a shared 45CC block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810650.105433,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a8cb6d32fe817cac0bd6bfbae718910c2ebde8da90c64c53675b7e659e743d5"
  }
 ]
