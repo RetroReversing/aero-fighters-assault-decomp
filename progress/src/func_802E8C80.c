@@ -37,7 +37,8 @@ void func_802E8C80(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
     *(s32 *)(arg0 + 0x124) = 0xFF;
     *(s32 *)(arg0 + 0x128) = 0xFF;
     *(f32 *)(arg0 + 0x110) = 0.5f;
-    if (*(s16 *)(arg0 + 0x80) == 3) {
+    temp_v0 = *(s16 *)(arg0 + 0x80);
+    if (temp_v0 == 3) {
         temp_v0 = func_8021BA90();
         *(s32 *)(arg0 + 4) = temp_v0;
         if (temp_v0 == 0xFFFF) {

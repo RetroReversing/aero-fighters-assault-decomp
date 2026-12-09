@@ -9639,14 +9639,6 @@
   "score_after": 565
  },
  {
-  "function": "func_802E8C80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Draft has undefined extern-less symbols D_803281B4/C8/E8 (declare as char arrays, already in draft's extern list but the compile saw them undefined; check the header). Float args (arg2..arg5) and the 0x80 halfword/arg8 store are guesses. Next step: compile_and_diff the draft with the extern char arrays and fix signatures from callers (get_callers) before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796644928.970992,
-  "score_before": 1025,
-  "score_after": 1025
- },
- {
   "function": "func_802C8E54",
   "text": "Stalled at score 333 (best candidate f26515e92c8369f1a68f). Frame now matches (f32 sp40[16] local, 0x80 frame). Remaining diffs: (1) regalloc in temp_fv1/temp_fv0 chain: target loads m20 into $f2 and computes f0=f2*f2, we load into f0 and compute f2=f0*f0; local repairs and reordering didn't flip it. (2) Tail call func_80205C7C: target is a0=0, a1..a3 = float BITS via mfc1 (int regs), then 3 float stack args (0x10 = B8*10, 0x14 = 10.0f, 0x18 = 2000.0f), so the callee's params 1..3 are integer-typed; the prototype s32(s32,s32,f32x6) puts a1 as zeroed extra arg. Tried: unprototyped/variadic (worse, 1935), (s32,f32x7) (extra move a1,0 remains). Next step: find a prototype where args 1-3 are 4-byte ints taking float bit patterns (e.g. s32 x4 then f32 x3) and a way to pass float bits without cvt (union/pun), then re-check the regalloc chain.",
   "by": "api-claude-haiku-5-5-20",
@@ -20703,14 +20695,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
  },
  {
-  "function": "func_802E8C80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on (session context nearly used). Start from the machine draft: the undefined-symbol error comes from D_803281C8 and D_803281E8 (and D_803281B4) not being declared as extern char arrays in the compile; the draft already lists them, so check the declarations first, then compile_and_diff. Float args arg2..arg5 and the 0x80 halfword store are unverified guesses.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691605.6097338,
-  "score_before": 640,
-  "score_after": 640
- },
- {
   "function": "func_802C8E54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (context nearly used). Keep the best saved candidate (score 313, revision f26515e92c8369f1a68f) as the starting point, not the current draft. Remaining per the earlier handoff: f0/f2 register chain for m20 squared (target loads m20 into $f2 and computes f0=f2*f2); and the tail call to func_80205C7C needs float-bit arguments. Next step: compile the 313 revision and try the float-bit argument form for the tail call before reordering the squared term.",
   "by": "api-claude-haiku-5-5-20",
@@ -25316,15 +25300,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
  },
  {
-  "function": "func_802E8C80",
-  "text": "Draft fixed to compile (M2C_FIELD macro undefined here: use *(T *)(arg0 + off)). Best 640 = revision 206145d6f88a15cdb584 (draft order of stores). Mapping confirmed from asm: arg2->0x84, arg3->0x54, arg4->0x50, arg5->0x58, arg6->0x4C, arg7->0x60, arg8->sh 0x80; a2/a3 spilled to 0x58/0x5C; stack args at 0x60..0x70; f32 locals sp40 at 0x40. Tried: reordering stores to the asm order (0x84,0x54,0x5C,0x10C,0x50,0x58,0x4C,0x114..0x128,0x110,0x60) -> 1175, worse; local repairs on that -> no gain. Target loads 0.5f/0.0f constants before the if, and lh 0x80 comes after the 0x10C store. Next step: from 206145, move only the 0x60 store and the 0x110 0.5f store relative to the 0x114..0x128 block, one at a time, and check the 0.0f constants' order (they are shared from fv0).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768093.449536,
-  "score_before": 640,
-  "score_after": 640,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d8da078066ba60a4b88aa64a7f12366128c6ba2e789140c5f80f367257d63d2f"
- },
- {
   "function": "func_802CA660",
   "text": "Tried else-if chain in target compare order (8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100) with s32 types (M2C_UNK is undefined in this build): 7010, much worse than saved best 2880 (nested-if form). Target is a flat beq chain on a3 with an addiu/ori at constant then beq, each block lui/addiu s0 then b to tail; the compiler turns else-if into bnel/bne chains with the branch sense inverted, so a plain else-if does not reproduce it. Next step: start from saved_best (nested-if, 2880) and try reversing the nesting so the innermost test is arg3 == 8 (the first target compare) with the tail shared, or try a switch with the 13 case labels ordered to get IDO's linear dispatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -29610,14 +29585,6 @@
   "created_at": 1796782915.933656,
   "score_before": 2,
   "score_after": 2
- },
- {
-  "function": "func_802E8C80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stop on context budget, no compile run. Best is score 640 at revision 206145d6f88a15cdb584 (draft store order). Mapping from asm: arg2->0x84, arg3->0x54, arg4->0x50, arg5->0x58, arg6->0x4C, arg7->0x60, arg8 halfword at 0x80; a2/a3 spilled to 0x58/0x5C; f32 local sp40 at 0x40. Next step: from 206145d6f88a15cdb584, declare D_803281B4/C8/E8 as extern char arrays and compile_and_diff, then match the store order to the asm.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782921.711966,
-  "score_before": 640,
-  "score_after": 640
  },
  {
   "function": "func_802CA660",
@@ -38854,15 +38821,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
  },
  {
-  "function": "func_802E8C80",
-  "text": "Not matched. Current best-in-session revision d0ad4074c60001e7544a scores 1175 (same as the start of this claim); the saved best 640 is a different (older) source. Signature confirmed from asm: arg2,arg3 are f32 in $a2/$a3 (spilled to 0x58/0x5C), arg4,arg5 f32 on stack 0x60/0x64, arg6 0x68, arg7 0x6C, arg8 s32 on stack 0x70 stored as sh 0x80. Target store order: sh 0x80 first; after the 3 calls: swc1 0x84(arg2), 0x54(arg3), 0x5C=0, 0x10C=0, 0x50(arg4), 0x58(arg5), sw 0x4C(arg6), sw 0x114/0x118/0x11C=0, 0x120/0x124/0x128=0xFF, swc1 0x110=0.5f (lui 0x3F000000 + mtc1 early), sw 0x60(arg7) last (in bne delay slot). Remaining diff is IDO scheduling: target loads lh 0x80 after copy_matrix(0xC8) and before the 0x84 store, and hoists 0.5f constant early; my variants (a local temp_v0 holding lh 0x80 placed early) only moved the lh and did not change the score. Next step: rebuild from saved_best (640) and apply the store order above, testing whether the lh/0.5f hoisting can be steered by declaring the 0.5f constant as a local before the first copy_matrix call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809252.6559381,
-  "score_before": 640,
-  "score_after": 640,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d8da078066ba60a4b88aa64a7f12366128c6ba2e789140c5f80f367257d63d2f"
- },
- {
   "function": "func_8031FB94",
   "text": "Best 832 at revision 0b2bd8f6a0845b61b561 (sp20 local, same as the inherited best). Remaining diff is the frame: target frame 0x28 with `sw $a0,0x20($sp)` before the RunBlockFunc8 call and no reload; ours 0x30 with a `lw $t9,0x20($sp)` reload for the 0xDC store. Tried: (a) dropping sp20 and passing (u8*)arg0+0xEC directly -> 990 (worse, reload moved to 0x24 and frame still 0x30); (b) declaration-order swaps of sp20/one/v -> no change (832); (c) storing (u8*)arg0+0xEC directly into 0xDC while keeping sp20 for the call -> no change. Next step: make the 0xDC store use a value computed before the call (e.g. a second local assigned before SystemHeap_RunBlockFunc8) so the target's register copy replaces the reload, then check whether the frame drops to 0x28.",
   "by": "api-claude-haiku-5-5-20",
@@ -39263,15 +39221,6 @@
   "score_after": 10
  },
  {
-  "function": "func_802E8C80",
-  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 13 differing rows (2 register, 11 stack; advisory).\nTarget: addiu $sp, $sp, -0x50\nCandidate: addiu $sp, $sp, -0x88\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x50 | C: addiu $sp, $sp, -0x88\ns T: lw $t6, 0x70($sp) | C: lw $t6, 0xa8($sp)\n  = sw $s1, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 10 (99.8%) at revision e9a259c66cc55579650f. Only diff: lh $v0,0x80($s0) target vs lh $t2 ours (regalloc of the if-condition halfword load, and bne $v0). Store order that worked: 0x84(arg2),0x54(arg3),0x50(arg4),0x5C(0),0x10C(0),0x58(arg5),0x4C(arg6),0x60(arg7),0x114,0x118,0x11C,0x120,0x124,0x128,0x110 then if(*(s16*)(arg0+0x80)==3). Adding a temp s16 read after the sh store forced a stack spill (bad, 1530). Next step: try a declaration `s32 temp_v0` ordering or cast the if-load as (s32)*(s16*) / compare against a local s32 declared before temp_v0 to bias the v0 allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810269.134461,
-  "score_before": 640,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d8da078066ba60a4b88aa64a7f12366128c6ba2e789140c5f80f367257d63d2f"
- },
- {
   "function": "func_8031FB94",
   "text": "Not matched. Best stays 832 at 0a6ad4f9fdddbacd841a (frame 0x30 vs target 0x28, sp20 at 0x24 vs 0x20). Findings: target does NOT keep the 1.0f value across the call: it passes literal 1.0f (lui a1,0x3F800000) to the call and after the call rebuilds 1.0f (lui/mtc1) and 255.0f (lui 0x437F) and does mul.s, trunc.w.s, mfc1 v0, then 8 sh stores. Rewriting as call-literal 1.0f + `one = 1.0f;` after the call (rev 2ee7b328e6c3c92ebd1b) gives sp20 at 0x20 (matches target lw reload) but frame still 0x30 and score 1497; the extra 8 bytes are not explained yet. Also `1.0f*255.0f` written inline (rev e3fd4d3f...) scores 2233, worse. try_local_repairs spill_normalization/stack_padding: no applicable repairs. Next step: find which local occupies the extra 4-byte slot beyond sp20/ra/s0 (try removing the s32 v local or declaring it after the if), keeping the 1.0f-after-call form from 2ee7b.",
   "by": "api-claude-haiku-5-5-20",
@@ -39607,14 +39556,6 @@
   "score_before": 11,
   "score_after": 11,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:68cb690251f9e5458d32de878a1a5427264dfc8dc73e66e93ef0d9838a9cb158"
- },
- {
-  "function": "func_802E8C80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping on context budget); no compile made. Current best kept (saved 640 / 10 in local repairs per history). Next step: start from the best-scoring revision in get_function(section=\"history\"), confirm the signature from the asm (arg2,arg3 f32 in $a2/$a3 spilled to 0x58/0x5C; arg4,arg5 f32 on stack; arg8 stored as sh 0x80 first), then fix the frame size (target 0x50 vs ours 0x88) by reducing the sp locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811173.835519,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_802BD010",
@@ -40003,14 +39944,6 @@
   "created_at": 1796812076.974747,
   "score_before": 11,
   "score_after": 11
- },
- {
-  "function": "func_802E8C80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of a low-effort session; no compile by me. Saved best is 10 (per history, 640 earlier). Current draft frame is 0x88 vs target 0x50, so the struct of sp locals is far too big. Next step: from the best-scoring revision, recover arg2/arg3 (f32 in $a2/$a3 spilled to 0x58/0x5C) and arg4/arg5 (f32 on stack), then cut the locals to sp4C/sp48/sp44/sp40 only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812083.040311,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_802BD010",
@@ -45639,5 +45572,72 @@
   "created_at": 1796827852.028672,
   "score_before": 100,
   "score_after": 100
+ },
+ {
+  "function": "func_802E8C80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Draft has undefined extern-less symbols D_803281B4/C8/E8 (declare as char arrays, already in draft's extern list but the compile saw them undefined; check the header). Float args (arg2..arg5) and the 0x80 halfword/arg8 store are guesses. Next step: compile_and_diff the draft with the extern char arrays and fix signatures from callers (get_callers) before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796644928.970992,
+  "score_before": 1025,
+  "score_after": 1025
+ },
+ {
+  "function": "func_802E8C80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on (session context nearly used). Start from the machine draft: the undefined-symbol error comes from D_803281C8 and D_803281E8 (and D_803281B4) not being declared as extern char arrays in the compile; the draft already lists them, so check the declarations first, then compile_and_diff. Float args arg2..arg5 and the 0x80 halfword store are unverified guesses.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691605.6097338,
+  "score_before": 640,
+  "score_after": 640
+ },
+ {
+  "function": "func_802E8C80",
+  "text": "Draft fixed to compile (M2C_FIELD macro undefined here: use *(T *)(arg0 + off)). Best 640 = revision 206145d6f88a15cdb584 (draft order of stores). Mapping confirmed from asm: arg2->0x84, arg3->0x54, arg4->0x50, arg5->0x58, arg6->0x4C, arg7->0x60, arg8->sh 0x80; a2/a3 spilled to 0x58/0x5C; stack args at 0x60..0x70; f32 locals sp40 at 0x40. Tried: reordering stores to the asm order (0x84,0x54,0x5C,0x10C,0x50,0x58,0x4C,0x114..0x128,0x110,0x60) -> 1175, worse; local repairs on that -> no gain. Target loads 0.5f/0.0f constants before the if, and lh 0x80 comes after the 0x10C store. Next step: from 206145, move only the 0x60 store and the 0x110 0.5f store relative to the 0x114..0x128 block, one at a time, and check the 0.0f constants' order (they are shared from fv0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768093.449536,
+  "score_before": 640,
+  "score_after": 640,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d8da078066ba60a4b88aa64a7f12366128c6ba2e789140c5f80f367257d63d2f"
+ },
+ {
+  "function": "func_802E8C80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stop on context budget, no compile run. Best is score 640 at revision 206145d6f88a15cdb584 (draft store order). Mapping from asm: arg2->0x84, arg3->0x54, arg4->0x50, arg5->0x58, arg6->0x4C, arg7->0x60, arg8 halfword at 0x80; a2/a3 spilled to 0x58/0x5C; f32 local sp40 at 0x40. Next step: from 206145d6f88a15cdb584, declare D_803281B4/C8/E8 as extern char arrays and compile_and_diff, then match the store order to the asm.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782921.711966,
+  "score_before": 640,
+  "score_after": 640
+ },
+ {
+  "function": "func_802E8C80",
+  "text": "Not matched. Current best-in-session revision d0ad4074c60001e7544a scores 1175 (same as the start of this claim); the saved best 640 is a different (older) source. Signature confirmed from asm: arg2,arg3 are f32 in $a2/$a3 (spilled to 0x58/0x5C), arg4,arg5 f32 on stack 0x60/0x64, arg6 0x68, arg7 0x6C, arg8 s32 on stack 0x70 stored as sh 0x80. Target store order: sh 0x80 first; after the 3 calls: swc1 0x84(arg2), 0x54(arg3), 0x5C=0, 0x10C=0, 0x50(arg4), 0x58(arg5), sw 0x4C(arg6), sw 0x114/0x118/0x11C=0, 0x120/0x124/0x128=0xFF, swc1 0x110=0.5f (lui 0x3F000000 + mtc1 early), sw 0x60(arg7) last (in bne delay slot). Remaining diff is IDO scheduling: target loads lh 0x80 after copy_matrix(0xC8) and before the 0x84 store, and hoists 0.5f constant early; my variants (a local temp_v0 holding lh 0x80 placed early) only moved the lh and did not change the score. Next step: rebuild from saved_best (640) and apply the store order above, testing whether the lh/0.5f hoisting can be steered by declaring the 0.5f constant as a local before the first copy_matrix call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809252.6559381,
+  "score_before": 640,
+  "score_after": 640,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d8da078066ba60a4b88aa64a7f12366128c6ba2e789140c5f80f367257d63d2f"
+ },
+ {
+  "function": "func_802E8C80",
+  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 13 differing rows (2 register, 11 stack; advisory).\nTarget: addiu $sp, $sp, -0x50\nCandidate: addiu $sp, $sp, -0x88\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x50 | C: addiu $sp, $sp, -0x88\ns T: lw $t6, 0x70($sp) | C: lw $t6, 0xa8($sp)\n  = sw $s1, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 10 (99.8%) at revision e9a259c66cc55579650f. Only diff: lh $v0,0x80($s0) target vs lh $t2 ours (regalloc of the if-condition halfword load, and bne $v0). Store order that worked: 0x84(arg2),0x54(arg3),0x50(arg4),0x5C(0),0x10C(0),0x58(arg5),0x4C(arg6),0x60(arg7),0x114,0x118,0x11C,0x120,0x124,0x128,0x110 then if(*(s16*)(arg0+0x80)==3). Adding a temp s16 read after the sh store forced a stack spill (bad, 1530). Next step: try a declaration `s32 temp_v0` ordering or cast the if-load as (s32)*(s16*) / compare against a local s32 declared before temp_v0 to bias the v0 allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810269.134461,
+  "score_before": 640,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d8da078066ba60a4b88aa64a7f12366128c6ba2e789140c5f80f367257d63d2f"
+ },
+ {
+  "function": "func_802E8C80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping on context budget); no compile made. Current best kept (saved 640 / 10 in local repairs per history). Next step: start from the best-scoring revision in get_function(section=\"history\"), confirm the signature from the asm (arg2,arg3 f32 in $a2/$a3 spilled to 0x58/0x5C; arg4,arg5 f32 on stack; arg8 stored as sh 0x80 first), then fix the frame size (target 0x50 vs ours 0x88) by reducing the sp locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811173.835519,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_802E8C80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of a low-effort session; no compile by me. Saved best is 10 (per history, 640 earlier). Current draft frame is 0x88 vs target 0x50, so the struct of sp locals is far too big. Next step: from the best-scoring revision, recover arg2/arg3 (f32 in $a2/$a3 spilled to 0x58/0x5C) and arg4/arg5 (f32 on stack), then cut the locals to sp4C/sp48/sp44/sp40 only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812083.040311,
+  "score_before": 10,
+  "score_after": 10
  }
 ]
