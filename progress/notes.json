@@ -8900,15 +8900,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b978735f44f948fd1148614a689b06c289fa6f76b30c3af96e0d2aa96e668b01"
  },
  {
-  "function": "func_80298828",
-  "text": "Best candidate c382308439cb329f5795 scores 426 (same as saved). Main mismatch is stack frame: target frame 0x78 (sp38 char[0x40] at 0x38, s0 saved at 0x20, sp2C at 0x2C), ours 0x90 (array at 0x50, args spilled at 0x94). Extra 0x18 bytes of frame unexplained. Tried: spill_normalization and stack_padding local repairs (no applicable untried); replacing sp2C with s32 (433), removing temp local and inlining (471), adding unused pad local (worse/compile error). Register diff: target loads 0x14(s0) into v1, ours into v0. Next step: find what local/temporary adds 0x18 bytes of frame (try removing sp2C entirely by using temp_a0 directly, or splitting the 0x7BC vtable call into a typed local) and re-check the v1/v0 register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796644159.257785,
-  "score_before": 426,
-  "score_after": 426,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a753f3d5621631612d0e5f0996ea003cdb28a3ac0c7011e9c652229b804bfd66"
- },
- {
   "function": "func_802DD4E8",
   "text": "Best candidate fe12cd059726e3520422 scores 295 (95.4%). Only mismatch: FP register assignment. Target keeps 1.0f in $f20 and D_80343B74 (temp_fs1) in $f22 (sdc1 $f20 at 0x18, $f22 at 0x20); ours is swapped. Tried without change: extra unused/used local `f32 one = 1.0f`, temp initialised at declaration, 0.4f via local k_0p4, reordering the D_80343B74 load vs the 0x968 store, inline D_80343B74 instead of temp (1360), and try_local_repairs families (worse or equal). Next step: try swapping which float is the named local (declare the 1.0f constant as the local and pass temp_fs1 from a second local declared after it), or move the D_80343B74 load to after the first call's arg setup.",
   "by": "api-claude-haiku-5-5-20",
@@ -18701,5 +18692,31 @@
   "created_at": 1796785202.712969,
   "score_before": 71,
   "score_after": 71
+ },
+ {
+  "function": "func_80298828",
+  "text": "Best candidate c382308439cb329f5795 scores 426 (same as saved). Main mismatch is stack frame: target frame 0x78 (sp38 char[0x40] at 0x38, s0 saved at 0x20, sp2C at 0x2C), ours 0x90 (array at 0x50, args spilled at 0x94). Extra 0x18 bytes of frame unexplained. Tried: spill_normalization and stack_padding local repairs (no applicable untried); replacing sp2C with s32 (433), removing temp local and inlining (471), adding unused pad local (worse/compile error). Register diff: target loads 0x14(s0) into v1, ours into v0. Next step: find what local/temporary adds 0x18 bytes of frame (try removing sp2C entirely by using temp_a0 directly, or splitting the 0x7BC vtable call into a typed local) and re-check the v1/v0 register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796644159.257785,
+  "score_before": 426,
+  "score_after": 426,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a753f3d5621631612d0e5f0996ea003cdb28a3ac0c7011e9c652229b804bfd66"
+ },
+ {
+  "function": "func_80298828",
+  "text": "Best candidate b15de3f4234548356292 scores 10 (125/125 insns; only 2 register diffs). First diff: target loads arg0->0x14 into $v1 (lw $v1,0x14($s0); sw $t6,0x7168($v1)), ours into $v0. Tried (all no better than 10 or worse): try_local_repairs allocation_schedule_bridge x6 (no change); temp declaration reorder variants (scores 10-55); inlining the 0x14 load into the 0x7168 store (55); temp=temp duplicate (17); reordering temp_v1/temp_v0 declarations (10-16, one compile error). Next step: try a nested-deref form where the 0x7BC pointer (temp_v1) is loaded first and the 0x14 pointer second (per the CSE-duplicate trick), or declare temp as s8* / u8* to change its type.\ndeclaration reorder and inlining of the arg0->0x14 load\nno change at 10 or worse",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694203.349331,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a753f3d5621631612d0e5f0996ea003cdb28a3ac0c7011e9c652229b804bfd66"
+ },
+ {
+  "function": "func_80298828",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (ending for capacity). Best per handoff is score 10 at rev b15de3f4234548356292 (125/125 insns; two register diffs). First diff: the target loads arg0->0x14 into $v1 (lw $v1,0x14($s0); sw $t6,0x7168($v1)), ours into $v0. Next step: restore that revision and try a single compile_patch that changes only the declaration order of the temp locals (put `temp` before `temp_v1`), or renames the 0x14 holder so IDO allocates $v1 for it. The 426 frame-size note belongs to an older revision (c382308439cb).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796786085.922303,
+  "score_before": 10,
+  "score_after": 10
  }
 ]

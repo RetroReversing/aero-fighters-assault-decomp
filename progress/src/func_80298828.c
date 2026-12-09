@@ -50,8 +50,8 @@ s32 func_80298828(u8 *arg0, s32 arg1, M2C_UNK arg2, u8 *arg3) {
     func_80205AA0(0, 3);
     func_80205E0C(0, 4);
     func_80205EBC(0, 9);
-    temp = M2C_FIELD(arg0, M2C_UNK **, 0x14);
-    M2C_FIELD(temp, s32 *, 0x7168) = 4;
+    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x14);
+    M2C_FIELD(temp_v1, s32 *, 0x7168) = 4;
     func_80205E0C(0, 4);
     temp_a0 = arg0 + 0x61C;
     sp2C = temp_a0;
