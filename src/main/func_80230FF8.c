@@ -1,0 +1,46 @@
+#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#line 1 "func.c"
+s32 func_8022C838(s32 *, s32 *, s32, s32, s32);
+s32 func_8022CA14(s32 *, s32 *, s32 *);
+s32 func_80231A24(s32 *, s32);
+s32 osCreateMesgQueue(s32 *, s32 *, s32);
+extern s32 D_80000300;
+extern s32 D_80254F68;
+extern s32 D_80254F98;
+extern s32 D_80254F80;
+extern s32 D_80254FB0;
+extern s32 D_80281218;
+extern s32 D_802814C0;
+extern s32 D_802814D8;
+extern s32 D_80281500;
+extern s32 D_80283518;
+void func_80230FF8(void)
+{
+  s32 var_s0;
+  s32 v;
+  osCreateMesgQueue(&D_80281500, &D_802814D8, 0xA);
+  v = D_80000300;
+  var_s0 = 0x10;
+  switch (v)
+  {
+  case 0:
+    var_s0 = 0x10;
+    func_80231A24(&D_80254F68, v);
+    break;
+  case 1:
+    var_s0 = 2;
+    func_80231A24(&D_80254F80, v);
+    break;
+  case 2:
+    var_s0 = 0x1E;
+    func_80231A24(&D_80254F98, v);
+    break;
+  default:
+    var_s0 = 0x1E;
+    func_80231A24(&D_80254FB0, v);
+    var_s0 = 0x10;
+    break;
+  }
+  func_8022C838(&D_80281218, &D_80283518, 0x7F, var_s0 & 0xFF, 1);
+  func_8022CA14(&D_80281218, &D_80283518, &D_802814C0);
+}
