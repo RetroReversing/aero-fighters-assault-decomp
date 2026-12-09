@@ -9224,15 +9224,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a7ead9f1ab0af3ec6320bd070b98b4eca9624ee2d5ac4a087d7699358e883459"
  },
  {
-  "function": "func_802975F0",
-  "text": "Best so far 1265 (rev 6eee593bfe9303ccb096). Using arg0+0x44 directly in the three calls (no sp34 local) fixed the 0x50 frame; remaining diffs: spill is at 0x30 not 0x34 (target keeps a0+0x44 spill at 0x34 and a float spill is not wanted at 0x38). Clamp block: target is `if(f<0){v0=0}`, then `if(f<0) goto store0` with fv1=0.0 in $f2 via swc1 and `b .Ld8`; mine uses bc1fl + extra lwc1 reload of 0xA4 into f2. Tried: adding var_fv1=0.0f before var_v0 (1570, worse, reg $f12); sp34 local pointer + arg0+0x44 (1638/1453 earlier, frame 0x58). Next step: keep the 1265 source, try a sp34 pointer local declared as the FIRST local with only the 0x44 pointer (no other locals) to get spill at 0x34, and restructure clamp as if/else-if with explicit store of 0.0f.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796642716.066866,
-  "score_before": 1576,
-  "score_after": 1265,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b61f191164a47fecc68239ef0ea7859e7d37cccf70cab61034b6f69e89d5ca10"
- },
- {
   "function": "func_802AF76C",
   "text": "Best 840 (rev 33c10cc39ec6cd0f85dc): w/h s32 locals set to 0x120/0xD0 then (f32)w/288.0f. Remaining: target keeps 0x120 and 0xD0 as runtime ints (addiu t7/t8, mtc1, cvt.s.w) and divides by 288.0f/208.0f loaded from lui 0x4390/0x4350; my build constant-folds them (no addiu, 1.0f-like lui 0x3f80). Tried: (f32)288 denominators (910), (1.0f/288.0f) multiply (1162), volatile w/h (1162), inline (w=0x120) (840 no change), direct 0x120/288.0f (1185 folded). Next step: find an int source that IDO will not fold (e.g. a value passed through a call or read from a struct) or try a different expression giving cvt.s.w of a non-constant int, e.g. declare the 0x120 numerator as the (f32) of a s32 local assigned before math_mtx4Identity. Other diffs: spill/reg allocation of t9 vs t7 for 0x65B4 store and t0 vs t8 for the lh.",
   "by": "api-claude-haiku-5-5-20",
@@ -21287,15 +21278,6 @@
   "score_after": 19
  },
  {
-  "function": "func_802975F0",
-  "text": "Not matched. Findings this session: (1) The target's spill slot for arg0+0x44 is at 0x34($sp); sp34 is needed as a local `void *sp34 = arg0 + 0x44;` to get it there, and sp4C/sp48/sp44 must be declared in order sp4C, sp48, sp44 to match `addiu a1,$sp,0x4c / a2 0x48 / a3 0x44`. (2) Adding the sp34 local together with the v0/t temps gave frame 0x58 (score 516, wrong frame). Dropping the temps (rev 777d0e6ec359) gives frame 0x50, but the score is 965 because the sb-0xA8 value goes in $t1 and uses bc1fl, not the target's `addiu v0,zero,1; bc1f; move v0,zero; sb v0`. Best historical remains saved_best 106 (rev in saved_best). Next step: start from a version with an int v0 that is the only extra local (no float t, no v0 of other type), with sp34 declared; then fix the 0xA8 store to the target's `v0=1; if(f<0) v0=0; sb v0` form and check the frame stays 0x50.\nRemoved the float temp and v0 local, so the frame matches 0x50 with direct arg0+0x44 calls; then rewrote the 0xA8 store as an if/else.\nFrame and the calls match, but the 0xA8 store still uses $t1 with bc1fl (score 965). The if/else form made no difference.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693685.651415,
-  "score_before": 106,
-  "score_after": 106,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b61f191164a47fecc68239ef0ea7859e7d37cccf70cab61034b6f69e89d5ca10"
- },
- {
   "function": "func_80287824",
   "text": "Still 171 (not matched). This session: try_local_repairs 6 trials on rev 50292729cf57 (signedness of temp_ft0 -> u32, extra temp_v0 declaration order, int callee width for func_80287D58, float zero local, and a paired-store chain) all gave 171 or worse (181); the untouched-slot variant does not compile. Remaining diff is the frame: target 0x38, ours 0x40 (target spills a1 at 0x3c and v1 at 0x28, f32 arg4 reload at 0x48). Next step: restructure so the arg1 spill sits at 0x3c and the total frame drops by 8, e.g. drop one of the int temps (temp_ft0 or temp_v0) and check that the 0xAC flag store still uses the v1 register.",
   "by": "api-claude-haiku-5-5-20",
@@ -25771,14 +25753,6 @@
   "score_after": 19
  },
  {
-  "function": "func_802975F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached). Best saved 1265 (rev 6eee593bfe9303ccb096) per earlier handoff; the candidate shown here is the machine draft. Residual per deep-permuter: clamp block uses c.lt.s + bc1f with an extra lwc1 reload of 0x4c($sp) where the target reuses $f2 = 0.0 via swc1 and branches (b .Ld8). Next step: write the clamp as `if (f < 0.0f) { v0 = 0; } else { ... }` with fv1 = 0.0f assigned before the branch, and check the spill slot 0x34 vs 0x30.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770049.1774468,
-  "score_before": 106,
-  "score_after": 106
- },
- {
   "function": "func_80287824",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best 171 at rev 50292729cf575378cbbd (target frame 0x38, ours 0x40). Target spills a1 at 0x3c and f32 arg4 is reloaded from 0x48(sp) into ft0/ft3, so the frame layout is the main gap. Prior session tried 30+ patches and 10+ local repairs (signedness, callee widths, declaration order, volatile temp_v1 needed for the sw $v1,0x28 spill). Next step: try a version where arg1 is stored to a local/parameter slot before the func_80287E54 call (so the a1 spill at 0x3c appears) and drop one of the f32 locals to shrink the frame by 8.",
   "by": "api-claude-haiku-5-5-20",
@@ -30058,14 +30032,6 @@
   "score_before": 19,
   "score_after": 19,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a7ead9f1ab0af3ec6320bd070b98b4eca9624ee2d5ac4a087d7699358e883459"
- },
- {
-  "function": "func_802975F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released unworked before any compile. No findings. The brief's machine draft and its handoff are unverified, so start from the saved best rather than the draft.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796785384.097601,
-  "score_before": 106,
-  "score_after": 106
  },
  {
   "function": "func_80287824",
@@ -39610,15 +39576,6 @@
   "score_after": 19
  },
  {
-  "function": "func_802975F0",
-  "text": "Best score 9 (rev 58122673eba480ed7c31). Only difference: frame is 0x58 vs target 0x50. Target: s0 at 0x28, ra 0x2C, a0 spill 0x34, sp44/48/4C at 0x44/0x48/0x4C, arg1 home 0x54. Ours has the same layout shifted up by 8 (locals at 0x4C-0x58, arg1 at 0x5C), so there is an extra 8 bytes below the locals. Tried this session (all still score 9 or worse): reordering sp44/48/4C declarations (11, 9, 14); adding s32 pad (9); s8 var_v0 (9); moving var_fv1 after s32 var_v0 (9); dropping var_fv1 local and using D_8033FDC0 directly (compile error on remaining use, one variant still 9); dropping var_v0 (974); dropping temp_v0 (compile error). try_local_repairs spill_normalization/stack_padding: no applicable repairs. Next step: find which local or temp forces an extra 8-byte slot (perhaps a double-aligned temp); try removing 'temp_fv0' by reading *(f32*)(arg0+0xA4) directly in the switch-result store, keeping the other locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811919.838055,
-  "score_before": 106,
-  "score_after": 9,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b61f191164a47fecc68239ef0ea7859e7d37cccf70cab61034b6f69e89d5ca10"
- },
- {
   "function": "func_80287824",
   "text": "Best remains saved 171 (rev 50292729cf575378cbbd); my rewrite (rev 610b8ac5bd24dc19f8b9) scored 181. Frame still 0x40 vs target 0x38 in every variant: target arg4 home is 0x48(sp) and the a1 spill is 0x3c; ours are 0x50 and 0x44, so there are 8 extra bytes of locals. Target keeps temp_v1 at 0x28 and ra at 0x24. Tried this session: dropping the volatile on temp_v1 (886, worse), removing var_fone (compile error, not finished). Next step: remove var_fone and temp_ft0 locals together by writing 1.0f and (s16)(255.0f) inline (the 4 stores of temp_ft0 may need a single temp), then check whether the frame drops to 0x38.",
   "by": "api-claude-haiku-5-5-20",
@@ -44194,15 +44151,6 @@
   "score_after": 19
  },
  {
-  "function": "func_802975F0",
-  "text": "Best stays 9 (rev 58122673eba480ed7c31); only difference is frame 0x58 vs target 0x50 (locals shifted up 8). This session: adding an unused s32 pad -> 14; changing temp_v0 to s32 -> 9 (no change). Next step: the extra 8 bytes is likely a double-aligned or 8-byte local; try replacing one f32 (e.g. temp_fv0) with a local whose declaration sits after sp4C, or check whether the sp44/48/4C block needs to be a single f32 sp44[3] array.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796823921.699212,
-  "score_before": 9,
-  "score_after": 9,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b61f191164a47fecc68239ef0ea7859e7d37cccf70cab61034b6f69e89d5ca10"
- },
- {
   "function": "func_80287824",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget ending). Best stays 171 at rev 50292729cf575378cbbd. Machine draft fails to compile (D_8033E910 needs extern f32 declaration in the shared header; the draft includes it inside the function, so put `extern f32 D_8033E910;` in the file before the function, which the candidate already has). Next step: start from saved best and fix the frame: target 0x38 with a1 spill at 0x3c and arg4 home 0x48; ours 0x40 with 8 extra local bytes.",
   "by": "api-claude-haiku-5-5-20",
@@ -45673,5 +45621,66 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7fec89535d41343dbbc64ede83ad4ab002c3f5430947e1e759b07f4311eafd2"
+ },
+ {
+  "function": "func_802975F0",
+  "text": "Best so far 1265 (rev 6eee593bfe9303ccb096). Using arg0+0x44 directly in the three calls (no sp34 local) fixed the 0x50 frame; remaining diffs: spill is at 0x30 not 0x34 (target keeps a0+0x44 spill at 0x34 and a float spill is not wanted at 0x38). Clamp block: target is `if(f<0){v0=0}`, then `if(f<0) goto store0` with fv1=0.0 in $f2 via swc1 and `b .Ld8`; mine uses bc1fl + extra lwc1 reload of 0xA4 into f2. Tried: adding var_fv1=0.0f before var_v0 (1570, worse, reg $f12); sp34 local pointer + arg0+0x44 (1638/1453 earlier, frame 0x58). Next step: keep the 1265 source, try a sp34 pointer local declared as the FIRST local with only the 0x44 pointer (no other locals) to get spill at 0x34, and restructure clamp as if/else-if with explicit store of 0.0f.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796642716.066866,
+  "score_before": 1576,
+  "score_after": 1265,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b61f191164a47fecc68239ef0ea7859e7d37cccf70cab61034b6f69e89d5ca10"
+ },
+ {
+  "function": "func_802975F0",
+  "text": "Not matched. Findings this session: (1) The target's spill slot for arg0+0x44 is at 0x34($sp); sp34 is needed as a local `void *sp34 = arg0 + 0x44;` to get it there, and sp4C/sp48/sp44 must be declared in order sp4C, sp48, sp44 to match `addiu a1,$sp,0x4c / a2 0x48 / a3 0x44`. (2) Adding the sp34 local together with the v0/t temps gave frame 0x58 (score 516, wrong frame). Dropping the temps (rev 777d0e6ec359) gives frame 0x50, but the score is 965 because the sb-0xA8 value goes in $t1 and uses bc1fl, not the target's `addiu v0,zero,1; bc1f; move v0,zero; sb v0`. Best historical remains saved_best 106 (rev in saved_best). Next step: start from a version with an int v0 that is the only extra local (no float t, no v0 of other type), with sp34 declared; then fix the 0xA8 store to the target's `v0=1; if(f<0) v0=0; sb v0` form and check the frame stays 0x50.\nRemoved the float temp and v0 local, so the frame matches 0x50 with direct arg0+0x44 calls; then rewrote the 0xA8 store as an if/else.\nFrame and the calls match, but the 0xA8 store still uses $t1 with bc1fl (score 965). The if/else form made no difference.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693685.651415,
+  "score_before": 106,
+  "score_after": 106,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b61f191164a47fecc68239ef0ea7859e7d37cccf70cab61034b6f69e89d5ca10"
+ },
+ {
+  "function": "func_802975F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached). Best saved 1265 (rev 6eee593bfe9303ccb096) per earlier handoff; the candidate shown here is the machine draft. Residual per deep-permuter: clamp block uses c.lt.s + bc1f with an extra lwc1 reload of 0x4c($sp) where the target reuses $f2 = 0.0 via swc1 and branches (b .Ld8). Next step: write the clamp as `if (f < 0.0f) { v0 = 0; } else { ... }` with fv1 = 0.0f assigned before the branch, and check the spill slot 0x34 vs 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770049.1774468,
+  "score_before": 106,
+  "score_after": 106
+ },
+ {
+  "function": "func_802975F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released unworked before any compile. No findings. The brief's machine draft and its handoff are unverified, so start from the saved best rather than the draft.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796785384.097601,
+  "score_before": 106,
+  "score_after": 106
+ },
+ {
+  "function": "func_802975F0",
+  "text": "Best score 9 (rev 58122673eba480ed7c31). Only difference: frame is 0x58 vs target 0x50. Target: s0 at 0x28, ra 0x2C, a0 spill 0x34, sp44/48/4C at 0x44/0x48/0x4C, arg1 home 0x54. Ours has the same layout shifted up by 8 (locals at 0x4C-0x58, arg1 at 0x5C), so there is an extra 8 bytes below the locals. Tried this session (all still score 9 or worse): reordering sp44/48/4C declarations (11, 9, 14); adding s32 pad (9); s8 var_v0 (9); moving var_fv1 after s32 var_v0 (9); dropping var_fv1 local and using D_8033FDC0 directly (compile error on remaining use, one variant still 9); dropping var_v0 (974); dropping temp_v0 (compile error). try_local_repairs spill_normalization/stack_padding: no applicable repairs. Next step: find which local or temp forces an extra 8-byte slot (perhaps a double-aligned temp); try removing 'temp_fv0' by reading *(f32*)(arg0+0xA4) directly in the switch-result store, keeping the other locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811919.838055,
+  "score_before": 106,
+  "score_after": 9,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b61f191164a47fecc68239ef0ea7859e7d37cccf70cab61034b6f69e89d5ca10"
+ },
+ {
+  "function": "func_802975F0",
+  "text": "Best stays 9 (rev 58122673eba480ed7c31); only difference is frame 0x58 vs target 0x50 (locals shifted up 8). This session: adding an unused s32 pad -> 14; changing temp_v0 to s32 -> 9 (no change). Next step: the extra 8 bytes is likely a double-aligned or 8-byte local; try replacing one f32 (e.g. temp_fv0) with a local whose declaration sits after sp4C, or check whether the sp44/48/4C block needs to be a single f32 sp44[3] array.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796823921.699212,
+  "score_before": 9,
+  "score_after": 9,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b61f191164a47fecc68239ef0ea7859e7d37cccf70cab61034b6f69e89d5ca10"
+ },
+ {
+  "function": "func_802975F0",
+  "text": "Best overall is saved_best score 4 (historical); tested this session: declaring temp_fv0 first then sp44,sp48,sp4C gives 6 (rev 79da58e693fc26acfbe2), remaining diff is only stack offsets: target sp4C at 0x4c, sp48 at 0x48, sp44 at 0x44 (so sp44 must be the highest-addressed of the three after reorder, i.e. declare sp4C first, then sp48, then sp44). Next step: from rev 79da58e, try the declaration order sp4C, sp48, sp44 (then temp_fv0) with compile_patch; the frame should stay 0x50 with these slots.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837504.968596,
+  "score_before": 4,
+  "score_after": 4,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b61f191164a47fecc68239ef0ea7859e7d37cccf70cab61034b6f69e89d5ca10"
  }
 ]

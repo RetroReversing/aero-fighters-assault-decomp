@@ -7,9 +7,9 @@ extern f32 D_8033FDC0;
 extern f32 D_8033FDC4;
 
 void func_802975F0(u8 *arg0, u8 *arg1) {
-  f32 sp44;
-  f32 sp48;
   f32 sp4C;
+  f32 sp48;
+  f32 sp44;
   f32 temp_fv0;
   s32 var_v0;
   *(s32 *)arg0 = D_8032AA74;
