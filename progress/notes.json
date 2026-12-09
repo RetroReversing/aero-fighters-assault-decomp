@@ -5615,15 +5615,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d91e6005a941480a549b5f171a0ade581fbe1c5cbc9af079b6adf4f0b977bcd1"
  },
  {
-  "function": "func_802CF768",
-  "text": "Not matched. Target: fa0 = -(a0.0x34 - a1.0x34) is stored to 0x1C($sp) before the zero test (bc1fl delay slot); fa1 = a0.0x30 - a1.0x30 goes to 0x18 in the jal delay slot. Zero compare uses $f0 (mtc1 $zero,$f0 first), and the zero-x case returns mov.s $f2,$f0 / lwc1 $f2 for D_80342A3C. Tried: storing sp18[1]=fa0 before the test and sp18[0]=fa1 after it: score 795 (worse than saved best 310). Next step: keep sp18 stores in target order (fa0 stored first, fa1 after the branch) and try returning via a result temp so the 0.0f and D_80342A3C returns share $f2 as in the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796606279.7386801,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:07a15059c59c340899981b0c02f2ee8731eb5132b6f4b6e459b212ab0ead0f7c"
- },
- {
   "function": "func_802D65A0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not yet worked on by me; session allowance nearly used. Machine draft fails to compile: D_80343360/64/68 are f32 (declared as extern f32 in the draft's header, yet draft used D_80343364 undeclared). Suggested start: same null-check-then-allocate shape as func_802FEB38 (`if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xE8)) != NULL))`), then func_802D18E0(arg0), store &D_80343290 at 0xD8, 0 at 0xDC, u8 1 at 0xE4, u8 0 at 0xE5, and a 3-way D_80348B9A (==1/2/3) switch storing f32 D_80343360/64/68 at 0xE0. Next step: compile that shape and check the branch layout of the if/else-if chain.",
   "by": "api-claude-haiku-5-5-20",
@@ -19055,14 +19046,6 @@
   "score_after": 400
  },
  {
-  "function": "func_802CF768",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to keep the queue moving. Brief's handoff (saved 310, mine untested) stands: the stores of fa0/fa1 into sp18 and the zero-test ordering are the open issue. Next step: reproduce the brief's 310 candidate and try moving only the fa1 store relative to the zero test.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796681451.600181,
-  "score_before": 310,
-  "score_after": 310
- },
- {
   "function": "func_802F6B00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session allowance nearly used. Released unworked. Next step: drop the 64-bit mask from the machine draft; write the return as s32 arithmetic over arg1 fields (+4 *1000, +8 *10000, +0xC *20000, +0x10 *60000, +0x18 *1000, +0x14 *100000) and compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -23253,14 +23236,6 @@
   "score_after": 400
  },
  {
-  "function": "func_802CF768",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session budget nearly used; not compiled. Brief's saved 310 is the best. Open issue: target stores fa0 (-(a0.0x34-a1.0x34)) to 0x1C(sp) before the zero test (bc1fl delay slot), fa1 to 0x18 in the jal delay slot; the zero-x case returns mov.s from $f0 and loads D_80342A3C. Moving only the fa1 store around the zero test scored 795 (worse). Next step: keep the 310 candidate and try reordering the two temporaries' declarations rather than the stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696785.9710279,
-  "score_before": 310,
-  "score_after": 310
- },
- {
   "function": "func_802F6B00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session budget nearly used; not compiled. The machine draft is a 64-bit mess that won't match an s32 return. Next step: write the return as s32 arithmetic over arg1 fields (+4 *1000, +8 *10000, +0xC *20000, +0x10 *60000, +0x18 *1000, +0x14 *100000) with arg0 unused, and compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -24304,14 +24279,6 @@
   "created_at": 1796765025.8811111,
   "score_before": 400,
   "score_after": 400
- },
- {
-  "function": "func_802CF768",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session budget. The brief's saved 310 candidate is the best. Open issue: target stores fa0 to 0x1C(sp) before the zero test and fa1 to 0x18 in the jal delay slot. Next step: reproduce the 310 candidate and move only the fa1 store relative to the zero test. Needs `extern f32 D_80342A3C;` declared in the header before compiling.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765029.012288,
-  "score_before": 310,
-  "score_after": 310
  },
  {
   "function": "func_802F6B00",
@@ -27603,14 +27570,6 @@
   "score_after": 400
  },
  {
-  "function": "func_802CF768",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; stopping for session budget. Best is the brief's saved 310 candidate. Open issue: target stores fa0 (-(a0.0x34-a1.0x34)) to 0x1C(sp) before the zero test, and fa1 to 0x18 in the jal delay slot; the zero-x case returns from $f0 and loads D_80342A3C. Needs `extern f32 D_80342A3C;` in the shared header first. Next step: reproduce the 310 candidate and move only the fa1 store relative to the zero test.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775043.787285,
-  "score_before": 310,
-  "score_after": 310
- },
- {
   "function": "func_802F6B00",
   "text": "Not attempted (session ended for budget). The machine draft's 64-bit mask does not fit an s32 return. Next step: write the return as s32 arithmetic over arg1 fields (+4 *1000, +8 *10000, +0xC *20000, +0x10 *60000, +0x18 *1000, +0x14 *100000), leave arg0 unused, compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -28055,14 +28014,6 @@
   "created_at": 1796776107.676605,
   "score_before": 400,
   "score_after": 400
- },
- {
-  "function": "func_802CF768",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session budget. Start from the brief's 310 candidate. Target stores fa0 (-(a0.0x34 - a1.0x34)) to 0x1C(sp) before the zero test and fa1 to 0x18(sp) in the jal delay slot; zero-x case returns from D_80342A3C (needs `extern f32 D_80342A3C;` in the shared header). Next step: keep the 310 shape and move only the fa1 store relative to the zero test.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796776114.2014022,
-  "score_before": 310,
-  "score_after": 310
  },
  {
   "function": "func_802F8ABC",
@@ -36141,15 +36092,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d8f602f0a7734950031235a2e526e8221d3cb7f09635928ce5cc0d5d9594c999"
  },
  {
-  "function": "func_802CF768",
-  "text": "Tried the brief's C with f32* params and arg0[0xC]/arg0[0xD] indexing (revision 29e8d329ca40d5baade1): score 310, same as saved best. Frame is 0x28 vs target 0x20: target keeps fa0 at 0x1c and fa1 at 0x18 (sp18[2] at 0x18) with no extra 8 bytes; our version spills fa0 to 0x24. Also register choices are $f2 vs $f0 for the zero constant. Not resolved. Next step: try a version where the `temp_fa0` is stored to a local before the zero test with the array declared f32 sp18[2] only (no separate temp locals), and check whether the 0x28 frame comes from the extra f32 temporaries (temp_fv1, temp_fa0) being spilled.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801684.969613,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:07a15059c59c340899981b0c02f2ee8731eb5132b6f4b6e459b212ab0ead0f7c"
- },
- {
   "function": "func_8030DD50",
   "text": "Re-judged the brief's C (revision 6b2cd86c513b6a18fd54): score 890, unchanged from saved best. Mismatch: target loads 2.0f constant (lui at,0x4000 / mtc1 at,$f18) before the arg2 move to $f12, and the 0x4000 constant load is absent from the early part in our build; register numbers differ throughout (f18/f4/f10 swaps). Frame 0x28 with the arg spills is also off. Next step: fix the frame/local layout first (f32 *p3 = &arg3 forces arg3 to memory; try taking arg3 by value without the pointer alias), then reorder the 2.0f constant before the a2 move.",
   "by": "api-claude-haiku-5-5-20",
@@ -36573,15 +36515,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da75efed32e23ef5c550b76f83d8ab3410aedaa97b6132d8fe35dafb230991e8"
- },
- {
-  "function": "func_802CF768",
-  "text": "Not matched. Best stays 310 (brief's array version). Structural findings: target calls func_8022ADA8 and uses its return (fv0) as divisor, so declare it f32 func_8022ADA8(f32,f32) (the matched definition is void; check callers). Target spills fa0 to 0x1C (in bc1fl delay slot) and fa1 to 0x18 (jal delay slot), frame 0x20, ra at 0x14. Our frame is always 0x28 (or 0x40 when extra temps live across the call). The zero-x path joins the shared epilogue via `b`; ours emits a separate `b .L8c` / extra branch. Tried: reorder fa1 before fa0 (327), if/else inverted return (347), array sp18[2] (310). Next step: find a source shape that gives frame 0x20 (perhaps only the two spilled floats as locals, with no temp declared across the call), and try the mov.s $f2,$f0 zero return via `return 0.0f` in the else branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802657.902177,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:07a15059c59c340899981b0c02f2ee8731eb5132b6f4b6e459b212ab0ead0f7c"
  },
  {
   "function": "func_8028D0DC",
@@ -45597,5 +45530,90 @@
   "created_at": 1796826976.865281,
   "score_before": 145,
   "score_after": 145
+ },
+ {
+  "function": "func_802CF768",
+  "text": "Not matched. Target: fa0 = -(a0.0x34 - a1.0x34) is stored to 0x1C($sp) before the zero test (bc1fl delay slot); fa1 = a0.0x30 - a1.0x30 goes to 0x18 in the jal delay slot. Zero compare uses $f0 (mtc1 $zero,$f0 first), and the zero-x case returns mov.s $f2,$f0 / lwc1 $f2 for D_80342A3C. Tried: storing sp18[1]=fa0 before the test and sp18[0]=fa1 after it: score 795 (worse than saved best 310). Next step: keep sp18 stores in target order (fa0 stored first, fa1 after the branch) and try returning via a result temp so the 0.0f and D_80342A3C returns share $f2 as in the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796606279.7386801,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:07a15059c59c340899981b0c02f2ee8731eb5132b6f4b6e459b212ab0ead0f7c"
+ },
+ {
+  "function": "func_802CF768",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to keep the queue moving. Brief's handoff (saved 310, mine untested) stands: the stores of fa0/fa1 into sp18 and the zero-test ordering are the open issue. Next step: reproduce the brief's 310 candidate and try moving only the fa1 store relative to the zero test.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681451.600181,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "func_802CF768",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session budget nearly used; not compiled. Brief's saved 310 is the best. Open issue: target stores fa0 (-(a0.0x34-a1.0x34)) to 0x1C(sp) before the zero test (bc1fl delay slot), fa1 to 0x18 in the jal delay slot; the zero-x case returns mov.s from $f0 and loads D_80342A3C. Moving only the fa1 store around the zero test scored 795 (worse). Next step: keep the 310 candidate and try reordering the two temporaries' declarations rather than the stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696785.9710279,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "func_802CF768",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session budget. The brief's saved 310 candidate is the best. Open issue: target stores fa0 to 0x1C(sp) before the zero test and fa1 to 0x18 in the jal delay slot. Next step: reproduce the 310 candidate and move only the fa1 store relative to the zero test. Needs `extern f32 D_80342A3C;` declared in the header before compiling.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765029.012288,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "func_802CF768",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; stopping for session budget. Best is the brief's saved 310 candidate. Open issue: target stores fa0 (-(a0.0x34-a1.0x34)) to 0x1C(sp) before the zero test, and fa1 to 0x18 in the jal delay slot; the zero-x case returns from $f0 and loads D_80342A3C. Needs `extern f32 D_80342A3C;` in the shared header first. Next step: reproduce the 310 candidate and move only the fa1 store relative to the zero test.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775043.787285,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "func_802CF768",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session budget. Start from the brief's 310 candidate. Target stores fa0 (-(a0.0x34 - a1.0x34)) to 0x1C(sp) before the zero test and fa1 to 0x18(sp) in the jal delay slot; zero-x case returns from D_80342A3C (needs `extern f32 D_80342A3C;` in the shared header). Next step: keep the 310 shape and move only the fa1 store relative to the zero test.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776114.2014022,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "func_802CF768",
+  "text": "Tried the brief's C with f32* params and arg0[0xC]/arg0[0xD] indexing (revision 29e8d329ca40d5baade1): score 310, same as saved best. Frame is 0x28 vs target 0x20: target keeps fa0 at 0x1c and fa1 at 0x18 (sp18[2] at 0x18) with no extra 8 bytes; our version spills fa0 to 0x24. Also register choices are $f2 vs $f0 for the zero constant. Not resolved. Next step: try a version where the `temp_fa0` is stored to a local before the zero test with the array declared f32 sp18[2] only (no separate temp locals), and check whether the 0x28 frame comes from the extra f32 temporaries (temp_fv1, temp_fa0) being spilled.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801684.969613,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:07a15059c59c340899981b0c02f2ee8731eb5132b6f4b6e459b212ab0ead0f7c"
+ },
+ {
+  "function": "func_802CF768",
+  "text": "Not matched. Best stays 310 (brief's array version). Structural findings: target calls func_8022ADA8 and uses its return (fv0) as divisor, so declare it f32 func_8022ADA8(f32,f32) (the matched definition is void; check callers). Target spills fa0 to 0x1C (in bc1fl delay slot) and fa1 to 0x18 (jal delay slot), frame 0x20, ra at 0x14. Our frame is always 0x28 (or 0x40 when extra temps live across the call). The zero-x path joins the shared epilogue via `b`; ours emits a separate `b .L8c` / extra branch. Tried: reorder fa1 before fa0 (327), if/else inverted return (347), array sp18[2] (310). Next step: find a source shape that gives frame 0x20 (perhaps only the two spilled floats as locals, with no temp declared across the call), and try the mov.s $f2,$f0 zero return via `return 0.0f` in the else branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802657.902177,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:07a15059c59c340899981b0c02f2ee8731eb5132b6f4b6e459b212ab0ead0f7c"
+ },
+ {
+  "function": "func_802CF768",
+  "text": "Not matched. Best judged this session: revision 92d9a50566e0d08401e8 (score 795, sp18[1]=temp_fa0 stored BEFORE the zero test, sp18[0]=temp_fa1 before the call, returns 0.0f / D_80342A3C in the zero branch). Target: fa0 is stored to 0x1C in the bc1fl delay slot (store executes only on the nonzero path, plus a dead duplicate swc1 after the zero-path `b`), fa1 to 0x18 in the jal delay slot; zero constant lives in $f0 and is the return value of the 0.0f path (mov.s $f2,$f0 then shared tail mov.s $f0,$f2). Tried: moving the nonzero branch first (`if (fa0 != 0) {...} ` ) -> 1455 (bc1tl, wrong layout). Mismatches left: zero-register choice (f0 vs f2), the two return paths merge into a shared tail that IDO lays out differently. Next step: try returning through a single f32 result variable `f32 ret` assigned in each branch and returned once at the end (to get the shared `mov.s` tail), and try declaring the zero as `f32 zero = 0.0f;` to pull mtc1 into $f0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827350.284471,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:07a15059c59c340899981b0c02f2ee8731eb5132b6f4b6e459b212ab0ead0f7c"
+ },
+ {
+  "function": "func_802CF768",
+  "text": "Best: revision c3916700b39115ea45c1, score 30 (99.2%). Structure now matches (frame 0x20, bc1fl nonzero path, zero-path ret variable). Only 6 register differences remain: target loads a1.0x34 into f10 and a0.0x34 into f8, then a1.0x30 f6 / a0.0x30 f4; ours gives f6/f4 for the 0x34 loads and f10/f8 for 0x30. Tried without gain: swapping declaration order (30), try_local_repairs families (no gain), split y0/y1 locals (165, worse), neg via 0-x / multiply forms (worse), sub order swapped (290). Key structure: temp_fa0 = -(a0.34 - a1.34) computed before temp_fa1 = a0.30 - a1.30; nonzero path stores sp18[1]=fa0, sp18[0]=fa1 then calls func_8022ADA8(fa0,fa1) and func_8022AE1C; zero path uses `f32 ret; if (fa1>=0) ret=0.0f; else ret=D_80342A3C; return ret;`. Next step: try reordering the two load pairs in the C (e.g. compute fa1 via a local declared before fa0 while keeping fa0 statement first) or a float-temp declared before temp_fa0 to shift the fp allocation so 0x34 loads land in f8/f10.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832701.23673,
+  "score_before": 310,
+  "score_after": 30,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:07a15059c59c340899981b0c02f2ee8731eb5132b6f4b6e459b212ab0ead0f7c"
  }
 ]
