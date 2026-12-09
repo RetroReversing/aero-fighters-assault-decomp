@@ -5216,15 +5216,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
  },
  {
-  "function": "func_802D7BFC",
-  "text": "Not matched. Target: v1=1 at top; flag path does `or v0,v1,zero` BEFORE the c.le.s on f5C vs f64 (so v0=1 is set early), then bc1f to shared epilogue `jr ra; or v0,v1,v0` (fall-through = clear-flag block, which does sb zero/mtc1 0/swc1 in delay slot and returns v0 directly). Second path: c.le.s f60<=f64, bc1f to epilogue, else `or v1,zero,zero` then epilogue. My C variants: separate `return 1` (915, compiler emits addiu v0,1 instead of move); ret/r local copy (695 / 655 with r=1 variant); inverted compare (2050). None matched; saved_best 535 is permuter output. Next step: try a source where the flag-path returns a copy taken before the compare (e.g. `s32 r = ret;` placed directly after the flag test, with the clear block as `if (cmp)` nested with no extra return), or try_local_repairs target_constant on revision ecc862ee021d9d1d0812.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796604379.343838,
-  "score_before": 835,
-  "score_after": 655,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5415e9bbb5d5fb2b9f680846b19f041dad237a7fb5de22ece4844465d949cd7a"
- },
- {
   "function": "func_802C154C",
   "text": "Matched (0) under its own ido-7.1 profile: only two/three frame locals (sp3F, sp30, temp_fv0) - temp_a1 relay folded into sp30, temp_s1 (arg0+0x88) written inline at each use, sp3F declared first. Folds are each worse alone (11, 8), 3 together, 0 after the declaration swap.",
   "by": "manual-ca0619a7d30f4dad",
@@ -18356,5 +18347,82 @@
   "created_at": 1796801729.484989,
   "score_before": 830,
   "score_after": 830
+ },
+ {
+  "function": "func_802D7BFC",
+  "text": "Not matched. Target: v1=1 at top; flag path does `or v0,v1,zero` BEFORE the c.le.s on f5C vs f64 (so v0=1 is set early), then bc1f to shared epilogue `jr ra; or v0,v1,v0` (fall-through = clear-flag block, which does sb zero/mtc1 0/swc1 in delay slot and returns v0 directly). Second path: c.le.s f60<=f64, bc1f to epilogue, else `or v1,zero,zero` then epilogue. My C variants: separate `return 1` (915, compiler emits addiu v0,1 instead of move); ret/r local copy (695 / 655 with r=1 variant); inverted compare (2050). None matched; saved_best 535 is permuter output. Next step: try a source where the flag-path returns a copy taken before the compare (e.g. `s32 r = ret;` placed directly after the flag test, with the clear block as `if (cmp)` nested with no extra return), or try_local_repairs target_constant on revision ecc862ee021d9d1d0812.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796604379.343838,
+  "score_before": 835,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5415e9bbb5d5fb2b9f680846b19f041dad237a7fb5de22ece4844465d949cd7a"
+ },
+ {
+  "function": "func_802D7BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked because this session's context budget is nearly used. No new compiles were run on this claim. Next step: start from the handoff note (flag path sets v0=1 before the c.le.s; bc1f goes to a shared epilogue `or v0,v1,v0`) and test the separate-return forms against the saved candidate 39b87f5511ea5f313545.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676992.230247,
+  "score_before": 480,
+  "score_after": 480
+ },
+ {
+  "function": "func_802D7BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget nearly used. Saved best 655 (revision 39b87f5511ea5f313545 is the saved draft C, 835 under its own run). Next step: use the earlier handoff: the flag path sets v0=1 before c.le.s (f5C vs f64) and bc1f jumps to a shared epilogue `or v0,v1,v0`; write one `return` at the end with a flag variable instead of separate returns, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680639.746836,
+  "score_before": 480,
+  "score_after": 480
+ },
+ {
+  "function": "func_802D7BFC",
+  "text": "Target structure (verified from asm): arg2 arrives in a2, `mtc1 a2,fa0`; f64-less: `lwc1 0x64; add.s; beqz lbu(0x58) -> L48; swc1 0x64` (store happens before the branch); 0x58!=0 path: `addiu v1,zero,1; or v0,v1; c.le.s (0x5C<=0x64); bc1f L64; mtc1 zero; sb zero,0x58; jr; swc1 0 to 0x64`; L48 path: `lwc1 0x64; lwc1 0x60; c.le.s 0x60<=0x64; bc1f L64; or v1,zero,zero`; L64: `jr; or v0,v1`. So the return is v1 (1 or 0) shared, and the 0x58!=0 path always returns 1. Tried: source with the 0x58==0 branch first (1960), branch with var_v1 returned on each path (2050), early-return forms (1960-2050). Saved best from the earlier draft remains 480 (not matched). Next step: reproduce the shared epilogue exactly: `s32 v1 = 1; ... if (lbu==0) { v1 = (0x60 <= 0x64) ? 0 : 1; ... }` written as a single if/else with one return, keeping the add.s store as its own statement before the branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681614.620699,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5415e9bbb5d5fb2b9f680846b19f041dad237a7fb5de22ece4844465d949cd7a"
+ },
+ {
+  "function": "func_802D7BFC",
+  "text": "Not matched. This session: plain-return rewrite with v1=1 flag (no do-while, no || tricks) scored 720, worse than saved best 480. Target shares one epilogue path: `addiu v1,zero,1` is set before the first compare and the 0x58!=0 path returns through `move v0,v1`; our version emits separate `addiu v0,zero,1` returns and a `move v0,zero` on the 0x60 path. Next step: from saved best (480), force a single return variable: `s32 ret = 1; ... ret = 0; ... return ret;` with the 0x58 branch writing ret=0 only on its inner store path, and check whether the target's `bc1f` goes to the shared `or v0,v1` epilogue.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774019.463212,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5415e9bbb5d5fb2b9f680846b19f041dad237a7fb5de22ece4844465d949cd7a"
+ },
+ {
+  "function": "func_802D7BFC",
+  "text": "Not matched. Best kept: saved 480 (not reverified this session). This session's plain-return variant (var_v1=1; return var_v1 / return 0; no do-while) scored 720, worse. Target shares one epilogue: v1=1 set early; 0x58!=0 path ends `move v0,v1`; 0x48 path (0x60<=0x64) uses `or v1,zero,zero`; join at `jr; or v0,v1`. Compiler emits separate jr returns for each path. Next step: from the saved 480 source, force a single return point (e.g. one result variable assigned on each path, then one return) so IDO shares the epilogue.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775009.869576,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5415e9bbb5d5fb2b9f680846b19f041dad237a7fb5de22ece4844465d949cd7a"
+ },
+ {
+  "function": "func_802D7BFC",
+  "text": "Not matched. Best 475 at revision e1f0f1996e0f87bc317a (saved-best 480 source with its `return 0;` inside the do/while changed to `return var_v1 & 0xFFFFFFFF;`). Target facts: v1=1 set before first compare and the 0x58!=0 path returns v1 (=1) on both sub-paths (store+jr after sb/swc1, and bc1f to shared `jr; or v0,v1`); 0x58==0 path: c.le.s(0x60,0x64); bc1f .L68 with nop delay, fallthrough `or/move v1,zero` then shared return. Judged this session: var_v1=0 instead of `return 0` in 0x60 arm (635, worse); swapped compare form 0x64<0x60 with early return (675); `return 0` in 0x60 arm (475 is the current best, i.e. the existing shape). Remaining diff: first compare branch target (.L68 shared return vs .L4c) and bc1fl vs bc1f+nop in the 0x60 compare. Next step: try making the 0x58 inner block a `goto`-free tail that returns var_v1 through a single shared epilogue so the first bc1f targets the join; or restructure the 0x58 path as `if (c) {store; } return v1;` inside the nonzero branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776001.6240451,
+  "score_before": 655,
+  "score_after": 475,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5415e9bbb5d5fb2b9f680846b19f041dad237a7fb5de22ece4844465d949cd7a"
+ },
+ {
+  "function": "func_802D7BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for capacity); no compile made. Start from saved best rev e1f0f1996e0f87bc317a (score 475). Target shares one epilogue: v1=1 set early; the 0x58!=0 path returns v1 via move v0,v1; the 0x48 path (0x60<=0x64) uses or v1,zero,zero; join at jr; or v0,v1. Compiler emits separate jr returns. Next step: from the 475 source, write a single `s32 r` result assigned on each path with one trailing `return r;` (no do/while), and compare the join shape with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800900.85102,
+  "score_before": 475,
+  "score_after": 475
+ },
+ {
+  "function": "func_802D7BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for capacity. No compile made. Start from saved best (revision e1f0f1996e0f87bc317a, score 475). Target shares one epilogue: v1=1 set early; the 0x58!=0 path returns v1 via move v0,v1; the 0x48 path (0x60<=0x64) uses or v1,zero,zero and joins at jr; or v0,v1. Compiler emits separate jr returns. Next step: force a single shared return variable (e.g. goto-free join by assigning the result in each branch and returning once at the end).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801860.47648,
+  "score_before": 475,
+  "score_after": 475
  }
 ]

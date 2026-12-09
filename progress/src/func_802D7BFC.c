@@ -7,20 +7,16 @@ s32 func_802D7BFC(void *arg0, s32 arg1, f32 arg2)
   {
     if ((*((f32 *) (((char *) arg0) + 0x5C))) <= (*((f32 *) (((char *) arg0) + 0x64))))
     {
-      do
-      {
-        *((u8 *) (((char *) arg0) + 0x58)) = 0U;
-        *((f32 *) (((char *) arg0) + 0x64)) = 0.0f;
-        return 0;
-      }
-      while (0);
+      *((u8 *) (((char *) arg0) + 0x58)) = 0U;
+      *((f32 *) (((char *) arg0) + 0x64)) = 0.0f;
     }
-    return var_v1 & 0xFFFFFFFF;
   }
-  if ((*((f32 *) (((char *) arg0) + 0x60))) <= (*((f32 *) (((char *) arg0) + 0x64))))
+  else
   {
-    return 0;
+    if ((*((f32 *) (((char *) arg0) + 0x60))) <= (*((f32 *) (((char *) arg0) + 0x64))))
+    {
+      var_v1 = 0;
+    }
   }
-  return var_v1 & 0xFFFFFFFF;
+  return var_v1;
 }
-
