@@ -8221,15 +8221,6 @@
   "score_after": 1449
  },
  {
-  "function": "func_80207130",
-  "text": "Best candidate ab797d07486222459099 scores 1325 (saved_best 750 is from a different source with a wrong load of D_8025C2C4 for ft4). Structure now right: func_80207040 NULL check -> return 0.0; func_802070D4(); temp=D_8025C2C4 - *(s32*)p; (f64)temp with +2^32 if negative; ft4=(f64)(s32)D_8025C2C0 with +2^32 if negative; ft1=(f64)(u32)*(p+4) with +2^32 if (s32)<0; return fv1*AF0 + (ft4-ft1)/AF8. Remaining diff is register/schedule: target loads lui $t9,%hi(C2C0) BEFORE the subu and uses t8/t9/t0 for temps; ours uses $v0 for temp_t8 and loads C2C0 after the first block. Tried: hoisting temp_t9 before temp_t8 (no change), temp_t0 as int (worse 1720), s32 temp_t8 / var_fv1=(f64)temp_t8 / sp1C moves (no change). Next step: try a version where the C2C0 value is declared and used in the first expression (e.g. ft4 computed before fv1 block) so IDO hoists the lui; or use compile_patch to make temp_t8 register-allocate to $t8 by adding a second live s32 temp before it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796614746.799553,
-  "score_before": 1967,
-  "score_after": 1325,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8af887451a7bc7da58077c7e70a18c3c981d46545372db93c779d8ad01511954"
- },
- {
   "function": "func_80239570",
   "text": "Signature: func_80239570(void *arg0, u8 *arg1, u16 *arg2, u8 *arg3) (arg2 is a u16 table pointer, not s32). Logic from asm: if (arg3[0] != arg1[0]) { arg1[0] = arg3[0]; r = func_80245404(arg0, arg2, 0, arg1[0]); if (r) return r; } val = arg2[arg3[1]]; *(u16*)arg3 = val; if (val >= *(s32*)(arg0+0x60) && (s32)arg3[0] < (s32)*(u8*)(arg0+0x64)) { v = arg3[1]; if (v > 0 && v < 0x80) return 0; } return (val == 1) ? 5 : 3. Best-scoring trial: 2565 (src: store-before-call with t2 = arg3[0] and compare against arg1[0]), with saved_best 2529 from another source. Tried: t2 temp (2575), t1=arg1[0] loaded first (2695, worse: IDO loads arg1 into v0 instead of t7). Remaining: IDO emits beql (branch-likely) for the first if and the call's arg setup is reordered; the target keeps the pre-store byte in v0 across the store and uses t7 for arg1[0]. Next step: try a version with the call in a separate helper-style if/else so IDO does not emit beql, or compare with saved_best's structure (get_candidate base=saved_best) and fix only the lhu/sh ordering.",
   "by": "api-claude-haiku-5-5-20",
@@ -20057,14 +20048,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:709f0a3b6a0af3365537c7694f48cf6d88b566ed25f07d5578ca8b42397dfaa5"
  },
  {
-  "function": "func_80207130",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 1325 (rev ab797d07486222459099) carries the u64-to-f64 conversions and the D_8025C2C0/C4 pair; the current draft still has undefined externs and `0x8025c2c4` raw-address loads, which must become real extern reads (D_8025C2C4 as s32, D_8025C2C0 as u32). Next step: rewrite with clean externs and the three `if (x < 0) += 2^32` unsigned-to-f64 fixups, then compare the fv1/ft4/ft1 order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689622.3934999,
-  "score_before": 750,
-  "score_after": 750
- },
- {
   "function": "func_80239570",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Signature per handoff: (void *arg0, u8 *arg1, u16 *arg2, u8 *arg3); the draft still uses s32 arg2 and odd casts (`- (-1)`, `* 0`, goto __shared_return_5). Next step: write clean C from the asm (arg3[0] vs arg1[0] compare, func_80245404 call, arg2[arg3[1]] as u16 store to arg3, then the range checks against arg0+0x60 and arg0+0x64, return 0/3/5 paths) and judge it with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -23743,14 +23726,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:709f0a3b6a0af3365537c7694f48cf6d88b566ed25f07d5578ca8b42397dfaa5"
  },
  {
-  "function": "func_80207130",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: I stopped at session capacity after func_80201C00. Current draft has undefined externs and raw-address loads (0x8025c2c4); the saved best 1325 (rev ab797d07486222459099) is the better starting point. Next step: rewrite from that revision with D_8025C2C4 as extern s32 and D_8025C2C0 as extern u32, then check the u64-to-f64 conversion sequence against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697814.589157,
-  "score_before": 750,
-  "score_after": 750
- },
- {
   "function": "func_80239570",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity reached. Current draft uses s32 arg2 and odd casts; the handoff gives the signature func_80239570(void *arg0, u8 *arg1, u16 *arg2, u8 *arg3). Next step: write clean C from the asm with that signature (compare arg3[0] to arg1[0], call func_80245404 when different, then store arg2[arg3[1]] as u16 into arg3) and check the return-value paths.",
   "by": "api-claude-haiku-5-5-20",
@@ -24704,14 +24679,6 @@
   "created_at": 1796766463.598782,
   "score_before": 839,
   "score_after": 839
- },
- {
-  "function": "func_80207130",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session capacity. Start from saved best 1325 (rev ab797d07486222459099), not the current draft (undefined externs and raw-address loads). Next step: declare D_8025C2C4 as extern s32 and D_8025C2C0 as extern u32 in that revision, then check the u64-to-f64 conversion order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766466.521541,
-  "score_before": 750,
-  "score_after": 750
  },
  {
   "function": "func_80239570",
@@ -28924,14 +28891,6 @@
   "created_at": 1796780857.0846632,
   "score_before": 408,
   "score_after": 408
- },
- {
-  "function": "func_80207130",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 1325 (rev ab797d07486222459099) is the better start, not the current draft (undefined externs and raw-address loads). Next step: rewrite from that revision with D_8025C2C4 as extern s32 and D_8025C2C0 as extern u32, then check the u64-to-f64 conversion order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780865.9399092,
-  "score_before": 750,
-  "score_after": 750
  },
  {
   "function": "func_80239570",
@@ -37751,14 +37710,6 @@
   "score_after": 408
  },
  {
-  "function": "func_80207130",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity nearly used. No compile on this claim. Current draft has undefined externs and raw-address loads; start from saved best 1325 (rev ab797d07486222459099). Next step: declare D_8025C2C4 as extern s32 and D_8025C2C0 as extern u32 in that revision, then check the u64-to-f64 conversion order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806528.903939,
-  "score_before": 750,
-  "score_after": 750
- },
- {
   "function": "func_8023D604",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity nearly used. No compile on this claim. Saved best 2936 (typed Blk sp local, byte stores, zero loop, Blk copy) is the start to use. Next step: from that revision, keep the sb constants at sp+0xC..0x13 with frame 0x18 and check the copy-source alignment.",
   "by": "api-claude-haiku-5-5-20",
@@ -38171,14 +38122,6 @@
   "created_at": 1796807431.499001,
   "score_before": 408,
   "score_after": 408
- },
- {
-  "function": "func_80207130",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). Current draft has undefined externs and raw-address loads (0x8025c2c4); start from saved best 1325 (rev ab797d07486222459099). Next step: rewrite from that revision with D_8025C2C4 as extern s32 and D_8025C2C0 as extern u32, then check the u64-to-f64 conversion order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807438.6831648,
-  "score_before": 750,
-  "score_after": 750
  },
  {
   "function": "func_8023D604",
@@ -45639,5 +45582,79 @@
   "created_at": 1796812083.040311,
   "score_before": 10,
   "score_after": 10
+ },
+ {
+  "function": "func_80207130",
+  "text": "Best candidate ab797d07486222459099 scores 1325 (saved_best 750 is from a different source with a wrong load of D_8025C2C4 for ft4). Structure now right: func_80207040 NULL check -> return 0.0; func_802070D4(); temp=D_8025C2C4 - *(s32*)p; (f64)temp with +2^32 if negative; ft4=(f64)(s32)D_8025C2C0 with +2^32 if negative; ft1=(f64)(u32)*(p+4) with +2^32 if (s32)<0; return fv1*AF0 + (ft4-ft1)/AF8. Remaining diff is register/schedule: target loads lui $t9,%hi(C2C0) BEFORE the subu and uses t8/t9/t0 for temps; ours uses $v0 for temp_t8 and loads C2C0 after the first block. Tried: hoisting temp_t9 before temp_t8 (no change), temp_t0 as int (worse 1720), s32 temp_t8 / var_fv1=(f64)temp_t8 / sp1C moves (no change). Next step: try a version where the C2C0 value is declared and used in the first expression (e.g. ft4 computed before fv1 block) so IDO hoists the lui; or use compile_patch to make temp_t8 register-allocate to $t8 by adding a second live s32 temp before it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796614746.799553,
+  "score_before": 1967,
+  "score_after": 1325,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8af887451a7bc7da58077c7e70a18c3c981d46545372db93c779d8ad01511954"
+ },
+ {
+  "function": "func_80207130",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 1325 (rev ab797d07486222459099) carries the u64-to-f64 conversions and the D_8025C2C0/C4 pair; the current draft still has undefined externs and `0x8025c2c4` raw-address loads, which must become real extern reads (D_8025C2C4 as s32, D_8025C2C0 as u32). Next step: rewrite with clean externs and the three `if (x < 0) += 2^32` unsigned-to-f64 fixups, then compare the fv1/ft4/ft1 order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689622.3934999,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "func_80207130",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: I stopped at session capacity after func_80201C00. Current draft has undefined externs and raw-address loads (0x8025c2c4); the saved best 1325 (rev ab797d07486222459099) is the better starting point. Next step: rewrite from that revision with D_8025C2C4 as extern s32 and D_8025C2C0 as extern u32, then check the u64-to-f64 conversion sequence against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697814.589157,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "func_80207130",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session capacity. Start from saved best 1325 (rev ab797d07486222459099), not the current draft (undefined externs and raw-address loads). Next step: declare D_8025C2C4 as extern s32 and D_8025C2C0 as extern u32 in that revision, then check the u64-to-f64 conversion order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766466.521541,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "func_80207130",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 1325 (rev ab797d07486222459099) is the better start, not the current draft (undefined externs and raw-address loads). Next step: rewrite from that revision with D_8025C2C4 as extern s32 and D_8025C2C0 as extern u32, then check the u64-to-f64 conversion order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780865.9399092,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "func_80207130",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity nearly used. No compile on this claim. Current draft has undefined externs and raw-address loads; start from saved best 1325 (rev ab797d07486222459099). Next step: declare D_8025C2C4 as extern s32 and D_8025C2C0 as extern u32 in that revision, then check the u64-to-f64 conversion order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806528.903939,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "func_80207130",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). Current draft has undefined externs and raw-address loads (0x8025c2c4); start from saved best 1325 (rev ab797d07486222459099). Next step: rewrite from that revision with D_8025C2C4 as extern s32 and D_8025C2C0 as extern u32, then check the u64-to-f64 conversion order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807438.6831648,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "func_80207130",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. The current draft has undefined externs and raw-address loads (0x8025c2c4). Start from saved best 1325 at rev ab797d07486222459099. Next step: declare D_8025C2C4 as extern s32 and D_8025C2C0 as extern u32 in that revision, then check the u64-to-f64 conversion order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828747.8331468,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "func_80207130",
+  "text": "Best 65 at rev 0a1252bce7eda44f838d (was 680 at 7b1f65cb). Source: u32 extern D_8025C2C0/D_8025C2C4, f64 AF0/AF8; var_fv1 = (f64)(u32)(D_8025C2C4 - *(u32*)temp_v0); var_fv1 *= D_80252AF0 (mul happens before the D_8025C2C0 conversion, matching target order); var_ft4=(f64)D_8025C2C0; var_ft1=(f64)*(u32*)(temp+4); return var_fv1 + ((var_ft4-var_ft1)/AF8). Remaining diff: 13 register-only rows (cvt.d.w/mtc1 f-register choice in the second and third conversions). Tried, all no better than 65: swapping ft1/ft4 statement order (65), var_fv1 = var_fv1*AF0 (65), dummy var_ft1 copy (90), fence/temp-copy families, literal-substitution families (65/755/940). Next step: try declaring the f64 temporaries in a different order (var_ft1 declared before var_ft4) or computing (f64)D_8025C2C0 via a u32 local, to shift which f-registers are allocated to the second conversion (target uses $f16 for cvt of D_8025C2C0 and $f6 for temp+4 conversion).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835393.299314,
+  "score_before": 1325,
+  "score_after": 65,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8af887451a7bc7da58077c7e70a18c3c981d46545372db93c779d8ad01511954"
  }
 ]
