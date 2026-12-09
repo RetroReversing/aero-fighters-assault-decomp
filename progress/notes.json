@@ -4413,14 +4413,6 @@
   "score_after": 290
  },
  {
-  "function": "func_803146E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session budget nearly used, released unworked. The saved C is an m2c draft with M2C_FIELD casts and sp68/sp28 float arrays; next step is a clean rewrite from the assembly (indirect call through *(0x27C) vtable slot 0x14, then math_mtx4Identity, func_802CEF48 and func_802D0154, with D_803472D0 as the float addend).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796595806.785223,
-  "score_before": 305,
-  "score_after": 305
- },
- {
   "function": "func_8031D1F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session budget nearly used, released unworked. The saved C is a broken draft (do/while(0) wrappers, a `(0, D_803477DC)` comma expression, and an s16 store at 0x7A that needs checking). Next step: rewrite cleanly as a plain function with the stores in source order, the f32 constants D_803477D0/D4/D8/DC/E0 as externs, and the 255.0f colour scale as in the assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -16459,15 +16451,6 @@
   "score_after": 290
  },
  {
-  "function": "func_803146E0",
-  "text": "Best 290 (94.4%) at revision 219b1a78941fb94bdd6d (draft-shaped C with vtable call via *(arg0+0x27C)+0x14). Remaining diff is stack layout: target frame 0x78, ra at 0x1c, sp24 at 0x24, sp28 (f32[4]) at 0x28, sp38 (s32[5]) at 0x38, sp68 (f32[3]) at 0x68, a2 home at 0x78; ours frame 0x70 with sp24 at 0x2c, sp28 at 0x40, sp38 at 0x50, sp68 at 0x64. Tried: sp24 as scalar (879), reordering with pad[7] before sp68 (875-879): all worse. Next step: find a frame size of 0x78 (add ~8 bytes of extra local, e.g. a 2-word local after sp68) and a declaration order that places sp24 first at 0x24 and sp28 directly after it; then re-check float copies (target copies sp68->sp28 with f0 from sp68[0] stored at 0x34, not 0x48).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674936.952648,
-  "score_before": 290,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65040b17dcb5c11b339cd5c17f7fb00bd3b00d609ce1f26ab4d50ac9fe2d6ec8"
- },
- {
   "function": "func_8031D1F0",
   "text": "Best 985 (revision 94e44d5ed11de15e4c0f) with stores in the order 0xF,0xC(A6),... ; first-diff: IDO hoists `li 1` into v0 first and loads D_803477D0/0x41F00000 constants before the 0xF store in target order. Source-order reshuffles (ab06af..) regressed to 2635 because the lwc1 D0 load was then emitted in the wrong spot. Target stores in order: 0(0xF), A6(0xC), 9C(0x18D), A4(1), 98(0x20), 9A(0x20), 4C/48/44 (50.0f), 64(D0), A0(30.0f), 76(D4*255), 78(D8*255), 7A(DC*255), 8A(1), 8C(0.5f), 6C(E0). Target keeps the 0.5f and 30.0f constants in separate lui/mtc1 loads. Untested next step: use a local float per constant (f32 c50=50.0f etc.) or try_local_repairs on the 985 revision; also the 0x7A/0x8C block order differs from the source.",
   "by": "api-claude-haiku-5-5-20",
@@ -18214,5 +18197,80 @@
   "created_at": 1796659128.380151,
   "score_before": 1451,
   "score_after": 1451
+ },
+ {
+  "function": "func_803146E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session budget nearly used, released unworked. The saved C is an m2c draft with M2C_FIELD casts and sp68/sp28 float arrays; next step is a clean rewrite from the assembly (indirect call through *(0x27C) vtable slot 0x14, then math_mtx4Identity, func_802CEF48 and func_802D0154, with D_803472D0 as the float addend).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796595806.785223,
+  "score_before": 305,
+  "score_after": 305
+ },
+ {
+  "function": "func_803146E0",
+  "text": "Best 290 (94.4%) at revision 219b1a78941fb94bdd6d (draft-shaped C with vtable call via *(arg0+0x27C)+0x14). Remaining diff is stack layout: target frame 0x78, ra at 0x1c, sp24 at 0x24, sp28 (f32[4]) at 0x28, sp38 (s32[5]) at 0x38, sp68 (f32[3]) at 0x68, a2 home at 0x78; ours frame 0x70 with sp24 at 0x2c, sp28 at 0x40, sp38 at 0x50, sp68 at 0x64. Tried: sp24 as scalar (879), reordering with pad[7] before sp68 (875-879): all worse. Next step: find a frame size of 0x78 (add ~8 bytes of extra local, e.g. a 2-word local after sp68) and a declaration order that places sp24 first at 0x24 and sp28 directly after it; then re-check float copies (target copies sp68->sp28 with f0 from sp68[0] stored at 0x34, not 0x48).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674936.952648,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65040b17dcb5c11b339cd5c17f7fb00bd3b00d609ce1f26ab4d50ac9fe2d6ec8"
+ },
+ {
+  "function": "func_803146E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: turn budget nearly used. Best per handoff: score 290 at revision 219b1a78941fb94bdd6d (vtable call via *(arg0+0x27C)+0x14). Remaining diff is stack layout: target frame 0x78 with ra at 0x1c, sp24 at 0x24, sp28 (f32[4]) at 0x28, sp38 (s32[5]) at 0x38, sp68 (f32[3]) at 0x68, a2 home at 0x78; ours frame 0x70. Next step: from the 290 revision, change only the declaration order/sizes so sp24 sits at 0x24 and frame becomes 0x78, before any arithmetic work.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676403.156687,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_803146E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent; released at session end. Best 290 (94.4%) at revision 219b1a78941fb94bdd6d (vtable call via *(arg0+0x27C)+0x14). Remaining diff is stack layout: target frame 0x78 (ra 0x1c, sp24 0x24, sp28 0x28, sp38 0x38, sp68 0x68, a2 home 0x78); ours frame 0x70. Tried per handoff: sp24 as scalar (879) and pad reordering (worse). Next step: from 219b1a78941fb94bdd6d, declare the arrays so sp24 lands at 0x24 (scalar-sized slot before sp28), and add an 8-byte pad before sp68 to reach frame 0x78.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678077.19389,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_803146E0",
+  "text": "Stack finding: the 0x38-0x77 region is the Mtx4 (f32[16]) passed to the vtable call (&sp+0x38) and to math_mtx4Identity; sp68[i] in the draft is sp38[12+i] (same memory, read after the vtable call writes it). sp28 is f32[4] at 0x28 and sp24 is a scalar at 0x24 (its address goes to func_802CEF48). Target frame 0x78; ours 0x80 in all layouts tried. Tried (all judged 446, not better than saved 290): separate sp38[16]/sp28[4]/sp24 with different declaration orders (sp38 lands at 0x40 or 0x2c); one flat f32 sp28[20] with &sp28[4] as matrix and sp24 scalar (sp28 lands at 0x30, frame 0x80). Likely cause: an extra 8 bytes of padding from the scalar or from the alignment of the 0x50-byte block. Next step: from revision 7963a477a92ba60ccb95, try declaring sp24 AFTER the flat array (s32 sp24 last) or as a s32 sp24[2] to force the 8-byte pad, and check whether the frame drops to 0x78 before touching register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680344.912359,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65040b17dcb5c11b339cd5c17f7fb00bd3b00d609ce1f26ab4d50ac9fe2d6ec8"
+ },
+ {
+  "function": "func_803146E0",
+  "text": "No match. Best 290 (s32 sp38[5] / sp68 layout, the saved C; the s32-typed version of the saved C scores 290). Tried this session: sp38 as f32[16] with sp68 folded into sp38[12..14] and sp24 as a scalar -> 291, frame 0x80 vs target 0x78; sp24 lands at sp+0x2c, after sp28 (target has sp24 at 0x24, sp28 at 0x28, sp38 at 0x38, ra at 0x1c). Inlining the vtable loads (no temp_v0) -> 291, no change. Still 8 bytes too big in the frame whichever layout is used. Next step: find what occupies the extra 8 bytes (try sp24 as s32[2] or a dummy s32 local, or an f32 sp28 declared after sp24); the callee writes 16 words at sp+0x38 so sp38 must be f32[16]/Mtx-sized.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773516.201238,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65040b17dcb5c11b339cd5c17f7fb00bd3b00d609ce1f26ab4d50ac9fe2d6ec8"
+ },
+ {
+  "function": "func_803146E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used). Released unchanged. Prior notes: best 290 (s32 sp38[5] / sp68 layout); frame is 0x80 vs target 0x78 in every layout tried; sp38 is the Mtx4 (f32[16]) at 0x38 shared with sp68 (sp68[i] = sp38[12+i]); sp28 f32[4] at 0x28, sp24 scalar at 0x24. Next step: make sp38 a f32[16] Mtx4 and derive sp68 from it so the frame shrinks by 8 bytes, then check sp24/sp28 offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774646.356141,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_803146E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Start from the saved best (290: s32 sp38[5] / sp68 layout). Frame is 0x80 vs target 0x78 in every layout tried; sp38 is the Mtx4 at 0x38 shared with sp68 (sp68[i] = sp38[12+i]); sp28 f32[4] at 0x28, sp24 scalar at 0x24; target has ra at 0x1c. Next step: place sp24 at 0x24 (before sp28) by declaring it first, and check the frame size drop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775756.8088,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_803146E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: ending this session for turn budget. Claim released unchanged. Saved best per handoff: 290 (s32 sp38[5] / sp68 layout; explicit patch 875 earlier). Frame is 0x80 vs target 0x78 in every layout tried; sp38 is the Mtx4 (f32[16]) at 0x38 shared with sp68 (sp68[i]=sp38[12+i]); sp28 f32[4] at 0x28, sp24 scalar at 0x24; target has ra at 0x1c. Next step: make sp38 a f32[16] Mtx4 and place sp24 at 0x24 before sp28, then re-check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799396.8194098,
+  "score_before": 290,
+  "score_after": 290
  }
 ]
