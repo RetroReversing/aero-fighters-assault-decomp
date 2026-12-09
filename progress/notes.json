@@ -5367,14 +5367,6 @@
   "score_after": 200
  },
  {
-  "function": "func_802D4780",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not yet worked on; session allowance nearly used. Draft is noisy (`if (1)`, nested &0xFF masks on a pointer compare). Real shape is likely the same as func_802FEB38/func_802D65A0: `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x1C0)) != NULL)) { func_802D18E0(arg0); store &D_80343020 at 0xD8; f32 zeros at 0xC, 0x1B8, 0x1A8, 0x1AC, 0x20, 0x1A4, 0x1B0; f32 40.0f at 0x18; s32 0 at 0xDC, 0x19C; u8 zeros at 0x194,0x195,0x196,0x197,0x198; f32 D_803430F0 at 0x1BC; f32 D_803430F4 at 0x1A0 }; return arg0;`. Declare D_803430F0/F4 as extern f32 and the draft's `register` locals away. Next step: compile that shape and check store order against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796606299.6613078,
-  "score_before": 830,
-  "score_after": 830
- },
- {
   "function": "func_802CCAD0",
   "text": "Not matched. Best 1100 at revision e6786b47dc7cc1bf4d5b. Structure is right: switch(type){case 8: call vtable fn at obj+0xB8 (lh +8 offset added to temp_v1), if ret==0 call func_802CD2D8(arg0,arg0,1) and flag=0; case 9: if func_802FC914(arg0->0x10)==0 same}, flag starts 1, returns flag&0xFF. Remaining diff is register allocation: target copies arg0 into a1 at entry (move a1,a0) and keeps flag in a2; candidate keeps arg0 in a3 and flag in t0. Local-copy arg1 variant did not help; declaring u8 var_a2 = 1 and return var_a2 & 0xFF helped (1295->1100). Tried: s8 flag (1685), return without value (1947), do-while filler (no change). Next step: try a dead-copy form where the entry copy is the first use (e.g. the case-9 branch uses a1 only) or swap the order of the two case bodies.",
   "by": "api-claude-haiku-5-5-20",
@@ -18501,5 +18493,79 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8d4c8e294465049d9f55c3a2c3bdc4bf8fee36e21b1a7a33cbb87822cca851a2"
+ },
+ {
+  "function": "func_802D4780",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not yet worked on; session allowance nearly used. Draft is noisy (`if (1)`, nested &0xFF masks on a pointer compare). Real shape is likely the same as func_802FEB38/func_802D65A0: `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x1C0)) != NULL)) { func_802D18E0(arg0); store &D_80343020 at 0xD8; f32 zeros at 0xC, 0x1B8, 0x1A8, 0x1AC, 0x20, 0x1A4, 0x1B0; f32 40.0f at 0x18; s32 0 at 0xDC, 0x19C; u8 zeros at 0x194,0x195,0x196,0x197,0x198; f32 D_803430F0 at 0x1BC; f32 D_803430F4 at 0x1A0 }; return arg0;`. Declare D_803430F0/F4 as extern f32 and the draft's `register` locals away. Next step: compile that shape and check store order against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796606299.6613078,
+  "score_before": 830,
+  "score_after": 830
+ },
+ {
+  "function": "func_802D4780",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session allowance nearly used. Released unworked. Next step: rewrite the draft with the null-check-then-allocate idiom `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x1C0)) != NULL)) { ... } return arg0;` (see func_802FEB38/func_802D65A0 for the shape), declare D_803430F0/D_803430F4 as f32 and D_80343020 as s32, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681462.220072,
+  "score_before": 700,
+  "score_after": 700
+ },
+ {
+  "function": "func_802D4780",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session turn allowance nearly used. Next step: compile the idiom from the handoff, `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x1C0)) != NULL)) { ... } return arg0;`, declare D_803430F0/D_803430F4 as f32 and D_80343020 as s32, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696852.3153899,
+  "score_before": 700,
+  "score_after": 700
+ },
+ {
+  "function": "func_802D4780",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session budget. The draft fails to compile: D_803430F0, D_803430F4 and D_80343020 need declarations (f32, f32, s32) in the header. Next step: declare them, then rewrite with the idiom `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x1C0)) != NULL)) { ... } return arg0;` and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765036.775682,
+  "score_before": 700,
+  "score_after": 700
+ },
+ {
+  "function": "func_802D4780",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Inherited draft fails to compile because D_803430F0, D_803430F4 (f32) and D_80343020 (s32) are undeclared. Next step: add those extern declarations to the header, then compile the null-check idiom `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x1C0)) != NULL)) { ... } return arg0;`.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776244.122535,
+  "score_before": 700,
+  "score_after": 700
+ },
+ {
+  "function": "func_802D4780",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for capacity. No compile made. The draft needs declarations for D_803430F0 (f32), D_803430F4 (f32), D_80343020 (s32) in the header before it compiles. Next step: declare them, then rewrite the null-check as `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x1C0)) != NULL)) { ... } return arg0;` and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801866.6201978,
+  "score_before": 700,
+  "score_after": 700
+ },
+ {
+  "function": "func_802D4780",
+  "text": "Best 630 (rev b231dd0bd2ae6e78e090): null-check idiom `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x1C0)) != NULL)) { ... } return arg0;` works and declarations D_80343020/D_803430F0/D_803430F4 are in the source. Remaining: the target loads D_803430F0 early (lwc1 ft1 before the zero stores), stores 0x1BC after the 0x1A8 store, and loads D_803430F4 between the 0x1BC store and the 0x1B0 store, with the 0x1A0 store last. Ordering the 0x1A0 store before 0x1B0 gave 630 (same). Putting the 0x1B0 store before 0x1A0 gave 780 with the F4 load moved. Also the 0xC/0x1B8/0x18 and 0x20/0x1A4/0x1AC/0x1A8 stores are ordered as in target in the 630 version. Next step: find a way to make the F4 load come right after the 0x1BC store (e.g. a local f32 declared just before the 0x1B0 store), keeping 0x1A0 last.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802861.249053,
+  "score_before": 1260,
+  "score_after": 630,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6b9f0838ae83f28e7652296bc09b07e9e49740a23afa4cd34c952a086f1002ce"
+ },
+ {
+  "function": "func_802D4780",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity; no compile). Existing handoff stands: best 630 at rev b231dd0bd2ae6e78e090. Next step: declare D_803430F0/D_803430F4/D_80343020 in the header, then compile the null-check form and reorder the f32 stores to match the target load order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803837.3694358,
+  "score_before": 630,
+  "score_after": 630
+ },
+ {
+  "function": "func_802D4780",
+  "text": "Best 10 (rev 078d4d40afe23c75376d). Order now matches; only 2 register diffs remain: target loads D_803430F0 into $f6 and D_803430F4 into $f8 (ours $f2 and $f12, and the F4 load gets $f12 when f4 is declared after). Tried this session: extra `f32 f0;` declaration (10, same), moving f4 load after 0x1B0 store (220), f64 f4 (205), f4 load hoisted before 0x1BC store (worse). Next step: try declaring f4 before f0 or swapping names (f0 for D_803430F4 load), or try_local_repairs families scratch_role_reuse/dead_copy_source on this revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804766.919501,
+  "score_before": 630,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6b9f0838ae83f28e7652296bc09b07e9e49740a23afa4cd34c952a086f1002ce"
  }
 ]
