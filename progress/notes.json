@@ -10433,14 +10433,6 @@
   "score_after": 1487
  },
  {
-  "function": "func_8022A614",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: ending this session for context budget. Saved C is an unscored machine draft (vector math: sp44 = arg1-arg2 position delta, normalise via func_80234D30, cross via func_80234C78, writes a 0x40-byte matrix into arg0). Next step: compile the draft once to get a baseline, then check the float-stack-array frame and the 'register f32 sp40' local against the target prologue.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796649397.896207,
-  "score_before": 307,
-  "score_after": 307
- },
- {
   "function": "func_8021B838",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: ending this session for context budget. Saved C is an m2c draft (uses u16 table D_8025C3F0 with a dedupe/remove loop, D_8025C3FA as a u16 count, D_80280BE6 limit, and writes a byte at D_8025C3E0 + arg0*0x24 + 8). Undefined symbols in the draft need extern declarations. Next step: compile once for a baseline, then fix the two-branch (arg1 & 4) structure against the target's loop shape.",
   "by": "api-claude-haiku-5-5-20",
@@ -21945,15 +21937,6 @@
   "score_after": 1387
  },
  {
-  "function": "func_8022A614",
-  "text": "Best 241 at revision 32724016cfbcb29b84c2 (97.3%). Remaining diff is only stack layout of the three scalars: target puts sp38 at 0x38, sp3C at 0x3c, sp40 at 0x40 (sp2C[3] at 0x2c, sp44 at 0x44 already match); ours puts sp38 at 0x40, sp40 at 0x38, sp3C at 0x3c. Tried by declaration order and register keyword: 'register sp40' first (247), sp2C first (255), dropping register on sp40 (243/248), sp38/sp40/sp3C reorders (241 or worse). None fixed it. Next step: try_local_repairs(spill_normalization, stack_padding) on 32724016cfbcb29b84c2, or test a scalar-to-array packing (e.g. one local f32 tmp[3] holding sp38/sp3C/sp40).\nDeclaration-order permutations of sp38/sp3C/sp40 with and without register keyword\nScores 241 to 255; stack offsets of the scalars move but never to 0x38/0x3c/0x40 in target order",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694869.732631,
-  "score_before": 241,
-  "score_after": 241,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a64153cf7dfdcb48fdb8929a349efdb0821b41e3c7904b0f1f2f56030491f530"
- },
- {
   "function": "func_8021B838",
   "text": "Not matched. Saved best remains 815 (m2c-style rewrite, rev 3155b7a0320a4f0d5625). My hand-written structure (if arg1&4: linear search with pointer p, append if i==n; else: do-while over off/2 with inner shift loop, cnt-1, bound n=cnt) gets close in control flow (2060 at rev 3f4c637f8ea2d3cd21d8) but register/stack differences remain: target reloads D_8025C3FA via lui a3/addiu a3/lhu each time, loads D_8025C3F0 pointer hoisted before blez (lui v0 then lui a2 in delay slot). Pointer-alias form (cnt=&D_8025C3FA) scored 4600 \u2014 worse. Next step: try a version where the count is reloaded into a0 via (u16) temp after each store, and hoist p = D_8025C3F0 before the if (n>0), keeping t0 as i in the if-branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -30533,15 +30516,6 @@
   "score_before": 1387,
   "score_after": 1387,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78736e94a964f0387bc89874e3bf791d2d5737f716ad87ac23bb6def419c1537"
- },
- {
-  "function": "func_8022A614",
-  "text": "Best remains score 41 at rev e93268482737b9b14e58 (register keyword on sp40 removed or kept: same 41 with plain decl order sp38,sp3C,sp40,sp2C[3]). Only diff: stack slots. Target: sp38@0x38, sp3C@0x3C, sp40@0x40, sp2C[3]@0x2C, sp44@0x44. Ours: sp40@0x38, sp38@0x40. Tried judged: declaration orders (sp40 first 55; sp2C first 55; sp38,sp40,sp3C 48; sp3C,sp38,sp40 43 ; sp40,sp38,sp3C,sp2C 71 once with reordered assignments), reordering the three arg2 loads (55), try_local_repairs spill_normalization/stack_padding: no applicable repairs. Next step: make sp40 be a non-address-taken local assigned after the func_80234C78 call, or use a temp f32 for the 0x28 load, to flip the 0x38/0x40 slots.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796787003.119309,
-  "score_before": 41,
-  "score_after": 41,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a64153cf7dfdcb48fdb8929a349efdb0821b41e3c7904b0f1f2f56030491f530"
  },
  {
   "function": "func_8021B838",
@@ -40333,14 +40307,6 @@
   "score_after": 1387
  },
  {
-  "function": "func_8022A614",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further this session (effort budget nearly used). Saved best is rev e93268482737b9b14e58 (score 41); the current candidate is the older draft (score 307 class). The only remaining diff is stack slot placement: target sp38@0x38, sp3C@0x3C, sp40@0x40, sp2C[3]@0x2C, sp44[3]@0x44; ours puts sp40 at 0x38 and sp38 at 0x40. Many declaration orders were already judged (best 41). Next step: start from the saved best e93268482737b9b14e58, not this draft, and try the float-array-first order (sp2C[3] declared before sp44 and the scalars) with a `volatile` on one scalar to force a slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796813934.0613492,
-  "score_before": 41,
-  "score_after": 41
- },
- {
   "function": "func_8021B838",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (effort budget nearly used). Saved best is 815 in rev 3155b7a0320a4f0d5625; the 1290 and 1975 drafts score worse. Control flow is understood from the handoff: a range check against D_80280BE6, then an arg1&4 linear search with append, else a do-while removal over a u16 table. Remaining diffs are in register and reload choices: the target reloads D_8025C3FA through lui/addiu/lhu each time. Next step: start from the 815 revision, declare D_8025C3FA as u16 and D_8025C3F0 as u16 array, and use try_local_repairs on the register families.",
   "by": "api-claude-haiku-5-5-20",
@@ -45682,5 +45648,47 @@
   "score_before": 4,
   "score_after": 4,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b61f191164a47fecc68239ef0ea7859e7d37cccf70cab61034b6f69e89d5ca10"
+ },
+ {
+  "function": "func_8022A614",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: ending this session for context budget. Saved C is an unscored machine draft (vector math: sp44 = arg1-arg2 position delta, normalise via func_80234D30, cross via func_80234C78, writes a 0x40-byte matrix into arg0). Next step: compile the draft once to get a baseline, then check the float-stack-array frame and the 'register f32 sp40' local against the target prologue.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796649397.896207,
+  "score_before": 307,
+  "score_after": 307
+ },
+ {
+  "function": "func_8022A614",
+  "text": "Best 241 at revision 32724016cfbcb29b84c2 (97.3%). Remaining diff is only stack layout of the three scalars: target puts sp38 at 0x38, sp3C at 0x3c, sp40 at 0x40 (sp2C[3] at 0x2c, sp44 at 0x44 already match); ours puts sp38 at 0x40, sp40 at 0x38, sp3C at 0x3c. Tried by declaration order and register keyword: 'register sp40' first (247), sp2C first (255), dropping register on sp40 (243/248), sp38/sp40/sp3C reorders (241 or worse). None fixed it. Next step: try_local_repairs(spill_normalization, stack_padding) on 32724016cfbcb29b84c2, or test a scalar-to-array packing (e.g. one local f32 tmp[3] holding sp38/sp3C/sp40).\nDeclaration-order permutations of sp38/sp3C/sp40 with and without register keyword\nScores 241 to 255; stack offsets of the scalars move but never to 0x38/0x3c/0x40 in target order",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694869.732631,
+  "score_before": 241,
+  "score_after": 241,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a64153cf7dfdcb48fdb8929a349efdb0821b41e3c7904b0f1f2f56030491f530"
+ },
+ {
+  "function": "func_8022A614",
+  "text": "Best remains score 41 at rev e93268482737b9b14e58 (register keyword on sp40 removed or kept: same 41 with plain decl order sp38,sp3C,sp40,sp2C[3]). Only diff: stack slots. Target: sp38@0x38, sp3C@0x3C, sp40@0x40, sp2C[3]@0x2C, sp44@0x44. Ours: sp40@0x38, sp38@0x40. Tried judged: declaration orders (sp40 first 55; sp2C first 55; sp38,sp40,sp3C 48; sp3C,sp38,sp40 43 ; sp40,sp38,sp3C,sp2C 71 once with reordered assignments), reordering the three arg2 loads (55), try_local_repairs spill_normalization/stack_padding: no applicable repairs. Next step: make sp40 be a non-address-taken local assigned after the func_80234C78 call, or use a temp f32 for the 0x28 load, to flip the 0x38/0x40 slots.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796787003.119309,
+  "score_before": 41,
+  "score_after": 41,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a64153cf7dfdcb48fdb8929a349efdb0821b41e3c7904b0f1f2f56030491f530"
+ },
+ {
+  "function": "func_8022A614",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further this session (effort budget nearly used). Saved best is rev e93268482737b9b14e58 (score 41); the current candidate is the older draft (score 307 class). The only remaining diff is stack slot placement: target sp38@0x38, sp3C@0x3C, sp40@0x40, sp2C[3]@0x2C, sp44[3]@0x44; ours puts sp40 at 0x38 and sp38 at 0x40. Many declaration orders were already judged (best 41). Next step: start from the saved best e93268482737b9b14e58, not this draft, and try the float-array-first order (sp2C[3] declared before sp44 and the scalars) with a `volatile` on one scalar to force a slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796813934.0613492,
+  "score_before": 41,
+  "score_after": 41
+ },
+ {
+  "function": "func_8022A614",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked to end this session. Nothing compiled this claim. Saved best is rev e93268482737b9b14e58 (score 41). The current candidate c4aa49c42d7e79a68eec is an older draft. The only remaining diff is stack slot placement: target puts sp38 at 0x38, sp3C at 0x3C, sp40 at 0x40, sp2C[3] at 0x2C and sp44[3] at 0x44. Ours puts sp40 at 0x38 and sp38 at 0x40. Next step: recover saved_best e93268482737b9b14e58 and try a declaration order that places sp38 before sp40 (for example sp2C, sp38, sp3C, sp40, sp44), or try moving the `register` keyword on sp40.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838349.9676402,
+  "score_before": 41,
+  "score_after": 41
  }
 ]
