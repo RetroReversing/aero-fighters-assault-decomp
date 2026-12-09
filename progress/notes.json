@@ -5385,14 +5385,6 @@
   "score_after": 262
  },
  {
-  "function": "func_802F6B00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not yet worked on; session allowance nearly used. The machine draft is a 64-bit mess (&0xFFFFFFFFFFFFFFFFu, comma expression '0,' term) that will not match an s32 return. Likely real shape: return arg1->4*1000 + *(s32*)(arg1+8)*10000 + arg1->C*20000 + arg1->10*60000 + arg1->18*1000 + arg1->14*100000 with arg0 unused, all s32 arithmetic. Next step: write it as plain s32 sums (no 64-bit mask) and compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796606286.998899,
-  "score_before": 830,
-  "score_after": 830
- },
- {
   "function": "func_802F8ABC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not yet worked on; session allowance nearly used. The draft does not compile: D_8032AA74 and D_80348B9F need extern declarations of the right type (D_8032AA74 is a s32 global; D_80348B9F is a u8 index used as (&sp18[0])[idx]). Draft copies a 0x1C-byte block (7 words) from *D_80328C00 into a local array then passes sp18[D_80348B9F] to func_8030363C. Next step: fix the declarations, make the copy a struct/word loop, and compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -18298,5 +18290,71 @@
   "score_before": 380,
   "score_after": 380,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:17105c7a06550d199850b811f9a352ab473b8622eb4681d051a234503941d853"
+ },
+ {
+  "function": "func_802F6B00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not yet worked on; session allowance nearly used. The machine draft is a 64-bit mess (&0xFFFFFFFFFFFFFFFFu, comma expression '0,' term) that will not match an s32 return. Likely real shape: return arg1->4*1000 + *(s32*)(arg1+8)*10000 + arg1->C*20000 + arg1->10*60000 + arg1->18*1000 + arg1->14*100000 with arg0 unused, all s32 arithmetic. Next step: write it as plain s32 sums (no 64-bit mask) and compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796606286.998899,
+  "score_before": 830,
+  "score_after": 830
+ },
+ {
+  "function": "func_802F6B00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session allowance nearly used. Released unworked. Next step: drop the 64-bit mask from the machine draft; write the return as s32 arithmetic over arg1 fields (+4 *1000, +8 *10000, +0xC *20000, +0x10 *60000, +0x18 *1000, +0x14 *100000) and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681455.20435,
+  "score_before": 830,
+  "score_after": 830
+ },
+ {
+  "function": "func_802F6B00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session budget nearly used; not compiled. The machine draft is a 64-bit mess that won't match an s32 return. Next step: write the return as s32 arithmetic over arg1 fields (+4 *1000, +8 *10000, +0xC *20000, +0x10 *60000, +0x18 *1000, +0x14 *100000) with arg0 unused, and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696789.438132,
+  "score_before": 830,
+  "score_after": 830
+ },
+ {
+  "function": "func_802F6B00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session budget. The machine draft's 64-bit mask does not fit an s32 return. Next step: write the return as s32 arithmetic over arg1 fields (+4 *1000, +8 *10000, +0xC *20000, +0x10 *60000, +0x18 *1000, +0x14 *100000), leave arg0 unused, and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765032.2592242,
+  "score_before": 830,
+  "score_after": 830
+ },
+ {
+  "function": "func_802F6B00",
+  "text": "Not attempted (session ended for budget). The machine draft's 64-bit mask does not fit an s32 return. Next step: write the return as s32 arithmetic over arg1 fields (+4 *1000, +8 *10000, +0xC *20000, +0x10 *60000, +0x18 *1000, +0x14 *100000), leave arg0 unused, compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775050.4743521,
+  "score_before": 830,
+  "score_after": 830
+ },
+ {
+  "function": "func_802F6B00",
+  "text": "Not matched. Confirmed the arithmetic: return = f4*1000 + f8*10000 + f12*20000 + f16*60000 + f18*1000 + f14*100000 (s32), with f8*10000 and f12*20000 emitted as shift/add chains and the others as multu. Summation order (f14 term last) and the load order (f4,f16,f18,f8,f14,f12) can be matched with declared locals in that order. Remaining diff is purely register allocation: target uses t6 for f4, a0 for the 1000 constant, t1/t3/t7/t5/t9 for loads; ours uses v1/t2/a0/a2/a3/t0/t1. Tried (scores): direct return 1680; temp-var 1670; locals in load order 1360 (best this session, 3944751 / b5cc3936); operand swaps, sum reorderings, 0x3E8*x, const pointer, unsigned field_4 all worse or equal. Saved best remains 830 (older source, revision 0f277e279d00). Next step: try declaring the locals with the register-order trick (f4 first, then constant 1000 used before f16 load), or try an s32* pointer view (p[1],p[4],p[6]...) with the same load order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775134.833109,
+  "score_before": 1680,
+  "score_after": 1350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d59f212810ecfe8c9afbe0b1939559668d7ef0d37fc71150ff8120c452d6a01c"
+ },
+ {
+  "function": "func_802F6B00",
+  "text": "Not matched. Best stays 830 (saved). Tried the plain s32 form `arg1[1]*1000 + arg1[2]*10000 + arg1[3]*20000 + arg1[4]*60000 + arg1[6]*1000 + arg1[5]*100000` (score 3435): wrong load order (IDO loads field 0x14 first; target loads 4($a1) first) and the 1000/60000 constants are multiplied differently (lui/ori 0x86a0 emitted for 100000). Next step: keep the return as s32 arithmetic but load the terms in target order (field_4 first, then 0x10, 0x18, 0x8, 0x14, 0xC) by declaring locals in that order, and check the constant multiplies (0x3E8, 0x2710, 0x4E20, 0xEA60, 0x186A0) match the target's multu/shift chains.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778918.395005,
+  "score_before": 1350,
+  "score_after": 1350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d59f212810ecfe8c9afbe0b1939559668d7ef0d37fc71150ff8120c452d6a01c"
+ },
+ {
+  "function": "func_802F6B00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for session budget. Prior handoffs: saved best 830 at an older revision; the brief's candidate scores 1350. Remaining diff is register allocation of the field loads (target uses t6 for field_4 first) and the summation order; the 0x186A0 constant term must be added last. Next step: write the sum as declared locals loaded in target order (field_4, field_10, field_18, field_8, field_14, field_C) with the *0x3E8/*0x2710/*0x4E20/*0xEA60 products, and judge with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801729.484989,
+  "score_before": 830,
+  "score_after": 830
  }
 ]
