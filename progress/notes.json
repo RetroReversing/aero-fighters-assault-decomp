@@ -5391,15 +5391,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b0e149a9215fdb1365492284c5d1b61906beba5bbb8f3a3f43be2a8ce6871047"
  },
  {
-  "function": "func_802C78E0",
-  "text": "Not matched. Target: addiu sp,-0x18; lw v0,0x14(a0); sw t6(-1),0x7168(v0); addiu t7,a0,0x7fff; lw t7,0x14cd(t7); move a1,a0; beq t7,at(0xFFFF) skip; addiu a0,a0,0x7fff; lw a0,0x14d1(a0); jal 8021BAE0; sw a1,0x18(sp); lw a1,0x18(sp); addiu at,a1,0x7fff; sw t8(0xFFFF),0x14d1(at). Key: the 0x7fff bias is computed twice (t7 for the compare, a0 for the call) and a1 holds arg0 across the call so the final store uses a1+0x7fff, and the spill slot is 0x18 (one 4-byte spill). Our C always spilled 0x20+ and used v1/v0 addu for 0x7fff. Attempts: raw arg0+0x7FFF+0x14CD forms (scores 1077-1437, worse than saved 560); local p pointer (1077); s8 *a1 alias (1432). Next step: write the 0x7fff bias as an explicit s8 *p = arg0 + 0x7FFF used only in compare and store, with the call arg from a separate expression, and keep arg0 (not a copy) in a1 via a 'void *a1 = arg0' declared after the first store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796603217.373004,
-  "score_before": 1080,
-  "score_after": 1067,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
- },
- {
   "function": "func_802FFC88",
   "text": "Best 130 (score 94%) with logical-OR form: `if ((arg0 != NULL) || ((arg0 = (void*)SystemHeap_Malloc(0x3A4)) != NULL)) { func_803172C4(arg0,arg0); *((s32**)((s8*)arg0+0x1A0)) = &D_80344D10; func_802D4780((s8*)arg0+0x1A4, arg0); } return arg0;`. Target keeps the value in $a1 (bnez a0 with `or a1,a0,zero` delay slot, frame 0x18, spill at 0x18(sp)); candidate copies arg0 into $a2 and uses a 0x20 frame when split into a var_a1 local. Tried: var_a1 local with merged if (143, frame 0x20 worse); early-return null-check split (648); u8* param and cast variants (no change, 130); try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source: none applicable. Next step: find a C shape where the copy of arg0 lands in $a1 (e.g. check the caller/prototype for a second unused param, or a var declared before the call with a different type such as u8 *), keeping the frame at 0x18.",
   "by": "api-claude-haiku-5-5-20",
@@ -6746,14 +6737,6 @@
   "created_at": 1796473737.199508,
   "score_before": 537,
   "score_after": 427
- },
- {
-  "function": "func_802C78E0",
-  "text": "Profile probe: this saved C scores 560 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 927 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473750.840435,
-  "score_before": 927,
-  "score_after": 560
  },
  {
   "function": "func_80311A44",
@@ -14413,14 +14396,6 @@
   "score_after": 7
  },
  {
-  "function": "func_802C78E0",
-  "text": "Profile probe: this saved C scores 560 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 927 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796660951.935688,
-  "score_before": 927,
-  "score_after": 560
- },
- {
   "function": "func_80309A98",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 820 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1065 under its own settings (the saved C: 535); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -15219,14 +15194,6 @@
   "created_at": 1796660910.334194,
   "score_before": 360,
   "score_after": 7
- },
- {
-  "function": "func_802C78E0",
-  "text": "Profile probe: this saved C scores 560 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 927 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796660951.935688,
-  "score_before": 927,
-  "score_after": 560
  },
  {
   "function": "func_80309A98",
@@ -17971,14 +17938,6 @@
   "score_after": 50
  },
  {
-  "function": "func_802C78E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: ending the session for context budget. Saved best (1067) unchanged. Next step: follow the existing handoff (the 0x7fff bias is computed twice; a1 holds arg0 across the jal, so keep arg0 in a named local and reuse it after the call), then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676834.3087108,
-  "score_before": 145,
-  "score_after": 145
- },
- {
   "function": "func_802CD738",
   "text": "Not matched. Findings: the call is func_80221F44(arg0, arg1, 0.0f, 255.0f) with a PROTOTYPE `void func_80221F44(void *a0, s32 a1, f32 a2, f32 a3);`. Without the prototype the floats are promoted to double (score 831). A local `f32 zero = 0.0f` used as both a2 and a3 (`func_80221F44(arg0, arg1, zero, zero)`) matches the mtc1/mfc1 a2 and the mov.s f14 shape better (score 620, revision 0447503d9dd6a268136b, frame 0x18 correct). Remaining diff: target spills a0 at entry (`sw $a0,0x18($sp)`) and uses beql with lw ra in the delay slot; the 620 candidate has no entry spill. Adding `void *arg0_in` plus `arg0 = arg0_in` gives the spill but grows the frame to 0x20 (528, revision 7908de70cf684514c5aa). Using `zero, 255.0f` for the a3 slot gave 910 or 778, so the target's `lui $a3,0x437f` is not a plain float literal in that slot. Next step: on 0447503d9dd6a268136b, find a way to get the arg0 entry spill without adding a stack local (frame must stay 0x18), and recheck whether the 4th argument needs the f14 copy from a second zero local.",
   "by": "api-claude-haiku-5-5-20",
@@ -18892,14 +18851,6 @@
   "score_after": 420
  },
  {
-  "function": "func_802C78E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget nearly used. The saved C is a machine draft with odd casts. Next step: rewrite cleanly as `void *t = *(void **)((s8 *)arg0 + 0x14); *(s32 *)((s8 *)t + 0x7168) = -1; if (*(s32 *)((s8 *)arg0 + 0x94CC) != 0xFFFF) { func_8021BAE0(*(s32 *)((s8 *)arg0 + 0x94D0)); *(s32 *)((s8 *)arg0 + 0x94D0) = 0xFFFF; }` (confirm the 0x94CC load width and the ordering against the assembly), then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796680625.8603241,
-  "score_before": 145,
-  "score_after": 145
- },
- {
   "function": "func_802D7BFC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget nearly used. Saved best 655 (revision 39b87f5511ea5f313545 is the saved draft C, 835 under its own run). Next step: use the earlier handoff: the flag path sets v0=1 before c.le.s (f5C vs f64) and bc1f jumps to a shared epilogue `or v0,v1,v0`; write one `return` at the end with a flag variable instead of separate returns, then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -19160,15 +19111,6 @@
   "created_at": 1796681535.076213,
   "score_before": 557,
   "score_after": 557
- },
- {
-  "function": "func_802C78E0",
-  "text": "Target: frame 0x18, `lw $v0,0x14(a0)`; `sw -1,0x7168($v0)`; then `addiu t7,a0,0x7FFF; lw t7,0x14CD(t7); beq t7,at,ret; addiu a0,a0,0x7FFF; lw a0,0x14D1(a0); jal func_8021BAE0; sw a1,0x18(sp)` (a1 = arg0 saved across call), reload a1; `addiu at,a1,0x7FFF; sw t8(0xFFFF),0x14D1(at)`. Attempts: (a) local base `s8 *b = arg0+0x7FFF` with b+0x14CD/b+0x14D1 -> 1077 but IDO emits lwl/lwr (alignment unknown) and 0x28 frame; (b) direct arg0+0x94CC/0x94D0 -> 1362, IDO folds to ori 0x8000 + addu. The 0x7FFF bias needs a struct/array-field view (the original probably indexes a large struct field at offset 0x7FFF). Next step: guess_struct on arg0 or a char array field of size 0x7FFF so that `arg0->big.field_14D1` gives addiu 0x7FFF then lw 0x14D1 with no alignment split.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796681578.851895,
-  "score_before": 1067,
-  "score_after": 1067,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
  },
  {
   "function": "func_802D7BFC",
@@ -23255,15 +23197,6 @@
   "score_after": 987
  },
  {
-  "function": "func_802C78E0",
-  "text": "Not matched. Best under own profile: revision d47f4ead077ac8821334 (score 1077) = local `s8 *b = (s8*)arg0 + 0x7FFF;` with b+0x14CD / b+0x14D1. Target uses plain lw/sw at 0x14CD/0x14D1 from a0+0x7FFF and keeps arg0 in a1 across the jal (frame 0x18, only ra + one spill). Our variants: local b -> frame 0x28 and lwl/lwr for the 0x14D1 accesses (IDO treats the odd 0x7FFF-based pointer as unaligned); inline ((s8*)arg0+0x7FFF)+0x14D1 -> 1372 (worse); direct arg0+0x94CC -> 1362 (IDO splits to ori 0x8000 + addu). Next step: find a base expression IDO considers aligned (e.g. a struct/pointer typed so offset 0x94CC is an s32 field of a larger struct), so the store after the call reuses arg0 in a1 without a frame growth; try a struct pointer typed with a big array member rather than raw char arithmetic.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696736.088455,
-  "score_before": 1067,
-  "score_after": 1067,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
- },
- {
   "function": "func_802FA148",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C (fixed cast arg0 + var_a2*4) scores 60 (98.3%). Remaining diff: target emits `move $v0,$zero` (i=0) after `addiu $a0,$zero,2`; ours before. Tried under ido-5.3: declaring i as `s32 i; ... i = 0;` (score 175), and moving `u8 *p` before `s32 i` (doesn't compile / worse). Next step: keep the loop, try moving `i = 0` into a separate statement after `p = arg0` or after the var_a2 check, or use `i` as s16/u32 to change the zeroing order.",
   "by": "api-claude-haiku-5-5-20",
@@ -27132,14 +27065,6 @@
   "score_after": 415
  },
  {
-  "function": "func_802C78E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for turn budget. Start from the saved best (revision d47f4ead077ac8821334, score 1077 under ido-7.1; 560 under ido-5.3 per the earlier record). Target keeps arg0 in a1 across the jal and uses plain lw/sw at 0x14CD/0x14D1 from a0+0x7FFF. Next step: keep the 0x7FFF-based pointer as a local without triggering IDO's lwl/lwr for the odd offset, e.g. by reading the bytes through a u8 pointer chain.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796773932.724833,
-  "score_before": 145,
-  "score_after": 145
- },
- {
   "function": "func_802CD738",
   "text": "Not matched. This session: prototype `void func_80221F44(void *a0, s32 a1, f32 a2, f32 a3)` with call (arg0,arg1,0.0f,255.0f) scores 910; plain `temp_v0 != 0 && temp_v0 != 8` 920; split early returns (`if (t==0) return; if (t==8) return;`) 920; local `f32 zero=0.0f` as a2 910. All share the same main diff: target has `sw $a0,0x18($sp)` spilled right after `sw $ra` at entry, then `beql $v0,zero` / `beql $v0,$at` (branch-likely with lw $ra in delay slot), while ours lacks the entry spill and uses plain beq. Also target reloads arg0 from 0x18($sp) into t7 for the final call (ours uses t6). Next step: force arg0 to be live across the calls before the lbu (e.g. reference arg0 in a way that makes IDO spill it at entry), and check whether the branch-likely form comes from the early-return epilogue duplicating `lw $ra`.",
   "by": "api-claude-haiku-5-5-20",
@@ -27618,15 +27543,6 @@
   "score_before": 515,
   "score_after": 515,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db1363788c01adfd0fc583f39d4d6530913246cf1cc7bb75599ad5928a7d08b6"
- },
- {
-  "function": "func_802C78E0",
-  "text": "Not matched. Best under own profile: score 732 (revision 317b1c0a2640e3e1c8a9): `s8 *b = (s8*)arg0 + 0x7FFF;` for the 0x14CD load, then `func_8021BAE0(*(b+0x14D1), arg0)` and store `*((s8*)arg0+0x7FFF+0x14D1)=0xFFFF`. Target: frame 0x18, spill of a1 (=arg0) at 0x18(sp) around jal, recomputes addiu t7/at,a?,0x7FFF after the call, no b kept live. Our b variant keeps b live -> frame 0x20 and spills v0. Tried: no-local form (1347: IDO folds arg0+0x7FFF+0x14D1 into ori 0x8000), block-scoped second pointer c (742, frame 0x28), 0x94D0 direct store (742). Next step: find a source shape where the 0x7FFF pointer is not live across the call (e.g. struct/array indexing that IDO would emit as addiu+offset), keeping frame 0x18.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774980.4728498,
-  "score_before": 1067,
-  "score_after": 732,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
  },
  {
   "function": "func_802CA05C",
@@ -28736,14 +28652,6 @@
   "created_at": 1796778849.19152,
   "score_before": 490,
   "score_after": 490
- },
- {
-  "function": "func_802C78E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best stays 732 under ido-7.1 (revision 317b1c0a2640e3e1c8a9). Checked the ido-5.3 variant (560 claim) this session: it scores 732 too, not a match. Mismatch: target frame 0x18 and reads 0x14CD via a single addiu t7,a0,0x7FFF base, with arg0 reloaded from a1 spill after the call; ours uses a 0x20 frame and an ori/addu base (0x8000) for the first accesses. Next step: write the store to 0x7168 via lw v0,0x14(a0) and the 0x7FFF base as a fresh expression at each access (no shared b variable), so IDO keeps a1 as the spilled arg0 and emits addiu at,a1,0x7FFF after the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796778864.977602,
-  "score_before": 145,
-  "score_after": 145
  },
  {
   "function": "func_802CD738",
@@ -35916,15 +35824,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
  },
  {
-  "function": "func_802C78E0",
-  "text": "Not matched; saved best stays 732 (rev 317b1c0a2640e3e1c8a9). Target: frame 0x18; lw v0,0x14(a0) first; addiu t7,a0,0x7FFF; lw t7,0x14CD(t7); or a1,a0,zero; beq vs 0xFFFF; addiu a0,a0,0x7FFF; lw a0,0x14D1(a0); jal; sw a1,0x18(sp) in delay slot; reload a1 after call; addiu at,a1,0x7FFF; sw t8 (0xFFFF). This session: inlining (s8*)arg0+0x7FFF+off in both places instead of the b local gives 1337 (frame 0x20, wrong order). Still open: the frame size and that a1 is copied from a0 and spilled, with the 0x7FFF base recomputed after the call. Next step: try `void *a1 = arg0;` used as the second argument and as the base for the post-call store (a1 reloaded after the call), keeping the b-local form for the first load; judge with compile_variants on rev 317b1c0a2640e3e1c8a9.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800868.128972,
-  "score_before": 732,
-  "score_after": 732,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
- },
- {
   "function": "func_802CD738",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for capacity); no compile made. Start from saved best rev 9bdfc1b6a75170ffdc79 (score 510). Prior notes: prototype func_80221F44(void *a0, s32 a1, f32 a2, f32 a3) with call (arg0,arg1,0.0f,255.0f) scored 910; the target has sw a0,0x18(sp) spilled right after sw ra at entry, then beql checks on v0 against zero and 8. Next step: compile the saved best, then try keeping arg0 in a stack spill by reading it after the first call (use a local copy of arg0 used in the later call).",
   "by": "api-claude-haiku-5-5-20",
@@ -36292,15 +36191,6 @@
   "score_before": 842,
   "score_after": 842,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c9d90bacb2d40a9473d5f6741370cdb1917d781bcb4f812dcc18281b352c341"
- },
- {
-  "function": "func_802C78E0",
-  "text": "Not matched. Best now 712 (rev ddef198bd256f7732c9d; the 712 comes from an unused `s32 k;` local, a steering hack). Findings: target frame 0x18 (ra + one a1 spill at 0x18). Using `void *v = *(void**)(arg0+0x14); *(s32*)(v+0x7168) = -1;` (before b=arg0+0x7FFF) gives 722 with frame 0x28. The compiler folds arg0+0x7FFF+0x14CD into `ori 0x8000; addu; lw 0x14CC` instead of the target's `addiu t7,a0,0x7fff; lw 0x14cd(t7)`. ido-5.3 variant of the same C scores 1337 (worse). Changing arg0 to s8* gave no change. Next step: find a source shape that keeps b=arg0+0x7FFF live as a separate addiu (e.g. store b to a struct-like pointer typed s32* chain), and drop the v local to get frame 0x18.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801813.791904,
-  "score_before": 732,
-  "score_after": 712,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
  },
  {
   "function": "func_802CD738",
@@ -36703,15 +36593,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
  },
  {
-  "function": "func_802C78E0",
-  "text": "Not matched; saved best stays 712. This session: the b-local form with s32 loads through (s8*)arg0+0x7FFF+0x14D1 (score 787) makes IDO emit lwl/lwr/swl/swr for the odd offset 0x14D1 and a 0x28 frame. The target uses plain lw/sw at 0x14D1 off a0 = arg0+0x7FFF and spills arg0 (a1) at 0x18. Next step: find a typed base so the 0x14D1 access is a plain word access (e.g. a struct with a 1-byte pad before a s32 field, or an s32 array indexed by byte offset), keeping the 0x18 frame; the 712 steering version is the reference.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802786.03685,
-  "score_before": 712,
-  "score_after": 712,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
- },
- {
   "function": "func_802CA05C",
   "text": "Not matched; saved best stays 245 (rev 13534ec02a2735789d85). Tried this session: s32 n = 5 local used for the 0x19/0x1A stores and n-1 for 0x32 (score 390). IDO still folds the constants, so the target's t9=5 live and t0=t9-1 (sb $t0,0x32) does not appear, and the lui order is wrong. Next step: the target keeps 5 in t9 and computes 4 as t9-1 for the 0x32 store: needs a source value that is not a compile-time constant (e.g. a 5 read back from a struct field written earlier, or a volatile-free global); otherwise try a different statement order so the first addiu is the 5.",
   "by": "api-claude-haiku-5-5-20",
@@ -37063,14 +36944,6 @@
   "created_at": 1796803675.8265018,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "func_802C78E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (claimed at session end; prior handoffs already document the 0x14D1 odd-offset lwl/lwr issue and the 0x7FFF base). No new compile. Next step: try a typed struct with a 1-byte pad before a s32 at 0x14D1 so the access is a plain lw.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803820.3899992,
-  "score_before": 145,
-  "score_after": 145
  },
  {
   "function": "func_802D4780",
@@ -45589,5 +45462,140 @@
   "score_before": 1184,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f872b9f5fa57e779b2f16b3de075f5317d1155ee0c39d01778e38c9d79f3bec"
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "Not matched. Target: addiu sp,-0x18; lw v0,0x14(a0); sw t6(-1),0x7168(v0); addiu t7,a0,0x7fff; lw t7,0x14cd(t7); move a1,a0; beq t7,at(0xFFFF) skip; addiu a0,a0,0x7fff; lw a0,0x14d1(a0); jal 8021BAE0; sw a1,0x18(sp); lw a1,0x18(sp); addiu at,a1,0x7fff; sw t8(0xFFFF),0x14d1(at). Key: the 0x7fff bias is computed twice (t7 for the compare, a0 for the call) and a1 holds arg0 across the call so the final store uses a1+0x7fff, and the spill slot is 0x18 (one 4-byte spill). Our C always spilled 0x20+ and used v1/v0 addu for 0x7fff. Attempts: raw arg0+0x7FFF+0x14CD forms (scores 1077-1437, worse than saved 560); local p pointer (1077); s8 *a1 alias (1432). Next step: write the 0x7fff bias as an explicit s8 *p = arg0 + 0x7FFF used only in compare and store, with the call arg from a separate expression, and keep arg0 (not a copy) in a1 via a 'void *a1 = arg0' declared after the first store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796603217.373004,
+  "score_before": 1080,
+  "score_after": 1067,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "Profile probe: this saved C scores 560 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 927 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473750.840435,
+  "score_before": 927,
+  "score_after": 560
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "Profile probe: this saved C scores 560 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 927 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796660951.935688,
+  "score_before": 927,
+  "score_after": 560
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "Profile probe: this saved C scores 560 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 927 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796660951.935688,
+  "score_before": 927,
+  "score_after": 560
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: ending the session for context budget. Saved best (1067) unchanged. Next step: follow the existing handoff (the 0x7fff bias is computed twice; a1 holds arg0 across the jal, so keep arg0 in a named local and reuse it after the call), then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676834.3087108,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget nearly used. The saved C is a machine draft with odd casts. Next step: rewrite cleanly as `void *t = *(void **)((s8 *)arg0 + 0x14); *(s32 *)((s8 *)t + 0x7168) = -1; if (*(s32 *)((s8 *)arg0 + 0x94CC) != 0xFFFF) { func_8021BAE0(*(s32 *)((s8 *)arg0 + 0x94D0)); *(s32 *)((s8 *)arg0 + 0x94D0) = 0xFFFF; }` (confirm the 0x94CC load width and the ordering against the assembly), then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680625.8603241,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "Target: frame 0x18, `lw $v0,0x14(a0)`; `sw -1,0x7168($v0)`; then `addiu t7,a0,0x7FFF; lw t7,0x14CD(t7); beq t7,at,ret; addiu a0,a0,0x7FFF; lw a0,0x14D1(a0); jal func_8021BAE0; sw a1,0x18(sp)` (a1 = arg0 saved across call), reload a1; `addiu at,a1,0x7FFF; sw t8(0xFFFF),0x14D1(at)`. Attempts: (a) local base `s8 *b = arg0+0x7FFF` with b+0x14CD/b+0x14D1 -> 1077 but IDO emits lwl/lwr (alignment unknown) and 0x28 frame; (b) direct arg0+0x94CC/0x94D0 -> 1362, IDO folds to ori 0x8000 + addu. The 0x7FFF bias needs a struct/array-field view (the original probably indexes a large struct field at offset 0x7FFF). Next step: guess_struct on arg0 or a char array field of size 0x7FFF so that `arg0->big.field_14D1` gives addiu 0x7FFF then lw 0x14D1 with no alignment split.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681578.851895,
+  "score_before": 1067,
+  "score_after": 1067,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "Not matched. Best under own profile: revision d47f4ead077ac8821334 (score 1077) = local `s8 *b = (s8*)arg0 + 0x7FFF;` with b+0x14CD / b+0x14D1. Target uses plain lw/sw at 0x14CD/0x14D1 from a0+0x7FFF and keeps arg0 in a1 across the jal (frame 0x18, only ra + one spill). Our variants: local b -> frame 0x28 and lwl/lwr for the 0x14D1 accesses (IDO treats the odd 0x7FFF-based pointer as unaligned); inline ((s8*)arg0+0x7FFF)+0x14D1 -> 1372 (worse); direct arg0+0x94CC -> 1362 (IDO splits to ori 0x8000 + addu). Next step: find a base expression IDO considers aligned (e.g. a struct/pointer typed so offset 0x94CC is an s32 field of a larger struct), so the store after the call reuses arg0 in a1 without a frame growth; try a struct pointer typed with a big array member rather than raw char arithmetic.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696736.088455,
+  "score_before": 1067,
+  "score_after": 1067,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for turn budget. Start from the saved best (revision d47f4ead077ac8821334, score 1077 under ido-7.1; 560 under ido-5.3 per the earlier record). Target keeps arg0 in a1 across the jal and uses plain lw/sw at 0x14CD/0x14D1 from a0+0x7FFF. Next step: keep the 0x7FFF-based pointer as a local without triggering IDO's lwl/lwr for the odd offset, e.g. by reading the bytes through a u8 pointer chain.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773932.724833,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "Not matched. Best under own profile: score 732 (revision 317b1c0a2640e3e1c8a9): `s8 *b = (s8*)arg0 + 0x7FFF;` for the 0x14CD load, then `func_8021BAE0(*(b+0x14D1), arg0)` and store `*((s8*)arg0+0x7FFF+0x14D1)=0xFFFF`. Target: frame 0x18, spill of a1 (=arg0) at 0x18(sp) around jal, recomputes addiu t7/at,a?,0x7FFF after the call, no b kept live. Our b variant keeps b live -> frame 0x20 and spills v0. Tried: no-local form (1347: IDO folds arg0+0x7FFF+0x14D1 into ori 0x8000), block-scoped second pointer c (742, frame 0x28), 0x94D0 direct store (742). Next step: find a source shape where the 0x7FFF pointer is not live across the call (e.g. struct/array indexing that IDO would emit as addiu+offset), keeping frame 0x18.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774980.4728498,
+  "score_before": 1067,
+  "score_after": 732,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best stays 732 under ido-7.1 (revision 317b1c0a2640e3e1c8a9). Checked the ido-5.3 variant (560 claim) this session: it scores 732 too, not a match. Mismatch: target frame 0x18 and reads 0x14CD via a single addiu t7,a0,0x7FFF base, with arg0 reloaded from a1 spill after the call; ours uses a 0x20 frame and an ori/addu base (0x8000) for the first accesses. Next step: write the store to 0x7168 via lw v0,0x14(a0) and the 0x7FFF base as a fresh expression at each access (no shared b variable), so IDO keeps a1 as the spilled arg0 and emits addiu at,a1,0x7FFF after the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778864.977602,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "Not matched; saved best stays 732 (rev 317b1c0a2640e3e1c8a9). Target: frame 0x18; lw v0,0x14(a0) first; addiu t7,a0,0x7FFF; lw t7,0x14CD(t7); or a1,a0,zero; beq vs 0xFFFF; addiu a0,a0,0x7FFF; lw a0,0x14D1(a0); jal; sw a1,0x18(sp) in delay slot; reload a1 after call; addiu at,a1,0x7FFF; sw t8 (0xFFFF). This session: inlining (s8*)arg0+0x7FFF+off in both places instead of the b local gives 1337 (frame 0x20, wrong order). Still open: the frame size and that a1 is copied from a0 and spilled, with the 0x7FFF base recomputed after the call. Next step: try `void *a1 = arg0;` used as the second argument and as the base for the post-call store (a1 reloaded after the call), keeping the b-local form for the first load; judge with compile_variants on rev 317b1c0a2640e3e1c8a9.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800868.128972,
+  "score_before": 732,
+  "score_after": 732,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "Not matched. Best now 712 (rev ddef198bd256f7732c9d; the 712 comes from an unused `s32 k;` local, a steering hack). Findings: target frame 0x18 (ra + one a1 spill at 0x18). Using `void *v = *(void**)(arg0+0x14); *(s32*)(v+0x7168) = -1;` (before b=arg0+0x7FFF) gives 722 with frame 0x28. The compiler folds arg0+0x7FFF+0x14CD into `ori 0x8000; addu; lw 0x14CC` instead of the target's `addiu t7,a0,0x7fff; lw 0x14cd(t7)`. ido-5.3 variant of the same C scores 1337 (worse). Changing arg0 to s8* gave no change. Next step: find a source shape that keeps b=arg0+0x7FFF live as a separate addiu (e.g. store b to a struct-like pointer typed s32* chain), and drop the v local to get frame 0x18.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801813.791904,
+  "score_before": 732,
+  "score_after": 712,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "Not matched; saved best stays 712. This session: the b-local form with s32 loads through (s8*)arg0+0x7FFF+0x14D1 (score 787) makes IDO emit lwl/lwr/swl/swr for the odd offset 0x14D1 and a 0x28 frame. The target uses plain lw/sw at 0x14D1 off a0 = arg0+0x7FFF and spills arg0 (a1) at 0x18. Next step: find a typed base so the 0x14D1 access is a plain word access (e.g. a struct with a 1-byte pad before a s32 field, or an s32 array indexed by byte offset), keeping the 0x18 frame; the 712 steering version is the reference.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802786.03685,
+  "score_before": 712,
+  "score_after": 712,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (claimed at session end; prior handoffs already document the 0x14D1 odd-offset lwl/lwr issue and the 0x7FFF base). No new compile. Next step: try a typed struct with a 1-byte pad before a s32 at 0x14D1 so the access is a plain lw.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803820.3899992,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_802C78E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn budget nearly used). Saved best 712 (rev in the brief). Known issue: odd offset 0x14D1 from arg0+0x7FFF triggers lwl/lwr. Under ido-5.3 the 560 form is a candidate. Next step: try_compiler(ido-5.3) on the 560 source, then suggest if exact.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796826976.865281,
+  "score_before": 145,
+  "score_after": 145
  }
 ]
