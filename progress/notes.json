@@ -4753,15 +4753,6 @@
   "score_after": 150
  },
  {
-  "function": "func_8029E5DC",
-  "text": "Best 140 (rev 391f32b2fb46354cfa18). Remaining diff: the constants are materialized in a different order. Target loads 0x199 first into t7 and stores it last to 0x1A0 (stores run 0x1A8=1, 0x1AA=0xE, 0x1A0=0x199). Permutations of the 5 short stores (64 orders) gave min 150 with the 1 loaded first. Tried: u16 vs s16 on the 0x1A0/0x1A8 stores (no change), a hoisted s32 v199 = 0x199 local (no change), signedness/declaration/goto local repairs (worse). Next step: try a source-level form that makes IDO load 0x199 before the 1 while keeping the store order, e.g. a struct-typed block assignment or a float-free initialiser of the 0x1A0..0x1AA halfwords.\nReordering the three halfword stores and the constant locals\nStore order changes the t7/t9 assignment; no order gave an exact match",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796599568.900924,
-  "score_before": 150,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fc491740081b5a057dc4880d46a87e700ca561957cad3000706a4de56f38d0af"
- },
- {
   "function": "func_80312E24",
   "text": "Small-model attempt at func_80312E24: 12 tries.\n  best 120 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 120 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 120 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 330 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 12147 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStart: saved C (180). Win: the do/while loop rewritten as for (var_s1 = 0, var_s0 = var_s2; var_s1 != 0x32; ...), 180 -> 120. Left: move $s2,$a0 sits in the bnez delay slot instead of the prologue (sdc1 $f20 takes the slot), and addiu $s4 comes after the loop-init moves. Tried and worse: loop init swapped (190), for-init swapped (130), early-return shape (775), field re-read in the compare (225), address held in a local (120, scaffolding), var_s2 init at declaration (120), if on var_s2 (120), u32 counter (120), s8 pointer (120), u8 cast in compare (120).",
   "by": "manual-836e71fa71194c71",
@@ -18093,5 +18084,23 @@
   "score_before": 1787,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:84fbdf198240dc35e302d4b058625337799be83a9c8cc8868bb863f447aeeb88"
+ },
+ {
+  "function": "func_8029E5DC",
+  "text": "Best 140 (rev 391f32b2fb46354cfa18). Remaining diff: the constants are materialized in a different order. Target loads 0x199 first into t7 and stores it last to 0x1A0 (stores run 0x1A8=1, 0x1AA=0xE, 0x1A0=0x199). Permutations of the 5 short stores (64 orders) gave min 150 with the 1 loaded first. Tried: u16 vs s16 on the 0x1A0/0x1A8 stores (no change), a hoisted s32 v199 = 0x199 local (no change), signedness/declaration/goto local repairs (worse). Next step: try a source-level form that makes IDO load 0x199 before the 1 while keeping the store order, e.g. a struct-typed block assignment or a float-free initialiser of the 0x1A0..0x1AA halfwords.\nReordering the three halfword stores and the constant locals\nStore order changes the t7/t9 assignment; no order gave an exact match",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796599568.900924,
+  "score_before": 150,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fc491740081b5a057dc4880d46a87e700ca561957cad3000706a4de56f38d0af"
+ },
+ {
+  "function": "func_8029E5DC",
+  "text": "Best 120 (rev 8e5a9a6b5b7efe0a162f, unchanged). Remaining diff is prologue scheduling: target does addiu sp; sw s0,0x18(sp); or s0,a0; bnez a0; sw ra (in delay slot); ours puts sw ra before bnez. Tried without gain: var_s0 used in the || condition instead of arg0 (120); var_s0 declared with initializer (120); explicit nested if form (875/560/880 worse). Next step: write the body with arg0 reassigned and no var_s0 (rename all uses), so IDO keeps the s0 save before the branch; the ||-form with arg0 reassignment was not compiled cleanly yet.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796684425.2418811,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fc491740081b5a057dc4880d46a87e700ca561957cad3000706a4de56f38d0af"
  }
 ]
