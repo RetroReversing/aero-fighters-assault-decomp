@@ -7872,15 +7872,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
  },
  {
-  "function": "func_80201B0C",
-  "text": "Best candidate 4e08ebc7b1a5cf2046d5 scores 409 (saved best; was 1347 with the old s32/&arg0 hack). Source: u8 arg0 with `u8 *home = &arg0;` used for all reads of arg0, f32 arg1, clean fxmix asserts. The target keeps arg0 in memory (sw a0,0x20; lbu 0x23) and has frame 0x20, arg1 at 0x24, spill of byte at 0x1c across the first fault_assert. Mine has frame 0x18 (a1 at 0x1c). Tried: unused pad locals (optimised away, no change); `s32 sp1C` and `s32 sp1C[2]` unused (no change); a split `idx = *home` local (no change or worse). Next step: find a 4-byte-larger frame that keeps the 0x1c spill, e.g. a used s32 local declared before home so that the spill lands at 0x1c and the frame becomes 0x20; also try a `s32 arg0_w = arg0` style local that is read after the first call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796615859.262248,
-  "score_before": 2414,
-  "score_after": 409,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9d687ca0a14e35869e3e89fd528b92e6afc83a4f7e605ac46ecc10cae956d4d"
- },
- {
   "function": "__osPackRequestData",
   "text": "Not matched. The claimed candidate (revision 78b891\u2026) uses wrong global names (D_8017C970 etc.); the target uses D_80285E70 (16-word clear array), D_80285EAC (=1), D_80285EB1 (u8 count), and a fixed packet at sp+4..11 with the copy loop via addiu t1,sp,4 + lw/swl/swr. Frame is 0x10: i at 0(sp), packet 4..11, spC at 0xC. Tried at -O1 (try_compiler, ido-7.1): several C forms (s32 array clear, Pkt struct copy, u8 pkt[8] with s32 copies, u8* spC): best 5145, all with the packet rebuilt at a different address each time (addiu t,sp,4 per byte) and the loop counter in a register instead of 0(sp). Next step: make pkt a local whose address is taken for the copy (e.g. pass &pkt via a pointer copy `s32 *src = (s32*)&pkt;`) and declare i after pkt so it lands at 0(sp); keep the 16-entry clear loop first, then D_80285EAC=1 store before the packet bytes.",
   "by": "api-claude-haiku-5-5-20",
@@ -18618,5 +18609,39 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4b6dc7760760980daa73fda3bcc6c405876e5a99203e59c1a1d655781f3d5415"
+ },
+ {
+  "function": "func_80201B0C",
+  "text": "Best candidate 4e08ebc7b1a5cf2046d5 scores 409 (saved best; was 1347 with the old s32/&arg0 hack). Source: u8 arg0 with `u8 *home = &arg0;` used for all reads of arg0, f32 arg1, clean fxmix asserts. The target keeps arg0 in memory (sw a0,0x20; lbu 0x23) and has frame 0x20, arg1 at 0x24, spill of byte at 0x1c across the first fault_assert. Mine has frame 0x18 (a1 at 0x1c). Tried: unused pad locals (optimised away, no change); `s32 sp1C` and `s32 sp1C[2]` unused (no change); a split `idx = *home` local (no change or worse). Next step: find a 4-byte-larger frame that keeps the 0x1c spill, e.g. a used s32 local declared before home so that the spill lands at 0x1c and the frame becomes 0x20; also try a `s32 arg0_w = arg0` style local that is read after the first call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796615859.262248,
+  "score_before": 2414,
+  "score_after": 409,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9d687ca0a14e35869e3e89fd528b92e6afc83a4f7e605ac46ecc10cae956d4d"
+ },
+ {
+  "function": "func_80201B0C",
+  "text": "Best stays 370 (candidate 0089ff4ddcbf8d64f484). Target frame is 0x20 (sw a0,0x20(sp) is the caller home slot, a1 at 0x24, byte arg0 read at 0x23, spill of the index at 0x1c across the first fault_assert, ra at 0x14). Candidate frame is 0x18. Tried this session: extra unused s32 local (sp1C, sp18 placement), s32 sp1C[2]+sp14, f32 sp1C, s32 sp1C[4], and a block-local s32 idx = *home for the store: scores 370/433, unchanged frame. Unused locals are dropped by IDO, so padding must be a live variable. Next step: make a live s32 index spilled across the first fault_assert (e.g. read *home into a local used after the call in both asserts) so the frame grows to 0x20 and the spill lands at 0x1c; also the string-literal calls warn about pointer types, so declare func_80231C9C(const char*, const char*, s32) for cleaner args.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689815.3911319,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9d687ca0a14e35869e3e89fd528b92e6afc83a4f7e605ac46ecc10cae956d4d"
+ },
+ {
+  "function": "func_80201B0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget reached after claiming; nothing compiled on this claim. Inherited best 370 (rev 0089ff4ddcbf8d64f484) stays the starting point. Next step: compile the inherited best once, then check the frame: target frame 0x20 with a0 stored at 0x20(sp) and the byte arg read from 0x23, a1 at 0x24, and the index spilled at 0x1c across the first fault_assert. Candidate frame is 0x18. Try a separate u8 local for the index before the first fault_assert call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796781430.282162,
+  "score_before": 370,
+  "score_after": 370
+ },
+ {
+  "function": "func_80201B0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled on this claim. Inherited best 370 at rev 0089ff4ddcbf8d64f484 stands. Target frame 0x20 (a0 home at 0x20(sp), byte arg read from 0x23, a1 at 0x24, index spill at 0x1c across the first fault_assert, ra at 0x14); candidate frame is 0x18. Tried earlier (all no gain): extra unused s32 locals, s32 arrays, f32 locals, block-local idx. Next step: compile the 370 revision once and fix the frame size first (add a 0x8-byte block of locals before the home so the spill lands at 0x1c), then the register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806802.230025,
+  "score_before": 370,
+  "score_after": 370
  }
 ]
