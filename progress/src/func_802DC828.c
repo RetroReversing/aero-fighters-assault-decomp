@@ -8,7 +8,7 @@ void func_80316920(s32, void *);
 void math_mtx4Identity(float *);
 s32 func_8021ACB0(s32, s32);
 s32 func_8021B838(s32, s32);
-s32 func_802C49A0(void *, s32, f32 *, s32);
+s32 func_802C49A0(void *, s32, void *, s32);
 void func_802D515C(void *, f32, f32);
 s32 func_80317114(void *, s32, s32, s32, s32);
 extern u8 D_8032AA80;
@@ -16,8 +16,8 @@ extern u8 D_8032AA80;
 void func_802DC828(u8 *arg0) {
     s32 var_a1;
     void *temp_v0;
-    f32 *sp2C;
-    f32 *sp28;
+    void *sp2C;
+    void *sp28;
 
     if ((arg0[0x1D] != 0) || (D_8032AA80 == 0x1E)) {
         var_a1 = 0x76;
@@ -47,21 +47,23 @@ void func_802DC828(u8 *arg0) {
     }
     *(s8 *)(arg0 + 0x5E8) = 0;
     func_802D515C(arg0 + 0x1A4, 14.0f, 14.0f);
-    func_802C49A0(arg0 + 0xEDC, 3, (f32 *)(arg0 + 0x668), *(s32 *)(arg0 + 0x14));
-    func_802C49A0(arg0 + 0x1070, 0xC, (f32 *)(arg0 + 0x6A8), *(s32 *)(arg0 + 0x14));
-    func_802C49A0(arg0 + 0x1204, 0x20, (f32 *)(arg0 + 0x6E8), *(s32 *)(arg0 + 0x14));
+    func_802C49A0(arg0 + 0xEDC, 3, arg0 + 0x668, *(s32 *)(arg0 + 0x14));
+    func_802C49A0(arg0 + 0x1070, 0xC, arg0 + 0x6A8, *(s32 *)(arg0 + 0x14));
+    func_802C49A0(arg0 + 0x1204, 0x20, arg0 + 0x6E8, *(s32 *)(arg0 + 0x14));
     func_8022A0D0(arg0 + 0x728, 0.0f, 13.5f, 0.0f);
-    func_802C49A0(arg0 + 0x1398, 0x16, (f32 *)(arg0 + 0x728), *(s32 *)(arg0 + 0x14));
+    func_802C49A0(arg0 + 0x1398, 0x16, arg0 + 0x728, *(s32 *)(arg0 + 0x14));
     *(f32 *)(arg0 + 0x70) = 480.0f;
     *(f32 *)(arg0 + 0x78) = 1200.0f;
     *(f32 *)(arg0 + 0x80) = 600.0f;
     *(f32 *)(arg0 + 0x74) = 15.0f;
     *(f32 *)(arg0 + 0x7C) = 45.0f;
     *(f32 *)(arg0 + 0x84) = 20.0f;
-    math_mtx4Identity((f32 *)(arg0 + 0x548));
-    math_mtx4Identity((f32 *)(arg0 + 0x588));
+    math_mtx4Identity(arg0 + 0x548);
+    math_mtx4Identity(arg0 + 0x588);
     func_8022A0D0(arg0 + 0x548, -5.156f, -5.116f, -0.09f);
     func_8022A0D0(arg0 + 0x588, 5.156f, -5.116f, -0.09f);
+    sp2C = arg0 + 0x548;
+    sp28 = arg0 + 0x588;
     func_80316920(*(s32 *)(arg0 + 0x770), sp2C);
     func_80316920(*(s32 *)(arg0 + 0x774), sp28);
 }

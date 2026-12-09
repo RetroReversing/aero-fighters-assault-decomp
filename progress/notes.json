@@ -10816,15 +10816,6 @@
   "score_after": 3226
  },
  {
-  "function": "func_802DC828",
-  "text": "Best candidate fb7687c44e2a90e3795e scores 102 (was 1027). Fixes that worked: removed sp2C-style pointer temps and used arg0+off directly; float args (0x41600000 = 14.0f) declared as f32 in func_802D515C(void*, f32, f32); func_80316920 is 2-arg (s32, void*) with the tail calls passing sp2C (arg0+0x548) and sp28 (arg0+0x588); the indirect call via temp_v0 uses (*(void (**)(void*,s32))((s8*)temp_v0+0xBC))((s8*)arg0 + *(s16*)((s8*)temp_v0+0xB8), 6). Frame now matches 0x40. Remaining diff: the two spill slots for sp2C/sp28 sit at 0x30/0x34 but target uses 0x2c (sp2C) and 0x28 (sp28); swapping decl order only swapped them. Also target has an extra `b .L38` jump over the var_a1 else branch. Next step: try moving sp2C/sp28 declarations so they land 8 bytes lower, e.g. declare them before var_a1 or use a single f32 *sp2C spill with sp28 assigned later; or try moving var_a1 declaration to after the locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796653407.861276,
-  "score_before": 1027,
-  "score_after": 102,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6296f354c19250e182b785b6115a4f5fd87558b8faf3f163e4773ac2ba038e4f"
- },
- {
   "function": "func_802C1660",
   "text": "Best candidate 1720a760da51648c8fb5, score 5400 (saved best before this was 5901). Layout now matches: frame 0x110 and spAC/sp9C copies via a local typedef struct { s32 a[4]; } S16 with *(S16*)spAC = *(S16*)D_80326A74. Prototypes: f32 params are passed in int regs (a1/a2/a3, stack) when not first, so f32 everywhere works for callees; func_802AA674 is (s32, s32*, f32, f32, f32, f32, s32, s32, s32). Remaining diffs: register allocation (target starts with lui $t7 for D_80326A74, ours lui $t6), spD0 stack slot (target s6=sp+0xD0, ours 0x100 when declared last), and loop scheduling. Declaration-order permutations of sp9C/spAC/spBC/spCC/spD0 only moved the score between 5400 and 5410. Next step: try a struct for spD0 (0x40 bytes) or move the typedef copies to use D_80326A74 via a pointer local so the lui lands in t7.",
   "by": "api-claude-haiku-5-5-20",
@@ -18198,5 +18189,22 @@
   "score_before": 368,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22d48a06779e99e3e57561bbb32f80ab6655626f548cffdbfb75679bd5f1f46d"
+ },
+ {
+  "function": "func_802DC828",
+  "text": "Best candidate fb7687c44e2a90e3795e scores 102 (was 1027). Fixes that worked: removed sp2C-style pointer temps and used arg0+off directly; float args (0x41600000 = 14.0f) declared as f32 in func_802D515C(void*, f32, f32); func_80316920 is 2-arg (s32, void*) with the tail calls passing sp2C (arg0+0x548) and sp28 (arg0+0x588); the indirect call via temp_v0 uses (*(void (**)(void*,s32))((s8*)temp_v0+0xBC))((s8*)arg0 + *(s16*)((s8*)temp_v0+0xB8), 6). Frame now matches 0x40. Remaining diff: the two spill slots for sp2C/sp28 sit at 0x30/0x34 but target uses 0x2c (sp2C) and 0x28 (sp28); swapping decl order only swapped them. Also target has an extra `b .L38` jump over the var_a1 else branch. Next step: try moving sp2C/sp28 declarations so they land 8 bytes lower, e.g. declare them before var_a1 or use a single f32 *sp2C spill with sp28 assigned later; or try moving var_a1 declaration to after the locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796653407.861276,
+  "score_before": 1027,
+  "score_after": 102,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6296f354c19250e182b785b6115a4f5fd87558b8faf3f163e4773ac2ba038e4f"
+ },
+ {
+  "function": "func_802DC828",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best is 102 (revision fb7687c44e2a90e3795e) per the handoff; the candidate shown is unverified. Next step: compile the saved best once, then fix the remaining stack/frame difference and the last-two-call pointer args (sp2C/sp28 are still uninitialised in the candidate shown; the target passes arg0+0x548 and arg0+0x588 to func_80316920).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696301.810996,
+  "score_before": 2,
+  "score_after": 2
  }
 ]
