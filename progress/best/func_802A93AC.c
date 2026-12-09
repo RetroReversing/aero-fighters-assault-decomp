@@ -57,7 +57,7 @@ s32 func_802A93AC(u8 *arg0, s32 arg1, u32 *arg2, f32 arg3, s32 arg4, s32 arg5, u
 
     var_s2 = 0;
     if (arg1 != 0) {
-        do { do { var_s4 = arg2; } while (0); } while (0);
+        var_s4 = arg2;
         if (arg1 > 0) {
 loop_3:
             temp_v0 = M2C_FIELD(arg0, s32 **, 0x6FBC);
@@ -142,29 +142,28 @@ block_53:
                                 var_s2 = 2;
                             } else {
                                 temp_t3 = *(u32 *)var_s4 & 0xFFFFFF;
-                                /*__repair_loop_weight*/do { var_a0 = 0; } while (0);
                                 var_a1 = arg0;
                                 temp_a3 = (void *) (((arg1 * 4)) + (s32) arg2);
+                                var_a0 = 0;
                                 loop_0: {
                                     temp_v0_8 = M2C_FIELD(var_a1, s32 **, 0x676C);
-                                    do { var_a0 += 4; } while (0);
+                                    var_a0 += 4;
                                     if ((temp_v0_8 != NULL) && (M2C_FIELD(temp_v0_8, u8 *, 0) != 0) && (temp_t3 == M2C_FIELD(temp_v0_8, s32 *, 0x1E4))) {
                                         var_s2 = 1;
                                     }
-                                    do { var_a1 += 4; } while (0);
-                                } if (var_a0 == 0x24) {
+                                    var_a1 += 4;
+                                } if (var_a0 != 0x24) { goto loop_0; }
                                 temp_v0_9 = M2C_FIELD(arg0, s32 **, 0x65FC);
                                 temp_v1_11 = M2C_FIELD(temp_v0_9, s32 **, 0x6C);
                                 sp48 = temp_a3;
                                 if (M2C_FIELD(temp_v1_11, s32 (**)(void *, s32, s32, void *), 0x84)(M2C_FIELD(temp_v1_11, s16 *, 0x80) + temp_v0_9, temp_t3, temp_t3, temp_a3) != 0) {
                                     var_s2 = 5;
                                 }
-                                do { var_s4 += 4; } while (0);
+                                var_s4 += 4;
                                 if (var_s4 != temp_a3) {
                                     goto loop_3;
                                 }
                             }
-                                  else { goto loop_0; }}
                         }
                     }
                 }

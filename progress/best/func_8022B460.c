@@ -21,7 +21,9 @@ M2C_UNK func_80231A40();          /* extern */
 M2C_UNK osPiReadIo(s32, u8 *);                   /* extern */
 extern M2C_UNK D_80254000;
 
-void func_8022B460(void *arg0_in, s32 arg1, u32 arg2) {
+void func_8022B460(void *arg0_in_in, s32 arg1, u32 arg2_in) {
+  void * arg0_in;
+  u32 arg2;
   void * arg0;
     u8 sp40;
     u8 sp3C;
@@ -40,10 +42,14 @@ void func_8022B460(void *arg0_in, s32 arg1, u32 arg2) {
     u8 *var_v1;
     u8 *var_v1_2;
     unsigned int temp;
+  arg0_in = arg0_in_in;
+  arg0_in_in = 0;
+  var_s0 = arg2_in;
+  arg2 = arg2_in;
+  arg2_in = 0;
   var_s2 = arg0_in;
-  arg0_in = 0;
 
-    var_s0 = arg2;
+    arg0_in = 0;
     var_s1 = arg1;
     temp = arg1 & 0x80000000;
     if (temp) {
@@ -93,8 +99,8 @@ void func_8022B460(void *arg0_in, s32 arg1, u32 arg2) {
                 if ((sp2C > 0) && (var_v1_2 = var_s2, (var_s0 != 0))) {
                     var_a0_2 = &sp3C;
 loop_16:
-                    temp_t5 = *var_a0_2;
-                    var_v0_2 += 1;
+                    temp_t5 = *var_a0_2;/*__repair_loop_weight*/do {
+                    var_v0_2 += 1;} while (0);
                     var_v1_2 += 1;
                     var_a0_2 += 1;
                     M2C_FIELD(var_v1_2, u8 *, -1) = temp_t5;

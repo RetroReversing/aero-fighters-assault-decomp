@@ -4,7 +4,7 @@ s32 func_80231A24();               /* extern */
 s32 func_8029DDD8(void *, void *);              /* extern */
 s32 func_8029E4CC(void *, s32);             /* extern */
 s32 func_802F6BA4(void *, s32);                 /* extern */
-s32 func_802F71A0(void *, s32);             /* extern */
+void func_802F71A0(void *, s32);             /* extern */
 s32 func_8030A2A8();                                /* extern */
 s32 func_8030CAA4(u8);                          /* extern */
 extern s32 D_80325AA0;

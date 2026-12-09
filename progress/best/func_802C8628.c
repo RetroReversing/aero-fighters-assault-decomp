@@ -34,10 +34,10 @@ extern f32 D_80341F78;
 extern f32 D_80341F7C;
 
 void func_802C8628(void *arg0) {
-    (*(f32 *)((char *)(arg0) + 0x1088)) = 0.0f;
     (*(s32 *)((char *)(arg0) + 0x1120)) = 0;
     (*(f32 *)((char *)(arg0) + 0xFA4)) = (f32) D_80341F00;
     (*(f32 *)((char *)(arg0) + 0xFA8)) = (f32) D_80341F04;
+    (*(f32 *)((char *)(arg0) + 0x1088)) = 0.0f;
     (*(f32 *)((char *)(arg0) + 0xFAC)) = 45.0f;
     (*(f32 *)((char *)(arg0) + 0x10D4)) = 2.0f;
     (*(f32 *)((char *)(arg0) + 0xFB0)) = (f32) D_80341F08;
@@ -70,9 +70,9 @@ void func_802C8628(void *arg0) {
     (*(f32 *)((char *)(arg0) + 0xFF4)) = -53.0f;
     (*(f32 *)((char *)(arg0) + 0x10A0)) = (f32) D_80341F2C;
     (*(f32 *)((char *)(arg0) + 0x10EC)) = 0.0f;
-    (*(f32 *)((char *)(arg0) + 0x1000)) = -172.0f;
     (*(f32 *)((char *)(arg0) + 0xFF8)) = (f32) D_80341F30;
     (*(f32 *)((char *)(arg0) + 0xFFC)) = (f32) D_80341F34;
+    (*(f32 *)((char *)(arg0) + 0x1000)) = -172.0f;
     (*(f32 *)((char *)(arg0) + 0x10A4)) = 63.0f;
     (*(f32 *)((char *)(arg0) + 0x10F0)) = 5.0f;
     (*(f32 *)((char *)(arg0) + 0x1004)) = (f32) D_80341F38;

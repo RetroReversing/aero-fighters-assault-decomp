@@ -13,16 +13,16 @@ void func_80225424(void *arg0, s32 *arg1, u32 arg2)
     *arg1 += arg2;
     switch (arg2)
     {
-      case 4:
-        *((u32 *) (((char *) arg0) + 0)) = temp_v1;
+      case 1:
+        *((u8 *) arg0) = (u8) temp_v1;
         return;
 
       case 2:
         *((u16 *) arg0) = (u16) temp_v1;
         return;
 
-      case 1:
-        *((u32 *) (((char *) arg0) + 0)) = (((((((s8) temp_v1) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF;
+      case 4:
+        *((u32 *) (((char *) arg0) + 0)) = temp_v1;
         return;
 
       case 8:
@@ -39,4 +39,3 @@ void func_80225424(void *arg0, s32 *arg1, u32 arg2)
     *arg1 += arg2;
   }
 }
-

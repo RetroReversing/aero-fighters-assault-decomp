@@ -49,6 +49,7 @@ typedef struct {
 } Rec_func_8029FDA4_var_s0;
 
 u8 func_8029FDA4(u8 *arg0_in, f32 arg1_in, f32 arg2) {
+    s16 loop_literal0;
     f32 __repair_pin_0;
     f32 __repair_pin_1;
     f32 __repair_pin_2;
@@ -88,13 +89,14 @@ u8 func_8029FDA4(u8 *arg0_in, f32 arg1_in, f32 arg2) {
     temp_v0 = 0;
     var_v1 = arg0;
     if ((((Rec_func_8029FDA4_arg0 *) arg0)->m30C) == 0) {
-        do {
+        loop_literal0 = 0x18;
+    do {
             sp7C = temp_v0;
             sp68 = var_v1;
             temp_v0 += 1;
             var_v1 += 4;
             do { do { (((Rec_func_8029FDA4_var_v1 *) var_v1)->m17C) = (f32) ((func_8023499C() * 0.5f) + arg1); } while (0); } while (0);
-        } while (temp_v0 != 0x18);
+        } while (temp_v0 != loop_literal0);
         (((Rec_func_8029FDA4_arg0 *) arg0)->m30C) = 1;
     }
     var_s1 = 0;

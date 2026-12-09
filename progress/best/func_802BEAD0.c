@@ -135,13 +135,13 @@ typedef struct {
 } Rec_func_802BEAD0_temp_v1_4;
 
 void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
-    M2C_UNK sp14C;
-    M2C_UNK sp104;
-    M2C_UNK spC0;
-    M2C_UNK sp80;
+    s32 sp14C[16];
+    s32 sp104[16];
+    s32 spC0[16];
+    s32 sp80[14];
     M2C_UNK sp3C;
     void *sp38;
-    f32 sp34;
+    f32 sp34; /* measure */
     f32 temp_fv0;
     f32 temp_fv0_2;
     f32 temp_fv0_3;

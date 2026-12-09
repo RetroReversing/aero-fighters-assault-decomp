@@ -19,7 +19,7 @@ void func_802AFC48(s32 arg0)
   D_803481CC = temp_fa1 - D_803481C8;
   if (D_803481CC >= 60.0f)
   {
-    D_80326600 = temp_a1 = D_80326600 + 1;
+    temp_a1 = D_80326600 = D_80326600 + 1;
     D_803481CC = D_803481CC - 60.0f;
     func_80231A24(D_803481CC, temp_fa1, &D_80326604, temp_a1, D_803265FC);
     D_803481C8 = temp_fa1;

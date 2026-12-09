@@ -9,7 +9,8 @@ void func_803036F8(void *, s32, f32);
 void func_802C8628(void *);
 void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 void func_80309B08(s32, s32, s32);
-extern s32 D_80326B24[];
+typedef struct { s32 v[7]; } S7;
+extern S7 D_80326B24;
 extern void *D_8032AA74;
 extern f32 D_80341E90;
 extern f32 D_80341E94;
@@ -19,14 +20,8 @@ extern f32 D_80341EA0;
 extern u8 D_80348B9F;
 
 s32 func_802C6C84(u8 *arg0, s32 arg1, f32 arg2) {
-    s32 sp30;
-    s32 sp34;
-    s32 sp38;
-    s32 sp3C;
-    s32 sp40;
-    s32 sp44;
-    s32 sp48;
-    s32 i;
+    S7 sp30;
+    s32 pad[2];
 
     *(void **)(arg0 + 0x14) = D_8032AA74;
     *(s32 *)(arg0 + 0x24) = 0xE;
@@ -48,14 +43,8 @@ s32 func_802C6C84(u8 *arg0, s32 arg1, f32 arg2) {
     func_80205E0C(0, 5);
     func_80205C7C(0, D_80341E90 * 10.0f, D_80341E94 * 10.0f, D_80341E98 * 10.0f, D_80341E9C * 10.0f, 10.0f, D_80341EA0);
     func_802AFFF8(*(void **)(arg0 + 0x14), 600.0f);
-    sp30 = D_80326B24[0];
+    sp30 = D_80326B24;
     *(s32 *)(arg0 + 0x1124) = 1;
-    sp34 = D_80326B24[1];
-    sp38 = D_80326B24[2];
-    sp3C = D_80326B24[3];
-    sp40 = D_80326B24[4];
-    sp44 = D_80326B24[5];
-    sp48 = D_80326B24[6];
     func_803036F8((s8 *)*(void **)(arg0 + 0x14) + 0x6B8, 0xB, *(f32 *)((s8 *)&sp30 + D_80348B9F * 4));
     arg0[0x9519] = 0;
     func_802C8628(arg0);

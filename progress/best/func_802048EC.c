@@ -1,7 +1,7 @@
 void *alHeapDBAlloc(s32, s32, s32, s32, s32);
 s32 alInit(void *, void *);
 s32 alLink(void *, void *);
-s32 func_80236F80(s32);
+s32 osAiSetFrequency(s32);
 s32 osCreateMesgQueue(void *, void *, u16);
 s32 osCreateThread(void *, s32, void *, s32, void *, s32);
 s32 osStartThread(void *);
@@ -46,7 +46,7 @@ void func_802048EC(void *arg0_in, s32 arg1) {
   arg0 = arg0_in;
 
     *(s32 *)((s8 *)arg0 + 0x10) = &func_80205204;
-    temp_v0 = func_80236F80(0x5622);
+    temp_v0 = osAiSetFrequency(0x5622);
     *(s32 *)((s8 *)arg0 + 0x18) = temp_v0;
     if (D_80000300 == 0) {
         var_fv0 = ((f32) temp_v0 * one) / 50.0f;

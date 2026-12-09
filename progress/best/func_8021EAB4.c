@@ -1,44 +1,42 @@
-s32 func_8021EAB4(void *arg0, s16 *arg1, void *arg2)
+s32 func_8021EAB4(s8 *arg0, s16 *arg1, s8 *arg2)
 {
-  void *__repair_hoisted;
-  char *var_a2;
-  s32 var_t0;
-  s32 var_v1;
-  s32 var_a3;
-  void *var_t1;
- var_v1 = 0; var_a3 = 0; var_t1 = *((void **) (((char *) arg0) + 0x34)); __repair_hoisted = (void *) var_t1;
-  if ((*arg1) != (-1))
-  {
-    var_a2 = arg1;
-    var_t1 = __repair_hoisted;
-    var_t0 = *arg1;
-    do
-    {
-      if ((var_t0 == (-2)) || (var_t0 == (-3)))
-      {
-        *((s32 *) (((char *) var_t1) + 0)) = (s32) (*(*((s16 **) (((char *) arg2) + 0xC))));
-        *((s32 *) (((char *) var_t1) + 4)) = (s32) (*((s32 *) (((char *) (*((s16 **) (((char *) arg2) + 0xC)))) + 4)));
-        *((s32 *) (((char *) var_t1) + 8)) = (s32) (*((s32 *) (((char *) (*((s16 **) (((char *) arg2) + 0xC)))) + 8)));
-        *((s32 *) (((char *) var_t1) + 8)) = 0;
-        *((s32 *) (((char *) var_t1) + 0xC)) = (s32) (*((s32 *) (((char *) (*((s16 **) (((char *) arg2) + 0xC)))) + 0xC)));
-        var_a3 += *(*((s16 **) (((char *) arg2) + 0xC)));
-      }
-      else
-      {
-        __repair_hoisted = (void *) (*((s16 **) (((char *) arg2) + 0xC))); __repair_hoisted = (void *) (((char *) __repair_hoisted) + ((s32) (var_t0 * 0x10)));
-        *((s32 *) (((char *) var_t1) + 0)) = (s32) (*((s32 *) (((char *) __repair_hoisted) + 0)));
-        *((s32 *) (((char *) var_t1) + 4)) = (s32) (*((s32 *) (((char *) __repair_hoisted) + 4)));
-        *((s32 *) (((char *) var_t1) + 8)) = (s32) (*((s32 *) (((char *) __repair_hoisted) + 8)));
-        *((s32 *) (((char *) var_t1) + 0xC)) = (s32) (*((s32 *) (((char *) __repair_hoisted) + 0xC)));
-        var_a3 += *((*((s16 **) (((char *) arg2) + 0xC))) + ((*((s16 *) (((char *) var_a2) + 0))) * 0x10));
-      }
-      var_t0 = *((s16 *) (((char *) var_a2) + 2));
-      var_v1 += 1;
-      var_a2 += 2;
-      var_t1 = ((unsigned char *) var_t1) + 0x10;
+    s32 count;
+    s32 sum;
+    s16 *p;
+    s32 idx;
+    s8 *dst;
+    s8 *tbl;
+    s8 *src;
+
+    dst = *(s8 **)(arg0 + 0x34);
+    count = 0;
+    sum = 0;
+    if (*arg1 != -1) {
+        tbl = *(s8 **)(arg2 + 0xC);
+        p = arg1;
+        idx = *arg1;
+        do {
+            if (idx == -2 || idx == -3) {
+                *(s32 *)(dst + 0) = *(s32 *)(tbl + 0);
+                *(s32 *)(dst + 4) = *(s32 *)(tbl + 4);
+                *(s32 *)(dst + 8) = *(s32 *)(tbl + 8);
+                *(s32 *)(dst + 8) = 0;
+                *(s32 *)(dst + 0xC) = *(s32 *)(tbl + 0xC);
+                sum += *(s16 *)(*(s8 **)(arg2 + 0xC));
+            } else {
+                src = tbl + idx * 16;
+                *(s32 *)(dst + 0) = *(s32 *)(src + 0);
+                *(s32 *)(dst + 4) = *(s32 *)(src + 4);
+                *(s32 *)(dst + 8) = *(s32 *)(src + 8);
+                *(s32 *)(dst + 0xC) = *(s32 *)(src + 0xC);
+                sum += *(s16 *)(*(s8 **)(arg2 + 0xC) + *p * 16);
+            }
+            idx = p[1];
+            count++;
+            dst += 0x10;
+            p++;
+        } while (idx != -1);
     }
-    while (var_t0 != (-1));
-  }
-  *((s16 *) (((char *) arg0) + 0x28)) = var_v1;
-  return var_a3;
+    *(s16 *)(arg0 + 0x28) = count;
+    return sum;
 }

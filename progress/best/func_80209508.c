@@ -15,10 +15,8 @@ void func_80209508(void) {
     f32 v0a;
     f32 v1a;
     f32 v2a;
-    f32 last;
 
-    count = D_8025C398;
-    if (count >= D_80280BD8) {
+    if ((count = D_8025C398) >= D_80280BD8) {
         func_80231A24(D_80252C5C);
         return;
     }
@@ -27,8 +25,8 @@ void func_80209508(void) {
             if (D_8025C3A0[j] < D_8025C3A0[i]) {
                 idTmp = D_8025C39C[i];
                 keyI = D_8025C3A0[i];
-                v1a = *(f32 *)((s8 *)D_8025C3A4 + i * 12 + 4);
                 v0a = *(f32 *)((s8 *)D_8025C3A4 + i * 12);
+                v1a = *(f32 *)((s8 *)D_8025C3A4 + i * 12 + 4);
                 v2a = *(f32 *)((s8 *)D_8025C3A4 + i * 12 + 8);
                 D_8025C39C[i] = D_8025C39C[j];
                 D_8025C3A0[i] = D_8025C3A0[j];
@@ -47,9 +45,9 @@ void func_80209508(void) {
     if (count != 0) {
         do { } while (0);
         do {
-            last = D_8025C3A0[count - 1];
+            v1a = D_8025C3A0[count - 1];
             count = count - 1;
-            if (last != 2.0f) {
+            if (v1a != 2.0f) {
                 break;
             }
             D_8025C398 = count;

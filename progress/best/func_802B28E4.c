@@ -28,6 +28,7 @@ M2C_UNK func_8030A92C();                            /* extern */
 extern M2C_UNK D_803266B4;
 extern u8 D_80348B9F;
 
+typedef struct { s32 w[7]; } __repair_block7;
 s32 func_802B28E4(void *arg0, void *arg1, f32 arg2) {
     s32 sp34[16];
     M2C_FIELD(arg0, M2C_UNK **, 0x14) = arg1;
@@ -52,13 +53,7 @@ s32 func_802B28E4(void *arg0, void *arg1, f32 arg2) {
     M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), s8 *, 0x716C) = 1;
     M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), s8 *, 0x716D) = 0x64;
     func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -7.0f, 0);
-    M2C_FIELD(&sp34[0], M2C_UNK32 *, 0) = M2C_FIELD(&D_803266B4, M2C_UNK32 *, 0);
-    M2C_FIELD(&sp34[0], s32 *, 4) = (s32) M2C_FIELD(&D_803266B4, s32 *, 4);
-    M2C_FIELD(&sp34[0], s32 *, 8) = (s32) M2C_FIELD(&D_803266B4, s32 *, 8);
-    M2C_FIELD(&sp34[0], s32 *, 0xC) = (s32) M2C_FIELD(&D_803266B4, s32 *, 0xC);
-    M2C_FIELD(&sp34[0], s32 *, 0x10) = (s32) M2C_FIELD(&D_803266B4, s32 *, 0x10);
-    M2C_FIELD(&sp34[0], s32 *, 0x14) = (s32) M2C_FIELD(&D_803266B4, s32 *, 0x14);
-    M2C_FIELD(&sp34[0], s32 *, 0x18) = (s32) M2C_FIELD(&D_803266B4, s32 *, 0x18);
+    *(__repair_block7 *) &sp34[0] = *(__repair_block7 *) &D_803266B4;
     func_803036F8(M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x6B8, 0xF, (&sp34[0])[D_80348B9F]);
     M2C_FIELD(arg0, s8 *, 0xEDB4) = 0;
     M2C_FIELD(arg0, s8 *, 0xEDB5) = 0;

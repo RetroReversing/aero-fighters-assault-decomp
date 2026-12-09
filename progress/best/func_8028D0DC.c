@@ -5,20 +5,21 @@ void func_80288DE4(s32); /* extern */
 extern u8 D_8032AA80;
 
 void func_8028D0DC(void *arg0) {
-    switch (D_8032AA80) {
-    case 18:
-        func_80305904(*(s32 *)((u8 *)arg0 + 0x1B0));
+    s32 idx = D_8032AA80 - 0x10;
+    switch (idx) {
+    case 0:
+        func_80307D64(*(s32 *)((u8 *)arg0 + 0x1B0));
         break;
-    case 17:
+    case 1:
         func_8029C4F4(*(s32 *)((u8 *)arg0 + 0x1B0), 0x28);
         break;
-    case 19:
+    case 2:
+        func_80305904(*(s32 *)((u8 *)arg0 + 0x1B0));
+        break;
+    case 3:
         func_80288DE4(*(s32 *)((u8 *)arg0 + 0x1B0));
         break;
-    case 20:
-        break;
-    case 16:
-        func_80307D64(*(s32 *)((u8 *)arg0 + 0x1B0));
+    case 4:
         break;
     }
 }

@@ -37,7 +37,7 @@ loop_1:
     if (sp36 != 0) {
         sp38 = *(s32 *)(arg0 + sp37 * 4);
     } else if ((s32) i >= (s32) arg2) {
-        func_80231A24(D_80324CD0, arg4, *arg1 + 1);
+        func_80231A24(arg0, D_80324CD0, arg4, *arg1 + 1);
         *arg3 += 1;
     } else {
         sp2C = (s32 *)(arg0 + i * 4);

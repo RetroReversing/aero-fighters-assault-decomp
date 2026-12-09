@@ -97,7 +97,7 @@ void func_80296FF0(u8 *arg0) {
     if ((s32) temp_t6 < 0) {
         var_fv0 += 4294967296.0f;
     }
-    var_fv0_2 = var_fv0 - (sp54 * 5.0f);
+    var_fv0_2 = -((sp54 * 5.0f)) + var_fv0;
     if (var_fv0_2 < 0.0f) {
         goto block_19;
     }

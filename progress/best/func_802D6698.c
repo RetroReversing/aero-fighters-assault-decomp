@@ -28,6 +28,7 @@ extern f32 D_80343370;
 
 void func_802D6698(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     f32 spB4;
+    f32 sp70[8];
     M2C_UNK sp6C;
     f32 sp68;
     f32 sp64;
@@ -51,7 +52,7 @@ void func_802D6698(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         func_802CF148(arg0 + 0x2C, &spB4, &spB4, &spB4, arg0 + 0x20, arg0 + 0x24, arg0 + 0x28);
     }
     if (M2C_FIELD(arg0, u8 *, 0xE4) == 0) {
-      f32 sp40[6];
+        f32 sp40[6];
         sp40[4] = M2C_FIELD(arg0, f32 *, 0x5C);
         sp40[3] = M2C_FIELD(arg0, f32 *, 0x60);
         sp40[2] = M2C_FIELD(arg0, f32 *, 0x64);
@@ -96,8 +97,8 @@ void func_802D6698(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         func_802CF280(temp_fa0_2, var_fa1, 0.0f, sp3C);
         M2C_FIELD(arg0, f32 *, 0x5C) = sp40[4];
         M2C_FIELD(arg0, f32 *, 0x60) = sp40[3];
+        M2C_FIELD(arg0, f32 *, 0x64) = sp40[2];
         M2C_FIELD(arg0, f32 *, 0x20) = temp_fa0_2;
         M2C_FIELD(arg0, f32 *, 0x24) = var_fa1;
-        M2C_FIELD(arg0, f32 *, 0x64) = sp40[2];
     }
 }

@@ -14,7 +14,7 @@ s32 func_80296B98(u8 *arg0_in, f32 arg1, f32 arg2) {
     f32 spC0[16];
     f32 sp80[16];
     f32 sp40[16];
-    void *temp_v0;
+    
     s32 sp3C;
     s32 var_v1;
   arg0 = arg0_in;
@@ -23,12 +23,12 @@ s32 func_80296B98(u8 *arg0_in, f32 arg1, f32 arg2) {
     sp3C = 1;
     if ((FLD(arg0, void *, 0x5B18) != NULL) && (FLD(arg0, void *, 0x5B1C) != NULL)) {
         math_mtx4Identity(spC0);
-        temp_v0 = FLD(arg0, void *, 0x5B18);
+        { void *temp_v0; temp_v0 = FLD(arg0, void *, 0x5B18);
         temp_v1 = FLD(temp_v0, void *, 0x1A0);
         ((void (*)(void *, void *))FLD(temp_v1, void *, 0x64))(FLD(temp_v1, s16, 0x60) + (s8 *)temp_v0, sp40);
         temp_v0 = FLD(arg0, void *, 0x5B1C);
         temp_v1 = FLD(temp_v0, void *, 0x1A0);
-        ((void (*)(void *, void *))FLD(temp_v1, void *, 0x64))(FLD(temp_v1, s16, 0x60) + (s8 *)temp_v0, sp80);
+        ((void (*)(void *, void *))FLD(temp_v1, void *, 0x64))(FLD(temp_v1, s16, 0x60) + (s8 *)temp_v0, sp80); }
         if (FLD(arg0, f32, 0x5B24) <= FLD(arg0, f32, 0x5B28)) {
             FLD(arg0, u8, 0x5B21) = (u8)((FLD(arg0, u8, 0x5B21) != 0) == 0);
             FLD(arg0, f32, 0x5B28) = 0.0f;

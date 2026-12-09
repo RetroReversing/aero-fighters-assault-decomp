@@ -1,11 +1,13 @@
 extern f32 D_802530A0;
-void func_802096F4(f32 arg0, f32 arg1_in, f32 arg2, f32 *arg3, f32 *arg4, f32 *arg5)
+void func_802096F4(f32 arg0, f32 arg1_in_in, f32 arg2, f32 *arg3, f32 *arg4, f32 *arg5)
 {
+  f32 arg1_in;
   f32 arg1;
   f32 temp_fa0;
   f32 var_fa0;
   f32 var_ft0;
   s32 temp_ft3;
+  arg1_in = arg1_in_in;
   arg1 = arg1_in;
   arg1_in = 0;
   do

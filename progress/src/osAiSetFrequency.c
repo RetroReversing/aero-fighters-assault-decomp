@@ -1,4 +1,4 @@
-s32 func_80236F80(u32 frequency) {
+s32 osAiSetFrequency(u32 frequency) {
     register u32 dacRate;
     register u8 bitRate;
     register f32 value;

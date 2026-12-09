@@ -55,7 +55,7 @@ void func_802B3EE4(u8 *arg0, s32 arg1) {
     }
     switch (arg1) {
         case 0x54:
-            M2C_FIELD(*(void **)(arg0 + 0x1A0), void (**)(void *, s32, s32), 0xBC)(*(s16 *)(*(u8 **)(arg0 + 0x1A0) + 0xB8) + arg0, 0x21, arg1);
+            M2C_FIELD(*(void **)(arg0 + 0x1A0), void (**)(void *, s32), 0xBC)(*(s16 *)(*(u8 **)(arg0 + 0x1A0) + 0xB8) + arg0, 0x21);
             M2C_FIELD(arg0, f32 *, 0x44) = 7.0f;
             sp74 = 12.0f;
             sp30 = D_80341654;

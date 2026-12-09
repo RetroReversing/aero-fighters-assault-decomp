@@ -42,7 +42,8 @@ void func_802A8390(u8 *arg0) {
             func_802A9B84(arg0);
             return;
         }
-    case 29:
+    case 34:
+        break;
     default:
         return;
     case 30:

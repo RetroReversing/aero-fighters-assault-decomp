@@ -86,7 +86,7 @@ s32 __repair_phase_temp_v0;
 
     if (((__repair_field_78 *)arg0)->value & 0x400) {
         func_8022331C();
-        copy_matrix(&sp64, M2C_FIELD(arg0, M2C_UNK **, 0) + 0x7174);
+        copy_matrix(&sp64, (u8 *)M2C_FIELD(arg0, M2C_UNK **, 0) + 0x7174);
         var_fv1 = D_8034168C * -arg1;
         if (var_fv1 > 360.0f) {
             do {

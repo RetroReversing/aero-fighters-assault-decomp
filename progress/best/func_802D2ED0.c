@@ -68,7 +68,7 @@ void func_802D2ED0(u8 *arg0, f32 arg1, f32 arg2) {
     f32 var_ft0;
     f32 var_fv0;
     f32 var_fv1;
-    s32 temp_v0;
+    u32 temp_v0;
     s32 temp_v0_2;
     u32 temp_t8;
     void *temp_v0_3;

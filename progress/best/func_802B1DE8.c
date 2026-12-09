@@ -1,11 +1,11 @@
-s32 func_80200B20(s32, s32, s32);
+void func_80200B20(s32, s32, s32);
 s32 func_8021ACB0(s32, s32);
 s32 func_8021B240(s32, s32, s32, s32);
 s32 func_8021B838(s32, s32);
 s32 func_8021BA90();
 s32 func_80231A24(s32 *, s32 *, s32 *, s32);
 s32 func_802D2890(void *, s32);
-f32 func_803096D8(s32, s32, s32);
+f32 func_803096D8(float, s32, s32);
 s32 func_80318E00(void *, f32);
 extern s32 D_80326664;
 extern s32 D_80326678;
@@ -30,9 +30,10 @@ void func_802B1DE8(u8 *arg0) {
     }
     do { func_8021ACB0(*(s32 *)(arg0 + 4), 0x89); } while (0);
     func_8021B838(*(s32 *)(arg0 + 4), 3);
-    do { temp_a2 = arg0 + 0x1A4; } while (0);
+    do { do { temp_a2 = arg0 + 0x1A4; } while (0); } while (0);
+    do { sp24 = temp_a2; } while (0);
+    temp_a2 = sp24;
     *(u8 **)(arg0 + 0xC) = temp_a2;
-    sp24 = temp_a2;
     t_1 = *(s8 **)(temp_a2 + 0xD8);
     (*(void (**)(s8 *, s32, u8 *))(t_1 + 0xA4))(*(s16 *)(t_1 + 0xA0) + temp_a2, *(s32 *)(arg0 + 4), temp_a2);
     t_2 = *(s8 **)(arg0 + 0x27C);
@@ -43,7 +44,7 @@ void func_802B1DE8(u8 *arg0) {
     t_4 = *(s8 **)(arg0 + 0x1A0);
     (*(void (**)(s8 *, s32))(t_4 + 0xB4))(*(s16 *)(t_4 + 0xB0) + arg0, 2);
     *(f32 *)(arg0 + 0x44) = 4.0f;
-    func_80318E00(arg0, func_803096D8(0x447A0000, 2, 1));
+    do { func_80318E00(arg0, func_803096D8(1000.0f, 2, 1)); } while (0);
     t_5 = *(s8 **)(arg0 + 0x1A0);
     (*(void (**)(s8 *, s32))(t_5 + 0xBC))(*(s16 *)(t_5 + 0xB8) + arg0, 0x32);
     if (D_8032AA80 == 9) {

@@ -35,11 +35,13 @@ s32 func_80299D38(u8 *arg0, void *arg1, f32 arg2) {
     func_80205EBC(0, *(s32 *)(arg0 + 0x24));
     temp = *(u8 **)(arg0 + 0x14);
     *(s32 *)(temp + 0x7168) = 5;
+
     func_80205E0C(0, 5);
     func_802AFFF8(*(void **)(arg0 + 0x14), 3600.0f);
     temp = *(u8 **)(arg0 + 0x14);
     *(s8 *)(temp + 0x716C) = 1;
-    *(s8 *)(*(u8 **)(arg0 + 0x14) + 0x716D) = 0x64;
+    temp = *(u8 **)(arg0 + 0x14);
+    *(s8 *)(temp + 0x716D) = 0x64;
     func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -7.0f, 0);
     *(f32 *)(*(u8 **)(arg0 + 0x14) + 0x7160) = 8.0f;
     sp34 = D_80324498;

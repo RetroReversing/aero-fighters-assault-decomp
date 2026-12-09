@@ -105,7 +105,7 @@ void func_80233748(s32 arg0) {
     s32 temp_ft0_2;
     s32 temp_ft0_3;
     s32 temp_ft1;
-    s32 temp_ft3;
+    
     s32 temp_ft4;
     s32 temp_a3 ;
     s32 temp_t1 ;
@@ -162,12 +162,12 @@ void func_80233748(s32 arg0) {
             }
             temp_t7 = (((Rec_func_80233748_temp_a2 *) temp_a2)->mC);
             var_ft2_3 = (f32) temp_t7;
-            temp_ft3 = (s32) ((((Rec_func_80233748_temp_a1 *) temp_a1)->m10) * var_ft2_2 * 4.0f);
+            temp_ft0 = (s32) ((((Rec_func_80233748_temp_a1 *) temp_a1)->m10) * var_ft2_2 * 4.0f);
             if ((s32) temp_t7 < 0) {
                 var_ft2_3 += 4294967296.0f;
             }
             temp_ft4 = (s32) ((((Rec_func_80233748_temp_a1 *) temp_a1)->m14) * var_ft2_3 * 4.0f);
-            gDPSetTileSize(D_80273B90++, 1, temp_ft3, temp_ft4, (((((Rec_func_80233748_temp_a2 *) temp_a2)->mA) * 4) + temp_ft3) - 1, (((((Rec_func_80233748_temp_a2 *) temp_a2)->mC) * 4) + temp_ft4) - 1);
+            gDPSetTileSize(D_80273B90++, 1, temp_ft0, temp_ft4, (((((Rec_func_80233748_temp_a2 *) temp_a2)->mA) * 4) + temp_ft0) - 1, (((((Rec_func_80233748_temp_a2 *) temp_a2)->mC) * 4) + temp_ft4) - 1);
         }
     }
 }

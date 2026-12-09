@@ -104,8 +104,10 @@ extern u8 D_80348B9A;
 extern u8 D_80348B9F;
 
 s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
+    M2C_UNK *hoist_D_80327C38;
     s32 sp3D0;
     s32 sp3D4;
+    s32 sp1C0[0x64];
     
     s32 sp2A0;
     s32 sp2A4;
@@ -369,13 +371,14 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
                     func_802BCE4C(temp_s0_2, 0);
                     func_802BCE4C(temp_s1_3, 0);
                     M2C_FIELD(arg0, u8 *, 0x940) = 1U;
-                    M2C_FIELD(&sp1C0[0], M2C_UNK32 *, 0) = M2C_FIELD(&D_80327C38, M2C_UNK32 *, 0);
-                    M2C_FIELD(&sp1C0[0], s32 *, 4) = (s32) M2C_FIELD(&D_80327C38, s32 *, 4);
-                    M2C_FIELD(&sp1C0[0], s32 *, 8) = (s32) M2C_FIELD(&D_80327C38, s32 *, 8);
-                    M2C_FIELD(&sp1C0[0], s32 *, 0xC) = (s32) M2C_FIELD(&D_80327C38, s32 *, 0xC);
-                    M2C_FIELD(&sp1C0[0], s32 *, 0x10) = (s32) M2C_FIELD(&D_80327C38, s32 *, 0x10);
-                    M2C_FIELD(&sp1C0[0], s32 *, 0x14) = (s32) M2C_FIELD(&D_80327C38, s32 *, 0x14);
-                    M2C_FIELD(&sp1C0[0], s32 *, 0x18) = (s32) M2C_FIELD(&D_80327C38, s32 *, 0x18);
+                    hoist_D_80327C38 = &D_80327C38;
+                    M2C_FIELD(&sp1C0[0], M2C_UNK32 *, 0) = M2C_FIELD(hoist_D_80327C38, M2C_UNK32 *, 0);
+                    M2C_FIELD(&sp1C0[0], s32 *, 4) = (s32) M2C_FIELD(hoist_D_80327C38, s32 *, 4);
+                    M2C_FIELD(&sp1C0[0], s32 *, 8) = (s32) M2C_FIELD(hoist_D_80327C38, s32 *, 8);
+                    M2C_FIELD(&sp1C0[0], s32 *, 0xC) = (s32) M2C_FIELD(hoist_D_80327C38, s32 *, 0xC);
+                    M2C_FIELD(&sp1C0[0], s32 *, 0x10) = (s32) M2C_FIELD(hoist_D_80327C38, s32 *, 0x10);
+                    M2C_FIELD(&sp1C0[0], s32 *, 0x14) = (s32) M2C_FIELD(hoist_D_80327C38, s32 *, 0x14);
+                    M2C_FIELD(&sp1C0[0], s32 *, 0x18) = (s32) M2C_FIELD(hoist_D_80327C38, s32 *, 0x18);
                     func_803036F8(D_8032B734 + 0x6B8, 0x1A, (&sp1C0[0])[D_80348B9F]);
                 }
                 if (func_802AEDD4(D_8032B734, 1) != arg0) {

@@ -4,12 +4,14 @@ s32 func_802DA1B0(void *);
 extern s32 D_8032AA74;
 
 void func_802DAA3C(u8 *arg0) {
-    f32 sp6C;
-    s32 __repair_unused_frame_0;
-    s32 __repair_unused_frame_1;
+    s32 sp7C;
+    s32 sp78;
+    s32 sp74;
     f32 sp70;
-    u8 sp3C[0x34];
+    f32 sp6C;
+    u8 sp3C[0x30];
     s32 temp_t0;
+    s32 temp_t1;
     s32 var_s0;
     u8 *temp_v0;
     s16 *temp_v1;
@@ -21,10 +23,12 @@ void func_802DAA3C(u8 *arg0) {
         var_s0 = 0;
         if (((s32) *(u8 *)arg0) > 0) {
             do {
-                func_802DA1B0(arg0 + (var_s0 * 0x90) + 0x14);
-                temp_t0 = (var_s0 + 1) & 0xFF;
+                func_802DA1B0((arg0 + 0x14) + (var_s0 * 0x90));
+                temp_t1 = *(u8 *)arg0;
+                var_s0 = var_s0 + 1;
+                temp_t0 = var_s0 & 0xFF;
                 var_s0 = temp_t0;
-            } while (temp_t0 < (s32) *(u8 *)arg0);
+            } while (temp_t0 < temp_t1);
         }
     }
 }

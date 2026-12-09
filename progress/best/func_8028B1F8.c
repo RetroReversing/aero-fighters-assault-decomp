@@ -120,7 +120,7 @@ void func_8028B1F8(s8 *arg0, void *arg1, s32 arg2, s32 arg3) {
       sp6C += ((__repair_record_arg0*)arg0)->field_2DC * func_803003A4(-((__repair_record_arg0*)arg0)->field_B0);
       sp68 += ((__repair_record_arg0*)arg0)->field_2DC * func_803003A4(((__repair_record_arg0*)arg0)->field_B0 + D_8033EC90);
       sp50 = (25.0f + sp64) * D_8033EC94;
-      var_fv1_2 = sp50;
+      do { var_fv1_2 = sp50;
       if (sp50 < 0.0f)
       {
         var_fv1_2 = 0.0f;
@@ -133,7 +133,7 @@ void func_8028B1F8(s8 *arg0, void *arg1, s32 arg2, s32 arg3) {
       ((__repair_record_arg0*)arg0)->field_2E0 = var_fv1_2;
       ((__repair_record_arg0*)arg0)->field_2E4 = var_fv1_2;
       func_8022A210(sp70, sp50, var_fv1_2, var_fv1_2);
-      sp64 = 1.0f;
+      sp64 = 1.0f; } while (0);
     }
   }
   sp70[12] = sp6C + (D_8033EC98 * (sp60 - sp6C));

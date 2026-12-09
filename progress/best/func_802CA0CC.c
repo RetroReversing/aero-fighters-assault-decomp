@@ -29,10 +29,11 @@ extern u8 D_80348B9F;
 
 typedef struct { unsigned char pad_0[8]; int field_8; unsigned char pad_C[8]; int field_14; signed char field_18; signed char field_19; unsigned char pad_1A[1]; signed char field_1B; unsigned char pad_1C[20]; signed char field_30; unsigned char pad_31[1]; signed char field_32; unsigned char pad_33[1]; signed char field_34; unsigned char pad_35[87]; int field_8C; int field_90; } __repair_record_arg0;
 void func_802CA0CC(void *arg0) {
-    s32 sp38[16];
+    f32 sp38[7];
     
     s32 temp_v0;
     s32 temp;
+    typedef struct { s32 w[7]; } __repair_blk7;
 
     temp = (((__repair_record_arg0*)arg0)->field_14);
     (((__repair_record_arg0*)arg0)->field_18) = 1;
@@ -51,14 +52,7 @@ void func_802CA0CC(void *arg0) {
     temp_v0 = func_80233CE8();
     (((__repair_record_arg0*)arg0)->field_14) = temp_v0;
     func_802344F4(temp_v0, 9, 9, 2, 0x10, 0xE0, 0);
-    temp = *(s32 *)((s8 *)D_803270F0 + 0);
-    (*(s32 *)((s8 *)(&sp38[0]) + 0)) = temp;
-    (*(s32 *)((s8 *)(&sp38[0]) + 4)) = (s32) (*(s32 *)((s8 *)D_803270F0 + 4));
-    (*(s32 *)((s8 *)(&sp38[0]) + 8)) = (s32) (*(s32 *)((s8 *)D_803270F0 + 8));
-    (*(s32 *)((s8 *)(&sp38[0]) + 0xC)) = (s32) (*(s32 *)((s8 *)D_803270F0 + 0xC));
-    (*(s32 *)((s8 *)(&sp38[0]) + 0x10)) = (s32) (*(s32 *)((s8 *)D_803270F0 + 0x10));
-    (*(s32 *)((s8 *)(&sp38[0]) + 0x14)) = (s32) (*(s32 *)((s8 *)D_803270F0 + 0x14));
-    (*(s32 *)((s8 *)(&sp38[0]) + 0x18)) = (s32) (*(s32 *)((s8 *)D_803270F0 + 0x18));
+    *(__repair_blk7 *)sp38 = *(__repair_blk7 *)&D_803270F0;
     do { func_803036F8((((__repair_record_arg0*)arg0)->field_8) + 0x6B8, 0, (&sp38[0])[D_80348B9F]); } while (0);
     (*(s8 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x28)) + 4)) = 7;
     D_8032AA8C = 7;

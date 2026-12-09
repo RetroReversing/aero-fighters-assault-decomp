@@ -12,8 +12,8 @@ extern char D_80252F0C[];
 typedef struct { short field_0; short field_2; short field_4; } __repair_record_temp_v1;
 s32 func_80212C84(s32 arg0_in, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     f32 sp44[3];
-  s32 arg0;
     f32 sp38[3];
+  s32 arg0;
     void *sp28;
     f32 temp_fa0;
     f32 temp_fv0;

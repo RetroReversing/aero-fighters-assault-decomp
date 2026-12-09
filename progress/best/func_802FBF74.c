@@ -50,8 +50,8 @@ s32 func_802FBF74(u8 *arg0, s32 arg1) {
     temp_v1 = temp_v0 - 1;
     temp_a2 = temp_v0 + 1;
     M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s16 *, 4) = 1;
-    M2C_FIELD(arg0, s16 *, 6) = 1;
+    M2C_FIELD(arg0, u16 *, 4) = 1;
+    do { M2C_FIELD(arg0, u16 *, 6) = 1;
     M2C_FIELD(arg0, u8 *, 0xA4) = 0U;
     M2C_FIELD(arg0, u8 *, 0xA5) = 0U;
     M2C_FIELD(arg0, s16 *, 0xA6) = temp_v1;
@@ -60,7 +60,7 @@ s32 func_802FBF74(u8 *arg0, s32 arg1) {
     M2C_FIELD(arg0, s16 *, 0xAC) = temp_v1;
     M2C_FIELD(arg0, s16 *, 0xAE) = temp_v0;
     M2C_FIELD(arg0, s16 *, 0xB0) = temp_a2;
-    M2C_FIELD(arg0, s16 *, 0x160) = 1;
+    M2C_FIELD(arg0, s16 *, 0x160) = 1; } while (0);
     M2C_FIELD(arg0, s16 *, 0x162) = 1;
     func_802FBC84();
     func_80224CA8(4);

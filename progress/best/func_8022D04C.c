@@ -36,7 +36,6 @@ s32 func_80231A24();
 void func_8022D04C(s32 arg0) {
     s32 i;
     s32 n;
-    s32 idx;
     s32 *cnt;
     s32 *p;
     s32 s1;
@@ -46,12 +45,11 @@ void func_8022D04C(s32 arg0) {
     base = *(f64 *)((s8 *)D_802786F0 + (((D_80278738 + 1) % 5) * 8));
     if (D_80278748 != 0) {
         func_80231A24(D_802545FC);
-        idx = arg0 * 4;
-        cnt = (s32 *)((s8 *)D_802786C0 + idx);
+        cnt = (s32 *)((s8 *)D_802786C0 + (arg0 * 4));
         n = *cnt;
         i = 0;
         if (n > 0) {
-            p = (s32 *)((s8 *)D_80276140 + ((arg0 * 15) << 6));
+            p = (s32 *)((s8 *)D_80276140 + (((arg0 << 4) - arg0) << 6));
             do {
                 func_80231A24(D_8025461C, (s1 = i + 1), n, *(f64 *)p - base);
                 a1 = p[2];
@@ -74,21 +72,23 @@ void func_8022D04C(s32 arg0) {
             } while (s1 < n);
         }
         func_80231A24(D_802546B8);
-        cnt = (s32 *)((s8 *)D_802786D8 + idx);
+        cnt = (s32 *)((s8 *)D_802786D8 + (arg0 * 4));
         n = *cnt;
         if (n > 0) {
             p = (s32 *)((s8 *)D_80277400 + arg0 * 0x3C0);
             do {
-                u32 w = *(u32 *)((s8 *)p + 0xC);
-                s32 sp = (w >> 24) & 0xFF;
+                u32 w;
+                s32 sp;
                 s32 dp;
+                w = *(u32 *)((s8 *)p + 0xC);
+                sp = (w >> 24) & 0xFF;
                 if (sp == 0) {
                     sp = 0x20;
                 }
-                dp = (w >> 16) & 0xFF;
+                do { dp = (w >> 16) & 0xFF; } while (0);
                 s1 = i + 1;
                 if (dp == 0) {
-                    dp = 0x20;
+                    do { do { dp = 0x20; } while (0); } while (0);
                 }
                 do { func_80231A24(D_802546DC, s1, n, *(f64 *)p - base, sp, dp, w & 0xF); } while (0);
                 a1 = p[2];

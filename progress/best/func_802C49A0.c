@@ -28,11 +28,9 @@ extern f32 D_80341C0C;
 extern f32 D_80341C10;
 
 void func_802C49A0(u8 *arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
-    M2C_UNK sp34;
-    void *sp30;
-    f32 var_ft0;
-    u32 temp_t0;
     void *temp_a0;
+    u32 temp_t0;
+    M2C_UNK sp34;
 
     M2C_FIELD(arg0, s32 *, 0) = (s32) D_8032AA74;
     temp_a0 = arg0 + 0x48;

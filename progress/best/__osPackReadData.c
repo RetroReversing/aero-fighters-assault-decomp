@@ -8,18 +8,20 @@ extern unsigned char D_80285EB1;
 
 void __osPackReadData(void)
 {
-    Buf8 pattern;
     volatile s32 i;
-    unsigned char *slot;
-    unsigned char *temp;
+    Buf8 pattern;
+    unsigned char * volatile slot;
+    s32 temp;
 
+    slot = (unsigned char *)D_80285E70;
     i = 0;
     do {
         D_80285E70[i] = 0;
-    } while (++i < 16);
-    (*(int *)((s8 *)D_80285E70 + 0x3C)) = 1;
-    temp = pattern.b;
-    temp[0] = 0xFF;
+        temp = i + 1;
+        i = temp;
+    } while (temp < 16);
+    D_80285EAC = 1;
+    pattern.b[0] = 0xFF;
     pattern.b[1] = 1;
     pattern.b[2] = 4;
     pattern.b[3] = 1;
@@ -32,9 +34,10 @@ void __osPackReadData(void)
     if ((s32)D_80285EB1 > 0) {
         do {
             *(Buf8 *)slot = pattern;
-            i = i;
             slot += 8;
-        } while (++i < (s32)D_80285EB1);
+            temp = i + 1;
+            i = temp;
+        } while (temp < (s32)D_80285EB1);
     }
     *slot = 0xFE;
 }

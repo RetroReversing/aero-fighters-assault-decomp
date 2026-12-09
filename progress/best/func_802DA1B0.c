@@ -25,8 +25,6 @@ M2C_UNK math_mtx4Identity(void *);                  /* extern */
 extern M2C_UNK D_80327B44;
 
 void func_802DA1B0(u8 *arg0) {
-    f32 sp2C;
-    f32 sp28;
     void *sp20;
     f32 temp_fv0;
     s32 var_v0;
@@ -73,20 +71,20 @@ void func_802DA1B0(u8 *arg0) {
         }
         var_v0 = M2C_FIELD(arg0, s32 *, 0x20);
         if (var_v0 >= 0x5DC) {
-      f32 sp24;
+      f32 sp24[3];
             temp_a0 = arg0 + 0x2C;
-            sp2C = M2C_FIELD(arg0, f32 *, 0x5C);
-            sp28 = M2C_FIELD(arg0, f32 *, 0x60);
+            sp24[2] = M2C_FIELD(arg0, f32 *, 0x5C);
+            sp24[1] = M2C_FIELD(arg0, f32 *, 0x60);
             sp20 = temp_a0;
-            sp24 = M2C_FIELD(arg0, f32 *, 0x64);
+            sp24[0] = M2C_FIELD(arg0, f32 *, 0x64);
             math_mtx4Identity(temp_a0);
             func_802D0154(temp_a0, M2C_FIELD(arg0, s32 *, 0x10), 0x7A);
             temp_fv0 = M2C_FIELD(arg0, f32 *, 0);
             func_8022A210(temp_a0, temp_fv0, temp_fv0, temp_fv0);
             var_v0 = 0;
-            M2C_FIELD(arg0, f32 *, 0x5C) = sp2C;
-            M2C_FIELD(arg0, f32 *, 0x60) = sp28;
-            M2C_FIELD(arg0, f32 *, 0x64) = sp24;
+            M2C_FIELD(arg0, f32 *, 0x5C) = sp24[2];
+            M2C_FIELD(arg0, f32 *, 0x60) = sp24[1];
+            M2C_FIELD(arg0, f32 *, 0x64) = sp24[0];
             M2C_FIELD(arg0, s32 *, 0x20) = 0;
         }
         M2C_FIELD(arg0, s32 *, 0x20) = (s32) (var_v0 + 1);

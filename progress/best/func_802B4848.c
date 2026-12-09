@@ -63,7 +63,8 @@ void func_802B4848(void *arg0, f32 arg1) {
         }
         if (var_v0_c != 0)
         {
-            if (*(s32 *)((s8 *)arg0 + 0xC) == 0)
+            temp = *(s32 *)((s8 *)arg0 + 0xC);
+            if (temp == 0)
             {
                 sp60[1] = 154.0f;
                 sp60[0] = 194.0f;

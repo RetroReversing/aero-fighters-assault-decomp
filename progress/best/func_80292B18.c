@@ -29,8 +29,10 @@ int *__repair_home1 = &arg1;
     void *sp20;
     s32 temp_v0;
     void *temp_a1;
+    u8 temp;
 
-    if (M2C_FIELD(arg0, u8 *, 0xAD1) != 0xFF) {
+    temp = M2C_FIELD(arg0, u8 *, 0xAD1);
+    if (temp != 0xFF) {
         if ((*__repair_home1) & 0xFF) {
             temp_v0 = func_80305E10(0x1F4, 0xFA, 0, arg0);
             temp_a1 = arg0 + 0xADC;

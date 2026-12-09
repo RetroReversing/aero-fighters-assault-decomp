@@ -22,8 +22,6 @@ extern char D_80256EA0[];
 extern char D_80257390[];
 
 void func_80203DA0(s32 arg0, void *arg1, s32 arg2, void *arg3) {
-char *__repair_addr;
-
     s32 *var_t1;
     s32 temp_t1;
     s32 temp_v0;
@@ -42,12 +40,12 @@ char *__repair_addr;
     var_t1 = &arg2;
     } while (0);
 loop_1:
-    temp_t1 = (s32) ((s8 *)var_t1 + 3) & ~3;
+    temp_t1 = (s32) (var_t1 + 3) & ~3;
     temp_v0 = *(s32 *)temp_t1;
-    var_t1 = (void *)(temp_t1); var_t1 = (void *)((char *)var_t1 + (s32)(4));
+    var_t1 = temp_t1 + 4;
     if (temp_v0 != 0x24) {
         if (temp_v0 >= 0x24) {
-            func_80231A24(D_80252734);
+            func_80231A24(D_80252734,  var_a1);
             return;
         }
         var_a2 = 0;
@@ -68,9 +66,7 @@ loop_1:
                             } while (var_v1 < (M2C_FIELD(var_a1, s32 *, 0x50) - 1));
                         }
                         *(var_a1 + (M2C_FIELD(var_a1, s32 *, 0x50) * 8)) = 0;
-__repair_addr = (char *)((var_a1 + (M2C_FIELD(var_a1, s32 *, 0x50) * 8)));
-
-                        M2C_FIELD(__repair_addr, s32 *, 4) = 0;
+                        M2C_FIELD((var_a1 + (M2C_FIELD(var_a1, s32 *, 0x50) * 8)), s32 *, 4) = 0;
                         M2C_FIELD(var_a1, s32 *, 0x50) -= 1;
                     }
                     var_a2 += 1;

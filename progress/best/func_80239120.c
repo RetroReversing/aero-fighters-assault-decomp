@@ -26,7 +26,7 @@ s32 func_80239120(void *arg0_in_in, u16 arg1, s32 arg2, u8 *arg3_in, u8 *arg4, s
     if (func_802452EC() == 2) {
         return 2;
     }
-    /*__repair_loop_weight*/do {do {do { s3 = 0; } while (0);} while (0);} while (0);
+    s3 = 0;
     loop_goto_1:
     if (s3 < *(s32 *)((s8 *)arg0 + 0x50))
     {

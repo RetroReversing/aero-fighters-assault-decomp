@@ -6,8 +6,9 @@ s32 func_8022337C();
 s32 func_802233EC(s32);
 s32 func_8022342C(s32);
 s32 func_80223468(s32);
-void func_802BA8A4(void **arg0, s32 arg1_in, s32 arg2_in, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, f32 arg11)
+void func_802BA8A4(void **arg0, s32 arg1_in_in, s32 arg2_in, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, f32 arg11)
 {
+  s32 arg1_in;
   s32 arg1;
   s32 arg2;
   s32 sp60;
@@ -29,7 +30,6 @@ void func_802BA8A4(void **arg0, s32 arg1_in, s32 arg2_in, s32 arg3, s32 arg4, s3
   register s32 temp_a1_2;
   s32 temp_a1_3;
   register s32 temp_a1_4;
-  register s32 temp_a1_5;
   s32 temp_a1_6;
   register s32 temp_a3;
   s32 temp_ft1;
@@ -38,6 +38,8 @@ void func_802BA8A4(void **arg0, s32 arg1_in, s32 arg2_in, s32 arg3, s32 arg4, s3
   register s32 temp_t9;
   unsigned int temp_v0;
   s32 var_v0;
+  arg1_in = arg1_in_in;
+  arg1_in_in = 0;
     { long long phantom_wide = arg1_in; }
   arg1 = arg1_in;
   arg1_in = 0;
@@ -101,12 +103,12 @@ void func_802BA8A4(void **arg0, s32 arg1_in, s32 arg2_in, s32 arg3, s32 arg4, s3
       __repair_phase_sp4C = arg1 - 9;
       func_80223468(arg5);
       func_8021F4E4();
-      temp_a1_5 = ((unsigned) arg2) - 6;
+      
       temp_a0_3 = ((u32) arg1) - 0x20;
-      sp50 = temp_a1_5;
+      sp50 = (((unsigned) arg2) - 6);
       sp54 = temp_a0_3;
-      func_8021F35C(temp_a0_3, temp_a1_5, 0, 0, 0, arg7, arg8, arg9, arg10);
-      func_8021F35C(__repair_phase_sp4C, temp_a1_5, 0, 0x2E0, 0, arg7, arg8, arg9, arg10);
+      func_8021F35C(temp_a0_3, (((unsigned) arg2) - 6), 0, 0, 0, arg7, arg8, arg9, arg10);
+      func_8021F35C(__repair_phase_sp4C, (((unsigned) arg2) - 6), 0, 0x2E0, 0, arg7, arg8, arg9, arg10);
       sp48 = temp_a1_6;
       temp_a1_6 = arg2 - 1;
       func_8021F35C(__repair_phase_sp4C, temp_a1_6, 0, 0x2E0, 0xA0, arg7, arg8, arg9, arg10);
@@ -116,10 +118,10 @@ void func_802BA8A4(void **arg0, s32 arg1_in, s32 arg2_in, s32 arg3, s32 arg4, s3
       temp_v0 = 0x15 - ((s32) arg6);
       temp_t9 = (((u32) temp_v0) + 0x17) << 5;
       sp40 = temp_t9;
-      func_8021F35C(temp_a0_3, temp_a1_5, 0, temp_t9, 0, arg7, arg8, arg9, arg10);
+      func_8021F35C(temp_a0_3, (((unsigned) arg2) - 6), 0, temp_t9, 0, arg7, arg8, arg9, arg10);
       sp44 = temp_v0;
       temp_t2 = (temp_v0 + 0x2E) << 5;
-      func_8021F35C(__repair_phase_sp4C, temp_a1_5, 0, temp_t2, 0, arg7, arg8, arg9, arg10);
+      func_8021F35C(__repair_phase_sp4C, (((unsigned) arg2) - 6), 0, temp_t2, 0, arg7, arg8, arg9, arg10);
       func_8021F35C(__repair_phase_sp4C, temp_a1_6, 0, temp_t2, 0xA0, arg7, arg8, arg9, arg10);
       func_8021F35C(temp_a0_3, temp_a1_6, 0, sp40, 0xA0, arg7, arg8, arg9, arg10);
       func_8021FCD0();

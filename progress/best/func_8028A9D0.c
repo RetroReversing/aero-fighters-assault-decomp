@@ -11,7 +11,7 @@ extern f32 D_8033EB20;
 
 void func_8028A9D0(s8 *arg0, s8 *arg1) {
     s16 loop_literal0;
-    s32 __repair_unused_frame_0;
+    f64 __repair_unused_frame_0;
     f32 sp74;
     f32 sp70;
     f32 temp_fa0_2;

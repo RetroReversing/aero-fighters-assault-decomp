@@ -29,8 +29,6 @@ M2C_UNK math_mtx4Identity(void *);                  /* extern */
 extern u8 D_8032AA80;
 
 void func_802AD0C8(u8 *arg0) {
-    s32 sp4C;
-    f32 sp48;
     s32 temp_v0;
     s32 temp_v0_6;
     s32 var_s1;
@@ -53,6 +51,10 @@ void func_802AD0C8(u8 *arg0) {
     void *temp_v0_4;
     void *temp_v0_5;
     u8 *var_s0;
+    struct {
+        f32 f48;
+        s32 f4C;
+    } __repair_frame;
     u8 *var_s0_2;
     u8 *var_s0_3;
     u8 *var_s0_4;
@@ -66,10 +68,10 @@ void func_802AD0C8(u8 *arg0) {
     if (var_v0 != 0) {
         temp_v0 = M2C_FIELD(arg0, s32 *, 0x32A4);
         if ((temp_v0 != 1) && (temp_v0 != 2) && (temp_v0 != 5) && (temp_v0 != 6) && (temp_v0 != 4) && (temp_v0 != 8) && (temp_v0 != 7)) {
-            sp4C = M2C_FIELD(arg0, s32 *, 0x7168);
-            if (sp4C >= 0) {
-                func_8021D228(sp4C, 3, &sp48, 0);
-                func_8021CEF8(sp4C, 3, 0.0, 0);
+            __repair_frame.f4C = M2C_FIELD(arg0, s32 *, 0x7168);
+            if (__repair_frame.f4C >= 0) {
+                func_8021D228(__repair_frame.f4C, 3, &__repair_frame, 0);
+                func_8021CEF8(__repair_frame.f4C, 3, 0.0, 0);
             }
             var_s1 = 0;
             var_s0 = arg0;
@@ -153,9 +155,9 @@ void func_802AD0C8(u8 *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x32A4) != 7) {
         math_mtx4Identity(arg0 + 0x7174);
         temp_s0_3 = arg0 + 0x6368;
-        M2C_FIELD(arg0, f32 *, 0x71A4) = 80.0f;
         M2C_FIELD(arg0, f32 *, 0x7174) = (f32) M2C_FIELD(arg0, f32 *, 0x71BC);
         M2C_FIELD(arg0, f32 *, 0x7188) = (f32) M2C_FIELD(arg0, f32 *, 0x71C0);
+        M2C_FIELD(arg0, f32 *, 0x71A4) = 80.0f;
         M2C_FIELD(arg0, f32 *, 0x71A8) = 8.0f;
         if ((func_802BCC2C(temp_s0_3) != 0) && (func_802AFD20(arg0) == 0)) {
             temp_v0_6 = M2C_FIELD(arg0, s32 *, 0x65B4);
@@ -178,8 +180,8 @@ void func_802AD0C8(u8 *arg0) {
             func_802AC678(arg0, 1);
         }
     }
-    if (sp4C >= 0) {
-        func_8021CEF8(sp4C, 3, (f64) sp48, 0);
+    if (__repair_frame.f4C >= 0) {
+        func_8021CEF8(__repair_frame.f4C, 3, (f64) __repair_frame.f48, 0);
     }
     if (M2C_FIELD(arg0, s32 *, 0x32A4) == 7) {
         func_8029DF08(arg0 + 0x3570);

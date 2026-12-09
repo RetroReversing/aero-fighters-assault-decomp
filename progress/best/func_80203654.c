@@ -18,9 +18,9 @@ void func_80203654(s32 arg0)
   temp_a2 = arg0 & 0xFF;
   if (temp_a2 < 0x10)
   {
-    arg0 = temp_a2;
+    *p = temp_a2;
     func_802011D0(D_80252558, temp_a2);
-    func_80234E90(D_8024E5B4, D_8025B988[arg0], arg0);
+    func_80234E90(D_8024E5B4, D_8025B988[*p], *p);
     if (*((s32 *) ((char *) D_8024E5B4 + 0x3C)) == -1)
     {
       fault_assert(D_8025256C, D_80252584, 0x469);

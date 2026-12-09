@@ -165,9 +165,9 @@ s32 func_80320FCC(u8 *arg0) {
     func_802B43FC(temp_s0_6, 0xC, -186.0f, 1861.0f, 249.0f);
     func_802B43FC(temp_s0_6, 0xD, 172.0f, -95.0f, D_80347ABC);
     func_802B43FC(temp_s0_6, 0xE, -34.0f, -1064.0f, D_80347AC0);
+    var_s2 = 0;
     func_80318C1C(temp_s0_6, 180.0f);
     var_s1 = arg0;
-    var_s2 = 0;
     var_s0 = var_s1 + 0x2C8C;
     do {
         temp_v0 = M2C_FIELD(var_s1, M2C_UNK **, 0x2E2C);

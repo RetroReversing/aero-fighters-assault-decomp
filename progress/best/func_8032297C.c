@@ -37,8 +37,8 @@ extern u8 D_80348B9F;
 
 typedef struct { s32 w[7]; } __repair_block7;
 s32 func_8032297C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
-    s32 sp80[16];
-    s32 sp64[16];
+    f32 sp80[7];
+    f32 sp64[7];
     M2C_UNK sp24;
     void *sp20;
     void *temp_a2;

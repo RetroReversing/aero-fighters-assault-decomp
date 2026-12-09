@@ -4,7 +4,7 @@ void func_803025E4(s32, void *, s32);
 s32 func_80305E10(s32, s32, s32);
 extern s32 D_8032B734;
 
-void func_80307368(u8 *arg0, s32 arg1) {
+void func_80307368(u8 *arg0, f32 unused_parameter, s32 arg1) {
     s32 temp_v0;
 
     if (arg0[0x381] != 0xFF) {

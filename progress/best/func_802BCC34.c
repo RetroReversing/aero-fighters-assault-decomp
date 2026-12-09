@@ -46,15 +46,17 @@ f32 func_8031823C(void *);                          /* extern */
 f32 func_803186F4(void *);                          /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 
-void func_802BCC34(u8 *arg0, s32 arg1, M2C_UNK arg2, u8 arg3) {
+void func_802BCC34(u8 *arg0_in, s32 arg1, M2C_UNK arg2, u8 arg3) {
+  u8 * arg0;
     s32 sp138[15];
     u8 spF8[0x38];
     u8 spB8[0x40];
     u8 sp78[0x40];
     u8 sp38[0x40];
     s32 sp30;
-    void *temp_a1;
+    
     u8 *temp_v0;
+  arg0 = arg0_in;
 
     func_8020664C(M2C_FIELD(arg0, s32 *, 0xC), 2, sp138);
     func_8020664C(M2C_FIELD(arg0, s32 *, 0xC), 3, spF8);
@@ -78,8 +80,8 @@ void func_802BCC34(u8 *arg0, s32 arg1, M2C_UNK arg2, u8 arg3) {
         do { sp30 = func_802E6DAC(M2C_FIELD(arg0, M2C_UNK **, 4)); } while (0);
         func_802B7B80(arg0, sp30, func_802E6E54(M2C_FIELD(arg0, M2C_UNK **, 4)));
         do { temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 4); } while (0);
-        temp_a1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
-        sp34 = M2C_FIELD(temp_a1, f32 (**)(void *, void *), 0x7C)(M2C_FIELD(temp_a1, s16 *, 0x78) + temp_v0, temp_a1);
+        { void *temp_a1; temp_a1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
+        sp34 = M2C_FIELD(temp_a1, f32 (**)(void *, void *), 0x7C)(M2C_FIELD(temp_a1, s16 *, 0x78) + temp_v0, temp_a1); }
         func_802B5A88(arg0, sp34, func_803186F4(M2C_FIELD(arg0, M2C_UNK **, 4)));
         func_802B76F4(arg0, func_80318194(M2C_FIELD(arg0, M2C_UNK **, 4)) * 2.0f);
         func_802B4848(arg0, func_80317D28(M2C_FIELD(arg0, M2C_UNK **, 4)));

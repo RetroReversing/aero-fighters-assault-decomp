@@ -53,7 +53,7 @@ s32 func_802A89E0(u8 *arg0_in) {
         sp24 = temp;
         sp30 = (s32) temp_a1;
         var_a1 = temp_a1;temp_a1=0;
-        do { if ((func_80317D90(temp) == 0) && (((temp_v1 = M2C_FIELD(arg0, s32 **, 0x6FBC), (temp_v1 != NULL)) && (sp24 = M2C_FIELD(temp_v1, s32 **, 0x1A0), sp30 = (s32) var_a1, (M2C_FIELD(sp24, s32 (**)(void *), 0xFC)(M2C_FIELD(sp24, s16 *, 0xF8) + temp_v1) == 0))) || ((temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x6F00), (temp_v1_2 != NULL)) && (temp_v0_2 = M2C_FIELD(temp_v1_2, s32 **, 0x1A0), sp30 = (s32) var_a1, (M2C_FIELD(temp_v0_2, s32 (**)(void *, u8), 0xFC)(M2C_FIELD(temp_v0_2, s16 *, 0xF8) + temp_v1_2, var_a1) == 0))))) {
+        do { if ((func_80317D90(temp) == 0) && (((temp_v1 = M2C_FIELD(arg0, s32 **, 0x6FBC), (temp_v1 != NULL)) && (sp24 = M2C_FIELD(temp_v1, s32 **, 0x1A0), sp30 = (s32) var_a1, (M2C_FIELD(sp24, s32 (**)(void *), 0xFC)(M2C_FIELD(sp24, s16 *, 0xF8) + temp_v1) == 0))) || ((temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x6F00), (temp_v1_2 != NULL)) && (temp_v0_2 = M2C_FIELD(temp_v1_2, s32 **, 0x1A0), sp30 = (s32) var_a1, (M2C_FIELD(temp_v0_2, s32 (**)(void *), 0xFC)(M2C_FIELD(temp_v0_2, s16 *, 0xF8) + temp_v1_2) == 0))))) {
             func_80231A24(D_80325F48, (s32) var_a1);
             func_802F71A0(arg0 + 0x6D0, 0);
             temp_a0_2 = arg0 + 0x3570;

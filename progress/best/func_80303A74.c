@@ -26,21 +26,25 @@ s32 func_80318D84(void *, s32, s32, s32); /* extern */
 extern f32 D_80345C64;
 
 void func_80303A74(u8 *arg0_in, f32 arg1) {
+    f32 __repair_fzero = 0.0f;
+
   u8 * arg0;
     f32 staged_value;
     
     void *sp30;
     void *temp_a0;
     void *temp_a1;
-    void *temp_v0;
+    
     void *temp_v0_2;
   arg0 = arg0_in;
 
     switch (((*(s16 *)((s8 *)arg0 + 0x140C)))) {
+        f32 temp;
     case 1:
         temp_a0 = (*(s32 **)((s8 *)arg0 + 0x14));
-        staged_value = 60.0f;
-        staged_value += ((*(f32 *)((s8 *)temp_a0 + 0x32AC)));
+        temp = *(f32 *)((s8 *)temp_a0 + 0x32AC);
+        staged_value = temp;
+        staged_value += 60.0f;
         func_802AFFF8(temp_a0, staged_value);
         temp_a1 = (arg0 + 0x70);
         sp30 = temp_a1;
@@ -48,27 +52,27 @@ void func_80303A74(u8 *arg0_in, f32 arg1) {
         func_80318D84(sp30, 0x44ED8000, 0xC4ED8000, 0x43AF0000);
         func_80316184(sp30);
         (*(s16 *)((s8 *)arg0 + 0x140C)) = 2;
-        (*(f32 *)((s8 *)arg0 + 0x1408)) = 0.0f;
+        (*(f32 *)((s8 *)arg0 + 0x1408)) = __repair_fzero;
         break;
     case 2:
         if ((*(f32 *)((s8 *)arg0 + 0x1408)) >= 15.0f) {
       char sp38[0x48];
-            temp_v0 = (*(s32 **)((s8 *)arg0 + 0x210));
-            (*(s32 (**)(void *, s32 *))((s8 *)temp_v0 + 0x64))((*(s16 *)((s8 *)temp_v0 + 0x60)) + arg0 + 0x70, sp38);
+            { void *temp_v0; temp_v0 = (*(s32 **)((s8 *)arg0 + 0x210));
+            (*(s32 (**)(void *, s32 *))((s8 *)temp_v0 + 0x64))((*(s16 *)((s8 *)temp_v0 + 0x60)) + arg0 + 0x70, sp38); }
             temp_v0_2 = (*(s32 **)((s8 *)arg0 + 0x14C0));
             (*(s32 (**)(void *, s32))((s8 *)temp_v0_2 + 0x1C))((*(s16 *)((s8 *)temp_v0_2 + 0x18)) + arg0 + 0x1410, 0);
             (*(f32 *)((s8 *)arg0 + 0x147C)) = (f32) D_80345C64;
             copy_matrix(arg0 + 0x1414, sp38);
             (*(s8 *)((s8 *)arg0 + 0x14BC)) = 1;
             (*(s16 *)((s8 *)arg0 + 0x140C)) = 3;
-            (*(f32 *)((s8 *)arg0 + 0x1408)) = 0.0f;
+            (*(f32 *)((s8 *)arg0 + 0x1408)) = __repair_fzero;
         }
         break;
     case 3:
         if ((*(f32 *)((s8 *)arg0 + 0x1408)) >= 3.0f) {
             func_8030888C(arg0, 0xFF, 0xFF, 0xFF, 0, 0xFF, 5.0f, 1);
             (*(s16 *)((s8 *)arg0 + 0x140C)) = 4;
-            (*(f32 *)((s8 *)arg0 + 0x1408)) = 0.0f;
+            (*(f32 *)((s8 *)arg0 + 0x1408)) = __repair_fzero;
         }
         break;
     case 4:

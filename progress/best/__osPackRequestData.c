@@ -1,35 +1,43 @@
-extern s32 D_80285E70[];
-extern s32 D_80285EAC;
-extern u8 D_80285EB1;
+typedef struct {
+    unsigned char b[8];
+} Buf8;
 
-void __osPackRequestData(u8 arg0) {
-    s32 i;
-    u8 pkt[8];
-    s32 *spC;
+extern unsigned int D_80285E70[];
+extern int D_80285EAC;
+extern unsigned char D_80285EB1;
+
+void __osPackRequestData(unsigned char arg0)
+{
+    volatile s32 i;
+    Buf8 pattern;
+    unsigned char * volatile slot;
+    s32 temp;
 
     i = 0;
     do {
         D_80285E70[i] = 0;
-        i++;
-    } while (i < 0x10);
+        temp = i + 1;
+        i = temp;
+    } while (temp < 16);
     D_80285EAC = 1;
-    spC = D_80285E70;
-    pkt[0] = 0xFF;
-    pkt[1] = 1;
-    pkt[2] = 3;
-    pkt[3] = arg0;
-    pkt[4] = 0xFF;
-    pkt[5] = 0xFF;
-    pkt[6] = 0xFF;
-    pkt[7] = 0xFF;
+    slot = (unsigned char *)D_80285E70;
+    pattern.b[0] = 0xFF;
+    pattern.b[1] = 1;
+    pattern.b[2] = 3;
+    pattern.b[3] = arg0;
+    pattern.b[4] = 0xFF;
+    pattern.b[5] = 0xFF;
+    pattern.b[6] = 0xFF;
+    pattern.b[7] = 0xFF;
+
     i = 0;
-    if ((s32) D_80285EB1 > 0) {
+    if ((s32)D_80285EB1 > 0) {
         do {
-            spC[0] = *(s32 *) pkt;
-            spC[1] = *(s32 *) (pkt + 4);
-            i++;
-            spC += 2;
-        } while (i < (s32) D_80285EB1);
+            *(Buf8 *)slot = pattern;
+            slot += 8;
+            temp = i + 1;
+            i = temp;
+        } while (temp < (s32)D_80285EB1);
     }
-    *(u8 *) spC = 0xFE;
+    *slot = 0xFE;
 }

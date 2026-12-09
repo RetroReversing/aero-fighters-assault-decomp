@@ -23,7 +23,7 @@ extern M2C_UNK D_80254448;
 extern M2C_UNK D_80278720;
 extern u8 D_80278729;
 extern u8 D_8027872A;
-extern s8 D_8027872B;
+extern u8 D_8027872B;
 extern u8 D_8027872C;
 extern u8 D_8027872E;
 extern s32 D_80278734;
@@ -42,7 +42,7 @@ s32 __repair_phase___repair_phase_temp_a0;
     if ((D_80278740 == 0) || (D_8027872C != 0)) {
         if (sp20 == 0) {
             __base_D_80254448 = &D_80254448;
-            func_80231A24(__base_D_80254448);
+            do { func_80231A24(__base_D_80254448); } while (0);
             return;
         }
         if ((D_80278729 != 0x67) && ((D_8027872C != 0) || (D_8027872A != 0x67))) {

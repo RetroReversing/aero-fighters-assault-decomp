@@ -25,9 +25,10 @@ void func_8028EDBC(u8 *arg0) {
     s32 temp_a1;
     void *temp_v0;
     void *temp_v0_2;
+    s32 temp;
 
-    { temp_a1 = M2C_FIELD(arg0, s32 *, 0x63C);
-    if ((M2C_FIELD(arg0, s32 *, 0x63C)) != 0xFFFF) {
+    { temp = M2C_FIELD(arg0, s32 *, 0x63C); temp_a1 = temp;
+    if (temp != 0xFFFF) {
         func_8021BAE0(temp_a1);
     } }
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x414);

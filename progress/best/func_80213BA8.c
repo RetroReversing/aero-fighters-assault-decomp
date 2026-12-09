@@ -60,8 +60,7 @@ s32 func_80213BA8(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
   void *temp_s4;
   void *temp_s5;
   void *temp_t0;
-  __repair_addr = (char *) ((*((s32 *) (((char *) D_8024E710) + 4))) + ((*__repair_home0) * 4));
-  spB4 = *((s32 *) __repair_addr);
+  spB4 = *((s32 *) ((*((s32 *) (((char *) D_8024E710) + 4))) + (arg0 * 4)));
   if (spB4 == ((s32) NULL))
   {
     func_80231A24(D_80252F8C);

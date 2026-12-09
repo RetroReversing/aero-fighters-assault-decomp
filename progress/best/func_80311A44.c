@@ -1,68 +1,46 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void *func_802C676C(M2C_UNK);               /* extern */
-M2C_UNK func_802D3CB0(void *);                      /* extern */
-M2C_UNK func_803172C4(void *);                      /* extern */
-extern M2C_UNK D_80346EA0;
+extern void *func_802C676C(s32);
+extern void func_802D3CB0(void *);
+extern void func_803172C4(void *);
+extern s32 D_80346EA0;
+extern void *SystemHeap_Malloc(s32);
 
 void *func_80311A44(u8 *arg0) {
-    s32 var_a0;
-s32 __repair_phase_var_a0;
-    
-    void *temp_v0;
+    s32 i;
     u8 *var_a2;
-    u8 *var_v1;
-    u8 *var_v1_2;
-    
+    u8 *p;
 
     var_a2 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = func_802C676C(0x380), var_a2 = temp_v0, (temp_v0 != NULL))) {
-        arg0 = var_a2;
+    if ((arg0 != NULL) || ((var_a2 = SystemHeap_Malloc(0x380)) != NULL)) {
         func_803172C4(var_a2);
-        M2C_FIELD(arg0, M2C_UNK **, 0x1A0) = &D_80346EA0;
-        var_a2 = arg0 + 0x1A4;
-        func_802D3CB0(var_a2);
-        var_a2 = arg0;
-        __repair_phase_var_a0 = 0;
-        var_v1 = var_a2;
-        loop_0: {
-            __repair_phase_var_a0 += 1;
-            M2C_FIELD(var_v1, s32 *, 0x290) = 0xFFFF;
-            M2C_FIELD(var_v1, f32 *, 0x2AC) = 0.0f;
-            M2C_FIELD(var_v1, f32 *, 0x2C8) = 0.0f;
-            /*__repair_loop_weight*/do { var_v1 += 4; } while (0);
-        } if (__repair_phase_var_a0 < 7) { do { goto loop_0; } while (0); }
-        M2C_FIELD(var_a2, s32 *, 0x304) = 0xFFFF;
-        M2C_FIELD(var_a2, s32 *, 0x308) = 0xFFFF;
-        M2C_FIELD(var_a2, s32 *, 0x30C) = 0xFFFF;
-        do { __repair_phase_var_a0 = 3; } while (0);
-        var_v1_2 = var_a2 + 0xC;
-        __repair_rows: {
-            do { __repair_phase_var_a0 += 4; } while (0);
-            M2C_FIELD(var_v1_2, s32 *, 0x304) = 0xFFFF;
-            M2C_FIELD(var_v1_2, s32 *, 0x308) = 0xFFFF;
-            M2C_FIELD(var_v1_2, s32 *, 0x30C) = 0xFFFF;
-            M2C_FIELD(var_v1_2, s32 *, 0x310) = 0xFFFF;
-            do { var_v1_2 += 0x10; } while (0);
+        *(s32 *)(var_a2 + 0x1A0) = (s32)&D_80346EA0;
+        func_802D3CB0(var_a2 + 0x1A4);
+        p = var_a2;
+        i = 0;
+        do {
+            i++;
+            *(s32 *)(p + 0x290) = 0xFFFF;
+            *(f32 *)(p + 0x2AC) = 0.0f;
+            *(f32 *)(p + 0x2C8) = 0.0f;
+            p += 4;
+        } while (i < 7);
+        *(s32 *)(var_a2 + 0x304) = 0xFFFF;
+        *(s32 *)(var_a2 + 0x308) = 0xFFFF;
+        *(s32 *)(var_a2 + 0x30C) = 0xFFFF;
+        p = var_a2 + 0xC;
+        i = 3;
+        while (1) {
+            if (i != 0x1B) {
+                *(s32 *)(p + 0x304) = 0xFFFF;
+                *(s32 *)(p + 0x308) = 0xFFFF;
+                *(s32 *)(p + 0x30C) = 0xFFFF;
+                *(s32 *)(p + 0x310) = 0xFFFF;
+                p += 0x10;
+                i += 4;
+            } else {
+                break;
+            }
         }
-if (__repair_phase_var_a0 != 0x1B) goto __repair_rows;
-        M2C_FIELD(var_a2, s32 *, 0x280) = 0xFFFF;
+        *(s32 *)(var_a2 + 0x280) = 0xFFFF;
     }
     return var_a2;
 }

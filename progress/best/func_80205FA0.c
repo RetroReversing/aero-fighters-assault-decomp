@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80205C7C(); /* extern */
+void func_80205C7C(s32, f32, f32, f32, f32, f32, f32); /* matched callee */
 M2C_UNK func_80206BE4();                            /* extern */
 M2C_UNK func_80206D04(void *, M2C_UNK, f32, f32);   /* extern */
 M2C_UNK func_802073D8(void *);                      /* extern */
@@ -201,7 +201,7 @@ void func_80205FA0(s32 arg0) {
             sp80[6] = var_fa1;
             sp80[5] = temp_ft4;
             sp80[4] = temp_ft5;
-            func_80205C7C(temp_fa0, var_fa1, (s32) ((s32) temp_s0 - (s32) D_8025BEA0) / 728, temp_ft4 * temp_fv1, temp_ft5 * temp_fv1, sp80[3] * temp_fv1, sp80[2] * temp_fv1, temp_fa0 * temp_fv1, sp80[0]);
+            func_80205C7C((s32) ((s32) temp_s0 - (s32) D_8025BEA0) / 728, temp_ft4 * temp_fv1, temp_ft5 * temp_fv1, sp80[3] * temp_fv1, sp80[2] * temp_fv1, temp_fa0 * temp_fv1, sp80[0]);
             func_80221B2C(sp30);
             func_80231EE0(temp_s0, spA0, sp80[6]);
             func_80220534(0);
@@ -211,7 +211,7 @@ void func_80205FA0(s32 arg0) {
             func_80206D04(temp_s0, 1, sp80[6] - M2C_FIELD(spA0, f32 *, 0x24), 1e12f);
             func_802206A0();
             func_802223E0(arg0);
-            func_80205C7C(M2C_BITWISE(f32, ((s32) ((s32) temp_s0 - (s32) D_8025BEA0) / 728)), sp80[5], M2C_BITWISE(s32, sp80[4]), sp80[3], sp80[2], sp80[1], sp80[0]);
+            func_80205C7C((s32) ((s32) temp_s0 - (s32) D_8025BEA0) / 728, sp80[5], sp80[4], sp80[3], sp80[2], sp80[1], sp80[0]);
             func_80221B2C(sp30);
             func_80232004(temp_s0, spA0, sp80[6]);
             if (sp74[1] != D_8025BEA4) {

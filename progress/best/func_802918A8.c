@@ -42,11 +42,11 @@ extern f32 D_8033F264[];
 
 void func_802918A8(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     f32 sp144;
+    f32 sp68[3];
     f32 sp134[3];
     f32 sp104;
     f32 spBC;
     M2C_UNK sp7C;
-    f32 sp68[3];
     M2C_UNK sp38;
     f32 temp_fv0;
     f32 temp_fv1;
@@ -70,7 +70,7 @@ void func_802918A8(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     }
     if (M2C_FIELD(arg0, u8 *, 0xAC9) != 0) {
         math_mtx4Identity(&spBC);
-        ((struct { char pad[0xACC]; f32 v; } *)arg0)->v += (sp144 * D_8033F264[0]);
+        ((struct { char pad[0xACC]; f32 v; } *)arg0)->v += (D_8033F264[0] * (&sp144)[0]);
         temp_fv1 = M2C_FIELD(arg0, f32 *, 0xACC);
         if (temp_fv1 >= 1.0f) {
             M2C_FIELD(arg0, u8 *, 0xAC9) = 0U;

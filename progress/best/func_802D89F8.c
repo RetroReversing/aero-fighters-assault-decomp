@@ -1,4 +1,4 @@
-typedef struct { s32 w[7]; } Tbl7;
+typedef struct { f32 w[7]; } Tbl7;
 s32 func_802AED6C(s32, s32);
 s32 func_802BCEA0(void *);
 s32 func_802D7ED0(void *);

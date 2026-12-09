@@ -115,9 +115,11 @@ block_21:
                 {
 loop_22:
                     temp_a2 = M2C_FIELD(var_s0, M2C_UNK **, 0x6EEC);
-                    if ((temp_a2 != NULL) && (func_80317D90(temp_a2) != 0))
-                    {
-                        temp_a2_2 = M2C_FIELD(var_s0, M2C_UNK **, 0x6EEC);
+                    if (temp_a2 != NULL)
+    {
+      temp_a2_2 = M2C_FIELD(var_s0, M2C_UNK **, 0x6EEC);
+      if ((func_80317D90(temp_a2) != 0))
+      {
                         M2C_FIELD(temp_a2_2, M2C_VTableEntry **, 0x1A0)[12].fn(temp_a2_2 + M2C_FIELD(temp_a2_2, M2C_VTableEntry **, 0x1A0)[12].off, &sp74, temp_a2_2);
                         temp_fs0_2 = func_802CF8D4(spB4, &sp74);
                         if (func_80319218(M2C_FIELD(var_s0, M2C_UNK **, 0x6EEC)) != 0)
@@ -136,7 +138,8 @@ loop_22:
                         {
                             goto block_33;
                         }
-                    }
+                          }
+    }
                     else
                     {
 block_33:

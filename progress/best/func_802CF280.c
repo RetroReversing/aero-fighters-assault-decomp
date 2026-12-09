@@ -1,4 +1,4 @@
-f32 func_803003A4();
+f32 func_803003A4(f32);
 extern f32 D_80342A18;
 extern f32 D_80342A1C;
 extern f32 D_80342A20;
@@ -6,16 +6,17 @@ void func_802CF280(f32 arg0, f32 arg1, f32 arg2, void *arg3)
 {
   f32 __repair_fzero = 0.0f;
   f32 var_fv1;
-  register f32 sp40;
+  f32 sp40;
   f32 sp4C;
-  register f32 var_ft4;
+  f32 var_ft4;
   f32 var_fs1;
-  register f32 var_ft5;
+  f32 var_ft5;
   f32 var_fa0;
-  register f32 var_fa1;
+  f32 var_fa1;
   f32 var_fs3;
   f32 temp_fv0;
   f32 var_fs2;
+  f32 *pa1 = &arg1;
   if (arg0 == 0.0f)
   {
     var_fs2 = 1.0f;
@@ -23,18 +24,18 @@ void func_802CF280(f32 arg0, f32 arg1, f32 arg2, void *arg3)
   }
   else
   {
-    var_fs3 = func_803003A4();
+    var_fs3 = func_803003A4(arg0);
     var_fs2 = func_803003A4(arg0 + D_80342A18);
   }
-  if (arg1 == 0.0f)
+  if (*pa1 == 0.0f)
   {
     var_fs1 = __repair_fzero;
     var_fa1 = 1.0f;
   }
   else
   {
-    var_fa1 = func_803003A4(((unsigned long long) arg1) + D_80342A1C);
-    var_fs1 = func_803003A4(arg1);
+    var_fs1 = func_803003A4(*pa1);
+    var_fa1 = func_803003A4(*pa1 + D_80342A1C);
   }
   if (arg2 == 0.0f)
   {
@@ -70,4 +71,3 @@ void func_802CF280(f32 arg0, f32 arg1, f32 arg2, void *arg3)
   *((f32 *) (((char *) arg3) + 0x28)) = (f32) (var_fa0 * var_fa1);
   *((f32 *) (((char *) arg3) + 0x3C)) = 1.0f;
 }
-

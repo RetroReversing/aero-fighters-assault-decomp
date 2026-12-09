@@ -93,14 +93,14 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
     u8 *temp_a2;
     void *temp_a2_2;
 
-    M2C_FIELD(&spC0, M2C_UNK *, 0) = M2C_UNALIGNED32(M2C_FIELD(&D_80326810, M2C_UNK *, 0));
+    __builtin_memcpy((char *) ((char *) (&spC0) + 0), (char *) ((char *) (&D_80326810) + 0), 4);
     M2C_FIELD(&spC0, u16 *, 4) = (u16) M2C_FIELD(&D_80326810, u16 *, 4);
-    M2C_FIELD(&spA8[0], M2C_UNK *, 4) = M2C_UNALIGNED32(M2C_FIELD(&D_80326818, M2C_UNK *, 4));
-    M2C_FIELD(&spA8[0], M2C_UNK *, 0) = M2C_UNALIGNED32(M2C_FIELD(&D_80326818, M2C_UNK *, 0));
-    M2C_FIELD(&spA8[0], M2C_UNK *, 0xC) = M2C_UNALIGNED32(M2C_FIELD(&D_80326818, M2C_UNK *, 0xC));
-    M2C_FIELD(&spA8[0], M2C_UNK *, 8) = M2C_UNALIGNED32(M2C_FIELD(&D_80326818, M2C_UNK *, 8));
-    M2C_FIELD(&spA8[0], M2C_UNK *, 0x14) = M2C_UNALIGNED32(M2C_FIELD(&D_80326818, M2C_UNK *, 0x14));
-    M2C_FIELD(&spA8[0], M2C_UNK *, 0x10) = M2C_UNALIGNED32(M2C_FIELD(&D_80326818, M2C_UNK *, 0x10));
+    __builtin_memcpy((char *) ((char *) (&spA8[0]) + 4), (char *) ((char *) (&D_80326818) + 4), 4);
+    __builtin_memcpy((char *) ((char *) (&spA8[0]) + 0), (char *) ((char *) (&D_80326818) + 0), 4);
+    __builtin_memcpy((char *) ((char *) (&spA8[0]) + 0xC), (char *) ((char *) (&D_80326818) + 0xC), 4);
+    __builtin_memcpy((char *) ((char *) (&spA8[0]) + 8), (char *) ((char *) (&D_80326818) + 8), 4);
+    __builtin_memcpy((char *) ((char *) (&spA8[0]) + 0x14), (char *) ((char *) (&D_80326818) + 0x14), 4);
+    __builtin_memcpy((char *) ((char *) (&spA8[0]) + 0x10), (char *) ((char *) (&D_80326818) + 0x10), 4);
     if (M2C_FIELD(arg0, s32 *, 0x78) & 1) {
         func_8022331C();
         copy_matrix(&sp5C, M2C_FIELD(arg0, u8 **, 0) + 0x7174);

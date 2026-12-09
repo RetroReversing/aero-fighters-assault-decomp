@@ -8,7 +8,7 @@ void func_8030DD50(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4)
     f32 u;
     f32 w;
 
-    u = arg2 * 2.0f;
+    u = arg2 * (f32)2;
     w = *p3 + arg4 * arg2;
     if (u < 0.0f) {
         u = 0.0f;

@@ -7,10 +7,12 @@ s32 func_803049E4(s32, void *);
 extern Blk D_80323E64;
 extern f32 D_8033FB20;
 
-void func_8029455C(u8 *arg0) {
+void func_8029455C(u8 *arg0_in) {
+  u8 * arg0;
+    u8 *end;
     u8 *var_s0;
     Blk sp2C;
-    u8 *end;
+  arg0 = arg0_in;
 
     sp2C = D_80323E64;
     end = (u8 *)&sp2C;
