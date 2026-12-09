@@ -10846,14 +10846,6 @@
   "score_after": 4952
  },
  {
-  "function": "func_80288E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session (context nearly used). Existing best 2917 from 15 explicit-patch trials. Draft is a switch on arg3 (cases 0-9, jump table jtbl_8033EA50 with 10 entries, cases 3-9 empty) plus float timers at arg0+0xB88/0xB8C, and a sp34[16] array passed to func_802AA9B0 via a 0x1A0 vtable call. Next step: declare jtbl_8033EA50 as a 10-entry table of void* (or use case labels only) and D_8032B734 as s32, then compile the draft unchanged and check whether the jump table and sp34 frame layout line up.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796654157.233672,
-  "score_before": 1702,
-  "score_after": 1702
- },
- {
   "function": "func_80289DF8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started; session context nearly used. The machine draft is not compilable as-is (goto/__repair labels, dead 'if (0)' blocks, and the arg0 vs var_s0 pointer split). Its shape: 5-iteration loop over arg0 with stride 0x1DC (two stores per row depending on parity of the counter) and a second 5-iteration loop with stride 0x258 calling func_8022AA40 three times and storing s16 values, then tail stores to arg0+0xD1E..0xD34. Next step: rewrite as a clean do/while with the parity test as an if/else, using arg1..arg6 converted via (s16)(x*255.0f), and check the 0x17A/0x17C stores against the loop body.",
   "by": "api-claude-haiku-5-5-20",
@@ -18744,5 +18736,30 @@
   "created_at": 1796791774.769464,
   "score_before": 4758,
   "score_after": 4758
+ },
+ {
+  "function": "func_80288E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session (context nearly used). Existing best 2917 from 15 explicit-patch trials. Draft is a switch on arg3 (cases 0-9, jump table jtbl_8033EA50 with 10 entries, cases 3-9 empty) plus float timers at arg0+0xB88/0xB8C, and a sp34[16] array passed to func_802AA9B0 via a 0x1A0 vtable call. Next step: declare jtbl_8033EA50 as a 10-entry table of void* (or use case labels only) and D_8032B734 as s32, then compile the draft unchanged and check whether the jump table and sp34 frame layout line up.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796654157.233672,
+  "score_before": 1702,
+  "score_after": 1702
+ },
+ {
+  "function": "func_80288E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context nearly used. Draft is a switch on arg3 with jump table jtbl_8033EA50 (10 entries) and cases 3-9 empty, float timers at +0xB88/+0xB8C, and sp34[16] passed to func_802AA9B0. Undefined symbols in the draft: jtbl_8033EA50 and D_8032B734. Next step: check the switch shape against the target jump table (case count and sltiu immediate), then compile the typed C above.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790246.206814,
+  "score_before": 672,
+  "score_after": 672
+ },
+ {
+  "function": "func_80288E24",
+  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 108; 2 differing rows (2 stack; advisory).\nTarget: addiu $a1, $sp, 0x34\nCandidate: addiu $a1, $sp, 0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = lw $v0, 0x1a0($s0)\ns T: addiu $a1, $sp, 0x34 | C: addiu $a1, $sp, 0x38\n  = lw $t9, 0x64($v0)\n  = lh $t8, 0x60($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 2 (rev 2b87a0089a0f1a68d430 / 718ba3c86b0aff98d916): jtbl entries 0-5 share one block, 6-7 B88 block, 8-9 B8C block (case groups as fall-through). Removing local `h` and the `a` alias and `p` local removed most stack mismatch. Remaining: sp34 at sp+0x38 but target 0x34 (4-byte extra slot near 0x74). Tried: reordering decls (worse), unused extra s32 (no change), h reuse (no change). Next: try a 4-byte local between sp34 and sp78 that is actually used, or sp34 as s32 sp34[15]+ something.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796816572.379045,
+  "score_before": 672,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9da128a229f28c8c87a5bbc31dd2e6508e08db44fa2832d1eede44bc0fa50e76"
  }
 ]
