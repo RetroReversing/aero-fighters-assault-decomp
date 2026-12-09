@@ -25,22 +25,21 @@ extern s32 D_8032AA74;
 extern f32 D_80346590;
 extern f32 D_80346594;
 
+typedef struct { unsigned char pad_0[68]; float field_44; float field_48; float field_4C; unsigned char pad_50[12]; float field_5C; signed char field_60; unsigned char pad_61[3]; int field_64; } __repair_record_arg0;
 void func_80308F78(void *arg0, f32 arg1, f32 arg2) {
-    s32 temp_v0;
 
     M2C_FIELD(((void *)((unsigned char *) arg0 + 4)), s32 *, -4) = (s32) D_8032AA74;
     math_mtx4Identity(((void *)((unsigned char *) arg0 + 4)));
-    temp_v0 = func_8021BA90();
-    M2C_FIELD(arg0, s32 *, 0x64) = temp_v0;
-    if (temp_v0 == 0xFFFF) {
+    ((__repair_record_arg0*)arg0)->field_64 = func_8021BA90();
+    if (((__repair_record_arg0*)arg0)->field_64 == 0xFFFF) {
         func_80231A24((&D_8032AA34), &D_8032AA48, &D_8032AA68, 0x43);
     }
-    func_8021ACB0(M2C_FIELD(arg0, s32 *, 0x64), 0xA0);
-    func_8021B838(M2C_FIELD(arg0, s32 *, 0x64), 2);
-    M2C_FIELD(arg0, f32 *, 0x44) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x48) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x4C) = (f32) D_80346594;
-    M2C_FIELD(arg0, s8 *, 0x60) = 1;
-    M2C_FIELD(arg0, f32 *, 0x5C) = 0.0f;
+    func_8021ACB0(((__repair_record_arg0*)arg0)->field_64, 0xA0);
+    func_8021B838(((__repair_record_arg0*)arg0)->field_64, 2);
+    ((__repair_record_arg0*)arg0)->field_44 = arg1;
+    ((__repair_record_arg0*)arg0)->field_48 = arg2;
+    ((__repair_record_arg0*)arg0)->field_4C = (f32) D_80346594;
+    ((__repair_record_arg0*)arg0)->field_60 = 1;
+    ((__repair_record_arg0*)arg0)->field_5C = 0.0f;
     func_8022A210(((void *)((unsigned char *) arg0 + 4)), 0.075f, 0.075f, 0.075f);
 }

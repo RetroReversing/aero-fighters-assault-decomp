@@ -4523,14 +4523,6 @@
   "score_after": 975
  },
  {
-  "function": "func_80308F78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session budget nearly used, released unworked. Next step: compile the draft with the vtable-free calls (math_mtx4Identity on arg0+4, func_8021BA90 result stored at +0x64, the 0xFFFF branch calling func_80231A24, then the f32 stores at 0x48/0x44/0x4C/0x5C and func_8022A210 with the three D_80346590 values). The draft's D_8032AA74 and the `-4` field offset need checking against the assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796595819.571935,
-  "score_before": 546,
-  "score_after": 546
- },
- {
   "function": "func_803083BC",
   "text": "Best candidate 0396e83a734752c36f9d scores 15 (3 register-only diffs: the 0x1a0 pointer lands in $v1 instead of $v0, and the following 0x64/0x60 accesses follow it). Tried: swapping declaration order of temp_v0/temp_v0_2 (gave the 28->15 gain); adding a duplicate 0x1A0 load before the call (no change); reusing one temp for 0x1A0 (score 30); reusing temp_v0 with declarations reordered (score 17). Next step: keep the 0396e83 declaration order and try a single nested-deref form or an explicit `u8 *`/s32 typed temp for the 0x1A0 pointer.\nReuse of one temp for the 0x1A0 pointer and duplicate-load variants\nReuse gave score 30, duplicate-load gave no change, declaration reorder gave 17",
   "by": "api-claude-haiku-5-5-20",
@@ -17312,15 +17304,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
  },
  {
-  "function": "func_80308F78",
-  "text": "Best 1111 (revision 1a719c30ff515fdfd5e1), body is right; remaining diffs: frame spill of a0 at 0x24 (we get 0x20; adding an s32 pad before/after temp_v0 gives 1115 or 1111, no change), and schedule: target does lwc1 D_80346590 into fv0 before the 0x44/0x48 stores and reuses fv0 via mfc1 for a1-a3 of func_8022A210; the 0x5C zero store comes after the 0x4C store. Untested next step: write func_8022A210 args as a single f32 local `f32 k = D_80346590;` and pass k three times, and move the `*(f32*)(arg0+0x5C)=0.0f` after the 0x4C store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675105.626258,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
- },
- {
   "function": "func_80315A84",
   "text": "Not matched. Best is 104 (revision cd9e26c4c02dfb09a77f, same logic as saved best with __repair_home arg homes). Remaining difference is the frame: target is addiu sp,-0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, sw ra 0x1C, spill t7 at 0x24, f32 at 0x2C, sp20 at 0x20; ours is frame 0x40 with homes at 0x40 (an extra 0x10 of locals). Plain version without homes (no __repair_home) scores 991 (frame 0x38). Tried and judged: removing sp2C decl/assignment, removing temp and temp_v0 locals (104 or compile error or 239); inlining func_80305E10 into the call (1211, worse, reorders a0/0x1F4 load). Note the spill-slot check: the f32 sp2C is needed (swc1 before the jal). Next step: shrink locals to 0x30 frame while keeping the arg homes: e.g. drop sp20 by recomputing arg0+0xDD8 twice, keeping temp_t7 and sp2C, then check whether frame becomes 0x30.",
   "by": "api-claude-haiku-5-5-20",
@@ -17874,15 +17857,6 @@
   "created_at": 1796676411.735886,
   "score_before": 830,
   "score_after": 830
- },
- {
-  "function": "func_80308F78",
-  "text": "Best now 1111 (revision 014554770670ef4dfde9): p = arg0+4 local, D_80346590 passed as all three f32 args to func_8022A210, temp_v0 kept. Frame is now correct 0x28. Remaining: p spill lands at 0x20(sp) vs target 0x24; scheduling of lwc1 D_80346590 before the 0x44/0x48 stores and the 0x5C/0x4C store order. Tried: adding s32 pad before or after p (1115 / 1115, worse); removing temp_v0 (1111, no change); inline arg0+4 without local p (2006, bad). Next step: try a 0x4-byte-larger local layout that spills p after a second temp (e.g. declare temp before p) or load D_80346590 into a local f32 f = D_80346590 before the stores so IDO schedules lwc1 early.\npad variables before/after p; removing temp_v0\npad gives 1115; temp removal unchanged at 1111",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676456.571765,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
  },
  {
   "function": "func_80315A84",
@@ -18466,14 +18440,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
  },
  {
-  "function": "func_80308F78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session turn budget nearly used. Start from the saved best (revision 1a719c30ff515fdfd5e1, score 1111), not the m2c draft shown. Remaining diffs per prior handoffs: a0 frame spill at 0x24 vs ours 0x20, and the lwc1 D_80346590 load should come before the 0x44/0x48 stores, with fv0 reused via mfc1 for a1-a3 of func_8022A210. Next step: write func_8022A210 arguments as a single f32 value loaded once from D_80346590 and check the spill offset with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796678137.897747,
-  "score_before": 2,
-  "score_after": 2
- },
- {
   "function": "func_80315A84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session turn budget nearly used. Start from the saved best (revision cd9e26c4c02dfb09a77f, score 104), not the m2c draft shown (it has undefined D_8032B734 and a broken sp20 expression). Remaining diff is frame layout: target frame 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, sw ra 0x1C, sp20 at 0x20, spill at 0x24, f32 at 0x2C; saved best has frame 0x40. Next step: try a single s32 local for the temp_v0 spill ahead of sp2C and remove the extra __repair_home declarations one at a time, checking frame size with compile_patch.",
   "by": "api-claude-haiku-5-5-20",
@@ -18882,14 +18848,6 @@
   "score_before": 985,
   "score_after": 985,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
- },
- {
-  "function": "func_80308F78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; I could not reach the recorded best (1111 at revision 014554770670ef4dfde9) because get_candidate(saved_best) returns the m2c draft here. Start from that revision (per earlier handoff: p = arg0+4 local, D_80346590 passed as the three f32 args to func_8022A210, temp_v0 kept, frame 0x28). Remaining: the p spill lands at 0x20(sp) vs target 0x24; the lwc1 D_80346590 load should come before the 0x44/0x48 stores; 0x5C/0x4C store order. Next step: from 014554770670, move the D_80346590 lwc1 above the first arg1/arg2 stores and test the p spill with a single s32 pad declared before p.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796680385.727871,
-  "score_before": 2,
-  "score_after": 2
  },
  {
   "function": "func_80315A84",
@@ -27143,14 +27101,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
  },
  {
-  "function": "func_80308F78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). get_candidate(saved_best) returns the m2c draft, so start from the recorded best revision 014554770670ef4dfde9 (score 1111) or 1a719c30ff515fdfd5e1, not this draft. Next step: compile that revision, then fix the a0 frame spill at 0x24 (ours 0x20) and move the lwc1 of D_80346590 before the 0x44/0x48 stores so fv0 can feed the a1-a3 args of func_8022A210 via mfc1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796773629.1445131,
-  "score_before": 2,
-  "score_after": 2
- },
- {
   "function": "func_80315A84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Start from the saved best cd9e26c4c02dfb09a77f (score 104, frame 0x40), not the m2c draft (undefined D_8032B734, broken sp20 expression). Remaining diff is frame layout: target frame 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, ra at 0x1C, sp20 at 0x20, spill at 0x24. Next step: compile the saved best, then shrink the frame by removing the __repair_home locals and keeping only one sp20 int local.",
   "by": "api-claude-haiku-5-5-20",
@@ -27631,14 +27581,6 @@
   "created_at": 1796774655.6296551,
   "score_before": 830,
   "score_after": 830
- },
- {
-  "function": "func_80308F78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used). Released unchanged; the shown C is the m2c draft, not the best. Prior handoffs: best 1111 at revision 014554770670ef4dfde9 (or 1a719c30ff515fdfd5e1); get_candidate(saved_best) returned the draft, so pass that revision explicitly. Remaining: a0 frame spill at 0x24 (ours 0x20) and lwc1 of D_80346590 placement. Next step: compile revision 014554770670ef4dfde9 and fix the frame spill offset.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774659.306299,
-  "score_before": 2,
-  "score_after": 2
  },
  {
   "function": "func_80315A84",
@@ -28132,15 +28074,6 @@
   "score_before": 985,
   "score_after": 830,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
- },
- {
-  "function": "func_80308F78",
-  "text": "Not solved this session. Current draft (aea336e51eae44bc386d) scores 6 with frame 0x30 vs target 0x28: target spills arg1 at 0x2c and arg2 at 0x30 (sw $a1/$a2 at 0x2c/0x30 of a 0x28 frame), ours at 0x34/0x38. Removing the pad[] local and reducing the frame by 8 is the first thing to try. Saved best historical 2 is the same source per get_candidate(saved_best), not reverified. Next step: compile the draft, drop the extra s32 pad or temp_v0 declaration to shrink the frame by 8, then check the a0/return spill ordering.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775835.03927,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
  },
  {
   "function": "func_80315A84",
@@ -35587,15 +35520,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
  },
  {
-  "function": "func_80308F78",
-  "text": "Near-match: score 2 (99.9%). Clean C: arg0 direct store, u8* offsets, extern prototypes. Only difference is stack layout: target spills a0 at 0x24($sp) before jal func_8021BA90 and reloads it at 0x24 for func_8022A210; ours spills at 0x20. Pad locals grow the frame (score 6). Next step: find a local that shifts the a0 slot to 0x24 while keeping the frame at 0x28.\nCleaned the m2c draft: direct *(s32*)(arg0) store, u8* offsets, no M2C macros, extern prototypes. Also tried added s32 pad locals (before/after temp_v0) and a void* a0copy local, plus inlining the func_8021BA90 result into the store.\nScore 2 (99.9%), the only remaining diff is the a0 spill slot: target sw $a0 at 0x24($sp), ours at 0x20. Pad locals raise the score to 6 (frame grows); inlining the call result was equal to baseline.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799467.453894,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
- },
- {
   "function": "func_80315A84",
   "text": "Best 247 (95.4%) at revision 2212658a2b1d3f90b563: the only remaining diffs are the frame size (0x38 vs target 0x30) and the resulting stack offsets. Target homes for a0/a1/a2 are at 0x30/0x34/0x38; target spills temp_v0 at 0x24, the f32 at 0x2C, sp20 at 0x20. Hoisting (*arg1)&0xFF before the branch matches the target order but adds a local and grows the frame to 0x40 (score 241). Next step: remove a local so the frame is 0x30.\nClean C with the repair-home pointers (&arg0/&arg1/&arg2) kept, var_fv0 = 1.0f set first, sp20 and temp_v0 locals, and the saved-best structure. Also tried reordering locals and adding a temp_t6 = (*home1)&0xFF local hoisted before the branch (revision 7a9b6f75f4492c5c42a6).\nBest 247 (95.4%) at 2212658a2b1d3f90b563: frame 0x38 vs target 0x30, and spill slots shifted by 4-8 bytes. The temp_t6 hoist gave 241 but frame grew to 0x40. Local reordering alone gave 852 (worse) and was not kept.",
   "by": "api-claude-haiku-5-5-20",
@@ -35971,15 +35895,6 @@
   "score_before": 830,
   "score_after": 610,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
- },
- {
-  "function": "func_80308F78",
-  "text": "Score 2 (revision ddfe1532f9aa82ded315): clean C with arg0 as u8*, direct *(s32*)arg0 store, arg0+4 passed to math_mtx4Identity and func_8022A210, s32 externs. Only diff: our a0 spill is at 0x20($sp), target spills at 0x24 (frame 0x28, s0 at 0x18, ra 0x1C). Adding pad locals (s32 pad_a, void *pad_b, void *p4 before temp_v0) gave score 6 (frame grows) or no change. Next step: find a declaration that places the arg0+4 pointer slot at 0x24 without growing the frame, e.g. declaring the pointer local `u8 *p = arg0 + 4;` and using p everywhere, or a 4-byte local declared before temp_v0 with the pointer declared after it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800623.380321,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
  },
  {
   "function": "func_8030A850",
@@ -36384,14 +36299,6 @@
   "created_at": 1796801587.012309,
   "score_before": 610,
   "score_after": 610
- },
- {
-  "function": "func_80308F78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: turn/context allowance nearly used. The score-2 near-match is revision ddfe1532f9aa82ded315 (saved best; the current revision aea336 is the m2c draft, not the best). Only the stack layout differs: target spills arg0 at 0x24($sp) before jal func_8021BA90 and reloads it there for func_8022A210 (frame 0x28, s0 at 0x18, ra 0x1C); ours spills at 0x20. Pad locals grew the frame (score 6). Next step: on revision ddfe1532f9aa82ded315, try declaration orders of temp_v0 and a pointer local for arg0+4 (declared before/after temp_v0) with compile_patch to shift the spill slot to 0x24 while keeping frame 0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801597.630986,
-  "score_before": 2,
-  "score_after": 2
  },
  {
   "function": "func_8030A850",
@@ -45580,5 +45487,98 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca5d45c0e9e2cf7b439e01fff82d461b82ce096c6e6b2aa321abf90455635f26"
+ },
+ {
+  "function": "func_80308F78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session budget nearly used, released unworked. Next step: compile the draft with the vtable-free calls (math_mtx4Identity on arg0+4, func_8021BA90 result stored at +0x64, the 0xFFFF branch calling func_80231A24, then the f32 stores at 0x48/0x44/0x4C/0x5C and func_8022A210 with the three D_80346590 values). The draft's D_8032AA74 and the `-4` field offset need checking against the assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796595819.571935,
+  "score_before": 546,
+  "score_after": 546
+ },
+ {
+  "function": "func_80308F78",
+  "text": "Best 1111 (revision 1a719c30ff515fdfd5e1), body is right; remaining diffs: frame spill of a0 at 0x24 (we get 0x20; adding an s32 pad before/after temp_v0 gives 1115 or 1111, no change), and schedule: target does lwc1 D_80346590 into fv0 before the 0x44/0x48 stores and reuses fv0 via mfc1 for a1-a3 of func_8022A210; the 0x5C zero store comes after the 0x4C store. Untested next step: write func_8022A210 args as a single f32 local `f32 k = D_80346590;` and pass k three times, and move the `*(f32*)(arg0+0x5C)=0.0f` after the 0x4C store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675105.626258,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
+ },
+ {
+  "function": "func_80308F78",
+  "text": "Best now 1111 (revision 014554770670ef4dfde9): p = arg0+4 local, D_80346590 passed as all three f32 args to func_8022A210, temp_v0 kept. Frame is now correct 0x28. Remaining: p spill lands at 0x20(sp) vs target 0x24; scheduling of lwc1 D_80346590 before the 0x44/0x48 stores and the 0x5C/0x4C store order. Tried: adding s32 pad before or after p (1115 / 1115, worse); removing temp_v0 (1111, no change); inline arg0+4 without local p (2006, bad). Next step: try a 0x4-byte-larger local layout that spills p after a second temp (e.g. declare temp before p) or load D_80346590 into a local f32 f = D_80346590 before the stores so IDO schedules lwc1 early.\npad variables before/after p; removing temp_v0\npad gives 1115; temp removal unchanged at 1111",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676456.571765,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
+ },
+ {
+  "function": "func_80308F78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session turn budget nearly used. Start from the saved best (revision 1a719c30ff515fdfd5e1, score 1111), not the m2c draft shown. Remaining diffs per prior handoffs: a0 frame spill at 0x24 vs ours 0x20, and the lwc1 D_80346590 load should come before the 0x44/0x48 stores, with fv0 reused via mfc1 for a1-a3 of func_8022A210. Next step: write func_8022A210 arguments as a single f32 value loaded once from D_80346590 and check the spill offset with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678137.897747,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_80308F78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; I could not reach the recorded best (1111 at revision 014554770670ef4dfde9) because get_candidate(saved_best) returns the m2c draft here. Start from that revision (per earlier handoff: p = arg0+4 local, D_80346590 passed as the three f32 args to func_8022A210, temp_v0 kept, frame 0x28). Remaining: the p spill lands at 0x20(sp) vs target 0x24; the lwc1 D_80346590 load should come before the 0x44/0x48 stores; 0x5C/0x4C store order. Next step: from 014554770670, move the D_80346590 lwc1 above the first arg1/arg2 stores and test the p spill with a single s32 pad declared before p.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680385.727871,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_80308F78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). get_candidate(saved_best) returns the m2c draft, so start from the recorded best revision 014554770670ef4dfde9 (score 1111) or 1a719c30ff515fdfd5e1, not this draft. Next step: compile that revision, then fix the a0 frame spill at 0x24 (ours 0x20) and move the lwc1 of D_80346590 before the 0x44/0x48 stores so fv0 can feed the a1-a3 args of func_8022A210 via mfc1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773629.1445131,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_80308F78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used). Released unchanged; the shown C is the m2c draft, not the best. Prior handoffs: best 1111 at revision 014554770670ef4dfde9 (or 1a719c30ff515fdfd5e1); get_candidate(saved_best) returned the draft, so pass that revision explicitly. Remaining: a0 frame spill at 0x24 (ours 0x20) and lwc1 of D_80346590 placement. Next step: compile revision 014554770670ef4dfde9 and fix the frame spill offset.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774659.306299,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_80308F78",
+  "text": "Not solved this session. Current draft (aea336e51eae44bc386d) scores 6 with frame 0x30 vs target 0x28: target spills arg1 at 0x2c and arg2 at 0x30 (sw $a1/$a2 at 0x2c/0x30 of a 0x28 frame), ours at 0x34/0x38. Removing the pad[] local and reducing the frame by 8 is the first thing to try. Saved best historical 2 is the same source per get_candidate(saved_best), not reverified. Next step: compile the draft, drop the extra s32 pad or temp_v0 declaration to shrink the frame by 8, then check the a0/return spill ordering.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775835.03927,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
+ },
+ {
+  "function": "func_80308F78",
+  "text": "Near-match: score 2 (99.9%). Clean C: arg0 direct store, u8* offsets, extern prototypes. Only difference is stack layout: target spills a0 at 0x24($sp) before jal func_8021BA90 and reloads it at 0x24 for func_8022A210; ours spills at 0x20. Pad locals grow the frame (score 6). Next step: find a local that shifts the a0 slot to 0x24 while keeping the frame at 0x28.\nCleaned the m2c draft: direct *(s32*)(arg0) store, u8* offsets, no M2C macros, extern prototypes. Also tried added s32 pad locals (before/after temp_v0) and a void* a0copy local, plus inlining the func_8021BA90 result into the store.\nScore 2 (99.9%), the only remaining diff is the a0 spill slot: target sw $a0 at 0x24($sp), ours at 0x20. Pad locals raise the score to 6 (frame grows); inlining the call result was equal to baseline.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799467.453894,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
+ },
+ {
+  "function": "func_80308F78",
+  "text": "Score 2 (revision ddfe1532f9aa82ded315): clean C with arg0 as u8*, direct *(s32*)arg0 store, arg0+4 passed to math_mtx4Identity and func_8022A210, s32 externs. Only diff: our a0 spill is at 0x20($sp), target spills at 0x24 (frame 0x28, s0 at 0x18, ra 0x1C). Adding pad locals (s32 pad_a, void *pad_b, void *p4 before temp_v0) gave score 6 (frame grows) or no change. Next step: find a declaration that places the arg0+4 pointer slot at 0x24 without growing the frame, e.g. declaring the pointer local `u8 *p = arg0 + 4;` and using p everywhere, or a 4-byte local declared before temp_v0 with the pointer declared after it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800623.380321,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
+ },
+ {
+  "function": "func_80308F78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: turn/context allowance nearly used. The score-2 near-match is revision ddfe1532f9aa82ded315 (saved best; the current revision aea336 is the m2c draft, not the best). Only the stack layout differs: target spills arg0 at 0x24($sp) before jal func_8021BA90 and reloads it there for func_8022A210 (frame 0x28, s0 at 0x18, ra 0x1C); ours spills at 0x20. Pad locals grew the frame (score 6). Next step: on revision ddfe1532f9aa82ded315, try declaration orders of temp_v0 and a pointer local for arg0+4 (declared before/after temp_v0) with compile_patch to shift the spill slot to 0x24 while keeping frame 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801597.630986,
+  "score_before": 2,
+  "score_after": 2
  }
 ]
