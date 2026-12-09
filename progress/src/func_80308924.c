@@ -2,18 +2,12 @@ s32 func_80309D6C(u8, u8, u8, s16);
 void func_80308924(u8 *arg0)
 {
   s32 adv;
-  u32 t;
-  f32 pos;
-  f32 lim;
   adv = 1;
   if (arg0[0] == 0) {
     return;
   }
   if (*(f32 *)(arg0 + 0x10) > 0.0f) {
-    pos = *(f32 *)(arg0 + 8);
-    t = arg0[6];
-    lim = (f32)t;
-    if (lim <= pos) {
+    if (((f32)arg0[6]) <= (*(f32 *)(arg0 + 8))) {
       if (arg0[1] == 0) {
         arg0[0] = 0;
         return;
@@ -21,10 +15,7 @@ void func_80308924(u8 *arg0)
       adv = 0;
     }
   } else {
-    pos = *(f32 *)(arg0 + 8);
-    t = arg0[6];
-    lim = (f32)t;
-    if (pos <= lim) {
+    if ((*(f32 *)(arg0 + 8)) <= ((f32)arg0[6])) {
       adv = 0;
       if (arg0[1] == 0) {
         arg0[0] = 0;
@@ -33,7 +24,7 @@ void func_80308924(u8 *arg0)
     }
   }
   if (adv) {
-    *(f32 *)(arg0 + 8) = *(f32 *)(arg0 + 8) + *(f32 *)(arg0 + 0xC);
+    *(f32 *)(arg0 + 8) = *(f32 *)(arg0 + 0xC) + *(f32 *)(arg0 + 8);
   }
   if (*(f32 *)(arg0 + 8) < 0.0f) {
     *(f32 *)(arg0 + 8) = 0.0f;

@@ -8707,15 +8707,6 @@
   "score_after": 6255
  },
  {
-  "function": "func_80308924",
-  "text": "Not matched. Best 370 (saved, ab7f173034a1c7e3668e). Target: the float-to-u16 conversion of arg0+8 is a u32 cast (cvt.w.s with rounding-mode check, mfc1/or 0x80000000 path), then sll/sra 16 into the s16 arg. The first branch uses unsigned byte at +6 converted to f32 (cvt.s.w plus 2^32 add when negative). A clean rewrite (separate f32 lim/f locals, early returns) scored 910, worse: it put mov.s copies of the f32 into $f12 and changed the FP register choice. try_local_repairs on the 370 source: signedness/call_into_each_arm/goto_exit_tail_copy/reused_temp/embedded_assign/flag_decrement all 370 or worse (1372 to 11945); no change. Next step: try keeping the 370 structure but make the first-branch conversion use a separate u8 temp (temp_t7) in the `f >= lim` path only, and check whether the target's first-branch float load of +8 happens before the cvt (it does: lwc1 $fv0 is issued after lbu $t7 in the target's first arm).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796639401.4213881,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fa6c6f554dfec9f9231f3dda90fe8547ca7c8ed3445ef07efb4476fc3313b179"
- },
- {
   "function": "func_803015A8",
   "text": "Not matched. Best 878 (revision 933a77cd450717941639). The call sequence is right (func_80318418 with &sp44/&sp40/&sp3C, then func_8021CEF8 with f64 arg). Remaining differences: (1) stack layout: target saves s0 at 0x20 and ra at 0x24, mine at 0x28/0x2c, so my locals are placed differently; (2) FP register allocation: target uses $f16/$f18 for the constants where the candidate uses $f2; (3) the arg1 f32 reload from 0x4C($sp) and the mfc1 $a1 passing are not yet matched. try_local_repairs: join_call_into_arms, entry_copy_cse_barrier (890), param_copy_label_guard, inline_two_use_ptr_temp, param_tail_copy_split (compile error), else_if_chain_label (1763) all no gain. Next step: fix the frame first by trying sp locals as s32 sp44 and f32 sp3C declared in a different order, or drop the (s32) casts on &locals; then retarget the FP constants.",
   "by": "api-claude-haiku-5-5-20",
@@ -20379,14 +20370,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1d8ef6b53d3044451c59fc18ba1b54e5db53849238acf7f3b29aa1148d7404a6"
  },
  {
-  "function": "func_80308924",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (handed over at session end). The saved candidate (score 370) is a messy m2c draft with duplicated `do {} while(0)` artifacts and a goto-based control flow. Next step: rewrite with early returns matching the target branch layout (the u8 at +6 converted to f32 with a +2^32 fix-up when negative, then the clamp at 0 and 255 before calling func_80309D6C with (s16)(u32)value), and check the cvt.w.s / 0x80000000 path in the target before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691017.1625128,
-  "score_before": 370,
-  "score_after": 370
- },
- {
   "function": "func_803015A8",
   "text": "Not matched. Best remains 875 (revision c77b0e0619027f218060: adds `f64 sp28;` before sp3C). Frame size now matches (0x48), but saved regs are at 0x28/0x2c instead of 0x20/0x24. The target has 0x14 bytes of unexplained locals at 0x28-0x3B between ra and sp3C (locals sp3C/sp40/sp44 at 0x3C/0x40/0x44; arg1/arg2 spilled to 0x4C/0x50). Tried: stack_padding, spill_normalization, declaration_order (no gain); extra locals f64 sp28, f64 sp30, s32 sp28[3], f32 sp28[5], s32 sp28[2]+f64 sp30 (all 883-885, worse or equal). FP regalloc still uses $f2 where target uses $f16/$f18 for the constants. Next step: find which 0x14-byte local the target has (maybe a struct or array never referenced in the shown code, or the inner-block temp/temp2 moved to function scope), then re-check the f32 constant register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -24955,14 +24938,6 @@
   "score_after": 6255
  },
  {
-  "function": "func_80308924",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in depth this session; releasing to keep the claim free. Saved candidate (score 370) is an m2c draft with goto-style control flow and dead do/while artifacts. Next step: rewrite with the early-return structure from the handoff (u8 at +6 converted to f32 with 2^32 fix-up when negative, then the clamp against arg0+8), keep the single store of 0 to +0 on the early-return path, and check the first target branch before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767764.409271,
-  "score_before": 370,
-  "score_after": 370
- },
- {
   "function": "func_803021B8",
   "text": "Best now 30 (revision 4cd700809726769a73ef, reverified). Remaining diff is 6 register rows: the target computes addu $v0,$s2,$t3 (arg0 first) but we emit addu $v0,$t3,$s2 (index first). Tried this session, all no better than 30: local repair families (temporary_hoist_pair, reassociate, unused_frame_padding, matched_integer_prototype, branch_orientation, call_arity), and rewriting the p pointer as ((s8*)arg0+0x14)+(idx) / (s8*)(arg0+idx)+0x14 / arg0+(idx+0x14). Other variants worsened: changing func_80301C74 to 3 args (515), changing the if/else for func_80301E20 (1395). Next step: try the u8-cast form of arg0 (u8 *)arg0 + idx with the 0x1F store, or move the 0x14 store block to after the 0x1F check so that the $s2 operand is consumed first.",
   "by": "api-claude-haiku-5-5-20",
@@ -25842,14 +25817,6 @@
   "created_at": 1796770562.785792,
   "score_before": 6255,
   "score_after": 6255
- },
- {
-  "function": "func_80308924",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used; releasing without a compile. Handoff from the claim still applies: saved best 370 is a messy m2c draft with goto and do/while(0) artifacts. Next step: rewrite with early returns matching the target branch layout (u8 at +6 converted to f32 with a +2^32 fix-up when negative, then the clamp against arg0+8), keep the frame, and judge the plain form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770568.4523451,
-  "score_before": 370,
-  "score_after": 370
  },
  {
   "function": "func_803021B8",
@@ -29164,15 +29131,6 @@
   "created_at": 1796782352.514156,
   "score_before": 6255,
   "score_after": 6255
- },
- {
-  "function": "func_80308924",
-  "text": "Best candidate 34a86b2fda5bc475e94c scores 335 (saved best). Structure is right: early return when arg0[0]==0; branch on f32 at +0x10 >0 selects compare of lim=(f32)(u8)arg0[6] vs pos=[8] (A: lim<=pos deactivates, B: pos<=lim deactivates); deactivation with arg0[1]==0 sets arg0[0]=0 and returns; adv adds [0xC] to [8]; clamp [0,255] reading memory; call func_80309D6C(u8[2],u8[3],u8[4],(s16)(u32)pos). Remaining diffs are register allocation: target keeps adv in $v0 and the u8 loads in t7/t8/t9/t0 while candidate puts adv in $v1 and loads in v0; extra mov.s f2,f0 copies; target reloads lwc1 fv0 from 8($s0) after the store. Tried: try_local_repairs six families (no improvement); the (u32) conversion fixup is not needed as the target only shows a sign check on the int. Next step: try declaring adv after lim/t and separate pos vs lim declarations to shift register order, or try_local_repairs family branch_orientation on 34a86b2fda5bc475e94c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782405.014216,
-  "score_before": 370,
-  "score_after": 335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fa6c6f554dfec9f9231f3dda90fe8547ca7c8ed3445ef07efb4476fc3313b179"
  },
  {
   "function": "func_803015A8",
@@ -45715,5 +45673,80 @@
   "created_at": 1796815872.499224,
   "score_before": 233,
   "score_after": 233
+ },
+ {
+  "function": "func_80308924",
+  "text": "Not matched. Best 370 (saved, ab7f173034a1c7e3668e). Target: the float-to-u16 conversion of arg0+8 is a u32 cast (cvt.w.s with rounding-mode check, mfc1/or 0x80000000 path), then sll/sra 16 into the s16 arg. The first branch uses unsigned byte at +6 converted to f32 (cvt.s.w plus 2^32 add when negative). A clean rewrite (separate f32 lim/f locals, early returns) scored 910, worse: it put mov.s copies of the f32 into $f12 and changed the FP register choice. try_local_repairs on the 370 source: signedness/call_into_each_arm/goto_exit_tail_copy/reused_temp/embedded_assign/flag_decrement all 370 or worse (1372 to 11945); no change. Next step: try keeping the 370 structure but make the first-branch conversion use a separate u8 temp (temp_t7) in the `f >= lim` path only, and check whether the target's first-branch float load of +8 happens before the cvt (it does: lwc1 $fv0 is issued after lbu $t7 in the target's first arm).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796639401.4213881,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fa6c6f554dfec9f9231f3dda90fe8547ca7c8ed3445ef07efb4476fc3313b179"
+ },
+ {
+  "function": "func_80308924",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (handed over at session end). The saved candidate (score 370) is a messy m2c draft with duplicated `do {} while(0)` artifacts and a goto-based control flow. Next step: rewrite with early returns matching the target branch layout (the u8 at +6 converted to f32 with a +2^32 fix-up when negative, then the clamp at 0 and 255 before calling func_80309D6C with (s16)(u32)value), and check the cvt.w.s / 0x80000000 path in the target before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691017.1625128,
+  "score_before": 370,
+  "score_after": 370
+ },
+ {
+  "function": "func_80308924",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in depth this session; releasing to keep the claim free. Saved candidate (score 370) is an m2c draft with goto-style control flow and dead do/while artifacts. Next step: rewrite with the early-return structure from the handoff (u8 at +6 converted to f32 with 2^32 fix-up when negative, then the clamp against arg0+8), keep the single store of 0 to +0 on the early-return path, and check the first target branch before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767764.409271,
+  "score_before": 370,
+  "score_after": 370
+ },
+ {
+  "function": "func_80308924",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used; releasing without a compile. Handoff from the claim still applies: saved best 370 is a messy m2c draft with goto and do/while(0) artifacts. Next step: rewrite with early returns matching the target branch layout (u8 at +6 converted to f32 with a +2^32 fix-up when negative, then the clamp against arg0+8), keep the frame, and judge the plain form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770568.4523451,
+  "score_before": 370,
+  "score_after": 370
+ },
+ {
+  "function": "func_80308924",
+  "text": "Best candidate 34a86b2fda5bc475e94c scores 335 (saved best). Structure is right: early return when arg0[0]==0; branch on f32 at +0x10 >0 selects compare of lim=(f32)(u8)arg0[6] vs pos=[8] (A: lim<=pos deactivates, B: pos<=lim deactivates); deactivation with arg0[1]==0 sets arg0[0]=0 and returns; adv adds [0xC] to [8]; clamp [0,255] reading memory; call func_80309D6C(u8[2],u8[3],u8[4],(s16)(u32)pos). Remaining diffs are register allocation: target keeps adv in $v0 and the u8 loads in t7/t8/t9/t0 while candidate puts adv in $v1 and loads in v0; extra mov.s f2,f0 copies; target reloads lwc1 fv0 from 8($s0) after the store. Tried: try_local_repairs six families (no improvement); the (u32) conversion fixup is not needed as the target only shows a sign check on the int. Next step: try declaring adv after lim/t and separate pos vs lim declarations to shift register order, or try_local_repairs family branch_orientation on 34a86b2fda5bc475e94c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782405.014216,
+  "score_before": 370,
+  "score_after": 335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fa6c6f554dfec9f9231f3dda90fe8547ca7c8ed3445ef07efb4476fc3313b179"
+ },
+ {
+  "function": "func_80308924",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); released without compiling so the claim is not held. Handoff from the previous claim still applies: best 335 at revision 34a86b2fda5bc475e94c. Next step: rewrite with early returns matching the target branch layout, with the u8 at +6 converted to f32 (with the +2^32 fix-up when negative), then compare the frame and the clamp branches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830012.126243,
+  "score_before": 335,
+  "score_after": 335
+ },
+ {
+  "function": "func_80308924",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, so I stopped without compiling. Best revision 34a86b2fda5bc475e94c (score 335) is still the saved best. Next step: work the early-return branch layout from the target, as the previous handoff says.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836115.4951181,
+  "score_before": 335,
+  "score_after": 335
+ },
+ {
+  "function": "func_80308924",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile made. Carry-over: best 335 at revision 34a86b2fda5bc475e94c. Next step: rewrite with early returns matching the target branch layout, with the u8 at +6 converted to f32 (with the +2^32 fix-up when negative) as in the prior handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840259.652297,
+  "score_before": 335,
+  "score_after": 335
+ },
+ {
+  "function": "func_80308924",
+  "text": "Best 10 at rev dd7076496a24235b405c (116/116 insns; only diff is regalloc at the s16 argument). Tried: (1) a local s16 pos = (s16)(u32)*(f32*)(arg0+8) passed as pos -> 445; (2) (s16)(s32) cast -> 3330; (3) (s16)(u32)(s32) cast -> 3330. Target keeps the converted value in $t2 then sra into $a3, i.e. the sll/sra pair uses a fresh temp; the candidate reuses $a3. Next step: try a s32 temp declared before the adv variable (so it gets an earlier virtual register), or try_local_repairs families scratch_role_reuse / parameter_carriers on rev dd7076496a24235b405c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851159.146606,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fa6c6f554dfec9f9231f3dda90fe8547ca7c8ed3445ef07efb4476fc3313b179"
  }
 ]
