@@ -9205,14 +9205,6 @@
   "score_after": 760
  },
  {
-  "function": "func_8029EE1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. The machine draft does not compile (f32 arg0 assigned to a u8* pointer); its loop calls through a function pointer at +0xB0/+0x1C and sets fields at 0xAC, 0x130C/0x1308/0x1304. Next step: fix the arg0 type (it is a struct pointer, not f32) and write a clean loop with a 0x1DC stride, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796641256.47402,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_8029EFE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. Machine draft refers to an undefined D_803406F0 and reuses a __repair_pin hack; its loop calls through a function pointer at +0xB0 (+0x54 and +0x6C) and writes f32 fields at 0x138C/0x1298/0x129C/0x12A0 with a 0x1DC stride and count 0x78. Next step: declare the struct pointer properly (arg0 is the struct base, arg1 an f32 scale), drop the pin hack, and compile.",
   "by": "api-claude-haiku-5-5-20",
@@ -21595,15 +21587,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
-  "function": "func_8029EE1C",
-  "text": "Partial. Best revision 89721a315c1ccfef872c (score 2349): loop over 0x1298 bytes step 0x1DC, fn ptr at s0+0xB0 (+0x1C call with (s0 + (s16)(+0x18), 0.0f)), copy_matrix(arg0+4+i, arg1), s0[0xAC]=1, and stores arg1 +0x38/+0x34/+0x30 into arg0+0x130C/0x1308/0x1304 via s1 (step 0xC); then func_8029EFE0(arg0, 0x41F00000) and func_8029F11C(arg0, 0x3F800000, 0x3F800000, 0x3F000000, 1.0f, 0.5f, 0.5f). Remaining diff: frame 0x58 with 10 saved regs including fp (arg0 kept in $fp, not s7) and ra; mine is 0x50 with 9 saved regs. Target keeps arg0 in fp, i in s3, arg0+4 in s4, arg1 in s5, const 1 in s6, const 0x1298 in s7, and s2 = s0 copy used for the 0xAC store after the call. Tried: separate temp_s2 / var_s2 = s0 copy (no change). Next step: make the first-call function pointer typed as f32-taking (void (*)(void*, f32)) already done; try arg0 as a struct pointer with s32 fields so fp is kept for arg0 across the loop, or compare with the sibling functions around 0x8029EE1C (find_similar) to see the register convention.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693489.530582,
-  "score_before": 2349,
-  "score_after": 2349,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca5d45c0e9e2cf7b439e01fff82d461b82ce096c6e6b2aa321abf90455635f26"
- },
- {
   "function": "func_8029EFE0",
   "text": "Partial, not matched. Best saved in this session: revision fbb75c3c188f688f5d20 (score 1680; the saved best 1255 is from another source). Structure now: arg0->0x138C = arg1; fs1 = arg1*2.0f (IDO folds it to add.s x+x, target uses mul.s with 2.0f loaded via lui 0x4000/mtc1); fs2 = arg1*D_803406F0; loop 10x (i += 0xC until 0x78) calling s1->0xB0 table fn at +0x54 (arg s1+(s16)+0x50, fs1) and +0x6C (s1+(s16)+0x68, fs2), then three func_8023499C calls storing (r-0.5f)*138C into s4, (r-0.5f)*138C into s5, (r+0.5f)*138C into old s6 (s6 bumped before the store). Target keeps 0.5f in $f20 (fs0) across the loop; my `half` local did not change the constant handling (score still 1680). Remaining diffs: frame 0x50 vs mine 0x58 (I save an extra fp), register allocation of s3/s4/s5/s6/s7. Next step: make 2.0f come through a non-foldable path (e.g. fs1 computed from a volatile f32 constant or via arg1 + arg1 replaced by a float variable loaded from memory), then align the loop counter to s3 and the 0x78 limit to s7 so fp is not used.",
   "by": "api-claude-haiku-5-5-20",
@@ -26179,14 +26162,6 @@
   "score_after": 190
  },
  {
-  "function": "func_8029EE1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. Start from the saved best revision 89721a315c1ccfef872c (score 2349). Its loop is over 0x1298 bytes with step 0x1DC, calls through the function pointer at s2+0x1C with (s0 + (s16)(s2+0x18), 0.0f), copy_matrix(arg0+4+i, arg1), and stores arg1 +0x38/+0x34/+0x30 into arg0+0x130C/0x1308/0x1304 via a 0xC-stepped pointer. Next step: on that revision, fix the arg0 type (u8 * pointer, not f32) and check the call prototypes against the target's float argument passing.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796769422.386689,
-  "score_before": 2349,
-  "score_after": 2349
- },
- {
   "function": "func_8029EFE0",
   "text": "Low progress after 40 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 59; 3 differing rows (2 register, 1 operand; advisory).\nTarget: mul.s $f16, $f8, $f10\nCandidate: mul.s $f2, $f8, $f10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $s3, $s3, 0xc\n  = addiu $s1, $s1, 0x1dc\nr T: mul.s $f16, $f8, $f10 | C: mul.s $f2, $f8, $f10\ni T: addiu $s4, $s4, 0xc | C: addiu $s4, $s4, 3\n  = addiu $s5, $s5, 0xc\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 10 at revision 7bf517a9f97d363a63de (99.8%). Only diff: v3 temp (`v3 = arg0->138C * (func_8023499C() + half)`, stored via `*tmp = v3` after the loop increments) gets f2 where target uses f16 (mul.s $f16,$f8,$f10; swc1 $f16,($s0)). Key findings: constant 2.0 must be written `(f32)2` (2.0f folds to add.s); D_803406F0 == 0.33333334f (literal form scored 40 vs 320 for global); p1/p2 stores use `arg0->138C * (call - half)` operand order. Tried on v3 and failed: declaration order swaps, moving v3 before tmp, 0.5f literal inline (290/90/160). Next step: try a different temp type/name for v3 (e.g. declare v3 inside the loop body, or store via `*(f32*)tmp = ...`), or a separate f32 temp for the add.s result before the multiply.",
   "by": "api-claude-haiku-5-5-20",
@@ -30665,14 +30640,6 @@
   "score_before": 190,
   "score_after": 190,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
- },
- {
-  "function": "func_8029EE1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Saved best 89721a315c1ccfef872c (score 2349) is the inherited loop with fn-pointer call at s2+0x1C, copy_matrix(arg0+4+i, arg1), and three f32 stores to arg0+0x130C/0x1308/0x1304 via s1 step 0xC, then func_8029EFE0(arg0, 0x41F00000) and func_8029F11C(...). Next step: compile the saved best once, read the first mismatch (likely the call signature for fn: the f32 zero argument should be passed in $f12 via a typed pointer, not an s32 cast) and fix the signature with compile_patch; avoid the f32-to-u8* assignment error from the machine draft (var_s0 must be u8*).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784732.958594,
-  "score_before": 2349,
-  "score_after": 2349
  },
  {
   "function": "func_8029EFE0",
@@ -40474,14 +40441,6 @@
   "score_after": 190
  },
  {
-  "function": "func_8029EE1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for budget. Start from the saved best 89721a315c1ccfef872c (score 2349). Next step: compile the saved best once and read the first mismatch in the fn-pointer call (s2+0x1C with f32 zero argument) and the f32 stores to arg0+0x130C/0x1308/0x1304.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811559.594319,
-  "score_before": 2349,
-  "score_after": 2349
- },
- {
   "function": "func_8029EFE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not re-tested this session; ending for budget. Saved best 7bf517a9f97d363a63de scores 10: the last mul.s (v3 = arg0[0x138C] * (func_8023499C()+half)) is allocated $f2, target $f16. Prior trials (28 patches, 18 local repairs) did not move it. Next step: try keeping v3's operand product in a separate f32 temp declared after the call results, or compile_variants on the call-result temp order.",
   "by": "api-claude-haiku-5-5-20",
@@ -40860,15 +40819,6 @@
   "score_before": 190,
   "score_after": 190,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
- },
- {
-  "function": "func_8029EE1C",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 40; 6 differing rows (1 register, 5 operand; advisory).\nTarget: lwc1 $f12, 0x38($s5)\nCandidate: lwc1 $f0, 0x38($s5)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a1, $s5\n  = sb $s6, 0xac($s2)\nr T: lwc1 $f12, 0x38($s5) | C: lwc1 $f0, 0x38($s5)\ni T: lwc1 $f2, 0x34($s5) | C: lwc1 $f2, 0x30($s5)\ni T: lwc1 $f0, 0x30($s5) | C: lwc1 $f12, 0x34($s5)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 20 at revision 6ea8d824a52db5c9e7ed (saved). Remaining: (1) fn-pointer load allocated $v0 vs target $t9 is fixed in best (inline call with *(s32*)(s2+0x1C) cast); (2) float load regs: target lwc1 f12 from 0x38 and f0 from 0x30, stores swc1 f12->0x130C, f0->0x1304. Tried: swapping fa/fc declarations or load order (30/50/55), try_local_repairs on 5c88 (no gain). Prototype needed: func_8029F11C(void*, f32 x6) with call (arg0,1.0f,1.0f,0.5f,1.0f,0.5f,0.5f). Frame now matches. Next step: try moving the fa/fc loads so the 0x38 load is issued after the copy_matrix-result-independent i/s0 updates, or declare fa after fc.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812602.109565,
-  "score_before": 2349,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca5d45c0e9e2cf7b439e01fff82d461b82ce096c6e6b2aa321abf90455635f26"
  },
  {
   "function": "func_8029EFE0",
@@ -45155,15 +45105,6 @@
   "score_after": 6010
  },
  {
-  "function": "func_8029EE1C",
-  "text": "Best stays 20 at revision 6ea8d824a52db5c9e7ed (now compiles; the old arg0 type error is gone). Remaining diff is only FP register allocation: target loads fa=0x38 into $f12 and fc=0x30 into $f0 (fb=0x34 in $f2); ours swaps f0/f12. Tried this session: swapping load order (fc first) -> 40; declaring fc,fb,fa -> 20 (no change); inlining the loads directly into the stores -> 985; local repairs loop-weight/decl-scope variants -> 20 or 50. Next step: try making fa/fc have different lifetimes, e.g. load fc into a temp before the copy_matrix call, or store fa via a separate f32 local declared inside the loop body.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796823833.478356,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca5d45c0e9e2cf7b439e01fff82d461b82ce096c6e6b2aa321abf90455635f26"
- },
- {
   "function": "func_8029F24C",
   "text": "Best stays 1558 (rev 65877df40bf59478225e). Tried this session: adding `f32 keep; keep = arg2;` before math_mtx4Identity -> still 1558, no change; diff still shows arg2 spilled (lwc1 0xa0($sp)) instead of living in $f20 (target mtc1 $a2,$f20 twice, sdc1 $f20,0x18($sp)), and stack slots 0x30/0x20 vs target 0x38/0x28, addiu $s6 at 0x54 vs 0x58. Next step: the frame is 0x98 but the saved-register slots are 8 bytes lower than target, suggesting one extra 8-byte-aligned local (e.g. a f64 or extra pad before sp58) should sit above sp58; try declaring a double/f32 pad after sp58 and check whether $f20 saves appear.",
   "by": "api-claude-haiku-5-5-20",
@@ -45580,5 +45521,64 @@
   "score_before": 372,
   "score_after": 372,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
+ },
+ {
+  "function": "func_8029EE1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. The machine draft does not compile (f32 arg0 assigned to a u8* pointer); its loop calls through a function pointer at +0xB0/+0x1C and sets fields at 0xAC, 0x130C/0x1308/0x1304. Next step: fix the arg0 type (it is a struct pointer, not f32) and write a clean loop with a 0x1DC stride, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796641256.47402,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8029EE1C",
+  "text": "Partial. Best revision 89721a315c1ccfef872c (score 2349): loop over 0x1298 bytes step 0x1DC, fn ptr at s0+0xB0 (+0x1C call with (s0 + (s16)(+0x18), 0.0f)), copy_matrix(arg0+4+i, arg1), s0[0xAC]=1, and stores arg1 +0x38/+0x34/+0x30 into arg0+0x130C/0x1308/0x1304 via s1 (step 0xC); then func_8029EFE0(arg0, 0x41F00000) and func_8029F11C(arg0, 0x3F800000, 0x3F800000, 0x3F000000, 1.0f, 0.5f, 0.5f). Remaining diff: frame 0x58 with 10 saved regs including fp (arg0 kept in $fp, not s7) and ra; mine is 0x50 with 9 saved regs. Target keeps arg0 in fp, i in s3, arg0+4 in s4, arg1 in s5, const 1 in s6, const 0x1298 in s7, and s2 = s0 copy used for the 0xAC store after the call. Tried: separate temp_s2 / var_s2 = s0 copy (no change). Next step: make the first-call function pointer typed as f32-taking (void (*)(void*, f32)) already done; try arg0 as a struct pointer with s32 fields so fp is kept for arg0 across the loop, or compare with the sibling functions around 0x8029EE1C (find_similar) to see the register convention.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693489.530582,
+  "score_before": 2349,
+  "score_after": 2349,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca5d45c0e9e2cf7b439e01fff82d461b82ce096c6e6b2aa321abf90455635f26"
+ },
+ {
+  "function": "func_8029EE1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. Start from the saved best revision 89721a315c1ccfef872c (score 2349). Its loop is over 0x1298 bytes with step 0x1DC, calls through the function pointer at s2+0x1C with (s0 + (s16)(s2+0x18), 0.0f), copy_matrix(arg0+4+i, arg1), and stores arg1 +0x38/+0x34/+0x30 into arg0+0x130C/0x1308/0x1304 via a 0xC-stepped pointer. Next step: on that revision, fix the arg0 type (u8 * pointer, not f32) and check the call prototypes against the target's float argument passing.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796769422.386689,
+  "score_before": 2349,
+  "score_after": 2349
+ },
+ {
+  "function": "func_8029EE1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Saved best 89721a315c1ccfef872c (score 2349) is the inherited loop with fn-pointer call at s2+0x1C, copy_matrix(arg0+4+i, arg1), and three f32 stores to arg0+0x130C/0x1308/0x1304 via s1 step 0xC, then func_8029EFE0(arg0, 0x41F00000) and func_8029F11C(...). Next step: compile the saved best once, read the first mismatch (likely the call signature for fn: the f32 zero argument should be passed in $f12 via a typed pointer, not an s32 cast) and fix the signature with compile_patch; avoid the f32-to-u8* assignment error from the machine draft (var_s0 must be u8*).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784732.958594,
+  "score_before": 2349,
+  "score_after": 2349
+ },
+ {
+  "function": "func_8029EE1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for budget. Start from the saved best 89721a315c1ccfef872c (score 2349). Next step: compile the saved best once and read the first mismatch in the fn-pointer call (s2+0x1C with f32 zero argument) and the f32 stores to arg0+0x130C/0x1308/0x1304.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811559.594319,
+  "score_before": 2349,
+  "score_after": 2349
+ },
+ {
+  "function": "func_8029EE1C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 40; 6 differing rows (1 register, 5 operand; advisory).\nTarget: lwc1 $f12, 0x38($s5)\nCandidate: lwc1 $f0, 0x38($s5)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a1, $s5\n  = sb $s6, 0xac($s2)\nr T: lwc1 $f12, 0x38($s5) | C: lwc1 $f0, 0x38($s5)\ni T: lwc1 $f2, 0x34($s5) | C: lwc1 $f2, 0x30($s5)\ni T: lwc1 $f0, 0x30($s5) | C: lwc1 $f12, 0x34($s5)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 20 at revision 6ea8d824a52db5c9e7ed (saved). Remaining: (1) fn-pointer load allocated $v0 vs target $t9 is fixed in best (inline call with *(s32*)(s2+0x1C) cast); (2) float load regs: target lwc1 f12 from 0x38 and f0 from 0x30, stores swc1 f12->0x130C, f0->0x1304. Tried: swapping fa/fc declarations or load order (30/50/55), try_local_repairs on 5c88 (no gain). Prototype needed: func_8029F11C(void*, f32 x6) with call (arg0,1.0f,1.0f,0.5f,1.0f,0.5f,0.5f). Frame now matches. Next step: try moving the fa/fc loads so the 0x38 load is issued after the copy_matrix-result-independent i/s0 updates, or declare fa after fc.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812602.109565,
+  "score_before": 2349,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca5d45c0e9e2cf7b439e01fff82d461b82ce096c6e6b2aa321abf90455635f26"
+ },
+ {
+  "function": "func_8029EE1C",
+  "text": "Best stays 20 at revision 6ea8d824a52db5c9e7ed (now compiles; the old arg0 type error is gone). Remaining diff is only FP register allocation: target loads fa=0x38 into $f12 and fc=0x30 into $f0 (fb=0x34 in $f2); ours swaps f0/f12. Tried this session: swapping load order (fc first) -> 40; declaring fc,fb,fa -> 20 (no change); inlining the loads directly into the stores -> 985; local repairs loop-weight/decl-scope variants -> 20 or 50. Next step: try making fa/fc have different lifetimes, e.g. load fc into a temp before the copy_matrix call, or store fa via a separate f32 local declared inside the loop body.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796823833.478356,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca5d45c0e9e2cf7b439e01fff82d461b82ce096c6e6b2aa321abf90455635f26"
  }
 ]
