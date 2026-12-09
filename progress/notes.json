@@ -7650,15 +7650,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
  },
  {
-  "function": "func_8023A524",
-  "text": "Best 560 at 14993d1203f302dab2dc: void func(void *arg0, s32 arg1, s32 arg2, s32 arg3){ s32 i; s32 idx; *(u8*)((u8*)arg0+0x65)=arg3; if (func_802456A0(arg0)==0) { i=0; idx=arg1<<3; do { if (func_80246660(*(s32*)((u8*)arg0+4), *(s32*)((u8*)arg0+8), idx&0xFFFF, arg2, 0)!=0) break; idx++; i++; } while (i!=8); *(u8*)((u8*)arg0+0x65)=0; func_802456A0(arg0);} }. Target: i lives in s0 (compared to s3=8), idx in s1 (s1 = arg1<<3); loop has increments in bne/bnez delay slots. Early return path in target is `beqz v0,L568` (fallthrough return) with `b end; lw ra` separate epilogue copy; our merged epilogue leaves 3 instructions short (37 vs 40). Also the arg2 is s4 (saved), arg3 saved at 0x44. Local repairs gave nothing better. Next step: try writing the early-return as an explicit `return;` inside the if-negated form (`if (func()!=0) return;` gave 785 with the old loop shape, so combine it with the idx/i order that gave 560), or test a for loop with i as the counter in the back-branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796613414.77867,
-  "score_before": 795,
-  "score_after": 560,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:81a27fe36e616edd5b46db9a1c8b7a13f30b490cdc3aa256499d354e5bbc2fe3"
- },
- {
   "function": "func_8021BAE0",
   "text": "Not matched. Target: func(arg0) with a2 = arg0 kept live (move a2,a0 at entry) and the 3-arg-looking calls func_80231A24(D_802533F4, arg0, arg0) / (D_80253410, arg0, arg0) (a2 is not written, so the callee's 3rd arg is just arg0 already in a2); func_8021ACB0 gets a1=0xFFFF (ori before the bnez, dead on the other path). Best 442 at 5f1219ade2b967fc25ee used 2-arg func_80231A24(ptr,arg0) and sp1C=temp_v0; frame 0x28 vs target 0x20 (target spills temp at 0x1c). 3-arg prototypes with func_8021ACB0(arg0,0xFFFF) scored 532 (extra move a3 copies). Dropping sp1C gave 532 with spill at 0x18. Next step: keep 5f1219 shape, but change the frame by making temp_v0 the only local (no sp1C) and call func_8021ACB0 with (arg0, 0xFFFF) while keeping arg0 copy in a2 (declare s32 a2 = arg0 used in the calls).",
   "by": "api-claude-haiku-5-5-20",
@@ -18137,5 +18128,31 @@
   "score_before": 680,
   "score_after": 5,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:15289a37697d2da1e211911554847a5ae23e34fb4817d3552a841dbedb5a3a0e"
+ },
+ {
+  "function": "func_8023A524",
+  "text": "Best 560 at 14993d1203f302dab2dc: void func(void *arg0, s32 arg1, s32 arg2, s32 arg3){ s32 i; s32 idx; *(u8*)((u8*)arg0+0x65)=arg3; if (func_802456A0(arg0)==0) { i=0; idx=arg1<<3; do { if (func_80246660(*(s32*)((u8*)arg0+4), *(s32*)((u8*)arg0+8), idx&0xFFFF, arg2, 0)!=0) break; idx++; i++; } while (i!=8); *(u8*)((u8*)arg0+0x65)=0; func_802456A0(arg0);} }. Target: i lives in s0 (compared to s3=8), idx in s1 (s1 = arg1<<3); loop has increments in bne/bnez delay slots. Early return path in target is `beqz v0,L568` (fallthrough return) with `b end; lw ra` separate epilogue copy; our merged epilogue leaves 3 instructions short (37 vs 40). Also the arg2 is s4 (saved), arg3 saved at 0x44. Local repairs gave nothing better. Next step: try writing the early-return as an explicit `return;` inside the if-negated form (`if (func()!=0) return;` gave 785 with the old loop shape, so combine it with the idx/i order that gave 560), or test a for loop with i as the counter in the back-branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796613414.77867,
+  "score_before": 795,
+  "score_after": 560,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:81a27fe36e616edd5b46db9a1c8b7a13f30b490cdc3aa256499d354e5bbc2fe3"
+ },
+ {
+  "function": "func_8023A524",
+  "text": "Not attempted this session (context budget ended). Saved best 560 (rev 14993d1203f302dab2dc per handoff) is the loop shape: i in s0 compared to 8, idx=arg1<<3 with &0xFFFF. Next step: compile the saved best and check whether target keeps i and idx in separate saved regs (s0/s3 order) before any rewrite.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688661.7627141,
+  "score_before": 505,
+  "score_after": 505
+ },
+ {
+  "function": "func_8023A524",
+  "text": "Not matched. Best saved remains 505 (rev af0ed91c4a2885931925, f32 unused param + `if (func==0)` form). Findings: (1) The 4-arg signature (void*,s32,s32,s32 arg3) is correct: target stores $a3 directly to 0x65 and spills a3 at 0x44; the f32 dummy param forces arg3 to a stack load (lw 0x48) and gives 505->560+. (2) Target branch layout is `beqz $v0 -> body` with `i=0` in the delay slot and fallthrough `b epilogue`; the `if(==0){...}` form gives `bnez -> end`, and `if(!=0) return;` / empty-then-else variants gave 650 with i/idx swapped in s0/s1. (3) Target has i in s0 and idx in s1 (sll s1,s3,3; move s0,zero); candidates keep them swapped. Next step: starting from the 4-arg signature with `i=0` before the if, try reversing the loop-counter and idx declaration/initialisation order, or an else-form with idx set before the test so the delay-slot i=0 and sll s1 land as in the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688744.396878,
+  "score_before": 560,
+  "score_after": 505,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:81a27fe36e616edd5b46db9a1c8b7a13f30b490cdc3aa256499d354e5bbc2fe3"
  }
 ]
