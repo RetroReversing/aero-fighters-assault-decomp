@@ -18,7 +18,10 @@ void func_802B1BB4(u8 *arg0, s32 arg1, f32 arg2) {
     if (*(u8 *)(arg0 + 0x364) != 0) {
         temp_fv0 = func_802D2574(arg0 + 0x1A4);
         temp_v0 = *(void **)(arg0 + 0x27C);
-        ((void (*)(void *, f32))(*(s32 **)((s8 *)temp_v0 + 0x9C)))((s8 *)arg0 + *(s16 *)((s8 *)temp_v0 + 0x98) + 0x1A4, temp_fv0 + (-15.0f * arg2));
+        {
+            f32 prod = -15.0f * arg2;
+            ((void (*)(void *, f32))(*(s32 **)((s8 *)temp_v0 + 0x9C)))((s8 *)arg0 + *(s16 *)((s8 *)temp_v0 + 0x98) + 0x1A4, temp_fv0 + prod);
+        }
         temp_v0_2 = *(void **)(arg0 + 0x27C);
         ((void (*)(void *, f32 *, f32 *, f32 *))(*(s32 **)((s8 *)temp_v0_2 + 0x54)))((s8 *)arg0 + *(s16 *)((s8 *)temp_v0_2 + 0x50) + 0x1A4, &sp38, &sp34, &sp30);
         math_mtx4Identity((float *)sp3C);

@@ -9206,15 +9206,6 @@
   "score_after": 65
  },
  {
-  "function": "func_802B1BB4",
-  "text": "Best score 65 (rev aa53d2d7635c17ab5d23). Frame, stack offsets, and call order now match; the only remaining diff is one regalloc row: target `add.s $f10,$f0,$f8` (call result f0 + product f8), ours `add.s $f10,$f8,$f0`. Tried swapping operand order of the sum, multiplying as arg2*-15.0f, a separate temp for -15*arg2 computed after the call, and a no-op wrapper on the call result: all unchanged or worse. Inline call inside the arg list loads temp_v0 before the call and spills it, which breaks the stack layout. Next step: find a C form that makes the call result the left operand of add.s without changing the load order (e.g. return value assigned via a union/bit cast, or move the -15 product before the func_802D2574 call).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796642308.9335208,
-  "score_before": 480,
-  "score_after": 65,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7fec89535d41343dbbc64ede83ad4ab002c3f5430947e1e759b07f4311eafd2"
- },
- {
   "function": "func_80293E60",
   "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 42; 19 differing rows (1 opcode, 14 register, 2 reordered, 2 deleted; advisory).\nTarget: lw $at, ($t8)\nCandidate: lw $t0, ($t8)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t8, %hi(D_80323E48)\n  = addiu $t8, $t8, %lo(D_80323E48)\nr T: lw $at, ($t8) | C: lw $t0, ($t8)\n  = addiu $v0, $sp, 0x24\n  = lui $t1, %hi(D_80348B9F)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 530 (rev 07581138d18a91e5000a). Frame 0x48 now matches (pad s32[2] + Copy7 struct copy). Remaining: regalloc only. Copy from D_80323E48 target uses $at/$t0 alternation with t8 base and v0 = sp+0x24; ours uses t0/t1 and t9. Tried: volatile removal on 0x24/0x18 (helped), split t70 local for 0x7168 store (helped), try_local_repairs (no gain). Next: try the copy as explicit lw/sw pairs in the target's order or a struct with f32 tail.",
   "by": "api-claude-haiku-5-5-20",
@@ -21271,15 +21262,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444b03022dced6ad86d45034c770ee8d79f318bde647165c5c0c0a12ba69f00a"
  },
  {
-  "function": "func_802B1BB4",
-  "text": "Best score 5 (rev b3ddfce9c5f6623ed41c). Only remaining diff: add.s $f10 operand order (target $f0 call result first, ours $f8 product first) for the arg passed to the jalr at 0x9C slot. Tried this session: (-15*arg2)+temp_fv0 (score 5), temp_fv0+(arg2*-15.0f) (score 15), temp_fv0-(15*arg2) (350), temp_fv0+-(15*arg2) (5), parenthesised form (5), redundant temp copy (5); try_local_repairs families pointer_integer_phase_union, paired_integer_lifetimes, split_integer_lifetime exhausted with no gain. Next step: try computing the product via a separate f32 local declared before the call with a reordered sum, or a struct-field/temporary-lifetime variant that keeps the call result live in a different virtual register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693606.984368,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7fec89535d41343dbbc64ede83ad4ab002c3f5430947e1e759b07f4311eafd2"
- },
- {
   "function": "func_8028B070",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing unchanged for a later agent. Prior handoffs: best saved score ~468, first mismatch is stack layout (target sw $s7,0x38($sp) vs ours $s6; target frame 0xa0 with sp60 at 0x60). Adding unused f32 locals changed frame size but not both frame and sp60 offset at once. Next step: try declaring the loop index/pointer locals in a different order, or a sp60 array declared after a dummy f32 local, to get frame 0xa0 with sp60 at 0x60.",
   "by": "api-claude-haiku-5-5-20",
@@ -25765,15 +25747,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7e3a282c84e08f22448b56ba8fdf1e4be02870884d7723d23915968a513226a4"
  },
  {
-  "function": "func_802B1BB4",
-  "text": "Best 5 (rev b3ddfce9c5f6623ed41c). Only add.s operand order differs ($f0 call result should be first). This session also tried: hoisting k15 = -15.0f*arg2 before the func_802D2574 call (still 5, same order); (-arg2*15.0f) (540); -(arg2*15.0f) (360); (-15.0f)*arg2 outer (360); parenthesised sum (5). Next step: try computing the product after the call via a volatile-free separate statement that stores the sum into a local before the call to func_(0x9C) (e.g. f32 sum = temp_fv0 + k15; then pass sum), or swap which side is the call by assigning temp_fv0 from a function-result temp declared after k15.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770006.4279208,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7fec89535d41343dbbc64ede83ad4ab002c3f5430947e1e759b07f4311eafd2"
- },
- {
   "function": "func_8028B070",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Structural twin of func_8029F24C (same math_mtx4Identity + 10/15-iteration loop with 0x11C/0x1DC stride, copy_matrix into sp60 16-float block). Lesson from 8029F24C: the target keeps arg2 in a callee-saved float ($f20) and its matrix block sits at sp+0x58 with the 3-float vector right after; frame layout is the main blocker. Next step: compare against 8029F24C's notes before editing.",
   "by": "api-claude-haiku-5-5-20",
@@ -30059,15 +30032,6 @@
   "score_before": 770,
   "score_after": 648,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444b03022dced6ad86d45034c770ee8d79f318bde647165c5c0c0a12ba69f00a"
- },
- {
-  "function": "func_802B1BB4",
-  "text": "Best 5 (revision b3ddfce9c5f6623ed41c). Only diff: add.s $f10 operand order (target add.s $f10,$f0,$f8 = call result first; ours $f8 product first). Tried this session, all still 5 or worse: temp_fv0 = temp_fv0 + (-15.0f*arg2) before the call-through; tmp_call local; (-15.0f*arg2)+temp_fv0 under ido-7.1 and ido-5.3; register f32 temp_fv0; try_local_repairs families (stack_padding 11, array_element_scalar_split, base_sum_local, float_mul_operand_swap 540, do-while pointer 24). Next step: make the product a separate statement computed after the call and stored into an f32 local (e.g. f32 prod; prod = -15.0f*arg2 right before the call-through line), or try swapping the call-through argument order with the product being `arg2 * -15.0f` inside a fresh local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796785115.188947,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7fec89535d41343dbbc64ede83ad4ab002c3f5430947e1e759b07f4311eafd2"
  },
  {
   "function": "func_8028B070",
@@ -39630,14 +39594,6 @@
   "score_after": 648
  },
  {
-  "function": "func_802B1BB4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Inherited best 5 (rev b3ddfce9c5f6623ed41c); the only diff is add.s operand order (target add.s $f10,$f0,$f8 with the call result first). Many operand/hoisting variants were already tried without change. Next step: try the call result in its own local (f32 r = func_802D2574(...)) before the vtable call, and compute the -15.0f*arg2 product in a separate statement after the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811753.980725,
-  "score_before": 5,
-  "score_after": 5
- },
- {
   "function": "func_8028B070",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Inherited: saved best 468 (older revision); the target frame is 0xa0 with sp60 at 0x60, and ours puts sp60 at 0x40. Structural twin of func_8029F24C, which also keeps arg2 in $f20 across the math call. Next step: copy the 8029F24C approach (sp60 as f32[16], arg2 kept live in a callee-saved float, pad locals) and check the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -40000,14 +39956,6 @@
   "created_at": 1796812653.5588648,
   "score_before": 648,
   "score_after": 648
- },
- {
-  "function": "func_802B1BB4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, no compiles run by me. Inherited best 5 (rev b3ddfce9c5f6623ed41c); only diff is add.s operand order ($f0 call result must be the first operand). Next step: write the call result to its own f32 local before the call-through (f32 r = func_802D2574(...)) and add `r + (-15.0f * arg2)` with the local, as the previous agent suggested but not yet compiled.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812659.425277,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "func_8028B070",
@@ -45664,5 +45612,66 @@
   "score_before": 475,
   "score_after": 80,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
+ },
+ {
+  "function": "func_802B1BB4",
+  "text": "Best score 65 (rev aa53d2d7635c17ab5d23). Frame, stack offsets, and call order now match; the only remaining diff is one regalloc row: target `add.s $f10,$f0,$f8` (call result f0 + product f8), ours `add.s $f10,$f8,$f0`. Tried swapping operand order of the sum, multiplying as arg2*-15.0f, a separate temp for -15*arg2 computed after the call, and a no-op wrapper on the call result: all unchanged or worse. Inline call inside the arg list loads temp_v0 before the call and spills it, which breaks the stack layout. Next step: find a C form that makes the call result the left operand of add.s without changing the load order (e.g. return value assigned via a union/bit cast, or move the -15 product before the func_802D2574 call).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796642308.9335208,
+  "score_before": 480,
+  "score_after": 65,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7fec89535d41343dbbc64ede83ad4ab002c3f5430947e1e759b07f4311eafd2"
+ },
+ {
+  "function": "func_802B1BB4",
+  "text": "Best score 5 (rev b3ddfce9c5f6623ed41c). Only remaining diff: add.s $f10 operand order (target $f0 call result first, ours $f8 product first) for the arg passed to the jalr at 0x9C slot. Tried this session: (-15*arg2)+temp_fv0 (score 5), temp_fv0+(arg2*-15.0f) (score 15), temp_fv0-(15*arg2) (350), temp_fv0+-(15*arg2) (5), parenthesised form (5), redundant temp copy (5); try_local_repairs families pointer_integer_phase_union, paired_integer_lifetimes, split_integer_lifetime exhausted with no gain. Next step: try computing the product via a separate f32 local declared before the call with a reordered sum, or a struct-field/temporary-lifetime variant that keeps the call result live in a different virtual register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693606.984368,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7fec89535d41343dbbc64ede83ad4ab002c3f5430947e1e759b07f4311eafd2"
+ },
+ {
+  "function": "func_802B1BB4",
+  "text": "Best 5 (rev b3ddfce9c5f6623ed41c). Only add.s operand order differs ($f0 call result should be first). This session also tried: hoisting k15 = -15.0f*arg2 before the func_802D2574 call (still 5, same order); (-arg2*15.0f) (540); -(arg2*15.0f) (360); (-15.0f)*arg2 outer (360); parenthesised sum (5). Next step: try computing the product after the call via a volatile-free separate statement that stores the sum into a local before the call to func_(0x9C) (e.g. f32 sum = temp_fv0 + k15; then pass sum), or swap which side is the call by assigning temp_fv0 from a function-result temp declared after k15.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770006.4279208,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7fec89535d41343dbbc64ede83ad4ab002c3f5430947e1e759b07f4311eafd2"
+ },
+ {
+  "function": "func_802B1BB4",
+  "text": "Best 5 (revision b3ddfce9c5f6623ed41c). Only diff: add.s $f10 operand order (target add.s $f10,$f0,$f8 = call result first; ours $f8 product first). Tried this session, all still 5 or worse: temp_fv0 = temp_fv0 + (-15.0f*arg2) before the call-through; tmp_call local; (-15.0f*arg2)+temp_fv0 under ido-7.1 and ido-5.3; register f32 temp_fv0; try_local_repairs families (stack_padding 11, array_element_scalar_split, base_sum_local, float_mul_operand_swap 540, do-while pointer 24). Next step: make the product a separate statement computed after the call and stored into an f32 local (e.g. f32 prod; prod = -15.0f*arg2 right before the call-through line), or try swapping the call-through argument order with the product being `arg2 * -15.0f` inside a fresh local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796785115.188947,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7fec89535d41343dbbc64ede83ad4ab002c3f5430947e1e759b07f4311eafd2"
+ },
+ {
+  "function": "func_802B1BB4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Inherited best 5 (rev b3ddfce9c5f6623ed41c); the only diff is add.s operand order (target add.s $f10,$f0,$f8 with the call result first). Many operand/hoisting variants were already tried without change. Next step: try the call result in its own local (f32 r = func_802D2574(...)) before the vtable call, and compute the -15.0f*arg2 product in a separate statement after the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811753.980725,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_802B1BB4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, no compiles run by me. Inherited best 5 (rev b3ddfce9c5f6623ed41c); only diff is add.s operand order ($f0 call result must be the first operand). Next step: write the call result to its own f32 local before the call-through (f32 r = func_802D2574(...)) and add `r + (-15.0f * arg2)` with the local, as the previous agent suggested but not yet compiled.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812659.425277,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_802B1BB4",
+  "text": "Score 5 (only diff: add.s $f10,$f0,$f8 target vs ours $f8,$f0). Tried this session: call result in own local `f32 r = func_802D2574(...)` then `r + (-15.0f*arg2)` (still 5, operand order same), and swapping to `(-15.0f*arg2) + r` (still 5, same order: IDO canonicalizes add.s operands). Next step: the call result must be the first add operand in the target; try computing the product into a local first (`f32 t = -15.0f * arg2;` then `r + t`) or moving the call after the product computation, via try_local_repairs families pointer_integer_phase_union / split_integer_lifetime.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837486.95263,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7fec89535d41343dbbc64ede83ad4ab002c3f5430947e1e759b07f4311eafd2"
  }
 ]
