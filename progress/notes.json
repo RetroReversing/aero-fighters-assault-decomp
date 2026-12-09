@@ -5287,15 +5287,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d9d9e76df8f6ac96a6a2aeca7f180c14d6979bfe7a5a8dc2c59a7db59bb330"
  },
  {
-  "function": "func_802D9BF4",
-  "text": "Best 380 (revision f17b441ea5f63ec06756). Key finding: the 16-float matrix local is f32 sp20[16] (sp20 at frame 0x20..0x5F; sp20[12..14] = arg1, arg2, arg3+3.0f; math_mtx4Identity(sp20); func_8021B4B0(*(s32*)(arg0+0x280),0,sp20)). Remaining diff: target spills arg0,arg1,arg2,arg3 at the top of the frame (sw a0 0x60 ... sw a3 0x6c) and uses $a0 directly for lw 0x27c; ours makes an extra `move $a1,$a0` and spills a1 to 0x60 before the first call, then lh uses $t6. Tried: try_local_repairs (6 families), void*/s8* arg0 signatures, pointer-arithmetic reshapes: all 380 or worse. Next step: make the frame spill of arg0 happen as the first statement (e.g. keep arg0 live across the callee via an explicit use before the first call), or try the dedicated frame-size/variant of the local (sp20 as f32 sp20[16] inside a different statement order).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796605349.014892,
-  "score_before": 397,
-  "score_after": 380,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:17105c7a06550d199850b811f9a352ab473b8622eb4681d051a234503941d853"
- },
- {
   "function": "func_802FB134",
   "text": "Best 750 (78.5%): typedef struct {s32 w[6];} Blk; extern Blk D_80329020; Blk sp8; s32 sp4; sp8 = D_80329020; if(arg1==1){sp4=sp8.w[*(s8*)((s8*)arg0+0xC)];} else if(arg1==2){same} return sp4; (revision 668bc1002a2a7a8048cd). Target: D_80329020 is a 24-byte struct copied to sp+8 (6 words, array at sp+8, sp4 at sp+4 with frame 0x20); copy interleaves at/t9 registers and the addiu v0,sp,8 sits after the first lw, before the sw; mine hoists addiu v0 to top and uses t8/t7. Declaration order swap fixed stack offsets. Element-wise copy (6 statements) scores 2425; for-loop copy 3235 (wrong). Next step: find a struct copy form that IDO emits as lw at/sw/lw t9 alternation with the base in v0 computed in a delay-slot-like position (e.g. copy via a pointer to Blk, or a struct with different field types).",
   "by": "api-claude-haiku-5-5-20",
@@ -6338,14 +6329,6 @@
   "created_at": 1796473659.538551,
   "score_before": 395,
   "score_after": 543
- },
- {
-  "function": "func_802D9BF4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 266 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 397 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473659.5565681,
-  "score_before": 397,
-  "score_after": 266
  },
  {
   "function": "func_8021EC9C",
@@ -13783,14 +13766,6 @@
   "score_after": 820
  },
  {
-  "function": "func_802D9BF4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 266 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796661111.016567,
-  "score_before": 380,
-  "score_after": 266
- },
- {
   "function": "func_8021C52C",
   "text": "Profile probe: this saved C scores 125 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14549,14 +14524,6 @@
   "created_at": 1796661025.638221,
   "score_before": 535,
   "score_after": 820
- },
- {
-  "function": "func_802D9BF4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 266 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796661111.016567,
-  "score_before": 380,
-  "score_after": 266
  },
  {
   "function": "func_8021C52C",
@@ -18272,5 +18239,64 @@
   "created_at": 1796799396.8194098,
   "score_before": 290,
   "score_after": 290
+ },
+ {
+  "function": "func_802D9BF4",
+  "text": "Best 380 (revision f17b441ea5f63ec06756). Key finding: the 16-float matrix local is f32 sp20[16] (sp20 at frame 0x20..0x5F; sp20[12..14] = arg1, arg2, arg3+3.0f; math_mtx4Identity(sp20); func_8021B4B0(*(s32*)(arg0+0x280),0,sp20)). Remaining diff: target spills arg0,arg1,arg2,arg3 at the top of the frame (sw a0 0x60 ... sw a3 0x6c) and uses $a0 directly for lw 0x27c; ours makes an extra `move $a1,$a0` and spills a1 to 0x60 before the first call, then lh uses $t6. Tried: try_local_repairs (6 families), void*/s8* arg0 signatures, pointer-arithmetic reshapes: all 380 or worse. Next step: make the frame spill of arg0 happen as the first statement (e.g. keep arg0 live across the callee via an explicit use before the first call), or try the dedicated frame-size/variant of the local (sp20 as f32 sp20[16] inside a different statement order).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796605349.014892,
+  "score_before": 397,
+  "score_after": 380,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:17105c7a06550d199850b811f9a352ab473b8622eb4681d051a234503941d853"
+ },
+ {
+  "function": "func_802D9BF4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 266 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 397 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473659.5565681,
+  "score_before": 397,
+  "score_after": 266
+ },
+ {
+  "function": "func_802D9BF4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 266 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796661111.016567,
+  "score_before": 380,
+  "score_after": 266
+ },
+ {
+  "function": "func_802D9BF4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 266 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796661111.016567,
+  "score_before": 380,
+  "score_after": 266
+ },
+ {
+  "function": "func_802D9BF4",
+  "text": "Best 380 (revision f17b441ea5f63ec06756), unchanged this session. Target spills all four params at entry: sw a0,0x60(sp), a1 0x64, a2 0x68, a3 0x6c (frame 0x60, ra at 0x14), then lh/lw via reloaded a0 (lw t8,0x60(sp) for the final call). Ours instead does `move a1,a0; sw a1,0x60(sp)` and spills nothing for the float params. Tried this session: casting/no-op variants (380), entry_parameter_clobber (390), forwarded_call_contracts / m2c_value_temporaries_readback (no change). Next step: find a source shape that makes IDO home all four args (e.g. make the float params reload-after-call by using them in a later statement after the first call, or declare them as s32 bit-copies and convert with a union) and stop the extra move into a1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677173.999709,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:17105c7a06550d199850b811f9a352ab473b8622eb4681d051a234503941d853"
+ },
+ {
+  "function": "func_802D9BF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched, best 380 (rev f17b441ea5f63ec06756). Target spills all four params at entry (sw a0 0x60, a1 0x64, a2 0x68, a3 0x6c), frame 0x60, ra at 0x14, uses reloaded a0 for final call lw t8,0x60(sp). Ours does move a1,a0; sw a1,0x60(sp) and no float spills. Tried this session: -O1 profile with sp20[16] matrix and sp20[12..14] stores scores 1390 under -O1 (not the project's -O2, so worse). Still open at -O2: target stores float locals to 0x50/0x54/0x58(sp) (separate f32 locals sp50/sp54/sp58 copied from arg1..arg3+3.0f), and the matrix at 0x20(sp). Next step: at -O2 keep separate f32 locals sp50,sp54,sp58 and an f32 sp20[16] matrix, and try arg-spill shapes (declare params then use a local copy of arg0 as the reload source).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774242.031403,
+  "score_before": 380,
+  "score_after": 380
+ },
+ {
+  "function": "func_802D9BF4",
+  "text": "Still best 380 (rev c1d0c62d79946a531788; the sp20[16] matrix form with sp20[12..14]=arg1, arg2, arg3+3.0f matches the callee layout). Remaining diff is the prologue: target stores all four params at entry (sw a0..a3 at 0x60..0x6c, frame 0x60, ra 0x14), reloads arg0 from 0x60 for lw t8 and uses lwc1 from 0x64/0x68/0x6c after the call; ours does `move a1,a0; sw a1,0x60` and no a1..a3 spills. Tried: -O1 (1390), (void)&arg0..&arg3 address-taking (no change, 380). Next step: find a source shape that makes IDO keep arg0..arg3 in memory (e.g. the args stored into the matrix or via a struct copy), and check whether the reload of arg0 for the final call (lw t8,0x60(sp)) needs the arg0 'home' rather than a register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775240.326715,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:17105c7a06550d199850b811f9a352ab473b8622eb4681d051a234503941d853"
  }
 ]

@@ -3,6 +3,7 @@ s32 func_8021B4B0(s32, s32, f32 *);
 void func_802D9BF4(u8 *arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 sp20[16];
     void *temp_v0;
+    void *__repair_home0 = &arg0;
 
     temp_v0 = *(void **)(arg0 + 0x27C);
     ((void (*)(void *))(*(s32 **)((s8 *)temp_v0 + 0x94)))(((s8 *)*(s16 *)((s8 *)temp_v0 + 0x90)) + (s32)arg0 + 0x1A4);
