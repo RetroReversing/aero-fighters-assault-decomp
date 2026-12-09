@@ -19,30 +19,25 @@ void func_80230FF8(void)
   osCreateMesgQueue(&D_80281500, &D_802814D8, 0xA);
   v = D_80000300;
   var_s0 = 0x10;
-  if (v != 0)
+  switch (v)
   {
-    var_s0 = 2;
-    if (v != 1)
-    {
-      var_s0 = 0x1E;
-      if (v != 2)
-      {
-        
-        func_80231A24((var_s0 = 0x10, &D_80254FB0), v);
-      }
-      else
-      {
-        func_80231A24(&D_80254F80, v);
-      }
-    }
-    else
-    {
-      func_80231A24(&D_80254F98, v);
-    }
-  }
-  else
-  {
+  case 0:
+    var_s0 = 0x10;
     func_80231A24(&D_80254F68, v);
+    break;
+  case 1:
+    var_s0 = 2;
+    func_80231A24(&D_80254F80, v);
+    break;
+  case 2:
+    var_s0 = 0x1E;
+    func_80231A24(&D_80254F98, v);
+    break;
+  default:
+    var_s0 = 0x1E;
+    func_80231A24(&D_80254FB0, v);
+    var_s0 = 0x10;
+    break;
   }
   func_8022C838(&D_80281218, &D_80283518, 0x7F, var_s0 & 0xFF, 1);
   func_8022CA14(&D_80281218, &D_80283518, &D_802814C0);

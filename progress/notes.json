@@ -8368,15 +8368,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d53dfb4cda1d72386fe883930a85a8e39a66a2a96f92d06b267bdeb088a0c13b"
  },
  {
-  "function": "func_80230FF8",
-  "text": "Best score 410 (93% match), revision 9dfbc353e26321028d00. The C is a clean switch on v = D_80000300 (0 -> F68, 1 -> F80 with s0=2, 2 -> F98 with s0=0x1E, else F98/FB0 with s0=0x10), then func_8022C838(&D_80281218,&D_80283518,0x7F,s0&0xFF,1) and func_8022CA14(...). Remaining diff: block layout. Target loads `lui a0,%hi(D_80254F68)` in the beqz delay slot, so the v==0 path is the out-of-line block at L80231050 and the others are placed differently; the candidate's own ordering of if/else gives `beqz a1,0x90`. Also the addresses of the three func_80231A24 arguments are permuted (target: F68 first, F80, F98, FB0 last in its own blocks). Next step: try nesting the test as `if (v == 0) {...} else if (v == 1) {...}` with the v==0 call first and the default s0=0x10 assignment placed inside the v==2/else branches, or use try_local_repairs(structured_backedge, guard_forward_jump, branch_orientation) on revision 9dfbc353e26321028d00.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796615766.8255181,
-  "score_before": 2457,
-  "score_after": 410,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83909ddc27efe2e20163a6797b5362fe7931f53e132fe8ab7db6335fde8e0171"
- },
- {
   "function": "func_80201448",
   "text": "Not matched. Clean C (revision 0adb20512ea03aeb6d25, score 1068) is worse than the saved best (554). Target facts: frame 0x20, a0 spilled at 0x20(sp), idx = a3 = arg0&0xFF kept in a3 across the fault_assert call and reloaded from sp+0x23 (`sb a3,0x23(sp)` before the jal, `lbu a3,0x23(sp)` after), so the assert branch is `if (idx >= D_80280BFA) { fault_assert(&D_80251CD0, &D_80251CE8, 0x115); reload idx }`. The second test `slt at,v1,v0` uses v1 = idx copied from a3 in the branch delay slot (`move v1,a3`). The element: off = idx*0xB4 via (((idx<<2)-idx)<<2 - idx)<<2 + idx)<<2, base = *(s32*)&D_80256DE4 (a2 = &D_80256DE4 loaded with lui/addiu), e = base+off, test e->0xA0 != 0x11 then func_80203654(e->0xAD) and stores of 0, 0x11 (0xAD) and 0 (0xB0), final func_802012BC(off + base). Next step: start from the saved best (554) rather than this C, and try to make the assert-reload shape: write the assert as `if (idx >= lim) { fault_assert(...); idx = arg0 & 0xFF; }` or keep `u8 sp23` read after the call, then fix the 0x20 frame before register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -20355,14 +20346,6 @@
   "score_after": 814
  },
  {
-  "function": "func_80230FF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; handing back unchanged. The saved best (score 230 per the handoff) is the starting point. Known remaining diff from the earlier handoff: block layout around the v==2 case, where the target loads `lui a0,%hi(D_80254F68)` in the beqz delay slot, so the v==0 branch should be the one placed first. Next step: restructure the if/else chain as a switch-like sequence of ifs (v==0 first) and check the delay-slot load placement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689757.111773,
-  "score_before": 230,
-  "score_after": 230
- },
- {
   "function": "func_80201448",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; returning the claim unchanged. Saved best 390/554 per the earlier handoff; the clean C (1068) was worse. Target notes from the handoff still apply: frame 0x20, a0 spilled to 0x20(sp), idx kept in a3 across the fault_assert call and reloaded from 0x23(sp). Next step: write the bounds check as `if (idx >= D_80280BFA) { fault_assert(...); }` with idx stored to a stack byte before the call, then compare the reload placement.",
   "by": "api-claude-haiku-5-5-20",
@@ -24094,15 +24077,6 @@
   "created_at": 1796697850.514952,
   "score_before": 814,
   "score_after": 814
- },
- {
-  "function": "func_80230FF8",
-  "text": "Best attempt revision 1e23c0755b4fbda65d42, score 510 (91.5%); saved best 230 uses a different (mis-mapped) switch. Mapping from target asm: v==0 -> F68 (beqz to out-of-line block), v==1 -> F80 with s0=2 (beq), v==2 -> F98 with s0=0x1E, default -> FB0 with s0=0x1E then s0=0x10 after call. Frame (sw ra 0x24, s0 saved) matches in best attempt. Remaining diffs: (1) scheduling: target does addiu s0,0x10 before addiu at,zero,1; (2) block placement: compiler emits FB0 block first and F68 block last, so the lui/addiu D_ labels appear shuffled. Tried: flipping outer if (branch_orientation) -> worse (950-1570); flipping v==1 / v==2 tests -> worse. Next step: try moving var_s0 = 0x10 init after the v!=0 test (e.g. init inside each arm) to get the at=1 before s0 ordering, and try if (v == 0) with the F68 call first in source order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697945.8809521,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83909ddc27efe2e20163a6797b5362fe7931f53e132fe8ab7db6335fde8e0171"
  },
  {
   "function": "func_80201448",
@@ -29409,14 +29383,6 @@
   "created_at": 1796781403.224438,
   "score_before": 814,
   "score_after": 814
- },
- {
-  "function": "func_80230FF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget reached right after claiming, so nothing was compiled on this claim. The inherited candidate (best 510 at revision 1e23c0755b4fbda65d42 per its handoff) is the starting point. Next step: compile the best-revision candidate once, then address the block layout around the v==2 case (target loads lui a0,%hi(D_80254F68) in the beqz delay slot, so the v==0 branch should be placed first) and the s0 = 0x10 reset after the default call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796781413.610284,
-  "score_before": 230,
-  "score_after": 230
  },
  {
   "function": "func_80201448",
@@ -38359,14 +38325,6 @@
   "score_after": 814
  },
  {
-  "function": "func_80230FF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled on this claim. Best recorded 510 at rev 1e23c0755b4fbda65d42 (inherited note, 91.5%) per the handoff; saved best 230 uses a mis-mapped switch. Switch mapping from target asm: v==0 -> beqz to out-of-line block with s0 set by the call path, v==1 -> beq with s0=2, v==2 -> s0=0x1E, default -> s0=0x1E then s0=0x10 after the call. Next step: compile revision 1e23c0755b4fbda65d42 once, then fix the block layout around the v==2 case (target loads lui a0 before the branch) and the addiu s0,0x10 scheduling.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806788.174505,
-  "score_before": 230,
-  "score_after": 230
- },
- {
   "function": "func_80201448",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled on this claim. Saved best 390 is from earlier; the current draft has undeclared externs (D_80280BFA u16, D_80256DE4 s32) and its repair-phase temporaries are messy. Target: frame 0x20, a0 spilled to 0x20(sp), idx kept in a3 (andi a3,a0,0xff) across the fault_assert call, spilled to 0x23(sp) and reloaded after. Next step: write a clean version with idx as a u8/s32 local kept across the fault_assert call, declare both externs, and compile once to see the frame and register diffs.",
   "by": "api-claude-haiku-5-5-20",
@@ -38863,14 +38821,6 @@
   "created_at": 1796807757.7875252,
   "score_before": 814,
   "score_after": 814
- },
- {
-  "function": "func_80230FF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session budget reached after claiming; no compile made on this claim. Starting point: the inherited best C (rev 1e23c0755b4fbda65d42 per its handoff, 510). Next step: compile that revision once to confirm the score, then fix the switch mapping (v==0 -> out-of-line block with s0 set by the call path; v==2 case block layout).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807766.5380921,
-  "score_before": 230,
-  "score_after": 230
  },
  {
   "function": "func_80201448",
@@ -45580,5 +45530,55 @@
   "created_at": 1796801597.630986,
   "score_before": 2,
   "score_after": 2
+ },
+ {
+  "function": "func_80230FF8",
+  "text": "Best score 410 (93% match), revision 9dfbc353e26321028d00. The C is a clean switch on v = D_80000300 (0 -> F68, 1 -> F80 with s0=2, 2 -> F98 with s0=0x1E, else F98/FB0 with s0=0x10), then func_8022C838(&D_80281218,&D_80283518,0x7F,s0&0xFF,1) and func_8022CA14(...). Remaining diff: block layout. Target loads `lui a0,%hi(D_80254F68)` in the beqz delay slot, so the v==0 path is the out-of-line block at L80231050 and the others are placed differently; the candidate's own ordering of if/else gives `beqz a1,0x90`. Also the addresses of the three func_80231A24 arguments are permuted (target: F68 first, F80, F98, FB0 last in its own blocks). Next step: try nesting the test as `if (v == 0) {...} else if (v == 1) {...}` with the v==0 call first and the default s0=0x10 assignment placed inside the v==2/else branches, or use try_local_repairs(structured_backedge, guard_forward_jump, branch_orientation) on revision 9dfbc353e26321028d00.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796615766.8255181,
+  "score_before": 2457,
+  "score_after": 410,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83909ddc27efe2e20163a6797b5362fe7931f53e132fe8ab7db6335fde8e0171"
+ },
+ {
+  "function": "func_80230FF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; handing back unchanged. The saved best (score 230 per the handoff) is the starting point. Known remaining diff from the earlier handoff: block layout around the v==2 case, where the target loads `lui a0,%hi(D_80254F68)` in the beqz delay slot, so the v==0 branch should be the one placed first. Next step: restructure the if/else chain as a switch-like sequence of ifs (v==0 first) and check the delay-slot load placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689757.111773,
+  "score_before": 230,
+  "score_after": 230
+ },
+ {
+  "function": "func_80230FF8",
+  "text": "Best attempt revision 1e23c0755b4fbda65d42, score 510 (91.5%); saved best 230 uses a different (mis-mapped) switch. Mapping from target asm: v==0 -> F68 (beqz to out-of-line block), v==1 -> F80 with s0=2 (beq), v==2 -> F98 with s0=0x1E, default -> FB0 with s0=0x1E then s0=0x10 after call. Frame (sw ra 0x24, s0 saved) matches in best attempt. Remaining diffs: (1) scheduling: target does addiu s0,0x10 before addiu at,zero,1; (2) block placement: compiler emits FB0 block first and F68 block last, so the lui/addiu D_ labels appear shuffled. Tried: flipping outer if (branch_orientation) -> worse (950-1570); flipping v==1 / v==2 tests -> worse. Next step: try moving var_s0 = 0x10 init after the v!=0 test (e.g. init inside each arm) to get the at=1 before s0 ordering, and try if (v == 0) with the F68 call first in source order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697945.8809521,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83909ddc27efe2e20163a6797b5362fe7931f53e132fe8ab7db6335fde8e0171"
+ },
+ {
+  "function": "func_80230FF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget reached right after claiming, so nothing was compiled on this claim. The inherited candidate (best 510 at revision 1e23c0755b4fbda65d42 per its handoff) is the starting point. Next step: compile the best-revision candidate once, then address the block layout around the v==2 case (target loads lui a0,%hi(D_80254F68) in the beqz delay slot, so the v==0 branch should be placed first) and the s0 = 0x10 reset after the default call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796781413.610284,
+  "score_before": 230,
+  "score_after": 230
+ },
+ {
+  "function": "func_80230FF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled on this claim. Best recorded 510 at rev 1e23c0755b4fbda65d42 (inherited note, 91.5%) per the handoff; saved best 230 uses a mis-mapped switch. Switch mapping from target asm: v==0 -> beqz to out-of-line block with s0 set by the call path, v==1 -> beq with s0=2, v==2 -> s0=0x1E, default -> s0=0x1E then s0=0x10 after the call. Next step: compile revision 1e23c0755b4fbda65d42 once, then fix the block layout around the v==2 case (target loads lui a0 before the branch) and the addiu s0,0x10 scheduling.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806788.174505,
+  "score_before": 230,
+  "score_after": 230
+ },
+ {
+  "function": "func_80230FF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session budget reached after claiming; no compile made on this claim. Starting point: the inherited best C (rev 1e23c0755b4fbda65d42 per its handoff, 510). Next step: compile that revision once to confirm the score, then fix the switch mapping (v==0 -> out-of-line block with s0 set by the call path; v==2 case block layout).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807766.5380921,
+  "score_before": 230,
+  "score_after": 230
  }
 ]
