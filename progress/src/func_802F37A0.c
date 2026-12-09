@@ -29,25 +29,24 @@ extern s32 D_803287B8;
 extern s32 D_803287BC;
 extern s32 D_803287C4;
 extern s32 D_803287CC;
-extern f64 D_803443D8;
 extern s32 D_8034823C;
 extern s8 D_8034823F;
 extern s32 D_80348B58;
 extern s32 D_80348B5C;
 extern s32 D_80348B60;
 extern u8 D_80348B64[];
-extern s32 D_80348B6A;
+extern u8 D_80348B6A[];
 extern u8 D_80348BB7;
 void func_802F37A0(void *arg0_in)
 {
+  u8 sp7C[4];
+  s32 pad78;
   void * arg0;
-  volatile unsigned char sp7F;
-  s32 sp7C;
   u8 sp38[0x3C];
   u8 temp_v0;
   arg0 = arg0_in;
   func_802F62C8(arg0, 0);
-  sp7F = 0;
+  sp7C[3] = 0;
   D_8034823F = 0;
   func_802EDFD0(arg0);
   func_8022331C();
@@ -89,7 +88,7 @@ void func_802F37A0(void *arg0_in)
   func_8021E87C(0x64, 0xCC, &D_80328794);
   func_8021E87C(0x64, 0x26, &D_803287A4);
   func_8021EC9C();
-  func_8021E6EC(0.0, 1.0);
+  func_8021E6EC(1.0, 1.0);
   update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
   func_8021E87C(0x1F, 0xB4, &D_803287B0);
   func_8021E87C(0x1F, 0x84, &D_803287B4);
@@ -103,7 +102,6 @@ void func_802F37A0(void *arg0_in)
   func_8021E87C(0xF0, 0xB1, &sp7C);
   func_802F1444(arg0, 0x52, 0xA8, 0);
   func_8023413C(*((s32 *) (((char *) arg0) + 0x50)));
-  temp_v0 = D_80348BB7;
   if (((s32) D_80348BB7) >= 2)
   {
     func_8021E66C(7);
@@ -118,7 +116,7 @@ void func_802F37A0(void *arg0_in)
     func_802F1444(arg0, 0x52, 0x78, 1);
     func_8023413C(*((s32 *) (((char *) arg0) + 0x54)));
   }
-  if (((s32) temp_v0) >= 3)
+  if (((s32) D_80348BB7) >= 3)
   {
     func_8021E66C(7);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
@@ -128,7 +126,7 @@ void func_802F37A0(void *arg0_in)
     func_802F1444(arg0, 0x52, 0x48, 2);
     func_8021E66C(0);
     update_rgba(0xFF, 0xCA, 7, 0xFF);
-    func_8022B460(&sp7C, &D_80348B6A, 3);
+    func_8022B460(&sp7C, D_80348B6A, 3);
     func_8021E87C(0xF0, 0x51, &sp7C);
     func_8023413C(*((s32 *) (((char *) arg0) + 0x58)));
   }
@@ -136,4 +134,3 @@ void func_802F37A0(void *arg0_in)
   func_80233D58(*((s32 *) (((char *) arg0) + 0x54)));
   func_80233D58(*((s32 *) (((char *) arg0) + 0x58)));
 }
-
