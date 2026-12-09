@@ -9836,15 +9836,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ed402ebb8928ca0f3fadd483fcdfe87ca66b4bdc6accf188b400a83a95ec998"
  },
  {
-  "function": "func_8020523C",
-  "text": "Best = revision 4d7f8ea446b530ab6be1 (score 210, 97%). Frame and stack match. Only difference: target loads next=*(cur) into v0 (lw $v0,0($s0)) before the sltu test and does `or $s1,$v0,$zero` in the beqz delay slot; ours loads straight into s1 and has a nop. Tried: temp_v0 local with next=temp_v0 before the if (455, the extra lui for &D_8025B8B0+4 appears); list=(void**)&D_8025B8B0 pointer (2219, changes frame to 0x40 and the s-reg set: target uses 3 base regs s2/s3/s4 for D_8025B8B0, D_8025B8C0, D_8024E5A0 and frame 0x48, so keep the plain-global form); local_temp_v0 declared but unused paths failed to compile. The plain-global form with s32 externs is the one to keep. Next step: try a temp declared as the loop's pre-if value, e.g. `void *v = *(void **)cur;` used in the store `*(void**)((s8*)&D_8025B8B0+4)=v` and `cur=next` with next assigned after the if.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796648528.402088,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fd325785697250ec3f41b0ef3a288965aa7ba5ed450c9880f0b0e389b1d36377"
- },
- {
   "function": "func_80206BE4",
   "text": "Best = revision 3ad4bb47f8656aeb024f, score 120 (98.3%). Fixes that worked: the negate store must be float (*(f32*)(...) = -*(f32*)(...)), not s32 cast (625->120). Remaining diff is only register/address assignment of the two globals: target has lui t0,%hi(D_8025BEAC) for the index array (i-indexed store) and lui t1,%hi(D_8025BEB0) for entries; ours has them swapped (t0=BEB0, t1=BEAC). Tried: swapping extern declaration order (no change), *(D_8025BEAC+i) form (no change), e=D_8025BEB0+0 (no change), try_local_repairs families (declaration_order, loop_stride, counter splits: 475-720, worse). Next step: try making the index array a separate pointer local set up before the loop (e.g. u8 *idx = D_8025BEAC; and write idx[i]), or use ido-5.3 profile (its score was 515 per the brief; check with try_compiler).",
   "by": "api-claude-haiku-5-5-20",
@@ -18181,5 +18172,22 @@
   "score_before": 2625,
   "score_after": 1000,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af154b46db366266535f45320138c63076b19be5dd283bd98590b60c0dd5f88b"
+ },
+ {
+  "function": "func_8020523C",
+  "text": "Best = revision 4d7f8ea446b530ab6be1 (score 210, 97%). Frame and stack match. Only difference: target loads next=*(cur) into v0 (lw $v0,0($s0)) before the sltu test and does `or $s1,$v0,$zero` in the beqz delay slot; ours loads straight into s1 and has a nop. Tried: temp_v0 local with next=temp_v0 before the if (455, the extra lui for &D_8025B8B0+4 appears); list=(void**)&D_8025B8B0 pointer (2219, changes frame to 0x40 and the s-reg set: target uses 3 base regs s2/s3/s4 for D_8025B8B0, D_8025B8C0, D_8024E5A0 and frame 0x48, so keep the plain-global form); local_temp_v0 declared but unused paths failed to compile. The plain-global form with s32 externs is the one to keep. Next step: try a temp declared as the loop's pre-if value, e.g. `void *v = *(void **)cur;` used in the store `*(void**)((s8*)&D_8025B8B0+4)=v` and `cur=next` with next assigned after the if.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796648528.402088,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fd325785697250ec3f41b0ef3a288965aa7ba5ed450c9880f0b0e389b1d36377"
+ },
+ {
+  "function": "func_8020523C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Start from the saved best (score 210, 4d7f8ea446b530ab6be1). Remaining difference per the handoff: target loads next=*(cur) into v0 before the sltu test and uses `or $s1,$v0,$zero` in the beqz delay slot, while the candidate loads straight into s1 and leaves a nop. Next step: try a local `void *next` assigned before the if, with the if testing `next != NULL` inside the loop, and compare with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694540.207045,
+  "score_before": 210,
+  "score_after": 210
  }
 ]

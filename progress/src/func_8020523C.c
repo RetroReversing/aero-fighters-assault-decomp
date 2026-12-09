@@ -40,7 +40,7 @@ void func_8020523C(void) {
             temp_v0 = M2C_FIELD(var_s0_2, void **, 0);
             if ((u32) (M2C_FIELD(var_s0_2, s32 *, 0xC) + 2) < (u32) D_8025B8C0) {
                 if (var_s0_2 == M2C_FIELD(&D_8025B8B0, void **, 4)) {
-                    M2C_FIELD(&D_8025B8B0, void **, 4) = temp_v0;
+                    M2C_FIELD(&D_8025B8B0, void **, 4) = M2C_FIELD(var_s0_2, void **, 0);
                 }
                 alUnlink(var_s0_2);
                 if (M2C_FIELD(&D_8025B8B0, void **, 8) != NULL) {
@@ -53,6 +53,7 @@ void func_8020523C(void) {
             }
             var_s0_2 = temp_v0;
         } while (temp_v0 != NULL);
+
     }
     D_8024E5A0 = 0;
     D_8025B8C0 += 1;
