@@ -9450,14 +9450,6 @@
   "score_after": 8258
  },
  {
-  "function": "func_802B1A00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session ending). Draft uses a stack f32 array sp5C[3] and a 4x4 matrix sp2C; m2c's arg2/arg3 are unknown. Next step: fix the draft's do-while/M2C_FIELD noise into plain C, then compile once to see the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796643715.610815,
-  "score_before": 1394,
-  "score_after": 1394
- },
- {
   "function": "func_802A0B50",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session ending). Same tail as func_80297B90: 6-word copy of D_80324820 into a local, then func_803036F8(... , (&sp34)[D_80348B9F]). Next step: use the func_80297B90 recipe (Blk typedef, `s32 pad[3];` declared before `Blk sp34;`, and `*(f32 *)((s8 *)&sp34 + D_80348B9F * 4)`), then compare the frame size with the target's addiu $sp.",
   "by": "api-claude-haiku-5-5-20",
@@ -21726,14 +21718,6 @@
   "score_after": 8258
  },
  {
-  "function": "func_802B1A00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session allowance nearly used). The draft does not compile as is (do{}while(0) wrappers, M2C_FIELD on arg1/arg0 with mixed types, `sum` used before assignment, and a bogus struct __table_54C typedef). Next step: rewrite into plain C with real types: arg0 as a struct with f32 at 0x548, u8 at 0x554/0x555, s32 table at 0x54C indexed by the u8 (4-byte stride), and arg1 as an f32 matrix; then compile once to see the frame size (sp5C[3] and sp2C 4x4 matrix) and the order of the two math_mtx4Identity calls.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694093.1581209,
-  "score_before": 1179,
-  "score_after": 1179
- },
- {
   "function": "func_802A0B50",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session allowance nearly used). Same tail as func_802B28E4/func_80297B90: the draft fails to compile on `(&sp34[0])[D_80348B9F]` (\"Unacceptable operand of '+'\"). Next step: write the index as `*(s32 *)((s8 *)sp34 + D_80348B9F * 4)` (or a plain typed local), and copy the six words from D_80324820 with a struct copy declared after a `s32 pad[...]` as in the sibling recipe; then compile once to check the 0x... frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -30704,15 +30688,6 @@
   "created_at": 1796785515.680487,
   "score_before": 5674,
   "score_after": 5674
- },
- {
-  "function": "func_802B1A00",
-  "text": "Best C is at revision 23f4dfd539005d716e65 (score 1384). Body logic (func_802AED5C, matrix identity, sp5C fills, func_802D0154, 0x27C vtable call, 0x554 index table at 0x54C, func_803205B4/func_80320520 calls, sb increment) looks right. Remaining mismatch is stack layout only: target frame 0x70 with sp2C at 0x2C, sp5C at 0x5C, sp6C at 0x6C; ours is 0x78 with sp2C at 0x38, sp5C at 0x68, sp6C at 0x74. Tried: all declaration-order permutations of sp6C/sp5C/sp2C/sum/idx (no change), sp5C[4] (no change), try_local_repairs stack_padding and spill_normalization (no untried repairs). Next step: find where the extra 12 bytes below sp2C come from, e.g. a struct-typed matrix, or whether arg2/arg3 are unused in the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796785592.3805718,
-  "score_before": 1184,
-  "score_after": 1184,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f872b9f5fa57e779b2f16b3de075f5317d1155ee0c39d01778e38c9d79f3bec"
  },
  {
   "function": "func_802A0B50",
@@ -45580,5 +45555,39 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a8cb6d32fe817cac0bd6bfbae718910c2ebde8da90c64c53675b7e659e743d5"
+ },
+ {
+  "function": "func_802B1A00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session ending). Draft uses a stack f32 array sp5C[3] and a 4x4 matrix sp2C; m2c's arg2/arg3 are unknown. Next step: fix the draft's do-while/M2C_FIELD noise into plain C, then compile once to see the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796643715.610815,
+  "score_before": 1394,
+  "score_after": 1394
+ },
+ {
+  "function": "func_802B1A00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session allowance nearly used). The draft does not compile as is (do{}while(0) wrappers, M2C_FIELD on arg1/arg0 with mixed types, `sum` used before assignment, and a bogus struct __table_54C typedef). Next step: rewrite into plain C with real types: arg0 as a struct with f32 at 0x548, u8 at 0x554/0x555, s32 table at 0x54C indexed by the u8 (4-byte stride), and arg1 as an f32 matrix; then compile once to see the frame size (sp5C[3] and sp2C 4x4 matrix) and the order of the two math_mtx4Identity calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694093.1581209,
+  "score_before": 1179,
+  "score_after": 1179
+ },
+ {
+  "function": "func_802B1A00",
+  "text": "Best C is at revision 23f4dfd539005d716e65 (score 1384). Body logic (func_802AED5C, matrix identity, sp5C fills, func_802D0154, 0x27C vtable call, 0x554 index table at 0x54C, func_803205B4/func_80320520 calls, sb increment) looks right. Remaining mismatch is stack layout only: target frame 0x70 with sp2C at 0x2C, sp5C at 0x5C, sp6C at 0x6C; ours is 0x78 with sp2C at 0x38, sp5C at 0x68, sp6C at 0x74. Tried: all declaration-order permutations of sp6C/sp5C/sp2C/sum/idx (no change), sp5C[4] (no change), try_local_repairs stack_padding and spill_normalization (no untried repairs). Next step: find where the extra 12 bytes below sp2C come from, e.g. a struct-typed matrix, or whether arg2/arg3 are unused in the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796785592.3805718,
+  "score_before": 1184,
+  "score_after": 1184,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f872b9f5fa57e779b2f16b3de075f5317d1155ee0c39d01778e38c9d79f3bec"
+ },
+ {
+  "function": "func_802B1A00",
+  "text": "Best 10 at rev fad00e34b500a56bfecb (99.9%). Key finding: sp2C is a 4x4 matrix f32 sp2C[16] and the translation column is sp2C[12..14] (= the target's 0x5C/0x60/0x64 slots); sp6C is then at 0x6C, frame matches. Remaining 2 diffs: operand order of `addu $t8,$s0,$t7` (target) vs ours `addu $t8,$t7,$s0` for the `arg0 + 0x54C + idx*4` load in the func_803205B4 call, and the same in the func_80320520 block (`addu $t1,$s0,$t0`). Tried without gain: rewriting the index as `(idx*4)+0x54C`, `(s8*)arg0 + idx*4 + 0x54C` (both 10); a local `s32 idx` declared mid-block gave 30 (worse) and at top was out of scope in the patch. Next step: declare `s32 idx;` in the declaration list at the top (not via the patch anchor after sum) and assign `idx = *(u8 *)(arg0 + 0x554);` before the first call in the if-block, then use `arg0 + idx * 4 + 0x54C` in both calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831234.562238,
+  "score_before": 1184,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f872b9f5fa57e779b2f16b3de075f5317d1155ee0c39d01778e38c9d79f3bec"
  }
 ]
