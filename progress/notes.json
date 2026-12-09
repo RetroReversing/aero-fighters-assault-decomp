@@ -9797,14 +9797,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
  },
  {
-  "function": "func_802FFDC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: releasing unworked because the session's turn allowance is nearly used. Start from the machine draft; it has the shape of a 0x6-call setup function with a call through a function pointer at 0x27C and 0x1A0 vtable slots. Next step: compile the draft once and check the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796645865.153271,
-  "score_before": 335,
-  "score_after": 335
- },
- {
   "function": "func_802C5D68",
   "text": "Not matched. Best candidate 46d6244e (score 2865, from the draft with *(s32*)(arg2+off) accesses and s8* arg0). Remaining: (1) the target keeps the constant 1 in $t0 and reuses it for the byte store and the return path, while ours re-materializes 1 in $v0 and tests (x+1)!=0 via addiu $at,-1 + beq; the target instead does addiu $t9,$t8,1; beqz $t9 (so the compare is against zero on t8+1) and uses bne/beqz forms; (2) the jump table in data differs (target entries 3C,84,...; ours 34,78,...), so the case order / the case-3 vs case-4 block layout differs. Next step: rewrite the (x+1)!=0 test as `s32 t = *(s32*)(arg2+0x18C) + 1; if (t != 0)` so IDO emits addiu t9,t8,1 + beqz, and make the switch cases 3,4 and 10 emit in the target's order (try a separate case label for 4 before 3). Not attempted further this session.",
   "by": "api-claude-haiku-5-5-20",
@@ -20825,15 +20817,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
  },
  {
-  "function": "func_802FFDC0",
-  "text": "Not matched. Best source is the 135-score candidate (rev 7353cde5311e192ca48f; the work-section C). Remaining diffs: the 0x27C pointer is loaded into $v1 instead of $v0 (register order, first temp_v0_2 load), and the func_802D2890 float-looking argument (0x447A0000 = 1000.0f) is handled differently. Replacing it with 1000.0f gave 865 (worse: extra lui/mtc1/cvt.d.s sequence from the -200.0f args), so keep the integer form. Also the -200.0f/-270.0f args of func_802D4F90 seem to be loaded as float constants in the target, which the candidate may not match. Next step: try_local_repairs on rev 7353cde5311e192ca48f with the parameter_carriers and scratch_role_reuse families, and verify func_802D4F90's declared float params.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692245.786575,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da8a09d20614ec9bb91be8d8df5f1ee7946d9aaa1e74ba182025dc819f7888a3"
- },
- {
   "function": "func_802C5D68",
   "text": "Not matched. Best remains the saved 2606 candidate (draft-style). Findings: (1) the jump table at D_80341D70 in our build differs from the ROM (ROM entries 0x802C5E3C,0x802C5E84,0x802C5DB0,0x802C5DB0,0x802C5ECC,0x802C5ECC...), so case-to-block mapping is off; the case labels 3/4, 10, 1, 2/11 must be arranged to match the ROM table. (2) Target per-case block shape: ret=0; if (arg2[4]==K) { t=arg2[0x18C]+1; if (t!=0) {store 1 to arg0+off; ret=1} else store 0 } else store 0; return ret. Writing it with a shared 'ret' variable (rev f6cacea8) gave a bad 0x18-vs-0x20 frame and 7941 score; using explicit separate returns gave 2865-2925. (3) The 'x+1 != 0' compiles to 'addiu $t9,$t8,1; beqz' only when the lw is in a register separate from the store; try keeping the lw/addiu as separate statements. Next step: fix the jump-table order first (compare D_80341D70 entries with case order) then the frame size (use arg spill slots 0x18/0x1C of a 0x18 frame: no locals).",
   "by": "api-claude-haiku-5-5-20",
@@ -29667,14 +29650,6 @@
   "created_at": 1796783226.062321,
   "score_before": 72,
   "score_after": 72
- },
- {
-  "function": "func_802FFDC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session capacity). Start from the best attempt rev 7353cde5311e192ca48f (score 135, work-section C), not the m2c draft. Remaining diffs per prior handoff: the 0x27C pointer loads into $v1 where target uses $v0 (register order of the first temp_v0_2 load); the func_802D2890 argument 0x447A0000 (1000.0f) is handled differently; replacing it with 1000.0f gave 865 (worse, extra lui/mtc1/cvt.d.s for the -200.0f args). Next step: compile rev 7353cde5311e192ca48f once and fix the $v1/$v0 order with the duplicate-expression trick (declare the second-stage pointer first with an inline nested load).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783231.6570141,
-  "score_before": 105,
-  "score_after": 105
  },
  {
   "function": "func_802C5D68",
@@ -38999,14 +38974,6 @@
   "score_after": 655
  },
  {
-  "function": "func_802FFDC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context headroom; no compile run). Start from the best attempt rev 7353cde5311e192ca48f (score 135), not the m2c draft. Remaining per prior notes: the 0x27C pointer loads into $v1 where the target uses $v0 (first temp_v0_2 load order), and the func_802D2890 argument 0x447A0000 handling (1000.0f as a literal gave 865). Next step: fix the register order of the first 0x27C load, then the float argument.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809892.1651368,
-  "score_before": 105,
-  "score_after": 105
- },
- {
   "function": "func_802C5D68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context headroom; no compile run). Keep the saved best 2606 (the m2c-style draft has uninitialised k_1 and a wrong goto shape; the 2865 attempt is worse). Verified from assembly: jump table index = func(arg1)-1 with sltiu 0xB; idx0=case1, idx1=case2, idx2/3=case3/4, idx4=default, idx9=case10, idx10=case11 shares case2's block. Next step: rewrite as a clean switch with the target's per-case blocks, removing the goto and k_1.",
   "by": "api-claude-haiku-5-5-20",
@@ -39320,14 +39287,6 @@
   "created_at": 1796810804.73652,
   "score_before": 409,
   "score_after": 409
- },
- {
-  "function": "func_802FFDC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping at low effort; context nearly used). Start from best attempt 7353cde5311e192ca48f (score 135), not the m2c draft. Next step: the 0x27C pointer load should land in $v0 not $v1 (reorder the first temp_v0_2 load relative to the temp_s1 setup), and handle the 0x447A0000 float argument to func_802D2890 as a real f32 constant.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810810.2993422,
-  "score_before": 105,
-  "score_after": 105
  },
  {
   "function": "func_802C5D68",
@@ -45656,5 +45615,54 @@
   "score_before": 1325,
   "score_after": 65,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8af887451a7bc7da58077c7e70a18c3c981d46545372db93c779d8ad01511954"
+ },
+ {
+  "function": "func_802FFDC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: releasing unworked because the session's turn allowance is nearly used. Start from the machine draft; it has the shape of a 0x6-call setup function with a call through a function pointer at 0x27C and 0x1A0 vtable slots. Next step: compile the draft once and check the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796645865.153271,
+  "score_before": 335,
+  "score_after": 335
+ },
+ {
+  "function": "func_802FFDC0",
+  "text": "Not matched. Best source is the 135-score candidate (rev 7353cde5311e192ca48f; the work-section C). Remaining diffs: the 0x27C pointer is loaded into $v1 instead of $v0 (register order, first temp_v0_2 load), and the func_802D2890 float-looking argument (0x447A0000 = 1000.0f) is handled differently. Replacing it with 1000.0f gave 865 (worse: extra lui/mtc1/cvt.d.s sequence from the -200.0f args), so keep the integer form. Also the -200.0f/-270.0f args of func_802D4F90 seem to be loaded as float constants in the target, which the candidate may not match. Next step: try_local_repairs on rev 7353cde5311e192ca48f with the parameter_carriers and scratch_role_reuse families, and verify func_802D4F90's declared float params.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692245.786575,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da8a09d20614ec9bb91be8d8df5f1ee7946d9aaa1e74ba182025dc819f7888a3"
+ },
+ {
+  "function": "func_802FFDC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session capacity). Start from the best attempt rev 7353cde5311e192ca48f (score 135, work-section C), not the m2c draft. Remaining diffs per prior handoff: the 0x27C pointer loads into $v1 where target uses $v0 (register order of the first temp_v0_2 load); the func_802D2890 argument 0x447A0000 (1000.0f) is handled differently; replacing it with 1000.0f gave 865 (worse, extra lui/mtc1/cvt.d.s for the -200.0f args). Next step: compile rev 7353cde5311e192ca48f once and fix the $v1/$v0 order with the duplicate-expression trick (declare the second-stage pointer first with an inline nested load).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783231.6570141,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_802FFDC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context headroom; no compile run). Start from the best attempt rev 7353cde5311e192ca48f (score 135), not the m2c draft. Remaining per prior notes: the 0x27C pointer loads into $v1 where the target uses $v0 (first temp_v0_2 load order), and the func_802D2890 argument 0x447A0000 handling (1000.0f as a literal gave 865). Next step: fix the register order of the first 0x27C load, then the float argument.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809892.1651368,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_802FFDC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping at low effort; context nearly used). Start from best attempt 7353cde5311e192ca48f (score 135), not the m2c draft. Next step: the 0x27C pointer load should land in $v0 not $v1 (reorder the first temp_v0_2 load relative to the temp_s1 setup), and handle the 0x447A0000 float argument to func_802D2890 as a real f32 constant.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810810.2993422,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_802FFDC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort stop, context budget nearly used). Nothing new measured. Start from best attempt rev 7353cde5311e192ca48f (score 135), not the m2c draft. Next step: make the 0x27C pointer load land in $v0 not $v1 (reorder the first temp_v0_2 load relative to the temp_s1 setup), then handle the 0x447A0000 float argument to func_802D2890.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830613.688521,
+  "score_before": 105,
+  "score_after": 105
  }
 ]
