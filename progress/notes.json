@@ -8078,15 +8078,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5bbbe95a17f7bcf467f42465d98d9d2a506d28cce2b1bdde1070ef345963861"
  },
  {
-  "function": "func_803153C4",
-  "text": "Best score 255 (revision 809e7c40f0106aeef77d). Clean C (not the m2c draft): float-literal args must be the real values: 0x3D4CCCCD=0.05f, 0x3F800000=1.0f, 0x43F00000=480.0f, 0x447A0000=1000.0f. Data: D_8032B5D4/D_8032B5E0 are u8 arrays, D_8032B734 is a pointer (u8 *), D_8032B618/630/674 are u8 arrays. Remaining diff is pure register allocation at the top: target loads 0xDBA into t6, sum in t7, andi into v0, bne on v0; candidate loads into v1 and compares via t6/a0. Tried and worse: s32 t7 temp with andi and store (305), u8 t7 temp (350), s32 t6 load then t7 (500/550), idx=(u8)t7 variants (305), local-repairs families (all 255 or worse). Next step: try declaring `u8 idx` after the function-local block (declaration_order on the whole block) or write the increment as arg0[0xDBA] = idx+... via a separate u8 temp declared before idx.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796638803.51004,
-  "score_before": 760,
-  "score_after": 255,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:124fb4708da0aa8eea89014e8c544f43b6a44216f66cb922d117fd5d192b010d"
- },
- {
   "function": "func_80317134",
   "text": "Best score 565 (revision 14922b884701bc5f003c): clean C with `f32 v = 1.0f;` declared at top (before the 0xFF test), t = D_80347544 + D_80347540*arg1, clamp to [D_8034753C, 2.0f], func calls with 0.5f. Remaining diff is register/scheduling only: target loads D_8034753C into a register first, then D_80347540 and D_80347544, and the v=1.0 value lives in $f2 (candidate uses $f12); candidate branch uses lw $t8 vs target $t9. Not tried: declaring the lower clamp value `lo` at the top of the function (C89: declarations must precede statements, so a lo local must go in the declaration block), and reordering the t computation so D_8034753C loads first. Next step: declare `f32 lo;` at the top, set lo = D_8034753C in the else block before t, and compare.",
   "by": "api-claude-haiku-5-5-20",
@@ -18761,5 +18752,40 @@
   "score_before": 672,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9da128a229f28c8c87a5bbc31dd2e6508e08db44fa2832d1eede44bc0fa50e76"
+ },
+ {
+  "function": "func_803153C4",
+  "text": "Best score 255 (revision 809e7c40f0106aeef77d). Clean C (not the m2c draft): float-literal args must be the real values: 0x3D4CCCCD=0.05f, 0x3F800000=1.0f, 0x43F00000=480.0f, 0x447A0000=1000.0f. Data: D_8032B5D4/D_8032B5E0 are u8 arrays, D_8032B734 is a pointer (u8 *), D_8032B618/630/674 are u8 arrays. Remaining diff is pure register allocation at the top: target loads 0xDBA into t6, sum in t7, andi into v0, bne on v0; candidate loads into v1 and compares via t6/a0. Tried and worse: s32 t7 temp with andi and store (305), u8 t7 temp (350), s32 t6 load then t7 (500/550), idx=(u8)t7 variants (305), local-repairs families (all 255 or worse). Next step: try declaring `u8 idx` after the function-local block (declaration_order on the whole block) or write the increment as arg0[0xDBA] = idx+... via a separate u8 temp declared before idx.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796638803.51004,
+  "score_before": 760,
+  "score_after": 255,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:124fb4708da0aa8eea89014e8c544f43b6a44216f66cb922d117fd5d192b010d"
+ },
+ {
+  "function": "func_803153C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released to free the claim. Handoff state: best 255 (revision 809e7c40f0106aeef77d, later noted 95). Remaining diff is register allocation at the top of the function. Untested next step: compile the saved best 809e7c40f0106aeef77d and use try_local_repairs on the temporaries (idx, t0) to fix the register order at the first load. Note the current candidate has undefined-name errors (D_8032B630, D_8032B5E0 are declared as extern arrays in the candidate header only, so check the header used by compile).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690707.690979,
+  "score_before": 95,
+  "score_after": 95
+ },
+ {
+  "function": "func_803153C4",
+  "text": "Best 95 at revision 1993c0e7894c4e90a5a2 (unchanged). Remaining diff is register allocation of the first load: target `lbu $t6,0xdba(a0); addiu $t7,$t6,1; andi $v0,$t7,0xFF; bne $v0,$at; sb $t7,0xDBA(a0)`, candidate uses v0 for load and increment. Tried: signed idx (790), declaration reorder (95), t0 before idx (95), explicit s32 t6 temp (220), idx=load then idx+=1 (95), extra s32 t7 decl (95), branch orientation (535), (u16) index (95), float zero local (95), volatile D_8032B734 (1605). Next step: try a different expression for the idx increment (e.g. arg0[0xDBA]++ style or u8 temp t6 declared before idx with 'idx = t6 + 1') so IDO allocates the load to a higher temp register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767338.508085,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:124fb4708da0aa8eea89014e8c544f43b6a44216f66cb922d117fd5d192b010d"
+ },
+ {
+  "function": "func_803153C4",
+  "text": "Best now 55 at revision f20cf286405b82b4ef8d (from 95). Win: replacing `idx = arg0[0xDBA] + 1; arg0[0xDBA] = idx;` with `arg0[0xDBA] = arg0[0xDBA] + 1; idx = arg0[0xDBA];` fixed the first-load/increment register order. Remaining 11 diffs: the table-base temp goes to $v1 in ours, target uses $t0 (lui $t0,%hi(D_8032B5D4); addu $t0,$t0,$v0; lbu $t0,%lo(...)($t0); andi $v1,$t0,0xff). Tried on f20cf: declaration order swap (85, worse), (s32)idx cast (85), u8* pointer temp (85), split t0 mask (55 tie). Next step: try declaring t0 as u8 or using a second s32 temp for the table address (e.g. `s32 base = (s32)D_8032B5D4 + idx`) so the lui result lands in $t0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782251.848775,
+  "score_before": 95,
+  "score_after": 55,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:124fb4708da0aa8eea89014e8c544f43b6a44216f66cb922d117fd5d192b010d"
  }
 ]

@@ -14,11 +14,10 @@ void func_803029FC(void *a0);
 
 void func_803153C4(u8 *arg0) {
     u8 idx;
-    s32 t0;
 
     if (*(f32 *)(arg0 + 0xDC0) < *(f32 *)(arg0 + 0xDBC)) {
-        idx = arg0[0xDBA] + 1;
-        arg0[0xDBA] = idx;
+        arg0[0xDBA] = arg0[0xDBA] + 1;
+        idx = arg0[0xDBA];
         if (idx == 0xB) {
             func_80231A24(D_8032B674);
             if (arg0[0xDF1] == 0) {
@@ -30,11 +29,10 @@ void func_803153C4(u8 *arg0) {
             }
             idx = arg0[0xDBA];
         }
-        t0 = (D_8032B5D4[idx]) & 0xFF;
-        arg0[0xDB9] = t0;
-        if (t0 == 2) {
+        arg0[0xDB9] = (u8)(D_8032B5D4[idx]);
+        if (arg0[0xDB9] == 2) {
             func_802D6DC4(arg0 + 0x1A4, 1, 480.0f, D_8032B618);
-        } else if (t0 == 4) {
+        } else if (arg0[0xDB9] == 4) {
             func_802D6DC4(arg0 + 0x1A4, 2, 1000.0f, D_8032B630);
         } else {
             func_802D6EA0(arg0 + 0x1A4);
