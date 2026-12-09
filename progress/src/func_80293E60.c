@@ -13,7 +13,8 @@ extern s32 D_803481B4;
 extern u8 D_80348B9F;
 
 s32 func_80293E60(void *arg0, void *arg1, f32 arg2) {
-    s32 pad[2];
+    f32 f;
+    s32 pad;
     Copy7 sp24;
 
     *(void **)((s8 *)arg0 + 0x70) = arg1;
@@ -35,7 +36,8 @@ s32 func_80293E60(void *arg0, void *arg1, f32 arg2) {
     func_8029025C((s8 *)*(void **)((s8 *)arg0 + 0x70) + 0x78, 2);
     func_8028FB04((s8 *)*(void **)((s8 *)arg0 + 0x70) + 0x78);
     sp24 = *(Copy7 *)D_80323E48;
-    func_803036F8((s8 *)*(void **)((s8 *)arg0 + 0x70) + 0x6B8, 0x1D, *(f32 *)((s8 *)&sp24 + D_80348B9F * 4));
+    f = *(f32 *)((s8 *)&sp24 + D_80348B9F * 4);
+    func_803036F8((s8 *)*(void **)((s8 *)arg0 + 0x70) + 0x6B8, 0x1D, f);
     *(s8 *)((s8 *)arg0 + 0xD0) = 0;
     *(s8 *)((s8 *)arg0 + 0x12E) = 0;
     *(s8 *)((s8 *)arg0 + 0xC1) = 0;
