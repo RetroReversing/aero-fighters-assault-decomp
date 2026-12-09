@@ -6,11 +6,9 @@ void func_8031D0BC(void *arg0)
   __repair_record_arg0 *p = (__repair_record_arg0*)arg0;
   f32 c4;
   p->field_0 = 0xE;
-  c4 = D_803477C4;
-  p->field_64 = c4;
-  p->field_A4 = 1;
-  p->field_A6 = 4;
-  p->field_9C = 0x1FF;
+  
+  p->field_64 = D_803477C4;
+  p->field_9C = 0x1FF; p->field_A6 = 4; p->field_A4 = 1;
   p->field_98 = 0x20;
   p->field_9A = 0x20;
   p->field_4C = 50.0f;

@@ -3988,15 +3988,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:76a6eecdf9a7d7723f41cb3ab3c42e262f075eab8631ac3a053e18375c96ecea"
  },
  {
-  "function": "func_8031D0BC",
-  "text": "Straight-line init like func_8031DE74; same constant/register-order problem. Target: floats first (50.0 via lui 0x4248/mtc1 $f0 used for 0x4C,0x48,0x44), then sh 0xE to offset 0, then lwc1 D_803477C4 (ft0) and mtc1 0x41F0 (30.0, ft1) before the v0=0x20, t7=0x1FF, t8=4, t9=1 constants. Store order: 0x00=0xE, 0xA4=1, 0xA6=4, 0x9C=0x1FF, 0x98=0x20, 0x9A=0x20, then float stores 0x4C,0x48,0x44, 0x64(=D_803477C4), 0xA0(=30.0), 0x6C(=D_803477C8). Best C (revision 39e8f9021862e8316023) scores 680; the earlier straight-line version scored 825. Remaining diff is the float-load and constant order. Next step: move the float constants (50.0f, 30.0f) into locals declared before the sh stores, or try_local_repairs on revision 39e8f9021862e8316023.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796592499.6407099,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
- },
- {
   "function": "func_8030E2C8",
   "text": "Score 60 with the arg0-direct OR form (revision 131bcfbdb55339f586e1 / b73100437883f2e8070c). Only diff: target places `sw t6,0x6C(s0)` AFTER `lui a3/addiu a3` (the &func_802B3DFC address setup), immediately before `addiu a0,s0,0x80`; candidate stores it before the a3 setup. Tried: a local `s32 *fp = &func_802B3DFC` (decl must be at block top; decl after statement is a syntax error) and placing the store after the call: no change in the instruction order. Next step: keep the store and pass &func_802B3DFC directly, but try try_local_repairs (families debug_statement_boundary / one_shot_scope) on b73100437883f2e8070c to move the store past the a3 setup.",
   "by": "api-claude-haiku-5-5-20",
@@ -16782,15 +16773,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c81e5d309768db5be7b945f0e21a3ae947d7d07ee80eb85e1fc3ba7d8db5029"
  },
  {
-  "function": "func_8031D0BC",
-  "text": "Not matched. Best saved 455 (the struct-field version in the brief, restore with get_candidate saved_best). Straight-line rewrite in target store order (0xE, A4=1, A6=4, 9C=0x1FF, 98/9A=0x20, float stores 4C/48/44 with 50.0, 64=D_803477C4, A0=30.0, 6C=D_803477C8) scores 680: the compiler loads the halfword constants in the wrong register order and puts the 0xE store first. Target: lui 0x4248 -> mtc1 $f0 is loaded before the integer constants; sh t6(0xE)@0 comes after the 0x20 constants. Next step: start from the 455 C and move only the float initialisers (50.0 block) to the top of the function, then check the integer constants' order with try_local_repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796673925.915325,
-  "score_before": 475,
-  "score_after": 475,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
- },
- {
   "function": "func_8030E2C8",
   "text": "Still 60 (revision 131bcfbdb55339f586e1). Only diff: target issues sw t6,0x6C(s0) after lui a3/addiu a3 (&func_802B3DFC setup), just before addiu a0,s0,0x80; ours stores it right after func_803085E8. Tried this session: moving the store after the SystemHeap_RunBlockFunc8 call (480, worse, the call's setup then moves). Nothing else tried. Next step: keep the 60 source and try a local `s32 **slot = (s32 **)((s8 *)arg0 + 0x6C);` declared at block top with the store through it after the call, or try_local_repairs with the scheduling families.",
   "by": "api-claude-haiku-5-5-20",
@@ -17280,15 +17262,6 @@
   "created_at": 1796675518.325362,
   "score_before": 270,
   "score_after": 270
- },
- {
-  "function": "func_8031D0BC",
-  "text": "Not matched. Saved best 455 (struct-field version; restore with saved_best). Straight-line rewrite in the target's store order scored 805 this time (680 earlier): the compiler schedules the constant loads (lui 0x4248 -> mtc1 f0 for 50.0, 0xE, D_803477C4 lwc1, 0x41F0 -> f6 for 30.0) differently and the 0x20 constant goes to v0 first. Target order: 50.0 float first, then sh 0xE at offset 0, then float 0x64 from D_803477C4, then the 0x20/0x1FF/4/1 halfword stores, 0xA0 30.0 and 0x6C from D_803477C8. Next step: declare the 50.0 value as a local f32 and store the halfword constants in the target's order (0x0, 0xA4, 0xA6, 0x9C, 0x98, 0x9A), checking whether the float 50.0 is hoisted first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675526.932215,
-  "score_before": 475,
-  "score_after": 475,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
  },
  {
   "function": "func_8030E2C8",
@@ -17962,15 +17935,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c81e5d309768db5be7b945f0e21a3ae947d7d07ee80eb85e1fc3ba7d8db5029"
  },
  {
-  "function": "func_8031D0BC",
-  "text": "Not matched. Keep saved best 455 (struct-field version; get_candidate saved_best). One straight-line rewrite in target order today scored 1270 (worse): IDO scheduled the 0x41F0 float constant and the 0xE store out of target order, and the sb of 1 was emitted instead of sh of 0x1FF to 0xA4. Both straight-line rewrites so far (680/805/1270) lost to the struct-field form. Target order: lui 0x4248/mtc1 f0 (50.0) first, then sh 0xE at offset 0, then the D_803477C4 lwc1 and 0x41F0 for 30.0 into f6, halfword constants 0x1FF/4/1/0x20 in later registers, final float store to 0x6C. Next step: start from saved_best and reorder only the first three statements (float 50.0 first) and check the sh 0x1FF / sb 1 pairing at offsets 0x9C and 0xA4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677522.431516,
-  "score_before": 475,
-  "score_after": 475,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
- },
- {
   "function": "func_8030E2C8",
   "text": "Not matched. Best 60 (revision 59d81f11ecfdd046851d, equivalent to the saved 60 source). Remaining diff: the sw t6,0x6C(s0) lands one slot too early (ours right after func_803085E8, target after the lui/addiu of the &func_802B3DFC setup, before addiu a0,s0,0x80). Tried: store after SystemHeap_RunBlockFunc8 (480: the function-pointer setup then moves before the store); a local `s32 *val = &D_803468C0;` hoisted before the call (60, no change). Next step: keep the 60 source and try the store with an explicit pointer local for the target slot (s32 **slot = (s32 **)((s8 *)arg0 + 0x6C); *slot = &D_803468C0;) placed after the func_802B3DFC address is taken, or a single &func_802B3DFC local declared at top.",
   "by": "api-claude-haiku-5-5-20",
@@ -18402,14 +18366,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c81e5d309768db5be7b945f0e21a3ae947d7d07ee80eb85e1fc3ba7d8db5029"
  },
  {
-  "function": "func_8031D0BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this claim, so I'm leaving the prior handoff standing. Saved best 455 is the struct-field version (restore with get_candidate base=saved_best). The target stores in order: sh 1@A4 (addiu t9,zero,1 first), sh t8@A6, sh t7@9C, sh v0@98, sh v0@9A, then floats: 4C, 48, 44 from fv0; 64 from ft0; A0 from ft1; lwc1 D_803477C8 then swc1 @6C. Constants load: t9=1, t8, t7, v0=0x20 before the float block. Next step: compare the struct-field form's store order against this list before trying more straight-line rewrites, because straight-line forms already lost (680 to 1270).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796679081.810647,
-  "score_before": 455,
-  "score_after": 455
- },
- {
   "function": "func_8030E2C8",
   "text": "Not matched; best 60 (revision 131bcfbdb55339f586e1). Still the only diff: sw t6,0x6C(s0) is placed one slot too early. Tried this claim: store after the SystemHeap_RunBlockFunc8 call (480); call moved before the store (600); local s32 *fp = &func_802B3DFC assigned before the store and passed to the call (60, no change). Next step: try a source form where the function-address load is written before func_803085E8 with the store after it, or try an `if` split around the store, since the scheduler keeps the store next to func_803085E8.",
   "by": "api-claude-haiku-5-5-20",
@@ -18812,14 +18768,6 @@
   "created_at": 1796681135.9288452,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "func_8031D0BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; session budget nearly used. Keep the saved best 455 (struct-field version; get_candidate base=saved_best). Prior handoff stands: target store order is sh 1@A4 first, then sh t8@A6, sh t7@9C, sh v0@98, sh v0@9A, floats 4C/48/44 from fv0, 64 from ft0, A0 from ft1, and 6C last. Straight-line rewrites (680/805/1270) lost to the struct-field form. Next step: keep the struct-field form and reorder only the float constant loads (lui 0x4248 / mtc1 for 50.0f) with compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796681156.246312,
-  "score_before": 455,
-  "score_after": 455
  },
  {
   "function": "func_8030E2C8",
@@ -26406,14 +26354,6 @@
   "score_after": 270
  },
  {
-  "function": "func_8031D0BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: I claimed it and stopped for session capacity before any compile. Saved best 455 (struct-field version, get_candidate base=saved_best) stays. Existing handoff stands: target store order is sh 1@A4 first, then sh t8@A6, sh t7@9C, sh v0@98, sh v0@9A, then floats 4C/48/44 from fv0, 64 from ft0, A0 from ft1, 6C last. Next step: compile the struct-field C with the stores reordered to that sequence, and note that the D_803477C4/D_803477C8 externs must be declared as f32 (they are undefined in the draft).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796772274.480555,
-  "score_before": 455,
-  "score_after": 455
- },
- {
   "function": "func_803140D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: claimed and released for session capacity before any compile. Saved best 35 (get_candidate base=saved_best) stays. Open problem as previously recorded: target frame 0x20 (arg0 homed at 0x20, raw arg1 at 0x24, masked copy at 0x1C, ra at 0x14); plain u8/s32 arg1 forms give frame 0x18. Next step: try a local s32 copy of arg0 declared after the masked-copy local, then compare frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -26947,14 +26887,6 @@
   "score_after": 270
  },
  {
-  "function": "func_8031D0BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for session capacity before any compile). Saved best 455 (struct-field version, base=saved_best) stands. Target store order: sh 1@0xA4 first, then sh t8@0xA6, sh t7@0x9C, sh v0@0x98, sh v0@0x9A, floats 0x4C/0x48/0x44 from fv0, 0x64 from ft0, 0xA0 from ft1, 0x6C last. Next step: keep the straight-line struct-field form and reorder statements to match this store order, judged with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774377.125639,
-  "score_before": 455,
-  "score_after": 455
- },
- {
   "function": "func_803140D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for session capacity before any compile). Saved best 35 (base=saved_best) stands. Open blocker: target frame 0x20 (arg0 homed at 0x20, raw arg1 at 0x24, masked copy at 0x1C, ra at 0x14); plain u8/s32 arg1 forms give frame 0x18. Next step: try a local s32 copy of arg0 declared after the masked-copy local, and check the frame size with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -27450,14 +27382,6 @@
   "created_at": 1796775411.815884,
   "score_before": 270,
   "score_after": 270
- },
- {
-  "function": "func_8031D0BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; no compile this session. Saved best 455 (struct-field version) stands. Handoff from previous agent still applies: target store order is sh 1@0xA4 first, then sh t8@0xA6, sh t7@0x9C, sh v0@0x98, sh v0@0x9A, then floats 0x4C/0x48/0x44 from fv0, 0x64 from ft0, 0xA0 from ft1, 0x6C last. Next step: keep the straight-line struct-field version (base=saved_best) and reorder the statements to that store order with compile_patch/score_permutations; the do/while(0) wrapper in the current C is a leftover and should be removed if it does not change the code.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775416.7801752,
-  "score_before": 455,
-  "score_after": 455
  },
  {
   "function": "func_803140D8",
@@ -34727,14 +34651,6 @@
   "score_after": 270
  },
  {
-  "function": "func_8031D0BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best stays 455 (struct-field version, base=saved_best). The current candidate has a do-while(0 & ...) wrapper that is only a placeholder; it should be rewritten as straight-line stores. Target store order: sh 1@0xA4, sh 0x4@0xA6, sh 0x1FF@0x9C, sh 0x20@0x98, sh 0x20@0x9A, floats 0x4C/0x48/0x44 from fv0, 0x64 from ft0, 0xA0 from ft1, 0x6C last. Next step: straight-line stores in that order with the struct view, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798813.944587,
-  "score_before": 455,
-  "score_after": 455
- },
- {
   "function": "func_803140D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best stays 35 (base=saved_best). Open blocker: target frame is 0x20 (arg0 homed at 0x20, raw arg1 at 0x24, masked copy at 0x1C, ra at 0x14); plain u8/s32 arg1 forms give frame 0x18. Next step: add a local s32 copy of arg0 declared after the masked-copy local, then compile_and_diff and check the frame size in the 's' rows.",
   "by": "api-claude-haiku-5-5-20",
@@ -35177,14 +35093,6 @@
   "score_after": 270
  },
  {
-  "function": "func_8031D0BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for capacity). Inherits saved best 455. Next step: replace the do-while(0 & ...) placeholder with straight-line stores in the target order from the earlier handoff (sh 1@0xA4, sh 4@0xA6, sh 0x1FF@0x9C, sh 0x20@0x98, sh 0x20@0x9A, float stores 0x4C/0x48/0x44, 0xA0, 0x64, 0x6C), and declare D_803477C4/D_803477C8 as f32 in context so the draft compiles.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799998.3052459,
-  "score_before": 455,
-  "score_after": 455
- },
- {
   "function": "func_803140D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for capacity). Saved best 35 stands. Next step: follow the previous handoff: add a local s32 copy of arg0 declared after the masked-copy local so the frame becomes 0x20, then compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -35541,15 +35449,6 @@
   "created_at": 1796800900.85102,
   "score_before": 475,
   "score_after": 475
- },
- {
-  "function": "func_8031D0BC",
-  "text": "Not matched. Saved best stays 455 (struct-field do-while(0) version; use get_candidate(base=\"saved_best\")). This session's straight-line rewrite (A4,A6,9C,98,9A stores, then float stores 4C/48/44/A0, then D_803477C4 to 0x64 and D_803477C8 to 0x6C, field_0=0xE last) scored 875: wrong order. Target order from the diff: addiu t6,0xE; sh t6,0(a0) FIRST; then lui/lwc1 D_803477C4 (to 0x64); mtc1 of 0x41F00000 (=30.0f) for 0xA0; the 0x1FF/0x20/4/1 halfword stores come after. Next step: start from the saved best and reorder so field_0=0xE is the first statement and the float load of D_803477C4 is stored to 0x64 before the 0xA0 store; judge with compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800912.729963,
-  "score_before": 475,
-  "score_after": 475,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
  },
  {
   "function": "func_803140D8",
@@ -44561,15 +44460,6 @@
   "score_after": 270
  },
  {
-  "function": "func_8031D0BC",
-  "text": "Best 80 (96.9%) at revision d08163506e263e26a6d5: straight-line stores, field_0=0xE first, then c4=D_803477C4 load stored to field_64, then shorts (A4=1, A6=4, 9C=0x1FF, 98/9A=0x20), then 50.0f stores to 4C/48/44, A0=30.0f, 6C=D_803477C8. Remaining diff is pure register allocation: target float regs are 50.0 in f0, C4 in f4, 30.0 in f6, C8 in f8 (50.0 materialized first); mine has C4 in f0. Target int regs: A4 uses t9(=1), 9C uses t7(=0x1FF), A6 t8(=4), 98/9A v0(=0x20). Tried without gain: hoisting k50 local declaration (no effect), k50 used in stores, declaring int constants as locals (no effect), try_local_repairs families (none applicable). Next step: try making 50.0 the first float value created (e.g. store 50.0 to a local before the field_0 store, using a declaration that is consumed late) or reverse the creation order of the short-constant locals (0x1FF first, then 0x20, 4, 1).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796825707.796711,
-  "score_before": 475,
-  "score_after": 80,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
- },
- {
   "function": "func_803140D8",
   "text": "Best stays 35 (saved_best; the __repair_home1 = &arg1 form with unsigned long long arg1, which gives 0x18 frame and wrong a2 usage). Target frame is 0x20: ra at 0x14, arg0 home 0x20, arg1 (a1) home 0x24, masked andi t6 at 0x1C, 0x18 unused. Tried without success: s32 arg1 with address-taken home (score 139, frame still 0x18); extra s32 copy of arg0 after sp1C (35, frame 0x18); void **home0=&arg0 (35); s32 buf[2] (345). Next step: find a local arrangement that makes IDO allocate an 8-byte local block (e.g. a 0x8-aligned local or a double/long long local that is written but whose low word is the masked value at 0x1C), keeping arg1 as s32 in a1 with address taken so the home is at 0x24.",
   "by": "api-claude-haiku-5-5-20",
@@ -45664,5 +45554,115 @@
   "created_at": 1796830613.688521,
   "score_before": 105,
   "score_after": 105
+ },
+ {
+  "function": "func_8031D0BC",
+  "text": "Straight-line init like func_8031DE74; same constant/register-order problem. Target: floats first (50.0 via lui 0x4248/mtc1 $f0 used for 0x4C,0x48,0x44), then sh 0xE to offset 0, then lwc1 D_803477C4 (ft0) and mtc1 0x41F0 (30.0, ft1) before the v0=0x20, t7=0x1FF, t8=4, t9=1 constants. Store order: 0x00=0xE, 0xA4=1, 0xA6=4, 0x9C=0x1FF, 0x98=0x20, 0x9A=0x20, then float stores 0x4C,0x48,0x44, 0x64(=D_803477C4), 0xA0(=30.0), 0x6C(=D_803477C8). Best C (revision 39e8f9021862e8316023) scores 680; the earlier straight-line version scored 825. Remaining diff is the float-load and constant order. Next step: move the float constants (50.0f, 30.0f) into locals declared before the sh stores, or try_local_repairs on revision 39e8f9021862e8316023.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796592499.6407099,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
+ },
+ {
+  "function": "func_8031D0BC",
+  "text": "Not matched. Best saved 455 (the struct-field version in the brief, restore with get_candidate saved_best). Straight-line rewrite in target store order (0xE, A4=1, A6=4, 9C=0x1FF, 98/9A=0x20, float stores 4C/48/44 with 50.0, 64=D_803477C4, A0=30.0, 6C=D_803477C8) scores 680: the compiler loads the halfword constants in the wrong register order and puts the 0xE store first. Target: lui 0x4248 -> mtc1 $f0 is loaded before the integer constants; sh t6(0xE)@0 comes after the 0x20 constants. Next step: start from the 455 C and move only the float initialisers (50.0 block) to the top of the function, then check the integer constants' order with try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796673925.915325,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
+ },
+ {
+  "function": "func_8031D0BC",
+  "text": "Not matched. Saved best 455 (struct-field version; restore with saved_best). Straight-line rewrite in the target's store order scored 805 this time (680 earlier): the compiler schedules the constant loads (lui 0x4248 -> mtc1 f0 for 50.0, 0xE, D_803477C4 lwc1, 0x41F0 -> f6 for 30.0) differently and the 0x20 constant goes to v0 first. Target order: 50.0 float first, then sh 0xE at offset 0, then float 0x64 from D_803477C4, then the 0x20/0x1FF/4/1 halfword stores, 0xA0 30.0 and 0x6C from D_803477C8. Next step: declare the 50.0 value as a local f32 and store the halfword constants in the target's order (0x0, 0xA4, 0xA6, 0x9C, 0x98, 0x9A), checking whether the float 50.0 is hoisted first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675526.932215,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
+ },
+ {
+  "function": "func_8031D0BC",
+  "text": "Not matched. Keep saved best 455 (struct-field version; get_candidate saved_best). One straight-line rewrite in target order today scored 1270 (worse): IDO scheduled the 0x41F0 float constant and the 0xE store out of target order, and the sb of 1 was emitted instead of sh of 0x1FF to 0xA4. Both straight-line rewrites so far (680/805/1270) lost to the struct-field form. Target order: lui 0x4248/mtc1 f0 (50.0) first, then sh 0xE at offset 0, then the D_803477C4 lwc1 and 0x41F0 for 30.0 into f6, halfword constants 0x1FF/4/1/0x20 in later registers, final float store to 0x6C. Next step: start from saved_best and reorder only the first three statements (float 50.0 first) and check the sh 0x1FF / sb 1 pairing at offsets 0x9C and 0xA4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677522.431516,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
+ },
+ {
+  "function": "func_8031D0BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this claim, so I'm leaving the prior handoff standing. Saved best 455 is the struct-field version (restore with get_candidate base=saved_best). The target stores in order: sh 1@A4 (addiu t9,zero,1 first), sh t8@A6, sh t7@9C, sh v0@98, sh v0@9A, then floats: 4C, 48, 44 from fv0; 64 from ft0; A0 from ft1; lwc1 D_803477C8 then swc1 @6C. Constants load: t9=1, t8, t7, v0=0x20 before the float block. Next step: compare the struct-field form's store order against this list before trying more straight-line rewrites, because straight-line forms already lost (680 to 1270).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796679081.810647,
+  "score_before": 455,
+  "score_after": 455
+ },
+ {
+  "function": "func_8031D0BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; session budget nearly used. Keep the saved best 455 (struct-field version; get_candidate base=saved_best). Prior handoff stands: target store order is sh 1@A4 first, then sh t8@A6, sh t7@9C, sh v0@98, sh v0@9A, floats 4C/48/44 from fv0, 64 from ft0, A0 from ft1, and 6C last. Straight-line rewrites (680/805/1270) lost to the struct-field form. Next step: keep the struct-field form and reorder only the float constant loads (lui 0x4248 / mtc1 for 50.0f) with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681156.246312,
+  "score_before": 455,
+  "score_after": 455
+ },
+ {
+  "function": "func_8031D0BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: I claimed it and stopped for session capacity before any compile. Saved best 455 (struct-field version, get_candidate base=saved_best) stays. Existing handoff stands: target store order is sh 1@A4 first, then sh t8@A6, sh t7@9C, sh v0@98, sh v0@9A, then floats 4C/48/44 from fv0, 64 from ft0, A0 from ft1, 6C last. Next step: compile the struct-field C with the stores reordered to that sequence, and note that the D_803477C4/D_803477C8 externs must be declared as f32 (they are undefined in the draft).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796772274.480555,
+  "score_before": 455,
+  "score_after": 455
+ },
+ {
+  "function": "func_8031D0BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for session capacity before any compile). Saved best 455 (struct-field version, base=saved_best) stands. Target store order: sh 1@0xA4 first, then sh t8@0xA6, sh t7@0x9C, sh v0@0x98, sh v0@0x9A, floats 0x4C/0x48/0x44 from fv0, 0x64 from ft0, 0xA0 from ft1, 0x6C last. Next step: keep the straight-line struct-field form and reorder statements to match this store order, judged with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774377.125639,
+  "score_before": 455,
+  "score_after": 455
+ },
+ {
+  "function": "func_8031D0BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; no compile this session. Saved best 455 (struct-field version) stands. Handoff from previous agent still applies: target store order is sh 1@0xA4 first, then sh t8@0xA6, sh t7@0x9C, sh v0@0x98, sh v0@0x9A, then floats 0x4C/0x48/0x44 from fv0, 0x64 from ft0, 0xA0 from ft1, 0x6C last. Next step: keep the straight-line struct-field version (base=saved_best) and reorder the statements to that store order with compile_patch/score_permutations; the do/while(0) wrapper in the current C is a leftover and should be removed if it does not change the code.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775416.7801752,
+  "score_before": 455,
+  "score_after": 455
+ },
+ {
+  "function": "func_8031D0BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best stays 455 (struct-field version, base=saved_best). The current candidate has a do-while(0 & ...) wrapper that is only a placeholder; it should be rewritten as straight-line stores. Target store order: sh 1@0xA4, sh 0x4@0xA6, sh 0x1FF@0x9C, sh 0x20@0x98, sh 0x20@0x9A, floats 0x4C/0x48/0x44 from fv0, 0x64 from ft0, 0xA0 from ft1, 0x6C last. Next step: straight-line stores in that order with the struct view, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798813.944587,
+  "score_before": 455,
+  "score_after": 455
+ },
+ {
+  "function": "func_8031D0BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for capacity). Inherits saved best 455. Next step: replace the do-while(0 & ...) placeholder with straight-line stores in the target order from the earlier handoff (sh 1@0xA4, sh 4@0xA6, sh 0x1FF@0x9C, sh 0x20@0x98, sh 0x20@0x9A, float stores 0x4C/0x48/0x44, 0xA0, 0x64, 0x6C), and declare D_803477C4/D_803477C8 as f32 in context so the draft compiles.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799998.3052459,
+  "score_before": 455,
+  "score_after": 455
+ },
+ {
+  "function": "func_8031D0BC",
+  "text": "Not matched. Saved best stays 455 (struct-field do-while(0) version; use get_candidate(base=\"saved_best\")). This session's straight-line rewrite (A4,A6,9C,98,9A stores, then float stores 4C/48/44/A0, then D_803477C4 to 0x64 and D_803477C8 to 0x6C, field_0=0xE last) scored 875: wrong order. Target order from the diff: addiu t6,0xE; sh t6,0(a0) FIRST; then lui/lwc1 D_803477C4 (to 0x64); mtc1 of 0x41F00000 (=30.0f) for 0xA0; the 0x1FF/0x20/4/1 halfword stores come after. Next step: start from the saved best and reorder so field_0=0xE is the first statement and the float load of D_803477C4 is stored to 0x64 before the 0xA0 store; judge with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800912.729963,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
+ },
+ {
+  "function": "func_8031D0BC",
+  "text": "Best 80 (96.9%) at revision d08163506e263e26a6d5: straight-line stores, field_0=0xE first, then c4=D_803477C4 load stored to field_64, then shorts (A4=1, A6=4, 9C=0x1FF, 98/9A=0x20), then 50.0f stores to 4C/48/44, A0=30.0f, 6C=D_803477C8. Remaining diff is pure register allocation: target float regs are 50.0 in f0, C4 in f4, 30.0 in f6, C8 in f8 (50.0 materialized first); mine has C4 in f0. Target int regs: A4 uses t9(=1), 9C uses t7(=0x1FF), A6 t8(=4), 98/9A v0(=0x20). Tried without gain: hoisting k50 local declaration (no effect), k50 used in stores, declaring int constants as locals (no effect), try_local_repairs families (none applicable). Next step: try making 50.0 the first float value created (e.g. store 50.0 to a local before the field_0 store, using a declaration that is consumed late) or reverse the creation order of the short-constant locals (0x1FF first, then 0x20, 4, 1).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796825707.796711,
+  "score_before": 475,
+  "score_after": 80,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a9c89c68e7e273089847f99897ddc99c8ff2ba57c9aaca177c01382c93ef318"
  }
 ]
