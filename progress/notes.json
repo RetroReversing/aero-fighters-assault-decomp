@@ -13190,14 +13190,6 @@
   "score_after": 11503
  },
  {
-  "function": "func_802B02B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget is used up. The draft references 14 data symbols (D_80340F24..D_80340F8C, f32 thresholds) that are undefined in the compile, so the first step is to declare them as f32 externs (they are already declared at the top, but the compile reported D_80340F7C/F84/F8C undefined: check that the extern block is in the compiled source). The draft's chain of range tests is a cascade of if/else-if with goto block_73; the target probably compiles it to a monotone sequence of compares. Next step: fix the undefined extern names, compile, and diff. Also check the 1492-byte claimed size against the draft: the draft is much smaller, so the extent may be wrong.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658518.936307,
-  "score_before": 740,
-  "score_after": 740
- },
- {
   "function": "func_8028B1F8",
   "text": "Best candidate ee2d374b53f9b3791f45 scores 2166 (was 2770 at 94476bef; the change removed the block-local `f32 sp3C` and used var_fv1 directly). Remaining diff is a frame-size mismatch: target frame 0xB0, ours 0xC8 (24 bytes extra). Target layout: outgoing args 0x10-0x1B, s0 at 0x28, ra at 0x2C, scalar floats sp4C..sp6C at 0x4C-0x6F, sp70[16] at 0x70-0xAF; target has no references to 0x30-0x4B. Ours shifts everything by +0x18 (scalars at 0x64, array at 0x88). Tried: adding unused f32 pad[6] (no change, unused locals not allocated); removing individual float temps from the top declaration (compile errors, since they are used). Untested next step: find which local(s) are spilled in ours but kept in registers in the target, e.g. make temp_fa1/temp_ft5/temp_fv0 block-scoped inside their branches, or check whether temp_v0/temp pointer spill is responsible. Rest of the body is register/order level after frame fix.",
   "by": "api-claude-haiku-5-5-20",
@@ -33221,14 +33213,6 @@
   "score_after": 6801
  },
  {
-  "function": "func_802B02B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget is nearly spent. The m2c draft references f32 thresholds D_80340F24..D_80340F8C; declare them as extern f32 (D_80340F7C/F84/F8C are the undefined ones in the compile). The chain of range checks is a float lookup that probably needs a cleaner if/else structure matching the target's compare order. Next step: fix the extern block, compile, then compare the branch order against get_assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796796370.2631118,
-  "score_before": 685,
-  "score_after": 685
- },
- {
   "function": "func_8028B1F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this session (effort budget nearly spent). Handed off from the previous agent: best candidate ee2d374b53f9b3791f45 scores 2166. Remaining diff is the frame size: target 0xB0, ours 0xC8. Target layout: outgoing args 0x10-0x1B, s0 at 0x28, ra at 0x2C, scalar floats sp4C..sp6C at 0x4C-0x6F, sp70[16] at 0x70-0xAF, no references to 0x30-0x4B. Next step: remove the extra 24 bytes of locals (the do-while(0) block and the temp/var_fv1 locals) so the frame drops to 0xB0, then recheck the call order.",
   "by": "api-claude-haiku-5-5-20",
@@ -42741,14 +42725,6 @@
   "score_after": 6801
  },
  {
-  "function": "func_802B02B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session (turn budget nearly used). The saved draft references D_80340F7C/F84/F8C as undefined; the extern block at the top of the candidate declares them, so the compile error is in the stale draft. Structure is a float range lookup returning two u8 indices (var_v0 and var_v1 written to *arg2/*arg3). Compare-order matters: the target checks thresholds in ascending order with the same comparisons as the data table. Next step: compile the candidate once, read the first mismatch, and check whether the branch order (the if/else chain versus the goto block_73 ladder) matches the target's bltz/c.lt.s sequence before fixing constants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796821156.46693,
-  "score_before": 685,
-  "score_after": 685
- },
- {
   "function": "func_8028B1F8",
   "text": "Compiled ccfbd7d45f2de4d76cb3 this session: score 1342 (historical 2166 candidate ee2d374b53f9b3791f45 not re-checked). Two local branch-orientation variants: 1566 and 4191, both worse. Remaining mismatch: frame 0xB0 target vs 0xC8 candidate; 148 differing rows (81 register, 37 stack). Effort budget limited, so no further hand rewrite. Next step: rebuild the sp layout from the target (outgoing args 0x10-0x1B, s0 at 0x28, ra at 0x2C, floats 0x4C-0x6F, sp70[16] at 0x70-0xAF) with a single frame struct, so the candidate frame drops by 0x18.",
   "by": "api-claude-haiku-5-5-20",
@@ -45933,5 +45909,45 @@
   "created_at": 1796864746.559005,
   "score_before": 10290,
   "score_after": 10290
+ },
+ {
+  "function": "func_802B02B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget is used up. The draft references 14 data symbols (D_80340F24..D_80340F8C, f32 thresholds) that are undefined in the compile, so the first step is to declare them as f32 externs (they are already declared at the top, but the compile reported D_80340F7C/F84/F8C undefined: check that the extern block is in the compiled source). The draft's chain of range tests is a cascade of if/else-if with goto block_73; the target probably compiles it to a monotone sequence of compares. Next step: fix the undefined extern names, compile, and diff. Also check the 1492-byte claimed size against the draft: the draft is much smaller, so the extent may be wrong.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658518.936307,
+  "score_before": 740,
+  "score_after": 740
+ },
+ {
+  "function": "func_802B02B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget is nearly spent. The m2c draft references f32 thresholds D_80340F24..D_80340F8C; declare them as extern f32 (D_80340F7C/F84/F8C are the undefined ones in the compile). The chain of range checks is a float lookup that probably needs a cleaner if/else structure matching the target's compare order. Next step: fix the extern block, compile, then compare the branch order against get_assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796796370.2631118,
+  "score_before": 685,
+  "score_after": 685
+ },
+ {
+  "function": "func_802B02B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session (turn budget nearly used). The saved draft references D_80340F7C/F84/F8C as undefined; the extern block at the top of the candidate declares them, so the compile error is in the stale draft. Structure is a float range lookup returning two u8 indices (var_v0 and var_v1 written to *arg2/*arg3). Compare-order matters: the target checks thresholds in ascending order with the same comparisons as the data table. Next step: compile the candidate once, read the first mismatch, and check whether the branch order (the if/else chain versus the goto block_73 ladder) matches the target's bltz/c.lt.s sequence before fixing constants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796821156.46693,
+  "score_before": 685,
+  "score_after": 685
+ },
+ {
+  "function": "func_802B02B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session (effort budget nearly spent). The saved draft references D_80340F7C/F84/F8C, which the extern block already declares as f32, so the compile error is in the stale draft: check the extern list is included in the compiled source. Structure is a float range lookup writing two u8 indices to *arg2/*arg3; the goto-based tail needs a clean if/else chain that matches the target's compare order. Next step: compile the draft with the extern block included, then compare the branch order against get_assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849176.7651808,
+  "score_before": 685,
+  "score_after": 685
+ },
+ {
+  "function": "func_802B02B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released without compile). The saved draft's compile error (\"D_80340F7C undefined\") comes from a missing extern block in the compiled source; the extern list in the candidate declares D_80340F24..F8C as f32, so include it. Structure: a float range lookup writing two u8 indices to *arg2/*arg3. Next step: compile with the extern block included, then compare the branch order against the target (the goto block_73 chain).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796865194.752715,
+  "score_before": 685,
+  "score_after": 685
  }
 ]
