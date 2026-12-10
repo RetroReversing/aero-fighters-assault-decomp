@@ -58,7 +58,7 @@ int func_80229CD4(void *arg0, f32 arg1, u8 arg2)
         sp20[1] = (temp_fv0 * (*((f32 *) (((char *) arg0) + 4)))) + ((*((f32 *) (((char *) arg0) + 0x14))) * sp6C);
         sp20[2] = (temp_fv0 * (*((f32 *) (((char *) arg0) + 8)))) + ((*((f32 *) (((char *) arg0) + 0x18))) * sp6C);
         sp20[3] = (temp_fv0 * (*((f32 *) (((char *) arg0) + 0xC)))) + ((*((f32 *) (((char *) arg0) + 0x1C))) * sp6C);
-        sp20[4] = ((*((f32 *) (((char *) arg0) + 0x10))) * temp_fv0) - ((*((f32 *) (((char *) arg0) + 0))) * sp6C);
+        sp20[4] = (temp_fv0 * (*((f32 *) (((char *) arg0) + 0x10)))) - ((*((f32 *) (((char *) arg0) + 0))) * sp6C);
         sp20[5] = (temp_fv0 * (*((f32 *) (((char *) arg0) + 0x14)))) - ((*((f32 *) (((char *) arg0) + 4))) * sp6C);
         sp20[6] = (temp_fv0 * (*((f32 *) (((char *) arg0) + 0x18)))) - ((*((f32 *) (((char *) arg0) + 8))) * sp6C);
         sp20[7] = (temp_fv0 * (*((f32 *) (((char *) arg0) + 0x1C)))) - ((*((f32 *) (((char *) arg0) + 0xC))) * sp6C);

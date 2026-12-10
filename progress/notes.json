@@ -6719,14 +6719,6 @@
   "score_after": 9
  },
  {
-  "function": "func_80229CD4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8267 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 21206 under its own settings (the saved C: 652); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473798.934651,
-  "score_before": 652,
-  "score_after": 8267
- },
- {
   "function": "func_8021B6D4",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1580 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2661 under its own settings (the saved C: 657); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -12655,15 +12647,6 @@
   "created_at": 1796657216.472749,
   "score_before": 17861,
   "score_after": 17861
- },
- {
-  "function": "func_80229CD4",
-  "text": "Best stays the saved 652 (restored revision d634094659c1e849f3f0 is the one with the 0x78/0x79/0x7A switch). I tried a simplified 2-case rewrite (revision 3abf77586a7afd7e9e86): it scored 16314 and emits only 102 of 255 instructions, so it is a stub, not a lead. Observed: the target frame is 0x70, my frame is 0x68, so the locals are 8 bytes short (sp20[16] plus the f32 sp6C and the saved args). The target also stores the arg2 byte at 0x7B and reloads it, so the switch variable lives in the frame. Next step: start from the saved 652 C, keep the 0x79 and 0x7A arms, and add an 8-byte spare local (or move sp6C into the frame after sp20) to get the 0x70 frame before tuning the arms.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657226.33534,
-  "score_before": 652,
-  "score_after": 652,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cfb165f8b3eb8c79f54a531d8715cad6f445017c1c5c4ba7be3cc2ffe6be469d"
  },
  {
   "function": "func_80313950",
@@ -32715,14 +32698,6 @@
   "score_after": 9062
  },
  {
-  "function": "func_80229CD4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; no compile made by me. Inherited saved best is 652 (rev d634094659c1e849f3f0, with the 0x78/0x79/0x7A switch that builds sp20[16] as a 4x4 matrix via copy_matrix). Target frame 0x70 vs ours 0x68, so the locals are 8 bytes short. Next step: keep the saved-best switch and add 8 bytes of local storage (e.g. an extra s32 local or a larger temp) before checking the sp20 offset; the (arg0 - (-0x28)) spelling in the 0x78 case should be normalised to +0x28 (check that it still compiles to the same lw offset). Also, D_80253ED4 is undefined in the current candidate and needs set_global_type or a proper extern.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794361.255883,
-  "score_before": 482,
-  "score_after": 482
- },
- {
   "function": "func_80244C38",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match; ending this session for budget. The machine draft (rev ae17f24ee3ecbd4f1665) does not compile: '==' between char* and &sp9C/&sp7C (use (s32) casts), and the loops are goto-heavy. It is a compare-and-retry routine: calls func_802456A0, func_80245710 and func_80246660 with a 0x7C-byte buffer, XORs a 0x7D.. range, and compares two 0x20-byte blocks. Next step: rewrite with the (s32) pointer compares, then compare the sp7C/sp9C frame size (0x9C vs target) with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -42277,15 +42252,6 @@
   "score_after": 9062
  },
  {
-  "function": "func_80229CD4",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 13; 60 differing rows (5 register, 51 stack, 4 operand; advisory).\nTarget: swc1 $f0, 0x6c($sp)\nCandidate: swc1 $f0, 0x20($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lwc1 $f12, 0x74($sp)\n  = jal func_8022AC20\ns T: swc1 $f0, 0x6c($sp) | C: swc1 $f0, 0x20($sp)\n  = lbu $v0, 0x7b($sp)\n  = addiu $at, $zero, 0x78\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 65 (rev 2b687551b55e679d166c): 0x7A/0x79/0x78 switch with copy_matrix, `s32 pad[2]` local gives frame 0x70 (matches). Reordering sp20[9..11] lines to 9,10,11 in case 0x79 gave the big win (107->65). Remaining diffs: in case 0x7A, sp20[5..7] load order (target loads arg0+0x18 first, mul uses $f2 for temp not $f0); reversing sp20[5..7] order gave 107 (worse); sp20[5]/[6] swap gave 116. try_local_repairs on 65 found nothing useful. Next step: try reordering the 0x7A sp20[0..3] lines or the 0x78 case analogously to 9,10,11 order (ascending index) and check the f2/f0 temp register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819371.648704,
-  "score_before": 482,
-  "score_after": 65,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cfb165f8b3eb8c79f54a531d8715cad6f445017c1c5c4ba7be3cc2ffe6be469d"
- },
- {
   "function": "func_80244C38",
   "text": "Not matched. The m2c draft (rev ae17f24ee3ecbd4f1665) has `==` between char* and &sp9C/&sp7C, which does not compile; I tried a cleaned rewrite (dropped the M2C_FIELD macro block by mistake, so it failed with syntax errors, rev bd4677d24be1169ec62f). Nothing measured. The function is a goto-heavy compare-and-retry loop (calls func_802456A0, func_80245710, func_80246660, func_80244B3C, func_80238B80) with a 0x9C-byte stack layout. Next step: keep the M2C_DEFINES header, use (u32) casts for every pointer compare against &sp7C/&sp9C/&sp50, compile once to get a baseline score, then fix the frame size (sp9C, sp7D, sp7C, sp5C, sp50, sp48[4]) before control flow.",
   "by": "api-claude-haiku-5-5-20",
@@ -45833,5 +45799,56 @@
   "created_at": 1796873045.089298,
   "score_before": 488,
   "score_after": 488
+ },
+ {
+  "function": "func_80229CD4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8267 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 21206 under its own settings (the saved C: 652); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473798.934651,
+  "score_before": 652,
+  "score_after": 8267
+ },
+ {
+  "function": "func_80229CD4",
+  "text": "Best stays the saved 652 (restored revision d634094659c1e849f3f0 is the one with the 0x78/0x79/0x7A switch). I tried a simplified 2-case rewrite (revision 3abf77586a7afd7e9e86): it scored 16314 and emits only 102 of 255 instructions, so it is a stub, not a lead. Observed: the target frame is 0x70, my frame is 0x68, so the locals are 8 bytes short (sp20[16] plus the f32 sp6C and the saved args). The target also stores the arg2 byte at 0x7B and reloads it, so the switch variable lives in the frame. Next step: start from the saved 652 C, keep the 0x79 and 0x7A arms, and add an 8-byte spare local (or move sp6C into the frame after sp20) to get the 0x70 frame before tuning the arms.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657226.33534,
+  "score_before": 652,
+  "score_after": 652,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cfb165f8b3eb8c79f54a531d8715cad6f445017c1c5c4ba7be3cc2ffe6be469d"
+ },
+ {
+  "function": "func_80229CD4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; no compile made by me. Inherited saved best is 652 (rev d634094659c1e849f3f0, with the 0x78/0x79/0x7A switch that builds sp20[16] as a 4x4 matrix via copy_matrix). Target frame 0x70 vs ours 0x68, so the locals are 8 bytes short. Next step: keep the saved-best switch and add 8 bytes of local storage (e.g. an extra s32 local or a larger temp) before checking the sp20 offset; the (arg0 - (-0x28)) spelling in the 0x78 case should be normalised to +0x28 (check that it still compiles to the same lw offset). Also, D_80253ED4 is undefined in the current candidate and needs set_global_type or a proper extern.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794361.255883,
+  "score_before": 482,
+  "score_after": 482
+ },
+ {
+  "function": "func_80229CD4",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 13; 60 differing rows (5 register, 51 stack, 4 operand; advisory).\nTarget: swc1 $f0, 0x6c($sp)\nCandidate: swc1 $f0, 0x20($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lwc1 $f12, 0x74($sp)\n  = jal func_8022AC20\ns T: swc1 $f0, 0x6c($sp) | C: swc1 $f0, 0x20($sp)\n  = lbu $v0, 0x7b($sp)\n  = addiu $at, $zero, 0x78\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 65 (rev 2b687551b55e679d166c): 0x7A/0x79/0x78 switch with copy_matrix, `s32 pad[2]` local gives frame 0x70 (matches). Reordering sp20[9..11] lines to 9,10,11 in case 0x79 gave the big win (107->65). Remaining diffs: in case 0x7A, sp20[5..7] load order (target loads arg0+0x18 first, mul uses $f2 for temp not $f0); reversing sp20[5..7] order gave 107 (worse); sp20[5]/[6] swap gave 116. try_local_repairs on 65 found nothing useful. Next step: try reordering the 0x7A sp20[0..3] lines or the 0x78 case analogously to 9,10,11 order (ascending index) and check the f2/f0 temp register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819371.648704,
+  "score_before": 482,
+  "score_after": 65,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cfb165f8b3eb8c79f54a531d8715cad6f445017c1c5c4ba7be3cc2ffe6be469d"
+ },
+ {
+  "function": "func_80229CD4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session (budget). Use the saved best (652, revision d634094659c1e849f3f0, with the 0x78/0x79/0x7A switch building sp20[16] as a 4x4 matrix via copy_matrix), not the m2c draft (which references undefined D_80253ED4 and scores 482). Target frame is 0x70 and ours is 0x68, so the locals are 8 bytes short. Next step: add 8 bytes of local storage to the saved best (e.g. an extra s32 pad[2] before sp20 or after it) and check the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847945.681109,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_80229CD4",
+  "text": "Near match at score 5 (revision be22daa1d4702df30fcf). Frame and stack layout now match. The fix was declaring `s32 pad[2];` right after `f32 sp6C;` (not after sp20). One remaining difference: instruction 202, in the case 0x7A line `sp20[7] = (temp_fv0 * (*((f32*)(arg0+0x1C)))) - ((*((f32*)(arg0+0xC))) * sp6C);`. Target is `mul.s $f10,$f0,$f16`, ours is `mul.s $f10,$f16,$f0`. Tried and judged: swapping to `(load * temp_fv0)` (10), `(sp6C * load)` on the second product (score 5, no change), `+ (-(...))` (5), `+ 0.0f` (5), try_local_repairs families (all worse: pad/switch layout changes 54 to 10955). Next step: change which float is loaded first, e.g. load `temp_fv0` after the other products, or move the sp20[7] statement to after sp20[6] in the source (statement order), and check whether the other case's sp20[3] line uses the same operand order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796862830.516802,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cfb165f8b3eb8c79f54a531d8715cad6f445017c1c5c4ba7be3cc2ffe6be469d"
  }
 ]
