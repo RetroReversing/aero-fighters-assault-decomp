@@ -13017,14 +13017,6 @@
   "score_after": 22961
  },
  {
-  "function": "func_80307E18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started (session effort budget nearly used). Draft is 1444 bytes: a switch on arg3 with about 15 cases, each calling func_80316B10 with a timing constant or a struct field, then updating f32 fields at 0x42C..0x468 and a state word at 0x46C, then a shared tail on 0x4C and 0x470. Next step: compile the draft once, then check the switch jump table shape (case-count dummies may be needed) and the shared-tail code.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658145.406527,
-  "score_before": 12938,
-  "score_after": 12938
- },
- {
   "function": "func_802FD728",
   "text": "Best 610 (98.1%, 40 diff rows, all register/order). Target keeps the temp (arg0+0x414) in s0 and arg0 in s4 (move $s4,$a0 first); mine puts temp in s3 and saves s0 for another value, so the diff is a register-assignment swap. Tried, all still 610: reordering var_s3/var_s2/var_s1 declarations, moving var_s3=0 assignment, declaration_order family, a separate `u8 *var_s4 = arg0` copy used in the final call (it did not change the allocation). Next step: try making arg0's use count higher than the temp's (e.g. read *(s32*)(arg0+0x14) earlier, or a second copy of arg0 that is live across the vtable calls), or replace temp_s0 with direct arg0+0x414 expressions in the first 11 calls and see whether IDO still allocates a temp to s0.",
   "by": "api-claude-haiku-5-5-20",
@@ -33062,14 +33054,6 @@
   "score_after": 22961
  },
  {
-  "function": "func_80307E18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). Not compiled by me. Draft: switch(arg3) with ~15 cases, each calling func_80316B10 (returns f32) with a timing constant or a struct field, then subtracting that from f32 fields at 0x420..0x46C and setting a state word at 0x46C, then a shared tail on 0x4C and 0x470. The saved best (12244 under ido-7.1 -O3 profile, 12263 own) uses do{do{}while(0)} wrappers that reproduce the subtract statements. Next step: compile the saved best once to get the frame size and first mismatch; then check the switch's jump table (case count and dummy cases) against the target's sltiu immediate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795611.743616,
-  "score_before": 12263,
-  "score_after": 12263
- },
- {
   "function": "func_802FD728",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). Saved best 405 (rev b4657501a0f6fa260292 is the current draft, scores 610 under its own profile). Remaining diff is register-only: target keeps arg0+0x414 in s0 and arg0 in s4. Next step: try moving `var_s2 = arg0` ahead of `temp_s0 = arg0 + 0x414` at the top, or declare var_s4 = arg0 before temp_s0 so IDO allocates s4 first; judge with compile_patch.",
   "by": "api-claude-haiku-5-5-20",
@@ -42594,14 +42578,6 @@
   "score_after": 22961
  },
  {
-  "function": "func_80307E18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). The draft is a 15-case switch on arg3; each case calls func_80316B10(arg2, arg1, arg0, timing_or_field, arg2, arg1), subtracts the result from an f32 field, and sets the state word at 0x46C; a shared tail updates 0x4C and 0x470. The 0x46C writes and the repeated do{do{}while(0)} wrappers are the m2c noise to strip. The -O3 variant scored 12244 (saved 12263), so the profile is not the issue. Next step: compile once and check the first mismatch in the switch jump table (jtbl dispatch vs compare chain, as in proposal 51539607566) before touching the case bodies.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820833.7109919,
-  "score_before": 12263,
-  "score_after": 12263
- },
- {
   "function": "func_802FD728",
   "text": "Still 405 (98.7%), not matched. Tried the suggested change: `var_s2 = arg0;` before `temp_s0 = arg0 + 0x414;` (rev 22001ec6123e6f8c62eb). It kept 405 but did not improve, and the diff is still register-only: the target keeps arg0+0x414 in s0 and arg0 in s4 (move $s4,$a0 at the top; spill order sw s0@0x28, s1@0x2c, s2@0x30, s3@0x34, s4@0x38). The draft puts the temp in s3. Next step: test a var_s4 declared as `u8 *var_s4 = arg0;` used for the loop pointer, with temp_s0 declared before var_s3 so it allocates to s0.",
   "by": "api-claude-haiku-5-5-20",
@@ -45916,5 +45892,46 @@
   "created_at": 1796874872.597554,
   "score_before": 3,
   "score_after": 3
+ },
+ {
+  "function": "func_80307E18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started (session effort budget nearly used). Draft is 1444 bytes: a switch on arg3 with about 15 cases, each calling func_80316B10 with a timing constant or a struct field, then updating f32 fields at 0x42C..0x468 and a state word at 0x46C, then a shared tail on 0x4C and 0x470. Next step: compile the draft once, then check the switch jump table shape (case-count dummies may be needed) and the shared-tail code.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658145.406527,
+  "score_before": 12938,
+  "score_after": 12938
+ },
+ {
+  "function": "func_80307E18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). Not compiled by me. Draft: switch(arg3) with ~15 cases, each calling func_80316B10 (returns f32) with a timing constant or a struct field, then subtracting that from f32 fields at 0x420..0x46C and setting a state word at 0x46C, then a shared tail on 0x4C and 0x470. The saved best (12244 under ido-7.1 -O3 profile, 12263 own) uses do{do{}while(0)} wrappers that reproduce the subtract statements. Next step: compile the saved best once to get the frame size and first mismatch; then check the switch's jump table (case count and dummy cases) against the target's sltiu immediate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795611.743616,
+  "score_before": 12263,
+  "score_after": 12263
+ },
+ {
+  "function": "func_80307E18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). The draft is a 15-case switch on arg3; each case calls func_80316B10(arg2, arg1, arg0, timing_or_field, arg2, arg1), subtracts the result from an f32 field, and sets the state word at 0x46C; a shared tail updates 0x4C and 0x470. The 0x46C writes and the repeated do{do{}while(0)} wrappers are the m2c noise to strip. The -O3 variant scored 12244 (saved 12263), so the profile is not the issue. Next step: compile once and check the first mismatch in the switch jump table (jtbl dispatch vs compare chain, as in proposal 51539607566) before touching the case bodies.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820833.7109919,
+  "score_before": 12263,
+  "score_after": 12263
+ },
+ {
+  "function": "func_80307E18",
+  "text": "Best now 10290 (rev a03379d9822fe979f0c3): changed the signature to (void *arg0, f32 arg1, f32 arg2, s32 arg3) and the callee prototype to f32 func_80316B10(f32, f32, void *, f32, f32, f32); that took 11804 to 10290. Still open: the target's frame is 0x28 with only s0 saved, and each call looks like arg0 in a0 (move $a0,$s0), then mfc1 $a2,$f12 / mfc1 $a3,$f14 (arg2 and arg1 bits), with the timing float stored at 0x10(sp) and the 0x454/0x458 field loads as the 5th arg. Mine still uses a $a2=s0 layout, so the callee prototype is wrong. Next step: change the prototype to f32 func_80316B10(void *, s32, f32, f32, f32, s32), keep arg0 first, and rewrite the calls to pass (arg0, <s32 a1>, arg2, arg1, timing, ...) so that a0 = arg0. The frame size (0x28 vs 0x30) and the s0/s1 choice follow from that. Repair families spill_normalization and stack_padding are not tried yet.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848754.8042119,
+  "score_before": 16798,
+  "score_after": 10290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b77676a49c5a2e85b7ef2dde54b8271546c61c6bcaa218d9fa93b7ecc6da5f48"
+ },
+ {
+  "function": "func_80307E18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted with a compile this session; ending to stay within budget. Start from the saved best a03379d9822fe979f0c3 (10290). Remaining issue per the earlier handoff: target frame is 0x28 with only s0 saved; each call passes arg0 in a0 (move $a0,$s0), then mfc1 $a2,$f12 / mfc1 $a3,$f14 (arg2 and arg1 bit patterns), so the func_80316B10 prototype/argument types still differ. Next step: compile the saved best once, then check whether the 15-case switch compiles to a jump table (add dummy cases if the target uses a sltiu-bounded table) and fix the func_80316B10 f32 argument order before the field updates.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864746.559005,
+  "score_before": 10290,
+  "score_after": 10290
  }
 ]
