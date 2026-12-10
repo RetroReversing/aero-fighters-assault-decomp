@@ -12207,15 +12207,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c1e5868a5edc045b15c370f5369ea3d35c5a55afa68af786c13751179a1698f9"
  },
  {
-  "function": "func_802ECEC8",
-  "text": "Not worked on in depth. Same family as func_802ED2B8 / func_802EC6F8 / func_802ECAD8 (machine draft, frame 0x78, math_mtx4Identity(sp+0x30), 9-arg func_8021F35C calls, update_rgba sequence). This one's draft has the sp73 volatile byte before func_8022B460, and the D_803284F0 / D_80328514 / D_80348B88 externs undefined in the compile. My stub compile here is not kept. Next step: restore saved_best and write one shared fix for the family (the 4-call func_8021F35C sequence and the 0xD5/0x70 call), then check each function's data-table guard.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796656043.81797,
-  "score_before": 848,
-  "score_after": 848,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:083eea8db2c4507b87fc3ef2d73c46c788c6b725885446788eda2a29a4630b24"
- },
- {
   "function": "func_802D0154",
   "text": "Not worked on in depth. Saved best (372) is the full switch over arg2 (0x78/0x79/0x7A) building a 4x4 matrix sp20 from arg0 (f32 pairs at 0x00..0x3C) with sp6C = func_803003A4(arg1, arg1) and temp_fv0 = func_803003A4(arg1 + D_80342A6C, arg1), then copy_matrix(arg0, sp20). Frame 0x70; sp20 at 0x20. Flags check: project flags (-O2) score 512 vs -O1 35725, so the flags are right. My stub compile here is not kept. Next step: restore saved_best; keep its switch structure and fix the shared-subexpression order (the mul.s/add.s register pattern) and the saved-argument stack slots (0x74 holds sp6C, a0 at 0x70).",
   "by": "api-claude-haiku-5-5-20",
@@ -32250,15 +32241,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c1e5868a5edc045b15c370f5369ea3d35c5a55afa68af786c13751179a1698f9"
  },
  {
-  "function": "func_802ECEC8",
-  "text": "Best 2557 at candidate 8f9a3bec58dac543f978 (sibling of func_802ECAD8, which is at 813). Same template: sp30 buffer for math_mtx4Identity/func_8022A848, sb at slot+3 and func_8022B460/func_8021E87C use &sp30[16] (gives correct arg regs), D_803442D8 for the 0.9 float call, func_8021E6EC(1.0,1.0) inside the if. Two real differences: (1) frame is 0x80 instead of 0x78 (sp30 lands at 0x38 instead of 0x30), (2) in the if-block the target does lui $at,0x3ff0 / mtc1 $at,$f13 / mtc1 $zero,$f12 ordering, reordered vs mine (mine has them earlier). Variant batch with sp30[16]+s32 sp70 / sp30[17]+sp70 did not change the score. Next step: fix the frame first (check whether D_803284F0 deref form `*D_803284F0` is right here: the target passes the pointer value in a0 via lw from D_803284F0 so `*D_803284F0` might be wrong; try D_803284F0 as plain pointer as in func_802EC6F8), then reorder the if-block so the (1.0,1.0) float setup comes after the update_rgba-less prefix as in target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796793022.207794,
-  "score_before": 413,
-  "score_after": 413,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:083eea8db2c4507b87fc3ef2d73c46c788c6b725885446788eda2a29a4630b24"
- },
- {
   "function": "func_802D0154",
   "text": "Best now revision 0b85765aa8ffff845879 (score 498, vs 512 for c1c80e...). Change: added `f64 sp60;` before `f32 sp20[16];` which fixes the frame size (addiu -0x70 now matches; target has an 8-byte gap between sp20 at 0x20 and sp6C at 0x6C). Remaining diff: register allocation of arg1: target keeps arg1 in $f14 (mtc1 $a1,$f14; c.eq.s $f14; mov.s $f12,$f14 for first call; reloads lwc1 $f14,0x74 for second call arg), candidate keeps it in $f12. Tried and rejected: f32 sp60[2] (535/498 variants), swapping the two func_803003A4 calls (worse), `0.0f != arg1` (same 498), passing arg0 to first call (compile error), dummy case labels (worse), switch((u32)arg2) (same), explicit sp20 element splits (worse), goto-based do/while (same 512). Next step: try different C for the arg1 float home, e.g. make the parameter-copy a local `f32 a = arg1;` declared after the sp arrays, or restructure the first call so arg1 is loaded before the if; the rest of the 61-row diff (sp20 expression order) is downstream.",
   "by": "api-claude-haiku-5-5-20",
@@ -41832,14 +41814,6 @@
   "score_after": 5197
  },
  {
-  "function": "func_802ECEC8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). The handed draft is unfinished: undefined externs D_80328514 and D_80348B88 (plus the D_803284F0 pointer used as a function argument), and a volatile sp73 that should go. Its sibling func_802ED2B8 has the same template. Saved best 413 (restore with get_candidate(base=\"saved_best\")) is the better start. Next step: declare the externs, remove the volatile, and fix the sp70 and sp30 frame offsets against the target assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796818482.3176289,
-  "score_before": 413,
-  "score_after": 413
- },
- {
   "function": "func_802B361C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Saved best 2960 (rev fea5f7f65bf9804a6d67) is the starting point. Residual from the Deep Permuter handoff: `sb $s3,0x136c($s0)` vs ours `sb $s2`, and `move $a1,$s2` vs ours `move $a1,$s1`. Next step: test which pointer-stored byte is reused across the copy_matrix calls at 0x13B4 and 0x136C, by introducing a separate temp for the value stored at 0x136C.",
   "by": "api-claude-haiku-5-5-20",
@@ -45883,5 +45857,64 @@
   "created_at": 1796874855.738857,
   "score_before": 2,
   "score_after": 2
+ },
+ {
+  "function": "func_802ECEC8",
+  "text": "Not worked on in depth. Same family as func_802ED2B8 / func_802EC6F8 / func_802ECAD8 (machine draft, frame 0x78, math_mtx4Identity(sp+0x30), 9-arg func_8021F35C calls, update_rgba sequence). This one's draft has the sp73 volatile byte before func_8022B460, and the D_803284F0 / D_80328514 / D_80348B88 externs undefined in the compile. My stub compile here is not kept. Next step: restore saved_best and write one shared fix for the family (the 4-call func_8021F35C sequence and the 0xD5/0x70 call), then check each function's data-table guard.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796656043.81797,
+  "score_before": 848,
+  "score_after": 848,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:083eea8db2c4507b87fc3ef2d73c46c788c6b725885446788eda2a29a4630b24"
+ },
+ {
+  "function": "func_802ECEC8",
+  "text": "Best 2557 at candidate 8f9a3bec58dac543f978 (sibling of func_802ECAD8, which is at 813). Same template: sp30 buffer for math_mtx4Identity/func_8022A848, sb at slot+3 and func_8022B460/func_8021E87C use &sp30[16] (gives correct arg regs), D_803442D8 for the 0.9 float call, func_8021E6EC(1.0,1.0) inside the if. Two real differences: (1) frame is 0x80 instead of 0x78 (sp30 lands at 0x38 instead of 0x30), (2) in the if-block the target does lui $at,0x3ff0 / mtc1 $at,$f13 / mtc1 $zero,$f12 ordering, reordered vs mine (mine has them earlier). Variant batch with sp30[16]+s32 sp70 / sp30[17]+sp70 did not change the score. Next step: fix the frame first (check whether D_803284F0 deref form `*D_803284F0` is right here: the target passes the pointer value in a0 via lw from D_803284F0 so `*D_803284F0` might be wrong; try D_803284F0 as plain pointer as in func_802EC6F8), then reorder the if-block so the (1.0,1.0) float setup comes after the update_rgba-less prefix as in target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796793022.207794,
+  "score_before": 413,
+  "score_after": 413,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:083eea8db2c4507b87fc3ef2d73c46c788c6b725885446788eda2a29a4630b24"
+ },
+ {
+  "function": "func_802ECEC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). The handed draft is unfinished: undefined externs D_80328514 and D_80348B88 (plus the D_803284F0 pointer used as a function argument), and a volatile sp73 that should go. Its sibling func_802ED2B8 has the same template. Saved best 413 (restore with get_candidate(base=\"saved_best\")) is the better start. Next step: declare the externs, remove the volatile, and fix the sp70 and sp30 frame offsets against the target assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796818482.3176289,
+  "score_before": 413,
+  "score_after": 413
+ },
+ {
+  "function": "func_802ECEC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; effort budget is limited. Candidate has undefined externs D_80328514 and D_80348B88 (declare them), a volatile sp73 that should go, and the if-block order differs from the sibling func_802ECAD8 (which is at 813). Best attempt in candidate 8f9a3bec58dac543f978 scored 2557 in an earlier pass; saved_best is 413. Next step: declare the externs, drop the volatile, and align the if-block with func_802ECAD8's template.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847256.5444522,
+  "score_before": 413,
+  "score_after": 413
+ },
+ {
+  "function": "func_802ECEC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Draft does not compile: undefined D_80328514 and D_80348B88 (declare as s32 or s32 *), D_803284F0 used as a function argument (it is an s32 * global), and a volatile sp73 that should go. The if-block order differs from the matched-sibling template (func_802EC6F8 / func_802ECAD8). Saved best 413; the 2557 attempt is worse. Next step: restore saved_best, declare the externs, drop volatile sp73, and move the func_8022B460 call and the if-block order to match func_802ECAD8's shape before any register work.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796860951.136051,
+  "score_before": 413,
+  "score_after": 413
+ },
+ {
+  "function": "func_802ECEC8",
+  "text": "Near match: best score 3 (99.9%) at revision 55afbe084547f207cfe9 (sibling of func_802ED2B8: func_8021E6EC prototype `s32 func_8021E6EC();` and call `func_8021E6EC(1.0, 1.0)` in the do-block fix the double args). Only remaining diff: stack layout. Target sp30 at 0x30, sp70 at 0x70, sp73 byte at 0x73; ours sp30 at 0x34, sp70 at 0x34-ish, sp73 at 0x77. Tried: reordering decls (sp30, sp70, sp73 order) -> score 8 (worse, sp30 at 0x74). Next step: try sp30 as s32[15]/u8 arrays or sp70 as a smaller array (s32 sp70[2]) with sp73 declared first, keeping the 0x78 frame, as in func_802ED2B8 notes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873905.404314,
+  "score_before": 413,
+  "score_after": 3,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:083eea8db2c4507b87fc3ef2d73c46c788c6b725885446788eda2a29a4630b24"
+ },
+ {
+  "function": "func_802ECEC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget, no compile). Best candidate 55afbe084547f207cfe9 (score 3, per handoff) is the start. Remaining diff is stack layout (sp30/sp70/sp73 offsets). Next step: compile the best candidate once, then try the untested idea from func_802ED2B8: make sp70 the top local with the sp73 byte inside the same object so the 0x73 sb matches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874872.597554,
+  "score_before": 3,
+  "score_after": 3
  }
 ]

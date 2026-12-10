@@ -1,5 +1,5 @@
 s32 func_8021E66C(s32);
-s32 func_8021E6EC(f64, f64);
+s32 func_8021E6EC();
 s32 update_rgba(s32, s32, s32, s32);
 s32 func_8021E87C(s32, s32, s32 *);
 s32 func_8021EC9C();
@@ -24,15 +24,16 @@ extern s32 D_803284F4;
 extern s32 D_803284F8;
 extern s32 D_80328508;
 extern s32 D_80328514;
-extern f64 D_803442D8;
 extern s32 D_80348B88;
 extern s32 D_80348B8C;
 extern u8 D_80348BBA;
-void func_802ECEC8(void *arg0)
+void func_802ECEC8(void *arg0_in)
 {
+  void * arg0;
   volatile unsigned char sp73;
-  s32 sp70[16];
-  s32 sp30;
+  u8 sp70[3];
+  s32 sp30[16];
+  arg0 = arg0_in;
   func_802EDFD0();
   func_8022331C();
   math_mtx4Identity(&sp30);
@@ -73,7 +74,7 @@ void func_802ECEC8(void *arg0)
     func_8021E87C(0xF0, 0x81, sp70);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_802F1444(arg0, 0x52, 0x78, 0);
-    func_8021E6EC(0.0, 1.0);
+    func_8021E6EC(1.0, 1.0);
     func_8021E66C(7);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8023072C(D_803284F0, &D_80328514, D_80348B88);
@@ -81,4 +82,3 @@ void func_802ECEC8(void *arg0)
     func_8023413C(*((s32 *) (((char *) arg0) + 0x50)));
   }
 }
-
