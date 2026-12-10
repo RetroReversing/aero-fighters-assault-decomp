@@ -1,5 +1,5 @@
 s32 func_8021E66C(s32);
-s32 func_8021E6EC(f64, f64);
+s32 func_8021E6EC();
 s32 update_rgba(s32, s32, s32, s32);
 s32 func_8021E87C(s32, s32, s32 *);
 s32 func_8021EC9C();
@@ -32,8 +32,8 @@ void func_802ED2B8(void *arg0_in)
 {
   void * arg0;
   volatile unsigned char sp73;
-  s32 sp70[15];
-  s32 sp30;
+  u8 sp70[3];
+  s32 sp30[16];
   sp73 = 0;
   arg0 = arg0_in;
   func_802EDFD0();
@@ -68,7 +68,7 @@ void func_802ED2B8(void *arg0_in)
   func_8021EC9C();
   if (((s32) D_80348BB9) > 0)
   {
-    do { func_8021E6EC(0.0, 1.0);
+    do { func_8021E6EC(1.0, 1.0);
     func_8021E66C(7);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8023072C(D_8032851C, &D_80328540, D_80348B80);
@@ -82,4 +82,3 @@ void func_802ED2B8(void *arg0_in)
     func_8023413C(*((s32 *) (((char *) arg0) + 0x50)));
   }
 }
-

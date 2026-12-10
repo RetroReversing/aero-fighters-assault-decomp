@@ -12180,15 +12180,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2380f67dd3056fdd59eb1ab664a4b6a76d4d1ad43684c49a54d3caf569898f9e"
  },
  {
-  "function": "func_802ED2B8",
-  "text": "Not worked on in depth; the saved best (843) is a full draft of the body (frame 0x78, sw a0 at 0x78(sp), sb zero 0x73(sp), calls to func_8021F35C with 9 args, func_802EDFD0 first, math_mtx4Identity on sp+0x30). My compile here was a deliberate stub test and is not kept. Next step: restore saved_best and work from the 843 draft; check the 9-argument func_8021F35C prototype and the D_80348B80/B84 externs (undefined in the draft header).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796656013.8768692,
-  "score_before": 843,
-  "score_after": 843,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85d7829a6e269174944cae183de6f9bd421466c8e159d7494d960e0d64203bfc"
- },
- {
   "function": "func_802EC6F8",
   "text": "Not worked on in depth: the saved best (835) is the full machine draft (sibling of func_802ED2B8: same call sequence, frame 0x78, sw a0 at 0x78(sp)). My stub compile here is not kept. Next step: restore saved_best; the body matches func_802ED2B8's draft, so fix the shared pattern once (the 9-arg func_8021F35C, D_80348B90/B94 externs, and the math_mtx4Identity(sp+0x30) frame) and reuse it on both.",
   "by": "api-claude-haiku-5-5-20",
@@ -32241,14 +32232,6 @@
   "score_after": 5197
  },
  {
-  "function": "func_802ED2B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for session budget. Handed draft is an unfinished m2c version (undefined D_80348B80/B84 externs, `do{}while(0)` wrapper, volatile sp73, 15-element sp70). Saved best 843 is the better starting point: restore it with get_candidate(base=\"saved_best\"). Next step: fix the extern declarations (D_80348B80/B84 are data, type s32 or f32 per their use as float args), remove the do/while artifact, then check the frame (sp70[15] + sp30 + sp73, target frame 0x78) against the mismatch rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796792601.9817102,
-  "score_before": 407,
-  "score_after": 407
- },
- {
   "function": "func_802C8A58",
   "text": "Not matched (best of my attempts 10654; saved_best 8746 is better, restore it). Structure: 6-case switch on arg2 with jump table at D_80341F80 (case 0..5, default return). Target frame 0xA0, s0=arg0 saved at 0x18, ra 0x1C, a1 spill 0xA4. Findings: copying D_80326BAC (7 words) works as `*(Arr7*)sp3C = *(Arr7*)D_80326BAC` with `typedef struct{s32 a[7];}Arr7` (lw/sw pairs match). Float index `f=*(f32*)&sp3C[D_80348B9F]` then pass f to func_803036F8 matches lwc1/mfc1. Frame size is the blocker: my local arrays give 0x90-0x98 vs 0xA0 and sp3C/sp60/sp90 placement not right (target sp3C@0x3C, sp60@0x60 (3x4 floats), sp90@0x90). Also arg0+0x94CC..0x94D4 accesses in target use `addiu at,s0,0x7FFF` + offset 0x14xx (IDO form), mine use ori 0x8000 \u2014 expression form differs, perhaps needs arg0 as struct pointer with +0x7FFF base. Register: target uses s0 for arg0, mine s1. Case 2 body (lots of s16/f32 stores at 0x71C4..0x71D0 offsets) not yet verified. Linker data D_80341F80 jump table mismatch is only a consequence of code mismatch. Next step: first fix frame layout (try declaring locals as one struct or sp60 as f32[12] after sp3C with sp90 declared before), then get case 0 (jump-table entry 0) to match by itself.",
   "by": "api-claude-haiku-5-5-20",
@@ -41849,14 +41832,6 @@
   "score_after": 5197
  },
  {
-  "function": "func_802ED2B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). The handed draft is unfinished: it references undefined externs D_80348B80/D_80348B84, has a do{}while(0) wrapper and a volatile sp73. Saved best 407 (restore with get_candidate(base=\"saved_best\")) is the better start. Next step: declare the two externs, drop the volatile and the do-while, then compare the sp70 frame and the 9-argument func_8021F35C calls against the target assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796818478.1714518,
-  "score_before": 407,
-  "score_after": 407
- },
- {
   "function": "func_802ECEC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). The handed draft is unfinished: undefined externs D_80328514 and D_80348B88 (plus the D_803284F0 pointer used as a function argument), and a volatile sp73 that should go. Its sibling func_802ED2B8 has the same template. Saved best 413 (restore with get_candidate(base=\"saved_best\")) is the better start. Next step: declare the externs, remove the volatile, and fix the sp70 and sp30 frame offsets against the target assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -45850,5 +45825,63 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cfb165f8b3eb8c79f54a531d8715cad6f445017c1c5c4ba7be3cc2ffe6be469d"
+ },
+ {
+  "function": "func_802ED2B8",
+  "text": "Not worked on in depth; the saved best (843) is a full draft of the body (frame 0x78, sw a0 at 0x78(sp), sb zero 0x73(sp), calls to func_8021F35C with 9 args, func_802EDFD0 first, math_mtx4Identity on sp+0x30). My compile here was a deliberate stub test and is not kept. Next step: restore saved_best and work from the 843 draft; check the 9-argument func_8021F35C prototype and the D_80348B80/B84 externs (undefined in the draft header).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796656013.8768692,
+  "score_before": 843,
+  "score_after": 843,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85d7829a6e269174944cae183de6f9bd421466c8e159d7494d960e0d64203bfc"
+ },
+ {
+  "function": "func_802ED2B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for session budget. Handed draft is an unfinished m2c version (undefined D_80348B80/B84 externs, `do{}while(0)` wrapper, volatile sp73, 15-element sp70). Saved best 843 is the better starting point: restore it with get_candidate(base=\"saved_best\"). Next step: fix the extern declarations (D_80348B80/B84 are data, type s32 or f32 per their use as float args), remove the do/while artifact, then check the frame (sp70[15] + sp30 + sp73, target frame 0x78) against the mismatch rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796792601.9817102,
+  "score_before": 407,
+  "score_after": 407
+ },
+ {
+  "function": "func_802ED2B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). The handed draft is unfinished: it references undefined externs D_80348B80/D_80348B84, has a do{}while(0) wrapper and a volatile sp73. Saved best 407 (restore with get_candidate(base=\"saved_best\")) is the better start. Next step: declare the two externs, drop the volatile and the do-while, then compare the sp70 frame and the 9-argument func_8021F35C calls against the target assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796818478.1714518,
+  "score_before": 407,
+  "score_after": 407
+ },
+ {
+  "function": "func_802ED2B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; effort budget is limited. Current draft does not compile: undefined D_80348B80/D_80348B84 externs (declare them as s32 or s32 *), a do{}while(0) wrapper, a volatile sp73 and an arg0_in alias. Saved best 407 (get_candidate base=saved_best) is the better start. Next step: restore saved_best, declare the two externs, drop the volatile and the do/while, then compile and compare the call sequence (func_8021F35C argument order and the D_80348BB9 loop body).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847244.121496,
+  "score_before": 407,
+  "score_after": 407
+ },
+ {
+  "function": "func_802ED2B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The handed draft does not compile: undefined D_80348B80/D_80348B84 (declare as s32 or s32 *), a do{}while(0) wrapper around the mDC==0x18-style block, a volatile sp73 and the arg0_in alias. Saved best 407 (get_candidate base=saved_best) is the better start. Next step: restore saved_best, declare the two externs, drop the volatile sp73 and the do/while wrapper, then compile and check the sp70[15] / sp30 frame offsets against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796860848.284987,
+  "score_before": 407,
+  "score_after": 407
+ },
+ {
+  "function": "func_802ED2B8",
+  "text": "Near match: best score 2 (99.9%) at revision 1e3b5a6329561f6bcf23. Fixes that worked: removed do{}while(0) wrapper stays but call changed to func_8021E6EC(1.0, 1.0) with prototype `s32 func_8021E6EC();` (target passes f12/f13 double 1.0 then mov.d f14,f12). Only remaining diff: target sp70 array is at 0x70(sp) (two addiu $a0,$sp,0x70), ours at 0x34; target sp30 (&sp30 calls) at 0x30, ours at 0x34; frame 0x78 target. Tried: sp30[16]+sp70[2] -> frame 0x80 (score 6); sp30[15]+sp70[2] -> frame 0x80 (score 11); sp30[16] with sp70[15] -> frame 0xb8 (score 13). Note the volatile sp73 byte lives at 0x73 in target, likely inside a 4-8 byte object at 0x70 (perhaps sp70 is a smaller/u8 object and sp73 is its element). Next step: from revision 1e3b5a6329561f6bcf23 try sp30 as u8 sp30[0x40] or s32 sp30[14] and sp70 as u8 sp70[8] with sp73 replaced by sp70[3] (volatile), to get sp30 at 0x30 and sp70 at 0x70 with frame 0x78.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873873.0492108,
+  "score_before": 407,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85d7829a6e269174944cae183de6f9bd421466c8e159d7494d960e0d64203bfc"
+ },
+ {
+  "function": "func_802ED2B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still score 2 (best, rev 1e3b5a6329561f6bcf23). Remaining diff is stack layout only: target puts sp30 at 0x30 (addiu a0,sp,0x30 for math_mtx4Identity) and sp70 at 0x70 (passed to func_8022B460), sb zero at 0x73 (sp73), frame 0x78, arg0 at 0x78. Ours puts the sp70 pointer at 0x34. Tried sp30 as s32 sp30[16] with sp70 as s32 [1],[2],[3],[4] in both declaration orders, and sp30[12]: scores 6-13, all worse. Untested next step: make sp70 the top local with a byte-sized member (e.g. a u8 or struct holding sp73 at its last byte) so the 0x73 sb falls inside the same object, and declare it after sp30 so IDO places it at the highest offset.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874855.738857,
+  "score_before": 2,
+  "score_after": 2
  }
 ]
