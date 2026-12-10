@@ -85,8 +85,10 @@ s32 func_8030E3BC(u8 *arg0, void *arg1, f32 arg2) {
     func_802AFFF8(M2C_FIELD(arg0, M2C_UNK **, 0x14), 14.5f);
     temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x14);
     M2C_FIELD(temp_v0_2, s8 *, 0x716C) = 1;
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), s8 *, 0x716D) = 0x64;
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), f32 *, 0x7160) = 9.0f;
+    temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x14);
+    M2C_FIELD(temp_v0_2, s8 *, 0x716D) = 0x64;
+    temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x14);
+    M2C_FIELD(temp_v0_2, f32 *, 0x7160) = 9.0f;
     M2C_FIELD(arg0, s32 *, 0x1C30) = (s32) M2C_FIELD(&D_80348B50, u8 *, 0x4A);
     M2C_FIELD(&D_80348B50, u8 *, 0x4A) = 3U;
     func_80309A98();

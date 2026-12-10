@@ -12066,14 +12066,6 @@
   "score_after": 8269
  },
  {
-  "function": "func_8030E3BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not yet compiled. Draft fails to compile at `func_8029166C((((arg0)->m14) + 0x20, 1U)`: the m14 field is a pointer, so cast the base to (s8 *) before adding 0x20. Also `M2C_FIELD(&D_80348B50, u8*, 0x4A)` treats an M2C_UNK extern as a byte array; declare D_80348B50 as u8[] or char[] first. Next step: fix these two casts, compile the draft, then work the first mismatch (the 0x1C34..0x1C48 s16 stores at the top are a candidate for matching order).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655574.412992,
-  "score_before": 1097,
-  "score_after": 1097
- },
- {
   "function": "func_802C1CE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not yet compiled. Draft is raw m2c: fix the struct copies (use a typed 0x18 Blk copy like func_80312838, which used `typedef struct{s32 w[6];} Blk` and `tbl[k] = D_...;`), replace the (char*) casts with normal field access, declare D_80341AF0 (f32), and turn the do-while over var_s0 into an index loop over a local s32 array of 3 pointers (spD4..spEC). Next step: rewrite the body cleanly, compile, then read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -32166,15 +32158,6 @@
   "score_after": 7855
  },
  {
-  "function": "func_8030E3BC",
-  "text": "Best so far score 90 (99.6%) at revision 25a572e7b07f54d5ec72: hoisted the 0x7168 store and the 0x716C store through `temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x14);` (the other 0x14 reloads kept as M2C_FIELD(M2C_FIELD(arg0,...,0x14),...)). Remaining 18 diffs are all register allocation: target uses $v0 for all 0x14 reloads and for D_80348B50 address in $v1; candidate uses t0..t7. Judged results from 495d08 base: hoisting 0x7168 alone 115; hoisting 0x716C/716D/7160 group together 600; hoisting 716C with 716D repeated and 7160 repeated =90 (best); 716D+7160 hoisted into temp_v0_2 on top of best =600; 7160 hoisted to temp_v0_3 on top of best =110. Next step: try hoisting the D_80348B50 address (`u8 *p = (u8*)&D_80348B50;`) in the 0x1C30/0x4A lines, or reorder the 0x1C30 store before func_802AFFF8, to get the $v1 address register lifetime to match.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796792094.5694249,
-  "score_before": 130,
-  "score_after": 90,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:afb34fd675c4108264183c20b69411da977b010f66d7135cb24ec94949e416e5"
- },
- {
   "function": "func_802C1CE4",
   "text": "Best 3085 at revision 170d6503fd82d8d7a67a (raw m2c draft replaced by clean C). Findings: arg1 is passed in $a1 as an integer and stored to its home, then used via lwc1 -> write `*(f32*)&arg1` for the store to arg0+0xF4 (keep arg1 s32). Struct copies: `typedef struct{s32 w[6];} Blk;` with `spBC = D_80326A94; spA4 = D_80326AAC;` (copy order matches). Local spF0 is 0x28 bytes (`s32 spF0[10]`) -> frame 0x120 vs target 0x130; frame still differs by 0x10 and ra is saved at 0x84 with an extra $fp save, so the local layout/ordering is wrong. Declaration order variants (6 permutations) all 3085. Index-loop with `(s8*)&spA4+off` rewrite scored 7876 (worse, copy scheduling changed). Remaining: target uses s0 as spD4 pointer, s1 byte offset, s2/s3 pointers into spA4/spBC, s4=arg0, s7=&spF0; candidate uses fp and extra copies of arg0 (move $s4,$a0 x3). Call pattern: f32 args 3..6 of func_802AA674 are passed in int regs (mfc1), first two f32 args would be FP regs. Next step: try the struct-copy as 6 separate word assignments, or make the loop pointer-based with s32 *var_s0 and a separate `s32 *var_s2 = spA4.w` style pointers, and find the frame size source (possibly an extra 0x10 local or outgoing arg area).",
   "by": "api-claude-haiku-5-5-20",
@@ -41808,15 +41791,6 @@
   "score_after": 7855
  },
  {
-  "function": "func_8030E3BC",
-  "text": "Best 90 (99.6%) at revision cc18a3ebe4de7e918932 (saved C with the compile error fixed: `func_8029166C((s8 *)M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x20, 1U);`). All 18 remaining diffs are register allocation: the target reloads 0x14 into $v0 for each store (0x716D, 0x7160) and the D_80348B50 address in $v1; ours uses t1/t2. Tried: hoisting the 0x14 load into temp_v0_2 and reusing one temp for the 0x8C0 call (760, worse); try_local_repairs allocation_schedule_bridge x6 (all 90, no change). Next step: try declaring temp_v0 and temp_v0_2 in a different order, or assigning the 0x8C0 temp (temp_v0_2) before the 0x716D store so the 0x14 reload gets $v0, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796818101.3476732,
-  "score_before": 90,
-  "score_after": 90,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:afb34fd675c4108264183c20b69411da977b010f66d7135cb24ec94949e416e5"
- },
- {
   "function": "func_802C1CE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled further; ending on effort budget. Best 3085 at revision 170d6503fd82d8d7a67a (clean C, struct copies as typedef Blk). Remaining issues: arg1 is an integer passed in $a1 and stored to arg0+0xF4 via lwc1 (use `*(f32 *)&arg1`); the loop over spD4 should be a plain index loop (the do-while with pointer compare fails); D_80341AF0 must be declared as f32 extern (it is in the header but check it is in the candidate's header). Next step: compile_patch on the loop to index form and check the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -45791,5 +45765,47 @@
   "score_before": 421,
   "score_after": 415,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e240c3e4fe1492ccf6e0e10c8eeaf9eb33bdbf2110706c7de86fa93d88ee1929"
+ },
+ {
+  "function": "func_8030E3BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not yet compiled. Draft fails to compile at `func_8029166C((((arg0)->m14) + 0x20, 1U)`: the m14 field is a pointer, so cast the base to (s8 *) before adding 0x20. Also `M2C_FIELD(&D_80348B50, u8*, 0x4A)` treats an M2C_UNK extern as a byte array; declare D_80348B50 as u8[] or char[] first. Next step: fix these two casts, compile the draft, then work the first mismatch (the 0x1C34..0x1C48 s16 stores at the top are a candidate for matching order).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655574.412992,
+  "score_before": 1097,
+  "score_after": 1097
+ },
+ {
+  "function": "func_8030E3BC",
+  "text": "Best so far score 90 (99.6%) at revision 25a572e7b07f54d5ec72: hoisted the 0x7168 store and the 0x716C store through `temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x14);` (the other 0x14 reloads kept as M2C_FIELD(M2C_FIELD(arg0,...,0x14),...)). Remaining 18 diffs are all register allocation: target uses $v0 for all 0x14 reloads and for D_80348B50 address in $v1; candidate uses t0..t7. Judged results from 495d08 base: hoisting 0x7168 alone 115; hoisting 0x716C/716D/7160 group together 600; hoisting 716C with 716D repeated and 7160 repeated =90 (best); 716D+7160 hoisted into temp_v0_2 on top of best =600; 7160 hoisted to temp_v0_3 on top of best =110. Next step: try hoisting the D_80348B50 address (`u8 *p = (u8*)&D_80348B50;`) in the 0x1C30/0x4A lines, or reorder the 0x1C30 store before func_802AFFF8, to get the $v1 address register lifetime to match.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796792094.5694249,
+  "score_before": 130,
+  "score_after": 90,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:afb34fd675c4108264183c20b69411da977b010f66d7135cb24ec94949e416e5"
+ },
+ {
+  "function": "func_8030E3BC",
+  "text": "Best 90 (99.6%) at revision cc18a3ebe4de7e918932 (saved C with the compile error fixed: `func_8029166C((s8 *)M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x20, 1U);`). All 18 remaining diffs are register allocation: the target reloads 0x14 into $v0 for each store (0x716D, 0x7160) and the D_80348B50 address in $v1; ours uses t1/t2. Tried: hoisting the 0x14 load into temp_v0_2 and reusing one temp for the 0x8C0 call (760, worse); try_local_repairs allocation_schedule_bridge x6 (all 90, no change). Next step: try declaring temp_v0 and temp_v0_2 in a different order, or assigning the 0x8C0 temp (temp_v0_2) before the 0x716D store so the 0x14 reload gets $v0, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796818101.3476732,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:afb34fd675c4108264183c20b69411da977b010f66d7135cb24ec94949e416e5"
+ },
+ {
+  "function": "func_8030E3BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still at 90 (99.6%) on revision 25a572e7b07f54d5ec72. This session: try_local_repairs (6 allocation_schedule_bridge variants that reorder the temp_v0/temp_v0_2/sp2C declarations) all stayed at 90, so nothing was gained. The remaining 18 diffs are all register allocation: the target loads the 0x14 pointer into $v0 for each store (0x716D, 0x7160) and uses $v0/$v1 for the D_80348B50 address, while ours uses t0..t7. Next step: make the 0x14 pointer reloads share one temp across the 0x7168/0x716C/0x716D/0x7160 stores (e.g. one `temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x14);` before the 0x716C store, and the 0x716D and 0x7160 stores written off it), then check the D_80348B50 address reuse.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847048.768246,
+  "score_before": 90,
+  "score_after": 90
+ },
+ {
+  "function": "func_8030E3BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Near match, not exact: best score 90 (99.6%), 18 register-allocation diffs left. Not compiled further this session (effort budget). Target reloads the 0x14 pointer into $v0 for each store (0x716C/0x716D/0x7160) and uses $v1 for the D_80348B50 address; the C currently uses t1/t2. Earlier agent: 12 local repairs and 5 explicit patches stayed at 90. Also note the current draft line `func_8029166C(M2C_FIELD(arg0, s8 **, 0x14) + 0x20, 1U);` is a compile error on this revision; the saved 90 C uses `func_8029166C((s8 *)M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x20, 1U);`. Next step: restore the saved 90 C, then try hoisting `*(void**)(arg0+0x14)` separately for each store group (one load per store, as in the target) rather than sharing temp_v0_2/temp_v0_4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796859861.155416,
+  "score_before": 90,
+  "score_after": 90
  }
 ]
