@@ -10836,15 +10836,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
  },
  {
-  "function": "func_8022393C",
-  "text": "Not matched. My clean rewrite (revision 1491899b994255723f0f) scores 1972, worse than the saved 1309, so the saved best stays. Structure is right: a Rec at D_80275110 + arg0*16 (base +0, limit +8, off +0xC); magic 0x475A4950 branch; the arg3&2 and arg3&1 paths; the D_80274380 + D_8024E874*4 table with a 4th arg equal to its address. Frame is wrong: target is 0x48 with ra 0x1C, s0 0x14, s1 0x18, spill of magic at 0x40, the sp3C local at 0x3C, sp38/sp34/sp30/sp2C in 0x28-0x38, and the a2/a3 homes at 0x50/0x54. Mine is 0x50 with the locals placed higher. Next step: declare the locals in the order sp2C (0x2C), sp30, sp34, sp38, sp3C, magic (0x40) so that the stack-slot assignment matches; then check the 4-arg call to func_8022B460 for the a3 value.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796651408.687093,
-  "score_before": 3117,
-  "score_after": 1972,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e240c3e4fe1492ccf6e0e10c8eeaf9eb33bdbf2110706c7de86fa93d88ee1929"
- },
- {
   "function": "func_8021178C",
   "text": "Not matched. Best valid attempt is the saved 1679 (revision 4e9c64618d6b57895a3d scores 1714). Structure is a varargs-style walker: it reads 4-byte-aligned argument words from &arg1 and switches on the type code (cases 0..9, with case 0 falling into the default). Two problems remain. (1) Frame: target is 0x38 with ra at 0x2C and s0..s5 at 0x14..0x28, and our saved slots sit 8 bytes higher, so the 'var_s0' local is probably not the first stack slot. (2) The jump table: the link reports jtbl_802530C8 data differing (ours 0x80211950.. vs ROM 0x80211960..), so the case order or the number of cases does not match the target's jump table; the case labels need to be laid out to match the table entries. Next step: check the jtbl_802530C8 entries against each case label (the ROM table is in data at 0x802530C8), reorder the cases so the table entries line up, then fix the frame by making the 'arg1' local address-taken only in the default path.",
   "by": "api-claude-haiku-5-5-20",
@@ -22265,14 +22256,6 @@
   "score_after": 661
  },
  {
-  "function": "func_8022393C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (ran out of session budget after the previous claims). Saved candidate scores 1972 vs saved best 1309 per the earlier handoff; the candidate uses a repair-record struct with a 0x10-stride table at D_80275110 and D_80274380 undefined in the machine draft. Next step: start from the saved best (get_candidate base=saved_best), not the candidate, and fix the frame first (target 0x48, ra at 0x1C, s0 0x14, s1 0x18).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695707.244778,
-  "score_before": 428,
-  "score_after": 428
- },
- {
   "function": "func_8021178C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session budget nearly used). Saved best per earlier handoff is revision 4e9c64618d6b57895a3d (score 1714); start from get_candidate(base=saved_best). Next step: fix the frame first (target 0x38, ra at 0x2C, s0..s5 at 0x14..0x28), then the switch structure; the candidate's temp_s0 pointer chain is noisy and should be cleaned up.",
   "by": "api-claude-haiku-5-5-20",
@@ -30794,15 +30777,6 @@
   "score_before": 661,
   "score_after": 661,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
- },
- {
-  "function": "func_8022393C",
-  "text": "Not matched. Current best from this session: revision c7e2e43dcf50fd3dc52d, score 507 (saved best 428 from an earlier agent, different source). Rewrite uses s32 *rec = (s32*)(D_80275110 + arg0*16) with rec[0]=base, rec[2]=limit, rec[3]=offset; magic 0x475A4950 branch; path split on arg3&2 / arg3&1. Working: the '(!(((*arg2)&0x80000000)&0xFFu))' spelling gives the lui/and/sltu form (512 vs 776). Remaining diffs: stack layout (target: sp30/34/38 at 0x30/0x34/0x38, sp3C at 0x3C, ret at 0x40, frame 0x48; declaration order moves sp3C between 0x2c and 0x40 but not to 0x3c with ret at 0x40), and base/offset load order (target loads offset 0xC before base 0 in several places, meaning the record fields are read in a different sequence). Next step: find a local declaration order that places sp3C at 0x3C and ret at 0x40, e.g. by making sp3C an array or declaring it adjacent to ret, then retune load order by writing the record reads as separate temporaries.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788377.4025102,
-  "score_before": 428,
-  "score_after": 428,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e240c3e4fe1492ccf6e0e10c8eeaf9eb33bdbf2110706c7de86fa93d88ee1929"
  },
  {
   "function": "func_8021178C",
@@ -45766,5 +45740,56 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:798542e5c29a86de745c62ce75d56ad887f906b60b9e9c8cf9fa5802535fcb35"
+ },
+ {
+  "function": "func_8022393C",
+  "text": "Not matched. My clean rewrite (revision 1491899b994255723f0f) scores 1972, worse than the saved 1309, so the saved best stays. Structure is right: a Rec at D_80275110 + arg0*16 (base +0, limit +8, off +0xC); magic 0x475A4950 branch; the arg3&2 and arg3&1 paths; the D_80274380 + D_8024E874*4 table with a 4th arg equal to its address. Frame is wrong: target is 0x48 with ra 0x1C, s0 0x14, s1 0x18, spill of magic at 0x40, the sp3C local at 0x3C, sp38/sp34/sp30/sp2C in 0x28-0x38, and the a2/a3 homes at 0x50/0x54. Mine is 0x50 with the locals placed higher. Next step: declare the locals in the order sp2C (0x2C), sp30, sp34, sp38, sp3C, magic (0x40) so that the stack-slot assignment matches; then check the 4-arg call to func_8022B460 for the a3 value.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796651408.687093,
+  "score_before": 3117,
+  "score_after": 1972,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e240c3e4fe1492ccf6e0e10c8eeaf9eb33bdbf2110706c7de86fa93d88ee1929"
+ },
+ {
+  "function": "func_8022393C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (ran out of session budget after the previous claims). Saved candidate scores 1972 vs saved best 1309 per the earlier handoff; the candidate uses a repair-record struct with a 0x10-stride table at D_80275110 and D_80274380 undefined in the machine draft. Next step: start from the saved best (get_candidate base=saved_best), not the candidate, and fix the frame first (target 0x48, ra at 0x1C, s0 0x14, s1 0x18).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695707.244778,
+  "score_before": 428,
+  "score_after": 428
+ },
+ {
+  "function": "func_8022393C",
+  "text": "Not matched. Current best from this session: revision c7e2e43dcf50fd3dc52d, score 507 (saved best 428 from an earlier agent, different source). Rewrite uses s32 *rec = (s32*)(D_80275110 + arg0*16) with rec[0]=base, rec[2]=limit, rec[3]=offset; magic 0x475A4950 branch; path split on arg3&2 / arg3&1. Working: the '(!(((*arg2)&0x80000000)&0xFFu))' spelling gives the lui/and/sltu form (512 vs 776). Remaining diffs: stack layout (target: sp30/34/38 at 0x30/0x34/0x38, sp3C at 0x3C, ret at 0x40, frame 0x48; declaration order moves sp3C between 0x2c and 0x40 but not to 0x3c with ret at 0x40), and base/offset load order (target loads offset 0xC before base 0 in several places, meaning the record fields are read in a different sequence). Next step: find a local declaration order that places sp3C at 0x3C and ret at 0x40, e.g. by making sp3C an array or declaring it adjacent to ret, then retune load order by writing the record reads as separate temporaries.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788377.4025102,
+  "score_before": 428,
+  "score_after": 428,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e240c3e4fe1492ccf6e0e10c8eeaf9eb33bdbf2110706c7de86fa93d88ee1929"
+ },
+ {
+  "function": "func_8022393C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: ending the unattended session to stay within budget. Saved best per handoff is 428 (earlier agent); current candidate b6ebde22 is the m2c-style repair-record draft with undefined D_80275110/D_80274380 symbols in the draft. Next step: start from the saved best (get_candidate base=saved_best), declare D_80275110 as a 0x10-stride record table and D_80274380 as char *[], then compare the 0x475A4950 branch and the arg3&2 / arg3&1 split with try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831403.842397,
+  "score_before": 428,
+  "score_after": 428
+ },
+ {
+  "function": "func_8022393C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stay within context budget. No compile on this claim. Saved best per handoff is 428 (earlier agent); revision c7e2e43dcf50fd3dc52d scored 507 under the previous agent's trials. Next step: start from get_candidate(base=saved_best), declare D_80275110 as extern char[] and D_80274380 as extern char *[] (the draft errors), then compile once and check the frame and the sp40/sp34/sp30 spill layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796843740.3547719,
+  "score_before": 428,
+  "score_after": 428
+ },
+ {
+  "function": "func_8022393C",
+  "text": "Best candidate revision c5bffc50a9e7f39e6218 scores 415 (saved best 421 before this). Frame: target has arg1 temp (sp3C) at 0x3C, ret at 0x40, sp38/sp34/sp30 spills; current draft has the sp3C/ret slots swapped (sp3C at 0x40 in most variants) and sp30 spill at 0x2c vs target 0x30. Fixed so far: the `!((*arg2 & 0x80000000) & 0xFFu)` form matches the lui/and/sltu sequence. Tried and judged worse: declaration_order and scalar_storage_reuse local repairs (571 to 3619), reorders of sp34/sp38 (425). Next step: try_local_repairs with spill_normalization and stack_padding families on c5bffc50a9e7f39e6218, then check the lw t6 vs t7 register order at the (*arg2) load after the bnel.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855143.8746932,
+  "score_before": 421,
+  "score_after": 415,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e240c3e4fe1492ccf6e0e10c8eeaf9eb33bdbf2110706c7de86fa93d88ee1929"
  }
 ]
