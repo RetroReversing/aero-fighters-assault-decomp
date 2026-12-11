@@ -12,6 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 void func_8021B4B0(s32, M2C_UNK, f32 *);
 void func_8021B6D4(s32, M2C_UNK, f32 *);
 void func_8022A210(f32 *, f32, f32, f32);
@@ -40,19 +44,23 @@ void func_80288040(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     sp50[1] = func_802AED5C((void *)D_8032B734);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 6, sp58);
-    func_802D0154(sp58, (15.0f * sp50[1]) * D_8033EA30[0], 0x7A);
+    func_802D0154(sp58, D_8033EA30[0] * (15.0f * sp50[1]), 0x7A);
     func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 6, sp58);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 8, sp58);
-    func_802D0154(sp58, (-10.0f * sp50[1]) * D_8033EA34[0], 0x7A);
+    func_802D0154(sp58, D_8033EA34[0] * (-10.0f * sp50[1]), 0x7A);
     func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 8, sp58);
     func_802AED10((void *)D_8032AA74);
     temp_v0 = M2C_FIELD(arg0, void **, 0x1A0);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0, s16 *, 0x60) + (s8 *)arg0, sp58);
+    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, f32 *), 0x64)((void *)((s32)M2C_FIELD(temp_v0, s16 *, 0x60) + (s32)arg0), sp58);
     func_802CF148(sp58, sp50, &sp4C, &sp48, (f32 *)((s8 *)arg0 + 0xB0), (f32 *)((s8 *)arg0 + 0xB4), &sp38);
     func_802CF03C(0, &sp44, &sp40, &sp3C);
-    sp58[12] = (D_8033EA38[0] * (sp44 - sp50[0])) + sp50[0];
+    sp58[12] = sp50[0] + (D_8033EA38[0] * (sp44 - sp50[0]));
     sp58[13] = sp4C + (D_8033EA38[0] * (sp40 - sp4C));
     sp58[14] = sp48 + (D_8033EA38[0] * (sp3C - sp48));
     func_8022A210(sp58, D_8033EA3C, D_8033EA3C, D_8033EA3C);
     func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 0, sp58);
 }
+
+#ifdef __cplusplus
+}
+#endif

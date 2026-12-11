@@ -1181,15 +1181,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:0967726ca2714e24e90476f32edd7b004a16187fd7c256e293beb0bd9e323921"
  },
  {
-  "function": "func_80288040",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 25; 9 differing rows (9 register; advisory).\nTarget: mul.s $f18, $f10, $f8\nCandidate: mul.s $f18, $f8, $f10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a0, $s1\n  = addiu $a2, $zero, 0x7a\nr T: mul.s $f18, $f10, $f8 | C: mul.s $f18, $f8, $f10\n  = mfc1 $a1, $f18\n  = jal func_802D0154\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest saved candidate revision dbf76d3d5f0d2b63b6fb, score 45 (99.6%, 9 register-only diffs). KEY FIXES already applied: (1) the sp58 local is `f32 sp58[16]` (a 4x4 matrix; func_8022A210 reads offsets 0x30..0x3C) \u2014 declaring it as a single M2C_UNK made IDO delete sp58[12..14] stores and shrink the frame 0x98->0x68 (score 2355); the array restores the exact 114 insns and frame. (2) Prototypes from matched callees: f32 func_802AED5C(void*), f32 func_802AED10(void*), void func_802CF148(void*,f32*,f32*,f32*,f32*,f32*,s32*). (3) callback at temp_v0+0x64 takes (s16-field + arg0, sp58) in that order \u2014 swapping them fixed 2 diffs (55 -> 45). REMAINING 9 are float operand-order/regalloc: line 44 `mul.s f18,f10,f8` vs ours `f18,f8,f10`; line 47 `lwc1 f8,D_8033EA34` vs ours f10; tail sp58[12..14] mul/add operands swapped. Reversing `15.0f*sp54` to `sp54*15.0f` made it WORSE (65) \u2014 do not repeat. try_local_repairs arithmetic_operand_order/global_scalar_type did nothing. Next step: introduce explicit float temporaries (e.g. `t = sp44-sp50; u = D_8033EA38*t; sp58[12]=sp50+u;`) to change IDO's expression tree and operand ordering.",
-  "by": "opencode-big-pickle-3",
-  "created_at": 1795348080.6084359,
-  "score_before": 2355,
-  "score_after": 45,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:a6545fe7a4cada9600a46640a0a91b740ec94dd8f3cc3f30aba04a800912b818"
- },
- {
   "function": "func_802886B4",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 3; 7 differing rows (2 register, 2 branch target, 2 inserted, 1 deleted; advisory).\nTarget: lbu $t7, 0x36c($a0)\nCandidate: lbu $t6, 0x36c($a0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $ra, 0x1c($sp)\n  = sw $a1, 0x24($sp)\nr T: lbu $t7, 0x36c($a0) | C: lbu $t6, 0x36c($a0)\n  = addiu $at, $zero, 0xff\n> T:  | C: andi $a1, $a1, 0xff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match score 150 (95.7%), revision a4c2cd408e80558ab424. Winning change: declare func_80305E10 with THREE args `s32 func_80305E10(s32, s32, s32)` and call `func_80305E10(0x1F4, 0xFA, 0)` (the m2c draft's 4th `arg0` argument was wrong; with 4 args IDO uses callee-saved $s0 and frame -0x28, with 2 args it misses `or $a2,$zero,$zero`; 3 args gives target frame -0x20 and correct a0/a1/a2 setup). D_8032B734 must be `extern void *D_8032B734;` (it is a .bss pointer, 82 users). Remaining 7 diff rows: target has `sw $a1,0x24($sp)` after `sw $ra,0x1c($sp)` (candidate omits it), and target uses $t7 for the 0x36C byte / $t6 for `arg1 & 0xFF` while candidate uses the reverse; 3 branch-target rows follow from the missing instruction. Tried and worse: u8 arg1 param (330), local u8 b (155), volatile arg1 (775), 4-arg/2-arg prototypes, old-style prototype. Next step: find a declaration or use of arg1 that makes IDO spill it to its incoming home slot 0x24 and swaps the t6/t7 allocation (possibly a local copy of arg1 written before the branches).",
   "by": "opencode-big-pickle-2",
@@ -2863,22 +2854,6 @@
   "created_at": 1796582157.227645,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_80288040",
-  "text": "Small-model attempt at func_80288040: 7 tries.\n  best 30 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 30 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 30 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 30 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 8299 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStarted from the saved near-miss (30 under own profile, frame size and stack offsets already right). Only fp register allocation differs: in the -10.0f block the target loads D_8033EA34 into f8 and the product into f10, ours the reverse. Tried: swapping the constant products (no change), product-first adds (no change), scalar D_8033EA38 (45, worse), sp54*-10.0f (40), sp54*15.0f (40), a local copy of D_8033EA34 (610, stack changed). Left: register allocation of the second scale; not found from source operand order.",
-  "by": "manual-cd622a59d36d4873",
-  "created_at": 1796582162.847906,
-  "score_before": 30,
-  "score_after": 30
- },
- {
-  "function": "func_80288040",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80288040: 7 tries.\n  best 30 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 30 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 30 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 30 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 8299 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStarted from the saved near-miss (30 under own profile, frame size and stack offsets already right). Only fp register allocation differs: in the -10.0f block the target loads D_8033EA34 into f8 and the product into f10, ours the reverse. Tried: swapping the constant products (no change), product-first adds (no change), scalar D_8033EA38 (45, worse), sp54*-10.0f (40), sp54*15.0f (40), a local copy of D_8033EA34 (610, stack changed). Left: register allocation of the second scale; not found from source operand order.",
-  "by": "manual-cd622a59d36d4873",
-  "created_at": 1796582162.857509,
-  "score_before": 30,
-  "score_after": 30
  },
  {
   "function": "func_80291BF0",
@@ -15858,14 +15833,6 @@
   "score_after": 122
  },
  {
-  "function": "func_80288040",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (capacity). Saved C is a raw m2c draft (score 30 under ido-7.1 and ido-5.3; 45 best local repair). Next step: compile_and_diff a clean rewrite using real names for the callees (func_8021B4B0/func_8021B6D4 take (obj, index, f32 *mtx)), keep the two sp58 matrix builds in order, and check the sp50[1]/sp50[0] float pair layout against the target stack before tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796670117.6624372,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "func_8028987C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (capacity reached). Saved C is a heavily m2c-repaired draft (__repair_* pins, M2C_FIELD vtable calls, sp54 as M2C_UNK[17]). Next step: rewrite cleanly: sp54 as f32[16] matrix, the two copy_matrix calls, the 5-iteration loops writing 0x1804/0x1808/0x180C from sp54[12..14], and the vtable calls via typed function-pointer structs; then use try_local_repairs on the first loop's float expression as the previous handoff suggested.",
   "by": "api-claude-haiku-5-5-20",
@@ -20752,15 +20719,6 @@
   "created_at": 1796694102.727825,
   "score_before": 3065,
   "score_after": 3065
- },
- {
-  "function": "func_80288040",
-  "text": "Clean rewrite with real callee names (func_8021B4B0/6D4 take (void*, s32, f32*); func_802CF148 gets s32* for last arg) scores 10 at rev c4875d78ae4e7b3fb49b (114/114 insns). Only 2 register diffs remain: target `add.s $f8,$f14,$f6` for sp58[13]=sp4C+(D*(sp40-sp4C)) and `add.s $f6,$f16,$f4` for sp58[14]. Tried: swapping add operand order (IDO canonicalises, no change); reordering the sp58[14] line before sp58[13] (score 16, worse); adding dummy sp4C=sp4C (worse). try_local_repairs paired/split lifetime families: nothing applicable. Next step: try making sp4C/sp48 come from a different variable (e.g. read sp4C via a float local `f32 t = sp4C;` used in the add) or change the sp38/sp40 declaration order so the f14/f16 registers get assigned to sp4C/sp48.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694133.0976698,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a6545fe7a4cada9600a46640a0a91b740ec94dd8f3cc3f30aba04a800912b818"
  },
  {
   "function": "func_802A99B8",
@@ -28989,15 +28947,6 @@
   "score_before": 3178,
   "score_after": 2031,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:598b553ac2f3656935c02d4754dcd4f824dbcec0d521d4a6a53dfb889dc8bc1b"
- },
- {
-  "function": "func_80288040",
-  "text": "Best: revision 99c4db67e7454379b3c1, score 10 (114/114 insns, only 2 register diffs). Key fix this session: the call through the vtable at temp_v0+0x64 takes (arg0 + s16(temp_v0+0x60), sp58), and the earlier version wrongly used temp_v0 as the base. Remaining: sp58[13] = sp4C + (D*(sp40-sp4C)) must compile to add.s $f8,$f14,$f6 but ours emits add.s $f8,$f6,$f14; sp58[14] has the same issue (add.s $f6,$f16,$f4 expected). Tried: swapped operand order of the outer add (canonicalised, no change), (x-y)*D instead of D*(x-y) (score 16), reversing the statement order of 13/14 (no change), try_local_repairs (best 140). Next step: try a temp for the product, e.g. f32 t = D*(sp40-sp4C); sp58[13] = t + sp4C; or write the two lines as one-off f32 locals before storing into sp58.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796785833.414716,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a6545fe7a4cada9600a46640a0a91b740ec94dd8f3cc3f30aba04a800912b818"
  },
  {
   "function": "func_802A99B8",
@@ -38363,15 +38312,6 @@
   "score_after": 2031
  },
  {
-  "function": "func_80288040",
-  "text": "Saved best is score 10 (revision 31fc9cf8887efc1bfc68), 2 register diffs left: target `add.s $f8,$f14,$f6` for sp58[13] and `add.s $f6,$f16,$f4` for sp58[14]. Judged this session: swapping the add operands (both lines) is canonicalised by IDO, no change (score 10). Splitting sp58[13] into a store then `sp58[13] = sp58[13] + ...` made it 715 (worse, the temp lifetimes for the 0x54/0x50 loads shift). Next step: try a fresh float temp for D_8033EA38[0]*(sp40-sp4C) computed before the sp58[12] line, or try_local_repairs with the paired_integer_lifetimes and split_integer_lifetime families on the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812754.021887,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a6545fe7a4cada9600a46640a0a91b740ec94dd8f3cc3f30aba04a800912b818"
- },
- {
   "function": "func_802A99B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile was run on this claim, so no new evidence. Two starting points exist: the saved draft (score 420 under ido-5.3 -O2, 1295 under ido-7.1) and the rewrite at revision ba29f4103ec54dee690b (score 495 under ido-7.1, plain byte stores in source order). Next step: try_compiler the rewrite under ido-5.3 to confirm the 420 result, then fix the store order and the 0x7050 loop, which is a do-while on var_v1 with the zero-store, against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -42541,14 +42481,6 @@
   "score_after": 2031
  },
  {
-  "function": "func_80288040",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best score 10 at rev 31fc9cf8887efc1bfc68 (only two register diffs: add.s operand order for sp58[13] and sp58[14]). Next step: try expressing sp58[13]/[14] as D*(a-b)+b with the scaled term first, or a temp for the (sp40-sp4C) difference, judged against that revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796824136.8834162,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "func_802A99B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). No compile on this claim. Next step: try_compiler(function=\"func_802A99B8\", compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the rewrite at revision ba29f4103ec54dee690b (score 420 under ido-5.3 in an earlier note); if it is exact, suggest() it for this function only.",
   "by": "api-claude-haiku-5-5-20",
@@ -46564,6 +46496,98 @@
   "text": "Saved best 10 (rev 04c7ebc635f2e01b2b2c, 99.8%). Residual: lw $v0,0x14($s0) expected before the sb 0x716C/0x716D stores and the final swc1 at 0x7160; candidate uses $t3. Judged this session: s32 temp (with the do-while removed, two reloads of 0x14) scored 10 (no change); a second temp2 variant gave a compile error (needs its declaration in the same patch) and was not judged. Earlier: final store via reloaded temp scored 225. Next step: from 04c7ebc635f2e01b2b2c, add `s32 temp2;` declaration in the same patch as the final `temp2 = *((s32 *)(arg0+0x14));` reload and `*((f32 *)((char *)temp2 + 0x7160)) = 8.0f;` store, so the final store uses a different virtual register than the 0x716C stores.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796840198.971638,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_80288040",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 25; 9 differing rows (9 register; advisory).\nTarget: mul.s $f18, $f10, $f8\nCandidate: mul.s $f18, $f8, $f10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a0, $s1\n  = addiu $a2, $zero, 0x7a\nr T: mul.s $f18, $f10, $f8 | C: mul.s $f18, $f8, $f10\n  = mfc1 $a1, $f18\n  = jal func_802D0154\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest saved candidate revision dbf76d3d5f0d2b63b6fb, score 45 (99.6%, 9 register-only diffs). KEY FIXES already applied: (1) the sp58 local is `f32 sp58[16]` (a 4x4 matrix; func_8022A210 reads offsets 0x30..0x3C) \u2014 declaring it as a single M2C_UNK made IDO delete sp58[12..14] stores and shrink the frame 0x98->0x68 (score 2355); the array restores the exact 114 insns and frame. (2) Prototypes from matched callees: f32 func_802AED5C(void*), f32 func_802AED10(void*), void func_802CF148(void*,f32*,f32*,f32*,f32*,f32*,s32*). (3) callback at temp_v0+0x64 takes (s16-field + arg0, sp58) in that order \u2014 swapping them fixed 2 diffs (55 -> 45). REMAINING 9 are float operand-order/regalloc: line 44 `mul.s f18,f10,f8` vs ours `f18,f8,f10`; line 47 `lwc1 f8,D_8033EA34` vs ours f10; tail sp58[12..14] mul/add operands swapped. Reversing `15.0f*sp54` to `sp54*15.0f` made it WORSE (65) \u2014 do not repeat. try_local_repairs arithmetic_operand_order/global_scalar_type did nothing. Next step: introduce explicit float temporaries (e.g. `t = sp44-sp50; u = D_8033EA38*t; sp58[12]=sp50+u;`) to change IDO's expression tree and operand ordering.",
+  "by": "opencode-big-pickle-3",
+  "created_at": 1795348080.6084359,
+  "score_before": 2355,
+  "score_after": 45,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:a6545fe7a4cada9600a46640a0a91b740ec94dd8f3cc3f30aba04a800912b818"
+ },
+ {
+  "function": "func_80288040",
+  "text": "Small-model attempt at func_80288040: 7 tries.\n  best 30 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 30 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 30 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 30 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 8299 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStarted from the saved near-miss (30 under own profile, frame size and stack offsets already right). Only fp register allocation differs: in the -10.0f block the target loads D_8033EA34 into f8 and the product into f10, ours the reverse. Tried: swapping the constant products (no change), product-first adds (no change), scalar D_8033EA38 (45, worse), sp54*-10.0f (40), sp54*15.0f (40), a local copy of D_8033EA34 (610, stack changed). Left: register allocation of the second scale; not found from source operand order.",
+  "by": "manual-cd622a59d36d4873",
+  "created_at": 1796582162.847906,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "func_80288040",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80288040: 7 tries.\n  best 30 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 30 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 30 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 30 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 8299 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStarted from the saved near-miss (30 under own profile, frame size and stack offsets already right). Only fp register allocation differs: in the -10.0f block the target loads D_8033EA34 into f8 and the product into f10, ours the reverse. Tried: swapping the constant products (no change), product-first adds (no change), scalar D_8033EA38 (45, worse), sp54*-10.0f (40), sp54*15.0f (40), a local copy of D_8033EA34 (610, stack changed). Left: register allocation of the second scale; not found from source operand order.",
+  "by": "manual-cd622a59d36d4873",
+  "created_at": 1796582162.857509,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "func_80288040",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (capacity). Saved C is a raw m2c draft (score 30 under ido-7.1 and ido-5.3; 45 best local repair). Next step: compile_and_diff a clean rewrite using real names for the callees (func_8021B4B0/func_8021B6D4 take (obj, index, f32 *mtx)), keep the two sp58 matrix builds in order, and check the sp50[1]/sp50[0] float pair layout against the target stack before tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796670117.6624372,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_80288040",
+  "text": "Clean rewrite with real callee names (func_8021B4B0/6D4 take (void*, s32, f32*); func_802CF148 gets s32* for last arg) scores 10 at rev c4875d78ae4e7b3fb49b (114/114 insns). Only 2 register diffs remain: target `add.s $f8,$f14,$f6` for sp58[13]=sp4C+(D*(sp40-sp4C)) and `add.s $f6,$f16,$f4` for sp58[14]. Tried: swapping add operand order (IDO canonicalises, no change); reordering the sp58[14] line before sp58[13] (score 16, worse); adding dummy sp4C=sp4C (worse). try_local_repairs paired/split lifetime families: nothing applicable. Next step: try making sp4C/sp48 come from a different variable (e.g. read sp4C via a float local `f32 t = sp4C;` used in the add) or change the sp38/sp40 declaration order so the f14/f16 registers get assigned to sp4C/sp48.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694133.0976698,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a6545fe7a4cada9600a46640a0a91b740ec94dd8f3cc3f30aba04a800912b818"
+ },
+ {
+  "function": "func_80288040",
+  "text": "Best: revision 99c4db67e7454379b3c1, score 10 (114/114 insns, only 2 register diffs). Key fix this session: the call through the vtable at temp_v0+0x64 takes (arg0 + s16(temp_v0+0x60), sp58), and the earlier version wrongly used temp_v0 as the base. Remaining: sp58[13] = sp4C + (D*(sp40-sp4C)) must compile to add.s $f8,$f14,$f6 but ours emits add.s $f8,$f6,$f14; sp58[14] has the same issue (add.s $f6,$f16,$f4 expected). Tried: swapped operand order of the outer add (canonicalised, no change), (x-y)*D instead of D*(x-y) (score 16), reversing the statement order of 13/14 (no change), try_local_repairs (best 140). Next step: try a temp for the product, e.g. f32 t = D*(sp40-sp4C); sp58[13] = t + sp4C; or write the two lines as one-off f32 locals before storing into sp58.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796785833.414716,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a6545fe7a4cada9600a46640a0a91b740ec94dd8f3cc3f30aba04a800912b818"
+ },
+ {
+  "function": "func_80288040",
+  "text": "Saved best is score 10 (revision 31fc9cf8887efc1bfc68), 2 register diffs left: target `add.s $f8,$f14,$f6` for sp58[13] and `add.s $f6,$f16,$f4` for sp58[14]. Judged this session: swapping the add operands (both lines) is canonicalised by IDO, no change (score 10). Splitting sp58[13] into a store then `sp58[13] = sp58[13] + ...` made it 715 (worse, the temp lifetimes for the 0x54/0x50 loads shift). Next step: try a fresh float temp for D_8033EA38[0]*(sp40-sp4C) computed before the sp58[12] line, or try_local_repairs with the paired_integer_lifetimes and split_integer_lifetime families on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812754.021887,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a6545fe7a4cada9600a46640a0a91b740ec94dd8f3cc3f30aba04a800912b818"
+ },
+ {
+  "function": "func_80288040",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best score 10 at rev 31fc9cf8887efc1bfc68 (only two register diffs: add.s operand order for sp58[13] and sp58[14]). Next step: try expressing sp58[13]/[14] as D*(a-b)+b with the scaled term first, or a temp for the (sp40-sp4C) difference, judged against that revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796824136.8834162,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_80288040",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 10 at rev 31fc9cf8887efc1bfc68 (unchanged). Remaining: target sp58[13] = sp4C + D*(sp40-sp4C) emits `add.s $f14(sp4C), $f6(product)` but ours emits `add.s f6, f14`. Tried this session: parenthesised forms, D*(..)+sp4C, (sp40-sp4C)*D, temp d13 = sp40-sp4C (all score 10, canonicalised), distributed form (1075), and independent_statement_swap (16). try_local_repairs: no gain. Next step: try computing sp58[13] before sp58[12] or after the sp58[14] line, so the register for sp4C is allocated differently.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837725.548654,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_80288040",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session budget nearly used, no compile by me. Saved best 10 at rev 31fc9cf8887efc1bfc68 stays (two add.s operand-order diffs for sp58[13]/[14]; prior trials of parenthesised forms, temps and distributed forms all scored 10 or worse). Next step: from that revision, try expressing sp58[13] and sp58[14] with the scaled term first, or a temp for the difference, judged against that revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841636.527856,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_80288040",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the handoff; ending the session on budget. Saved best score 10 at rev 31fc9cf8887efc1bfc68: two add.s operand-order diffs for sp58[13] and sp58[14] (target puts the product in the second operand slot). Previously tried and scored 10 or worse: parenthesised forms, D*(..)+sp4C, (sp40-sp4C)*D, temp d13 = sp40-sp4C, distributed form, independent statements. Next step: try the operands as sp58[13] = (sp40 - sp4C) * D + sp4C with the subtraction in its own local declared after sp4C is loaded, or compile with search_flags to check whether the swap comes from the C operand order of the multiply rather than the add.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796853058.077218,
   "score_before": 10,
   "score_after": 10
  }
