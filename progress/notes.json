@@ -9560,14 +9560,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ff334c708d204b442ca056c8252600f2c732d282ced616bb975c1413be080aad"
  },
  {
-  "function": "func_802CF280",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claim started with machine draft only; no compile yet. Handoff from prior session not applicable. Releasing for a fresh pass; see draft for undefined-symbol issues (D_80342A18/1C/20 are extern f32 with offsets, cast issues in draft).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796647185.478336,
-  "score_before": 2602,
-  "score_after": 2602
- },
- {
   "function": "func_802E88D8",
   "text": "Not matched. Best saved score 1447 (historical); my best this claim 1697. Frame in target is 0xC0 with the 16-word matrix passed to math_mtx4Identity at sp+0x2C (0x2C..0x6C), &sp80 result at 0x80 (s32 sp80[12]), sp7F at 0x7F, float temps at 0x60/0x64/0x6C, spB0/B4/B8 floats at 0xB0..0xB8 (lwc1 0xb0 in target). Declaring sp2C[16] and sp80[12] gives frame 0xD0 (compiler puts sp7F and sp80 higher). Also target loads temp_v1 into $v1 first (lw v1,(a0)), then v0=0x1A0(v1); the candidate reverses these registers, see register-order trick in #51539607567 proposal. Next step: make the frame 0xC0 by dropping one spill-like local (e.g. the sp28 block-local or sp7F ordering), then fix the v1/v0 order with the two-level chase trick.",
   "by": "api-claude-haiku-5-5-20",
@@ -20001,14 +19993,6 @@
   "score_after": 5358
  },
  {
-  "function": "func_802CF280",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping because the session context budget is nearly used. The draft uses undefined D_80342A18/1C/20 (extern f32 used as an offset, which is wrong: they are f32 constants added to a float, so likely they are plain f32 constants read by lwc1, not pointer offsets) and an invalid cast of arg1 to unsigned long long. Next step: fix the draft's type errors first (write arg0 + D_80342A18 as float arithmetic), then compile once and check the stack layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692833.638546,
-  "score_before": 2602,
-  "score_after": 2602
- },
- {
   "function": "func_802E88D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping because the session context budget is nearly used. The draft references undefined D_8032AA74 (declared extern s32 here, so the error is from a stale header), and the sp2C[0x34] block inside the loop is wrong: the target keeps the 16-word matrix at sp+0x2C at function scope (see the previous handoff). Next step: move sp2C to function scope as f32 sp2C[16] and compile once, then fix the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -24112,14 +24096,6 @@
   "score_after": 5358
  },
  {
-  "function": "func_802CF280",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). The draft is invalid C: it uses D_80342A18/1C/20 as pointer offsets added to f32 values, and casts arg1 to unsigned long long. Next step: rewrite from the asm as a pure f32 computation (the three D_8034xxxx values are f32 constants read by lwc1, not offsets), then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768781.8520231,
-  "score_before": 2602,
-  "score_after": 2602
- },
- {
   "function": "func_802E88D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Best saved score 1069 (historical). Frame in target is 0xC0 with the 16-word matrix passed to math_mtx4Identity at sp+0x2C (0x2C..0x6C), sp80 result at 0x80, sp7F at 0x7F, float temps at 0x60/0x64/0x6C, spB0/B4/B8 at 0xB0..0xB8. Draft references undefined D_8032AA74 (declare as extern s32 in the header). Next step: restructure locals so the 16-word matrix is at function scope (sp2C[0x40]) and re-check frame size before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -28080,15 +28056,6 @@
   "score_before": 5553,
   "score_after": 5358,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ff334c708d204b442ca056c8252600f2c732d282ced616bb975c1413be080aad"
- },
- {
-  "function": "func_802CF280",
-  "text": "Best 492 (95.7%) at rev 269e995ec6b31f5261fc. Key fixes found: draft's `(unsigned long long)arg1 + D` wrong -> use `arg1 + D_80342A1C`; declare `f32 func_803003A4(f32);` prototype (unprototyped call promoted args); call order is fs1=f(arg1) THEN fa1=f(arg1+D1C); arg1 spill/reload matches only with `f32 *pa1 = &arg1;` used as *pa1 in the arg1 branch (declaration must be at top, C89). Remaining diff: spill slots. Target: sp40 (=f(arg2) result) stored at 0x40($sp) and sp4C (=var_fa1, stored before the arg2 call) at 0x4C. In 492 they are swapped (sp4C at 0x40, sp40 at 0x4C). Declaring them in other orders gives 0x48 slots (497) or a 0x70 frame (513, when placed after var_fs2 next to pa1). Also reg swaps: target uses c.eq.s $f8,$f20 (lwc1 of arg1 into f8 first) and mov.s $f22,$f0 for fa1 result. Next step: at 269e995 try moving only the sp40/sp4C declarations to positions between var_fs1 and var_ft5, or make sp4C a float reloaded via pa1 (e.g. sp4C = *pa1 at the else-branch instead of var_fa1), aiming for target slots 0x40/0x4C and frame 0x58.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784124.430557,
-  "score_before": 6314,
-  "score_after": 492,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1381de50f6c12797118b3af4a125babdfc8d7ff0ee14761ad06faaf871116cef"
  },
  {
   "function": "func_802E88D8",
@@ -47057,5 +47024,87 @@
   "created_at": 1796995799.346445,
   "score_before": 177,
   "score_after": 1395
+ },
+ {
+  "function": "func_802CF280",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claim started with machine draft only; no compile yet. Handoff from prior session not applicable. Releasing for a fresh pass; see draft for undefined-symbol issues (D_80342A18/1C/20 are extern f32 with offsets, cast issues in draft).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796647185.478336,
+  "score_before": 2602,
+  "score_after": 2602
+ },
+ {
+  "function": "func_802CF280",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping because the session context budget is nearly used. The draft uses undefined D_80342A18/1C/20 (extern f32 used as an offset, which is wrong: they are f32 constants added to a float, so likely they are plain f32 constants read by lwc1, not pointer offsets) and an invalid cast of arg1 to unsigned long long. Next step: fix the draft's type errors first (write arg0 + D_80342A18 as float arithmetic), then compile once and check the stack layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692833.638546,
+  "score_before": 2602,
+  "score_after": 2602
+ },
+ {
+  "function": "func_802CF280",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). The draft is invalid C: it uses D_80342A18/1C/20 as pointer offsets added to f32 values, and casts arg1 to unsigned long long. Next step: rewrite from the asm as a pure f32 computation (the three D_8034xxxx values are f32 constants read by lwc1, not offsets), then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768781.8520231,
+  "score_before": 2602,
+  "score_after": 2602
+ },
+ {
+  "function": "func_802CF280",
+  "text": "Best 492 (95.7%) at rev 269e995ec6b31f5261fc. Key fixes found: draft's `(unsigned long long)arg1 + D` wrong -> use `arg1 + D_80342A1C`; declare `f32 func_803003A4(f32);` prototype (unprototyped call promoted args); call order is fs1=f(arg1) THEN fa1=f(arg1+D1C); arg1 spill/reload matches only with `f32 *pa1 = &arg1;` used as *pa1 in the arg1 branch (declaration must be at top, C89). Remaining diff: spill slots. Target: sp40 (=f(arg2) result) stored at 0x40($sp) and sp4C (=var_fa1, stored before the arg2 call) at 0x4C. In 492 they are swapped (sp4C at 0x40, sp40 at 0x4C). Declaring them in other orders gives 0x48 slots (497) or a 0x70 frame (513, when placed after var_fs2 next to pa1). Also reg swaps: target uses c.eq.s $f8,$f20 (lwc1 of arg1 into f8 first) and mov.s $f22,$f0 for fa1 result. Next step: at 269e995 try moving only the sp40/sp4C declarations to positions between var_fs1 and var_ft5, or make sp4C a float reloaded via pa1 (e.g. sp4C = *pa1 at the else-branch instead of var_fa1), aiming for target slots 0x40/0x4C and frame 0x58.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784124.430557,
+  "score_before": 6314,
+  "score_after": 492,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1381de50f6c12797118b3af4a125babdfc8d7ff0ee14761ad06faaf871116cef"
+ },
+ {
+  "function": "func_802CF280",
+  "text": "Best 492 (95.7%) at rev 269e995ec6b31f5261fc (frame 0x60 vs target 0x58 remains but stack rows mostly match after it). Tried this session: adding pad_unused f32 (514, frame 0x60 still wrong; reverted); removing `sp4C = var_fa1;` (still 492, no effect); `0.0f == *pa1` swap (492, no effect). Remaining: target computes var_fa1 directly into $f22 with `mov.s $f22,$f0` after the func_803003A4 call, while ours spills it via `swc1 $f0,0x40($sp)` / `lwc1 $f14,0x40($sp)`; the spill is tied to the sp40 = func(arg2) store to 0x4c vs 0x40. Next step: remove `f32 sp40;` and use the arg2 path with a local declared after var_fa1 so the spill slot sits at 0x4c/0x40 as target; or drop sp4C entirely since it is unused.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830931.111246,
+  "score_before": 492,
+  "score_after": 492,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1381de50f6c12797118b3af4a125babdfc8d7ff0ee14761ad06faaf871116cef"
+ },
+ {
+  "function": "func_802CF280",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 492 at rev 269e995ec6b31f5261fc, unchanged this pass. try_local_repairs (6 families: single_use_inline, call_argument_scratch_local, call_arg_sum_steps, global_address_inline, paired_store_chain, dead_local_call_result) gave 492 for 5 and 497 for dead_local_call_result. First mismatch is c.eq.s operand order at the arg1 zero test (target c.eq.s $f8,$f20 vs ours $f20,$f8), and 38 register rows follow from it. Frame 0x60 vs target 0x58 still unresolved. Next step: try a `*pa1 != 0.0f` / early-return form of the arg1 branch so the compare is emitted with the loaded value as the first operand.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836923.458132,
+  "score_before": 492,
+  "score_after": 492
+ },
+ {
+  "function": "func_802CF280",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session effort budget nearly used. Best stays rev 269e995ec6b31f5261fc (score 492, 95.7%). Frame is 0x60 vs target 0x58; pad_unused f32 gave 514 (reverted); removing sp4C no effect. Target computes var_fa1 directly into $f22 with mov.s $f22,$f0 after the func_803003A4 call. Next step: restructure the arg1 branch so var_fa1 is assigned from the call return directly, not via a temp, then check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840860.102821,
+  "score_before": 492,
+  "score_after": 492
+ },
+ {
+  "function": "func_802CF280",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Best 492 at rev 269e995ec6b31f5261fc stands. The current draft has invalid C (D_80342A18/1C/20 used as pointer offsets added to f32 values; *(&arg1) casts). Next step: rewrite from the asm as a pure f32 computation, treating D_80342A18/1C/20 as f32 constants read by lwc1, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851851.2806451,
+  "score_before": 12,
+  "score_after": 12
+ },
+ {
+  "function": "func_802CF280",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context nearly used, no compile. Best saved 492 (rev 269e995ec6b31f5261fc) stays; the current draft at 089a11bb2283f16f6b8c has invalid C (D_80342A18/1C/20 used as f32 offsets, *(&arg1) casts). Next step: from 269e995ec6b31f5261fc, first fix the c.eq.s operand order at the arg1 zero test, then rewrite D_80342A18/1C/20 as f32 externs read directly (lwc1) in the func_803003A4 argument, and judge with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796868411.461982,
+  "score_before": 12,
+  "score_after": 12
+ },
+ {
+  "function": "func_802CF280",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Nothing compiled this claim (ending for capacity). The current draft at 089a11bb2283f16f6b8c has invalid C: D_80342A18/1C/20 are used as pointer offsets added to f32 values, and *(&arg1) casts are wrong. Best saved is 492 at rev 269e995ec6b31f5261fc. Next step: start from 269e995ec6b31f5261fc, fix the c.eq.s operand order at the arg1 zero test, then rewrite the D_80342A18/1C/20 uses as f32 constants read by lwc1 in a pure f32 computation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869318.9312792,
+  "score_before": 12,
+  "score_after": 12
  }
 ]
