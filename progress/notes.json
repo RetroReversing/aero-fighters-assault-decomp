@@ -4956,14 +4956,6 @@
   "score_after": 210
  },
  {
-  "function": "func_8022C6A4",
-  "text": "Small-model attempt at func_8022C6A4: 12 tries.\n  best 257 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 257 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 257 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1322 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 4590 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 judged tries; clean rewrite with plain s32 locals (sp24 = lbu-indexed value, sp20 = DAE0 result, sp1C = sp24+0x10) gives frame 0x28 like target, score 257 (own). Left: spill slot for sp1C is 0x18 (target 0x1C; slot stays lowest whatever the declaration order), and D_8027872B store uses lui at instead of lui v0+addiu (pointer local and cast forms did not change it, pointer local added stack).",
-  "by": "manual-efc541f54b09430e",
-  "created_at": 1796600254.0757189,
-  "score_before": 169,
-  "score_after": 169
- },
- {
   "function": "func_80231584",
   "text": "Small-model attempt at func_80231584: 12 tries.\n  best 100 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 100 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 100 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 100 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 100 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\nfunc_80231584 (43 insns). Saved C scores 100; every variant has 1 extra nop in the dead padding after the loop's b (target 6 nops after the delay slot, ours 7). Tried while(1), for(;;), do/while(1), return after loop, s32 return, void/s32 prototypes, pointer arg, u32 local, cast variants. Structure of the loop matches; the trailing pad count is unexplained.",
   "by": "manual-083a08e1639e43ee",
@@ -4978,14 +4970,6 @@
   "created_at": 1796600264.355985,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_8022C6A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8022C6A4: 12 tries.\n  best 257 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 257 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 257 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1322 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 4590 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 judged tries; clean rewrite with plain s32 locals (sp24 = lbu-indexed value, sp20 = DAE0 result, sp1C = sp24+0x10) gives frame 0x28 like target, score 257 (own). Left: spill slot for sp1C is 0x18 (target 0x1C; slot stays lowest whatever the declaration order), and D_8027872B store uses lui at instead of lui v0+addiu (pointer local and cast forms did not change it, pointer local added stack).",
-  "by": "manual-efc541f54b09430e",
-  "created_at": 1796600338.3641112,
-  "score_before": 169,
-  "score_after": 169
  },
  {
   "function": "func_80292B18",
@@ -16184,15 +16168,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f42578222ef7833043ce7cba2f4ad8415792ef8e60d0ea7414cec374e2182a2"
  },
  {
-  "function": "func_8022C6A4",
-  "text": "Rewrote from asm with extern s32 D_80278720[] and explicit sp24/temp/sp1c locals: score 261 (saved best 107 remains). Remaining diff is stack layout: target frame 0x28 with sp24 (v1 spill) at 0x24, temp (DAE0 result) at 0x20, sp24+0x10 at 0x1c; ours matches the 0x28 frame in some variants but spill slots are shifted by 4, and adding sp1c makes frame 0x30. Also target does `addiu v0,D_8027872B; sb zero,0(v0)` (address hoisted into a reg) while ours uses %lo(...)($at) direct store. Tried: extra sp24x dummy local (frame 0x30, worse), sp1c split (frame 0x30). Next step: keep the 0x28 frame and make the +0x10 value a separate expression with the D_8027872B store via a pointer (e.g. s8 *p = &D_8027872B; *p = 0) to get the v0 address form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796670337.874176,
-  "score_before": 107,
-  "score_after": 107,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
- },
- {
   "function": "func_8022C838",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Untested: the machine draft is a long sequence of stores and osCreate*/osSet* calls; the draft's struct accesses use M2C_FIELD on arg0 offsets 0x260-0x27C, 0x40/0x58/0x78/0x90/0xB0 offsets. Next step: check the exact order of the stores against the target asm with get_assembly, then compile the draft with arg0 as a struct pointer and the osCreateMesgQueue/osCreateThread prototypes.",
   "by": "api-claude-haiku-5-5-20",
@@ -21557,15 +21532,6 @@
   "score_before": 1767,
   "score_after": 1767,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7c443496b4e70cb5b446734a1eaf5aab5bd018f93bd962debdbf0c687cfc6366"
- },
- {
-  "function": "func_8022C6A4",
-  "text": "Best 107 (rev a620ae0d7819d8a2d3db). Structure: sp20 local (v1, spilled 0x24), temp=DAE0() (spilled 0x20), sp1c=sp20+0x10 (target spills at 0x1c, ours 0x18). Remaining diffs: (1) the chained `D_8027872C = D_8027872B = 0;` makes ours emit `lb $t7,($v0)` + sb $t7; target emits `lui v0,%hi(872B); addiu v0; sb zero,0(v0)` then `sb zero,%lo(872C)(at)`. Separate statements `D_8027872B=0; D_8027872C=0;` (or with &) give 257; `&`-address form 257/422; reordering decls gives 109/111. (2) sp1c spill slot at 0x18 vs target 0x1c. Next step: find a source form that stores literal 0 to D_8027872B via a separately materialized address (e.g. a u8 pointer local `u8 *p = &D_8027872B; *p = 0;` before `D_8027872C = 0;`) while keeping the sp1c spill at 0x1c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694644.3239949,
-  "score_before": 107,
-  "score_after": 107,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
  },
  {
   "function": "func_80231EE0",
@@ -30005,15 +29971,6 @@
   "score_before": 846,
   "score_after": 846,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7c443496b4e70cb5b446734a1eaf5aab5bd018f93bd962debdbf0c687cfc6366"
- },
- {
-  "function": "func_8022C6A4",
-  "text": "Score 2 (99.9%): only difference is frame size, target addiu sp,-0x28 vs ours -0x30. Clean rewrite with locals sp20, temp (no sp24, no second __repair temp) scores 2 too (revision 29ddb59fea63fc675457 / ce22acc5b4168d94ea38 / 332c6e0302a6522c2d72 variants all 2 with the frame still 0x30). Removing a local altogether gives 223/4 (worse). Tried: swapping the two repair temps (257/422), declaration order of sp24/sp20 (no effect), chained D_8027872C/B store split (4). Next step: find which 8 bytes of frame are extra: the target saves ra at 0x24 region; compare the sw/lw offsets in get_assembly(focus='body') to see whether a spill slot (not a local) is being added; try declaring temp as a register-free local or inlining func_8023DAE0 result into the comparison (func_8023DB20() == func_8023DAE0()) to drop the temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796786740.178968,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
  },
  {
   "function": "func_80231EE0",
@@ -39632,15 +39589,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4085b794dfd2fffd62e386ce8750a95465c2f2e24c2cea34a52ba1cf72fe33ac"
  },
  {
-  "function": "func_8022C6A4",
-  "text": "Frame size fix found: replacing the two repair temps with direct `sp24 = sp24 + 0x10; func_8023D92C(sp24); osSpTaskStartGo(sp24);` gives the target's 0x28 frame (revision 258fb678fbb722d8e0b9, score 48, declaration order sp20 then sp24). Remaining diff: register allocation: target loads sp20 into $v1 and the temp in $v0, ours uses $v0 for sp20; stack slots 0x18/0x1c/0x20 vs target 0x20/0x24. Tried: declaration orders of temp (50 or 48 at best), local_repairs families (none better; 589/257/642 etc.). Saved best remains revision fd2e1721a009ede793e6 (score 2, frame off by 8). Next step: try a duplicate-expression CSE trick so the sp20 load is created after the temp, e.g. declare sp24 first as `*(&D_80278720 + D_8027872E)` with sp20 a separate duplicate load.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796813541.229696,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
- },
- {
   "function": "func_80231EE0",
   "text": "Clean loop rewrite (count=D_80283930; if (count>0) do { if (p[8] < arg2) end=D_80283530+count*16; else { func_80232EE0(arg0,p0,p6,p4,1); D_8025BEB8[(p0-arg1[0x28])/76]=1; count=D_80283930; end=...; } p+=16; } while (p<end)) scores 1989, same as saved. Diff: IDO keeps &D_80283930 in $s7 (spill at 0x40, frame 0x48 vs target 0x40) and uses lw ($s7) instead of lui/lw %lo each time; target uses lui $v1,%hi + lw %lo for both reads, and keeps s0=&D_80283530, s1=&D_8025BEB8, s2=76 in registers. A volatile read did not change it. Next step: avoid the address CSE, e.g. read D_80283930 through a non-hoistable form in the else branch only, or restructure so the else-branch read is the only one needing the reload; also try the saved 1224 version's structure if it has no goto.",
   "by": "api-claude-haiku-5-5-20",
@@ -46117,5 +46065,83 @@
   "created_at": 1796840373.065212,
   "score_before": 2,
   "score_after": 2
+ },
+ {
+  "function": "func_8022C6A4",
+  "text": "Small-model attempt at func_8022C6A4: 12 tries.\n  best 257 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 257 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 257 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1322 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 4590 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 judged tries; clean rewrite with plain s32 locals (sp24 = lbu-indexed value, sp20 = DAE0 result, sp1C = sp24+0x10) gives frame 0x28 like target, score 257 (own). Left: spill slot for sp1C is 0x18 (target 0x1C; slot stays lowest whatever the declaration order), and D_8027872B store uses lui at instead of lui v0+addiu (pointer local and cast forms did not change it, pointer local added stack).",
+  "by": "manual-efc541f54b09430e",
+  "created_at": 1796600254.0757189,
+  "score_before": 169,
+  "score_after": 169
+ },
+ {
+  "function": "func_8022C6A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8022C6A4: 12 tries.\n  best 257 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 257 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 257 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1322 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 4590 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 judged tries; clean rewrite with plain s32 locals (sp24 = lbu-indexed value, sp20 = DAE0 result, sp1C = sp24+0x10) gives frame 0x28 like target, score 257 (own). Left: spill slot for sp1C is 0x18 (target 0x1C; slot stays lowest whatever the declaration order), and D_8027872B store uses lui at instead of lui v0+addiu (pointer local and cast forms did not change it, pointer local added stack).",
+  "by": "manual-efc541f54b09430e",
+  "created_at": 1796600338.3641112,
+  "score_before": 169,
+  "score_after": 169
+ },
+ {
+  "function": "func_8022C6A4",
+  "text": "Rewrote from asm with extern s32 D_80278720[] and explicit sp24/temp/sp1c locals: score 261 (saved best 107 remains). Remaining diff is stack layout: target frame 0x28 with sp24 (v1 spill) at 0x24, temp (DAE0 result) at 0x20, sp24+0x10 at 0x1c; ours matches the 0x28 frame in some variants but spill slots are shifted by 4, and adding sp1c makes frame 0x30. Also target does `addiu v0,D_8027872B; sb zero,0(v0)` (address hoisted into a reg) while ours uses %lo(...)($at) direct store. Tried: extra sp24x dummy local (frame 0x30, worse), sp1c split (frame 0x30). Next step: keep the 0x28 frame and make the +0x10 value a separate expression with the D_8027872B store via a pointer (e.g. s8 *p = &D_8027872B; *p = 0) to get the v0 address form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796670337.874176,
+  "score_before": 107,
+  "score_after": 107,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
+ },
+ {
+  "function": "func_8022C6A4",
+  "text": "Best 107 (rev a620ae0d7819d8a2d3db). Structure: sp20 local (v1, spilled 0x24), temp=DAE0() (spilled 0x20), sp1c=sp20+0x10 (target spills at 0x1c, ours 0x18). Remaining diffs: (1) the chained `D_8027872C = D_8027872B = 0;` makes ours emit `lb $t7,($v0)` + sb $t7; target emits `lui v0,%hi(872B); addiu v0; sb zero,0(v0)` then `sb zero,%lo(872C)(at)`. Separate statements `D_8027872B=0; D_8027872C=0;` (or with &) give 257; `&`-address form 257/422; reordering decls gives 109/111. (2) sp1c spill slot at 0x18 vs target 0x1c. Next step: find a source form that stores literal 0 to D_8027872B via a separately materialized address (e.g. a u8 pointer local `u8 *p = &D_8027872B; *p = 0;` before `D_8027872C = 0;`) while keeping the sp1c spill at 0x1c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694644.3239949,
+  "score_before": 107,
+  "score_after": 107,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
+ },
+ {
+  "function": "func_8022C6A4",
+  "text": "Score 2 (99.9%): only difference is frame size, target addiu sp,-0x28 vs ours -0x30. Clean rewrite with locals sp20, temp (no sp24, no second __repair temp) scores 2 too (revision 29ddb59fea63fc675457 / ce22acc5b4168d94ea38 / 332c6e0302a6522c2d72 variants all 2 with the frame still 0x30). Removing a local altogether gives 223/4 (worse). Tried: swapping the two repair temps (257/422), declaration order of sp24/sp20 (no effect), chained D_8027872C/B store split (4). Next step: find which 8 bytes of frame are extra: the target saves ra at 0x24 region; compare the sw/lw offsets in get_assembly(focus='body') to see whether a spill slot (not a local) is being added; try declaring temp as a register-free local or inlining func_8023DAE0 result into the comparison (func_8023DB20() == func_8023DAE0()) to drop the temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796786740.178968,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
+ },
+ {
+  "function": "func_8022C6A4",
+  "text": "Frame size fix found: replacing the two repair temps with direct `sp24 = sp24 + 0x10; func_8023D92C(sp24); osSpTaskStartGo(sp24);` gives the target's 0x28 frame (revision 258fb678fbb722d8e0b9, score 48, declaration order sp20 then sp24). Remaining diff: register allocation: target loads sp20 into $v1 and the temp in $v0, ours uses $v0 for sp20; stack slots 0x18/0x1c/0x20 vs target 0x20/0x24. Tried: declaration orders of temp (50 or 48 at best), local_repairs families (none better; 589/257/642 etc.). Saved best remains revision fd2e1721a009ede793e6 (score 2, frame off by 8). Next step: try a duplicate-expression CSE trick so the sp20 load is created after the temp, e.g. declare sp24 first as `*(&D_80278720 + D_8027872E)` with sp20 a separate duplicate load.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796813541.229696,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
+ },
+ {
+  "function": "func_8022C6A4",
+  "text": "Clean rewrite (no __repair temps; sp24 = sp20 then sp24 = sp24 + 0x10 before the calls; `func_80231A24(&D_80254448)` with no do-while; temp for the func_8023DAE0 result) scores 50 under the function's own profile (revision 1a1a310c895fa84265ca), with the frame now 0x28 as target. Saved best is 2 (revision fd2e1721a009ede793e6 per history, or 29ddb59fea63fc675457 at frame 0x30). Remaining diffs are register/stack-slot allocation: target loads sp20 into $v1 (lui v1, addu v1, lw v1) and uses v0 for 0x67; the spills are at 0x20/0x24 in the target vs 0x1c/0x20 here. Next step: on 1a1a310c, swap the declaration order of sp20 and temp (declare temp first) and move `sp24 = sp20;` to after the func_8023DAE0 call, checking the stack slots first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838130.340436,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
+ },
+ {
+  "function": "func_8022C6A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best stays fd2e1721a009ede793e6 (score 2). Only remaining diff: frame size 0x30 (ours) vs 0x28 (target), plus the sp20/sp24 stack slot placement. Local repairs this session (6 trials): declaration swap / u32 sp24 / loop-goto / sum split all equal or worse (4, 33, 70). Next step: start from revision 258fb678fbb722d8e0b9 (frame 0x28, score 48) and fix its register allocation (target loads sp20 into $v1 and the temp into $v0); keep the frame at 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842309.351737,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_8022C6A4",
+  "text": "Not matched. Best clean candidate: revision deafd3c6517c3acd4fff, score 50 (frame 0x20 vs target 0x28). Key finding: the call order must be DAE0 first, then DB20 (temp = func_8023DAE0(); if (func_8023DB20() == temp)); writing `func_8023DB20() == func_8023DAE0()` gives 70 because the calls swap. Remaining: register choice (target loads sp20 into $v1 and the constant 0x67 into $v0; ours uses v0 for sp20 and v1 for 0x67), and the frame is 0x28 in target with spills at 0x20 (DAE0 result) and 0x24 (sp20 copy), while ours is 0x20 with spills at 0x18/0x1c. try_local_repairs spill_normalization/stack_padding found nothing. Saved best (score 2, rev fd2e1721a009ede793e6) is an m2c-style draft with frame 0x30; deafd3 is the cleaner base. Next step: on deafd3, add one more live s32 local so the frame becomes 0x28 (e.g., keep sp20 live across the osWritebackDCacheAll call or hold the 0x10 add in a separate local), then look at the v0/v1 swap.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796853927.571122,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
  }
 ]

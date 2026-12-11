@@ -30,25 +30,21 @@ extern s32 D_80278734;
 extern s32 D_80278740;
 
 void func_8022C6A4(void) {
-    M2C_UNK *__base_D_80254448;
-    s32 sp24;
     s32 sp20;
-    
-    
-s32 __repair_phase_temp_a0;
-s32 __repair_phase___repair_phase_temp_a0;
+    s32 t1;
+    s32 t2;
+    s32 sp24;
 
     sp20 = *(&D_80278720 + D_8027872E);
     if ((D_80278740 == 0) || (D_8027872C != 0)) {
         if (sp20 == 0) {
-            __base_D_80254448 = &D_80254448;
-            do { func_80231A24(__base_D_80254448); } while (0);
+            func_80231A24(&D_80254448);
             return;
         }
         if ((D_80278729 != 0x67) && ((D_8027872C != 0) || (D_8027872A != 0x67))) {
             sp24 = sp20;
-            __repair_phase_temp_a0 = func_8023DAE0();
-            if (func_8023DB20() == __repair_phase_temp_a0) {
+            t1 = func_8023DAE0();
+            if (func_8023DB20() == t1) {
                 D_80278729 = 0x67;
                 if (D_8027872C == 0) {
                     D_80278734 += 1;
@@ -57,10 +53,10 @@ s32 __repair_phase___repair_phase_temp_a0;
                 func_8022D560(1, 0x2A);
                 D_8027872C = D_8027872B = 0;
                 osWritebackDCacheAll();
-                __repair_phase___repair_phase_temp_a0 = sp24 + 0x10;
-                sp24 = __repair_phase___repair_phase_temp_a0;
-                func_8023D92C(__repair_phase___repair_phase_temp_a0);
-                osSpTaskStartGo(__repair_phase___repair_phase_temp_a0);
+                t2 = sp24 + 0x10;
+                sp24 = t2;
+                func_8023D92C(t2);
+                osSpTaskStartGo(t2);
             }
         }
     }
