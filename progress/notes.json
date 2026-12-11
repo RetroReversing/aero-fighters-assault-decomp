@@ -4891,15 +4891,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
  },
  {
-  "function": "func_802AB150",
-  "text": "Best attempt d5e4658809e5940cc178 scores 862. Shape: loop over n=arg0[0x67BC] (u8) entries, pointer at 0x67AC stride 4, returns NULL if entry->u8[4]==1 && entry->s32[0]==arg1; then tail calls func_802A3610(arg0+0x67AC, arg0+0x67BC, 4, arg0+0x67BD, &D_803261FC), and if non-NULL calls func_802E8784(v,arg1,v), sets v->u8[4]=1 and calls the function pointer at (*(v+0xB8))+0x4C with arg v+ (s16)(*(v+0xB8)+0x48)+8. Keys that helped: n as s32 with `for(;;){...; if (i>=n) break;}` (7022->1157); `n != 0` guard (1157->1057); removing sp28 local (-> 862). Remaining: frame is 0x38 vs target 0x30 (target saves ra, s1=arg0, s0=arg1, spill of v at 0x28); register order differs (target p is a0, arg0 copy in s1, constant 1 hoisted into a1). Next step: find which extra 8-byte local is causing the frame size, e.g. drop the `s32 pad`, `s32 *t` locals, or make arg0 a saved copy so s1 holds it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796601133.999587,
-  "score_before": 1012,
-  "score_after": 862,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba8c0bfec22cc368ffc25949032fca446480088bfebc50b2f2b9d6a4e399fcf2"
- },
- {
   "function": "func_8029C168",
   "text": "Best candidate ada557a6b2549157b7c5 scores 404 (92.7%). Body is right: if (arg0) { arg0+0x1A0 = &D_803403F0; func_8028BBD8(); if (arg0->0x1518 != 0xFFFF) { func_8021BAE0(v); arg0->0x1518 = 0xFFFF; } SystemHeap_RunBlockFunc1Reverse(arg0+0xFA0,3,0x1A0,&func_8031426C,0,0); sp2C=&func_802C4950; RunBlock(arg0+0xC78,2,0x194,sp2C,0,0); RunBlock(arg0+0x300,6,0x194,sp2C,0,0); func_8028BA48(arg0,0); if (arg1&1) SystemHeap_Free(arg0); }. Only the frame differs: target frame 0x30 with ra, s0 (=arg0 copy, saved at 0x20), sp2C at 0x2c, arg1 spilled to caller home 0x34; mine is 0x28 with no s0 save and sp2C not spilled (it is kept in a3 and recomputed by lui/addiu). Tried: sp2C reuse in the 3rd call (no change), `u8 *s0 = arg0` copy (no change), signed/unsigned s32 typing. Next step: force sp2C to be live across the 2nd call (e.g. make the 2nd call take sp2C too and store it before the first call) and make arg0 live across calls in a saved register (e.g. use a volatile-free pointer re-derived after func_8028BBD8).",
   "by": "api-claude-haiku-5-5-20",
@@ -18398,15 +18389,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
  },
  {
-  "function": "func_802AB150",
-  "text": "Best now 135 (revision 157fb665347ce774f88a): loop as for(;;) with p=arg0 (u8*) walking +4, v=*(void**)(p+0x67AC), i counter, body `if (i < n) continue; break;` (the `if (i<n) continue` form gave the 135 win over `if (i>=n) break`). Remaining diffs: frame 0x40 vs target 0x30 (stack-only shift of spill slot 0x28 vs 0x2c), plus regalloc: target uses a0 as the advancing pointer and a1=1 constant; ours uses separate v1 pointer and a0=1. Tried and worse/no change: do-while over i<n (IDO unrolls with andi/beqz, scores 6600); tbl[i] indexing (7270); separate base=arg0 local (frame 0x40, 425); declaration_order and spill/stack_padding local repairs (no change). Next step: find a source shape that drops the extra 0x10 frame (e.g. remove the `base`-style alias, or make `r` the only spill across the func_802E8784 call) and let the loop pointer be arg0 itself (e.g. write `arg0 = arg0 + 4`-style walk on the parameter).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796685119.114315,
-  "score_before": 145,
-  "score_after": 135,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba8c0bfec22cc368ffc25949032fca446480088bfebc50b2f2b9d6a4e399fcf2"
- },
- {
   "function": "func_8028DA14",
   "text": "Best stays 620 (revision 71170b9d1f769d3bfaa4). Tried a struct-copy variant (typedef V3 {s32 a,b,c}; tmp = *(V3*)(temp_t2+0x138); call with tmp.a,tmp.b,tmp.c): scores 973, worse. It does produce the right shape (lw/sw through temps then lw a1/a2/a3 for the call) but the struct local lands at 0x34 and the frame becomes 0x40 instead of target 0x28. Target: frame 0x28, arg1 spilled at 0x2c, and the three words copied via 4(sp),8(sp) temps with loads at 0x138/0x13c/0x140 off t2 = s0 + t1 (addu $t2,$s0,$t1 with t1 = 0xC*arg0[0x1B4]). Next step: keep the original 620 shape (scalar temps) and try making the struct copy a local of only 12 bytes declared with the same scope as arg1 spill, or reorder arg1 store so frame shrinks to 0x28.",
   "by": "api-claude-haiku-5-5-20",
@@ -26454,15 +26436,6 @@
   "score_after": 2404
  },
  {
-  "function": "func_802AB150",
-  "text": "Session 3 tries: (a) for(;;) with p=arg0 walking, `temp` var removed and single `r` variable (rev 1bfc958719e7b5836e17): 150, worse than saved 135. Target has `i` in a2, p in a0, n in a3, a1=1 constant; compiler puts p in v1 and i in v0. (b) cached n local + do/while with u8 n: 6695, IDO unrolls the loop with andi/beqz 4-way unroll, dead end. Frame still 0x38/0x40 vs target 0x30 in the best variants. Next step: keep the 135 revision (157fb665347ce774f88a) as the starting point; try a `for (i = 0; i < n; i++)` form where n is re-read from arg0 each iteration, and an early-return form with the NULL test split into nested ifs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796779077.601951,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba8c0bfec22cc368ffc25949032fca446480088bfebc50b2f2b9d6a4e399fcf2"
- },
- {
   "function": "func_8028DA14",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end, not worked. Saved best 620 (rev 71170b9d1f769d3bfaa4) stands. Next step: start from the saved best and follow the previous handoff (struct-copy shape with frame 0x28).",
   "by": "api-claude-haiku-5-5-20",
@@ -34136,14 +34109,6 @@
   "score_after": 2404
  },
  {
-  "function": "func_802AB150",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for capacity). Saved best 135 (revision 157fb665347ce774f88a). Remaining: frame 0x40 vs target 0x30 (spill slot 0x28 vs 0x2c), and regalloc: target keeps the loop index i in a2, p in a0, n in a3, constant a1=1; ours puts p in v1 and i in v0. Prior tries: single-variable for(;;) form 150; cached-n do/while 6695 (IDO unrolls). Next step: from the 135 best, make the loop index the one with the constant-1 register by adding `i` before p in declaration order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804044.134279,
-  "score_before": 15,
-  "score_after": 15
- },
- {
   "function": "func_8028DA14",
   "text": "Best now 135 (rev c5dbe1ef552bfcfe2203): `s32 tmp[3]; ... tmp[0]=M2C_FIELD(temp_t2,s32*,0x138); tmp[1]=...0x13C; tmp[2]=...0x140; func_8028DBE8(arg0,tmp[0],tmp[1],tmp[2]);` This reproduces the target's struct-copy shape (lw/sw via sp+4..0xC) and the body matches except the frame: mine is 0x38 (tmp at sp+0x2c..), target is 0x28 with tmp at sp+4..0xF and arg1 spill at 0x2c. V3 struct local gave frame 0x40 (score 620-973); saved-best scalar version 620. Tried: declaration reorder of tmp vs temp_t2 (190/1075 worse), dropping temp var (135 equal), try_local_repairs stack_padding/spill_normalization/declaration_order (no gain). Next step: find a local shape that places the 12-byte temp at the bottom of the frame (sp+4) and shrinks frame to 0x28, e.g. a `s32 tmp[3]` declared in a nested block, or a union/char-buffer local, then reorder the a1 reload.",
   "by": "api-claude-haiku-5-5-20",
@@ -34455,14 +34420,6 @@
   "created_at": 1796805127.474784,
   "score_before": 2404,
   "score_after": 2404
- },
- {
-  "function": "func_802AB150",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget; ending). Brief handoff: saved best 135 (revision 157fb665347ce774f88a); a 15 score was recorded in an earlier session. Remaining: frame 0x40 vs target 0x30 (spill slot 0x28 vs 0x2c), and regalloc: target keeps loop index i in a2, p in a0, n in a3, constant a1=1; ours puts p in v1 and i in v0. Single-variable for(;;) form scored 150; cached-n do/while unrolled badly (6695). Next step: start from the 157fb665347ce774f88a revision and try a while loop that walks p with i in a2 and n held in a3 without a temp variable.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805134.212849,
-  "score_before": 15,
-  "score_after": 15
  },
  {
   "function": "func_8028DA14",
@@ -47429,6 +47386,74 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 15 at rev c4b8657dc40c11422f88 still differs only in row-pointer register allocation (target addu $t7,$s5,$t6 then lw from $t7; ours uses $v0). Next step: compile the saved best once, then try the duplicate-expression/CSE declaration-order trick for the row pointer temp.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797002194.2759209,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_802AB150",
+  "text": "Best attempt d5e4658809e5940cc178 scores 862. Shape: loop over n=arg0[0x67BC] (u8) entries, pointer at 0x67AC stride 4, returns NULL if entry->u8[4]==1 && entry->s32[0]==arg1; then tail calls func_802A3610(arg0+0x67AC, arg0+0x67BC, 4, arg0+0x67BD, &D_803261FC), and if non-NULL calls func_802E8784(v,arg1,v), sets v->u8[4]=1 and calls the function pointer at (*(v+0xB8))+0x4C with arg v+ (s16)(*(v+0xB8)+0x48)+8. Keys that helped: n as s32 with `for(;;){...; if (i>=n) break;}` (7022->1157); `n != 0` guard (1157->1057); removing sp28 local (-> 862). Remaining: frame is 0x38 vs target 0x30 (target saves ra, s1=arg0, s0=arg1, spill of v at 0x28); register order differs (target p is a0, arg0 copy in s1, constant 1 hoisted into a1). Next step: find which extra 8-byte local is causing the frame size, e.g. drop the `s32 pad`, `s32 *t` locals, or make arg0 a saved copy so s1 holds it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796601133.999587,
+  "score_before": 1012,
+  "score_after": 862,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba8c0bfec22cc368ffc25949032fca446480088bfebc50b2f2b9d6a4e399fcf2"
+ },
+ {
+  "function": "func_802AB150",
+  "text": "Best now 135 (revision 157fb665347ce774f88a): loop as for(;;) with p=arg0 (u8*) walking +4, v=*(void**)(p+0x67AC), i counter, body `if (i < n) continue; break;` (the `if (i<n) continue` form gave the 135 win over `if (i>=n) break`). Remaining diffs: frame 0x40 vs target 0x30 (stack-only shift of spill slot 0x28 vs 0x2c), plus regalloc: target uses a0 as the advancing pointer and a1=1 constant; ours uses separate v1 pointer and a0=1. Tried and worse/no change: do-while over i<n (IDO unrolls with andi/beqz, scores 6600); tbl[i] indexing (7270); separate base=arg0 local (frame 0x40, 425); declaration_order and spill/stack_padding local repairs (no change). Next step: find a source shape that drops the extra 0x10 frame (e.g. remove the `base`-style alias, or make `r` the only spill across the func_802E8784 call) and let the loop pointer be arg0 itself (e.g. write `arg0 = arg0 + 4`-style walk on the parameter).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796685119.114315,
+  "score_before": 145,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba8c0bfec22cc368ffc25949032fca446480088bfebc50b2f2b9d6a4e399fcf2"
+ },
+ {
+  "function": "func_802AB150",
+  "text": "Session 3 tries: (a) for(;;) with p=arg0 walking, `temp` var removed and single `r` variable (rev 1bfc958719e7b5836e17): 150, worse than saved 135. Target has `i` in a2, p in a0, n in a3, a1=1 constant; compiler puts p in v1 and i in v0. (b) cached n local + do/while with u8 n: 6695, IDO unrolls the loop with andi/beqz 4-way unroll, dead end. Frame still 0x38/0x40 vs target 0x30 in the best variants. Next step: keep the 135 revision (157fb665347ce774f88a) as the starting point; try a `for (i = 0; i < n; i++)` form where n is re-read from arg0 each iteration, and an early-return form with the NULL test split into nested ifs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796779077.601951,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba8c0bfec22cc368ffc25949032fca446480088bfebc50b2f2b9d6a4e399fcf2"
+ },
+ {
+  "function": "func_802AB150",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for capacity). Saved best 135 (revision 157fb665347ce774f88a). Remaining: frame 0x40 vs target 0x30 (spill slot 0x28 vs 0x2c), and regalloc: target keeps the loop index i in a2, p in a0, n in a3, constant a1=1; ours puts p in v1 and i in v0. Prior tries: single-variable for(;;) form 150; cached-n do/while 6695 (IDO unrolls). Next step: from the 135 best, make the loop index the one with the constant-1 register by adding `i` before p in declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804044.134279,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_802AB150",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget; ending). Brief handoff: saved best 135 (revision 157fb665347ce774f88a); a 15 score was recorded in an earlier session. Remaining: frame 0x40 vs target 0x30 (spill slot 0x28 vs 0x2c), and regalloc: target keeps loop index i in a2, p in a0, n in a3, constant a1=1; ours puts p in v1 and i in v0. Single-variable for(;;) form scored 150; cached-n do/while unrolled badly (6695). Next step: start from the 157fb665347ce774f88a revision and try a while loop that walks p with i in a2 and n held in a3 without a temp variable.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805134.212849,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_802AB150",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. The current candidate is a weak rewrite; recover saved best 135 (rev 157fb665347ce774f88a). Remaining: frame 0x40 vs target 0x30 (spill slot 0x28 vs 0x2c), and regalloc: target keeps loop index i in a2, p in a0, n in a3, constant a1=1; ours puts p in v1 and i in v0. Next step: from saved best, drop the extra temp and the do-while wrapper around p, and check whether a single pointer induction variable removes the 0x10 of frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827952.505663,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_802AB150",
+  "text": "Best remains revision 5c07aff9c744c7ec30fd (saved best, score 15). Only 3 register rows differ: target keeps loop counter i in a2 (move a2,zero) while ours puts it in v1; p stays in a0 and n in a3, which matches. Tried this session: a clean do-while rewrite (revision f247aec728295a39a210, score 6595, IDO unrolls with andi/beqz, rejected); local repairs: loop_weight_scope 15, continue_step_guard 15, o0_step_spelling 15, constant_in_local_addend 511, global_update_weight_split 812, param_tail_copy_split 20; declaration reorder (s32 i after void *r) 15; moving i=0 into the if-block 18 (worse). Frame is 0x30 and matches. Next step: find a declaration or temp that gets i into a2, e.g. declare i as an unsigned/u8 counter or swap i with n in the loop comparison, then retry try_local_repairs on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834655.7657568,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba8c0bfec22cc368ffc25949032fca446480088bfebc50b2f2b9d6a4e399fcf2"
+ },
+ {
+  "function": "func_802AB150",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget; no compile). Saved best score 15 at rev 5c07aff9c744c7ec30fd (the handoff notes disagree about whether 135 at 157fb665347ce774f88a is the better one; check both). Residual: loop index should live in a2 (move a2,zero), p in a0, n in a3, constant a1=1; ours puts p in v1 and i in v0. Frame 0x40 vs target 0x30. Next step: from the saved best, write the loop counter as the variable declared first so it takes a2, and keep p as arg0 pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839200.962909,
   "score_before": 15,
   "score_after": 15
  }

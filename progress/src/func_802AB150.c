@@ -8,13 +8,12 @@ void *func_802AB150(void *arg0, s32 arg1) {
 
     i = 0;
     if ((*(u8 *)((s8 *)arg0 + 0x67BC)) > 0) {
-        u8 *p;
-        do { p = arg0; } while (0);
+        u8 *p = (u8 *)arg0;
         for (;;) {
             void *temp;
-            r = *(void **)(p + 0x67AC); temp=(void *)r;
+            temp = *(void **)(p + 0x67AC);
             i += 1;
-            if (temp != NULL && *(u8 *)((s8 *)(*(void **)(p + 0x67AC)) + 4) == 1 && *(s32 *)(*(void **)(p + 0x67AC)) == arg1) {
+            if ((*(void **)(p + 0x67AC)) != NULL && *(u8 *)((s8 *)temp + 4) == 1 && *(s32 *)temp == arg1) {
                 return NULL;
             }
             p += 4;
