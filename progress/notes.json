@@ -4601,15 +4601,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:647af90a86ad8eafa9fb179595bd3a0ef846db8e8cfd7582bdba686d681a033e"
  },
  {
-  "function": "func_8029583C",
-  "text": "Best 120 (rev e38937132917 or a45bad8180cbf1590f4a, typed s32 arg2 version). Target prologue: addiu sp,-0x18; sw ra,0x14; sw a0,0x18; sw a2,0x20 (a2 spilled to the caller arg slot, not a1); then or a2,a0,0 and lh t6,0x80(a0), bnel t6,at with `lw ra` in delay slot. Ours spills a1 at 0x1c (extra store). Tried: arg2 as void*, var_a2 copy of arg0 (both 120, no change). Dropping arg1 usage or making arg2 the copy source did not produce the a2 spill. Next step: make the compiler keep arg2 live across the call (e.g. use arg2 after the if so it is spilled to 0x20 not 0x1c), or try the same frame with arg1 unused and arg2 reassigned: `arg2 = arg0;` then use arg2 in the callee call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796598147.4805791,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
- },
- {
   "function": "func_802B3474",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "api-claude-haiku-5-5-20",
@@ -18311,15 +18302,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
  },
  {
-  "function": "func_8029583C",
-  "text": "Not matched. Saved best stays 13 (machine-draft rev ae467f20...); clean rewrites score 120. Target prologue: addiu sp,-0x18; sw ra,0x14; sw a0,0x18(sp); sw a2,0x20(sp) (a2 is spilled to its home slot, a1 is NOT spilled); or a2,a0,0; lh t6,0x80(a0); bnel t6,at with lw ra in delay slot; jal func_80287E54 with a0=lw 0xF0(a0); sw a2,0x18(sp) (reload) lw a2; lbu t7,0(a2); beql; jal func_80287C54(lw 0xF0(a2), 1, a2). Ours always spills a1 at 0x1c (even when arg1 is unused, or when the 3rd param is named unused1) and never a2, so the spill pattern is wrong. Tried: var_a2 copy of arg0 with s32 arg2 (120), arg2 = arg0 reassignment with void*arg2 (120), arg1 renamed unused void* (120). Next step: try the parameter list (void *arg0, s32 arg1, s32 arg2) with `arg2` reassigned AFTER the lh test, or use (void *arg0, void *arg2) with a dummy unused a1 declared via a local to keep the a2 spill; the goal is a spill of a0 and a2 only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796683194.713794,
-  "score_before": 13,
-  "score_after": 13,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
- },
- {
   "function": "func_8028FA98",
   "text": "Not matched. Target: idx=2 lives in v1 and is also reused as the return flag (andi v0,v1,0xff at return), multiply by 58 done at runtime (sll/subu/sll/addu/sll), p=a1 used for offsets 0x1DB/0x215/0x24F/0x289, while a0 is used for the first two loads. Tried this session: (1) non-volatile idx=2 with sums in original order: IDO folds p+off to arg0+const (score 2005); (2) volatile idx: stack spill, no multiply (1790); (3) u8 ret flag with idx=2 (1745); (4) for(idx=2;idx<3;idx++) loop: multiply via addiu a1,a0,0x74 folded (2115). Next step: try a source where the 58-multiply result is not foldable and idx doubles as the u8 return variable, e.g. idx reused after the sum as the flag (ret = idx; ... ) or a loop with a runtime bound from a global; untested.",
   "by": "api-claude-haiku-5-5-20",
@@ -21975,15 +21957,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
  },
  {
-  "function": "func_8029583C",
-  "text": "Not matched. Best judged 112 (rev 51c0d21dcec37bf62b82, void *arg2 with var_a2 copy); the saved historical 13 is from the machine draft. Clean C: `arg2 = arg0; if (*(s16*)(arg0+0x80)==1) { func_80287E54(*(s32*)(arg0+0xF0)); if (*(u8*)arg2 != 0) func_80287C54(*(s32*)(arg2+0xF0), 1); }` scores 120. Remaining mismatch is the stack layout: the target spills a0 at 0x18 and a2 at 0x20 (no a1 spill), but every variant spills a1 at 0x1c. Declaring arg1 as void* or s32 or adding (void)arg1 did not remove the a1 spill; a 4-argument prototype scores 230; an extra arg1=arg2 statement 312/700. Next step: find a prototype where the incoming a2 is the spilled parameter and a1 is not declared at all (for example a struct-pointer or differently-typed arg1), or check whether a2 is a real parameter used only as a dead copy target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697049.697076,
-  "score_before": 13,
-  "score_after": 13,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
- },
- {
   "function": "func_8028FA98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new attempt this session. Target computes idx=2 in v1 and uses v1*58 via sll/subu/sll/addu/sll, then reuses v1 as the return flag (andi v0,v1,0xff). Prior notes say literal forms fold into immediate offsets, and volatile idx spills to the stack. Untested next step: try an idx that is a non-constant-foldable value of 2 (for example a value derived from a parameter via an opaque, non-volatile expression with the same result), keeping the multiply-by-58 as idx*58 so IDO strength-reduces it, and check whether the return flag reuses idx.",
   "by": "api-claude-haiku-5-5-20",
@@ -22881,15 +22854,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
- },
- {
-  "function": "func_8029583C",
-  "text": "Not matched. Target spills a0 at 0x18 and a2 at 0x20 (its home), no a1 spill; ra at 0x14; frame 0x18. Clean C `arg2 = arg0; if (*(s16*)(arg0+0x80)==1) { func_80287E54(*(s32*)(arg0+0xF0)); if (*(u8*)arg2 != 0) func_80287C54(*(s32*)(arg2+0xF0),1); }` scores 120 (3 diff rows, only stack spill: ours stores a1 at 0x1c where target stores a2 at 0x20). Tried: arg1 renamed void* (120), arg1 as f32 (120 / f64 130), separate local copy var_a2 (120), `void *s = arg0` local with arg2 unused (112; that variant also loses the a2 spill, now a1 at 0x1c still). The a2 spill of an unmodified param seems to need arg2 live before reassignment. Next step: find a source where arg2 is read/used before any write (e.g. param passed to a call or compared) so IDO spills a2 to 0x20 while a1 stays unspilled; or test an unnamed/void-typed middle param.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765622.732856,
-  "score_before": 13,
-  "score_after": 13,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
  },
  {
   "function": "func_8028FA98",
@@ -26322,15 +26286,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
- },
- {
-  "function": "func_8029583C",
-  "text": "Not matched (best 120 on rev 2a1a86d2bdc97268f8d6). Target: sw a0->0x18, sw a2->0x20 at entry, no a1 spill; or a2,a0; sw a2->0x18 in delay of jal func_80287E54; reload a2. Ours always spills a1 to 0x1c at entry (instead of a2 to 0x20). Tried this session: p=arg0 local copy (120), (void)arg1 (120), arg2 NULL early return (430 worse), conditional arg2 assignment (145 worse), using arg0 in the second deref (120). Next step: find a signature where arg1 is not a spilled named param but arg2 is (e.g. arg1 typed as a 0-size/unused type or a different parameter shape), or check whether caller passes a2 meaningfully via get_callers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796777606.239097,
-  "score_before": 13,
-  "score_after": 13,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
  },
  {
   "function": "func_8028FA98",
@@ -33916,14 +33871,6 @@
   "score_after": 35
  },
  {
-  "function": "func_8029583C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping because the session allowance is nearly used. Best 120 stays (rev 2a1a86d2bdc97268f8d6). The target spills a0 at 0x18 and a2 at 0x20, with no a1 spill. The current C always spills a1 to 0x1c. Next step: give arg2 its own use before the first call, so IDO homes it at 0x20, e.g. `arg2 = arg0;` then reading arg2 before the jal.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802400.107648,
-  "score_before": 13,
-  "score_after": 13
- },
- {
   "function": "func_8031D1F0",
   "text": "Best 610 (rev 43f516ea43fc9e02aa3c, same as saved). Remaining diff is float-constant register allocation: target loads 50.0 into $fv0 (f0) and 255.0 into $fv1 (f2), D_803477D0 into $ft0 (f4), 30.0 into $ft1 (f6); ours puts 50.0 in f2 and 255 in f12. Also an extra addiu t9,0x20 (duplicate 0x20 int). Tried reordering the f32 local declarations (c255 first, d0 first, c50 first): all 610, no change. Next step: write the int stores in the target's order (0xF, then 0x20 into v0 used for 0x98/0x9A, then 1 into v1 for 0x8A/0xA4) and pass 50.0 as a literal store to 0x44/0x48/0x4C directly so that the single 50.0 constant is the first FP load; or try_local_repairs(scratch_role_reuse).",
   "by": "api-claude-haiku-5-5-20",
@@ -34210,15 +34157,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
- },
- {
-  "function": "func_8029583C",
-  "text": "Not matched; best still 120 (rev fd271e5c30520dca0ecf, clean form: arg2 = arg0; if (*(s16*)(arg2+0x80)==1) { func_80287E54(*(s32*)(arg2+0xF0)); if (*arg2) func_80287C54(*(s32*)(arg2+0xF0),1,arg2); }). Target: entry spills a0->0x18 and a2->0x20 (no a1 spill), i.e. arg2 is a live named param reassigned from arg0 (or a2,a0,zero), and arg1 (s32) is unused. Ours always spills a1 to 0x1c. Tried this session: (void)arg1 (120), signature arg1 as void* (120), __attribute__ (compile error), inline if (*(arg2=arg0)+0x80) (420 worse). Next step: find a signature where arg1 isn't homed, e.g. declare arg2 as the only extra param via a struct pointer typed param, or check callers to confirm the third arg type.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803611.524363,
-  "score_before": 13,
-  "score_after": 13,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
  },
  {
   "function": "func_8028FA98",
@@ -34578,15 +34516,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
- },
- {
-  "function": "func_8029583C",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nStill 120 (rev 86439c369297be9a8907 = `arg2 = arg0; if (*(s16*)(arg2+0x80)==1){...}`). Tried: __attribute__((unused)) proto (compile error), void*/f32/u8/s16/fnptr arg1 types (all 120), `arg1=0`, `(void)arg1`, entry_parameter_clobber and unused_parameter_insert families (120 or 230). Target has NO a1 spill at 0x1c; ours always spills arg1 to 0x1c. Next step: find a signature/shape where IDO omits the middle param home (e.g. arg2 as the only live 3rd param via different prototype, or check matched twin at 0x80287xxx for the same prologue).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804689.442304,
-  "score_before": 13,
-  "score_after": 13,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
  },
  {
   "function": "func_8028FA98",
@@ -47289,5 +47218,100 @@
   "score_before": 13,
   "score_after": 13,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b27f8900e06cad037d2f64b4bd0c6d642f48045631026032638ce3977aa1e1f8"
+ },
+ {
+  "function": "func_8029583C",
+  "text": "Best 120 (rev e38937132917 or a45bad8180cbf1590f4a, typed s32 arg2 version). Target prologue: addiu sp,-0x18; sw ra,0x14; sw a0,0x18; sw a2,0x20 (a2 spilled to the caller arg slot, not a1); then or a2,a0,0 and lh t6,0x80(a0), bnel t6,at with `lw ra` in delay slot. Ours spills a1 at 0x1c (extra store). Tried: arg2 as void*, var_a2 copy of arg0 (both 120, no change). Dropping arg1 usage or making arg2 the copy source did not produce the a2 spill. Next step: make the compiler keep arg2 live across the call (e.g. use arg2 after the if so it is spilled to 0x20 not 0x1c), or try the same frame with arg1 unused and arg2 reassigned: `arg2 = arg0;` then use arg2 in the callee call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796598147.4805791,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
+ },
+ {
+  "function": "func_8029583C",
+  "text": "Not matched. Saved best stays 13 (machine-draft rev ae467f20...); clean rewrites score 120. Target prologue: addiu sp,-0x18; sw ra,0x14; sw a0,0x18(sp); sw a2,0x20(sp) (a2 is spilled to its home slot, a1 is NOT spilled); or a2,a0,0; lh t6,0x80(a0); bnel t6,at with lw ra in delay slot; jal func_80287E54 with a0=lw 0xF0(a0); sw a2,0x18(sp) (reload) lw a2; lbu t7,0(a2); beql; jal func_80287C54(lw 0xF0(a2), 1, a2). Ours always spills a1 at 0x1c (even when arg1 is unused, or when the 3rd param is named unused1) and never a2, so the spill pattern is wrong. Tried: var_a2 copy of arg0 with s32 arg2 (120), arg2 = arg0 reassignment with void*arg2 (120), arg1 renamed unused void* (120). Next step: try the parameter list (void *arg0, s32 arg1, s32 arg2) with `arg2` reassigned AFTER the lh test, or use (void *arg0, void *arg2) with a dummy unused a1 declared via a local to keep the a2 spill; the goal is a spill of a0 and a2 only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796683194.713794,
+  "score_before": 13,
+  "score_after": 13,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
+ },
+ {
+  "function": "func_8029583C",
+  "text": "Not matched. Best judged 112 (rev 51c0d21dcec37bf62b82, void *arg2 with var_a2 copy); the saved historical 13 is from the machine draft. Clean C: `arg2 = arg0; if (*(s16*)(arg0+0x80)==1) { func_80287E54(*(s32*)(arg0+0xF0)); if (*(u8*)arg2 != 0) func_80287C54(*(s32*)(arg2+0xF0), 1); }` scores 120. Remaining mismatch is the stack layout: the target spills a0 at 0x18 and a2 at 0x20 (no a1 spill), but every variant spills a1 at 0x1c. Declaring arg1 as void* or s32 or adding (void)arg1 did not remove the a1 spill; a 4-argument prototype scores 230; an extra arg1=arg2 statement 312/700. Next step: find a prototype where the incoming a2 is the spilled parameter and a1 is not declared at all (for example a struct-pointer or differently-typed arg1), or check whether a2 is a real parameter used only as a dead copy target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697049.697076,
+  "score_before": 13,
+  "score_after": 13,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
+ },
+ {
+  "function": "func_8029583C",
+  "text": "Not matched. Target spills a0 at 0x18 and a2 at 0x20 (its home), no a1 spill; ra at 0x14; frame 0x18. Clean C `arg2 = arg0; if (*(s16*)(arg0+0x80)==1) { func_80287E54(*(s32*)(arg0+0xF0)); if (*(u8*)arg2 != 0) func_80287C54(*(s32*)(arg2+0xF0),1); }` scores 120 (3 diff rows, only stack spill: ours stores a1 at 0x1c where target stores a2 at 0x20). Tried: arg1 renamed void* (120), arg1 as f32 (120 / f64 130), separate local copy var_a2 (120), `void *s = arg0` local with arg2 unused (112; that variant also loses the a2 spill, now a1 at 0x1c still). The a2 spill of an unmodified param seems to need arg2 live before reassignment. Next step: find a source where arg2 is read/used before any write (e.g. param passed to a call or compared) so IDO spills a2 to 0x20 while a1 stays unspilled; or test an unnamed/void-typed middle param.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765622.732856,
+  "score_before": 13,
+  "score_after": 13,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
+ },
+ {
+  "function": "func_8029583C",
+  "text": "Not matched (best 120 on rev 2a1a86d2bdc97268f8d6). Target: sw a0->0x18, sw a2->0x20 at entry, no a1 spill; or a2,a0; sw a2->0x18 in delay of jal func_80287E54; reload a2. Ours always spills a1 to 0x1c at entry (instead of a2 to 0x20). Tried this session: p=arg0 local copy (120), (void)arg1 (120), arg2 NULL early return (430 worse), conditional arg2 assignment (145 worse), using arg0 in the second deref (120). Next step: find a signature where arg1 is not a spilled named param but arg2 is (e.g. arg1 typed as a 0-size/unused type or a different parameter shape), or check whether caller passes a2 meaningfully via get_callers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796777606.239097,
+  "score_before": 13,
+  "score_after": 13,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
+ },
+ {
+  "function": "func_8029583C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping because the session allowance is nearly used. Best 120 stays (rev 2a1a86d2bdc97268f8d6). The target spills a0 at 0x18 and a2 at 0x20, with no a1 spill. The current C always spills a1 to 0x1c. Next step: give arg2 its own use before the first call, so IDO homes it at 0x20, e.g. `arg2 = arg0;` then reading arg2 before the jal.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802400.107648,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_8029583C",
+  "text": "Not matched; best still 120 (rev fd271e5c30520dca0ecf, clean form: arg2 = arg0; if (*(s16*)(arg2+0x80)==1) { func_80287E54(*(s32*)(arg2+0xF0)); if (*arg2) func_80287C54(*(s32*)(arg2+0xF0),1,arg2); }). Target: entry spills a0->0x18 and a2->0x20 (no a1 spill), i.e. arg2 is a live named param reassigned from arg0 (or a2,a0,zero), and arg1 (s32) is unused. Ours always spills a1 to 0x1c. Tried this session: (void)arg1 (120), signature arg1 as void* (120), __attribute__ (compile error), inline if (*(arg2=arg0)+0x80) (420 worse). Next step: find a signature where arg1 isn't homed, e.g. declare arg2 as the only extra param via a struct pointer typed param, or check callers to confirm the third arg type.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803611.524363,
+  "score_before": 13,
+  "score_after": 13,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
+ },
+ {
+  "function": "func_8029583C",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nStill 120 (rev 86439c369297be9a8907 = `arg2 = arg0; if (*(s16*)(arg2+0x80)==1){...}`). Tried: __attribute__((unused)) proto (compile error), void*/f32/u8/s16/fnptr arg1 types (all 120), `arg1=0`, `(void)arg1`, entry_parameter_clobber and unused_parameter_insert families (120 or 230). Target has NO a1 spill at 0x1c; ours always spills arg1 to 0x1c. Next step: find a signature/shape where IDO omits the middle param home (e.g. arg2 as the only live 3rd param via different prototype, or check matched twin at 0x80287xxx for the same prologue).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804689.442304,
+  "score_before": 13,
+  "score_after": 13,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
+ },
+ {
+  "function": "func_8029583C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (context allowance reached). Saved best 120 (rev fd271e5c30520dca0ecf, clean form: arg2 = arg0; if (*(s16*)(arg2+0x80)==1) {...}). Target spills a0 to 0x18 and a2 to 0x20 with no a1 spill, so arg1 is unused and arg2 is reassigned from arg0. Next step: declare the function with only arg0 and arg2 as parameters (dropping arg1 entirely) and check whether the a1 spill disappears.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827748.425144,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_8029583C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session (context allowance). Best 120 at rev fd271e5c30520dca0ecf / 86439c369297be9a8907 (arg2 = arg0 form). Previous notes: target spills a0 to 0x18 and a2 to 0x20 with no a1 spill, so arg1 looks unused. Next step: declare the function with only arg0 and arg2 used, and check the spill placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834168.878437,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_8029583C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session (context allowance nearly used). Inherited handoff: best 120 at rev fd271e5c30520dca0ecf (arg2 = arg0 form; if (*(s16*)(arg2+0x80)==1) {...}). Target spills a0 to 0x18 and a2 to 0x20 with no a1 spill, so arg1 looks unused. Next step: declare the function with only arg0 and arg2 used, and check spill placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839010.634642,
+  "score_before": 13,
+  "score_after": 13
  }
 ]
