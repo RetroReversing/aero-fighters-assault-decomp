@@ -11998,15 +11998,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f641ad0cc648a25cd8bf30b9bb04d7a6b28666d0d91fca09e22eed7a956b79f"
  },
  {
-  "function": "func_802ECAD8",
-  "text": "Not worked on in depth. Saved best (843) is the full machine draft, the same family as func_802ED2B8 / func_802EC6F8 (frame 0x78, math_mtx4Identity(sp+0x30), a 9-arg func_8021F35C sequence, update_rgba calls, func_8022B460 on sp70). Draft problems: undefined D_803284E8 / D_80348B78 externs and a missing-argument duplicate update_rgba. My stub compile here is not kept. Next step: restore saved_best and fix the shared pattern once across this trio (sp73 volatile byte, 0xD5/0x70 call, the D_80348BB8 guard).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796656037.054018,
-  "score_before": 843,
-  "score_after": 843,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c1e5868a5edc045b15c370f5369ea3d35c5a55afa68af786c13751179a1698f9"
- },
- {
   "function": "func_802D0154",
   "text": "Not worked on in depth. Saved best (372) is the full switch over arg2 (0x78/0x79/0x7A) building a 4x4 matrix sp20 from arg0 (f32 pairs at 0x00..0x3C) with sp6C = func_803003A4(arg1, arg1) and temp_fv0 = func_803003A4(arg1 + D_80342A6C, arg1), then copy_matrix(arg0, sp20). Frame 0x70; sp20 at 0x20. Flags check: project flags (-O2) score 512 vs -O1 35725, so the flags are right. My stub compile here is not kept. Next step: restore saved_best; keep its switch structure and fix the shared-subexpression order (the mul.s/add.s register pattern) and the saved-argument stack slots (0x74 holds sp6C, a0 at 0x70).",
   "by": "api-claude-haiku-5-5-20",
@@ -31478,15 +31469,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f641ad0cc648a25cd8bf30b9bb04d7a6b28666d0d91fca09e22eed7a956b79f"
  },
  {
-  "function": "func_802ECAD8",
-  "text": "Best 813 (candidate e279029e3bc0b71993be, saved_best is 406 from another source, so restore saved_best if needed). Sibling of func_802EC6F8 (matched). Working template: same 9-arg func_8021F35C sequence, sp30 used as math_mtx4Identity/func_8022A848 buffer, D_803284C8/CC/DC data, func_8021E6EC(1.0,1.0) for the (0.0,1.0)-looking call in the if-block, `*D_803284C4` NOT dereferenced (pass pointer value), func_8023072C(D_803284C4,&D_803284E8,D_80348B78). Remaining: frame. Target frame 0x78 with sp30 at 0x30 and a 4-byte slot at 0x70 that is passed as &sp70 to func_8022B460 (before the if) and to func_8021E87C(0xF0,0x81,..) inside the if, plus sb $zero,0x73($sp) (byte 3 of that slot). Using sp30[18] and &sp30[16] gives correct arg addresses but frame 0x80 with sp30 at 0x38 (score 813); sp30[16]+separate s32 sp70 gives frame 0x80 with sp70 at 0x3C. Also the (0.0,1.0) call in target is actually func_8021E6EC(1.0,1.0) (mtc1 $at,$f13 with 0x3FF00000). Also: two extra update_rgba lines in the draft are wrong (target has one update_rgba(0xFF,0xCA,7,0xFF) followed by func_8022B460 not present in the if). Next step: try a 4-byte local slot declared with sp30 arrays in other orders, or sp30[17]+s32 sp70 via union, to get frame 0x78 with sp30 at 0x30; compare with the ec6f8 solution (sp30[18] alone gives frame 0x78 there).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796792996.151808,
-  "score_before": 406,
-  "score_after": 406,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c1e5868a5edc045b15c370f5369ea3d35c5a55afa68af786c13751179a1698f9"
- },
- {
   "function": "func_802D0154",
   "text": "Best now revision 0b85765aa8ffff845879 (score 498, vs 512 for c1c80e...). Change: added `f64 sp60;` before `f32 sp20[16];` which fixes the frame size (addiu -0x70 now matches; target has an 8-byte gap between sp20 at 0x20 and sp6C at 0x6C). Remaining diff: register allocation of arg1: target keeps arg1 in $f14 (mtc1 $a1,$f14; c.eq.s $f14; mov.s $f12,$f14 for first call; reloads lwc1 $f14,0x74 for second call arg), candidate keeps it in $f12. Tried and rejected: f32 sp60[2] (535/498 variants), swapping the two func_803003A4 calls (worse), `0.0f != arg1` (same 498), passing arg0 to first call (compile error), dummy case labels (worse), switch((u32)arg2) (same), explicit sp20 element splits (worse), goto-based do/while (same 512). Next step: try different C for the arg1 float home, e.g. make the parameter-copy a local `f32 a = arg1;` declared after the sp arrays, or restructure the first call so arg1 is loaded before the if; the rest of the 61-row diff (sp20 expression order) is downstream.",
   "by": "api-claude-haiku-5-5-20",
@@ -46431,5 +46413,56 @@
   "created_at": 1796833984.653903,
   "score_before": 7,
   "score_after": 7
+ },
+ {
+  "function": "func_802ECAD8",
+  "text": "Not worked on in depth. Saved best (843) is the full machine draft, the same family as func_802ED2B8 / func_802EC6F8 (frame 0x78, math_mtx4Identity(sp+0x30), a 9-arg func_8021F35C sequence, update_rgba calls, func_8022B460 on sp70). Draft problems: undefined D_803284E8 / D_80348B78 externs and a missing-argument duplicate update_rgba. My stub compile here is not kept. Next step: restore saved_best and fix the shared pattern once across this trio (sp73 volatile byte, 0xD5/0x70 call, the D_80348BB8 guard).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796656037.054018,
+  "score_before": 843,
+  "score_after": 843,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c1e5868a5edc045b15c370f5369ea3d35c5a55afa68af786c13751179a1698f9"
+ },
+ {
+  "function": "func_802ECAD8",
+  "text": "Best 813 (candidate e279029e3bc0b71993be, saved_best is 406 from another source, so restore saved_best if needed). Sibling of func_802EC6F8 (matched). Working template: same 9-arg func_8021F35C sequence, sp30 used as math_mtx4Identity/func_8022A848 buffer, D_803284C8/CC/DC data, func_8021E6EC(1.0,1.0) for the (0.0,1.0)-looking call in the if-block, `*D_803284C4` NOT dereferenced (pass pointer value), func_8023072C(D_803284C4,&D_803284E8,D_80348B78). Remaining: frame. Target frame 0x78 with sp30 at 0x30 and a 4-byte slot at 0x70 that is passed as &sp70 to func_8022B460 (before the if) and to func_8021E87C(0xF0,0x81,..) inside the if, plus sb $zero,0x73($sp) (byte 3 of that slot). Using sp30[18] and &sp30[16] gives correct arg addresses but frame 0x80 with sp30 at 0x38 (score 813); sp30[16]+separate s32 sp70 gives frame 0x80 with sp70 at 0x3C. Also the (0.0,1.0) call in target is actually func_8021E6EC(1.0,1.0) (mtc1 $at,$f13 with 0x3FF00000). Also: two extra update_rgba lines in the draft are wrong (target has one update_rgba(0xFF,0xCA,7,0xFF) followed by func_8022B460 not present in the if). Next step: try a 4-byte local slot declared with sp30 arrays in other orders, or sp30[17]+s32 sp70 via union, to get frame 0x78 with sp30 at 0x30; compare with the ec6f8 solution (sp30[18] alone gives frame 0x78 there).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796792996.151808,
+  "score_before": 406,
+  "score_after": 406,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c1e5868a5edc045b15c370f5369ea3d35c5a55afa68af786c13751179a1698f9"
+ },
+ {
+  "function": "func_802ECAD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session with little budget left; not worked on. Saved best is 406 (from another source) but candidate 813 is the better current one (rev e279029e3bc0b71993be). Next step: follow the sibling func_802EC6F8 (matched) as template; the draft references undefined D_803284E8/D_80348B78 which need extern declarations, and the call func_8023072C(D_803284C4, ...) should pass the pointer value, not a dereference.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831474.3088052,
+  "score_before": 406,
+  "score_after": 406
+ },
+ {
+  "function": "func_802ECAD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; effort budget is limited. Candidate has undefined externs D_803284E8 and D_80348B78 (declare them as s32 or s32 *), and the func_8022B460/sp70 call is placed outside the if-block; the sibling func_802EC6F8 (matched) is the template. Best 813 is in candidate e279029e3bc0b71993be; saved_best is 406. Next step: declare the externs, compile the sibling template against this function, and compare the if-block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847252.241278,
+  "score_before": 406,
+  "score_after": 406
+ },
+ {
+  "function": "func_802ECAD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The current draft does not compile: undefined D_803284E8 and D_80348B78 (declare as s32 or s32 *), and the func_8022B460/sp70 call sits outside the if-block. Best seen is 813 (rev e279029e3bc0b71993be); saved_best is 406. Sibling func_802ED2B8 (released this session) has the same shape. Next step: use matched sibling func_802EC6F8 as template, declare the externs, move func_8022B460 to match the target order, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796860908.793241,
+  "score_before": 406,
+  "score_after": 406
+ },
+ {
+  "function": "func_802ECAD8",
+  "text": "Best score 106 at revision 3b59d94774f06b34740d (func_8021E6EC(0.0, 0.0) instead of (0.0, 1.0) gave the big drop 406->106). Remaining diff: the 0x40 char sp30 array and the sp70/sp73 slot. Target: sp30 at 0x30, sp70 at 0x70, sb to 0x73($sp). Candidate with sp73 declared first puts sp73 at 0x77 (sp30 at 0x30 is right then). Declaring sp30 before sp70 moves sp30 to 0x34 (wrong). Casting *((volatile u8*)&sp70+3)=0 changes codegen badly (611). Next step: try the target's real layout as a u8 array/union for the 0x70 word (e.g. volatile u8 sp73 declared as a field of a union with sp70, or declare sp70 as s32 after sp30 and sp73 as char before it) and check that the 0x33/0x34 shift does not reappear.\ndecl reorders of sp73/sp70/sp30 (4 orders), sp70 as volatile u8[4], and *((volatile u8*)&sp70+3)=0 cast\norders moved sp30 to 0x34 or sp73 to 0x33/0x77; cast form 611; array form errored; baseline stays 106",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796956358.35774,
+  "score_before": 406,
+  "score_after": 106,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c1e5868a5edc045b15c370f5369ea3d35c5a55afa68af786c13751179a1698f9"
  }
 ]

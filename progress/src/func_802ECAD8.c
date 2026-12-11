@@ -31,7 +31,7 @@ extern u8 D_80348BB8;
 void func_802ECAD8(void *arg0)
 {
   volatile unsigned char sp73;
-  s32 sp70;
+  union { s32 w; u8 b[4]; } sp70;
   char sp30[0x40];
   func_802EDFD0();
   func_8022331C();
@@ -63,11 +63,11 @@ void func_802ECAD8(void *arg0)
   func_8021E87C(0x64, 0xCC, &D_803284CC);
   func_8021E87C(0x64, 0x26, &D_803284DC);
   func_8021EC9C();
-  sp73 = 0;
+  sp70.b[3] = 0;
   func_8022B460(&sp70, &D_80348B7C, 3);
   if (((s32) D_80348BB8) > 0)
   {
-    func_8021E6EC(0.0, 1.0);
+    func_8021E6EC(1.0, 1.0);
     func_8021E66C(7);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8023072C(D_803284C4, &D_803284E8, D_80348B78);
@@ -81,4 +81,3 @@ void func_802ECAD8(void *arg0)
     func_8023413C(*((s32 *) (((char *) arg0) + 0x50)));
   }
 }
-
