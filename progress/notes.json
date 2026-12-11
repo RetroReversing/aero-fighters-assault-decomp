@@ -12595,14 +12595,6 @@
   "score_after": 8473
  },
  {
-  "function": "func_802076D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this session. The saved C is a loose m2c-style draft with a clean control structure (four-way comparisons of the 0x08/0x14 floats of arg0..arg5 with a 4-count test, and calls to func_80207B64 with arg1 and the matching sub-struct). Its one recorded alternative gives the same output, so the next variant needs a new hypothesis: (1) declare the callee as `void func_80207B64(void *, f32, void *)` with its f32 argument passed as sp20/sp24 stores (the sp20/sp24 stores are dead in the draft and may be the spill slots the target uses), and (2) check the target for the 0x1C/0x20 stack stores before the calls. Next step: compile_and_diff with the sp20/sp24 stores removed and the callee's f32 argument passed directly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658065.312543,
-  "score_before": 46,
-  "score_after": 46
- },
- {
   "function": "func_80226D14",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this session. The saved draft is a repetitive block of 10 identical units (func_80225424(temp+off, &arg0, 2); store D_80275A20 to temp+off'; advance D_80275A20 by len*2 with the overflow check against &D_80275A20 and func_80231A24(&D_8025xxxx); func_8022B460(...); arg0 += len*2). Problems to fix first: `&arg0` passed to func_80225424 as s32 * while arg0 is s32 (the function really takes a pointer to the cursor), and `temp_t0 >= (u32)&D_80275A20` compares a pointer with u32. Next step: write the unit once as a static inline-style block with a helper variable (`u32 cur = D_80275A20; ...`), compile, and check the call-signature mismatch from the diff before duplicating the unit 10 times.",
   "by": "api-claude-haiku-5-5-20",
@@ -31647,15 +31639,6 @@
   "score_after": 6634
  },
  {
-  "function": "func_802076D8",
-  "text": "Not matched. Best revision 0e0f020b65d66909c9d4, score 12 (only stack-offset rows differ, instructions otherwise identical). Declaration order of sp1C/sp24/var_fv0/var_fv1 drives the frame slots: `var_fv0; sp24; sp1C; var_fv1` gave 12. Remaining: the spilled var_fv1 (sp20 used with func_80207B64(arg1, var_fv1, argN)) sits at 0x18($sp) but the target has it at 0x20($sp); the sp1C slot is at 0x1c in the target. Moving the sp20 declaration around var_fv1/var_fa1/temp_* in the block gave 12 (no change) or 79 (worse), and a duplicate sp20 is a compile error. Next step: try placing `f32 sp20;` before `f32 var_fv0;` or in the 4-slot position with try_local_repairs(spill_normalization, stack_padding) on 0e0f020b65d66909c9d4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795536.554018,
-  "score_before": 21,
-  "score_after": 12,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9bfc9cb42a93acd4ce7a76b3ffc98b73fe72279d4aa1458013a8c345d18d125"
- },
- {
   "function": "func_80226D14",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopped at low effort budget. The saved draft is 10 repeated record units (uvConsumeBytes or func_80225424 on temp+off, store D_80275A20 into the record, advance D_80275A20 by len*2 with an overflow check, func_8022B460, arg0 += len*2). Score 12092 under ido-7.1 and 10552 under ido-5.3 (both far off). Note the saved C calls uvConsumeBytes in the first unit and func_80225424 in later units, and the first unit's source is not a plain call; reconcile that first, then compile once. Next step: compile the draft as-is under ido-7.1 and check whether the call target name matches the first unit's instructions.",
   "by": "api-claude-haiku-5-5-20",
@@ -40693,15 +40676,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
  },
  {
-  "function": "func_802076D8",
-  "text": "Still not matched; best stays revision 0e0f020b65d66909c9d4 (score 12, only 12 stack-offset rows differ). Tried this session: moving sp20 among the scalar declarations (before/after sp24, sp1C, var_fv1): scores 79 and 21, worse. Target frame is 0x30 with ra at 0x14, the arg-2 float cached at 0x1C, and var_fv1 spilled to 0x20 (`swc1 $f2,0x20($sp)` before `jal func_80207B64`), while the candidate spills it to 0x18. Next step: the slot for sp20 needs to sit above sp1C/sp24 in the frame; try a 4-byte array or a struct-like local between them, or write the spill as `sp20` via a temporary declared after sp1C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820724.5697331,
-  "score_before": 12,
-  "score_after": 12,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9bfc9cb42a93acd4ce7a76b3ffc98b73fe72279d4aa1458013a8c345d18d125"
- },
- {
   "function": "func_80226D14",
   "text": "Not matched. Restored saved_best (6406a0705c1314c9bf5f, historical 12092, not reverified this session). Checked the target: frame 0x20, s0=D_80275A24 record ptr saved at 0x14($sp), s1 at 0x18($sp) (holds &D_80275A20 across calls), arg0 address-taken at 0x20($sp) passed to func_80225424(rec+off,&arg0,2). Per unit: record[+0]=D_80275A20; D_80275A20 += lhu(rec+off_len)*2; overflow check vs &D_80275A20 -> func_80231A24(&D_8025xxxx); func_8022B460(rec[0], arg0, len*2); arg0 += len*2. Target reloads the global address via lui/addiu $s1 once per unit, and the 10 units use distinct D_80253C98..D_80253D28 overflow labels. A stripped stub (single unit, no repeats) scored 26772 and gave wrong saved-reg slots (s0 at 0x18 instead of 0x14), so the frame layout is the first thing to fix. Next step: write a 2-unit version first, check the prologue/stack slots (expect s0@0x14, s1@0x18, arg0@0x20), then extend to 10 units. Not tried: declaration-order changes for the arg0 local vs record pointer.",
   "by": "api-claude-haiku-5-5-20",
@@ -46885,5 +46859,55 @@
   "score_before": 11,
   "score_after": 11,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:68cb690251f9e5458d32de878a1a5427264dfc8dc73e66e93ef0d9838a9cb158"
+ },
+ {
+  "function": "func_802076D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this session. The saved C is a loose m2c-style draft with a clean control structure (four-way comparisons of the 0x08/0x14 floats of arg0..arg5 with a 4-count test, and calls to func_80207B64 with arg1 and the matching sub-struct). Its one recorded alternative gives the same output, so the next variant needs a new hypothesis: (1) declare the callee as `void func_80207B64(void *, f32, void *)` with its f32 argument passed as sp20/sp24 stores (the sp20/sp24 stores are dead in the draft and may be the spill slots the target uses), and (2) check the target for the 0x1C/0x20 stack stores before the calls. Next step: compile_and_diff with the sp20/sp24 stores removed and the callee's f32 argument passed directly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658065.312543,
+  "score_before": 46,
+  "score_after": 46
+ },
+ {
+  "function": "func_802076D8",
+  "text": "Not matched. Best revision 0e0f020b65d66909c9d4, score 12 (only stack-offset rows differ, instructions otherwise identical). Declaration order of sp1C/sp24/var_fv0/var_fv1 drives the frame slots: `var_fv0; sp24; sp1C; var_fv1` gave 12. Remaining: the spilled var_fv1 (sp20 used with func_80207B64(arg1, var_fv1, argN)) sits at 0x18($sp) but the target has it at 0x20($sp); the sp1C slot is at 0x1c in the target. Moving the sp20 declaration around var_fv1/var_fa1/temp_* in the block gave 12 (no change) or 79 (worse), and a duplicate sp20 is a compile error. Next step: try placing `f32 sp20;` before `f32 var_fv0;` or in the 4-slot position with try_local_repairs(spill_normalization, stack_padding) on 0e0f020b65d66909c9d4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795536.554018,
+  "score_before": 21,
+  "score_after": 12,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9bfc9cb42a93acd4ce7a76b3ffc98b73fe72279d4aa1458013a8c345d18d125"
+ },
+ {
+  "function": "func_802076D8",
+  "text": "Still not matched; best stays revision 0e0f020b65d66909c9d4 (score 12, only 12 stack-offset rows differ). Tried this session: moving sp20 among the scalar declarations (before/after sp24, sp1C, var_fv1): scores 79 and 21, worse. Target frame is 0x30 with ra at 0x14, the arg-2 float cached at 0x1C, and var_fv1 spilled to 0x20 (`swc1 $f2,0x20($sp)` before `jal func_80207B64`), while the candidate spills it to 0x18. Next step: the slot for sp20 needs to sit above sp1C/sp24 in the frame; try a 4-byte array or a struct-like local between them, or write the spill as `sp20` via a temporary declared after sp1C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820724.5697331,
+  "score_before": 12,
+  "score_after": 12,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9bfc9cb42a93acd4ce7a76b3ffc98b73fe72279d4aa1458013a8c345d18d125"
+ },
+ {
+  "function": "func_802076D8",
+  "text": "Best stays rev 0e0f020b65d66909c9d4 (score 12; only 12 stack rows differ: var_fv1 spill `swc1 $f2,0x20($sp)` before jal func_80207B64 should be at 0x20, ours at 0x18; the `sw $a3,0x3c($sp)`/`lw $a3` pair also shifts). This session: try_local_repairs (stack_padding, spill_normalization) had no untried repairs. compile_variants moving the `f32 sp20;` declaration failed because my patches deleted the declaration while others duplicated it (the variants were not cumulative, so each needs a single-declaration edit). Next step: from rev 0e0f020b65d66909c9d4, move `f32 sp20;` to between `f32 sp1C;` and `f32 var_fv1;` as a single compile_patch (delete the old line and insert in the same patch), then check whether the spill moves to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848604.306738,
+  "score_before": 12,
+  "score_after": 12
+ },
+ {
+  "function": "func_802076D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session (context budget). Best stays rev 0e0f020b65d66909c9d4 (score 12, only stack-offset rows differ). Target frame 0x30, ra at 0x14, arg-2 float cached at 0x1C, var_fv1 spilled to 0x20 before jal func_80207B64; ours spills it at 0x18. Earlier moves of the sp20 declaration gave 79 and 21 (worse). Next step: keep the best and change only the spill slot of var_fv1, e.g. declare var_fv1 after sp1C so it lands at the 0x20 slot, or make the sp20 store the spill of var_fv1 by using sp20 = var_fv1 at the first call only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864514.180217,
+  "score_before": 12,
+  "score_after": 12
+ },
+ {
+  "function": "func_802076D8",
+  "text": "Score 12 at rev 0e0f020b65d66909c9d4; only the var_fv1 spill slot differs: target `swc1 $f2,0x20($sp)` before jal func_80207B64 (and reload `lwc1 $f2,0x20`), ours 0x18; `sw/lw $a3,0x3c($sp)` pair also shifts with it. This session: reordering sp24/sp1C declarations (score 12, no change), moving sp20 (21 or compile error), adding a dummy f32 after sp20 (12, no change), swapping var_v0/var_v1 (12). Next step: try a 4-byte pad local declared before sp20 or an s32 pad so the spilled float lands at 0x20 (frame 0x30), and check whether the var_fv1 spill uses the same slot as sp20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875992.925823,
+  "score_before": 12,
+  "score_after": 12
  }
 ]

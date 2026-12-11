@@ -4,14 +4,12 @@ void func_802076D8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, v
   s32 var_v1;
   s32 var_v0;
   f32 var_fv0;
-  f32 sp24;
-  f32 sp1C;
   f32 var_fv1;
+  f32 sp1C;
   f32 var_fa1;
   f32 temp_ft5;
   f32 temp_ft4;
   f32 temp_fa0;
-  f32 sp20;
   var_fv0 = *((f32 *) (((char *) arg0) + 0x14));
   var_fv1 = *((f32 *) (((char *) arg0) + 8));
   sp1C = *((f32 *) (((char *) arg2) + 8));
@@ -59,18 +57,15 @@ void func_802076D8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, v
     {
       if (sp1C <= var_fv1)
       {
-        sp20 = var_fv1;
         func_80207B64(arg1, var_fv1, arg2);
         var_fa1 = *((f32 *) (((char *) arg3) + 8));
       }
       if (var_fa1 <= var_fv1)
       {
-        sp20 = var_fv1;
         func_80207B64(arg1, var_fv1, arg3);
       }
       if ((*((f32 *) (((char *) arg4) + 8))) <= var_fv1)
       {
-        sp20 = var_fv1;
         func_80207B64(arg1, var_fv1, arg4);
       }
       if ((*((f32 *) (((char *) arg5) + 8))) <= var_fv1)
@@ -85,18 +80,15 @@ void func_802076D8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, v
     {
       if (var_fv0 <= sp1C)
       {
-        sp24 = var_fv0;
         func_80207B64(arg1, var_fv0, arg2);
         var_fa1 = *((f32 *) (((char *) arg3) + 8));
       }
       if (var_fv0 <= var_fa1)
       {
-        sp24 = var_fv0;
         func_80207B64(arg1, var_fv0, arg3);
       }
       if (var_fv0 <= (*((f32 *) (((char *) arg4) + 8))))
       {
-        sp24 = var_fv0;
         func_80207B64(arg1, var_fv0, arg4);
       }
       if (var_fv0 <= (*((f32 *) (((char *) arg5) + 8))))
@@ -111,18 +103,15 @@ void func_802076D8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, v
     {
       if (var_fv0 <= sp1C)
       {
-        sp24 = var_fv0;
         func_80207B64(arg1, var_fv0, arg2);
         var_fa1 = *((f32 *) (((char *) arg3) + 8));
       }
       if (var_fv0 <= var_fa1)
       {
-        sp24 = var_fv0;
         func_80207B64(arg1, var_fv0, arg3);
       }
       if (var_fv0 <= (*((f32 *) (((char *) arg4) + 8))))
       {
-        sp24 = var_fv0;
         func_80207B64(arg1, var_fv0, arg4);
       }
       if (var_fv0 <= (*((f32 *) (((char *) arg5) + 8))))
@@ -134,18 +123,15 @@ void func_802076D8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, v
     {
       if (sp1C <= var_fv1)
       {
-        sp20 = var_fv1;
         func_80207B64(arg1, var_fv1, arg2);
         var_fa1 = *((f32 *) (((char *) arg3) + 8));
       }
       if (var_fa1 <= var_fv1)
       {
-        sp20 = var_fv1;
         func_80207B64(arg1, var_fv1, arg3);
       }
       if ((*((f32 *) (((char *) arg4) + 8))) <= var_fv1)
       {
-        sp20 = var_fv1;
         func_80207B64(arg1, var_fv1, arg4);
       }
       if ((*((f32 *) (((char *) arg5) + 8))) <= var_fv1)
