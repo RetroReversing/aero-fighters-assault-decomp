@@ -8516,15 +8516,6 @@
   "score_after": 15
  },
  {
-  "function": "func_8028EF24",
-  "text": "Best ~1554 (fd029806f439005c8d82, index written as arg0 + ((var_s4*29)<<1) + var_s0 + 0x1A8). Structure is right (loop over 6 rows, stride 0x3A via var_s2, func_8022331C/func_8022337C bracketing, EEAC/EEC0 calls). Unresolved: target computes row*58 with shift chain (sll 3; subu; sll 2; addu; sll 1), candidate emits multu by a hoisted constant (s6=0x3A/0x1D) and so spills extra regs and gets a 0x38 frame with s3 at 0x20. Tried and worse: `arg0 + var_s4*0x3A` (1624, still mult), `(u8(*)[0x3A])arg0)[var_s4]` (1619), var_s4 as u8/s16/u32 (1624/1749/1824). Target also has 0x5F in s5 and loop bound 6 in s6 (hoisted). Next step: find a source form that makes IDO strength-reduce the x58 multiply to shifts (e.g. a struct pointer array of 0x3A-byte elements indexed by the loop counter, or pointer increment var_s3 += 0x3A kept in loop instead of var_s2 indexing), and check whether the loop-carried base pointer should be the one addressed by s3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796640070.680876,
-  "score_before": 2209,
-  "score_after": 1554,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0247e0a1b2330df651374b91e52e16397b63f34d464847a28460c759fd4de4e1"
- },
- {
   "function": "func_8029FB20",
   "text": "Best score 121 (revision fd07f9883c2e5ae8e8eb). Source: temp_fs2=*(f32*)(arg0+0x304)*0.125f; temp_fs1=-*(f32*)(arg0+0x304)*0.5f; copy_matrix(sp64,arg0+0x80); func_8022A0D0(sp64,temp_fs1,0,0); temp_fs1=f*0.125; do{ func_8022A0D0(sp64,temp_fs1,0,0); temp_v0=func_802AF580(D_8033E63C,sp64,temp_fs2,*(s32*)(arg0+0x50),*(f32*)(arg0+0x54),*(s32*)(arg0+0x4C),0); if(temp_v0) return; }while(++var_s0!=7). Only remaining diff: sp64 is at sp+0x68 but target at sp+0x64 (frame 0xA8, sdc1 fs0/fs1/fs2 at 0x28/0x30/0x38, s0..s4 at 0x40..0x50). Tried: sp64 as s32[16], u8[0x40], s32[15]+pad, moving sp64 after scalars: all 121 or worse (123). Also the float temps order (neg.s/mul.s ordering) is slightly off (mul.s f22 and move s0 reorder). Next step: find a declaration arrangement that puts a 4-byte-misaligned 0x40 array at 0x64 (e.g. a leading s32/f32 scalar of 4 bytes below it, or a struct-typed matrix) and check the mul.s ordering with compile_patch on the temp initialisation.",
   "by": "api-claude-haiku-5-5-20",
@@ -20009,15 +20000,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11a7fcd12214f40263ec387f13701b8331d4cf8e37830c3ea4c562f7bdff2e1e"
  },
  {
-  "function": "func_8028EF24",
-  "text": "Best from my side: revision 0c307f23a9f510a73223 (score 745), which uses plain var_s2 pointer with inline row*58 shift chain; the saved-best 1554 fd029806 is worse by old count, and saved_best shows 15 from a different source. Remaining: register assignment is swapped: target keeps arg0 copy in s3 (saved at 0x24) and loop counter in s4 (saved 0x28); ours puts the counter in s3. Target inner row index uses s4 (sll 3; subu; sll 2; addu; sll 1) with base s3; ours uses s3 for counter. Tried: separate base copy var_s3 = arg0 declared first (score 745 same). Next step: declare the loop counter (var_s4) before var_s2 and make the arg0 copy the first declaration so the first saved register is the arg0 copy; or compile with arg0 used directly for the func calls (target calls pass s3 = arg0).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693123.314844,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0247e0a1b2330df651374b91e52e16397b63f34d464847a28460c759fd4de4e1"
- },
- {
   "function": "func_802AEE88",
   "text": "Still unmatched (best rechecked ~361-365). Frame is 0x88 in candidates vs target 0x80 (stack offset diffs: target sp6C at 0x6C, sp74 at 0x74, &sp5C at 0x5C; target calls func_802129F4 with 0x14(sp)=&sp5C, 0x10(sp)=&sp74). Tried this session: hoisting the loop bound into `s32 cnt = temp_v0_2 & 0xFF` (365, no gain, matches target's andi/blez shape though); adding s32 sp60[2] / sp60[3] / sp6C[2] in various declaration orders on that revision: all 365 or worse (1049). Next step: try the saved-best 6edf revision with sp5C scalar + sp60[2] declared after sp5C, and check whether the 0x80 frame needs the saved-register set changed (target saves s0-s5 and fs0-fs2) rather than local layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -24077,14 +24059,6 @@
   "score_after": 15
  },
  {
-  "function": "func_8028EF24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Best 745 (revision 0c307f23a9f510a73223, plain var_s2 pointer with inline row*58 shift chain); saved best 1554 (fd029806f439005c8d82). Residual: register swap, target keeps arg0 copy in s3 (saved 0x24) and the loop counter in s4 (saved 0x28); the row*58 index is computed by a shift chain (sll 3; subu; sll 2; addu; sll 1) in the target but by multu with a hoisted constant in candidates. Next step: keep the row index as a separate s32 local and write row*58 as ((row*29)<<1) with the arg0 copy declared before the counter.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768918.1457012,
-  "score_before": 15,
-  "score_after": 15
- },
- {
   "function": "func_802B26B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Saved best 2808 (ad60a43938c4 with pad); the 2232 plain-offset rewrite is worse. Key finding from earlier notes: target frame 0x38 (ra@0x24, s0@0x20, temp_a1 spill @0x2C, arg1 spill @0x3C); the byte at arg0+0xEDB6 is written via addiu at,s0,0x7FFF + sb 0x6DB7(at), while floats at arg0+0xEDB8 use lui at,1; addu; lwc1 -0x1248(at). Next step: use a 0x7FFF-biased local only for the byte store and keep float accesses on arg0+0xEDB8; the current candidate is not compiling (the m14 + 0x6D0 expression is invalid).",
   "by": "api-claude-haiku-5-5-20",
@@ -28028,15 +28002,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11a7fcd12214f40263ec387f13701b8331d4cf8e37830c3ea4c562f7bdff2e1e"
- },
- {
-  "function": "func_8028EF24",
-  "text": "Best 745 (revision 4ce31e87d84c593eabaa; same score on 7173e83f9ebee1fbcaf9). Row*58 index as shifts is required: write ((((var_s4 << 3) - var_s4) << 2) + var_s4) << 1 (a *29 multiply gives multu and score 1554). Frame 0x38 and s0..s6 saves now match; remaining: register swap (target keeps arg0 copy in s3 with `move $s3,$a0` before the loop counter zeroed in s4; ours has arg0 in s4 and counter in s3), plus one inner-branch difference (beqz $t7 0xbc vs 0xb8). Tried, no change: reordering declarations of var_s0/var_s1/var_s4/var_s2 (all 745), a separate base=arg0 pointer (745), local-repair families (branch_orientation, loop_counter_swap, counter_companion etc.: 745 or worse). Next step: write the inner-loop index with var_s0 as the counter role and var_s4 as arg-copy, or try the `if (x == 0) {else-branch} else {then}` inversion of the 0x1DA test alone (variant gave 1920, so probably wrong); try a do-while on var_s0 with the 0x1D8 bound tested inside the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784307.532078,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0247e0a1b2330df651374b91e52e16397b63f34d464847a28460c759fd4de4e1"
  },
  {
   "function": "func_802AEE88",
@@ -36901,14 +36866,6 @@
   "score_after": 15
  },
  {
-  "function": "func_8028EF24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile made. Best saved 745 at revision 4ce31e87d84c593eabaa (also 7173e83f9ebee1fbcaf9). Frame 0x38 and s0..s6 saves match there. Remaining: register swap \u2014 target keeps the arg0 copy in s3 (move $s3,$a0) and the loop counter in s4; ours has arg0 in s4 and the counter in s3. Row*58 index must be written as shifts: ((((var_s4 << 3) - var_s4) << 2) + var_s4) << 1 (a *29 multiply gives multu, score 1554). Next step: from revision 4ce31e87d84c593eabaa, swap the declaration order of the arg0 copy and the loop counter, then try_local_repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811189.7157152,
-  "score_before": 15,
-  "score_after": 15
- },
- {
   "function": "func_802B26B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile made. Current draft is messy; saved best is 2808 (ad60a43938c4, with pad). Target frame 0x38 (ra@0x24, s0@0x20, temp_a1 spill @0x2C, arg1 spill @0x3C); the byte store at arg0+0xEDB6 is emitted as addiu at,s0,0x7FFF + sb 0x6DB7(at), while float stores use s0 directly. Next step: keep s0=arg0 and use a local `u8 *p = arg0 + 0x7FFF;` only for the byte store, leaving the float stores on arg0; judge with compile_patch from ad60a43938c4.",
   "by": "api-claude-haiku-5-5-20",
@@ -37255,14 +37212,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11a7fcd12214f40263ec387f13701b8331d4cf8e37830c3ea4c562f7bdff2e1e"
- },
- {
-  "function": "func_8028EF24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of a low-effort session; no compile by me. Best per handoff: 745 at rev 4ce31e87d84c593eabaa (also 7173e83f9ebee1fbcaf9). Frame 0x38 and s0..s6 saves match there. Row*58 index must be written as ((((s4 << 3) - s4) << 2) + s4) << 1 (a *29 multiply gives multu, score 1554). Remaining: register swap: target keeps the arg0 copy in s3 (move $s3,$a0) and the loop counter in s4; ours has arg0 in s4 and the counter in s3. Next step: from rev 4ce31e87d84c593eabaa, rename the arg0 copy to a local declared before the counter so it takes s3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812114.828369,
-  "score_before": 15,
-  "score_after": 15
  },
  {
   "function": "func_802B26B0",
@@ -47238,5 +47187,82 @@
   "score_before": 13,
   "score_after": 13,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5fe42032b536bc3e6626448796157c4b43bba66216703b94747992dd3f22df5"
+ },
+ {
+  "function": "func_8028EF24",
+  "text": "Best ~1554 (fd029806f439005c8d82, index written as arg0 + ((var_s4*29)<<1) + var_s0 + 0x1A8). Structure is right (loop over 6 rows, stride 0x3A via var_s2, func_8022331C/func_8022337C bracketing, EEAC/EEC0 calls). Unresolved: target computes row*58 with shift chain (sll 3; subu; sll 2; addu; sll 1), candidate emits multu by a hoisted constant (s6=0x3A/0x1D) and so spills extra regs and gets a 0x38 frame with s3 at 0x20. Tried and worse: `arg0 + var_s4*0x3A` (1624, still mult), `(u8(*)[0x3A])arg0)[var_s4]` (1619), var_s4 as u8/s16/u32 (1624/1749/1824). Target also has 0x5F in s5 and loop bound 6 in s6 (hoisted). Next step: find a source form that makes IDO strength-reduce the x58 multiply to shifts (e.g. a struct pointer array of 0x3A-byte elements indexed by the loop counter, or pointer increment var_s3 += 0x3A kept in loop instead of var_s2 indexing), and check whether the loop-carried base pointer should be the one addressed by s3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796640070.680876,
+  "score_before": 2209,
+  "score_after": 1554,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0247e0a1b2330df651374b91e52e16397b63f34d464847a28460c759fd4de4e1"
+ },
+ {
+  "function": "func_8028EF24",
+  "text": "Best from my side: revision 0c307f23a9f510a73223 (score 745), which uses plain var_s2 pointer with inline row*58 shift chain; the saved-best 1554 fd029806 is worse by old count, and saved_best shows 15 from a different source. Remaining: register assignment is swapped: target keeps arg0 copy in s3 (saved at 0x24) and loop counter in s4 (saved 0x28); ours puts the counter in s3. Target inner row index uses s4 (sll 3; subu; sll 2; addu; sll 1) with base s3; ours uses s3 for counter. Tried: separate base copy var_s3 = arg0 declared first (score 745 same). Next step: declare the loop counter (var_s4) before var_s2 and make the arg0 copy the first declaration so the first saved register is the arg0 copy; or compile with arg0 used directly for the func calls (target calls pass s3 = arg0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693123.314844,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0247e0a1b2330df651374b91e52e16397b63f34d464847a28460c759fd4de4e1"
+ },
+ {
+  "function": "func_8028EF24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Best 745 (revision 0c307f23a9f510a73223, plain var_s2 pointer with inline row*58 shift chain); saved best 1554 (fd029806f439005c8d82). Residual: register swap, target keeps arg0 copy in s3 (saved 0x24) and the loop counter in s4 (saved 0x28); the row*58 index is computed by a shift chain (sll 3; subu; sll 2; addu; sll 1) in the target but by multu with a hoisted constant in candidates. Next step: keep the row index as a separate s32 local and write row*58 as ((row*29)<<1) with the arg0 copy declared before the counter.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768918.1457012,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_8028EF24",
+  "text": "Best 745 (revision 4ce31e87d84c593eabaa; same score on 7173e83f9ebee1fbcaf9). Row*58 index as shifts is required: write ((((var_s4 << 3) - var_s4) << 2) + var_s4) << 1 (a *29 multiply gives multu and score 1554). Frame 0x38 and s0..s6 saves now match; remaining: register swap (target keeps arg0 copy in s3 with `move $s3,$a0` before the loop counter zeroed in s4; ours has arg0 in s4 and counter in s3), plus one inner-branch difference (beqz $t7 0xbc vs 0xb8). Tried, no change: reordering declarations of var_s0/var_s1/var_s4/var_s2 (all 745), a separate base=arg0 pointer (745), local-repair families (branch_orientation, loop_counter_swap, counter_companion etc.: 745 or worse). Next step: write the inner-loop index with var_s0 as the counter role and var_s4 as arg-copy, or try the `if (x == 0) {else-branch} else {then}` inversion of the 0x1DA test alone (variant gave 1920, so probably wrong); try a do-while on var_s0 with the 0x1D8 bound tested inside the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784307.532078,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0247e0a1b2330df651374b91e52e16397b63f34d464847a28460c759fd4de4e1"
+ },
+ {
+  "function": "func_8028EF24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile made. Best saved 745 at revision 4ce31e87d84c593eabaa (also 7173e83f9ebee1fbcaf9). Frame 0x38 and s0..s6 saves match there. Remaining: register swap \u2014 target keeps the arg0 copy in s3 (move $s3,$a0) and the loop counter in s4; ours has arg0 in s4 and the counter in s3. Row*58 index must be written as shifts: ((((var_s4 << 3) - var_s4) << 2) + var_s4) << 1 (a *29 multiply gives multu, score 1554). Next step: from revision 4ce31e87d84c593eabaa, swap the declaration order of the arg0 copy and the loop counter, then try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811189.7157152,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_8028EF24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of a low-effort session; no compile by me. Best per handoff: 745 at rev 4ce31e87d84c593eabaa (also 7173e83f9ebee1fbcaf9). Frame 0x38 and s0..s6 saves match there. Row*58 index must be written as ((((s4 << 3) - s4) << 2) + s4) << 1 (a *29 multiply gives multu, score 1554). Remaining: register swap: target keeps the arg0 copy in s3 (move $s3,$a0) and the loop counter in s4; ours has arg0 in s4 and the counter in s3. Next step: from rev 4ce31e87d84c593eabaa, rename the arg0 copy to a local declared before the counter so it takes s3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812114.828369,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_8028EF24",
+  "text": "Best score 745 at rev 3561b8919d904982d91c (frame 0x38 and the row*58 index written as ((((s4<<3)-s4)<<2)+s4)<<1 match; the 1624 variant with plain var_s2 declared first was worse). Remaining: register swap. Target keeps arg0 in s3 (move $s3,$a0; or $s2,$s3) and the outer counter in s4; ours puts arg0 in s4 and the counter in s3. Tried without change (all 745): reordering the declarations of var_s1/var_s0/var_s4/var_s2, arg0_in copy, moving var_s4=0 after var_s2=arg0, extra var_s3 copy (compile error), s8* or s8 arg type (worse 1345), try_local_repairs families (branch_orientation, entry_parameter_clobber, loop_counter_swap, counter_companion, induction_step_fences, loop_ref_weight_fence): nothing better. Next step: try writing the outer loop as for (var_s4 = 0; var_s4 != 6; var_s4++) with var_s2 advanced by 0x3A, or try making arg0 the loop pointer and index off var_s4 via a separate pointer, to change which value IDO sees as more used.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837120.778927,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0247e0a1b2330df651374b91e52e16397b63f34d464847a28460c759fd4de4e1"
+ },
+ {
+  "function": "func_8028EF24",
+  "text": "Current best of my work: 130 at rev f673dbfeaf1ac02e6e43 (the row index is written ((((((var_s4<<3)-var_s4)<<2)+var_s4)<<1), which fixed the multu; frame and s-saves match). Remaining: arg0 and the outer counter are swapped between s3/s4 (target: arg0 in s3, counter var_s4 in s4, var_s2 = copy of arg0 in s2). Judged, all no change at 130: reordering the var declarations, reordering var_s4=0 vs var_s2=arg0 assignments, and try_local_repairs families (same_line_store_reverse, statement_slide, loop_counter_swap, counter_companion, unused_parameter_insert). arg0_in copy variant 565, unused f32 param 280, swap of counter and inner index 350 (worse). Next step: try a counter declared as a separate loop-only form (for loop with var_s4 declared inside the function body after var_s2) or keep arg0 live across the func_8022331C call by reading it through a second pointer. Note the saved best label says 15 on another source; check get_candidate(saved_best) before comparing.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841009.607828,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0247e0a1b2330df651374b91e52e16397b63f34d464847a28460c759fd4de4e1"
+ },
+ {
+  "function": "func_8028EF24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this pass (session budget nearly used); no compile run on this claim. Saved best 130 at rev f673dbfeaf1ac02e6e43 per the brief (frame and row index match). Remaining: arg0 and the outer counter swapped between s3/s4 (target arg0 in s3, counter in s4, var_s2 copy of arg0 in s2). Next step: from rev f673dbfeaf1ac02e6e43, try declaring the outer counter before arg0 copy is used in the loop header, or write the outer loop over a separate index variable initialised after var_s2 = arg0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852230.2272298,
+  "score_before": 15,
+  "score_after": 15
  }
 ]
