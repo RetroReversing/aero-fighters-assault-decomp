@@ -8340,15 +8340,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
  },
  {
-  "function": "func_80301374",
-  "text": "Best score 45 (99.4%, 86/86 insns). Key fix: the 10 func_80224CA8 calls take integer constants (0x41,0x25,0x2E,0x19,0x11,0x13,0x15,0x3F,0x23) with the prototype changed to s32 func_80224CA8(s32); the float-literal casts were wrong. Remaining diff is register-only: target reuses $v0 for each reload of *(arg0+0x14) (lw $v0 at rows 55,59,75) and the 0x32/0xFF temps are t1/t0 order; candidate uses t1,t3,t5 for the reloads. Tried a shared `void *temp` reassigned per statement: 225 (worse, IDO v1 and one fewer reload). Next step: try an explicit `void *p` reloaded inside each statement's own expression with the 0x7168 store moved, or try_local_repairs on the 45 candidate with scratch_role_reuse.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796638289.52921,
-  "score_before": 3363,
-  "score_after": 45,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
- },
- {
   "function": "func_8030D840",
   "text": "Best valid candidate scores 850 (revision 71859cc60738332bfd9a). Frame: sp24 must be f32[9] to get the 0x48 frame. D_8032AB74 is a f32[7] array copied with one 7-word struct copy (*(F32x7*)sp24 = *(F32x7*)D_8032AB74 with typedef struct{f32 a[7];}). Calls use void func_80205E0C. Its `lw` of arg0->0x14 is done in a block `{ void *p = ...; ... }`. Remaining diffs: the constant loads (v0=3,v1=2,a3=4,t9=1,t0=1) and the sh-store register assignment; the target's constants are loaded after the float constant setup, and the candidate's allocation puts 1 in v0. Tried: removing the sb D4 store scores 735 but is invalid (drops a store); moving sb before the floats gives 1000; duplicating the sb is also invalid. try_local_repairs families: nothing helped beyond 850 except invalid variants.\nReorder the sb D4 store relative to the float constant stores, and try the struct copy and scratch repairs\nScore stayed at 850 or got worse (1000 when sb was moved before the float stores); the register for constant 1 still differs",
   "by": "api-claude-haiku-5-5-20",
@@ -19711,15 +19702,6 @@
   "score_after": 2695
  },
  {
-  "function": "func_80301374",
-  "text": "Not matched; best 10 (99.8%, 2 register diffs) stays at revision e3d3ddcf148d2139b91c. Remaining: the final `*(arg0+0x14)` load before `swc1 $f8,0x7160(...)` is `lw $t3` in ours but `lw $v0` in the target. Tried: a temp reassignment (225), a second temp with a fresh declaration (205), and the same-statement inline form (10). Next step: try a fresh `temp` reload before the `func_80309B08` call (so the last base register is loaded after the call), or try_local_repairs on e3d3ddcf148d2139b91c with scratch_role_reuse.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796690625.122914,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
- },
- {
   "function": "func_8030D840",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the saved C scores 665; replacing the last call argument `sp24[D_80348B9F]` with a local `f32 fv = sp24[D_80348B9F]; func_803036F8(..., fv)` scores 209 (97.6%) and removes the lw-into-a2 vs lwc1+mfc1 mismatch. Remaining: frame 0x50 vs target 0x48 (arg2 spill at 0x50 in target, 0x58 ours; sp24 at 0x24 in target, 0x28 ours), and the missing `addiu $t0,$zero,1` / `sb $t9,0xd4(arg0)` pair (a 1 stored to arg0+0xD4 as s8 before the short stores). Next step: under ido-5.3, add `(*(s8 *)((s8 *)arg0 + 0xD4)) = 1;` near the 0xC6 store and make sp24 f32[9] the first local so the frame shrinks by 8.",
   "by": "api-claude-haiku-5-5-20",
@@ -23193,15 +23175,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
  },
  {
-  "function": "func_80301374",
-  "text": "Best stays 10 at revision 04c7ebc635f2e01b2b2c (99.8%, 2 register diffs). Remaining: final `lw $v0,0x14($s0)` before `swc1 $f8,0x7160($v0)` is `lw $t3` in ours. Judged this session: a fresh `temp` reload before the final store scored 225 (worse); `temp` reload before the 0x716D store scored 225/230; keeping the inline reload form is best. Next step: try a different pointer name for the final reload (e.g. a second `void *t2;` declared after temp) or move the `*(arg0+0x14)` reload to just before func_8030888C so the call's clobbers force v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796764851.1884868,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
- },
- {
   "function": "func_8030D840",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler), the saved C scores 665; the local-fv form scores 209; adding `(*(u8 *)((s8 *)arg0 + 0xD4)) = 1;` right after `func_8030D710(arg0);` (before the 0xC0 stores) scores 99 (98.9%). Remaining under 5.3: frame 0x50 vs target 0x48 (sp24 sits at 0x28 instead of 0x24 because the fv local adds 8 bytes; declaring fv before or after sp24 gives the same frame), plus register-only differences in the struct copy and 0xD4/0xC6 temps. Under the function's own ido-7.1 profile the best stays 735 (revision 71859cc60738332bfd9a). Next step: under ido-5.3, find a way to get sp24 at 0x24 with the lwc1 element load kept (e.g. sp24 as f32[8] plus a separate fv, or passing sp24[D] through an intermediate u8 index), and then suggest(ido-5.3) on the exact match.",
   "by": "api-claude-haiku-5-5-20",
@@ -24077,15 +24050,6 @@
   "score_before": 3800,
   "score_after": 3800,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
- },
- {
-  "function": "func_80301374",
-  "text": "Still 10 (99.8%) at revision 04c7ebc635f2e01b2b2c; only the final reload differs (target lw $v0,0x14(s0) before swc1 $f8,0x7160(v0); ours lw $t3). Judged this session: moving the 8.0f store before func_8030888C (895), before func_80309B08 (410), extra temp reload after 0x716D (10 same output), temp=... inline in 0x716C store (50), temp reload before 0x716D store (225), func_802AFFF8 prototype float (10 same), 0x70/0x71/0x72 chain store (390), 0x78 store reorder (210). try_local_repairs: nothing better. Next step: try making the 0x7160 store use a separate pointer local declared before temp (e.g. `void *p; p = *(void**)(arg0+0x14); ... *(f32*)(p+0x7160)=8.0f` with p assigned right before the store and temp unused), or check whether `temp` should be `void *` vs `s8 *` in the 0x716C/0x716D stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767288.462962,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
  },
  {
   "function": "func_8030D840",
@@ -28060,14 +28024,6 @@
   "created_at": 1796782167.220932,
   "score_before": 2695,
   "score_after": 2695
- },
- {
-  "function": "func_80301374",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Saved best scores 10 (99.8%, rev 04c7ebc635f2). Remaining: the final `lw $v0,0x14($s0)` before `swc1 $f8,0x7160($v0)` is `lw $t3` in ours, plus one register diff. Earlier trials (temp reloads before 0x716C/0x716D stores, 8.0f store moved before func_8030888C/func_80309B08) all scored worse. Next step: try the 8.0f store through a differently named pointer local declared before the 0x716C store, so IDO allocates the reload to v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782174.984155,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_8030D840",
@@ -36532,15 +36488,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
  },
  {
-  "function": "func_80301374",
-  "text": "Still best 10 (99.8%, rev 04c7ebc635f2). Judged this session: replacing the final store with `temp = *(arg0+0x14); *((f32*)(temp+0x7160)) = 8.0f;` gives 225 (worse; adds a reload and register shift). Remaining diff: the final reload before swc1 $f8,0x7160 should be `lw $v0` (target) but ours uses the register that holds temp. Next step: try a different temp declaration type (e.g. s32 temp holding the pointer via cast) or a separate reload variable declared before the 0x716C store, scored by compile_patch on rev 04c7ebc635f2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807477.168302,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
- },
- {
   "function": "func_8030D840",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under the project's ido-7.1 (best 735 at rev 22baf504ff75). Not worked further this session (low effort budget). Under ido-5.3 the handoff C scores 99 (remaining: frame 0x50 vs 0x48 and t-register swaps). Next step: under ido-7.1, compare the stack frame size first (reduce sp24 array or move the fv temp), then fix the register order in the D_8032AB74 copy block.",
   "by": "api-claude-haiku-5-5-20",
@@ -36899,15 +36846,6 @@
   "created_at": 1796808451.5251288,
   "score_before": 2695,
   "score_after": 2695
- },
- {
-  "function": "func_80301374",
-  "text": "Saved best 10 (99.8%, rev 04c7ebc635f2) stays. Tried this session: splitting the final store into `temp = *(arg0+0x14); *(f32*)(temp+0x7160) = 8.0f;` (rev b9595adc79e4a970b4f6) scored 225, worse; the reload lands in $v1 (target $v0) and the byte store at 0x716C uses $v1. Next step: from 04c7ebc635f2, change only the declaration of temp to s32 (or a separate void* for the 0x716C/0x716D stores) so the register for the reload is v0, and check the single diff row.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808459.855202,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
  },
  {
   "function": "func_8030D840",
@@ -46538,6 +46476,94 @@
   "text": "Best stays 10 (revision 7bf517a9f97d363a63de). Only residual: final mul.s v3 result is $f2 in ours, $f16 in target (store through s0 = copy of s6, emitted in bne delay slot). This session: operand order swaps (commuted add and mul: 10 or 20), 0.5f literal instead of half (10), no-op v3 reassignment (10), try_local_repairs families (loop_weight_scope, declaration_order, signedness, etc.: 90 or worse). Next step: change the f32 lifetime of the call results instead, e.g. assign func_8023499C() result to a f32 local before the add (f0 spill), or make p3 store use a f32 pointer local `f32 *s0p = p3` declared right before v3 to shift the free FP reg set.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796852701.1298828,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_80301374",
+  "text": "Best score 45 (99.4%, 86/86 insns). Key fix: the 10 func_80224CA8 calls take integer constants (0x41,0x25,0x2E,0x19,0x11,0x13,0x15,0x3F,0x23) with the prototype changed to s32 func_80224CA8(s32); the float-literal casts were wrong. Remaining diff is register-only: target reuses $v0 for each reload of *(arg0+0x14) (lw $v0 at rows 55,59,75) and the 0x32/0xFF temps are t1/t0 order; candidate uses t1,t3,t5 for the reloads. Tried a shared `void *temp` reassigned per statement: 225 (worse, IDO v1 and one fewer reload). Next step: try an explicit `void *p` reloaded inside each statement's own expression with the 0x7168 store moved, or try_local_repairs on the 45 candidate with scratch_role_reuse.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796638289.52921,
+  "score_before": 3363,
+  "score_after": 45,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
+ },
+ {
+  "function": "func_80301374",
+  "text": "Not matched; best 10 (99.8%, 2 register diffs) stays at revision e3d3ddcf148d2139b91c. Remaining: the final `*(arg0+0x14)` load before `swc1 $f8,0x7160(...)` is `lw $t3` in ours but `lw $v0` in the target. Tried: a temp reassignment (225), a second temp with a fresh declaration (205), and the same-statement inline form (10). Next step: try a fresh `temp` reload before the `func_80309B08` call (so the last base register is loaded after the call), or try_local_repairs on e3d3ddcf148d2139b91c with scratch_role_reuse.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690625.122914,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
+ },
+ {
+  "function": "func_80301374",
+  "text": "Best stays 10 at revision 04c7ebc635f2e01b2b2c (99.8%, 2 register diffs). Remaining: final `lw $v0,0x14($s0)` before `swc1 $f8,0x7160($v0)` is `lw $t3` in ours. Judged this session: a fresh `temp` reload before the final store scored 225 (worse); `temp` reload before the 0x716D store scored 225/230; keeping the inline reload form is best. Next step: try a different pointer name for the final reload (e.g. a second `void *t2;` declared after temp) or move the `*(arg0+0x14)` reload to just before func_8030888C so the call's clobbers force v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796764851.1884868,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
+ },
+ {
+  "function": "func_80301374",
+  "text": "Still 10 (99.8%) at revision 04c7ebc635f2e01b2b2c; only the final reload differs (target lw $v0,0x14(s0) before swc1 $f8,0x7160(v0); ours lw $t3). Judged this session: moving the 8.0f store before func_8030888C (895), before func_80309B08 (410), extra temp reload after 0x716D (10 same output), temp=... inline in 0x716C store (50), temp reload before 0x716D store (225), func_802AFFF8 prototype float (10 same), 0x70/0x71/0x72 chain store (390), 0x78 store reorder (210). try_local_repairs: nothing better. Next step: try making the 0x7160 store use a separate pointer local declared before temp (e.g. `void *p; p = *(void**)(arg0+0x14); ... *(f32*)(p+0x7160)=8.0f` with p assigned right before the store and temp unused), or check whether `temp` should be `void *` vs `s8 *` in the 0x716C/0x716D stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767288.462962,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
+ },
+ {
+  "function": "func_80301374",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Saved best scores 10 (99.8%, rev 04c7ebc635f2). Remaining: the final `lw $v0,0x14($s0)` before `swc1 $f8,0x7160($v0)` is `lw $t3` in ours, plus one register diff. Earlier trials (temp reloads before 0x716C/0x716D stores, 8.0f store moved before func_8030888C/func_80309B08) all scored worse. Next step: try the 8.0f store through a differently named pointer local declared before the 0x716C store, so IDO allocates the reload to v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782174.984155,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_80301374",
+  "text": "Still best 10 (99.8%, rev 04c7ebc635f2). Judged this session: replacing the final store with `temp = *(arg0+0x14); *((f32*)(temp+0x7160)) = 8.0f;` gives 225 (worse; adds a reload and register shift). Remaining diff: the final reload before swc1 $f8,0x7160 should be `lw $v0` (target) but ours uses the register that holds temp. Next step: try a different temp declaration type (e.g. s32 temp holding the pointer via cast) or a separate reload variable declared before the 0x716C store, scored by compile_patch on rev 04c7ebc635f2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807477.168302,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
+ },
+ {
+  "function": "func_80301374",
+  "text": "Saved best 10 (99.8%, rev 04c7ebc635f2) stays. Tried this session: splitting the final store into `temp = *(arg0+0x14); *(f32*)(temp+0x7160) = 8.0f;` (rev b9595adc79e4a970b4f6) scored 225, worse; the reload lands in $v1 (target $v0) and the byte store at 0x716C uses $v1. Next step: from 04c7ebc635f2, change only the declaration of temp to s32 (or a separate void* for the 0x716C/0x716D stores) so the register for the reload is v0, and check the single diff row.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808459.855202,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
+ },
+ {
+  "function": "func_80301374",
+  "text": "Not matched. Saved best is 10 (99.8%, rev 04c7ebc635f2b2c). Tried: the final store as temp reload (b9595adc79e4a970b4f6) scored 225, worse; the register for the 0x716C/0x716D stores comes out as $v1, target uses $v0 for them (lw $v0,0x14($s0) before sb). Next step: from 04c7ebc635f2, make the 0x716C/0x716D stores use one temp declared as a different pointer type (e.g. s32 or u8 *) so IDO allocates $v0 for the first reload, and check whether the final reload (target line 76, lw $v0) needs its own declaration.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829867.010794,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
+ },
+ {
+  "function": "func_80301374",
+  "text": "Score 10 (99.8%) at rev 66f70940a816b766d22d (temp declared as s32 instead of void*). Two register rows remain: the target uses $v0 for the lw 0x14 reloads feeding the sb 0x716C/0x716D stores and the final swc1 at 0x7160; the candidate uses $t3 (or $v1 in variants). Tried: splitting the final store into a temp reload (7da3d03fb436) scored 225, worse, because the reload moved to $v1 and an extra lw appeared. Next step: from 66f70940a816, keep the single-statement final store and try declaring temp as u8 * for the two byte stores only, to shift the allocation to $v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836001.902161,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ae64ba9140a39df657a9a3839bbd09bb064cf38b41a79db48ada3a7e0c434b3"
+ },
+ {
+  "function": "func_80301374",
+  "text": "Saved best 10 (rev 04c7ebc635f2e01b2b2c, 99.8%). Residual: lw $v0,0x14($s0) expected before the sb 0x716C/0x716D stores and the final swc1 at 0x7160; candidate uses $t3. Judged this session: s32 temp (with the do-while removed, two reloads of 0x14) scored 10 (no change); a second temp2 variant gave a compile error (needs its declaration in the same patch) and was not judged. Earlier: final store via reloaded temp scored 225. Next step: from 04c7ebc635f2e01b2b2c, add `s32 temp2;` declaration in the same patch as the final `temp2 = *((s32 *)(arg0+0x14));` reload and `*((f32 *)((char *)temp2 + 0x7160)) = 8.0f;` store, so the final store uses a different virtual register than the 0x716C stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840198.971638,
   "score_before": 10,
   "score_after": 10
  }

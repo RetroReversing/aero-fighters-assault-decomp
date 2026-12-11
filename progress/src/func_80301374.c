@@ -1,12 +1,12 @@
-s32 func_80205AA0();
-s32 func_80205E0C();
-s32 func_80205EBC();
-s32 func_80224CA8(s32);
+void func_80205AA0();
+void func_80205E0C();
+void func_80205EBC();
+void func_80224CA8(s32);
 s32 func_802AEDD4();
-s32 func_802AFFF8();
-s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
-s32 func_80309B08();
-s32 func_8030A92C();
+void func_802AFFF8();
+void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
+void func_80309B08();
+void func_8030A92C();
 s32 func_80301374(void *arg0, void *arg1, f32 arg2)
 {
   void *temp;
@@ -39,7 +39,7 @@ s32 func_80301374(void *arg0, void *arg1, f32 arg2)
   temp = *((void **) (((char *) arg0) + 0x14));
   *((s8 *) (((char *) temp) + 0x716D)) = 0x32;
   func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -7.0f, 0);
-  *((f32 *) (((char *) (*((void **) (((char *) arg0) + 0x14)))) + 0x7160)) = 8.0f;
+  *((f32 *) (((char *) ((0, *((void **) (((char *) arg0) + 0x14))))) + 0x7160)) = 8.0f;
   func_80309B08(0, 0, 0);
   return 1;
 }
