@@ -7863,15 +7863,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6202eeb959822b9b9af680601c74d14f3d79a7703c137419c941a8ba4e8a0a14"
  },
  {
-  "function": "func_8022FE90",
-  "text": "Not matched; saved best stays 501 (other revision). Facts from target: 2-arg signature (a0 unused, arg1 = a1), frame 0x18, ra at 0x14, arg1 spilled to 0x1c across func_8022FB4C() call (jal in first slot, sw a1 in delay). If v0 == NULL return; if arg1 == 0xFFFF then sh a1,0(v0) (store on fallthrough of bne). Otherwise: temp_a0 = *(s32*)(D_8024E710+0x1C); temp_v1 = temp_a0[arg1]; lhu t1 = *temp_v0 is executed (in bnel delay) before the v1==0 test; if v1==0 call func_80231A24(&D_80254B4C, arg1) return; then compare byte at (*(s32*)(v1+8))+4 with byte at (*(s32*)(temp_a0[t1]) +8)+4; if differ call func_80231A24(&D_80254B74, arg1) return; else sh arg1. Attempts with the t1 load placed before/after the v1 test and arg0 signature variants scored 1671-1960 (worse than 501). Next step: write the else-path as a separate pointer local (s32 p = *(s32*)(temp_a0 + t1*4)) computed after the v1 test, and check the 0xFFFF path first with a single shared sh.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796613501.0195332,
-  "score_before": 501,
-  "score_after": 501,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
- },
- {
   "function": "func_80232004",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; session context nearly used. Machine draft (m2c) is a loop over a 0x10-byte table at D_80283530 with count D_80283930, calling func_80232EE0 with fields (+0 s32, +4 u8, +6 u16) and comparing arg2 (f32) with field +8. Needs D_80283930 and D_80283530 declared properly (s32 count, table of 0x10-byte entries) and a plain do-while; check the target's float compare branch order first.",
   "by": "api-claude-haiku-5-5-20",
@@ -19365,15 +19356,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6202eeb959822b9b9af680601c74d14f3d79a7703c137419c941a8ba4e8a0a14"
  },
  {
-  "function": "func_8022FE90",
-  "text": "Not matched. Saved best 67 (earlier m2c-style rev) stays. Best clean C I wrote: rev 3d13043ccb7606893aac scores 101 (97.6%): `void func_8022FE90(s32 arg1)` with temp_v0=func_8022FB4C(); NULL->return; arg1==0xFFFF -> *temp_v0=arg1; temp_a0=*(s32**)((u8*)D_8024E710+0x1C); temp_v1=(s32*)temp_a0[arg1]; NULL -> func_80231A24(D_80254B4C,arg1); compare lbu(temp_v1[2]+4) vs lbu(temp_a0[*temp_v0][2]+4), equal -> *temp_v0=arg1. Remaining diffs: target spills arg1 (a1) to 0x1C across the jal, we spill a0 to 0x18, and temp_a0/temp_v1 are swapped in v0/v1 (target: a0 = table, v1 = element). Adding a dummy first param `s32 arg0, s32 arg1` (rev 3a6fc6e78cdba0fcde14) fixed the a1 arg register but spilled a0 at 0x18 and scored 200; declaration order did not change it. Next step: keep the 2-arg signature but find why IDO spills a0 (try `s32 arg0` used harmlessly, or the m2c arg1_in copy trick), and make temp_a0 the table pointer loaded from D_8024E710 before temp_v1 is declared.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796688844.1917639,
-  "score_before": 67,
-  "score_after": 67,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
- },
- {
   "function": "func_80231584",
   "text": "Best 100 (rev 9d26b6c1aef19c7732b0 with s32 types, or 612c17ec862acc6376c4). Only difference: one extra nop before the epilogue (target 43 insns, ours 44). Dead epilogue padding after the infinite loop is placed on a 32-byte boundary, depending on the function's section offset mod 32 (this one is at 4 mod 32). Not fixable inside C; it looks like a placement/neighbour-size issue. Next step: check the predecessor's size or the link order, not the C body.",
   "by": "api-claude-haiku-5-5-20",
@@ -22929,14 +22911,6 @@
   "score_after": 400
  },
  {
-  "function": "func_8022FE90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for session capacity. Saved best 67 is the ido-5.3 profile score; under ido-7.1 the best clean C is rev 3d13043ccb7606893aac (101). Next step: compile that revision and try the arg1 spill across the func_8022FB4C call (arg1 kept in a local live across the call, per the handoff facts: frame 0x18, arg1 at 0x1c).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697636.05892,
-  "score_before": 67,
-  "score_after": 67
- },
- {
   "function": "func_80231584",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for session capacity. Saved best 100 (rev 612c17ec862acc6376c4 per handoff): only difference is one extra nop before the epilogue after the infinite loop (dead-epilogue alignment padding), which appears to depend on section offset mod 32, so not fixable inside the C. Next step: confirm the function's start offset mod 32 against neighbours before trying any C change.",
   "by": "api-claude-haiku-5-5-20",
@@ -23839,15 +23813,6 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
- },
- {
-  "function": "func_8022FE90",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766290.8813388,
-  "score_before": 67,
-  "score_after": 67,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
  },
  {
   "function": "func_80231584",
@@ -25125,14 +25090,6 @@
   "score_before": 115,
   "score_after": 105,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:66172dba39e3f4d90e797803bf1267ef6ac0ad78ca66a37e3557c725715df3e9"
- },
- {
-  "function": "func_8022FE90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; released for session capacity. Saved best is 67 under ido-5.3 profile (see the earlier handoff); under ido-7.1 the best is 101 at revision 3d13043ccb7606893aac. Next step: compile revision 3d13043ccb7606893aac and try the arg1 spill across the func_8022FB4C call (keep arg1 in a local live across the call) with compile_patch, then check the ido-5.3 profile via try_compiler.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770319.949424,
-  "score_before": 67,
-  "score_after": 67
  },
  {
   "function": "func_8023D6E4",
@@ -27778,15 +27735,6 @@
   "score_before": 287,
   "score_after": 132,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6202eeb959822b9b9af680601c74d14f3d79a7703c137419c941a8ba4e8a0a14"
- },
- {
-  "function": "func_8022FE90",
-  "text": "Best this session: 101 (rev 3d13043ccb7606893aac, one-param `s32 arg1_in` with arg1 copy). Target: sw ra; jal func_8022FB4C; sw a1,0x1c(sp) (only arg1 spilled, no arg0 spill); reload a1 after call; beqz v0 -> ret. Ours spills a0 at 0x18 and loads 0x18. Two-param version (rev d032510ecec421f409d7, score 200) adds a `sw a0,0x18` and a ra store at a different slot: worse. Remaining: temp_a0 = *(s32**)(D_8024E710+0x1C) loads into a0 in target (ours v1), temp_v1 into v1 (ours a0): register swap around the do-while chain. Tried: 2-param arg0 unused (200), extra temp copies (not tested due to revision mismatch). Next step: on rev 3d13043, swap roles of temp_a0/temp_v1 declarations order, and make arg1 spilled via `s32 saved = arg1_in` declared before temp_v0 so the spill is at 0x1c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780312.811336,
-  "score_before": 7,
-  "score_after": 7,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
  },
  {
   "function": "func_80231584",
@@ -36058,15 +36006,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
  },
  {
-  "function": "func_8022FE90",
-  "text": "Best d1c220b50abbfc6e787a (score 101): `void func_8022FE90(s32 arg1_in){ s32 arg1 = arg1_in; ... }` with temp_a0 = *(s32**)((u8*)D_8024E710+0x1C), temp_v1 = temp_a0[arg1], NULL check -> func_80231A24(D_80254B4C,arg1), byte compare of temp_v1[2]->+4 vs temp_a0[*temp_v0][2]->+4 -> func_80231A24(D_80254B74,arg1), else *temp_v0 = arg1. Remaining: target spills a1 (sw a1,0x1c) with no a0 spill and frame 0x18 (ra 0x14); ours spills a0 to 0x18 (single-param form puts arg in a0). Two-param forms (s32 unused, s32 arg1) and (void *unused, s32 arg1) add sw a0,0x18 and score 200. Also temp_a0/temp_v1 register swap (ours v1 for the D_8024E710 load, target a0). Next step: find a way to get arg in a1 without an a0 home (e.g. a 2-param form where the first param is a struct pointer that is used after the call), or swap temp roles so the D_8024E710 table pointer goes to a0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805508.024251,
-  "score_before": 7,
-  "score_after": 7,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
- },
- {
   "function": "func_80231584",
   "text": "Best 100 (clean while(1) version, revision 0a61d0b4ec7eb9ac342e): `sp1C=0; osCreateMesgQueue(&D_80280C70,&D_80280C88,1); osSetEventMesg(0xC,&D_80280C70,0x10); osRecvMesg(&D_80280C70,&sp1C,1); D_80280C8C = *(s32*)((s8*)func_8023E6A0()+0x11C); while(1){func_80220340();func_80231268();func_80221BC4();}`. Only diff: ours has one nop more in the dead epilogue after the loop's `b` (44 vs 43 insns); target has 7 nops after the b then lw ra/addiu/jr. Tried this session: return after loop (100), dummy statement in loop (100), while(1) with s32 externs (100). Next step: check whether the loop body ordering or a call with a return value after func_80221BC4 changes the tail nop count; otherwise treat as unmatchable by C.",
   "by": "api-claude-haiku-5-5-20",
@@ -36375,15 +36314,6 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
- },
- {
-  "function": "func_8022FE90",
-  "text": "Stuck around 101 (1-param, rev 3a3448b36e5c2225760e). Target: frame 0x18, sw ra 0x14, sw a1,0x1c(sp) in jal func_8022FB4C delay slot, reload a1 after call. Ours spills a0 to 0x18. Tried 2-param (arg0 unused, arg1) -> 200: ours then spills a0 at 0x18 and loads ra later; (void)arg0 and extra local variants -> 200, no change. Next step: the true signature is (arg0 unused, arg1 in a1); find a body form where the a1 value is the one kept across the func_8022FB4C call without an extra a0 spill (maybe declare arg1 as the only used param via a local copy taken after the call).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806476.115382,
-  "score_before": 7,
-  "score_after": 7,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
  },
  {
   "function": "func_80231584",
@@ -46371,5 +46301,109 @@
   "created_at": 1796840590.6220028,
   "score_before": 6,
   "score_after": 6
+ },
+ {
+  "function": "func_8022FE90",
+  "text": "Not matched; saved best stays 501 (other revision). Facts from target: 2-arg signature (a0 unused, arg1 = a1), frame 0x18, ra at 0x14, arg1 spilled to 0x1c across func_8022FB4C() call (jal in first slot, sw a1 in delay). If v0 == NULL return; if arg1 == 0xFFFF then sh a1,0(v0) (store on fallthrough of bne). Otherwise: temp_a0 = *(s32*)(D_8024E710+0x1C); temp_v1 = temp_a0[arg1]; lhu t1 = *temp_v0 is executed (in bnel delay) before the v1==0 test; if v1==0 call func_80231A24(&D_80254B4C, arg1) return; then compare byte at (*(s32*)(v1+8))+4 with byte at (*(s32*)(temp_a0[t1]) +8)+4; if differ call func_80231A24(&D_80254B74, arg1) return; else sh arg1. Attempts with the t1 load placed before/after the v1 test and arg0 signature variants scored 1671-1960 (worse than 501). Next step: write the else-path as a separate pointer local (s32 p = *(s32*)(temp_a0 + t1*4)) computed after the v1 test, and check the 0xFFFF path first with a single shared sh.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796613501.0195332,
+  "score_before": 501,
+  "score_after": 501,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
+ },
+ {
+  "function": "func_8022FE90",
+  "text": "Not matched. Saved best 67 (earlier m2c-style rev) stays. Best clean C I wrote: rev 3d13043ccb7606893aac scores 101 (97.6%): `void func_8022FE90(s32 arg1)` with temp_v0=func_8022FB4C(); NULL->return; arg1==0xFFFF -> *temp_v0=arg1; temp_a0=*(s32**)((u8*)D_8024E710+0x1C); temp_v1=(s32*)temp_a0[arg1]; NULL -> func_80231A24(D_80254B4C,arg1); compare lbu(temp_v1[2]+4) vs lbu(temp_a0[*temp_v0][2]+4), equal -> *temp_v0=arg1. Remaining diffs: target spills arg1 (a1) to 0x1C across the jal, we spill a0 to 0x18, and temp_a0/temp_v1 are swapped in v0/v1 (target: a0 = table, v1 = element). Adding a dummy first param `s32 arg0, s32 arg1` (rev 3a6fc6e78cdba0fcde14) fixed the a1 arg register but spilled a0 at 0x18 and scored 200; declaration order did not change it. Next step: keep the 2-arg signature but find why IDO spills a0 (try `s32 arg0` used harmlessly, or the m2c arg1_in copy trick), and make temp_a0 the table pointer loaded from D_8024E710 before temp_v1 is declared.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688844.1917639,
+  "score_before": 67,
+  "score_after": 67,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
+ },
+ {
+  "function": "func_8022FE90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for session capacity. Saved best 67 is the ido-5.3 profile score; under ido-7.1 the best clean C is rev 3d13043ccb7606893aac (101). Next step: compile that revision and try the arg1 spill across the func_8022FB4C call (arg1 kept in a local live across the call, per the handoff facts: frame 0x18, arg1 at 0x1c).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697636.05892,
+  "score_before": 67,
+  "score_after": 67
+ },
+ {
+  "function": "func_8022FE90",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766290.8813388,
+  "score_before": 67,
+  "score_after": 67,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
+ },
+ {
+  "function": "func_8022FE90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; released for session capacity. Saved best is 67 under ido-5.3 profile (see the earlier handoff); under ido-7.1 the best is 101 at revision 3d13043ccb7606893aac. Next step: compile revision 3d13043ccb7606893aac and try the arg1 spill across the func_8022FB4C call (keep arg1 in a local live across the call) with compile_patch, then check the ido-5.3 profile via try_compiler.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770319.949424,
+  "score_before": 67,
+  "score_after": 67
+ },
+ {
+  "function": "func_8022FE90",
+  "text": "Best this session: 101 (rev 3d13043ccb7606893aac, one-param `s32 arg1_in` with arg1 copy). Target: sw ra; jal func_8022FB4C; sw a1,0x1c(sp) (only arg1 spilled, no arg0 spill); reload a1 after call; beqz v0 -> ret. Ours spills a0 at 0x18 and loads 0x18. Two-param version (rev d032510ecec421f409d7, score 200) adds a `sw a0,0x18` and a ra store at a different slot: worse. Remaining: temp_a0 = *(s32**)(D_8024E710+0x1C) loads into a0 in target (ours v1), temp_v1 into v1 (ours a0): register swap around the do-while chain. Tried: 2-param arg0 unused (200), extra temp copies (not tested due to revision mismatch). Next step: on rev 3d13043, swap roles of temp_a0/temp_v1 declarations order, and make arg1 spilled via `s32 saved = arg1_in` declared before temp_v0 so the spill is at 0x1c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780312.811336,
+  "score_before": 7,
+  "score_after": 7,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
+ },
+ {
+  "function": "func_8022FE90",
+  "text": "Best d1c220b50abbfc6e787a (score 101): `void func_8022FE90(s32 arg1_in){ s32 arg1 = arg1_in; ... }` with temp_a0 = *(s32**)((u8*)D_8024E710+0x1C), temp_v1 = temp_a0[arg1], NULL check -> func_80231A24(D_80254B4C,arg1), byte compare of temp_v1[2]->+4 vs temp_a0[*temp_v0][2]->+4 -> func_80231A24(D_80254B74,arg1), else *temp_v0 = arg1. Remaining: target spills a1 (sw a1,0x1c) with no a0 spill and frame 0x18 (ra 0x14); ours spills a0 to 0x18 (single-param form puts arg in a0). Two-param forms (s32 unused, s32 arg1) and (void *unused, s32 arg1) add sw a0,0x18 and score 200. Also temp_a0/temp_v1 register swap (ours v1 for the D_8024E710 load, target a0). Next step: find a way to get arg in a1 without an a0 home (e.g. a 2-param form where the first param is a struct pointer that is used after the call), or swap temp roles so the D_8024E710 table pointer goes to a0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805508.024251,
+  "score_before": 7,
+  "score_after": 7,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
+ },
+ {
+  "function": "func_8022FE90",
+  "text": "Stuck around 101 (1-param, rev 3a3448b36e5c2225760e). Target: frame 0x18, sw ra 0x14, sw a1,0x1c(sp) in jal func_8022FB4C delay slot, reload a1 after call. Ours spills a0 to 0x18. Tried 2-param (arg0 unused, arg1) -> 200: ours then spills a0 at 0x18 and loads ra later; (void)arg0 and extra local variants -> 200, no change. Next step: the true signature is (arg0 unused, arg1 in a1); find a body form where the a1 value is the one kept across the func_8022FB4C call without an extra a0 spill (maybe declare arg1 as the only used param via a local copy taken after the call).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806476.115382,
+  "score_before": 7,
+  "score_after": 7,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
+ },
+ {
+  "function": "func_8022FE90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Inherited best 101 at d1c220b50abbfc6e787a. Next step: the open issue is the a1 spill (sw a1,0x1c before jal func_8022FB4C, reload after) and frame 0x18; try holding arg1 in a local declared before the call and used after it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828357.2288451,
+  "score_before": 7,
+  "score_after": 7
+ },
+ {
+  "function": "func_8022FE90",
+  "text": "No match. Two-param forms: (s32 arg0, s32 arg1) -> 200, (f32 arg0, s32 arg1) -> 190; both spill the unused first param (sw a0/swc1 f12 at 0x18) which the target never does (target: frame 0x18, sw ra 0x14, sw a1 0x1c in jal delay slot, reload a1 after call). Also register order in the pointer chase differs (target: a0 = D_8024E710->0x1C first, v1 = a0[a1]). Next step: find a first-parameter type that IDO does not spill (or a signature where a1 is the only live param); otherwise try loading temp_a0 before func_8022FB4C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835194.244378,
+  "score_before": 7,
+  "score_after": 7,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
+ },
+ {
+  "function": "func_8022FE90",
+  "text": "Not worked this session (context budget nearly used); claim left held by the session end. Inherited best 7 (rev 225448456c25cfbbad3e) stands. Open: the arg1 spill (sw a1 0x1c before jal func_8022FB4C, reload after) and frame 0x18. Next step: hold arg1 in a local declared before the call and used after it, and check that the unused first parameter is not spilled.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839612.613667,
+  "score_before": 7,
+  "score_after": 7
+ },
+ {
+  "function": "func_8022FE90",
+  "text": "No match; best stays 7 (saved_best, rev 225448456c25cfbbad3e). Tried this session: (s32 unused, s32 arg1) -> 200 and (void *unused, s32 arg1) -> 200; both spill the unused first parameter at sw a0,0x18(sp) and lose the target's sw ra,0x14 ordering. Target has no a0 spill: frame 0x18, sw a1,0x1C(sp) in jal delay slot, reload a1 after the call, pointer chase a0 = D_8024E710->0x1C then v1 = a0[a1]. Next step: find a first-parameter form that IDO does not spill (e.g. parameter never referenced, or a register-only dummy), keeping the saved best's arg1 hack for the reload.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839640.2811189,
+  "score_before": 7,
+  "score_after": 7,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
  }
 ]
