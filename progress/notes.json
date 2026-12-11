@@ -11079,14 +11079,6 @@
   "score_after": 172
  },
  {
-  "function": "func_802BD30C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. The m2c draft fails to compile: D_80326888 and D_803268A8 are passed as addresses, but are declared as M2C_UNK values, and D_80326874 is declared as u8[] while the call passes it by value. Fix the declarations (take addresses or declare them as char arrays), then compile. The draft uses many matched float-taking callees (func_8022A0D0, func_802C49A0, func_802D0154) with 0x40490FE0 and 0x40A00000 as float constants; those should be f32 literals. Next step: fix the declarations and compile, then check the first mismatch against get_assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796654308.2008882,
-  "score_before": 178,
-  "score_after": 178
- },
- {
   "function": "func_802B2B64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. The m2c draft has a goto/block_16 label and a do-while over 0x6A0-byte strides to 0xE7E0, plus a few float compares against 30.0f, 5.0f, 60.0f and D_80341220. Next step: compile the draft, then fix the struct offsets (the record uses 0x7FFF and 0x6DB6 indexes that look wrong) against get_assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -29994,15 +29986,6 @@
   "score_after": 672
  },
  {
-  "function": "func_802BD30C",
-  "text": "Best candidate revision 42e28cdba0183f551cb5 scores 165 (frame 0x70 matches; ~159/160 insns). Clean C: no m2c stub; vt reloaded per call as *(u8**)(arg0+0x27C) (keeping vt live across calls spills it and makes frame 0x78/0x80). Remaining diffs: (1) regalloc: target loads vt into v0 BEFORE computing sp24=arg0+0x1A4 (v1); ours does the reverse (v1 vt, a2 sp24). Declaring a block-scoped vt before sp24 did not flip it (score 167 with frame grew to 0x78). (2) func_803096D8(0x43000000,5,1) target passes 0x43000000 in $f12 (lui at; mtc1 at,$f12) -> prototype should be f32 func_803096D8(f32, s32, s32); but changing that alone in the header scored 210 (worse), not yet understood. Next step: try proto fix combined with the vt-first ordering, or the declaration-order trick (virtual reg creation order) for vt vs sp24.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796790461.877055,
-  "score_before": 118,
-  "score_after": 118,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:89b3801148ba005edb1c72cc16070fcce74596d3ce4a734b4a5dc728eb4ad983"
- },
- {
   "function": "func_802B2B64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached right after claim. Draft (m2c) has goto/block_16 and an 0x6A0-stride loop to 0xE7E0 over arg0+0x5C8; struct offsets 0x7FFF/0x6DB6 look suspicious. Next step: compile the draft, verify the record offsets with guess_struct(arg0), then restructure the loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -47106,5 +47089,47 @@
   "created_at": 1796869318.9312792,
   "score_before": 12,
   "score_after": 12
+ },
+ {
+  "function": "func_802BD30C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. The m2c draft fails to compile: D_80326888 and D_803268A8 are passed as addresses, but are declared as M2C_UNK values, and D_80326874 is declared as u8[] while the call passes it by value. Fix the declarations (take addresses or declare them as char arrays), then compile. The draft uses many matched float-taking callees (func_8022A0D0, func_802C49A0, func_802D0154) with 0x40490FE0 and 0x40A00000 as float constants; those should be f32 literals. Next step: fix the declarations and compile, then check the first mismatch against get_assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796654308.2008882,
+  "score_before": 178,
+  "score_after": 178
+ },
+ {
+  "function": "func_802BD30C",
+  "text": "Best candidate revision 42e28cdba0183f551cb5 scores 165 (frame 0x70 matches; ~159/160 insns). Clean C: no m2c stub; vt reloaded per call as *(u8**)(arg0+0x27C) (keeping vt live across calls spills it and makes frame 0x78/0x80). Remaining diffs: (1) regalloc: target loads vt into v0 BEFORE computing sp24=arg0+0x1A4 (v1); ours does the reverse (v1 vt, a2 sp24). Declaring a block-scoped vt before sp24 did not flip it (score 167 with frame grew to 0x78). (2) func_803096D8(0x43000000,5,1) target passes 0x43000000 in $f12 (lui at; mtc1 at,$f12) -> prototype should be f32 func_803096D8(f32, s32, s32); but changing that alone in the header scored 210 (worse), not yet understood. Next step: try proto fix combined with the vt-first ordering, or the declaration-order trick (virtual reg creation order) for vt vs sp24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790461.877055,
+  "score_before": 118,
+  "score_after": 118,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:89b3801148ba005edb1c72cc16070fcce74596d3ce4a734b4a5dc728eb4ad983"
+ },
+ {
+  "function": "func_802BD30C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (effort budget). Current draft does not compile: D_80326888 and D_803268A8 are passed by address but declared as s32 values/extern, and D_80326874 is u8[] passed by value. Use the handoff's best: superseded note says a candidate reached score 13 (best known). Start from get_candidate(base=saved_best) rather than this draft. Next step: fix the three externs (take addresses consistently) and check the vt reload per call as *(u8**)(arg0+0x27C) to match the 0x70 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831439.620466,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_802BD30C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by me; ending the session to stay within context budget. The m2c draft does not compile: D_80326888 and D_803268A8 are passed by address but declared as s32 values, and D_80326874 is declared u8[] but passed by value. Fix: declare them as extern char arrays or take addresses consistently. Start from saved_best rather than this draft (earlier handoff: best known around score 13-167). Next step: fix the declarations, compile, then convert the vtable calls (0x27C and 0x1A0 slots) to plain struct-pointer calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796845873.331656,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_802BD30C",
+  "text": "Not matched. The draft needed only its extern decls fixed: D_80326874/D_80326888/D_803268A8 as `extern char X[];` passed as void* (the draft's s32 decls are the compile error). Clean C with vtable calls as ((void (*)(void*,s32))(*(s32*)((u8*)v+off)))(...) scores 459 (revision c2d206f21f05d8dc1a2a), frame 0x40 vs target 0x70. Target frame needs the 16-float Mtx local at sp+0x30..0x6F (sp30[16] instead of f32 sp30 gets 473 but the frame becomes 0x78 with an extra spill at 0x20 from the sp24 local; removing temp_v1 did not change it). Also the 0x27C object pointer is kept in $v0 in target (lw $v0,0x27C($s0) reused for all four vtable calls), while mine reloads into $v1 and spills; use a single `void *v0 = *(void**)(arg0+0x27C);` before the calls and make sure sp24 (0x24 sp) is the only spilled pointer. Note the saved best here is 13 from the draft-based candidate, which I did not reproduce. Next step: from c2d206f, change only the sp30 declaration to f32 sp30[16] and remove the temp_v1 local, then check whether the frame reaches 0x70 and whether sp24 lands at 0x24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796857157.192298,
+  "score_before": 13,
+  "score_after": 13,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:89b3801148ba005edb1c72cc16070fcce74596d3ce4a734b4a5dc728eb4ad983"
  }
 ]
