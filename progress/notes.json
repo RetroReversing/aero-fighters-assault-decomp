@@ -4991,22 +4991,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b6aff0ed018628b38b62ebcd511a032c1086d02a6afc705115abcd9317849a25"
  },
  {
-  "function": "func_802D4F90",
-  "text": "Small-model attempt at func_802D4F90: 12 tries.\n  best 129 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 129 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 129 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 129 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5606 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 judged tries, no match; best stays 129 (own, ido-7.1 -O2). Tried: removing copy-only locals (sp1C/sp18), dropping temp local, spill declaration order, void/s8/f32 pointer types, removing no-op f32 casts, a base copy temp_a3 (score 129, frame 0x38). Remaining: frame is 0x30-0x40 vs target 0x20 even with no call present (unexplained extra 0x10), t0/a2 spill slots off by 4, v1/v0 register choice for temp_v1, and the move $a3,$a0 is before the branch instead of in its delay slot.",
-  "by": "manual-857c8acaa6664646",
-  "created_at": 1796600695.893736,
-  "score_before": 129,
-  "score_after": 129
- },
- {
-  "function": "func_802D4F90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_802D4F90: 12 tries.\n  best 129 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 129 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 129 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 129 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5606 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 judged tries, no match; best stays 129 (own, ido-7.1 -O2). Tried: removing copy-only locals (sp1C/sp18), dropping temp local, spill declaration order, void/s8/f32 pointer types, removing no-op f32 casts, a base copy temp_a3 (score 129, frame 0x38). Remaining: frame is 0x30-0x40 vs target 0x20 even with no call present (unexplained extra 0x10), t0/a2 spill slots off by 4, v1/v0 register choice for temp_v1, and the move $a3,$a0 is before the branch instead of in its delay slot.",
-  "by": "manual-857c8acaa6664646",
-  "created_at": 1796600695.906888,
-  "score_before": 129,
-  "score_after": 129
- },
- {
   "function": "func_802AFC48",
   "text": "Best candidate a49ed49ca53dc33c7a5a scores 507 (90.6%). Clean C without the junk \"if (1) {}\" lines (those were a bad earlier hack). Remaining diff: frame is 0x28 vs target 0x20 (ra at 0x1c vs 0x14, arg spill at 0x28 vs 0x20, fa1 spill at 0x20 vs 0x1c), so 8 extra bytes of frame. Dropping the sp1C local gives frame 0x28 too with no spill. Also register diffs: target uses v1 for D_803481CC and v0 for D_80326600, the reverse of mine; sub.s operands are reversed (f12 vs f16). Tried: removing temp_fa0 (helped 981->507), temp_a1 inline, extra pad local (no help), try_local_repairs stack_padding/spill_normalization (no untried repairs). Next step: find the source of the extra 8 stack bytes (perhaps an unused local of 8 bytes or a double temp), then fix register order by swapping which global is read first.",
   "by": "api-claude-haiku-5-5-20",
@@ -13933,15 +13917,6 @@
   "score_after": 104
  },
  {
-  "function": "func_802D4F90",
-  "text": "Tried this session: (1) rewrite without sp1C/sp18/temp_a2 locals and with temp_v0 removed (inline arg0+temp_t0) -> frame 0x30 or 0x28, still 129-131; (2) try_local_repairs spill_normalization/stack_padding: no applicable repairs. Core mismatch: target frame is 0x20 (ra@0x14, t0 spill@0x18, a2 spill@0x1C, a3 spill into the a0 home slot @0x20), candidate gets 0x28-0x30 frame and v0/v1 register swap for temp_v1 (target keeps arg1+1 in v1 and copies arg0 to a3 in the beqz delay slot). Next step: try a version where the arg1+1 value is kept in a separate scope only in the first if, or where the post-call reload of a3 is expressed via arg0 (not a local), to reduce spills to exactly t0/a2/a3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796661943.4709508,
-  "score_before": 129,
-  "score_after": 129,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
- },
- {
   "function": "func_802E429C",
   "text": "Best 120 (revision 26663be4dad5aac9a6c9, the || form with s32 prototypes; M2C_UNK is not in the shared header, use s32). Target prologue: addiu sp,-0x20; sw s0,0x18; move s0,a0 BEFORE the bnez; sw ra,0x1c in delay slot of bnez. Candidate puts sw ra first and bnez before move s0. Tried explicit nested `if (var_s0==NULL){alloc; if(temp==NULL) return}` form: 890 (worse, branch shape wrong). Next step: keep the || form but make the arg0 copy an unconditional first statement (e.g. s0 declared as a separate var assigned from arg0 before the if) so IDO emits move s0,a0 ahead of the bnez.",
   "by": "api-claude-haiku-5-5-20",
@@ -18619,14 +18594,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b68458789217de364aa71d3cf416490ad16579892f70d0b87f9fc49803a59ede"
  },
  {
-  "function": "func_802D4F90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping here because the session is long. The saved best (revision 61a764a381b270be9af5, recorded score 7) is the m2c draft shown above; its recorded score is historical and was not reverified. Previous agent's finding: target frame is 0x20 (ra@0x14, t0 spill@0x18, a2 spill@0x1C, a3 spill into the a0 home slot @0x20). The candidate gets a 0x28-0x30 frame and a v0/v1 register swap for temp_t0. Untested next step: rewrite the function with a single pointer local for arg0 + temp_t0 and remove temp_a2 so the frame drops to 0x20, then judge with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796682220.988918,
-  "score_before": 7,
-  "score_after": 7
- },
- {
   "function": "func_802D6DC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked because this session is near its turn/context limit. No compile this claim. The saved best is the clean C at revision e3b01cce37a9a6568f34 (score ~1435 per the previous handoff; the 1305 variant uses the `int *h = &arg1` home hack). Untested next step: keep the clean version and find a way to spill arg0 as well as arg1 (target sw a0 0x18, sw a1 0x1c, sw ra 0x14) without the extra `void **h0 = &arg0` hack, e.g. by using arg0 after a call in the else branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -22524,15 +22491,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
  },
  {
-  "function": "func_802D4F90",
-  "text": "Best 7 at rev 913e3aade87b2e3616b4 (clean C, no m2c hacks; all instructions match except frame). Only diff: frame 0x28 vs target 0x20 (target: ra@0x14, t0 spill@0x18, a2 spill@0x1C, a0/a3 at caller home 0x20; lwc1 arg4 from 0x30($sp)). Tried: removing temp_a2 and temp_t0 locals (inline arg0+0x2C, arg1 instead of temp_t0 compare) -> still 0x28, score 7 unchanged; try_local_repairs spill_normalization/stack_padding: no applicable trials. Next step: try making the arg1*0xC product a single local used before and after call (temp_t0 kept) while removing temp_a2, or an extra scalar local to see if IDO drops to 0x20 frame; or check outgoing-arg area (func_8021B4B0 takes 4 args).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696945.007693,
-  "score_before": 7,
-  "score_after": 7,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
- },
- {
   "function": "func_802D6DC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session nearly out of turn allowance). No compile this claim. Inherit saved best (rev e3b01cce37a9a6568f34, score ~1435 clean C; 1305 with int *h=&arg1 home hack). Target is a 0x18-frame non-leaf spilling a0 and a1 to home slots (sw ra 0x14, a0 0x18, a1 0x1c). Next step: find a non-hack way to spill both a0 and a1, e.g. use arg1 after the call in the final expression.",
   "by": "api-claude-haiku-5-5-20",
@@ -23478,15 +23436,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
- },
- {
-  "function": "func_802D4F90",
-  "text": "Not matched; best stays 7 at revision 61a764a381b270be9af5. Only residual: frame 0x28 vs target 0x20 (target: ra@0x14, t0 spill@0x18, a2 spill@0x1C, a3 spill at caller home 0x20; ours a0/a3 homes at 0x28). Tried (7 or worse): dropping temp_a2 (inline arg0+0x2C), temp_t0 as (arg1*0xC)+0, extra pad local (11, worse), math_mtx4Identity(arg0+0x2C) direct. Everything else in the instruction stream matches. Next step: the extra 8 bytes is likely a second 4-byte spill slot; try making arg1 unsigned (u32 arg1) or moving the `if (arg1+1 == 1)` block before the DC compare so the t0 value is recomputed rather than kept live across the call (drop the temp_t0 spill).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765289.4533818,
-  "score_before": 7,
-  "score_after": 7,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
  },
  {
   "function": "func_802D6DC4",
@@ -26990,14 +26939,6 @@
   "created_at": 1796776374.8066502,
   "score_before": 318,
   "score_after": 318
- },
- {
-  "function": "func_802D4F90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for low effort budget). Best 7 at 61a764a381b270be9af5 (or 913e3aade87b2e3616b4). Only residual is frame 0x28 vs target 0x20: target has ra@0x14, t0 spill@0x18, a2 spill@0x1C, a0/a3 in caller home 0x20; ours puts a0/a3 homes at 0x28. Previous tries (removing locals, pad local, direct math_mtx4Identity) did not change the frame. Next step: make arg0 and arg3 used after the calls so their homes are not needed, or declare the spilled temps as s32 before the f32 args.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796776381.630392,
-  "score_before": 7,
-  "score_after": 7
  },
  {
   "function": "func_802D6DC4",
@@ -34831,14 +34772,6 @@
   "score_after": 318
  },
  {
-  "function": "func_802D4F90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). Best stays 7 at 61a764a381b270be9af5. Residual only: frame 0x28 vs target 0x20 (target ra@0x14, t0 spill@0x18, a2 spill@0x1C, a3 in caller home 0x20). Next step: try declaring temp_a2 and temp_t0 in a block scope inside the if so their lifetimes end before the call, and check the frame size with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802175.674428,
-  "score_before": 7,
-  "score_after": 7
- },
- {
   "function": "func_802D6DC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best stays 985 at e6ae4198204230b8ec31. Target prologue: addiu sp,-0x18; sw ra 0x14; sw a0 0x18; sw a1 0x1C; sh a1,0xE2(a0); lh v0; mtc1 a2->fa0; bne v0,1 -> .L802D6E1C; or a2,a0,zero (a2 copy of arg0 used only in the v0==2 / ==3 branches). Constants 2.0f and 1.0f are built with lui+mtc1 (not pool loads); 2.0f+1.0f is computed at runtime with add.s. The home-pointer hack is what forces the a1 spill; clean C gets sw ra only (score 2030/2770). Next step: try arg0 copied into a second void* local declared after temp (so IDO assigns a2 only on the else path) while keeping the __repair_home1 hack for the a1 spill.",
   "by": "api-claude-haiku-5-5-20",
@@ -35156,14 +35089,6 @@
   "created_at": 1796803322.12192,
   "score_before": 318,
   "score_after": 318
- },
- {
-  "function": "func_802D4F90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile. Best stays 7 at 61a764a381b270be9af5. Residual: frame 0x28 vs target 0x20 (target ra@0x14, t0 spill@0x18, a2 spill@0x1C). Next step: declare temp_a2 and temp_t0 in a block scope inside the if so their lifetimes end before the call, then check the frame size with one compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803327.586863,
-  "score_before": 7,
-  "score_after": 7
  },
  {
   "function": "func_802D6DC4",
@@ -35573,15 +35498,6 @@
   "score_before": 318,
   "score_after": 318,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b68458789217de364aa71d3cf416490ad16579892f70d0b87f9fc49803a59ede"
- },
- {
-  "function": "func_802D4F90",
-  "text": "Best now 7 (99.8%) at rev 61e72437170530cf5ddd (temp_a2 declared inside the if block). Only residual: frame 0x28 vs target 0x20 (target: ra@0x14, t0 spill@0x18, a2 spill@0x1C, a0 at 0x20 and a3 reload from 0x20, which is the caller's home slot). Moving temp_a2 into the if block did not change the frame. Not tried: making temp_t0 a non-local expression (e.g. recompute arg1*0xC inline), or using a block-scoped temp_t0 for the 0xC compare. Next step: try inlining temp_t0 as `arg1 * 0xC` at its three uses and check the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804375.231711,
-  "score_before": 7,
-  "score_after": 7,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
  },
  {
   "function": "func_802D6DC4",
@@ -46405,5 +46321,115 @@
   "score_before": 7,
   "score_after": 7,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
+ },
+ {
+  "function": "func_802D4F90",
+  "text": "Small-model attempt at func_802D4F90: 12 tries.\n  best 129 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 129 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 129 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 129 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5606 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 judged tries, no match; best stays 129 (own, ido-7.1 -O2). Tried: removing copy-only locals (sp1C/sp18), dropping temp local, spill declaration order, void/s8/f32 pointer types, removing no-op f32 casts, a base copy temp_a3 (score 129, frame 0x38). Remaining: frame is 0x30-0x40 vs target 0x20 even with no call present (unexplained extra 0x10), t0/a2 spill slots off by 4, v1/v0 register choice for temp_v1, and the move $a3,$a0 is before the branch instead of in its delay slot.",
+  "by": "manual-857c8acaa6664646",
+  "created_at": 1796600695.893736,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_802D4F90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_802D4F90: 12 tries.\n  best 129 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 129 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 129 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 129 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5606 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 judged tries, no match; best stays 129 (own, ido-7.1 -O2). Tried: removing copy-only locals (sp1C/sp18), dropping temp local, spill declaration order, void/s8/f32 pointer types, removing no-op f32 casts, a base copy temp_a3 (score 129, frame 0x38). Remaining: frame is 0x30-0x40 vs target 0x20 even with no call present (unexplained extra 0x10), t0/a2 spill slots off by 4, v1/v0 register choice for temp_v1, and the move $a3,$a0 is before the branch instead of in its delay slot.",
+  "by": "manual-857c8acaa6664646",
+  "created_at": 1796600695.906888,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_802D4F90",
+  "text": "Tried this session: (1) rewrite without sp1C/sp18/temp_a2 locals and with temp_v0 removed (inline arg0+temp_t0) -> frame 0x30 or 0x28, still 129-131; (2) try_local_repairs spill_normalization/stack_padding: no applicable repairs. Core mismatch: target frame is 0x20 (ra@0x14, t0 spill@0x18, a2 spill@0x1C, a3 spill into the a0 home slot @0x20), candidate gets 0x28-0x30 frame and v0/v1 register swap for temp_v1 (target keeps arg1+1 in v1 and copies arg0 to a3 in the beqz delay slot). Next step: try a version where the arg1+1 value is kept in a separate scope only in the first if, or where the post-call reload of a3 is expressed via arg0 (not a local), to reduce spills to exactly t0/a2/a3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796661943.4709508,
+  "score_before": 129,
+  "score_after": 129,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
+ },
+ {
+  "function": "func_802D4F90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping here because the session is long. The saved best (revision 61a764a381b270be9af5, recorded score 7) is the m2c draft shown above; its recorded score is historical and was not reverified. Previous agent's finding: target frame is 0x20 (ra@0x14, t0 spill@0x18, a2 spill@0x1C, a3 spill into the a0 home slot @0x20). The candidate gets a 0x28-0x30 frame and a v0/v1 register swap for temp_t0. Untested next step: rewrite the function with a single pointer local for arg0 + temp_t0 and remove temp_a2 so the frame drops to 0x20, then judge with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796682220.988918,
+  "score_before": 7,
+  "score_after": 7
+ },
+ {
+  "function": "func_802D4F90",
+  "text": "Best 7 at rev 913e3aade87b2e3616b4 (clean C, no m2c hacks; all instructions match except frame). Only diff: frame 0x28 vs target 0x20 (target: ra@0x14, t0 spill@0x18, a2 spill@0x1C, a0/a3 at caller home 0x20; lwc1 arg4 from 0x30($sp)). Tried: removing temp_a2 and temp_t0 locals (inline arg0+0x2C, arg1 instead of temp_t0 compare) -> still 0x28, score 7 unchanged; try_local_repairs spill_normalization/stack_padding: no applicable trials. Next step: try making the arg1*0xC product a single local used before and after call (temp_t0 kept) while removing temp_a2, or an extra scalar local to see if IDO drops to 0x20 frame; or check outgoing-arg area (func_8021B4B0 takes 4 args).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696945.007693,
+  "score_before": 7,
+  "score_after": 7,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
+ },
+ {
+  "function": "func_802D4F90",
+  "text": "Not matched; best stays 7 at revision 61a764a381b270be9af5. Only residual: frame 0x28 vs target 0x20 (target: ra@0x14, t0 spill@0x18, a2 spill@0x1C, a3 spill at caller home 0x20; ours a0/a3 homes at 0x28). Tried (7 or worse): dropping temp_a2 (inline arg0+0x2C), temp_t0 as (arg1*0xC)+0, extra pad local (11, worse), math_mtx4Identity(arg0+0x2C) direct. Everything else in the instruction stream matches. Next step: the extra 8 bytes is likely a second 4-byte spill slot; try making arg1 unsigned (u32 arg1) or moving the `if (arg1+1 == 1)` block before the DC compare so the t0 value is recomputed rather than kept live across the call (drop the temp_t0 spill).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765289.4533818,
+  "score_before": 7,
+  "score_after": 7,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
+ },
+ {
+  "function": "func_802D4F90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for low effort budget). Best 7 at 61a764a381b270be9af5 (or 913e3aade87b2e3616b4). Only residual is frame 0x28 vs target 0x20: target has ra@0x14, t0 spill@0x18, a2 spill@0x1C, a0/a3 in caller home 0x20; ours puts a0/a3 homes at 0x28. Previous tries (removing locals, pad local, direct math_mtx4Identity) did not change the frame. Next step: make arg0 and arg3 used after the calls so their homes are not needed, or declare the spilled temps as s32 before the f32 args.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776381.630392,
+  "score_before": 7,
+  "score_after": 7
+ },
+ {
+  "function": "func_802D4F90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). Best stays 7 at 61a764a381b270be9af5. Residual only: frame 0x28 vs target 0x20 (target ra@0x14, t0 spill@0x18, a2 spill@0x1C, a3 in caller home 0x20). Next step: try declaring temp_a2 and temp_t0 in a block scope inside the if so their lifetimes end before the call, and check the frame size with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802175.674428,
+  "score_before": 7,
+  "score_after": 7
+ },
+ {
+  "function": "func_802D4F90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile. Best stays 7 at 61a764a381b270be9af5. Residual: frame 0x28 vs target 0x20 (target ra@0x14, t0 spill@0x18, a2 spill@0x1C). Next step: declare temp_a2 and temp_t0 in a block scope inside the if so their lifetimes end before the call, then check the frame size with one compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803327.586863,
+  "score_before": 7,
+  "score_after": 7
+ },
+ {
+  "function": "func_802D4F90",
+  "text": "Best now 7 (99.8%) at rev 61e72437170530cf5ddd (temp_a2 declared inside the if block). Only residual: frame 0x28 vs target 0x20 (target: ra@0x14, t0 spill@0x18, a2 spill@0x1C, a0 at 0x20 and a3 reload from 0x20, which is the caller's home slot). Moving temp_a2 into the if block did not change the frame. Not tried: making temp_t0 a non-local expression (e.g. recompute arg1*0xC inline), or using a block-scoped temp_t0 for the 0xC compare. Next step: try inlining temp_t0 as `arg1 * 0xC` at its three uses and check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804375.231711,
+  "score_before": 7,
+  "score_after": 7,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
+ },
+ {
+  "function": "func_802D4F90",
+  "text": "Score 7 (99.8%) confirmed at rev 3b12de15f8dba4f696e0. Only residual: frame 0x28 vs target 0x20 (all stack slots shifted by 8). Tried by previous agent: moving temp_a2 into the if block (no frame change). Next step: declare temp_t0 inside a block scope, or make it a non-local expression (recompute arg1*0xC inline), to shrink the frame to 0x20; check with one compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827518.943548,
+  "score_before": 7,
+  "score_after": 7,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
+ },
+ {
+  "function": "func_802D4F90",
+  "text": "Best 7 at rev 61a764a381b270be9af5 (saved_best). Only residual: frame 0x28 vs target 0x20 (all stack slots shifted by 8). This session, no better: removing temp_t0 (compile error, undefined); replacing temp_t0 with inline arg1*0xC (466); removing temp_a2 and passing arg0+0x2C directly (541 / 7). Next step: from the saved 7, try a block-scoped temp for the arg1*0xC value inside the if(temp_t0==0xC) block, or reorder the two f32 stores so the spill of arg2..arg4 changes the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832869.441791,
+  "score_before": 7,
+  "score_after": 7,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
+ },
+ {
+  "function": "func_802D4F90",
+  "text": "Still score 7 at rev 61a764a381b270be9af5; only residual is stack frame 0x28 vs target 0x20 (ra at 0x14, a0 home at 0x20). This session, all no better: if(arg1==1) instead of temp_t0==0xC (7); dropping temp_t0 local and inlining arg1*0xC (3 places) (466); if(arg1*0xC==0xC) (7); spill_normalization and stack_padding local repairs (no untried proposals); temp_a2 declared at top with assignment and dummy temp_a2=0 in the if (736). Note: a prior candidate 4445f75a... was a broken whole-function rewrite (compile error) that stalled edits; recover via saved_best. Next step: restructure the arg0 copy: target copies arg0 into a3 (or a0 reuse) before the mtx call and only spills t0 (0x18) and a2 (0x1C); try declaring a local `u8 *temp_a3 = arg0;` used for the later M2C_FIELD accesses, or move the arg1*0xC computation into the first if block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833984.653903,
+  "score_before": 7,
+  "score_after": 7
  }
 ]
