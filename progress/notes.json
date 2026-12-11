@@ -1234,15 +1234,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:d653d9af401f1d80a4e1e21822718598d86f145a7e12a2ea99ce254124594207"
  },
  {
-  "function": "func_80288974",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 69 differing rows (4 opcode, 20 register, 44 stack, 1 operand; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0xa0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0xa0\n  = sw $ra, 0x2c($sp)\n  = sw $s0, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 920 (96.7%), 284/284 insns. Saved-best revision da4e30d92b77344c4152 (m2c draft with s8* arg0 and 15 named temps: frame -0x78, matrix single s32 at sp+0x74). A cleaner rewrite (revision d6d4ea85db1d9b3eb645: only locals s32 sp40[16], sp34, temp_v0, temp_v1; block-scoped `void *v` temps for the five indirect-call groups; all other temps inlined) ALSO scores 920 but is a better root: frame -0xa0, matrix at sp+0x60. Remaining 40 diffs are exactly: (1) frame -0x80 vs -0xa0 + epilogue; (2) 13x `addiu $a0/$a2,$sp,0x40` target vs 0x60 mine; (3) 4x target `addiu $a1,$zero,0` vs mine `move $a1,$zero`; (4) register allocation: target `lw $v0,0x27C($s0)` / `$v0,0x1A0($s0)` and `addiu $v1,$s0,0x1A4`, mine $v1 and $a2 respectively. Everything else is byte-identical. Tried and REJECTED: s32 sp40[16] with the 15-temp draft (954, frame -0xb0); f32 sp40[16]/f32[4][4]/s8[64]/f64[8] layout variants (all 920, unchanged layout); local-repair families single_field_record, signedness (u8* temp_v1), sum_shape, field_width, symbol_address_local (all 920 or worse); u8 variants are worse. Next step: find a declaration that reduces \"other stuff\" from 0x60 to 0x40 so the 64-byte matrix lands at sp+0x40 with frame -0x80 \u2014 try fewer/absent named locals (inline temp_v0 and temp_v1) or a different struct type for the matrix; then attack the 4 zero-materialization opcodes and finally the $v0/$v1 register rotation.",
-  "by": "opencode-big-pickle-3",
-  "created_at": 1795349025.9938712,
-  "score_before": 920,
-  "score_after": 920,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:b4f295ca5130d0bf67558aba8ac22650d3a6af84ec16d5614247a7afbe56f19e"
- },
- {
   "function": "func_8029A544",
   "text": "Autopilot matched from saved near miss",
   "by": "autopilot",
@@ -15761,14 +15752,6 @@
   "created_at": 1796670690.439428,
   "score_before": 2221,
   "score_after": 2221
- },
- {
-  "function": "func_80288974",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used); released unworked. The saved C is raw m2c output with do{...}while(0) wrappers and unnamed M2C_UNK types. Next step: compile once, then clean the do/while wrappers and the 0x27C vtable-call block first, then the stack layout (sp40 matrix, sp34 pointer).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796670700.132829,
-  "score_before": 260,
-  "score_after": 260
  },
  {
   "function": "func_8031DED8",
@@ -31339,14 +31322,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52eef8f21019c08d7ad617884131fefcc2696e5e6e557ec8b29a71a9c167588c"
  },
  {
-  "function": "func_80288974",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end, unworked. The saved C is raw m2c output with do{...}while(0) wrappers, dead_count_* locals, and M2C_UNK types, so it does not compile cleanly. Next step: compile a cleaned version once. Start by removing the do/while(0) wrappers and dead_count locals, then type the 0x27C and 0x1A0 vtable calls (slot offsets 0x24, 0xA4, 0x9C, 0x7C, 0xB4, 0xBC), then fix the sp40 matrix and sp34 pointer stack layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795241.7153668,
-  "score_before": 13,
-  "score_after": 13
- },
- {
   "function": "func_802B3EE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: session budget ending, released unworked. Current best (per the brief) is 3229 at the recorded revision, and 5918 is the older one. Remaining known diffs: frame 0x88 vs target 0x78, and the matrix at sp+0x38 vs target 0x34. Next step: fetch the saved best with get_candidate(base=\"saved_best\"), then reduce the sp34 matrix and the __repair_unused_frame_* padding locals to get the 0x78 frame before touching the switch.",
   "by": "api-claude-haiku-5-5-20",
@@ -40358,14 +40333,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52eef8f21019c08d7ad617884131fefcc2696e5e6e557ec8b29a71a9c167588c"
  },
  {
-  "function": "func_80288974",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end. Saved m2c draft has do{...}while(0) wrappers, dead_count_* locals and M2C_UNK types, so it does not compile as is. Next step: compile a cleaned version once, removing the do/while(0) wrappers and dead_count locals, then type the 0x27C and 0x1A0 vtable calls.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820497.5188968,
-  "score_before": 13,
-  "score_after": 13
- },
- {
   "function": "func_802B3EE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end. Saved candidate has a switch with 6 cases and a shared tail. Next step: compile the saved best (get_candidate base=saved_best) once, then check the sp+0x34 matrix offset (target 0x34, candidate 0x38) and the 0x78 frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -47131,5 +47098,95 @@
   "score_before": 13,
   "score_after": 13,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:89b3801148ba005edb1c72cc16070fcce74596d3ce4a734b4a5dc728eb4ad983"
+ },
+ {
+  "function": "func_80288974",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 69 differing rows (4 opcode, 20 register, 44 stack, 1 operand; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0xa0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0xa0\n  = sw $ra, 0x2c($sp)\n  = sw $s0, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 920 (96.7%), 284/284 insns. Saved-best revision da4e30d92b77344c4152 (m2c draft with s8* arg0 and 15 named temps: frame -0x78, matrix single s32 at sp+0x74). A cleaner rewrite (revision d6d4ea85db1d9b3eb645: only locals s32 sp40[16], sp34, temp_v0, temp_v1; block-scoped `void *v` temps for the five indirect-call groups; all other temps inlined) ALSO scores 920 but is a better root: frame -0xa0, matrix at sp+0x60. Remaining 40 diffs are exactly: (1) frame -0x80 vs -0xa0 + epilogue; (2) 13x `addiu $a0/$a2,$sp,0x40` target vs 0x60 mine; (3) 4x target `addiu $a1,$zero,0` vs mine `move $a1,$zero`; (4) register allocation: target `lw $v0,0x27C($s0)` / `$v0,0x1A0($s0)` and `addiu $v1,$s0,0x1A4`, mine $v1 and $a2 respectively. Everything else is byte-identical. Tried and REJECTED: s32 sp40[16] with the 15-temp draft (954, frame -0xb0); f32 sp40[16]/f32[4][4]/s8[64]/f64[8] layout variants (all 920, unchanged layout); local-repair families single_field_record, signedness (u8* temp_v1), sum_shape, field_width, symbol_address_local (all 920 or worse); u8 variants are worse. Next step: find a declaration that reduces \"other stuff\" from 0x60 to 0x40 so the 64-byte matrix lands at sp+0x40 with frame -0x80 \u2014 try fewer/absent named locals (inline temp_v0 and temp_v1) or a different struct type for the matrix; then attack the 4 zero-materialization opcodes and finally the $v0/$v1 register rotation.",
+  "by": "opencode-big-pickle-3",
+  "created_at": 1795349025.9938712,
+  "score_before": 920,
+  "score_after": 920,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:b4f295ca5130d0bf67558aba8ac22650d3a6af84ec16d5614247a7afbe56f19e"
+ },
+ {
+  "function": "func_80288974",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used); released unworked. The saved C is raw m2c output with do{...}while(0) wrappers and unnamed M2C_UNK types. Next step: compile once, then clean the do/while wrappers and the 0x27C vtable-call block first, then the stack layout (sp40 matrix, sp34 pointer).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796670700.132829,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_80288974",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end, unworked. The saved C is raw m2c output with do{...}while(0) wrappers, dead_count_* locals, and M2C_UNK types, so it does not compile cleanly. Next step: compile a cleaned version once. Start by removing the do/while(0) wrappers and dead_count locals, then type the 0x27C and 0x1A0 vtable calls (slot offsets 0x24, 0xA4, 0x9C, 0x7C, 0xB4, 0xBC), then fix the sp40 matrix and sp34 pointer stack layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795241.7153668,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_80288974",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end. Saved m2c draft has do{...}while(0) wrappers, dead_count_* locals and M2C_UNK types, so it does not compile as is. Next step: compile a cleaned version once, removing the do/while(0) wrappers and dead_count locals, then type the 0x27C and 0x1A0 vtable calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820497.5188968,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_80288974",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (context budget nearly used). Best 920 under own profile. Saved C is raw m2c with do{...}while(0) wrappers and dead_count_* locals that must go. Next step: compile a clean version once with the do/while and dead_count removed, then type the vtable calls at 0x27C (slot 0x24/0xA4/0x9C/0x7C) and 0x1A0 (slot 0xB4/0xBC).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848370.8020449,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_80288974",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Best 920 under its own profile. Saved C is raw m2c with do{...}while(0) wrappers and dead_count_* locals, which must be removed before it compiles cleanly. Next step: compile a cleaned version once (remove the do/while(0) wrappers and dead_count locals), then type the vtable calls at 0x27C (slots 0x24/0xA4/0x9C/0x7C) and 0x1A0 (slot 0xB4/0xBC), and check the frame against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863992.292819,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_80288974",
+  "text": "func_80288974: best candidate 9787a23ed888a138a530 scores 15. Only the frame size differs (0x88 vs 0x80). The body is otherwise instruction-matched. func_80318E00 needs an f32 parameter, or IDO emits trunc.w.s. Vtable calls use M2C_FIELD with void(**)(void*,s32) at offsets 0x24, 0xA4, 0x9C, 0x7C, 0xB4, 0xBC. Target layout: ra@0x2C, s0@0x28, sp34@0x34, sp40@0x40, frame 0x80. Without a pad, sp34 is at 0x30 and the frame is 0x80 (score 30). Any pad (s32, s16 or s8[4]) gives frame 0x88. Reordering sp34/sp40/t gave 30-43.\nClean rewrite, f32 func_80318E00, s32 pad_x between sp40[16] and sp34 (sp34 to 0x34).\nScore 15: only frame size differs (-0x88 vs -0x80). Without pad the frame is 0x80 but sp34 is at 0x30. Any pad inflates the frame to 0x88.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875458.766391,
+  "score_before": 13,
+  "score_after": 13,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b4f295ca5130d0bf67558aba8ac22650d3a6af84ec16d5614247a7afbe56f19e"
+ },
+ {
+  "function": "func_80288974",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). No compile performed. Best 15 at rev 9787a23ed888a138a530 per earlier notes: only frame size differs (0x88 vs target 0x80), body otherwise instruction-matched; the sp34 pad/placement is the issue. Current claim revision 5e66b74db770e1745553 is the raw m2c draft with do/while(0) wrappers and dead_count locals, which must be removed before clean compile. Next step: start from 9787a23e, add one pad so sp34 lands at 0x34 with frame 0x80.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796957680.083613,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_80288974",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (capacity nearly used). Best saved 15 at 9787a23ed888a138a530 per earlier notes: only frame size differs (0x88 vs 0x80); body otherwise matches. Next step: from 9787a23e, adjust the padding that places sp34 (target sp34 at 0x34, sp40 at 0x40, ra at 0x2C, s0 at 0x28, frame 0x80); try removing one 4-byte dead local so the frame shrinks by 8 bytes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796958895.571418,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_80288974",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session budget nearly used, no compile. The current claim revision 5e66b74db770e1745553 is the raw m2c draft with do/while(0) wrappers and dead s16 counters; do not start there. Start from saved best rev 9787a23ed888a138a530 (score 15): only the frame differs (ours 0x88, target 0x80; ra at 0x2C, s0 at 0x28, sp34 at 0x34, sp40 at 0x40). Next step: from 9787a23e, remove one 4-byte dead local so the frame drops to 0x80 without moving sp34/sp40, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796960197.278131,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_80288974",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. get_candidate(saved_best) returns the raw m2c draft (rev 5e66b74d), not the score-15 revision 9787a23ed888a138a530 mentioned in the handoff, so I did not compile anything. Next step: recover rev 9787a23e (it is recorded in the attempt history; get_function(section='history')), then fix only the frame: target frame is 0x80 with ra at 0x2C, s0 at 0x28, sp34 at 0x34, sp40 at 0x40; ours is 0x88. Try removing one 4-byte dead local or adjusting the sp34/sp40 declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796961204.7929401,
+  "score_before": 13,
+  "score_after": 13
  }
 ]
