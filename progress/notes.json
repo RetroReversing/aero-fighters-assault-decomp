@@ -5733,14 +5733,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eb4ac6545e26c70241a7bace37da7edf33c0db70d94b41394f49ea8c4c5183b"
  },
  {
-  "function": "func_802CEF48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: releasing for context budget reasons at session end. Draft is m2c output with a union frame view and undefined D_80342A10/D_80342A14 (declared extern f32 in the draft, so it compiles). Next step: compile a clean version (f32 locals for sp24/sp2C/sp30/sp34, extern f32 D_80342A10/D_80342A14, func_8020664C with a f32 local for sp38) and check the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796609187.775039,
-  "score_before": 490,
-  "score_after": 490
- },
- {
   "function": "func_802CF450",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending session for context budget. Current draft is m2c output with a bad __repair_rows goto hack and a __base pointer; start from a clean version: f32 arg0/arg1, extern f32 D_80342A24/A28/A2C/A30, two wrap-around loops (add/subtract A2C until in range), then a final select of +/-A2C. Handoff note above says ido-5.3 gave a 995 score vs 2320 for the saved C; try that compiler first (try_compiler) before editing source.",
   "by": "api-claude-haiku-5-5-20",
@@ -18804,15 +18796,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4519ce4b291f8a7c1dbc6e32b13cfef150dbf2220217331e5436fb4e1c94ad4c"
  },
  {
-  "function": "func_802CEF48",
-  "text": "Session ending for context budget. Saved best is 126 (the m2c union draft, from an earlier agent); my clean-locals rewrite (f32 sp24/sp2C/sp30/sp34/sp38 locals, two 1.0f/func_802D054C divisions) scored 1565 and is worse: target frame is 0x78 (sp38 at 0x68..0x84 region, args saved at 0x7c..0x84), so the stack layout must be kept as in the union draft. Next step: start from saved_best (126), keep the 0x78 frame, and fix the operand/register mismatches; the target computes func_802D054C once and reuses its result (single call, then div.s by fv0) rather than calling it twice as my rewrite did.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796682371.00049,
-  "score_before": 126,
-  "score_after": 126,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
- },
- {
   "function": "func_802CF450",
   "text": "Structure is now clear from asm: normalize-angle wrap. Constants: D_80342A24 = lower-to-upper threshold (pi-like, compared as 'D24 < x'), D28 = first subtraction (used only in the first block), D2C = step (+/- loops), D30 = -pi lower bound. Target flow: if (D24<a0){do a0-=D28 while(D24<a0)}; if(a0<D30){do a0+=D2C while(a0<D30)}; if(D24<a1){do a1-=D2C while(D24<a1)}; if(a1<D30){do a1+=D2C while(a1<D30)}; fv0=a1-a0; fv1 = fv0 (if D24>=fv0 and fv0>=D30), fv0-D2C if D24<fv0, fv0+D2C if fv0<D30; return fv1. Best clean C (score 2250, rev 5fea920a12363b61d371): the plain version with extern globals. Diffs: (1) target caches D24 in f16 and D30 in f20 (callee-saved, frame 0x10 with sdc1 f20) across whole function, D2C in f18 reloaded only at section 2; my version reloads globals per use and copies arg1 into a callee-saved reg (extra mov.s f20,f14). Locals for lim/lo (rev 845531e28d2450eee3da) made it worse (3130). Untested next steps: (a) make arg1 not copied by writing the second block with a separate local for arg1 (e.g. f32 t = arg1 used only after), (b) declare step/lo as locals after the first if so IDO loads them at section 2, (c) try ido-5.3 via try_compiler (note: a prior probe scored 995 with ido-5.3 for an older source; may be worth checking the current clean C there). Saved best (895) is from an older source and is not reproduced here.",
   "by": "api-claude-haiku-5-5-20",
@@ -22761,14 +22744,6 @@
   "score_after": 430
  },
  {
-  "function": "func_802CEF48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). No compile this claim. Inherit saved best (score 126, union m2c draft). Clean-locals rewrite scored 1565 (worse): target frame 0x78 with args saved at 0x7c..0x84, so keep the stack layout of the union draft. Next step: start from saved_best and compile a clean version keeping the union frame view, with extern f32 D_80342A10/D_80342A14 declared.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696959.7133708,
-  "score_before": 126,
-  "score_after": 126
- },
- {
   "function": "func_802CF450",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). No compile this claim. Structure per previous handoff: normalize-angle wrap loops on D_80342A24 (threshold), D28 (first subtraction), D2C (step), D30 (-pi lower bound). Best candidate is the clean C in the brief (score 2250 under own profile; 895 under ido-5.3 per earlier probe). Next step: check the target loop order for arg1 vs arg0 and whether the first block uses D28 only once; try ido-5.3 with try_compiler on the clean C.",
   "by": "api-claude-haiku-5-5-20",
@@ -23761,15 +23736,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4519ce4b291f8a7c1dbc6e32b13cfef150dbf2220217331e5436fb4e1c94ad4c"
  },
  {
-  "function": "func_802CEF48",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 26 differing rows (26 stack; advisory).\nTarget: addiu $sp, $sp, -0x78\nCandidate: addiu $sp, $sp, -0x80\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x78 | C: addiu $sp, $sp, -0x80\n  = sw $ra, 0x14($sp)\ns T: sw $a1, 0x7c($sp) | C: sw $a1, 0x84($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest = 16 at revision 784a22f3716c2c128b00: locals `f32 sp24; f32 sp2C; f32 sp30; f32 sp34; f32 sp38[15];` with `func_8020664C(arg0,1,sp38)`, sp38[12..14] read as the 0x68/0x6c/0x70 inputs. Frame 0x78 matches. Only remaining diff: IDO places sp38 array at 0x2c (target 0x38) and the scalars at 0x24/0x28/0x70/0x74. Tried and failed: union with byte padding (frame 0x90/0xa0, base fixed at 0x28), one buf[20] with &buf[5] (frame/offset off by 4 to 0x20 base), reordering decls, dummy pad decls before scalars (26 worse). Next step: find a declaration that puts the 15-float array at 0x38 with scalars at 0x24..0x34 (e.g. a single buf with &buf[k] where the scalars map to buf[0..] and frame stays 0x78; the buf[21] variant landed buf base at 0x20 and frame 0x80, so try buf[19]/buf[18] with &buf[5] and index shifts).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765450.190409,
-  "score_before": 126,
-  "score_after": 16,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
- },
- {
   "function": "func_802CF450",
   "text": "Best = 2250 (saved, rev 512ba31004bce56765c8 = the clean C with D_80342A2x read directly). Target keeps D_80342A30 in callee-saved $f20 (sdc1 $f20,8($sp) with a 0x10 frame) and loads D24/D2C/D30 into f16/f18/f20 once, so IDO must see a live value across the loops. Tried: ido-5.3 twin (2065, worse under this profile); local-constant copies lo/wrap/step/hi (2376, frame becomes -8 with no f20 save). Next step: write the variables so a 4th float is live across the loops (e.g. keep arg1 or hi as a named f32 local declared before the loops) to force the f20 save and a 0x10 frame, then fix the bc1fl/bc1tl branch-likely shape.",
   "by": "api-claude-haiku-5-5-20",
@@ -24137,14 +24103,6 @@
   "score_before": 305,
   "score_after": 305,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
- },
- {
-  "function": "func_802CEF48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session context budget nearly used. Prior handoff stands: saved best 126 (union draft) keeps the 0x78 frame; clean-locals rewrite scored 1565. Next step: start from saved_best and fix the frame size to 0x78 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766421.576045,
-  "score_before": 16,
-  "score_after": 16
  },
  {
   "function": "func_802CF450",
@@ -25387,15 +25345,6 @@
   "score_before": 352,
   "score_after": 352,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
- },
- {
-  "function": "func_802CEF48",
-  "text": "Best score 6 (saved, revision b03ed59fa8418628e154). Target frame is 0x78; sp38 at 0x38..0x74; sp34=0x34, sp2C=0x2C, sp30 should be 0x30 and sp24 (ADA8 result) should be 0x24. Current best puts sp30 at 0x24 and sp24 at 0x74 (the only remaining stack diff, 6 rows). Tried, all worse or equal: 3 declaration-order permutations of the locals (scores 9-16), removing temp_fa0/temp_fa1 (frame becomes 0x70, score 26), and substituting sp34/sp30 for temps in the calls (equal 6 or 448+). spill_normalization and stack_padding local repairs had no applicable trials. Next step: try declaring the 0x24 result local after a temp that is reloaded across the calls, or use sp30 as the target of the first ADA8 argument stores, to swap the 0x24/0x30 slot assignment while keeping frame 0x78.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770302.501706,
-  "score_before": 6,
-  "score_after": 6,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
  },
  {
   "function": "func_802B44D0",
@@ -27372,15 +27321,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4519ce4b291f8a7c1dbc6e32b13cfef150dbf2220217331e5436fb4e1c94ad4c"
- },
- {
-  "function": "func_802CEF48",
-  "text": "Not matched; best stays 6 (rev b03ed59fa8418628e154, rechecked). Only residual is stack layout: target has sp24 at 0x24 and sp30 at 0x30; ours has sp30 at 0x24 and sp24 at 0x74 (0x28 slot unused in target). Tried this claim (all worse or equal): moving sp24 before/after sp38 and among the temps (scores 9-16), adding an unused f32 sp28 (equal 6 at best), temp_fv1/temp_fv1_2 swap (6). try_local_repairs families spill_normalization and stack_padding: no applicable repair. Next step: make the ADA8 result (sp24) a fresh local declared after the array and the spilled temps, or hoist 1.0f/div into a separate variable, to change which slot IDO gives the 0x24 offset.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796776659.039736,
-  "score_before": 6,
-  "score_after": 6,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
  },
  {
   "function": "func_802CF450",
@@ -35288,14 +35228,6 @@
   "score_after": 430
  },
  {
-  "function": "func_802CEF48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly spent). Best 6 at b03ed59fa8418628e154. Only residual per prior notes is stack layout: sp24 should sit at 0x24 and sp30 at 0x30 (ours swaps them, sp24 at 0x74). 30 declaration/order trials already failed. Next step: try moving the sp30 assignment (temp_fa1 store) to after the func_8022ADA8 call, or taking sp24 as an address-taken local (pass &sp24 via a dummy) to force its slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802260.111508,
-  "score_before": 6,
-  "score_after": 6
- },
- {
   "function": "func_80307368",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly spent). Best 20 at de6a5ab0344768f70834. Only residual per prior notes: t6/t7 register swap (target lbu into t7, andi into t6); the frame is 0x28 vs 0x30 in ours, which the previous agent reports as matching now. Next step: a scratch local live across the first call, or reordering temp_v0 vs flag declarations, to swap the allocation.",
   "by": "api-claude-haiku-5-5-20",
@@ -35621,15 +35553,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4519ce4b291f8a7c1dbc6e32b13cfef150dbf2220217331e5436fb4e1c94ad4c"
- },
- {
-  "function": "func_802CEF48",
-  "text": "Still best 6 at b03ed59fa8418628e154. This session I tried four more f32 declaration orders (sp38 first; sp30 before sp34; sp24 after sp30; sp2C before sp38): scores 10, 13, 16, 16, all worse. Target stores sp24 (func_8022ADA8 result) at 0x24 and sp30 at 0x30; ours puts sp30 at 0x24. Next step: try a scalar-first split where sp30 is assigned only after the func_8022ADA8 call (so its lifetime starts later), or use an explicit f32 pad local sized to push sp30 to 0x30.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803415.23201,
-  "score_before": 6,
-  "score_after": 6,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
  },
  {
   "function": "func_802CF450",
@@ -36066,15 +35989,6 @@
   "created_at": 1796804474.900373,
   "score_before": 430,
   "score_after": 430
- },
- {
-  "function": "func_802CEF48",
-  "text": "Still 6 (99.9%) at rev 2e16e5fabc29511808bb. Tried this session: moving the `sp30 = temp_fa1;` store to after the func_8022ADA8 call: still 6, stack slot for the sp30 value stays at 0x24 instead of 0x30. Residual is only stack-slot placement (sp24 should be at 0x24, sp30 at 0x30). Next step: try a split of sp30 into a fresh temp declared after sp24 (e.g. `f32 temp_fa2 = temp_fa1; sp30 = temp_fa2;`) so the stored value gets a distinct virtual register and lifetime, or declare sp30 as a local immediately before the call only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804484.626227,
-  "score_before": 6,
-  "score_after": 6,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
  },
  {
   "function": "func_802CF450",
@@ -46192,6 +46106,118 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session (context allowance nearly used). Inherited: best 3 at rev fc5515f31dbc714a7edd; only the frame differs (target addiu sp,-0x20 with sw a0 at 0x20, sb a1 at 0x1f, sw a1 at 0x18; ours -0x28/-0x30). Next step: keep the u8 sp1F and s32 sp18 locals, make the call argument come straight from D_80348B98 so sp18 is not CSE'd with sp1F, then check the frame size.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796839017.128693,
+  "score_before": 3,
+  "score_after": 3
+ },
+ {
+  "function": "func_802CEF48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: releasing for context budget reasons at session end. Draft is m2c output with a union frame view and undefined D_80342A10/D_80342A14 (declared extern f32 in the draft, so it compiles). Next step: compile a clean version (f32 locals for sp24/sp2C/sp30/sp34, extern f32 D_80342A10/D_80342A14, func_8020664C with a f32 local for sp38) and check the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796609187.775039,
+  "score_before": 490,
+  "score_after": 490
+ },
+ {
+  "function": "func_802CEF48",
+  "text": "Session ending for context budget. Saved best is 126 (the m2c union draft, from an earlier agent); my clean-locals rewrite (f32 sp24/sp2C/sp30/sp34/sp38 locals, two 1.0f/func_802D054C divisions) scored 1565 and is worse: target frame is 0x78 (sp38 at 0x68..0x84 region, args saved at 0x7c..0x84), so the stack layout must be kept as in the union draft. Next step: start from saved_best (126), keep the 0x78 frame, and fix the operand/register mismatches; the target computes func_802D054C once and reuses its result (single call, then div.s by fv0) rather than calling it twice as my rewrite did.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796682371.00049,
+  "score_before": 126,
+  "score_after": 126,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
+ },
+ {
+  "function": "func_802CEF48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). No compile this claim. Inherit saved best (score 126, union m2c draft). Clean-locals rewrite scored 1565 (worse): target frame 0x78 with args saved at 0x7c..0x84, so keep the stack layout of the union draft. Next step: start from saved_best and compile a clean version keeping the union frame view, with extern f32 D_80342A10/D_80342A14 declared.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696959.7133708,
+  "score_before": 126,
+  "score_after": 126
+ },
+ {
+  "function": "func_802CEF48",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 26 differing rows (26 stack; advisory).\nTarget: addiu $sp, $sp, -0x78\nCandidate: addiu $sp, $sp, -0x80\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x78 | C: addiu $sp, $sp, -0x80\n  = sw $ra, 0x14($sp)\ns T: sw $a1, 0x7c($sp) | C: sw $a1, 0x84($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest = 16 at revision 784a22f3716c2c128b00: locals `f32 sp24; f32 sp2C; f32 sp30; f32 sp34; f32 sp38[15];` with `func_8020664C(arg0,1,sp38)`, sp38[12..14] read as the 0x68/0x6c/0x70 inputs. Frame 0x78 matches. Only remaining diff: IDO places sp38 array at 0x2c (target 0x38) and the scalars at 0x24/0x28/0x70/0x74. Tried and failed: union with byte padding (frame 0x90/0xa0, base fixed at 0x28), one buf[20] with &buf[5] (frame/offset off by 4 to 0x20 base), reordering decls, dummy pad decls before scalars (26 worse). Next step: find a declaration that puts the 15-float array at 0x38 with scalars at 0x24..0x34 (e.g. a single buf with &buf[k] where the scalars map to buf[0..] and frame stays 0x78; the buf[21] variant landed buf base at 0x20 and frame 0x80, so try buf[19]/buf[18] with &buf[5] and index shifts).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765450.190409,
+  "score_before": 126,
+  "score_after": 16,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
+ },
+ {
+  "function": "func_802CEF48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session context budget nearly used. Prior handoff stands: saved best 126 (union draft) keeps the 0x78 frame; clean-locals rewrite scored 1565. Next step: start from saved_best and fix the frame size to 0x78 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766421.576045,
+  "score_before": 16,
+  "score_after": 16
+ },
+ {
+  "function": "func_802CEF48",
+  "text": "Best score 6 (saved, revision b03ed59fa8418628e154). Target frame is 0x78; sp38 at 0x38..0x74; sp34=0x34, sp2C=0x2C, sp30 should be 0x30 and sp24 (ADA8 result) should be 0x24. Current best puts sp30 at 0x24 and sp24 at 0x74 (the only remaining stack diff, 6 rows). Tried, all worse or equal: 3 declaration-order permutations of the locals (scores 9-16), removing temp_fa0/temp_fa1 (frame becomes 0x70, score 26), and substituting sp34/sp30 for temps in the calls (equal 6 or 448+). spill_normalization and stack_padding local repairs had no applicable trials. Next step: try declaring the 0x24 result local after a temp that is reloaded across the calls, or use sp30 as the target of the first ADA8 argument stores, to swap the 0x24/0x30 slot assignment while keeping frame 0x78.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770302.501706,
+  "score_before": 6,
+  "score_after": 6,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
+ },
+ {
+  "function": "func_802CEF48",
+  "text": "Not matched; best stays 6 (rev b03ed59fa8418628e154, rechecked). Only residual is stack layout: target has sp24 at 0x24 and sp30 at 0x30; ours has sp30 at 0x24 and sp24 at 0x74 (0x28 slot unused in target). Tried this claim (all worse or equal): moving sp24 before/after sp38 and among the temps (scores 9-16), adding an unused f32 sp28 (equal 6 at best), temp_fv1/temp_fv1_2 swap (6). try_local_repairs families spill_normalization and stack_padding: no applicable repair. Next step: make the ADA8 result (sp24) a fresh local declared after the array and the spilled temps, or hoist 1.0f/div into a separate variable, to change which slot IDO gives the 0x24 offset.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776659.039736,
+  "score_before": 6,
+  "score_after": 6,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
+ },
+ {
+  "function": "func_802CEF48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly spent). Best 6 at b03ed59fa8418628e154. Only residual per prior notes is stack layout: sp24 should sit at 0x24 and sp30 at 0x30 (ours swaps them, sp24 at 0x74). 30 declaration/order trials already failed. Next step: try moving the sp30 assignment (temp_fa1 store) to after the func_8022ADA8 call, or taking sp24 as an address-taken local (pass &sp24 via a dummy) to force its slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802260.111508,
+  "score_before": 6,
+  "score_after": 6
+ },
+ {
+  "function": "func_802CEF48",
+  "text": "Still best 6 at b03ed59fa8418628e154. This session I tried four more f32 declaration orders (sp38 first; sp30 before sp34; sp24 after sp30; sp2C before sp38): scores 10, 13, 16, 16, all worse. Target stores sp24 (func_8022ADA8 result) at 0x24 and sp30 at 0x30; ours puts sp30 at 0x24. Next step: try a scalar-first split where sp30 is assigned only after the func_8022ADA8 call (so its lifetime starts later), or use an explicit f32 pad local sized to push sp30 to 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803415.23201,
+  "score_before": 6,
+  "score_after": 6,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
+ },
+ {
+  "function": "func_802CEF48",
+  "text": "Still 6 (99.9%) at rev 2e16e5fabc29511808bb. Tried this session: moving the `sp30 = temp_fa1;` store to after the func_8022ADA8 call: still 6, stack slot for the sp30 value stays at 0x24 instead of 0x30. Residual is only stack-slot placement (sp24 should be at 0x24, sp30 at 0x30). Next step: try a split of sp30 into a fresh temp declared after sp24 (e.g. `f32 temp_fa2 = temp_fa1; sp30 = temp_fa2;`) so the stored value gets a distinct virtual register and lifetime, or declare sp30 as a local immediately before the call only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804484.626227,
+  "score_before": 6,
+  "score_after": 6,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
+ },
+ {
+  "function": "func_802CEF48",
+  "text": "Best 3 (99.9%) at rev 08674f53b3587cab2b3e. Only residual: sp24 (func_8022ADA8 result) sits at 0x74($sp) in ours, target 0x24($sp); all other stack slots match. About 34 declaration-order trials failed in earlier sessions (scores 6-16). Next step: try moving the `sp24 = ...` local to a scalar declared before the `sp38[15]` array (or after it) with the array kept as sp38, one compile each; or try_local_repairs with spill_normalization.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827553.675093,
+  "score_before": 6,
+  "score_after": 3,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
+ },
+ {
+  "function": "func_802CEF48",
+  "text": "Still best 3 at rev 0ba5e3d63bfd3dc7e2da. Only residual: sp24 (func_8022ADA8 result, live across calls) spills to 0x74($sp) in ours vs 0x24($sp) in target; all other stack slots and instructions match. This session tried 6 more declaration-order/statement-order variants: sp24 first (7), sp30 assigned after the func_8022ADA8 call (6), sp24 declared last (16), sp24 between sp2C and sp34 (13), sp24 after sp30 (16); none beat 3. Next step: try routing the func_8022ADA8 result through a separate temp (e.g. f32 temp_fv0 = func_8022ADA8(...); sp24 = temp_fv0;) or a scalar local declared after sp38 but before temp_fa0, checking the 0x24 slot in last_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832930.1110988,
+  "score_before": 3,
+  "score_after": 3,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7288748b0a5ddc5559a713f4ecc669a2212372c2cb612163fdc3585228bb3ebd"
+ },
+ {
+  "function": "func_802CEF48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); ending here. Saved best 3 at rev 0ba5e3d63bfd3dc7e2da. Only residual: sp24 (func_8022ADA8 result, live across calls) at 0x74($sp) vs target 0x24($sp). About 40 declaration/statement-order trials failed (scores 6-16). Next step: try a scalar sp24 declared before the sp38[15] array with the array kept as-is, one compile each.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834006.506006,
   "score_before": 3,
   "score_after": 3
  }
