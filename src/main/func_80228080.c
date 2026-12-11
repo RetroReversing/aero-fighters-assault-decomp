@@ -4,9 +4,9 @@ s32 func_8022BA58(s32);
 extern s32 gActiveLightCount;
 extern s32 gRecordPool32;
 extern s32 gLightGfxBuffer0;
-extern s32 D_80275A4C;
+extern s32 gLightGfxBuffer1;
 extern s32 gLightColorBuffer0;
-extern s32 D_80275A54;
+extern s32 gLightColorBuffer1;
 extern s32 gLightGfxCount;
 extern s32 gSceneLightCount;
 extern u16 gPoolConfig;
@@ -17,9 +17,9 @@ void func_80228080(void) {
 
     gRecordPool32 = func_8022BA58((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x3E)) << 5);
     gLightGfxBuffer0 = func_8022BA58((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x42)) * 0x10);
-    D_80275A4C = func_8022BA58((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x42)) * 0x10);
+    gLightGfxBuffer1 = func_8022BA58((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x42)) * 0x10);
     gLightColorBuffer0 = func_8022BA58((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x40)) * 8);
-    D_80275A54 = func_8022BA58((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x40)) * 8);
+    gLightColorBuffer1 = func_8022BA58((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x40)) * 8);
     if ((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x3E)) > 0) {
         off = 0;
         i = 0;

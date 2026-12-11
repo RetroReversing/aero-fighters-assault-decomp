@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_8025C3A8;
-extern f32 D_8025C3AC;
-extern f32 D_8025C3B0;
-extern f32 D_8025C3B4;
-extern f32 D_8025C3B8;
-extern f32 D_8025C3BC;
+extern f32 gVecSlotA_x;
+extern f32 gVecSlotA_y;
+extern f32 gVecSlotA_z;
+extern f32 gVecSlotB_x;
+extern f32 gVecSlotB_y;
+extern f32 gVecSlotB_z;
 
 void func_8021157C(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     if (arg0 == 1) {
-        D_8025C3B4 = arg1;
-        D_8025C3B8 = arg2;
-        D_8025C3BC = arg3;
+        gVecSlotB_x = arg1;
+        gVecSlotB_y = arg2;
+        gVecSlotB_z = arg3;
         return;
     }
-    D_8025C3A8 = arg1;
-    D_8025C3AC = arg2;
-    D_8025C3B0 = arg3;
+    gVecSlotA_x = arg1;
+    gVecSlotA_y = arg2;
+    gVecSlotA_z = arg3;
 }

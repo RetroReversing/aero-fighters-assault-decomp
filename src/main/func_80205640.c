@@ -29,7 +29,7 @@ extern s8 *gMusicSeqPlayer;
 extern s32 gMusicAlBank;
 extern s32 gMusicAlSeqFile;
 extern s32 gMusicSeqDataBuf;
-extern M2C_UNK D_8025B9A0;
+extern M2C_UNK gMusicCSeq;
 
 void func_80205640(s32 arg0) {
     s32 temp_v1;
@@ -44,8 +44,8 @@ void func_80205640(s32 arg0) {
         func_802057FC();
     }
     func_8022B460(gMusicSeqDataBuf, M2C_FIELD((gMusicAlSeqFile + temp_v1), s32 *, 4), var_a2);
-    alCSeqNew(&D_8025B9A0, gMusicSeqDataBuf);
+    alCSeqNew(&gMusicCSeq, gMusicSeqDataBuf);
     alSeqpSetBank((s32) gMusicSeqPlayer, gMusicAlBank);
-    alSeqpSetSeq((s32) gMusicSeqPlayer, (s32) &D_8025B9A0);
+    alSeqpSetSeq((s32) gMusicSeqPlayer, (s32) &gMusicCSeq);
 }
 

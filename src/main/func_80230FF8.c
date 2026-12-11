@@ -10,15 +10,15 @@ extern s32 sVideoModeLabelMpalLan1;
 extern s32 sVideoModeLabelNtscLan1;
 extern s32 sUvCreateSchedulerUnknownTvTypeFmt;
 extern s32 gSysCtx;
-extern s32 D_802814C0;
-extern s32 D_802814D8;
+extern s32 gSysCtxSyncMesgQueue;
+extern s32 gFrameDoneMesgBuf;
 extern s32 gFrameDoneMesgQueue;
-extern s32 D_80283518;
+extern s32 gSysCtxListNode;
 void func_80230FF8(void)
 {
   s32 var_s0;
   s32 v;
-  osCreateMesgQueue(&gFrameDoneMesgQueue, &D_802814D8, 0xA);
+  osCreateMesgQueue(&gFrameDoneMesgQueue, &gFrameDoneMesgBuf, 0xA);
   v = D_80000300;
   var_s0 = 0x10;
   switch (v)
@@ -41,6 +41,6 @@ void func_80230FF8(void)
     var_s0 = 0x10;
     break;
   }
-  func_8022C838(&gSysCtx, &D_80283518, 0x7F, var_s0 & 0xFF, 1);
-  func_8022CA14(&gSysCtx, &D_80283518, &D_802814C0);
+  func_8022C838(&gSysCtx, &gSysCtxListNode, 0x7F, var_s0 & 0xFF, 1);
+  func_8022CA14(&gSysCtx, &gSysCtxListNode, &gSysCtxSyncMesgQueue);
 }

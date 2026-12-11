@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8024E850;
+extern s32 gFarObjectFlag;
 
 void func_8022363C(s32 arg0) {
-    D_8024E850 = arg0;
+    gFarObjectFlag = arg0;
 }
 

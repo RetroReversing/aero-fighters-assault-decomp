@@ -33,16 +33,16 @@ extern s32 gSfxBankStreamPtrTable;
 extern s32 gMusicBankStreamPtrTable;
 extern s32 gResStreamPtrTableL;
 extern s32 gAuxPoolBuf;
-extern s32 D_80280B6C;
-extern s32 D_80280B74;
-extern s32 D_80280B7C;
-extern s32 D_80280B84;
-extern s32 D_80280B8C;
-extern s32 D_80280B94;
-extern s32 D_80280B9C;
-extern s32 D_80280BA4;
-extern s32 D_80280BAC;
-extern s32 D_80280BB4;
+extern s32 gPoolBlockA;
+extern s32 gPoolBlockB;
+extern s32 gPoolBlockC;
+extern s32 gPoolBlockD;
+extern s32 gPoolBlockE;
+extern s32 gPoolBlockF;
+extern s32 gPoolBlockG;
+extern s32 gPoolBlockH;
+extern s32 gPoolBlockI;
+extern s32 gPoolBlockJ;
 extern u16 gPoolConfig;
 
 void func_8022466C(void) {
@@ -121,16 +121,16 @@ void func_8022466C(void) {
     } else {
         M2C_FIELD(&gPoolConfig, u16 *, 4) = 1U;
     }
-    D_80280B6C = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xA) * 4);
-    D_80280B74 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xC) * 4);
-    D_80280B7C = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xE) * 4);
-    D_80280B84 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x10) * 4);
-    D_80280B8C = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x12) * 4);
-    D_80280B94 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
-    D_80280B9C = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x14) * 4);
-    D_80280BA4 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1C) * 4);
-    D_80280BAC = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1A) * 4);
-    D_80280BB4 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 2) * 4);
+    gPoolBlockA = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xA) * 4);
+    gPoolBlockB = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xC) * 4);
+    gPoolBlockC = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xE) * 4);
+    gPoolBlockD = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x10) * 4);
+    gPoolBlockE = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x12) * 4);
+    gPoolBlockF = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
+    gPoolBlockG = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x14) * 4);
+    gPoolBlockH = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1C) * 4);
+    gPoolBlockI = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1A) * 4);
+    gPoolBlockJ = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 2) * 4);
     gAuxPoolBuf = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
     func_8022BC40();
     gResStreamPtrTableH = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1C) * 4);

@@ -18,7 +18,7 @@ s32 func_80231C58(s16, M2C_UNK *, M2C_UNK *);       /* extern */
 extern s32 gGeomVtxRecBuf;
 extern s16 gRecordCursor;
 extern s16 gRecordRangeStart;
-extern M2C_UNK D_80280BE4;
+extern M2C_UNK gGeomVtxRecMax;
 
 s16 func_8021F35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     void *temp_v1;
@@ -26,7 +26,7 @@ s16 func_8021F35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
 
     temp_v1 = (gRecordCursor * 0x10) + gGeomVtxRecBuf;
     sp1C = temp_v1;
-    if (func_80231C58(gRecordCursor, "GEOM_NDBVTXS", &D_80280BE4) != 0) {
+    if (func_80231C58(gRecordCursor, "GEOM_NDBVTXS", &gGeomVtxRecMax) != 0) {
         return gRecordCursor;
     }
     gRecordCursor += 1;

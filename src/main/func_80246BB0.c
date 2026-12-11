@@ -18,11 +18,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern s32 __osPiAccessQueueEnabled;
-extern M2C_UNK D_80285F20;
+extern M2C_UNK gPiAccessMesgBuf;
 extern M2C_UNK __osPiAccessQueue;
 
 void func_80246BB0(void) {
     __osPiAccessQueueEnabled = 1;
-    osCreateMesgQueue(&__osPiAccessQueue, &D_80285F20, 1);
+    osCreateMesgQueue(&__osPiAccessQueue, &gPiAccessMesgBuf, 1);
     osSendMesg(&__osPiAccessQueue, 0, 0);
 }

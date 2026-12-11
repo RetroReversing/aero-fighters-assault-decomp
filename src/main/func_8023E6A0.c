@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_802516E4;
+extern s32 __osFaultedThread;
 
 s32 func_8023E6A0(void) {
-    return D_802516E4;
+    return __osFaultedThread;
 }
 

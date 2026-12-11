@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u32 D_80283950;
+extern u32 gSpritePool;
 
 s16 func_802344CC(s32 arg0) {
-    return M2C_FIELD(((*(s32 *)&D_80283950) + (arg0 * 0x64)), s16 *, 6);
+    return M2C_FIELD(((*(s32 *)&gSpritePool) + (arg0 * 0x64)), s16 *, 6);
 }
 

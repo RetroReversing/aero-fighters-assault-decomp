@@ -5,7 +5,7 @@
 s32 func_8021EB98(s32 *);                   /* extern */
 s32 func_8023A700(s32 *);                       /* extern */
 s32 func_8023CBF0(s32 *);                       /* extern */
-extern u8 D_8024E720[];
+extern u8 gSpriteDrawObj[];
 extern s32 gPendingDrawCount;
 extern s32 gDrawSubmitCount;
 extern s32 gLastDrawBufferIdx;
@@ -28,7 +28,7 @@ void func_8021EC9C(void) {
             var_s0 = gActiveBufferIdx;
             (*(&gDrawSubmitCount)) = 0;
             (*__base_D_8024E794) = var_s0;
-            (((__repair_record_D_8024E720*)D_8024E720)->field_3C) = (s32) (((unsigned)((var_s0 * 1317) << 5)) + (((__repair_record_D_8024E720*)D_8024E720)->field_38));
+            (((__repair_record_D_8024E720*)gSpriteDrawObj)->field_3C) = (s32) (((unsigned)((var_s0 * 1317) << 5)) + (((__repair_record_D_8024E720*)gSpriteDrawObj)->field_38));
         }
         func_8023CBF0(&gDisplayListPtr);
         var_s1 = &gPendingDrawRequests;

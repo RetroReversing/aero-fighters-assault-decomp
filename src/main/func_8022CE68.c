@@ -29,7 +29,7 @@ extern u8 gRspTaskPendingFlag;
 extern u8 gRspTaskStartedFlag;
 extern s8 gRspTaskYieldFlag;
 extern u8 gRspTaskSlotOffset;
-extern s8 D_80278730;
+extern s8 gRspTaskTimeoutFrames;
 extern s32 gRspTaskBusy;
 
 void func_8022CE68(void) {
@@ -37,7 +37,7 @@ void func_8022CE68(void) {
         func_80231A24(&sUvScHandleRspStateErrorMsg);
         return;
     }
-    D_80278730 = 0;
+    gRspTaskTimeoutFrames = 0;
     if (gRspTaskStateChar == 0x61) {
         gRspTaskStateChar = 0;
         func_8022C584();

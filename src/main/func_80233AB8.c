@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 void *func_8022B948(M2C_UNK, M2C_UNK);              /* extern */
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_802551D0;
+extern M2C_UNK sUvSpriteTextureWarningMsg;
 
 void func_80233AB8(void *arg0, void *arg1) {
     if (M2C_FIELD(arg0, u16 *, 0xC) == 0xFFFF) {
-        func_80231A24(&D_802551D0);
+        func_80231A24(&sUvSpriteTextureWarningMsg);
         M2C_FIELD(arg0, void **, 0x14) = NULL;
     }
     if (M2C_FIELD(arg0, void **, 0x14) == NULL) {

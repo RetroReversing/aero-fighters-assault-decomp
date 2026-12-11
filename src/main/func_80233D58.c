@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80283950;
+extern s32 gSpritePool;
 
 void func_80233D58(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = arg0 * 0x64;
-    *(s8 *)(D_80283950 + temp_v0) = 0;
-    M2C_FIELD((D_80283950 + temp_v0), s8 *, 1) = 0;
+    *(s8 *)(gSpritePool + temp_v0) = 0;
+    M2C_FIELD((gSpritePool + temp_v0), s8 *, 1) = 0;
 }
 

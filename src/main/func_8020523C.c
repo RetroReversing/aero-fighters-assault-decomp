@@ -18,7 +18,7 @@ M2C_UNK alLink(void *, void *);                     /* extern */
 M2C_UNK alUnlink(void *);                           /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
 extern s32 gMsgQueueDrainCount;
-extern M2C_UNK D_8025B8B0;
+extern M2C_UNK gAudioListHead;
 extern u32 D_8025B8C0;
 extern M2C_UNK gAudioTaskMesgQueue;
 
@@ -36,19 +36,19 @@ void func_8020523C(void) {
             var_s0 += 1;
         } while (var_s0 < gMsgQueueDrainCount);
     }
-    var_s0_2 = M2C_FIELD(&D_8025B8B0, void **, 4);
+    var_s0_2 = M2C_FIELD(&gAudioListHead, void **, 4);
     if (var_s0_2 != NULL) {
         do {
             temp_v0 = M2C_FIELD(var_s0_2, void **, 0);
             if ((u32) (M2C_FIELD(var_s0_2, s32 *, 0xC) + 2) < (u32) D_8025B8C0) {
-                if (var_s0_2 == M2C_FIELD(&D_8025B8B0, void **, 4)) {
-                    M2C_FIELD(&D_8025B8B0, void **, 4) = M2C_FIELD(var_s0_2, void **, 0);
+                if (var_s0_2 == M2C_FIELD(&gAudioListHead, void **, 4)) {
+                    M2C_FIELD(&gAudioListHead, void **, 4) = M2C_FIELD(var_s0_2, void **, 0);
                 }
                 alUnlink(var_s0_2);
-                if (M2C_FIELD(&D_8025B8B0, void **, 8) != NULL) {
-                    alLink(var_s0_2, M2C_FIELD(&D_8025B8B0, void **, 8));
+                if (M2C_FIELD(&gAudioListHead, void **, 8) != NULL) {
+                    alLink(var_s0_2, M2C_FIELD(&gAudioListHead, void **, 8));
                 } else {
-                    M2C_FIELD(&D_8025B8B0, void **, 8) = var_s0_2;
+                    M2C_FIELD(&gAudioListHead, void **, 8) = var_s0_2;
                     M2C_FIELD(var_s0_2, void **, 0) = NULL;
                     M2C_FIELD(var_s0_2, s32 *, 4) = 0;
                 }

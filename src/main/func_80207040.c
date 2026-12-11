@@ -16,17 +16,17 @@ typedef s32 M2C_UNK32;
 
 s32 func_80231A24();
 extern char sUvClkUnknownClockFmt[];
-extern char D_8025C2C8[];
-extern char D_8025C2E0[];
+extern char gClockRecordTable[];
+extern char gClockRecordTableHigh[];
 
 void *func_80207040(s32 arg0) {
     if (arg0 >= 0x64) {
-        return (arg0 * 8) - 0x320 + D_8025C2E0;
+        return (arg0 * 8) - 0x320 + gClockRecordTableHigh;
     }
     if (arg0 >= 3) {
         func_80231A24(sUvClkUnknownClockFmt, arg0);
         return NULL;
     }
-    return (arg0 * 8) + D_8025C2C8;
+    return (arg0 * 8) + gClockRecordTable;
 }
 

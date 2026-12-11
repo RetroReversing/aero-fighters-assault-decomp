@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern s32 gFrameSubmittedFlag;
 extern M2C_UNK gPiDmaMesgQueue;
-extern M2C_UNK D_802814C0;
+extern M2C_UNK gSysCtxSyncMesgQueue;
 extern M2C_UNK gFrameDoneMesgQueue;
 
 void func_80230F68(s32 arg0) {
@@ -31,7 +31,7 @@ int *__repair_home0 = &arg0;
         osRecvMesg(&gPiDmaMesgQueue, 0, 1);
         return;
     case 2:
-        osRecvMesg(&D_802814C0, 0, 1);
+        osRecvMesg(&gSysCtxSyncMesgQueue, 0, 1);
         return;
     case 4:
         osRecvMesg(&gFrameDoneMesgQueue, 0, 1);

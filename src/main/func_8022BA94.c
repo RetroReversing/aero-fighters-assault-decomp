@@ -17,8 +17,8 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80231A24(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK sMemFreeScratchNotScratchMsg;
 extern s32 gFixedBufSlot0InUse;
-extern s32 D_80275F74;
-extern s32 D_80275F78;
+extern s32 gFixedBufSlot1InUse;
+extern s32 gFixedBufSlot2InUse;
 
 void func_8022BA94(s32 arg0) {
     switch (arg0) {
@@ -26,10 +26,10 @@ void func_8022BA94(s32 arg0) {
             gFixedBufSlot0InUse = 0;
             return;
         case 0x800da800:
-            D_80275F74 = 0;
+            gFixedBufSlot1InUse = 0;
             return;
         case 0x80100000:
-            D_80275F78 = 0;
+            gFixedBufSlot2InUse = 0;
             return;
     }
     func_80231A24(&sMemFreeScratchNotScratchMsg, arg0);

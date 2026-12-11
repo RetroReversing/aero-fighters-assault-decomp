@@ -18,7 +18,7 @@ M2C_UNK func_802012BC(M2C_UNK *);                   /* extern */
 M2C_UNK func_8022B780(s32, M2C_UNK, s32);           /* extern */
 s32 func_8022BA58(s32);                             /* extern */
 extern s32 gEmitterPool;
-extern M2C_UNK D_80256DE8;
+extern M2C_UNK gDefaultEmitter;
 extern M2C_UNK gPoolConfig;
 
 void func_802011EC(void) {
@@ -40,5 +40,5 @@ void func_802011EC(void) {
             var_s1 += 0xB4;
         } while (var_s0 < (s32) M2C_FIELD(&gPoolConfig, u16 *, 0x3A));
     }
-    func_802012BC(&D_80256DE8);
+    func_802012BC(&gDefaultEmitter);
 }

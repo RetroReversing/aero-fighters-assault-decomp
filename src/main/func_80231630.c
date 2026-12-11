@@ -20,7 +20,7 @@ s32 func_80231CC4();
 s32 func_802C9B90();
 extern char D_118690[];
 extern char D_57D20[];
-extern s8 D_80280C0A;
+extern s8 gPoolInitFlag;
 extern char D_803233C0[];
 extern char D_80349530[];
 extern s32 func_80287430;
@@ -28,7 +28,7 @@ extern s32 func_80287430;
 void func_80231630(s32 arg0) {
     func_8022B780(D_803233C0, 0, D_80349530 - D_803233C0);
     func_8022B460(&func_80287430, D_57D20, D_118690 - D_57D20);
-    D_80280C0A = 0;
+    gPoolInitFlag = 0;
     func_80231CC4();
     func_802C9B90(arg0);
 }

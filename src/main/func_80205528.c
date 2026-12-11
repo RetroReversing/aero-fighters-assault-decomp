@@ -13,7 +13,7 @@ extern char sStrBankLoadMidiIdxRange[];
 extern char gAudioHeap[];
 extern s32 gMusicAlBank;
 extern s32 *gMusicBankStreamPtrTable;
-extern u16 D_80280BC8;
+extern u16 gMusicBankCount;
 void func_80205528(s32 arg0)
 {
   s32 sp3C;
@@ -21,9 +21,9 @@ void func_80205528(s32 arg0)
   s32 sp34;
   void *sp30;
   s32 temp;
-  if ((arg0 >= D_80280BC8) || (gMusicBankStreamPtrTable[arg0] == 0))
+  if ((arg0 >= gMusicBankCount) || (gMusicBankStreamPtrTable[arg0] == 0))
   {
-    func_80231A24(sStrBankLoadMidiIdxRange, arg0, D_80280BC8);
+    func_80231A24(sStrBankLoadMidiIdxRange, arg0, gMusicBankCount);
     return;
   }
   temp = func_80223840(gMusicBankStreamPtrTable[arg0]);

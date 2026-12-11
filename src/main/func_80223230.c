@@ -16,24 +16,24 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80231A24(M2C_UNK *, u32);              /* extern */
 extern u16 gActiveBufferIdx;
-extern M2C_UNK D_80273B9C;
-extern M2C_UNK D_80273BA4;
-extern M2C_UNK D_80273BAC;
-extern M2C_UNK D_80273BB4;
-extern M2C_UNK D_80273BBC;
+extern M2C_UNK gGfxCountType0Buf0;
+extern M2C_UNK gGfxCountType1Buf0;
+extern M2C_UNK gGfxCountType4Buf0;
+extern M2C_UNK gGfxCountType2Buf0;
+extern M2C_UNK gGfxCountType3Buf0;
 
 s32 func_80223230(u32 arg0) {
     switch (arg0) {
     case 0:
-        return *((M2C_UNK *)((s8 *)&D_80273B9C + -(gActiveBufferIdx * 4)));
+        return *((M2C_UNK *)((s8 *)&gGfxCountType0Buf0 + -(gActiveBufferIdx * 4)));
     case 1:
-        return *((M2C_UNK *)((s8 *)&D_80273BA4 + -(gActiveBufferIdx * 4)));
+        return *((M2C_UNK *)((s8 *)&gGfxCountType1Buf0 + -(gActiveBufferIdx * 4)));
     case 4:
-        return *((M2C_UNK *)((s8 *)&D_80273BAC + -(gActiveBufferIdx * 4)));
+        return *((M2C_UNK *)((s8 *)&gGfxCountType4Buf0 + -(gActiveBufferIdx * 4)));
     case 2:
-        return *((M2C_UNK *)((s8 *)&D_80273BB4 + -(gActiveBufferIdx * 4)));
+        return *((M2C_UNK *)((s8 *)&gGfxCountType2Buf0 + -(gActiveBufferIdx * 4)));
     case 3:
-        return *((M2C_UNK *)((s8 *)&D_80273BBC + -(gActiveBufferIdx * 4)));
+        return *((M2C_UNK *)((s8 *)&gGfxCountType3Buf0 + -(gActiveBufferIdx * 4)));
     default:
         func_80231A24("uvGfxGetCnt: no such count type %d", arg0);
         return 0;
