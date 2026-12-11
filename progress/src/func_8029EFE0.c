@@ -10,16 +10,13 @@ void func_8029EFE0(u8 *arg0, f32 arg1) {
     f32 f2;
     void *t;
     f32 half;
-    f32 two;
     f32 *p1;
     f32 *p2;
     f32 *p3;
     f32 *tmp;
-    f32 v3;
 
     *(f32 *)(arg0 + 0x138C) = arg1;
     half = 0.5f;
-    two = 2.0f;
     f1 = arg1 * (f32)2;
     f2 = arg1 * 0.33333334f;
     s1 = arg0;
@@ -35,13 +32,12 @@ void func_8029EFE0(u8 *arg0, f32 arg1) {
         *p1 = *(f32 *)(arg0 + 0x138C) * (func_8023499C() - half);
         *p2 = *(f32 *)(arg0 + 0x138C) * (func_8023499C() - half);
         tmp = p3;
-        v3 = *(f32 *)(arg0 + 0x138C) * (func_8023499C() + half);
+        *tmp = *(f32 *)(arg0 + 0x138C) * (func_8023499C() + half);
         i += 0xC;
         s1 += 0x1DC;
         p1 = (f32 *)((u8 *)p1 + 0xC);
         p2 = (f32 *)((u8 *)p2 + 0xC);
         p3 = (f32 *)((u8 *)p3 + 0xC);
-        *tmp = v3;
         if (i == 0x78) break;
     }
 }

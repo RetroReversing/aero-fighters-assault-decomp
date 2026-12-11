@@ -8886,14 +8886,6 @@
   "score_after": 760
  },
  {
-  "function": "func_8029EFE0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. Machine draft refers to an undefined D_803406F0 and reuses a __repair_pin hack; its loop calls through a function pointer at +0xB0 (+0x54 and +0x6C) and writes f32 fields at 0x138C/0x1298/0x129C/0x12A0 with a 0x1DC stride and count 0x78. Next step: declare the struct pointer properly (arg0 is the struct base, arg1 an f32 scale), drop the pin hack, and compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796641259.1741152,
-  "score_before": 1425,
-  "score_after": 1425
- },
- {
   "function": "func_80290650",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. Machine draft is a chain of four identical blocks: if (flag at off X != 0) { s16 counter at Y; if (counter < limit-1) { counter += 1; D_80323650 = 0; } }, applied to arg0 and to arg0+0x76 (2*0x3A). Draft uses an undefined D_80323650 (needs extern s8 or similar). Next step: write the block once as a helper-free C with the (arg0 + 0x76) base, and check the register/branch order against the asm.",
   "by": "api-claude-haiku-5-5-20",
@@ -20576,15 +20568,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
-  "function": "func_8029EFE0",
-  "text": "Partial, not matched. Best saved in this session: revision fbb75c3c188f688f5d20 (score 1680; the saved best 1255 is from another source). Structure now: arg0->0x138C = arg1; fs1 = arg1*2.0f (IDO folds it to add.s x+x, target uses mul.s with 2.0f loaded via lui 0x4000/mtc1); fs2 = arg1*D_803406F0; loop 10x (i += 0xC until 0x78) calling s1->0xB0 table fn at +0x54 (arg s1+(s16)+0x50, fs1) and +0x6C (s1+(s16)+0x68, fs2), then three func_8023499C calls storing (r-0.5f)*138C into s4, (r-0.5f)*138C into s5, (r+0.5f)*138C into old s6 (s6 bumped before the store). Target keeps 0.5f in $f20 (fs0) across the loop; my `half` local did not change the constant handling (score still 1680). Remaining diffs: frame 0x50 vs mine 0x58 (I save an extra fp), register allocation of s3/s4/s5/s6/s7. Next step: make 2.0f come through a non-foldable path (e.g. fs1 computed from a volatile f32 constant or via arg1 + arg1 replaced by a float variable loaded from memory), then align the loop counter to s3 and the 0x78 limit to s7 so fp is not used.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693514.040107,
-  "score_before": 1475,
-  "score_after": 1475,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e33bd0ee73e33dc9cdbd49b41d20b51cd46e8ae6a93e6559bd465d0712e39e"
- },
- {
   "function": "func_80290650",
   "text": "Partial, no match. Semantics from asm: block A: if (arg0->0x1DB) { t=*(s16)(arg0+0x1D8); if (t < *(s16)(arg0+0x1A2)-1) { *(s16)(arg0+0x1D8)=t+1; D_80323650=0; } }; block B on arg0 with flag 0x215, cnt 0x212, limit 0x1DC (same shape). Then v0 = 2 on both paths and the base is p = arg0 + 0x3A*2 (IDO computes it as 58*v0 via sll/subu/addu/sll/addu, i.e. the index is a variable that merges to constant 2 on both paths, not folded). Group 2 on p: flag 0x1DB cnt 0x1D8 lim 0x1A2; flag 0x215 cnt 0x212 lim 0x1DC; flag 0x24F cnt 0x24C lim 0x216; flag 0x289 cnt 0x286 lim 0x250. Clean C (separate p = arg0 + 0x74 and v = arg0 aliases) scores 3355, since IDO folds the constant 2 and uses a0 directly instead of the v0 copy. Next step: reproduce the index as a variable: `s32 idx = 0; ... idx = 2; p = arg0 + idx*0x3A*2` (or a loop with idx) so the multiplication survives, and the first two blocks use `v0 = arg0` as a separate variable rather than arg0 itself.",
   "by": "api-claude-haiku-5-5-20",
@@ -24803,15 +24786,6 @@
   "score_after": 190
  },
  {
-  "function": "func_8029EFE0",
-  "text": "Low progress after 40 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 59; 3 differing rows (2 register, 1 operand; advisory).\nTarget: mul.s $f16, $f8, $f10\nCandidate: mul.s $f2, $f8, $f10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $s3, $s3, 0xc\n  = addiu $s1, $s1, 0x1dc\nr T: mul.s $f16, $f8, $f10 | C: mul.s $f2, $f8, $f10\ni T: addiu $s4, $s4, 0xc | C: addiu $s4, $s4, 3\n  = addiu $s5, $s5, 0xc\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 10 at revision 7bf517a9f97d363a63de (99.8%). Only diff: v3 temp (`v3 = arg0->138C * (func_8023499C() + half)`, stored via `*tmp = v3` after the loop increments) gets f2 where target uses f16 (mul.s $f16,$f8,$f10; swc1 $f16,($s0)). Key findings: constant 2.0 must be written `(f32)2` (2.0f folds to add.s); D_803406F0 == 0.33333334f (literal form scored 40 vs 320 for global); p1/p2 stores use `arg0->138C * (call - half)` operand order. Tried on v3 and failed: declaration order swaps, moving v3 before tmp, 0.5f literal inline (290/90/160). Next step: try a different temp type/name for v3 (e.g. declare v3 inside the loop body, or store via `*(f32*)tmp = ...`), or a separate f32 temp for the add.s result before the multiply.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796769573.7821498,
-  "score_before": 1475,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e33bd0ee73e33dc9cdbd49b41d20b51cd46e8ae6a93e6559bd465d0712e39e"
- },
- {
   "function": "func_802D8898",
   "text": "Not matched; best 180 at revision 408672fb2d4f3c471239 (97.9%). Structure is right: stores in the target order (arg1 to 0x14, then D_8032AA74 loaded early into a temp, 0x24=2, three sb 0x7FC4-6, temp to 0x14, f32 stores 0x18/0x1C/0x7FC0, then call 8030A92C(arg2)), 3600.0f for 802AFFF8, -7.0f for 8030888C. Remaining diff is register allocation only: target loads D_8032AA74 into t6 (we use v0), 0x24 value in t7, later temps v0/t8/t9/t0; the D_803435B8/BC pair in the target shares one lui at (we emit separate lui a2/a3). Tried: separate b8/bc locals (helped 200->190), temp-reuse for later pointer loads (190->180), tmp vs temp naming, reordering b8/bc, (void*) cast, try_local_repairs (no gain). Next step: try declaring tmp as s32 or a u32 holding the pointer, or try the register-only probes with compile_patch on the tmp declaration; the lui at sharing may need D_803435B8 and D_803435BC read through one base pointer (e.g. s32 *p = &D_803435B8; b8 = p[0]; bc = p[1];).",
   "by": "api-claude-haiku-5-5-20",
@@ -28869,15 +28843,6 @@
   "score_before": 190,
   "score_after": 190,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
- },
- {
-  "function": "func_8029EFE0",
-  "text": "Saved best 7bf517a9f97d363a63de (score 10). Only remaining diff: the last mul.s of the loop (v3 = arg0[0x138C] * (func_8023499C()+half)) is allocated $f2 in ours, target $f16. Tried: loop_weight_scope (90), declaration/order variants, extra v4/f3 declarations, moving v3 before tmp=p3 (420), swapping half/two init (all 10 or worse). local repairs: signedness, declaration_order, field views, inline byte addr all no better or compile errors. Next step: make v3 a block-scoped local inside the loop body (declared right before its use) or drop tmp and store *p3 directly after computing v3 into f16-held temp; or make the return of func_8023499C the last call by ordering the two earlier stores after it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784761.618455,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e33bd0ee73e33dc9cdbd49b41d20b51cd46e8ae6a93e6559bd465d0712e39e"
  },
  {
   "function": "func_80290650",
@@ -37999,14 +37964,6 @@
   "score_after": 190
  },
  {
-  "function": "func_8029EFE0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-tested this session; ending for budget. Saved best 7bf517a9f97d363a63de scores 10: the last mul.s (v3 = arg0[0x138C] * (func_8023499C()+half)) is allocated $f2, target $f16. Prior trials (28 patches, 18 local repairs) did not move it. Next step: try keeping v3's operand product in a separate f32 temp declared after the call results, or compile_variants on the call-result temp order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811564.567637,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "func_80290650",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for budget. The asm is four repeated blocks on a struct pointer: if (flag@0x1DB/0x215/0x24F/0x289) { h=s16@0x1D8/0x212/0x24C/0x286; if (h < s16@0x1A2/0x1DC/0x216/0x250 - 1) { h+1 stored back; D_80323650 = 0 } }, with the base switching from arg0 to arg0 + 2*0x3A after the first pair. The m2c draft is messy (undefined D_80323650, arg0_in reuse). Next step: write the four blocks as a helper-free C with one base pointer reassigned after the second block, and compile to see the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -38352,14 +38309,6 @@
   "score_before": 190,
   "score_after": 190,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
- },
- {
-  "function": "func_8029EFE0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: ending for budget. Current saved best for this unit is a 10-score candidate per its brief; no compiles run by me.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812613.087561,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_80290650",
@@ -46514,5 +46463,82 @@
   "created_at": 1796840351.4655821,
   "score_before": 9,
   "score_after": 9
+ },
+ {
+  "function": "func_8029EFE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. Machine draft refers to an undefined D_803406F0 and reuses a __repair_pin hack; its loop calls through a function pointer at +0xB0 (+0x54 and +0x6C) and writes f32 fields at 0x138C/0x1298/0x129C/0x12A0 with a 0x1DC stride and count 0x78. Next step: declare the struct pointer properly (arg0 is the struct base, arg1 an f32 scale), drop the pin hack, and compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796641259.1741152,
+  "score_before": 1425,
+  "score_after": 1425
+ },
+ {
+  "function": "func_8029EFE0",
+  "text": "Partial, not matched. Best saved in this session: revision fbb75c3c188f688f5d20 (score 1680; the saved best 1255 is from another source). Structure now: arg0->0x138C = arg1; fs1 = arg1*2.0f (IDO folds it to add.s x+x, target uses mul.s with 2.0f loaded via lui 0x4000/mtc1); fs2 = arg1*D_803406F0; loop 10x (i += 0xC until 0x78) calling s1->0xB0 table fn at +0x54 (arg s1+(s16)+0x50, fs1) and +0x6C (s1+(s16)+0x68, fs2), then three func_8023499C calls storing (r-0.5f)*138C into s4, (r-0.5f)*138C into s5, (r+0.5f)*138C into old s6 (s6 bumped before the store). Target keeps 0.5f in $f20 (fs0) across the loop; my `half` local did not change the constant handling (score still 1680). Remaining diffs: frame 0x50 vs mine 0x58 (I save an extra fp), register allocation of s3/s4/s5/s6/s7. Next step: make 2.0f come through a non-foldable path (e.g. fs1 computed from a volatile f32 constant or via arg1 + arg1 replaced by a float variable loaded from memory), then align the loop counter to s3 and the 0x78 limit to s7 so fp is not used.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693514.040107,
+  "score_before": 1475,
+  "score_after": 1475,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e33bd0ee73e33dc9cdbd49b41d20b51cd46e8ae6a93e6559bd465d0712e39e"
+ },
+ {
+  "function": "func_8029EFE0",
+  "text": "Low progress after 40 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 59; 3 differing rows (2 register, 1 operand; advisory).\nTarget: mul.s $f16, $f8, $f10\nCandidate: mul.s $f2, $f8, $f10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $s3, $s3, 0xc\n  = addiu $s1, $s1, 0x1dc\nr T: mul.s $f16, $f8, $f10 | C: mul.s $f2, $f8, $f10\ni T: addiu $s4, $s4, 0xc | C: addiu $s4, $s4, 3\n  = addiu $s5, $s5, 0xc\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 10 at revision 7bf517a9f97d363a63de (99.8%). Only diff: v3 temp (`v3 = arg0->138C * (func_8023499C() + half)`, stored via `*tmp = v3` after the loop increments) gets f2 where target uses f16 (mul.s $f16,$f8,$f10; swc1 $f16,($s0)). Key findings: constant 2.0 must be written `(f32)2` (2.0f folds to add.s); D_803406F0 == 0.33333334f (literal form scored 40 vs 320 for global); p1/p2 stores use `arg0->138C * (call - half)` operand order. Tried on v3 and failed: declaration order swaps, moving v3 before tmp, 0.5f literal inline (290/90/160). Next step: try a different temp type/name for v3 (e.g. declare v3 inside the loop body, or store via `*(f32*)tmp = ...`), or a separate f32 temp for the add.s result before the multiply.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796769573.7821498,
+  "score_before": 1475,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e33bd0ee73e33dc9cdbd49b41d20b51cd46e8ae6a93e6559bd465d0712e39e"
+ },
+ {
+  "function": "func_8029EFE0",
+  "text": "Saved best 7bf517a9f97d363a63de (score 10). Only remaining diff: the last mul.s of the loop (v3 = arg0[0x138C] * (func_8023499C()+half)) is allocated $f2 in ours, target $f16. Tried: loop_weight_scope (90), declaration/order variants, extra v4/f3 declarations, moving v3 before tmp=p3 (420), swapping half/two init (all 10 or worse). local repairs: signedness, declaration_order, field views, inline byte addr all no better or compile errors. Next step: make v3 a block-scoped local inside the loop body (declared right before its use) or drop tmp and store *p3 directly after computing v3 into f16-held temp; or make the return of func_8023499C the last call by ordering the two earlier stores after it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784761.618455,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e33bd0ee73e33dc9cdbd49b41d20b51cd46e8ae6a93e6559bd465d0712e39e"
+ },
+ {
+  "function": "func_8029EFE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-tested this session; ending for budget. Saved best 7bf517a9f97d363a63de scores 10: the last mul.s (v3 = arg0[0x138C] * (func_8023499C()+half)) is allocated $f2, target $f16. Prior trials (28 patches, 18 local repairs) did not move it. Next step: try keeping v3's operand product in a separate f32 temp declared after the call results, or compile_variants on the call-result temp order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811564.567637,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_8029EFE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: ending for budget. Current saved best for this unit is a 10-score candidate per its brief; no compiles run by me.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812613.087561,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_8029EFE0",
+  "text": "Saved best stays 7bf517a9f97d363a63de (score 10). Tried moving 'tmp = p3;' after the v3 computation: worse (420), with the mul.s now in $f2 and the store using v0 instead of s0. Remaining diff: the last mul.s result is in $f2 but the target uses $f16, and the store pointer is s0 (= s6) rather than a copy. Next step: from the saved best, keep 'tmp = p3' before v3 and try declaring v3 as a 'register f32' or move 'half' load after the third call so $f16 is free for the product.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837381.264436,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e33bd0ee73e33dc9cdbd49b41d20b51cd46e8ae6a93e6559bd465d0712e39e"
+ },
+ {
+  "function": "func_8029EFE0",
+  "text": "Best stays 10 (revision 7bf517a9f97d363a63de). Remaining diff: the third mul.s result is in $f2 but the target uses $f16 (store via s0 = s6 copy). Tried this session: moving tmp=p3 after v3 (420); register f32 v3 (420); f1 temp for the call result (260); swapping the operand order (20). Next step: try a different register-allocation lever for the v3 product, e.g. declare the v3 temp after tmp, or compute half-plus-call into an f32 temp before multiplying by arg0's 0x138C field.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841332.571349,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e33bd0ee73e33dc9cdbd49b41d20b51cd46e8ae6a93e6559bd465d0712e39e"
+ },
+ {
+  "function": "func_8029EFE0",
+  "text": "Best stays 10 (revision 7bf517a9f97d363a63de). Only residual: final mul.s v3 result is $f2 in ours, $f16 in target (store through s0 = copy of s6, emitted in bne delay slot). This session: operand order swaps (commuted add and mul: 10 or 20), 0.5f literal instead of half (10), no-op v3 reassignment (10), try_local_repairs families (loop_weight_scope, declaration_order, signedness, etc.: 90 or worse). Next step: change the f32 lifetime of the call results instead, e.g. assign func_8023499C() result to a f32 local before the add (f0 spill), or make p3 store use a f32 pointer local `f32 *s0p = p3` declared right before v3 to shift the free FP reg set.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852701.1298828,
+  "score_before": 10,
+  "score_after": 10
  }
 ]
