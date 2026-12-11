@@ -8167,15 +8167,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
  },
  {
-  "function": "func_8030A438",
-  "text": "Best: switch version (score 680, 91% match), source = the m2c switch with sp4 and D_8032AA88 stores (extern s8 D_8032AA88; u8 D_80348BA1). Target is a linear beq chain in SOURCE order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20), no range check, sp4 spilled to 4(sp) in each case and reloaded at a common tail, frame 0x8. Ours emits a slti 0x45 binary split first plus different case order. An if/else-if chain (score 5615) gives bne orientation and is worse. Adding default: break; changes nothing. Next step: find a switch form that IDO lowers to a linear chain (maybe fewer/grouped cases, or the sp4 spill arises from a different variable declaration); try dummy-case trick from the proposals for the switch lowering.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796638016.473944,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
- },
- {
   "function": "func_803207A4",
   "text": "Best revision e04d420556f817b2828d scores 295 (not matched, ~97% of instructions). Source: sp40=0.0f; if (*(s32*)(arg0+0x60)==0xC) sp47=0xF else {sp47=func_80320640(arg0,1); sp40=func_80320670(arg0,1);} func_803206A8(arg0,1); sp38=func_8032072C(arg0,func_803206F4(arg0,1)); if ((sp47!=0xFF) && (arg1!=0)) {sp2C=sp47; temp_v0=func_80305E10(func_80305E70(*(s32*)(arg0+0x4C)),0x320,0); sp28=arg0+0x64; if(func_803021B8(D_8033E63C+0x8F4,sp28,sp2C,temp_v0,8)!=0){func_803025AC(...,sp28,sp40); func_803025E4(...,sp28,sp38);}} if(arg1==0) func_80302394(...). Remaining: (1) frame is 0x50 vs target 0x48: locals sit 8 bytes too high (target sp28 0x28, sp2C 0x2C, sp38 0x38, sp40 0x40, sp47 0x47, arg1 0x4C); (2) target tests arg1 (lbu 0x4f) BEFORE sp47 in the first if, which scores worse here (509 vs 300 measured, so the sp47-first order scores better) - the two orders differ in branch layout. Tried: local declaration reorders, sp28/sp2C type tweaks, dummy locals (no effect on frame), spill/stack-padding local repairs (none applicable). Next step: find why an extra 8 bytes of frame appear (possibly from the 0x10 outgoing area for the 5-arg call plus an extra temp), e.g. by splitting the func_803021B8 call args into locals to shrink the spill area. Do not reuse dummy pad locals in final output.",
   "by": "api-claude-haiku-5-5-20",
@@ -19337,15 +19328,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
  },
  {
-  "function": "func_8030A438",
-  "text": "Not matched. Saved best 680 (m2c-style switch) stays. My if/else-if chain (d8771c5719f49e0a12c1, score 5620) is far worse: the target is a linear beq chain on v0 in source order, with each case's `addiu $at,$zero,N` + `beq` preceding its body, and the 0x41 case's `addiu $t6,$zero,0x6D` hoisted before the first beq (the sp4 constants are scheduled ahead of the compares, so each case value is precomputed in a temp). Frame 0x8 with sp4 at 4($sp) reloaded at the tail (`lw $v0,4($sp)`). Next step: write each case's constant into a separate local (or try a switch of the 10 cases in source order with a default that does nothing) and compare; keep the saved 680 unless the beq chain shape appears.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796690511.342967,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
- },
- {
   "function": "func_803207A4",
   "text": "Not matched. Saved best 287 (~96%) stays: frame 0x50 vs target 0x48, and the target's stack slots sit 8 bytes lower (sp47 at 0x47, sp2C at 0x2C, sp28 at 0x28, arg1 copy at 0x4C vs our 0x54). Removing `s32 pad_unused` (292) and reordering the locals (300) did not shrink the frame. Next step: drop one 8-byte local, or make the f32 locals sp38/sp40 share a slot, to get 0x48 while keeping sp28/sp2C; tried local-order permutations only.",
   "by": "api-claude-haiku-5-5-20",
@@ -22732,14 +22714,6 @@
   "score_after": 1148
  },
  {
-  "function": "func_8030A438",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn allowance nearly used). Best is the m2c switch with sp4 and D_8032AA88 stores (score 680). Target is a linear beq chain in source order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20), no range check, sp4 spilled to 4(sp) and reloaded at a common tail, frame 0x8. The if/else-if chain scored 5620 (worse). Next step: keep the switch and add dummy cases or reorder to get the linear beq order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796698238.9749382,
-  "score_before": 680,
-  "score_after": 680
- },
- {
   "function": "func_80302074",
   "text": "Not matched. Best remains saved 1227 (revision 0d232c03fb8c5ed9a6f1). A clean rewrite this session (rev 6cdfec713ade1666cc03, 1645) is worse. Mismatches: target hoists the globals into s-regs in a different order (fp=&D_8032A20C, s7=&D_8032A228, s5=&D_8032A214, s6=&D_8032A230), keeps arg0 in s3 (sw $s3 at 0x2c), s4=0xFF constant, and the loop-index s2 is set after the call. Target's `s2=0` init is not emitted as a separate move. Next step: from saved_best, keep the do/while on var_s2 with s4 holding 0xFF, and try declaring the four global addresses as pointers in the order fp, s7, s6, s5 to steer register allocation.",
   "by": "api-claude-haiku-5-5-20",
@@ -23580,14 +23554,6 @@
   "created_at": 1796767071.114111,
   "score_before": 1148,
   "score_after": 1148
- },
- {
-  "function": "func_8030A438",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of session budget; no compile on this claim. Saved best (680, m2c switch with sp4 and D_8032AA88 stores) stays. Target is a linear beq chain on v0 in source order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20), no range check, sp4 spilled to 4(sp) and reloaded at a common tail, frame 0x8. Next step: keep the switch form but make the constant loads precompute before the compares, e.g. a local per-case value.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767077.1708941,
-  "score_before": 680,
-  "score_after": 680
  },
  {
   "function": "func_80302074",
@@ -27465,15 +27431,6 @@
   "score_before": 1158,
   "score_after": 1158,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
- },
- {
-  "function": "func_8030A438",
-  "text": "Judged this session: the m2c switch (sp4 + D_8032AA88 stores, no m2c defines) scores 680 (rev 06319e2b9d32, 81 vs 77 insns). Target is a straight beq chain on D_80348BA1 in source order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20) with no range check, all case constants hoisted into temps before the chain, and a shared tail `lw v0,4(sp)`. The if/else-if rewrite (u8 v0 copy) scored 5620 (rev 61827f519 9829), worse: it loads into v1 and emits bne chains. Mismatch is in the switch lowering itself, so the switch form is the right one. Next step: try a switch with the 10 case labels in the target's order but with the case bodies writing sp4 via a shared temp, or a switch over a u8 copy `u8 v0 = D_80348BA1; switch (v0)` so the load lands in v0; the first diff is the lbu register and the missing slti/bnez range check.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782126.395211,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
  },
  {
   "function": "func_803207A4",
@@ -35704,15 +35661,6 @@
   "score_after": 1148
  },
  {
-  "function": "func_8030A438",
-  "text": "Target: linear beq chain on v0 (no range check) in source order 0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20; all 10 case constants hoisted into temps before the chain; sp4 spilled to 4(sp) at each case and reloaded at a common tail; frame 0x8. Tried this session: (a) volatile s32 sp4 / sp4=0 pre-init on the m2c switch: volatile gives 8010 (worse), pre-init 680 (no change). (b) if-chain with u8 copy and separate ifs: 10550 (worse; IDO emits move/bne per if, not the hoisted chain). Saved best remains 680 (m2c switch). Next step: find a switch shape IDO lowers to a straight beq chain without slti range check (try a switch with the sparse cases written as if/else-if with sp4 assigned via a single shared temp and the D_8032AA88 store after the switch), or try a try_local_repairs pass on the 680 candidate's register/order differences.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807369.918574,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
- },
- {
   "function": "func_803207A4",
   "text": "Still 287 (frame 0x50 vs target 0x48). This session: removing pad_unused (292) and swapping sp38/sp40 declaration order (292) both worse; keeping saved best. Target stack: sp47 at 0x47, sp2C 0x2C, sp28 0x28, sp40 f32 at 0x40, sp38 at 0x38, arg1 copy at 0x4C, saved ra at 0x24. Next step: the frame shrink needs one 8-byte local dropped; try making sp28 a direct expression (arg0 + 0x64 inline in calls) so only one 4-byte pointer local remains, then check the 0x48 frame with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -36097,14 +36045,6 @@
   "created_at": 1796808367.035475,
   "score_before": 1148,
   "score_after": 1148
- },
- {
-  "function": "func_8030A438",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Prior handoff: best 680 with the m2c switch. Target is a straight beq chain on D_80348BA1 in source order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20), all constants hoisted, shared tail lw v0,4(sp), frame 0x8. Next step: write the if-chain with the case constants in temps and sp4 kept as a local, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808374.279456,
-  "score_before": 680,
-  "score_after": 680
  },
  {
   "function": "func_803207A4",
@@ -47188,5 +47128,90 @@
   "created_at": 1796961204.7929401,
   "score_before": 13,
   "score_after": 13
+ },
+ {
+  "function": "func_8030A438",
+  "text": "Best: switch version (score 680, 91% match), source = the m2c switch with sp4 and D_8032AA88 stores (extern s8 D_8032AA88; u8 D_80348BA1). Target is a linear beq chain in SOURCE order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20), no range check, sp4 spilled to 4(sp) in each case and reloaded at a common tail, frame 0x8. Ours emits a slti 0x45 binary split first plus different case order. An if/else-if chain (score 5615) gives bne orientation and is worse. Adding default: break; changes nothing. Next step: find a switch form that IDO lowers to a linear chain (maybe fewer/grouped cases, or the sp4 spill arises from a different variable declaration); try dummy-case trick from the proposals for the switch lowering.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796638016.473944,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
+ },
+ {
+  "function": "func_8030A438",
+  "text": "Not matched. Saved best 680 (m2c-style switch) stays. My if/else-if chain (d8771c5719f49e0a12c1, score 5620) is far worse: the target is a linear beq chain on v0 in source order, with each case's `addiu $at,$zero,N` + `beq` preceding its body, and the 0x41 case's `addiu $t6,$zero,0x6D` hoisted before the first beq (the sp4 constants are scheduled ahead of the compares, so each case value is precomputed in a temp). Frame 0x8 with sp4 at 4($sp) reloaded at the tail (`lw $v0,4($sp)`). Next step: write each case's constant into a separate local (or try a switch of the 10 cases in source order with a default that does nothing) and compare; keep the saved 680 unless the beq chain shape appears.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690511.342967,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
+ },
+ {
+  "function": "func_8030A438",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn allowance nearly used). Best is the m2c switch with sp4 and D_8032AA88 stores (score 680). Target is a linear beq chain in source order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20), no range check, sp4 spilled to 4(sp) and reloaded at a common tail, frame 0x8. The if/else-if chain scored 5620 (worse). Next step: keep the switch and add dummy cases or reorder to get the linear beq order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796698238.9749382,
+  "score_before": 680,
+  "score_after": 680
+ },
+ {
+  "function": "func_8030A438",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of session budget; no compile on this claim. Saved best (680, m2c switch with sp4 and D_8032AA88 stores) stays. Target is a linear beq chain on v0 in source order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20), no range check, sp4 spilled to 4(sp) and reloaded at a common tail, frame 0x8. Next step: keep the switch form but make the constant loads precompute before the compares, e.g. a local per-case value.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767077.1708941,
+  "score_before": 680,
+  "score_after": 680
+ },
+ {
+  "function": "func_8030A438",
+  "text": "Judged this session: the m2c switch (sp4 + D_8032AA88 stores, no m2c defines) scores 680 (rev 06319e2b9d32, 81 vs 77 insns). Target is a straight beq chain on D_80348BA1 in source order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20) with no range check, all case constants hoisted into temps before the chain, and a shared tail `lw v0,4(sp)`. The if/else-if rewrite (u8 v0 copy) scored 5620 (rev 61827f519 9829), worse: it loads into v1 and emits bne chains. Mismatch is in the switch lowering itself, so the switch form is the right one. Next step: try a switch with the 10 case labels in the target's order but with the case bodies writing sp4 via a shared temp, or a switch over a u8 copy `u8 v0 = D_80348BA1; switch (v0)` so the load lands in v0; the first diff is the lbu register and the missing slti/bnez range check.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782126.395211,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
+ },
+ {
+  "function": "func_8030A438",
+  "text": "Target: linear beq chain on v0 (no range check) in source order 0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20; all 10 case constants hoisted into temps before the chain; sp4 spilled to 4(sp) at each case and reloaded at a common tail; frame 0x8. Tried this session: (a) volatile s32 sp4 / sp4=0 pre-init on the m2c switch: volatile gives 8010 (worse), pre-init 680 (no change). (b) if-chain with u8 copy and separate ifs: 10550 (worse; IDO emits move/bne per if, not the hoisted chain). Saved best remains 680 (m2c switch). Next step: find a switch shape IDO lowers to a straight beq chain without slti range check (try a switch with the sparse cases written as if/else-if with sp4 assigned via a single shared temp and the D_8032AA88 store after the switch), or try a try_local_repairs pass on the 680 candidate's register/order differences.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807369.918574,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
+ },
+ {
+  "function": "func_8030A438",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Prior handoff: best 680 with the m2c switch. Target is a straight beq chain on D_80348BA1 in source order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20), all constants hoisted, shared tail lw v0,4(sp), frame 0x8. Next step: write the if-chain with the case constants in temps and sp4 kept as a local, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808374.279456,
+  "score_before": 680,
+  "score_after": 680
+ },
+ {
+  "function": "func_8030A438",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used, so no compile on this claim. Start from the saved best (680), not the m2c draft. Target is a linear beq chain on D_80348BA1 in source order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20); constants hoisted; sp4 spilled and reloaded at a common tail; frame 0x8. Next step: write the if-chain with the case constants hoisted and the spill/reload tail, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829807.3914108,
+  "score_before": 680,
+  "score_after": 680
+ },
+ {
+  "function": "func_8030A438",
+  "text": "Not matched. Best remains 680 (saved switch, rev 293649284cb405c5a77f) but it compiles to a jump table (slti 0x45 / bnez), not the target's beq chain. Target: lbu D_80348BA1; a linear chain of `beq $v0,$at` in source order 0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20, each with the next constant loaded in the delay-slot area, bodies placed after the chain in the same order, each body ends with `b` to a shared `lw v0,4(sp)`; frame 0x8. Tried this session: if/else-if chain with hoisted locals -> 6880 (bne orientation, wrong); switch with (u32)/&0xFF/+0/|0 casts -> 680 or worse; sp4 as u32/s16/u16/s8 -> 680/4980/780. Next step: find a C shape that makes IDO emit a beq chain for 10 sparse cases (e.g. a switch with a case-count/density that suppresses the jump table, or a switch on an s32 copy with the second half of cases in a nested switch), not more casts on sp4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835964.1867552,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
+ },
+ {
+  "function": "func_8030A438",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used); released unchanged. Start from the saved best (680, revision 293649284cb405c5a77f). That draft compiles to a jump table; the target is a linear beq chain on D_80348BA1 in source order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20), frame 0x8, sp4 spilled and reloaded at a common tail. Next step: write the chain with the 10 cases in that order; do not use the default-less switch form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840133.907527,
+  "score_before": 680,
+  "score_after": 680
  }
 ]
