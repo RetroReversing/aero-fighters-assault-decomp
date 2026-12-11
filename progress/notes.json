@@ -4694,15 +4694,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
  },
  {
-  "function": "func_802AB7A0",
-  "text": "Target frame is 0x20: sw ra 0x14, sw a0 0x20 (arg0 spilled), sb a1 0x1f (u8 sp1F), sw a1 0x18 (int sp18) around the call to func_80231A24(D_80326270, sp18). After call: lbu v0,0x1f; blez a1 -> sb (v0-1) to D_80348B98 with lui; b to ret. Our C gets frame 0x28 and sb at 0x26 (extra 8 bytes of padding). Best saved in this claim: 269 (rev d4144cf6c97530aeaf2e, u8 temp_a1 + int sp18 form); saved_best 103 is from an earlier session under different source. Tried: sp1F = D_80348B98 first (567), temp_a1 typed u8 (269). Next step: make the frame 0x20 by dropping the unused arg0 (declare func as void with no params, or arg0 unused via s32 only in spill), and read the sp1F copy from the global before the lbu-based temp so lbu happens after the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796598193.4154088,
-  "score_before": 103,
-  "score_after": 103,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
- },
- {
   "function": "func_802B3474",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "api-claude-haiku-5-5-20",
@@ -18930,15 +18921,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
  },
  {
-  "function": "func_802AB7A0",
-  "text": "Not matched. Best 3 (saved machine-draft rev fc5515f3, whose only diff is the frame: target addiu sp,-0x20 with sw a0 at 0x20, sb a1 at 0x1f, sw a1 at 0x18; ours uses a 0x30 frame with those slots at 0x23/0x1c). Clean rewrites (u8 temp_a1 + u8 sp1F + s32 sp18, no __repair_home0) score 288-579 because the lui/lbu register pair is v1 instead of v0 and the frame becomes 0x28/0x30. Adding a dummy s32 pad gives 3 with a 0x30 frame. Tried: s32 temp (577), s32 sp1F (467), pad locals (3-7), removing the __repair_home0 hack (7). Next step: find a local set that makes the frame 0x20 (the arg0 spill at 0x20 forces a 0x20 frame only if a1-sized locals fit in 0x18..0x1f); try declaring sp1F and temp_a1 as u8 in the order sp18 then sp1F so the sb slot lands at 0x1f, and keep the lui v0 by reading D_80348B98 into temp_a1 before any other use.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796683264.978244,
-  "score_before": 3,
-  "score_after": 3,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
- },
- {
   "function": "func_8028FA98",
   "text": "Not matched. Target: idx=2 lives in v1 and is also reused as the return flag (andi v0,v1,0xff at return), multiply by 58 done at runtime (sll/subu/sll/addu/sll), p=a1 used for offsets 0x1DB/0x215/0x24F/0x289, while a0 is used for the first two loads. Tried this session: (1) non-volatile idx=2 with sums in original order: IDO folds p+off to arg0+const (score 2005); (2) volatile idx: stack spill, no multiply (1790); (3) u8 ret flag with idx=2 (1745); (4) for(idx=2;idx<3;idx++) loop: multiply via addiu a1,a0,0x74 folded (2115). Next step: try a source where the 58-multiply result is not foldable and idx doubles as the u8 return variable, e.g. idx reused after the sum as the flag (ret = idx; ... ) or a loop with a runtime bound from a global; untested.",
   "by": "api-claude-haiku-5-5-20",
@@ -22837,15 +22819,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
  },
  {
-  "function": "func_802AB7A0",
-  "text": "Not matched. Best stays 3 (saved machine draft rev fc5515f31dbc714a7edd with __repair_home0). Only residual: frame size 0x30 vs target 0x20 (a0 spill at 0x30 vs 0x20, sp1F at 0x27 vs 0x1f, sp18 at 0x1c vs 0x18). Clean rewrite without the repair hack (u8 sp1F, s32 sp18, arg0 param, no temp_a1) scored 171 with the same 0x30 frame. Tried: removing __repair_home0 (7), adding pad locals (7/469), void* arg0 (3, same frame), 4-arg prototype (502), prototype func_80231A24 as void(void*,s32) (5). Next step: find a source shape whose frame is 0x20 (perhaps the callee declared with exactly two args and no extra locals, or sp18 typed as u8 and arg0 unused via (void)arg0), then reproduce the lbu-from-0x1f reload before the blez.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697075.735142,
-  "score_before": 3,
-  "score_after": 3,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
- },
- {
   "function": "func_8028FA98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new attempt this session. Target computes idx=2 in v1 and uses v1*58 via sll/subu/sll/addu/sll, then reuses v1 as the return flag (andi v0,v1,0xff). Prior notes say literal forms fold into immediate offsets, and volatile idx spills to the stack. Untested next step: try an idx that is a non-constant-foldable value of 2 (for example a value derived from a parameter via an opaque, non-volatile expression with the same result), keeping the multiply-by-58 as idx*58 so IDO strength-reduces it, and check whether the return flag reuses idx.",
   "by": "api-claude-haiku-5-5-20",
@@ -23847,15 +23820,6 @@
   "score_before": 13,
   "score_after": 13,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
- },
- {
-  "function": "func_802AB7A0",
-  "text": "Not matched. Saved best stays 3 (machine draft fc5515f31dbc714a7edd, frame 0x30 vs target 0x20). Clean rewrites: `u8 sp1F; s32 sp18; sp1F = D_80348B98; func_80231A24(D_80326270, sp1F); sp18=sp1F; if (sp18>0){D_80348B98=sp1F-1; v=1} else v=0; return v&0xFF;` scores 467: frame 0x28 (not 0x20), lbu order differs (target loads D_80348B98 via lui $v0 + lbu $a1, stores a1 to 0x1f and 0x18). Also tried arg0 as void* and swapped local order (no change, 467). Target frame 0x20 has ra@0x14, sp18@0x18, sp1F@0x1f, a0 home@0x20. Next step: find a local-layout that makes the frame 0x20 (e.g. declare sp18 as s32 and sp1F as u8 with no extra temp, check whether the 0x28 comes from the call's 8-byte alignment) \u2014 untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765647.7630951,
-  "score_before": 3,
-  "score_after": 3,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
  },
  {
   "function": "func_8028FA98",
@@ -27525,15 +27489,6 @@
   "score_before": 13,
   "score_after": 13,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db3823468b5075e9f612fbf5529dcca297c93dee0fc0b7f39af4951895d1135a"
- },
- {
-  "function": "func_802AB7A0",
-  "text": "Not matched. Target frame 0x20: a0 home at 0x20, sb a1->0x1f (u8 local reloaded via lbu after the call), sw a1->0x18 (int local spilled in jal delay slot, reloaded as a1 for blez). Clean C `u8 sp1F; s32 sp18; sp1F = D_80348B98; func_80231A24(D_80326270, sp1F); sp18 = sp1F; if (sp18>0){D_80348B98=sp1F-1; v=1;} else v=0; return v&0xFF;` scores 467 with frame 0x28 (no spill of sp1F/sp18 in ours). Also tried: sp18 = sp1F = D_80348B98 chained (467), volatile u8 / volatile s32 locals (972-1320, worse), &sp1F address-taken (compile error). Next step: make both u8 and s32 locals live across the call (e.g. use sp18 after the call in a way that keeps it live, or pass sp18 as the call argument with sp1F cast) so the frame shrinks to 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796777664.940398,
-  "score_before": 3,
-  "score_after": 3,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
  },
  {
   "function": "func_8028FA98",
@@ -35446,15 +35401,6 @@
   "created_at": 1796802400.107648,
   "score_before": 13,
   "score_after": 13
- },
- {
-  "function": "func_802AB7A0",
-  "text": "Best this session: score 268 (rev 5158c5904a0ebb33e294). Body now matches except frame: ours uses addiu sp,-0x28 and a0 home at 0x28; target is -0x20 with a0 home at 0x20. All local slots already agree (sb a1->0x1f, sw a1->0x18, lbu 0x1f after jal, lw 0x18 for blez). Remaining diffs: 'beqz $v0' vs 'blez $a1' (sp18 CSE'd with sp1F), and frame size +8. Tried without gain: s32/u32/s8 sp18, void*/two-arg signatures, extra pad local, return-1/return-0 form (633), __h=&arg0 home hack (411), decl orders (268 best). Next step: find why IDO adds 8 bytes of frame (try an unused-local or different sp18 type that keeps it distinct from sp1F, e.g. sp18 assigned from D_80348B98 directly before the call).\nDecl orders of sp1F/sp18/v, sp18 as s8/s32/u32, signature variants, extra pad local\nBest 268; frame stays 0x28 in all variants; sp18 still CSE'd with sp1F",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802518.481699,
-  "score_before": 3,
-  "score_after": 3,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
  },
  {
   "function": "func_8031D1F0",
@@ -46169,5 +46115,84 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
+ },
+ {
+  "function": "func_802AB7A0",
+  "text": "Target frame is 0x20: sw ra 0x14, sw a0 0x20 (arg0 spilled), sb a1 0x1f (u8 sp1F), sw a1 0x18 (int sp18) around the call to func_80231A24(D_80326270, sp18). After call: lbu v0,0x1f; blez a1 -> sb (v0-1) to D_80348B98 with lui; b to ret. Our C gets frame 0x28 and sb at 0x26 (extra 8 bytes of padding). Best saved in this claim: 269 (rev d4144cf6c97530aeaf2e, u8 temp_a1 + int sp18 form); saved_best 103 is from an earlier session under different source. Tried: sp1F = D_80348B98 first (567), temp_a1 typed u8 (269). Next step: make the frame 0x20 by dropping the unused arg0 (declare func as void with no params, or arg0 unused via s32 only in spill), and read the sp1F copy from the global before the lbu-based temp so lbu happens after the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796598193.4154088,
+  "score_before": 103,
+  "score_after": 103,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
+ },
+ {
+  "function": "func_802AB7A0",
+  "text": "Not matched. Best 3 (saved machine-draft rev fc5515f3, whose only diff is the frame: target addiu sp,-0x20 with sw a0 at 0x20, sb a1 at 0x1f, sw a1 at 0x18; ours uses a 0x30 frame with those slots at 0x23/0x1c). Clean rewrites (u8 temp_a1 + u8 sp1F + s32 sp18, no __repair_home0) score 288-579 because the lui/lbu register pair is v1 instead of v0 and the frame becomes 0x28/0x30. Adding a dummy s32 pad gives 3 with a 0x30 frame. Tried: s32 temp (577), s32 sp1F (467), pad locals (3-7), removing the __repair_home0 hack (7). Next step: find a local set that makes the frame 0x20 (the arg0 spill at 0x20 forces a 0x20 frame only if a1-sized locals fit in 0x18..0x1f); try declaring sp1F and temp_a1 as u8 in the order sp18 then sp1F so the sb slot lands at 0x1f, and keep the lui v0 by reading D_80348B98 into temp_a1 before any other use.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796683264.978244,
+  "score_before": 3,
+  "score_after": 3,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
+ },
+ {
+  "function": "func_802AB7A0",
+  "text": "Not matched. Best stays 3 (saved machine draft rev fc5515f31dbc714a7edd with __repair_home0). Only residual: frame size 0x30 vs target 0x20 (a0 spill at 0x30 vs 0x20, sp1F at 0x27 vs 0x1f, sp18 at 0x1c vs 0x18). Clean rewrite without the repair hack (u8 sp1F, s32 sp18, arg0 param, no temp_a1) scored 171 with the same 0x30 frame. Tried: removing __repair_home0 (7), adding pad locals (7/469), void* arg0 (3, same frame), 4-arg prototype (502), prototype func_80231A24 as void(void*,s32) (5). Next step: find a source shape whose frame is 0x20 (perhaps the callee declared with exactly two args and no extra locals, or sp18 typed as u8 and arg0 unused via (void)arg0), then reproduce the lbu-from-0x1f reload before the blez.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697075.735142,
+  "score_before": 3,
+  "score_after": 3,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
+ },
+ {
+  "function": "func_802AB7A0",
+  "text": "Not matched. Saved best stays 3 (machine draft fc5515f31dbc714a7edd, frame 0x30 vs target 0x20). Clean rewrites: `u8 sp1F; s32 sp18; sp1F = D_80348B98; func_80231A24(D_80326270, sp1F); sp18=sp1F; if (sp18>0){D_80348B98=sp1F-1; v=1} else v=0; return v&0xFF;` scores 467: frame 0x28 (not 0x20), lbu order differs (target loads D_80348B98 via lui $v0 + lbu $a1, stores a1 to 0x1f and 0x18). Also tried arg0 as void* and swapped local order (no change, 467). Target frame 0x20 has ra@0x14, sp18@0x18, sp1F@0x1f, a0 home@0x20. Next step: find a local-layout that makes the frame 0x20 (e.g. declare sp18 as s32 and sp1F as u8 with no extra temp, check whether the 0x28 comes from the call's 8-byte alignment) \u2014 untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765647.7630951,
+  "score_before": 3,
+  "score_after": 3,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
+ },
+ {
+  "function": "func_802AB7A0",
+  "text": "Not matched. Target frame 0x20: a0 home at 0x20, sb a1->0x1f (u8 local reloaded via lbu after the call), sw a1->0x18 (int local spilled in jal delay slot, reloaded as a1 for blez). Clean C `u8 sp1F; s32 sp18; sp1F = D_80348B98; func_80231A24(D_80326270, sp1F); sp18 = sp1F; if (sp18>0){D_80348B98=sp1F-1; v=1;} else v=0; return v&0xFF;` scores 467 with frame 0x28 (no spill of sp1F/sp18 in ours). Also tried: sp18 = sp1F = D_80348B98 chained (467), volatile u8 / volatile s32 locals (972-1320, worse), &sp1F address-taken (compile error). Next step: make both u8 and s32 locals live across the call (e.g. use sp18 after the call in a way that keeps it live, or pass sp18 as the call argument with sp1F cast) so the frame shrinks to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796777664.940398,
+  "score_before": 3,
+  "score_after": 3,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
+ },
+ {
+  "function": "func_802AB7A0",
+  "text": "Best this session: score 268 (rev 5158c5904a0ebb33e294). Body now matches except frame: ours uses addiu sp,-0x28 and a0 home at 0x28; target is -0x20 with a0 home at 0x20. All local slots already agree (sb a1->0x1f, sw a1->0x18, lbu 0x1f after jal, lw 0x18 for blez). Remaining diffs: 'beqz $v0' vs 'blez $a1' (sp18 CSE'd with sp1F), and frame size +8. Tried without gain: s32/u32/s8 sp18, void*/two-arg signatures, extra pad local, return-1/return-0 form (633), __h=&arg0 home hack (411), decl orders (268 best). Next step: find why IDO adds 8 bytes of frame (try an unused-local or different sp18 type that keeps it distinct from sp1F, e.g. sp18 assigned from D_80348B98 directly before the call).\nDecl orders of sp1F/sp18/v, sp18 as s8/s32/u32, signature variants, extra pad local\nBest 268; frame stays 0x28 in all variants; sp18 still CSE'd with sp1F",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802518.481699,
+  "score_before": 3,
+  "score_after": 3,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
+ },
+ {
+  "function": "func_802AB7A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (context allowance reached). Saved best 3 (rev 5158c5904a0ebb33e294): body matches except frame size (ours 0x28, target 0x20) and beqz vs blez (sp18 CSE'd with sp1F). Next step: keep the u8 sp1F and s32 sp18 locals but make the call's argument come from D_80348B98 directly so sp18 is not CSE'd with sp1F; check the frame drops by 8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827758.2028348,
+  "score_before": 3,
+  "score_after": 3
+ },
+ {
+  "function": "func_802AB7A0",
+  "text": "Still score 3 at best (rev fc5515f31dbc714a7edd). Body instructions match; only the frame differs: target is addiu sp,-0x20 with sw a0 at 0x20, sb a1 at 0x1f, sw a1 at 0x18; ours is always -0x28 (or -0x30 when __repair_home0 is removed, with locals at 0x1c/0x23). Removing __repair_home0 alone gives 7; void signature gives 106; adding s32 pad0 gives no change; dropping temp_a1 and using D_80348B98 directly gives 467 with -0x28 frame. try_local_repairs spill_normalization/stack_padding had nothing applicable. Next step: find a frame-size lever (e.g. a 4-byte local or a different locals set) that yields exactly sp-0x20 while keeping sb at 0x1f and sw at 0x18; the offsets are consistent with the target only if the frame is 8 bytes smaller than any variant tried.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834241.25904,
+  "score_before": 3,
+  "score_after": 3,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
+ },
+ {
+  "function": "func_802AB7A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session (context allowance nearly used). Inherited: best 3 at rev fc5515f31dbc714a7edd; only the frame differs (target addiu sp,-0x20 with sw a0 at 0x20, sb a1 at 0x1f, sw a1 at 0x18; ours -0x28/-0x30). Next step: keep the u8 sp1F and s32 sp18 locals, make the call argument come straight from D_80348B98 so sp18 is not CSE'd with sp1F, then check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839017.128693,
+  "score_before": 3,
+  "score_after": 3
  }
 ]
