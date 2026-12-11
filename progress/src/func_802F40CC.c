@@ -6,7 +6,8 @@ extern u8 D_8032AA80;
 void func_802F40CC(void *arg0, u8 arg1)
 {
   s32 held;
-  s32 sp54[6];
+  s32 sp60[3];
+  s32 sp54[3];
   s32 sp44[4];
   s32 *var_s0;
   s32 *var_v0_2;
@@ -14,9 +15,9 @@ void func_802F40CC(void *arg0, u8 arg1)
   sp54[0] = *((s32 *) (((s8 *) arg0) + 0x20));
   sp54[1] = *((s32 *) (((s8 *) arg0) + 0x1C));
   sp54[2] = *((s32 *) (((s8 *) arg0) + 0x18));
-  sp54[3] = *((s32 *) (((s8 *) arg0) + 0x14));
-  sp54[4] = *((s32 *) (((s8 *) arg0) + 0x10));
-  sp54[5] = *((s32 *) (((s8 *) arg0) + 0xC));
+  sp60[0] = *((s32 *) (((s8 *) arg0) + 0x14));
+  sp60[1] = *((s32 *) (((s8 *) arg0) + 0x10));
+  sp60[2] = *((s32 *) (((s8 *) arg0) + 0xC));
   sp44[0] = *((s32 *) (((s8 *) arg0) + 0x18));
   sp44[1] = *((s32 *) (((s8 *) arg0) + 0x14));
   sp44[2] = *((s32 *) (((s8 *) arg0) + 0x10));
@@ -158,29 +159,18 @@ void func_802F40CC(void *arg0, u8 arg1)
 
   }
 
-  var_s0 = sp54;
   if (D_8032AA80 == 0xC)
   {
-    do
+    for (var_s0 = sp54; var_s0 != sp60; var_s0++)
     {
       func_8023413C(var_s0[0]);
       func_8023413C(var_s0[3]);
-      var_s0 += 1;
     }
-    while (var_s0 != (sp54 + 3));
     return;
   }
-  held = 0;
-  if (((s32) arg1) > 0)
+  for (held = 0; held < arg1; held++)
   {
-    var_v0_2 = sp44;
-    do
-    {
-      func_8023413C(*var_v0_2);
-      held += 1;
-      var_v0_2 += 1;
-    }
-    while (held != arg1);
+    func_8023413C(sp44[held]);
   }
 }
 

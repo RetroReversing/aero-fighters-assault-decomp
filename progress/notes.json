@@ -12393,14 +12393,6 @@
   "score_after": 3914
  },
  {
-  "function": "func_802F40CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Draft does not compile: `var_s0 != sp60` and `&sp54`/`&sp44` pointer assignments are rejected or warned (s32 array vs s32* types; sp54/sp60 are arrays, so use `s32 *var_s0` with `var_s0 != &sp60[0]`-style compare and `s32 *` locals for sp44). The switch at the top is a fallthrough cascade (cases 5->4->3->2->1, 'if (var_v0 >= 6) var_v0=5' clamp). Next step: fix the pointer declarations so it compiles, then compile_and_diff and look at the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657562.619442,
-  "score_before": 937,
-  "score_after": 937
- },
- {
   "function": "func_80296310",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Draft has an s8/u8 mismatch at D_8032AA88 and sp97 used only in some switch cases (cases 2/3/0 set sp97=4; default path leaves it unset, which should be checked against the ROM). Next step: compile the draft as-is once, then fix the case-1 loop (8 iterations of 0x618-byte strides) and the switch fallthrough.",
   "by": "api-claude-haiku-5-5-20",
@@ -31415,15 +31407,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
  },
  {
-  "function": "func_802F40CC",
-  "text": "Best score 14 at revision 659144fc40fe85338cfb (from 229 at start of this claim). Fixes that helped: sp54 must be a single s32[6] array (sp54[0..2] at 0x54..0x5C, sp54[3..5]=sp60, loop walks var_s0[0] and var_s0[3] until sp54+3); declare sp54 before sp44; `var_v0 = 5U; *(u8*)(arg0+0x1CA)=var_v0;` swapped to `*(u8*)(arg0+0x1CA)=5U; var_v0=*(u8*)(arg0+0x1CA);` (score 212->37); var_v0 as s32 (37->14). Remaining diffs: (1) loop end `addiu $t6,$sp,0x60` compiled as $t7 (register only; sp54+3 and &sp54[3] both give t7); (2) second loop spills: target sw v1 at 0x34($sp) and v0 at 0x30($sp), ours at 0x30 and 0x3c, so frame temps differ (the held/var_v0_2 pointer-walk spill slots). Tried without gain: try_local_repairs on 659144 (none better), declaring held before sp44 (compile error), pointer-walk index variant (score 80), dummy-variable variants not tried. Next step: restructure second loop (sp44 walk with var_v0_2 declared before held, or index form) to fix spill slots 0x30/0x34; then the 0x60 register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795134.645644,
-  "score_before": 202,
-  "score_after": 14,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f740d85baa3fa6dbfe378d8f1ff75c51684a1ede2c7ca2586fb96d0cee8d3b0e"
- },
- {
   "function": "func_80296310",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Auto-assigned at the end of the previous session; no compile yet. Draft has the case-1 loop (8 iterations, stride 0x618) with do{}while(0) artifacts and an unset sp97 on the default path. Next step: compile the draft once, then remove the do-while wrappers and fix the loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -40440,15 +40423,6 @@
   "score_after": 2530
  },
  {
-  "function": "func_802F40CC",
-  "text": "Still score 14 (best). Remaining diffs: (1) loop-end address in the first loop uses $t6 in target, $t7 in mine (regalloc; `!= &sp54[3]` tried, no change); (2) second loop spills differ: target spills arg1-count to 0x34 and pointer to 0x30, mine spills count to 0x30 and pointer to 0x3c. Tried: reordering held/var_s0/var_v0_2 declarations (14 or worse 26/31), `(s32)arg1` cast in loop compare (no change), `&sp44[0]` init (26), `var_v0_2` declared before var_s0 (14), try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable). Next step: try declaring the second-loop counter as a separate s32 declared after sp44 with the pointer declared before it, or move the `held = 0` assignment into the declaration; the goal is making the pointer spill slot 0x30 and the count 0x34.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820078.9614122,
-  "score_before": 14,
-  "score_after": 14,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f740d85baa3fa6dbfe378d8f1ff75c51684a1ede2c7ca2586fb96d0cee8d3b0e"
- },
- {
   "function": "func_80296310",
   "text": "Rewrote the m2c draft cleanly (no do-while wrappers, direct vtable-field calls via ((void(*)(void*,s32))(*(void**)((s8*)obj+0x114)))(...), f32 func_803096D8(64.0f,5,0)). Best measured with my clean version: 2612 at revision afc5d04ef71f2cb58518 (saved best from earlier agent is 1915, structurally different, keep it if you want the lower score). Progress: frame size now matches 0xD8 with `s32 sp98[16];` (sp98 array covers 0x98..0xD7, sp97 is u8 at 0x97 in target). Remaining: (1) fp register allocation: target keeps 4 callee-saved fp regs (fs0=$f20 mul results, fs1=$f22 temp_fs1, fs2=$f24 = D_8033FD64 loop constant, fs3=$f26 = 0.0f held across whole function); mine uses only $f20/$f22 so the sdc1 saves for $f24/$f26 are missing and all s-reg saves shift by 0x10 (sw s4 at 0x40 not 0x50). Adding `f32 temp_zero = 0.0f` made no difference. (2) Switch jump table D_8033FD50 entries differ: case-block order/labels in mine don't match target (case 4 block first after jr, then case 1, then 2/3/0 blocks ending with sb at 0x97). (3) Callee prototypes: target passes some f32 args in integer regs (func_80307D8C/DC4/DD0 take the float bits in $a1; func_80307DDC args 3..5 in $a2/$a3/stack); the declared f32 prototypes may be wrong, check the register class for each call. (4) &sp98 passed to the vtable call needs a s32* typed function pointer. Next step: restructure so the loop constant D_8033FD64 is a long-lived f32 local used in the case-1 loop and 0.0f is used in the case-4 block (both should be in $f24/$f26), then fix the switch case order to match the jump table.",
   "by": "api-claude-haiku-5-5-20",
@@ -46931,6 +46905,57 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Still score 12 at rev 70a492f144b536a6c200; only the stack frame differs (ours -0x70, target -0x68; target has sw s0 at 0x18($sp) and addiu s0,sp,0x28, so the 0x40-byte sp28 matrix sits at 0x28). This session I tried local order variants: sp28 before sp24/k_22p7 (12), sp24 between them (13), and an unused 2-float pad (13). None improved. Next step: the 8-byte excess is likely the ra slot plus the k_22p7 float; try declaring k_22p7 as a float literal inline in the first call (drop the local) while keeping sp24 first, then check whether the frame drops to 0x68.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796870987.0222158,
+  "score_before": 12,
+  "score_after": 12
+ },
+ {
+  "function": "func_802F40CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Draft does not compile: `var_s0 != sp60` and `&sp54`/`&sp44` pointer assignments are rejected or warned (s32 array vs s32* types; sp54/sp60 are arrays, so use `s32 *var_s0` with `var_s0 != &sp60[0]`-style compare and `s32 *` locals for sp44). The switch at the top is a fallthrough cascade (cases 5->4->3->2->1, 'if (var_v0 >= 6) var_v0=5' clamp). Next step: fix the pointer declarations so it compiles, then compile_and_diff and look at the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657562.619442,
+  "score_before": 937,
+  "score_after": 937
+ },
+ {
+  "function": "func_802F40CC",
+  "text": "Best score 14 at revision 659144fc40fe85338cfb (from 229 at start of this claim). Fixes that helped: sp54 must be a single s32[6] array (sp54[0..2] at 0x54..0x5C, sp54[3..5]=sp60, loop walks var_s0[0] and var_s0[3] until sp54+3); declare sp54 before sp44; `var_v0 = 5U; *(u8*)(arg0+0x1CA)=var_v0;` swapped to `*(u8*)(arg0+0x1CA)=5U; var_v0=*(u8*)(arg0+0x1CA);` (score 212->37); var_v0 as s32 (37->14). Remaining diffs: (1) loop end `addiu $t6,$sp,0x60` compiled as $t7 (register only; sp54+3 and &sp54[3] both give t7); (2) second loop spills: target sw v1 at 0x34($sp) and v0 at 0x30($sp), ours at 0x30 and 0x3c, so frame temps differ (the held/var_v0_2 pointer-walk spill slots). Tried without gain: try_local_repairs on 659144 (none better), declaring held before sp44 (compile error), pointer-walk index variant (score 80), dummy-variable variants not tried. Next step: restructure second loop (sp44 walk with var_v0_2 declared before held, or index form) to fix spill slots 0x30/0x34; then the 0x60 register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795134.645644,
+  "score_before": 202,
+  "score_after": 14,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f740d85baa3fa6dbfe378d8f1ff75c51684a1ede2c7ca2586fb96d0cee8d3b0e"
+ },
+ {
+  "function": "func_802F40CC",
+  "text": "Still score 14 (best). Remaining diffs: (1) loop-end address in the first loop uses $t6 in target, $t7 in mine (regalloc; `!= &sp54[3]` tried, no change); (2) second loop spills differ: target spills arg1-count to 0x34 and pointer to 0x30, mine spills count to 0x30 and pointer to 0x3c. Tried: reordering held/var_s0/var_v0_2 declarations (14 or worse 26/31), `(s32)arg1` cast in loop compare (no change), `&sp44[0]` init (26), `var_v0_2` declared before var_s0 (14), try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable). Next step: try declaring the second-loop counter as a separate s32 declared after sp44 with the pointer declared before it, or move the `held = 0` assignment into the declaration; the goal is making the pointer spill slot 0x30 and the count 0x34.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820078.9614122,
+  "score_before": 14,
+  "score_after": 14,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f740d85baa3fa6dbfe378d8f1ff75c51684a1ede2c7ca2586fb96d0cee8d3b0e"
+ },
+ {
+  "function": "func_802F40CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, ending here. Saved best 14 (superseded note says 12 is best now). Next step: take the best saved revision, fix the remaining loop-end register (target uses $t6 for the first-loop end address, ours $t7) and the second-loop spill order (target spills the count to 0x34 and the pointer to 0x30). Also, the draft's pointer-typed locals must be s32 * to avoid 'incompatible pointer' warnings.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848305.255158,
+  "score_before": 12,
+  "score_after": 12
+ },
+ {
+  "function": "func_802F40CC",
+  "text": "Best candidate 2f8929335f080f3ec0a1, score 12 (320 insns, only 4 rows differ). Remaining diffs: (1) first do-while loop end uses $t6 in target, ours $t7 (addiu/bne at row 298-299); (2) second loop spill of v0 in target at 0x30($sp), ours 0x3c. Tried this session, all score 12 or worse: try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source (no applicable repairs); loop end written as &sp54[3] (12); var_s0 = var_s0 + 1 (12); var_s0=&sp54[0] (12); arg1 > 0 cast dropped (12); reordering sp54/sp44/held declarations (29 or 12); reordering var_s0/var_v0_2 declarations (12).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863770.510174,
+  "score_before": 12,
+  "score_after": 12,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f740d85baa3fa6dbfe378d8f1ff75c51684a1ede2c7ca2586fb96d0cee8d3b0e"
+ },
+ {
+  "function": "func_802F40CC",
+  "text": "Saved best 12 at rev 8205f38aeb91b4d7825a (4 differing rows). This session: loop-end spelling variants (&sp54[3], byte-cast end pointer) still 12 with the same $t7 register; (sp54+3) cast forms -> 417; try_local_repairs pointer_walk/inline variants -> worse or compile errors; the sp44 walk rewrite -> 1101. Remaining: first loop end uses $t6 in target (addiu $t6,$sp,0x60; bne $s0,$t6) vs ours $t7, and the second-loop spill slot order (0x30 vs 0x3c). Next step: try to make the first loop's end pointer a separate local (e.g. `s32 *end = sp54 + 3;` declared before the switch) so the register allocator reuses a different temp; do not retry the cast spellings.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875205.209276,
   "score_before": 12,
   "score_after": 12
  }
