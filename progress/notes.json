@@ -12361,15 +12361,6 @@
   "score_after": 991
  },
  {
-  "function": "func_8030DE60",
-  "text": "Not matched. Current candidate c4f244ebc1e8a4ead925 scores 7425; saved best is 7005 (different source, restore with get_candidate saved_best). Observations: (1) The target builds constants like -2000.0f (0xC4FA0000) and 1200.0 with lui/mtc1 immediates, but my C uses float literals, which the linker resolves to .rodata (linker error: \"refers to .rodata+0x0\"). Use the hex bit constants the target shows (e.g. 0xC4FA0000 via a u32 bit cast) or keep literals that the target pools. (2) Target frame 0x58 vs candidate 0x98: the 0x7DC stores and the many 0xC57A0000-style args push extra double temps (cvt.d.s) into the frame; the target uses no cvt.d.s at all. Next step: remove the cvt.d.s path (the (f32)D_... casts on the 0x7DC stores), and restore the 0x58 frame before touching register choice.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657239.264609,
-  "score_before": 8665,
-  "score_after": 7425,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e2054a93412788857a095b30fa97fb40ae17dc24341ca7ebd7dda1e151518af"
- },
- {
   "function": "func_80319E80",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile. The m2c draft has a compile error (\"Unacceptable operand of == or !=\" at temp_a0_2 == M2C_FIELD(arg0, s32 *, 0xD8)): the comparison needs a pointer cast on the right side. The control flow is a nested loop over two arrays of 4-byte pointers (D_8032B734 + 0x6EEC / 0x6F94, counts at 0x6EFC and 0x6FB8) with a switch on the object type at +0x18 (cases 1..4, default returns 1) that calls func_802AB800 and func_802E809C/8138/81D4/8270 depending on flag bytes at 0x7D0..0x7D3. Next step: fix the == to compare against (s32)..., give D_8032B734 a struct pointer type, then compile the switch alone to check the jump-table shape before tuning.",
   "by": "api-claude-haiku-5-5-20",
@@ -31638,15 +31629,6 @@
   "score_after": 682
  },
  {
-  "function": "func_8030DE60",
-  "text": "Best candidate revision f8a9dcacec8d5f6f7c20 scores 1805 (from 7425). Key fixes: first call is func_803084B0(arg0, 4, 2, 0, 2, 1, 2, 0.0f, -2000.0f, 1200.0f, 0.0f) (not (void*)4); declare func_803084B0 with a full prototype (void *, s32 x6, f32 x4) so floats are not promoted to double (unprototyped gave cvt.d.s and .rodata link errors); func_802E7734 prototype (s32, s32, f32, s32, f32, f32, f32) since the 3rd arg is a float (mfc1 $a2); use float literals with zero low halves (-15.0f, 25.0f, 5.0f) for the 3rd args. Remaining diff: float register allocation: target keeps 0.0f in $f22 (saved at 0x40) and 150.0f in $f24 (saved at 0x48); candidate has them swapped (0.0f in $f24, 150.0f in $f22), plus knock-on swaps in swc1 0x14/0x1c/0x28 and mfc1 $a2. try_local_repairs families (float_literal_global, param_copy, unused param, etc.) gave no improvement (variant 3 and 4 worse). Next step: try reordering the first two statements' float constant first use (e.g. put 150.0f use before 0.0f use in the first func_802E7734 call's arguments via a local f32 declared in the order that makes 0.0f the first-created float temp), or try a f32 local `f32 zero = 0.0f;` declared first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794474.708174,
-  "score_before": 7425,
-  "score_after": 1805,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e2054a93412788857a095b30fa97fb40ae17dc24341ca7ebd7dda1e151518af"
- },
- {
   "function": "func_80319E80",
   "text": "Best candidate 2105 (rev 25cbfd14366b29853b81; 0.05f constant fixed, pointers reloaded from D_8032B734 each use, v1 loaded after the func_80318784 call, `case 5:` added before default). Remaining diffs: (1) switch: target is a jump table with sltiu 4 (cases 1..4 only, default separate). Without an extra label IDO emits a beq chain; adding `case 5:` gives a 5-entry table (sltiu 5). Dummy labels did not help. (2) Frame 0x38 vs 0x30: we use one extra callee-saved reg (s6); target uses s0-s5 + ra. (3) Register allocation: target arg0=s4, outer i=s5, i*4=s3, inner j=s1, j*4=s0. (4) Tried adding else{cnt=base[0x6FB8]} to inner if (3480, worse). Next step: find a source shape giving 4-case jump table (maybe switch on a different expression, or move the switch's case-3 fallthrough), and drop the extra saved register.",
   "by": "api-claude-haiku-5-5-20",
@@ -40794,14 +40776,6 @@
   "score_after": 682
  },
  {
-  "function": "func_8030DE60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget); released unchanged. Best saved candidate f8a9dcacec8d5f6f7c20 (1805) is the starting point. Remaining issue per prior notes: float literals vs hex bit constants (0xC57A0000 etc.) and undefined D_803469B4/D_803469B8 in the draft. Next step: compile the saved best, then fix the float-literal operands the target builds with lui/mtc1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819620.417092,
-  "score_before": 1805,
-  "score_after": 1805
- },
- {
   "function": "func_802E2164",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget); released unchanged. Starting point: best 1771 at 330692ec2c08c0afc19f. Next step: fix sp3C stack slot (target 0x3c, candidate 0x24) and float literal operands (2.0f, 1.0f, 200.0f as lui immediates).",
   "by": "api-claude-haiku-5-5-20",
@@ -46616,5 +46590,83 @@
   "created_at": 1796833899.456054,
   "score_before": 10,
   "score_after": 10
+ },
+ {
+  "function": "func_8030DE60",
+  "text": "Not matched. Current candidate c4f244ebc1e8a4ead925 scores 7425; saved best is 7005 (different source, restore with get_candidate saved_best). Observations: (1) The target builds constants like -2000.0f (0xC4FA0000) and 1200.0 with lui/mtc1 immediates, but my C uses float literals, which the linker resolves to .rodata (linker error: \"refers to .rodata+0x0\"). Use the hex bit constants the target shows (e.g. 0xC4FA0000 via a u32 bit cast) or keep literals that the target pools. (2) Target frame 0x58 vs candidate 0x98: the 0x7DC stores and the many 0xC57A0000-style args push extra double temps (cvt.d.s) into the frame; the target uses no cvt.d.s at all. Next step: remove the cvt.d.s path (the (f32)D_... casts on the 0x7DC stores), and restore the 0x58 frame before touching register choice.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657239.264609,
+  "score_before": 8665,
+  "score_after": 7425,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e2054a93412788857a095b30fa97fb40ae17dc24341ca7ebd7dda1e151518af"
+ },
+ {
+  "function": "func_8030DE60",
+  "text": "Best candidate revision f8a9dcacec8d5f6f7c20 scores 1805 (from 7425). Key fixes: first call is func_803084B0(arg0, 4, 2, 0, 2, 1, 2, 0.0f, -2000.0f, 1200.0f, 0.0f) (not (void*)4); declare func_803084B0 with a full prototype (void *, s32 x6, f32 x4) so floats are not promoted to double (unprototyped gave cvt.d.s and .rodata link errors); func_802E7734 prototype (s32, s32, f32, s32, f32, f32, f32) since the 3rd arg is a float (mfc1 $a2); use float literals with zero low halves (-15.0f, 25.0f, 5.0f) for the 3rd args. Remaining diff: float register allocation: target keeps 0.0f in $f22 (saved at 0x40) and 150.0f in $f24 (saved at 0x48); candidate has them swapped (0.0f in $f24, 150.0f in $f22), plus knock-on swaps in swc1 0x14/0x1c/0x28 and mfc1 $a2. try_local_repairs families (float_literal_global, param_copy, unused param, etc.) gave no improvement (variant 3 and 4 worse). Next step: try reordering the first two statements' float constant first use (e.g. put 150.0f use before 0.0f use in the first func_802E7734 call's arguments via a local f32 declared in the order that makes 0.0f the first-created float temp), or try a f32 local `f32 zero = 0.0f;` declared first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794474.708174,
+  "score_before": 7425,
+  "score_after": 1805,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e2054a93412788857a095b30fa97fb40ae17dc24341ca7ebd7dda1e151518af"
+ },
+ {
+  "function": "func_8030DE60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget); released unchanged. Best saved candidate f8a9dcacec8d5f6f7c20 (1805) is the starting point. Remaining issue per prior notes: float literals vs hex bit constants (0xC57A0000 etc.) and undefined D_803469B4/D_803469B8 in the draft. Next step: compile the saved best, then fix the float-literal operands the target builds with lui/mtc1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819620.417092,
+  "score_before": 1805,
+  "score_after": 1805
+ },
+ {
+  "function": "func_8030DE60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near end of session; no compile by me. Saved best f8a9dcacec8d5f6f7c20 (score 1805) is the starting point. Draft problems: undefined D_803469B4/D_803469B8 (declare them as extern f32 or use the literal values, which the draft already shows as hex bit patterns 0x457A0000 etc. that should be float literals). Next step: compile the saved best, then convert hex float bit constants (0xC57A0000, 0x457A0000, 0xC5674000, 0xC4FA0000, 0xC47A0000, 0x40A00000) to f32 literals, check the 0xC566A000 / 0x457A0000 mix, and check whether the -2000.0f / 1200.0f ordering matches the target's f12..f15 loads.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848047.774577,
+  "score_before": 1805,
+  "score_after": 1805
+ },
+ {
+  "function": "func_8030DE60",
+  "text": "Cleaned C (no do/while, explicit (s8*) field macros via casts) scores 555 at revision 19377c2300299e529218, better than the draft's 1805 but worse than the historical saved best 400 (from an older source, revision not re-verified here). Remaining diff is pure register allocation of the float constant 0.0f: target keeps 0.0f in $f22 (mtc1 $zero,$f22; sdc1 $f22,0x40($sp) spill) and a second value in $f24 (sdc1 $f24,0x48), while mine uses $f24 for 0.0f. Also target has one extra mfc1 $a1,$f22. local repairs (float_literal_global, temporary_hoist, arg-copy, record-struct) gave no gain (555 or worse). Next step: try swapping which of the two float constants (0.0f vs D_80346994/-4000 etc.) is hoisted into a named local declared before the first call, or check whether the 0x7DC store of D_80346994 should come before the first func_803084B0 argument use.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863100.751061,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e2054a93412788857a095b30fa97fb40ae17dc24341ca7ebd7dda1e151518af"
+ },
+ {
+  "function": "func_8030DE60",
+  "text": "Best this session: revision fccdb32a4451ede33ca2 (score 555, the cleaned C without do/while). Remaining diff is register allocation of the 0.0f constant (target keeps it in $f22 with sdc1 $f22,0x40($sp) spill; ours in $f24 at 0x48). Also target has an extra `mfc1 $a1,$f22` (int 0 passed in a1 taken from the float zero register) before two func_80318C1C calls (rows 54 and 133), which our C does not reproduce. Tried: (1) prototype func_802E7734(s32,s32,s32,s32,f32,f32,f32) -> 9426 (worse, so the f32 prototype is correct; a2/a3 are passed via mfc1 anyway). (2) func_80318C1C(ptr, 0.0f) on the 0x70 call -> 915 (0.0f promoted to double, cvt.d.s). Next step: find the C form that makes the int arg 0 in a1 come from the same f32 zero register (e.g. a local f32 zero=0.0f reused for both the int-0 arg and the float args) and check the register allocation of f22 vs f24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874965.706398,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e2054a93412788857a095b30fa97fb40ae17dc24341ca7ebd7dda1e151518af"
+ },
+ {
+  "function": "func_8030DE60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (capacity nearly used). Best saved 400 (older source); cleaned C scores 555 at 19377c2300299e529218. Remaining diff is register allocation of the 0.0f constant (target keeps it in $f22 with sdc1 spill; ours in $f24) and an extra mfc1 $a1,$f22 before two func_80318C1C calls. Next step: restore the 400 source, then try compile_patch that moves the 0.0f constant to a local (f32 zero = 0.0f) declared before the first func_803084B0 call to pin it to $f22.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796958861.468066,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_8030DE60",
+  "text": "Best this session still 555 (rev fccdb32a4451ede33ca2); saved best 400 is from older source. Tried: changing func_80318C1C prototype to (void*, f32) and passing 0.0f as the second arg (to explain the target's extra mfc1 $a1,$f22) -> 915, worse. Remaining diff: target keeps the 0.0f constant in $f22 (sdc1 $f22,0x40($sp) prologue save, mtc1 $zero,$f22) while ours uses $f24 at 0x48, so the callee-saved FP set/frame layout differs; all the mfc1 a2/a3 and swc1 offsets follow from that register choice. Next step: restructure so only one callee-saved FP register is live across the calls (e.g. fewer 0.0f reuses), or test whether the 0.0f literals are hoisted into a local double; the func_80318C1C extra a1 move is still unexplained.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796959894.8531451,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e2054a93412788857a095b30fa97fb40ae17dc24341ca7ebd7dda1e151518af"
+ },
+ {
+  "function": "func_8030DE60",
+  "text": "Best 190 (99.3%) at rev cf36f4c3c06a1e4f10e0 (prototype func_80318C1C(void *, f32) and the 4 calls pass 0.0f as second arg; this matches target's mfc1 $a1,$fs1 before jal). Remaining diff is pure register swap: target keeps 0.0f in $f22 (sdc1 $f22,0x40 prologue, mtc1 $zero,$f22) and 1.0f in $f20; ours has 0.0f in $f20 and 1.0f in $f22. Stack slots already match. Tried with no change: local zero/one f32 temporaries (rev 11ac17e / 1cc8873, still 190); try_local_repairs 6 families (all 190 or worse: 250/310). Next step: find a source form that makes 1.0f get allocated before 0.0f (e.g. write 1.0f first-use earlier, or express the 0.0f uses via a different expression like -0.0f/0.0f split between the func_80318C1C calls), or test a variant where the first call's 0.0f args are moved to later statements.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796960867.7699342,
+  "score_before": 400,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e2054a93412788857a095b30fa97fb40ae17dc24341ca7ebd7dda1e151518af"
  }
 ]
