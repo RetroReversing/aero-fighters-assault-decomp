@@ -5443,15 +5443,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
  },
  {
-  "function": "func_802DA3D0",
-  "text": "Call decoded: func_802141C8(4, arg1, arg2, 200.0f, arg1, arg2, 10.0f, &sp44, &sp40, &sp3C) with prototype s32(s32, f32,f32,f32,f32,f32,f32, s32*, f32**, s32*) (4 in a0-a3, rest on stack 0x10..0x24). Body: var=0; if(ret!=0) var=(200.0f - 200.0f*(*sp40)) + 3.5f; return var. Clean version scores 14 (99.6%) \u2014 only the FRAME is off: target frame 0x48 (ra 0x2c, a0 home 0x48, sp44 0x44, sp40 0x40, sp3C 0x3C, var 0x34), mine 0x40. Adding pad locals (s32 pad[2] before/after, f64 pad) gave 12-14, not fixed. The automatic local pass produced a score-9 variant with a goto/once_0 hack \u2014 not a real fix; do not keep it. Next step: find a local layout that gives 8 extra bytes below the three pointers (e.g. put sp44/sp40/sp3C in a struct or declare var_fv1 after them), then rename the operand-order mul.s (target mul.s f8,f0,f6 = 200*(*p), mine f6,f0 swapped).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796605895.7520902,
-  "score_before": 1218,
-  "score_after": 9,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2da1c30629adba65263881eb9c6670e60a1827c3a1d249f70164c44815724123"
- },
- {
   "function": "func_802E809C",
   "text": "Best saved 400 (historical) is not from my latest; the clean u8-return version scores 922 (76%). Decoded: target frame 0x28 (ra 0x1c, s0 0x18), temp (D_8032AA74+0x8F4) lives at 0x20 (mine at 0x24 -> stack mismatch). Early exits: `beql t6(=0x968 byte),0 -> epilogue` and `bnel t7(=0x7D0 byte),0 -> epilogue` both with `sb zero,0x7D0(s0)` in delay slot; `v0` is set to 0 (andi v0,zero,0xff) BEFORE the first branch and the success path sets v0 = andi(t8,0xff) with t8=1. Two-early-return rewrites (with explicit return 0 duplicated) scored 1622 (worse). Next step: a form where the return value is a single u8 var initialised to 0 before the first if and the 0x7D0 store is shared, and make temp_a0 the first local (declare it before anything else) so it lands at 0x20.",
   "by": "api-claude-haiku-5-5-20",
@@ -8335,14 +8326,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af154b46db366266535f45320138c63076b19be5dd283bd98590b60c0dd5f88b"
  },
  {
-  "function": "func_802DA3D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released by a later session: this session stopped working at 04:14 and only its renewal kept the claim alive.",
-  "by": "manual-0db8c5a694114fa7",
-  "created_at": 1796637977.8727,
-  "score_before": 5,
-  "score_after": 5
- },
- {
   "function": "func_80309964",
   "text": "Best candidate df4158e1730f94734528 scores 2233 (not matched). Logic is now understood: v0 = min(D_8032AA80,6) as u8; sp1C=(f32)(v0-1)*D_803465C0; sp40=(f32)(D_80348B9A-1)*0.5f kept live across calls (spilled at 0x40, reloaded and *40.0f after the calls); if (D_8032AA80<0xF) {sp30=func_802AEDD4(*(s32*)&D_8032AA74,1); sp24=func_80318348(func_802AEDD4(D_8032AA74,1)); fv1=((func_80318340(sp30)/sp24)-D_803465C4)*D_803465C8;} else fv1=1.0f; if(fv1<0) fv1=0; D_8032AA7C=((sp1C*40)+(sp40*40)+(fv1*20))/100. Remaining mismatch: target frame is 0x48 (needs a 0x40 spill slot for sp40 that our compile does not create, we get 0x30); target loads D_8032AA80 into v1 first, ours into v0/a0 regalloc. Tried: local type changes (s32 v1), declaration reorder, dummy pad locals (no change or worse), spill/stack-padding local repairs (none applicable). Next step: make the compiler keep sp40 live across the first jal (e.g. compute sp40 after the first call, or store temp before call with different ordering) to get the 0x40 slot first.",
   "by": "api-claude-haiku-5-5-20",
@@ -8599,24 +8582,6 @@
   "score_before": 878,
   "score_after": 878,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739e4bc45cdfc01474c318fb32e2a807b4714c4fb0c58be94d5f5ecbb4fb2d94"
- },
- {
-  "function": "func_802DA3D0",
-  "text": "EXACT under ido-7.1-ncc (IDO 7.1 C++ driver NCC, same flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712): the plain C of revision 14be5acb59e59bea9907 (locals sp44, sp40, sp3C, s32 ret, f32 var_fv1; ret = func_802141C8(4, arg1, arg2, 200.0f, arg1, arg2, 10.0f, &sp44, &sp40, &sp3C); if (ret) var_fv1 = 200.0f - 200.0f * *sp40 + 3.5f;) scores 0 in fast_judge --toolchain ido-7.1-ncc. Under cfe (ido-7.1) the only row is mul.s operand order (cfe puts the indirect load first; NCC keeps source order); no C spelling fixed it (see docs/learnings/finding/ido71-ncc-float-mul-source-order.md). The running app does not list ido-7.1-ncc yet: PR #5929 (merged) adds it to the N64 compilers. After the app restarts: compiler_experiments trial with compiler ido-7.1-ncc on that revision, then suggest(function, trial_id).",
-  "by": "manual-8df3d3bb12e94142",
-  "created_at": 1796639432.249098,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2da1c30629adba65263881eb9c6670e60a1827c3a1d249f70164c44815724123"
- },
- {
-  "function": "func_802DA3D0",
-  "text": "Exact only under ido-7.1-ncc (IDO 7.1 C++ driver); the running app does not offer that profile until it restarts with PR #5929. See the note for the source and next steps.",
-  "by": "manual-8df3d3bb12e94142",
-  "created_at": 1796639436.108657,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2da1c30629adba65263881eb9c6670e60a1827c3a1d249f70164c44815724123"
  },
  {
   "function": "func_803021B8",
@@ -18494,14 +18459,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
  },
  {
-  "function": "func_802DA3D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Verified via try_compiler(ido-7.1-ncc, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712): matches byte for byte with the plain C in the brief (ret local, var_fv1). Not matched under default ido-7.1 profile; suggested compiler change to user.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796681409.732512,
-  "score_before": 5,
-  "score_after": 5
- },
- {
   "function": "func_802E809C",
   "text": "Not matched. Tried (1) temp-local + 2 calls + flag stores with `&&` (922, `bnez` instead of beql, no andi v0 0xff), (2) u8-return with two early-return blocks each doing sb 0x7D0=0 (1622: compiler emits move/b shapes, not beql/bnel). Target: andi v0,zero,0xff at top (u8 return, v0 pre-zeroed); beql t6(0x968)==0 -> epilogue with sb zero,0x7D0 in delay slot; lbu t7(0x7D0) then bnel t7!=0 -> epilogue with same sb delay slot; body temp=D_8032AA74+0x8F4 spilled to sp 0x20 (ours lands 0x24). Next step: try the single-exit form `u8 ret=0; if (a968 != 0 && a7D0 == 0) {...; ret=1;} a7D0=0; return ret;` or compile_variants on the 922 revision cbc6a4d7230bac9071f1 with the early andi/u8 return.",
   "by": "api-claude-haiku-5-5-20",
@@ -22489,14 +22446,6 @@
   "score_after": 265
  },
  {
-  "function": "func_802DA3D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Exact (score 0) only under ido-7.1-ncc with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712; default ido-7.1 scores 5. Suggested the compiler change; the suggestion was not applied because the bundle recheck saw additional function definitions. A user-side profile change is needed to save it. Source: the brief's plain C (ret local, var_fv1).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696767.103307,
-  "score_before": 5,
-  "score_after": 5
- },
- {
   "function": "func_802E809C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near the end of the session; no new compile made. The previous handoff's best (score 920, u8-return with early exits) is the starting point. Next step: keep the saved best, and fix the 0x20 vs 0x24 temp stack slot (declare the D_8032AA74+0x8F4 temp so it lands at sp+0x20) and the beql/bnel early-exit shape; not tried in this session.",
   "by": "api-claude-haiku-5-5-20",
@@ -23472,15 +23421,6 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5bbbe95a17f7bcf467f42465d98d9d2a506d28cce2b1bdde1070ef345963861"
- },
- {
-  "function": "func_802DA3D0",
-  "text": "Exact match only under ido-7.1-ncc with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler: MATCHES, plain C from the brief with ret/var_fv1). Under the function's default ido-7.1 profile it stays at score 5: one mul.s operand order difference ($f8 = $f0*$f6 target, candidate $f6*$f0). Swapping the operands in the source (*sp40 * 200.0f) did not change the score. The suggest() recheck did not apply the per-function compiler change (\"additional function definitions remain\"), so the compiler change needs user approval. Next step: user applies the ncc profile for this function; no further C work needed.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765002.712151,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2da1c30629adba65263881eb9c6670e60a1827c3a1d249f70164c44815724123"
  },
  {
   "function": "func_802E809C",
@@ -26568,14 +26508,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5415e9bbb5d5fb2b9f680846b19f041dad237a7fb5de22ece4844465d949cd7a"
  },
  {
-  "function": "func_802DA3D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under the function's default ido-7.1 profile: not matched (score 5, mul.s operand order). Under ido-7.1-ncc with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the plain C from the brief matches byte for byte (verified via try_compiler this session). Suggested to user; the suggest bundle recheck was not applied because the file has other function definitions. Next step: user decides whether the unit compiler should change to ido-7.1-ncc.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775021.510016,
-  "score_before": 5,
-  "score_after": 5
- },
- {
   "function": "func_802E809C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending the session for turn budget. Saved best (920 per earlier handoff, u8-return with early exits) remains the starting point. Next step: add `extern s32 D_8032AA74;` via edit_context (the plain-pointer rewrite failed on an undeclared symbol), then match the target's flag-store/early-exit shape with `andi v0,0xff` for the u8 return and fix the 0x20 vs 0x24 temp stack slot.",
   "by": "api-claude-haiku-5-5-20",
@@ -27003,14 +26935,6 @@
   "created_at": 1796776026.956851,
   "score_before": 265,
   "score_after": 265
- },
- {
-  "function": "func_802DA3D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Verified via try_compiler: the brief's plain C matches byte for byte under ido-7.1-ncc with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Suggested to user (function-only bundle; the automatic recheck could not compile it as one function because of extra definitions in the context). Under the project default ido-7.1 it stays at score 5 (mul.s operand order). Not saved as matched under default profile. Next step: user to approve the ido-7.1-ncc compiler choice for this function, then re-run compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796776040.618465,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "func_802E809C",
@@ -34671,15 +34595,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d6570bddb917ff41165922c17a339968563d4d2ff13d8a233ce8087bc9ac0ddb"
  },
  {
-  "function": "func_802DA3D0",
-  "text": "Matches byte for byte under ido-7.1-ncc (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712), verified via try_compiler this session. Under the default ido-7.1 profile it is score 5 (mul.s operand order). The suggest() recheck did not apply because the bundle recheck failed (extra definitions in the context). Next step for the user/next agent: a function-scoped compiler setting for ido-7.1-ncc, or accept as matched under that profile.\n(The best attempt is now C that does what the game does, score 5: the lower-scoring C before it doesn't.)",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801247.98218,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2da1c30629adba65263881eb9c6670e60a1827c3a1d249f70164c44815724123"
- },
- {
   "function": "func_802E809C",
   "text": "Not matched. Best measured in this session: 922 at revision 6cab31bef77b851e0291 (structure: if (x968!=0 && x7D0==0) { D_8032AA74+0x8F4 temp; two func_80302908(temp,0x4C|0x47,0.05f,1.0f); set 0x7D0=1 via local t; 0x7D1..0x7D3=0; return t; } *0x7D0=0; return 0). Remaining: target sets v0 = `andi v0,zero,0xff` at the top (before the branches) and then `beql t6(0x968),zero` / `bnel t7(0x7D0),zero` with `sb zero,0x7D0` in the delay slots (duplicated sb at end); candidate uses `move v0,zero` and a `bnez` with the early exit placed differently. Also the temp spill is at 0x24(sp) vs target 0x20(sp). Tried: nested-if form (1692), && form with u8 temp (922), ret=0 early variable (922, unchanged), (u8)0 & 0xFF variants (922, unchanged). Next step: write the early-exit as two separate ifs each doing `*(u8*)(arg0+0x7D0)=0; return ret;` with ret declared u8 and initialised to 0 at top, so the delay-slot sb is duplicated as in the target; and reduce the temp spill to 0x20 by declaring temp_a0 as the only local.",
   "by": "api-claude-haiku-5-5-20",
@@ -35019,15 +34934,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
  },
  {
-  "function": "func_802DA3D0",
-  "text": "Matches byte-for-byte under ido-7.1-ncc with flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (verified via try_compiler this session). Under the project default ido-7.1 it is score 5 (mul.s operand order). suggest() accepted the finding but the function-scoped bundle recheck could not apply automatically (extra definitions in context); needs a user-side compiler setting for this function. Not saved as matched under the default profile.\n(The best attempt is now C that does what the game does, score 5: the lower-scoring C before it doesn't.)",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802163.1927009,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2da1c30629adba65263881eb9c6670e60a1827c3a1d249f70164c44815724123"
- },
- {
   "function": "func_802D3F44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping on low effort budget. Best candidate retained at 70be72a48fa3ca6ce01c (score ~343 per prior notes; saved best 318 is a separate source). Residual is stack layout only: target frame 0x50, f32 locals sp34/sp38/sp3C/sp40 at 0x34/0x38/0x3C/0x40, temp spill at 0x20. Next step: reorder the f32 local declarations to sp34, sp38, sp3C, sp40 after the spill-bearing locals and check the frame offsets with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -35303,14 +35209,6 @@
   "created_at": 1796803081.406353,
   "score_before": 265,
   "score_after": 265
- },
- {
-  "function": "func_802DA3D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Verified this session: the closer source matches byte-for-byte under ido-7.1-ncc with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler). suggest() checked it but the function-only bundle was not applied (additional function definitions in context). Under the project's default ido-7.1 it stays at score 5 (mul.s operand order). Needs a user-side function-scoped compiler setting for ido-7.1-ncc, or a project-level choice.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803095.2860029,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "func_802CF544",
@@ -35677,14 +35575,6 @@
   "score_before": 1002,
   "score_after": 1002,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:003c9dd342b5ca10035c162fcef8d7cb99a761b604dfa2f7bc6d9fc0190e4436"
- },
- {
-  "function": "func_802DA3D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Verified: the saved C (in get_function candidate) matches byte-for-byte with ido-7.1-ncc, flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler). suggest() for this function did not apply: bundle recheck failed because extra definitions remain in context. Under the project default ido-7.1 it stays at score 5 (mul.s operand order). Needs a user-side compiler setting for this function, or a separately verified compiler context. Nothing else to try under ido-7.1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804018.5111942,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "func_802CF544",
@@ -46321,5 +46211,140 @@
   "created_at": 1796840117.9128268,
   "score_before": 5,
   "score_after": 5
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "Call decoded: func_802141C8(4, arg1, arg2, 200.0f, arg1, arg2, 10.0f, &sp44, &sp40, &sp3C) with prototype s32(s32, f32,f32,f32,f32,f32,f32, s32*, f32**, s32*) (4 in a0-a3, rest on stack 0x10..0x24). Body: var=0; if(ret!=0) var=(200.0f - 200.0f*(*sp40)) + 3.5f; return var. Clean version scores 14 (99.6%) \u2014 only the FRAME is off: target frame 0x48 (ra 0x2c, a0 home 0x48, sp44 0x44, sp40 0x40, sp3C 0x3C, var 0x34), mine 0x40. Adding pad locals (s32 pad[2] before/after, f64 pad) gave 12-14, not fixed. The automatic local pass produced a score-9 variant with a goto/once_0 hack \u2014 not a real fix; do not keep it. Next step: find a local layout that gives 8 extra bytes below the three pointers (e.g. put sp44/sp40/sp3C in a struct or declare var_fv1 after them), then rename the operand-order mul.s (target mul.s f8,f0,f6 = 200*(*p), mine f6,f0 swapped).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796605895.7520902,
+  "score_before": 1218,
+  "score_after": 9,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2da1c30629adba65263881eb9c6670e60a1827c3a1d249f70164c44815724123"
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released by a later session: this session stopped working at 04:14 and only its renewal kept the claim alive.",
+  "by": "manual-0db8c5a694114fa7",
+  "created_at": 1796637977.8727,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "EXACT under ido-7.1-ncc (IDO 7.1 C++ driver NCC, same flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712): the plain C of revision 14be5acb59e59bea9907 (locals sp44, sp40, sp3C, s32 ret, f32 var_fv1; ret = func_802141C8(4, arg1, arg2, 200.0f, arg1, arg2, 10.0f, &sp44, &sp40, &sp3C); if (ret) var_fv1 = 200.0f - 200.0f * *sp40 + 3.5f;) scores 0 in fast_judge --toolchain ido-7.1-ncc. Under cfe (ido-7.1) the only row is mul.s operand order (cfe puts the indirect load first; NCC keeps source order); no C spelling fixed it (see docs/learnings/finding/ido71-ncc-float-mul-source-order.md). The running app does not list ido-7.1-ncc yet: PR #5929 (merged) adds it to the N64 compilers. After the app restarts: compiler_experiments trial with compiler ido-7.1-ncc on that revision, then suggest(function, trial_id).",
+  "by": "manual-8df3d3bb12e94142",
+  "created_at": 1796639432.249098,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2da1c30629adba65263881eb9c6670e60a1827c3a1d249f70164c44815724123"
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "Exact only under ido-7.1-ncc (IDO 7.1 C++ driver); the running app does not offer that profile until it restarts with PR #5929. See the note for the source and next steps.",
+  "by": "manual-8df3d3bb12e94142",
+  "created_at": 1796639436.108657,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2da1c30629adba65263881eb9c6670e60a1827c3a1d249f70164c44815724123"
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Verified via try_compiler(ido-7.1-ncc, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712): matches byte for byte with the plain C in the brief (ret local, var_fv1). Not matched under default ido-7.1 profile; suggested compiler change to user.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681409.732512,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Exact (score 0) only under ido-7.1-ncc with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712; default ido-7.1 scores 5. Suggested the compiler change; the suggestion was not applied because the bundle recheck saw additional function definitions. A user-side profile change is needed to save it. Source: the brief's plain C (ret local, var_fv1).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696767.103307,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "Exact match only under ido-7.1-ncc with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler: MATCHES, plain C from the brief with ret/var_fv1). Under the function's default ido-7.1 profile it stays at score 5: one mul.s operand order difference ($f8 = $f0*$f6 target, candidate $f6*$f0). Swapping the operands in the source (*sp40 * 200.0f) did not change the score. The suggest() recheck did not apply the per-function compiler change (\"additional function definitions remain\"), so the compiler change needs user approval. Next step: user applies the ncc profile for this function; no further C work needed.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765002.712151,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2da1c30629adba65263881eb9c6670e60a1827c3a1d249f70164c44815724123"
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under the function's default ido-7.1 profile: not matched (score 5, mul.s operand order). Under ido-7.1-ncc with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the plain C from the brief matches byte for byte (verified via try_compiler this session). Suggested to user; the suggest bundle recheck was not applied because the file has other function definitions. Next step: user decides whether the unit compiler should change to ido-7.1-ncc.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775021.510016,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Verified via try_compiler: the brief's plain C matches byte for byte under ido-7.1-ncc with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Suggested to user (function-only bundle; the automatic recheck could not compile it as one function because of extra definitions in the context). Under the project default ido-7.1 it stays at score 5 (mul.s operand order). Not saved as matched under default profile. Next step: user to approve the ido-7.1-ncc compiler choice for this function, then re-run compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776040.618465,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "Matches byte for byte under ido-7.1-ncc (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712), verified via try_compiler this session. Under the default ido-7.1 profile it is score 5 (mul.s operand order). The suggest() recheck did not apply because the bundle recheck failed (extra definitions in the context). Next step for the user/next agent: a function-scoped compiler setting for ido-7.1-ncc, or accept as matched under that profile.\n(The best attempt is now C that does what the game does, score 5: the lower-scoring C before it doesn't.)",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801247.98218,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2da1c30629adba65263881eb9c6670e60a1827c3a1d249f70164c44815724123"
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "Matches byte-for-byte under ido-7.1-ncc with flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (verified via try_compiler this session). Under the project default ido-7.1 it is score 5 (mul.s operand order). suggest() accepted the finding but the function-scoped bundle recheck could not apply automatically (extra definitions in context); needs a user-side compiler setting for this function. Not saved as matched under the default profile.\n(The best attempt is now C that does what the game does, score 5: the lower-scoring C before it doesn't.)",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802163.1927009,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2da1c30629adba65263881eb9c6670e60a1827c3a1d249f70164c44815724123"
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Verified this session: the closer source matches byte-for-byte under ido-7.1-ncc with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler). suggest() checked it but the function-only bundle was not applied (additional function definitions in context). Under the project's default ido-7.1 it stays at score 5 (mul.s operand order). Needs a user-side function-scoped compiler setting for ido-7.1-ncc, or a project-level choice.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803095.2860029,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Verified: the saved C (in get_function candidate) matches byte-for-byte with ido-7.1-ncc, flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler). suggest() for this function did not apply: bundle recheck failed because extra definitions remain in context. Under the project default ido-7.1 it stays at score 5 (mul.s operand order). Needs a user-side compiler setting for this function, or a separately verified compiler context. Nothing else to try under ido-7.1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804018.5111942,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Verified: the C in the candidate matches byte for byte under ido-7.1-ncc with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler). Under the project default ido-7.1 it stays at score 5. suggest() checked it but did not apply the function-only bundle (extra definitions in context). A user decision is needed to use ido-7.1-ncc for this unit. Not otherwise tuned.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827192.9988632,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Matches byte-for-byte under ido-7.1-ncc with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler score 0). Under project ido-7.1 it stays at score 5. suggest() recheck not applied (extra definitions in context). Next step: user decision on compiler for this function; or keep the C as the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832588.220109,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_802DA3D0",
+  "text": "Re-verified: the saved C (rev 627b95f8a889...) matches byte-for-byte under ido-7.1-ncc with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler). suggest() did not apply: bundle recheck fails because other function definitions remain in the context. Under the project default ido-7.1 it stays at score 5: the only diff is mul.s operand order ($f6,$f0 vs target $f0,$f6). Swapping the multiply operands (rev b5bf497717249bd7bf31) did not change the score. Next step: a user decision on a per-function compiler override (ido-7.1-ncc) with a context that holds only this function.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833748.6363719,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2da1c30629adba65263881eb9c6670e60a1827c3a1d249f70164c44815724123"
  }
 ]

@@ -1,3 +1,6 @@
+#ifdef __cplusplus
+extern "C" {
+#endif
 s32 func_802141C8(s32, f32, f32, f32, f32, f32, f32, s32 *, f32 **, s32 *);
 f32 func_802DA3D0(s32 arg0, f32 arg1, f32 arg2) {
     s32 sp44;
@@ -13,3 +16,6 @@ f32 func_802DA3D0(s32 arg0, f32 arg1, f32 arg2) {
     }
     return var_fv1;
 }
+#ifdef __cplusplus
+}
+#endif
