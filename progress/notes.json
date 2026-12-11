@@ -4888,15 +4888,6 @@
   "score_after": 164
  },
  {
-  "function": "func_802B44D0",
-  "text": "Best 115 (97.7%), revision a8a233709f029a53bac0. Clean C: f32 *arg0 matrix with arg0[0..15] indexing; x/y/z/w = arg4*m[i]+arg5*m[i+4]+arg6*m[i+8]+m[i+12] for i=0..3 (w is i=3); *arg1=x/w, *arg2=y/w, *arg3=z/w. Structure and instruction set match; only register allocation differs (add.s operands in x chain, mul/lwc1 regs in y/z/w). Tried, no gain: operand swaps in y/z/w (130-195), operand swaps in x (120-961), x re-associations (621-961), declaration order (115 / 445), try_local_repairs families (worse). Next step: try swapping the statement order of y and z vs x (target computes x,y,z,w in that order but loads with ft regs ft3/ft0 interleaved), or try a `f32 t = arg0[12]` hoist before x so the m12 load lands in f4 and the chain in f6.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796600491.767002,
-  "score_before": 4865,
-  "score_after": 115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:66172dba39e3f4d90e797803bf1267ef6ac0ad78ca66a37e3557c725715df3e9"
- },
- {
   "function": "func_80231584",
   "text": "Placement blocker, not C and not a boundary: IDO 7.1 -O2 pads the dead epilogue after an infinite loop so the epilogue starts on a 32-byte boundary counted from the .o text section start. Measured with a real predecessor of varying size: this exact C gives the target 7 nops after the b (delay slot + 6) only when the function sits at section offset = 4 mod 32 (its vram 0x80231584 is 4 mod 32); the judge compiles it at offset 0 and gets one more nop (score 100). func_8023169C (vram 28 mod 32) has the same cause. The saved C is the original program; it matches only with its real file predecessors (predecessor-context path, max 4 matched contiguous predecessors), and the file appears to start at a 32-aligned address before main (0x80230F60?), with func_80231268, main and func_80230FF8 still open. Do not spend attempts on loop spellings.",
   "by": "manual-aa1208ea479b45df",
@@ -18609,15 +18600,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6dd2f673e4d5050bc04e338a6b05bacaea241ea0569fdc4cb90766ffca4777da"
  },
  {
-  "function": "func_802B44D0",
-  "text": "Best 115 (rev a8a233709f029a53bac0; structure and instruction set match, only f-register allocation differs in x/y/z/w chains). Tried this session, all worse: operand swaps in x (arg0[i]*arg4 form) 180/320/580 range; grouping y as (a+b)+(c+d) 320; reordering the w and z sums 200-770; try_local_repairs families entry_parameter_clobber, entry_copy_cse_barrier, unused_parameter_insert, binary_add_operands_stage_swap gave 180 to 3710, pointer_byte_offset_cast fails to compile. Next step: the target computes y's first add.s into $f0 from $f6 (mul results), so try declaring the w/z temporaries before x/y (declaration order change) or a single-statement form that writes *arg1 = x / w with w computed first, then check the lwc1 0x14/0x24/0x34 order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796684782.0992188,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:66172dba39e3f4d90e797803bf1267ef6ac0ad78ca66a37e3557c725715df3e9"
- },
- {
   "function": "func_802B01E0",
   "text": "Best stays 1002 (revision ba8653da5c508e536ae8, 80.7%). Under the project's ido-7.1 the frame is 0x40 (target 0x38: sp8 must sit at sp+8, sw a0 at 0x38) and the copy loop differs (target: t9=src+0x30 before loop; loads/stores interleaved with pointer bumps). ido-5.3 gives 608 with the same C. Tried without gain: end-pointer variable (4581/0x48 frame), s32 sp8[12] (type error on return; sp8 var-typed copy unchanged), extra pad local (no change), for-loop form and *dst++=*src++ form (1002), f64 temp split (1222), reordered -1.0 multiply (1002). Next step: find a copy-loop shape where IDO places sp8 at sp+8 (try declaring the sp8 array after var_v1 / moving src/dst declarations, or a 3-word field-wise copy dst->a=src->a etc.); the 8-byte extra frame is the main lead.",
   "by": "api-claude-haiku-5-5-20",
@@ -24620,15 +24602,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
  },
  {
-  "function": "func_802B44D0",
-  "text": "Best 105 (revision b24b10963e09c7f119c5, same as saved). Structure and instruction set match; only f-register allocation differs (add.s operand order and mul/lwc1 regs in the y/z/w chains). I re-judged the clean C once: still 105. Prior agent's operand swaps and sum regroupings were all worse. Next step: try_local_repairs with pointer_integer_phase_union or split_integer_lifetime on b24b10963e09c7f119c5, or write the y chain as a separate temp (e.g. f32 t = arg4*arg0[1] + arg5*arg0[5]; y = t + arg6*arg0[9] + arg0[13]) to change the add.s operand order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770311.703729,
-  "score_before": 115,
-  "score_after": 105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:66172dba39e3f4d90e797803bf1267ef6ac0ad78ca66a37e3557c725715df3e9"
- },
- {
   "function": "func_8023D6E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this claim; released to end the session cleanly. Best saved is 1336 at revision a8dbf751e08c7d6fd357. Target hoists &D_80285EB1 into $a3 at the top and reloads the bound with lbu 0($a3) at the loop bottom; the C puts the address in $t0, which collides with the spC copy destination. Next step: from a8dbf751e08c7d6fd357, try hoisting the bound address into a local pointer (u8 *bound = &D_80285EB1) so IDO keeps it in a separate register.",
   "by": "api-claude-haiku-5-5-20",
@@ -26939,15 +26912,6 @@
   "score_before": 27,
   "score_after": 27,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6dd2f673e4d5050bc04e338a6b05bacaea241ea0569fdc4cb90766ffca4777da"
- },
- {
-  "function": "func_802B44D0",
-  "text": "Still 105 (saved best, revision e301ee6343cb618cc881). Structure matches; only f-register allocation differs (21 register rows). This session's try_local_repairs (6 variants): arg0[12]-cast and __typeof__ forms are compile errors; (&arg4)[0] first-factor swap 3715; split-sum forms 1391/435; w reassigned in the x/d position 105 (no change). Next step: try a float-accumulator reorder where x is computed as (arg5*arg0[4] + arg6*arg0[8]) + arg4*arg0[0] + arg0[12] style regrouping only for the z chain, or compile_patch with separate temporaries per partial product (t0=arg4*arg0[0]; t1=arg5*arg0[4]) to force mul.s register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796778988.7762308,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:66172dba39e3f4d90e797803bf1267ef6ac0ad78ca66a37e3557c725715df3e9"
  },
  {
   "function": "func_802B01E0",
@@ -34789,15 +34753,6 @@
   "score_after": 27
  },
  {
-  "function": "func_802B44D0",
-  "text": "Still 105 (revision e301ee6343cb618cc881). This session: 8 more judged variants. Term regroupings (x with arg0[12] first, y/z/w reordered sums) were worse (120-755). Swapping mul operand order (arg0[k]*argN) gave 105 or 110 with no gain. Only f-register allocation differs (add.s operand order, mul/lwc1 regs). Next step: compile_patch with mul/add operand swaps on single lines only (x line alone, or the w line's arg0[11]*(&arg6)[0] order), or try_local_repairs with split_integer_lifetime.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803991.7851431,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:66172dba39e3f4d90e797803bf1267ef6ac0ad78ca66a37e3557c725715df3e9"
- },
- {
   "function": "func_802B01E0",
   "text": "Best remains saved 997 (revision ba8653da5c508e536ae8 is 1002). Target: frame 0x38, sp8 array at sp+8, loop uses t6 (base D_80326630) with t9=t6+0x30 precomputed as loop end, pointer bumps t6/t0 by 0xC, lw/sw via $at. Tried: explicit end-pointer variable for the copy loop: 4581 (much worse, compiler re-spilled base into a2 and duplicated the loop). Our frame is 0x40 vs 0x38. Next step: restructure the copy as a loop over a single index with the destination computed from sp+8 (e.g. `s32 *d = (s32*)sp8` copy of 12 words-as-triples) so the frame shrinks to 0x38; or try_compiler with ido-5.3 (608) and try_local_repairs spill_normalization/stack_padding on that profile.",
   "by": "api-claude-haiku-5-5-20",
@@ -35135,14 +35090,6 @@
   "created_at": 1796805080.049231,
   "score_before": 27,
   "score_after": 27
- },
- {
-  "function": "func_802B44D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at saved best 105 (revision e301ee6343cb618cc881). Structure matches; only f-register allocation differs (21 rows). Prior work: 33 explicit patches and 18 local repairs, best 105; term regroupings, mul operand swaps, split sums and w-reassignment all worse or unchanged. I did not compile new variants this session (low effort budget). Next step: test a float-accumulator reorder that computes w first (w-line before x/y/z), or a temp for arg0[11]*arg6 hoisted into its own local, and judge with compile_patch on the saved revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805100.17887,
-  "score_before": 105,
-  "score_after": 105
  },
  {
   "function": "func_802B01E0",
@@ -46826,5 +46773,91 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c9a0734f41122a0366399fc6048597625fe09beeaf381ed59085bcb3c0a9eb5"
+ },
+ {
+  "function": "func_802B44D0",
+  "text": "Best 115 (97.7%), revision a8a233709f029a53bac0. Clean C: f32 *arg0 matrix with arg0[0..15] indexing; x/y/z/w = arg4*m[i]+arg5*m[i+4]+arg6*m[i+8]+m[i+12] for i=0..3 (w is i=3); *arg1=x/w, *arg2=y/w, *arg3=z/w. Structure and instruction set match; only register allocation differs (add.s operands in x chain, mul/lwc1 regs in y/z/w). Tried, no gain: operand swaps in y/z/w (130-195), operand swaps in x (120-961), x re-associations (621-961), declaration order (115 / 445), try_local_repairs families (worse). Next step: try swapping the statement order of y and z vs x (target computes x,y,z,w in that order but loads with ft regs ft3/ft0 interleaved), or try a `f32 t = arg0[12]` hoist before x so the m12 load lands in f4 and the chain in f6.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796600491.767002,
+  "score_before": 4865,
+  "score_after": 115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:66172dba39e3f4d90e797803bf1267ef6ac0ad78ca66a37e3557c725715df3e9"
+ },
+ {
+  "function": "func_802B44D0",
+  "text": "Best 115 (rev a8a233709f029a53bac0; structure and instruction set match, only f-register allocation differs in x/y/z/w chains). Tried this session, all worse: operand swaps in x (arg0[i]*arg4 form) 180/320/580 range; grouping y as (a+b)+(c+d) 320; reordering the w and z sums 200-770; try_local_repairs families entry_parameter_clobber, entry_copy_cse_barrier, unused_parameter_insert, binary_add_operands_stage_swap gave 180 to 3710, pointer_byte_offset_cast fails to compile. Next step: the target computes y's first add.s into $f0 from $f6 (mul results), so try declaring the w/z temporaries before x/y (declaration order change) or a single-statement form that writes *arg1 = x / w with w computed first, then check the lwc1 0x14/0x24/0x34 order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796684782.0992188,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:66172dba39e3f4d90e797803bf1267ef6ac0ad78ca66a37e3557c725715df3e9"
+ },
+ {
+  "function": "func_802B44D0",
+  "text": "Best 105 (revision b24b10963e09c7f119c5, same as saved). Structure and instruction set match; only f-register allocation differs (add.s operand order and mul/lwc1 regs in the y/z/w chains). I re-judged the clean C once: still 105. Prior agent's operand swaps and sum regroupings were all worse. Next step: try_local_repairs with pointer_integer_phase_union or split_integer_lifetime on b24b10963e09c7f119c5, or write the y chain as a separate temp (e.g. f32 t = arg4*arg0[1] + arg5*arg0[5]; y = t + arg6*arg0[9] + arg0[13]) to change the add.s operand order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770311.703729,
+  "score_before": 115,
+  "score_after": 105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:66172dba39e3f4d90e797803bf1267ef6ac0ad78ca66a37e3557c725715df3e9"
+ },
+ {
+  "function": "func_802B44D0",
+  "text": "Still 105 (saved best, revision e301ee6343cb618cc881). Structure matches; only f-register allocation differs (21 register rows). This session's try_local_repairs (6 variants): arg0[12]-cast and __typeof__ forms are compile errors; (&arg4)[0] first-factor swap 3715; split-sum forms 1391/435; w reassigned in the x/d position 105 (no change). Next step: try a float-accumulator reorder where x is computed as (arg5*arg0[4] + arg6*arg0[8]) + arg4*arg0[0] + arg0[12] style regrouping only for the z chain, or compile_patch with separate temporaries per partial product (t0=arg4*arg0[0]; t1=arg5*arg0[4]) to force mul.s register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778988.7762308,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:66172dba39e3f4d90e797803bf1267ef6ac0ad78ca66a37e3557c725715df3e9"
+ },
+ {
+  "function": "func_802B44D0",
+  "text": "Still 105 (revision e301ee6343cb618cc881). This session: 8 more judged variants. Term regroupings (x with arg0[12] first, y/z/w reordered sums) were worse (120-755). Swapping mul operand order (arg0[k]*argN) gave 105 or 110 with no gain. Only f-register allocation differs (add.s operand order, mul/lwc1 regs). Next step: compile_patch with mul/add operand swaps on single lines only (x line alone, or the w line's arg0[11]*(&arg6)[0] order), or try_local_repairs with split_integer_lifetime.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803991.7851431,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:66172dba39e3f4d90e797803bf1267ef6ac0ad78ca66a37e3557c725715df3e9"
+ },
+ {
+  "function": "func_802B44D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at saved best 105 (revision e301ee6343cb618cc881). Structure matches; only f-register allocation differs (21 rows). Prior work: 33 explicit patches and 18 local repairs, best 105; term regroupings, mul operand swaps, split sums and w-reassignment all worse or unchanged. I did not compile new variants this session (low effort budget). Next step: test a float-accumulator reorder that computes w first (w-line before x/y/z), or a temp for arg0[11]*arg6 hoisted into its own local, and judge with compile_patch on the saved revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805100.17887,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_802B44D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session allowance nearly used. Saved best 105 (rev e301ee6343cb618cc881) stands; structure matches, only f-register allocation differs. Next step: a single-line mul/add operand swap on the w line alone (the `arg0[11] * (&arg6)[0]` term), judged with compile_patch, since whole-function term regroupings were already worse.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827935.063573,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_802B44D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget; no compile). Saved best 105 at rev e301ee6343cb618cc881 stands; structure matches, only f-register allocation differs. Next step: a single-line operand swap on the w line alone (the `arg0[11] * (&arg6)[0]` term) via compile_patch, since whole-function term regroupings were already judged worse.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834524.915154,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_802B44D0",
+  "text": "Saved best 105 at rev e301ee6343cb618cc881 (structure matches; only f-register allocation differs, 23 rows). This session: swapping the w-line operand to (&arg6)[0] * arg0[11] scored 115 (worse, rev 6c2757b2c5951a0d3d97). try_local_repairs on the saved best with the three listed families had no untried applicable repairs. Next step: try reordering the x/y/z/w statements or declaring w before x/y/z (via compile_variants on e301ee6343cb618cc881), since operand-level edits and whole-term regroupings were already judged worse.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839169.394551,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:66172dba39e3f4d90e797803bf1267ef6ac0ad78ca66a37e3557c725715df3e9"
+ },
+ {
+  "function": "func_802B44D0",
+  "text": "Compiler detection: func_802B44D0's saved C scores 30 under ido-7.1-ncc -O2 -mips2 -G 0 -non_shared -Wab,-r4300_mul, 105 under its own settings. Evidence: the judge's scores alone. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "permuter-51539608251",
+  "created_at": 1796993508.816503,
+  "score_before": 105,
+  "score_after": 30
  }
 ]
