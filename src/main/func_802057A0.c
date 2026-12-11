@@ -17,10 +17,10 @@ typedef s32 M2C_UNK32;
 s32 func_80237F60(s32);                             /* extern */
 M2C_UNK alSeqpSetVol(s32, s16);                    /* extern */
 extern s32 gMusicSeqPlayer;
-extern f32 D_80252980;
+extern f32 sMusicVolumeMaxScale;
 
 void func_802057A0(f32 arg0) {
     if (func_80237F60(gMusicSeqPlayer) != 0) {
-        alSeqpSetVol(gMusicSeqPlayer, (s16) (s32) (arg0 * D_80252980));
+        alSeqpSetVol(gMusicSeqPlayer, (s16) (s32) (arg0 * sMusicVolumeMaxScale));
     }
 }

@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
 extern s32 gCurEntityIndex;
-extern M2C_UNK D_80253E20;
+extern M2C_UNK sDbMstackPopEmptyFmt;
 
 void func_80228D9C(void) {
     if (gCurEntityIndex < 0) {
-        func_80231A24(&D_80253E20);
+        func_80231A24(&sDbMstackPopEmptyFmt);
         return;
     }
     gCurEntityIndex -= 1;

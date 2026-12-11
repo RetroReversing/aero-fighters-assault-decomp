@@ -17,14 +17,14 @@ typedef s32 M2C_UNK32;
 s32 func_80231A24();
 s32 func_80231C58();
 extern void *gChanState;
-extern char D_80252A10[];
+extern char sStrChanTerraNotInDataset[];
 extern s32 gChanRecords;
 extern char gChanCount[];
 
 void func_80205EBC(s32 arg0, s32 arg1) {
     if (func_80231C58(arg0, "CHAN_NCHANS", gChanCount, arg1) == 0) {
         if (*(s32 *)(M2C_FIELD(gChanState, s32 *, 4) + (arg1 * 4)) == 0) {
-            func_80231A24(D_80252A10, arg1);
+            func_80231A24(sStrChanTerraNotInDataset, arg1);
             return;
         }
         M2C_FIELD((gChanRecords + (arg0 * 0x2D8)), s16 *, 4) = (s16) arg1;

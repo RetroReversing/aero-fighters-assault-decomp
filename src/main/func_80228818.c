@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80231A24();
-extern char D_80253D70[];
+extern char sLightFreeIdErrorFmt[];
 extern s32 gActiveLightCount;
 extern s32 gRecordPool32;
 extern u16 gRecordPoolCapacity;
@@ -24,7 +24,7 @@ void func_80228818(s32 arg0) {
     s32 temp_v0;
 
     if ((arg0 < 0) || ((s32) gRecordPoolCapacity < arg0)) {
-        func_80231A24(D_80253D70, arg0);
+        func_80231A24(sLightFreeIdErrorFmt, arg0);
         return;
     }
     temp_v0 = arg0 << 5;

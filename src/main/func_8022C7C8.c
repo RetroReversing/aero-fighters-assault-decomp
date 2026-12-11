@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_80254464;
+extern M2C_UNK sDbgMsgRecoveredBadDL;
 extern u8 gRspTaskStateChar;
 extern u8 gRspTaskPendingFlag;
 extern M2C_UNK D_80281258;
 extern s32 D_A4040010;
 
 void func_8022C7C8(void) {
-    func_80231A24(&D_80254464);
+    func_80231A24(&sDbgMsgRecoveredBadDL);
     *(volatile s32 *)0xA4040010 = 0x2902;
     if (gRspTaskStateChar != 0) {
         osSendMesg(&D_80281258, 0x29B, 0);

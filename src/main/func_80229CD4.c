@@ -4,7 +4,7 @@ s32 copy_matrix(void *, f32 *);
 f32 func_8022AA60(f32);
 f32 func_8022AC20(f32);
 s32 func_80231A24(s32 *);
-extern s32 D_80253ED4;
+extern s32 sUvFMtxRotUnknownAxisMsg;
 int func_80229CD4(void *arg0, f32 arg1, u8 arg2)
 {
   f32 sp6C;
@@ -75,7 +75,7 @@ int func_80229CD4(void *arg0, f32 arg1, u8 arg2)
         break;
 
       default:
-        func_80231A24(&D_80253ED4);
+        func_80231A24(&sUvFMtxRotUnknownAxisMsg);
         return;
 
     }

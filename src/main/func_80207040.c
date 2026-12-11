@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80231A24();
-extern char D_80252AD0[];
+extern char sUvClkUnknownClockFmt[];
 extern char D_8025C2C8[];
 extern char D_8025C2E0[];
 
@@ -24,7 +24,7 @@ void *func_80207040(s32 arg0) {
         return (arg0 * 8) - 0x320 + D_8025C2E0;
     }
     if (arg0 >= 3) {
-        func_80231A24(D_80252AD0, arg0);
+        func_80231A24(sUvClkUnknownClockFmt, arg0);
         return NULL;
     }
     return (arg0 * 8) + D_8025C2C8;

@@ -21,13 +21,13 @@ extern f32 m2c_fbits;
 s32 func_8021A468(f32, f32, f32, void *); /* matched callee */
 void func_8022A4F4(void *, void *, void *); /* matched callee */
 M2C_UNK func_8022A2F0(M2C_UNK *, M2C_UNK);          /* extern */
-extern f32 D_8025310C;
+extern f32 sUnsetDistSentinel;
 
 s32 func_80216534(f32 arg0, f32 arg1, f32 arg2, M2C_UNK arg3, u8 *arg4) {
     char sp28[0x40];
     f32 sp1C[3];
 
-    if (D_8025310C == M2C_FIELD(arg4, f32 *, 8)) {
+    if (sUnsetDistSentinel == M2C_FIELD(arg4, f32 *, 8)) {
         {
 return -1;
 }

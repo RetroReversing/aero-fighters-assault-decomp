@@ -21,7 +21,7 @@ s32 func_8023DAE0();                                /* extern */
 s32 func_8023DB20();                                /* extern */
 M2C_UNK osSpTaskStartGo(s32);                       /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
-extern M2C_UNK D_80254448;
+extern M2C_UNK sDbgMsgRunNoGfxTask;
 extern M2C_UNK gRspTaskPtrs;
 extern u8 gRspTaskStateChar;
 extern u8 gRspTaskPendingFlag;
@@ -40,7 +40,7 @@ void func_8022C6A4(void) {
     sp20 = *(&gRspTaskPtrs + gRspTaskSlotOffset);
     if ((gRspTaskBusy == 0) || (gRspTaskYieldFlag != 0)) {
         if (sp20 == 0) {
-            func_80231A24(&D_80254448);
+            func_80231A24(&sDbgMsgRunNoGfxTask);
             return;
         }
         if ((gRspTaskStateChar != 0x67) && ((gRspTaskYieldFlag != 0) || (gRspTaskPendingFlag != 0x67))) {

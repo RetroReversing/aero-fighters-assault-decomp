@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 
 s32 func_80231A24();
 extern void *gChanState;
-extern char D_80252C7C[];
+extern char sUvSobjGetBoxModelUndefinedMsg[];
 
 s32 func_80211650(s32 arg0) {
     void *temp_v1;
 
     temp_v1 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (arg0 * 4));
     if (temp_v1 == NULL) {
-        func_80231A24(D_80252C7C, arg0);
+        func_80231A24(sUvSobjGetBoxModelUndefinedMsg, arg0);
         return 0;
     }
     return *M2C_FIELD(temp_v1, s32 **, 8) + 8;

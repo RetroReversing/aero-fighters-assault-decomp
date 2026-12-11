@@ -5,7 +5,7 @@ void copy_matrix(MtxF *dst, MtxF *src);
 void func_802297A8(MtxF *dst, MtxF *a, MtxF *b);
 void func_80231A24(char *, ...);
 extern s32 gCurEntityIndex;
-extern char D_80253E00[];
+extern char sDbMstackPushFullFmt[];
 extern MtxF *gEntityMatrixArray;
 extern u16 gEntityCount;
 void func_80228D0C(MtxF *m) {
@@ -13,7 +13,7 @@ void func_80228D0C(MtxF *m) {
 
     gCurEntityIndex++;
     if (gCurEntityIndex >= gEntityCount) {
-        func_80231A24(D_80253E00);
+        func_80231A24(sDbMstackPushFullFmt);
     } else if (gCurEntityIndex == 0) {
         copy_matrix((MtxF *)((s32)gEntityMatrixArray + (gCurEntityIndex << 6)), m);
     } else {

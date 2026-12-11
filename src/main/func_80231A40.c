@@ -18,9 +18,9 @@ s32 osInvalDCache();
 s32 osPiStartDma();
 s32 osWritebackDCache(s32, u32);
 extern u32 D_80000318;
-extern char D_80254FD8[];
-extern char D_80255008[];
-extern char D_80255038[];
+extern char sUvDmaRamNotAlignedFmt[];
+extern char sUvDmaRomNotAlignedFmt[];
+extern char sUvDmaNbytesInvalidFmt[];
 extern s32 gRspTaskBusy;
 extern char D_80280C10[];
 extern char gPiDmaMesgQueue[];
@@ -30,17 +30,17 @@ void func_80231A40(s32 arg0, s32 arg1, u32 arg2)
   {
     if (arg0 % 8)
     {
-      func_80231A24(D_80254FD8, arg0);
+      func_80231A24(sUvDmaRamNotAlignedFmt, arg0);
       return;
     }
     if (arg1 % 2)
     {
-      func_80231A24(D_80255008, arg1);
+      func_80231A24(sUvDmaRomNotAlignedFmt, arg1);
       return;
     }
     if (((u32) D_80000318) < arg2)
     {
-      func_80231A24(D_80255038, (s32) arg2);
+      func_80231A24(sUvDmaNbytesInvalidFmt, (s32) arg2);
       return;
     }
     if (arg2 & 1)

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_80252B04;
+extern f32 sMinSearchInitial;
 
 s32 func_8020765C(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 temp_fv1;
@@ -24,7 +24,7 @@ s32 func_8020765C(void *arg0, void *arg1, void *arg2, void *arg3) {
     s32 var_v1;
     f32 temp;
 
-    var_fv0 = D_80252B04;
+    var_fv0 = sMinSearchInitial;
     temp_fv1 = M2C_FIELD(arg0, f32 *, 8);
     var_v1 = 0;
     if (temp_fv1 < var_fv0) {

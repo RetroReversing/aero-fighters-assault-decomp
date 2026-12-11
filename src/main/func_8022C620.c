@@ -19,7 +19,7 @@ M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023D92C(s32);                         /* extern */
 M2C_UNK osSpTaskStartGo(s32);                       /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
-extern M2C_UNK D_80254428;
+extern M2C_UNK sDbgMsgRunNoAudioTask;
 extern s32 gRspTaskPending;
 extern s8 gRspTaskStateChar;
 extern s32 gRspTaskBusy;
@@ -27,7 +27,7 @@ extern s32 gRspTaskBusy;
 void func_8022C620(void) {
     if (gRspTaskBusy == 0) {
         if (gRspTaskPending == 0) {
-            func_80231A24(&D_80254428);
+            func_80231A24(&sDbgMsgRunNoAudioTask);
             return;
         }
         gRspTaskStateChar = 0x61;

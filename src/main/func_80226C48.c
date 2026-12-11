@@ -4,7 +4,7 @@ s32 func_80225424(u16 *, s32 *, s32);
 s32 func_8022B460(s32, s32, u16);
 s32 func_8022B948(u16, s32);
 s32 func_80231A24(s32 *, u16);
-extern s32 D_80253C5C;
+extern s32 sUvExpandTextureImgTooBigMsg;
 s32 func_80226C48(s32 arg0)
 {
   s32 k_2;
@@ -17,7 +17,7 @@ s32 func_80226C48(s32 arg0)
   func_80225424(&sp30, &arg0, k_2);
   if (((s32) sp30) >= 0x1001)
   {
-    func_80231A24(&D_80253C5C, sp30);
+    func_80231A24(&sUvExpandTextureImgTooBigMsg, sp30);
     sp30 = 0x1000;
   }
   func_80225424(&sp32, &arg0, 2);

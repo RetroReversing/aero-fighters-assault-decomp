@@ -23,8 +23,8 @@ s32 func_80233D90();
 s32 func_80234870();
 extern s32 D_80000318;
 extern s32 gGfxBeginFlag;
-extern char D_802541AC[];
-extern char D_802541E8[];
+extern char sMemResetInGfxFrameMsg[];
+extern char sMemVersionMismatchMsg[];
 extern s32 gPendingListCount;
 extern s32 gResRemapTable;
 extern u16 gPoolConfigBuffer;
@@ -38,7 +38,7 @@ extern s32 gHeapOverflowBytes;
 
 void func_8022BD80(void) {
     if (gGfxBeginFlag != 0) {
-        func_80231A24(D_802541AC);
+        func_80231A24(sMemResetInGfxFrameMsg);
     }
     func_802235C8();
     func_80233D90();
@@ -55,7 +55,7 @@ void func_8022BD80(void) {
     func_80234870();
     func_802245B8();
     if (gPoolConfigBuffer != 0x14) {
-        func_80231A24(D_802541E8, gPoolConfigBuffer, 0x14);
+        func_80231A24(sMemVersionMismatchMsg, gPoolConfigBuffer, 0x14);
     }
 }
 

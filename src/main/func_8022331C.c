@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_80253900;
+extern M2C_UNK sUvGfxStatePushStackFullMsg;
 extern s32 gDisplayStateFlags;
 extern M2C_UNK gDisplayStateStack;
 extern u8 gDisplayStateStackDepth;
 
 void func_8022331C(void) {
     if ((s32) gDisplayStateStackDepth >= 0x1F) {
-        func_80231A24(&D_80253900);
+        func_80231A24(&sUvGfxStatePushStackFullMsg);
         return;
     }
     *((M2C_UNK *)((s8 *)&gDisplayStateStack + (gDisplayStateStackDepth * 4))) = gDisplayStateFlags;

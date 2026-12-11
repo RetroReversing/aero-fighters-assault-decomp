@@ -17,8 +17,8 @@ typedef s32 M2C_UNK32;
 s32 copy_matrix();
 s32 func_80231A24();
 extern void *gChanState;
-extern char D_80252CAC[];
-extern char D_80252CDC[];
+extern char sUvModelGetPosModelUndefinedMsg[];
+extern char sUvModelGetPosPartCountMsg[];
 
 void func_802116AC(s32 arg0, s32 arg1, void *arg2) {
     void *temp_v0;
@@ -26,11 +26,11 @@ void func_802116AC(s32 arg0, s32 arg1, void *arg2) {
 
     temp_v0 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (arg0 * 4));
     if (temp_v0 == NULL) {
-        func_80231A24(D_80252CAC, arg0);
+        func_80231A24(sUvModelGetPosModelUndefinedMsg, arg0);
         return;
     }
     if (arg1 >= (s32) M2C_FIELD(M2C_FIELD(temp_v0, void **, 8), u8 *, 4)) {
-        func_80231A24(D_80252CDC, arg1, arg0);
+        func_80231A24(sUvModelGetPosPartCountMsg, arg1, arg0);
         return;
     }
     sp1C = temp_v0;

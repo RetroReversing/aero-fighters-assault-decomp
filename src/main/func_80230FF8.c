@@ -5,10 +5,10 @@ s32 func_8022CA14(s32 *, s32 *, s32 *);
 s32 func_80231A24(s32 *, s32);
 s32 osCreateMesgQueue(s32 *, s32 *, s32);
 extern s32 D_80000300;
-extern s32 D_80254F68;
-extern s32 D_80254F98;
-extern s32 D_80254F80;
-extern s32 D_80254FB0;
+extern s32 sVideoModeLabelPalLan1;
+extern s32 sVideoModeLabelMpalLan1;
+extern s32 sVideoModeLabelNtscLan1;
+extern s32 sUvCreateSchedulerUnknownTvTypeFmt;
 extern s32 gSysCtx;
 extern s32 D_802814C0;
 extern s32 D_802814D8;
@@ -25,19 +25,19 @@ void func_80230FF8(void)
   {
   case 0:
     var_s0 = 0x10;
-    func_80231A24(&D_80254F68, v);
+    func_80231A24(&sVideoModeLabelPalLan1, v);
     break;
   case 1:
     var_s0 = 2;
-    func_80231A24(&D_80254F80, v);
+    func_80231A24(&sVideoModeLabelNtscLan1, v);
     break;
   case 2:
     var_s0 = 0x1E;
-    func_80231A24(&D_80254F98, v);
+    func_80231A24(&sVideoModeLabelMpalLan1, v);
     break;
   default:
     var_s0 = 0x1E;
-    func_80231A24(&D_80254FB0, v);
+    func_80231A24(&sUvCreateSchedulerUnknownTvTypeFmt, v);
     var_s0 = 0x10;
     break;
   }

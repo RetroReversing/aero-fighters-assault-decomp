@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 s32 func_80231A24();
-extern char D_80253FD4[];
+extern char sJumpHeapTxtImgMsg[];
 extern s32 gMemBlockCount;
 extern char gMemBlockRanges[];
 extern s32 gHeapOverflowBytes;
@@ -26,7 +26,7 @@ s32 func_8022B374(u32 *arg0)
         *arg0 = (*((u32 *) (((char *) temp_v0) + 4)));
         if (gHeapOverflowBytes != 0)
         {
-          func_80231A24(D_80253FD4, *arg0);
+          func_80231A24(sJumpHeapTxtImgMsg, *arg0);
         }
       }
       var_s0 += 1;

@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80231A24(M2C_UNK *, s32, s32, s32);         /* extern */
-extern M2C_UNK D_8025506C;
+extern M2C_UNK sUvSysPropsErrorFmt;
 
 s32 func_80231C58(s32 arg0, s32 arg1, u16 *arg2) {
     if (arg0 < (s32) *arg2) {
         return 0;
     }
-    func_80231A24(&D_8025506C, arg1, arg0 + 1, arg0);
+    func_80231A24(&sUvSysPropsErrorFmt, arg1, arg0 + 1, arg0);
     return 1;
 }
 

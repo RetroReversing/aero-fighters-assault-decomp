@@ -4,7 +4,7 @@ extern f64 gSinTaylorCoeffs;
 extern f64 gInvPi;
 extern f64 gPiHi;
 extern f64 gPiLo;
-extern f32 D_80253F54;
+extern f32 sSinNanFallbackF32;
 
 f32 func_8022AA60(f32 arg0) {
     f64 t;
@@ -45,7 +45,7 @@ f32 func_8022AA60(f32 arg0) {
         return -(f32) ((x * z * p) + x);
     }
     if (arg0 != arg0) {
-        return D_80253F54;
+        return sSinNanFallbackF32;
     }
     return 0.0f;
 }

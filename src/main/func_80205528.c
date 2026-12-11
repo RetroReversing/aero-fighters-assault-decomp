@@ -9,7 +9,7 @@ void func_8022B460();
 void func_80231A24();
 void alSeqpSetBank();
 extern u32 gMusicSeqPlayer;
-extern char D_80252934[];
+extern char sStrBankLoadMidiIdxRange[];
 extern char gAudioHeap[];
 extern s32 gMusicAlBank;
 extern s32 *gMusicBankStreamPtrTable;
@@ -23,7 +23,7 @@ void func_80205528(s32 arg0)
   s32 temp;
   if ((arg0 >= D_80280BC8) || (gMusicBankStreamPtrTable[arg0] == 0))
   {
-    func_80231A24(D_80252934, arg0, D_80280BC8);
+    func_80231A24(sStrBankLoadMidiIdxRange, arg0, D_80280BC8);
     return;
   }
   temp = func_80223840(gMusicBankStreamPtrTable[arg0]);

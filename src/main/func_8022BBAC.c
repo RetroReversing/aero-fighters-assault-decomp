@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 func_8022B2F4(s32, s32, s32, s32 *);                 /* extern */
 s32 func_80231A24(s32 *);  /* extern */
-extern s32 D_80254198;
+extern s32 sMemOutOfOpenBlocksMsg;
 extern s32 D_80275E74;
 extern s32 D_80275ED0;
 
@@ -31,7 +31,7 @@ void func_8022BBAC(s32 arg0, s32 arg1) {
     if (arg0 != arg1) {
         temp_a1 = arg1 - arg0;
         if (D_80275E74 >= 0x14) {
-            func_80231A24(&D_80254198);
+            func_80231A24(&sMemOutOfOpenBlocksMsg);
             return;
         }
         if (func_8022B2F4(arg0, temp_a1, arg1, &D_80275E74) != 0) {

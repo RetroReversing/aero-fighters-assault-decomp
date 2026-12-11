@@ -17,10 +17,10 @@ typedef s32 M2C_UNK32;
 s32 func_80237F60(s32);                             /* extern */
 M2C_UNK func_80238AA0(s32, s32);                    /* extern */
 extern s32 gMusicSeqPlayer;
-extern f64 D_80252978;
+extern f64 sMicrosecondsPerMinute;
 
 void func_80205748(f32 arg0) {
     if (func_80237F60(gMusicSeqPlayer) != 0) {
-        func_80238AA0(gMusicSeqPlayer, (s32) (D_80252978 / (f64) arg0));
+        func_80238AA0(gMusicSeqPlayer, (s32) (sMicrosecondsPerMinute / (f64) arg0));
     }
 }
