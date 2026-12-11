@@ -10610,15 +10610,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32d49b087a1b256d69738de7b09783d1395696a35a0776fab65557c2003108ae"
  },
  {
-  "function": "func_80316CBC",
-  "text": "Near match, not exact (score 363, 98%). Best rev cacba030fcfea553d116 (switch with 9 cases, jump table at D_80347514; func_8022A0D0 / func_802D0154 constant calls; case 5 does func-pointer call + sqrt-like func_803003A4 calls). Fixed so far: sp78[16] and sp38[16] s32 arrays (both passed by address to func_802CF9F8/func_80318350 path), the func-pointer call in case 5 is f(obj, 0, arg2) (a2 is passed through unchanged in target). Remaining differences: (1) frame 0xD0 vs target 0xC0: target arrays sit at 0x38 and 0x78 (sp30/sp34 at 0x30/0x34 directly under sp38), ours at 0x50 and 0x90, so there is an extra 0x18 of locals/spills below; reordering declarations (arrays before/after sp30/sp34) did not change it. (2) Compiler emits `move $a2,$s0` before the case-5 func-ptr call; the target uses a2 directly (no move). (3) Consequently the jump table entry for case 6 (D_80347514+0x14) is 0x80316E94 vs ROM 0x80316E8C (8 bytes too long in case 5 block). Next step: fix the frame first (try sp38/sp78 declared as struct or f32[16] with sp30/sp34 declared after them, or a 0x18 smaller block below), then the a2 move may disappear.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796652482.388751,
-  "score_before": 363,
-  "score_after": 363,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b27f8900e06cad037d2f64b4bd0c6d642f48045631026032638ce3977aa1e1f8"
- },
- {
   "function": "func_8031172C",
   "text": "Near match, not exact (score 72, 99.6%). Best rev 129664e0629d6fd82333 compiles cleanly. Only remaining diff is the stack layout: target frame 0x80 with sp3C mtx array at 0x3C..0x7B; ours frame 0x98 with the array at 0x58 (0x18 extra below it, args spilled at 0xa0 vs target 0x88). Declaration-order variants (sp3C first/middle/last) all stayed at 72. Next step: try a different scalar set above/below the array (e.g. remove temp_v0_2..4 declarations by inlining the func_8021BA90 result into the stores, or declare var_s0/var_s1 as the loop pointers after the array), since the extra 0x18 bytes sit between the register saves (0x14-0x2C) and the array.",
   "by": "api-claude-haiku-5-5-20",
@@ -21465,15 +21456,6 @@
   "score_after": 9393
  },
  {
-  "function": "func_80316CBC",
-  "text": "Not matched. Current baseline rev bcbcc12e1d9d scores 363 (rechecked). Six local repair variants (record view struct, signedness, declaration order, call arity, pointer-local merge, unsigned switch) all stayed at 363 or worsened (621); the arity/cast variant (4) changed the frame. The remaining gap is the stack frame: target addiu sp,-0xC0 vs ours -0x58 (sp78 and sp38 should be arrays, per the earlier handoff, e.g. s32 sp78[16] / sp38[16]). Next step: make sp78 and sp38 s32[16] arrays (passed to func_802CF9F8 by address and to the function-pointer call with the array pointer), keep sp30/sp34 as f32, then check the frame and the case-5 operand order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695920.379536,
-  "score_before": 363,
-  "score_after": 363,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b27f8900e06cad037d2f64b4bd0c6d642f48045631026032638ce3977aa1e1f8"
- },
- {
   "function": "func_8031172C",
   "text": "Best saved C (rev cfbd44942b64, score 60) has only 2 reordered rows left: the target has `move $s0,$s4` at a different position than ours (ours emits it right after the second block's `var_s1 = arg5` setup; the target's `move $s0,$s4` sits before `addiu $s2,$sp,0x3c`). Judged this session: declaration order of sp3C vs temp_v0/var_s3 (62, 62, 62, 72); moving the var_s0 assignment inside the second if (60 equal; 180 worse); swapping var_s0/var_s1 order (not run as a separate best). Stack frame remains the other gap per earlier handoff (target 0x80, ours 0x98). Next step: try moving `var_s0 = arg0;` into the first if-block (before the first loop) or reordering the first loop's `var_s1 = arg1; var_s0 = arg0;` pair, and check the frame with sp3C as s32[16] placed after var_s0.",
   "by": "api-claude-haiku-5-5-20",
@@ -29460,14 +29442,6 @@
   "created_at": 1796789196.270528,
   "score_before": 9393,
   "score_after": 9393
- },
- {
-  "function": "func_80316CBC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (context budget nearly used). Per the earlier handoff, the best is score 13 at rev cacba030fcfea553d116 (9-case switch, jump table at D_80347514, sp78[16] and sp38[16] as s32 arrays passed by address to func_802CF9F8/func_80318350). Start from that revision via get_candidate(base=\"saved_best\") rather than the machine draft (which has a wrong arg count for func_8022A0D0 and an M2C_UNK-typed pointer). Remaining gap: frame target 0xC0 vs ours 0x58 at the old revision; check the newer revision's frame first. Next step: confirm the 0xC0 frame by adding the two 16-element arrays and the case-5 temporaries, then compare the case-5 float chain.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789208.717119,
-  "score_before": 13,
-  "score_after": 13
  },
  {
   "function": "func_8031172C",
@@ -38515,14 +38489,6 @@
   "score_after": 9393
  },
  {
-  "function": "func_80316CBC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; stopping for session capacity. Best is score 13 at rev cacba030fcfea553d116 (per earlier handoff; recover with get_candidate(base=\"saved_best\") and check history). The machine draft here has compile errors (func_8022A0D0 called with 4 args in the case-5 branch, M2C field macros, the do-while(0) wrapper). Next step: start from the score-13 revision, verify the frame (target addiu sp,-0xC0 vs ours -0x58 per the other handoff), and make sp78[16] and sp38[16] s32 arrays passed by address.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815688.248765,
-  "score_before": 13,
-  "score_after": 13
- },
- {
   "function": "func_8031172C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further; stopping for session capacity. Best is score 60 at rev cfbd44942b64a9000bae (get_candidate base=saved_best). Only two reordered rows remain: the target emits `move $s0,$s4` before `addiu $s2,$sp,0x3c`, while the candidate emits it after the second block's `var_s1 = arg5` setup. Prior tries (declaration order, moving the var_s0 assignment into the second if) gave 60-72. Next step: try expressing the second loop's var_s0 init as a separate statement placed before the sp3C address use (or reorder the two `var_s1 =` / `var_s0 =` assignments) and check with compile_variants.",
   "by": "api-claude-haiku-5-5-20",
@@ -47264,5 +47230,64 @@
   "created_at": 1796852230.2272298,
   "score_before": 15,
   "score_after": 15
+ },
+ {
+  "function": "func_80316CBC",
+  "text": "Near match, not exact (score 363, 98%). Best rev cacba030fcfea553d116 (switch with 9 cases, jump table at D_80347514; func_8022A0D0 / func_802D0154 constant calls; case 5 does func-pointer call + sqrt-like func_803003A4 calls). Fixed so far: sp78[16] and sp38[16] s32 arrays (both passed by address to func_802CF9F8/func_80318350 path), the func-pointer call in case 5 is f(obj, 0, arg2) (a2 is passed through unchanged in target). Remaining differences: (1) frame 0xD0 vs target 0xC0: target arrays sit at 0x38 and 0x78 (sp30/sp34 at 0x30/0x34 directly under sp38), ours at 0x50 and 0x90, so there is an extra 0x18 of locals/spills below; reordering declarations (arrays before/after sp30/sp34) did not change it. (2) Compiler emits `move $a2,$s0` before the case-5 func-ptr call; the target uses a2 directly (no move). (3) Consequently the jump table entry for case 6 (D_80347514+0x14) is 0x80316E94 vs ROM 0x80316E8C (8 bytes too long in case 5 block). Next step: fix the frame first (try sp38/sp78 declared as struct or f32[16] with sp30/sp34 declared after them, or a 0x18 smaller block below), then the a2 move may disappear.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796652482.388751,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b27f8900e06cad037d2f64b4bd0c6d642f48045631026032638ce3977aa1e1f8"
+ },
+ {
+  "function": "func_80316CBC",
+  "text": "Not matched. Current baseline rev bcbcc12e1d9d scores 363 (rechecked). Six local repair variants (record view struct, signedness, declaration order, call arity, pointer-local merge, unsigned switch) all stayed at 363 or worsened (621); the arity/cast variant (4) changed the frame. The remaining gap is the stack frame: target addiu sp,-0xC0 vs ours -0x58 (sp78 and sp38 should be arrays, per the earlier handoff, e.g. s32 sp78[16] / sp38[16]). Next step: make sp78 and sp38 s32[16] arrays (passed to func_802CF9F8 by address and to the function-pointer call with the array pointer), keep sp30/sp34 as f32, then check the frame and the case-5 operand order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695920.379536,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b27f8900e06cad037d2f64b4bd0c6d642f48045631026032638ce3977aa1e1f8"
+ },
+ {
+  "function": "func_80316CBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (context budget nearly used). Per the earlier handoff, the best is score 13 at rev cacba030fcfea553d116 (9-case switch, jump table at D_80347514, sp78[16] and sp38[16] as s32 arrays passed by address to func_802CF9F8/func_80318350). Start from that revision via get_candidate(base=\"saved_best\") rather than the machine draft (which has a wrong arg count for func_8022A0D0 and an M2C_UNK-typed pointer). Remaining gap: frame target 0xC0 vs ours 0x58 at the old revision; check the newer revision's frame first. Next step: confirm the 0xC0 frame by adding the two 16-element arrays and the case-5 temporaries, then compare the case-5 float chain.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789208.717119,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_80316CBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; stopping for session capacity. Best is score 13 at rev cacba030fcfea553d116 (per earlier handoff; recover with get_candidate(base=\"saved_best\") and check history). The machine draft here has compile errors (func_8022A0D0 called with 4 args in the case-5 branch, M2C field macros, the do-while(0) wrapper). Next step: start from the score-13 revision, verify the frame (target addiu sp,-0xC0 vs ours -0x58 per the other handoff), and make sp78[16] and sp38[16] s32 arrays passed by address.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815688.248765,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_80316CBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session budget nearly used. Start from the best revision (score 13, cacba030fcfea553d116 via get_candidate(base=\"saved_best\")), not this m2c draft (it has compile errors: 4-arg call to func_8022A0D0 in case 5, M2C field macros, do-while(0) wrapper). Next step: verify case 9's 9-case switch jump table at D_80347514 and the sp78/sp38 arrays passed by address to func_802CF9F8/func_80318350.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844520.921119,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_80316CBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released for session capacity. Start from the saved best (score 13 at rev cacba030fcfea553d116, get_candidate(base=\"saved_best\")), not this m2c draft, which has compile errors (func_8022A0D0 called with 4 args in case 5, M2C field macros, do-while(0) wrapper). Next step: verify case 9's 9-case switch jump table against the target and rewrite the draft as plain C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855964.888436,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_80316CBC",
+  "text": "Best current: score 63 at rev 7dd8fe458f54c48cbe90 (sp78/sp38 as s32[16] arrays, floats sp34/sp30 declared before them). Saved-best 13 is the m2c draft and does not compile cleanly; the clean rewrite above (no do-while, typed field access via *(T*)((s8*)p+off)) is the better base. Remaining: frame 0xC8 vs target 0xC0. Target layout: floats sp30/sp34 at 0x30/0x34, arrays at 0x38 and 0x78 (0x40 apart, sp38 lower), ra at 0xBC. Ours: arrays and floats both shifted, with 8 extra bytes. Tried without change: float-first vs array-first order, u8[0x40] / f64[8] / s32[8] arrays, an extra s8 pad[8]; removing case 9 or the case-5 tail makes the frame differ further. Case 5 also has v0/v1 swapped (target lw v1,0xc(a3); lw v0,0xd8(v1)). Next step: pick the register order with the nested-deref CSE trick (declare the second pointer first, with an inline nested dereference, then the first pointer), then re-check the frame with the arrays as u8 sp38[0x40]/sp78[0x40] passed as (s32*) casts.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871086.157027,
+  "score_before": 13,
+  "score_after": 13,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b27f8900e06cad037d2f64b4bd0c6d642f48045631026032638ce3977aa1e1f8"
  }
 ]
