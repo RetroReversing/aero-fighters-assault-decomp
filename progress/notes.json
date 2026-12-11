@@ -6214,14 +6214,6 @@
   "score_after": 700
  },
  {
-  "function": "func_8022BBAC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1395 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3337 under its own settings (the saved C: 227); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473600.482225,
-  "score_before": 227,
-  "score_after": 1395
- },
- {
   "function": "func_802AB584",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1435 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2017 under its own settings (the saved C: 235); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7496,15 +7488,6 @@
   "score_before": 30,
   "score_after": 0,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ffe773e69053a15fc2eb759a6de7172bd5b14b5af69cec80dec93900160c452"
- },
- {
-  "function": "func_8022BBAC",
-  "text": "Best 227 at revision af2895a8a7a3152d2876 (saved_best). Target: beq a0,a1 outer exit first; a1=arg1-arg0 computed (subu) before count check and unused after; a2 holds copy of arg1 (move a2,a1) live across the call, spilled to 0x1c(sp); arg0 spilled to 0x18(sp). Count check slti t6<0x14 with bnel to .L8022BBF0. Mine: move a2,a0 (wrong copy) and stack slots swapped. Tried: moving temp_a1 subtraction after count check (227 equal), temp_a1 after call (247/360), temp_a2 copy of arg1 (compile errors/227). Fresh compile of the plain rewrite scored 247. Next step: introduce an explicit s32 copy of arg1 as the first statement inside the if so IDO keeps arg1 in a2 across the call, and move the subtraction before the count test; keep D_80275E74++ after the two stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796612959.2046971,
-  "score_before": 227,
-  "score_after": 227,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9bbabcb913c5d8b6ea3a03e648d894353403b1a3113c988959a61b4794c8bbaf"
  },
  {
   "function": "func_803140D8",
@@ -18887,14 +18870,6 @@
   "score_after": 135
  },
  {
-  "function": "func_8022BBAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending the session; no compile run). Saved best rev af2895a8a7a3152d2876 (227). Start from the handoff: target has outer beq a0,a1 exit first, a2 = copy of arg1 live across the call (spilled to 0x1c(sp)), arg0 spilled to 0x18(sp); count check slti t6 < 0x14 with bnel. Next step: rewrite with arg1 copied into a second local before the count check and confirm spill slots; the draft's ido-7.1 -O3 probe scored 1395, so keep -O2 settings.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796688364.141355,
-  "score_before": 177,
-  "score_after": 177
- },
- {
   "function": "func_80221B2C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending; no compile run). Best rev 481ba45ad998f55adebe (290). Target frame 0xC8 with dst at 0..0x40, ra 0x44, sp48 at 0x48, sp88 at 0x88; ours has frame 0xD8. Next step: make the three Blk locals sized/ordered to match the 0xC8 frame (declare sp88 first or drop dst in favour of direct copy) and recheck the sp48/sp88 offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -22391,15 +22366,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d05edd440af5c23ba7684d7fbec8513378923aefe2e1beb836158fe1eb69042"
  },
  {
-  "function": "func_8022BBAC",
-  "text": "Not matched; saved best stays 177 (saved_best). Found the call bug in the saved C: the ROM calls func_80231A24(D_80254198, arg1-arg0) (lui a0 string, a1 = subu result computed before the count check), not func_80231A24(arg0, D_80254198). Tried rewrite with temp_a1 = arg1-arg0 hoisted before the check and p[0]=arg0; p[1]=arg1 store via pointer: 495 (ours copies arg0 into a2 with an extra move and uses a3 for arg1 copy; target has move a2,a1 and spills a0 to 0x18(sp), a2 to 0x1c(sp) live across the call). Next step: keep arg1 in a named local copy (s32 a2 = arg1 used for the store and the sw spill of arg0 and arg1) and check whether the ROM's extra spill of arg1 at 0x1c(sp) needs the copy declared before the if.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697606.821984,
-  "score_before": 177,
-  "score_after": 177,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9bbabcb913c5d8b6ea3a03e648d894353403b1a3113c988959a61b4794c8bbaf"
- },
- {
   "function": "func_80221B2C",
   "text": "Still 290 (frame-only mismatch). Declaring the locals sp88, sp48, dst in reverse order gives the same 290: frame 0xD8, sp48 at 0x58, sp88 at 0x98, dst at 0x18, ra at 0x14, outgoing args at 0. The ROM frame is 0xC8 with dst at 0..0x40, ra at 0x44, sp48 at 0x48, sp88 at 0x88, and the a0-a3 reload from 0..0xC, so the 16-byte outgoing area appears to be absent and the struct copy lands at the bottom. Untested next step: try a single 0x40-byte dst local with sp48 and sp88 declared as s32 arrays of 16, or move the copy to a plain 4-word loop with dst declared before arg copies; or try_local_repairs spill_normalization/stack_padding.",
   "by": "api-claude-haiku-5-5-20",
@@ -23255,15 +23221,6 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0cc78c0de89e7555836e386f521bbb9efd8ecea2e96c8170ca190401477c9419"
- },
- {
-  "function": "func_8022BBAC",
-  "text": "Not matched. Target: beq a0,a1 -> return with delay slot `or a2,a1`; then lui a3/addiu a3 = &D_80275E74, lw t6 (count), subu a1=a2-a0, slti, bnel (count<0x14 -> BBF0) with delay `sw a0,0x18(sp)`; fallthrough (count>=0x14) calls func_80231A24(D_80254198, arg1-arg0, arg1, &D_80275E74) and returns. BBF0: jal func_8022B2F4 with delay sw a2,0x1c; then store arg0 at [v1+0], arg1 at [v1+4], count++. Best attempts this session: 1130-1190 range. Problems: (1) IDO places `sw a0` spill at function entry in my C, target places it only in the bnel delay slot; (2) my C puts `move a2,a1` after the arg0!=arg1 test instead of in the beq delay slot; (3) the 'if (count<0x14){...}else{call}' form scores 1645. Saved_best (177) has a wrong call signature (func_80231A24(arg0, D_80254198)); the correct call is func_80231A24(D_80254198, arg1-arg0, arg1, &D_80275E74) with count check first. Next step: try a version where arg1 is copied into a local declared at the top and the count is loaded into a local before the arg0!=arg1 test (so the lw t6 precedes the branch), or try try_local_repairs(scalar_storage_reuse) on the correct-call version.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766109.6231942,
-  "score_before": 177,
-  "score_after": 177,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9bbabcb913c5d8b6ea3a03e648d894353403b1a3113c988959a61b4794c8bbaf"
  },
  {
   "function": "func_80221B2C",
@@ -27030,15 +26987,6 @@
   "score_before": 375,
   "score_after": 375,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
- },
- {
-  "function": "func_8022BBAC",
-  "text": "Not matched. Target: addiu sp; sw ra; beq a0,a1 -> ret, delay `or a2,a1` (arg1 copied to a2 before compare); lui a3/addiu a3=&D_80275E74; lw t6 count; subu a1=a2-a0; slti; bnel (count<0x14 -> BBF0) delay sw a0,0x18(sp); fallthrough: lui a0/addiu a0 = D_80254198, jal func_80231A24 (args: string, arg1-arg0), b ret. BBF0: jal func_8022B2F4 delay sw a2,0x1c; reload a0 from 0x18, a2 from 0x1c; if v0: count*8+D_80275ED0 store a0 at +0, a2 at +4, count++.\nJudged this session: saved best (177) has func_80231A24(arg0, D_80254198) wrong arg order. Variant with temp_a2 = arg1 declared at top and `if (arg0 != temp_a2)`, `func_80231A24(D_80254198, temp_a1)` scores 525 (best of this session), with only extra `move $a3,$a0` at the start (compiler copies arg0 into a3, target has none) and then reg/order diffs. Variants with if(count<0x14) restructured (1065) or temp copied inside the if (510) were worse. Swapping the store order or the compare operand order: 530/540, worse.\nNext step: find how to stop IDO copying arg0 (e.g. make arg0 not feed a copy: store arg0 via a separate temp declared after the if, or make count compare first with `if (D_80275E74 < 0x14)` and else-branch call), then fix the sw order to 0x18/0x1c spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796779927.491467,
-  "score_before": 177,
-  "score_after": 177,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9bbabcb913c5d8b6ea3a03e648d894353403b1a3113c988959a61b4794c8bbaf"
  },
  {
   "function": "func_80221B2C",
@@ -47017,5 +46965,97 @@
   "created_at": 1796959650.6517382,
   "score_before": 12,
   "score_after": 12
+ },
+ {
+  "function": "func_8022BBAC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1395 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3337 under its own settings (the saved C: 227); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473600.482225,
+  "score_before": 227,
+  "score_after": 1395
+ },
+ {
+  "function": "func_8022BBAC",
+  "text": "Best 227 at revision af2895a8a7a3152d2876 (saved_best). Target: beq a0,a1 outer exit first; a1=arg1-arg0 computed (subu) before count check and unused after; a2 holds copy of arg1 (move a2,a1) live across the call, spilled to 0x1c(sp); arg0 spilled to 0x18(sp). Count check slti t6<0x14 with bnel to .L8022BBF0. Mine: move a2,a0 (wrong copy) and stack slots swapped. Tried: moving temp_a1 subtraction after count check (227 equal), temp_a1 after call (247/360), temp_a2 copy of arg1 (compile errors/227). Fresh compile of the plain rewrite scored 247. Next step: introduce an explicit s32 copy of arg1 as the first statement inside the if so IDO keeps arg1 in a2 across the call, and move the subtraction before the count test; keep D_80275E74++ after the two stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796612959.2046971,
+  "score_before": 227,
+  "score_after": 227,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9bbabcb913c5d8b6ea3a03e648d894353403b1a3113c988959a61b4794c8bbaf"
+ },
+ {
+  "function": "func_8022BBAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending the session; no compile run). Saved best rev af2895a8a7a3152d2876 (227). Start from the handoff: target has outer beq a0,a1 exit first, a2 = copy of arg1 live across the call (spilled to 0x1c(sp)), arg0 spilled to 0x18(sp); count check slti t6 < 0x14 with bnel. Next step: rewrite with arg1 copied into a second local before the count check and confirm spill slots; the draft's ido-7.1 -O3 probe scored 1395, so keep -O2 settings.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688364.141355,
+  "score_before": 177,
+  "score_after": 177
+ },
+ {
+  "function": "func_8022BBAC",
+  "text": "Not matched; saved best stays 177 (saved_best). Found the call bug in the saved C: the ROM calls func_80231A24(D_80254198, arg1-arg0) (lui a0 string, a1 = subu result computed before the count check), not func_80231A24(arg0, D_80254198). Tried rewrite with temp_a1 = arg1-arg0 hoisted before the check and p[0]=arg0; p[1]=arg1 store via pointer: 495 (ours copies arg0 into a2 with an extra move and uses a3 for arg1 copy; target has move a2,a1 and spills a0 to 0x18(sp), a2 to 0x1c(sp) live across the call). Next step: keep arg1 in a named local copy (s32 a2 = arg1 used for the store and the sw spill of arg0 and arg1) and check whether the ROM's extra spill of arg1 at 0x1c(sp) needs the copy declared before the if.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697606.821984,
+  "score_before": 177,
+  "score_after": 177,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9bbabcb913c5d8b6ea3a03e648d894353403b1a3113c988959a61b4794c8bbaf"
+ },
+ {
+  "function": "func_8022BBAC",
+  "text": "Not matched. Target: beq a0,a1 -> return with delay slot `or a2,a1`; then lui a3/addiu a3 = &D_80275E74, lw t6 (count), subu a1=a2-a0, slti, bnel (count<0x14 -> BBF0) with delay `sw a0,0x18(sp)`; fallthrough (count>=0x14) calls func_80231A24(D_80254198, arg1-arg0, arg1, &D_80275E74) and returns. BBF0: jal func_8022B2F4 with delay sw a2,0x1c; then store arg0 at [v1+0], arg1 at [v1+4], count++. Best attempts this session: 1130-1190 range. Problems: (1) IDO places `sw a0` spill at function entry in my C, target places it only in the bnel delay slot; (2) my C puts `move a2,a1` after the arg0!=arg1 test instead of in the beq delay slot; (3) the 'if (count<0x14){...}else{call}' form scores 1645. Saved_best (177) has a wrong call signature (func_80231A24(arg0, D_80254198)); the correct call is func_80231A24(D_80254198, arg1-arg0, arg1, &D_80275E74) with count check first. Next step: try a version where arg1 is copied into a local declared at the top and the count is loaded into a local before the arg0!=arg1 test (so the lw t6 precedes the branch), or try try_local_repairs(scalar_storage_reuse) on the correct-call version.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766109.6231942,
+  "score_before": 177,
+  "score_after": 177,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9bbabcb913c5d8b6ea3a03e648d894353403b1a3113c988959a61b4794c8bbaf"
+ },
+ {
+  "function": "func_8022BBAC",
+  "text": "Not matched. Target: addiu sp; sw ra; beq a0,a1 -> ret, delay `or a2,a1` (arg1 copied to a2 before compare); lui a3/addiu a3=&D_80275E74; lw t6 count; subu a1=a2-a0; slti; bnel (count<0x14 -> BBF0) delay sw a0,0x18(sp); fallthrough: lui a0/addiu a0 = D_80254198, jal func_80231A24 (args: string, arg1-arg0), b ret. BBF0: jal func_8022B2F4 delay sw a2,0x1c; reload a0 from 0x18, a2 from 0x1c; if v0: count*8+D_80275ED0 store a0 at +0, a2 at +4, count++.\nJudged this session: saved best (177) has func_80231A24(arg0, D_80254198) wrong arg order. Variant with temp_a2 = arg1 declared at top and `if (arg0 != temp_a2)`, `func_80231A24(D_80254198, temp_a1)` scores 525 (best of this session), with only extra `move $a3,$a0` at the start (compiler copies arg0 into a3, target has none) and then reg/order diffs. Variants with if(count<0x14) restructured (1065) or temp copied inside the if (510) were worse. Swapping the store order or the compare operand order: 530/540, worse.\nNext step: find how to stop IDO copying arg0 (e.g. make arg0 not feed a copy: store arg0 via a separate temp declared after the if, or make count compare first with `if (D_80275E74 < 0x14)` and else-branch call), then fix the sw order to 0x18/0x1c spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796779927.491467,
+  "score_before": 177,
+  "score_after": 177,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9bbabcb913c5d8b6ea3a03e648d894353403b1a3113c988959a61b4794c8bbaf"
+ },
+ {
+  "function": "func_8022BBAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 177 stands. Next step: stop IDO copying arg0 (store arg0 via a temp declared after the if), and fix the sw order to the 0x18/0x1c spill as the handoff describes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828272.588492,
+  "score_before": 177,
+  "score_after": 177
+ },
+ {
+  "function": "func_8022BBAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 177 stands; the claim's C has a compile error (undefined D_80275E74 in the draft's own context; the candidate declares it as extern). Next step: start from the saved 177 revision, stop IDO copying arg0 (store through a temp declared after the if), then fix the sw ra / 0x18,0x1c spill order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835046.0776849,
+  "score_before": 177,
+  "score_after": 177
+ },
+ {
+  "function": "func_8022BBAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-budget session and not worked; no compile was run on it. Inherited draft fails to compile (undefined D_80275E74 and D_80254198 in the draft's context; the candidate's extern declarations are needed). Saved best 177 stands. Next step: start from saved revision fadf711926be85b10d4b, make the extern declarations compile, then address the arg0 copy and the sw ra/spill order per the inherited notes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839501.59241,
+  "score_before": 177,
+  "score_after": 177
+ },
+ {
+  "function": "func_8022BBAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (no compile; stopping for capacity). The inherited draft fails to compile (undefined D_80275E74 and D_80254198): the candidate's extern declarations are needed. Saved best 177 stands. Next step: start from the saved revision, make the externs real, then fix the arg1-to-a2 copy before the compare and the sw order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796994766.280491,
+  "score_before": 177,
+  "score_after": 177
+ },
+ {
+  "function": "func_8022BBAC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1395 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3337 under its own settings (the saved C: 177); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-51539610156",
+  "created_at": 1796995799.346445,
+  "score_before": 177,
+  "score_after": 1395
  }
 ]
