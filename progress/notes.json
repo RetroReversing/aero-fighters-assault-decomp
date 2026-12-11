@@ -7786,15 +7786,6 @@
   "score_after": 2976
  },
  {
-  "function": "func_80225424",
-  "text": "Best so far 350 (revision e1a431b001fbe1145ccc): saved-best source with `*((u16 *) arg0) = (u16) temp_v1;` in case 2. Frame, call and dispatch order are close. Remaining diff: compiler emits `andi $t4,$v0,0xff` (extra) in the case-1/8 area, and beq targets differ. Tried: u64 return with r>>32 split (score 1484, frame 0x28, worse); u8 case-1 variants (440/755, worse). Next step: rewrite case 1 as a separate store path using temp_v1 without cast chain, or split case 8 so v0 is only read in the case-8 arm; check whether the target uses beql to skip the sw v0 in the case-4 path.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796614042.5621839,
-  "score_before": 1465,
-  "score_after": 350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
- },
- {
   "function": "func_8029FCDC",
   "text": "Profile probe: this saved C scores 200 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (50 functions of this project were built with it), 4420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -18958,15 +18949,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
  },
  {
-  "function": "func_80225424",
-  "text": "Best 350 at rev e1a431b001fbe1145ccc (saved). Tried this session: case 1 as `*(u8*)arg0 = (u8)temp_v1` (rev 55edf70497dab36bf648) scores 440, worse: it emits sw/sb with $v0 where target stores $v1 for the sb, and the beq targets for case 1/2 are swapped (target: beq a2,1 -> sb v1 block at 0x70; beq a2,2 -> sh; beq a2,4 -> sw v1; beq a2,8 -> sw v0 then sw v1 at +4). Remaining: target stores temp_v1 in cases 1,2,4 and temp_v0 only in case 8 first word; the compiler picks v0 for the narrow stores. Next step: reorder the switch cases to 1,2,4,8 in source order (the target's branch chain is in that order) and keep temp_v1 as the value for cases 1/2/4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689350.016734,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
- },
- {
   "function": "func_8022A848",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context nearly used). Handoff from previous agent stands: an ortho-matrix builder like func_8022A784 (twin). Arg1..arg3 arrive in a1..a3 as float bits; arg4 is on the stack. Next step: compile the saved-best f32-parameter version first and check the register used for arg2 (mtc1 a2 -> f14) before changing the store order.",
   "by": "api-claude-haiku-5-5-20",
@@ -22291,15 +22273,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
  },
  {
-  "function": "func_80225424",
-  "text": "No improvement this session. Saved best 350 (rev e1a431b001fbe1145ccc) remains. Tried case 1 as `*((u8 *) arg0) = (u8) temp_v1;` (rev 55edf70497dab36bf648): 440, worse, branch targets still differ (target beq a2,1 -> 0x70, ours 0x80). Next step: from the saved best, restructure the switch so the beq chain order matches the target (case 1 block first in the delay-slot layout), or test the 8-case store order with compile_patch on the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697731.477962,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
- },
- {
   "function": "func_8022A848",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session capacity. Saved best (1372, f32-parameter ortho-matrix form) unchanged. Next step: compile the saved best unchanged and check the arg2 register (mtc1 a2 -> f14) before changing the f32 parameter types; the candidate source above has leftover dummy do/while and goto lines that should be removed first.",
   "by": "api-claude-haiku-5-5-20",
@@ -23141,14 +23114,6 @@
   "created_at": 1796766452.680053,
   "score_before": 723,
   "score_after": 723
- },
- {
-  "function": "func_80225424",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session context budget nearly used. Saved best 350 (rev e1a431b001fbe1145ccc). Next step: restructure the switch so the beq chain order matches target (case 1 block first), per the prior handoff; the case-1 `(u8)` store variant scored 440.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766456.474588,
-  "score_before": 350,
-  "score_after": 350
  },
  {
   "function": "func_8022A848",
@@ -26928,15 +26893,6 @@
   "score_before": 723,
   "score_after": 723,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
- },
- {
-  "function": "func_80225424",
-  "text": "Best score 30 (99.4%), rev 92c50d27885779c83575. Only remaining diff: register allocation. Target stores the low word (case 1/2/4 and case 8 at +4) from $v1 and the case-8 high word from $v0; ours uses $v0 for all stores and $t0 for the arg1 load (target $t1). Tried: u64 return of func_8022B5E0 with temp_v0=(u32)(ret>>32), temp_v1=(u32)ret -> 3399 (frame grows to 0x30 with s1/s2 spills, args reshuffled); u32 temp_v1=(u32)temp_ret -> 35; swapping temp declaration/assignment order -> 30 (no change). Switch case order in source is irrelevant (IDO sorts). Next step: find a formulation where the call result's low word is a distinct virtual reg from the high word without changing the 32-bit return signature (e.g. a separate u64 local with a second call-result copy), or try_local_repairs on rev 92c50d27885779c83575 with target_constant/scratch_role_reuse families.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780775.194685,
-  "score_before": 350,
-  "score_after": 30,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
  },
  {
   "function": "func_8022A848",
@@ -34925,15 +34881,6 @@
   "score_after": 723
  },
  {
-  "function": "func_80225424",
-  "text": "Saved best 30 at rev 92c50d27885779c83575 (one register row left: the low-word store of the case 1/2/4 arms and the case-8 low word use $v1 in target, $v0 in ours). try_local_repairs this session (signedness, declaration_order, branch_orientation, unsigned_switch; 4 trials): all 30 or worse (branch_orientation 1655). Next step: in the saved best, make the case-8 high word the only $v0 user by naming the shifted temp: `temp_v1 = (u32)ret` declared after `temp_v0`, or assign the low word from a separate u32 local `lo` before the switch, and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806015.764268,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
- },
- {
   "function": "func_802B01E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (ending for context budget). Saved best 997/1002 under the function's profile; the ido-5.3 profile trial recorded 608 for the brief C. Blocker: frame 0x38 in target vs 0x40 ours; sp8 copy loop shape (lui t6 base, precomputed end pointer t9=t6+0x30, pointer bumps by 0xC). An explicit end-pointer variable gave 4581 (worse). Next step: try_compiler(function=\"func_802B01E0\", compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the brief C first; if exact, suggest() it; otherwise write the copy as a fixed-count loop over `Tri` with the array declared as `Tri sp8[4]` before `Tri *src` to shrink the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -35237,15 +35184,6 @@
   "score_before": 723,
   "score_after": 723,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
- },
- {
-  "function": "func_80225424",
-  "text": "Still best 30 (rev 92c50d27885779c83575); only register allocation differs: target stores the low word (sb/sh/sw of cases 1/2/4 and the case-8 +4 word) from $v1 and the case-8 high word from $v0; ours uses $v0 for the low-word stores. This session: try_local_repairs 6 families (all 30 or 1806); compile_variants: temp_v1=(u32)temp_ret without the u64 cast -> 35; no-op temp copy -> 30. Earlier: u64 return with high/low split -> 3399 (frame growth). Next step: keep the u64 cast path but store with the return's low word as a separate temp declared before temp_v0 (creation-order swap), e.g. declare temp_v1 first, then temp_v0 = (u32)(ret>>32).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806945.113406,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
  },
  {
   "function": "__osPackRequestData",
@@ -47338,5 +47276,102 @@
   "created_at": 1796852223.527425,
   "score_before": 15,
   "score_after": 15
+ },
+ {
+  "function": "func_80225424",
+  "text": "Best so far 350 (revision e1a431b001fbe1145ccc): saved-best source with `*((u16 *) arg0) = (u16) temp_v1;` in case 2. Frame, call and dispatch order are close. Remaining diff: compiler emits `andi $t4,$v0,0xff` (extra) in the case-1/8 area, and beq targets differ. Tried: u64 return with r>>32 split (score 1484, frame 0x28, worse); u8 case-1 variants (440/755, worse). Next step: rewrite case 1 as a separate store path using temp_v1 without cast chain, or split case 8 so v0 is only read in the case-8 arm; check whether the target uses beql to skip the sw v0 in the case-4 path.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796614042.5621839,
+  "score_before": 1465,
+  "score_after": 350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
+ },
+ {
+  "function": "func_80225424",
+  "text": "Best 350 at rev e1a431b001fbe1145ccc (saved). Tried this session: case 1 as `*(u8*)arg0 = (u8)temp_v1` (rev 55edf70497dab36bf648) scores 440, worse: it emits sw/sb with $v0 where target stores $v1 for the sb, and the beq targets for case 1/2 are swapped (target: beq a2,1 -> sb v1 block at 0x70; beq a2,2 -> sh; beq a2,4 -> sw v1; beq a2,8 -> sw v0 then sw v1 at +4). Remaining: target stores temp_v1 in cases 1,2,4 and temp_v0 only in case 8 first word; the compiler picks v0 for the narrow stores. Next step: reorder the switch cases to 1,2,4,8 in source order (the target's branch chain is in that order) and keep temp_v1 as the value for cases 1/2/4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689350.016734,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
+ },
+ {
+  "function": "func_80225424",
+  "text": "No improvement this session. Saved best 350 (rev e1a431b001fbe1145ccc) remains. Tried case 1 as `*((u8 *) arg0) = (u8) temp_v1;` (rev 55edf70497dab36bf648): 440, worse, branch targets still differ (target beq a2,1 -> 0x70, ours 0x80). Next step: from the saved best, restructure the switch so the beq chain order matches the target (case 1 block first in the delay-slot layout), or test the 8-case store order with compile_patch on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697731.477962,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
+ },
+ {
+  "function": "func_80225424",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session context budget nearly used. Saved best 350 (rev e1a431b001fbe1145ccc). Next step: restructure the switch so the beq chain order matches target (case 1 block first), per the prior handoff; the case-1 `(u8)` store variant scored 440.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766456.474588,
+  "score_before": 350,
+  "score_after": 350
+ },
+ {
+  "function": "func_80225424",
+  "text": "Best score 30 (99.4%), rev 92c50d27885779c83575. Only remaining diff: register allocation. Target stores the low word (case 1/2/4 and case 8 at +4) from $v1 and the case-8 high word from $v0; ours uses $v0 for all stores and $t0 for the arg1 load (target $t1). Tried: u64 return of func_8022B5E0 with temp_v0=(u32)(ret>>32), temp_v1=(u32)ret -> 3399 (frame grows to 0x30 with s1/s2 spills, args reshuffled); u32 temp_v1=(u32)temp_ret -> 35; swapping temp declaration/assignment order -> 30 (no change). Switch case order in source is irrelevant (IDO sorts). Next step: find a formulation where the call result's low word is a distinct virtual reg from the high word without changing the 32-bit return signature (e.g. a separate u64 local with a second call-result copy), or try_local_repairs on rev 92c50d27885779c83575 with target_constant/scratch_role_reuse families.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780775.194685,
+  "score_before": 350,
+  "score_after": 30,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
+ },
+ {
+  "function": "func_80225424",
+  "text": "Saved best 30 at rev 92c50d27885779c83575 (one register row left: the low-word store of the case 1/2/4 arms and the case-8 low word use $v1 in target, $v0 in ours). try_local_repairs this session (signedness, declaration_order, branch_orientation, unsigned_switch; 4 trials): all 30 or worse (branch_orientation 1655). Next step: in the saved best, make the case-8 high word the only $v0 user by naming the shifted temp: `temp_v1 = (u32)ret` declared after `temp_v0`, or assign the low word from a separate u32 local `lo` before the switch, and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806015.764268,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
+ },
+ {
+  "function": "func_80225424",
+  "text": "Still best 30 (rev 92c50d27885779c83575); only register allocation differs: target stores the low word (sb/sh/sw of cases 1/2/4 and the case-8 +4 word) from $v1 and the case-8 high word from $v0; ours uses $v0 for the low-word stores. This session: try_local_repairs 6 families (all 30 or 1806); compile_variants: temp_v1=(u32)temp_ret without the u64 cast -> 35; no-op temp copy -> 30. Earlier: u64 return with high/low split -> 3399 (frame growth). Next step: keep the u64 cast path but store with the return's low word as a separate temp declared before temp_v0 (creation-order swap), e.g. declare temp_v1 first, then temp_v0 = (u32)(ret>>32).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806945.113406,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
+ },
+ {
+  "function": "func_80225424",
+  "text": "Saved best remains 25 at rev e5fc646dff5566f00444 (u64 func_8022B5E0 decl). Remaining diff: case-8 arm low/high word registers (target stores high word v0 at +0 and low word v1 at +4, big-endian u64 return; ours emits sw $v1 at the beql delay slot). Tried this session: temp_v0=(u32)(temp_u64>>32) with a separate u64 temp: 3399 (IDO then allocates a different frame, 0x30 with s0-s2 saves and a restructured call) and a split-decl variant that compiled identically at 25. Next step: keep the 25 baseline's structure (temp_ret as u32 from the u64 call, plus the shift-based high word only in the case-8 arm) and try a single-line change to just the case-8 arm, e.g. (u32)(temp_u64>>32) inline there while keeping temp_v1 from the cast, rather than rewriting the whole temp layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828698.547491,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
+ },
+ {
+  "function": "func_80225424",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for budget. Inherited best 25 at e5fc646dff5566f00444. Remaining diff: in the case-8 arm and the other store arms, the low word is stored from $v1 and the high word from $v0 in the target, the reverse of ours. Tried by the previous agent: u64 temp split (3399), temp_v1 without the u64 cast (35), six local-repair families (30 or worse). Next step: try swapping which of temp_v0/temp_v1 holds the high word (declare the high-word temp after the low-word temp), keeping the u64 return.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835301.101182,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80225424",
+  "text": "Best stays 15 at fbeae665ac7348a3a64a (99.7%). Remaining diff only in case 8 arm (and the shared store arms): target stores v0 (high word) at +0 and v1 (low word) at +4; ours stores v1 at +0 and $zero at +4 because temp_ret=0 clobbers it. Tried this session: case 8 using temp_v1 at +4 (score 25), temp_v0 from (u64)>>32 with temp_v1 at +4 (3050), dropping temp_ret=0 (185). Next step: keep temp_v0 as the high word of the u64 return and make temp_v1 the low word computed in the case-8 arm only; or try try_local_repairs(scratch_role_reuse, parameter_carriers) on the 15 candidate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839786.506463,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
+ },
+ {
+  "function": "func_80225424",
+  "text": "Not matched; saved best stays 15 at fbeae665ac7348a3a64a. This session I tried a clean rewrite with a u64 temp and temp_v0=(u32)(temp>>32), temp_v1=(u32)temp, storing v0 at +0 and v1 at +4 in case 8. It scored 3399: the compiler spills arg0/arg1/arg2 into s0-s2 and grows the frame to 0x30 against the target's 0x20. Target keeps arg0 in $s0, arg1 in $s1 (beqz on the arg2<9 check, then move $a3,$a1 before lw $a0,($a1)), and loads arg2 back from 0x28($sp) after the call. The remaining difference in the best candidate is the case-8 store order (target stores the high word from $v0 at +0 and the low word from $v1 at +4). Next step: from the saved best, try structuring the call so arg2 is reloaded from a stack slot after func_8022B5E0 (e.g. keep arg2 live across the call via a local copy declared after the call), and avoid the temp_ret=0 clobber.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851006.659775,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
  }
 ]
