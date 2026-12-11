@@ -10864,14 +10864,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:20953b8dc246f52a599e619a3a1440c1c271cdecab77e9946f1b7a39d4a1353f"
  },
  {
-  "function": "func_802C4200",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not started. The machine draft is not compiled yet. Its callees use f32 arguments in int regs (func_802C47CC, func_8029F9FC: check the mtc1/mfc1 pattern). Next step: compile a clean C from the assembly with arg1 f32 and the sp7C[3] / sp44 copies, then measure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796653667.382036,
-  "score_before": 2810,
-  "score_after": 2810
- },
- {
   "function": "func_802C1A54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not started. Draft's callees are untyped (func_8031877C, func_802AEDD4, func_802AB668 need prototypes). Frame of 0x48 pattern and the sb/sw stores on 0xF9 and 0x18C are the first things to check against the asm. Next step: look at get_assembly from the start and write fresh C with prototypes.",
   "by": "api-claude-haiku-5-5-20",
@@ -21769,14 +21761,6 @@
   "score_after": 2760
  },
  {
-  "function": "func_802C4200",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Next step: compile a clean C from the assembly (arg1 as f32, sp7C[3] and sp44/sp40/sp3C copies), then fix the callee f32-in-int-register conventions for func_802C47CC and func_8029F9FC (mtc1/mfc1 pattern).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696313.69524,
-  "score_before": 53,
-  "score_after": 53
- },
- {
   "function": "func_802C1A54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Draft has untyped callees (func_8031877C, func_802AEDD4, func_802AB668, func_8029583C, func_802C5150) and a comparison of a pointer with an s32 that fails to compile. Next step: write prototypes with proper pointer returns, compile once, then check the stack frame (0x48) and the sb stores at 0xF9 and the s32 decrement at 0x18C.",
   "by": "api-claude-haiku-5-5-20",
@@ -29846,14 +29830,6 @@
   "created_at": 1796789567.818388,
   "score_before": 2760,
   "score_after": 2760
- },
- {
-  "function": "func_802C4200",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). The draft is uncompiled and has junk (a phantom __repair_field_0 wrapper, a phantom unsigned long long, arg0_in/arg0 split). Next step: write a clean C from the assembly with arg1 as f32, sp7C[3] and the sp44/sp40/sp3C copy block, pass the f32 values to func_802C47CC and func_8029F9FC as f32 (check mtc1/mfc1 in target), then compile once and fix the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789575.37991,
-  "score_before": 53,
-  "score_after": 53
  },
  {
   "function": "func_802C1A54",
@@ -38971,14 +38947,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:20953b8dc246f52a599e619a3a1440c1c271cdecab77e9946f1b7a39d4a1353f"
  },
  {
-  "function": "func_802C4200",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Shown draft is uncompiled and has junk (phantom __repair_field_0 wrapper, phantom unsigned long long, arg0_in/arg0 split). Next step: write clean C from the assembly with arg1 as f32, sp7C[3] and the sp44/sp40/sp3C copy block, then fix f32-in-int-register conventions for func_802C47CC and func_8029F9FC (mtc1/mfc1 pattern).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796816199.8618932,
-  "score_before": 53,
-  "score_after": 53
- },
- {
   "function": "func_802C1A54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Draft callees are untyped (func_8031877C, func_802AEDD4, func_802AB668, func_8029583C, func_802C5150 need prototypes; func_802AEDD4 returns a pointer). The NULL compares fail in the judge (use (void *)0 or typed compare). Next step: add proper prototypes, compile once, then check stack frame 0x48 and the sp3C/sp40/sp44 order; func_802C1660 (sibling, same unit) has the same callee family and may share the frame idioms.",
   "by": "api-claude-haiku-5-5-20",
@@ -46956,6 +46924,97 @@
   "text": "Saved best 12 at rev 8205f38aeb91b4d7825a (4 differing rows). This session: loop-end spelling variants (&sp54[3], byte-cast end pointer) still 12 with the same $t7 register; (sp54+3) cast forms -> 417; try_local_repairs pointer_walk/inline variants -> worse or compile errors; the sp44 walk rewrite -> 1101. Remaining: first loop end uses $t6 in target (addiu $t6,$sp,0x60; bne $s0,$t6) vs ours $t7, and the second-loop spill slot order (0x30 vs 0x3c). Next step: try to make the first loop's end pointer a separate local (e.g. `s32 *end = sp54 + 3;` declared before the switch) so the register allocator reuses a different temp; do not retry the cast spellings.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796875205.209276,
+  "score_before": 12,
+  "score_after": 12
+ },
+ {
+  "function": "func_802C4200",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not started. The machine draft is not compiled yet. Its callees use f32 arguments in int regs (func_802C47CC, func_8029F9FC: check the mtc1/mfc1 pattern). Next step: compile a clean C from the assembly with arg1 f32 and the sp7C[3] / sp44 copies, then measure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796653667.382036,
+  "score_before": 2810,
+  "score_after": 2810
+ },
+ {
+  "function": "func_802C4200",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Next step: compile a clean C from the assembly (arg1 as f32, sp7C[3] and sp44/sp40/sp3C copies), then fix the callee f32-in-int-register conventions for func_802C47CC and func_8029F9FC (mtc1/mfc1 pattern).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696313.69524,
+  "score_before": 53,
+  "score_after": 53
+ },
+ {
+  "function": "func_802C4200",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). The draft is uncompiled and has junk (a phantom __repair_field_0 wrapper, a phantom unsigned long long, arg0_in/arg0 split). Next step: write a clean C from the assembly with arg1 as f32, sp7C[3] and the sp44/sp40/sp3C copy block, pass the f32 values to func_802C47CC and func_8029F9FC as f32 (check mtc1/mfc1 in target), then compile once and fix the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789575.37991,
+  "score_before": 53,
+  "score_after": 53
+ },
+ {
+  "function": "func_802C4200",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Shown draft is uncompiled and has junk (phantom __repair_field_0 wrapper, phantom unsigned long long, arg0_in/arg0 split). Next step: write clean C from the assembly with arg1 as f32, sp7C[3] and the sp44/sp40/sp3C copy block, then fix f32-in-int-register conventions for func_802C47CC and func_8029F9FC (mtc1/mfc1 pattern).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796816199.8618932,
+  "score_before": 53,
+  "score_after": 53
+ },
+ {
+  "function": "func_802C4200",
+  "text": "Best 654 (rev cbdfd3644ca4defc0ccf). Frame 0xA8 and almost all of the body now match. Remaining: (1) the sp48 spill/local sits at 0x38 but target has 0x48 (sp4C at 0x4C is right). Declaring sp48 before/after sp4C, last, or first, did not move it; `volatile s32 sp48` changes codegen (1052). (2) Constant loads: target does lui 0x3f80 -> mtc1 $f0 for 1.0f and loads D_80341B18 into f2; ours loads 0.5f first. Layout needed unused dummy locals: `s32 gA4;` before sp_A0, `s32 g88[2];` between sp90 and sp7C, sp7C[3], sp4C[0x30] (sp4C is 0x30 not 0x28). Next step: find a declaration for sp48 that lands at 0x48, or inline the temp into the calls via a second temporary declared first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796845242.8747892,
+  "score_before": 12,
+  "score_after": 12,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:127cc37cc663dd9fe8b7dcdc5bd57cfb6fd41daf2482145a1ced86b9b0cc8309"
+ },
+ {
+  "function": "func_802C4200",
+  "text": "Best stays 12 (rev c691f90e08a17d5221ce). Frame size 0xA8 matches. Stack map of target: f32 sp3C/sp40/sp44 + s32 sp48 at 0x3C-0x48, sp4C[0x28] at 0x4C, sp7C[3] at 0x7C-0x87, an 8-byte gap at 0x88-0x8F, sp90[2] at 0x90, sp98[2] at 0x98, fA0 at 0xA0. Ours packs sp90 at 0x88 and puts sp44/sp3C at 0x94/0x9C. Tried this session (judged): sp7C[5] (13, frame 0xB0), sp7C[4] (26), extra f32 sp88 after sp7C (26), s32 sp88[2] after sp7C (19), s32 sp88[2] after sp90 (19ish), scalars moved after arrays (19-22). Next step: find a declaration that leaves an 8-byte hole between sp7C[3] and sp90 without changing frame size, or a different element type for the gap; also the constant-load order (lui 0x3f80 -> mtc1 for 1.0f first).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796856361.798697,
+  "score_before": 12,
+  "score_after": 12,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:127cc37cc663dd9fe8b7dcdc5bd57cfb6fd41daf2482145a1ced86b9b0cc8309"
+ },
+ {
+  "function": "func_802C4200",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (turn budget nearly used). Saved best 12 at rev c691f90e08a17d5221ce (frame 0xA8 matches). Remaining residual: target stores sp44/sp3C at 0x44/0x3C-area while ours place them at 0x94/0x9C; sp48 spill at 0x38 vs target 0x48; constant load order (lui 0x3f80 -> mtc1 for 1.0f before 0.5f). Next step: from rev c691f90e08a17d5221ce, declare the f32 sp3C/sp40/sp44 and s32 sp48 block directly after sp4C[0x28] (not before sp90/sp7C) so they land at 0x3C-0x48, and keep sp90/sp98 at 0x90/0x98.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871334.5635688,
+  "score_before": 12,
+  "score_after": 12
+ },
+ {
+  "function": "func_802C4200",
+  "text": "Best 12 at rev c691f90e08a17d5221ce; all 12 remaining diff rows are stack layout. Target has sp90[2] at 0x90, but the candidate puts it at 0x88 (sp7C[3] at 0x7C..0x87 leaves an 8-byte gap at 0x88..0x8F in the target). Tried this session on c691 (judged): padZ[2] between sp90 and sp7C (13 at padZ[1]; 19/29/26 for the other placements), u32 fA0 (12), s32 temp_v0_2 reorder (16), sp48_b1 split (29), temp_v0_gc (25/26). None beat 12. Next step: make the gap come from the frame struct (add a pad field so fA0 sits at 0xA0 and the 8-byte gap sits below sp90), or try sp7C declared as f32[5] with sp98/sp90 re-sized so the frame stays 0xA8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796956512.482114,
+  "score_before": 12,
+  "score_after": 12
+ },
+ {
+  "function": "func_802C4200",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached after func_802ECAD8 match). No compile performed. Saved best 12 at rev c691f90e08a17d5221ce; remaining diff is stack layout only (sp90[2] expected at 0x90, ours at 0x88; sp44/sp3C spill placement). Next step: from c691f90e, group sp7C/sp90 into a struct with explicit 8-byte gap, mirroring the union trick that fixed func_802ECAD8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796957644.191214,
+  "score_before": 12,
+  "score_after": 12
+ },
+ {
+  "function": "func_802C4200",
+  "text": "Saved best remains 12 at c691f90e08a17d5221ce (all diffs are stack layout). A plain rewrite with no padding structs (char sp4C, separate f32 arrays, u8* arg0) scored 347 at 8399c0bf: frame 0xA8 vs target, sp90/sp7C/sp98 placed at different offsets. Not pursued further this session. Next step: from saved best c691f90e, keep the pad-struct layout and only shift sp90 to 0x90 (the target has an 8-byte gap between sp7C[3] and sp90[2]); try padding before sp90 instead of after.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796958674.758532,
+  "score_before": 12,
+  "score_after": 12,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:127cc37cc663dd9fe8b7dcdc5bd57cfb6fd41daf2482145a1ced86b9b0cc8309"
+ },
+ {
+  "function": "func_802C4200",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; session effort budget is nearly used. Saved best 12 at c691f90e08a17d5221ce; the remaining diff is stack layout only (sp90[2] expected at 0x90, ours at 0x88; sp44/sp3C spill placement). Next step: from c691f90e, group sp7C/sp90 into a struct with an explicit 8-byte gap and compile once to check the sp90 offset.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796959650.6517382,
   "score_before": 12,
   "score_after": 12
  }
