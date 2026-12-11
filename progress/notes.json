@@ -6665,14 +6665,6 @@
   "score_after": 1530
  },
  {
-  "function": "func_803021B8",
-  "text": "Profile probe: this saved C scores 1560 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 2295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474109.7677062,
-  "score_before": 2295,
-  "score_after": 1560
- },
- {
   "function": "func_802BBCB4",
   "text": "Profile probe: this saved C scores 1290 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 1640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8287,15 +8279,6 @@
   "score_before": 878,
   "score_after": 878,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739e4bc45cdfc01474c318fb32e2a807b4714c4fb0c58be94d5f5ecbb4fb2d94"
- },
- {
-  "function": "func_803021B8",
-  "text": "Not matched. Best 761 (revision 71a8e44ed539a0bac80c). Fixes that worked: a real prototype for func_80201CE0 (s32,s32,s32,s32,f64,s32,f64,s32) since it takes doubles on the stack; func_80302D78(arg0, arg2) takes arg2 (target does `move $a1,$s0`); arg1 declared as u8 *; arg0 accessed via *((u8*)((char*)arg0 + ...)) to avoid subscript errors. Target register plan: arg0 in $s2, arg1 in $s1, arg2 copied to $s0, arg3 spilled to 0x54($sp) and reloaded into $a3 before func_80301C74; frame 0x48 with ra at 0x44, s2 0x40, s1 0x3C, s0 0x38. Remaining diff: my code makes an extra callee-saved copy of arg1 ($s3) and puts arg3 into $s1, so the frame is 0x40 with four saves. try_local_repairs: matched_integer_prototype, return-arm, prologue fence, label guards, constant-test fence all 761 or worse (781 to 1221). Next step: make arg3 not a live register value: write func_80301C74 call with `arg3` read from a separate local copy declared after the if (or pass `*(s32*)&arg3`) so that arg1 is the only parameter kept in a saved register and the spill is emitted at entry.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796639467.431763,
-  "score_before": 2655,
-  "score_after": 761,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
  },
  {
   "function": "func_8031FD00",
@@ -19233,15 +19216,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739e4bc45cdfc01474c318fb32e2a807b4714c4fb0c58be94d5f5ecbb4fb2d94"
  },
  {
-  "function": "func_803021B8",
-  "text": "Not matched. Best 115 (revision 7d5bbd26e31183e315a2). Progress: 761 -> 365 with the clean C (arg0 s32, arg1 u8*, if/else tree, `*(u8*)((s8*)arg0+(arg1[4]<<5)+0x1F)`); 365 -> 115 by declaring `s32 *p = (s32*)((s8*)arg0 + (arg1[4]<<5) + 0x14); *p &= ~8;` in a block. Remaining diff: pure register allocation, target has s1=arg1 (a1) and s2=arg0 (a0), we have them swapped (so all the lbu/addu use the wrong base). Tried, no gain: try_local_repairs (matched_integer_prototype, unused_parameter_insert, return_arm_into_prior_arm etc.), changing arg0 to void*/u8*/s8* in the signature (115 or worse), a `u8 *t1 = arg1;` copy (no gain). Next step: try the reverse-creation-order trick (declare a local copy of arg1 BEFORE a local copy of arg0 and use only those copies in the body) or rewrite the body with `u8 *base = arg1;` loads so the arg1 live range starts earlier.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691111.691209,
-  "score_before": 541,
-  "score_after": 115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
- },
- {
   "function": "func_8031FD00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet; released for session capacity. Draft uses M2C_FIELD macros that do not compile. Rewrite field accesses as *(s16 *)((u8 *)var + off) and indirect calls through the vtable at +0xB0 with casts to (void (*)(void *, ...)). The `(arg0 != NULL) || (temp = SystemHeap_Malloc(0x1DC))` idiom from the share proposals applies here. Next step: compile the cleaned C once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -23275,15 +23249,6 @@
   "score_after": 6255
  },
  {
-  "function": "func_803021B8",
-  "text": "Best now 30 (revision 4cd700809726769a73ef, reverified). Remaining diff is 6 register rows: the target computes addu $v0,$s2,$t3 (arg0 first) but we emit addu $v0,$t3,$s2 (index first). Tried this session, all no better than 30: local repair families (temporary_hoist_pair, reassociate, unused_frame_padding, matched_integer_prototype, branch_orientation, call_arity), and rewriting the p pointer as ((s8*)arg0+0x14)+(idx) / (s8*)(arg0+idx)+0x14 / arg0+(idx+0x14). Other variants worsened: changing func_80301C74 to 3 args (515), changing the if/else for func_80301E20 (1395). Next step: try the u8-cast form of arg0 (u8 *)arg0 + idx with the 0x1F store, or move the 0x14 store block to after the 0x1F check so that the $s2 operand is consumed first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767776.290344,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
- },
- {
   "function": "func_8031FD00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; releasing to end the session at capacity. The machine draft uses M2C_FIELD macros, which do not compile. Next step: rewrite each field access as *(s16 *)((u8 *)var_s0 + off) and each indirect call through the vtable at +0xB0 with a cast to a void (*)(void *, ...) type; use the (arg0 != NULL) || (temp = SystemHeap_Malloc(0x1DC)) idiom from the share proposals. Then compile once and compare the frame and the early-return layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -24036,14 +24001,6 @@
   "created_at": 1796770562.785792,
   "score_before": 6255,
   "score_after": 6255
- },
- {
-  "function": "func_803021B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session context budget is nearly used; releasing without a new compile. Handoff from the claim still applies: best 30 at revision 4cd700809726769a73ef; the 6 register rows come from addu operand order (target addu $v0,$s2,$t3 with arg0 first, ours $t3 first). Local repairs (24 trials) and explicit patches (8) did not beat 30. Next step: try the `arg0` base as a separate typed local `s8 *base = (s8 *) arg0;` and index `idx = arg1[4] << 5;` computed once, so IDO sees arg0 + idx with arg0 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770574.9088588,
-  "score_before": 30,
-  "score_after": 30
  },
  {
   "function": "func_8031FD00",
@@ -27089,14 +27046,6 @@
   "created_at": 1796782414.189234,
   "score_before": 601,
   "score_after": 601
- },
- {
-  "function": "func_803021B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session; context budget nearly used. Saved best 30 (revision 4cd700809726769a73ef) differs only in 6 register rows: target computes addu $v0,$s2,$t3 with arg0 first, candidate emits index first. Not yet tried in this session: rewriting every (arg1[4] << 5) occurrence as ((s32)arg1[4] << 5) (the occurrence patch needs 7 separate anchors; the compile_patch with a non-unique anchor was rejected). Next step: one compile_and_diff of the full function with all arg1[4] << 5 expressions cast to s32, or an arg0-first pointer form in only the 0x14 store block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782429.3018959,
-  "score_before": 30,
-  "score_after": 30
  },
  {
   "function": "func_8031FD00",
@@ -35442,14 +35391,6 @@
   "score_after": 601
  },
  {
-  "function": "func_803021B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Best 30 (rev 4cd700809726769a73ef) stays; the 6 remaining rows are addu operand order (target addu $v0,$s2,$t3 with arg0 first, ours has the index first). Local repairs (24 trials) and explicit patches (8) did not improve it. Next step: rewrite each (arg1[4] << 5) occurrence as ((s32)arg1[4] << 5) with one compile, then check the addu order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808480.249501,
-  "score_before": 30,
-  "score_after": 30
- },
- {
   "function": "func_80303D4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Saved best 120 (rev 7726a6a21e9552e84729, 104 insns, only register allocation differs). Target keeps the reloaded arg0->0x14 pointer in $v0 for the 0x7160 store, then lui/addiu $t1 for D_8032A674 before lw $at,($t1); ours reloads into $t1 and uses $t2 for the table base. Next step: from 7726a6a21e95, declare the reloaded pointer as its own temp for the 0x7160 store so it lands in $v0, and recheck.",
   "by": "api-claude-haiku-5-5-20",
@@ -35693,15 +35634,6 @@
   "created_at": 1796809383.998754,
   "score_before": 601,
   "score_after": 601
- },
- {
-  "function": "func_803021B8",
-  "text": "Best remains score 30 (rev 4cd700809726769a73ef). Only diffs: 6 addu operand-order rows (target addu $tX,$s2,$tY with base first; ours emits index first). This session: rewriting all (arg1[4] << 5) as ((s32)arg1[4] << 5) (rev 365db77a9c56a35d1fe2) scored 30, no change; local repairs pointer_integer_phase_union/paired_integer_lifetimes/split_integer_lifetime exhausted with no improvement. Next step: try a local temp `s32 idx = arg1[4];` with offset as `arg0 + (idx << 5)` hoisted to a single base pointer `s8 *base` declared before the if chain, so the add is computed once and reused; or compare with a matched sibling that uses arg0 + (x<<5) addressing.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809417.194216,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
  },
  {
   "function": "func_802CC190",
@@ -47571,5 +47503,148 @@
   "created_at": 1796839035.482311,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "func_803021B8",
+  "text": "Profile probe: this saved C scores 1560 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 2295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474109.7677062,
+  "score_before": 2295,
+  "score_after": 1560
+ },
+ {
+  "function": "func_803021B8",
+  "text": "Not matched. Best 761 (revision 71a8e44ed539a0bac80c). Fixes that worked: a real prototype for func_80201CE0 (s32,s32,s32,s32,f64,s32,f64,s32) since it takes doubles on the stack; func_80302D78(arg0, arg2) takes arg2 (target does `move $a1,$s0`); arg1 declared as u8 *; arg0 accessed via *((u8*)((char*)arg0 + ...)) to avoid subscript errors. Target register plan: arg0 in $s2, arg1 in $s1, arg2 copied to $s0, arg3 spilled to 0x54($sp) and reloaded into $a3 before func_80301C74; frame 0x48 with ra at 0x44, s2 0x40, s1 0x3C, s0 0x38. Remaining diff: my code makes an extra callee-saved copy of arg1 ($s3) and puts arg3 into $s1, so the frame is 0x40 with four saves. try_local_repairs: matched_integer_prototype, return-arm, prologue fence, label guards, constant-test fence all 761 or worse (781 to 1221). Next step: make arg3 not a live register value: write func_80301C74 call with `arg3` read from a separate local copy declared after the if (or pass `*(s32*)&arg3`) so that arg1 is the only parameter kept in a saved register and the spill is emitted at entry.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796639467.431763,
+  "score_before": 2655,
+  "score_after": 761,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
+ },
+ {
+  "function": "func_803021B8",
+  "text": "Not matched. Best 115 (revision 7d5bbd26e31183e315a2). Progress: 761 -> 365 with the clean C (arg0 s32, arg1 u8*, if/else tree, `*(u8*)((s8*)arg0+(arg1[4]<<5)+0x1F)`); 365 -> 115 by declaring `s32 *p = (s32*)((s8*)arg0 + (arg1[4]<<5) + 0x14); *p &= ~8;` in a block. Remaining diff: pure register allocation, target has s1=arg1 (a1) and s2=arg0 (a0), we have them swapped (so all the lbu/addu use the wrong base). Tried, no gain: try_local_repairs (matched_integer_prototype, unused_parameter_insert, return_arm_into_prior_arm etc.), changing arg0 to void*/u8*/s8* in the signature (115 or worse), a `u8 *t1 = arg1;` copy (no gain). Next step: try the reverse-creation-order trick (declare a local copy of arg1 BEFORE a local copy of arg0 and use only those copies in the body) or rewrite the body with `u8 *base = arg1;` loads so the arg1 live range starts earlier.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691111.691209,
+  "score_before": 541,
+  "score_after": 115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
+ },
+ {
+  "function": "func_803021B8",
+  "text": "Best now 30 (revision 4cd700809726769a73ef, reverified). Remaining diff is 6 register rows: the target computes addu $v0,$s2,$t3 (arg0 first) but we emit addu $v0,$t3,$s2 (index first). Tried this session, all no better than 30: local repair families (temporary_hoist_pair, reassociate, unused_frame_padding, matched_integer_prototype, branch_orientation, call_arity), and rewriting the p pointer as ((s8*)arg0+0x14)+(idx) / (s8*)(arg0+idx)+0x14 / arg0+(idx+0x14). Other variants worsened: changing func_80301C74 to 3 args (515), changing the if/else for func_80301E20 (1395). Next step: try the u8-cast form of arg0 (u8 *)arg0 + idx with the 0x1F store, or move the 0x14 store block to after the 0x1F check so that the $s2 operand is consumed first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767776.290344,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
+ },
+ {
+  "function": "func_803021B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session context budget is nearly used; releasing without a new compile. Handoff from the claim still applies: best 30 at revision 4cd700809726769a73ef; the 6 register rows come from addu operand order (target addu $v0,$s2,$t3 with arg0 first, ours $t3 first). Local repairs (24 trials) and explicit patches (8) did not beat 30. Next step: try the `arg0` base as a separate typed local `s8 *base = (s8 *) arg0;` and index `idx = arg1[4] << 5;` computed once, so IDO sees arg0 + idx with arg0 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770574.9088588,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "func_803021B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session; context budget nearly used. Saved best 30 (revision 4cd700809726769a73ef) differs only in 6 register rows: target computes addu $v0,$s2,$t3 with arg0 first, candidate emits index first. Not yet tried in this session: rewriting every (arg1[4] << 5) occurrence as ((s32)arg1[4] << 5) (the occurrence patch needs 7 separate anchors; the compile_patch with a non-unique anchor was rejected). Next step: one compile_and_diff of the full function with all arg1[4] << 5 expressions cast to s32, or an arg0-first pointer form in only the 0x14 store block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782429.3018959,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "func_803021B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Best 30 (rev 4cd700809726769a73ef) stays; the 6 remaining rows are addu operand order (target addu $v0,$s2,$t3 with arg0 first, ours has the index first). Local repairs (24 trials) and explicit patches (8) did not improve it. Next step: rewrite each (arg1[4] << 5) occurrence as ((s32)arg1[4] << 5) with one compile, then check the addu order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808480.249501,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "func_803021B8",
+  "text": "Best remains score 30 (rev 4cd700809726769a73ef). Only diffs: 6 addu operand-order rows (target addu $tX,$s2,$tY with base first; ours emits index first). This session: rewriting all (arg1[4] << 5) as ((s32)arg1[4] << 5) (rev 365db77a9c56a35d1fe2) scored 30, no change; local repairs pointer_integer_phase_union/paired_integer_lifetimes/split_integer_lifetime exhausted with no improvement. Next step: try a local temp `s32 idx = arg1[4];` with offset as `arg0 + (idx << 5)` hoisted to a single base pointer `s8 *base` declared before the if chain, so the add is computed once and reused; or compare with a matched sibling that uses arg0 + (x<<5) addressing.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809417.194216,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
+ },
+ {
+  "function": "func_803021B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); released without a new compile. Best stays score 30 at revision 4cd700809726769a73ef. The remaining 6 rows are addu operand order (target addu $v0,$s2,$t3 with the base first). Previous handoff's (arg1[4]<<5) cast rewrite was already tried with no change. Next step: express each array-base add as an explicit pointer (s8 *base = (s8 *)arg0 + index) so the base is the left operand.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830018.690915,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "func_803021B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, so no compile. Best revision 4cd700809726769a73ef (score 30). Remaining diffs are 6 addu operand-order rows (target addu $tX,$s2,$tY with the base first; ours emits the index first). Previous attempts: (arg1[4] << 5) cast rewrite and local repairs (24 trials) gave no change. Next step: express each array index as a pointer base plus index in a different order, or use a temp for the base pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836122.595875,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "func_803021B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile made. Best stays score 30 at revision 4cd700809726769a73ef. Remaining 6 rows are addu operand order (target addu $v0,$s2,$t3, base first). Next step: rewrite each arr[...] element address as base-plus-index so the base pointer appears first in the addition (e.g. (s8*)arg0 + off written as a separate pointer temp), then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840267.875274,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "func_803021B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, so no compile on this claim. Saved best 30 (rev 4cd700809726769a73ef) differs only in 6 addu operand-order rows (target addu $v0,$s2,$t3 with arg0 first). Next step: rewrite each (arg1[4] << 5) as ((s32)arg1[4] << 5) with one compile_patch, to test whether the index operand order changes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797002404.282403,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_803021B8",
+  "text": "Score 15 (99.8%), 3 rows left: addu operand order for the arg0 + (arg1[4] << 5) pointer offset. Target is addu $v0,$s2,$t3 (arg0 first) at three sites (lines 55, 60, 61 of the candidate); ours is addu $v0,$t3,$s2. Tried this session, none improved: (a) (s32)arg1[4] << 5 cast in all sites: score 15, no change. (b) local s8 *base = (s8*)arg0 + ((s32)arg1[4]<<5) for the first site: score 145, worse (regalloc shifted everywhere). (c) arg0 + (arg1[4]<<5) (s32 add) and (s8*)(arg1[4]<<5) + arg0 at the first site: both score 15, no change. Next step: try the first-site-only rewrite with a local off variable declared after the D_8032AA80 check, or use compiler_experiments on the 1f871aff/98033f98 revisions with a debug flag; the swap appears to be an IDO operand-ordering quirk of the shared subexpression, not a source-level issue.\ncast (s32)arg1[4] at all sites; local s8 *base at first site; s32 add form arg0 + (arg1[4]<<5)\ncast: no change (15). local base: 145 worse. s32 add form: 15 no change.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797007407.563618,
+  "score_before": 30,
+  "score_after": 15,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
+ },
+ {
+  "function": "func_803021B8",
+  "text": "Still score 15 (3 addu operand-order rows, target addu $v0,$s2,$t3 with arg0 first; ours addu $v0,$t3,$s2). This session: rewrote the p-site as ((arg0 + ((s32)arg1[4] << 5)) + 0x14), score 15 unchanged. try_local_repairs: matched_integer_prototype, unused_parameter_insert, double_literal_global, verified_caller_prototype all still 15; the goto/return-arm family gives 3670 (bad). Note: u8 return on func_80302D78 also 15. Next step: the mismatch is on the first (0x1F-offset) site's pointer sum; try splitting the sum into a named s8* temp declared before the if (a single shared base pointer `s8 *base = (s8*)arg0 + (arg1[4] << 5);` was 145 before, so instead keep base but use it only for the p site and the 0x1D/0x10/0xC sites with `(arg1[4] << 5)` computed once into an s32 idx declared first).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015651.398738,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
+ },
+ {
+  "function": "func_803021B8",
+  "text": "Best now score 5 at revision c8027088671ca46e0c1a: cast `(s32) arg1[4] << 5` at the two index sites (occurrence 0 and the func_80201CE0 call) took it from 15 to 5. One row left: target `addu $t9,$s2,$t8` (arg0 first) vs ours `addu $t9,$t8,$s2`, at the func_80201CE0 argument (`*(s32*)(arg0 + (idx<<5) + 0x14)`), followed by `lw $a2,0x14($t9)`. Local repairs (6 families, 6 variants) did not improve; the 1000.0 double-literal variant gave 5 too, and the others were worse. Next step: at that argument only, write the pointer as `(s8 *)arg0 + ...` in a different association, or rewrite the `*(s32*)` load as a separate local `s32 *p2 = ...` declared before the call (pointer_integer_phase_union / split_integer_lifetime families).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797017823.493248,
+  "score_before": 15,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
+ },
+ {
+  "function": "func_803021B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget nearly used. Saved best is score 5 (revision c8027088671ca46e0c1a), per the handoff. Remaining diff: the addu operand order at the func_80201CE0 argument (target arg0 first, ours index first). Next step: from the saved best, rewrite that argument as ((s32)arg0 + ...) and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018746.4415512,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_803021B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Session budget nearly used, so releasing now without a compile. Next step: start from the saved best (score 5) and compile once to check the func_80201CE0 addu operand-order row noted in the handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019720.773622,
+  "score_before": 5,
+  "score_after": 5
  }
 ]
