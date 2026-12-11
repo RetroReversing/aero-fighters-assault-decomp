@@ -4313,15 +4313,6 @@
   "score_after": 573
  },
  {
-  "function": "func_80322EE0",
-  "text": "Best 95 (98%): declaring `f32 sp20[16];` (64-byte matrix buffer passed to copy_matrix) fixed the frame from 381 down. Remaining: frame is 0x68 vs target 0x60, sp20 lands at sp+0x24/0x28 instead of 0x20. Tried swapping sp1C/sp20 declaration order: no change. Also the register diffs (lwc1 $f6 vs $f4 for D_80347ADC; the arg2 spill/reload from 0x68 in the target) follow from the frame. Next step: try the buffer as `s32 sp20[16]` or as a struct/`f32 sp20[4][4]`, or move copy_matrix's buffer into a non-array (e.g. `f64`-aligned union); check whether arg2 spill in target sits at caller arg slot 0x68 (i.e. the frame is 0x60 with the arg area at 0x60).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796595458.5776188,
-  "score_before": 381,
-  "score_after": 95,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e1630fe801b3f704be3d21db5a30f8bd15b0859471bdd1fbe2dbe32fcd8bb4ac"
- },
- {
   "function": "func_802E429C",
   "text": "Small-model attempt at func_802E429C: 10 tries.\n  best 120 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 120 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 120 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 120 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 3431 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStuck at 120 under own profile (ido-7.1 -O2). Only diff: prologue sw $ra and the bnez/move delay-slot order; target fills the bnez delay slot with sw $ra, ours with the s0 move (and the epilogue lw $ra also moves). Tried: || form with assignment inside, nested if (560), early return after malloc (worse), s32/void/u8 pointer locals, typed SystemHeap_Malloc prototype, assignment-first condition. Nothing moved the scheduler; the bnez shape is right.",
   "by": "manual-651e63755889409a",
@@ -16470,14 +16461,6 @@
   "score_after": 195
  },
  {
-  "function": "func_80322EE0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. The saved best is 35 (the 95 note is superseded). Remaining diffs: frame 0x68 vs target 0x60 (sp20 lands at sp+0x24/0x28, not 0x20), and register choice for the D_80347ADC load (lwc1 $f6 vs $f4). Next step: start from the saved best, and try removing the separate sp20 declaration order effect by declaring the matrix buffer after temp_fv1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674653.1027899,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_803120FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. The saved best is 785 (the 2170 note is superseded); the candidate is a messy loop draft. Next step: rewrite the two search loops (over 0x290 with the 0xFF mask, then the 0x304 loop over 0x370 count) as clean for loops with the return values, and judge with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -17001,15 +16984,6 @@
   "score_before": 195,
   "score_after": 195,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b973e9639a34899ee58587b6d29819344aaa8344e5ed7f7484a9b43aeb747f88"
- },
- {
-  "function": "func_80322EE0",
-  "text": "Best score 35 at revision 8d40915c8e30db05209d (sp20 declared before temp_fv1 gives the correct 0x20 buffer offset and frame). Only remaining diff is float register allocation: target uses f6 for D_80347ADC, f4 for arg2 (0x68 sp), f8 for product; mine uses f4 for ADC, f8 for arg2, f6 for product. Tried: swapping decl order back (no change beyond the 35), multiplication operand order, parenthesis form, try_local_repairs (best 35; declaration-front 39; float_mul_global_array_factor 40). Separate temp `t = temp*ADC` gave 65; `adc` local gave compile error. Next step: try loading D_80347ADC into a local before the first mul (before the lw of arg0+0x20 is scheduled) or write `arg2 + temp*ADC` with arg2 as a local copy so IDO's float register order changes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676370.242563,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e1630fe801b3f704be3d21db5a30f8bd15b0859471bdd1fbe2dbe32fcd8bb4ac"
  },
  {
   "function": "func_803120FC",
@@ -17557,14 +17531,6 @@
   "score_after": 195
  },
  {
-  "function": "func_80322EE0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent; released at session end. Saved best 35 at revision 8d40915c8e30db05209d (sp20 declared before temp_fv1 gives the 0x20 buffer offset). Remaining diff: float register allocation (target f6 holds D_80347ADC, f4 holds arg2, f8 the product; candidate has f4/f8/f6) plus frame 0x68 vs 0x60 from the sp20 placement. Next step: start from 8d40915c8e30db05209d and try a single local-repairs pass (try_local_repairs, declaration_order family) before any broad rewrite.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796678043.684988,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_803120FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent; released at session end. Saved best 785 (earlier handoff says 2170 superseded). Candidate is a messy loop draft with two search loops: first over 0x290 with the 0xFF mask and early return path, then the 0x304 loop bounded by 0x370. Next step: rewrite both as clean for loops with early returns, compile_and_diff, and check the diff for control-flow mismatch before register tuning.",
   "by": "api-claude-haiku-5-5-20",
@@ -17944,15 +17910,6 @@
   "score_before": 195,
   "score_after": 195,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b973e9639a34899ee58587b6d29819344aaa8344e5ed7f7484a9b43aeb747f88"
- },
- {
-  "function": "func_80322EE0",
-  "text": "Best 35 at revision 0844502a628b1172564d (C: copy_matrix(&sp20,arg1); temp_fv1 = arg0->0x20 squared; calls to func_8022A0D0/func_802D0154 as in the saved C). Only remaining diff: float register allocation. Target: ADC in f6, arg2 (loaded from 0x68($sp)) in f4, product in f8; ours: ADC f4, arg2 f8, product f6. Tried without gain: operand order swap (arg2 + D*t, t*D + arg2), local float copy of D (syntax error with decl after stmt; fix by declaring at top), temp_fv1 moved before copy_matrix (not applied), try_local_repairs families (single_use_inline 80, unused param 175, call arity 35, embedded assign 35, declaration_front 39, float_mul_global_array 40). Next step: try declaring `f32 adc;` at top and assigning `adc = D_80347ADC;` before the first call, or move the arg2 use into a separate statement, to change the lifetimes of the ADC and arg2 loads.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796680039.200991,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e1630fe801b3f704be3d21db5a30f8bd15b0859471bdd1fbe2dbe32fcd8bb4ac"
  },
  {
   "function": "func_803120FC",
@@ -25414,14 +25371,6 @@
   "score_after": 195
  },
  {
-  "function": "func_80322EE0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used); released so the claim is not held. Saved best 35 at rev 0844502a628b1172564d (or 8d40915c8e30db05209d per the earlier handoff). Remaining: float register allocation (target: D_80347ADC in f6, arg2 in f4, product in f8; ours f4/f8/f6) and possibly frame 0x68 vs 0x60. Next step: from the saved best, try declaring a local f32 for D_80347ADC*temp inside the first call so its float temp is created before arg2 is loaded.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796773309.129122,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_803120FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used); released so the claim is not held. Best revision 26c4a093c874d0efb345 scores 1160 (saved best 785 under earlier C). Target shape: n = *(arg0+0x300) in a3; i (a2) from 0; mask = arg1 & 0xFFFFFF hoisted before loop 1 (t0 = arg0); loop 1 is a for(;;) over 0x290 with break on match (store 0x374, v1=1), then the 0x280 check, then if(!v1) loop 2 over 0x370/0x304 returning 1 on match. Next step: rewrite both loops as clean for-loops with the mask computed once, compile from rev 26c4a093c874d0efb345.",
   "by": "api-claude-haiku-5-5-20",
@@ -25883,14 +25832,6 @@
   "score_after": 195
  },
  {
-  "function": "func_80322EE0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end cleanly. Best 35 at revision 0844502a628b1172564d (or 8d40915c8e30db05209d). Only remaining diff: float register allocation (target: D_80347ADC in f6, arg2 loaded from 0x68($sp) in f4, product in f8; ours f4/f8/f6). Next step: try a float local for the arg2 + product sum, or swap the order of the two float multiplications with compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774582.485965,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_803120FC",
   "text": "Not matched. Best so far: revision 592903d966fdd3340ecd, score 1015 (temp_a3 load moved before var_v1/var_a2 zeroing). Target structure: n=*(arg0+0x300) in a3, counter a2 from 0 (v1=0 first), mask=arg1&0xFFFFFF in v0 computed after blez, loop1 is do-while over 0x290 with break on match (store 0x374, v1=1); then 0x280 check recomputes mask in a3; loop2 over 0x370/0x304 with mask in v0 and counter a2 reload. Current C gets n into v0/a2 instead of a3 (register allocation). Tried: declaration_order and scratch_role_reuse/parameter_carriers local repairs (no change); statement-order variants (2 worse: 1175, 1205; 1200, 1445). Next step: try a loop-2 pointer as separate var declared before loop1 or make mask a separate u32 to push n into a3.",
   "by": "api-claude-haiku-5-5-20",
@@ -26348,14 +26289,6 @@
   "created_at": 1796775734.1181738,
   "score_before": 195,
   "score_after": 195
- },
- {
-  "function": "func_80322EE0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Start from the saved best (35, rev 0844502a628b1172564d). Remaining: float register allocation (target: D_80347ADC in f6, arg2 in f4, product in f8; ours f4/f8/f6) and possibly frame 0x68 vs 0x60. Next step: try a float local for the arg2 + product sum, or reorder the D_80347ADC multiply.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775739.29461,
-  "score_before": 35,
-  "score_after": 35
  },
  {
   "function": "func_8031E54C",
@@ -33345,15 +33278,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b973e9639a34899ee58587b6d29819344aaa8344e5ed7f7484a9b43aeb747f88"
  },
  {
-  "function": "func_80322EE0",
-  "text": "Saved best 35 (rev 0844502a628b1172564d) remains; only float register allocation differs. Judged this session: local-repair families (best 35, 39-80 for others); variants with `f32 k = D_80347ADC;` declared at top and used in the call (600, worse since k spilled to 0x18(sp)); operand swaps (35 or 40); arg2 copy local (53). Target loads D_80347ADC into $f6 early and arg2 from 0x68($sp) into $f4 before the product in $f8. Next step: from the saved best, try ordering the temp_fv1 product before the copy_matrix call or using `arg2` as the first operand of the add with the D_80347ADC multiply written as `(temp_fv1 * D_80347ADC)` after a `temp_fv1 = ...` on its own line (already 35), i.e. probe register-priority via a float local that is used only once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799317.96109,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e1630fe801b3f704be3d21db5a30f8bd15b0859471bdd1fbe2dbe32fcd8bb4ac"
- },
- {
   "function": "func_803120FC",
   "text": "Not worked this session (turn budget nearly used). Best saved revision per prior handoffs: 26c4a093c874d0efb345 (score 1160 via local repairs) / 592903d966fdd3340ecd (1015). Next step: from the best, match the loop shapes: n=*(arg0+0x300) into a3 first, counter a2 from 0, mask=arg1&0xFFFFFF computed in v0 after the blez, loop1 do-while over 0x290 with break on match (store 0x374, v1=1), then the 0x280 check recomputes the mask, loop2 over 0x370/0x304.",
   "by": "api-claude-haiku-5-5-20",
@@ -33733,14 +33657,6 @@
   "score_after": 195
  },
  {
-  "function": "func_80322EE0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session turn allowance used. Start from saved best 35 (rev 0844502a628b1172564d). Remaining: float register allocation (target: D_80347ADC in f6, arg2 in f4, product in f8; ours f4/f8/f6). Next step: try a float local for the arg2 + product sum, or reorder the D_80347ADC multiply.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800477.007616,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_803120FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session turn allowance used. Start from saved best 785 (or 1015/1160 per earlier handoffs; check get_candidate saved_best). Next step: from the best, match loop shapes: n=*(arg0+0x300) into a3 first, counter a2 from 0, mask=arg1&0xFFFFFF computed in v0 after the blez, loop1 do-while over 0x290 with break on match (store 0x374, v1=1), then the 0x280 check.",
   "by": "api-claude-haiku-5-5-20",
@@ -34115,15 +34031,6 @@
   "score_before": 195,
   "score_after": 195,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b973e9639a34899ee58587b6d29819344aaa8344e5ed7f7484a9b43aeb747f88"
- },
- {
-  "function": "func_80322EE0",
-  "text": "Best 35 at revision 0844502a628b1172564d (copy_matrix; func_8022A0D0 x2; func_802D0154; temp_fv1 = arg0->0x20 squared). Only register allocation differs: target loads D_80347ADC into f6 before arg2 (0x68(sp)) into f4; ours is f4/f8/f6 reversed. Tried this session: operand swaps in arg2 + (ADC*t), (t*ADC)+arg2, AE4*t: all 35. try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source: no applicable new repair. Next step: try computing the ADC product into a local declared before the copy_matrix call, or a temp for arg2 (f32 a2 = arg2;) to alter the load order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801538.735432,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e1630fe801b3f704be3d21db5a30f8bd15b0859471bdd1fbe2dbe32fcd8bb4ac"
  },
  {
   "function": "func_8031E54C",
@@ -46701,5 +46608,123 @@
   "created_at": 1796967080.127775,
   "score_before": 1250,
   "score_after": 1250
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "Best 95 (98%): declaring `f32 sp20[16];` (64-byte matrix buffer passed to copy_matrix) fixed the frame from 381 down. Remaining: frame is 0x68 vs target 0x60, sp20 lands at sp+0x24/0x28 instead of 0x20. Tried swapping sp1C/sp20 declaration order: no change. Also the register diffs (lwc1 $f6 vs $f4 for D_80347ADC; the arg2 spill/reload from 0x68 in the target) follow from the frame. Next step: try the buffer as `s32 sp20[16]` or as a struct/`f32 sp20[4][4]`, or move copy_matrix's buffer into a non-array (e.g. `f64`-aligned union); check whether arg2 spill in target sits at caller arg slot 0x68 (i.e. the frame is 0x60 with the arg area at 0x60).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796595458.5776188,
+  "score_before": 381,
+  "score_after": 95,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e1630fe801b3f704be3d21db5a30f8bd15b0859471bdd1fbe2dbe32fcd8bb4ac"
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. The saved best is 35 (the 95 note is superseded). Remaining diffs: frame 0x68 vs target 0x60 (sp20 lands at sp+0x24/0x28, not 0x20), and register choice for the D_80347ADC load (lwc1 $f6 vs $f4). Next step: start from the saved best, and try removing the separate sp20 declaration order effect by declaring the matrix buffer after temp_fv1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674653.1027899,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "Best score 35 at revision 8d40915c8e30db05209d (sp20 declared before temp_fv1 gives the correct 0x20 buffer offset and frame). Only remaining diff is float register allocation: target uses f6 for D_80347ADC, f4 for arg2 (0x68 sp), f8 for product; mine uses f4 for ADC, f8 for arg2, f6 for product. Tried: swapping decl order back (no change beyond the 35), multiplication operand order, parenthesis form, try_local_repairs (best 35; declaration-front 39; float_mul_global_array_factor 40). Separate temp `t = temp*ADC` gave 65; `adc` local gave compile error. Next step: try loading D_80347ADC into a local before the first mul (before the lw of arg0+0x20 is scheduled) or write `arg2 + temp*ADC` with arg2 as a local copy so IDO's float register order changes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676370.242563,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e1630fe801b3f704be3d21db5a30f8bd15b0859471bdd1fbe2dbe32fcd8bb4ac"
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent; released at session end. Saved best 35 at revision 8d40915c8e30db05209d (sp20 declared before temp_fv1 gives the 0x20 buffer offset). Remaining diff: float register allocation (target f6 holds D_80347ADC, f4 holds arg2, f8 the product; candidate has f4/f8/f6) plus frame 0x68 vs 0x60 from the sp20 placement. Next step: start from 8d40915c8e30db05209d and try a single local-repairs pass (try_local_repairs, declaration_order family) before any broad rewrite.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678043.684988,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "Best 35 at revision 0844502a628b1172564d (C: copy_matrix(&sp20,arg1); temp_fv1 = arg0->0x20 squared; calls to func_8022A0D0/func_802D0154 as in the saved C). Only remaining diff: float register allocation. Target: ADC in f6, arg2 (loaded from 0x68($sp)) in f4, product in f8; ours: ADC f4, arg2 f8, product f6. Tried without gain: operand order swap (arg2 + D*t, t*D + arg2), local float copy of D (syntax error with decl after stmt; fix by declaring at top), temp_fv1 moved before copy_matrix (not applied), try_local_repairs families (single_use_inline 80, unused param 175, call arity 35, embedded assign 35, declaration_front 39, float_mul_global_array 40). Next step: try declaring `f32 adc;` at top and assigning `adc = D_80347ADC;` before the first call, or move the arg2 use into a separate statement, to change the lifetimes of the ADC and arg2 loads.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680039.200991,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e1630fe801b3f704be3d21db5a30f8bd15b0859471bdd1fbe2dbe32fcd8bb4ac"
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used); released so the claim is not held. Saved best 35 at rev 0844502a628b1172564d (or 8d40915c8e30db05209d per the earlier handoff). Remaining: float register allocation (target: D_80347ADC in f6, arg2 in f4, product in f8; ours f4/f8/f6) and possibly frame 0x68 vs 0x60. Next step: from the saved best, try declaring a local f32 for D_80347ADC*temp inside the first call so its float temp is created before arg2 is loaded.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773309.129122,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end cleanly. Best 35 at revision 0844502a628b1172564d (or 8d40915c8e30db05209d). Only remaining diff: float register allocation (target: D_80347ADC in f6, arg2 loaded from 0x68($sp) in f4, product in f8; ours f4/f8/f6). Next step: try a float local for the arg2 + product sum, or swap the order of the two float multiplications with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774582.485965,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Start from the saved best (35, rev 0844502a628b1172564d). Remaining: float register allocation (target: D_80347ADC in f6, arg2 in f4, product in f8; ours f4/f8/f6) and possibly frame 0x68 vs 0x60. Next step: try a float local for the arg2 + product sum, or reorder the D_80347ADC multiply.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775739.29461,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "Saved best 35 (rev 0844502a628b1172564d) remains; only float register allocation differs. Judged this session: local-repair families (best 35, 39-80 for others); variants with `f32 k = D_80347ADC;` declared at top and used in the call (600, worse since k spilled to 0x18(sp)); operand swaps (35 or 40); arg2 copy local (53). Target loads D_80347ADC into $f6 early and arg2 from 0x68($sp) into $f4 before the product in $f8. Next step: from the saved best, try ordering the temp_fv1 product before the copy_matrix call or using `arg2` as the first operand of the add with the D_80347ADC multiply written as `(temp_fv1 * D_80347ADC)` after a `temp_fv1 = ...` on its own line (already 35), i.e. probe register-priority via a float local that is used only once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799317.96109,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e1630fe801b3f704be3d21db5a30f8bd15b0859471bdd1fbe2dbe32fcd8bb4ac"
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session turn allowance used. Start from saved best 35 (rev 0844502a628b1172564d). Remaining: float register allocation (target: D_80347ADC in f6, arg2 in f4, product in f8; ours f4/f8/f6). Next step: try a float local for the arg2 + product sum, or reorder the D_80347ADC multiply.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800477.007616,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "Best 35 at revision 0844502a628b1172564d (copy_matrix; func_8022A0D0 x2; func_802D0154; temp_fv1 = arg0->0x20 squared). Only register allocation differs: target loads D_80347ADC into f6 before arg2 (0x68(sp)) into f4; ours is f4/f8/f6 reversed. Tried this session: operand swaps in arg2 + (ADC*t), (t*ADC)+arg2, AE4*t: all 35. try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source: no applicable new repair. Next step: try computing the ADC product into a local declared before the copy_matrix call, or a temp for arg2 (f32 a2 = arg2;) to alter the load order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801538.735432,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e1630fe801b3f704be3d21db5a30f8bd15b0859471bdd1fbe2dbe32fcd8bb4ac"
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance used). Start from saved best 35 (rev 0844502a628b1172564d). Next step: a float local for the arg2 + product sum, or reorder the D_80347ADC multiply, to get D_80347ADC into f6 before arg2 in f4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796826690.813071,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Start from saved best 35 at 0844502a628b1172564d. Next step: a float local for arg2 + product sum, so D_80347ADC loads into f6 before arg2 (f4), per the prior handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832206.5997891,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_80322EE0",
+  "text": "Best 35 (99.2%) at revision de644d2e6b1d557a0374: source with `temp_fv1 * D_80347ADC + arg2` (same score as the arg2-first form). Remaining diff: 7 register rows. Target loads D_80347ADC into $f6 and 0x68(sp) into $f4; ours has $f4 and $f8 swapped for those. try_local_repairs families scratch_role_reuse, parameter_carriers, dead_copy_source gave no untried option. Next step: put the D_80347ADC product into a named f32 local declared before the 0x68(sp) arg2 use, e.g. `f32 t = temp_fv1 * D_80347ADC;` then `arg2 + t`, and check the target's order of the AE0/AE4 products.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833564.689705,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e1630fe801b3f704be3d21db5a30f8bd15b0859471bdd1fbe2dbe32fcd8bb4ac"
  }
 ]
