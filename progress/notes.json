@@ -1181,15 +1181,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:0967726ca2714e24e90476f32edd7b004a16187fd7c256e293beb0bd9e323921"
  },
  {
-  "function": "func_80288740",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 20 differing rows (1 opcode, 4 register, 5 stack, 3 branch target, 1 operand, 3 inserted, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x20\nCandidate: addiu $sp, $sp, -0x28\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x20 | C: addiu $sp, $sp, -0x28\ns T: sw $ra, 0x1c($sp) | C: sw $ra, 0x24($sp)\ni T: sw $a1, 0x24($sp) | C: sw $s0, 0x20($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest saved candidate revision c0434dcff28b42e0b98b, score 150 (95.7%, 3 removed/3 introduced/7 remaining). Source: `void func_80288740(void *arg0, s32 arg1)` with `if (arg1 & 0xFF)` and `s32 func_80305E10(s32,s32,s32)` \u2014 a THREE-argument call. KEY FINDINGS from experiments: (1) `u8 arg1` is very bad (frame -0x28, score 1255); s32 arg1 is required. (2) `if (arg1)` without `& 0xFF` scores 420. (3) A 4-arg `func_80305E10(0x1F4,0xFA,0,arg0)` scores 865 whether arg0 is `void*` or `s32`; the target has `sw $a3,0x20($sp); lw $v1,0x20($sp)` (spill/reload of arg0) instead of our `move $a3,$s0` + s0 save/restore \u2014 IDO chooses callee-saved s0 instead of the stack scratch slot; unsolved. (4) Target register allocation: `lbu $t7,0x36d($a0)` and `andi $t6,$a1,0xff`; ours is swapped t6/t7. (5) Identical assembly twin: func_802886B4 (offsets 0x36C/0x370) \u2014 its best source scores 865 with the same 4-arg call; solving one solves both. Prototypes: s32 func_803021B8(s32,void*,s32,s32,s32); void func_80302394(s32,void*).",
-  "by": "opencode-big-pickle-3",
-  "created_at": 1795348437.576493,
-  "score_before": 1255,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
- },
- {
   "function": "func_8031AC94",
   "text": "Range check #1: is this part of the game built by IDO 5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul? An agent's C for a function next to func_8031AC94 matches with it. Match func_8031AC94 as usual; then try_compiler(\"func_8031AC94\", \"ido-5.3\", \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\"). Matching with IDO 5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
   "by": "autopilot",
@@ -2212,14 +2203,6 @@
   "score_after": 10
  },
  {
-  "function": "func_80288740",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 265 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 855 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796069091.524469,
-  "score_before": 20,
-  "score_after": 265
- },
- {
   "function": "func_802FC914",
   "text": "Small-model attempt at func_802FC914: 7 tries.\n  best 2 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 2 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 2 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 782 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 4964 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nBest is 2 (own profile): only the stack frame differs (target 0x38, ours 0x40). Fewer locals (two s16* spills + u8 sp37 declared last, nested ifs, 5-arg call sites) fixed every instruction except the frame size. Early-return variant and pointer-typed spills scored worse. Next: find which 8-byte local adds to the frame.",
   "by": "manual-ebc70b234fe34777",
@@ -3168,22 +3151,6 @@
   "created_at": 1796585726.968073,
   "score_before": 122,
   "score_after": 122
- },
- {
-  "function": "func_80288740",
-  "text": "Small-model attempt at func_80288740: 15 tries.\n  best 20 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 20 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 630 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1628 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nHaiku, 15 tries: the saved C (20) is the best. Target loads the temp into t7 and masks arg1 into t6; every variant that spills arg1 (the __repair_home1 scaffolding) puts the byte load one register low (v0/t6) and the mask one high (t7/t8), so the register offset stays. Tried: no temp local, u8/s32 temp, copied base pointer h, flag hoisted as s32/u8, u8 cast on the spill (215), declaration orders. Untried: a struct type for the 0x36D field, other callee prototype widths.",
-  "by": "manual-8187a8fae37f4546",
-  "created_at": 1796585917.35854,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "func_80288740",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80288740: 15 tries.\n  best 20 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 20 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 630 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1628 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nHaiku, 15 tries: the saved C (20) is the best. Target loads the temp into t7 and masks arg1 into t6; every variant that spills arg1 (the __repair_home1 scaffolding) puts the byte load one register low (v0/t6) and the mask one high (t7/t8), so the register offset stays. Tried: no temp local, u8/s32 temp, copied base pointer h, flag hoisted as s32/u8, u8 cast on the spill (215), declaration orders. Untried: a struct type for the 0x36D field, other callee prototype widths.",
-  "by": "manual-8187a8fae37f4546",
-  "created_at": 1796585917.380531,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_80287580",
@@ -15172,15 +15139,6 @@
   "score_after": 340
  },
  {
-  "function": "func_80288740",
-  "text": "Best remains score 20 (saved_best b5c14fade2d423c13dee; uses &arg1 home hack and temp u8). Remaining diff is register-only: target loads byte 0x36D into t7 and arg1 mask into t6 (beq t7,at / andi t6,a1,0xff); candidate uses v0 for the byte load. Without the hack (plain arg1 & 0xFF) score is 130 with missing sw a1 spill/ra order. Tried without success (all 20 or worse): s32/u32 temp, 0xFF on lhs, s32* home, inline temp, separate flag local computed before the load, (arg1&0xFF)!=0, try_local_repairs families (6 trials, one stopped by budget). Next step: try declaring the mask local (flag) before temp and swapping the if nesting so the andi is computed first, or attempt a temp that is also reused after the call (target reloads 0x36D after the call via lbu a2 so byte is not CSE'd).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796668669.425707,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
- },
- {
   "function": "func_802B1468",
   "text": "Profile probe: this saved C scores 1534 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1934 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -18152,15 +18110,6 @@
   "score_before": 340,
   "score_after": 340,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
- },
- {
-  "function": "func_80288740",
-  "text": "Same shape as func_802886B4 (offset 0x36D/0x378). Best 20 at revision 0db320afa053495359ef (the b5c14 source plus a no-op ';' line). Still 4 register diffs: lbu into v0 instead of t7, andi into t7 instead of t6. Tried: u8 flag = arg1 & 0xFF declared before temp (20), arg1 & 0xFF inline without home pointer (20), temp declared after home pointer (20), folding the compare into the lbu condition with temp=0 (30). No applicable try_local_repairs. Next step: this is the same open problem as func_802886B4; a fix found there (ordering of the flag and byte load) should apply directly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796684040.81542,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
  },
  {
   "function": "func_8029206C",
@@ -21703,14 +21652,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
  },
  {
-  "function": "func_80288740",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the handoff: same shape as func_802886B4 (offset 0x36D/0x378, same residual: byte load into v0 vs t7, andi into t7 vs t6). Saved best 20 stands. Next step: apply the func_802886B4 finding (not yet verified there either) to this function; that one's untested idea is a dummy s32 local used only by the andi so IDO assigns t6 to the mask and t7 to the first load.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697160.468524,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_8029206C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; saved best 120 (logical-OR form, rev b4fc5a39cc9bca3e8074) stands. Residual per the handoff: target stores ra in the bnez delay slot after `or s0,a0,0`; ours stores ra before the branch. Next step: try a form where the malloc result is assigned only on the null path inside the else of an explicit if, keeping the logical-OR shape for the store.",
   "by": "api-claude-haiku-5-5-20",
@@ -22563,14 +22504,6 @@
   "created_at": 1796765665.117068,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "func_80288740",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; same residual as func_802886B4 (offset 0x36D/0x378): lbu into $v0 vs target $t7, andi into $t7 vs target $t6. No new compile this session; saved best 20 stands. Next step: verify the flag-before-temp idea on this function first, since the func_802886B4 variant with that idea is also untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765675.4895492,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_8029206C",
@@ -25938,15 +25871,6 @@
   "score_before": 340,
   "score_after": 340,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
- },
- {
-  "function": "func_80288740",
-  "text": "Same residual as func_802886B4 (best 20, rev b5c14fade2d423c13dee): lbu 0x36D into $v0 vs target $t7; andi into $t7 vs target $t6. This session: a separate patch that declares s32 flag and sets flag = arg1 & 0xFF before the temp load failed to compile because the two patches were judged independently (flag declared only in the other patch). Not retested combined. Next step: combine the flag declaration and `flag = arg1 & 0xFF;` before the temp load in one patch (or one compile_and_diff), then use `if (flag)`.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796777871.730877,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
  },
  {
   "function": "func_8029206C",
@@ -33706,15 +33630,6 @@
   "score_after": 340
  },
  {
-  "function": "func_80288740",
-  "text": "Best stays 20 (rev b5c14fade2d423c13dee, same residual as func_802886B4). Tried clean rewrite with `u8 flag = arg1 & 0xFF;` declared before `u8 temp = ...` (130, worse): it drops the arg1 spill (target has `sw $a1,0x24($sp)`, and needs `sw $ra` at 0x1c), and the lbu/andi register order is still swapped. The arg1 home must be kept, so the repair-home form is needed. Next step: keep `int *__repair_home1 = &arg1;` and try the flag declaration before the temp in that form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803660.6827662,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
- },
- {
   "function": "func_8029206C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for budget). Saved best 120 (rev b4fc5a39cc9bca3e8074) stands. Next step: test the logical-OR form with the store of arg0 into var_s0 placed so the `sw ra` lands in the bnez delay slot, as the handoff suggests.",
   "by": "api-claude-haiku-5-5-20",
@@ -34067,14 +33982,6 @@
   "score_after": 340
  },
  {
-  "function": "func_80288740",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used; no compile). Best 20 stands (rev b5c14fade2d423c13dee), same residual as func_802886B4: lbu 0x36D into $v0 vs target $t7; andi into $t7 vs target $t6. Keep the __repair_home1 arg1 spill (clean rewrite drops it, 130). Next step: combine the `s32 flag` declaration and `flag = arg1 & 0xFF` assignment in one patch before the temp load, then test.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804796.482065,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_8029206C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used; no compile). Best 120 stands (rev 6dade6df23844049da58, logical-OR form). Residual: target order is sw s0,0x18; or s0,a0; bnez a0 with sw ra in the delay slot; ours stores ra before the bnez. Next step: test the logical-OR form with the var_s0 store placed so the sw ra lands in the bnez delay slot.",
   "by": "api-claude-haiku-5-5-20",
@@ -34372,14 +34279,6 @@
   "score_before": 340,
   "score_after": 340,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
- },
- {
-  "function": "func_80288740",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the handoff: best 20 at rev b5c14fade2d423c13dee, same residual as func_802886B4 (lbu/andi register order swapped against target). Keep the __repair_home1 arg1 spill; clean rewrite gives 130. Next step: try_local_repairs(parameter_carriers) on b5c14fade2d423c13dee, or copy the func_802886B4 result if it gets a match, since the two functions share the same shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805767.970109,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_8029206C",
@@ -47646,5 +47545,132 @@
   "created_at": 1797019720.773622,
   "score_before": 5,
   "score_after": 5
+ },
+ {
+  "function": "func_80288740",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 20 differing rows (1 opcode, 4 register, 5 stack, 3 branch target, 1 operand, 3 inserted, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x20\nCandidate: addiu $sp, $sp, -0x28\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x20 | C: addiu $sp, $sp, -0x28\ns T: sw $ra, 0x1c($sp) | C: sw $ra, 0x24($sp)\ni T: sw $a1, 0x24($sp) | C: sw $s0, 0x20($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest saved candidate revision c0434dcff28b42e0b98b, score 150 (95.7%, 3 removed/3 introduced/7 remaining). Source: `void func_80288740(void *arg0, s32 arg1)` with `if (arg1 & 0xFF)` and `s32 func_80305E10(s32,s32,s32)` \u2014 a THREE-argument call. KEY FINDINGS from experiments: (1) `u8 arg1` is very bad (frame -0x28, score 1255); s32 arg1 is required. (2) `if (arg1)` without `& 0xFF` scores 420. (3) A 4-arg `func_80305E10(0x1F4,0xFA,0,arg0)` scores 865 whether arg0 is `void*` or `s32`; the target has `sw $a3,0x20($sp); lw $v1,0x20($sp)` (spill/reload of arg0) instead of our `move $a3,$s0` + s0 save/restore \u2014 IDO chooses callee-saved s0 instead of the stack scratch slot; unsolved. (4) Target register allocation: `lbu $t7,0x36d($a0)` and `andi $t6,$a1,0xff`; ours is swapped t6/t7. (5) Identical assembly twin: func_802886B4 (offsets 0x36C/0x370) \u2014 its best source scores 865 with the same 4-arg call; solving one solves both. Prototypes: s32 func_803021B8(s32,void*,s32,s32,s32); void func_80302394(s32,void*).",
+  "by": "opencode-big-pickle-3",
+  "created_at": 1795348437.576493,
+  "score_before": 1255,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
+ },
+ {
+  "function": "func_80288740",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 265 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 855 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796069091.524469,
+  "score_before": 20,
+  "score_after": 265
+ },
+ {
+  "function": "func_80288740",
+  "text": "Small-model attempt at func_80288740: 15 tries.\n  best 20 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 20 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 630 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1628 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nHaiku, 15 tries: the saved C (20) is the best. Target loads the temp into t7 and masks arg1 into t6; every variant that spills arg1 (the __repair_home1 scaffolding) puts the byte load one register low (v0/t6) and the mask one high (t7/t8), so the register offset stays. Tried: no temp local, u8/s32 temp, copied base pointer h, flag hoisted as s32/u8, u8 cast on the spill (215), declaration orders. Untried: a struct type for the 0x36D field, other callee prototype widths.",
+  "by": "manual-8187a8fae37f4546",
+  "created_at": 1796585917.35854,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80288740",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80288740: 15 tries.\n  best 20 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 20 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 630 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1628 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nHaiku, 15 tries: the saved C (20) is the best. Target loads the temp into t7 and masks arg1 into t6; every variant that spills arg1 (the __repair_home1 scaffolding) puts the byte load one register low (v0/t6) and the mask one high (t7/t8), so the register offset stays. Tried: no temp local, u8/s32 temp, copied base pointer h, flag hoisted as s32/u8, u8 cast on the spill (215), declaration orders. Untried: a struct type for the 0x36D field, other callee prototype widths.",
+  "by": "manual-8187a8fae37f4546",
+  "created_at": 1796585917.380531,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80288740",
+  "text": "Best remains score 20 (saved_best b5c14fade2d423c13dee; uses &arg1 home hack and temp u8). Remaining diff is register-only: target loads byte 0x36D into t7 and arg1 mask into t6 (beq t7,at / andi t6,a1,0xff); candidate uses v0 for the byte load. Without the hack (plain arg1 & 0xFF) score is 130 with missing sw a1 spill/ra order. Tried without success (all 20 or worse): s32/u32 temp, 0xFF on lhs, s32* home, inline temp, separate flag local computed before the load, (arg1&0xFF)!=0, try_local_repairs families (6 trials, one stopped by budget). Next step: try declaring the mask local (flag) before temp and swapping the if nesting so the andi is computed first, or attempt a temp that is also reused after the call (target reloads 0x36D after the call via lbu a2 so byte is not CSE'd).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796668669.425707,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
+ },
+ {
+  "function": "func_80288740",
+  "text": "Same shape as func_802886B4 (offset 0x36D/0x378). Best 20 at revision 0db320afa053495359ef (the b5c14 source plus a no-op ';' line). Still 4 register diffs: lbu into v0 instead of t7, andi into t7 instead of t6. Tried: u8 flag = arg1 & 0xFF declared before temp (20), arg1 & 0xFF inline without home pointer (20), temp declared after home pointer (20), folding the compare into the lbu condition with temp=0 (30). No applicable try_local_repairs. Next step: this is the same open problem as func_802886B4; a fix found there (ordering of the flag and byte load) should apply directly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796684040.81542,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
+ },
+ {
+  "function": "func_80288740",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the handoff: same shape as func_802886B4 (offset 0x36D/0x378, same residual: byte load into v0 vs t7, andi into t7 vs t6). Saved best 20 stands. Next step: apply the func_802886B4 finding (not yet verified there either) to this function; that one's untested idea is a dummy s32 local used only by the andi so IDO assigns t6 to the mask and t7 to the first load.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697160.468524,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80288740",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; same residual as func_802886B4 (offset 0x36D/0x378): lbu into $v0 vs target $t7, andi into $t7 vs target $t6. No new compile this session; saved best 20 stands. Next step: verify the flag-before-temp idea on this function first, since the func_802886B4 variant with that idea is also untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765675.4895492,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80288740",
+  "text": "Same residual as func_802886B4 (best 20, rev b5c14fade2d423c13dee): lbu 0x36D into $v0 vs target $t7; andi into $t7 vs target $t6. This session: a separate patch that declares s32 flag and sets flag = arg1 & 0xFF before the temp load failed to compile because the two patches were judged independently (flag declared only in the other patch). Not retested combined. Next step: combine the flag declaration and `flag = arg1 & 0xFF;` before the temp load in one patch (or one compile_and_diff), then use `if (flag)`.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796777871.730877,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
+ },
+ {
+  "function": "func_80288740",
+  "text": "Best stays 20 (rev b5c14fade2d423c13dee, same residual as func_802886B4). Tried clean rewrite with `u8 flag = arg1 & 0xFF;` declared before `u8 temp = ...` (130, worse): it drops the arg1 spill (target has `sw $a1,0x24($sp)`, and needs `sw $ra` at 0x1c), and the lbu/andi register order is still swapped. The arg1 home must be kept, so the repair-home form is needed. Next step: keep `int *__repair_home1 = &arg1;` and try the flag declaration before the temp in that form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803660.6827662,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
+ },
+ {
+  "function": "func_80288740",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used; no compile). Best 20 stands (rev b5c14fade2d423c13dee), same residual as func_802886B4: lbu 0x36D into $v0 vs target $t7; andi into $t7 vs target $t6. Keep the __repair_home1 arg1 spill (clean rewrite drops it, 130). Next step: combine the `s32 flag` declaration and `flag = arg1 & 0xFF` assignment in one patch before the temp load, then test.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804796.482065,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80288740",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the handoff: best 20 at rev b5c14fade2d423c13dee, same residual as func_802886B4 (lbu/andi register order swapped against target). Keep the __repair_home1 arg1 spill; clean rewrite gives 130. Next step: try_local_repairs(parameter_carriers) on b5c14fade2d423c13dee, or copy the func_802886B4 result if it gets a match, since the two functions share the same shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805767.970109,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80288740",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 20 (rev b5c14fade2d423c13dee) stands; same residual as func_802886B4 (register order of the 0x36D byte load vs the arg1&0xFF flag). Keep the __repair_home1 arg1 spill (clean rewrite drops it, 130). Next step: apply the func_802886B4 next step (separate `u8 flag = (u8)arg1;` declared before `temp`) and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827827.592578,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80288740",
+  "text": "Best 20 at rev 4ef48f4823c233f88d21 (moving `u8 temp;` above `int *__repair_home1 = &arg1;` took it from 130 to 20). Remaining diff is register-only: target loads 0x36D into $t7 and computes andi $t6,$a1,0xff; ours loads into $v0 and andi into $t7. Tried: `temp = temp;` padding, s32 temp, extra u8 flag local (all 20, no change). try_local_repairs(scratch_role_reuse, parameter_carriers, dead_copy_source): no applicable repair. Next step: same as func_802886B4, try a `u8 flag = (u8)arg1` declared after temp and before the arg1 home line, so the flag temp takes the t6 slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834327.581494,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
+ },
+ {
+  "function": "func_80288740",
+  "text": "Still score 20 (rev b5c14fade2d423c13dee). Residual is register-only: target does lbu $t7,0x36d($a0) then andi $t6,$a1,0xff; ours does lbu $v0 then andi $t7. This session tried: `temp = temp;` padding (no change, 20); inlining the load into the if with no temp, replacing the arg1 flag with ((u8)arg1)!=0, and using temp in the call (scores 30/220/544, worse). Keep the __repair_home1 arg1 spill; dropping it gives 130. Next step: try declaring the flag as a separate u8 computed from arg1 before the temp load (so the flag's virtual reg is created first), or reverse the declaration order of temp and __repair_home1 with the temp declared after the flag local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839056.684305,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
  }
 ]

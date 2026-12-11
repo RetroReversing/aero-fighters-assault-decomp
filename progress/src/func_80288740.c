@@ -18,19 +18,15 @@ s32 func_803021B8(s32, void *, s32, s32, s32);
 void func_80302394(s32, void *);
 s32 func_80305E10(s32, s32, s32);
 
-void func_80288740(void *arg0, s32 arg1) {
-int *__repair_home1 = &arg1;
-u8 temp;
-
-    temp = *(u8 *)((s8 *)arg0 + 0x36D);
-    if (temp != 0xFF) {
-        if ((*__repair_home1) & 0xFF) {
+void func_80288740(u8 *arg0, u8 arg1) {
+    if (arg0[0x36D] != 0xFF) {
+        if (arg1 != 0) {
             func_803021B8((s32)((s8 *)D_8032B734 + 0x8F4),
-                          (s8 *)arg0 + 0x378,
-                          *(u8 *)((s8 *)arg0 + 0x36D),
+                          arg0 + 0x378,
+                          arg0[0x36D],
                           func_80305E10(0x1F4, 0xFA, 0), 8);
-            return;
+        } else {
+            func_80302394((s32)((s8 *)D_8032B734 + 0x8F4), arg0 + 0x378);
         }
-        func_80302394((s32)((s8 *)D_8032B734 + 0x8F4), (s8 *)arg0 + 0x378);
     }
 }
