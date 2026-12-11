@@ -10701,14 +10701,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
  },
  {
-  "function": "func_8022AA60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for session context budget. Start from the m2c draft/best attempt (score 1995 under ido-7.1; ido-5.3 -O2 gives 1910 per the recorded note). Next step: check the ido-5.3 profile with try_compiler on the saved C before hand-editing the float sin range reduction (temp_fv0 * D_80253F38 rounding, var_v0 +/-0.5 branch).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796650886.072381,
-  "score_before": 1995,
-  "score_after": 1995
- },
- {
   "function": "func_80203FC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for session context budget. The m2c draft has a compile error at the do-while condition (comparing a pointer to (temp_s2*8)+&sp7C; use s32 casts or a precomputed end pointer) and needs the sp64/sp7C stack array layout checked. Next step: fix the draft's do-while end comparison and declare the sp64 array as s32[] of 8 pairs, then compile to read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -22049,14 +22041,6 @@
   "score_after": 2125
  },
  {
-  "function": "func_8022AA60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn; releasing to stop within the session budget. Per the brief, the best saved C is the m2c float sine-style range reduction (score 1780 under ido-7.1; 1695 recorded under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, via try_compiler then suggest). Next step: check the ido-5.3 profile with try_compiler on the saved C first, then fix the rounding branch (var_v0 = (s32)(x*D_80253F38 +/- 0.5)) and the odd/even sign handling, keeping the __repair_operand line only if it helps.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695445.465556,
-  "score_before": 1780,
-  "score_after": 1780
- },
- {
   "function": "func_80203FC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn; releasing to stop within the session budget. The saved draft (score 16024) does not compile: the do-while end test compares a pointer with an int expression (temp_s2*8 + sp7C), and the sp64/sp7C arrays are typed as char with incompatible pointer assignments. Next step: declare sp64 as s32[6] and sp7C as s32[17] (or a single s32 array with offsets), precompute the loop end as a pointer or a byte count, and fix the 4-way unrolled copy loop (the 0x20-stride loop) against the target before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -30568,14 +30552,6 @@
   "created_at": 1796788000.977227,
   "score_before": 2125,
   "score_after": 2125
- },
- {
-  "function": "func_8022AA60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Saved best is the m2c float sine-style range reduction (1780 under ido-7.1; 1695 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Next step: run try_compiler with the ido-5.3 profile on the saved C, then clean the double-typed temporaries (remove __repair_operand, use plain f64 locals) before hand-editing the polynomial order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788004.894872,
-  "score_before": 1780,
-  "score_after": 1780
  },
  {
   "function": "func_80203FC4",
@@ -40240,14 +40216,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
  },
  {
-  "function": "func_8022AA60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Checked saved m2c C under ido-5.3 profile (try_compiler): 1695, not matched. Target spills arg0 (f32) to stack with swc1 f12,(sp) then reloads it as an integer (lw v0,(sp)) for the exponent test (sra 0x16, andi 0x1ff, compares 0xFF / 0xE6 / 0x136), then reloads it as float (lwc1 f0,(sp)) for the return of the small-|x| case. Our C does trunc.w.s / mfc1 instead, so the bit-pattern access needs a union/`s32 bits` view of arg0 (e.g. read arg0 via *(s32*)&arg0 after storing to a local f32). Also the D_80253F10 polynomial loads are ordered 0x20,0x18,0x10,8 in target (m2c uses different order). Next step: write the function with a local `union {f32 f; s32 i;}` for the bit test and the float reuse, then fix the ldc1 order and register allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814651.906785,
-  "score_before": 1780,
-  "score_after": 1780
- },
- {
   "function": "func_80203FC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: the m2c draft does not compile (pointer/int mixing in loop bounds: `temp_s2*8 + sp7C` vs `var_v1`, char arrays sp64/sp7C with incompatible pointer assignments). Structure: three fault_assert checks on arg0/arg1/arg2 (strings \"_audevent.c\" lines 0xFF,0x100,0x101), then copies a 0x54-stride record table (D_80257390 + arg0*0x54) field at 0x50 = count; copies count pairs of words into a stack buffer (unrolled-by-4 loop with a tail loop for count&3), then a do-while calling each stored entry's function pointer (s32 at +0) with (arg0, entry+4, arg2). Next step: declare sp64 as s32[6] and sp7C as s32[17] (or a struct of 8-byte entries), write the two copy loops using s32* pointers, and compile before fixing registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -45949,5 +45917,122 @@
   "created_at": 1796865194.752715,
   "score_before": 685,
   "score_after": 685
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for session context budget. Start from the m2c draft/best attempt (score 1995 under ido-7.1; ido-5.3 -O2 gives 1910 per the recorded note). Next step: check the ido-5.3 profile with try_compiler on the saved C before hand-editing the float sin range reduction (temp_fv0 * D_80253F38 rounding, var_v0 +/-0.5 branch).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796650886.072381,
+  "score_before": 1995,
+  "score_after": 1995
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn; releasing to stop within the session budget. Per the brief, the best saved C is the m2c float sine-style range reduction (score 1780 under ido-7.1; 1695 recorded under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, via try_compiler then suggest). Next step: check the ido-5.3 profile with try_compiler on the saved C first, then fix the rounding branch (var_v0 = (s32)(x*D_80253F38 +/- 0.5)) and the odd/even sign handling, keeping the __repair_operand line only if it helps.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695445.465556,
+  "score_before": 1780,
+  "score_after": 1780
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Saved best is the m2c float sine-style range reduction (1780 under ido-7.1; 1695 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Next step: run try_compiler with the ido-5.3 profile on the saved C, then clean the double-typed temporaries (remove __repair_operand, use plain f64 locals) before hand-editing the polynomial order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788004.894872,
+  "score_before": 1780,
+  "score_after": 1780
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Checked saved m2c C under ido-5.3 profile (try_compiler): 1695, not matched. Target spills arg0 (f32) to stack with swc1 f12,(sp) then reloads it as an integer (lw v0,(sp)) for the exponent test (sra 0x16, andi 0x1ff, compares 0xFF / 0xE6 / 0x136), then reloads it as float (lwc1 f0,(sp)) for the return of the small-|x| case. Our C does trunc.w.s / mfc1 instead, so the bit-pattern access needs a union/`s32 bits` view of arg0 (e.g. read arg0 via *(s32*)&arg0 after storing to a local f32). Also the D_80253F10 polynomial loads are ordered 0x20,0x18,0x10,8 in target (m2c uses different order). Next step: write the function with a local `union {f32 f; s32 i;}` for the bit test and the float reuse, then fix the ldc1 order and register allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814651.906785,
+  "score_before": 1780,
+  "score_after": 1780
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used; claimed and released without compiling. Next step: try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the saved m2c C (scored 1695 there, vs 1780 under ido-7.1). Then clean up the double temporaries (remove __repair_operand, use plain locals). Target spills arg0 to stack (swc1 f12,(sp)) and reloads it as integer for the exponent test and as float for the small-|x| return.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796843186.414693,
+  "score_before": 1780,
+  "score_after": 1780
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the target. Target is a float routine: arg0 is spilled with swc1 to 0(sp), then reloaded as an integer for the exponent test (sra 0x16, and 0x1FF, compares with 0xFF and 0x136), then reloaded as float. Handoff's ido-5.3 check (1695) is not a match. Next step: write the three-range structure (|x|<small, medium with round-to-nearest of x*2/pi, large NaN check) with the exponent read through a u32 union on the same stack slot, and match the constant loads (D_80253F38/40/48, D_80253F10 polynomial coefficients) in order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854860.5309389,
+  "score_before": 1780,
+  "score_after": 1780
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "Best score 450 (from 1780). Signature must be f32 func_8022AA60(f32 arg0) (no second param; it moved the spill to 4($sp)). Use the shift into a separate local: s32 sh = bits>>0x16; n = sh & 0x1FF. Remaining diff: target does sra into $v1 and andi into $t6 with a later move $v1,$t6 before the 0x136 compare; ours puts both in $v1 and uses $v0 for the shift. Also f64 mul operand order and the lwc1/ldc1 register numbering in the second branch differ. Tried: guard/branch-orientation/assignment-at-use/helper-function local repairs (910-1050 or no change), and the ido-5.3 profile of the earlier candidate (1695). Next step: try declaring the masked value n before sh (reverse declaration order) or use a ternary/if for the t<0 branch so mul.d operands swap; otherwise accept 450.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869639.7313,
+  "score_before": 1990,
+  "score_after": 450,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6eafb0f69b807f25b2e1685f16f24c8aba269099a4c0eb75ff9b7b658da9252a"
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "Still 450 (baseline retained). Tried try_local_repairs families 1-6 this pass: variants 1,2 equal 450; 3 compile error (static inline not allowed); 4 4755; 5 3240; 6 1050. Remaining mismatch is register allocation in the exponent test: target does sra $v1,$v0,0x16 then andi $t6,$v1,0x1ff then slti $at,$t6,0xff (v1 holds the shift, t6 the masked value); ours reuses $v1 for both and sra into $v0. Next step: split the shift into its own s32 and mask into a second s32 declared in the opposite order, or hoist the mask into the comparison expression.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796870584.2256892,
+  "score_before": 450,
+  "score_after": 450
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "Not matched; best 445 (revision 8b7a2ede37fb4b2d247c, bits/sh/m split). The sra now matches ($v1 = arg>>22), the mismatch is the andi destination ($v1 instead of target $t6) and the missing `or $v1,$t6,$zero` copy in the beqz delay slot. Earlier in this session: u32 cast of the shift gave 645 (worse), n=n&0x1FF variant equal. Next step as in next_experiment.\nSplit the exponent extraction: `s32 bits = *(s32 *)&arg0; s32 sh = bits >> 0x16; s32 m = sh & 0x1FF; n = m;` (plus declared s32 m).\nScore 450 -> 445. sra now lands in $v1 as in target, but andi still writes $v1 (target writes $t6) and the target's `or $v1,$t6,$zero` copy in the beqz delay slot is missing. Compile variants of plain `n = sh & 0x1FF` and `m` split gave no further change.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871592.793133,
+  "score_before": 450,
+  "score_after": 445,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6eafb0f69b807f25b2e1685f16f24c8aba269099a4c0eb75ff9b7b658da9252a"
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "Still 445 (best, revision a4c4908dcbdb29142d4d). Target keeps the shifted/masked value in $t6 and copies it to $v1 (n) in the beqz delay slot (or $v1,$t6,$zero); ours masks into $v1 and compares $v1. Tried this pass: n=(bits>>0x16)&0x1FF; n=sh; n&=0x1FF; and separate m=sh&0x1FF; n=m. All score 445, no change. Earlier: u32 cast variant 645, m-variants 445. Next step: try writing the exponent test as a separate statement on a different temp type (e.g. u32 m = (u32)sh & 0x1FF; with n=(s32)m) or restructure so n is only assigned on the branch that needs it, to induce the t6 temp plus v1 copy.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872520.773067,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6eafb0f69b807f25b2e1685f16f24c8aba269099a4c0eb75ff9b7b658da9252a"
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end, not compiled this session. Best 445 (revision a4c4908dcbdb29142d4d). Remaining mismatch: the andi destination is $v1 in ours but $t6 in the target, and the target copies $t6 to $v1 in the beqz delay slot (or $v1,$t6,$zero). Next step: split the exponent extraction so the masked value is a separate temp used by both the compare and the later n assignment, then try the order of the n assignment relative to the compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873431.1145542,
+  "score_before": 445,
+  "score_after": 445
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "Still 125 at revision 61262152f09ba91a87a3. Only remaining diff is the exponent-test register allocation: target sra $v1,$v0,22; andi $t6,$v1,0x1ff; slti $at,$t6,0xff; beqz; or $v1,$t6,$zero (n lives in v1 via a delay-slot copy of the masked temp). Ours uses v1 for both sra and andi and then t8 for the bit test. Tried this pass, all 125 (no change): splitting into a separate masked temp m then n=m; n=(bits>>22)&0x1FF direct; if((n=sh&0x1FF)<0xFF); extra && 1; sh=(bits>>0x16) parenthesised; sh/m declared up front. Next step: try declaring the masked value before sh (e.g. s32 m; then m = sh & 0x1FF; n = m) or use an unsigned/u32 temp for the masked value so IDO allocates t6 for it; or try try_local_repairs families scratch_role_reuse and dead_copy_source on the saved revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796897247.81127,
+  "score_before": 445,
+  "score_after": 125,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6eafb0f69b807f25b2e1685f16f24c8aba269099a4c0eb75ff9b7b658da9252a"
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "Still 125 at rev 61262152f09ba91a87a3. Only the exponent-test register differs: target `sra $v1,$v0,22; andi $t6,$v1,0x1ff; slti $at,$t6,0xff; beqz; or $v1,$t6,$zero`; ours keeps the masked value in $v1. Tried this session (all 125 or worse): `sh = (bits>>0x16)&0x1FF; n = sh;`, `n = (bits>>0x16)&0x1FF;`, `(u32)sh & 0x1FF`, `n = n;`, extra `&& n >= 0` (585), and a separate `m` temp (compile error, not declared at top). Next step: declare a separate `s32 m;` at the top and do `m = sh & 0x1FF; n = m;` (no `&&`), or make `n` a u32 with a signed compare cast on the `< 0xFF` test.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796898169.270483,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_8022AA60",
+  "text": "Still 125 at rev 8b19ead1dde6782d3419 (variant with `s32 m; m = sh & 0x1FF; n = m; if (m < 0xFF)` compiles and is equal in score). Target: sra v1=sh; andi t6=m; slti at,t6,0xFF; beqz; or v1,t6,0 (n=m copy into the sh register, delay slot). Ours coalesces m and n into v1 and drops the move. Also tried: m used in `if (m >= 0xE6)` and `if (m < 0x136)` (no change). Next step: make sh stay live past the copy (e.g. use sh once more harmlessly) so the andi result goes to a fresh reg and n takes v1, or write n = m only in the first branch and keep m as the compare variable across the whole function.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796899178.173643,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6eafb0f69b807f25b2e1685f16f24c8aba269099a4c0eb75ff9b7b658da9252a"
  }
 ]
