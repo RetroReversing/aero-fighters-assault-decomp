@@ -4956,15 +4956,6 @@
   "score_after": 210
  },
  {
-  "function": "func_80289710",
-  "text": "Best 125 (97.4%) at revision 1dce1e9e82e48b868c6e: void *sp24 with `sp24 = func_8028A440;` used as 3rd-arg for the last three RunBlockFunc8 calls (same trick as func_8029C0AC). Remaining: frame 0x30 vs target 0x28 and spill at 0x20 vs target 0x24; sw ra scheduled before bnez (target puts sw ra in bnez delay slot). Tried, no effect on frame: removing temp_v0 (125), declaration order of sp24/temp_v0 (125), unused locals s32[2]/void*/f64 (frame grows or same), spill/stack_padding families. Variant with extra void *sp20 gives score 122 but frame 0x38 (not a real improvement). Next step: find a C shape that drops 8 bytes of frame (maybe sp24 declared as s32 with func-pointer cast, or moving the malloc null-check into nested if so sw ra lands in bnez delay slot).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796599983.202189,
-  "score_before": 1162,
-  "score_after": 122,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2169cf8c4133cfece6e7f18b11a73178fe956d31f6d641cd5096829a4250fcef"
- },
- {
   "function": "func_8022C6A4",
   "text": "Small-model attempt at func_8022C6A4: 12 tries.\n  best 257 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 257 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 257 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1322 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 4590 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 judged tries; clean rewrite with plain s32 locals (sp24 = lbu-indexed value, sp20 = DAE0 result, sp1C = sp24+0x10) gives frame 0x28 like target, score 257 (own). Left: spill slot for sp1C is 0x18 (target 0x1C; slot stays lowest whatever the declaration order), and D_8027872B store uses lui at instead of lui v0+addiu (pointer local and cast forms did not change it, pointer local added stack).",
   "by": "manual-efc541f54b09430e",
@@ -19141,15 +19132,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
  },
  {
-  "function": "func_80289710",
-  "text": "Best 122 (rev 88398a28660db5347f81: adds unused s32 sp20 before sp24). Frame still differs: target 0x28 with the a3 spill at 0x24; ours 0x30 (spill at 0x20) without sp20, 0x38 with it. So the extra local forces a bigger frame rather than filling the gap. Tried: sp24 as function pointer (no change or worse), sp20 declared in other positions (122 / 125). Same frame problem as func_8029C0AC (0x30 vs 0x28). Next step: find what occupies the extra 8 bytes; try a trailing local after var_s0 or a struct-free padding that the target uses at 0x20, or check whether temp_v0 gets a stack slot (drop it: 125 earlier).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796684704.122387,
-  "score_before": 122,
-  "score_after": 122,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2169cf8c4133cfece6e7f18b11a73178fe956d31f6d641cd5096829a4250fcef"
- },
- {
   "function": "func_80292B18",
   "text": "Best saved 40 (see get_candidate saved_best). Clean C (rev 6c8fa11ad91df9b4c99c) scores 1187: D_8032B734 is a global POINTER (lui/lw then addiu 0x8F4), so declare `extern u8 *D_8032B734;` and cast `(s32)(D_8032B734 + 0x8F4)`; the structure matches (if arg0[0xAD1]!=0xFF; if (u8)arg1 != 0 {temp=func_80305E10(0x1F4,0xFA,0,arg0); sp20=arg0+0xADC; if (func_803021B8(..., sp20, arg0[0xAD1], temp, 8)!=0) func_803025E4(..., sp20, 0x3F63D70A); func_80302558(..., sp20, arg2); return;} func_80302394(..., arg0+0xADC)). Remaining problem: the target has frame 0x28, ra at 0x1C, no s0; arg1/arg2 spilled to 0x2c/0x30 at entry and arg0 spilled to 0x28 before the first call and reloaded. Ours keeps arg0 in s0 (frame 0x38). Taking &arg1/&arg2 (address-taken homes) gives 1492 (worse). Next step: write the post-call uses so arg0 is reloaded from a stack copy rather than kept in s0 (e.g. use a local copy 'u8 *t = arg0;' before the first call and read arg0 only via the first call's delay path), and keep sp20 as the only value live across calls.",
   "by": "api-claude-haiku-5-5-20",
@@ -27784,15 +27766,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
  },
  {
-  "function": "func_80289710",
-  "text": "Best 2 at rev 85bcf004ab8f263635eb (arg0-form rewrite, sp24 spill, plus 's32 pad;' declared before sp24). Without pad the rev 219775ecd1169fa61db1 scores 3: frame matches (0x28) but spill is at 0x20 vs target 0x24. With pad, spill matches at 0x24 but frame is 0x30 vs 0x28. Pad variants tried: s16 pad, u8 pad[2], u8 pad[4], u8 pad[8], u8 pad[1], pad after sp24, two pads, f64 pad (5/3/5/2 etc.). None gives frame 0x28 with spill 0x24. Same frame problem as func_8029C0AC. Next step: find a 4-byte local whose slot is in alignment slack, e.g. declare sp24 as the second local after a u8 pad[4] that's only read in an unused branch, or move the sp24 spill into a function-pointer-typed local with s32 cast on the RunBlockFunc8 call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796778321.426914,
-  "score_before": 122,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2169cf8c4133cfece6e7f18b11a73178fe956d31f6d641cd5096829a4250fcef"
- },
- {
   "function": "func_8030CEA8",
   "text": "Best stays 220 (saved rev 7f0b6ef166775160d1ae; or the e7343944 variant). Clean form (temp=arg0&0xFF; if (temp>0&&temp<7) return D_8032AB23[temp]; return 0x63&0xFF) scores 235: index in $v1 not $t6 (andi $v1 vs target $t6), table base in $v0 not $v1. Tried this round: return 0x63 (no &0xFF) 625; u32 temp 635; (temp-1)<6 295; (u8)arg0 form 430; temp!=0 variant 235. Next step: the target's regalloc puts the index in $t6 and the base in $v1, which suggests a temp declared with a lifetime that spans into the return only (e.g. index computed inside the if via a second local), or an unsigned char index local (u8 idx = arg0; if ((s32)idx...)).",
   "by": "api-claude-haiku-5-5-20",
@@ -36098,14 +36071,6 @@
   "score_after": 77
  },
  {
-  "function": "func_80289710",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further (ending at context budget). Best 2 at rev 85bcf004ab8f263635eb (s32 pad before sp24). Without pad (rev 219775ecd1169fa61db1) frame matches 0x28 but the a3 spill is at 0x20 versus target 0x24; with pad the spill matches but the frame is 0x30. Same frame problem as func_8029C0AC and func_802C6AE0. Next step: find a local whose type keeps the frame at 0x28 while placing the spill at 0x24, e.g. pass sp24 through a second local declared after it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803960.209049,
-  "score_before": 2,
-  "score_after": 2
- },
- {
   "function": "func_80292B18",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Saved best 27 (repair_home and fence macros; frame 0x40 vs target 0x28). Clean C without the hacks scores 1187 (IDO keeps arg0 in s0, frame 0x38). Next step: read temp via a separate u8 local compared with 0xFF in a different order, and keep arg1 spilled without the fence macros.",
   "by": "api-claude-haiku-5-5-20",
@@ -36504,14 +36469,6 @@
   "created_at": 1796805066.356043,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "func_80289710",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best 2 at rev 85bcf004ab8f263635eb (with s32 pad before sp24). Pad-free rev 219775ecd1169fa61db1 gives frame 0x28 but spill at 0x20 vs target 0x24; pad gives spill 0x24 but frame 0x30. Same stack-frame problem as func_8029C0AC. Next step: try an s32 local declared AFTER sp24 that is used (not dead) so IDO keeps the spill slot at 0x24 without growing the frame, or place sp24 as a function-pointer local of type void (*)(void) instead of void *.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805073.518005,
-  "score_before": 2,
-  "score_after": 2
  },
  {
   "function": "func_80292B18",
@@ -46067,5 +46024,72 @@
   "created_at": 1796851504.985462,
   "score_before": 1,
   "score_after": 1
+ },
+ {
+  "function": "func_80289710",
+  "text": "Best 125 (97.4%) at revision 1dce1e9e82e48b868c6e: void *sp24 with `sp24 = func_8028A440;` used as 3rd-arg for the last three RunBlockFunc8 calls (same trick as func_8029C0AC). Remaining: frame 0x30 vs target 0x28 and spill at 0x20 vs target 0x24; sw ra scheduled before bnez (target puts sw ra in bnez delay slot). Tried, no effect on frame: removing temp_v0 (125), declaration order of sp24/temp_v0 (125), unused locals s32[2]/void*/f64 (frame grows or same), spill/stack_padding families. Variant with extra void *sp20 gives score 122 but frame 0x38 (not a real improvement). Next step: find a C shape that drops 8 bytes of frame (maybe sp24 declared as s32 with func-pointer cast, or moving the malloc null-check into nested if so sw ra lands in bnez delay slot).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796599983.202189,
+  "score_before": 1162,
+  "score_after": 122,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2169cf8c4133cfece6e7f18b11a73178fe956d31f6d641cd5096829a4250fcef"
+ },
+ {
+  "function": "func_80289710",
+  "text": "Best 122 (rev 88398a28660db5347f81: adds unused s32 sp20 before sp24). Frame still differs: target 0x28 with the a3 spill at 0x24; ours 0x30 (spill at 0x20) without sp20, 0x38 with it. So the extra local forces a bigger frame rather than filling the gap. Tried: sp24 as function pointer (no change or worse), sp20 declared in other positions (122 / 125). Same frame problem as func_8029C0AC (0x30 vs 0x28). Next step: find what occupies the extra 8 bytes; try a trailing local after var_s0 or a struct-free padding that the target uses at 0x20, or check whether temp_v0 gets a stack slot (drop it: 125 earlier).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796684704.122387,
+  "score_before": 122,
+  "score_after": 122,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2169cf8c4133cfece6e7f18b11a73178fe956d31f6d641cd5096829a4250fcef"
+ },
+ {
+  "function": "func_80289710",
+  "text": "Best 2 at rev 85bcf004ab8f263635eb (arg0-form rewrite, sp24 spill, plus 's32 pad;' declared before sp24). Without pad the rev 219775ecd1169fa61db1 scores 3: frame matches (0x28) but spill is at 0x20 vs target 0x24. With pad, spill matches at 0x24 but frame is 0x30 vs 0x28. Pad variants tried: s16 pad, u8 pad[2], u8 pad[4], u8 pad[8], u8 pad[1], pad after sp24, two pads, f64 pad (5/3/5/2 etc.). None gives frame 0x28 with spill 0x24. Same frame problem as func_8029C0AC. Next step: find a 4-byte local whose slot is in alignment slack, e.g. declare sp24 as the second local after a u8 pad[4] that's only read in an unused branch, or move the sp24 spill into a function-pointer-typed local with s32 cast on the RunBlockFunc8 call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778321.426914,
+  "score_before": 122,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2169cf8c4133cfece6e7f18b11a73178fe956d31f6d641cd5096829a4250fcef"
+ },
+ {
+  "function": "func_80289710",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further (ending at context budget). Best 2 at rev 85bcf004ab8f263635eb (s32 pad before sp24). Without pad (rev 219775ecd1169fa61db1) frame matches 0x28 but the a3 spill is at 0x20 versus target 0x24; with pad the spill matches but the frame is 0x30. Same frame problem as func_8029C0AC and func_802C6AE0. Next step: find a local whose type keeps the frame at 0x28 while placing the spill at 0x24, e.g. pass sp24 through a second local declared after it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803960.209049,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_80289710",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best 2 at rev 85bcf004ab8f263635eb (with s32 pad before sp24). Pad-free rev 219775ecd1169fa61db1 gives frame 0x28 but spill at 0x20 vs target 0x24; pad gives spill 0x24 but frame 0x30. Same stack-frame problem as func_8029C0AC. Next step: try an s32 local declared AFTER sp24 that is used (not dead) so IDO keeps the spill slot at 0x24 without growing the frame, or place sp24 as a function-pointer local of type void (*)(void) instead of void *.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805073.518005,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_80289710",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session; best 2 at rev 85bcf004ab8f263635eb (s32 pad before sp24) stands. Same stack problem as func_8029C0AC: pad-free rev 219775ecd1169fa61db1 matches frame 0x28 but spill at 0x20 (target 0x24); with pad the spill matches but frame is 0x30. Next step: place the pad after sp24 declaration or use a u8 pad of a different size so the a3 spill lands at 0x24 while the frame stays 0x28; untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827927.545197,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_80289710",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Best 2 at rev 85bcf004ab8f263635eb stands. Same frame/spill conflict as func_8029C0AC: pad-free gives frame 0x28 with spill at 0x20 (target 0x24); with s32 pad spill matches but frame is 0x30. Next step: put the pad declaration after sp24 (or make pad a u8 array of 4) and check the frame; compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834508.9320462,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_80289710",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget; no compile). Saved best 2 (rev 85bcf004ab8f263635eb, s32 pad before sp24) stands. Same stack conflict as func_8029C0AC: without the pad the frame is 0x28 but the sp24 spill lands at 0x20 (target 0x24); with the pad the spill matches but the frame is 0x30. Next step: move the pad declaration after the sp24 declaration, or use a u8 pad[4] array, and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839146.3764448,
+  "score_before": 2,
+  "score_after": 2
  }
 ]
