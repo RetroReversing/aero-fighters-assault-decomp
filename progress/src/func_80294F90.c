@@ -8,13 +8,9 @@ extern u8 D_80324018[];
 extern u8 *D_8033E63C;
 
 void func_80294F90(u8 *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    u8 *sp20;
-    s32 temp;
-
-    sp20 = arg0 + 0xC;
-    *(s16 *)(sp20 + 0x74) = (s16) arg8;
-    copy_matrix(sp20, arg1);
-    copy_matrix(arg0 + 0x88, sp20);
+    *(s16 *)((arg0 + 0xC) + 0x74) = (s16) arg8;
+    copy_matrix(arg0 + 0xC, arg1);
+    copy_matrix(arg0 + 0x88, arg0 + 0xC);
     *(f32 *)(arg0 + 0x84) = arg2;
     *(f32 *)(arg0 + 0x54) = arg3;
     *(f32 *)(arg0 + 0x50) = arg4;
@@ -25,18 +21,16 @@ void func_80294F90(u8 *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
     *(f32 *)(arg0 + 0xC8) = 1.0f;
     switch (*(s16 *)(arg0 + 0x80)) {
     case 1:
-        temp = func_802AA268(D_8033E63C, (s32) sp20, 0, *(f32 *)(arg0 + 0x58));
-        *(s32 *)(arg0 + 0xF0) = temp;
-        if (temp != 0) {
+        *(s32 *)(arg0 + 0xF0) = func_802AA268(D_8033E63C, (s32)(arg0 + 0xC), 0, *(f32 *)(arg0 + 0x58));
+        if (*(s32 *)(arg0 + 0xF0) != 0) {
             *(s32 *)(arg0 + 4) = 1;
             return;
         }
         *(s32 *)(arg0 + 4) = 0xFFFF;
         break;
     case 2:
-        temp = func_8021BA90();
-        *(s32 *)(arg0 + 4) = temp;
-        if (temp == 0xFFFF) {
+        *(s32 *)(arg0 + 4) = func_8021BA90();
+        if (*(s32 *)(arg0 + 4) == 0xFFFF) {
             func_80231A24(D_80323FE4, D_80323FF8, D_80324018, 0x8D);
         }
         break;

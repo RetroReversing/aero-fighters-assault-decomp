@@ -8543,15 +8543,6 @@
   "score_after": 15
  },
  {
-  "function": "func_80294F90",
-  "text": "Best: revision 06a2c69a28a4d0f7d381 (score 350, 95%). Body is a switch on *(s16*)(arg0+0x80) with cases 1 and 2 (beq chain, no default), like func_802A71CC. Remaining diff is only the frame: candidate frame 0x30, target 0x28 (target: s0 0x18, ra 0x1c, sp20 0x20, a2/a3 homes 0x30/0x34). Reducing temporaries cut frame 0x38->0x30 (temp_v0 locals removed); inlining func_802AA268 result into the if gave 510 (worse). Untested next step: find what occupies the extra 8 bytes (try declaring sp20 as s32 with casts on every deref, or drop the 'temp' local and use a single s32 in case 2 only).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796640010.4617221,
-  "score_before": 1860,
-  "score_after": 350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:68cb690251f9e5458d32de878a1a5427264dfc8dc73e66e93ef0d9838a9cb158"
- },
- {
   "function": "func_8022D3F0",
   "text": "Plain rewrite with typedef struct {s32 a,b;} Pair; extern Pair D_802786F0[] and a for loop stays 15 (only addu $t7 vs $v0 for the row address). No change from: Pair *p local, s32[][2], u32 k, (start+i+1)%5 forms, %5 written inline, variadic printf-style prototype, tbl pointer local (15/18), ido-5.3 (15), -g3 (455).",
   "by": "manual-418c0b48259346e2",
@@ -20135,15 +20126,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1da2ebc864b1cf7558339e5f465a6ff125099b671fb1fb87371400b923a23504"
  },
  {
-  "function": "func_80294F90",
-  "text": "Saved best 11 (revision 0701ee86661deb2f1cef): all instructions match except frame size 0x30 vs target 0x28. Target spills sp20 to 0x20(sp), saves s0 at 0x18, ra 0x1c; ours spills sp20 at 0x24 and has an extra 8 bytes. Removing the 'temp' local (inline the call results) gives score 14 with the same frame, sp20 spill moved to 0x24: so the temp is not the extra slot. Local repairs spill_normalization/stack_padding: no applicable. Next step: find what occupies the slot at 0x20 in our frame (likely a second saved register, e.g. ours saves s1 too, or an alignment pad); try a version where arg0 is not kept in a callee-saved register across the copy_matrix calls (e.g. reread arg0 via sp20 only), or declare sp20 as s32 so it lives as an integer spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693070.375722,
-  "score_before": 11,
-  "score_after": 11,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:68cb690251f9e5458d32de878a1a5427264dfc8dc73e66e93ef0d9838a9cb158"
- },
- {
   "function": "func_802BD010",
   "text": "Saved best 15 (revision 57f051da3e76d315e47e) is the one to continue from; I could not reproduce its frame 0x98 with a clean rewrite (my rewrites give frame 0x90 and score 40: sp58 f64[6] then sp88 f32[3] then f32 sp54..sp3C, with arg0 as u8* directly; declaration order of sp88 vs sp58 did not change the frame). Remaining known diffs in the 15 version: add.s operand order for sp88[0..2] (target add.s f10,f12,f8 i.e. sp54 first; ours reversed). Next step: start from saved_best, keep its exact declaration block, and try the \"prod + sp54\" vs \"sp54 + prod\" choice only in sp88[1] or sp88[2] using compile_patch one at a time (not all three together).",
   "by": "api-claude-haiku-5-5-20",
@@ -24280,14 +24262,6 @@
   "score_after": 20
  },
  {
-  "function": "func_80294F90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Saved best 11 (revision 0701ee86661deb2f1cef): all instructions match except frame 0x30 vs target 0x28. Target spills sp20 at 0x20(sp), saves s0 at 0x18 and ra at 0x1c; ours spills sp20 at 0x24 with an extra 8 bytes. Next step: remove the sp20 local (use arg0+0xC directly in the calls) and check whether the frame drops to 0x28 without moving the s0 save slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768905.080352,
-  "score_before": 11,
-  "score_after": 11
- },
- {
   "function": "func_802BD010",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Saved best 15 (revision 57f051da3e76d315e47e), frame layout fixed by declaring f32 sp88[3] after f64 sp58[6]. Remaining: add.s operand order for sp88[0] (target add.s $f10,$f12,$f8, ours $f10,$f8,$f12). Next step: from the 15 revision, write sp88[0] as the product plus sp54 (reverse operand order) and recheck the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -28265,14 +28239,6 @@
   "created_at": 1796784166.1464078,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "func_80294F90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session budget nearly used); released unchanged. Saved best 11 at revision 0701ee86661deb2f1cef: all instructions match except frame 0x30 vs target 0x28. Target spills sp20 at 0x20(sp), saves s0 at 0x18 and ra at 0x1c; ours spills sp20 at 0x24 with 8 extra bytes. Removing the temp local gives 14 with the same frame. Next step: restore 0701ee8 and try removing the `s32 temp` local while keeping sp20 (or make sp20 a plain local without the arg0+0xC pointer temp) to drop the extra 8 bytes of frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784170.855168,
-  "score_before": 11,
-  "score_after": 11
  },
  {
   "function": "func_802BD010",
@@ -37225,15 +37191,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1da2ebc864b1cf7558339e5f465a6ff125099b671fb1fb87371400b923a23504"
  },
  {
-  "function": "func_80294F90",
-  "text": "Best now 11 at revision 5c377d9cf0e21f343c4f (added a no-op `sp20 = sp20;` line; all instructions match except frame). Remaining: frame 0x30 vs target 0x28, so locals occupy 8 extra bytes; the spill slots are at 0x38/0x3c instead of 0x30/0x34. Tried this session with no change: moving sp20 into a declaration-initializer (`u8 *sp20 = arg0 + 0xC;`), both forms still 11. Earlier note: removing the temp local gives 14. Next step: keep the `temp` local but drop sp20 entirely and use `(arg0 + 0xC)` inline in the three calls (sp20 used at arg0+0x74 and in func_802AA268 argument), or check whether `temp` should be f32/s32 in a different scope to reduce the frame by 8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811167.607033,
-  "score_before": 11,
-  "score_after": 11,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:68cb690251f9e5458d32de878a1a5427264dfc8dc73e66e93ef0d9838a9cb158"
- },
- {
   "function": "func_802BD010",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (context budget nearly used); no compile made on this draft. Best saved is score 15 at revision 1060b2252f79495b8306 (the frame 0x98 and stack offsets match there). Remaining: add.s operand order for sp88[0..2] (target add.s $f10,$f12,$f8 vs ours $f10,$f8,$f12). Next step: start from revision 1060b2252f79495b8306 and write each sp88 term as `sp54 + D*(sp48 - sp54)` with the product on the other side (or swap the operands of the outer add), then judge with compile_patch.",
   "by": "api-claude-haiku-5-5-20",
@@ -37587,14 +37544,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1da2ebc864b1cf7558339e5f465a6ff125099b671fb1fb87371400b923a23504"
- },
- {
-  "function": "func_80294F90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of a low-effort session; no compile by me. Saved best 11 at rev 0701ee86661deb2f1cef: all instructions match except the frame (0x30 vs target 0x28; spills at 0x38/0x3c instead of 0x30/0x34). Tried by prior agent with no change: sp20 declared with initializer, the no-op sp20 = sp20 line keeps 11, removing the temp local gives 14. Next step: from the saved best, remove the s32 temp local and move the function-pointer call result into an arg-expression instead, aiming to drop 8 bytes of frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812076.974747,
-  "score_before": 11,
-  "score_after": 11
  },
  {
   "function": "func_802BD010",
@@ -46859,5 +46808,82 @@
   "created_at": 1796993508.816503,
   "score_before": 105,
   "score_after": 30
+ },
+ {
+  "function": "func_80294F90",
+  "text": "Best: revision 06a2c69a28a4d0f7d381 (score 350, 95%). Body is a switch on *(s16*)(arg0+0x80) with cases 1 and 2 (beq chain, no default), like func_802A71CC. Remaining diff is only the frame: candidate frame 0x30, target 0x28 (target: s0 0x18, ra 0x1c, sp20 0x20, a2/a3 homes 0x30/0x34). Reducing temporaries cut frame 0x38->0x30 (temp_v0 locals removed); inlining func_802AA268 result into the if gave 510 (worse). Untested next step: find what occupies the extra 8 bytes (try declaring sp20 as s32 with casts on every deref, or drop the 'temp' local and use a single s32 in case 2 only).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796640010.4617221,
+  "score_before": 1860,
+  "score_after": 350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:68cb690251f9e5458d32de878a1a5427264dfc8dc73e66e93ef0d9838a9cb158"
+ },
+ {
+  "function": "func_80294F90",
+  "text": "Saved best 11 (revision 0701ee86661deb2f1cef): all instructions match except frame size 0x30 vs target 0x28. Target spills sp20 to 0x20(sp), saves s0 at 0x18, ra 0x1c; ours spills sp20 at 0x24 and has an extra 8 bytes. Removing the 'temp' local (inline the call results) gives score 14 with the same frame, sp20 spill moved to 0x24: so the temp is not the extra slot. Local repairs spill_normalization/stack_padding: no applicable. Next step: find what occupies the slot at 0x20 in our frame (likely a second saved register, e.g. ours saves s1 too, or an alignment pad); try a version where arg0 is not kept in a callee-saved register across the copy_matrix calls (e.g. reread arg0 via sp20 only), or declare sp20 as s32 so it lives as an integer spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693070.375722,
+  "score_before": 11,
+  "score_after": 11,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:68cb690251f9e5458d32de878a1a5427264dfc8dc73e66e93ef0d9838a9cb158"
+ },
+ {
+  "function": "func_80294F90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Saved best 11 (revision 0701ee86661deb2f1cef): all instructions match except frame 0x30 vs target 0x28. Target spills sp20 at 0x20(sp), saves s0 at 0x18 and ra at 0x1c; ours spills sp20 at 0x24 with an extra 8 bytes. Next step: remove the sp20 local (use arg0+0xC directly in the calls) and check whether the frame drops to 0x28 without moving the s0 save slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768905.080352,
+  "score_before": 11,
+  "score_after": 11
+ },
+ {
+  "function": "func_80294F90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session budget nearly used); released unchanged. Saved best 11 at revision 0701ee86661deb2f1cef: all instructions match except frame 0x30 vs target 0x28. Target spills sp20 at 0x20(sp), saves s0 at 0x18 and ra at 0x1c; ours spills sp20 at 0x24 with 8 extra bytes. Removing the temp local gives 14 with the same frame. Next step: restore 0701ee8 and try removing the `s32 temp` local while keeping sp20 (or make sp20 a plain local without the arg0+0xC pointer temp) to drop the extra 8 bytes of frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784170.855168,
+  "score_before": 11,
+  "score_after": 11
+ },
+ {
+  "function": "func_80294F90",
+  "text": "Best now 11 at revision 5c377d9cf0e21f343c4f (added a no-op `sp20 = sp20;` line; all instructions match except frame). Remaining: frame 0x30 vs target 0x28, so locals occupy 8 extra bytes; the spill slots are at 0x38/0x3c instead of 0x30/0x34. Tried this session with no change: moving sp20 into a declaration-initializer (`u8 *sp20 = arg0 + 0xC;`), both forms still 11. Earlier note: removing the temp local gives 14. Next step: keep the `temp` local but drop sp20 entirely and use `(arg0 + 0xC)` inline in the three calls (sp20 used at arg0+0x74 and in func_802AA268 argument), or check whether `temp` should be f32/s32 in a different scope to reduce the frame by 8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811167.607033,
+  "score_before": 11,
+  "score_after": 11,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:68cb690251f9e5458d32de878a1a5427264dfc8dc73e66e93ef0d9838a9cb158"
+ },
+ {
+  "function": "func_80294F90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of a low-effort session; no compile by me. Saved best 11 at rev 0701ee86661deb2f1cef: all instructions match except the frame (0x30 vs target 0x28; spills at 0x38/0x3c instead of 0x30/0x34). Tried by prior agent with no change: sp20 declared with initializer, the no-op sp20 = sp20 line keeps 11, removing the temp local gives 14. Next step: from the saved best, remove the s32 temp local and move the function-pointer call result into an arg-expression instead, aiming to drop 8 bytes of frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812076.974747,
+  "score_before": 11,
+  "score_after": 11
+ },
+ {
+  "function": "func_80294F90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best 11 (rev 0701ee86661deb2f1cef). All instructions match except the frame: 0x30 here vs target 0x28, spill slots at 0x38/0x3c instead of 0x30/0x34. Prior variants (sp20 initializer, no-op sp20 line) stayed at 11. Not re-tried in this pass (context budget nearly used). Next step: try removing the `temp` local by using a block-scoped `s32 temp` inside the case 1 block, or declare `temp` as `s16`/`u8` so the 8-byte locals shrink to a 4-byte slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836967.2615108,
+  "score_before": 11,
+  "score_after": 11
+ },
+ {
+  "function": "func_80294F90",
+  "text": "Best 11 at rev 0701ee86661deb2f1cef: all instructions match except frame size (ours addiu sp,-0x30 with spills at 0x38/0x3c/0x40/0x44 and lw t6 0x50; target -0x28, spills 0x30/0x34/0x38/0x3c). Target saves only s0 at 0x18. Tried this session without change: `temp = 0;` extra init after sp20 (11), extra `s32 pad` local (11), dropping temp by assigning directly into arg0+0xF0 (14). Mid-block declarations (`s32 temp2 = ...` inside case) are a syntax error in this compiler. Next step: find a local arrangement that removes 8 bytes of frame, e.g. make sp20 a s32 or use arg0+0xC arithmetic inline without the sp20 local (sp20 needed in s0 for the copy_matrix calls, so keep it in a register), or check whether the extra 8 bytes come from the outgoing area of func_802AA268 (4 args) vs copy_matrix.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840952.1875908,
+  "score_before": 11,
+  "score_after": 11,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:68cb690251f9e5458d32de878a1a5427264dfc8dc73e66e93ef0d9838a9cb158"
+ },
+ {
+  "function": "func_80294F90",
+  "text": "Not matched; saved best stays 11 (rev 0701ee86661deb2f1cef). All instructions match except the frame: target addiu sp,-0x28 with sp20 spilled at 0x20; ours is -0x30 with sp20 at 0x24, so 4 extra bytes sit at 0x20. Tried this pass: removing temp entirely (rev 02aca6c52df270e11db6, score 14, frame still 0x30); sp20 as initializer (14); 0.0f store as integer (174+); 1.0f as integer store (1401); direct if-call without store (174). Untested next step: find what occupies the 0x20 slot (e.g. a different order of arg0+0xC address computation or the case-1 return path); compare frame with the -0x28 target by testing sp20 declared after a dummy s32 that is later removed.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852217.8454652,
+  "score_before": 11,
+  "score_after": 11,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:68cb690251f9e5458d32de878a1a5427264dfc8dc73e66e93ef0d9838a9cb158"
  }
 ]
