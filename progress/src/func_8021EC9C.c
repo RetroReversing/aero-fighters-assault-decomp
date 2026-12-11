@@ -22,20 +22,16 @@ void func_8021EC9C(void) {
 
     if (D_8024E78C) {
         __base_D_8024E794 = &D_8024E794;
-        if (D_8024E874 != (*(&D_8024E794))) {
-            (((__repair_record_D_8024E720*)D_8024E720)->field_3C) = (s32) (((unsigned)((D_8024E874 * 1317) << 5)) + (((__repair_record_D_8024E720*)D_8024E720)->field_38));
+        if (D_8024E794 != D_8024E874) {
+            var_s0 = D_8024E874;
             (*(&D_8024E790)) = 0;
-            (*__base_D_8024E794) = (s32) D_8024E874;
+            (*__base_D_8024E794) = var_s0;
+            (((__repair_record_D_8024E720*)D_8024E720)->field_3C) = (s32) (((unsigned)((var_s0 * 1317) << 5)) + (((__repair_record_D_8024E720*)D_8024E720)->field_38));
         }
         func_8023CBF0(&D_80273B90);
-        if (0 < D_8024E78C) {
-            var_s0 = 0;
-            var_s1 = &D_802710E0;
-            do {
-                func_8021EB98(var_s1);/*__repair_loop_weight*/do {
-                ++var_s0;} while (0);
-                var_s1 += 19;
-            } while (D_8024E78C > var_s0);
+        var_s1 = &D_802710E0;
+        for (var_s0 = 0; var_s0 < D_8024E78C; var_s0++, var_s1 += 19) {
+            func_8021EB98(var_s1);
         }
         func_8023A700(&D_80273B90);
         D_80273B90 -= 8;
