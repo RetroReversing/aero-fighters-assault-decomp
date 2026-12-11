@@ -3872,15 +3872,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a72e6d353ae36c4def0dd53c2a95b1ea8cdb90e62bbaa6d5a3ccb0f6c253f2a"
  },
  {
-  "function": "func_803070F0",
-  "text": "Best candidate 0ad837ce797f8bd85bcf (score 135): m2c-style C with `int *__repair_home1 = &arg1;` gives the correct arg1 spill (sw $a1,0x24) and the andi/beqz shape, but remaining diff is register-only: target does `or $a3,$a0,0` (arg0 copied to $a3 before the lbu, reloaded via spill slot 0x20 after the jal) and lbu into $t7; candidate uses $a2 and $v0. Tried: try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable); a `u8 *a3 = arg0` dummy local (no change, 135); a `u8 *p = arg0` alias (worse, 245). Plain form without repair_home gives 245 (wrong prologue). Next step: a pointer copy declared as a separate local used only in the call args (so IDO keeps it live across jal and spills it), or a parameter-copy local declared after the temp, per the pending proposals on parameter-copy declaration order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796593622.8658218,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
- },
- {
   "function": "func_80314F38",
   "text": "Real signature is (u8 *arg0, s32 arg1, f32 arg2): `*(f32*)(arg0+0xDBC) += arg2;` then switch on arg0[0xDB8] with cases 1..4 calling 80315544/80314FC4/803153C4/80315224 and return otherwise. Best revision f43daf9c218a6916a3fc (score 150): switch on arg0[0xDB8] with cases 1,2,3,4 plus dummy `case 5: break;` gives a jump table, but the bound is sltiu 5 (target 4). Tried: `switch(x-1)` with 4 cases = comparisons (1430); adding `default: break;` to the x-1 form gives a bad table (1825); `case 0: break;` duplicate/other dummies gave 760. Next step: a 4-entry jump table with a range of 4 needs the switch on (arg0[0xDB8]-1) with exactly 4 cases plus a non-case default path that IDO still tables; try a dummy case that is a duplicate-free label at value 4 in the x-1 form with the call stubs in the same order (previously gave 760-1825, so probably the dummy must be the 5th label with case value 0 mapping to default return).",
   "by": "api-claude-haiku-5-5-20",
@@ -5919,14 +5910,6 @@
   "score_after": 600
  },
  {
-  "function": "func_803070F0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 265 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 855 under its own settings (the saved C: 145); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473531.011668,
-  "score_before": 145,
-  "score_after": 265
- },
- {
   "function": "func_8029022C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 35 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7356,14 +7339,6 @@
   "score_after": 135
  },
  {
-  "function": "func_803070F0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 265 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 855 under its own settings (the saved C: 135); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796611438.456099,
-  "score_before": 135,
-  "score_after": 265
- },
- {
   "function": "func_8029022C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 35 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (50 functions of this project were built with it), the saved C scores 150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7434,14 +7409,6 @@
   "created_at": 1796611432.788642,
   "score_before": 180,
   "score_after": 135
- },
- {
-  "function": "func_803070F0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 265 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 855 under its own settings (the saved C: 135); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796611438.456099,
-  "score_before": 135,
-  "score_after": 265
  },
  {
   "function": "func_8029022C",
@@ -15729,15 +15696,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:70edef41e168731164afd0e428c7a8cbeff8aec176ceb4dca96f326d8a281b94"
  },
  {
-  "function": "func_803070F0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 3; 4 differing rows (4 register; advisory).\nTarget: lbu $t7, 0x380($a0)\nCandidate: lbu $v0, 0x380($a0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $ra, 0x1c($sp)\n  = sw $a1, 0x24($sp)\nr T: lbu $t7, 0x380($a0) | C: lbu $v0, 0x380($a0)\n  = addiu $at, $zero, 0xff\n  = move $a3, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 20 (revision 7d00d0217be3c5caa133). Structure matches: arg1 spilled via `s32 *__repair_home1 = &arg1;`, `u8 temp = arg0[0x380]` gave 20. Remaining diff: target loads the byte into $t7 and the andi into $t6; ours loads into $v0. Tried: local repairs (6 families) and temp as s32 / separate declaration / declared-before-home: all 20. Next step: try declaring temp after the home pointer, or write `if (arg0[0x380] != 0xFF)` with the home pointer moved after the call-site.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674168.7394009,
-  "score_before": 125,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
- },
- {
   "function": "func_80314F38",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending the session due to allowance. Existing best 150 (revision f43daf9c218a6916a3fc) with jump table present but sltiu bound 5 vs target 4. Next step: try 4 cases with a different dummy/none arrangement, or a switch on (arg0[0xDB8] - 1) with the dummy case removed.",
   "by": "api-claude-haiku-5-5-20",
@@ -16187,15 +16145,6 @@
   "score_before": 795,
   "score_after": 795,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ba40b36f04b2f0f366a0afee3566f2ff2fdab3bf14af809bfd098d330eb1691"
- },
- {
-  "function": "func_803070F0",
-  "text": "Best stays at score 20 (saved C with `s32 *__repair_home1 = &arg1;` spill, which reproduces target's `sw $a1,0x24($sp)`). Remaining diff is register only: target loads 0x380 byte into $t7 and andi into $t6; ours uses $v0 for the byte. Tried: dropping temp (score 130, adds wrong spill), u8 vs s32 temp, split decl, (u8) cast on arg1 (220), dummy local, u8* deref form (all 20 or worse). Next step: try reordering the two `if` tests or moving `u8 temp` declaration after __repair_home1 with a different temp type; the saved C is the best base.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675603.3295271,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
  },
  {
   "function": "func_80314F38",
@@ -16833,15 +16782,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ba40b36f04b2f0f366a0afee3566f2ff2fdab3bf14af809bfd098d330eb1691"
  },
  {
-  "function": "func_803070F0",
-  "text": "Not matched. Best stays 20 (revision 7d00d0217be3c5caa133). This session's tries, all still 20: an extra unused u8 temp2 declaration, temp declared then assigned separately, the byte load written inline as *(u8*)(arg0+0x380), and (s32)temp compare. Remaining diff is register-only: target loads the 0x380 byte into t7 (before the andi/sb-free path), ours into v0. Next step: try making the zero-extended byte a s32 local declared after the spill home (s32 *__repair_home1 already present), or compile_patch swapping the if-test to `arg0[0x380] != 0xFF` directly with the home used only in the nested branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677610.287159,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
- },
- {
   "function": "func_80314F38",
   "text": "Not matched. Best stays 150 (revision f43daf9c218a6916a3fc: cases 1-4 plus `case 5: break;`). The target jump table at D_803472F4 has exactly 4 entries (0x80314F7C, 0x80314F8C, 0x80314F9C, 0x80314FAC; ROM bytes after that are not table). Tried this session: switch(arg0[0xDB8]-1) with cases 0..3 (1825/1430 range), switch(x) with cases 1..4 and default (1525), and a `default:` in place of `case 5` (300, the table gets a fifth entry pointing at the default and the bound is 5). Every form that yields sltiu 4 loses the jump table. Next step: a switch where the fifth label is a case value that equals an existing target (e.g. duplicate case 4 after case 4 is an error, so try case 0 falling into the default path via `case 0: default: break;` to keep 5 entries but a distinct bound), or accept 150 and move on.",
   "by": "api-claude-haiku-5-5-20",
@@ -17236,15 +17176,6 @@
   "score_after": 395
  },
  {
-  "function": "func_803070F0",
-  "text": "Still score 20, register-only: target lbu $t7 for the 0x380 byte (compared to 0xFF via at), ours lbu $v0. Tried this session (all 20 or worse): s32 temp, u8 temp declared then assigned, u32 temp, *(u8*)(arg0+0x380) form, temp != 255, temp != (u8)0xFF, dummy u8 temp decl after repair_home, using temp in the call (554, worse), direct arg0[0x380] compare (20). Next step: the t7 choice likely comes from register pressure from a dead/temp variable; try a second byte read inside the first branch with a separate u8 declared after __repair_home1 spill, or try_local_repairs with parameter_carriers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796679309.07116,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
- },
- {
   "function": "func_80314F38",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 150 (cases 1-4 plus case 5: break). Target: addiu t7,t6,-1; sltiu $at,t7,4; jump table of exactly 4 entries at D_803472F4. Known blocker (search_learnings): pinned IDO 7.1 emits a beq chain for 4-case switches and a table of size max+1 once a 5th label exists, so sltiu 4 with a 4-entry table is not reachable with plain case labels. Tried: cases 1..4 with default (beq chain, 1525), switch(x-1) cases 0..3 (1430/1825), default in place of case 5 (300). Next step: look for a source shape that makes the 4-entry table without an extra case label (e.g. the switch sits inside a guard on the index), or check whether another compiler build of this unit (ido-5.3/6.0) emits the table for 4 cases.",
   "by": "api-claude-haiku-5-5-20",
@@ -17612,15 +17543,6 @@
   "created_at": 1796681201.617307,
   "score_before": 395,
   "score_after": 395
- },
- {
-  "function": "func_803070F0",
-  "text": "Still 20 (best revision 7d00d0217be3c5caa133, register-only). This session, all still 20 or worse: u8 temp declared then assigned separately; repair_home1 declared after temp; (s32)temp != 255; temp != (u8)-1; (u8)arg0[0x380] cast; !(temp==0xFF); temp != 0xFFu; 0xFF != temp; passing temp in the call (554/730, worse); temp - 0xFF as condition (worse). try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source: no applicable untried repair. Observation: target puts the 0x380 byte in t7 while ours uses v0, and the target's reload in the first branch comes from a copy of arg0 in v1 (after the jal), so the first load is likely not a plain temp; the target may compute the compare from a nested expression that occupies v0/v1 earlier. Next step: try a source where the first 0x380 read is part of a larger expression (e.g. a second read of arg0 before the compare that is then dead), or accept the register-only mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796681277.898705,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
  },
  {
   "function": "func_80314F38",
@@ -24175,14 +24097,6 @@
   "score_after": 935
  },
  {
-  "function": "func_803070F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: claimed and released for session capacity before any compile. Best stays 20 (revision 7d00d0217be3c5caa133, register-only). Target loads the 0x380 byte into $t7 for the 0xFF compare, ours into $v0. Tried earlier (all 20 or worse): s32/u8/u32 temp variants, (u8) casts, != 255, direct arg0[0x380] compare, using temp in the call (554). Next step: try a temp declared after the repair_home local with the compare written against the loaded byte, so IDO allocates $t7 for it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796772342.812274,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_80314F38",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: claimed and released for session capacity before any compile. Best stays 150 (revision f43daf9c218a6916a3fc). Target is a 4-entry jump table at D_803472F4 (addiu t7,t6,-1; sltiu 4). Pinned IDO 7.1 emits a beq chain for 4 cases and a larger table once a 5th label exists, so the sltiu-4 shape is the open blocker. Next step: check whether a case-0 or default-labelled form yields a 4-entry table, or confirm with search_learnings before more switch-shape trials.",
   "by": "api-claude-haiku-5-5-20",
@@ -24692,14 +24606,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:70edef41e168731164afd0e428c7a8cbeff8aec176ceb4dca96f326d8a281b94"
  },
  {
-  "function": "func_803070F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 20 (rev 7d00d0217be3c5caa133) unchanged; no new compile this session. Prior agents tried many u8/s32/cast/compare-form variants (all 20 or worse) and 18 local-repair trials. Remaining diff: target loads arg0[0x380] into $t7 for the 0xFF compare, ours into $v0 (register-only). Next step: try a separate u8 local holding arg0[0x380] for the call argument only, with the compare against a u8 copy taken through a different expression (e.g. (u8)(arg0[0x380]) inside the if), via compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774408.489716,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_80314F38",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 150 (rev f43daf9c218a6916a3fc) unchanged; no new compile this session, as prior agents exhausted 21 trials. Target is a 4-entry jump table (addiu t7,t6,-1; sltiu 4; table D_803472F4), but IDO emits a beq chain for 4 cases and a larger table once a 5th label exists. Next step: try a switch on a computed index with the jump table bounds set by case 0 plus cases 1-4 and a `default:` that returns, or a manual if-chain over (arg0[0xDB8]-1) with a range check, via compile_variants.",
   "by": "api-claude-haiku-5-5-20",
@@ -25153,15 +25059,6 @@
   "created_at": 1796775425.6039412,
   "score_before": 395,
   "score_after": 395
- },
- {
-  "function": "func_803070F0",
-  "text": "Still score 20 (register-only). Compiled the 'if (arg0[0x380] != 0xFF)' without the temp: still 20 (no change). Target puts the 0x380 byte load in $t7 (with 'addiu $at,$zero,0xff' compare), ours in $v0; the arg0 pointer is reloaded from the stack (lw $v1,0x20($sp)) before the lbu in the call-arg block. Tried in total: s32/u8/u32 temps, casts, !=255, direct compare, plus local repairs (best 20). Next step: check whether the 0x380 load should come from a reloaded copy of arg0 (e.g. a second pointer variable assigned after the func_80305E10 call) to get the value in a different allocation than $v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775450.7497652,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
  },
  {
   "function": "func_80314F38",
@@ -31821,15 +31718,6 @@
   "score_after": 935
  },
  {
-  "function": "func_803070F0",
-  "text": "Still score 20 (register-only). This session tried: u8 temp declared before/after repair_home; s32 temp; arg1 directly instead of *__repair_home1; temp != 255; a second local u8 *p = arg0 used for all arg0 accesses. All 20. try_local_repairs families (scratch_role_reuse, parameter_carriers, dead_copy_source) found nothing applicable. Target copies arg0 into $a3 at entry (or a3,a0,zero) and spills a3 before the func_80305E10 call, reloading via v1 for the 0x380/0x384 accesses; the first lbu goes to $t7 for the 0xFF compare. Ours keeps arg0 in a0 and uses v0 for the compare temp. Next step: write the call block so arg0 is copied to a second pointer variable first used in the 0x384 call arguments (after the compare) and not in the compare, so the register for the copy becomes a3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798862.984444,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
- },
- {
   "function": "func_80314F38",
   "text": "Saved best remains 150 (rev f43daf9c218a6916a3fc, switch on arg0[0xDB8] with cases 1..5 -> sltiu 5). Target needs sltiu 4 with a jump table (addiu t7,t6,-1 then sltiu 4), i.e. a 4-entry table over index value-1. This session: switch(arg0[0xDB8]-1) with cases 0..3 and no other labels, and with a trailing default: break -> 1430 (IDO emits a beq chain for 4 labels, no jump table). default: break in place of case 5 (1825); dropping case 5 (1825). Next step: find a source form that IDO turns into a jump table of exactly 4 entries (e.g. the switch index is an unsigned value with cases 1..4 plus a case whose body is shared with default, or a switch nested in a larger expression); check whether the default target 0x7c matches the table's first entry in the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -32236,14 +32124,6 @@
   "score_after": 935
  },
  {
-  "function": "func_803070F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for capacity). Saved best 20 stands (register-only diff). Target puts the arg0[0x380] byte load in $t7 with addiu $at,$zero,0xff compare, ours in $v0; arg0 is reloaded from the stack before the lbu in the call-arg block. Next step: try declaring arg0 as a local copy after the temp and compare the 0x380 load placement with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800047.460224,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_8031CE0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for capacity). Saved best 360 (rev 0983f2deae840cbb7932) stands. Clean straight-line rewrites scored 1560: the target loads constants per store (1.0f and 255.0f in separate FP regs, mul.s, trunc.w.s to v0 for 0x76/0x78/0x7A) and materializes 10.0f once. Next step: keep the pinned-constant version and reorder only the 0x76/0x78/0x7A stores relative to the float stores with compile_variants.",
   "by": "api-claude-haiku-5-5-20",
@@ -32577,15 +32457,6 @@
   "score_before": 213,
   "score_after": 213,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
- },
- {
-  "function": "func_803070F0",
-  "text": "Still score 20, register-only. This session: 3 more variants (local p = arg0 for temp; redundant arg0 = arg0 reassignment; separate local q = arg0 inside the branch with early returns). All 20 with the same diff: target lbu $t7 for the temp and andi $t6; ours uses $v0 and $t7. Earlier attempts (per handoff) also failed. Next step: try the temp declared as s32 after a copy 'u8 *p = arg0' placed before repair_home1 and temp compared as (s32)p[0x380] != 0xFF, or restructure with the compare inline (if (arg0[0x380] != 0xFF)) to drop the temp variable entirely.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800999.2483861,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
  },
  {
   "function": "func_8031CE0C",
@@ -40672,15 +40543,6 @@
   "score_after": 935
  },
  {
-  "function": "func_803070F0",
-  "text": "Best 20 at revision 7d00d0217be3c5caa133 (register-only). Target: lbu $t7,0x380($a0) for the temp, andi t6 compare with addiu at,0xff; ours lbu into $v0. This session judged without gain: temp declared then assigned (20), u8 *p = arg0 copy (20), local-repairs families home_pointer_narrow_param (no arg1 home: 130), const extern (20), address_local_scope_sink (20), reread_scalar_record (20), global_address_inline (20). Next step: try declaring the temp after the if-check on arg1 (scope the u8 temp inside the outer if) or using arg0[0x380] in both the compare and the call argument without a temp, so IDO allocates the lbu result to t7.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796825810.111866,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
- },
- {
   "function": "func_80314F38",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not recompiled this session; best 150 stands at rev f43daf9c218a6916a3fc (switch on arg0[0xDB8] cases 1..5). Target confirmed: f32 add to 0xDBC, then addiu t7,t6,-1; sltiu at,t7,4; beqz -> default epilogue; jump table D_803472F4 with 4 entries indexed by (value-1), each case calls one function and b to the epilogue. Previous handoffs already showed: 4-case forms give beq chains (no table), 5+ labels give sltiu 5. Untested idea: switch on a u32 local idx = (u32)(arg0[0xDB8]-1) with cases 0..3 AND a dummy case that IDO places in the default path only when the range check is folded, e.g. `if (idx < 4U) switch(idx) {...}`; or write the switch on the signed value with cases 1..4 plus `case 0x80: break;` outside the sltiu range (check the immediate). Next step: compile the idx-based form with a 5th label and read sltiu immediate.",
   "by": "api-claude-haiku-5-5-20",
@@ -47857,5 +47719,186 @@
   "score_before": 155,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:911916434375b62b20f294766fe6d1b4f4f25df8d1f462d39a152d04a717e1d1"
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Best candidate 0ad837ce797f8bd85bcf (score 135): m2c-style C with `int *__repair_home1 = &arg1;` gives the correct arg1 spill (sw $a1,0x24) and the andi/beqz shape, but remaining diff is register-only: target does `or $a3,$a0,0` (arg0 copied to $a3 before the lbu, reloaded via spill slot 0x20 after the jal) and lbu into $t7; candidate uses $a2 and $v0. Tried: try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable); a `u8 *a3 = arg0` dummy local (no change, 135); a `u8 *p = arg0` alias (worse, 245). Plain form without repair_home gives 245 (wrong prologue). Next step: a pointer copy declared as a separate local used only in the call args (so IDO keeps it live across jal and spills it), or a parameter-copy local declared after the temp, per the pending proposals on parameter-copy declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796593622.8658218,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 265 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 855 under its own settings (the saved C: 145); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473531.011668,
+  "score_before": 145,
+  "score_after": 265
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 265 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 855 under its own settings (the saved C: 135); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796611438.456099,
+  "score_before": 135,
+  "score_after": 265
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 265 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 855 under its own settings (the saved C: 135); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796611438.456099,
+  "score_before": 135,
+  "score_after": 265
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 3; 4 differing rows (4 register; advisory).\nTarget: lbu $t7, 0x380($a0)\nCandidate: lbu $v0, 0x380($a0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $ra, 0x1c($sp)\n  = sw $a1, 0x24($sp)\nr T: lbu $t7, 0x380($a0) | C: lbu $v0, 0x380($a0)\n  = addiu $at, $zero, 0xff\n  = move $a3, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 20 (revision 7d00d0217be3c5caa133). Structure matches: arg1 spilled via `s32 *__repair_home1 = &arg1;`, `u8 temp = arg0[0x380]` gave 20. Remaining diff: target loads the byte into $t7 and the andi into $t6; ours loads into $v0. Tried: local repairs (6 families) and temp as s32 / separate declaration / declared-before-home: all 20. Next step: try declaring temp after the home pointer, or write `if (arg0[0x380] != 0xFF)` with the home pointer moved after the call-site.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674168.7394009,
+  "score_before": 125,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Best stays at score 20 (saved C with `s32 *__repair_home1 = &arg1;` spill, which reproduces target's `sw $a1,0x24($sp)`). Remaining diff is register only: target loads 0x380 byte into $t7 and andi into $t6; ours uses $v0 for the byte. Tried: dropping temp (score 130, adds wrong spill), u8 vs s32 temp, split decl, (u8) cast on arg1 (220), dummy local, u8* deref form (all 20 or worse). Next step: try reordering the two `if` tests or moving `u8 temp` declaration after __repair_home1 with a different temp type; the saved C is the best base.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675603.3295271,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Not matched. Best stays 20 (revision 7d00d0217be3c5caa133). This session's tries, all still 20: an extra unused u8 temp2 declaration, temp declared then assigned separately, the byte load written inline as *(u8*)(arg0+0x380), and (s32)temp compare. Remaining diff is register-only: target loads the 0x380 byte into t7 (before the andi/sb-free path), ours into v0. Next step: try making the zero-extended byte a s32 local declared after the spill home (s32 *__repair_home1 already present), or compile_patch swapping the if-test to `arg0[0x380] != 0xFF` directly with the home used only in the nested branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677610.287159,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Still score 20, register-only: target lbu $t7 for the 0x380 byte (compared to 0xFF via at), ours lbu $v0. Tried this session (all 20 or worse): s32 temp, u8 temp declared then assigned, u32 temp, *(u8*)(arg0+0x380) form, temp != 255, temp != (u8)0xFF, dummy u8 temp decl after repair_home, using temp in the call (554, worse), direct arg0[0x380] compare (20). Next step: the t7 choice likely comes from register pressure from a dead/temp variable; try a second byte read inside the first branch with a separate u8 declared after __repair_home1 spill, or try_local_repairs with parameter_carriers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796679309.07116,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Still 20 (best revision 7d00d0217be3c5caa133, register-only). This session, all still 20 or worse: u8 temp declared then assigned separately; repair_home1 declared after temp; (s32)temp != 255; temp != (u8)-1; (u8)arg0[0x380] cast; !(temp==0xFF); temp != 0xFFu; 0xFF != temp; passing temp in the call (554/730, worse); temp - 0xFF as condition (worse). try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source: no applicable untried repair. Observation: target puts the 0x380 byte in t7 while ours uses v0, and the target's reload in the first branch comes from a copy of arg0 in v1 (after the jal), so the first load is likely not a plain temp; the target may compute the compare from a nested expression that occupies v0/v1 earlier. Next step: try a source where the first 0x380 read is part of a larger expression (e.g. a second read of arg0 before the compare that is then dead), or accept the register-only mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681277.898705,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
+ },
+ {
+  "function": "func_803070F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: claimed and released for session capacity before any compile. Best stays 20 (revision 7d00d0217be3c5caa133, register-only). Target loads the 0x380 byte into $t7 for the 0xFF compare, ours into $v0. Tried earlier (all 20 or worse): s32/u8/u32 temp variants, (u8) casts, != 255, direct arg0[0x380] compare, using temp in the call (554). Next step: try a temp declared after the repair_home local with the compare written against the loaded byte, so IDO allocates $t7 for it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796772342.812274,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_803070F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 20 (rev 7d00d0217be3c5caa133) unchanged; no new compile this session. Prior agents tried many u8/s32/cast/compare-form variants (all 20 or worse) and 18 local-repair trials. Remaining diff: target loads arg0[0x380] into $t7 for the 0xFF compare, ours into $v0 (register-only). Next step: try a separate u8 local holding arg0[0x380] for the call argument only, with the compare against a u8 copy taken through a different expression (e.g. (u8)(arg0[0x380]) inside the if), via compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774408.489716,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Still score 20 (register-only). Compiled the 'if (arg0[0x380] != 0xFF)' without the temp: still 20 (no change). Target puts the 0x380 byte load in $t7 (with 'addiu $at,$zero,0xff' compare), ours in $v0; the arg0 pointer is reloaded from the stack (lw $v1,0x20($sp)) before the lbu in the call-arg block. Tried in total: s32/u8/u32 temps, casts, !=255, direct compare, plus local repairs (best 20). Next step: check whether the 0x380 load should come from a reloaded copy of arg0 (e.g. a second pointer variable assigned after the func_80305E10 call) to get the value in a different allocation than $v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775450.7497652,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Still score 20 (register-only). This session tried: u8 temp declared before/after repair_home; s32 temp; arg1 directly instead of *__repair_home1; temp != 255; a second local u8 *p = arg0 used for all arg0 accesses. All 20. try_local_repairs families (scratch_role_reuse, parameter_carriers, dead_copy_source) found nothing applicable. Target copies arg0 into $a3 at entry (or a3,a0,zero) and spills a3 before the func_80305E10 call, reloading via v1 for the 0x380/0x384 accesses; the first lbu goes to $t7 for the 0xFF compare. Ours keeps arg0 in a0 and uses v0 for the compare temp. Next step: write the call block so arg0 is copied to a second pointer variable first used in the 0x384 call arguments (after the compare) and not in the compare, so the register for the copy becomes a3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798862.984444,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
+ },
+ {
+  "function": "func_803070F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for capacity). Saved best 20 stands (register-only diff). Target puts the arg0[0x380] byte load in $t7 with addiu $at,$zero,0xff compare, ours in $v0; arg0 is reloaded from the stack before the lbu in the call-arg block. Next step: try declaring arg0 as a local copy after the temp and compare the 0x380 load placement with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800047.460224,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Still score 20, register-only. This session: 3 more variants (local p = arg0 for temp; redundant arg0 = arg0 reassignment; separate local q = arg0 inside the branch with early returns). All 20 with the same diff: target lbu $t7 for the temp and andi $t6; ours uses $v0 and $t7. Earlier attempts (per handoff) also failed. Next step: try the temp declared as s32 after a copy 'u8 *p = arg0' placed before repair_home1 and temp compared as (s32)p[0x380] != 0xFF, or restructure with the compare inline (if (arg0[0x380] != 0xFF)) to drop the temp variable entirely.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800999.2483861,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Best 20 at revision 7d00d0217be3c5caa133 (register-only). Target: lbu $t7,0x380($a0) for the temp, andi t6 compare with addiu at,0xff; ours lbu into $v0. This session judged without gain: temp declared then assigned (20), u8 *p = arg0 copy (20), local-repairs families home_pointer_narrow_param (no arg1 home: 130), const extern (20), address_local_scope_sink (20), reread_scalar_record (20), global_address_inline (20). Next step: try declaring the temp after the if-check on arg1 (scope the u8 temp inside the outer if) or using arg0[0x380] in both the compare and the call argument without a temp, so IDO allocates the lbu result to t7.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796825810.111866,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Still best 20 at revision 7d00d0217be3c5caa133 (saved C with __repair_home1 = &arg1 forces the a1 spill at 0x24 and sw ra at 0x1c). Only remaining diff: lbu $t7,0x380($a0) for the temp vs ours lbu $v0 (then andi/beq shift, t8 vs t7 for the 8 arg). Judged this session without gain: reordering the home decl after temp (20); no temp local, direct arg0[0x380] compare (20); s32 temp = arg0[0x380] (20); temp = temp no-op (20); arg0[0x380]=arg0[0x380] (1865); s32 temp with &0xFF (30); dropping the home and using arg1 directly (130, drops the 0x24 spill); try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source: no applicable untried repair. Next step: try a two-level pointer temp so the byte load is allocated before the v0 call result, e.g. a separate u8 declared inside the if after an explicit early-compare, or compile with the home written as 'volatile'-free int copy of arg1 declared before arg0 cast to u8 *.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831960.183223,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Best 20 at rev 7d00d0217be3c5caa133 (register-only: target loads the arg0[0x380] byte into t7, ours into v0). This session, no gain: a no-op self-assign inside the if (20), split declaration/assignment of temp (20), moving the __repair_home1 declaration after temp (20). Next step: try the byte load as a u32 / s32 temp with the andi-free compare (temp != 0xFF written as (s32)temp != 255), or swap which of the two calls reads arg0[0x380] first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832876.225132,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 265 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 855 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796993070.4214249,
+  "score_before": 20,
+  "score_after": 265
+ },
+ {
+  "function": "func_803070F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Probe: the saved-best C (rev 7d00d0217be3c5caa133, own-profile score 20, register-only) under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 scores 50 (98.6%). Remaining diffs are 10 regalloc rows only: target loads arg0[0x380] into t7 and moves arg0 into a3 (ours: v0 and t0); the second arg0 reload is via v1 in target, t0 in ours. Next step: under -O3, try the byte load into a temp declared after the __repair_home1 line, or swap the two uses of arg0+0x384 so the a3 copy of arg0 is made before the first call setup. Note the -O3 profile is a setup question for the user; do not apply it without the exact match.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797022197.5271628,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_803070F0",
+  "text": "Not matched; saved best 20 (rev 7d00d0217be3c5caa133) stands. Tried a clean variant with u8 arg1 and a pointer copy p = arg0 used after the call: score 1345, because the copy forces arg0 into s0 and a 0x28 frame. Target has a 0x20 frame with no callee-saved reg, arg0 spilled to 0x20 across func_80305E10 and reloaded into v1. Same shape as func_80292B18. Next step: keep the saved-best register-only C and probe regalloc (target loads arg0[0x380] into t7 and moves arg0 into a3) with try_local_repairs; avoid any pointer copy that lives across the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797023899.8528671,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
  }
 ]
