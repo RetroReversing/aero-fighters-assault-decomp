@@ -9704,15 +9704,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e9c8da3acc603712b841b9fc526a0f57f2d02a35e9ed95fdba69d89135926055"
  },
  {
-  "function": "func_802E9E44",
-  "text": "Best score 24 (revision dec229b1a7879dfb00e4); the 27 base is the same source. Body matches (only frame layout differs): target frame 0xC8 with sp40 at 0x40, sp80 at 0x80, spC4 at 0xC4, saved a1 at 0xCC; mine is frame 0xC0 (sp40 at 0x38, sp80 at 0x78). Need 8 more bytes of frame below sp40 and above sp80 nothing extra. Tried: adding `s32 padX[2]` / `padX[4]` at top or bottom of the locals: all 27 (worse than the 24 with `s32 kc_;`). The `kc_` temp is a local-pass artifact (compare `== kc_` instead of `== 1`), harmless. Next step: try `u8 sp38[8]` or a `s32 padX[2]` declared between sp80 and sp40, or a 0x48-byte sp80 (`u8 sp80[0x4C]`) and check whether sp40 then moves to 0x40 without changing the 0x44 use. Also note sp80 as `u8 sp80[0x44]` may need to be 0x48 to pull the frame to 0xC8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796646966.862879,
-  "score_before": 2680,
-  "score_after": 24,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9fb6ccf67ff60f78dd352c807af2cb541ea56898eba9f0e519ad4f2930e111ba"
- },
- {
   "function": "func_802FEBD4",
   "text": "Not matched. Best saved score 5553 (historical). Main structural problem: target keeps only s0 (=arg0) saved and recomputes arg0+0x7FFF fresh for each byte store (addiu $at,$a0,0x7fff; sb 0x1B29($at)), with arg0+0x9B08 done as lui $at,1; addu; swc1 -0x64F8($at). Every C form I tried (shared pointer p = arg0+0x7FFF, or 0x7FFF+0x1B2x inline, or direct 0x9B2x offsets) makes the compiler CSE arg0+0x8000 into a saved s1 (frame 0x50 instead of 0x58, extra sw $s1). Frame also differs by 8 bytes. Patches tried this session: 3 variants at revision f1e68271d56a (5650), 0x7FFF+0x1B2x inline (5795), 0x9B2x direct (5650), p-pointer (5843-5553 history). Next step: find a source form where the 0x7FFF base is not a reusable subexpression (e.g. store via a different base type or separate helper), or check whether the 0x9B08 f32 store and byte stores should use different base types.",
   "by": "api-claude-haiku-5-5-20",
@@ -14437,14 +14428,6 @@
   "score_after": 920
  },
  {
-  "function": "func_802E9E44",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2195 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2700 under its own settings (the saved C: 24); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796664010.348203,
-  "score_before": 24,
-  "score_after": 2195
- },
- {
   "function": "func_802A99B8",
   "text": "Profile probe: this saved C scores 420 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -15227,14 +15210,6 @@
   "created_at": 1796663988.212847,
   "score_before": 1075,
   "score_after": 920
- },
- {
-  "function": "func_802E9E44",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2195 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2700 under its own settings (the saved C: 24); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796664010.348203,
-  "score_before": 24,
-  "score_after": 2195
  },
  {
   "function": "func_802A99B8",
@@ -20365,15 +20340,6 @@
   "score_before": 844,
   "score_after": 844,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e9c8da3acc603712b841b9fc526a0f57f2d02a35e9ed95fdba69d89135926055"
- },
- {
-  "function": "func_802E9E44",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 78; 3 differing rows (1 opcode, 1 operand, 1 deleted; advisory).\nTarget: lui $at, 0x4370\nCandidate: lwc1 $f18, 0xc8($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_802C5150\n  = addiu $a1, $sp, 0x40\n| T: lui $at, 0x4370 | C: lwc1 $f18, 0xc8($s0)\n< T: mtc1 $at, $f18 | C: \ni T: lwc1 $f4, 0xc8($s0) | C: lwc1 $f4, 0x38($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 10 (revision 3c38c87d2906bbdaace6 = 2e878 minus unused padding, with `f32 k240;` declared and `k240 = 240.0f` in the else branch is untested as a fix). Remaining: target loads const 240 into $f18 and the field into $f4; ours the reverse. Tried: fv temp (235), k240 temp (27, frame 0xd0 unless unused padding removed), operand swap (10), pr temp (10). Next step: try declaring k240 before temp_fv0 or moving `k240 = 240.0f` into the same expression as func_802C5150 call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692821.055176,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9fb6ccf67ff60f78dd352c807af2cb541ea56898eba9f0e519ad4f2930e111ba"
  },
  {
   "function": "func_802FEBD4",
@@ -28705,14 +28671,6 @@
   "created_at": 1796783903.4116569,
   "score_before": 844,
   "score_after": 844
- },
- {
-  "function": "func_802E9E44",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget). Current C scores 24 under ido-7.1 -O2 (saved best 10 at 2e878cb4a7d9ea590df1). Draft source scores 2195 under -O3 and the claim's own profile differs. Next step: from the best, fix the remaining constant/address row (target lui $at,0x4370 for the 240.0f literal where we emit lwc1 from 0xC8) by writing 240.0f * *(f32*)... as a separate local f32 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783907.934159,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_802FEBD4",
@@ -37609,14 +37567,6 @@
   "score_after": 844
  },
  {
-  "function": "func_802E9E44",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile. Best is 2e878cb4a7d9ea590df1 (score 10). Next step: from the best, the remaining constant row: target uses lui $at,0x4370 (240.0f literal) where we emit lwc1 of 0xc8($s0); try writing the 240.0f multiply as a separate local f32 before the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810156.041599,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "func_8031FB94",
   "text": "Not matched. Best stays 832 at 0a6ad4f9fdddbacd841a (frame 0x30 vs target 0x28, sp20 at 0x24 vs 0x20). Findings: target does NOT keep the 1.0f value across the call: it passes literal 1.0f (lui a1,0x3F800000) to the call and after the call rebuilds 1.0f (lui/mtc1) and 255.0f (lui 0x437F) and does mul.s, trunc.w.s, mfc1 v0, then 8 sh stores. Rewriting as call-literal 1.0f + `one = 1.0f;` after the call (rev 2ee7b328e6c3c92ebd1b) gives sp20 at 0x20 (matches target lw reload) but frame still 0x30 and score 1497; the extra 8 bytes are not explained yet. Also `1.0f*255.0f` written inline (rev e3fd4d3f...) scores 2233, worse. try_local_repairs spill_normalization/stack_padding: no applicable repairs. Next step: find which local occupies the extra 4-byte slot beyond sp20/ra/s0 (try removing the s32 v local or declaring it after the if), keeping the 1.0f-after-call form from 2ee7b.",
   "by": "api-claude-haiku-5-5-20",
@@ -37884,14 +37834,6 @@
   "created_at": 1796811081.115537,
   "score_before": 844,
   "score_after": 844
- },
- {
-  "function": "func_802E9E44",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Best stays 2e878cb4a7d9ea590df1 (score 10). Remaining row: target loads the 240.0f literal with lui $at,0x4370 where ours loads lwc1 from 0xC8($s0) (the product 240.0f * arg0->0xC8 is being folded differently). Next step: write the multiply to a local f32 (`f32 t = 240.0f * *(f32 *)((s8 *)arg0 + 0xC8);`) declared before the func_802C5150(..., sp40) call, then pass t to func_8022A0D0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811086.620112,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_8029DDD8",
@@ -46464,5 +46406,89 @@
   "score_before": 406,
   "score_after": 106,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c1e5868a5edc045b15c370f5369ea3d35c5a55afa68af786c13751179a1698f9"
+ },
+ {
+  "function": "func_802E9E44",
+  "text": "Best score 24 (revision dec229b1a7879dfb00e4); the 27 base is the same source. Body matches (only frame layout differs): target frame 0xC8 with sp40 at 0x40, sp80 at 0x80, spC4 at 0xC4, saved a1 at 0xCC; mine is frame 0xC0 (sp40 at 0x38, sp80 at 0x78). Need 8 more bytes of frame below sp40 and above sp80 nothing extra. Tried: adding `s32 padX[2]` / `padX[4]` at top or bottom of the locals: all 27 (worse than the 24 with `s32 kc_;`). The `kc_` temp is a local-pass artifact (compare `== kc_` instead of `== 1`), harmless. Next step: try `u8 sp38[8]` or a `s32 padX[2]` declared between sp80 and sp40, or a 0x48-byte sp80 (`u8 sp80[0x4C]`) and check whether sp40 then moves to 0x40 without changing the 0x44 use. Also note sp80 as `u8 sp80[0x44]` may need to be 0x48 to pull the frame to 0xC8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796646966.862879,
+  "score_before": 2680,
+  "score_after": 24,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9fb6ccf67ff60f78dd352c807af2cb541ea56898eba9f0e519ad4f2930e111ba"
+ },
+ {
+  "function": "func_802E9E44",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2195 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2700 under its own settings (the saved C: 24); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796664010.348203,
+  "score_before": 24,
+  "score_after": 2195
+ },
+ {
+  "function": "func_802E9E44",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2195 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2700 under its own settings (the saved C: 24); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796664010.348203,
+  "score_before": 24,
+  "score_after": 2195
+ },
+ {
+  "function": "func_802E9E44",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 78; 3 differing rows (1 opcode, 1 operand, 1 deleted; advisory).\nTarget: lui $at, 0x4370\nCandidate: lwc1 $f18, 0xc8($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_802C5150\n  = addiu $a1, $sp, 0x40\n| T: lui $at, 0x4370 | C: lwc1 $f18, 0xc8($s0)\n< T: mtc1 $at, $f18 | C: \ni T: lwc1 $f4, 0xc8($s0) | C: lwc1 $f4, 0x38($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 10 (revision 3c38c87d2906bbdaace6 = 2e878 minus unused padding, with `f32 k240;` declared and `k240 = 240.0f` in the else branch is untested as a fix). Remaining: target loads const 240 into $f18 and the field into $f4; ours the reverse. Tried: fv temp (235), k240 temp (27, frame 0xd0 unless unused padding removed), operand swap (10), pr temp (10). Next step: try declaring k240 before temp_fv0 or moving `k240 = 240.0f` into the same expression as func_802C5150 call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692821.055176,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9fb6ccf67ff60f78dd352c807af2cb541ea56898eba9f0e519ad4f2930e111ba"
+ },
+ {
+  "function": "func_802E9E44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget). Current C scores 24 under ido-7.1 -O2 (saved best 10 at 2e878cb4a7d9ea590df1). Draft source scores 2195 under -O3 and the claim's own profile differs. Next step: from the best, fix the remaining constant/address row (target lui $at,0x4370 for the 240.0f literal where we emit lwc1 from 0xC8) by writing 240.0f * *(f32*)... as a separate local f32 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783907.934159,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_802E9E44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile. Best is 2e878cb4a7d9ea590df1 (score 10). Next step: from the best, the remaining constant row: target uses lui $at,0x4370 (240.0f literal) where we emit lwc1 of 0xc8($s0); try writing the 240.0f multiply as a separate local f32 before the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810156.041599,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_802E9E44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Best stays 2e878cb4a7d9ea590df1 (score 10). Remaining row: target loads the 240.0f literal with lui $at,0x4370 where ours loads lwc1 from 0xC8($s0) (the product 240.0f * arg0->0xC8 is being folded differently). Next step: write the multiply to a local f32 (`f32 t = 240.0f * *(f32 *)((s8 *)arg0 + 0xC8);`) declared before the func_802C5150(..., sp40) call, then pass t to func_8022A0D0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811086.620112,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_802E9E44",
+  "text": "Best: rev 6aa3142bde8b3c034701 (score 10). Only difference: two register rows, target loads 240.0f with `lui $at,0x4370; mtc1 $at,$f18` and the field with `lwc1 $f4,0xc8($s0)`; ours is swapped ($f4 const, $f18 field), and `mtc1 $zero` lands in $f2 instead of $f0 (so the 0.0f arg/ret regs also shift). Tried this session: temp_fv0 = 240.0f * field (45), field-first temp then product (235), commuted product field*240.0f (10, no change), temp_fv0=240.0f then product (10), local repairs paired_integer_lifetimes/split_integer_lifetime/pointer_integer_phase_union (no applicable). Next step: try moving the product statement before func_802C5150(..., sp40) call or after func_8022A0D0's sp80 call, or declare a separate f32 constant local; the call-site order of 0.0f args may also need the mtc1 $zero placed after the product.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830887.953792,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9fb6ccf67ff60f78dd352c807af2cb541ea56898eba9f0e519ad4f2930e111ba"
+ },
+ {
+  "function": "func_802E9E44",
+  "text": "Best score 10 (rev 2e878cb4a7d9ea590df1, or equal 69f9909fd02d323b0f17 with a `f32 k240` local set to 240.0f right before the call). Still two register rows: the target loads 240.0f (lui/mtc1 into $f18) before lwc1 of field 0xC8 into $f4; ours has them swapped. Tried, all worse or equal: explicit temp for field before the call (235), temp_fv0 field load + k240 (235), commuted product (235), local-repair families (best still 10, others 24-253). Next step: try moving the func_802C5150 call or the 240 literal into a separate statement before the sp40 call, or try a `static const f32` constant.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836894.375628,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9fb6ccf67ff60f78dd352c807af2cb541ea56898eba9f0e519ad4f2930e111ba"
+ },
+ {
+  "function": "func_802E9E44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session effort budget nearly used. Best stays rev 2e878cb4a7d9ea590df1 (score 10). Remaining: two register rows; the target loads 240.0f (lui/mtc1 into $f18) before lwc1 of field 0xC8 into $f4, ours is swapped. Next step: try a `f32 k240 = 240.0f;` local declared before the field load, scored with compile_patch on rev 2e878cb4a7d9ea590df1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840851.323468,
+  "score_before": 10,
+  "score_after": 10
  }
 ]

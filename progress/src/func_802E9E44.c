@@ -1,3 +1,7 @@
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 void func_8022A0D0(void *, f32, f32, f32);
 void func_8022A210(void *, f32, f32, f32);
 s32 func_8021B4B0(s32, s32, void *);
@@ -12,7 +16,7 @@ s32 func_802E9E44(void *arg0, s32 arg1, f32 arg2) {
     s32 spC4;
     u8 sp80[0x44];
     u8 sp40[0x40];
-    s32 __repair_unused_frame_0;
+    volatile s32 pad;
     f32 temp_fv0;
 
     spC4 = 1;
@@ -44,3 +48,7 @@ s32 func_802E9E44(void *arg0, s32 arg1, f32 arg2) {
     }
     return spC4;
 }
+
+#ifdef __cplusplus
+}
+#endif
