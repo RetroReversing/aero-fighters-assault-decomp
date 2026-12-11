@@ -19,22 +19,22 @@ M2C_UNK func_8022D560(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
 M2C_UNK osSendMesg(s32, s32, M2C_UNK);              /* extern */
 extern M2C_UNK D_80254408;
-extern void *D_80278718;
-extern M2C_UNK D_80278720;
-extern u8 D_8027872E;
-extern s32 D_80278740;
+extern void *gRspTaskPending;
+extern M2C_UNK gRspTaskPtrs;
+extern u8 gRspTaskSlotOffset;
+extern s32 gRspTaskBusy;
 
 void func_8022C584(void) {
-    if (D_80278718 == NULL) {
+    if (gRspTaskPending == NULL) {
         func_80231A24(&D_80254408);
         return;
     }
     func_8022D560(1, 0x2C);
-    if (D_80278740 == 0) {
-        osSendMesg(M2C_FIELD(D_80278718, s32 *, 0x50), M2C_FIELD(D_80278718, s32 *, 0x54), 1);
+    if (gRspTaskBusy == 0) {
+        osSendMesg(M2C_FIELD(gRspTaskPending, s32 *, 0x50), M2C_FIELD(gRspTaskPending, s32 *, 0x54), 1);
     }
-    D_80278718 = NULL;
-    if (*(&D_80278720 + D_8027872E) != 0) {
+    gRspTaskPending = NULL;
+    if (*(&gRspTaskPtrs + gRspTaskSlotOffset) != 0) {
         func_8022C6A4();
     }
 }

@@ -3,8 +3,8 @@
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #define gDPPipeSync(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xE7000000; _g->words.w1 = 0; }
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
-extern Gfx *D_80273B90;
-extern s32 D_80274348;
+extern Gfx *gDisplayListPtr;
+extern s32 gDisplayStateFlags;
 
 void func_8021FB54(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 < 0) {
@@ -27,11 +27,11 @@ void func_8021FB54(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     } else if (arg3 >= 0xF0) {
         arg3 = 0xEF;
     }
-    gDPPipeSync(D_80273B90++);
-    gRawWords(D_80273B90++, 0xBA001402, 0x300000);
-    gRawWords(D_80273B90++, 0xB900031D, 0x0C080000);
-    gRawWords(D_80273B90++, ((arg2 & 0x3FF) << 0xE) | 0xF6000000 | (((0xF0 - arg1) & 0x3FF) * 4), ((arg0 & 0x3FF) << 0xE) | (((0xF0 - arg3) & 0x3FF) * 4));
-    gDPPipeSync(D_80273B90++);
-    gRawWords(D_80273B90++, 0xBA001402, 0x100000);
-    D_80274348 = (D_80274348 & ~0xFFF) | 0xFFE;
+    gDPPipeSync(gDisplayListPtr++);
+    gRawWords(gDisplayListPtr++, 0xBA001402, 0x300000);
+    gRawWords(gDisplayListPtr++, 0xB900031D, 0x0C080000);
+    gRawWords(gDisplayListPtr++, ((arg2 & 0x3FF) << 0xE) | 0xF6000000 | (((0xF0 - arg1) & 0x3FF) * 4), ((arg0 & 0x3FF) << 0xE) | (((0xF0 - arg3) & 0x3FF) * 4));
+    gDPPipeSync(gDisplayListPtr++);
+    gRawWords(gDisplayListPtr++, 0xBA001402, 0x100000);
+    gDisplayStateFlags = (gDisplayStateFlags & ~0xFFF) | 0xFFE;
 }

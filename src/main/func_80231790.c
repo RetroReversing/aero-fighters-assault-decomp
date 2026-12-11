@@ -6,7 +6,7 @@ s32 osRecvMesg(s32 *, s32 *, s32);
 s32 osSetEventMesg(s32, s32 *, s32);
 s32 osSetTimer(s32 *, u64, u64, s32 *, s32 *);
 extern s32 D_80280C48;
-extern s32 D_80280C58;
+extern s32 gSiMesgQueue;
 extern s32 D_80280CC8;
 extern u8 D_80280D04;
 
@@ -20,9 +20,9 @@ u8 func_80231790(void) {
     osCreateMesgQueue(sp50, sp68, 2);
     osSetTimer(sp30, 0x1388, 0, sp50, sp68);
     osRecvMesg(sp50, &sp2C, 1);
-    osCreateMesgQueue(&D_80280C58, &D_80280C48, 3);
-    osSetEventMesg(5, &D_80280C58, 0x33333333);
-    osContInit(&D_80280C58, &D_80280D04, &D_80280CC8);
+    osCreateMesgQueue(&gSiMesgQueue, &D_80280C48, 3);
+    osSetEventMesg(5, &gSiMesgQueue, 0x33333333);
+    osContInit(&gSiMesgQueue, &D_80280D04, &D_80280CC8);
     r = D_80280D04;
     return r;
 }

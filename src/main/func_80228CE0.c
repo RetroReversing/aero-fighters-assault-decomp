@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_802508C0;
+extern s32 gCurEntityIndex;
 
 void func_80228CE0(void) {
-    D_802508C0 = -1;
+    gCurEntityIndex = -1;
 }
 

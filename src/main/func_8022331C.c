@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80253900;
-extern s32 D_80274348;
+extern s32 gDisplayStateFlags;
 extern M2C_UNK D_80274430;
 extern u8 D_802744B0;
 
@@ -25,6 +25,6 @@ void func_8022331C(void) {
         func_80231A24(&D_80253900);
         return;
     }
-    *((M2C_UNK *)((s8 *)&D_80274430 + (D_802744B0 * 4))) = D_80274348;
+    *((M2C_UNK *)((s8 *)&D_80274430 + (D_802744B0 * 4))) = gDisplayStateFlags;
     D_802744B0 += 1;
 }

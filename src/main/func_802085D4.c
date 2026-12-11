@@ -11,7 +11,7 @@ typedef struct {
 s32 func_80208230(s32);
 s32 func_802392C0(void *, s32, Rec *);
 s32 func_802399C0(void *, u16, s32, u16 *, u16 *);
-extern s32 D_8025C320;
+extern s32 gSiSaveBuf;
 
 s32 func_802085D4(s32 arg0, s32 arg1) {
     Rec rec;
@@ -21,9 +21,9 @@ s32 func_802085D4(s32 arg0, s32 arg1) {
     if (ret != 0) {
         return ret;
     }
-    ret = func_802392C0(&D_8025C320, arg1, &rec);
+    ret = func_802392C0(&gSiSaveBuf, arg1, &rec);
     if (ret == 0) {
-        return func_802399C0(&D_8025C320, rec.unk8, rec.unk4, rec.unkE, rec.unkA);
+        return func_802399C0(&gSiSaveBuf, rec.unk8, rec.unk4, rec.unkE, rec.unkA);
     }
     return ret;
 }

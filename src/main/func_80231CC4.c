@@ -14,30 +14,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80280BC0;
+extern M2C_UNK gPoolConfig;
 
 void func_80231CC4(void) {
-    M2C_FIELD(&D_80280BC0, s16 *, 0x18) = 0x20;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x20) = 0x7D0;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x22) = 0x64;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x24) = 0x64;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x26) = 0xA;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x28) = 5;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x2A) = 0x32;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x2E) = 1;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x30) = 0x32;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x32) = 0xA;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x2C) = 0xA;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x34) = 5;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x3A) = 0xA;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x3C) = 0x10;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x38) = 0x3E8;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x36) = 5;
-    M2C_FIELD(&D_80280BC0, s8 *, 0x4A) = 1;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x3E) = 7;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x42) = 7;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x40) = 7;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x44) = 1;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x46) = 0x64;
-    M2C_FIELD(&D_80280BC0, s16 *, 0x48) = 4;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x18) = 0x20;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x20) = 0x7D0;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x22) = 0x64;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x24) = 0x64;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x26) = 0xA;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x28) = 5;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x2A) = 0x32;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x2E) = 1;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x30) = 0x32;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x32) = 0xA;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x2C) = 0xA;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x34) = 5;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x3A) = 0xA;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x3C) = 0x10;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x38) = 0x3E8;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x36) = 5;
+    M2C_FIELD(&gPoolConfig, s8 *, 0x4A) = 1;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x3E) = 7;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x42) = 7;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x40) = 7;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x44) = 1;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x46) = 0x64;
+    M2C_FIELD(&gPoolConfig, s16 *, 0x48) = 4;
 }

@@ -22,35 +22,35 @@ M2C_UNK func_8022D560(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
 s32 osSpTaskYielded(s32);                           /* extern */
 extern M2C_UNK D_802545C4;
-extern s32 D_80278718;
-extern M2C_UNK D_80278720;
-extern u8 D_80278729;
-extern u8 D_8027872A;
-extern u8 D_8027872B;
-extern s8 D_8027872C;
-extern u8 D_8027872E;
+extern s32 gRspTaskPending;
+extern M2C_UNK gRspTaskPtrs;
+extern u8 gRspTaskStateChar;
+extern u8 gRspTaskPendingFlag;
+extern u8 gRspTaskStartedFlag;
+extern s8 gRspTaskYieldFlag;
+extern u8 gRspTaskSlotOffset;
 extern s8 D_80278730;
-extern s32 D_80278740;
+extern s32 gRspTaskBusy;
 
 void func_8022CE68(void) {
-    if (D_80278729 == 0) {
+    if (gRspTaskStateChar == 0) {
         func_80231A24(&D_802545C4);
         return;
     }
     D_80278730 = 0;
-    if (D_80278729 == 0x61) {
-        D_80278729 = 0;
+    if (gRspTaskStateChar == 0x61) {
+        gRspTaskStateChar = 0;
         func_8022C584();
         return;
     }
-    D_80278729 = 0;
-    if (D_8027872B != 0) {
-        if (osSpTaskYielded(*(&D_80278720 + D_8027872E) + 0x10) != 0) {
-            D_8027872C = 1;
+    gRspTaskStateChar = 0;
+    if (gRspTaskStartedFlag != 0) {
+        if (osSpTaskYielded(*(&gRspTaskPtrs + gRspTaskSlotOffset) + 0x10) != 0) {
+            gRspTaskYieldFlag = 1;
             func_8022D560(1, 0x2D);
-            if (D_80278740 != 0) {
-                D_80278718 = 0;
-                D_8027872B = 0;
+            if (gRspTaskBusy != 0) {
+                gRspTaskPending = 0;
+                gRspTaskStartedFlag = 0;
                 func_8022C6A4();
                 return;
             }
@@ -58,15 +58,15 @@ void func_8022CE68(void) {
         }
         func_8022D560(1, 0x2B);
 block_9:
-        D_8027872B = 0;
-        if (D_80278718 != 0) {
+        gRspTaskStartedFlag = 0;
+        if (gRspTaskPending != 0) {
             func_8022C620();
         }
         goto block_12;
     }
     func_8022D560(1, 0x2B);
 block_12:
-    if ((D_80278729 != 0x67) && (D_8027872A == 0)) {
+    if ((gRspTaskStateChar != 0x67) && (gRspTaskPendingFlag == 0)) {
         func_8022C480();
     }
 }

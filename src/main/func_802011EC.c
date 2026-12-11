@@ -17,28 +17,28 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_802012BC(M2C_UNK *);                   /* extern */
 M2C_UNK func_8022B780(s32, M2C_UNK, s32);           /* extern */
 s32 func_8022BA58(s32);                             /* extern */
-extern s32 D_80256DE4;
+extern s32 gEmitterPool;
 extern M2C_UNK D_80256DE8;
-extern M2C_UNK D_80280BC0;
+extern M2C_UNK gPoolConfig;
 
 void func_802011EC(void) {
     s32 temp_v0;
     s32 var_s0;
     s32 var_s1;
 
-    if (D_80256DE4 == 0) {
-        temp_v0 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x3A) * 0xB4);
-        D_80256DE4 = temp_v0;
-        func_8022B780(temp_v0, 0, M2C_FIELD(&D_80280BC0, u16 *, 0x3A) * 0xB4);
+    if (gEmitterPool == 0) {
+        temp_v0 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x3A) * 0xB4);
+        gEmitterPool = temp_v0;
+        func_8022B780(temp_v0, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x3A) * 0xB4);
     }
     var_s0 = 0;
     var_s1 = 0;
-    if ((s32) M2C_FIELD(&D_80280BC0, u16 *, 0x3A) > 0) {
+    if ((s32) M2C_FIELD(&gPoolConfig, u16 *, 0x3A) > 0) {
         do {
-            func_802012BC(var_s1 + D_80256DE4);
+            func_802012BC(var_s1 + gEmitterPool);
             var_s0 += 1;
             var_s1 += 0xB4;
-        } while (var_s0 < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x3A));
+        } while (var_s0 < (s32) M2C_FIELD(&gPoolConfig, u16 *, 0x3A));
     }
     func_802012BC(&D_80256DE8);
 }

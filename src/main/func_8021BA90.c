@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8025C3E0;
-extern u16 D_80280BE6;
+extern void *gEntityTable;
+extern u16 gEntityCount;
 
 s32 func_8021BA90(void) {
     s32 var_v1;
     void *var_a0;
 
     var_v1 = 0;
-    if ((s32) D_80280BE6 > 0) {
-        var_a0 = D_8025C3E0;
+    if ((s32) gEntityCount > 0) {
+        var_a0 = gEntityTable;
 loop_2:
         if (M2C_FIELD(var_a0, u8 *, 9) == 0) {
             M2C_FIELD(var_a0, u8 *, 9) = 1U;
@@ -31,7 +31,7 @@ loop_2:
         }
         var_v1 += 1;
         var_a0 = (unsigned char *) var_a0 + 0x24;
-        if (var_v1 >= (s32) D_80280BE6) {
+        if (var_v1 >= (s32) gEntityCount) {
             /* Duplicate return node #5. Try simplifying control flow for better match */
             goto __shared_return_65535;
         }

@@ -4,7 +4,7 @@ s32 func_80231A24();
 extern char D_80253FD4[];
 extern s32 D_80275E70;
 extern char D_80275E80[];
-extern s32 D_80275F88;
+extern s32 gHeapOverflowBytes;
 s32 func_8022B374(u32 *arg0)
 {
   s32 var_s0;
@@ -24,7 +24,7 @@ s32 func_8022B374(u32 *arg0)
         var_s0 = 0;
         var_s6 = 0;
         *arg0 = (*((u32 *) (((char *) temp_v0) + 4)));
-        if (D_80275F88 != 0)
+        if (gHeapOverflowBytes != 0)
         {
           func_80231A24(D_80253FD4, *arg0);
         }

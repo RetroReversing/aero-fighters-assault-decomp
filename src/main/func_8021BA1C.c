@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 s32 func_8021B838();
 s32 func_80231A24();
 extern char D_802533D8[];
-extern s16 D_8025C3E0;
-extern u16 D_80280BE6;
+extern s16 gEntityTable;
+extern u16 gEntityCount;
 
 void func_8021BA1C(s32 arg0, s32 arg1) {
-    if ((s32) D_80280BE6 < arg0) {
+    if ((s32) gEntityCount < arg0) {
         func_80231A24(D_802533D8, arg0);
         return;
     }
-    func_8021B838(arg0, M2C_FIELD(((*(s32 *)&D_8025C3E0) + (arg0 * 0x24)), u8 *, 8) & ~arg1);
+    func_8021B838(arg0, M2C_FIELD(((*(s32 *)&gEntityTable) + (arg0 * 0x24)), u8 *, 8) & ~arg1);
 }

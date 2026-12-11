@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 
 s32 copy_matrix();
 s32 math_mtx4Identity();
-extern char D_80256D70[];
+extern char gObjXformTable[];
 
 void func_802000DC(u16 arg0) {
     f32 sp20[16];
     void *temp_a0;
 
     math_mtx4Identity(sp20);
-    temp_a0 = (arg0 * 0x50) + D_80256D70;
+    temp_a0 = (arg0 * 0x50) + gObjXformTable;
     copy_matrix(temp_a0, sp20);
     M2C_FIELD(temp_a0, s32 *, 0x4C) = 2;
     M2C_FIELD(temp_a0, f32 *, 0x40) = 1.0f;

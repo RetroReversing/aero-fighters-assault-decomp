@@ -9,7 +9,7 @@ extern s32 D_80254F68;
 extern s32 D_80254F98;
 extern s32 D_80254F80;
 extern s32 D_80254FB0;
-extern s32 D_80281218;
+extern s32 gSysCtx;
 extern s32 D_802814C0;
 extern s32 D_802814D8;
 extern s32 D_80281500;
@@ -41,6 +41,6 @@ void func_80230FF8(void)
     var_s0 = 0x10;
     break;
   }
-  func_8022C838(&D_80281218, &D_80283518, 0x7F, var_s0 & 0xFF, 1);
-  func_8022CA14(&D_80281218, &D_80283518, &D_802814C0);
+  func_8022C838(&gSysCtx, &D_80283518, 0x7F, var_s0 & 0xFF, 1);
+  func_8022CA14(&gSysCtx, &D_80283518, &D_802814C0);
 }

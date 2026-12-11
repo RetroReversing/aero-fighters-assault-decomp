@@ -5,20 +5,20 @@ s32 func_802011D0();
 s32 func_80203654();
 s32 fault_assert();
 extern char D_80251CF0[];
-extern Emitter *D_80256DE4;
-extern u16 D_80280BFA;
+extern Emitter *gEmitterPool;
+extern u16 gNumEmitters;
 void func_8020153C(u8 arg0, u8 arg1)
 {
   func_802011D0(D_80251CF0, arg1, arg0);
-  if (!(arg0 < D_80280BFA)) { fault_assert("emitId < AUD_NEMITTERS", "_aobj.c", 0x12C); }
-  if (arg0 < D_80280BFA) {
-    if (D_80256DE4[arg0].unkA0 != 0x11) {
-      func_80203654(D_80256DE4[arg0].unkAD);
-      D_80256DE4[arg0].unkA0 = 0;
-      D_80256DE4[arg0].unkAD = 0x11;
-      D_80256DE4[arg0].unkB0 = 0;
+  if (!(arg0 < gNumEmitters)) { fault_assert("emitId < AUD_NEMITTERS", "_aobj.c", 0x12C); }
+  if (arg0 < gNumEmitters) {
+    if (gEmitterPool[arg0].unkA0 != 0x11) {
+      func_80203654(gEmitterPool[arg0].unkAD);
+      gEmitterPool[arg0].unkA0 = 0;
+      gEmitterPool[arg0].unkAD = 0x11;
+      gEmitterPool[arg0].unkB0 = 0;
     }
-    D_80256DE4[arg0].unk8C = arg1;
+    gEmitterPool[arg0].unk8C = arg1;
   }
 }
 

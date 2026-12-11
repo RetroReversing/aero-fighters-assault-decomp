@@ -21,12 +21,12 @@ extern u32 D_80000318;
 extern char D_80254FD8[];
 extern char D_80255008[];
 extern char D_80255038[];
-extern s32 D_80278740;
+extern s32 gRspTaskBusy;
 extern char D_80280C10[];
 extern char D_80280C30[];
 void func_80231A40(s32 arg0, s32 arg1, u32 arg2)
 {
-  if (D_80278740 == 0)
+  if (gRspTaskBusy == 0)
   {
     if (arg0 % 8)
     {

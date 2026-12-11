@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_a70ea3620837b80e335a.h"
+#include "decompdecomp_sync_8d946ae166a3148ef073.h"
 #line 1 "func.c"
 s32 func_8023E1F0(OSMesgQueue* mq, u8 address, u8* buffer, int length) {
     s32 ret = 0;
@@ -13,7 +13,7 @@ s32 func_8023E1F0(OSMesgQueue* mq, u8 address, u8* buffer, int length) {
         address++;
         buffer += 8 ;
 
-        osSetTimer(&D_80285EB8, (0x2EE0 * D_80251680) / 0xF4240, 0, &D_80285ED8, &D_80285EF0);
+        osSetTimer(&D_80285EB8, (0x2EE0 * gTimerScaleFactor) / 0xF4240, 0, &D_80285ED8, &D_80285EF0);
         osRecvMesg(&D_80285ED8, 0, 1);
     }
 

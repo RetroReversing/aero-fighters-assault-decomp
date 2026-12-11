@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 u32 func_80238B80();                                /* extern */
-extern u32 D_8025C2C0;
-extern s32 D_8025C2C4;
+extern u32 gTimerLastSampleLo;
+extern s32 gTimerWrapCount;
 
 void func_802070D4(void) {
     u32 temp_v0;
 
     temp_v0 = func_80238B80();
-    if (((u32) D_8025C2C0 >= 0xF0000001U) && (temp_v0 < 0x10000000U)) {
-        D_8025C2C4 += 1;
+    if (((u32) gTimerLastSampleLo >= 0xF0000001U) && (temp_v0 < 0x10000000U)) {
+        gTimerWrapCount += 1;
     }
-    D_8025C2C0 = temp_v0;
+    gTimerLastSampleLo = temp_v0;
 }

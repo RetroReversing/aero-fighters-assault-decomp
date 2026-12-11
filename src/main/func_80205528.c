@@ -8,7 +8,7 @@ void func_80223B30();
 void func_8022B460();
 void func_80231A24();
 void alSeqpSetBank();
-extern u32 D_8024E5B0;
+extern u32 gMusicSeqPlayer;
 extern char D_80252934[];
 extern char D_8025B918[];
 extern s32 D_8025B980;
@@ -34,6 +34,6 @@ void func_80205528(s32 arg0)
   func_8022B460(sp30, sp3C, sp34);
   alBnkfNew(sp30, sp38);
   D_8025B980 = *((s32 *) ((char *) sp30 + 4));
-  alSeqpSetBank(D_8024E5B0, D_8025B980);
+  alSeqpSetBank(gMusicSeqPlayer, D_8025B980);
 }
 

@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8025C600;
+extern s32 gRecordPool24;
 
 typedef struct { unsigned char pad_0[2]; unsigned char field_2; unsigned char pad_3[9]; int field_C; } __repair_record_temp_v1;
 u16 func_8021E3D0(s32 arg0) {
     void *temp_v1;
 
-    temp_v1 = (arg0 * 0x18) + D_8025C600;
+    temp_v1 = (arg0 * 0x18) + gRecordPool24;
     return *(u16 *)(((__repair_record_temp_v1*)temp_v1)->field_C + (((__repair_record_temp_v1*)temp_v1)->field_2 * 8));
 }
 

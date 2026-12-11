@@ -25,9 +25,9 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *D_80273B90;
-extern s32 D_802744B4;
-extern s32 D_802744B8;
+extern Gfx *gDisplayListPtr;
+extern s32 gPendingListCount;
+extern s32 gPendingRecordList;
 
 void func_80232EE0(s32 arg0, u8 *arg1, u16 arg2, u16 arg3, s32 arg4) {
     void *temp_v0;
@@ -35,10 +35,10 @@ void func_80232EE0(s32 arg0, u8 *arg1, u16 arg2, u16 arg3, s32 arg4) {
 
     if (M2C_FIELD(arg1, M2C_UNK **, 0x40) != NULL) {
         if (M2C_FIELD(arg1, s32 *, 0x44) != 0) {
-            gRawWords(D_80273B90++, 0x01060040, M2C_FIELD(arg1, s32 *, 0x44));
+            gRawWords(gDisplayListPtr++, 0x01060040, M2C_FIELD(arg1, s32 *, 0x44));
         } else {
-            *(s32 *)(D_802744B8 + (D_802744B4 * 4)) = arg1 + 0x44;
-            D_802744B4 += 1;
+            *(s32 *)(gPendingRecordList + (gPendingListCount * 4)) = arg1 + 0x44;
+            gPendingListCount += 1;
             M2C_FIELD(arg1, s32 *, 0x44) = func_80223108(arg1);
         }
         temp_v0 = M2C_FIELD(arg1, M2C_UNK **, 0x40);

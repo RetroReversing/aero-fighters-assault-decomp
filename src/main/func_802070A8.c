@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80238B80();                                /* extern */
-extern s32 D_8025C2C0;
-extern s32 D_8025C2C4;
+extern s32 gTimerLastSampleLo;
+extern s32 gTimerWrapCount;
 
 void func_802070A8(void) {
-    D_8025C2C0 = func_80238B80();
-    D_8025C2C4 = 0;
+    gTimerLastSampleLo = func_80238B80();
+    gTimerWrapCount = 0;
 }
 

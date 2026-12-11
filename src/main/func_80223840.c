@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 s32 func_80223C3C();
 u64 func_8022B5E0();
 s32 func_80231A24();
-extern s32 D_80275110;
+extern s32 gStreamCursorTable;
 
 s32 func_80223840(s32 arg0) {
     char *var_a2;
     s32 var_a3;
 
-    var_a2 = &D_80275110;
+    var_a2 = &gStreamCursorTable;
     var_a3 = 0;
 loop_1:
     if (*(s32 *)var_a2 != 0) {

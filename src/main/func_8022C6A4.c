@@ -22,14 +22,14 @@ s32 func_8023DB20();                                /* extern */
 M2C_UNK osSpTaskStartGo(s32);                       /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
 extern M2C_UNK D_80254448;
-extern M2C_UNK D_80278720;
-extern u8 D_80278729;
-extern u8 D_8027872A;
-extern u8 D_8027872B;
-extern u8 D_8027872C;
-extern u8 D_8027872E;
+extern M2C_UNK gRspTaskPtrs;
+extern u8 gRspTaskStateChar;
+extern u8 gRspTaskPendingFlag;
+extern u8 gRspTaskStartedFlag;
+extern u8 gRspTaskYieldFlag;
+extern u8 gRspTaskSlotOffset;
 extern s32 D_80278734;
-extern s32 D_80278740;
+extern s32 gRspTaskBusy;
 
 void func_8022C6A4(void) {
     s32 sp20;
@@ -37,23 +37,23 @@ void func_8022C6A4(void) {
     s32 t2;
     s32 sp24;
 
-    sp20 = *(&D_80278720 + D_8027872E);
-    if ((D_80278740 == 0) || (D_8027872C != 0)) {
+    sp20 = *(&gRspTaskPtrs + gRspTaskSlotOffset);
+    if ((gRspTaskBusy == 0) || (gRspTaskYieldFlag != 0)) {
         if (sp20 == 0) {
             func_80231A24(&D_80254448);
             return;
         }
-        if ((D_80278729 != 0x67) && ((D_8027872C != 0) || (D_8027872A != 0x67))) {
+        if ((gRspTaskStateChar != 0x67) && ((gRspTaskYieldFlag != 0) || (gRspTaskPendingFlag != 0x67))) {
             sp24 = sp20;
             t1 = func_8023DAE0();
             if (func_8023DB20() == t1) {
-                D_80278729 = 0x67;
-                if (D_8027872C == 0) {
+                gRspTaskStateChar = 0x67;
+                if (gRspTaskYieldFlag == 0) {
                     D_80278734 += 1;
-                    D_8027872A = 0x67;
+                    gRspTaskPendingFlag = 0x67;
                 }
                 func_8022D560(1, 0x2A);
-                D_8027872C = D_8027872B = 0;
+                gRspTaskYieldFlag = gRspTaskStartedFlag = 0;
                 osWritebackDCacheAll();
                 t2 = sp24 + 0x10;
                 sp24 = t2;

@@ -14,7 +14,7 @@ s32 func_80227E9C(s32);
 s32 func_80227F50(s32);
 s32 func_80228004(s32);
 s32 func_8022B374(s32 *);
-extern s32 D_80275F7C;
+extern s32 gHeapCurPtr;
 s32 func_80224ABC(u32 arg0, s32 arg1)
 {
   s32 __repair_phase_sp24;
@@ -22,7 +22,7 @@ s32 func_80224ABC(u32 arg0, s32 arg1)
   s32 sp24;
   s32 var_v1;
   __repair_phase_sp24 = 0;
-  __base_D_80275F7C = &D_80275F7C;
+  __base_D_80275F7C = &gHeapCurPtr;
   func_8022B374(__base_D_80275F7C);
   var_v1 = __repair_phase_sp24;
   do

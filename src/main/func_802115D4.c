@@ -15,16 +15,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8022BA58(s32);                             /* extern */
-extern M2C_UNK *D_8024E710;
-extern s32 D_8025C39C;
-extern s32 D_8025C3A0;
-extern s32 D_8025C3A4;
+extern M2C_UNK *gChanState;
+extern s32 gHitIdArray;
+extern s32 gHitScoreArray;
+extern s32 gHitPosArray;
 extern M2C_UNK D_80280B68;
-extern u16 D_80280BD8;
+extern u16 gHitQueryCapacity;
 
 void func_802115D4(void) {
-    D_8024E710 = &D_80280B68;
-    D_8025C39C = func_8022BA58(D_80280BD8 * 4);
-    D_8025C3A0 = func_8022BA58(D_80280BD8 * 4);
-    D_8025C3A4 = func_8022BA58(D_80280BD8 * 0xC);
+    gChanState = &D_80280B68;
+    gHitIdArray = func_8022BA58(gHitQueryCapacity * 4);
+    gHitScoreArray = func_8022BA58(gHitQueryCapacity * 4);
+    gHitPosArray = func_8022BA58(gHitQueryCapacity * 0xC);
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8024E710;
+extern void *gChanState;
 
 u16 func_802331E0(s32 arg0) {
     void *temp_v1;
@@ -22,7 +22,7 @@ u16 func_802331E0(s32 arg0) {
     if (arg0 == 0xFFF) {
         return 0xFFFU;
     }
-    temp_v1 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x2C) + (arg0 * 4));
+    temp_v1 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x2C) + (arg0 * 4));
     if (temp_v1 != NULL) {
         return M2C_FIELD(temp_v1, u16 *, 0x20);
     }

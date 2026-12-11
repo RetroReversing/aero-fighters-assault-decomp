@@ -16,16 +16,16 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8022C480();                            /* extern */
 M2C_UNK func_8022D560(M2C_UNK, M2C_UNK);            /* extern */
-extern u8 D_80278729;
-extern s8 D_8027872A;
-extern u8 D_8027872C;
+extern u8 gRspTaskStateChar;
+extern s8 gRspTaskPendingFlag;
+extern u8 gRspTaskYieldFlag;
 extern s8 D_8027872F;
 
 void func_8022CFAC(void) {
-    D_8027872A = 0;
+    gRspTaskPendingFlag = 0;
     D_8027872F = 0;
     func_8022D560(1, 0x30);
-    if ((D_80278729 != 0x67) && (D_8027872C == 0)) {
+    if ((gRspTaskStateChar != 0x67) && (gRspTaskYieldFlag == 0)) {
         func_8022C480();
     }
 }

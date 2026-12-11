@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 s32 func_80205FA0();
 s32 func_80231C58();
-extern char D_80280BEE[];
+extern char gChanCount[];
 
 void func_80205F60(s32 arg0) {
-    if (func_80231C58(arg0, "CHAN_NCHANS", D_80280BEE) == 0) {
+    if (func_80231C58(arg0, "CHAN_NCHANS", gChanCount) == 0) {
         func_80205FA0(arg0);
     }
 }

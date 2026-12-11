@@ -4,7 +4,7 @@ void func_802116AC(s32, s32, void *);
 void func_8021B4B0(s32, u8, void *);
 void func_8022A210(void *, s32, s32, s32);
 void func_8022A918(void *, s32, s32, s32, f32);
-extern s32 D_8025C3E0[];
+extern s32 gEntityTable[];
 
 void func_802009A8(s32 arg0, u8 *arg1) {
     s32 *home;
@@ -19,7 +19,7 @@ void func_802009A8(s32 arg0, u8 *arg1) {
 
     home = &arg0;
     temp_s6 = arg1[0x10];
-    temp_s7 = *(u16 *)(D_8025C3E0[0] + (((arg0 * 9) * 4)));
+    temp_s7 = *(u16 *)(gEntityTable[0] + (((arg0 * 9) * 4)));
     var_s0 = *(s32 **)(arg1 + 0);
     var_s1 = *(f32 **)(arg1 + 4);
     var_s2 = *(s32 **)(arg1 + 8);

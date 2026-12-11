@@ -19,7 +19,7 @@ M2C_UNK func_80233EA0(void *);                      /* extern */
 M2C_UNK func_8023A700(s32 *);                       /* extern */
 M2C_UNK func_8023CBF0(s32 *, s32, void *);          /* extern */
 extern M2C_UNK D_80255220;
-extern s32 D_80273B90;
+extern s32 gDisplayListPtr;
 extern u16 D_80280BEC;
 extern s32 D_80283950;
 
@@ -34,9 +34,9 @@ void func_8023413C(s32 arg0) {
     temp_a2 = (arg0 * 0x64) + D_80283950;
     if (M2C_FIELD(temp_a2, u16 *, 0xC) != 0xFFF) {
         sp1C = temp_a2;
-        func_8023CBF0(&D_80273B90, arg0, temp_a2);
+        func_8023CBF0(&gDisplayListPtr, arg0, temp_a2);
         func_80233EA0(sp1C);
-        func_8023A700(&D_80273B90);
-        D_80273B90 -= 8;
+        func_8023A700(&gDisplayListPtr);
+        gDisplayListPtr -= 8;
     }
 }

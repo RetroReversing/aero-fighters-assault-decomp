@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_80256DE4;
+extern s8 gEmitterPool;
 
 u8 func_802037B4(u8 arg0) {
-    return M2C_FIELD(((*(s32 *)&D_80256DE4) + (((u8)arg0) * 0xB4)), u8 *, 0x8C);
+    return M2C_FIELD(((*(s32 *)&gEmitterPool) + (((u8)arg0) * 0xB4)), u8 *, 0x8C);
 }
 

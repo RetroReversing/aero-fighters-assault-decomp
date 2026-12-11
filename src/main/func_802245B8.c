@@ -4,7 +4,7 @@ s32 func_80223840();
 s32 func_802238F0();
 s32 func_8022393C();
 s32 func_8022B460();
-extern char D_802751E8[];
+extern char gPoolConfigBuffer[];
 extern s32 D_80275208;
 void func_802245B8(void)
 {
@@ -22,7 +22,7 @@ void func_802245B8(void)
       {
         if (var_v0 == 0x434F4D4D)
         {
-          func_8022B460(D_802751E8, sp30, 0x20);
+          func_8022B460(gPoolConfigBuffer, sp30, 0x20);
         }
         var_v0 = func_8022393C(temp_v0, &sp34, &sp30, 0);
       }

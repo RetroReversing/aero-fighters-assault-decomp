@@ -4,8 +4,8 @@ void *func_80207040();
 s32 func_802070D4();
 extern f64 D_80252AF0;
 extern f64 D_80252AF8;
-extern u32 D_8025C2C0;
-extern u32 D_8025C2C4;
+extern u32 gTimerLastSampleLo;
+extern u32 gTimerWrapCount;
 
 f64 func_80207130(void)
 {
@@ -19,9 +19,9 @@ f64 func_80207130(void)
         return 0.0;
     }
     func_802070D4();
-    var_fv1 = ((f64)(u32)(D_8025C2C4 - *((u32 *)temp_v0)));
+    var_fv1 = ((f64)(u32)(gTimerWrapCount - *((u32 *)temp_v0)));
     var_fv1 *= D_80252AF0;
-    temp = (((f64)D_8025C2C0) - ((f64)*((u32 *)((s8 *)temp_v0 + 4)))) / D_80252AF8;
+    temp = (((f64)gTimerLastSampleLo) - ((f64)*((u32 *)((s8 *)temp_v0 + 4)))) / D_80252AF8;
     return var_fv1 + temp;
 }
 

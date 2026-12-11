@@ -5,13 +5,13 @@ extern char D_80254314[];
 extern char D_80254324[];
 extern char D_80254334[];
 extern char D_80254344[];
-extern s16 D_80276130;
+extern s16 gControllerPakType;
 void func_8022C354(void)
 {
   char *var_s1;
   s16 temp_v0;
   s32 var_s0;
- var_s1 = &D_80276130; do { var_s0 = 0; do { func_80231A24("Controller #%d Type: ", var_s0); temp_v0 = *((s16 *) var_s1); do { switch (temp_v0) { case 1: func_80231A24(D_80254314);
+ var_s1 = &gControllerPakType; do { var_s0 = 0; do { func_80231A24("Controller #%d Type: ", var_s0); temp_v0 = *((s16 *) var_s1); do { switch (temp_v0) { case 1: func_80231A24(D_80254314);
             break;
 
           case 2:

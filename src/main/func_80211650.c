@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80231A24();
-extern void *D_8024E710;
+extern void *gChanState;
 extern char D_80252C7C[];
 
 s32 func_80211650(s32 arg0) {
     void *temp_v1;
 
-    temp_v1 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x1C) + (arg0 * 4));
+    temp_v1 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (arg0 * 4));
     if (temp_v1 == NULL) {
         func_80231A24(D_80252C7C, arg0);
         return 0;

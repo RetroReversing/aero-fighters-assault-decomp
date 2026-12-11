@@ -21,18 +21,18 @@ extern f32 m2c_fbits;
 M2C_UNK func_8022B780(s32, M2C_UNK, s32);           /* extern */
 extern s32 D_8027524C;
 extern M2C_UNK D_80280B68;
-extern M2C_UNK D_80280BC0;
+extern M2C_UNK gPoolConfig;
 
 void func_8022BC40(void) {
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 4), 0, M2C_FIELD(&D_80280BC0, u16 *, 0xA) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0xC), 0, M2C_FIELD(&D_80280BC0, u16 *, 0xC) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x14), 0, M2C_FIELD(&D_80280BC0, u16 *, 0xE) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x1C), 0, M2C_FIELD(&D_80280BC0, u16 *, 0x10) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x24), 0, M2C_FIELD(&D_80280BC0, u16 *, 0x12) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x2C), 0, M2C_FIELD(&D_80280BC0, u16 *, 0x16) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x34), 0, M2C_FIELD(&D_80280BC0, u16 *, 0x14) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x3C), 0, M2C_FIELD(&D_80280BC0, u16 *, 0x1C) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x44), 0, M2C_FIELD(&D_80280BC0, u16 *, 0x1A) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x4C), 0, M2C_FIELD(&D_80280BC0, u16 *, 2) * 4);
-    func_8022B780(D_8027524C, 0, M2C_FIELD(&D_80280BC0, u16 *, 0x16) * 4);
+    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 4), 0, M2C_FIELD(&gPoolConfig, u16 *, 0xA) * 4);
+    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0xC), 0, M2C_FIELD(&gPoolConfig, u16 *, 0xC) * 4);
+    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x14), 0, M2C_FIELD(&gPoolConfig, u16 *, 0xE) * 4);
+    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x1C), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x10) * 4);
+    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x24), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x12) * 4);
+    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x2C), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
+    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x34), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x14) * 4);
+    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x3C), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x1C) * 4);
+    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x44), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x1A) * 4);
+    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x4C), 0, M2C_FIELD(&gPoolConfig, u16 *, 2) * 4);
+    func_8022B780(D_8027524C, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
 }

@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80231C58();
-extern s32 D_8025BEA0;
-extern char D_80280BEE[];
+extern s32 gChanRecords;
+extern char gChanCount[];
 
 void func_80205AA0(s32 arg0, s32 arg1) {
     s8 *sp1C;
 
-    sp1C = (arg0 * 0x2D8) + D_8025BEA0;
-    if (func_80231C58(arg0, "CHAN_NCHANS", D_80280BEE) == 0) {
+    sp1C = (arg0 * 0x2D8) + gChanRecords;
+    if (func_80231C58(arg0, "CHAN_NCHANS", gChanCount) == 0) {
         *sp1C = (s8) arg1;
     }
 }

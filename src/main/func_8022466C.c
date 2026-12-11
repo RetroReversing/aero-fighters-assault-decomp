@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8022BA58(s32);                             /* extern */
 M2C_UNK func_8022BC40();                            /* extern */
-extern M2C_UNK D_802751E8;
+extern M2C_UNK gPoolConfigBuffer;
 extern s32 D_8027520C;
 extern s32 D_80275210;
 extern s32 D_80275214;
@@ -43,109 +43,109 @@ extern s32 D_80280B9C;
 extern s32 D_80280BA4;
 extern s32 D_80280BAC;
 extern s32 D_80280BB4;
-extern u16 D_80280BC0;
+extern u16 gPoolConfig;
 
 void func_8022466C(void) {
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 0x10) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 0) = M2C_FIELD(&D_802751E8, u16 *, 0x10);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x10) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 0) = M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x10);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 0) = 1;
+        M2C_FIELD(&gPoolConfig, u16 *, 0) = 1;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 0x1E) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x1E) = (u16) M2C_FIELD(&D_802751E8, u16 *, 0x1E);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x1E) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 0x1E) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x1E);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x1E) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 0x1E) = 1U;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 0x16) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 2) = (u16) M2C_FIELD(&D_802751E8, u16 *, 0x16);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x16) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 2) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x16);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 2) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 2) = 1U;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 4) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x12) = (u16) M2C_FIELD(&D_802751E8, u16 *, 4);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 4) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 0x12) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 4);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x12) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 0x12) = 1U;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 2) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x10) = (u16) M2C_FIELD(&D_802751E8, u16 *, 2);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 2) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 0x10) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 2);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x10) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 0x10) = 1U;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 6) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x16) = (u16) M2C_FIELD(&D_802751E8, u16 *, 6);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 6) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 0x16) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 6);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x16) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 0x16) = 1U;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 0xA) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 0xC) = (u16) M2C_FIELD(&D_802751E8, u16 *, 0xA);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0xA) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 0xC) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0xA);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 0xC) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 0xC) = 1U;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 8) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 0xE) = (u16) M2C_FIELD(&D_802751E8, u16 *, 8);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 8) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 0xE) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 8);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 0xE) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 0xE) = 1U;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 0x12) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x1C) = (u16) M2C_FIELD(&D_802751E8, u16 *, 0x12);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x12) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 0x1C) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x12);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x1C) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 0x1C) = 1U;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 0xE) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x14) = (u16) M2C_FIELD(&D_802751E8, u16 *, 0xE);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0xE) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 0x14) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0xE);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x14) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 0x14) = 1U;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 0x1A) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 6) = (u16) M2C_FIELD(&D_802751E8, u16 *, 0x1A);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x1A) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 6) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x1A);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 6) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 6) = 1U;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 0x1C) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 8) = (u16) M2C_FIELD(&D_802751E8, u16 *, 0x1C);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x1C) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 8) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x1C);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 8) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 8) = 1U;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 0xC) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 0xA) = (u16) M2C_FIELD(&D_802751E8, u16 *, 0xC);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0xC) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 0xA) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0xC);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 0xA) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 0xA) = 1U;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 0x14) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x1A) = (u16) M2C_FIELD(&D_802751E8, u16 *, 0x14);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x14) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 0x1A) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x14);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 0x1A) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 0x1A) = 1U;
     }
-    if ((s32) M2C_FIELD(&D_802751E8, u16 *, 0x18) >= 2) {
-        M2C_FIELD(&D_80280BC0, u16 *, 4) = (u16) M2C_FIELD(&D_802751E8, u16 *, 0x18);
+    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x18) >= 2) {
+        M2C_FIELD(&gPoolConfig, u16 *, 4) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x18);
     } else {
-        M2C_FIELD(&D_80280BC0, u16 *, 4) = 1U;
+        M2C_FIELD(&gPoolConfig, u16 *, 4) = 1U;
     }
-    D_80280B6C = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0xA) * 4);
-    D_80280B74 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0xC) * 4);
-    D_80280B7C = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0xE) * 4);
-    D_80280B84 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x10) * 4);
-    D_80280B8C = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x12) * 4);
-    D_80280B94 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x16) * 4);
-    D_80280B9C = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x14) * 4);
-    D_80280BA4 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x1C) * 4);
-    D_80280BAC = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x1A) * 4);
-    D_80280BB4 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 2) * 4);
-    D_8027524C = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x16) * 4);
+    D_80280B6C = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xA) * 4);
+    D_80280B74 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xC) * 4);
+    D_80280B7C = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xE) * 4);
+    D_80280B84 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x10) * 4);
+    D_80280B8C = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x12) * 4);
+    D_80280B94 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
+    D_80280B9C = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x14) * 4);
+    D_80280BA4 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1C) * 4);
+    D_80280BAC = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1A) * 4);
+    D_80280BB4 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 2) * 4);
+    D_8027524C = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
     func_8022BC40();
-    D_8027522C = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x1C) * 4);
-    D_80275220 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0xA) * 4);
-    D_8027521C = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0xC) * 4);
-    D_80275218 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0xE) * 4);
-    D_8027520C = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x10) * 4);
-    D_80275210 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x12) * 4);
-    D_80275214 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x16) * 4);
-    D_80275224 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x14) * 4);
-    D_8027523C = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 6) * 4);
-    D_80275240 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 8) * 4);
-    D_80275230 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x1A) * 4);
-    D_80275234 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 2) * 4);
-    D_80275248 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x1E) * 4);
-    D_80275228 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0) * 4);
-    D_80275238 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 4) * 4);
+    D_8027522C = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1C) * 4);
+    D_80275220 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xA) * 4);
+    D_8027521C = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xC) * 4);
+    D_80275218 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xE) * 4);
+    D_8027520C = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x10) * 4);
+    D_80275210 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x12) * 4);
+    D_80275214 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
+    D_80275224 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x14) * 4);
+    D_8027523C = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 6) * 4);
+    D_80275240 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 8) * 4);
+    D_80275230 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1A) * 4);
+    D_80275234 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 2) * 4);
+    D_80275248 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1E) * 4);
+    D_80275228 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0) * 4);
+    D_80275238 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 4) * 4);
 }

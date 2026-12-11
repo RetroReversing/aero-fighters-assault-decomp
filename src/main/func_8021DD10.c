@@ -20,8 +20,8 @@ extern f32 m2c_fbits;
 
 s32 func_8022BA58(s32); /* matched callee */
 M2C_UNK func_8022B780(s32, M2C_UNK, s32, M2C_UNK *); /* extern */
-extern s32 D_8025C600;
-extern M2C_UNK D_80280BC0;
+extern s32 gRecordPool24;
+extern M2C_UNK gPoolConfig;
 
 void func_8021DD10(void) {
     s32 temp_v0;
@@ -29,15 +29,15 @@ void func_8021DD10(void) {
     s32 var_v1;
     void *temp_v0_2;
 
-    temp_v0 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x36) * 0x18);
-    D_8025C600 = temp_v0;
-    func_8022B780(temp_v0, 0, M2C_FIELD(&D_80280BC0, u16 *, 0x36) * 0x18, &D_80280BC0);
+    temp_v0 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x36) * 0x18);
+    gRecordPool24 = temp_v0;
+    func_8022B780(temp_v0, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x36) * 0x18, &gPoolConfig);
     var_v1 = 0;
-    if ((s32) M2C_FIELD(&D_80280BC0, u16 *, 0x36) > 0) {
+    if ((s32) M2C_FIELD(&gPoolConfig, u16 *, 0x36) > 0) {
         var_a0 = 0;
         do {
             var_v1 += 1;
-            temp_v0_2 = var_a0 + D_8025C600;
+            temp_v0_2 = var_a0 + gRecordPool24;
             M2C_FIELD(temp_v0_2, s8 *, 0) = 0;
             M2C_FIELD(temp_v0_2, s8 *, 1) = 0;
             M2C_FIELD(temp_v0_2, s8 *, 2) = 0;
@@ -48,6 +48,6 @@ void func_8021DD10(void) {
             M2C_FIELD(temp_v0_2, s8 *, 0x11) = 0;
             M2C_FIELD(temp_v0_2, f32 *, 0x14) = 1.0f;
             var_a0 += 0x18;
-        } while (var_v1 < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x36));
+        } while (var_v1 < (s32) M2C_FIELD(&gPoolConfig, u16 *, 0x36));
     }
 }

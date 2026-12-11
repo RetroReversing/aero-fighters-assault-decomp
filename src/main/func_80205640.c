@@ -25,7 +25,7 @@ int func_80237F60(char *); /* matched callee */
 void alSeqpSetSeq(s32, s32); /* matched callee */
 M2C_UNK alCSeqNew(M2C_UNK *, s32);                  /* extern */
 M2C_UNK func_8022B460(s32, s32, s32);               /* extern */
-extern s8 *D_8024E5B0;
+extern s8 *gMusicSeqPlayer;
 extern s32 D_8025B980;
 extern s32 D_8025B98C;
 extern s32 D_8025B990;
@@ -40,12 +40,12 @@ void func_80205640(s32 arg0) {
     if ((M2C_FIELD((D_8025B98C + temp_v1), s32 *, 8)) & 1) {
         var_a2 = (M2C_FIELD((D_8025B98C + temp_v1), s32 *, 8)) + 1;
     }
-    if (func_80237F60(D_8024E5B0) != 0) {
+    if (func_80237F60(gMusicSeqPlayer) != 0) {
         func_802057FC();
     }
     func_8022B460(D_8025B990, M2C_FIELD((D_8025B98C + temp_v1), s32 *, 4), var_a2);
     alCSeqNew(&D_8025B9A0, D_8025B990);
-    alSeqpSetBank((s32) D_8024E5B0, D_8025B980);
-    alSeqpSetSeq((s32) D_8024E5B0, (s32) &D_8025B9A0);
+    alSeqpSetBank((s32) gMusicSeqPlayer, D_8025B980);
+    alSeqpSetSeq((s32) gMusicSeqPlayer, (s32) &D_8025B9A0);
 }
 

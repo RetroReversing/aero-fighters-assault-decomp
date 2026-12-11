@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80238D94(M2C_UNK *, M2C_UNK *, s32);   /* extern */
-extern M2C_UNK D_8025C320;
-extern M2C_UNK D_80280C58;
+extern M2C_UNK gSiSaveBuf;
+extern M2C_UNK gSiMesgQueue;
 
 void func_80208230(s32 arg0) {
-    func_80238D94(&D_80280C58, &D_8025C320, arg0);
+    func_80238D94(&gSiMesgQueue, &gSiSaveBuf, arg0);
 }
 

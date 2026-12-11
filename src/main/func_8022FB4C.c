@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 s32 func_80231A24();
-extern void *D_8024E710;
+extern void *gChanState;
 extern char D_80254AAC[];
 extern char D_80254AD0[];
 s32 func_8022FB4C(u32 arg0)
@@ -11,7 +11,7 @@ s32 func_8022FB4C(u32 arg0)
   u32 a1;
   s32 v1;
   t6 = (arg0 & 0xFFF000) >> 12;
-  v0 = *(void **)((*(s32 *)((s8 *)D_8024E710 + 0x24)) + t6 * 4);
+  v0 = *(void **)((*(s32 *)((s8 *)gChanState + 0x24)) + t6 * 4);
   if (v0 == NULL)
   {
     func_80231A24(D_80254AAC, t6);

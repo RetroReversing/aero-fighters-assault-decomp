@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
-extern s32 D_802508C0;
+extern s32 gCurEntityIndex;
 extern M2C_UNK D_80253E20;
 
 void func_80228D9C(void) {
-    if (D_802508C0 < 0) {
+    if (gCurEntityIndex < 0) {
         func_80231A24(&D_80253E20);
         return;
     }
-    D_802508C0 -= 1;
+    gCurEntityIndex -= 1;
 }

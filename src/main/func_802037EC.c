@@ -13,7 +13,7 @@ extern char D_8025264C[];
 extern char D_80252660[];
 extern char D_80252674[];
 extern char D_80252688[];
-extern s32 D_80256DE4;
+extern s32 gEmitterPool;
 
 void func_802037EC(s32 arg0)
 {
@@ -22,7 +22,7 @@ void func_802037EC(s32 arg0)
 
   s32 *__repair_home0 = &arg0;
   temp_a1 = (*__repair_home0) & 0xFF;
-  temp_s0 = (u8 *) (temp_a1 * 0xB4 + D_80256DE4);
+  temp_s0 = (u8 *) (temp_a1 * 0xB4 + gEmitterPool);
   func_802011D0(D_802525A8, temp_a1);
   func_802011D0(D_802525C0, *(u8 *) (temp_s0 + 0xAD));
   func_802011D0(D_802525D4, *(s32 *) (temp_s0 + 0xA0));

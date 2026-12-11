@@ -8,11 +8,11 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *D_80273B90;
+extern Gfx *gDisplayListPtr;
 
 void func_80220980(s32 arg0) {
     void *temp_v1;
 
-    gRawWords(D_80273B90++, 0x06000000, arg0);
+    gRawWords(gDisplayListPtr++, 0x06000000, arg0);
 }
 

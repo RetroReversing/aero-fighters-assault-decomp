@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8022C314();                            /* extern */
 M2C_UNK osViBlack(M2C_UNK);                         /* extern */
-extern s32 D_80278740;
+extern s32 gRspTaskBusy;
 
 void func_8022D00C(void) {
-    D_80278740 = 1;
+    gRspTaskBusy = 1;
     osViBlack(1);
     func_8022C314();
 }

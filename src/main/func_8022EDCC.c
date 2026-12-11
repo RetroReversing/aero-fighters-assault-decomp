@@ -15,25 +15,25 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80231A24(M2C_UNK *, s32);              /* extern */
-extern s32 D_802508D0;
+extern s32 gEntryPool;
 extern M2C_UNK D_802549AC;
 extern M2C_UNK D_802549CC;
-extern u16 D_80280C06;
+extern u16 gEntryPoolCount;
 
 void func_8022EDCC(s32 arg0) {
     s32 temp_v0;
     void *temp_v1;
 
-    if ((arg0 < 0) || (arg0 >= (s32) D_80280C06)) {
+    if ((arg0 < 0) || (arg0 >= (s32) gEntryPoolCount)) {
         func_80231A24(&D_802549AC, arg0);
         return;
     }
     temp_v0 = arg0 * 0x78;
-    temp_v1 = D_802508D0 + temp_v0;
+    temp_v1 = gEntryPool + temp_v0;
     if (M2C_FIELD(temp_v1, u8 *, 1) == 0) {
         func_80231A24(&D_802549CC, arg0);
         return;
     }
     M2C_FIELD(temp_v1, s8 *, 3) = 0;
-    M2C_FIELD((D_802508D0 + temp_v0), s8 *, 1) = 0;
+    M2C_FIELD((gEntryPool + temp_v0), s8 *, 1) = 0;
 }

@@ -20,12 +20,12 @@ extern f32 m2c_fbits;
 void func_8020670C(void *, void *);
 void copy_matrix(void *, void *);
 s32 func_80231C58();
-extern u8 *D_8025BEA0;
-extern char D_80280BEE[];
+extern u8 *gChanRecords;
+extern char gChanCount[];
 
 void func_80205BBC(s32 arg0, void *arg1) {
-    if (func_80231C58(arg0, "CHAN_NCHANS", D_80280BEE) == 0) {
-        u8 *temp_v0 = ((arg0 * 0x2D8) + D_8025BEA0);
+    if (func_80231C58(arg0, "CHAN_NCHANS", gChanCount) == 0) {
+        u8 *temp_v0 = ((arg0 * 0x2D8) + gChanRecords);
         copy_matrix(temp_v0 + 0x88, arg1);
         func_8020670C(temp_v0 + 0xC8, arg1);
         M2C_FIELD(temp_v0, f32 *, 0x108) = (f32) M2C_FIELD(arg1, f32 *, 0x30);

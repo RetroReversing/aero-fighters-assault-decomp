@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 s32 func_80237F60(s32);                             /* extern */
 M2C_UNK alSeqpSetVol(s32, s16);                    /* extern */
-extern s32 D_8024E5B0;
+extern s32 gMusicSeqPlayer;
 extern f32 D_80252980;
 
 void func_802057A0(f32 arg0) {
-    if (func_80237F60(D_8024E5B0) != 0) {
-        alSeqpSetVol(D_8024E5B0, (s16) (s32) (arg0 * D_80252980));
+    if (func_80237F60(gMusicSeqPlayer) != 0) {
+        alSeqpSetVol(gMusicSeqPlayer, (s16) (s32) (arg0 * D_80252980));
     }
 }

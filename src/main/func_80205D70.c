@@ -16,16 +16,16 @@ typedef s32 M2C_UNK32;
 
 s32 func_80222AA8();
 s32 func_80231C58();
-extern s32 D_8025BEA0;
-extern char D_80280BEE[];
+extern s32 gChanRecords;
+extern char gChanCount[];
 
 void func_80205D70(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *temp_v1;
     void *sp24;
 
-    temp_v1 = (arg0 * 0x2D8) + D_8025BEA0;
+    temp_v1 = (arg0 * 0x2D8) + gChanRecords;
     sp24 = temp_v1;
-    if (func_80231C58(arg0, "CHAN_NCHANS", D_80280BEE) == 0) {
+    if (func_80231C58(arg0, "CHAN_NCHANS", gChanCount) == 0) {
         M2C_FIELD(temp_v1, s16 *, 0x2C6) = (s16) arg2;
         M2C_FIELD(temp_v1, s16 *, 0x2C4) = (s16) arg1;
         M2C_FIELD(temp_v1, s16 *, 0x2C8) = (s16) arg3;

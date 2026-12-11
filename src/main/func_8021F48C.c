@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 s32 func_80231A24();
 extern char D_80253730[];
-extern s16 D_80271B5E;
-extern s16 D_80271B66;
+extern s16 gRecordCursor;
+extern s16 gRecordRangeStart;
 extern s16 D_80271B68;
 
 void func_8021F48C(s32 arg0, s32 arg1) {
@@ -25,10 +25,10 @@ void func_8021F48C(s32 arg0, s32 arg1) {
     s32 sp1C;
 
     temp_v0 = arg0;/*__repair_loop_weight*/do { temp_v0 += arg1;} while (0);
-    if (D_80271B5E < temp_v0) {
+    if (gRecordCursor < temp_v0) {
         sp1C = temp_v0;
         func_80231A24(D_80253730);
     }
-    D_80271B66 = (s16) arg0;
+    gRecordRangeStart = (s16) arg0;
     D_80271B68 = (s16) temp_v0;
 }

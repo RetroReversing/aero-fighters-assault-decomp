@@ -21,13 +21,13 @@ extern f32 m2c_fbits;
 M2C_UNK func_8021B838(s32, s32);          /* extern */
 M2C_UNK func_80231A24(M2C_UNK *, s32);    /* extern */
 extern M2C_UNK D_802533BC;
-extern s32 D_8025C3E0[];
-extern u16 D_80280BE6;
+extern s32 gEntityTable[];
+extern u16 gEntityCount;
 
 void func_8021B9AC(s32 arg0, s32 arg1) {
-    if ((s32) D_80280BE6 < arg0) {
+    if ((s32) gEntityCount < arg0) {
         func_80231A24(&D_802533BC, arg0);
         return;
     }
-    func_8021B838(arg0, M2C_FIELD((D_8025C3E0[0] + (arg0 * 0x24)), u8 *, 8) | arg1);
+    func_8021B838(arg0, M2C_FIELD((gEntityTable[0] + (arg0 * 0x24)), u8 *, 8) | arg1);
 }

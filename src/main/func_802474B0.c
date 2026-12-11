@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80251770;
+extern s32 gOsViNextContext;
 
 s32 func_802474B0(void) {
-    return D_80251770;
+    return gOsViNextContext;
 }
 

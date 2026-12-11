@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6ee0fb91056f5bc8768d.h"
+#include "decompdecomp_sync_238b9591d9ccd81c324e.h"
 #line 1 "func.c"
 void func_802474C0(void) {
     register OSViMode* mode;
@@ -9,7 +9,7 @@ void func_802474C0(void) {
     u32 field;
 
     field = 0;
-    context = D_80251774;
+    context = __osViCurr;
     mode = context->modep;
     field = *(volatile u32*)0xA4400010 & 1;
     origin = osVirtualToPhysical(context->framep) + mode->fldRegs[field].origin;
@@ -50,8 +50,8 @@ void func_802474C0(void) {
     *(volatile u32*)0xA4400030 = context->x.scale;
     *(volatile u32*)0xA4400034 = context->y.scale;
     *(volatile u32*)0xA4400000 = context->control;
-    D_80251774 = D_80251770;
-    D_80251770 = context;
-    *D_80251774 = *D_80251770;
+    __osViCurr = gOsViNextContext;
+    gOsViNextContext = context;
+    *__osViCurr = *gOsViNextContext;
 }
 

@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 copy_matrix();
 s32 func_80231A24();
-extern void *D_8024E710;
+extern void *gChanState;
 extern char D_80252CAC[];
 extern char D_80252CDC[];
 
@@ -24,7 +24,7 @@ void func_802116AC(s32 arg0, s32 arg1, void *arg2) {
     void *temp_v0;
     void *sp1C;
 
-    temp_v0 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x1C) + (arg0 * 4));
+    temp_v0 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (arg0 * 4));
     if (temp_v0 == NULL) {
         func_80231A24(D_80252CAC, arg0);
         return;

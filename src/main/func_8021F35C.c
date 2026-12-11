@@ -15,21 +15,21 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80231C58(s16, M2C_UNK *, M2C_UNK *);       /* extern */
-extern s32 D_80271B58;
-extern s16 D_80271B5E;
-extern s16 D_80271B66;
+extern s32 gGeomVtxRecBuf;
+extern s16 gRecordCursor;
+extern s16 gRecordRangeStart;
 extern M2C_UNK D_80280BE4;
 
 s16 func_8021F35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     void *temp_v1;
     void *sp1C;
 
-    temp_v1 = (D_80271B5E * 0x10) + D_80271B58;
+    temp_v1 = (gRecordCursor * 0x10) + gGeomVtxRecBuf;
     sp1C = temp_v1;
-    if (func_80231C58(D_80271B5E, "GEOM_NDBVTXS", &D_80280BE4) != 0) {
-        return D_80271B5E;
+    if (func_80231C58(gRecordCursor, "GEOM_NDBVTXS", &D_80280BE4) != 0) {
+        return gRecordCursor;
     }
-    D_80271B5E += 1;
+    gRecordCursor += 1;
     M2C_FIELD(temp_v1, s16 *, 0) = (s16) arg0;
     M2C_FIELD(temp_v1, s16 *, 2) = (s16) arg1;
     M2C_FIELD(temp_v1, s16 *, 4) = (s16) arg2;
@@ -39,6 +39,6 @@ s16 func_8021F35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     M2C_FIELD(temp_v1, s8 *, 0xD) = (s8) arg6;
     M2C_FIELD(temp_v1, s8 *, 0xE) = (s8) arg7;
     M2C_FIELD(temp_v1, s8 *, 0xF) = (s8) arg8;
-    D_80271B66 = -1;
-    return (s16) (D_80271B5E - 1);
+    gRecordRangeStart = -1;
+    return (s16) (gRecordCursor - 1);
 }

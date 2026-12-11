@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK D_8024E840;
-extern u16 D_8024E874;
+extern u16 gActiveBufferIdx;
 extern f32 D_8024E888;
 
 f32 func_80222E50(void) {
     if (D_8024E888 > 0.0f) {
         return D_8024E888;
     }
-    return *((f32 *)((s8 *)&D_8024E840 + ((D_8024E874 ^ 1) * 4)));
+    return *((f32 *)((s8 *)&D_8024E840 + ((gActiveBufferIdx ^ 1) * 4)));
 }
 

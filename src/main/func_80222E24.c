@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_8024E874;
-extern s16 D_8024E884;
-extern M2C_UNK D_802743A8;
+extern u16 gActiveBufferIdx;
+extern s16 gDrawSlotIndex;
+extern M2C_UNK gDrawSlotBuffers;
 
 s32 func_80222E24(void) {
-    return *(&D_802743A8 + D_8024E874) + (D_8024E884 << 6);
+    return *(&gDrawSlotBuffers + gActiveBufferIdx) + (gDrawSlotIndex << 6);
 }
 

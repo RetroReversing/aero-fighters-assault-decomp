@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80275130[];
+extern char gChannelRecords[];
 
 s32 func_80223FC4(s32 arg0, s32 arg1) {
     void *temp_v0;
 
-    temp_v0 = (arg0 * 0x1C) + D_80275130;
+    temp_v0 = (arg0 * 0x1C) + gChannelRecords;
     if ((M2C_FIELD(temp_v0, s32 *, 0x10) & arg1) && !(M2C_FIELD(temp_v0, s32 *, 0x14) & arg1)) {
         return 1;
     }

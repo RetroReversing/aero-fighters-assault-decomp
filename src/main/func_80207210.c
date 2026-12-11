@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 void *func_80207040(s32);                           /* extern */
 M2C_UNK func_802070D4();                            /* extern */
-extern s32 D_8025C2C0;
-extern s32 D_8025C2C4;
+extern s32 gTimerLastSampleLo;
+extern s32 gTimerWrapCount;
 
 void func_80207210(s32 arg0) {
     void *temp_v0;
@@ -25,7 +25,7 @@ void func_80207210(s32 arg0) {
     func_802070D4();
     temp_v0 = func_80207040(arg0);
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 4) = (s32) D_8025C2C0;
-        M2C_FIELD(temp_v0, s32 *, 0) = (s32) D_8025C2C4;
+        M2C_FIELD(temp_v0, s32 *, 4) = (s32) gTimerLastSampleLo;
+        M2C_FIELD(temp_v0, s32 *, 0) = (s32) gTimerWrapCount;
     }
 }

@@ -8,12 +8,12 @@ s32 func_80223840(s32, s32, u16);
 s32 func_80223B30(s32, s32 *, s32 *, s32, s32, s32);
 s32 func_8022B460(void *, s32, s32);
 s32 func_80231A24(void *, s32, u16);
-extern void *D_8024E5B4;
+extern void *gSfxPlayer;
 extern u8 D_80252908[];
 extern s32 D_8025B918;
 extern void *D_8025B97C;
 extern void *D_8025B984;
-extern void *D_8025B988;
+extern void *gSfxSndHandles;
 extern s32 D_8027523C;
 extern u16 D_80280BC6;
 
@@ -41,16 +41,16 @@ void func_80205358(s32 arg0) {
     do { alBnkfNew(temp_v0_2, sp58); } while (0);
     do { D_8025B97C = *(void **)((s8 *)temp_v0_2 + 4); } while (0);
     D_8025B984 = *(void **)((s8 *)D_8025B97C + 0xC);
-    D_8025B988 = alHeapDBAlloc(0, 0, &D_8025B918, 1, *(s32 *)((s8 *)D_8024E5B4 + 0x44) * 2);
+    gSfxSndHandles = alHeapDBAlloc(0, 0, &D_8025B918, 1, *(s32 *)((s8 *)gSfxPlayer + 0x44) * 2);
     var_s1 = 0;
     temp_s3 = *(s32 *)((s8 *)D_8025B984 + 0x10);
-    if (*(s32 *)((s8 *)D_8024E5B4 + 0x44) > 0) {
+    if (*(s32 *)((s8 *)gSfxPlayer + 0x44) > 0) {
         var_s2 = 0;
         do {
-            *(s16 *)((s8 *)D_8025B988 + var_s2) = alSndpAllocate(D_8024E5B4, temp_s3);
+            *(s16 *)((s8 *)gSfxSndHandles + var_s2) = alSndpAllocate(gSfxPlayer, temp_s3);
             var_s1 += 1;
             var_s2 += 2;
-        } while (var_s1 < *(s32 *)((s8 *)D_8024E5B4 + 0x44));
+        } while (var_s1 < *(s32 *)((s8 *)gSfxPlayer + 0x44));
     }
 }
 

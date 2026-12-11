@@ -3,12 +3,12 @@
 s32 func_8024AA84();
 s32 osMotorStop();
 extern char D_80275F90[];
-extern char D_80276130[];
-extern char D_80280C58[];
+extern char gControllerPakType[];
+extern char gSiMesgQueue[];
 
 void func_8022C2A8(s32 arg0) {
-    if (*(s16 *)(D_80276130 + (arg0 * 2)) == 2) {
-        func_8024AA84(D_80280C58, (arg0 * 0x68) + D_80275F90, arg0);
+    if (*(s16 *)(gControllerPakType + (arg0 * 2)) == 2) {
+        func_8024AA84(gSiMesgQueue, (arg0 * 0x68) + D_80275F90, arg0);
         osMotorStop((arg0 * 0x68) + D_80275F90);
     }
 }

@@ -20,20 +20,20 @@ M2C_UNK func_8023D92C(s32);                         /* extern */
 M2C_UNK osSpTaskStartGo(s32);                       /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
 extern M2C_UNK D_80254428;
-extern s32 D_80278718;
-extern s8 D_80278729;
-extern s32 D_80278740;
+extern s32 gRspTaskPending;
+extern s8 gRspTaskStateChar;
+extern s32 gRspTaskBusy;
 
 void func_8022C620(void) {
-    if (D_80278740 == 0) {
-        if (D_80278718 == 0) {
+    if (gRspTaskBusy == 0) {
+        if (gRspTaskPending == 0) {
             func_80231A24(&D_80254428);
             return;
         }
-        D_80278729 = 0x61;
+        gRspTaskStateChar = 0x61;
         func_8022D560(1, 0x29);
         osWritebackDCacheAll();
-        func_8023D92C(D_80278718 + 0x10);
-        osSpTaskStartGo(D_80278718 + 0x10);
+        func_8023D92C(gRspTaskPending + 0x10);
+        osSpTaskStartGo(gRspTaskPending + 0x10);
     }
 }

@@ -26,28 +26,28 @@ M2C_UNK osViSwapBuffer(s32);                        /* extern */
 extern s32 D_8024E8A0;
 extern M2C_UNK D_802543C0;
 extern M2C_UNK D_802543E0;
-extern M2C_UNK D_80278720;
+extern M2C_UNK gRspTaskPtrs;
 extern s8 D_80278728;
-extern u8 D_80278729;
-extern u8 D_8027872A;
-extern u8 D_8027872C;
-extern u8 D_8027872E;
-extern s32 D_80278740;
+extern u8 gRspTaskStateChar;
+extern u8 gRspTaskPendingFlag;
+extern u8 gRspTaskYieldFlag;
+extern u8 gRspTaskSlotOffset;
+extern s32 gRspTaskBusy;
 
 void func_8022C480(void) {
     void *temp_v0;
 
-    temp_v0 = *(&D_80278720 + D_8027872E);
-    if (D_80278740 == 0) {
+    temp_v0 = *(&gRspTaskPtrs + gRspTaskSlotOffset);
+    if (gRspTaskBusy == 0) {
         if (temp_v0 == NULL) {
             func_80231A24(&D_802543C0);
             func_8022D3F0();
             return;
         }
-        if (D_8027872C == 0) {
+        if (gRspTaskYieldFlag == 0) {
       void *sp1C;
-            if ((D_80278729 == 0x67) || (D_8027872A != 0)) {
-                func_80231A24(&D_802543E0, D_80278729, D_8027872A);
+            if ((gRspTaskStateChar == 0x67) || (gRspTaskPendingFlag != 0)) {
+                func_80231A24(&D_802543E0, gRspTaskStateChar, gRspTaskPendingFlag);
                 return;
             }
             sp1C = temp_v0;
@@ -57,7 +57,7 @@ void func_8022C480(void) {
             if (D_8024E8A0 == 0) {
                 osViSwapBuffer(M2C_FIELD(temp_v0, s32 *, 0xC));
             }
-            *(&D_80278720 + D_8027872E) = 0;
+            *(&gRspTaskPtrs + gRspTaskSlotOffset) = 0;
         }
     }
 }

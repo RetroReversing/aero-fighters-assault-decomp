@@ -18,17 +18,17 @@ M2C_UNK func_802228FC(s32, s32, s32, s32, s32);     /* extern */
 M2C_UNK func_80222B90(s32);                         /* extern */
 s32 func_80231C58(s32, M2C_UNK *, M2C_UNK *);       /* extern */
 extern s32 D_8024E880;
-extern s32 D_80274398;
-extern u16 D_80280BEE;
+extern s32 gGfxWindowTable;
+extern u16 gChanCount;
 extern M2C_UNK D_80280C08;
 
 void func_80222AE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp24;
 
-    sp24 = ((D_80280BEE + D_8024E880) << 5) + D_80274398;
+    sp24 = ((gChanCount + D_8024E880) << 5) + gGfxWindowTable;
     if (func_80231C58(D_8024E880, "GFX_NWINDOWS", &D_80280C08) == 0) {
         func_802228FC(sp24, arg0, arg1, arg2, arg3);
-        func_80222B90(D_80280BEE + D_8024E880);
+        func_80222B90(gChanCount + D_8024E880);
         D_8024E880 += 1;
     }
 }

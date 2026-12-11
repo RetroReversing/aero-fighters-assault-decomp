@@ -16,20 +16,20 @@ typedef s32 M2C_UNK32;
 
 s32 func_80231A24();
 extern char D_80253D70[];
-extern s32 D_80275A30;
-extern s32 D_80275A44;
-extern u16 D_80280BFE;
+extern s32 gActiveLightCount;
+extern s32 gRecordPool32;
+extern u16 gRecordPoolCapacity;
 
 void func_80228818(s32 arg0) {
     s32 temp_v0;
 
-    if ((arg0 < 0) || ((s32) D_80280BFE < arg0)) {
+    if ((arg0 < 0) || ((s32) gRecordPoolCapacity < arg0)) {
         func_80231A24(D_80253D70, arg0);
         return;
     }
     temp_v0 = arg0 << 5;
-    *(s8 *)(D_80275A44 + temp_v0) = 0;
-    M2C_FIELD((D_80275A44 + temp_v0), s8 *, 1) = 0;
-    D_80275A30 -= 1;
+    *(s8 *)(gRecordPool32 + temp_v0) = 0;
+    M2C_FIELD((gRecordPool32 + temp_v0), s8 *, 1) = 0;
+    gActiveLightCount -= 1;
 }
 

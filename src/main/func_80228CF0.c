@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_802508C0;
+extern s32 gCurEntityIndex;
 extern s32 D_80275E60;
 
 s32 func_80228CF0(void) {
-    return (D_802508C0 << 6) + D_80275E60;
+    return (gCurEntityIndex << 6) + D_80275E60;
 }
 
