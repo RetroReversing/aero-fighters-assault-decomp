@@ -1,4 +1,3 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,22 +11,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021E66C();
-s32 update_rgba();
-s32 func_8021E87C();
-s32 func_8021F35C();
-s32 func_8021F4E4();
-s32 func_8021FCD0();
-s32 func_802233EC();
-s32 func_8022342C();
-s32 func_8028C9D0();
-s32 func_802CE2E0();
+void func_8021E66C(s32);
+void update_rgba(u8, u8, u8, u8);
+void func_8021E87C(s32, s32, void *);
+s16 func_8021F35C(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_8021F4E4(void);
+void func_8021FCD0(void);
+void func_802233EC(s32);
+void func_8022342C(s32);
+void func_8028C9D0(void *, char *, s32);
+s32 func_802CE2E0(void *, s32, s32);
 extern char D_80323594[];
 extern char D_803235A0[];
 extern char D_803235A4[];
 
 void func_8028C7D4(void *arg0) {
-    f32 temp_fv0;
+    s32 alpha;
 
     func_8028C9D0(arg0, D_80323594, M2C_FIELD(arg0, s32 *, 0x10));
     func_8022342C(0x400000);
@@ -39,10 +38,11 @@ void func_8028C7D4(void *arg0) {
     func_8021FCD0();
     func_802233EC(0x400000);
     func_8021E66C(2);
-    update_rgba(0, 0xFF, 0, (s32) (M2C_FIELD(arg0, f32 *, 0x12C) * 255.0f) & 0xFF);
+    alpha = M2C_FIELD(arg0, f32 *, 0x12C) * 255.0f;
+    update_rgba(0, 0xFF, 0, alpha);
     func_8021E87C(func_802CE2E0(M2C_FIELD(arg0, s32 **, 0x1C0), 0xE3, 0x124), 0xAA, M2C_FIELD(arg0, s32 **, 0x1C0));
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x12C);
-    update_rgba(0, 0xFF, 0, (s32) (temp_fv0 * temp_fv0 * 255.0f) & 0xFF);
+    alpha = M2C_FIELD(arg0, f32 *, 0x12C) * M2C_FIELD(arg0, f32 *, 0x12C) * 255.0f;
+    update_rgba(0, 0xFF, 0, alpha);
     func_8021E87C(func_802CE2E0(M2C_FIELD(arg0, s32 **, 0x1BC), 0xE3, 0x124), 0x9B, M2C_FIELD(arg0, s32 **, 0x1BC));
     func_8021E66C(0);
     update_rgba(0, 0xFF, 0, 0xFF);
