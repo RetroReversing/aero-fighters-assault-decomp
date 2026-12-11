@@ -9497,14 +9497,6 @@
   "score_after": 435
  },
  {
-  "function": "func_802DD03C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Same family as func_802DD17C / func_802DD2A8 (func_80303428 calls with temp_fs1 = D_xxx and 1.0f). Expect the same f20/f22 swap; first compile the draft as-is. Note the odd `sp34`/`temp_a0` pair before the 0xC24 call and a second call on temp_a0 (0x51) that may be a shared pointer. Next step: compile_and_diff the draft, then use the f20/f22 fix from func_802DD17C's notes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796644899.2776031,
-  "score_before": 329,
-  "score_after": 329
- },
- {
   "function": "func_802DAFB4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. The draft is plausible but its calls pass float bit patterns as integers (0x42340000, 0xBFC90FE0, etc.); the target probably loads f32 constants via lwc1 from the literal pool, so those args should be float literals (e.g. 45.0f, -1.5707964f) and func_802C57A4/5798/578C/57B0 should take f32. Next step: compile_and_diff the draft after making those float args and checking the callees' prototypes.",
   "by": "api-claude-haiku-5-5-20",
@@ -20322,15 +20314,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
  },
  {
-  "function": "func_802DD03C",
-  "text": "Near match: revision 834324bcf537483a0f1d scores 2 (only the frame differs: ours addiu sp,-0x40 / +0x40, target -0x38 / +0x38). Saves (fs0 at 0x18, fs1 at 0x20, s0 at 0x28, ra at 0x2C) already agree. Tried with no change to the frame: removing the temp_a0 local (score 2 via one patch, but the other two variants scored 4 and an error), adding a pad s32 (score 4), extern D_80343B64 with temp_fs1 = D_80343B64 (declaration error, not retried). Next step: find the local that adds 8 bytes; try removing the `temp_a0` pointer entirely (use arg0 + 0xC24 in both calls) and drop the 0.25f/1.0f literal arguments in favour of a shared f32, then recheck the frame line first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691600.6795452,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
- },
- {
   "function": "func_802C8E54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (context nearly used). Keep the best saved candidate (score 313, revision f26515e92c8369f1a68f) as the starting point, not the current draft. Remaining per the earlier handoff: f0/f2 register chain for m20 squared (target loads m20 into $f2 and computes f0=f2*f2); and the tail call to func_80205C7C needs float-bit arguments. Next step: compile the 313 revision and try the float-bit argument form for the tail call before reordering the squared term.",
   "by": "api-claude-haiku-5-5-20",
@@ -24818,15 +24801,6 @@
   "score_after": 2209
  },
  {
-  "function": "func_802DD03C",
-  "text": "Score 2 best (revision bc828696eb5752c07b6f): temp_a0 local + temp_fs1 = 0.1f (float_literal_global repair; D_80343B64 load gave 327). Only remaining diff is the frame: ours addiu sp,-0x40 / +0x40 vs target -0x38 / +0x38. Without the temp_a0/sp34 local (revision 1f77de591b4335853ce3 with 0.1f, i.e. variant 4 of try_local_repairs, revision 361af346cceb1025d3c9) the frame is 0x38 but the a0 spill is sw a0,0x30($sp) vs target 0x34, plus f20/f22 register swap risk. Tried: sp34 local instead of temp_a0 (score 2, frame still 0x40); spill_normalization/stack_padding local repairs (none applicable). Next step: on revision 361af346cceb1025d3c9 (frame 0x38 correct) find a source change that moves the a0 spill from 0x30 to 0x34 without adding 8 bytes of frame, e.g. a 4-byte local declared before temp_fs1 that is otherwise unused, or reorder the f32/pointer declarations.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768003.3870342,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
- },
- {
   "function": "func_802CA660",
   "text": "Tried else-if chain in target compare order (8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100) with s32 types (M2C_UNK is undefined in this build): 7010, much worse than saved best 2880 (nested-if form). Target is a flat beq chain on a3 with an addiu/ori at constant then beq, each block lui/addiu s0 then b to tail; the compiler turns else-if into bnel/bne chains with the branch sense inverted, so a plain else-if does not reproduce it. Next step: start from saved_best (nested-if, 2880) and try reversing the nesting so the innermost test is arg3 == 8 (the first target compare) with the tail shared, or try a switch with the 13 case labels ordered to get IDO's linear dispatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -25692,15 +25666,6 @@
   "created_at": 1796770960.4098501,
   "score_before": 2209,
   "score_after": 2209
- },
- {
-  "function": "func_802DD03C",
-  "text": "Not matched. Best is revision 9d766c66ae8d97197527 (score 2, only the frame differs: target addiu sp,-0x38 / +0x38, ours -0x48 / +0x48). Removing the `sp34 = temp_a0;` local kept score 2 with no frame change. try_local_repairs spill_normalization and stack_padding had no untried applicable variants. Next step: find which local or call-argument shape adds 0x10 bytes of frame (likely the two calls passing temp_a0 and the constant-pointer args forcing extra outgoing-arg space), e.g. by rewriting the 0xC24 call pair to use arg0 + 0xC24 inline.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796771285.434121,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
  },
  {
   "function": "func_802CA660",
@@ -28968,14 +28933,6 @@
   "created_at": 1796782909.443132,
   "score_before": 375,
   "score_after": 375
- },
- {
-  "function": "func_802DD03C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stop on context budget, no compile run. Best is score 2 at revision bc828696eb5752c07b6f (temp_a0 local + temp_fs1 = 0.1f). Only the frame differs: ours addiu sp,-0x40 vs target -0x38. Without the temp_a0/sp34 local (rev 361af346cceb1025d3c9) the frame is 0x38 but the a0 spill is wrong. Next step: keep the temp_a0 local and find a single local or call shape that drops the frame by 0x8 (for example, remove the sp34 declaration but keep temp_a0 with the same lifetime).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782915.933656,
-  "score_before": 2,
-  "score_after": 2
  },
  {
   "function": "func_802CA660",
@@ -37986,15 +37943,6 @@
   "score_after": 6255
  },
  {
-  "function": "func_802DD03C",
-  "text": "Not matched. Best now: revision 4aa948e596b2b98b723f (score 2). It has the target frame size 0x38 (no arg0_in copy, no temp_a0 local, two inline arg0+0xC24 calls). The only difference left is the spill slot: target stores the a0 argument (arg0+0xC24) at 0x34($sp) before the second call, ours at 0x30. Adding a declared `u8 *temp_a0` (with temp_a0 = arg0 + 0xC24 used for both calls) gives frame 0x40 (worse, score 2 still), in either declaration order. Next step: find a local arrangement that keeps frame 0x38 but moves the spill to 0x34, e.g. a 4-byte local declared before temp_fs1 that is actually used (for instance `u8 *temp_a0` assigned only before the second call), or an arg0-based pointer that is spilled after the first call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809169.097949,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
- },
- {
   "function": "func_8031FB94",
   "text": "Best 832 at revision 0b2bd8f6a0845b61b561 (sp20 local, same as the inherited best). Remaining diff is the frame: target frame 0x28 with `sw $a0,0x20($sp)` before the RunBlockFunc8 call and no reload; ours 0x30 with a `lw $t9,0x20($sp)` reload for the 0xDC store. Tried: (a) dropping sp20 and passing (u8*)arg0+0xEC directly -> 990 (worse, reload moved to 0x24 and frame still 0x30); (b) declaration-order swaps of sp20/one/v -> no change (832); (c) storing (u8*)arg0+0xEC directly into 0xDC while keeping sp20 for the call -> no change. Next step: make the 0xDC store use a value computed before the call (e.g. a second local assigned before SystemHeap_RunBlockFunc8) so the target's register copy replaces the reload, then check whether the frame drops to 0x28.",
   "by": "api-claude-haiku-5-5-20",
@@ -38327,15 +38275,6 @@
   "score_before": 405,
   "score_after": 405,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14c37dce2b694ae304ef7566aff0effb6e83aee6bbbc7af8e212926fd7d952c5"
- },
- {
-  "function": "func_802DD03C",
-  "text": "Best: revision e38921b8f977649a69ec (score 2). Only diff: frame size 0x40 vs target 0x38 (stack offsets of the a0 spill 0x30 vs target 0x34). Tried: removing sp34/temp_a0 locals and the sp34 assignment gives 0x40 frame with a0 spill still at 0x30 (score 2 with temp_a0 removed, 4 with sp34 removed). Removing the temp_fs1 local entirely needs the uses rewritten to 0.1f, not yet tried (a broken compile in the last trial). Next step: replace temp_fs1 uses with literal 0.1f and drop the declaration, then check whether the frame drops to 0x38.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810136.322722,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
  },
  {
   "function": "func_802F5FF0",
@@ -46143,5 +46082,92 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
+ },
+ {
+  "function": "func_802DD03C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Same family as func_802DD17C / func_802DD2A8 (func_80303428 calls with temp_fs1 = D_xxx and 1.0f). Expect the same f20/f22 swap; first compile the draft as-is. Note the odd `sp34`/`temp_a0` pair before the 0xC24 call and a second call on temp_a0 (0x51) that may be a shared pointer. Next step: compile_and_diff the draft, then use the f20/f22 fix from func_802DD17C's notes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796644899.2776031,
+  "score_before": 329,
+  "score_after": 329
+ },
+ {
+  "function": "func_802DD03C",
+  "text": "Near match: revision 834324bcf537483a0f1d scores 2 (only the frame differs: ours addiu sp,-0x40 / +0x40, target -0x38 / +0x38). Saves (fs0 at 0x18, fs1 at 0x20, s0 at 0x28, ra at 0x2C) already agree. Tried with no change to the frame: removing the temp_a0 local (score 2 via one patch, but the other two variants scored 4 and an error), adding a pad s32 (score 4), extern D_80343B64 with temp_fs1 = D_80343B64 (declaration error, not retried). Next step: find the local that adds 8 bytes; try removing the `temp_a0` pointer entirely (use arg0 + 0xC24 in both calls) and drop the 0.25f/1.0f literal arguments in favour of a shared f32, then recheck the frame line first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691600.6795452,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
+ },
+ {
+  "function": "func_802DD03C",
+  "text": "Score 2 best (revision bc828696eb5752c07b6f): temp_a0 local + temp_fs1 = 0.1f (float_literal_global repair; D_80343B64 load gave 327). Only remaining diff is the frame: ours addiu sp,-0x40 / +0x40 vs target -0x38 / +0x38. Without the temp_a0/sp34 local (revision 1f77de591b4335853ce3 with 0.1f, i.e. variant 4 of try_local_repairs, revision 361af346cceb1025d3c9) the frame is 0x38 but the a0 spill is sw a0,0x30($sp) vs target 0x34, plus f20/f22 register swap risk. Tried: sp34 local instead of temp_a0 (score 2, frame still 0x40); spill_normalization/stack_padding local repairs (none applicable). Next step: on revision 361af346cceb1025d3c9 (frame 0x38 correct) find a source change that moves the a0 spill from 0x30 to 0x34 without adding 8 bytes of frame, e.g. a 4-byte local declared before temp_fs1 that is otherwise unused, or reorder the f32/pointer declarations.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768003.3870342,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
+ },
+ {
+  "function": "func_802DD03C",
+  "text": "Not matched. Best is revision 9d766c66ae8d97197527 (score 2, only the frame differs: target addiu sp,-0x38 / +0x38, ours -0x48 / +0x48). Removing the `sp34 = temp_a0;` local kept score 2 with no frame change. try_local_repairs spill_normalization and stack_padding had no untried applicable variants. Next step: find which local or call-argument shape adds 0x10 bytes of frame (likely the two calls passing temp_a0 and the constant-pointer args forcing extra outgoing-arg space), e.g. by rewriting the 0xC24 call pair to use arg0 + 0xC24 inline.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796771285.434121,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
+ },
+ {
+  "function": "func_802DD03C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stop on context budget, no compile run. Best is score 2 at revision bc828696eb5752c07b6f (temp_a0 local + temp_fs1 = 0.1f). Only the frame differs: ours addiu sp,-0x40 vs target -0x38. Without the temp_a0/sp34 local (rev 361af346cceb1025d3c9) the frame is 0x38 but the a0 spill is wrong. Next step: keep the temp_a0 local and find a single local or call shape that drops the frame by 0x8 (for example, remove the sp34 declaration but keep temp_a0 with the same lifetime).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782915.933656,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_802DD03C",
+  "text": "Not matched. Best now: revision 4aa948e596b2b98b723f (score 2). It has the target frame size 0x38 (no arg0_in copy, no temp_a0 local, two inline arg0+0xC24 calls). The only difference left is the spill slot: target stores the a0 argument (arg0+0xC24) at 0x34($sp) before the second call, ours at 0x30. Adding a declared `u8 *temp_a0` (with temp_a0 = arg0 + 0xC24 used for both calls) gives frame 0x40 (worse, score 2 still), in either declaration order. Next step: find a local arrangement that keeps frame 0x38 but moves the spill to 0x34, e.g. a 4-byte local declared before temp_fs1 that is actually used (for instance `u8 *temp_a0` assigned only before the second call), or an arg0-based pointer that is spilled after the first call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809169.097949,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
+ },
+ {
+  "function": "func_802DD03C",
+  "text": "Best: revision e38921b8f977649a69ec (score 2). Only diff: frame size 0x40 vs target 0x38 (stack offsets of the a0 spill 0x30 vs target 0x34). Tried: removing sp34/temp_a0 locals and the sp34 assignment gives 0x40 frame with a0 spill still at 0x30 (score 2 with temp_a0 removed, 4 with sp34 removed). Removing the temp_fs1 local entirely needs the uses rewritten to 0.1f, not yet tried (a broken compile in the last trial). Next step: replace temp_fs1 uses with literal 0.1f and drop the declaration, then check whether the frame drops to 0x38.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810136.322722,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
+ },
+ {
+  "function": "func_802DD03C",
+  "text": "Not matched. Best score 2 at rev 41dc6999b3c29ff30884: C with one=1.0f local (f20), temp_fs1 = 0.1f literal (using D_80343B64 extern gave 327: wrong reg), inline arg0+0xC24 calls. Only remaining diff: frame 0x40 (target 0x38) and our save/spill at 0x30 vs target 0x34. Adding temp_a0 local with the two C.24 calls: 4 (frame 0x40, spill 0x30). Adding pad_x: frame 0x48 (worse). Next step: find a local arrangement that drops the frame by 8 while keeping spill slot at 0x34 (e.g. declare temp_a0 as s32 and use only one 8-byte local; or drop 'one' and compare).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830439.480952,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
+ },
+ {
+  "function": "func_802DD03C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for session allowance; no compile run). Saved best 2 at 41dc6999b3c29ff30884 (or e38921b8f977649a69ec). Only residual: frame 0x40 vs target 0x38, with the a0 spill at 0x30 vs target 0x34. Next step: from the score-2 revision, remove the temp_fs1 local and write 0.1f literally (uses rewritten), which may drop one spill slot and the frame by 8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836315.0794802,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_802DD03C",
+  "text": "Score 2 (99.9%) at rev 612877938c3d2f5550af: literal 0.1f args, one=1.0f local, a0 pointer as arg0+0xC24 inline. Frame now matches (0x38) and float regs match; only residual is the a0 spill slot: target sw $a0,0x34($sp) vs ours 0x30. Tried: adding u8 *temp_a0 local for the two 0xC24 calls -> frame 0x40 (score 327/2 with frame mismatch) in both declaration orders; temp_fs1 declared first/second had no effect. Next step: at rev 612877, keep frame 0x38 and try moving the one=1.0f declaration or adding a second dummy 4-byte local to shift the spill slot from 0x30 to 0x34 (e.g. declare a u8 *temp_a0 after one with the temp used only in the second 0xC24 call).\ntemp_a0 local for 0xC24 calls (both decl orders)\nframe became 0x40, spill still wrong; score 327",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840478.762623,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
  }
 ]
