@@ -20,8 +20,8 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80231A24(M2C_UNK *, s32);              /* extern */
 extern void *gChanState;
-extern s32 D_8024E784;
-extern s32 D_8024E788;
+extern s32 gCurFontIndex;
+extern s32 gCurFontSpacing;
 extern u8 D_802536A0[];
 
 void func_8021E66C(s32 arg0) {
@@ -29,10 +29,10 @@ void func_8021E66C(s32 arg0) {
 
     temp_v0 = gChanState;
     if (*(s32 *)(M2C_FIELD(gChanState, s32 *, 0x44) + (arg0 * 4)) != 0) {
-        D_8024E784 = arg0;
+        gCurFontIndex = arg0;
     } else {
         func_80231A24(D_802536A0, arg0);
     }
-    D_8024E788 = (s32) *M2C_FIELD(*(s32 *)(M2C_FIELD(gChanState, s32 *, 0x44) + (D_8024E784 * 4)), s16 **, 0xC);
+    gCurFontSpacing = (s32) *M2C_FIELD(*(s32 *)(M2C_FIELD(gChanState, s32 *, 0x44) + (gCurFontIndex * 4)), s16 **, 0xC);
 }
 

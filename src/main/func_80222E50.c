@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8024E840;
+extern M2C_UNK gFrameTimeByBuf;
 extern u16 gActiveBufferIdx;
-extern f32 D_8024E888;
+extern f32 gFrameTimeOverride;
 
 f32 func_80222E50(void) {
-    if (D_8024E888 > 0.0f) {
-        return D_8024E888;
+    if (gFrameTimeOverride > 0.0f) {
+        return gFrameTimeOverride;
     }
-    return *((f32 *)((s8 *)&D_8024E840 + ((gActiveBufferIdx ^ 1) * 4)));
+    return *((f32 *)((s8 *)&gFrameTimeByBuf + ((gActiveBufferIdx ^ 1) * 4)));
 }
 

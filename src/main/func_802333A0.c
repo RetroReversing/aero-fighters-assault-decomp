@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_80283954;
+extern s8 gPoolUpdateEnabled;
 
 void func_802333A0(u8 arg0) {
-    (*(u8 *)&D_80283954) = arg0;
+    (*(u8 *)&gPoolUpdateEnabled) = arg0;
 }
 

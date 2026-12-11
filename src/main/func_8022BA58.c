@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 
 s32 func_8022B948();
 extern s32 gHeapCurPtr;
-extern s32 D_80275F84;
+extern s32 gHeapResetMark;
 
 s32 func_8022BA58(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = func_8022B948(arg0, 8);
     if (temp_v0 != 0) {
-        D_80275F84 = gHeapCurPtr;
+        gHeapResetMark = gHeapCurPtr;
     }
     return temp_v0;
 }

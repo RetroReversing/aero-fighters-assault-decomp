@@ -5,10 +5,10 @@ s32 func_8022B374(s32 *);
 s32 func_8022B80C(s32, s32);
 s32 func_80231A24(s32 *);
 extern s32 D_802540D0;
-extern s32 D_80275E78;
-extern u32 D_80275ED0;
+extern s32 gImgMemBlockIdx;
+extern u32 gImgMemBlockTable;
 extern u32 gHeapCurPtr[];
-extern u32 D_80275F80[];
+extern u32 gHeapEndAddr[];
 extern s32 gHeapOverflowBytes;
 
 s32 func_8022B948(s32 arg0, s32 arg1) {
@@ -25,11 +25,11 @@ s32 func_8022B948(s32 arg0, s32 arg1) {
     }
     temp_t2 = sp24 + arg0;
     gHeapCurPtr[0] = temp_t2;
-    if (gHeapCurPtr[0] >= D_80275F80[0]) {
+    if (gHeapCurPtr[0] >= gHeapEndAddr[0]) {
         do { func_80231A24(&D_802540D0); } while (0);
-        gHeapCurPtr[0] = D_80275ED0;
+        gHeapCurPtr[0] = gImgMemBlockTable;
         gHeapOverflowBytes += arg0;
-        D_80275E78 = 0;
+        gImgMemBlockIdx = 0;
         return func_8022B80C(arg0, arg1);
     }
     return sp24;

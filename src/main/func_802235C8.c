@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80230F68(M2C_UNK);                     /* extern */
-extern s32 D_8024E868;
+extern s32 gFrameSubmittedFlag;
 
 void func_802235C8(void) {
-    if (D_8024E868 != 0) {
+    if (gFrameSubmittedFlag != 0) {
         func_80230F68(4);
-        D_8024E868 = 0;
+        gFrameSubmittedFlag = 0;
     }
 }
 

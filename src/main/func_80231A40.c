@@ -23,7 +23,7 @@ extern char D_80255008[];
 extern char D_80255038[];
 extern s32 gRspTaskBusy;
 extern char D_80280C10[];
-extern char D_80280C30[];
+extern char gPiDmaMesgQueue[];
 void func_80231A40(s32 arg0, s32 arg1, u32 arg2)
 {
   if (gRspTaskBusy == 0)
@@ -48,7 +48,7 @@ void func_80231A40(s32 arg0, s32 arg1, u32 arg2)
       arg2 = (arg2 + 1) & (~1);
     }
     osWritebackDCache(arg0, arg2);
-    osPiStartDma(D_80280C10, 0, 0, arg1, arg0, arg2, D_80280C30);
+    osPiStartDma(D_80280C10, 0, 0, arg1, arg0, arg2, gPiDmaMesgQueue);
     osInvalDCache(arg0, arg2);
     {
       func_80230F68(0);

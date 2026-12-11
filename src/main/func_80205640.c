@@ -26,9 +26,9 @@ void alSeqpSetSeq(s32, s32); /* matched callee */
 M2C_UNK alCSeqNew(M2C_UNK *, s32);                  /* extern */
 M2C_UNK func_8022B460(s32, s32, s32);               /* extern */
 extern s8 *gMusicSeqPlayer;
-extern s32 D_8025B980;
-extern s32 D_8025B98C;
-extern s32 D_8025B990;
+extern s32 gMusicAlBank;
+extern s32 gMusicAlSeqFile;
+extern s32 gMusicSeqDataBuf;
 extern M2C_UNK D_8025B9A0;
 
 void func_80205640(s32 arg0) {
@@ -36,16 +36,16 @@ void func_80205640(s32 arg0) {
     s32 var_a2;
 
     temp_v1 = (arg0 * 8);
-    var_a2 = (M2C_FIELD((D_8025B98C + temp_v1), s32 *, 8));
-    if ((M2C_FIELD((D_8025B98C + temp_v1), s32 *, 8)) & 1) {
-        var_a2 = (M2C_FIELD((D_8025B98C + temp_v1), s32 *, 8)) + 1;
+    var_a2 = (M2C_FIELD((gMusicAlSeqFile + temp_v1), s32 *, 8));
+    if ((M2C_FIELD((gMusicAlSeqFile + temp_v1), s32 *, 8)) & 1) {
+        var_a2 = (M2C_FIELD((gMusicAlSeqFile + temp_v1), s32 *, 8)) + 1;
     }
     if (func_80237F60(gMusicSeqPlayer) != 0) {
         func_802057FC();
     }
-    func_8022B460(D_8025B990, M2C_FIELD((D_8025B98C + temp_v1), s32 *, 4), var_a2);
-    alCSeqNew(&D_8025B9A0, D_8025B990);
-    alSeqpSetBank((s32) gMusicSeqPlayer, D_8025B980);
+    func_8022B460(gMusicSeqDataBuf, M2C_FIELD((gMusicAlSeqFile + temp_v1), s32 *, 4), var_a2);
+    alCSeqNew(&D_8025B9A0, gMusicSeqDataBuf);
+    alSeqpSetBank((s32) gMusicSeqPlayer, gMusicAlBank);
     alSeqpSetSeq((s32) gMusicSeqPlayer, (s32) &D_8025B9A0);
 }
 

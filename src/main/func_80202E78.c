@@ -5,13 +5,13 @@ s32 func_802011D0();
 void func_80201F14(u8);
 void func_80201FB8(u8);
 void func_80203654(u8);
-extern u8 D_80252324[];
+extern u8 sFmtRemovingObjectFromPlaylist[];
 extern Emitter *gEmitterPool;
 void func_80202E78(u8 arg0) {
     Emitter *e;
 
     e = &gEmitterPool[arg0];
-    func_802011D0(D_80252324, arg0);
+    func_802011D0(sFmtRemovingObjectFromPlaylist, arg0);
     if (e->unk98 & 0x10) {
         func_80201FB8(arg0);
         return;

@@ -2,8 +2,8 @@
 #line 1 "func.c"
 s32 func_80231A24();
 extern char D_80253FD4[];
-extern s32 D_80275E70;
-extern char D_80275E80[];
+extern s32 gMemBlockCount;
+extern char gMemBlockRanges[];
 extern s32 gHeapOverflowBytes;
 s32 func_8022B374(u32 *arg0)
 {
@@ -14,11 +14,11 @@ s32 func_8022B374(u32 *arg0)
   void *temp_v0;
   var_s6 = 1;
   var_s0 = 0;
-  if (D_80275E70 > 0)
+  if (gMemBlockCount > 0)
   {
     do
     {
-      temp_v0 = D_80275E80 + (var_s0 * 8);
+      temp_v0 = gMemBlockRanges + (var_s0 * 8);
       if (((temp_v1 = *arg0) >= ((u32) (*((u32 *) (((char *) temp_v0) + 0))))) && (temp_v1 < ((u32) (*((u32 *) (((char *) temp_v0) + 4))))))
       {
         var_s0 = 0;
@@ -31,7 +31,7 @@ s32 func_8022B374(u32 *arg0)
       }
       var_s0 += 1;
     }
-    while (var_s0 < D_80275E70);
+    while (var_s0 < gMemBlockCount);
   }
   return var_s6;
 }

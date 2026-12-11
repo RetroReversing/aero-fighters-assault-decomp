@@ -20,14 +20,14 @@ M2C_UNK func_8023A700(s32 *);                       /* extern */
 M2C_UNK func_8023CBF0(s32 *, s32, void *);          /* extern */
 extern M2C_UNK D_80255220;
 extern s32 gDisplayListPtr;
-extern u16 D_80280BEC;
+extern u16 gSprtCount;
 extern s32 D_80283950;
 
 void func_8023413C(s32 arg0) {
     void *temp_a2;
     void *sp1C;
 
-    if (arg0 >= (s32) D_80280BEC) {
+    if (arg0 >= (s32) gSprtCount) {
         func_80231A24(&D_80255220, arg0);
         return;
     }

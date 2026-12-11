@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8024E8A0;
+extern s32 gViSwapHold;
 
 void func_8021FFA8(s32 arg0) {
-    D_8024E8A0 = arg0;
+    gViSwapHold = arg0;
 }
 

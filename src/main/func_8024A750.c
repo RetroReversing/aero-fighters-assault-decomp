@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_3c619f432f44cfa15a69.h"
+#include "decompdecomp_sync_fd417fcccca886d0e609.h"
 #line 1 "func.c"
 OSPiHandle *func_8024A750(void) {
     s32 sp1c;
@@ -15,8 +15,8 @@ OSPiHandle *func_8024A750(void) {
     IO_WRITE(PI_BSD_DOM2_RLS_REG, LeoDiskHandle.relDuration);
     D_802481C0(&LeoDiskHandle.transferInfo, sizeof(__OSTranxInfo));
     sp1c = D_80241760();
-    LeoDiskHandle.next = D_802516BC;
-    D_802516BC = &LeoDiskHandle;
+    LeoDiskHandle.next = gPiHandleListHead;
+    gPiHandleListHead = &LeoDiskHandle;
     __osDiskHandle = &LeoDiskHandle;
     D_80241780(sp1c);
     return &LeoDiskHandle;

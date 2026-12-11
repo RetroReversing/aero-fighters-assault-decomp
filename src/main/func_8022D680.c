@@ -17,20 +17,20 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8022B780(s32, M2C_UNK, s32);           /* extern */
 s32 func_8022BA58(s32);                             /* extern */
 extern s32 gEntryPool;
-extern s32 D_802508D4;
-extern s32 D_802508D8;
-extern s32 D_802508DC;
+extern s32 gEntryWordPool;
+extern s32 gEntryAux12Pool;
+extern s32 gEntryWord2Pool;
 extern M2C_UNK gPoolConfig;
 
 void func_8022D680(void) {
     if (gEntryPool == 0) {
         gEntryPool = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 0x78);
-        D_802508D4 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 4);
-        D_802508D8 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 0xC);
-        D_802508DC = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 4);
+        gEntryWordPool = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 4);
+        gEntryAux12Pool = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 0xC);
+        gEntryWord2Pool = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 4);
         func_8022B780(gEntryPool, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 0x78);
-        func_8022B780(D_802508D4, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 4);
-        func_8022B780(D_802508D8, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 0xC);
-        func_8022B780(D_802508DC, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 4);
+        func_8022B780(gEntryWordPool, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 4);
+        func_8022B780(gEntryAux12Pool, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 0xC);
+        func_8022B780(gEntryWord2Pool, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x46) * 4);
     }
 }

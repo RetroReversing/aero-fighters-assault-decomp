@@ -6,7 +6,7 @@ s32 func_8022BA94();
 s32 func_8022BB00();
 s32 func_80234DF0();
 extern u16 gActiveBufferIdx;
-extern char *D_80274380[];
+extern char *gPerBufferWorkPtrs[];
 extern char gStreamCursorTable[];
 typedef struct {
   s32 base;
@@ -40,7 +40,7 @@ u32 func_8022393C(s32 arg0, u32 *arg1, s32 *arg2, s32 arg3)
     if (!(arg3 & 2)) {
       s32 sp38 = t;
       sp34 = func_8022BB00(t);
-      sp30 = (s32) D_80274380[gActiveBufferIdx];
+      sp30 = (s32) gPerBufferWorkPtrs[gActiveBufferIdx];
       func_8022B460(sp30, *arg2, *arg1);
       func_80234DF0(sp30 + 8, sp34);
       func_8022BA94(sp34);

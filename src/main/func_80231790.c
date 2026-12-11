@@ -7,7 +7,7 @@ s32 osSetEventMesg(s32, s32 *, s32);
 s32 osSetTimer(s32 *, u64, u64, s32 *, s32 *);
 extern s32 D_80280C48;
 extern s32 gSiMesgQueue;
-extern s32 D_80280CC8;
+extern s32 gContStatus;
 extern u8 D_80280D04;
 
 u8 func_80231790(void) {
@@ -22,7 +22,7 @@ u8 func_80231790(void) {
     osRecvMesg(sp50, &sp2C, 1);
     osCreateMesgQueue(&gSiMesgQueue, &D_80280C48, 3);
     osSetEventMesg(5, &gSiMesgQueue, 0x33333333);
-    osContInit(&gSiMesgQueue, &D_80280D04, &D_80280CC8);
+    osContInit(&gSiMesgQueue, &D_80280D04, &gContStatus);
     r = D_80280D04;
     return r;
 }

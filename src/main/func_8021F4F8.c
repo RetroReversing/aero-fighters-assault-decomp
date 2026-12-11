@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s16 gRecordCursor;
-extern s16 D_80271B60;
+extern s16 gRecordSubmitMark;
 
 void func_8021F4F8(void) {
-    D_80271B60 = gRecordCursor;
+    gRecordSubmitMark = gRecordCursor;
 }
 

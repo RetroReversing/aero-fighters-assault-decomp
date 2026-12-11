@@ -2,8 +2,8 @@
 #line 1 "func.c"
 s32 func_8022FF40();
 s32 func_8022FF90();
-extern f32 D_8024E77C;
-extern s32 D_8024E788;
+extern f32 gTextScaleX;
+extern s32 gCurFontSpacing;
 
 s32 func_8021E73C(s32 *arg0, u8 *arg1) {
     s32 temp_v0;
@@ -28,13 +28,13 @@ s32 func_8021E73C(s32 *arg0, u8 *arg1) {
                 if (temp_v0_2 != 0) {
                     var_s0 += *(s16 *)((s8 *)arg0[3] + ((temp_v0_2 - arg0[0]) * 0x10));
                 } else {
-                    var_s0 += D_8024E788;
+                    var_s0 += gCurFontSpacing;
                 }
             }
             var_s1 += 1;
             var_s2++;
         } while (var_s1 < temp_v0);
     }
-    return (s32) ((f32) var_s0 * D_8024E77C);
+    return (s32) ((f32) var_s0 * gTextScaleX);
 }
 

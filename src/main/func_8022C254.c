@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 osMotorStart();
-extern char D_80275F90[];
+extern char gRumbleState[];
 extern char gControllerPakType[];
 
 void func_8022C254(s32 arg0) {
     if (*(s16 *)(gControllerPakType + (arg0 * 2)) == 2) {
-        osMotorStart((arg0 * 0x68) + D_80275F90);
+        osMotorStart((arg0 * 0x68) + gRumbleState);
     }
 }
 

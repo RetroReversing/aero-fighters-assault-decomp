@@ -4,12 +4,12 @@ typedef struct { u8 pad0[0x8C]; u8 unk8C; u8 pad8D[0x13]; s32 unkA0; u8 padA4[9]
 s32 func_802011D0();
 s32 func_80203654();
 s32 fault_assert();
-extern char D_80251CF0[];
+extern char sMsgAssigningModelToEmitter[];
 extern Emitter *gEmitterPool;
 extern u16 gNumEmitters;
 void func_8020153C(u8 arg0, u8 arg1)
 {
-  func_802011D0(D_80251CF0, arg1, arg0);
+  func_802011D0(sMsgAssigningModelToEmitter, arg1, arg0);
   if (!(arg0 < gNumEmitters)) { fault_assert("emitId < AUD_NEMITTERS", "_aobj.c", 0x12C); }
   if (arg0 < gNumEmitters) {
     if (gEmitterPool[arg0].unkA0 != 0x11) {

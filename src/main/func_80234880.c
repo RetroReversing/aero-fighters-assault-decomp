@@ -12,7 +12,7 @@ s32 func_8022B460();
 s32 func_8022B948();
 s32 func_80231A24();
 extern char D_80255390[];
-extern s32 D_80275238;
+extern s32 gResStreamPtrTableK;
 extern u16 D_80280BC4;
 
 s32 func_80234880(s32 arg0, s32 arg1) {
@@ -23,7 +23,7 @@ s32 func_80234880(s32 arg0, s32 arg1) {
     s32 sp24;
     unsigned temp_v0;
 
-    sp30 = *(s32 *)(D_80275238 + ((u32)arg0 * 4));
+    sp30 = *(s32 *)(gResStreamPtrTableK + ((u32)arg0 * 4));
     func_802235C8();
     if (arg0 >= (s32) D_80280BC4) {
         func_80231A24(D_80255390);

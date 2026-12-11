@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80278748;
+extern s32 gRspLogEnabled;
 
 void func_8022D040(s32 arg0) {
-    D_80278748 = arg0;
+    gRspLogEnabled = arg0;
 }
 

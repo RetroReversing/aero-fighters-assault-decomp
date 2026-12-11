@@ -18,7 +18,7 @@ s32 func_80231A24();
 extern char D_80253730[];
 extern s16 gRecordCursor;
 extern s16 gRecordRangeStart;
-extern s16 D_80271B68;
+extern s16 gRecordRangeEnd;
 
 void func_8021F48C(s32 arg0, s32 arg1) {
     s32 temp_v0;
@@ -30,5 +30,5 @@ void func_8021F48C(s32 arg0, s32 arg1) {
         func_80231A24(D_80253730);
     }
     gRecordRangeStart = (s16) arg0;
-    D_80271B68 = (s16) temp_v0;
+    gRecordRangeEnd = (s16) temp_v0;
 }

@@ -5,14 +5,14 @@ s32 func_802238F0();
 s32 func_8022393C();
 s32 func_8022B460();
 extern char gPoolConfigBuffer[];
-extern s32 D_80275208;
+extern s32 gSysResource;
 void func_802245B8(void)
 {
   s32 var_v0;
   s32 temp_v0;
   s32 sp34;
   s32 sp30;
-  temp_v0 = func_80223840(D_80275208);
+  temp_v0 = func_80223840(gSysResource);
   var_v0 = func_8022393C(temp_v0, &sp34, &sp30, 0);
   if (var_v0 != 0)
   {

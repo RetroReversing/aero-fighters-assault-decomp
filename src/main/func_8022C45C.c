@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_8027613C[];
+extern char gPortRumbleFlags[];
 
 u8 func_8022C45C(s32 arg0) {
-    return *(D_8027613C + arg0);
+    return *(gPortRumbleFlags + arg0);
 }
 

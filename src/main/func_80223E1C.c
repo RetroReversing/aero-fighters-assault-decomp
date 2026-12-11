@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u32 D_80283524;
+extern u32 gControllerConnectedMask;
 
 s32 func_80223E1C(s32 arg0) {
-    if ((*(s32 *)&D_80283524) & (1 << arg0)) {
+    if ((*(s32 *)&gControllerConnectedMask) & (1 << arg0)) {
         return 1;
     }
     return 0;

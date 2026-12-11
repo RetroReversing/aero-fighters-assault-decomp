@@ -2,14 +2,14 @@
 #line 1 "func.c"
 s32 func_8021E1BC();
 extern s32 gRecordPool24;
-extern u16 D_80280BF6;
+extern u16 gSeqObjCapacity;
 
 void func_8021DDE4(void)
 {
     s32 var_s1;
 
     var_s1 = 0;
-    if ((s32) D_80280BF6 > 0) {
+    if ((s32) gSeqObjCapacity > 0) {
         
         do {
             if (*(u8 *) ((s8 *) gRecordPool24 + var_s1 * 0x18) != 0) {
@@ -17,7 +17,7 @@ void func_8021DDE4(void)
             }
             var_s1 += 1;
             
-        } while (var_s1 < (s32) D_80280BF6);
+        } while (var_s1 < (s32) gSeqObjCapacity);
     }
 }
 

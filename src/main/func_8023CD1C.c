@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80283960;
-extern s32 D_80283964;
-extern s32 D_80283968;
-extern s32 D_8028396C;
+extern s32 gScissorXMax;
+extern s32 gScissorYMax;
+extern s32 gScissorXMin;
+extern s32 gScissorYMin;
 
 void func_8023CD1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    D_80283968 = arg0;
-    D_8028396C = arg2;
-    D_80283960 = arg1;
-    D_80283964 = arg3;
+    gScissorXMin = arg0;
+    gScissorYMin = arg2;
+    gScissorXMax = arg1;
+    gScissorYMax = arg3;
 }
 

@@ -23,11 +23,11 @@ M2C_UNK func_8022D3F0();                            /* extern */
 M2C_UNK func_80231A24();           /* extern */
 M2C_UNK osSendMesg(s32, s32, M2C_UNK);              /* extern */
 M2C_UNK osViSwapBuffer(s32);                        /* extern */
-extern s32 D_8024E8A0;
+extern s32 gViSwapHold;
 extern M2C_UNK D_802543C0;
 extern M2C_UNK D_802543E0;
 extern M2C_UNK gRspTaskPtrs;
-extern s8 D_80278728;
+extern s8 gRspTaskSentFlag;
 extern u8 gRspTaskStateChar;
 extern u8 gRspTaskPendingFlag;
 extern u8 gRspTaskYieldFlag;
@@ -53,8 +53,8 @@ void func_8022C480(void) {
             sp1C = temp_v0;
             func_8022D560(0U, 0x32);
             osSendMesg(M2C_FIELD(temp_v0, s32 *, 0x50), M2C_FIELD(temp_v0, s32 *, 0x54), 1);
-            D_80278728 = 1;
-            if (D_8024E8A0 == 0) {
+            gRspTaskSentFlag = 1;
+            if (gViSwapHold == 0) {
                 osViSwapBuffer(M2C_FIELD(temp_v0, s32 *, 0xC));
             }
             *(&gRspTaskPtrs + gRspTaskSlotOffset) = 0;

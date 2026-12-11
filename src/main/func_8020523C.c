@@ -17,10 +17,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK alLink(void *, void *);                     /* extern */
 M2C_UNK alUnlink(void *);                           /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
-extern s32 D_8024E5A0;
+extern s32 gMsgQueueDrainCount;
 extern M2C_UNK D_8025B8B0;
 extern u32 D_8025B8C0;
-extern M2C_UNK D_8025B8D8;
+extern M2C_UNK gAudioTaskMesgQueue;
 
 void func_8020523C(void) {
     s32 var_s0;
@@ -30,11 +30,11 @@ void func_8020523C(void) {
 
     sp40 = 0;
     var_s0 = 0;
-    if (D_8024E5A0 > 0) {
+    if (gMsgQueueDrainCount > 0) {
         do {
-            osRecvMesg(&D_8025B8D8, &sp40, 0);
+            osRecvMesg(&gAudioTaskMesgQueue, &sp40, 0);
             var_s0 += 1;
-        } while (var_s0 < D_8024E5A0);
+        } while (var_s0 < gMsgQueueDrainCount);
     }
     var_s0_2 = M2C_FIELD(&D_8025B8B0, void **, 4);
     if (var_s0_2 != NULL) {
@@ -57,6 +57,6 @@ void func_8020523C(void) {
         } while (temp_v0 != NULL);
 
     }
-    D_8024E5A0 = 0;
+    gMsgQueueDrainCount = 0;
     D_8025B8C0 += 1;
 }

@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80283948;
-extern s32 D_8028394C;
+extern s32 gPtrListCount;
+extern s32 gPtrListArray;
 
 void func_80234800(void *arg0) {
     s32 temp_v0;
@@ -23,13 +23,13 @@ void func_80234800(void *arg0) {
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x18);
     if (temp_v0 != 0) {
-        *(s32 *)(D_8028394C + (D_80283948 * 4)) = temp_v0;
-        D_80283948 += 1;
+        *(s32 *)(gPtrListArray + (gPtrListCount * 4)) = temp_v0;
+        gPtrListCount += 1;
     }
     temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x1C);
     if (temp_v0_2 != 0) {
-        *(s32 *)(D_8028394C + (D_80283948 * 4)) = temp_v0_2;
-        D_80283948 += 1;
+        *(s32 *)(gPtrListArray + (gPtrListCount * 4)) = temp_v0_2;
+        gPtrListCount += 1;
     }
 }
 

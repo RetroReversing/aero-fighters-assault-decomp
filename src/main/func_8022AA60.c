@@ -1,9 +1,9 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-extern f64 D_80253F10;
-extern f64 D_80253F38;
-extern f64 D_80253F40;
-extern f64 D_80253F48;
+extern f64 gSinTaylorCoeffs;
+extern f64 gInvPi;
+extern f64 gPiHi;
+extern f64 gPiLo;
 extern f32 D_80253F54;
 
 f32 func_8022AA60(f32 arg0) {
@@ -21,24 +21,24 @@ f32 func_8022AA60(f32 arg0) {
         x = arg0;
         if (n >= 0xE6) {
             z = x * x;
-            p = (((((*(f64 *)((s8 *)&D_80253F10 + 0x20)) * z + *(f64 *)((s8 *)&D_80253F10 + 0x18)) * z + *(f64 *)((s8 *)&D_80253F10 + 0x10)) * z) + *(f64 *)((s8 *)&D_80253F10 + 8));
+            p = (((((*(f64 *)((s8 *)&gSinTaylorCoeffs + 0x20)) * z + *(f64 *)((s8 *)&gSinTaylorCoeffs + 0x18)) * z + *(f64 *)((s8 *)&gSinTaylorCoeffs + 0x10)) * z) + *(f64 *)((s8 *)&gSinTaylorCoeffs + 8));
             return (f32) ((x * z * p) + x);
         }
         return arg0;
     }
     if (n < 0x136) {
         x = arg0;
-        t = x * D_80253F38;
+        t = x * gInvPi;
         if (t >= 0.0) {
             n = (s32) (t + 0.5);
         } else {
             n = (s32) (t - 0.5);
         }
         y = (f64) n;
-        x = x - (y * D_80253F40);
-        x = x - (y * D_80253F48);
+        x = x - (y * gPiHi);
+        x = x - (y * gPiLo);
         z = x * x;
-        p = (((((*(f64 *)((s8 *)&D_80253F10 + 0x20)) * z + *(f64 *)((s8 *)&D_80253F10 + 0x18)) * z + *(f64 *)((s8 *)&D_80253F10 + 0x10)) * z) + *(f64 *)((s8 *)&D_80253F10 + 8));
+        p = (((((*(f64 *)((s8 *)&gSinTaylorCoeffs + 0x20)) * z + *(f64 *)((s8 *)&gSinTaylorCoeffs + 0x18)) * z + *(f64 *)((s8 *)&gSinTaylorCoeffs + 0x10)) * z) + *(f64 *)((s8 *)&gSinTaylorCoeffs + 8));
         if (!(n & 1)) {
             return (f32) ((x * z * p) + x);
         }

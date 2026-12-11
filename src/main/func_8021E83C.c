@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 
 s32 func_8021E73C();
 extern void *gChanState;
-extern s32 D_8024E784;
+extern s32 gCurFontIndex;
 
 void func_8021E83C(s32 arg0) {
-    func_8021E73C(*(s32 *)(M2C_FIELD(gChanState, s32 *, 0x44) + (D_8024E784 * 4)), arg0);
+    func_8021E73C(*(s32 *)(M2C_FIELD(gChanState, s32 *, 0x44) + (gCurFontIndex * 4)), arg0);
 }
 

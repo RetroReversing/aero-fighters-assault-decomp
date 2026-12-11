@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80250900;
+extern s32 gRandSeed;
 
 void func_80234990(s32 arg0) {
-    D_80250900 = arg0;
+    gRandSeed = arg0;
 }
 

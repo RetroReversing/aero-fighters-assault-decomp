@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_802011D0(M2C_UNK *);                   /* extern */
 M2C_UNK func_80202F38();                            /* extern */
-extern M2C_UNK D_80252040;
+extern M2C_UNK sStrSoundEnd;
 
 void func_8020225C(void) {
-    func_802011D0(&D_80252040);
+    func_802011D0(&sStrSoundEnd);
     func_80202F38();
 }
 

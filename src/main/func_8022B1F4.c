@@ -3,8 +3,8 @@
 s32 func_80231A24();
 extern char D_80253F70[];
 extern char D_80253FA4[];
-extern s32 D_80275E70;
-extern char D_80275E80[];
+extern s32 gMemBlockCount;
+extern char gMemBlockRanges[];
 
 typedef struct {
     u32 a;
@@ -17,24 +17,24 @@ void func_8022B1F4(void) {
     s32 n;
 
     i = 0;
-    if (D_80275E70 > 0) {
+    if (gMemBlockCount > 0) {
         do {
             j = 0;
-            if (D_80275E70 > 0) {
+            if (gMemBlockCount > 0) {
                 for (;;) {
-                    if (i != j && ((Range *) D_80275E80)[j].a < ((Range *) D_80275E80)[i].b && ((Range *) D_80275E80)[i].a < ((Range *) D_80275E80)[j].b) {
+                    if (i != j && ((Range *) gMemBlockRanges)[j].a < ((Range *) gMemBlockRanges)[i].b && ((Range *) gMemBlockRanges)[i].a < ((Range *) gMemBlockRanges)[j].b) {
                         func_80231A24(D_80253F70, i, j);
-                        func_80231A24(D_80253FA4, ((Range *) D_80275E80)[i].a, ((Range *) D_80275E80)[i].b, ((Range *) D_80275E80)[j].a, ((Range *) D_80275E80)[j].b);
+                        func_80231A24(D_80253FA4, ((Range *) gMemBlockRanges)[i].a, ((Range *) gMemBlockRanges)[i].b, ((Range *) gMemBlockRanges)[j].a, ((Range *) gMemBlockRanges)[j].b);
                         break;
                     }
                     j++;
-                    if ((s32) j >= D_80275E70) {
+                    if ((s32) j >= gMemBlockCount) {
                         break;
                     }
                 }
             }
             i++;
-        } while ((s32) i < D_80275E70);
+        } while ((s32) i < gMemBlockCount);
     }
 }
 

@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 gCurEntityIndex;
-extern s32 D_80275E60;
+extern s32 gEntityMatrixArray;
 
 s32 func_80228CF0(void) {
-    return (gCurEntityIndex << 6) + D_80275E60;
+    return (gCurEntityIndex << 6) + gEntityMatrixArray;
 }
 

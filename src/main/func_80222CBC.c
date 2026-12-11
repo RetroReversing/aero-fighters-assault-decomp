@@ -19,11 +19,11 @@ s32 func_80231C58(s16, M2C_UNK *, void *);          /* extern */
 extern u16 gActiveBufferIdx;
 extern s16 gDrawSlotIndex;
 extern M2C_UNK gDrawSlotBuffers;
-extern u8 D_80280BE0[];
+extern u8 gDlQueryValues[];
 
 void func_80222CBC(s32 arg0) {
     gDrawSlotIndex += 1;
-    if (func_80231C58(gDrawSlotIndex, "DL_NDBMTXS", D_80280BE0 + 2) != 0) {
+    if (func_80231C58(gDrawSlotIndex, "DL_NDBMTXS", gDlQueryValues + 2) != 0) {
         gDrawSlotIndex -= 1;
         return;
     }

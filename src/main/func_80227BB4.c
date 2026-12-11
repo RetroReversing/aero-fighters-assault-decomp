@@ -7,7 +7,7 @@ s32 func_80223840(s32);                             /* extern */
 s32 func_802238F0(s32);                         /* extern */
 s32 func_80223B30(s32, s32 *, s32 *, s32, s32, s32); /* extern */
 s32 func_802271C4(s32);                             /* extern */
-extern s32 *D_80275248;
+extern s32 *gResStreamPtrTableL;
 
 s32 func_80227BB4(s32 arg0) {
     
@@ -17,7 +17,7 @@ s32 func_80227BB4(s32 arg0) {
     register s32 sp20;
 
     sp20 = 0;
-    temp_v0 = func_80223840(*D_80275248);
+    temp_v0 = func_80223840(*gResStreamPtrTableL);
     
     if (func_80223B30(temp_v0, &sp28, &sp24, 0x434F4D4D, arg0, 1) != 0) {
         sp20 = func_802271C4(sp24);

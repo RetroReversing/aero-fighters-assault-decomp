@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osViSetSpecialFeatures(M2C_UNK);            /* extern */
-extern s32 D_8024E854;
+extern s32 gViGammaEnabled;
 
 void func_80223600(s32 arg0) {
-    D_8024E854 = arg0;
+    gViGammaEnabled = arg0;
     if (arg0 != 0) {
         osViSetSpecialFeatures(1);
         return;

@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80231A24(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK D_8025410C;
-extern s32 D_80275F70;
+extern s32 gFixedBufSlot0InUse;
 extern s32 D_80275F74;
 extern s32 D_80275F78;
 
 void func_8022BA94(s32 arg0) {
     switch (arg0) {
         case 0x803da800:
-            D_80275F70 = 0;
+            gFixedBufSlot0InUse = 0;
             return;
         case 0x800da800:
             D_80275F74 = 0;

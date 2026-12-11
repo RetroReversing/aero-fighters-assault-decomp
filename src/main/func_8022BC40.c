@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8022B780(s32, M2C_UNK, s32);           /* extern */
-extern s32 D_8027524C;
+extern s32 gAuxPoolBuf;
 extern M2C_UNK D_80280B68;
 extern M2C_UNK gPoolConfig;
 
@@ -34,5 +34,5 @@ void func_8022BC40(void) {
     func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x3C), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x1C) * 4);
     func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x44), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x1A) * 4);
     func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x4C), 0, M2C_FIELD(&gPoolConfig, u16 *, 2) * 4);
-    func_8022B780(D_8027524C, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
+    func_8022B780(gAuxPoolBuf, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
 }

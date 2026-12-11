@@ -6,7 +6,7 @@ s32 func_80223840();
 s32 func_802238F0();
 s32 func_8022393C();
 s32 func_80227458();
-extern s32 D_80275234;
+extern s32 gResStreamPtrTableJ;
 
 s32 func_80227F50(s32 arg0) {
 int __repair_literal;
@@ -19,7 +19,7 @@ int __repair_literal;
 __repair_literal = 4;
 
 
-    do { temp_v0 = func_80223840(*(s32 *)(D_80275234 + ((unsigned)arg0 * __repair_literal))); } while (0);
+    do { temp_v0 = func_80223840(*(s32 *)(gResStreamPtrTableJ + ((unsigned)arg0 * __repair_literal))); } while (0);
     var_v0 = func_8022393C(temp_v0, &sp34, &sp30, 0);
     if (var_v0) {
         do {

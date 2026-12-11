@@ -28,7 +28,7 @@ extern u8 gRspTaskPendingFlag;
 extern u8 gRspTaskStartedFlag;
 extern u8 gRspTaskYieldFlag;
 extern u8 gRspTaskSlotOffset;
-extern s32 D_80278734;
+extern s32 gRspTaskSubmitCount;
 extern s32 gRspTaskBusy;
 
 void func_8022C6A4(void) {
@@ -49,7 +49,7 @@ void func_8022C6A4(void) {
             if (func_8023DB20() == t1) {
                 gRspTaskStateChar = 0x67;
                 if (gRspTaskYieldFlag == 0) {
-                    D_80278734 += 1;
+                    gRspTaskSubmitCount += 1;
                     gRspTaskPendingFlag = 0x67;
                 }
                 func_8022D560(1, 0x2A);

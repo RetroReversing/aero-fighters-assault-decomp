@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_8024E77C;
-extern f32 D_8024E780;
+extern f32 gTextScaleX;
+extern f32 gTextScaleY;
 
 void func_8021E6EC(f64 arg0, f64 arg1) {
-    D_8024E77C = (f32) arg0;
-    D_8024E780 = (f32) arg1;
+    gTextScaleX = (f32) arg0;
+    gTextScaleY = (f32) arg1;
 }
 

@@ -2,14 +2,14 @@
 #line 1 "func.c"
 s32 func_8024AA84();
 s32 osMotorStop();
-extern char D_80275F90[];
+extern char gRumbleState[];
 extern char gControllerPakType[];
 extern char gSiMesgQueue[];
 
 void func_8022C2A8(s32 arg0) {
     if (*(s16 *)(gControllerPakType + (arg0 * 2)) == 2) {
-        func_8024AA84(gSiMesgQueue, (arg0 * 0x68) + D_80275F90, arg0);
-        osMotorStop((arg0 * 0x68) + D_80275F90);
+        func_8024AA84(gSiMesgQueue, (arg0 * 0x68) + gRumbleState, arg0);
+        osMotorStop((arg0 * 0x68) + gRumbleState);
     }
 }
 

@@ -12,13 +12,13 @@ extern s32 D_80254FB0;
 extern s32 gSysCtx;
 extern s32 D_802814C0;
 extern s32 D_802814D8;
-extern s32 D_80281500;
+extern s32 gFrameDoneMesgQueue;
 extern s32 D_80283518;
 void func_80230FF8(void)
 {
   s32 var_s0;
   s32 v;
-  osCreateMesgQueue(&D_80281500, &D_802814D8, 0xA);
+  osCreateMesgQueue(&gFrameDoneMesgQueue, &D_802814D8, 0xA);
   v = D_80000300;
   var_s0 = 0x10;
   switch (v)

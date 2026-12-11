@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
 u32 func_80237720();                                /* extern */
-extern s32 D_8024E6C0;
+extern s32 gStatusMsgBlockFlag;
 extern M2C_UNK D_802528D8;
 
 void func_80205010(s32 arg0) {
-    if (((func_80237720() >> 2) == 0) && (D_8024E6C0 == 0)) {
+    if (((func_80237720() >> 2) == 0) && (gStatusMsgBlockFlag == 0)) {
         func_80231A24(&D_802528D8);
-        D_8024E6C0 = 0;
+        gStatusMsgBlockFlag = 0;
     }
 }
