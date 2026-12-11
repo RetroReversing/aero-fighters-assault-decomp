@@ -5588,15 +5588,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
  },
  {
-  "function": "func_802D18E0",
-  "text": "Best 270 (rev 53027bd07f50114019bb): ptr-less form `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xDC, arg0)) != NULL)) { stores } return arg0;` with stores in ascending target order (0xC..0x28, 0x6C..0x88), then 0xB4 (D_80342BB0) store, 0xB8 (0.0f), sh 0xC4, 0xCC, 0xD0, 0xBC (D_80342BB4), then math_mtx4Identity(arg0+0x2C, arg0). Remaining: tail store ordering around the lwc1 of the BB0/BB4 globals (target: lwc1 BB0 after 0x88 store, lui BB4, swc1 B8, swc1 B4, lwc1 BB4, sh C4, swc1 CC, swc1 D0, swc1 BC). Swapping B8/B4 order in that tail scored 610 (the base mismatch means this is not conclusive). Next step: reproduce target tail exactly by using local float temporaries for D_80342BB0/BB4 loaded at the matching points, or try_local_repairs on the 270 revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796608776.999448,
-  "score_before": 520,
-  "score_after": 270,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
- },
- {
   "function": "func_802D3F44",
   "text": "Not matched. Best saved 501 (rev 65b538b3fa0425e4af75, m2c draft). Remaining diff is stack layout: target frame 0x50, ra at 0x1c, s0 at 0x18 (so locals sit at 0x20..0x4f, outgoing area low). Target slots: s32 spill of arg0->0xE0 at 0x20, f32 sp34 at 0x34, &sp38/&sp3C/&sp40 at 0x38/0x3C/0x40, nothing seen at 0x44..0x4f. Tried: declaring extra s32 sp20 local (rev 38b55df5acae257c9637, score 530): sp20 lands at 0x28 and frame 0x48, sp40 at 0x44 (closest stack shape, still 8 bytes short). Added f32 sp24[4] array: frame 0x58 (worse, 815). Splitting sp38..sp40 into pos[3] array: no change (530). Changing the 0xE0 spill to a local also changes the register allocation of the two v0/v1 loads (target v1=0xDC load, v0=0xD8 load; ours reversed) and the lwc1 order. Next step: find a local set that yields frame 0x50 with the f32 triple at 0x38..0x40 and sp20 at 0x20 (e.g. an extra 12-byte unused/aliased local declared last), then fix v0/v1 with the CSE register-order trick.",
   "by": "api-claude-haiku-5-5-20",
@@ -18459,15 +18450,6 @@
   "score_after": 400
  },
  {
-  "function": "func_802D18E0",
-  "text": "Not matched; best 10 at revision 53af03abc4f4a60396fd. Only remaining diff: the D_80342BB4 load goes into $f2 but the target uses $f6 (and the later swc1 of 0xBC follows). Everything else matches. Tried with no change (all 10): temp_copy = D_80342BB4 + 0.0f; an unused extra f32 local; moving temp_copy's load before the 0xB4 store; dropping temp_copy and storing D_80342BB4 straight into 0xBC (score 714 worse); moving the sh 0xC4 store ahead of the load (270 worse). try_local_repairs families gave 30-825 (worse) except a no-op. Untested next step: find a float local declared earlier that makes IDO keep $f6 live, e.g. declare two f32 temps and assign the second from D_80342BB4 before the first is used, or split the 0xCC/0xD0 zero stores into a separate f32 local that occupies $f2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796682035.1557739,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
- },
- {
   "function": "func_802D3F44",
   "text": "Not matched. C is now a clean rewrite (revision 3a924e36471c1b256017, score 343; the saved best 318 is a separate older source, so use get_candidate(base=\"saved_best\") if you want that). Control flow, registers and arithmetic look right; the problem is only stack layout. Target: frame 0x50, ra 0x1c, s0 0x18, temp_t6 spill at 0x20, sp34 0x34, sp38 0x38, sp3C 0x3c, sp40 0x40 (so the four f32 locals sit at their own names' offsets, in the 0x34..0x40 range). Our best puts temp_t6 at 0x4c and the f32 locals higher. Tried with no gain: declaration orders (temp_t6 first gave 343, best; f32s first gave 476; temp_t6 between f32s gave 476), and pad s32 locals (345). Untested next step: declare the four f32 locals in the order sp40, sp3C, sp38, sp34 right after `s32 temp_t6` and drop var_fv0 (return via two return statements) so the frame slot count matches; or use a single `f32 sp[4]` array for sp34..sp40 if IDO places the array at 0x34.",
   "by": "api-claude-haiku-5-5-20",
@@ -22320,15 +22302,6 @@
   "score_after": 400
  },
  {
-  "function": "func_802D18E0",
-  "text": "Best remains 10 at rev 53af03abc4f4a60396fd. Only residual: D_80342BB4 load lands in $f2 (target $f6) and matching swc1 to 0xBC. Tried this session (all no better): temp_b0 separate temp for BB0 load declared at function top (compile error) and inside if-block (score 20: BB0 went to $f2, BB4 to $f12, worse); reordering B8/temp_copy load (not retested after revert). Local repairs scratch_role_reuse/parameter_carriers/dead_copy_source: no applicable trials. Next step: try declaring temp_copy as the first local inside the if block (before the 0xD8 store) so its live range starts earlier and the allocator may pick $f6, or load D_80342BB4 before the 0.0f stores at 0x6C..0x88.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696914.108335,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
- },
- {
   "function": "func_802D6DC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session nearly out of turn allowance). No compile this claim. Inherit saved best (rev e3b01cce37a9a6568f34, score ~1435 clean C; 1305 with int *h=&arg1 home hack). Target is a 0x18-frame non-leaf spilling a0 and a1 to home slots (sw ra 0x14, a0 0x18, a1 0x1c). Next step: find a non-hack way to spill both a0 and a1, e.g. use arg1 after the call in the final expression.",
   "by": "api-claude-haiku-5-5-20",
@@ -23256,15 +23229,6 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
- },
- {
-  "function": "func_802D18E0",
-  "text": "Not matched; best stays 10 at revision 53af03abc4f4a60396fd. Only residual: lwc1 of D_80342BB4 lands in $f2 (target $f6) and the swc1 to 0xBC follows. This session also tried, all no better (10 or worse): `D_80342BB4 * 1.0f` temp, `register f32 temp_copy`, a dummy self-assignment of temp_copy, moving the 0xBC store before the 0xC4/0xCC stores (try_local_repairs families: float_zero_local, unused_frame_padding, field typedefs, dead_backedge_label, callee arity: all 10 or worse). Next step: since $f2 is the allocator's first free pair, try making the BB4 value live across a later float use (e.g. store it to a second field first, or keep 0.0f zero in a named f32 local declared before temp_copy so the zero takes $f0 and the BB4 value is pushed to $f6).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765274.582459,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
  },
  {
   "function": "func_802D6DC4",
@@ -26716,14 +26680,6 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
- },
- {
-  "function": "func_802D18E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). Best stays 10 at 53af03abc4f4a60396fd. Residual: D_80342BB4 lw lands in $f2 vs target $f6, and the matching swc1 to 0xBC. Previous agents tried temp variants, reordering and separate temps (all no better). Next step: try moving the `temp_copy = D_80342BB4;` load to just before the `*(f32*)(arg0+0xBC)` store while keeping the 0xCC/0xD0 zero stores in between, so the register is allocated after the other float zeros.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796776369.191802,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_802D3F44",
@@ -34496,15 +34452,6 @@
   "score_after": 400
  },
  {
-  "function": "func_802D18E0",
-  "text": "Still score 10 at 53af03abc4f4a60396fd. Residual: lwc1 of D_80342BB4 allocated $f2 (target $f6), swc1 to 0xBC follows. This session tried 4 more patches, all worse or equal: hoisting `temp_copy = D_80342BB4;` to block start (equal 10), dropping temp and storing D_80342BB4 directly (190-714), moving B8 store before B4 with temp load after (equal/worse). Next step: try a float-typed local declared after the 0xB4/0xB8 stores with `register f32` in a separate statement block, or compile_family declaration_order on temp_copy to shift float register allocation toward $f6.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802149.980287,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
- },
- {
   "function": "func_802D3F44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping on low effort budget. Best candidate retained at 70be72a48fa3ca6ce01c (score ~343 per prior notes; saved best 318 is a separate source). Residual is stack layout only: target frame 0x50, f32 locals sp34/sp38/sp3C/sp40 at 0x34/0x38/0x3C/0x40, temp spill at 0x20. Next step: reorder the f32 local declarations to sp34, sp38, sp3C, sp40 after the spill-bearing locals and check the frame offsets with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -34814,14 +34761,6 @@
   "created_at": 1796803311.432985,
   "score_before": 400,
   "score_after": 400
- },
- {
-  "function": "func_802D18E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile. Best stays 10 at 53af03abc4f4a60396fd. Residual: lwc1 of D_80342BB4 lands in $f2 (target $f6). Next step: declare the temp as a separate f32 local only used for the 0xBC store, and load it after the 0xCC/0xD0 zero stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803316.723642,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_802D3F44",
@@ -35221,15 +35160,6 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
- },
- {
-  "function": "func_802D18E0",
-  "text": "Saved best stays 10 (rev 53af03abc4f4a60396fd). Target float order, from the diff: lwc1 f4 <- D_80342BB0 first, then swc1 B8 (0.0f), swc1 f4 -> 0xB4, then lwc1 f6 <- D_80342BB4, sh C4, swc1 CC and D0 zeros, swc1 f6 -> 0xBC, then jal math_mtx4Identity. Residual in the 10 version: BB4 load allocated f2 (target f6) and BB0 uses f4. Tried this session, all worse: temp_copy hoisted to block start (equal 10); extra copy of temp_copy before BC (415); B8 before B4 with temp after (190; register f2 still); temp load moved before the B4 store (330, swaps the BB0/BB4 loads). Next step: make the BB0 load a separate f32 local (e.g. `f32 temp_b0 = D_80342BB0;` declared alongside temp_copy) and emit it first, then B8 store, then `*(f32*)(arg0+0xB4)=temp_b0`, then `temp_copy = D_80342BB4;` right before the sh C4. That mirrors the target's load order and may shift BB4 into f6.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804351.814326,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
  },
  {
   "function": "func_802D3F44",
@@ -46588,6 +46518,102 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the handoff; ending the session on budget. Saved best score 10 at rev 31fc9cf8887efc1bfc68: two add.s operand-order diffs for sp58[13] and sp58[14] (target puts the product in the second operand slot). Previously tried and scored 10 or worse: parenthesised forms, D*(..)+sp4C, (sp40-sp4C)*D, temp d13 = sp40-sp4C, distributed form, independent statements. Next step: try the operands as sp58[13] = (sp40 - sp4C) * D + sp4C with the subtraction in its own local declared after sp4C is loaded, or compile with search_flags to check whether the swap comes from the C operand order of the multiply rather than the add.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796853058.077218,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_802D18E0",
+  "text": "Best 270 (rev 53027bd07f50114019bb): ptr-less form `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xDC, arg0)) != NULL)) { stores } return arg0;` with stores in ascending target order (0xC..0x28, 0x6C..0x88), then 0xB4 (D_80342BB0) store, 0xB8 (0.0f), sh 0xC4, 0xCC, 0xD0, 0xBC (D_80342BB4), then math_mtx4Identity(arg0+0x2C, arg0). Remaining: tail store ordering around the lwc1 of the BB0/BB4 globals (target: lwc1 BB0 after 0x88 store, lui BB4, swc1 B8, swc1 B4, lwc1 BB4, sh C4, swc1 CC, swc1 D0, swc1 BC). Swapping B8/B4 order in that tail scored 610 (the base mismatch means this is not conclusive). Next step: reproduce target tail exactly by using local float temporaries for D_80342BB0/BB4 loaded at the matching points, or try_local_repairs on the 270 revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796608776.999448,
+  "score_before": 520,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
+ },
+ {
+  "function": "func_802D18E0",
+  "text": "Not matched; best 10 at revision 53af03abc4f4a60396fd. Only remaining diff: the D_80342BB4 load goes into $f2 but the target uses $f6 (and the later swc1 of 0xBC follows). Everything else matches. Tried with no change (all 10): temp_copy = D_80342BB4 + 0.0f; an unused extra f32 local; moving temp_copy's load before the 0xB4 store; dropping temp_copy and storing D_80342BB4 straight into 0xBC (score 714 worse); moving the sh 0xC4 store ahead of the load (270 worse). try_local_repairs families gave 30-825 (worse) except a no-op. Untested next step: find a float local declared earlier that makes IDO keep $f6 live, e.g. declare two f32 temps and assign the second from D_80342BB4 before the first is used, or split the 0xCC/0xD0 zero stores into a separate f32 local that occupies $f2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796682035.1557739,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
+ },
+ {
+  "function": "func_802D18E0",
+  "text": "Best remains 10 at rev 53af03abc4f4a60396fd. Only residual: D_80342BB4 load lands in $f2 (target $f6) and matching swc1 to 0xBC. Tried this session (all no better): temp_b0 separate temp for BB0 load declared at function top (compile error) and inside if-block (score 20: BB0 went to $f2, BB4 to $f12, worse); reordering B8/temp_copy load (not retested after revert). Local repairs scratch_role_reuse/parameter_carriers/dead_copy_source: no applicable trials. Next step: try declaring temp_copy as the first local inside the if block (before the 0xD8 store) so its live range starts earlier and the allocator may pick $f6, or load D_80342BB4 before the 0.0f stores at 0x6C..0x88.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696914.108335,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
+ },
+ {
+  "function": "func_802D18E0",
+  "text": "Not matched; best stays 10 at revision 53af03abc4f4a60396fd. Only residual: lwc1 of D_80342BB4 lands in $f2 (target $f6) and the swc1 to 0xBC follows. This session also tried, all no better (10 or worse): `D_80342BB4 * 1.0f` temp, `register f32 temp_copy`, a dummy self-assignment of temp_copy, moving the 0xBC store before the 0xC4/0xCC stores (try_local_repairs families: float_zero_local, unused_frame_padding, field typedefs, dead_backedge_label, callee arity: all 10 or worse). Next step: since $f2 is the allocator's first free pair, try making the BB4 value live across a later float use (e.g. store it to a second field first, or keep 0.0f zero in a named f32 local declared before temp_copy so the zero takes $f0 and the BB4 value is pushed to $f6).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765274.582459,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
+ },
+ {
+  "function": "func_802D18E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). Best stays 10 at 53af03abc4f4a60396fd. Residual: D_80342BB4 lw lands in $f2 vs target $f6, and the matching swc1 to 0xBC. Previous agents tried temp variants, reordering and separate temps (all no better). Next step: try moving the `temp_copy = D_80342BB4;` load to just before the `*(f32*)(arg0+0xBC)` store while keeping the 0xCC/0xD0 zero stores in between, so the register is allocated after the other float zeros.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776369.191802,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_802D18E0",
+  "text": "Still score 10 at 53af03abc4f4a60396fd. Residual: lwc1 of D_80342BB4 allocated $f2 (target $f6), swc1 to 0xBC follows. This session tried 4 more patches, all worse or equal: hoisting `temp_copy = D_80342BB4;` to block start (equal 10), dropping temp and storing D_80342BB4 directly (190-714), moving B8 store before B4 with temp load after (equal/worse). Next step: try a float-typed local declared after the 0xB4/0xB8 stores with `register f32` in a separate statement block, or compile_family declaration_order on temp_copy to shift float register allocation toward $f6.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802149.980287,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
+ },
+ {
+  "function": "func_802D18E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile. Best stays 10 at 53af03abc4f4a60396fd. Residual: lwc1 of D_80342BB4 lands in $f2 (target $f6). Next step: declare the temp as a separate f32 local only used for the 0xBC store, and load it after the 0xCC/0xD0 zero stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803316.723642,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_802D18E0",
+  "text": "Saved best stays 10 (rev 53af03abc4f4a60396fd). Target float order, from the diff: lwc1 f4 <- D_80342BB0 first, then swc1 B8 (0.0f), swc1 f4 -> 0xB4, then lwc1 f6 <- D_80342BB4, sh C4, swc1 CC and D0 zeros, swc1 f6 -> 0xBC, then jal math_mtx4Identity. Residual in the 10 version: BB4 load allocated f2 (target f6) and BB0 uses f4. Tried this session, all worse: temp_copy hoisted to block start (equal 10); extra copy of temp_copy before BC (415); B8 before B4 with temp after (190; register f2 still); temp load moved before the B4 store (330, swaps the BB0/BB4 loads). Next step: make the BB0 load a separate f32 local (e.g. `f32 temp_b0 = D_80342BB0;` declared alongside temp_copy) and emit it first, then B8 store, then `*(f32*)(arg0+0xB4)=temp_b0`, then `temp_copy = D_80342BB4;` right before the sh C4. That mirrors the target's load order and may shift BB4 into f6.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804351.814326,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
+ },
+ {
+  "function": "func_802D18E0",
+  "text": "Best stays 10 at rev 53af03abc4f4a60396fd. Tried this session: moving `temp_copy = D_80342BB4;` after the 0xC4/0xCC/0xD0 stores (rev 294d31f6d468729bd349): worse, 415; the load then lands in $f2 and the stores reorder. Residual remains the BB4 load register ($f6 target vs $f2) and store order. Next step: keep the 10-score ordering and try declaring `f32 temp_copy;` after the 0xB4/0xB8 stores so the load of D_80342BB4 is created later, or try compiler_experiments on the 53af03ab revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827501.7578602,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
+ },
+ {
+  "function": "func_802D18E0",
+  "text": "Best 10 at rev 9af393bbd5db5420c4e9 (99.8%; the 'temp_copy = temp_copy;' line gave 415->10). Only 2 rows remain: lwc1 of D_80342BB4 lands in $f2 (target $f6) and the swc1 to 0xBC follows it. Tried this session, no better: local repairs 6 trials (signature/return/array-view changes 30-825); moving the BB4 load after the 0xCC/0xD0 stores (415); extra self-assign (10); unused extra f32 local (10). Next step: try a dummy float local declared before temp_copy with a use before the 0xB4 store, so the BB4 value gets a higher-numbered f-register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832850.18816,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
+ },
+ {
+  "function": "func_802D18E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; effort budget nearly used. Saved best 10 (rev 53af03abc4f4a60396fd, 99.8%). Only residual: lwc1 of D_80342BB4 lands in $f2 (target $f6) and the swc1 to 0xBC follows it. Moving the BB4 load after the 0xC4/0xCC/0xD0 stores gave 415 (worse). Next step: declare f32 temp_copy after the 0xB4/0xB8 stores so the load is scheduled there, judged with compile_patch on rev 53af03abc4f4a60396fd.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833899.456054,
   "score_before": 10,
   "score_after": 10
  }

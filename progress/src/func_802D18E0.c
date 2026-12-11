@@ -5,7 +5,6 @@ extern f32 D_80342BB0;
 extern f32 D_80342BB4;
 
 void *func_802D18E0(void *arg0) {
-    f32 temp_copy;
     if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xDC, arg0)) != NULL)) {
         *(s32 **)((s8 *)arg0 + 0xD8) = &D_80342AE0;
         *(s32 *)((s8 *)arg0 + 0) = 0;
@@ -18,10 +17,9 @@ void *func_802D18E0(void *arg0) {
         *(f32 *)((s8 *)arg0 + 0x88) = *(f32 *)((s8 *)arg0 + 0x84) = *(f32 *)((s8 *)arg0 + 0x80) = *(f32 *)((s8 *)arg0 + 0x7C) = *(f32 *)((s8 *)arg0 + 0x78) = *(f32 *)((s8 *)arg0 + 0x74) = *(f32 *)((s8 *)arg0 + 0x70) = *(f32 *)((s8 *)arg0 + 0x6C) = *(f32 *)((s8 *)arg0 + 0x28) = *(f32 *)((s8 *)arg0 + 0x24) = *(f32 *)((s8 *)arg0 + 0x20) = *(f32 *)((s8 *)arg0 + 0x18) = *(f32 *)((s8 *)arg0 + 0x14) = *(f32 *)((s8 *)arg0 + 0x10) = *(f32 *)((s8 *)arg0 + 0xC) = 0.0f;
         *(f32 *)((s8 *)arg0 + 0xB4) = D_80342BB0;
         *(f32 *)((s8 *)arg0 + 0xB8) = 0.0f;
-        temp_copy = D_80342BB4;
+        *(f32 *)((s8 *)arg0 + 0xBC) = D_80342BB4;
         *(s16 *)((s8 *)arg0 + 0xC4) = 0;
         *(f32 *)((s8 *)arg0 + 0xCC) = *(f32 *)((s8 *)arg0 + 0xD0) = 0.0f;
-        *(f32 *)((s8 *)arg0 + 0xBC) = temp_copy;
         math_mtx4Identity((s8 *)arg0 + 0x2C, arg0);
     }
     return arg0;
