@@ -9884,15 +9884,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:45ae2dd2237e4c2df35d39cb78c6f88f3989e2390865f39da68ffdb4fb8be537"
  },
  {
-  "function": "func_802190E8",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 8; 14 differing rows (1 register, 13 stack; advisory).\nTarget: sh $t6, 0x52($sp)\nCandidate: sh $t6, 0x6a($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a2, 0x78($sp)\n  = sw $a3, 0x7c($sp)\ns T: sh $t6, 0x52($sp) | C: sh $t6, 0x6a($sp)\n  = lwc1 $f0, 0x30($a2)\n  = mtc1 $at, $f10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest at score 13 (only stack offsets differ): clean C with sp58[4] f32 array, sp50/sp4E s16, sp52 u16, temps hx/hy/t, call args as in candidate. Target locals sit at sp4E=0x4E, sp50=0x50, sp52=0x52, sp58=0x58 (ours shift to 0x6a-0x6e, i.e. small locals placed above the array). Declaration-order permutations gave 13/21/18; the 'sp50 first then sp4E' order gave 18. Frame 0x70 already matches. Next step: find a declaration or type shape that makes IDO place the three small locals below sp58 (e.g. sp58 declared as local after a scalar that is address-taken, or sp4E/sp50 as s32 with cast on use).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796648946.758643,
-  "score_before": 1761,
-  "score_after": 13,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5fe42032b536bc3e6626448796157c4b43bba66216703b94747992dd3f22df5"
- },
- {
   "function": "func_80223108",
   "text": "Key finding: copy_matrix(&sp28, arg0) fills a 12-word (0x30-byte) local at sp+0x28 (target lw/lwc1 use sp+0x28 as call arg), and sp58[0..2] are at 0x58..0x63 i.e. directly after that block (not overlapping). Target frame 0x68, ra at 0x14. Tried: sp28 as s32[12] + f32 sp58[3] with both declaration orders (decl sp58 first -> sp58 at 0x64, sp28 at 0x2c; sp28 first -> sp58 at 0x34, sp28 at 0x40; frame 0x70 both), f32 sp28[12], u8 sp28[48]: all 1186 or worse; best kept 531 (older candidate, frame 0x40). Also func_80222CBC call: target passes a0=sp+0x28 in the delay slot of jal func_80222CBC with f12=sp58[2]; the single-f32 prototype may be wrong (try func_80222CBC(&sp28-like pointer, f32) or two-arg prototype). Next step: find a declaration order giving sp28 at 0x28 and sp58 at 0x58 (maybe a 0x18..0x27 scalar local exists), and fix func_80222CBC's prototype to match the a0 pointer use.",
   "by": "api-claude-haiku-5-5-20",
@@ -20777,14 +20768,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:45ae2dd2237e4c2df35d39cb78c6f88f3989e2390865f39da68ffdb4fb8be537"
  },
  {
-  "function": "func_802190E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session ending on low effort setting before any compile. Current best 13 (stack layout: target stores sh at 0x52($sp), ours at 0x6a). Next step: compile the saved best and adjust the sp52/sp50/sp4E/sp58 locals' declaration order to shift the u16 slot from 0x6a to 0x52.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694679.574201,
-  "score_before": 13,
-  "score_after": 13
- },
- {
   "function": "func_80223108",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on low effort setting. Saved C is messy (contains invalid cast chains and an unfinished do-while). Next step: rebuild from the asm with a clean loop; keep the copy_matrix(&sp28, arg0) 12-word local and check the sp58 frame offsets (target frame 0x68).",
   "by": "api-claude-haiku-5-5-20",
@@ -28638,15 +28621,6 @@
   "created_at": 1796786749.213564,
   "score_before": 1224,
   "score_after": 1224
- },
- {
-  "function": "func_802190E8",
-  "text": "Best stays 13 (rev 100bf5568e3c72c59008): stack-only diff, target sh at 0x52($sp), ours 0x6a. Tried this session: moving sp52 declaration before sp50/sp4E (13, no change), sp50/sp52/sp4E order (13), sp58[4] declared first (21, worse). Next step: the u16 slot is shifted by 0x18 which equals the sp58[4] array size plus padding; try declaring sp58 as separate scalars or moving sp58 after sp52 with the u16 declared last, or check whether 0x6a vs 0x52 is the array's offset by compiling a version without sp58 array (use hx/hy/t locals).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796786762.151733,
-  "score_before": 13,
-  "score_after": 13,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5fe42032b536bc3e6626448796157c4b43bba66216703b94747992dd3f22df5"
  },
  {
   "function": "func_80223108",
@@ -37773,15 +37747,6 @@
   "score_before": 1989,
   "score_after": 1989,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:45ae2dd2237e4c2df35d39cb78c6f88f3989e2390865f39da68ffdb4fb8be537"
- },
- {
-  "function": "func_802190E8",
-  "text": "Stack-slot layout only (all registers and instructions match the target in the saved best). Saved best stays revision 100bf5568e3c72c59008 (score 13; sh at 0x6a vs target 0x52). Tried: declaration order of sp50/sp4E/sp52 (13, no change); sp58[4] first (21); scalar sp58 replacement (2407, frame 0x68 and wrong sched); sp58[4] declared last (21): then sp50/sp4E/sp52 at 0x6e/0x6c/0x6a and the array at 0x4c..0x58, target has scalars at 0x50/0x4e/0x52 and the array at 0x58..0x64, so the array must be placed above the scalars. Next step: find a declaration order that puts the f32 array above the u16/s16 scalars (e.g. declare the array after an extra dummy s32 local, or use the array's last element index to force a different allocation); try sp58 declared first but with sp50/sp4E/sp52 declared after hx/hy/t.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796813606.459008,
-  "score_before": 13,
-  "score_after": 13,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5fe42032b536bc3e6626448796157c4b43bba66216703b94747992dd3f22df5"
  },
  {
   "function": "func_80223108",
@@ -47213,5 +47178,65 @@
   "created_at": 1796840133.907527,
   "score_before": 680,
   "score_after": 680
+ },
+ {
+  "function": "func_802190E8",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 8; 14 differing rows (1 register, 13 stack; advisory).\nTarget: sh $t6, 0x52($sp)\nCandidate: sh $t6, 0x6a($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a2, 0x78($sp)\n  = sw $a3, 0x7c($sp)\ns T: sh $t6, 0x52($sp) | C: sh $t6, 0x6a($sp)\n  = lwc1 $f0, 0x30($a2)\n  = mtc1 $at, $f10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest at score 13 (only stack offsets differ): clean C with sp58[4] f32 array, sp50/sp4E s16, sp52 u16, temps hx/hy/t, call args as in candidate. Target locals sit at sp4E=0x4E, sp50=0x50, sp52=0x52, sp58=0x58 (ours shift to 0x6a-0x6e, i.e. small locals placed above the array). Declaration-order permutations gave 13/21/18; the 'sp50 first then sp4E' order gave 18. Frame 0x70 already matches. Next step: find a declaration or type shape that makes IDO place the three small locals below sp58 (e.g. sp58 declared as local after a scalar that is address-taken, or sp4E/sp50 as s32 with cast on use).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796648946.758643,
+  "score_before": 1761,
+  "score_after": 13,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5fe42032b536bc3e6626448796157c4b43bba66216703b94747992dd3f22df5"
+ },
+ {
+  "function": "func_802190E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session ending on low effort setting before any compile. Current best 13 (stack layout: target stores sh at 0x52($sp), ours at 0x6a). Next step: compile the saved best and adjust the sp52/sp50/sp4E/sp58 locals' declaration order to shift the u16 slot from 0x6a to 0x52.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694679.574201,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_802190E8",
+  "text": "Best stays 13 (rev 100bf5568e3c72c59008): stack-only diff, target sh at 0x52($sp), ours 0x6a. Tried this session: moving sp52 declaration before sp50/sp4E (13, no change), sp50/sp52/sp4E order (13), sp58[4] declared first (21, worse). Next step: the u16 slot is shifted by 0x18 which equals the sp58[4] array size plus padding; try declaring sp58 as separate scalars or moving sp58 after sp52 with the u16 declared last, or check whether 0x6a vs 0x52 is the array's offset by compiling a version without sp58 array (use hx/hy/t locals).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796786762.151733,
+  "score_before": 13,
+  "score_after": 13,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5fe42032b536bc3e6626448796157c4b43bba66216703b94747992dd3f22df5"
+ },
+ {
+  "function": "func_802190E8",
+  "text": "Stack-slot layout only (all registers and instructions match the target in the saved best). Saved best stays revision 100bf5568e3c72c59008 (score 13; sh at 0x6a vs target 0x52). Tried: declaration order of sp50/sp4E/sp52 (13, no change); sp58[4] first (21); scalar sp58 replacement (2407, frame 0x68 and wrong sched); sp58[4] declared last (21): then sp50/sp4E/sp52 at 0x6e/0x6c/0x6a and the array at 0x4c..0x58, target has scalars at 0x50/0x4e/0x52 and the array at 0x58..0x64, so the array must be placed above the scalars. Next step: find a declaration order that puts the f32 array above the u16/s16 scalars (e.g. declare the array after an extra dummy s32 local, or use the array's last element index to force a different allocation); try sp58 declared first but with sp50/sp4E/sp52 declared after hx/hy/t.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796813606.459008,
+  "score_before": 13,
+  "score_after": 13,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5fe42032b536bc3e6626448796157c4b43bba66216703b94747992dd3f22df5"
+ },
+ {
+  "function": "func_802190E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session context nearly used. Saved best is the stack-only score 13 (revision 100bf5568e3c72c59008): target sh at 0x52($sp), ours at 0x6a. Judged earlier: declaration order variants 13/21/2407. Next step: on revision 100bf5568e3c72c59008, try the u16 sp52 as a struct-free local declared after the sp58 array, or split sp58 into four scalars to shift the u16 slot by 0x18.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838138.465139,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_802190E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session effort budget nearly used). Saved best stays revision 100bf5568e3c72c59008 (score 13, stack-only: sh at 0x6a vs target 0x52). Next step: on that revision, try a single-slot change to sp52 (u16) such as declaring it in a separate inner block, or moving the sp58 array assignments so the sp52 slot lands at 0x52; do not touch registers, they already match.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842319.761463,
+  "score_before": 13,
+  "score_after": 13
+ },
+ {
+  "function": "func_802190E8",
+  "text": "Not matched. Best 13 at rev 9404c2eade417a33b889 (stack-only; everything else including frame size and sw a2/a3 offsets matches). Target short locals sit at sp+0x4E (sp4E), 0x50 (sp50), 0x52 (sp52), ours at 0x6C, 0x6E, 0x6A, i.e. the three shorts are placed above/below the f32 sp58[4] array differently. Tried declaration permutations of sp50/sp4E/sp52/sp58 (orders: 4E,50,52,58 = 13; 58,52,50,4E = 21; 52,50,4E,58 = 13; 58,4E,50,52 = 21). None moved the shorts. Next step: look at the target's f32 array accesses (get_assembly focus=mismatch) to find where sp58 lives; if sp58 is at 0x58-0x68 the shorts must be placed below it, which may need the array declared after the shorts in a nested block, or sp58 split into four f32 scalars.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796853987.2029812,
+  "score_before": 13,
+  "score_after": 13,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5fe42032b536bc3e6626448796157c4b43bba66216703b94747992dd3f22df5"
  }
 ]

@@ -2,13 +2,13 @@ s32 func_802326D0(u8, s16, s16, s32);
 s32 func_8023288C(s16 *, s16 *, u16 *, f32, f32, f32, f32, f32, f32, f32, s32, f32, f32);
 u16 func_802190E8(f32 arg0, f32 arg1, void *arg2, f32 arg3, f32 arg4)
 {
-  s16 sp50;
-  s16 sp4E;
-  u16 sp52;
-  f32 sp58[4];
   f32 hx;
   f32 hy;
+  f32 sp58[4];
   f32 t;
+  u16 sp52;
+  s16 sp50;
+  s16 sp4E;
 
   sp52 = 0xFFFF;
   hx = *(f32 *)((s8 *)arg2 + 0x30);
