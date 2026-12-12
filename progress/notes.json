@@ -8634,14 +8634,6 @@
   "score_after": 751
  },
  {
-  "function": "func_802BA6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session capacity ending). Draft is float-heavy (projection/normalise with 4x4 matrix reads, clamps to [-1,1], then *160/*120 casts). Next step: compile a cleaned version of the draft (drop the __repair_home0 hack and the temp_fa0 split) and inspect the lwc1/mul order against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796643693.765308,
-  "score_before": 2107,
-  "score_after": 2107
- },
- {
   "function": "func_802B28E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth (session ending). Sibling of func_80297B90 (same tail: setup calls, struct copy from D_803266B4 into a local, then func_803036F8 with (&sp34)[D_80348B9F]). Next step: try the 80297B90 recipe: a `Blk`-style 6-word copy `sp34` with `s32 pad[...]` declared before it so the frame is 0x58-like and sp34 lands at sp+0x34; the draft's sp34[16] is probably too big. Also fix the compile error on `(&sp34[0])[D_80348B9F]` by using `*(f32 *)((s8 *)sp34 + D_80348B9F * 4)`.",
   "by": "api-claude-haiku-5-5-20",
@@ -19634,15 +19626,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1011b8d28672c3b836d7a8439c8f6f210cfe59bd7e2e36992a4155b0f4302f77"
  },
  {
-  "function": "func_802BA6F8",
-  "text": "Not matched. Saved best remains the m2c draft (score 2107). Tried a cleaner version using `f32 *arg1` with arg1[i] indexing (score 2538, rev 94523526a1668ffeeb28): element offsets are right in value but the order of loads differs, and the frame is 0x38 vs target 0x40 (target stores a0/a2/a3 at 0x40/0x48/0x4c and puts sp3C at 0x3C, sp38 at 0x38, sp34 at 0x34, so there is an extra 0x8-byte local region or spill slot above the three floats). Target loads matrix row elements starting from arg1+0 (f0 is lwc1 ($s0)), i.e. it computes sp3C*m[0] first, then sp3C*m[12] pattern is interleaved; the target's expression order is: x*m0 + y*m4 + z*m8 + m12 first (numerator for temp_fv1), then denominator m3/m7/m11/m15. Next step: keep the draft's pointer-to-struct with byte offsets (char*), add a 0x8-byte local (e.g. an extra f32 array of 2 or a dummy s32) to get the 0x40 frame, then tune expression order with score_permutations.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694074.93734,
-  "score_before": 2971,
-  "score_after": 2538,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0a36b5ab09357ce6624cda23b2fbbaf7776dce08091fdd0d808ea6b57400fc55"
- },
- {
   "function": "func_80291BF0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session allowance nearly used). Starting point: saved best (score 56 under ido-7.1; 96 under ido-5.3). Draft contains undefined D_8033F26C/D_8032B734 unless declared as in the candidate (declared externs now present). Next step: compile the saved draft once, then compare the `& 0xFFFF` chain (a 12-level redundant mask on the u8 at 0xAC9 is probably a single `== 0` test) and the do{}while(0) block (just a plain call).",
   "by": "api-claude-haiku-5-5-20",
@@ -27188,14 +27171,6 @@
   "created_at": 1796785488.3437288,
   "score_before": 150,
   "score_after": 150
- },
- {
-  "function": "func_802BA6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget low). Best saved: 2107 (m2c draft); 2538 at rev 94523526a1668ffeeb28 (f32 *arg1 indexing): element offsets right, load order differs, frame 0x38 vs target 0x40 (extra 8-byte local needed; target stores a0/a2/a3 at 0x40/0x48/0x4c, sp3C at 0x3C, sp38 at 0x38, sp34 at 0x34). Next step: start from the 2538 revision, add the missing 8-byte local to fix the frame, then fix load order by writing the matrix terms in the target's order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796785495.576107,
-  "score_before": 2107,
-  "score_after": 2107
  },
  {
   "function": "func_80291BF0",
@@ -35933,14 +35908,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1011b8d28672c3b836d7a8439c8f6f210cfe59bd7e2e36992a4155b0f4302f77"
  },
  {
-  "function": "func_802BA6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile was run on this claim, so there is no new evidence. Next step: start from the 94523526a1668ffeeb28 candidate (score 2538, f32 *arg1 indexing) and add the extra 8-byte local so the frame becomes 0x40 (target stores a0/a2/a3 at 0x40/0x48/0x4c, sp3C at 0x3C, sp38 at 0x38, sp34 at 0x34).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812704.066494,
-  "score_before": 2107,
-  "score_after": 2107
- },
- {
   "function": "func_80291BF0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile was run on this claim. The saved draft has undefined D_8033F26C/D_8032B734 unless the externs are declared, which the candidate now does. Next step: compile the saved candidate once, then replace the 12-level `& 0xFFFFu` chain on the 0xAC9 byte with a plain `== 0` test and check the frame layout against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -39956,15 +39923,6 @@
   "created_at": 1796824059.778244,
   "score_before": 150,
   "score_after": 150
- },
- {
-  "function": "func_802BA6F8",
-  "text": "Best this session: 2538 at rev f887426ff115bd4606a3 (m2c draft with f32 locals sp38/sp34/sp3C and f32 pointer loads). Target frame is 0x40 with a0/a2/a3 saved at 0x40/0x48/0x4c and float locals at 0x3C(&sp3C, a1), 0x38(&sp38, a2), 0x34(&sp34, a3). Our frame is 0x38 (sp at 0x34..0x3C mismatched by 4). Adding an unused s32 pad[2] gives 2531; adding f64 sp30 gives 2396 (frame 0x48, wrong); two s32 pads give frame 0x48 too. Also the float-load offsets differ in order (target loads ($s0) first then 0x10,0x20,0x30; draft starts from 0xC), so the arg1 matrix term order needs rework.\nNext step: find a local-set that yields frame 0x40 with a0 at 0x40 (e.g. an extra 8-byte struct/array local declared AFTER the three floats), then fix matrix-term order to match ($s0),0x10,0x20,0x30 for the first dot product.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796824080.950846,
-  "score_before": 2538,
-  "score_after": 2396,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0a36b5ab09357ce6624cda23b2fbbaf7776dce08091fdd0d808ea6b57400fc55"
  },
  {
   "function": "func_80291BF0",
@@ -48233,5 +48191,104 @@
   "created_at": 1797087591.299108,
   "score_before": 420,
   "score_after": 420
+ },
+ {
+  "function": "func_802BA6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session capacity ending). Draft is float-heavy (projection/normalise with 4x4 matrix reads, clamps to [-1,1], then *160/*120 casts). Next step: compile a cleaned version of the draft (drop the __repair_home0 hack and the temp_fa0 split) and inspect the lwc1/mul order against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796643693.765308,
+  "score_before": 2107,
+  "score_after": 2107
+ },
+ {
+  "function": "func_802BA6F8",
+  "text": "Not matched. Saved best remains the m2c draft (score 2107). Tried a cleaner version using `f32 *arg1` with arg1[i] indexing (score 2538, rev 94523526a1668ffeeb28): element offsets are right in value but the order of loads differs, and the frame is 0x38 vs target 0x40 (target stores a0/a2/a3 at 0x40/0x48/0x4c and puts sp3C at 0x3C, sp38 at 0x38, sp34 at 0x34, so there is an extra 0x8-byte local region or spill slot above the three floats). Target loads matrix row elements starting from arg1+0 (f0 is lwc1 ($s0)), i.e. it computes sp3C*m[0] first, then sp3C*m[12] pattern is interleaved; the target's expression order is: x*m0 + y*m4 + z*m8 + m12 first (numerator for temp_fv1), then denominator m3/m7/m11/m15. Next step: keep the draft's pointer-to-struct with byte offsets (char*), add a 0x8-byte local (e.g. an extra f32 array of 2 or a dummy s32) to get the 0x40 frame, then tune expression order with score_permutations.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694074.93734,
+  "score_before": 2971,
+  "score_after": 2538,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0a36b5ab09357ce6624cda23b2fbbaf7776dce08091fdd0d808ea6b57400fc55"
+ },
+ {
+  "function": "func_802BA6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget low). Best saved: 2107 (m2c draft); 2538 at rev 94523526a1668ffeeb28 (f32 *arg1 indexing): element offsets right, load order differs, frame 0x38 vs target 0x40 (extra 8-byte local needed; target stores a0/a2/a3 at 0x40/0x48/0x4c, sp3C at 0x3C, sp38 at 0x38, sp34 at 0x34). Next step: start from the 2538 revision, add the missing 8-byte local to fix the frame, then fix load order by writing the matrix terms in the target's order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796785495.576107,
+  "score_before": 2107,
+  "score_after": 2107
+ },
+ {
+  "function": "func_802BA6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile was run on this claim, so there is no new evidence. Next step: start from the 94523526a1668ffeeb28 candidate (score 2538, f32 *arg1 indexing) and add the extra 8-byte local so the frame becomes 0x40 (target stores a0/a2/a3 at 0x40/0x48/0x4c, sp3C at 0x3C, sp38 at 0x38, sp34 at 0x34).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812704.066494,
+  "score_before": 2107,
+  "score_after": 2107
+ },
+ {
+  "function": "func_802BA6F8",
+  "text": "Best this session: 2538 at rev f887426ff115bd4606a3 (m2c draft with f32 locals sp38/sp34/sp3C and f32 pointer loads). Target frame is 0x40 with a0/a2/a3 saved at 0x40/0x48/0x4c and float locals at 0x3C(&sp3C, a1), 0x38(&sp38, a2), 0x34(&sp34, a3). Our frame is 0x38 (sp at 0x34..0x3C mismatched by 4). Adding an unused s32 pad[2] gives 2531; adding f64 sp30 gives 2396 (frame 0x48, wrong); two s32 pads give frame 0x48 too. Also the float-load offsets differ in order (target loads ($s0) first then 0x10,0x20,0x30; draft starts from 0xC), so the arg1 matrix term order needs rework.\nNext step: find a local-set that yields frame 0x40 with a0 at 0x40 (e.g. an extra 8-byte struct/array local declared AFTER the three floats), then fix matrix-term order to match ($s0),0x10,0x20,0x30 for the first dot product.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796824080.950846,
+  "score_before": 2538,
+  "score_after": 2396,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0a36b5ab09357ce6624cda23b2fbbaf7776dce08091fdd0d808ea6b57400fc55"
+ },
+ {
+  "function": "func_802BA6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile by me. Saved best 2396 (rev from prior notes, f887426ff115bd4606a3 / 94523526a1668ffeeb28 line). Target frame is 0x40 with a0/a2/a3 at 0x40/0x48/0x4c; ours differs. Next step: start from the f32 *arg1 indexing candidate (score 2538) and add an extra 8-byte local declared after the three floats so the frame becomes 0x40, then fix the first dot-product term order to ($s0)+0x10,+0x20,+0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837598.9112,
+  "score_before": 2107,
+  "score_after": 2107
+ },
+ {
+  "function": "func_802BA6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session budget nearly used, no compile by me. Saved best 2396 (rev f887426ff115bd4606a3) stays; the f32 *arg1 candidate scored 2538. Target frame is 0x40 with a0/a2/a3 at 0x40/0x48/0x4c; ours differs. Next step: from the saved best, add an 8-byte local declared after the three floats to get frame 0x40, then match the matrix-term order ($s0),0x10,0x20,0x30 for the first dot product.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841610.246668,
+  "score_before": 2107,
+  "score_after": 2107
+ },
+ {
+  "function": "func_802BA6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached). Saved best 2396 (rev f887426ff115bd4606a3) stays. Next step: from the saved best, add an 8-byte local declared after the three floats to reach frame 0x40 (a0/a2/a3 homes at 0x40/0x48/0x4c), then fix the matrix-term order of the first dot product to ($s0),0x10,0x20,0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852958.643538,
+  "score_before": 2107,
+  "score_after": 2107
+ },
+ {
+  "function": "func_802BA6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile done. Saved best 2396 (rev f887426ff115bd4606a3), not the current draft. Target frame is 0x40 with a0/a2/a3 homes at 0x40/0x48/0x4c; the draft's frame differs. Next step: from the saved best, add an 8-byte local declared after the three floats to reach frame 0x40, then fix the matrix-term order of the first dot product to ($s0),0x10,0x20,0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077080.08811,
+  "score_before": 2107,
+  "score_after": 2107
+ },
+ {
+  "function": "func_802BA6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for session budget. Saved best 2396 (rev f887426ff115bd4606a3), the m2c-style f32-local version. Target frame 0x40 with a0/a2/a3 homes at 0x40/0x48/0x4c; the draft frame differs. Matrix-term order in the first dot product should be (arg1) 0, 0x10, 0x20, 0x30. Next step: start from the saved best, add an 8-byte local after the three floats to reach frame 0x40, then fix the term order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087394.1320179,
+  "score_before": 2107,
+  "score_after": 2107
+ },
+ {
+  "function": "func_802BA6F8",
+  "text": "Stack frame now matches; best score 115 (rev 8616ac3a2f3132eddda9), down from 2396. Remaining 23 rows are register allocation of the fmul/fadd partials. Tried operand-order swaps arg1[i]*spN in x/y/z/w (all worse, 120-240). try_local_repairs families had no untried options left. Next step: reorder statements so w is computed before x (or compute the four sums in a different statement order) and re-score.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088343.623125,
+  "score_before": 2396,
+  "score_after": 115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0a36b5ab09357ce6624cda23b2fbbaf7776dce08091fdd0d808ea6b57400fc55"
+ },
+ {
+  "function": "func_802BA6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 115 at rev 8616ac3a2f3132eddda9; frame matches, 23 rows are register allocation of the fmul/fadd partials. Operand-order swaps of arg1[i]*spN in x/y/z/w were all worse (120-240). Not tried this session: statement order that computes w first, or splitting the four sums into separate temporaries. Next step: compute w = ... first, then x, y, z (statement reorder), and judge with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089252.003414,
+  "score_before": 115,
+  "score_after": 115
  }
 ]
