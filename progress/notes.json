@@ -4032,15 +4032,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:05974a489b70875eceb4f582ced3dedd4847100285be5fe92773ece7fcb17ba6"
  },
  {
-  "function": "func_80317B80",
-  "text": "Best score 200 (revision a20821419d3c1545844b): clean f32-param version with three callee-pointer calls (call1: (arg0+lh(v+0x28), f1, f2, arg0) via 0x2C when arg0[0x1D]!=0; call2 via 0x94 with ptr arg0+lh(v+0x90), then call3 via 0x24 with lh(v+0x20)). Only diff: call 2 in target passes a1/a2 raw (no mfc1), candidate does mfc1 from fa0/fa1 (2 extra insns). Tried: try_local_repairs (6 families, no gain); changing params to s32 and using *(f32*)&arg1 for calls 1/3 (1224, worse: adds stack spills). Next step: in the 0x94 call use a separate s32 type (void*, s32, s32, void*) with the raw bits obtained without taking an address, or restructure so arg1/arg2 are used as ints before the float conversions (e.g. call 2 emitted before the mtc1-using paths in source order).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796594679.223732,
-  "score_before": 1744,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
- },
- {
   "function": "func_8031C9C8",
   "text": "Best this session: 762 (revision ae16e98d2fdce9c0dc48), using `if ((arg0 != NULL) || ((var_s0 = SystemHeap_Malloc(0x258)) != NULL)) {...} return var_s0;`. Control flow and most stores match; remaining: frame is 0x30 (target 0x28, spills s0 at 0x18, ra 0x1C, sp24 at 0x24), so the extra 8 bytes of stack are the issue, plus the target schedules lui/mtc1 float constants after the sp24 reload. Tried: separate temp_a0/temp_v0 locals (762 earlier, 0x38 frame); early-return form (1671); sp24 declared before/after and moved after the call (762, no change). Saved best 372 is a different earlier source. Next step: find which local causes the extra 8-byte frame slot (try dropping sp24 entirely and computing (s8*)var_s0+0xF0 inline in both the call and the 0xB4 store, or use a s32 sp24), and check the float constants (0.5f, 8.0f) are loaded via mtc1 from $at as in target.",
   "by": "api-claude-haiku-5-5-20",
@@ -15781,15 +15772,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:05974a489b70875eceb4f582ced3dedd4847100285be5fe92773ece7fcb17ba6"
  },
  {
-  "function": "func_80317B80",
-  "text": "Not matched. Best stays 200 (a20821419d3c1545844b). Tried changing the second callee pointer's args from f32 to s32 (rev 81b15dad9626e0d8c0fd): score 570, worse, it adds trunc.w.s. Target passes arg1/arg2 as floats in f12/f14 with no moves for call 2, so the f32 typing is right; the remaining 2 extra insns in the 200 candidate are the mfc1 pair from fa0/fa1 that IDO emits for the call-1 or call-2 path. Next step: keep f32 for all three callee types and check whether the mfc1 pair belongs to the call-3 (0x24) pointer with an s32 cast, or whether call 2 needs its own `f32 f = arg1` local before the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674478.193258,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
- },
- {
   "function": "func_8031C9C8",
   "text": "Still not matched. Best 762 (revision 61362bdcc22f5a7e5369 or ae16e98d2fdce9c0dc48). Control flow, stores and call order match; the only blocker is the frame: target is addiu sp,-0x28 (s0 at 0x18, ra at 0x1C, sp24 spill at 0x24, 0x20 unused), mine is 0x30. Tried this session: removing temp_v0/temp_a0 locals and writing sp24 = (s8*)var_s0+0xF0 directly; scored the same 762 with 0x30 frame. Next step: find which local or extra slot adds 8 bytes (try a sp24 declared as s32/u8* or a single-pointer if-form without the || short-circuit temp); the register order (lui/mtc1 float constants after the sp24 reload) is secondary.",
   "by": "api-claude-haiku-5-5-20",
@@ -16271,14 +16253,6 @@
   "created_at": 1796676140.827855,
   "score_before": 505,
   "score_after": 505
- },
- {
-  "function": "func_80317B80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Best saved 200 (revision a20821419d3c1545844b). Only remaining diff is call 2 passing arg1/arg2 raw in f12/f14 while the candidate emits mfc1 pair (2 extra insns). Next step: find a C form for call 2 that passes the f32 args without the round-trip (e.g. pass the parameters straight through with no intermediate local).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676144.1721642,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_8031C9C8",
@@ -16827,14 +16801,6 @@
   "score_after": 505
  },
  {
-  "function": "func_80317B80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Best saved 200 (rev a20821419d3c1545844b). Only the call-2 argument path differs (2 extra mfc1 insns). Next step: find a C form for call 2 that passes arg1/arg2 without the round-trip, e.g. by moving the f32 args into a separate call-2-only local, and compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677909.976106,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_8031C9C8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Sibling of func_8031E028 (same frame problem: target 0x28 with sp24 spill at 0x24; C gives 0x30). Constants here are 0.5f/8.0f (D_8032CE40 data). Next step: read the 0x28 frame layout from func_8031E028's handoff notes and try the same frame experiments with compile_variants.",
   "by": "api-claude-haiku-5-5-20",
@@ -17202,15 +17168,6 @@
   "score_before": 655,
   "score_after": 655,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:05974a489b70875eceb4f582ced3dedd4847100285be5fe92773ece7fcb17ba6"
- },
- {
-  "function": "func_80317B80",
-  "text": "Saved best 200 (rev a20821419d3c) unchanged: only diff is 2 extra mfc1 $a1,$f12 / mfc1 $a2,$f14 before call 2 (the ||-guarded call through offset 0x94), where the target passes arg1/arg2 straight in f12/f14. Tried this session: splitting the first guard into a separate early-return block (score 1320, worse: branch orientation flips to beql and the call-1 path gets extra mfc1s). Untested next steps: (a) keep the || form but declare temp_v0_2 as a separate block-scope local before the if; (b) use a function-pointer typedef with f32 args for the 0x94 slot only and check whether the mfc1 pair disappears.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796679665.0465112,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
  },
  {
   "function": "func_8031C9C8",
@@ -24153,15 +24110,6 @@
   "score_after": 505
  },
  {
-  "function": "func_80317B80",
-  "text": "Not matched; saved best 200 (rev a20821419d3c1545844b) is unchanged. Tried this session: two compile_variants on that revision (a trailing newline in the call-2 cast, and unused f32 locals f_a1/f_a2): both still 200, the two extra mfc1 $a1,$f12 / mfc1 $a2,$f14 remain before call 2. Earlier split into an early-return block scored 1320. Next step: the target passes arg1/arg2 straight in f12/f14 to the call through offset 0x94; try a call-2-only copy of the f32 args via a separate statement form, or try the int-bit-pattern idea (proposal #51539607572) only if the target's call-2 arguments are float loads.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796773062.494987,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
- },
- {
   "function": "func_8031C9C8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: ending because the session turn allowance is nearly used. Sibling of func_8031E028 and func_8031D650 (same frame problem: target frame 0x28 with s0 at 0x18, ra at 0x1C, sp24 spill at 0x24; the C form gives 0x30). Constants here are 0.5f, 0.5f, 8.0f (D_8032CE40 data). Next step: read the frame notes in func_8031E028's handoff and try the single-f32-local form with `f32 f = 0.5f` placed after the RunBlockFunc8 call, then compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -24604,14 +24552,6 @@
   "created_at": 1796774430.3115242,
   "score_before": 505,
   "score_after": 505
- },
- {
-  "function": "func_80317B80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 200 (rev a20821419d3c1545844b) unchanged; no compile this session. Remaining diff: two extra mfc1 $a1,$f12 / mfc1 $a2,$f14 before call 2 (the ||-guarded call through offset 0x94), where the target passes arg1/arg2 straight in $f12/$f14. Splitting the guard into an early-return block was worse (1320). Next step: express the second call's float args without going through the first guard's temporaries, e.g. a single if/else with two separate call expressions, via compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774433.540385,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_8031C9C8",
@@ -25063,14 +25003,6 @@
   "created_at": 1796775558.573322,
   "score_before": 505,
   "score_after": 505
- },
- {
-  "function": "func_80317B80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Saved best stays 200 (rev a20821419d3c1545844b). Next step: the target passes arg1/arg2 straight through in $f12/$f14 to the call through offset 0x94, so the two extra mfc1 $a1,$f12 / mfc1 $a2,$f14 must be avoided; try declaring the callee pointer type with f32 params and calling it directly inside the || guard, not via a temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775562.999864,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_8031DD80",
@@ -31741,14 +31673,6 @@
   "score_after": 505
  },
  {
-  "function": "func_80317B80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Saved best 200 (rev a20821419d3c1545844b). Next step: declare the call-through-0x94 pointer type with f32 params so arg1/arg2 pass straight in $f12/$f14, removing the two extra mfc1 $a1,$f12 / mfc1 $a2,$f14 before call 2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799159.7302709,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_8031C9C8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Best saved 372 (older form); arg0-direct `||` form (rev 8ac0c8d8b46683d7a0d6) scores 641 per prior notes. Next step: fix the sp24 spill slot (0x20 vs target 0x24) and order of the 0.5f/8.0f constant stores relative to the 0xB4 store.",
   "by": "api-claude-haiku-5-5-20",
@@ -32109,15 +32033,6 @@
   "score_before": 655,
   "score_after": 655,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:05974a489b70875eceb4f582ced3dedd4847100285be5fe92773ece7fcb17ba6"
- },
- {
-  "function": "func_80317B80",
-  "text": "Not matched; saved best 200 (95.3%, rev a20821419d3c1545844b) stays. Remaining diff: 0x94 call (the `||` path) gets two extra `mfc1 $a1,$f12`/`mfc1 $a2,$f14` before the jalr; target passes the raw incoming a1/a2 there, with the floats spilled via swc1 to 0x1C/0x20 and the 0x24 path doing lwc1+mfc1. Tried: f32-typed 0x94 cast already in place; ||->&& split with f1/f2 locals (200, no change; 560 for another form); casting the args to s32 via *(s32*)&arg1 (2250: spill and reload through a1/a2 wrong). Next step: find a source form where the 0x94 call takes the raw bits of arg1/arg2 without reload, e.g. a local `s32` declared from the incoming register; the 0x24 call needs mfc1 from the lwc1-reloaded float values.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800249.7052832,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
  },
  {
   "function": "func_8031C9C8",
@@ -40563,14 +40478,6 @@
   "score_after": 505
  },
  {
-  "function": "func_80317B80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached); no compile done. Saved best 200 (rev a20821419d3c1545844b) stays. Next step (from prior handoff, untested here): make the 0x94 call-through pointer carry f32 params so arg1/arg2 go straight into $f12/$f14, removing the extra mfc1 $a1,$f12 / mfc1 $a2,$f14 before the call; the earlier f32 cast alone did not remove them.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796826179.620353,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_8031C9C8",
   "text": "Working form: arg0-direct `||` (rev fecbc99a94413782afdd, score 641). Frame now 0x28 with ra/s0 correct. Remaining: target spills sp24 at 0x24 (ours 0x20), and target loads 0.5f/8.0f constants (lui/mtc1) after the jal, before the 0xBC/0xB8 stores, while ours hoists them. Tried (no gain): extra unused s32/f32 locals (642, 642), reordering the 0xD4/0x64 stores (641 equal), duplicate sp24 reassign (661), duplicate 0xB4 store (worse). Note the 0x20 vs 0x24 slot probably needs another 4-byte local/arg-area change. Next step: try an f32 local holding 0.5f declared after sp24 so the constants are reloaded post-call, or compile with the 0xE0 store before the 0xD4/0x64 stores.\nextra unused locals (s32/f32) before/after sp24; reordering float stores; duplicate sp24 reassign\nframe 0x28 matches; sp24 still at 0x20; constants hoisted; no score gain (641 best of this form)",
   "by": "api-claude-haiku-5-5-20",
@@ -48034,5 +47941,115 @@
   "created_at": 1797032131.890283,
   "score_before": 2682,
   "score_after": 2682
+ },
+ {
+  "function": "func_80317B80",
+  "text": "Best score 200 (revision a20821419d3c1545844b): clean f32-param version with three callee-pointer calls (call1: (arg0+lh(v+0x28), f1, f2, arg0) via 0x2C when arg0[0x1D]!=0; call2 via 0x94 with ptr arg0+lh(v+0x90), then call3 via 0x24 with lh(v+0x20)). Only diff: call 2 in target passes a1/a2 raw (no mfc1), candidate does mfc1 from fa0/fa1 (2 extra insns). Tried: try_local_repairs (6 families, no gain); changing params to s32 and using *(f32*)&arg1 for calls 1/3 (1224, worse: adds stack spills). Next step: in the 0x94 call use a separate s32 type (void*, s32, s32, void*) with the raw bits obtained without taking an address, or restructure so arg1/arg2 are used as ints before the float conversions (e.g. call 2 emitted before the mtc1-using paths in source order).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796594679.223732,
+  "score_before": 1744,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
+ },
+ {
+  "function": "func_80317B80",
+  "text": "Not matched. Best stays 200 (a20821419d3c1545844b). Tried changing the second callee pointer's args from f32 to s32 (rev 81b15dad9626e0d8c0fd): score 570, worse, it adds trunc.w.s. Target passes arg1/arg2 as floats in f12/f14 with no moves for call 2, so the f32 typing is right; the remaining 2 extra insns in the 200 candidate are the mfc1 pair from fa0/fa1 that IDO emits for the call-1 or call-2 path. Next step: keep f32 for all three callee types and check whether the mfc1 pair belongs to the call-3 (0x24) pointer with an s32 cast, or whether call 2 needs its own `f32 f = arg1` local before the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674478.193258,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
+ },
+ {
+  "function": "func_80317B80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Best saved 200 (revision a20821419d3c1545844b). Only remaining diff is call 2 passing arg1/arg2 raw in f12/f14 while the candidate emits mfc1 pair (2 extra insns). Next step: find a C form for call 2 that passes the f32 args without the round-trip (e.g. pass the parameters straight through with no intermediate local).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676144.1721642,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_80317B80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Best saved 200 (rev a20821419d3c1545844b). Only the call-2 argument path differs (2 extra mfc1 insns). Next step: find a C form for call 2 that passes arg1/arg2 without the round-trip, e.g. by moving the f32 args into a separate call-2-only local, and compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677909.976106,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_80317B80",
+  "text": "Saved best 200 (rev a20821419d3c) unchanged: only diff is 2 extra mfc1 $a1,$f12 / mfc1 $a2,$f14 before call 2 (the ||-guarded call through offset 0x94), where the target passes arg1/arg2 straight in f12/f14. Tried this session: splitting the first guard into a separate early-return block (score 1320, worse: branch orientation flips to beql and the call-1 path gets extra mfc1s). Untested next steps: (a) keep the || form but declare temp_v0_2 as a separate block-scope local before the if; (b) use a function-pointer typedef with f32 args for the 0x94 slot only and check whether the mfc1 pair disappears.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796679665.0465112,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
+ },
+ {
+  "function": "func_80317B80",
+  "text": "Not matched; saved best 200 (rev a20821419d3c1545844b) is unchanged. Tried this session: two compile_variants on that revision (a trailing newline in the call-2 cast, and unused f32 locals f_a1/f_a2): both still 200, the two extra mfc1 $a1,$f12 / mfc1 $a2,$f14 remain before call 2. Earlier split into an early-return block scored 1320. Next step: the target passes arg1/arg2 straight in f12/f14 to the call through offset 0x94; try a call-2-only copy of the f32 args via a separate statement form, or try the int-bit-pattern idea (proposal #51539607572) only if the target's call-2 arguments are float loads.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773062.494987,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
+ },
+ {
+  "function": "func_80317B80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 200 (rev a20821419d3c1545844b) unchanged; no compile this session. Remaining diff: two extra mfc1 $a1,$f12 / mfc1 $a2,$f14 before call 2 (the ||-guarded call through offset 0x94), where the target passes arg1/arg2 straight in $f12/$f14. Splitting the guard into an early-return block was worse (1320). Next step: express the second call's float args without going through the first guard's temporaries, e.g. a single if/else with two separate call expressions, via compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774433.540385,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_80317B80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Saved best stays 200 (rev a20821419d3c1545844b). Next step: the target passes arg1/arg2 straight through in $f12/$f14 to the call through offset 0x94, so the two extra mfc1 $a1,$f12 / mfc1 $a2,$f14 must be avoided; try declaring the callee pointer type with f32 params and calling it directly inside the || guard, not via a temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775562.999864,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_80317B80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Saved best 200 (rev a20821419d3c1545844b). Next step: declare the call-through-0x94 pointer type with f32 params so arg1/arg2 pass straight in $f12/$f14, removing the two extra mfc1 $a1,$f12 / mfc1 $a2,$f14 before call 2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799159.7302709,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_80317B80",
+  "text": "Not matched; saved best 200 (95.3%, rev a20821419d3c1545844b) stays. Remaining diff: 0x94 call (the `||` path) gets two extra `mfc1 $a1,$f12`/`mfc1 $a2,$f14` before the jalr; target passes the raw incoming a1/a2 there, with the floats spilled via swc1 to 0x1C/0x20 and the 0x24 path doing lwc1+mfc1. Tried: f32-typed 0x94 cast already in place; ||->&& split with f1/f2 locals (200, no change; 560 for another form); casting the args to s32 via *(s32*)&arg1 (2250: spill and reload through a1/a2 wrong). Next step: find a source form where the 0x94 call takes the raw bits of arg1/arg2 without reload, e.g. a local `s32` declared from the incoming register; the 0x24 call needs mfc1 from the lwc1-reloaded float values.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800249.7052832,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
+ },
+ {
+  "function": "func_80317B80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached); no compile done. Saved best 200 (rev a20821419d3c1545844b) stays. Next step (from prior handoff, untested here): make the 0x94 call-through pointer carry f32 params so arg1/arg2 go straight into $f12/$f14, removing the extra mfc1 $a1,$f12 / mfc1 $a2,$f14 before the call; the earlier f32 cast alone did not remove them.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796826179.620353,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_80317B80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; saved best 200 (rev a20821419d3c1545844b) stands. Next step: make the 0x94 call-through pointer take f32 params so arg1/arg2 go straight into $f12/$f14, removing the extra mfc1 $a1,$f12 / mfc1 $a2,$f14 before the jalr.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832098.219792,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_80317B80",
+  "text": "Best 200 (rev a20821419d3c1545844b, 95%): both function-pointer calls take f32 params (0x94 and 0x24). Remaining diff: two extra `mfc1 $a1,$f12` / `mfc1 $a2,$f14` at the start of the 0x94 path (after `lw v0,0x1a0(a3)`), which the target does not have; target's own mfc1 pair sits in the 0x24 path. Tried: 0x24 call with s32 params (score 540; f32->s32 converts with trunc.w.s, so bit-pattern passing needs a union/reinterpret); `*(s32*)&arg1` (2250); splitting the || into if/else-if (1320/208); kc_ dummy compare (200, no change). Untested next step: a union {f32 f; s32 i;} for the 0x24 call args, or restructure so IDO cannot hoist the mfc1 above the 0x94 call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833378.5101829,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
  }
 ]
