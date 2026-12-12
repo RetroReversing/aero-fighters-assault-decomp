@@ -8471,15 +8471,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e75ade44f431f94e68f19e768e12005e56b3e9596ad52359c52ca46c987f1f"
  },
  {
-  "function": "func_8028DBE8",
-  "text": "Best 1046 (rev ca539e481403967e8d60): clean C (f32 sp34 local, pad s32[2] after it, arg3 u8, switch(arg3), sp34 via &sp34 to func_8021178C). Prologue frame 0x38 now matches. Remaining: arg3 is read as lbu 0x44($sp) in target (i.e. a word-home whose high byte is read), but u8 arg3 homes at 0x47. Tried: s32 arg3 + switch((u8)arg3) -> 1755; s32 arg3 + switch(*(u8*)&arg3) -> 1070; pad placement before sp34 -> 1048/1055. Next step: keep s32 arg3 with switch(*(u8*)&arg3) and then fix the remaining 4 diff rows (likely pad/sp34 offsets: target sp34 at 0x34, a2 addiu 0x34); try pad[1] before sp34 with s32 arg3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796642812.177579,
-  "score_before": 856,
-  "score_after": 856,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf044d05bf8672ef210106b80d0e6452cb55d4e1ddd084baaa200af9522a6edb"
- },
- {
   "function": "func_80294A40",
   "text": "Best 400 (rev b9254a839ff2fdc1540c, 95.6%). Only remaining diffs: target sets $a2 with `addiu $a2,$zero,0` (twice, for func_80318D84(obj,-1000.0f,0,400.0f) and (obj,1000.0f,0,400.0f)); mine emits `move $a2,$zero`. Tried 0x0, (s16)0, (u8)0, (s32)NULL, void*/s8 prototypes for the third arg: all unchanged. Next step: find what makes IDO emit addiu for a zero int arg (maybe the callee's 3rd param is a pointer-sized/struct value, or the constant originates in a non-zero-literal form); other option is check func_80318D84's real signature via callers.",
   "by": "api-claude-haiku-5-5-20",
@@ -19362,14 +19353,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a881e93e2f0ed4fbcd1dd97ab694e4a8aaf822401f4d26531d86f08cfaf95a83"
  },
  {
-  "function": "func_8028DBE8",
-  "text": "Not matched this session. My one compile used a placeholder body (syntax error), so nothing was measured. Saved best (rev ca539e481403967e8d60, score 1046) is the starting point: its prologue frame 0x38 matches. Remaining known diff: the target reads arg3 as lbu 0x44($sp) (word home, high byte), while u8 arg3 homes at 0x47. Next step: keep the saved best's clean C and try a word-sized arg3 read via a local (e.g. u8 t = *(u8*)&arg3 taken before the switch) to see whether the lbu offset moves to 0x44.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693711.133732,
-  "score_before": 716,
-  "score_after": 716
- },
- {
   "function": "func_802A9238",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing unworked to conserve budget. Starting point: saved best 380 (rev 9a2e62f1e4e3bf8c085a per inherited notes). Handoff from prior agent: clean 3-loop u8*-pointer rewrite scored 1865-2060, worse than best. Target order: s5=found=0 set first, then blez on the count at 0x6EFC, then s1=i=0 and s0=arg0; the i=0 init must come after the blez/found init. Next step: keep the saved best's loop structure and only reorder the initializers to match that order.",
   "by": "api-claude-haiku-5-5-20",
@@ -23116,14 +23099,6 @@
   "score_after": 171
  },
  {
-  "function": "func_8028DBE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The revision b5673c30d9da1bdfaf1e shown as saved_best is the uncompiled m2c placeholder (undefined D_8033EE0C/D_8032AA74 errors), so I did not measure it. Per the handoff, the real best is rev ca539e481403967e8d60 (score 1046, frame 0x38 matches). Remaining known diff: target reads arg3 as lbu 0x44($sp) (word home, high byte) while u8 arg3 homes at 0x47; s32 arg3 with switch((u8)arg3) gave 1755. Next step: recover ca539e481403967e8d60 and try a word-sized arg3 home (e.g. s32 arg3 with a byte-view cast in the switch) and check the sp34 local placement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770085.1527839,
-  "score_before": 716,
-  "score_after": 716
- },
- {
   "function": "func_802A9238",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). Saved best 380 at rev 9a2e62f1e4e3bf8c085a. Target order per handoff: s5=found=0 first, then blez on count at 0x6EFC, then s1=i=0 and s0=arg0. Clean u8* pointer loop rewrites scored 1865-2060, worse. Next step: start from the saved best and move the i=0 init after the blez/found init, keeping the first loop's pointer in s0.",
   "by": "api-claude-haiku-5-5-20",
@@ -26747,14 +26722,6 @@
   "created_at": 1796785394.597822,
   "score_before": 171,
   "score_after": 171
- },
- {
-  "function": "func_8028DBE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of a low-effort session. Start from the saved best rev ca539e481403967e8d60 (score 1046, frame 0x38 matches), not the m2c placeholder, which doesn't compile. Remaining known diff: target reads arg3 as lbu 0x44($sp), while u8 arg3 homes at 0x47. Next step: try a word-sized arg3 read.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796785402.396134,
-  "score_before": 716,
-  "score_after": 716
  },
  {
   "function": "func_802A9238",
@@ -35092,15 +35059,6 @@
   "score_before": 171,
   "score_after": 171,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a881e93e2f0ed4fbcd1dd97ab694e4a8aaf822401f4d26531d86f08cfaf95a83"
- },
- {
-  "function": "func_8028DBE8",
-  "text": "Best now rev eb28372b46dffe302c29 (score 911, from a clean rewrite of the m2c draft): frame size matches 0x38 when 's32 pad[2];' is declared AFTER 'f32 sp34; f32 temp;' (the local locals block with sp34 at 0x34 then pad). Remaining diffs: (1) target reads arg3 with 'lbu $v0,0x44($sp)' (word home, MSB) while u8 arg3 reads 0x47; changing arg3 to s32 gives 1620 (worse), switch((u8)arg3) gives 911 (no change). (2) block order/regs: target has 'b .L100' and branch structure, 'lwc1 $f18,0x1b8' reload before compare; 'lui $at,%hi(D_8033EE0C)' load in target is before the sw 0x1B8 store path. Saved best (716) at rev b5673c30... is the m2c placeholder; the real earlier best was ca539e481403967e8d60 (1046). Next step: try writing the 'temp' store as '*(f32*)(arg0+0x1B8) = temp' then compare with D_8033EE0C via the lwc1 reload (no temp), and try arg3 read as '*(u8*)((s8*)&arg3 + 3)' is wrong; consider keeping arg3 as s32 and switch on '(u8)' only after checking the lbu offset.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811981.724493,
-  "score_before": 856,
-  "score_after": 856,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf044d05bf8672ef210106b80d0e6452cb55d4e1ddd084baaa200af9522a6edb"
  },
  {
   "function": "func_802F5FF0",
@@ -49054,5 +49012,114 @@
   "created_at": 1797087490.241992,
   "score_before": 2,
   "score_after": 2
+ },
+ {
+  "function": "func_8028DBE8",
+  "text": "Best 1046 (rev ca539e481403967e8d60): clean C (f32 sp34 local, pad s32[2] after it, arg3 u8, switch(arg3), sp34 via &sp34 to func_8021178C). Prologue frame 0x38 now matches. Remaining: arg3 is read as lbu 0x44($sp) in target (i.e. a word-home whose high byte is read), but u8 arg3 homes at 0x47. Tried: s32 arg3 + switch((u8)arg3) -> 1755; s32 arg3 + switch(*(u8*)&arg3) -> 1070; pad placement before sp34 -> 1048/1055. Next step: keep s32 arg3 with switch(*(u8*)&arg3) and then fix the remaining 4 diff rows (likely pad/sp34 offsets: target sp34 at 0x34, a2 addiu 0x34); try pad[1] before sp34 with s32 arg3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796642812.177579,
+  "score_before": 856,
+  "score_after": 856,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf044d05bf8672ef210106b80d0e6452cb55d4e1ddd084baaa200af9522a6edb"
+ },
+ {
+  "function": "func_8028DBE8",
+  "text": "Not matched this session. My one compile used a placeholder body (syntax error), so nothing was measured. Saved best (rev ca539e481403967e8d60, score 1046) is the starting point: its prologue frame 0x38 matches. Remaining known diff: the target reads arg3 as lbu 0x44($sp) (word home, high byte), while u8 arg3 homes at 0x47. Next step: keep the saved best's clean C and try a word-sized arg3 read via a local (e.g. u8 t = *(u8*)&arg3 taken before the switch) to see whether the lbu offset moves to 0x44.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693711.133732,
+  "score_before": 716,
+  "score_after": 716
+ },
+ {
+  "function": "func_8028DBE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The revision b5673c30d9da1bdfaf1e shown as saved_best is the uncompiled m2c placeholder (undefined D_8033EE0C/D_8032AA74 errors), so I did not measure it. Per the handoff, the real best is rev ca539e481403967e8d60 (score 1046, frame 0x38 matches). Remaining known diff: target reads arg3 as lbu 0x44($sp) (word home, high byte) while u8 arg3 homes at 0x47; s32 arg3 with switch((u8)arg3) gave 1755. Next step: recover ca539e481403967e8d60 and try a word-sized arg3 home (e.g. s32 arg3 with a byte-view cast in the switch) and check the sp34 local placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770085.1527839,
+  "score_before": 716,
+  "score_after": 716
+ },
+ {
+  "function": "func_8028DBE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of a low-effort session. Start from the saved best rev ca539e481403967e8d60 (score 1046, frame 0x38 matches), not the m2c placeholder, which doesn't compile. Remaining known diff: target reads arg3 as lbu 0x44($sp), while u8 arg3 homes at 0x47. Next step: try a word-sized arg3 read.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796785402.396134,
+  "score_before": 716,
+  "score_after": 716
+ },
+ {
+  "function": "func_8028DBE8",
+  "text": "Best now rev eb28372b46dffe302c29 (score 911, from a clean rewrite of the m2c draft): frame size matches 0x38 when 's32 pad[2];' is declared AFTER 'f32 sp34; f32 temp;' (the local locals block with sp34 at 0x34 then pad). Remaining diffs: (1) target reads arg3 with 'lbu $v0,0x44($sp)' (word home, MSB) while u8 arg3 reads 0x47; changing arg3 to s32 gives 1620 (worse), switch((u8)arg3) gives 911 (no change). (2) block order/regs: target has 'b .L100' and branch structure, 'lwc1 $f18,0x1b8' reload before compare; 'lui $at,%hi(D_8033EE0C)' load in target is before the sw 0x1B8 store path. Saved best (716) at rev b5673c30... is the m2c placeholder; the real earlier best was ca539e481403967e8d60 (1046). Next step: try writing the 'temp' store as '*(f32*)(arg0+0x1B8) = temp' then compare with D_8033EE0C via the lwc1 reload (no temp), and try arg3 read as '*(u8*)((s8*)&arg3 + 3)' is wrong; consider keeping arg3 as s32 and switch on '(u8)' only after checking the lbu offset.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811981.724493,
+  "score_before": 856,
+  "score_after": 856,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf044d05bf8672ef210106b80d0e6452cb55d4e1ddd084baaa200af9522a6edb"
+ },
+ {
+  "function": "func_8028DBE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Start from the saved best (rev eb28372b46dffe302c29, score 911; frame 0x38 matches when 's32 pad[2];' is declared after 'f32 sp34; f32 temp;'). Remaining diff: target reads arg3 as a word-home byte at 0x44($sp) (lbu) while u8 arg3 homes at 0x47; s32 arg3 gave 1620 (worse). Next step: try a word-sized arg3 local (s32 t = arg3 & 0xFF style) or switch on a u8 copy, and do not use the m2c placeholder (it does not compile: undefined D_ symbols).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837513.605149,
+  "score_before": 716,
+  "score_after": 716
+ },
+ {
+  "function": "func_8028DBE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget). Start from the saved best rev eb28372b46dffe302c29 (score 911), not from the m2c draft shown here (it fails: D_8033EE08/D_8032AA74 extern declarations are missing from the file). Frame 0x38 matches when 's32 pad[2];' is declared after 'f32 sp34; f32 temp;'. Remaining: target reads arg3 as a word home byte at 0x44($sp) (lbu) while u8 arg3 homes at 0x47; s32 arg3 gave 1620 (worse); switch((u8)arg3) gave 911. Next step: keep u8 arg3 but move its use before the frame-sensitive locals, or test a `s32 arg3_w` copy of the word home and switch on its low byte.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841491.84659,
+  "score_before": 716,
+  "score_after": 716
+ },
+ {
+  "function": "func_8028DBE8",
+  "text": "Clean rewrite (f32 sp34 local + pad[2], u8 arg3 switch, temp = (10.0f/sp34)*0.5f, direct D_8033EE0C compare) scores 856 at rev 2cade5486357adfa0264; saved best 716 (rev eb28372b46dffe302c29, per earlier note) is better, use that. Remaining diffs: (1) target reads arg3 as lbu 0x44($sp) (word home) while u8 arg3 gives lbu 0x47 \u2014 the earlier s32 arg3 attempt was worse; (2) the target keeps 0x1B8 store and the D_8033EE0C compare via `lui $at,%hi(D_8033EE0C)` with lwc1 right after the store, then reloads D_8032AA74 after the compare (lui $v0,%hi(D_8032AA74) at [72]); mine hoists the D_8032AA74 load into $t0 earlier and adds a cvt.d.s/mfc1 in the func_8021178C call area. Next step: from the saved best eb28372b, fix the arg3 read (lbu offset) and the reordering of the D_8032AA74 load after the compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852929.301428,
+  "score_before": 856,
+  "score_after": 856,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf044d05bf8672ef210106b80d0e6452cb55d4e1ddd084baaa200af9522a6edb"
+ },
+ {
+  "function": "func_8028DBE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Start from the saved best 716 (revision eb28372b46dffe302c29, per earlier note), not the m2c draft shown (it needs its D_ externs; the file fails to build as shown). Remaining diffs: target reads arg3 as lbu 0x44($sp) (word home), while a u8 arg3 gives lbu 0x47; the s32 arg3 attempt was worse. Frame 0x38 matches when 's32 pad[2];' is declared after 'f32 sp34; f32 temp;'. Next step: keep u8 arg3 but store it through a s32 home, or test declaration order of pad and sp34 on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077018.213519,
+  "score_before": 716,
+  "score_after": 716
+ },
+ {
+  "function": "func_8028DBE8",
+  "text": "Tried clean rewrite (f32 sp34 local, u8 arg3 switch, temp=(10.0f/sp34)*0.5f, direct D_8033EE0C compares, no __repair_home hacks): 865; adding s32 pad[2] gives 858 (rev 00eaf11ec26940891490). Target frame is 0x38 with arg homes at 0x3c/0x40/0x44 and sp34 at 0x34, arg3 read as lbu 0x44($sp) (word home). Ours has frame 0x30, sp34 at 0x2c, and arg3 at 0x47 (byte home), so the stack layout is the main remaining diff; also the 0x4120 lui/cvt.d.s sequence for the division differs (target uses lwc1 0x34(sp) and lui D_8033EE0C). Saved best 716 (rev eb28372b46dffe302c29, historical) is still better and was not reverified here. Next step: start from saved_best and try making arg1..arg3 s32 params with an s32 arg3 switch plus a 2-word local array (not pad) placed before sp34 to reach a 0x38 frame; keep the D_8033EE0C compare as a direct global read.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087132.341897,
+  "score_before": 856,
+  "score_after": 856,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf044d05bf8672ef210106b80d0e6452cb55d4e1ddd084baaa200af9522a6edb"
+ },
+ {
+  "function": "func_8028DBE8",
+  "text": "Best now 651 at revision 9520e67558a0826b0b82 (clean rewrite: f32 sp34 local, s32 pad[2], u8 arg3, and last call passes a local `f32 f = *(f32*)((s8*)D_8032AA74+0x32A8)` to func_8028D160 declared with (void*, f32)). Remaining diffs: (1) arg3 read as lbu 0x47($sp) vs target lbu 0x44($sp), i.e. target homes arg3 as a word; s32 arg3 gives 1360 because the switch becomes lw/beq and the schedule breaks. (2) Stray `lui $at,0x4120` placement and the sp34 frame (target frame 0x38, ours 0x30). Tried: s32 arg3 (1360, reverted); stack_padding/spill_normalization not run (candidate changed mid-run). Next step: try the frame by making arg3 a word-sized local copy (`s32 a3 = arg3;` unused otherwise) or move pad[2] before sp34 to shift arg3 home; untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088082.646678,
+  "score_before": 856,
+  "score_after": 651,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf044d05bf8672ef210106b80d0e6452cb55d4e1ddd084baaa200af9522a6edb"
+ },
+ {
+  "function": "func_8028DBE8",
+  "text": "Best remains 651 at rev 9520e67558a0826b0b82. Tried this session (all judged, none better): pad[1]/pad[3]/pad[4] (660/660/653), pad moved before sp34 (653), arg3 as s32 (1360, switch becomes lw/beq), (s32)arg3 cast in switch (651), local `u8 sel = arg3` copy (1368 or compile error). Remaining diff is the arg3 home: target reads lbu 0x44($sp) (word home, top byte) while ours reads 0x47 (byte home); frame 0x38 target vs 0x30 ours. Next step: try a non-switch form of the case dispatch (if/else chain on arg3) to keep arg3 as u8 while changing the stack layout, or try try_local_repairs spill_normalization/stack_padding on rev 9520e67558a0826b0b82.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089009.083953,
+  "score_before": 651,
+  "score_after": 651
+ },
+ {
+  "function": "func_8028DBE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 651 at rev 9520e67558a0826b0b82 (best). Remaining diff: target reads arg3 as lbu 0x44($sp) (word home), ours lbu 0x47($sp) (byte home). This session's try_local_repairs (6 trials: __repair_addr temp 660; D_803235CC->C4+8 651; switch(arg3&0xFF) 651; sp34 copy 1006; struct frame 653; f32 via s32 cast 1006) none better. Next step: try declaring arg3 as a s32 parameter but switching on (u8)arg3 only inside the switch expression, or a u8 local copy declared before sp34, to move the byte home to the word slot at 0x44.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089953.446949,
+  "score_before": 651,
+  "score_after": 651
  }
 ]
