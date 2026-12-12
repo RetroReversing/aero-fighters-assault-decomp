@@ -6506,14 +6506,6 @@
   "score_after": 1445
  },
  {
-  "function": "func_80201C00",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1530 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2214 under its own settings (the saved C: 1449); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474038.9711869,
-  "score_before": 1449,
-  "score_after": 1530
- },
- {
   "function": "func_802BBCB4",
   "text": "Profile probe: this saved C scores 1290 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 1640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7594,14 +7586,6 @@
   "created_at": 1796614492.0953758,
   "score_before": 869,
   "score_after": 869
- },
- {
-  "function": "func_80201C00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget reached). Current C is a messy m2c draft with `__repair_home0` and `(0, D_80256DE4)`. Per the handoff, the machine draft scores 1530 under ido-7.1 -O1 (vs 1449 saved). Next step: try the draft under -O1 via try_compiler, then write clean C: `void func_80201C00(s32 arg0, s32 arg1)` with `u8` index from arg0, `if (idx >= D_80280BFA) fault_assert(...)` and the store `*(s32 *)((char *)D_80256DE4 + idx*0xB4 + 0x88) = arg1;`.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796614496.9852211,
-  "score_before": 1449,
-  "score_after": 1449
  },
  {
   "function": "func_80239570",
@@ -18268,15 +18252,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54e2c6319952a8cf8ad0dfe68010b0b284d7d5f0fbc450a648f40cec14d47296"
  },
  {
-  "function": "func_80201C00",
-  "text": "Best 408 (rev 491650e245151ab7bcd6): `void func_80201C00(u8 arg0, s32 arg1)` with `u8 *home = &arg0;` (address-taken makes IDO read the byte from the stack, lbu 0x23) and `(s32)*home` compares, `*(s32*)((s8*)D_80256DE4 + *home*0xB4 + 0x88) = arg1`. Remaining: frame is 0x18, target 0x20 (arg homes at 0x20/0x24, spill of (s32)arg0 at 0x1C reloaded after the first fault_assert call). Tried: `s32 sp1C = (s32)*home;` inside the first if (no change, 408), and a function-scope `s32 sp1C` assigned in the first if and compared in the second (835, worse: the reloads land wrong). Next step: keep the 408 base, add one 4-byte local that is live across the first call (e.g. the value stored before fault_assert and reloaded for the second compare) so the frame becomes 0x20 and the first branch becomes bnez at 0x4c; the `lbu $v1,0x23` reload should be the compare operand.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689616.993564,
-  "score_before": 412,
-  "score_after": 408,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:709f0a3b6a0af3365537c7694f48cf6d88b566ed25f07d5578ca8b42397dfaa5"
- },
- {
   "function": "func_80239570",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Signature per handoff: (void *arg0, u8 *arg1, u16 *arg2, u8 *arg3); the draft still uses s32 arg2 and odd casts (`- (-1)`, `* 0`, goto __shared_return_5). Next step: write clean C from the asm (arg3[0] vs arg1[0] compare, func_80245404 call, arg2[arg3[1]] as u16 store to arg3, then the range checks against arg0+0x60 and arg0+0x64, return 0/3/5 paths) and judge it with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -21415,15 +21390,6 @@
   "score_before": 884,
   "score_after": 839,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54e2c6319952a8cf8ad0dfe68010b0b284d7d5f0fbc450a648f40cec14d47296"
- },
- {
-  "function": "func_80201C00",
-  "text": "Still unmatched; best 408 (rev 491650e245151ab7bcd6). Tried this session: a local `s32 sp1C = (s32)*home` before the first check (worse, 598 range); extra `s32 *home2=&arg1` local (408, no change); `s32 pad[2]` unused (408, no change); `s32 sp1C[2]` filled from arg1 (compile error/no change). Frame stays 0x18 against target 0x20 in all variants, so the extra 8 bytes of stack are not being produced by any unused or trivially-used local. Target stores arg0 at 0x20 and arg1 at 0x24 (caller-side homes), spills v1 to 0x1C, and reads lbu 0x23. Next step: find a local that is live across the first fault_assert call (so it occupies 0x1C) while keeping `u8` address-taken home; e.g. store (s32)*home into a local used after both fault_assert calls, not before.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697810.0670688,
-  "score_before": 408,
-  "score_after": 408,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:709f0a3b6a0af3365537c7694f48cf6d88b566ed25f07d5578ca8b42397dfaa5"
  },
  {
   "function": "func_80239570",
@@ -25714,14 +25680,6 @@
   "created_at": 1796780849.547998,
   "score_before": 839,
   "score_after": 839
- },
- {
-  "function": "func_80201C00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 408 (rev 491650e245151ab7bcd6). Remaining: frame 0x18 vs target 0x20 (arg homes at 0x20/0x24; the (s32)arg0 spill at 0x1C reloaded after the first fault_assert). Next step: try an s32 home local declared after the arg copy, so IDO allocates the extra 8 bytes of stack.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780857.0846632,
-  "score_before": 408,
-  "score_after": 408
  },
  {
   "function": "func_80239570",
@@ -33435,14 +33393,6 @@
   "score_after": 839
  },
  {
-  "function": "func_80201C00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity nearly used. No compile on this claim. Best 408 (rev 491650e245151ab7bcd6) stands. Next step: try the s32 home local declared after the arg copy so IDO allocates the extra 8 bytes of frame (target 0x20, ours 0x18).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806523.727347,
-  "score_before": 408,
-  "score_after": 408
- },
- {
   "function": "func_8023D604",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity nearly used. No compile on this claim. Saved best 2936 (typed Blk sp local, byte stores, zero loop, Blk copy) is the start to use. Next step: from that revision, keep the sb constants at sp+0xC..0x13 with frame 0x18 and check the copy-source alignment.",
   "by": "api-claude-haiku-5-5-20",
@@ -33804,14 +33754,6 @@
   "created_at": 1796807424.00531,
   "score_before": 839,
   "score_after": 839
- },
- {
-  "function": "func_80201C00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). Saved best 408 (rev 491650e245151ab7bcd6); remaining diff is the frame (0x18 vs target 0x20; arg homes at 0x20/0x24, the (s32)arg0 spill at 0x1C reloaded after the first fault_assert). Next step: declare an s32 home local after the arg copy so IDO allocates the extra 8 bytes of stack.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807431.499001,
-  "score_before": 408,
-  "score_after": 408
  },
  {
   "function": "func_8023D604",
@@ -48847,5 +48789,187 @@
   "created_at": 1797088828.458085,
   "score_before": 222,
   "score_after": 222
+ },
+ {
+  "function": "func_80201C00",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1530 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2214 under its own settings (the saved C: 1449); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474038.9711869,
+  "score_before": 1449,
+  "score_after": 1530
+ },
+ {
+  "function": "func_80201C00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget reached). Current C is a messy m2c draft with `__repair_home0` and `(0, D_80256DE4)`. Per the handoff, the machine draft scores 1530 under ido-7.1 -O1 (vs 1449 saved). Next step: try the draft under -O1 via try_compiler, then write clean C: `void func_80201C00(s32 arg0, s32 arg1)` with `u8` index from arg0, `if (idx >= D_80280BFA) fault_assert(...)` and the store `*(s32 *)((char *)D_80256DE4 + idx*0xB4 + 0x88) = arg1;`.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796614496.9852211,
+  "score_before": 1449,
+  "score_after": 1449
+ },
+ {
+  "function": "func_80201C00",
+  "text": "Best 408 (rev 491650e245151ab7bcd6): `void func_80201C00(u8 arg0, s32 arg1)` with `u8 *home = &arg0;` (address-taken makes IDO read the byte from the stack, lbu 0x23) and `(s32)*home` compares, `*(s32*)((s8*)D_80256DE4 + *home*0xB4 + 0x88) = arg1`. Remaining: frame is 0x18, target 0x20 (arg homes at 0x20/0x24, spill of (s32)arg0 at 0x1C reloaded after the first fault_assert call). Tried: `s32 sp1C = (s32)*home;` inside the first if (no change, 408), and a function-scope `s32 sp1C` assigned in the first if and compared in the second (835, worse: the reloads land wrong). Next step: keep the 408 base, add one 4-byte local that is live across the first call (e.g. the value stored before fault_assert and reloaded for the second compare) so the frame becomes 0x20 and the first branch becomes bnez at 0x4c; the `lbu $v1,0x23` reload should be the compare operand.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689616.993564,
+  "score_before": 412,
+  "score_after": 408,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:709f0a3b6a0af3365537c7694f48cf6d88b566ed25f07d5578ca8b42397dfaa5"
+ },
+ {
+  "function": "func_80201C00",
+  "text": "Still unmatched; best 408 (rev 491650e245151ab7bcd6). Tried this session: a local `s32 sp1C = (s32)*home` before the first check (worse, 598 range); extra `s32 *home2=&arg1` local (408, no change); `s32 pad[2]` unused (408, no change); `s32 sp1C[2]` filled from arg1 (compile error/no change). Frame stays 0x18 against target 0x20 in all variants, so the extra 8 bytes of stack are not being produced by any unused or trivially-used local. Target stores arg0 at 0x20 and arg1 at 0x24 (caller-side homes), spills v1 to 0x1C, and reads lbu 0x23. Next step: find a local that is live across the first fault_assert call (so it occupies 0x1C) while keeping `u8` address-taken home; e.g. store (s32)*home into a local used after both fault_assert calls, not before.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697810.0670688,
+  "score_before": 408,
+  "score_after": 408,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:709f0a3b6a0af3365537c7694f48cf6d88b566ed25f07d5578ca8b42397dfaa5"
+ },
+ {
+  "function": "func_80201C00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 408 (rev 491650e245151ab7bcd6). Remaining: frame 0x18 vs target 0x20 (arg homes at 0x20/0x24; the (s32)arg0 spill at 0x1C reloaded after the first fault_assert). Next step: try an s32 home local declared after the arg copy, so IDO allocates the extra 8 bytes of stack.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780857.0846632,
+  "score_before": 408,
+  "score_after": 408
+ },
+ {
+  "function": "func_80201C00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity nearly used. No compile on this claim. Best 408 (rev 491650e245151ab7bcd6) stands. Next step: try the s32 home local declared after the arg copy so IDO allocates the extra 8 bytes of frame (target 0x20, ours 0x18).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806523.727347,
+  "score_before": 408,
+  "score_after": 408
+ },
+ {
+  "function": "func_80201C00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). Saved best 408 (rev 491650e245151ab7bcd6); remaining diff is the frame (0x18 vs target 0x20; arg homes at 0x20/0x24, the (s32)arg0 spill at 0x1C reloaded after the first fault_assert). Next step: declare an s32 home local after the arg copy so IDO allocates the extra 8 bytes of stack.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807431.499001,
+  "score_before": 408,
+  "score_after": 408
+ },
+ {
+  "function": "func_80201C00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 408 at rev 491650e245151ab7bcd6 stands. Remaining diff is the frame: target 0x20, ours 0x18 (arg homes at 0x20/0x24; the (s32)arg0 spill at 0x1C is reloaded after the first fault_assert). Next step: declare an s32 home local after the arg copy so IDO allocates the extra 8 bytes of stack.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828742.883301,
+  "score_before": 408,
+  "score_after": 408
+ },
+ {
+  "function": "func_80201C00",
+  "text": "Tried this session (all worse than saved 408 at rev 491650e245151ab7bcd6): (a) adding unused pad locals (s32 pad; / s32 pad[2];) - no change, unused locals are dropped; (b) s32 home = *p copy then compares (rev 171901672e0f7f44cfed) score 945: target loads lbu 0x23 first, ours emits spill/reload 0x1C twice and wrong branch order; (c) plain (s32)arg0 compares with no home pointer (rev 84d06060519b3cc74e54) score 1415: IDO uses andi $v1,$a0,0xff and reads arg0 from $a0 not the 0x23 stack home. Target structure: frame 0x20, sw a0->0x20, sw a1->0x24, lbu v1,0x23(sp) before first compare, v1 spilled to 0x1C across the first fault_assert and reloaded; later arg0 reloaded via lbu 0x23 for the index. Remaining diff is frame size 0x18 vs 0x20 and spill/reload placement. Next step: on the saved 408 revision, try a local `s32 x;` assigned from *home right after the `u8 *home` line and used in the first compare and the index, so the spill lands at 0x1C, and check whether frame grows to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835358.051612,
+  "score_before": 408,
+  "score_after": 408,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:709f0a3b6a0af3365537c7694f48cf6d88b566ed25f07d5578ca8b42397dfaa5"
+ },
+ {
+  "function": "func_80201C00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 408 at rev 491650e245151ab7bcd6 stands. Remaining diff is the frame: target 0x20, ours 0x18 (arg homes at 0x20/0x24; the (s32)arg0 spill at 0x1C is reloaded after the first fault_assert). Next step per the previous handoff: declare an s32 home local after the arg copy so the frame grows to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839872.220263,
+  "score_before": 408,
+  "score_after": 408
+ },
+ {
+  "function": "func_80201C00",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1530 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2214 under its own settings (the saved C: 408); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796997318.060971,
+  "score_before": 408,
+  "score_after": 1530
+ },
+ {
+  "function": "func_80201C00",
+  "text": "Frame now matches (0x20, arg homes 0x20/0x24, spill at 0x1C). Key: `u8 *home = &arg0; s32 idx; s32 n = gNumEmitters; idx = *home; if (idx >= n) ...` (score 55). Remaining diff is only register allocation: target uses v0 for gNumEmitters (lui/lhu $v0) and v1 for idx (lbu $v1,0x23); ours puts n in v1 and idx in a3. Tried and worse or equal: swapping declaration order, u16 n, (s32) casts, `if (n <= idx)`, `s32 idx = *home` first (62), try_local_repairs families (entry_parameter_clobber, wide_local_to_halfword, etc.). Next step: try idx declared as u8/u16 typed local or reading gNumEmitters through a temp declared before home, to flip which virtual reg gets v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797001479.4297862,
+  "score_before": 369,
+  "score_after": 55,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:709f0a3b6a0af3365537c7694f48cf6d88b566ed25f07d5578ca8b42397dfaa5"
+ },
+ {
+  "function": "func_80201C00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; claim released unchanged. Saved best 55 (the handoff's `u8 *home = &arg0` form) stands; the frame matches. Only residual is register allocation: target uses v0 for gNumEmitters (lui/lhu $v0) and v1 for idx (lbu $v1,0x23); ours puts n in v1 and idx in a3. Next step: from the saved best, try the ido-7.1 -O1 profile via try_compiler (the machine draft scored 1530 there) or add a u8 idx declared before n.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797006816.099506,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_80201C00",
+  "text": "Session check: saved best 55 (rev 93a3c7a6c108f7d43b43) rechecked. Local families tried: entry_parameter_clobber (155), unused_parameter_insert (4063), relational_operand_mirror and if_body_unbrace (both 55, no change); two compile errors. Residual is register allocation only: target gNumEmitters in v0 and idx in v1, ours in v1/a3. Next step: try declaring n before idx with the load written as `s32 n = (u16) gNumEmitters;` in a separate statement, or move the idx load into the if test, and check the lbu target register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015049.7788959,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_80201C00",
+  "text": "Not matched. Saved best 55 (rev 93a3c7a6c108f7d43b43) stands. This session: declaring `s32 n;` before `s32 idx;` with `n = gNumEmitters;` as a separate statement scored 58 (frame becomes 0x28 vs target 0x20, gNumEmitters register still v1 not v0). Keep the saved form. Next step: from the saved 55 source, keep the frame at 0x20 (remove one of the fault_assert string-pointer temporaries or fold the (s32*) casts) and then attack the v0/v1 swap for n and idx.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797029575.9087842,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:709f0a3b6a0af3365537c7694f48cf6d88b566ed25f07d5578ca8b42397dfaa5"
+ },
+ {
+  "function": "func_80201C00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 55 (93a3c7a6c108f7d43b43) kept. Residual is register allocation: target holds gNumEmitters in v0 and idx in v1, ours in v1/a3. Next step: from the saved 55 source, declare idx before n and load gNumEmitters inline in the first comparison, so the compare register lands in v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035091.156922,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_80201C00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Saved best 55 at rev 93a3c7a6c108f7d43b43 stands. Residual: register allocation (target holds gNumEmitters in v0, idx in v1; ours v1/a3) and frame 0x20 vs ours 0x28 when n is a separate local. Next step: from the saved 55 source, remove one fault_assert string temporary or fold the (s32*) casts so the frame stays 0x20, then retest register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036296.910626,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_80201C00",
+  "text": "Saved best stays 55 (rev 93a3c7a6c108f7d43b43). This session, from it: idx declared inline (s32 idx = *home) with n first: 425; u16 n: 58; s32 n; n=...: 55; (s32)*home cast: 55. Dropping the n local (compare gNumEmitters directly): 62 (stack slot moves 0x1c->0x18). Residual: target loads gNumEmitters into $v0 (lui v0; lhu v0) and idx into $v1 (lbu v1,0x23(sp)); ours puts gNumEmitters in v1 and idx in a3. Next step: try declaring the loads so that the lbu of the arg comes after the gNumEmitters load in source order, e.g. read arg0 into idx after n but with idx declared before n.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075534.686763,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:709f0a3b6a0af3365537c7694f48cf6d88b566ed25f07d5578ca8b42397dfaa5"
+ },
+ {
+  "function": "func_80201C00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best stays 55 at rev 93a3c7a6c108f7d43b43. Residual: register allocation (target gNumEmitters in v0, idx in v1; ours v1/a3) and frame 0x20 vs ours 0x28 when n is a separate local. Next step: from the saved 55 source, remove one fault_assert string temporary or fold the (s32) cast into the comparison, then check whether the frame drops to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083205.584388,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_80201C00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget); releasing unworked. Saved best 55 (rev 93a3c7a6c108f7d43b43) stands. Residual: register allocation (target gNumEmitters in v0, idx in v1; ours v1/a3) and frame 0x20 vs 0x28 when n is a separate local. Next step: from the saved 55 source, fold the fault_assert string temporaries and the (s32) cast of gNumEmitters, and test a version without the n local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084137.72481,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_80201C00",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1530 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2214 under its own settings (the saved C: 55); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797101332.849665,
+  "score_before": 55,
+  "score_after": 1530
+ },
+ {
+  "function": "func_80201C00",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1530 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2214 under its own settings (the saved C: 2); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797103890.280125,
+  "score_before": 2,
+  "score_after": 1530
  }
 ]
