@@ -9858,14 +9858,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3179ff2279ba6716f34f18c35f6780a4e58cd60be8ad75f4c5f534297dbe4ea2"
  },
  {
-  "function": "func_8022B5E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth. Machine draft does not compile (undeclared D_80254030 extern/ repair-artifact temps); the body is 64-bit (long long) assembly built with __ll_lshift calls and sign-extension tricks (lbu bytes assembled into a s64 at sp+0x38/0x3C, recursive call to itself on the non-negative path with sp+0x28 buffer). Needs a clean long long rewrite of the byte-assembly (big-endian load of arg1 bytes with shifts) before scoring. Next step: write the s64 accumulation as u64 with explicit shifts and compile once to see the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796650562.378096,
-  "score_before": 2582,
-  "score_after": 2582
- },
- {
   "function": "func_802001AC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth. Variadic-style function (va_arg walking over arg1..arg3 with 8-byte alignment via ((p+7)&~7)+8 and f64 loads, switch on type codes 1/2/4/8 with a default fault call to func_80231A24(D_80251BA8)). Machine draft does not compile (undeclared D_80256D70, D_80251BA8 externs need to be typed; leftover __repair_home0 hack). Next step: declare the two data externs as char arrays, rewrite the switch without the do-while/if(1) artifacts, and compare the 4 case blocks' stack-pointer alignment arithmetic against the target before scoring.",
   "by": "api-claude-haiku-5-5-20",
@@ -20321,14 +20313,6 @@
   "score_after": 422
  },
  {
-  "function": "func_8022B5E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. Body is 64-bit arithmetic (s64 assembled from bytes, __ll_lshift calls, recursive call on the non-negative path). The draft does not compile (undeclared D_80254030, repair temps). Next step: write it with a plain s64 local and explicit shifts, first getting the byte-loading structure compiling, then check the recursive call and sign-extension order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695357.264149,
-  "score_before": 2532,
-  "score_after": 2532
- },
- {
   "function": "func_802001AC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. Variadic-style va_arg walker (args from arg1 onward, 8-byte alignment, f64 loads, switch on type codes 1/2/4/8, default fault call with D_80251BA8). The draft does not compile (undeclared D_80256D70, D_80251BA8 are declared as char[] at the top but the draft still has repair junk). Next step: rewrite the switch cleanly with a single s32 cursor and explicit alignment expressions, then compile to see the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -27717,15 +27701,6 @@
   "created_at": 1796787835.669672,
   "score_before": 419,
   "score_after": 419
- },
- {
-  "function": "func_8022B5E0",
-  "text": "Not matched. Plain u64 rewrite (loop over arg1 bytes, big-endian, recursive call on non-RAM path via func_8022B460) compiles once a `extern s32 D_80254030;` is declared, but scores 6848: the target is not a loop. It builds the value in stages: separate `if (arg1>=2)`, `if (3U<=arg1)`, `if (arg1>=5)` blocks, each calling __ll_lshift with the partial sp38 (lo/hi words at sp38[0]/[1], stack 0x38/0x3C), and the frame is 0x40 with s0/s1/s2 saved. Next step: keep the staged structure from the saved best (2532) and fix the stack layout first (frame 0x40, locals at 0x38/0x3C, sp28 buffer at 0x28), then the s1=arg0 / s0=arg1 register assignment.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796787869.931073,
-  "score_before": 5473,
-  "score_after": 5473,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c51eda13cd59d5035dd7e16329979cbfc50abe06c2659f29bb6a7f78c0cdfc36"
  },
  {
   "function": "func_802001AC",
@@ -36419,14 +36394,6 @@
   "created_at": 1796814511.7537038,
   "score_before": 419,
   "score_after": 419
- },
- {
-  "function": "func_8022B5E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The draft does not compile as is (undeclared D_80254030 and repair temps). Target is 64-bit byte assembly with __ll_lshift calls and a recursive call on the non-negative path; see the earlier handoff notes. Next step: write it with a plain s64 local and explicit shifts, first getting the byte-loading structure to compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814518.354537,
-  "score_before": 2532,
-  "score_after": 2532
  },
  {
   "function": "func_802001AC",
@@ -48290,5 +48257,128 @@
   "created_at": 1797089252.003414,
   "score_before": 115,
   "score_after": 115
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth. Machine draft does not compile (undeclared D_80254030 extern/ repair-artifact temps); the body is 64-bit (long long) assembly built with __ll_lshift calls and sign-extension tricks (lbu bytes assembled into a s64 at sp+0x38/0x3C, recursive call to itself on the non-negative path with sp+0x28 buffer). Needs a clean long long rewrite of the byte-assembly (big-endian load of arg1 bytes with shifts) before scoring. Next step: write the s64 accumulation as u64 with explicit shifts and compile once to see the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796650562.378096,
+  "score_before": 2582,
+  "score_after": 2582
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. Body is 64-bit arithmetic (s64 assembled from bytes, __ll_lshift calls, recursive call on the non-negative path). The draft does not compile (undeclared D_80254030, repair temps). Next step: write it with a plain s64 local and explicit shifts, first getting the byte-loading structure compiling, then check the recursive call and sign-extension order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695357.264149,
+  "score_before": 2532,
+  "score_after": 2532
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "Not matched. Plain u64 rewrite (loop over arg1 bytes, big-endian, recursive call on non-RAM path via func_8022B460) compiles once a `extern s32 D_80254030;` is declared, but scores 6848: the target is not a loop. It builds the value in stages: separate `if (arg1>=2)`, `if (3U<=arg1)`, `if (arg1>=5)` blocks, each calling __ll_lshift with the partial sp38 (lo/hi words at sp38[0]/[1], stack 0x38/0x3C), and the frame is 0x40 with s0/s1/s2 saved. Next step: keep the staged structure from the saved best (2532) and fix the stack layout first (frame 0x40, locals at 0x38/0x3C, sp28 buffer at 0x28), then the s1=arg0 / s0=arg1 register assignment.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796787869.931073,
+  "score_before": 5473,
+  "score_after": 5473,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c51eda13cd59d5035dd7e16329979cbfc50abe06c2659f29bb6a7f78c0cdfc36"
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The draft does not compile as is (undeclared D_80254030 and repair temps). Target is 64-bit byte assembly with __ll_lshift calls and a recursive call on the non-negative path; see the earlier handoff notes. Next step: write it with a plain s64 local and explicit shifts, first getting the byte-loading structure to compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814518.354537,
+  "score_before": 2532,
+  "score_after": 2532
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session context allowance nearly used. The current candidate does not compile (undeclared D_80254030 use before the extern takes effect in the judge, plus repair temps). Next step: restore the saved best (5473, plain u64 rewrite) and declare `extern s32 D_80254030;` at file top, then rewrite the body as staged blocks (arg1>=2, 3U<=arg1, arg1>=5), each calling __ll_lshift on the partial sp38 value, instead of a loop. Target is not a loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842997.9311402,
+  "score_before": 2532,
+  "score_after": 2532
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session context nearly used. The current candidate does not compile (D_80254030 is used before its extern takes effect in the judge; repair temps are malformed). Restore the saved best (5473, plain u64 rewrite) and declare extern s32 D_80254030 at file top. Target is a 64-bit byte-assembly routine with __ll_lshift calls and a recursive call on the non-negative path. Next step: write it with a plain s64 local and explicit shifts, then judge once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854579.792326,
+  "score_before": 2532,
+  "score_after": 2532
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). The current candidate (rev 4781411a314f99bed481) does not compile: it uses D_80254030 before the extern takes effect and has malformed repair temps (temp_t7 / __repair_branch_temp_t7_0). Next step: restore the saved best (score 2532 on this candidate; saved plain u64 rewrite was 5473 per earlier notes, so check get_candidate(base=\"saved_best\") first), declare `extern s32 D_80254030;` at file top, and rewrite the body as staged blocks with plain u64 shifts (__ll_lshift) for the 64-bit byte assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869515.7869298,
+  "score_before": 2532,
+  "score_after": 2532
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session allowance nearly used. The current candidate (rev 4781411a314f99bed481) does not compile: it uses the extern D_80254030 before its declaration takes effect and has malformed repair temps (temp_t7 / __repair_branch_temp_t7_0). Next step: restore saved_best (plain u64 rewrite), declare extern s32 D_80254030 at file top, compile once, then read the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009382.859539,
+  "score_before": 2532,
+  "score_after": 2532
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). The current candidate (rev 27a01256a4edf209be10) does not compile: it uses &D_80254030 / sMemReadInvalidSizeMsg before the extern takes effect and has malformed repair temps (__repair_branch_temp_t7_0). Next step: restore saved_best (plain u64 rewrite, score 2532) with get_candidate(base=\"saved_best\"), declare the message as a proper extern, and remove the repair temps.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018838.6738381,
+  "score_before": 2532,
+  "score_after": 2532
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked to a match; releasing for session capacity without a compile. The current candidate (rev 27a01256a4edf209be10) does not compile: it uses &sMemReadInvalidSizeMsg before the extern is declared in effect, and it has malformed repair temps (__repair_branch_temp_t7_0 and temp_t7 are used before being set). Next step: restore saved_best (the plain u64 rewrite, historical 2532) with get_candidate(base=\"saved_best\"), then compile it once. Target is a 64-bit read helper: arg1 must be 1, 2, 4 or 8 else an error message; arg0 with bit 31 set reads bytes through the pointer and assembles a u64 via __ll_lshift; else it recurses on a stack copy. Check the byte-assembly order against get_assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019985.497517,
+  "score_before": 2532,
+  "score_after": 2532
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). Current candidate (rev 27a01256a4edf209be10) does not compile: malformed repair temps (__repair_branch_temp_t7_0 used before set), extern sMemReadInvalidSizeMsg used as &, and __ll_lshift declared with no args but called with 4/3 args. Next step: restore saved_best (plain u64 rewrite, historical 2532) with get_candidate(base=\"saved_best\"), then fix the __ll_lshift prototype to match the 64-bit shift helper's arguments and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030731.4776452,
+  "score_before": 2532,
+  "score_after": 2532
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "Saved_best draft (rev 27a01256a4edf209be10) does not compile (undefined repair temps, __ll_lshift declared with no args). A clean loop-based u64 rewrite (rev 056ee781eba6499c6763) compiles but scores 6368: target is fully unrolled per size (1/2/4/8) and builds the u64 with __ll_lshift(hi,lo,0,shift) calls (a0/a1 = hi/lo, a2 = 0, a3 = shift) plus a recursive func_8022B5E0(sp28,arg1) call on the non-0x80000000 path with func_8022B460(sp28,arg0,arg1) before it. Frame is 0x40 (sp38 at 0x38/0x3C, sp28 at 0x28, saved s0/s1/ra at 0x14/0x18/0x1c). Next step: write the size-specific branches explicitly (if arg1>=2, >=3, >=5 ... with the __ll_lshift calls in the observed order) and declare __ll_lshift as u64 __ll_lshift(u32,u32,u32,u32) so the 4-argument calls compile; keep sp38 as two s32 words to match the 0x38/0x3C stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797037741.8832572,
+  "score_before": 5473,
+  "score_after": 5473,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c51eda13cd59d5035dd7e16329979cbfc50abe06c2659f29bb6a7f78c0cdfc36"
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile made. Current rev 27a01256a4edf209be10 does not compile (undefined repair temps, __ll_lshift declared with no args but called with 4 args, extern used as &). A clean loop-based u64 rewrite (rev 056ee781eba6499c6763) compiles but scores 6368; target is unrolled per size (1/2/4/8) and builds u64 via __ll_lshift(hi,lo,0,shift) plus a recursive func_8022B5E0 call. Next step: start from get_candidate(base=\"saved_best\") (plain u64 version, 2532 or better), declare __ll_lshift with a 4-arg prototype, and unroll the size cases.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797038659.411979,
+  "score_before": 2532,
+  "score_after": 2532
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "Compiling C now at score 85 (99.1%), rev d80799ef9d5a692bdaa1. Structure is right: u64 r; per-size big-endian read; every byte term is (u64)(s64)(s32)(...) to reproduce the sra-31 high-word terms; the else branch copies to char buf[16] via func_8022B460 and recurses. Remaining diff is only register allocation: target keeps arg1 in s0 and arg0 in s1; ours is swapped (sltiu/lbu use s1 for arg0). Tried: unused param, do-while wrapping, s64 r, extra temp, arg1>4 vs >=5, arg0<0 test, u8 *p local, arg0 reassigned from buf: all equal or worse (85 baseline retained, 107/550/435/192 worse). Next step: try declaring the u8 pointer as a local copy of arg0 placed before r, or restructure the size>=5 block to read arg0 bytes through a single s32 pointer variable, to swap the arg0/arg1 save registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077723.726339,
+  "score_before": 5473,
+  "score_after": 85,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c51eda13cd59d5035dd7e16329979cbfc50abe06c2659f29bb6a7f78c0cdfc36"
+ },
+ {
+  "function": "func_8022B5E0",
+  "text": "Best stays 85 at rev d80799ef9d5a692bdaa1 (near match; all diffs are register allocation). Target has s0=arg1 (size) and s1=arg0 (addr); ours has them swapped. Tried this session: try_local_repairs 6 trials (unused_parameter insert 730/629, literal/temp/arity variants 85\u201387); compile_variants with `u32 sz = arg1;` local (107) and a self-assign (85). Next step: reshape the recursion/else branch so arg1 is live across the first call before arg0 (e.g. read arg1 into a local at the top before the invalid-size check), then judge with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089055.174626,
+  "score_before": 85,
+  "score_after": 85
  }
 ]
