@@ -7496,14 +7496,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
  },
  {
-  "function": "func_80228758",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Machine draft is a loop over 0x20-byte records at D_80275A44 (flag byte at +1 set to 1, bytes/floats set at +0,+4,+8,+C,+0x10,+0x14,+0x18), D_80275A30 incremented, calls func_80228894(index), then func_80231C58(index, D_80253D60, &D_80280BFE) on fall-through and returns 0xFFFF. Start from the draft; check the record stride with the target's sll.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796613903.0504289,
-  "score_before": 605,
-  "score_after": 605
- },
- {
   "function": "func_8022A784",
   "text": "Looks like an ortho-matrix builder: arg0 is an f32 matrix (byte offsets 0..0x38, stores of 2*arg5/(arg2-arg1), (arg2+arg1)/(arg2-arg1), (arg4+arg3)/(arg4-arg3), -(arg6+arg5)/(arg6-arg5), -(2*arg5*arg6)/(arg6-arg5), -1.0f at 0x2C, zeros elsewhere). Array-indexed rewrite (f32 *arg0, arg0[k]) scored 1680: it emits a separate mtc1 $zero per zero store, so the original was written with the zero stores grouped differently. Next step: start from the m2c draft (scored better) and keep the zero stores as `arg0[...] = 0.0f` only where the target reloads $f0, checking the order against the target's stores (0x0,0x14,0x20,0x24,0x28,0x3C,0x2C,0x1C,0x34,0xC,0x30,0x8,0x18,0x10,0x38,0x4) with mismatch:N focus.",
   "by": "api-claude-haiku-5-5-20",
@@ -18290,15 +18282,6 @@
   "score_after": 30
  },
  {
-  "function": "func_80228758",
-  "text": "Best 430 at rev e4195fe39cc3b74e5699: clean loop form `count = D_80280BFE; if ((s32)count > 0) do { rec = D_80275A44 + (i<<5); if (rec[1]==0) {...; func_80228894(i); D_80275A30++; return i;} i++; } while (i < (s32)count); func_80231C58(i, D_80253D60, &D_80280BFE); return 0xFFFF;`, with D_80275A44 declared as u8*. Remaining diff: the compiler CSEs the &D_80280BFE address with the first load (lui a2 + lhu (a2)), while target does lui v1 / lhu %lo(D_80280BFE)(v1) and rebuilds lui a2/addiu a2 only before the call. Loop compare is slt a0,v1 with v1 = count (good). Tried: (u16*) cast on the call arg (430), extra dummy statements (432 worse). Next step: find a source form where the call's address argument is not hoisted with the count load (e.g. pass a separately-declared pointer, or move the count load so the address is materialized after the loop).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689077.948748,
-  "score_before": 747,
-  "score_after": 430,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ddd558fbd960bc2186af229014d29a07284b1c5c0a90dca50cabc7d1d377db32"
- },
- {
   "function": "func_8022A784",
   "text": "Best 1011 (79%) at rev 0e8b2c789ef5848660a3: m2c-style void *arg0 with f32 args; no frame. Target: leaf, no frame; arg1 spilled to 4(sp), arg3 to 0xC(sp), arg4 0x10, arg5 0x14, arg6 0x18 (args a1..a3 are int-register float bits; a2 moved by mtc1 to fa1). Target store order: [0],0x14,0x20,0x24,0x2C(-1, via lui at/mtc1),0x28, then zeros (0x3C,0x34,0x30,0x1C,0x18,0x10,0xC,0x8,0x4 with one mtc1 $zero,$fv0), 0x38 last. The 0x38 term uses fv0 (2*arg5) BEFORE the zero is materialized in fv0. Attempts: moving 0x20 after 0x14 and 0x2C before 0x28 gives 2100; computing t38 early gives 2105; zeros in target order gives frame (f20 callee-saved zero, 2848). Remaining diff is register and reload-slot choice in the 0x20/0x24/0x28 block. Next step: keep the 1011 statement order but hoist the -(arg6*t2)/d term so fv0 is dead before the zero stores, or split the zero stores so one zero temp is used.",
   "by": "api-claude-haiku-5-5-20",
@@ -25840,14 +25823,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:324907f9dd1b5b0bd1883a746341f569d6d61fac7e1e077b448006e7be13fe5a"
- },
- {
-  "function": "func_80228758",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget); no compile on this claim. Saved best 430 at rev e4195fe39cc3b74e5699 stands (clean count-local loop form per prior handoff). Next step: from that revision, check whether the compiler CSEs &D_80280BFE with the first load; try reading the count via a separate pointer so the final call's address is re-materialised.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780567.066096,
-  "score_before": 430,
-  "score_after": 430
  },
  {
   "function": "func_8022A784",
@@ -33494,15 +33469,6 @@
   "created_at": 1796805794.185632,
   "score_before": 30,
   "score_after": 30
- },
- {
-  "function": "func_80228758",
-  "text": "Best 430 at rev 7ca325fb8a5ddc692c50 (loop form with count local, lui/addiu for D_80280BFE). Remaining diff: target loads count as `lui $v1,%hi(D_80280BFE); lhu $v1,%lo(...)($v1)` (address folded into the load), keeps loop compare as `slt $at,$a0,$v1; bnel $at`, and recomputes `lui $a2`/`addiu $a2` only for the func_80231C58 call at the end. Candidate instead hoists the address into $a2 and uses `lhu ($a2)`, and turns the loop compare into `bnel $a0,$v1`. Tried (all 430 or worse): (u16*) cast on call arg, (u8*)&D_80280BFE+0, &D_80280BFE+0, *(u16*)&D_80280BFE for the load, count assigned before i=0, `while(1)` + break, `i != count` loop, `0 < count`, (s32)0xFFFF return. Worse: 1540 for a restructured loop with break. Next step: try a form where the loop compare is not foldable to bne (e.g. compare against a separately loaded count of a different type, or for-loop with i declared u32 cast), and try a call-site address that IDO cannot CSE with the top-level load (e.g. call through a helper pointer local).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805833.413922,
-  "score_before": 430,
-  "score_after": 430,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ddd558fbd960bc2186af229014d29a07284b1c5c0a90dca50cabc7d1d377db32"
  },
  {
   "function": "func_802380B0",
@@ -48430,5 +48396,147 @@
   "created_at": 1797082424.48736,
   "score_before": 122,
   "score_after": 122
+ },
+ {
+  "function": "func_80228758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Machine draft is a loop over 0x20-byte records at D_80275A44 (flag byte at +1 set to 1, bytes/floats set at +0,+4,+8,+C,+0x10,+0x14,+0x18), D_80275A30 incremented, calls func_80228894(index), then func_80231C58(index, D_80253D60, &D_80280BFE) on fall-through and returns 0xFFFF. Start from the draft; check the record stride with the target's sll.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796613903.0504289,
+  "score_before": 605,
+  "score_after": 605
+ },
+ {
+  "function": "func_80228758",
+  "text": "Best 430 at rev e4195fe39cc3b74e5699: clean loop form `count = D_80280BFE; if ((s32)count > 0) do { rec = D_80275A44 + (i<<5); if (rec[1]==0) {...; func_80228894(i); D_80275A30++; return i;} i++; } while (i < (s32)count); func_80231C58(i, D_80253D60, &D_80280BFE); return 0xFFFF;`, with D_80275A44 declared as u8*. Remaining diff: the compiler CSEs the &D_80280BFE address with the first load (lui a2 + lhu (a2)), while target does lui v1 / lhu %lo(D_80280BFE)(v1) and rebuilds lui a2/addiu a2 only before the call. Loop compare is slt a0,v1 with v1 = count (good). Tried: (u16*) cast on the call arg (430), extra dummy statements (432 worse). Next step: find a source form where the call's address argument is not hoisted with the count load (e.g. pass a separately-declared pointer, or move the count load so the address is materialized after the loop).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689077.948748,
+  "score_before": 747,
+  "score_after": 430,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ddd558fbd960bc2186af229014d29a07284b1c5c0a90dca50cabc7d1d377db32"
+ },
+ {
+  "function": "func_80228758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget); no compile on this claim. Saved best 430 at rev e4195fe39cc3b74e5699 stands (clean count-local loop form per prior handoff). Next step: from that revision, check whether the compiler CSEs &D_80280BFE with the first load; try reading the count via a separate pointer so the final call's address is re-materialised.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780567.066096,
+  "score_before": 430,
+  "score_after": 430
+ },
+ {
+  "function": "func_80228758",
+  "text": "Best 430 at rev 7ca325fb8a5ddc692c50 (loop form with count local, lui/addiu for D_80280BFE). Remaining diff: target loads count as `lui $v1,%hi(D_80280BFE); lhu $v1,%lo(...)($v1)` (address folded into the load), keeps loop compare as `slt $at,$a0,$v1; bnel $at`, and recomputes `lui $a2`/`addiu $a2` only for the func_80231C58 call at the end. Candidate instead hoists the address into $a2 and uses `lhu ($a2)`, and turns the loop compare into `bnel $a0,$v1`. Tried (all 430 or worse): (u16*) cast on call arg, (u8*)&D_80280BFE+0, &D_80280BFE+0, *(u16*)&D_80280BFE for the load, count assigned before i=0, `while(1)` + break, `i != count` loop, `0 < count`, (s32)0xFFFF return. Worse: 1540 for a restructured loop with break. Next step: try a form where the loop compare is not foldable to bne (e.g. compare against a separately loaded count of a different type, or for-loop with i declared u32 cast), and try a call-site address that IDO cannot CSE with the top-level load (e.g. call through a helper pointer local).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805833.413922,
+  "score_before": 430,
+  "score_after": 430,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ddd558fbd960bc2186af229014d29a07284b1c5c0a90dca50cabc7d1d377db32"
+ },
+ {
+  "function": "func_80228758",
+  "text": "Not matched. Saved best 430 (rev 3886bc57c2ade94c5e82, same as 7ca325fb8a5ddc692c50). Diff: the count load is folded in the target (lui v1,%hi(D_80280BFE); lhu v1,%lo(v1)) but IDO CSEs &D_80280BFE into $a2 (lui a2 / addiu a2 / lhu (a2)), which is then reused for the func_80231C58 tail. The loop test is also different: target uses slt at,a0,v1 with count kept in v1; ours emits bnel a0,v1 (i != count). Tried this session: count as u16 (430), (s32) cast on the loop test (430), u16 i (1474), 0 < count (430). Next step: make the tail use a fresh &D_80280BFE in a separate block, or read the count with a cast through a different global type (e.g. s16) so the address is not shared; the slt-vs-bne difference suggests the loop bound type should be signed 16-bit.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828560.228247,
+  "score_before": 430,
+  "score_after": 430,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ddd558fbd960bc2186af229014d29a07284b1c5c0a90dca50cabc7d1d377db32"
+ },
+ {
+  "function": "func_80228758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget). Saved best 430 (rev 3886bc57c2ade94c5e82) stays. Remaining diff: target loads count as lui v1 + lhu %lo(v1) with the address folded in, and keeps the loop compare as slt at,a0,v1 with bnel; candidate CSEs &D_80280BFE into a2. Next step: avoid the count local so the load is a direct global read in the loop bound, then try_local_repairs on the best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796992675.50526,
+  "score_before": 430,
+  "score_after": 430
+ },
+ {
+  "function": "func_80228758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 430 (rev 3886bc57c2ade94c5e82) stays. Next step (from prior handoff): avoid the count local so the lhu is a direct global load folded as lui v1,%hi + lhu %lo(v1); check that the loop compare becomes slt at,a0,v1 with bnel.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796995725.058233,
+  "score_before": 430,
+  "score_after": 430
+ },
+ {
+  "function": "func_80228758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Saved best 430 (rev 3886bc57c2ade94c5e82) stays. Next step: from that best, remove the count local so the lhu is a direct global load (lui v1,%hi + lhu %lo(v1)), and check that the loop compare becomes slt at,a0,v1 with bnel; the candidate currently CSEs &D_80280BFE into a2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797001181.247713,
+  "score_before": 315,
+  "score_after": 315
+ },
+ {
+  "function": "func_80228758",
+  "text": "Not matched. Best now 315 at rev 455588525faa19a773f3 (clean loop: count local, `if (gRecordPoolCapacity > 0)`, do/while with i++ before `while (i < count)`, `return i` after func_80228894 + gActiveLightCount += 1; stores as in target). Remaining diff: target loads the count as `lui $v1,%hi(gRecordPoolCapacity); lhu $v1,%lo(...)($v1)` (address folded into lhu), but IDO CSEs &gRecordPoolCapacity with the final call's `&gRecordPoolCapacity` argument, so we get `lui $a2; addiu $a2; lhu $v1,($a2)`, shifting branch offsets and the loop-compare registers. Tried (no gain): u16 count, `(u16*)&` / `(s32*)&` / `(u16*)((s8*)&..+0)` casts of the final argument (315/430/315), reordering count/i init, `count > 0` vs `gRecordPoolCapacity > 0` (430 vs 315 with the latter), extra store `gRecordPoolCapacity = count`, local-step/late-constant/relational-mirror repairs (worse or equal). Next step: find a source form where the final call's global address is not CSE-able with the earlier load (e.g. pass the address through a helper/extern alias of a different declared type, or reload via a separate pointer declared `u16 *capPtr = &gRecordPoolCapacity;` after the loop only).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797006506.815917,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ddd558fbd960bc2186af229014d29a07284b1c5c0a90dca50cabc7d1d377db32"
+ },
+ {
+  "function": "func_80228758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Shown draft is not the best. Saved best 315 (rev 455588525faa19a773f3) stands. Remaining diff: target loads the count directly as lui v1,%hi(gRecordPoolCapacity) + lhu %lo(v1), but IDO CSEs the address with the count local. Next step: from the saved best, drop the count local so the lhu is a direct global load and check the loop compare becomes slt against v1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014969.297654,
+  "score_before": 315,
+  "score_after": 315
+ },
+ {
+  "function": "func_80228758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 315 at 455588525faa19a773f3. Remaining diff: target loads the count as lui v1,%hi(gRecordPoolCapacity) + lhu %lo(v1) with the address folded into the load, but IDO CSEs the address with the count local. Next step: from the saved best, drop the count local so the lhu address folds.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015924.331464,
+  "score_before": 315,
+  "score_after": 315
+ },
+ {
+  "function": "func_80228758",
+  "text": "Not matched. Saved best 315 (rev 58ad151a8f7bd17b5cde, plain form with no count local: `i = 0; if (gRecordPoolCapacity > 0) { do {...; i++;} while (i < gRecordPoolCapacity); }`). Remaining diff: target loads the count once as `lui $v1,%hi(gRecordPoolCapacity); lhu $v1,%lo($v1)` (address folded into the load), but IDO CSEs &gRecordPoolCapacity with the final func_80231C58 argument, so ours emits `lui $a2; addiu $a2; lhu $v1,($a2)`. Tried, no better: (u16*) / (s32*) casts on the final &gRecordPoolCapacity arg (315); explicit `count` local declared at top (430, loop test becomes bnel a0,v1 instead of slt). Next step: find a way to keep the final call's address from CSE-ing with the first load (e.g., take the final address before the loop, or make the final call's pointer come from a separate lui by using a different typed extern for the call arg), from the saved 315 source.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797029503.16743,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ddd558fbd960bc2186af229014d29a07284b1c5c0a90dca50cabc7d1d377db32"
+ },
+ {
+  "function": "func_80228758",
+  "text": "Best stays 315 (plain form, rev dcf840c9f8660ce4952a). Remaining diff: target loads gRecordPoolCapacity as lui $v1,%hi + lhu %lo($v1) (address folded), ours CSEs &gRecordPoolCapacity with the final func_80231C58 argument (lui $a2 + addiu + lhu ($a2)). Tried this session: casting the final argument via (s8 *) (315, same), goto-based exit label (compile error, label placement). Next step: avoid taking the address in the final call by passing a different pointer, e.g. move the func_80231C58 call into a separate static-like path or declare a local `u16 *cap = &gRecordPoolCapacity;` used only in that call, so IDO schedules the address after the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035053.748987,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ddd558fbd960bc2186af229014d29a07284b1c5c0a90dca50cabc7d1d377db32"
+ },
+ {
+  "function": "func_80228758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Best stays 315 at rev 58ad151a8f7bd17b5cde / dcf840c9f8660ce4952a. Remaining diff: target loads gRecordPoolCapacity once as lui $v1,%hi + lhu %lo($v1) (address folded), ours CSEs its address with the final func_80231C58 argument (lui $a2 + addiu + lhu). Next step: pass &gRecordPoolCapacity via a separate expression (e.g. a local pointer declared after the loop) so the address is not shared.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036269.099185,
+  "score_before": 315,
+  "score_after": 315
+ },
+ {
+  "function": "func_80228758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget). Saved best 315 (rev dcf840c9f8660ce4952a, plain form) stands. Remaining diff: target folds &gRecordPoolCapacity into lui $v1 + lhu %lo($v1); ours CSEs that address with the final func_80231C58 argument (lui $a2 + addiu + lhu). Next step: keep the final call's &gRecordPoolCapacity as a separate expression (not the same local) so the first load keeps its own lui/lhu pair.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075370.624078,
+  "score_before": 315,
+  "score_after": 315
+ },
+ {
+  "function": "func_80228758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile on this claim. Saved best 315 (rev dcf840c9f8660ce4952a, or 58ad151a8f7bd17b5cde) stands. Remaining diff: the target loads gRecordPoolCapacity once as lui $v1,%hi + lhu %lo($v1), with the address folded. Ours CSEs that address with the final func_80231C58 argument (lui $a2 + addiu + lhu). Next step: pass &gRecordPoolCapacity to func_80231C58 through a separate local pointer declared after the loop, so the final call's address is not CSE'd with the loaded count.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083104.9047701,
+  "score_before": 315,
+  "score_after": 315
+ },
+ {
+  "function": "func_80228758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile on this claim, ending the session on effort budget. Saved best 315 (rev dcf840c9f8660ce4952a) stands. Remaining diff per earlier handoff: target folds &gRecordPoolCapacity into lui $v1 + lhu %lo($v1); the C CSEs that address with the final func_80231C58 argument (lui $a2 + addiu + lhu). Next step: keep the final call's &gRecordPoolCapacity as a separate expression so the load is hoisted into the loop-bound read.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084072.276906,
+  "score_before": 315,
+  "score_after": 315
  }
 ]

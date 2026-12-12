@@ -1,19 +1,21 @@
 s32 func_80228894(s32);
 s32 func_80231C58(s32, s32 *, u16 *);
-extern s32 D_80275A30;
-extern u8 *D_80275A44;
-extern u16 D_80280BFE;
-extern char D_80253D60[];
+extern s32 gActiveLightCount;
+extern u8 *gRecordPool32;
+extern u16 gRecordPoolCapacity;
+extern char sLightNlsrcsName[];
 s32 func_80228758(void)
 {
-    s32 i;
+    s32 i ; s32 once_0 ;
     s32 count;
     u8 *rec;
-    i = 0;
-    count = D_80280BFE;
-    if (count > 0) {
+    u16 *__base_gRecordPoolCapacity;
+
+    __base_gRecordPoolCapacity = &gRecordPoolCapacity;
+    /*__repair_loop_weight*/do {do { i = 0; } while (0);} while (0);
+    if ((count = (*__base_gRecordPoolCapacity)) > 0) {
         do {
-            rec = D_80275A44 + (i << 5);
+            rec = gRecordPool32 + (i << 5);
             if (rec[1] == 0) {
                 rec[1] = 1;
                 rec[0] = 1;
@@ -24,12 +26,14 @@ s32 func_80228758(void)
                 *(f32 *)(rec + 0x10) = 0.0f;
                 *(f32 *)(rec + 0x14) = 0.0f;
                 func_80228894(i);
-                D_80275A30 += 1;
+                gActiveLightCount += 1;
                 return i;
             }
+join_0:
             i++;
+        do { once_0 = 0; } while (0); if (once_0) goto join_0;
         } while (i < count);
     }
-    func_80231C58(i, D_80253D60, &D_80280BFE);
+    func_80231C58(i, sLightNlsrcsName, __base_gRecordPoolCapacity);
     return 0xFFFF;
 }
