@@ -5077,15 +5077,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
  },
  {
-  "function": "func_802E54E4",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 400 (30 insns, 2 diffs). First call uses `or $a1,$zero,$zero` (move) which matches; 2nd and 3rd calls (after 0x368/0x458 loads) want `addiu $a1,$zero,0`. Tried: fn-pointer second-arg types u8/s16/void*, (s32)0, 0x0U, extra `s32 z=0` local: all still 400 (move). Next step: find a source shape that makes the later zero args an addiu (e.g. separate statements, or a different callee signature for those two calls).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796605120.374568,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eac89c36b34887e5deb0a7aaab47784cffa6978a26d0bb73405118e2785ec0b"
- },
- {
   "function": "func_802CBF18",
   "text": "Target has a 4-entry jump table (sltiu $at,$t6,4; lbu not lb; table D_803427E4 with entries case2->func_80305904, case3->func_80288DE4, case1->func_8029C4F4(...,0x28), case0->func_80307D64 fallthrough to return). Plain switch with 4 cases (0..3) and u8 arg gives compare chain (score 1645). Adding a dummy `case 4: default:` (switch_empty_case repair) produces a jump table (score 160), but sltiu becomes 5 and the table gets 5 entries (ROM has 4; 5th word differs). Unresolved: a way to get IDO to emit a jump table with bound 4. Next step: try the case order/return variants with a non-empty default or a separate `default:` after case 4 handled by a distinct label, or check other switch-jump-table functions in the same unit for the idiom.",
   "by": "api-claude-haiku-5-5-20",
@@ -16599,15 +16590,6 @@
   "score_after": 225
  },
  {
-  "function": "func_802E54E4",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 400. Target: first call `or $a1,$zero,$zero` (matches move-from-zero form), 2nd/3rd calls `addiu $a1,$zero,0`. Tried this session: (s32)0.0f and (s32)(s8)0 for calls 2/3 (400), 3-arg fn-ptr types (compile error, arg count), try_local_repairs families entry_parameter_clobber/inline_two_use_ptr_temp/forwarded_call_contracts/m2c_value_temporaries_readback (all 400). Next step: find a source shape where calls 2/3 get a constant (not a zero-register copy) while call 1 keeps the copy, e.g. differing fn-pointer type for call 1 only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677105.283772,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eac89c36b34887e5deb0a7aaab47784cffa6978a26d0bb73405118e2785ec0b"
- },
- {
   "function": "func_802CBF18",
   "text": "Best 150 (revision 883fe530898cde2b2bdc). Target: sltiu $at,$t6,4 + jump table with 4 used entries (0x803427E4: 7c,68,48,58) and a 5th entry 0x802CC018 that lies outside this function. Ours: with `case 4: default:` table is 5 entries (5th = return label bf84) and sltiu 5 -> 150. Tried: plain `default:` with cases 0..3 (no case 4), with case 0 fallthrough or separate return -> compare chain (1645). `case 4` before default: 150. case 5+default: not better. try_local_repairs target_constant: no untried repairs. Next step: find a way to get IDO to emit range 0..3 with a table: maybe the default label should be a separate case value outside the table range (e.g. case 0x100 or a large label) so the table has 4 entries; or check whether the original's case 4 target is a separate function-end label.",
   "by": "api-claude-haiku-5-5-20",
@@ -24396,15 +24378,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
  },
  {
-  "function": "func_802E54E4",
-  "text": "Not matched, score 400 (2 diffs). Clean C (rev 8d66d8ce5a7d645c7c53): three calls through function pointers with (void*, s32)0 args. Call 1 (lw 0x1A0 -> jalr 0xAC, a0=lh 0xA8+arg0) matches with `or $a1,$zero,$zero`; calls 2 and 3 (lw 0x368/0x458 -> jalr 0x54, a0=lh 0x50+arg0+0x2B8/0x3A8) need `addiu $a1,$zero,0`. Tried: (s16)0, (u8)0, 0.0f (f32 arg), (s32)0, extra zero local: all still give move in calls 2/3. Next step: find a source shape where the constant zero for calls 2/3 is a literal li (e.g. pass different pointer-typed expression or a separate prototype per call with a1 typed as a non-zero-CSE'd value).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774193.903861,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eac89c36b34887e5deb0a7aaab47784cffa6978a26d0bb73405118e2785ec0b"
- },
- {
   "function": "func_802CBF18",
   "text": "Not matched, best 150 (rev 883fe530898cde2b2bdc). Target: lbu t6,0x1b(a0); sltiu at,t6,4; beqz to .L802CBF84 (return); table D_803427E4 with exactly 4 words (case0->+0x64 call 80307D64 then return, case1->+0x50 call 8029C4F4(,0x28), case2->+0x30 call 80305904, case3->+0x40 call 80288DE4). Our 4-case switch gives a beq chain (1645); adding case 4/default gives 5-entry table (sltiu 5, 150). Tried this session: removing phantom line, default-only, case0 with return instead of fallthrough, switch((s32)t), u32 t, split case4/default, try_local_repairs families (arg rename, unused f32 param, static inline helpers, goto return, case 4/5 default): none beat 150. Next step: find a switch shape where IDO emits a 4-entry table (maybe the jump table is shared with an adjacent switch; check D_803427F4 entries 80 2c c0 18 which belong to another function's table).",
   "by": "api-claude-haiku-5-5-20",
@@ -25735,14 +25708,6 @@
   "created_at": 1796778890.244752,
   "score_before": 225,
   "score_after": 225
- },
- {
-  "function": "func_802E54E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile. Start from the saved best (revision 714fcd93a86d035af4bd, score 400 with the 0.0f form; the clean-C revision 8d66d8ce5a7d645c7c53 scored 100 per the prior handoff, check which is current). Prior handoff: call 1 (jalr 0xAC) matches with `or $a1,$zero,$zero`; calls 2 and 3 (jalr 0x54) need `addiu $a1,$zero,0`. Tried without success: (s16)0, (u8)0, 0.0f, (s32)0, extra zero local, (s32)0.0f, (s32)(s8)0. Next step: give calls 2/3 a different callee prototype (e.g. the second arg as s16 or u16 typed through a cast on the function-pointer type) so IDO emits the addiu-from-zero form, and keep call 1 as the plain s32 zero.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796778897.165397,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "func_802D0C40",
@@ -32345,14 +32310,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
  },
  {
-  "function": "func_802E54E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for capacity. Saved best per the prior handoff is 100 (clean C rev 8d66d8ce5a7d645c7c53, calls 2 and 3 need addiu $a1,$zero,0 rather than the or/move the 0.0f form gives). Next step: check get_candidate(base=saved_best) to confirm the 100 revision, then keep the (void*, s32)0 arguments for calls 2 and 3 only and leave call 1 as is.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801072.067085,
-  "score_before": 100,
-  "score_after": 100
- },
- {
   "function": "func_802CBF18",
   "text": "Tried wrapping the 4-case switch in if (t < 4) (rev 30db708efa2ba15e31a4): 2015, worse than saved best 150 (rev 883fe530898cde2b2bdc). The compiler emits slti/beql and a beq chain, not the jump table. Still open: the target needs a jump table of exactly 4 words with sltiu $at,$t6,4 (the 5-entry table from case 4/default gives sltiu 5). Next step: try a switch on a non-u8 local (s32 t = arg0[0x1B] or unsigned) with cases 0..3 plus a default that returns, and check whether IDO's table threshold changes; also try adding the empty `case 4:` label with the default folded in a different order.",
   "by": "api-claude-haiku-5-5-20",
@@ -32658,15 +32615,6 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
- },
- {
-  "function": "func_802E54E4",
-  "text": "Not matched. Best kept: saved_best (rev 714fcd93a86d035af4bd, m2c form with 0.0f in calls 2 and 3, recorded score 100). Clean form (rev 4d6e6e225b2ae5ce1ea1: calls via ((void (*)(void*, s32))(*(void**)((s8*)p+0x54)))(..., 0), scored 400): the only remaining diffs are the 2 instructions `addiu $a1,$zero,0` (target, calls 2 and 3) vs `move $a1,$zero` (ours). Tried in this session, all 400: (s32)(s16)0, (u8)0, (u32)0 casts; (void*)0 is a compile error. Call 1 (jalr 0xAC) already matches with move. Next step: find a spelling that yields li/addiu for a zero s32 argument in calls 2 and 3 only (e.g. a float-typed 0.0f on the 0x54 callee whose arg slot is f32 in the saved_best form, or a zero-valued non-literal such as a local s32 set to 0 before the calls).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802065.457671,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eac89c36b34887e5deb0a7aaab47784cffa6978a26d0bb73405118e2785ec0b"
  },
  {
   "function": "func_802CBF18",
@@ -48051,5 +47999,66 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
+ },
+ {
+  "function": "func_802E54E4",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 400 (30 insns, 2 diffs). First call uses `or $a1,$zero,$zero` (move) which matches; 2nd and 3rd calls (after 0x368/0x458 loads) want `addiu $a1,$zero,0`. Tried: fn-pointer second-arg types u8/s16/void*, (s32)0, 0x0U, extra `s32 z=0` local: all still 400 (move). Next step: find a source shape that makes the later zero args an addiu (e.g. separate statements, or a different callee signature for those two calls).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796605120.374568,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eac89c36b34887e5deb0a7aaab47784cffa6978a26d0bb73405118e2785ec0b"
+ },
+ {
+  "function": "func_802E54E4",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 400. Target: first call `or $a1,$zero,$zero` (matches move-from-zero form), 2nd/3rd calls `addiu $a1,$zero,0`. Tried this session: (s32)0.0f and (s32)(s8)0 for calls 2/3 (400), 3-arg fn-ptr types (compile error, arg count), try_local_repairs families entry_parameter_clobber/inline_two_use_ptr_temp/forwarded_call_contracts/m2c_value_temporaries_readback (all 400). Next step: find a source shape where calls 2/3 get a constant (not a zero-register copy) while call 1 keeps the copy, e.g. differing fn-pointer type for call 1 only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677105.283772,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eac89c36b34887e5deb0a7aaab47784cffa6978a26d0bb73405118e2785ec0b"
+ },
+ {
+  "function": "func_802E54E4",
+  "text": "Not matched, score 400 (2 diffs). Clean C (rev 8d66d8ce5a7d645c7c53): three calls through function pointers with (void*, s32)0 args. Call 1 (lw 0x1A0 -> jalr 0xAC, a0=lh 0xA8+arg0) matches with `or $a1,$zero,$zero`; calls 2 and 3 (lw 0x368/0x458 -> jalr 0x54, a0=lh 0x50+arg0+0x2B8/0x3A8) need `addiu $a1,$zero,0`. Tried: (s16)0, (u8)0, 0.0f (f32 arg), (s32)0, extra zero local: all still give move in calls 2/3. Next step: find a source shape where the constant zero for calls 2/3 is a literal li (e.g. pass different pointer-typed expression or a separate prototype per call with a1 typed as a non-zero-CSE'd value).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774193.903861,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eac89c36b34887e5deb0a7aaab47784cffa6978a26d0bb73405118e2785ec0b"
+ },
+ {
+  "function": "func_802E54E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile. Start from the saved best (revision 714fcd93a86d035af4bd, score 400 with the 0.0f form; the clean-C revision 8d66d8ce5a7d645c7c53 scored 100 per the prior handoff, check which is current). Prior handoff: call 1 (jalr 0xAC) matches with `or $a1,$zero,$zero`; calls 2 and 3 (jalr 0x54) need `addiu $a1,$zero,0`. Tried without success: (s16)0, (u8)0, 0.0f, (s32)0, extra zero local, (s32)0.0f, (s32)(s8)0. Next step: give calls 2/3 a different callee prototype (e.g. the second arg as s16 or u16 typed through a cast on the function-pointer type) so IDO emits the addiu-from-zero form, and keep call 1 as the plain s32 zero.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778897.165397,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_802E54E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for capacity. Saved best per the prior handoff is 100 (clean C rev 8d66d8ce5a7d645c7c53, calls 2 and 3 need addiu $a1,$zero,0 rather than the or/move the 0.0f form gives). Next step: check get_candidate(base=saved_best) to confirm the 100 revision, then keep the (void*, s32)0 arguments for calls 2 and 3 only and leave call 1 as is.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801072.067085,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_802E54E4",
+  "text": "Not matched. Best kept: saved_best (rev 714fcd93a86d035af4bd, m2c form with 0.0f in calls 2 and 3, recorded score 100). Clean form (rev 4d6e6e225b2ae5ce1ea1: calls via ((void (*)(void*, s32))(*(void**)((s8*)p+0x54)))(..., 0), scored 400): the only remaining diffs are the 2 instructions `addiu $a1,$zero,0` (target, calls 2 and 3) vs `move $a1,$zero` (ours). Tried in this session, all 400: (s32)(s16)0, (u8)0, (u32)0 casts; (void*)0 is a compile error. Call 1 (jalr 0xAC) already matches with move. Next step: find a spelling that yields li/addiu for a zero s32 argument in calls 2 and 3 only (e.g. a float-typed 0.0f on the 0x54 callee whose arg slot is f32 in the saved_best form, or a zero-valued non-literal such as a local s32 set to 0 before the calls).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802065.457671,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eac89c36b34887e5deb0a7aaab47784cffa6978a26d0bb73405118e2785ec0b"
+ },
+ {
+  "function": "func_802E54E4",
+  "text": "Not matched. Calls: jalr 0xAC with (arg0+off, a1=0) -> target uses `or $a1,$zero,$zero` for call 1 (2-arg cast (void*,void*) with (void*)0 matches call 1). Calls 2 and 3 (jalr 0x54 on 0x368 / 0x458 objects) need `addiu $a1,$zero,0`; every integer-0 form tried ((s32)0, (u8)0, (s16)0, 0U, (void*)0) still emits `move $a1,$zero` (score 400). The 0.0f form gives or/move too. Saved best by score is the m2c draft rev 714fcd93 (score 100). Next step: find what makes IDO load the constant with addiu for calls 2/3 only (try a zero from a separate s16/s8 local variable, or a constant expression like (0*arg0)-free forms, or `0x0` in the first call's position with the arg order swapped).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827102.122474,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eac89c36b34887e5deb0a7aaab47784cffa6978a26d0bb73405118e2785ec0b"
  }
 ]
