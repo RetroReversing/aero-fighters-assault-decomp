@@ -5370,14 +5370,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eb4ac6545e26c70241a7bace37da7edf33c0db70d94b41394f49ea8c4c5183b"
  },
  {
-  "function": "func_802CF450",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending session for context budget. Current draft is m2c output with a bad __repair_rows goto hack and a __base pointer; start from a clean version: f32 arg0/arg1, extern f32 D_80342A24/A28/A2C/A30, two wrap-around loops (add/subtract A2C until in range), then a final select of +/-A2C. Handoff note above says ido-5.3 gave a 995 score vs 2320 for the saved C; try that compiler first (try_compiler) before editing source.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796609191.319121,
-  "score_before": 965,
-  "score_after": 965
- },
- {
   "function": "func_802D9670",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending session for context budget. Draft has fence-temp junk; clean up to: if (arg1 > 10.0f) { call func_802C5364 on (arg0+0x740) and func_802C53E8 on it, then a loop over arg0+0x284 with step 0x194 for 0x4BC bytes calling the same two functions; sp58 is filled by the vtable call at 0x64 of *(arg0+0x1A0). Check the frame and the 0.0f argument first.",
   "by": "api-claude-haiku-5-5-20",
@@ -6408,14 +6400,6 @@
   "created_at": 1796473953.111568,
   "score_before": 995,
   "score_after": 470
- },
- {
-  "function": "func_802CF450",
-  "text": "Profile probe: this saved C scores 995 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 2320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473954.572234,
-  "score_before": 2320,
-  "score_after": 995
  },
  {
   "function": "func_80244F84",
@@ -13393,14 +13377,6 @@
   "score_after": 735
  },
  {
-  "function": "func_802CF450",
-  "text": "Profile probe: this saved C scores 995 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796661994.0612,
-  "score_before": 2320,
-  "score_after": 995
- },
- {
   "function": "__osPackRequestData",
   "text": "Profile probe: this saved C scores 4705 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 6092 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14143,14 +14119,6 @@
   "created_at": 1796661943.18157,
   "score_before": 910,
   "score_after": 735
- },
- {
-  "function": "func_802CF450",
-  "text": "Profile probe: this saved C scores 995 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796661994.0612,
-  "score_before": 2320,
-  "score_after": 995
  },
  {
   "function": "__osPackRequestData",
@@ -17545,15 +17513,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4519ce4b291f8a7c1dbc6e32b13cfef150dbf2220217331e5436fb4e1c94ad4c"
- },
- {
-  "function": "func_802CF450",
-  "text": "Structure is now clear from asm: normalize-angle wrap. Constants: D_80342A24 = lower-to-upper threshold (pi-like, compared as 'D24 < x'), D28 = first subtraction (used only in the first block), D2C = step (+/- loops), D30 = -pi lower bound. Target flow: if (D24<a0){do a0-=D28 while(D24<a0)}; if(a0<D30){do a0+=D2C while(a0<D30)}; if(D24<a1){do a1-=D2C while(D24<a1)}; if(a1<D30){do a1+=D2C while(a1<D30)}; fv0=a1-a0; fv1 = fv0 (if D24>=fv0 and fv0>=D30), fv0-D2C if D24<fv0, fv0+D2C if fv0<D30; return fv1. Best clean C (score 2250, rev 5fea920a12363b61d371): the plain version with extern globals. Diffs: (1) target caches D24 in f16 and D30 in f20 (callee-saved, frame 0x10 with sdc1 f20) across whole function, D2C in f18 reloaded only at section 2; my version reloads globals per use and copies arg1 into a callee-saved reg (extra mov.s f20,f14). Locals for lim/lo (rev 845531e28d2450eee3da) made it worse (3130). Untested next steps: (a) make arg1 not copied by writing the second block with a separate local for arg1 (e.g. f32 t = arg1 used only after), (b) declare step/lo as locals after the first if so IDO loads them at section 2, (c) try ido-5.3 via try_compiler (note: a prior probe scored 995 with ido-5.3 for an older source; may be worth checking the current clean C there). Saved best (895) is from an older source and is not reproduced here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796682446.496201,
-  "score_before": 2360,
-  "score_after": 2250,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0abd86c3ef0c213812d211b481c9075d350ad33bb5010267f88545a974e3fbb0"
  },
  {
   "function": "func_802D9670",
@@ -21080,14 +21039,6 @@
   "score_after": 430
  },
  {
-  "function": "func_802CF450",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). No compile this claim. Structure per previous handoff: normalize-angle wrap loops on D_80342A24 (threshold), D28 (first subtraction), D2C (step), D30 (-pi lower bound). Best candidate is the clean C in the brief (score 2250 under own profile; 895 under ido-5.3 per earlier probe). Next step: check the target loop order for arg1 vs arg0 and whether the first block uses D28 only once; try ido-5.3 with try_compiler on the clean C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696965.6848269,
-  "score_before": 895,
-  "score_after": 895
- },
- {
   "function": "func_802AEDD4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). No compile this claim. Inherit saved best (score 490). Same shape as func_802AED6C. Next step: try the nested form with t = arg0 + 0x4E3C declared before the if, returning it from the arg1==2 branch, and check the branch targets against the target's beq layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -21910,15 +21861,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4519ce4b291f8a7c1dbc6e32b13cfef150dbf2220217331e5436fb4e1c94ad4c"
  },
  {
-  "function": "func_802CF450",
-  "text": "Best = 2250 (saved, rev 512ba31004bce56765c8 = the clean C with D_80342A2x read directly). Target keeps D_80342A30 in callee-saved $f20 (sdc1 $f20,8($sp) with a 0x10 frame) and loads D24/D2C/D30 into f16/f18/f20 once, so IDO must see a live value across the loops. Tried: ido-5.3 twin (2065, worse under this profile); local-constant copies lo/wrap/step/hi (2376, frame becomes -8 with no f20 save). Next step: write the variables so a 4th float is live across the loops (e.g. keep arg1 or hi as a named f32 local declared before the loops) to force the f20 save and a 0x10 frame, then fix the bc1fl/bc1tl branch-likely shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765487.961282,
-  "score_before": 2250,
-  "score_after": 2250,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0abd86c3ef0c213812d211b481c9075d350ad33bb5010267f88545a974e3fbb0"
- },
- {
   "function": "func_802AEDD4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session allowance nearly used). Inherited saved best 305/490 per prior handoffs. Next step: follow the earlier handoff: check the beq branch targets against the target layout and try the nested form with t = arg0 + 0x4E3C declared before the if, returning it from the arg1==2 branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -22207,14 +22149,6 @@
   "score_before": 305,
   "score_after": 305,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
- },
- {
-  "function": "func_802CF450",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session context budget nearly used. Start from saved best (2250, rev 512ba31004bce56765c8); keep D_80342A30 live in f20 as the handoff says.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766425.6305149,
-  "score_before": 895,
-  "score_after": 895
  },
  {
   "function": "func_80223E48",
@@ -25041,15 +24975,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4519ce4b291f8a7c1dbc6e32b13cfef150dbf2220217331e5436fb4e1c94ad4c"
- },
- {
-  "function": "func_802CF450",
-  "text": "Not matched. Best now 790 (rev f5ada320df5279a4e183, rechecked; the 2250 clean-C baseline is worse). Current C: step/lo locals (step=D_80342A2C, lo=D_80342A30 hoisted after the first loop). Remaining diff: target keeps D24 in f16, D28/D2C in f18, D30 in f20 (saved via sdc1 $f20,8($sp), frame 0x10); ours uses f0/f2/f14 and emits an extra `mov.s $f20,$f14` at entry (arg1 copied into a callee-saved reg). Tried this claim: try_local_repairs (6 families: entry_parameter_clobber, loop_params_entry_copy, global_update_weight_split, loop_ref_weight_fence, scalar_extern_run_array, else_if_head_invert): best stays 790; arg0/arg1 shadow copies 1600-2165; extern array form 2165. Next step: force an f20 callee-saved live value for lo (e.g. keep lo live across the second and third loops and the final compare) so IDO saves fs0 and the register numbering matches; or accept as hard.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796776702.573161,
-  "score_before": 2250,
-  "score_after": 790,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0abd86c3ef0c213812d211b481c9075d350ad33bb5010267f88545a974e3fbb0"
  },
  {
   "function": "func_802E8AB0",
@@ -32320,14 +32245,6 @@
   "score_after": 20
  },
  {
-  "function": "func_802CF450",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly spent). Best 790 at f5ada320df5279a4e183 (rechecked). Residual: target keeps D24 in f16, D28/D2C in f18, D30 in f20 (saved with sdc1 $f20,8($sp), frame 0x10); ours uses f0/f2/f14 and emits an extra mov.s $f20,$f14 at entry. Next step: hold lo (D_80342A30) in a callee-saved fp register by declaring it before the first loop, and load the 0x2C constant only once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802270.979198,
-  "score_before": 790,
-  "score_after": 790
- },
- {
   "function": "func_802E8AB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly spent). Best 700 at 99f4ee50796f61b264c4 (rechecked). Structure: mtx f32[16] at sp+0x38, sp34/sp30 s32 outs of func_802CEF48, mode at sp+0x2C (uninitialised on default path), func_802AB26C(D_8033E63C, arg1, mtx, mode). Target tests v==2 first via beq into a block that sets mode=2; then a beqz/beq chain for 0,1,3,0x10 into a mode=1 block; v==0x1A is a beql whose delay slot sets mode=1. Next step: rewrite the if-chain as a switch-free sequence mirroring that branch order (v==2 first, then the 0/1/3/0x10/0x1A chain with the last one using a flag), keeping the declaration order mtx, sp34, sp30, mode, v.",
   "by": "api-claude-haiku-5-5-20",
@@ -32588,15 +32505,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4519ce4b291f8a7c1dbc6e32b13cfef150dbf2220217331e5436fb4e1c94ad4c"
- },
- {
-  "function": "func_802CF450",
-  "text": "Not matched; saved best stays 790 (rev f5ada320df5279a4e183). Tried hoisting D_80342A24 into a local 'zero' at the top (rev ab6e6c75747279e09bfe): score 1745, worse. The target puts D24 in f16 first, lo (D_80342A30) in callee-saved $fs0 kept live across all loops, step in $f22/$f20-ish saved via sdc1 $f20,8($sp) with frame 0x10; ours emits an extra mov.s $f20,$f14 at entry from copying arg1. Next step: write the C so arg1 is not kept live in a callee-saved reg (e.g. process arg1 after step/lo are loaded so step lives in a saved reg), or try try_local_repairs on the 790 baseline with split_scalar_lifetime.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803440.204135,
-  "score_before": 790,
-  "score_after": 790,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0abd86c3ef0c213812d211b481c9075d350ad33bb5010267f88545a974e3fbb0"
  },
  {
   "function": "func_802E8AB0",
@@ -32920,14 +32828,6 @@
   "created_at": 1796804474.900373,
   "score_before": 430,
   "score_after": 430
- },
- {
-  "function": "func_802CF450",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; context budget nearly used, no compile made. Saved best 790 at f5ada320df5279a4e183. Residuals per prior handoff: target keeps D_80342A24 in f16, D28/D2C in f18, D30 (lo) in callee-saved $f20 saved with sdc1 $f20,8($sp) (frame 0x10); ours uses f0/f2/f14 and emits an extra mov.s $f20,$f14 at entry. Next step: hold lo (D_80342A30) in a callee-saved fp local declared before the loops, and compare the frame with the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804490.139796,
-  "score_before": 790,
-  "score_after": 790
  },
  {
   "function": "func_802E8AB0",
@@ -48706,5 +48606,139 @@
   "score_before": 885,
   "score_after": 885,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fb5d5cf5aa543e454c0d1f0a0bc389f6420055888770fde0b689e09c241471"
+ },
+ {
+  "function": "func_802CF450",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending session for context budget. Current draft is m2c output with a bad __repair_rows goto hack and a __base pointer; start from a clean version: f32 arg0/arg1, extern f32 D_80342A24/A28/A2C/A30, two wrap-around loops (add/subtract A2C until in range), then a final select of +/-A2C. Handoff note above says ido-5.3 gave a 995 score vs 2320 for the saved C; try that compiler first (try_compiler) before editing source.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796609191.319121,
+  "score_before": 965,
+  "score_after": 965
+ },
+ {
+  "function": "func_802CF450",
+  "text": "Profile probe: this saved C scores 995 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 2320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473954.572234,
+  "score_before": 2320,
+  "score_after": 995
+ },
+ {
+  "function": "func_802CF450",
+  "text": "Profile probe: this saved C scores 995 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796661994.0612,
+  "score_before": 2320,
+  "score_after": 995
+ },
+ {
+  "function": "func_802CF450",
+  "text": "Profile probe: this saved C scores 995 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796661994.0612,
+  "score_before": 2320,
+  "score_after": 995
+ },
+ {
+  "function": "func_802CF450",
+  "text": "Structure is now clear from asm: normalize-angle wrap. Constants: D_80342A24 = lower-to-upper threshold (pi-like, compared as 'D24 < x'), D28 = first subtraction (used only in the first block), D2C = step (+/- loops), D30 = -pi lower bound. Target flow: if (D24<a0){do a0-=D28 while(D24<a0)}; if(a0<D30){do a0+=D2C while(a0<D30)}; if(D24<a1){do a1-=D2C while(D24<a1)}; if(a1<D30){do a1+=D2C while(a1<D30)}; fv0=a1-a0; fv1 = fv0 (if D24>=fv0 and fv0>=D30), fv0-D2C if D24<fv0, fv0+D2C if fv0<D30; return fv1. Best clean C (score 2250, rev 5fea920a12363b61d371): the plain version with extern globals. Diffs: (1) target caches D24 in f16 and D30 in f20 (callee-saved, frame 0x10 with sdc1 f20) across whole function, D2C in f18 reloaded only at section 2; my version reloads globals per use and copies arg1 into a callee-saved reg (extra mov.s f20,f14). Locals for lim/lo (rev 845531e28d2450eee3da) made it worse (3130). Untested next steps: (a) make arg1 not copied by writing the second block with a separate local for arg1 (e.g. f32 t = arg1 used only after), (b) declare step/lo as locals after the first if so IDO loads them at section 2, (c) try ido-5.3 via try_compiler (note: a prior probe scored 995 with ido-5.3 for an older source; may be worth checking the current clean C there). Saved best (895) is from an older source and is not reproduced here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796682446.496201,
+  "score_before": 2360,
+  "score_after": 2250,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0abd86c3ef0c213812d211b481c9075d350ad33bb5010267f88545a974e3fbb0"
+ },
+ {
+  "function": "func_802CF450",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). No compile this claim. Structure per previous handoff: normalize-angle wrap loops on D_80342A24 (threshold), D28 (first subtraction), D2C (step), D30 (-pi lower bound). Best candidate is the clean C in the brief (score 2250 under own profile; 895 under ido-5.3 per earlier probe). Next step: check the target loop order for arg1 vs arg0 and whether the first block uses D28 only once; try ido-5.3 with try_compiler on the clean C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696965.6848269,
+  "score_before": 895,
+  "score_after": 895
+ },
+ {
+  "function": "func_802CF450",
+  "text": "Best = 2250 (saved, rev 512ba31004bce56765c8 = the clean C with D_80342A2x read directly). Target keeps D_80342A30 in callee-saved $f20 (sdc1 $f20,8($sp) with a 0x10 frame) and loads D24/D2C/D30 into f16/f18/f20 once, so IDO must see a live value across the loops. Tried: ido-5.3 twin (2065, worse under this profile); local-constant copies lo/wrap/step/hi (2376, frame becomes -8 with no f20 save). Next step: write the variables so a 4th float is live across the loops (e.g. keep arg1 or hi as a named f32 local declared before the loops) to force the f20 save and a 0x10 frame, then fix the bc1fl/bc1tl branch-likely shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765487.961282,
+  "score_before": 2250,
+  "score_after": 2250,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0abd86c3ef0c213812d211b481c9075d350ad33bb5010267f88545a974e3fbb0"
+ },
+ {
+  "function": "func_802CF450",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session context budget nearly used. Start from saved best (2250, rev 512ba31004bce56765c8); keep D_80342A30 live in f20 as the handoff says.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766425.6305149,
+  "score_before": 895,
+  "score_after": 895
+ },
+ {
+  "function": "func_802CF450",
+  "text": "Not matched. Best now 790 (rev f5ada320df5279a4e183, rechecked; the 2250 clean-C baseline is worse). Current C: step/lo locals (step=D_80342A2C, lo=D_80342A30 hoisted after the first loop). Remaining diff: target keeps D24 in f16, D28/D2C in f18, D30 in f20 (saved via sdc1 $f20,8($sp), frame 0x10); ours uses f0/f2/f14 and emits an extra `mov.s $f20,$f14` at entry (arg1 copied into a callee-saved reg). Tried this claim: try_local_repairs (6 families: entry_parameter_clobber, loop_params_entry_copy, global_update_weight_split, loop_ref_weight_fence, scalar_extern_run_array, else_if_head_invert): best stays 790; arg0/arg1 shadow copies 1600-2165; extern array form 2165. Next step: force an f20 callee-saved live value for lo (e.g. keep lo live across the second and third loops and the final compare) so IDO saves fs0 and the register numbering matches; or accept as hard.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776702.573161,
+  "score_before": 2250,
+  "score_after": 790,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0abd86c3ef0c213812d211b481c9075d350ad33bb5010267f88545a974e3fbb0"
+ },
+ {
+  "function": "func_802CF450",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly spent). Best 790 at f5ada320df5279a4e183 (rechecked). Residual: target keeps D24 in f16, D28/D2C in f18, D30 in f20 (saved with sdc1 $f20,8($sp), frame 0x10); ours uses f0/f2/f14 and emits an extra mov.s $f20,$f14 at entry. Next step: hold lo (D_80342A30) in a callee-saved fp register by declaring it before the first loop, and load the 0x2C constant only once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802270.979198,
+  "score_before": 790,
+  "score_after": 790
+ },
+ {
+  "function": "func_802CF450",
+  "text": "Not matched; saved best stays 790 (rev f5ada320df5279a4e183). Tried hoisting D_80342A24 into a local 'zero' at the top (rev ab6e6c75747279e09bfe): score 1745, worse. The target puts D24 in f16 first, lo (D_80342A30) in callee-saved $fs0 kept live across all loops, step in $f22/$f20-ish saved via sdc1 $f20,8($sp) with frame 0x10; ours emits an extra mov.s $f20,$f14 at entry from copying arg1. Next step: write the C so arg1 is not kept live in a callee-saved reg (e.g. process arg1 after step/lo are loaded so step lives in a saved reg), or try try_local_repairs on the 790 baseline with split_scalar_lifetime.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803440.204135,
+  "score_before": 790,
+  "score_after": 790,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0abd86c3ef0c213812d211b481c9075d350ad33bb5010267f88545a974e3fbb0"
+ },
+ {
+  "function": "func_802CF450",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; context budget nearly used, no compile made. Saved best 790 at f5ada320df5279a4e183. Residuals per prior handoff: target keeps D_80342A24 in f16, D28/D2C in f18, D30 (lo) in callee-saved $f20 saved with sdc1 $f20,8($sp) (frame 0x10); ours uses f0/f2/f14 and emits an extra mov.s $f20,$f14 at entry. Next step: hold lo (D_80342A30) in a callee-saved fp local declared before the loops, and compare the frame with the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804490.139796,
+  "score_before": 790,
+  "score_after": 790
+ },
+ {
+  "function": "func_802CF450",
+  "text": "Still 790 (rev 7b826781a290d53df41d; same as saved f5ada320). Tried this session: try_local_repairs 6 variants (arg0/arg1 copy locals 890/1600; arg0 += step do-while wrap 2090; D_80342A24 as array 2165; else-if inversion 1385; no-op wrap 790). None improved. Residual: target keeps D_80342A24 in $f16, D28/D2C in $f18, lo (D30) in callee-saved $f20 saved via sdc1 $f20,8($sp) with frame 0x10; ours uses $f0/$f2/$f14 and emits extra mov.s $f20,$f14 at entry. Next step: try forcing lo into a callee-saved register by making it live across an opaque point, or declare lo before step and try a local zero/const temp for D_80342A24 placed after the arg copies.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827570.815372,
+  "score_before": 790,
+  "score_after": 790,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0abd86c3ef0c213812d211b481c9075d350ad33bb5010267f88545a974e3fbb0"
+ },
+ {
+  "function": "func_802CF450",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly used. Saved best 790 at rev f5ada320df5279a4e183 stands. Next step: from the saved best, keep D_80342A24 in f16 and D28/D2C in f18 by making the second-stage constant comparisons use locals declared before the arithmetic; remove the extra mov.s $f20,$f14 at entry by declaring lo before step.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074745.3362072,
+  "score_before": 790,
+  "score_after": 790
+ },
+ {
+  "function": "func_802CF450",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget reached. Saved best 790 (rev f5ada320df5279a4e183) stands. Next step, from the saved best: keep D_80342A24 in $f16 and D28/D2C in $f18 by declaring the constant-compare locals before the arithmetic; the entry 'mov.s $f20,$f14' is an extra copy that may go away if lo is declared before arg1 is used.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081488.942797,
+  "score_before": 790,
+  "score_after": 790
+ },
+ {
+  "function": "func_802CF450",
+  "text": "Tried hoisting lo/step declarations before the first loop (rev b9b2ca62...): worse, 1685 vs saved 790. Target uses bc1f .L38 with the first compare as c.lt.s after the D_80342A24 load, and keeps arg1 path with mov.s $f20,$f14 avoided; ours loads D_80342A30/2C first. Saved best 790 (rev f5ada320) stands. Next step: restore saved_best and try writing the first if as `if (arg0 < D_80342A24)` style inverted compare (bc1f form) so the first branch is bc1f, keeping lo/step loaded after the first loop.\nhoisting lo=D_80342A30 and step=D_80342A2C loads before the first do-loop\nscore 1685 (worse than 790): loads reordered first, extra mov.s $f20,$f14 and bc1fl instead of bc1f",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082510.381446,
+  "score_before": 790,
+  "score_after": 790,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0abd86c3ef0c213812d211b481c9075d350ad33bb5010267f88545a974e3fbb0"
  }
 ]
