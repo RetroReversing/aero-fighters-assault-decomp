@@ -9483,15 +9483,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:45ae2dd2237e4c2df35d39cb78c6f88f3989e2390865f39da68ffdb4fb8be537"
  },
  {
-  "function": "func_80223108",
-  "text": "Key finding: copy_matrix(&sp28, arg0) fills a 12-word (0x30-byte) local at sp+0x28 (target lw/lwc1 use sp+0x28 as call arg), and sp58[0..2] are at 0x58..0x63 i.e. directly after that block (not overlapping). Target frame 0x68, ra at 0x14. Tried: sp28 as s32[12] + f32 sp58[3] with both declaration orders (decl sp58 first -> sp58 at 0x64, sp28 at 0x2c; sp28 first -> sp58 at 0x34, sp28 at 0x40; frame 0x70 both), f32 sp28[12], u8 sp28[48]: all 1186 or worse; best kept 531 (older candidate, frame 0x40). Also func_80222CBC call: target passes a0=sp+0x28 in the delay slot of jal func_80222CBC with f12=sp58[2]; the single-f32 prototype may be wrong (try func_80222CBC(&sp28-like pointer, f32) or two-arg prototype). Next step: find a declaration order giving sp28 at 0x28 and sp58 at 0x58 (maybe a 0x18..0x27 scalar local exists), and fix func_80222CBC's prototype to match the a0 pointer use.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796649006.957002,
-  "score_before": 531,
-  "score_after": 531,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:48a0d78c6e7cecd8e53d20df081d77628b3c5f43d53b6eff35b043aff0e024a2"
- },
- {
   "function": "func_8023A5D0",
   "text": "Clean rewrite of the loop (count s2, index s0, arg0 reloads, func_80245710(arg0+4, arg0+8, (arg0[0x5C]+i)&0xFFFF, &sp30), bitwise test on sp34 (u16 at 0x34) and sp30, *arg2=count, *arg1=arg0[0x50]) reaches 2990 with union m2c_initial_frame (frame becomes 0x90 because the 88-byte union dominates) and 3620 with separate sp30 s32 + sp34 u16 locals (frame 0x48). Target frame is 0x58 with ra at 0x24, s3 at 0x20, s2 0x1c, s1 0x18, s0 0x14, a1/a2 homes at 0x5c/0x60, sp30 at 0x30 and sp34 at 0x34 (a small 8-byte local pair). Saved best 2856 from another source is still the best. Next step: find a local shape that is exactly 8 bytes at 0x30 (e.g. a single s32 array of 2 holding sp30 and a u16 view, struct{s32 v; u16 h;} local) so the frame is 0x58; also check arg1/arg2 spill to 0x5c/0x60 (they are live across the calls).",
   "by": "api-claude-haiku-5-5-20",
@@ -19887,14 +19878,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:45ae2dd2237e4c2df35d39cb78c6f88f3989e2390865f39da68ffdb4fb8be537"
  },
  {
-  "function": "func_80223108",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on low effort setting. Saved C is messy (contains invalid cast chains and an unfinished do-while). Next step: rebuild from the asm with a clean loop; keep the copy_matrix(&sp28, arg0) 12-word local and check the sp58 frame offsets (target frame 0x68).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694682.356256,
-  "score_before": 511,
-  "score_after": 511
- },
- {
   "function": "func_8023A5D0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on low effort setting. Saved C is a messy m2c draft with a union frame; the inherited best is 2793 under ido-5.3. Next step: write a clean loop with s32 sp30 and u16 sp34 locals and check the frame against the target 0x58 with ra at 0x24.",
   "by": "api-claude-haiku-5-5-20",
@@ -27157,14 +27140,6 @@
   "created_at": 1796786749.213564,
   "score_before": 1224,
   "score_after": 1224
- },
- {
-  "function": "func_80223108",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget ended). Saved C is messy (invalid cast chains, unfinished do-while, undefined-global compile errors in the machine draft). Per the previous handoffs: target frame 0x68 with ra at 0x14; copy_matrix(&sp28, arg0) fills a 12-word block at sp+0x28; sp58[0..2] at 0x58..0x63. Next step: rebuild from asm with a clean do-while, keep the 12-word sp28 local, and fix the sp58 offsets via declaration order as the earlier note describes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796786772.9807732,
-  "score_before": 511,
-  "score_after": 511
  },
  {
   "function": "func_8023A5D0",
@@ -35750,15 +35725,6 @@
   "score_before": 1989,
   "score_after": 1989,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:45ae2dd2237e4c2df35d39cb78c6f88f3989e2390865f39da68ffdb4fb8be537"
- },
- {
-  "function": "func_80223108",
-  "text": "Clean rewrite now scores 222 (revision 0f96ef24be60a1d4cfe1): copy_matrix fills a 12-word block (f32 sp28[12]) and sp58[3] = mtx tail at 0x58..0x60 clamped against D_80253948/D_8025394C/D_80253950 with var_fv0 chosen by sp58[0]. Remaining diff is stack layout: ours sp28 at 0x2c, sp58 at 0x5c; target sp28 at 0x28, sp58 at 0x58 (frame 0x68, ra 0x14), so there is 4 bytes of extra space below sp28 in ours. Also scheduling: target loads D_80253948 into $f2 (lui/lwc1 %lo) before loading sp58[0] into $f12. Tried: sp28 declared first (362), sp58 first (222), adding an s32 pad[1] at start/middle/end (224/364). Next step: make the pad live above sp58 (e.g. a local used after sp58) or express the clamp with a comparison written as D_80253948 > sp58[0] to get the lwc1 ordering; saved best stays 0f96ef24be60a1d4cfe1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796813663.5615969,
-  "score_before": 511,
-  "score_after": 222,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:48a0d78c6e7cecd8e53d20df081d77628b3c5f43d53b6eff35b043aff0e024a2"
  },
  {
   "function": "func_8023A5D0",
@@ -48740,5 +48706,146 @@
   "score_before": 790,
   "score_after": 790,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0abd86c3ef0c213812d211b481c9075d350ad33bb5010267f88545a974e3fbb0"
+ },
+ {
+  "function": "func_80223108",
+  "text": "Key finding: copy_matrix(&sp28, arg0) fills a 12-word (0x30-byte) local at sp+0x28 (target lw/lwc1 use sp+0x28 as call arg), and sp58[0..2] are at 0x58..0x63 i.e. directly after that block (not overlapping). Target frame 0x68, ra at 0x14. Tried: sp28 as s32[12] + f32 sp58[3] with both declaration orders (decl sp58 first -> sp58 at 0x64, sp28 at 0x2c; sp28 first -> sp58 at 0x34, sp28 at 0x40; frame 0x70 both), f32 sp28[12], u8 sp28[48]: all 1186 or worse; best kept 531 (older candidate, frame 0x40). Also func_80222CBC call: target passes a0=sp+0x28 in the delay slot of jal func_80222CBC with f12=sp58[2]; the single-f32 prototype may be wrong (try func_80222CBC(&sp28-like pointer, f32) or two-arg prototype). Next step: find a declaration order giving sp28 at 0x28 and sp58 at 0x58 (maybe a 0x18..0x27 scalar local exists), and fix func_80222CBC's prototype to match the a0 pointer use.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796649006.957002,
+  "score_before": 531,
+  "score_after": 531,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:48a0d78c6e7cecd8e53d20df081d77628b3c5f43d53b6eff35b043aff0e024a2"
+ },
+ {
+  "function": "func_80223108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on low effort setting. Saved C is messy (contains invalid cast chains and an unfinished do-while). Next step: rebuild from the asm with a clean loop; keep the copy_matrix(&sp28, arg0) 12-word local and check the sp58 frame offsets (target frame 0x68).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694682.356256,
+  "score_before": 511,
+  "score_after": 511
+ },
+ {
+  "function": "func_80223108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget ended). Saved C is messy (invalid cast chains, unfinished do-while, undefined-global compile errors in the machine draft). Per the previous handoffs: target frame 0x68 with ra at 0x14; copy_matrix(&sp28, arg0) fills a 12-word block at sp+0x28; sp58[0..2] at 0x58..0x63. Next step: rebuild from asm with a clean do-while, keep the 12-word sp28 local, and fix the sp58 offsets via declaration order as the earlier note describes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796786772.9807732,
+  "score_before": 511,
+  "score_after": 511
+ },
+ {
+  "function": "func_80223108",
+  "text": "Clean rewrite now scores 222 (revision 0f96ef24be60a1d4cfe1): copy_matrix fills a 12-word block (f32 sp28[12]) and sp58[3] = mtx tail at 0x58..0x60 clamped against D_80253948/D_8025394C/D_80253950 with var_fv0 chosen by sp58[0]. Remaining diff is stack layout: ours sp28 at 0x2c, sp58 at 0x5c; target sp28 at 0x28, sp58 at 0x58 (frame 0x68, ra 0x14), so there is 4 bytes of extra space below sp28 in ours. Also scheduling: target loads D_80253948 into $f2 (lui/lwc1 %lo) before loading sp58[0] into $f12. Tried: sp28 declared first (362), sp58 first (222), adding an s32 pad[1] at start/middle/end (224/364). Next step: make the pad live above sp58 (e.g. a local used after sp58) or express the clamp with a comparison written as D_80253948 > sp58[0] to get the lwc1 ordering; saved best stays 0f96ef24be60a1d4cfe1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796813663.5615969,
+  "score_before": 511,
+  "score_after": 222,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:48a0d78c6e7cecd8e53d20df081d77628b3c5f43d53b6eff35b043aff0e024a2"
+ },
+ {
+  "function": "func_80223108",
+  "text": "Best candidate 0f96ef24be60a1d4cfe1 scores 222 (unchanged). Target frame 0x68, ra at 0x14, sp28 (f32[12]) at 0x28..0x58, sp58 (f32[3]) at 0x58..0x64, 4 bytes pad at top. Ours puts sp28 at 0x2c and sp58 at 0x5c (4 extra bytes below sp28, none above sp58). Tried: swapping declaration order (362), adding pad s32 before/after arrays (224/364), sp58[4] (224), removing temp_v0 (compile error/worse), try_local_repairs declaration_order/split_scalar_lifetime (no change or 1103). Next step: find a 4-byte local that IDO places at 0x24 region or a struct-typed sp28 (e.g. Mtx-like union) so the array lands at 0x28 with 4 bytes of pad above sp58; try sp28 declared as a struct wrapping f32[12] plus a 4-byte field, or check copy_matrix's arg type.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838177.4518049,
+  "score_before": 222,
+  "score_after": 222,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:48a0d78c6e7cecd8e53d20df081d77628b3c5f43d53b6eff35b043aff0e024a2"
+ },
+ {
+  "function": "func_80223108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session effort budget nearly used). Best stays revision 0f96ef24be60a1d4cfe1 (score 222). Remaining diff is stack layout only: ours sp28 at 0x2c and sp58 at 0x5c, target sp28 at 0x28 and sp58 at 0x58 (frame 0x68, ra at 0x14), so 4 bytes of extra space sit below sp28. Current candidate C also contains leftover repair noise (do/while(0) wrapper, the 0xFFFF... mask chain) that should be cleaned up. Next step: rewrite the tail (the D_80273B90 / D_80273BB0 bookkeeping) as plain statements, then test a 4-byte pad declared between sp28 and sp58.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842323.410978,
+  "score_before": 222,
+  "score_after": 222
+ },
+ {
+  "function": "func_80223108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: no compile. The saved_best view here is the messy draft (historical 511), not the 222 candidate at rev 0f96ef24be60a1d4cfe1 named in earlier handoffs; start from that revision. Target frame 0x68, ra at 0x14, sp28 (f32[12]) at 0x28..0x58, sp58 (f32[3]) at 0x58..0x64. Ours places sp28 at 0x2c and sp58 at 0x5c (4 pad bytes below sp28). Next step: on rev 0f96ef24be60a1d4cfe1, check whether a 4-byte pad declared between sp28 and sp58 (or sp58 declared before sp28 with a s32 pad after it) lands the arrays at 0x28/0x58; the notes say simple pads gave 224/364, so try placing the pad inside a nested block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796853995.2640388,
+  "score_before": 222,
+  "score_after": 222
+ },
+ {
+  "function": "func_80223108",
+  "text": "Not matched. The current C here (rev 6b94825a6c40bfc52a21) scores 511 and has a 0x40 frame; the earlier best of 222 is at rev 0f96ef24be60a1d4cfe1 (per prior handoffs; recover that with get_candidate base=saved_best or by revision and do not use this draft). Target frame is 0x68: sp28 is a float[12] buffer for copy_matrix (0x28..0x58) and sp58 is f32[3] at 0x58..0x64; ours places them 0x0C lower, so the frame needs to grow by 0x28 and the copy_matrix buffer must be declared as f32[12] so the extent matches the callee's 16 word writes. Next step: from rev 0f96ef24be60a1d4cfe1, declare `f32 sp28[12]` as the buffer passed to copy_matrix and check the stack offset of sp58 before tuning the float register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869177.100223,
+  "score_before": 222,
+  "score_after": 222,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:48a0d78c6e7cecd8e53d20df081d77628b3c5f43d53b6eff35b043aff0e024a2"
+ },
+ {
+  "function": "func_80223108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; session context is nearly exhausted. The current draft is messy (do/while(0), bogus 0xFFFF... masks) and scores 511; the best (222) is at rev 0f96ef24be60a1d4cfe1. Target frame is 0x68: sp28 f32[12] at 0x28..0x58 (copy_matrix buffer), sp58 f32[3] at 0x58..0x64, ra at 0x14. Next step: start from rev 0f96ef24be60a1d4cfe1, make the arrays 12+3 floats so they land at 0x28/0x58, and check the frame size before other edits.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797008819.416814,
+  "score_before": 222,
+  "score_after": 222
+ },
+ {
+  "function": "func_80223108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (context budget nearly used). Saved best 222 at rev 0f96ef24be60a1d4cfe1 (do not use the current draft, rev a223185ccfa0b227d176, which scores 511). Target frame 0x68: sp28 float[12] buffer for copy_matrix at 0x28..0x58, sp58 f32[3] at 0x58..0x64, ra at 0x14; ours places them 0x0C lower. Next step: restore 0f96ef24be60a1d4cfe1 and fix the frame offsets of sp28/sp58 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016864.2577019,
+  "score_before": 222,
+  "score_after": 222
+ },
+ {
+  "function": "func_80223108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing at session capacity. Prior handoff: start from saved best rev 0f96ef24be60a1d4cfe1 (score 222), not the current draft a223185ccfa0b227d176 (511). Target frame 0x68: sp28 f32[12] at 0x28..0x58 (copy_matrix buffer), sp58 f32[3] at 0x58..0x64, ra at 0x14; ours is 0x0C lower. Next step: compile the saved best once and fix the stack offsets so the buffers land at 0x28 and 0x58.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018227.713747,
+  "score_before": 222,
+  "score_after": 222
+ },
+ {
+  "function": "func_80223108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Start from saved best 222 at rev 0f96ef24be60a1d4cfe1, not the current draft a223185ccfa0b227d176 (scores 511; contains do/while(0) and repair artifacts). Target frame 0x68: sp28 f32[12] buffer for copy_matrix at 0x28..0x58, sp58 f32[3] at 0x58..0x64, ra at 0x14; ours sits 0x0C lower. Next step: from the saved 222 form, enlarge the sp28 buffer to f32[12] so the sp58 array lands at 0x58, then re-check the clamp branch directions.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030109.092173,
+  "score_before": 222,
+  "score_after": 222
+ },
+ {
+  "function": "func_80223108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort nearly used); no compile run. Start from the saved best 222 (rev 0f96ef24be60a1d4cfe1), not the current draft a223185ccfa0b227d176 (scores 511; contains do/while(0) and repair artifacts). Target frame 0x68: sp28 f32[12] buffer for copy_matrix at 0x28..0x58, sp58 f32[3] at 0x58..0x64, ra at 0x14; ours sits 0x0C lower. Next step: compile the saved best once and fix the frame offsets by declaring the copy_matrix buffer and the clamp array in the order that places them at 0x28 and 0x58.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035456.737273,
+  "score_before": 222,
+  "score_after": 222
+ },
+ {
+  "function": "func_80223108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; session budget nearly used. Start from saved best 222 (rev 0f96ef24be60a1d4cfe1), not the current draft a223185ccfa0b227d176 (scores 511, contains do/while(0) and repair artifacts). Target frame 0x68: sp28 f32[12] copy_matrix buffer at 0x28..0x58, sp58 f32[3] at 0x58..0x64, ra at 0x14. Next step: rebuild the clamp block from the saved best and check the frame with the sp58 array declared after the 12-float buffer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036834.432371,
+  "score_before": 222,
+  "score_after": 222
+ },
+ {
+  "function": "func_80223108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. Start from the saved best 222 (rev 0f96ef24be60a1d4cfe1), not the current draft a223185ccfa0b227d176 (scores 511; contains do/while(0) and repair artifacts). Target frame 0x68: sp28 f32[12] copy_matrix buffer at 0x28..0x58, sp58 f32[3] at 0x58..0x64, ra at 0x14. Next step: rebuild the clamp block from the saved best without the do-while wrapper, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077335.282955,
+  "score_before": 222,
+  "score_after": 222
+ },
+ {
+  "function": "func_80223108",
+  "text": "Not matched; session budget is nearly used. Current best rev 6b521499bba6e8d44daf (score 1159) is a clean rewrite with sp28 as f32[12] passed to copy_matrix and sp58 as f32[3]. Remaining diffs: frame is 0x40 vs target 0x68 (so sp58 sits at sp+0x2c instead of sp+0x58, and the target's frame has about 0x28 more bytes of locals or spill space before the buffers); target loads gFloatClampMinSentinel only after the copy_matrix call's addiu a0; in ours it is hoisted to the top. Earlier saved best rev 0f96ef24be60a1d4cfe1 (score 222) is a different shape and was not reverified here. Next step: from 6b521499bba6e8d44daf, add a 0x28-byte local (or move sp58 to be declared before sp28 and make sp28 a s32[12]) to reach the 0x68 frame, then move the min load to after copy_matrix.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087908.944503,
+  "score_before": 222,
+  "score_after": 222,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:48a0d78c6e7cecd8e53d20df081d77628b3c5f43d53b6eff35b043aff0e024a2"
+ },
+ {
+  "function": "func_80223108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget is nearly exhausted, so I'm releasing without a compile. Start from the saved best (rev 0f96ef24be60a1d4cfe1, score 222), not the current draft a223185ccfa0b227d176 (score 511; do/while(0) and repair artifacts). Target frame is 0x68: sp28 f32[12] copy_matrix buffer at 0x28..0x58, sp58 f32[3] at 0x58..0x64, ra at 0x14. Next step: fix the frame size (0x40 vs 0x68) by enlarging the locals before the buffers, then recheck the clamp branch order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088828.458085,
+  "score_before": 222,
+  "score_after": 222
  }
 ]
