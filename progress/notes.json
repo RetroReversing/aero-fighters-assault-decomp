@@ -8975,14 +8975,6 @@
   "score_after": 425
  },
  {
-  "function": "func_802C3BA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session turn allowance nearly used. Draft has a 396-byte frame with f32 arrays sp7C[3], sp3C[3] and a copy-in/copy-out pattern around math_mtx4Identity(&sp4C); the draft's spA0 is M2C_UNK and needs to be s32 (its address is passed to func_802AD4E8). Float constants (100.0f, 1.0f, 0.45f) passed to func_802AAE40 are likely bit patterns (lui/ori), like func_802D0154 elsewhere in this game. Next step: compile the draft once and check the frame size (0x?? vs ra slot) before touching the arithmetic.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796645888.333218,
-  "score_before": 615,
-  "score_after": 615
- },
- {
   "function": "func_802C9734",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session turn allowance nearly used. Draft fails to compile on undefined data symbols (D_803422F4, D_803422F8, D_80348B9F): declare them as f32 / u8 externs at file scope with the right types (the draft's extern list is incomplete) and then check the 0x18-byte struct copy from D_80326ED4 (copy of 7 words into sp24[]). Next step: fix the externs, compile once, and read the frame size and the copy order first.",
   "by": "api-claude-haiku-5-5-20",
@@ -18917,14 +18909,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
  },
  {
-  "function": "func_802C3BA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: releasing for session budget. Start from the draft shape. Its sibling func_802C35B8 (same unit, similar 0xa8-ish frame with copy-in/copy-out around math_mtx4Identity) has a best of 325 at rev 33f89c4cc7383ef9c94f; reuse its declarations for func_802AD4E8 and its local layout. Next step: compile the draft once, read the stack offsets (s-rows), and align spA0 as s32 with the f32 arrays.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692283.345366,
-  "score_before": 49,
-  "score_after": 49
- },
- {
   "function": "func_802C9734",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: releasing for session budget. First fix the draft's compile errors: declare D_803422F4 and D_803422F8 as f32 and D_80348B9F as u8 with file-scope externs (the draft uses them without declarations). Then check the 7-word copy from D_80326ED4 into sp24 and the float constants 2064.36f / 206.9f in sp7C. Next step: compile once after adding the externs, then read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -22731,15 +22715,6 @@
   "score_after": 72
  },
  {
-  "function": "func_802C3BA8",
-  "text": "Best now 49 (rev 8cb12b463b0b88c4bb3f: m2c shape with f32 sp7C[3], sp4C[0x11], spA0 s32; only diff is frame layout: target frame 0xA8, sp4C mtx at 0x4C, sp7C is really mtx[12..14] at 0x7C). Key finding: the mtx is sp4C[16] (f32, 0x40 bytes) with sp7C = sp4C[12..14] (rev 64d5a7 used this: frame 0x98, mtx at 0x48, scalars too low, score 206). Target layout: sp3C[3] at 0x3C, sp48 at 0x48, sp4C mtx 0x4C-0x8C, sp90 0x90, sp98 0x98, spA0 0xA0, frame 0xA8; we are 16 bytes short and 4 low. Tried: reversed declaration order (626), sp4C[12] (346), sp3C[4]/pads (329-341). Not tried: a 0x10 hidden local or struct grouping that adds 16 bytes above sp4C; check outgoing arg area size. Next step: start from rev 64d5a7adb6782bf591fb and find which declaration adds 4 bytes below the mtx and 16 total.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768376.509061,
-  "score_before": 49,
-  "score_after": 49,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6733665ac5b57af4619b6e7a70d2f369ced18cba77b4c3ee5b1d215e9f02e47f"
- },
- {
   "function": "func_802D054C",
   "text": "Best 60 (rev dc31109f17411af37893, 12 register-only diffs). Target loads arg2 via a2 spill: sw $a2,8($sp); lwc1 ft0,8($sp) (zero in $f16 for compares). Target puts the arg2 reload/neg into $f0 (the return reg) and mov.s $f0,$f4 for the positive branch; candidate uses $f14 for them. Tried: arg2 as s32 bit-pattern param with *(f32*)&arg2_bits (still 60, same instructions); local repairs (split_scalar_lifetime, entry_copy_cse_barrier, float_hold_reuse etc.: 60 best, others worse). Next step: try declaring the abs-value temporaries in the opposite order (else-branch temp first) or using the fabs-as-ternary form so the reload lands in the return register; untested.",
   "by": "api-claude-haiku-5-5-20",
@@ -23472,15 +23447,6 @@
   "created_at": 1796771449.336544,
   "score_before": 72,
   "score_after": 72
- },
- {
-  "function": "func_802C3BA8",
-  "text": "Not matched. Best 335 (rev 745d0c73a5e7b4f2346e). Key finding: math_mtx4Identity works on a 4x4 f32 matrix (16 floats, 0x40 bytes) at sp+0x4C; the sp7C in the sibling functions is simply mtx[12..14] (sp4C+0x30), so the save/restore of the translation in these functions is mtx[12..14] <-> sp3C[0..2]. Target layout: sp3C 0x3C-0x48, void* sp48 0x48, mtx 0x4C-0x8C, sp90 0x90, sp98 0x98, spA0 0xA0 (frame 0xA8). Our frame is 0x98 with the scalars 4 bytes low. Tried: scalar declaration orders, sp90/sp98/spA0 as arrays or f64, pad arrays. None moved the frame. Same stall as func_802C35B8 (sibling, same unit, frame 0x98 vs 0xA8): the 0x10 extra may come from the 0xA4-0xA8 slot.\nModelled the 4x4 matrix as f32 sp4C[16] with sp7C = sp4C[12..14] (translation save/restore around math_mtx4Identity), declared scalars above the matrix, added the sp48 void* spill, and tried f64/array sizes for spA0 and sp98.\nScore 335 (96.6%): the body matches; the sp48 at 0x48 and the mtx at 0x4C are right only in the target, our frame is still 0x98 and sp3C sits 4 bytes high. f64 or array-size changes gave 345-1104.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796771676.480644,
-  "score_before": 49,
-  "score_after": 49,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6733665ac5b57af4619b6e7a70d2f369ced18cba77b4c3ee5b1d215e9f02e47f"
  },
  {
   "function": "func_802C9734",
@@ -26346,14 +26312,6 @@
   "created_at": 1796783226.062321,
   "score_before": 72,
   "score_after": 72
- },
- {
-  "function": "func_802C3BA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session capacity). Handoff: the sibling func_802C35B8 has the same body and the same frame problem. The matrix is sp4C[16] (f32, 0x40 bytes, at 0x4C) and the scalars are sp3C[3] at 0x3C, sp48 at 0x48, sp90, sp98, spA0 at 0x90/0x98/0xA0 with frame 0xA8. Best so far 49 (rev 8cb12b463b0b88c4bb3f per sibling notes; 329 on this claim's own best). Next step: copy the sibling's best layout (declare sp4C as f32 sp4C[16]), then compile once and fix the stack offsets before touching the calls.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783248.482785,
-  "score_before": 49,
-  "score_after": 49
  },
  {
   "function": "func_802C9734",
@@ -34478,14 +34436,6 @@
   "score_after": 655
  },
  {
-  "function": "func_802C3BA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context headroom; no compile run). Sibling of func_802C35B8: same body, same stack-layout problem. Prior note: best 329-335 under own profile, saved 49 from a sibling revision (8cb12b463b0b88c4bb3f). Target layout: sp3C 0x3C-0x48, void* sp48 0x48, mtx sp4C 0x4C-0x8C (math_mtx4Identity operates on 16 floats), sp90 0x90, sp98 0x98, spA0 0xA0, frame 0xA8. Next step: make sp4C a f32 mtx[16] so the translation mtx[12..14] is the sp3C save/restore, and check frame 0xA8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809910.743374,
-  "score_before": 49,
-  "score_after": 49
- },
- {
   "function": "func_802C9734",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context headroom; no compile run). Saved best 100 (in saved_best). Remaining: frame 0x90 vs target 0x88; sp48 is f32 sp48[16] (mtx) and the 7-word Blk7 copy of D_80326ED4 plus the indexed D_80348B9F read need slots at the target offsets. Next step: drop the two __repair_unused_frame locals and place the Blk7 copy so the frame is 0x88.",
   "by": "api-claude-haiku-5-5-20",
@@ -34749,14 +34699,6 @@
   "created_at": 1796810804.73652,
   "score_before": 409,
   "score_after": 409
- },
- {
-  "function": "func_802C3BA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping at low effort; context nearly used). Sibling of func_802C35B8/func_802C3ECC: same body, stack-only mismatch. Start from best 49 (rev 8cb12b463b0b88c4bb3f per sibling notes), not this draft. Next step: sp4C as f32 mtx[16] (0x40 bytes at 0x4C) and the scalars sp3C[3]@0x3C, sp48@0x48, sp90/sp98/spA0 at 0x90/0x98/0xA0 with frame 0xA8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810827.4515882,
-  "score_before": 49,
-  "score_after": 49
  },
  {
   "function": "func_802C9734",
@@ -48971,5 +48913,146 @@
   "created_at": 1797103890.280125,
   "score_before": 2,
   "score_after": 1530
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session turn allowance nearly used. Draft has a 396-byte frame with f32 arrays sp7C[3], sp3C[3] and a copy-in/copy-out pattern around math_mtx4Identity(&sp4C); the draft's spA0 is M2C_UNK and needs to be s32 (its address is passed to func_802AD4E8). Float constants (100.0f, 1.0f, 0.45f) passed to func_802AAE40 are likely bit patterns (lui/ori), like func_802D0154 elsewhere in this game. Next step: compile the draft once and check the frame size (0x?? vs ra slot) before touching the arithmetic.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796645888.333218,
+  "score_before": 615,
+  "score_after": 615
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: releasing for session budget. Start from the draft shape. Its sibling func_802C35B8 (same unit, similar 0xa8-ish frame with copy-in/copy-out around math_mtx4Identity) has a best of 325 at rev 33f89c4cc7383ef9c94f; reuse its declarations for func_802AD4E8 and its local layout. Next step: compile the draft once, read the stack offsets (s-rows), and align spA0 as s32 with the f32 arrays.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692283.345366,
+  "score_before": 49,
+  "score_after": 49
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "Best now 49 (rev 8cb12b463b0b88c4bb3f: m2c shape with f32 sp7C[3], sp4C[0x11], spA0 s32; only diff is frame layout: target frame 0xA8, sp4C mtx at 0x4C, sp7C is really mtx[12..14] at 0x7C). Key finding: the mtx is sp4C[16] (f32, 0x40 bytes) with sp7C = sp4C[12..14] (rev 64d5a7 used this: frame 0x98, mtx at 0x48, scalars too low, score 206). Target layout: sp3C[3] at 0x3C, sp48 at 0x48, sp4C mtx 0x4C-0x8C, sp90 0x90, sp98 0x98, spA0 0xA0, frame 0xA8; we are 16 bytes short and 4 low. Tried: reversed declaration order (626), sp4C[12] (346), sp3C[4]/pads (329-341). Not tried: a 0x10 hidden local or struct grouping that adds 16 bytes above sp4C; check outgoing arg area size. Next step: start from rev 64d5a7adb6782bf591fb and find which declaration adds 4 bytes below the mtx and 16 total.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768376.509061,
+  "score_before": 49,
+  "score_after": 49,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6733665ac5b57af4619b6e7a70d2f369ced18cba77b4c3ee5b1d215e9f02e47f"
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "Not matched. Best 335 (rev 745d0c73a5e7b4f2346e). Key finding: math_mtx4Identity works on a 4x4 f32 matrix (16 floats, 0x40 bytes) at sp+0x4C; the sp7C in the sibling functions is simply mtx[12..14] (sp4C+0x30), so the save/restore of the translation in these functions is mtx[12..14] <-> sp3C[0..2]. Target layout: sp3C 0x3C-0x48, void* sp48 0x48, mtx 0x4C-0x8C, sp90 0x90, sp98 0x98, spA0 0xA0 (frame 0xA8). Our frame is 0x98 with the scalars 4 bytes low. Tried: scalar declaration orders, sp90/sp98/spA0 as arrays or f64, pad arrays. None moved the frame. Same stall as func_802C35B8 (sibling, same unit, frame 0x98 vs 0xA8): the 0x10 extra may come from the 0xA4-0xA8 slot.\nModelled the 4x4 matrix as f32 sp4C[16] with sp7C = sp4C[12..14] (translation save/restore around math_mtx4Identity), declared scalars above the matrix, added the sp48 void* spill, and tried f64/array sizes for spA0 and sp98.\nScore 335 (96.6%): the body matches; the sp48 at 0x48 and the mtx at 0x4C are right only in the target, our frame is still 0x98 and sp3C sits 4 bytes high. f64 or array-size changes gave 345-1104.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796771676.480644,
+  "score_before": 49,
+  "score_after": 49,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6733665ac5b57af4619b6e7a70d2f369ced18cba77b4c3ee5b1d215e9f02e47f"
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session capacity). Handoff: the sibling func_802C35B8 has the same body and the same frame problem. The matrix is sp4C[16] (f32, 0x40 bytes, at 0x4C) and the scalars are sp3C[3] at 0x3C, sp48 at 0x48, sp90, sp98, spA0 at 0x90/0x98/0xA0 with frame 0xA8. Best so far 49 (rev 8cb12b463b0b88c4bb3f per sibling notes; 329 on this claim's own best). Next step: copy the sibling's best layout (declare sp4C as f32 sp4C[16]), then compile once and fix the stack offsets before touching the calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783248.482785,
+  "score_before": 49,
+  "score_after": 49
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context headroom; no compile run). Sibling of func_802C35B8: same body, same stack-layout problem. Prior note: best 329-335 under own profile, saved 49 from a sibling revision (8cb12b463b0b88c4bb3f). Target layout: sp3C 0x3C-0x48, void* sp48 0x48, mtx sp4C 0x4C-0x8C (math_mtx4Identity operates on 16 floats), sp90 0x90, sp98 0x98, spA0 0xA0, frame 0xA8. Next step: make sp4C a f32 mtx[16] so the translation mtx[12..14] is the sp3C save/restore, and check frame 0xA8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809910.743374,
+  "score_before": 49,
+  "score_after": 49
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping at low effort; context nearly used). Sibling of func_802C35B8/func_802C3ECC: same body, stack-only mismatch. Start from best 49 (rev 8cb12b463b0b88c4bb3f per sibling notes), not this draft. Next step: sp4C as f32 mtx[16] (0x40 bytes at 0x4C) and the scalars sp3C[3]@0x3C, sp48@0x48, sp90/sp98/spA0 at 0x90/0x98/0xA0 with frame 0xA8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810827.4515882,
+  "score_before": 49,
+  "score_after": 49
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort stop, context budget nearly used). Nothing new measured. Sibling of func_802C35B8/func_802C3ECC: same body, stack-only mismatch. Start from the best 49 (rev 8cb12b463b0b88c4bb3f per sibling notes), not this m2c draft. Next step: sp4C as f32 mtx[16] (0x40 bytes at 0x4C) with the scalars sp3C[3]@0x3C, sp48@0x48, sp90/sp98/spA0 placed at their target offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830625.157759,
+  "score_before": 49,
+  "score_after": 49
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "Stopping at low effort. Tried one compile of the sibling-style layout (sp4C as f32 sp4C[16], spA0 as s32[2], scalars sp98[2]/sp90[2]): score 615, frame 0xB0 vs target 0xA8, and one operand diff (lwc1 0x104($s0) vs target's stack load at 0x98), so the candidate's sp98/sp90 are read via the arg pointer instead of the stack slot in one place. Body structure otherwise matches the sibling. Next step: start from saved best (rev 8cb12b463b0b88c4bb3f per sibling notes), keep sp98/sp90 as scalars read from the stack, and fix sp4C size to 0x40 at 0x4C so the frame reaches 0xA8 (sp3C[3]@0x3C, sp7C@0x7C, sp90@0x90, sp98@0x98, spA0@0xA0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836667.938742,
+  "score_before": 49,
+  "score_after": 49,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6733665ac5b57af4619b6e7a70d2f369ced18cba77b4c3ee5b1d215e9f02e47f"
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Sibling of func_802C35B8/func_802C3ECC; same body, stack-only mismatch. Start from saved best 49 (rev 8cb12b463b0b88c4bb3f per sibling notes), not this m2c draft. Next step: sp4C as f32 mtx[16] at 0x4C with scalars sp3C[3]@0x3C, sp7C, sp90, sp98 placed to match the target frame 0xA8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840623.3569589,
+  "score_before": 49,
+  "score_after": 49
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget is used up, so I released without a compile. Nothing new verified. The saved best is 329 from this claim's history, and the sibling best is 49 (rev 8cb12b463b0b88c4bb3f per sibling notes). Start from the saved best, not this m2c draft. The draft's frame differs from the target 0xA8 frame. Next step: lay out the stack as sp4C as f32 mtx[16] (0x40 bytes at 0x4C), then place sp3C[3] at 0x3C and sp7C, sp90, sp98 to match the 0xA8 target frame. Compile once, then compare with the sibling func_802C35B8 / func_802C3ECC.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043369.079454,
+  "score_before": 49,
+  "score_after": 49
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "Best is e77729bd2a4bd00bab51 (score 2, rechecked). Only remaining diff: one stack slot. Target spills temp_v0 (sw $v0) at 0x48($sp), between sp3C (0x3C..0x47, 3 floats used: sp3C[0..2] at 0x3C/0x40/0x44) and sp4C (0x4C..0x8B). Ours spills at 0x38 (below sp3C[4]). Tried: reordering declarations of sp4C/sp3C/sp98/sp90/unused_choice/record_index (worse, 3-19); sp3C[3] alone (score 8: shifts sp3C up 4 and temp to 0x3C, so the temp ends below sp3C again); moving temp_v0 to function top or after sp3C (compile errors or 8). try_local_repairs spill_normalization/stack_padding: no applicable repairs. Next step: find a declaration arrangement that keeps sp3C at 0x3C with the 4-byte temp in the slot directly above it (e.g. temp declared in an inner block scope with sp3C[3]), or try sp3C as a struct/union with a 4-byte member to force the 0x48 slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797044328.723381,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6733665ac5b57af4619b6e7a70d2f369ced18cba77b4c3ee5b1d215e9f02e47f"
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "Still score 2 at e77729bd2a4bd00bab51. Only diff: temp_v0 spill at 0x48($sp) in target vs 0x38($sp) here. Tried this session: moving temp_v0 decl to function top after sp3C (score 28), after unused_choice (score 28), sp3C[3] instead of [4] (score 8, worse). Removing the temp_v0 decl entirely fails to compile. Next step: try declaring sp3C before sp4C with temp_v0 in a nested block scope, or give temp_v0 a separate scope around the if(temp_v0) block so IDO allocates its slot after sp3C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797045263.737489,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still score 2 at e77729bd2a4bd00bab51; only diff is the temp_v0 spill slot (target sw $v0,0x48($sp), ours 0x38($sp)). Tried this session (judged): temp_v0 as s32* (score 2, no change); extra unused s32 locals pad_x/spad/spy (score 2 or worse); (void*) cast on func_802AAE40 result (score 2); sp3C[3]+spx (score 8); sp3C declared before sp4C (score 19 or 28). Target 0x48 lies in the unused sp3C[3] slot, so the spill appears to reuse that slot, which suggests a local whose lifetime overlaps sp3C[3] but is not sp3C. Next step: try a 4-byte float/int local declared between sp3C and sp4C that is only written on one path, or a sp3C[4] with sp3C[3] assigned from a call result.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797046196.346445,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released unattempted because the session effort budget is nearly used. Start state: score 2 at rev e77729bd2a4bd00bab51. The only diff is the temp_v0 spill slot (target sw $v0,0x48($sp), ours 0x38($sp)). 38 prior trials on declaration placement did not move it. Next step: give temp_v0 a nested block scope, or declare the sp3C array in a different position relative to sp4C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085582.390524,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "Still score 2 at revision e77729bd2a4bd00bab51; the only difference is the temp_v0 spill slot (target sw $v0,0x48($sp), ours 0x38($sp)); everything else matches. Tried this session (judged): declaring sp3C before sp4C (19); extra unused f32 spare[4] (28); swapping sp98/sp90 order (6); removing unused_choice (2, no change); moving temp_v0 declaration out of the if block (compile error/no change). Next step: the frame is 0x10 larger in the target, so add or move a 16-byte-scale local (e.g. a f32 array of 4 placed after sp4C) so the spill moves up to 0x48, or try an int/void* spare local declared after temp_v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086580.056329,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6733665ac5b57af4619b6e7a70d2f369ced18cba77b4c3ee5b1d215e9f02e47f"
+ },
+ {
+  "function": "func_802C3BA8",
+  "text": "Saved C at e77729bd (score 2) rechecked; only diff is the temp_v0 spill slot (target sw $v0,0x48($sp), ours 0x38($sp)). This session's judged variants, all worse: moving `void *temp_v0;` to function top -> 28; swapping sp4C/sp3C declaration order -> 19; adding an unused f32 pad_unused[4] after unused_choice -> 11. Next step: keep the saved C; try declaring temp_v0 at top with sp3C/sp4C in the original order (not tried alone), or add a 16-byte sp-only local between sp3C and temp_v0 to push the spill to 0x48.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087490.241992,
+  "score_before": 2,
+  "score_after": 2
  }
 ]
