@@ -4621,15 +4621,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7668b3bd22cc824fc3cacfe9f5c9101e851b2126c5b3a3984951fa56d4c8f6c"
  },
  {
-  "function": "func_802AED6C",
-  "text": "Target (44 bytes): addiu $at,$zero,1; beq a1,at,L88 (delay: addiu $at,$zero,2); beq a1,at,L90 (delay: addiu $v1,a0,0x6368); then move v0,zero; jr ra; L88: addiu v0,a0,0x4B88; jr ra; L90: or v0,v1,zero; jr ra. So the 0x6368 add is hoisted into a delay slot of the second branch and returned via move; no andi/0xFF mask (the old 385 version with &0xFF is wrong). Best measured: rev 7fc649e528886c26e2a5 (score 490): `s32 t = arg0 + 0x6368; if (arg1 != 1) { if (arg1 != 2) return 0; return t; } return arg0 + 0x4B88;`. Remaining diff: the first beq's delay slot is nop in mine but addiu $at,$zero,2 in target, and the order of the v1 add vs the at constants differs. Tried without gain: `if (arg1==1)` ordering (985), return arg0+0x6368 inline (540), and the 0x4B88 branch shape. Next step: try_local_repairs on rev 7fc649 (branch_orientation / guard_forward_jump) or a switch with cases 1/2 and default 0 to make IDO schedule the at=2 constant into the first delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796597704.73232,
-  "score_before": 540,
-  "score_after": 490,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
- },
- {
   "function": "func_802AEDD4",
   "text": "Same shape as func_802AED6C. Target: addiu at,zero,1; beq a1,at,L(0x365C path); delay slot addiu at,zero,2; beq a1,at,L(move v0,v1); delay addiu v1,a0,0x4E3C; move v0,zero; jr ra; then addiu v0,a0,0x365C; jr ra; or v0,v1,zero. Best: `s32 t = arg0 + 0x4E3C; if (arg1 != 1) { if (arg1 != 2) return 0; return t; } return arg0 + 0x365C;` scores 490 (rev a91e5d99...). Tried: t declared separately (805), `if (arg1==2)` pre-check (1275), switch form not compiling to target. Remaining diff is only the delay-slot filling: target's first beq delay slot is addiu at,zero,2, mine is nop. Next step: try_local_repairs on the 490 revision (branch_orientation / guard_forward_jump) or write the second compare as `arg1 - 2` to change constant load placement.",
   "by": "api-claude-haiku-5-5-20",
@@ -19220,15 +19211,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7668b3bd22cc824fc3cacfe9f5c9101e851b2126c5b3a3984951fa56d4c8f6c"
  },
  {
-  "function": "func_802AED6C",
-  "text": "Target (11 insns, verified): addiu at,0,1; beq a1,at,L88; addiu at,0,2 (delay); beq a1,at,L90; addiu v1,a0,0x6368 (delay); jr ra; or v0,zero,zero (delay of the jr = return 0 path). L88: jr ra; addiu v0,a0,0x4B88. L90: jr ra; or v0,v1,zero. So the arg0+0x6368 add is computed after the arg1==1 test and before the arg1==2 test, and the default return is 0. Session trials (judged): plain if-chain 920; temp before if 985; temp after first if (if/if) 925 (bnel form); switch with temp before 805; switch with temp inside case 2 660 (best of this session, but the saved best 385 remains better); if/else-if 925. None reproduced the at=2 hoist in the first delay slot. Next step: the target is a 2-case dispatch where IDO keeps 'at' preloaded: try `switch (arg1) { case 1: return A; case 2: return B; } return 0;` with B = arg0 + 0x6368 written inline (no temp), and compare against the saved 385 revision before anything else.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796682721.6016572,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
- },
- {
   "function": "func_802AEDD4",
   "text": "Same shape as func_802AED6C (see its notes). Target: addiu at,0,1; beq a1,at,L(arg0+0x365C path); addiu at,0,2 (delay); beq a1,at,L(or v0,v1); addiu v1,a0,0x4E3C (delay); move v0,zero; jr ra; L: addiu v0,a0,0x365C; jr ra; or v0,v1,zero; jr ra. Judged here: nested != form with t=arg0+0x4E3C before the if: 490 (no 'at' hoist, branch targets 0x28/0x20 instead of 0x1c/0x24). Saved best 305 is from an older source. Next step: the at-preload of constant 1 and 2 in delay slots indicates a switch on arg1 with cases 1 and 2 and default 0; try the switch with the 0x4E3C value computed before the switch and case 2 returning it, and compare with the 490 form.",
   "by": "api-claude-haiku-5-5-20",
@@ -28184,15 +28166,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7668b3bd22cc824fc3cacfe9f5c9101e851b2126c5b3a3984951fa56d4c8f6c"
  },
  {
-  "function": "func_802AED6C",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796777014.32964,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
- },
- {
   "function": "func_802AEDD4",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "api-claude-haiku-5-5-20",
@@ -36389,15 +36362,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
-  "function": "func_802AED6C",
-  "text": "Not matched. Tried this session: (1) if(arg1==1) return arg0+0x4B88; temp=arg0+0x6368; if(arg1==2) return temp; return 0; -> 925 (compiler emits bnel and an extra compare). (2) temp=arg0+0x6368 first, then if(arg1==1)/if(arg1==2) returns -> 985 (the add lands before the beq, but the branch shape is bne-based). Saved best 385 (different source, see prior notes) is still the recorded best. Target: addiu at,0,1; beq a1,at,L88; addiu at,0,2 (delay); beq a1,at,L90; addiu v1,a0,0x6368 (delay); jr ra; or v0,zero,0 (delay); L88: jr ra; addiu v0,a0,0x4B88; L90: jr ra; or v0,v1,zero. Next step: the target puts the add in the delay slot of the second beq, so write the arg1==2 test as a nested else-if that returns arg0+0x6368 in the else branch, with no separate temp, and try the ido-5.3 profile noted in the handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802355.988437,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
- },
- {
   "function": "func_802AEDD4",
   "text": "Not matched. Tried: the same shape as func_802AED6C (if arg1==1 return arg0+0x365C; temp=arg0+0x4E3C; if arg1==2 return temp; return 0) -> 925, worse than saved best 205. Same branch-shape failure as the sibling (bnel + extra compare). Next step: the saved 205 source is the starting point. Target structure matches func_802AED6C (beq a1,at,L88; add in the second beq delay slot; jr ra with or v0,v1). Try the nested else-if form, with the add computed in the else branch, as the next untested step.",
   "by": "api-claude-haiku-5-5-20",
@@ -36742,15 +36706,6 @@
   "created_at": 1796803461.3297868,
   "score_before": 400,
   "score_after": 400
- },
- {
-  "function": "func_802AED6C",
-  "text": "Not matched. Under the function's own profile best stays 385 (saved best). Tried: ido-5.3 with the saved C gives 350 (not exact). Tried a temp=arg0+0x6368 first version with plain returns (no mask), scored 985 under own profile: branches came out as bne. Target shape: addiu v1,a0,0x6368 is computed first; beq a1,1 -> v0=a0+0x4B88; beq a1,2 -> v0=v1 (no andi); else v0=0. Next step: under ido-5.3, combine the 'temp first' ordering with 'if (arg1 == 1) return arg0+0x4B88; if (arg1 == 2) return temp; return 0;' and check that the andi is dropped; try compiler_experiments with ido-5.3 for the branch polarity.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803476.915712,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
  },
  {
   "function": "func_802AEDD4",
@@ -37195,14 +37150,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7668b3bd22cc824fc3cacfe9f5c9101e851b2126c5b3a3984951fa56d4c8f6c"
- },
- {
-  "function": "func_802AED6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; context budget nearly used, no compile made. Saved best under own profile 385 (ido-5.3 with the saved C gives 350, not exact; try_compiler/suggest path described in the handoff). Target: addiu v1,a0,0x6368 computed first; beq a1,1 -> v0=a0+0x4B88; beq a1,2 -> v0=v1 with no andi; else v0=0. Next step: under ido-5.3, combine the arg1==1 early return with a temp = arg0+0x6368 declared first and return it without the 0xFF mask, checking the branch shape (beq not bne).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804517.816305,
-  "score_before": 385,
-  "score_after": 385
  },
  {
   "function": "func_802AEDD4",
@@ -45629,14 +45576,6 @@
   "score_after": 60
  },
  {
-  "function": "func_802AED6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly exhausted; no compile by this agent. Saved best under own profile 385; ido-5.3 with saved C gives 350 (not exact). Target: addiu v1,a0,0x6368 computed first; beq a1,1 -> v0=a0+0x4B88; beq a1,2 -> v0=v1 with no andi; else v0=0. Next step: under ido-5.3, rewrite so (arg0+0x6368) is a named temp computed before the arg1 tests and returned unmasked on the ==2 branch; check the andi is dropped (0xFF mask may be from a u8 cast in the target's return type).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827584.2921028,
-  "score_before": 385,
-  "score_after": 385
- },
- {
   "function": "func_802AEDD4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly exhausted; no compile by this agent. Saved best 205 at rev 87f84e38eaee72a35730. Sibling of func_802AED6C (same bnel-plus-extra-compare shape issue). Next step: apply the ido-5.3 profile check from func_802AED6C's notes (try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), then try a single-return form.",
   "by": "api-claude-haiku-5-5-20",
@@ -48611,14 +48550,6 @@
   "score_after": 60
  },
  {
-  "function": "func_802AED6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) judged this session: saved C 350 (68%); `temp=arg0+0x6368; if(arg1!=1){if(arg1!=2)return 0; return temp;} return arg0+0x4B88;` 490; plain if/else returns 920; temp-first if(==1)/if(==2) form 985. Target: addiu v1,a0,0x6368 is computed in a delay slot after the first beq; beq a1,1 -> block at end (addiu v0,a0,0x4b88); beq a1,2 -> move v0,v1. No exact match found. Next step: under ido-5.3 try the temp assigned inside the arg1==2 path via a separate s32 temp declared after the first if, or a `u32` return cast to remove any sign/extension.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834055.020479,
-  "score_before": 385,
-  "score_after": 385
- },
- {
   "function": "func_802AEDD4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); ending here. Saved best 205 at rev 87f84e38eaee72a35730. Same branch-shape issue as func_802AED6C (bnel plus extra compare). Next step: run the ido-5.3 profile check (try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the saved C, then try a single-return form.",
   "by": "api-claude-haiku-5-5-20",
@@ -48985,14 +48916,6 @@
   "created_at": 1796834957.0863712,
   "score_before": 335,
   "score_after": 335
- },
- {
-  "function": "func_802AED6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used; no compile by this agent. Saved best stays (own profile 385; ido-5.3 with the saved C gives 350). Next step: under ido-5.3, compute (arg0 + 0x6368) into a named temp before the arg1 tests so addiu v1,a0,0x6368 sits in the delay slot of the first branch, then beq a1,1 -> v0=arg0+0x4B88, beq a1,2 -> v0=v1 without the andi.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834962.32319,
-  "score_before": 385,
-  "score_after": 385
  },
  {
   "function": "func_802AEDD4",
@@ -71299,15 +71222,6 @@
   "score_after": 381
  },
  {
-  "function": "func_802AED6C",
-  "text": "Target: beq a1,1 -> L88 (a0+0x4B88 return, placed at end); addiu at,0,2 in delay slot; beq a1,at -> L90 with addiu v1,a0,0x6368 in its delay slot; jr ra; or v0,zero (return 0); L90: jr ra; or v0,v1. Note the signature must be (s32 arg0, s32 arg1): the 'f32 unused' param shifts arg1 to a2. Best this session: switch(arg1){case 1: return arg0+0x4B88; case 2: return arg0+0x6368; default: return 0;} with 2 params scores 660 (40%). Still wrong: IDO emits a shared 'or v0,v1' tail for case 2 and computes v1 in the beq delay slot; temp-variable forms give 805-985. Tried: if-chains (920-985), temp t hoisted/after first if (925/985), case-2 block-local temp (845), extra dummy case 3 (no change). Next step: try a form where case 2 returns a shared temp t declared before the switch AND default returns 0 via a goto-free ternary, or try_local_repairs(structured_backedge, guard_forward_jump) on the 660 candidate f6098dcd6a99c54d4d3f.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796997407.446424,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
- },
- {
   "function": "func_802A34E0",
   "text": "Profile probe: this saved C scores 360 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 480 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -87338,14 +87252,6 @@
   "score_after": 60
  },
  {
-  "function": "func_802AED6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly used. Saved best 385 (ido-5.3 with saved C gives 350) stands. Target: beq a1,1 -> return a0+0x4B88 (at end); addiu at,0,2 in delay slot; beq a1,at -> L90 with addiu v1,a0,0x6368 in its delay slot; jr ra; or v0,zero; L90: jr ra; or v0,v1. Signature must be (s32 arg0, s32 arg1), the f32 unused parameter shifts arg1 to a2. Next step: switch(arg1){case 1: return arg0+0x4B88; case 2: return arg0+0x6368; default: return 0;} with the 0x6368 result computed into a named temp before the arg1 tests, so addiu v1,a0,0x6368 sits in the delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074757.3878882,
-  "score_before": 225,
-  "score_after": 225
- },
- {
   "function": "func_802AEDD4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly used. Saved best 205 at rev 87f84e38eaee72a35730 stands. Residual: target computes arg0+0x4E3C into $v1 in the delay slot of the arg1==2 beq and returns move $v0,$v1; ours computes straight into $v0. Next step: run the ido-5.3 profile check on the saved C (try_compiler, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), then try a single-return form that keeps the 0x4E3C sum in a named temp.",
   "by": "api-claude-haiku-5-5-20",
@@ -92123,15 +92029,6 @@
   "created_at": 1797081642.3106,
   "score_before": 21,
   "score_after": 21
- },
- {
-  "function": "func_802AED6C",
-  "text": "Signature must be (s32 arg0, s32 arg1); the f32 param shifts arg1 to a2 and breaks the compare. Target layout: beq a1,1 -> L88 (ret a0+0x4B88, placed at end); addiu at,0,2 (delay slot of that beq); beq a1,at -> L90 with addiu v1,a0,0x6368 in its delay slot; jr ra; or v0,zero (default 0); L88: addiu v0,a0,0x4B88; jr ra; L90: jr ra; or v0,v1. Tried this session: plain if-chain (790 with f32 param, 920 without), switch with t hoisted (985 / 805 with 'switch'), if-chain with t computed after the first check (925). None beat saved best 225 (the current revision 7c3c3dd). Compiler always puts the 1-case return before the 2-case compare with bnel/bne, and never produces the delay-slot-hoisted v1 with the 0x4B88 return placed last. Next step: try a goto-based shape: `if (arg1 == 1) goto L88; if (arg1 != 2) return 0; return a0+0x6368; L88: return a0+0x4B88;` or a shape with the default return moved between the two cases.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081678.036252,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
  },
  {
   "function": "func_80309A98",
@@ -99585,5 +99482,108 @@
   "created_at": 1797083646.8801541,
   "score_before": 120,
   "score_after": 120
+ },
+ {
+  "function": "func_802AED6C",
+  "text": "Target (44 bytes): addiu $at,$zero,1; beq a1,at,L88 (delay: addiu $at,$zero,2); beq a1,at,L90 (delay: addiu $v1,a0,0x6368); then move v0,zero; jr ra; L88: addiu v0,a0,0x4B88; jr ra; L90: or v0,v1,zero; jr ra. So the 0x6368 add is hoisted into a delay slot of the second branch and returned via move; no andi/0xFF mask (the old 385 version with &0xFF is wrong). Best measured: rev 7fc649e528886c26e2a5 (score 490): `s32 t = arg0 + 0x6368; if (arg1 != 1) { if (arg1 != 2) return 0; return t; } return arg0 + 0x4B88;`. Remaining diff: the first beq's delay slot is nop in mine but addiu $at,$zero,2 in target, and the order of the v1 add vs the at constants differs. Tried without gain: `if (arg1==1)` ordering (985), return arg0+0x6368 inline (540), and the 0x4B88 branch shape. Next step: try_local_repairs on rev 7fc649 (branch_orientation / guard_forward_jump) or a switch with cases 1/2 and default 0 to make IDO schedule the at=2 constant into the first delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796597704.73232,
+  "score_before": 540,
+  "score_after": 490,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
+ },
+ {
+  "function": "func_802AED6C",
+  "text": "Target (11 insns, verified): addiu at,0,1; beq a1,at,L88; addiu at,0,2 (delay); beq a1,at,L90; addiu v1,a0,0x6368 (delay); jr ra; or v0,zero,zero (delay of the jr = return 0 path). L88: jr ra; addiu v0,a0,0x4B88. L90: jr ra; or v0,v1,zero. So the arg0+0x6368 add is computed after the arg1==1 test and before the arg1==2 test, and the default return is 0. Session trials (judged): plain if-chain 920; temp before if 985; temp after first if (if/if) 925 (bnel form); switch with temp before 805; switch with temp inside case 2 660 (best of this session, but the saved best 385 remains better); if/else-if 925. None reproduced the at=2 hoist in the first delay slot. Next step: the target is a 2-case dispatch where IDO keeps 'at' preloaded: try `switch (arg1) { case 1: return A; case 2: return B; } return 0;` with B = arg0 + 0x6368 written inline (no temp), and compare against the saved 385 revision before anything else.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796682721.6016572,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
+ },
+ {
+  "function": "func_802AED6C",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796777014.32964,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
+ },
+ {
+  "function": "func_802AED6C",
+  "text": "Not matched. Tried this session: (1) if(arg1==1) return arg0+0x4B88; temp=arg0+0x6368; if(arg1==2) return temp; return 0; -> 925 (compiler emits bnel and an extra compare). (2) temp=arg0+0x6368 first, then if(arg1==1)/if(arg1==2) returns -> 985 (the add lands before the beq, but the branch shape is bne-based). Saved best 385 (different source, see prior notes) is still the recorded best. Target: addiu at,0,1; beq a1,at,L88; addiu at,0,2 (delay); beq a1,at,L90; addiu v1,a0,0x6368 (delay); jr ra; or v0,zero,0 (delay); L88: jr ra; addiu v0,a0,0x4B88; L90: jr ra; or v0,v1,zero. Next step: the target puts the add in the delay slot of the second beq, so write the arg1==2 test as a nested else-if that returns arg0+0x6368 in the else branch, with no separate temp, and try the ido-5.3 profile noted in the handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802355.988437,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
+ },
+ {
+  "function": "func_802AED6C",
+  "text": "Not matched. Under the function's own profile best stays 385 (saved best). Tried: ido-5.3 with the saved C gives 350 (not exact). Tried a temp=arg0+0x6368 first version with plain returns (no mask), scored 985 under own profile: branches came out as bne. Target shape: addiu v1,a0,0x6368 is computed first; beq a1,1 -> v0=a0+0x4B88; beq a1,2 -> v0=v1 (no andi); else v0=0. Next step: under ido-5.3, combine the 'temp first' ordering with 'if (arg1 == 1) return arg0+0x4B88; if (arg1 == 2) return temp; return 0;' and check that the andi is dropped; try compiler_experiments with ido-5.3 for the branch polarity.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803476.915712,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
+ },
+ {
+  "function": "func_802AED6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; context budget nearly used, no compile made. Saved best under own profile 385 (ido-5.3 with the saved C gives 350, not exact; try_compiler/suggest path described in the handoff). Target: addiu v1,a0,0x6368 computed first; beq a1,1 -> v0=a0+0x4B88; beq a1,2 -> v0=v1 with no andi; else v0=0. Next step: under ido-5.3, combine the arg1==1 early return with a temp = arg0+0x6368 declared first and return it without the 0xFF mask, checking the branch shape (beq not bne).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804517.816305,
+  "score_before": 385,
+  "score_after": 385
+ },
+ {
+  "function": "func_802AED6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly exhausted; no compile by this agent. Saved best under own profile 385; ido-5.3 with saved C gives 350 (not exact). Target: addiu v1,a0,0x6368 computed first; beq a1,1 -> v0=a0+0x4B88; beq a1,2 -> v0=v1 with no andi; else v0=0. Next step: under ido-5.3, rewrite so (arg0+0x6368) is a named temp computed before the arg1 tests and returned unmasked on the ==2 branch; check the andi is dropped (0xFF mask may be from a u8 cast in the target's return type).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827584.2921028,
+  "score_before": 385,
+  "score_after": 385
+ },
+ {
+  "function": "func_802AED6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) judged this session: saved C 350 (68%); `temp=arg0+0x6368; if(arg1!=1){if(arg1!=2)return 0; return temp;} return arg0+0x4B88;` 490; plain if/else returns 920; temp-first if(==1)/if(==2) form 985. Target: addiu v1,a0,0x6368 is computed in a delay slot after the first beq; beq a1,1 -> block at end (addiu v0,a0,0x4b88); beq a1,2 -> move v0,v1. No exact match found. Next step: under ido-5.3 try the temp assigned inside the arg1==2 path via a separate s32 temp declared after the first if, or a `u32` return cast to remove any sign/extension.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834055.020479,
+  "score_before": 385,
+  "score_after": 385
+ },
+ {
+  "function": "func_802AED6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used; no compile by this agent. Saved best stays (own profile 385; ido-5.3 with the saved C gives 350). Next step: under ido-5.3, compute (arg0 + 0x6368) into a named temp before the arg1 tests so addiu v1,a0,0x6368 sits in the delay slot of the first branch, then beq a1,1 -> v0=arg0+0x4B88, beq a1,2 -> v0=v1 without the andi.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834962.32319,
+  "score_before": 385,
+  "score_after": 385
+ },
+ {
+  "function": "func_802AED6C",
+  "text": "Target: beq a1,1 -> L88 (a0+0x4B88 return, placed at end); addiu at,0,2 in delay slot; beq a1,at -> L90 with addiu v1,a0,0x6368 in its delay slot; jr ra; or v0,zero (return 0); L90: jr ra; or v0,v1. Note the signature must be (s32 arg0, s32 arg1): the 'f32 unused' param shifts arg1 to a2. Best this session: switch(arg1){case 1: return arg0+0x4B88; case 2: return arg0+0x6368; default: return 0;} with 2 params scores 660 (40%). Still wrong: IDO emits a shared 'or v0,v1' tail for case 2 and computes v1 in the beq delay slot; temp-variable forms give 805-985. Tried: if-chains (920-985), temp t hoisted/after first if (925/985), case-2 block-local temp (845), extra dummy case 3 (no change). Next step: try a form where case 2 returns a shared temp t declared before the switch AND default returns 0 via a goto-free ternary, or try_local_repairs(structured_backedge, guard_forward_jump) on the 660 candidate f6098dcd6a99c54d4d3f.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796997407.446424,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
+ },
+ {
+  "function": "func_802AED6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly used. Saved best 385 (ido-5.3 with saved C gives 350) stands. Target: beq a1,1 -> return a0+0x4B88 (at end); addiu at,0,2 in delay slot; beq a1,at -> L90 with addiu v1,a0,0x6368 in its delay slot; jr ra; or v0,zero; L90: jr ra; or v0,v1. Signature must be (s32 arg0, s32 arg1), the f32 unused parameter shifts arg1 to a2. Next step: switch(arg1){case 1: return arg0+0x4B88; case 2: return arg0+0x6368; default: return 0;} with the 0x6368 result computed into a named temp before the arg1 tests, so addiu v1,a0,0x6368 sits in the delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074757.3878882,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "func_802AED6C",
+  "text": "Signature must be (s32 arg0, s32 arg1); the f32 param shifts arg1 to a2 and breaks the compare. Target layout: beq a1,1 -> L88 (ret a0+0x4B88, placed at end); addiu at,0,2 (delay slot of that beq); beq a1,at -> L90 with addiu v1,a0,0x6368 in its delay slot; jr ra; or v0,zero (default 0); L88: addiu v0,a0,0x4B88; jr ra; L90: jr ra; or v0,v1. Tried this session: plain if-chain (790 with f32 param, 920 without), switch with t hoisted (985 / 805 with 'switch'), if-chain with t computed after the first check (925). None beat saved best 225 (the current revision 7c3c3dd). Compiler always puts the 1-case return before the 2-case compare with bnel/bne, and never produces the delay-slot-hoisted v1 with the 0x4B88 return placed last. Next step: try a goto-based shape: `if (arg1 == 1) goto L88; if (arg1 != 2) return 0; return a0+0x6368; L88: return a0+0x4B88;` or a shape with the default return moved between the two cases.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081678.036252,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d2199b6d3b573dc43fd56d3b7f0da392299dd078a990932688678ce6fcf19f41"
  }
 ]
