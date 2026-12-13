@@ -26,10 +26,10 @@ extern f32 D_80341B08;
 extern f32 D_80341B0C;
 
 s32 func_802C2AE8(s32 *arg0, f32 arg1, s32 arg2) {
+    s32 k_;
     f32 __repair_pin_0;
     s32 sp108[16];
     s32 sp100[16];
-    u8 sp[256];
     s32 spF8;
     s32 spAC;
     f32 temp_fs4;
@@ -39,7 +39,7 @@ s32 func_802C2AE8(s32 *arg0, f32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v1;
-    s32 var_s0;
+    
     s32 var_s1;
     float temp;
 
@@ -56,24 +56,25 @@ s32 func_802C2AE8(s32 *arg0, f32 arg1, s32 arg2) {
     } else {
         func_802C57C4(arg0, 2);
         temp_fs4 = D_80341B08;
-        var_s0 = 0;
+        temp_v0 = 0;
         do {
-            if ((var_s0 % 2) == 1) {
-                var_fs0 = (__repair_pin_0 = 2.0f) * (f32) var_s0;
+            if ((temp_v0 % 2) == 1) {
+                var_fs0 = (__repair_pin_0 = 2.0f) * (f32) temp_v0;
                 var_fs1 -= var_fs0;
             } else {
-                do { do { var_fs0 = (__repair_pin_0 = 2.0f) * (f32) -var_s0; } while (0); } while (0);
-                var_fs1 -= (__repair_pin_0 = 2.0f) * (f32) var_s0;
+                do { do { var_fs0 = (__repair_pin_0 = 2.0f) * (f32) -temp_v0; } while (0); } while (0);
+                var_fs1 -= (__repair_pin_0 = 2.0f) * (f32) temp_v0;
             }
             func_802C5150(arg0, &spAC);
             temp = 1.0f - var_fs0;
             func_8022A0D0(&spAC, var_fs0, 0, 0.0f);
-            func_802D0154(&spAC, D_80341B0C * temp, 0x7A);
-            var_s0 += 1;
+            func_802D0154(&spAC, temp * 0.2f, 0x7A);
+            temp_v0 += 1;
             temp_v0_2 = func_802AAF98(M2C_FIELD(arg0, s32 *, 0), &spAC, 0x5C, var_fs1, temp_fs4, 4.0f, 300.0f, 6.0f, M2C_FIELD(arg0, s32 *, 0x8C), 7, 1, 0);
             if (temp_v0_2 != 0) {
-                temp_v1 = M2C_FIELD((sp + (var_s1 * 4)), s32 *, 0xF8);
-                if (temp_v1 == 1) {
+                do { do { temp_v1 = M2C_FIELD((((u8 *) sp108) + (var_s1 * 4)), s32 *, 0xF8); } while (0); } while (0);
+                k_ = 1;
+                if (temp_v1 == k_) {
                     func_802D0C40(temp_v0_2, (&sp108[0])[var_s1]);
                 } else if (temp_v1 == 2) {
                     func_802D0BFC(temp_v0_2, (&sp100[0])[var_s1]);
@@ -83,7 +84,7 @@ s32 func_802C2AE8(s32 *arg0, f32 arg1, s32 arg2) {
             if (var_s1 >= temp_s6) {
                 var_s1 = 0;
             }
-        } while (var_s0 != 2);
+        } while (temp_v0 != 2);
     }
     M2C_FIELD(arg0, f32 *, 0xF4) = arg1;
     return 1;

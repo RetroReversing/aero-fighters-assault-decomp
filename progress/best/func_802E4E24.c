@@ -205,11 +205,11 @@ typedef struct {
 } Rec_func_802E4E24_temp_v0_10;
 
 void func_802E4E24(u8 *arg0, s32 arg1, s32 arg2) {
+  f32 lit_0p0;
 int *__repair_home1 = &arg1;
 
     void *sp28;
     f32 var_ft4;
-    s32 temp_t2;
     s32 temp_t4;
     s32 temp_v0;
     void *temp_a2;
@@ -269,6 +269,7 @@ int *__repair_home1 = &arg1;
         var_ft4 += 4294967296.0f;
     }
     temp_v0_2 = (((Rec_func_802E4E24_arg0 *) arg0)->m27C);
+    (((Rec_func_802E4E24_arg0 *) arg0)->m7CC) = (f32) (var_ft4 * (5.0f / (((Rec_func_802E4E24_D_8032B734 *) D_8032B734)->m7160)));
     (((Rec_func_802E4E24_arg0 *) arg0)->m7C4) = 0.0f;
     (((Rec_func_802E4E24_arg0 *) arg0)->m198) = 0;
     (((Rec_func_802E4E24_arg0 *) arg0)->m199) = 0;
@@ -277,7 +278,6 @@ int *__repair_home1 = &arg1;
     (((Rec_func_802E4E24_arg0 *) arg0)->m792) = 0;
     (((Rec_func_802E4E24_arg0 *) arg0)->m793) = 0;
     (((Rec_func_802E4E24_arg0 *) arg0)->m794) = 0;
-    (((Rec_func_802E4E24_arg0 *) arg0)->m7CC) = (f32) (var_ft4 * (5.0f / (((Rec_func_802E4E24_D_8032B734 *) D_8032B734)->m7160)));
     (((Rec_func_802E4E24_arg0 *) arg0)->m7C8) = (f32) (1.0f + (((Rec_func_802E4E24_arg0 *) arg0)->m7CC));
     M2C_FIELD(temp_v0_2, M2C_UNK (**)(u8 *, s32), 0xA4)(&arg0[(((Rec_func_802E4E24_temp_v0_2 *) temp_v0_2)->mA0)] + 0x1A4, (((Rec_func_802E4E24_arg0 *) arg0)->m4));
     if ((((Rec_func_802E4E24_arg0 *) arg0)->m1D) == 0) {
@@ -364,8 +364,7 @@ case 28: goto switch_1_28;
         }
     } else {
 block_28:
-        temp_t2 = (((Rec_func_802E4E24_arg0 *) arg0)->m18);
-        switch (temp_t2) {                          /* switch 2 */
+        switch ((((Rec_func_802E4E24_arg0 *) arg0)->m18)) {                          /* switch 2 */
         case 3:                                     /* switch 2 */
 switch_1_20:
             (((Rec_func_802E4E24_arg0 *) arg0)->m30C) = (f32) D_80343ED0;
@@ -375,9 +374,9 @@ switch_1_20:
             (((Rec_func_802E4E24_arg0 *) arg0)->m3FC) = (f32) D_80343ED0;
             (((Rec_func_802E4E24_arg0 *) arg0)->m400) = (f32) D_80343ED4;
             (((Rec_func_802E4E24_arg0 *) arg0)->m3F8) = (f32) D_80343EDC;
-            M2C_FIELD(temp_v0_3, M2C_UNK (**)(u8 *, M2C_UNK), 0x1C)(&arg0[(((Rec_func_802E4E24_temp_v0_3 *) temp_v0_3)->m18)] + 0x2B8, 0);
+            M2C_FIELD(temp_v0_3, M2C_UNK (**)(u8 *), 0x1C)(&arg0[(((Rec_func_802E4E24_temp_v0_3 *) temp_v0_3)->m18)] + 0x2B8);
             temp_v0_4 = (((Rec_func_802E4E24_arg0 *) arg0)->m458);
-            M2C_FIELD(temp_v0_4, M2C_UNK (**)(u8 *, M2C_UNK), 0x1C)(&arg0[(((Rec_func_802E4E24_temp_v0_4 *) temp_v0_4)->m18)] + 0x3A8, 0);
+            M2C_FIELD(temp_v0_4, M2C_UNK (**)(u8 *), 0x1C)(&arg0[(((Rec_func_802E4E24_temp_v0_4 *) temp_v0_4)->m18)] + 0x3A8);
             break;
         case 2:                                     /* switch 2 */
 switch_1_19:
@@ -389,6 +388,7 @@ switch_1_19:
             (((Rec_func_802E4E24_arg0 *) arg0)->m400) = (f32) D_80343EE4;
             (((Rec_func_802E4E24_arg0 *) arg0)->m3F8) = (f32) D_80343EEC;
             M2C_FIELD(temp_v0_5, M2C_UNK (**)(u8 *, M2C_UNK), 0x1C)(&arg0[(((Rec_func_802E4E24_temp_v0_5 *) temp_v0_5)->m18)] + 0x2B8, 0);
+            lit_0p0 = 0.0f;
             temp_v0_6 = (((Rec_func_802E4E24_arg0 *) arg0)->m458);
             M2C_FIELD(temp_v0_6, M2C_UNK (**)(u8 *, M2C_UNK), 0x1C)(&arg0[(((Rec_func_802E4E24_temp_v0_6 *) temp_v0_6)->m18)] + 0x3A8, 0);
             break;
@@ -407,15 +407,15 @@ switch_1_27:
             break;
         case 1:                                     /* switch 2 */
 switch_1_18:
-            (((Rec_func_802E4E24_arg0 *) arg0)->m308) = 0.0f;
+            (((Rec_func_802E4E24_arg0 *) arg0)->m308) = lit_0p0;
             temp_v0_9 = (((Rec_func_802E4E24_arg0 *) arg0)->m368);
-            (((Rec_func_802E4E24_arg0 *) arg0)->m310) = 0.0f;
+            (((Rec_func_802E4E24_arg0 *) arg0)->m310) = lit_0p0;
             (((Rec_func_802E4E24_arg0 *) arg0)->m30C) = (f32) D_80343F00;
             M2C_FIELD(temp_v0_9, M2C_UNK (**)(u8 *, M2C_UNK), 0x1C)(&arg0[(((Rec_func_802E4E24_temp_v0_9 *) temp_v0_9)->m18)] + 0x2B8, 0);
             break;
         case 11:                                    /* switch 2 */
 switch_1_28:
-            (((Rec_func_802E4E24_arg0 *) arg0)->m308) = 0.0f;
+            (((Rec_func_802E4E24_arg0 *) arg0)->m308) = lit_0p0;
             temp_v0_10 = (((Rec_func_802E4E24_arg0 *) arg0)->m368);
             (((Rec_func_802E4E24_arg0 *) arg0)->m30C) = (f32) D_80343F04;
             (((Rec_func_802E4E24_arg0 *) arg0)->m310) = (f32) D_80343F08;

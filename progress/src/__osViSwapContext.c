@@ -7,7 +7,7 @@ void __osViSwapContext(void) {
     u32 field;
 
     field = 0;
-    context = D_80251774;
+    context = __osViCurr;
     mode = context->modep;
     field = *(volatile u32*)0xA4400010 & 1;
     origin = osVirtualToPhysical(context->framep) + mode->fldRegs[field].origin;
@@ -48,7 +48,7 @@ void __osViSwapContext(void) {
     *(volatile u32*)0xA4400030 = context->x.scale;
     *(volatile u32*)0xA4400034 = context->y.scale;
     *(volatile u32*)0xA4400000 = context->control;
-    D_80251774 = D_80251770;
-    D_80251770 = context;
-    *D_80251774 = *D_80251770;
+    __osViCurr = gOsViNextContext;
+    gOsViNextContext = context;
+    *__osViCurr = *gOsViNextContext;
 }

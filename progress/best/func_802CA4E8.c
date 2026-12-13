@@ -9,7 +9,7 @@ extern s32 D_80327168;
 extern s32 D_80327170;
 extern s32 D_80327188;
 
-void func_802CA4E8(u8 *arg0) {
+void func_802CA4E8(u8 *arg0, f32 unused_parameter) {
     s32 *var_s0;
     s32 *end;
     s32 *end2;
@@ -39,6 +39,7 @@ void func_802CA4E8(u8 *arg0) {
     end2 = (s32 *)((s32)&D_80327130 + (var_s3 << 2));
     lim = (s32 *)&D_80327168;
     tgt = (s32 *)&D_80327170;
+    end2 = (s32 *)((s32)&D_80327130 + (var_s3 << 2));
     do {
         c = (var_s0 == end) ? 0xFF : 0x80;
         update_rgba(c & 0xFF, c & 0xFF, c & 0xFF, 0xFF);

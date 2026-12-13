@@ -1,4 +1,4 @@
-extern f32 D_802530A0;
+extern f32 sBlendEpsilon;
 void func_802096F4(f32 arg0, f32 arg1_in_in, f32 arg2, f32 *arg3, f32 *arg4, f32 *arg5)
 {
   f32 arg1_in;

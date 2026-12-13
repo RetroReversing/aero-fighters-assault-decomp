@@ -25,9 +25,9 @@ s32 alSynSetVol();
 s32 alSynStartVoice();
 s32 alSynStopVoice();
 s32 func_80235240();
-extern f64 D_802553C0;
-extern f64 D_802553F0;
-extern f32 D_802553F8;
+extern f64 gAudioS32MaxF64;
+extern f64 gAudioPitchMinF64;
+extern f32 gAudioPitchMinF32;
 
 typedef struct { unsigned char pad_0[28]; void * field_1C; short field_20; unsigned char pad_22[2]; float field_24; int field_28; short field_2C; unsigned char field_2E; unsigned char field_2F; } __repair_record_temp_s5;
 typedef struct { void * field_0; unsigned char pad_4[4]; int field_8; unsigned char field_C; } __repair_record_temp_s1;
@@ -68,7 +68,7 @@ void func_802352CC(void *arg0_in) {
     unsigned char *temp;
   arg0 = arg0_in;
 
-    temp_fs0 = D_802553C0;
+    temp_fs0 = gAudioS32MaxF64;
     temp = (unsigned char *) arg0 + 0x28;
     var_s4 = temp;
     { void *__fence_arg0; do { do { __fence_arg0 = arg0; } while (0); } while (0); temp_s7 = (unsigned char *) __fence_arg0 + 0x14; }
@@ -160,8 +160,8 @@ void func_802352CC(void *arg0_in) {
             case 4:
                 temp_fv0_3 = M2C_BITWISE(f32, (*(u8 *)((s8 *)var_s4 + 8)));
                 ((__repair_record_temp_s5*)temp_s5)->field_24 = temp_fv0_3;
-                if ((f64) temp_fv0_3 < D_802553F0) {
-                    ((__repair_record_temp_s5*)temp_s5)->field_24 = (f32) D_802553F8;
+                if ((f64) temp_fv0_3 < gAudioPitchMinF64) {
+                    ((__repair_record_temp_s5*)temp_s5)->field_24 = (f32) gAudioPitchMinF32;
                 }
                 if (((__repair_record_temp_s5*)temp_s5)->field_28 == 1) {
                     alSynSetPitch((*(s32 *)((s8 *)arg0 + 0x38)), temp_s5, ((__repair_record_temp_s5*)temp_s5)->field_24);

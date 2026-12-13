@@ -11,30 +11,31 @@ void math_mtx4Identity(void *);
 extern u8 D_8032AA80;
 
 s32 func_802AF580(u8 *arg0, void *arg1, f32 arg2, s32 arg3, f32 arg4, s32 arg5, u8 arg6) {
-    s32 sp84;
     s32 sp80;
+    s32 sp84;
     s32 sp8C;
     s32 sp88;
     
     s32 var_s1;
     s32 temp_v0;
+s32 __repair_phase_temp_v0;
     
-    s32 temp_v0_3;
+    
     u8 *temp_v0_4;
     
 
     var_s1 = 0;
     temp_v0 = func_80308728(*(s32 *)(arg0 + 0x65FC));
-    sp80 = temp_v0;
+    do { do { sp80 = temp_v0; } while (0); } while (0);
     if (temp_v0 != -1) {
-        temp_v0 = func_80213BA8(func_80308728(*(s32 *)(arg0 + 0x65FC)), *(s32 *)((u8 *)arg1 + 0x30), *(s32 *)((u8 *)arg1 + 0x34), *(s32 *)((u8 *)arg1 + 0x38), arg2, &sp8C, &sp88, &sp84);
-        if (temp_v0 > 0) {
-            var_s1 = func_802A9928(arg0, temp_v0, sp8C, arg1, arg5, (s32) arg6);
+        __repair_phase_temp_v0 = func_80213BA8(func_80308728(*(s32 *)(arg0 + 0x65FC)), *(s32 *)((u8 *)arg1 + 0x30), *(s32 *)((u8 *)arg1 + 0x34), *(s32 *)((u8 *)arg1 + 0x38), arg2, &sp8C, &sp88, &sp84);
+        if (__repair_phase_temp_v0 > 0) {
+            var_s1 = func_802A9928(arg0, __repair_phase_temp_v0, sp8C, arg1, arg5, (s32) arg6);
         }
     }
-    temp_v0_3 = func_80214E7C(*(f32 *)((u8 *)arg1 + 0x30), *(f32 *)((u8 *)arg1 + 0x34), *(s32 *)((u8 *)arg1 + 0x38), *(s32 *)&arg2, &sp8C, &sp88, &sp84);
-    if (temp_v0_3 > 0) {
-        var_s1 = func_802A93AC(arg0, temp_v0_3, sp8C, arg3, arg4, arg5, (s32) arg6);
+    __repair_phase_temp_v0 = func_80214E7C(*(f32 *)((u8 *)arg1 + 0x30), *(f32 *)((u8 *)arg1 + 0x34), *(s32 *)((u8 *)arg1 + 0x38), *(s32 *)&arg2, &sp8C, &sp88, &sp84);
+    if (__repair_phase_temp_v0 > 0) {
+        var_s1 = func_802A93AC(arg0, __repair_phase_temp_v0, sp8C, arg3, arg4, arg5, (s32) arg6);
     }
     if ((var_s1 == 0) && (D_8032AA80 == 7)) {
         var_s1 = func_80213490(sp80, *(s32 *)((u8 *)arg1 + 0x30), *(s32 *)((u8 *)arg1 + 0x34), *(s32 *)((u8 *)arg1 + 0x38), arg2, &sp8C, &sp88, &sp84);

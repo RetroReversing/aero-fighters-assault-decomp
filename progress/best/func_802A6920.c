@@ -20,14 +20,15 @@ void func_8029E4CC(u8 *, s32);
 void func_802A6920(u8 *arg0) {
     u8 *__repair_byte_address;
     u8 *temp_s0;
-    s32 sp38;
-    s32 sp34;
-    f32 sp30;
+    s32 sp34 ; s32 sp38 ;
     s32 var_v1;
+    f32 sp30;
     u8 *var_v0;
     u8 temp;
+    u8 temp2;
 
-    temp = D_80348B50[0x48] - 1;
+    temp2 = D_80348B50[0x48];
+    temp = temp2 - 1;
     D_80348B50[0x49] = D_80348B50[0x48] = temp;
     temp_s0 = arg0 + 0x365C;
     if (arg0[0x3628] == 5) {
@@ -35,7 +36,7 @@ void func_802A6920(u8 *arg0) {
         func_802AF76C(arg0);
         func_802A9B84(arg0);
     } else {
-        __repair_byte_address = &D_8032AA80;
+        __repair_byte_address = &D_8032AA80; do { } while (0);
         if ((*__repair_byte_address) == 9 || (*__repair_byte_address) == 8 || (*__repair_byte_address) == 5 || (*__repair_byte_address) == 6 ||
             (*__repair_byte_address) == 7 || (*__repair_byte_address) == 0xA || (*__repair_byte_address) == 3 || (*__repair_byte_address) == 0xB) {
             func_802A9170(arg0);

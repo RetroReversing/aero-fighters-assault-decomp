@@ -24,10 +24,10 @@ M2C_UNK func_80221B2C(void *);                      /* extern */
 M2C_UNK func_80222228(u8, u8, u8);                  /* extern */
 M2C_UNK func_80223108(f32 *);                       /* extern */
 M2C_UNK func_80231A24(M2C_UNK *, u16, void *); /* extern */
-extern void *D_8024E710;
-extern M2C_UNK D_80253570;
-extern s32 D_8025BEA0;
-extern void *D_80273B90;
+extern void *gChanState;
+extern M2C_UNK sUvEnvDrawModelNotInDatasetMsg;
+extern s32 gChanRecords;
+extern void *gDisplayListPtr;
 
 typedef struct {
     char pad0[0x14];
@@ -80,13 +80,16 @@ typedef struct {
 } Rec_func_8021D9E0_temp_s2;
 
 s32 func_8021D9E0(s32 arg0_in, s32 arg1) {
+s32 __repair_operand;
+
   s32 arg0;
-    u32 spBC;
+    
     f32 spA0[2];
     f32 sp98;
     f32 sp84;
     f32 sp70;
     s32 sp60;
+    u32 old;
     M2C_UNK (*temp_v0_2)();
     f32 temp_fv0;
     f32 var_fs0;
@@ -94,7 +97,7 @@ s32 func_8021D9E0(s32 arg0_in, s32 arg1) {
     s32 temp_a0;
     s32 temp_s6;
     s32 var_s0;
-    s32 var_v0;
+    
     u16 temp_v0;
     u32 temp_t4;
     
@@ -106,19 +109,22 @@ s32 func_8021D9E0(s32 arg0_in, s32 arg1) {
     void *temp_s2;
     void *temp_s7;
     u8 *temp_v1;
-  arg0 = arg0_in;
+  old = 0;
+  do { arg0 = arg0_in; } while (0);
 
     if (arg1 == 0xFFFF) {
         return 0;
     }
-    temp_s7 = *(s32 *)((((Rec_func_8021D9E0_D_8024E710 *) D_8024E710)->m14) + (arg1 * 4));
-    temp_fp = (arg0 * 0x2D8) + D_8025BEA0;
+    temp_s7 = *(s32 *)((((Rec_func_8021D9E0_D_8024E710 *) gChanState)->m14) + (arg1 * 4));
+    __repair_operand = gChanRecords;
+    temp_fp = (arg0 * 0x2D8) + __repair_operand;
     if (temp_s7 == NULL) {
         func_80222228(0U, 0U, 0U);
         return 0;
     }
     if ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m1C) != 0) {
-        var_fs0 = (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m14) / (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m18);
+        var_fs0 = (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m14);
+        var_fs0 /= ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m18));
     } else {
         var_fs0 = 0.0f;
     }
@@ -126,29 +132,29 @@ s32 func_8021D9E0(s32 arg0_in, s32 arg1) {
     if ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m2E) != 0) {
         func_80222228((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m0), (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m1), (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m2));
     }
-    spBC = 0;
+    arg0 = 0;
     if ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m34) != 0) {
         sp60 = 0;
 loop_11:
         temp_a2 = (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m30) + sp60;
         temp_v0 = (((Rec_func_8021D9E0_temp_a2 *) temp_a2)->m0);
-        temp_s0 = *(s32 *)((((Rec_func_8021D9E0_D_8024E710 *) D_8024E710)->m1C) + (temp_v0 * 4));
+        temp_s0 = *(s32 *)((((Rec_func_8021D9E0_D_8024E710 *) gChanState)->m1C) + (temp_v0 * 4));
         temp_t4 = 0;
         if (temp_s0 == NULL) {
-            func_80231A24(&D_80253570, temp_v0, temp_a2);
+            func_80231A24(&sUvEnvDrawModelNotInDatasetMsg, temp_v0, temp_a2);
             return 0;
         }
         temp_a1 = (((Rec_func_8021D9E0_temp_s0 *) temp_s0)->m8);
-        temp_v1 = D_80273B90;
+        temp_v1 = gDisplayListPtr;
         temp_s1 = (((Rec_func_8021D9E0_temp_a2 *) temp_a2)->m2);
         { void **__fence_temp_a1; do { __fence_temp_a1 = temp_a1; } while (0); temp_s2 = *__fence_temp_a1; }
-        D_80273B90 = temp_v1 + 8;
+        gDisplayListPtr = temp_v1 + 8;
         (((Rec_func_8021D9E0_temp_v1 *) temp_v1)->m0) = 0xF8000000;
         (((Rec_func_8021D9E0_temp_v1 *) temp_v1)->m4) = (s32) (((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m4) << 0x18) | ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m5) << 0x10) | ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m6) << 8) | 0xFF);
         if (temp_s1 & 4) {
-            func_80220534(var_fs0, temp_a1, temp_a2, &D_80273B90);
+            func_80220534(var_fs0, temp_a1, temp_a2, &gDisplayListPtr);
         } else {
-            func_80220534(0.0f, temp_a1, temp_a2, &D_80273B90);
+            func_80220534(0.0f, temp_a1, temp_a2, &gDisplayListPtr);
         }
         temp_s6 = temp_s1 & 2;
         if (temp_s6 != 0) {
@@ -164,17 +170,18 @@ loop_11:
         sp84 = temp_fv0;
         sp70 = temp_fv0;
         func_80223108(&sp70);
-        var_s0 = 0;
+        /*__repair_loop_weight*/do {do {do { var_s0 = 0; } while (0);} while (0);} while (0);
         if ((((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m4) != 0) {
             do {
-                temp_v1_2 = (((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m0) + var_s0;
+                do { temp_v1_2 = (((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m0) + var_s0;
                 temp_a0 = *temp_v1_2;
                 if (!(temp_s1 & 1)) {
-                    *temp_v1_2 = temp_a0 & 0xFFDFFFFF;
+                    *temp_v1_2 = (*temp_v1_2) & 0xFFDFFFFF;
                 }
+                do { old = temp_t4; } while (0);
                 func_80220C44((((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m0) + (temp_t4 * 0x10));
-                temp_t4 += 1;
-                *(s32 *)((((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m0) + var_s0) = temp_a0;
+                temp_t4 = old + 1;
+                *(s32 *)((((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m0) + var_s0) = temp_a0; } while (0);
                 var_s0 += 0x10;
             } while (temp_t4 < (u8) (((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m4));
         }
@@ -182,9 +189,9 @@ loop_11:
             func_80221B2C(temp_fp + 8);
         }
         func_802230E4();
-        temp_t4 = spBC + 1;
+        temp_t4 = arg0 + 1;
         sp60 += 4;
-        spBC = temp_t4;
+        arg0 = temp_t4;
         if (temp_t4 >= (u8) (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m34)) {
             goto block_27;
         }
@@ -196,9 +203,9 @@ block_27:
     if (temp_v0_2 != NULL) {
         temp_v0_2();
     }
-    var_v0 = 0;
+    temp_t4 = 0;
     if ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m3C) != 1.0f) {
         return 1;
     }
-    return var_v0;
+    return temp_t4;
 }

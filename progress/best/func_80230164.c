@@ -1,6 +1,8 @@
 s8 func_802306D0();
 void func_80230164(s32 arg0, u16 arg1, s32 *arg2, s32 arg3, s32 arg4, volatile unsigned int arg5, s32 arg6)
 {
+  u32 guard_value;
+    u32 __repair_guard_value_1;
   char temp_hi;
   s32 var_v0;
   s32 var_fp;
@@ -19,9 +21,10 @@ void func_80230164(s32 arg0, u16 arg1, s32 *arg2, s32 arg3, s32 arg4, volatile u
   s8 temp_v0_2;
   u16 var_a2;
   var_s6 = arg0;
-  if (arg0 < 0)
+  guard_value = (arg0 < 0);
+  var_a2 = 1;
+  if (guard_value)
   {
-    var_a2 = 1;
     var_s6 = -arg0;
   }
   else
@@ -36,7 +39,7 @@ void func_80230164(s32 arg0, u16 arg1, s32 *arg2, s32 arg3, s32 arg4, volatile u
     {
       do
       {
-        var_v0 = (var_v0 + 1) & 0xFFFF;
+        do { var_v0 = (var_v0 + 1) & 0xFFFF; } while (0);
         var_s4 *= arg1;
       }
       while (var_s6 >= var_s4);
@@ -56,7 +59,7 @@ void func_80230164(s32 arg0, u16 arg1, s32 *arg2, s32 arg3, s32 arg4, volatile u
   {
     var_fp = var_t0;
   }
-  var_s3 = ((*arg2) + var_fp) - 1;
+  __repair_guard_value_1 = ((*arg2) + var_fp); var_s3 = __repair_guard_value_1 - 1;
   var_v1 = var_fp;
   var_v0 = var_v0;
   var_a1 = var_t0;
@@ -81,8 +84,9 @@ void func_80230164(s32 arg0, u16 arg1, s32 *arg2, s32 arg3, s32 arg4, volatile u
           temp_v0 = func_802306D0(var_a1);
           *((s8 *) (arg3 + var_s3)) = temp_v0;
           var_s3 -= 1;
-          var_s6 = ((s32) (var_s6 - (temp_hi & 0xFFFF))) / ((s32) arg1);
-          var_v0 -= 1;
+          temp_hi &= 0xFFFF;
+          var_s6 = ((s32) (var_s6 - (temp_hi))) / ((s32) arg1);
+          do { var_v0 -= 1; } while (0);
           var_v1 -= 1;
           var_a1 -= 1;
         }
@@ -151,7 +155,7 @@ void func_80230164(s32 arg0, u16 arg1, s32 *arg2, s32 arg3, s32 arg4, volatile u
           }
         }
         var_a1 = var_v1_2;
-        var_v0 -= 1;
+        do { var_v0 -= 1; } while (0);
       }
       while (var_v1_2 != var_fp);
     }

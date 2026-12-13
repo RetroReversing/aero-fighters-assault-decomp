@@ -11,10 +11,8 @@ typedef void (*UnkFunc24)(s8 *arg0, s32 arg1, f32 arg2);
 typedef void (*UnkFunc1C)(s8 *arg0, s32 arg1);
 
 void func_80287824(s8 *arg0, s32 arg1, f32 arg2, s32 arg3, f32 arg4) {
-    f32 temp_fv0;
     f32 var_fv1;
     f32 var_fone;
-    s32 temp_ft0;
     s8 *temp_v0;
     s8 *volatile temp_v1;
 
@@ -39,14 +37,14 @@ void func_80287824(s8 *arg0, s32 arg1, f32 arg2, s32 arg3, f32 arg4) {
     ((*(UnkFunc1C *)((*(s8 **)(arg0 + 0x11C)) + 0x1C)))(*(s16 *)((*(s8 **)(arg0 + 0x11C)) + 0x18) + arg0 + 0x6C, 0);
     *(s16 *)(arg0 + 0xF6) = 1;
     *(f32 *)(arg0 + 0x10) = 7.0f;
-    temp_ft0 = (s32)(var_fone * 255.0f);
-    *(s16 *)(arg0 + 0xE2) = (s16)temp_ft0;
-    *(s16 *)(arg0 + 0xE4) = (s16)temp_ft0;
-    *(s16 *)(arg0 + 0xE6) = (s16)temp_ft0;
-    *(s16 *)(arg0 + 0xE8) = (s16)temp_ft0;
+    *(s16 *)(arg0 + 0xE2) = (s16)(s32)(var_fone * 255.0f);
+    *(s16 *)(arg0 + 0xE4) = (s16)(s32)(var_fone * 255.0f);
+    *(s16 *)(arg0 + 0xE6) = (s16)(s32)(var_fone * 255.0f);
+    *(s16 *)(arg0 + 0xE8) = (s16)(s32)(var_fone * 255.0f);
     func_80287DF8(arg0, 7.0f);
     func_80287D64(arg0, 0.0f);
     func_80287D58(arg0, 0);
     func_80287D70(arg0, 0);
     arg0[8] = 0;
+
 }

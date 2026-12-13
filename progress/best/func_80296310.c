@@ -25,7 +25,7 @@ s32 func_80309B08(s32, s32, s32);
 s32 func_80318F88(void *, s32);
 extern s8 D_8032AA88;
 extern f32 D_8033FD64;
-extern f32 D_8033FD68;
+extern f32 D_8033FD68[];
 extern f32 D_8033FD6C;
 extern f32 D_8033FD70;
 
@@ -49,7 +49,8 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     func_80224CA8(0x15);
     func_80224CA8(0x28);
-    switch (*(u8 *)(arg0 + 0x5B40)) {
+    switch (*(u8 *)(arg0 + 0x5B40))
+    {
     case 4:
         temp_s0 = arg0 + 0x70;
         func_8030758C(temp_s0);
@@ -72,9 +73,11 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         var_s3 = 0;
         var_s1 = arg0;
         var_s2 = arg0 + 0x2A58;
-        do {
-            temp_fs0 = D_8033FD68 * ((45.0f * (f32) var_s3) + 22.5f);
-            temp_fs1 = (func_803003A4(temp_fs0 + D_8033FD6C) * temp_fs2) + D_8033FD70;
+        do
+        {
+            temp_fs0 = ((45.0f * (f32) var_s3) + 22.5f) * D_8033FD68[0];
+            temp_fs1 = (func_803003A4(temp_fs0 + D_8033FD6C) * temp_fs2);
+            temp_fs1 += D_8033FD70;
             temp_fs0_2 = func_803003A4(temp_fs0) * temp_fs2;
             temp_s0_3 = *(void **)(var_s1 + 0x2BF8);
             ((void (*)(void *, s32))(*(void **)((s8 *)temp_s0_3 + 0x114)))((s8 *)var_s1 + *(s16 *)((s8 *)temp_s0_3 + 0x110) + 0x2A58, 0xAA);
@@ -118,9 +121,13 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_v0 = func_80295B30(arg0, 1, 4U);
     *(void **)(arg0 + 0x5B1C) = temp_v0;
     ((void (*)(void *, s32 *))(*(void **)((s8 *)(*(void **)((s8 *)temp_v0 + 0x1A0)) + 0x64)))((s8 *)temp_v0 + *(s16 *)((s8 *)(*(void **)((s8 *)temp_v0 + 0x1A0)) + 0x60), &sp98);
-    var_t0 = 0;
-    if (func_8023499C() > 0.5f) {
+    if (func_8023499C() > 0.5f)
+    {
         var_t0 = 1;
+    }
+    else
+    {
+      var_t0 = 0;
     }
     D_8032AA88 = var_t0;
     *(void **)(arg0 + 0x5B18) = func_80295B30(arg0, 2, sp97);

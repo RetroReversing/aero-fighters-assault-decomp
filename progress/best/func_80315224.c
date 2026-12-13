@@ -10,9 +10,9 @@ void func_80315224(u8 *arg0) {
   f32 lit_255p0;
   f32 lit_1p0;
   f32 lit_0p0;
-    f32 sp34[15];
     f32 temp;
     f32 one;
+    f32 sp34[15];
     f32 zero;
     void **v;
 

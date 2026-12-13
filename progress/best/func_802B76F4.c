@@ -138,8 +138,7 @@ void func_802B76F4(void *arg0, f32 arg1)
       func_8021F6F8((s32) var_fs0, (s32) (var_fs0 + 8.0f), (s32) var_fs1, (s32) m2c_initial_frame.view_sp64.value, 1.0f * 0.125f, ((0, 9.0f)) * 0.125f, temp_ft2 * 0.125f, m2c_initial_frame.view_spC0.value * 0.125f);
     }
     while (0);
-    temp_v0 = D_8032AA80;
-    if ((temp_v0 != 0xC) && ((*((s32 *) (((char *) arg0) + 0x78))) & 0x100))
+    if (((temp_v0 = D_8032AA80) != 0xC) && ((*((s32 *) (((char *) arg0) + 0x78))) & 0x100))
     {
       func_8023413C(*((s32 *) (((char *) arg0) + 0x10)));
     }

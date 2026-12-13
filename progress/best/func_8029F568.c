@@ -3,17 +3,16 @@ void func_802CF148(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *
 void func_802D0154(void *arg0, f32 arg1, s32 arg2);
 
 void func_8029F568(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7) {
-    u8 *temp_a0;
-    f32 k_255p0;
     f32 sp44;
     f32 sp40;
     f32 sp3C;
     f32 sp38;
+    f32 k_255p0;
 
-    temp_a0 = arg0 + 0xC;
-    copy_matrix(temp_a0, arg1);
-    func_802CF148(temp_a0, &sp44, &sp44, &sp44, &sp40, &sp3C, &sp38);
-    func_802D0154(temp_a0, -sp38, 0x79);
+    
+    copy_matrix((arg0 + 0xC), arg1);
+    func_802CF148((arg0 + 0xC), &sp44, &sp44, &sp44, &sp40, &sp3C, &sp38);
+    func_802D0154((arg0 + 0xC), -sp38, 0x79);
     *(f32 *)(arg0 + 0x19C) = arg2;
     *(f32 *)(arg0 + 0x54) = arg3;
     *(f32 *)(arg0 + 0x50) = arg4;

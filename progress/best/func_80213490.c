@@ -4,14 +4,14 @@ s32 func_80218C74();
 s32 func_80218D34(f32, f32, f32, s32, s32, s32, s32);
 s32 func_80231A24();
 s32 func_80231C58();
-extern void *D_8024E710;
-extern char D_80252F50[];
-extern u32 D_8025C398;
-extern s32 D_8025C39C;
-extern s32 D_8025C3A0;
-extern s32 D_8025C3A4;
-extern u16 D_80280BD8;
-extern char D_80252F80[];
+extern void *gChanState;
+extern char sUvTerraGetSphNotDefinedMsg[];
+extern u32 gHitCount;
+extern s32 gHitIdArray;
+extern s32 gHitScoreArray;
+extern s32 gHitPosArray;
+extern u16 gHitQueryCapacity;
+extern char sDbNQueriesNameStr[];
 s32 func_80213490(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s32 *arg6, s32 *arg7)
 {
   void *spE8;
@@ -68,11 +68,11 @@ s32 func_80213490(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
   void *temp_t0;
   void *temp_v0_2;
   void *temp_v1_3;
-  temp_t1 = *((s32 *) ((*((s32 *) (((char *) D_8024E710) + 4))) + (arg0 * 4)));
+  temp_t1 = *((s32 *) ((*((s32 *) (((char *) gChanState) + 4))) + (arg0 * 4)));
   spE8 = temp_t1;
   if (temp_t1 == NULL)
   {
-    func_80231A24(D_80252F50, arg0);
+    func_80231A24(sUvTerraGetSphNotDefinedMsg, arg0);
     return 0;
   }
   temp_fs0 = arg1 + arg4;
@@ -129,7 +129,7 @@ s32 func_80213490(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
   {
     sp110 = temp_v1_2;
   }
-  D_8025C398 = 0;
+  gHitCount = 0;
   temp_ft0 = *((f32 *) (((char *) spE8) + 0));
   spBC[3] = temp_ft0;
   spBC[2] = (*((f32 *) (((char *) spE8) + 0x1C))) + temp_ft0;
@@ -204,7 +204,7 @@ s32 func_80213490(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
                             temp_a1 = temp_t5 + ((*((u16 *) (((char *) temp_t0) + 4))) * 0x10);
                             temp_v0_2 = temp_t5 + ((*((u16 *) (((char *) temp_t0) + 0))) * 0x10);
                             temp_a0_2 = temp_t5 + ((*((u16 *) (((char *) temp_t0) + 2))) * 0x10);
-                            if (func_80213020(temp_fs1_2, temp_fs2, temp_a0_2, temp_a1, temp_fs3, temp_fs4, (f32) (*((s16 *) (((char *) temp_v0_2) + 0))), (f32) (*((s16 *) (((char *) temp_v0_2) + 2))), (f32) (*((s16 *) (((char *) temp_v0_2) + 4))), (f32) (*((s16 *) (((char *) temp_a0_2) + 0))), (f32) (*((s16 *) (((char *) temp_a0_2) + 2))), (f32) (*((s16 *) (((char *) temp_a0_2) + 4))), (f32) ((0, *((s16 *) (((char *) temp_a1) + 0)))), (f32) (*((s16 *) (((char *) temp_a1) + 2))), (f32) (*((s16 *) (((char *) temp_a1) + 4))), (D_8025C398 * 0xC) + D_8025C3A4, (D_8025C398 * 4) + D_8025C3A0) == 0)
+                            if (func_80213020(temp_fs1_2, temp_fs2, temp_a0_2, temp_a1, temp_fs3, temp_fs4, (f32) (*((s16 *) (((char *) temp_v0_2) + 0))), (f32) (*((s16 *) (((char *) temp_v0_2) + 2))), (f32) (*((s16 *) (((char *) temp_v0_2) + 4))), (f32) (*((s16 *) (((char *) temp_a0_2) + 0))), (f32) (*((s16 *) (((char *) temp_a0_2) + 2))), (f32) (*((s16 *) (((char *) temp_a0_2) + 4))), (f32) ((0, *((s16 *) (((char *) temp_a1) + 0)))), (f32) (*((s16 *) (((char *) temp_a1) + 2))), (f32) (*((s16 *) (((char *) temp_a1) + 4))), (gHitCount * 0xC) + gHitPosArray, (gHitCount * 4) + gHitScoreArray) == 0)
                             {
                             }
                             else
@@ -212,18 +212,18 @@ s32 func_80213490(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
                               temp_v0_3 = *((u8 *) (((char *) spE4) + 0x48));
                               if (temp_v0_3 != 0)
                               {
-                                temp_a1_2 = (D_8025C398 * 0xC) + D_8025C3A4;
+                                temp_a1_2 = (gHitCount * 0xC) + gHitPosArray;
                                 func_80218C74((s16) (((s32) temp_v0_3) * (-1)), temp_a1_2, ((s8 *) temp_a1_2) + 4);
                               }
-                              temp_v0_4 = D_8025C3A0 + (D_8025C398 * 4);
+                              temp_v0_4 = gHitScoreArray + (gHitCount * 4);
                               *temp_v0_4 /= (-arg4) * (*((f32 *) (((char *) temp_s5) + 0x2C)));
-                              *((s32 *) (D_8025C39C + (D_8025C398 * 4))) = (((temp_t6 << 18) << 4) + ((sp124 & 0x3FF) << 0xC)) + (var_s1 & 0xFFF);
-                              temp_t5 = D_8025C398 + 1;
-                              D_8025C398 = temp_t5;
-                              if (temp_t5 >= D_80280BD8)
+                              *((s32 *) (gHitIdArray + (gHitCount * 4))) = (((temp_t6 << 18) << 4) + ((sp124 & 0x3FF) << 0xC)) + (var_s1 & 0xFFF);
+                              temp_t5 = gHitCount + 1;
+                              gHitCount = temp_t5;
+                              if (temp_t5 >= gHitQueryCapacity)
                               {
-                                func_80231C58(temp_t5, D_80252F80, &D_80280BD8);
-                                D_8025C398 -= 1;
+                                func_80231C58(temp_t5, sDbNQueriesNameStr, &gHitQueryCapacity);
+                                gHitCount -= 1;
                               }
                             }
                           }
@@ -252,9 +252,9 @@ s32 func_80213490(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
     }
     while (var_a0 != temp_t6);
   }
-  *arg5 = D_8025C39C;
-  *arg6 = D_8025C3A0;
-  *arg7 = D_8025C3A4;
-  return D_8025C398;
+  *arg5 = gHitIdArray;
+  *arg6 = gHitScoreArray;
+  *arg7 = gHitPosArray;
+  return gHitCount;
 }
 

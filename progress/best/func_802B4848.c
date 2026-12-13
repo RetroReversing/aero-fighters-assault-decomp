@@ -18,7 +18,8 @@ extern f32 D_80341670;
 extern f32 D_80341674;
 extern f32 D_80341678;
 
-void func_802B4848(void *arg0, f32 arg1) {
+void func_802B4848(void *arg0_in, f32 arg1) {
+  void * arg0;
     s32 sp8C;
     s32 spA8;
     
@@ -39,8 +40,8 @@ void func_802B4848(void *arg0, f32 arg1) {
     
     s32 var_v0_2;
     s32 var_v0_3;
-    u8 temp_v0;
     s32 temp;
+  arg0 = arg0_in;
 
     if (*(s32 *)((s8 *)arg0 + 0x78) & 0x20)
     {
@@ -92,16 +93,15 @@ void func_802B4848(void *arg0, f32 arg1) {
         func_80221F44(0, 1.0f, 0.0f, 0x3F116873);
         func_8021F6F8((s32) var_fs0, (s32) (var_fs0 + 8.0f), (s32) sp60[1], (s32) sp60[0], k_8p0 * 0.125f, 0.0f, spB8[0] * 0.125f, spB8[1] * 0.125f);
         func_802233EC(0x400000);
-        temp_v0 = D_8032AA80;
-        sp70[1] = sp78[0][0];
         sp70[0] = sp78[1][1];
-        if ((temp_v0 != 0xC) && (*(s32 *)((s8 *)arg0 + 0x78) & 0x40))
+        sp70[1] = sp78[0][0];
+        if ((D_8032AA80 != 0xC) && (*(s32 *)((s8 *)arg0 + 0x78) & 0x40))
         {
             func_8023413C(*(s32 *)((s8 *)arg0 + 0x14));
         }
         sp40 = (s32) ((D_80341674 * sp70[1]) + spA8 + 3.0f);
         var_t0 = sp40;
-        switch (temp_v0){case 0xC:{
+        switch (D_8032AA80){case 0xC:{
             var_v0_2 = 1;
         }break;default:{
             var_v0_2 = 0;

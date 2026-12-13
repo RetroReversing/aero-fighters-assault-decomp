@@ -15,13 +15,13 @@ extern f32 D_80347AD4;
 extern f32 D_80347AD8;
 
 s32 func_80322BB0(u8 *arg0, f32 arg1, f32 arg2) {
-    f32 spB4;
-    f32 spB8;
-    f32 spBC;
-    u8 sp84[0x30];
-    u8 sp44[0x40];
     u8 *temp_a0;
     void *temp_v0;
+    f32 spBC;
+    f32 spB8;
+    f32 spB4;
+    u8 sp84[0x30];
+    u8 sp44[0x40];
     void *temp_v0_2;
     u8 temp;
 

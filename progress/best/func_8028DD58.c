@@ -50,9 +50,9 @@ void func_8028DD58(void *arg0, s16 arg1, s16 arg2, s32 *arg3) {
     }
     if (arg1_copy == 2) {
         char *var_t0_2_a1;
+        var_t0_2_a1 = arg3_copy;
         ((__repair_record_arg0_copy*)arg0_copy)->field_126 = arg2_copy;
         var_v1 = arg0_copy;
-        var_t0_2_a1 = arg3_copy;
         var_v0_2 = 0;
         if (((__repair_record_arg0_copy*)arg0_copy)->field_126 > 0) {
             do {

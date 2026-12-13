@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 
 s32 func_80223F08();
 s32 func_80231A24();
-extern char D_802539A0[];
-extern char D_802539D8[];
-extern char D_80275130[];
-extern s32 D_80283524;
+extern char sIOUpdateControllerErrorMsg[];
+extern char sUnknownControllerMsg[];
+extern char gChannelRecords[];
+extern s32 gControllerConnectedMask;
 
 s32 func_80223E48(void) {
     char *var_s1;
     s32 var_s0;
 
-    if (D_80283524 == 0) {
-        func_80231A24(D_802539A0);
+    if (gControllerConnectedMask == 0) {
+        func_80231A24(sIOUpdateControllerErrorMsg);
         return 1;
     }
-    var_s1 = D_80275130;
+    var_s1 = gChannelRecords;
     var_s0 = 0;
     for (;;) {
         if (M2C_FIELD(var_s1, u8 *, 0x18) != 0) {
@@ -37,7 +37,7 @@ s32 func_80223E48(void) {
                 }
                 goto block_8;
             }
-            func_80231A24(D_802539D8, var_s0);
+            func_80231A24(sUnknownControllerMsg, var_s0);
             return 0;
         }
 block_8:

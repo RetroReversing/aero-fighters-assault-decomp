@@ -1,5 +1,5 @@
 typedef struct { s32 w[6]; } Blk;
-void *func_802AB4F0(f32, s32, s32, s32);
+void *func_802AB4F0(f32, float, s32, s32);
 void *func_802AED6C(s32, s32);
 void *func_802AEDD4(s32, s32);
 s32 func_802BCEA0(void *);
@@ -37,7 +37,6 @@ void func_80312838(void *arg0) {
     f32 sp34[2];
     
     f32 temp_fv1;
-    f32 temp_fv1_2;
     f32 var_fa0;
     void *temp_v0;
     void *temp_v0_2;
@@ -60,21 +59,21 @@ void func_80312838(void *arg0) {
     temp_v1 = *(void **)((s8 *)temp_v0 + 0x1A0);
     ((void (*)(void *, s32 *))(*(s32 *)((s8 *)temp_v1 + 0x64)))((s8 *)temp_v0 + *(s16 *)((s8 *)temp_v1 + 0x60), &sp54);
     temp_fv1 = func_8031823C(sp94) * D_803470A4;
-    sp84[0] = sp84[1];
-    sp40 = sp84[0];
+    sp40 = sp84[0] = sp84[1];
     sp34[1] = sp84[2];
     sp34[0] = temp_fv1;
     sp48[2] = sp40 - (func_803003A4(D_803470A8 * temp_fv1) * D_803470AC);
-    temp_fv1_2 = sp34[1] + 25.0f;
-    var_fa0 = temp_fv1_2;
+    temp_fv1 = sp34[1] + 25.0f;
     sp48[1] = (func_803003A4((D_803470B0 * sp34[0]) + D_803470B4) * D_803470B8) + sp84[0];
-    if (temp_fv1_2 < 350.0f) {
+    var_fa0 = temp_fv1;
+    if (temp_fv1 < 350.0f) {
         var_fa0 = 350.0f;
-    } else if (temp_fv1_2 > 1000.0f) {
+        do { sp48[0] = var_fa0; } while (0);
+    } else if (temp_fv1 > 1000.0f) {
         var_fa0 = 1000.0f;
+        do { sp48[0] = var_fa0; } while (0);
     }
-    sp48[0] = var_fa0;
-    { void *temp_v0_3; temp_v0_3 = func_802AB4F0(var_fa0, 0x43AF0000, *(s32 *)((s8 *)arg0 + 0x14), tbl[3].w[(*(s16 *)((s8 *)arg0 + 0x3F4))]);
+    { void *temp_v0_3; temp_v0_3 = func_802AB4F0(var_fa0, 350.0f, *(s32 *)((s8 *)arg0 + 0x14), tbl[3].w[(*(s16 *)((s8 *)arg0 + 0x3F4))]);
     *(void **)((s8 *)arg0 + 0x3F0) = temp_v0_3;
     temp_v1_2 = *(void **)((s8 *)temp_v0_3 + 0x1A0);
     ((void (*)(void *, s32))(*(s32 *)((s8 *)temp_v1_2 + 0xB4)))((s8 *)temp_v0_3 + *(s16 *)((s8 *)temp_v1_2 + 0xB0), 1); }

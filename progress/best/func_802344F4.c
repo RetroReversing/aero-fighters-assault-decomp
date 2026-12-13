@@ -2,13 +2,13 @@ s32 func_80231A24();
 s32 func_80233AB8();
 s32 func_80233BA0();
 s32 func_802341E0();
-extern void *D_8024E710;
-extern char D_802552A8[];
-extern char D_802552CC[];
-extern char D_802552FC[];
-extern char D_80255328[];
-extern u16 D_80280BEC;
-extern unsigned long long D_80283950;
+extern void *gChanState;
+extern char sUvSprtPropsInvalidIdMsg[];
+extern char sUvSprtPropsBitmapNoteMsg[];
+extern char sUvSprtPropsTexIdNotInDatasetMsg[];
+extern char sUvSprtPropsUnknownTokenMsg[];
+extern u16 gSprtCount;
+extern unsigned long long gSpritePool;
 void func_802344F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   int *__repair_home0 = &arg0;
@@ -34,13 +34,13 @@ void func_802344F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   void *temp_s1;
   u32 temp_a1;
   unsigned int temp_v0;
-  if ((*__repair_home0) >= ((s32) D_80280BEC))
+  if ((*__repair_home0) >= ((s32) gSprtCount))
   {
-    func_80231A24(D_802552A8, *__repair_home0);
+    func_80231A24(sUvSprtPropsInvalidIdMsg, *__repair_home0);
     return;
   }
   var_s0 = &arg1;
-  temp_s1 = ((*__repair_home0) * 0x64) + D_80283950;
+  temp_s1 = ((*__repair_home0) * 0x64) + gSpritePool;
   loop_3:
   temp_s0 = ((s32) (((s8 *) var_s0) + 3)) & (~3);
 
@@ -96,7 +96,7 @@ void func_802344F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
       goto loop_3;
 
     case 8:
-      func_80231A24(D_802552CC, (s32) temp_a1);
+      func_80231A24(sUvSprtPropsBitmapNoteMsg, (s32) temp_a1);
       goto loop_3;
 
     case 5:
@@ -115,12 +115,12 @@ void func_802344F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
       *((s16 *) (((char *) temp_s1) + 0xC)) = (s16) temp_s2;
       if (temp_v0 != 0xFFF)
     {
-      temp_s2 = *((s32 *) ((*((s32 *) (((char *) D_8024E710) + 0x2C))) + (temp_v0 * 4)));
+      temp_s2 = *((s32 *) ((*((s32 *) (((char *) gChanState) + 0x2C))) + (temp_v0 * 4)));
       switch (temp_s2)
       {
         case 0:
         {
-          func_80231A24(D_802552FC, temp_v0);
+          func_80231A24(sUvSprtPropsTexIdNotInDatasetMsg, temp_v0);
           *((s16 *) (((char *) temp_s1) + 0xC)) = 0xFFF;
         }
           break;
@@ -166,7 +166,7 @@ void func_802344F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
       goto loop_3;
 
     default:
-      func_80231A24(D_80255328, (s32) temp_a1);
+      func_80231A24(sUvSprtPropsUnknownTokenMsg, (s32) temp_a1);
       goto loop_3;
 
   }

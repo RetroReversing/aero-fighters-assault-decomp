@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_802530BC;
+extern f32 sFloatMaxSentinel;
 
 void func_80209AA0(s32 arg0, s32 arg1, s32 arg2_in, u16 * arg3_in, f32 arg4, f32 arg5, f32 arg6_in, f32 arg7, f32 arg8, f32 arg9) {
     s32 arg2;
@@ -201,11 +201,10 @@ void func_80209AA0(s32 arg0, s32 arg1, s32 arg2_in, u16 * arg3_in, f32 arg4, f32
         if (arg0 != 2) {
             if (arg0 == 4) {
                 var_v0 = 0;
-                temp_fs1 = arg4 * ((1.0f - arg7) * 31.0f);
                 temp_fs0 = arg5 * ((1.0f - arg8) * 31.0f);
                 temp_ft5 = arg6 * ((1.0f - arg9) * 31.0f);
                 temp_v1 = arg2 / 2;
-                if ((temp_v1 > 0) && (!(temp_v1 & 1) || (temp_a1 = *arg3, var_v0 = 1, *arg3 = (temp_a1 & 1) | ((s32) ((arg7 * (f32) ((s32) (temp_a1 & 0xF800) >> 0xB)) + temp_fs1) << 0xB) | ((s32) ((arg8 * (f32) ((s32) (temp_a1 & 0x7C0) >> 6)) + temp_fs0) << 6) | ((s32) ((arg9 * (f32) ((s32) (temp_a1 & 0x3E) >> 1)) + temp_ft5) * 2), (temp_v1 != 1)))) {
+                if ((temp_v1 > 0) && (!(temp_v1 & 1) || (temp_a1 = *arg3, var_v0 = 1, *arg3 = (temp_a1 & 1) | ((s32) ((arg7 * (f32) ((s32) (temp_a1 & 0xF800) >> 0xB)) + (temp_fs1 = arg4 * ((1.0f - arg7) * 31.0f))) << 0xB) | ((s32) ((arg8 * (f32) ((s32) (temp_a1 & 0x7C0) >> 6)) + temp_fs0) << 6) | ((s32) ((arg9 * (f32) ((s32) (temp_a1 & 0x3E) >> 1)) + temp_ft5) * 2), (temp_v1 != 1)))) {
                     { u16 *__fence_arg3; do { __fence_arg3 = arg3; } while (0); temp_a1_2 = (void *) ((s32) __fence_arg3 + ((var_v0 * 2))); }
                     temp_a0 = (void *) ((s32) arg3 + ((temp_v1 * 2)));
                     var_a2 = *temp_a1_2;
@@ -575,7 +574,7 @@ block_64:
             }
             break;
             var_v0_11 = 0;
-            temp_fv0_6 = arg6 * ((1.0f - var_fv1) * D_802530BC);
+            temp_fv0_6 = arg6 * ((1.0f - var_fv1) * sFloatMaxSentinel);
             temp_v1_11 = arg2 / 2;
             temp_a2_2 = temp_v1_11 & 3;
             if (temp_v1_11 > 0) {

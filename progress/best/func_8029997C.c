@@ -14,11 +14,11 @@ extern f32 D_80340218;
 extern f32 D_8034021C;
 
 s32 func_8029997C(u8 *arg0) {
-    s32 sp74[9];
     s32 var_s4;
     u8 *var_s1;
     u8 *var_s2;
     void *temp_s0;
+    s32 sp74[9];
     s32 temp;
 
     *(s32 *)(arg0 + 0x3FF4) = func_803084B0(arg0, 6, 1, 4, 2, 2, 2, D_8034020C, 0.0f, D_80340210, 90.0f);

@@ -20,9 +20,9 @@ s32 alSynStopVoice(s32, s32 *);             /* extern */
 s32 func_802359C0(f32, void *);                 /* extern */
 s32 func_802359FC();                            /* extern */
 s32 func_80235BCC();                            /* extern */
-extern f32 D_80255634;
+extern f32 gSeqDefaultTempoUsPerBeat;
 
-void func_802363FC(void *arg0) {
+void func_802363FC(void *arg0, f32 unused_parameter) {
   s32 sp8C_b1_;
     s16 __repair_narrow_0;
   s32 sp8C_b1;
@@ -167,13 +167,14 @@ void func_802363FC(void *arg0) {
         case 16:                                    /* switch 1 */
             if ((*(s32 *)((char *)(arg0) + 0x2C)) == 2) {
                 if ((*(s32 **)((char *)(arg0) + 0x64)) != NULL) {
+                    s32 *temp_a1_a1;
                     do {
-                        temp_s0_6 = (*(s32 **)((char *)(arg0) + 0x64)) + 4;
+                        temp_a1_a1 = (void *) (*(s32 **)((char *)(arg0) + 0x64)); temp_s0_6 = (u32) temp_a1_a1 + 4;
                         alSynStopVoice((*(s32 *)((char *)(arg0) + 0x14)), temp_s0_6);
                         do { do { alSynFreeVoice((*(s32 *)((char *)(arg0) + 0x14)), temp_s0_6); } while (0); } while (0);
-                        if ((*(u8 *)((char *)((*(s32 **)((char *)(arg0) + 0x64))) + 0x37)) != 0) {
+                        do { do { if ((*(u8 *)((char *)((*(s32 **)((char *)(arg0) + 0x64))) + 0x37)) != 0) {
                             do { do { __seqpStopOsc(arg0, (*(s32 **)((char *)(arg0) + 0x64))); } while (0); } while (0);
-                        }
+                        } } while (0); } while (0);
                         do { do { __unmapVoice(arg0, temp_s0_6); } while (0); } while (0);
                     } while ((*(s32 **)((char *)(arg0) + 0x64)) != NULL);
                 }
@@ -205,7 +206,7 @@ void func_802363FC(void *arg0) {
             break;
         case 13:                                    /* switch 1 */
             (*(s32 **)((char *)(arg0) + 0x18)) = (s32 *) (*(s32 **)((char *)(arg0) + 0x3C));
-            do { do { func_802359C0(D_80255634, arg0); } while (0); } while (0);
+            do { do { func_802359C0(gSeqDefaultTempoUsPerBeat, arg0); } while (0); } while (0);
             temp_a1 = (*(s32 **)((char *)(arg0) + 0x20));
             if (temp_a1 != (unsigned)NULL) {
                 do { do { __initFromBank(arg0, temp_a1); } while (0); } while (0);

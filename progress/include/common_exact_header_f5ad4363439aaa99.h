@@ -2679,7 +2679,7 @@ extern s32 	osVersion;
 extern u32	osMemSize;	 
 extern s32	osAppNMIBuffer[];
 
-extern u64	D_80251680;
+extern u64	gTimerScaleFactor;
 
 extern OSIntMask __OSGlobalIntMask;	 
 
@@ -3114,7 +3114,7 @@ extern void             osInitRdb(u8 *sendBuf, u32 sendSize);
 
 
 
-extern u64 D_80251680;
+extern u64 gTimerScaleFactor;
 
 
 
@@ -5607,9 +5607,9 @@ u8 __osContDataCrc(u8 *data);
 s32 __osPfsGetStatus(OSMesgQueue *queue, int channel);
 
 extern u8 __osContLastCmd;
-extern OSTimer D_80285EB8;
-extern OSMesg D_80285EF0;
-extern OSMesgQueue D_80285ED8;
+extern OSTimer __osContWaitTimer;
+extern OSMesg __osContTimerMsg;
+extern OSMesgQueue __osContTimerQueue;
 extern OSPifRam __osEepPifRam;
 extern OSPifRam __osContPifRam;
 extern OSPifRam __osPfsPifRam;

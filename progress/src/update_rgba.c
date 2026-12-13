@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_8024E764;
-extern s8 D_8024E768;
-extern s8 D_8024E76C;
-extern s8 D_8024E770;
+extern s8 gRgbaRed;
+extern s8 gRgbaGreen;
+extern s8 gRgbaBlue;
+extern s8 gRgbaAlpha;
 
 void update_rgba(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
-    (*(u8 *)&D_8024E764) = arg0;
-    (*(u8 *)&D_8024E768) = arg1;
-    (*(u8 *)&D_8024E76C) = arg2;
-    (*(u8 *)&D_8024E770) = arg3;
+    (*(u8 *)&gRgbaRed) = arg0;
+    (*(u8 *)&gRgbaGreen) = arg1;
+    (*(u8 *)&gRgbaBlue) = arg2;
+    (*(u8 *)&gRgbaAlpha) = arg3;
 }

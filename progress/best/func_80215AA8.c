@@ -163,9 +163,9 @@ s32 func_80215AA8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
   m2c_initial_frame.view_spBC.value = (f32) (*((s16 *) (((char *) temp_v1) + 2)));
   temp_ft5 = (f32) (*((s16 *) (((char *) temp_v0) + 4)));
   m2c_initial_frame.view_spB8.value = (f32) (*((s16 *) (((char *) temp_v1) + 4)));
-  m2c_initial_frame.view_spB4.value = (f32) (*((s16 *) (((char *) temp_a0) + 0)));
-  m2c_initial_frame.view_spB0.value = (f32) (*((s16 *) (((char *) temp_a0) + 2)));
   m2c_initial_frame.view_spC4.value = (f32) (*((s16 *) (((char *) temp_v0) + 4)));
+  m2c_initial_frame.view_spB0.value = (f32) (*((s16 *) (((char *) temp_a0) + 2)));
+  m2c_initial_frame.view_spB4.value = (f32) (*((s16 *) (((char *) temp_a0) + 0)));
   m2c_initial_frame.view_spC8.value = (f32) (*((s16 *) (((char *) temp_v0) + 2)));
   m2c_initial_frame.view_spAC.value = (f32) (*((s16 *) (((char *) temp_a0) + 4)));
   m2c_initial_frame.view_spCC.value = temp_fv1;
@@ -239,7 +239,9 @@ s32 func_80215AA8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
   temp_fa0 = arg5 - arg2;
   temp_ft5_2 = arg4 - m2c_initial_frame.view_sp50.value;
   m2c_initial_frame.view_sp60.value = temp_fa0;
-  temp_fv1_2 = ((temp_ft4_2 * m2c_initial_frame.view_sp4C.value) + (temp_ft5_2 * m2c_initial_frame.view_sp8C.value)) + (temp_fa0 * m2c_initial_frame.view_sp90.value);
+  temp_fv1_2 = temp_ft4_2 * m2c_initial_frame.view_sp4C.value;
+  temp_fv1_2 = temp_fv1_2 + (temp_ft5_2 * m2c_initial_frame.view_sp8C.value);
+  temp_fv1_2 = temp_fv1_2 + (temp_fa0 * m2c_initial_frame.view_sp90.value);
   m2c_initial_frame.view_spE0.value = temp_fv1_2;
   if (temp_fv1_2 != 0.0f)
   {

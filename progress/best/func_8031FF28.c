@@ -43,8 +43,7 @@ void *func_8031FF28(void *arg0_in) {
         SystemHeap_RunBlockFunc8(temp_a0, 4, 0xC, &func_8028A440);
         M2C_FIELD(var_s0, u16 *, 0) = 0x1E;
         temp_v1 = M2C_FIELD(var_s0, M2C_UNK **, 0xB0);
-        M2C_FIELD(var_s0, u16 *, 0xB4) = 4;
-        M2C_FIELD(var_s0, u16 *, 0xD6) = 8;
+        M2C_FIELD(var_s0, u16 *, 0xD6) = 8; M2C_FIELD(var_s0, u16 *, 0xB4) = 4;
         M2C_FIELD(var_s0, u16 *, 0xA6) = 1;
         M2C_FIELD(var_s0, u16 *, 0x9C) = 0x1CF;
         M2C_FIELD(var_s0, u16 *, 0x9A) = M2C_FIELD(var_s0, u16 *, 0x98) = 0x20;

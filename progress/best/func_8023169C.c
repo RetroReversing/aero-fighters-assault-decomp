@@ -18,29 +18,29 @@ s32 osCreatePiManager();
 s32 osCreateThread();
 s32 osSetThreadPri();
 s32 osStartThread();
-extern char D_8027AB60[];
-extern char D_80280B60[];
-extern s32 D_80280C0C;
-extern char D_80280C28[];
-extern char D_80280C30[];
-extern char D_80280C90[];
-extern char D_80280CB0[];
-extern char D_80280D08[];
-extern char D_80280EB8[];
+extern char gHighPriThreadStack[];
+extern char gGameThreadStackTop[];
+extern s32 gBootAltModeFlag;
+extern char gPiDmaMesgBuf[];
+extern char gPiDmaMesgQueue[];
+extern char gPiManagerMsgBuf[];
+extern char gPiManagerMesgQueue[];
+extern char gGameThread[];
+extern char gBootThread[];
 extern s32 func_80231584;
 extern s32 func_80231630;
 
 void func_8023169C(s32 arg0) {
     s32 *__base_func_80231584;
-    osCreatePiManager(0x96, D_80280CB0, D_80280C90, 8);
-    osCreateMesgQueue(D_80280C30, D_80280C28);
+    osCreatePiManager(0x96, gPiManagerMesgQueue, gPiManagerMsgBuf, 8);
+    osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf);
     __base_func_80231584 = &func_80231584;
-    osCreateThread(D_80280EB8, 0, __base_func_80231584, 0, D_8027AB60, 0xFA);
-    osStartThread(D_80280EB8);
+    osCreateThread(gBootThread, 0, __base_func_80231584, 0, gHighPriThreadStack, 0xFA);
+    osStartThread(gBootThread);
     func_80230FF8();
-    osCreateThread(D_80280D08, 6, &func_80231630, arg0, D_80280B60, 0xA);
-    if (D_80280C0C == 0) {
-        osStartThread(D_80280D08);
+    osCreateThread(gGameThread, 6, &func_80231630, arg0, gGameThreadStackTop, 0xA);
+    if (gBootAltModeFlag == 0) {
+        osStartThread(gGameThread);
     }
     osSetThreadPri(0, 0);
 loop_3:

@@ -25,14 +25,13 @@ extern f32 D_80341658;
 
 void func_802B3EE4(u8 *arg0, s32 arg1) {
     f32 sp74;
-    f32 sp34[4];
+    
     s32 __repair_unused_frame_0;
     s32 __repair_unused_frame_1;
     s32 __repair_unused_frame_2;
     s32 __repair_unused_frame_3;
     s32 __repair_unused_frame_4;
     s32 __repair_unused_frame_5;
-    f32 sp30;
     f32 sp2C;
     void *sp20;
     s32 temp_v0;
@@ -53,12 +52,13 @@ void func_802B3EE4(u8 *arg0, s32 arg1) {
     } else {
         func_8021B838(M2C_FIELD(arg0, s32 *, 4), 3);
     }
-    switch (arg1) {
+    {
+      f32 sp34[4]; f32 sp30; switch (arg1) {
         case 0x54:
             M2C_FIELD(*(void **)(arg0 + 0x1A0), void (**)(void *, s32), 0xBC)(*(s16 *)(*(u8 **)(arg0 + 0x1A0) + 0xB8) + arg0, 0x21);
             M2C_FIELD(arg0, f32 *, 0x44) = 7.0f;
             sp74 = 12.0f;
-            sp30 = D_80341654;
+            sp30 = 6.2f;
             sp2C = -0.5f;
             break;
         case 0x68:
@@ -72,32 +72,32 @@ void func_802B3EE4(u8 *arg0, s32 arg1) {
             M2C_FIELD(*(void **)(arg0 + 0x1A0), void (**)(void *, s32, s32), 0xBC)(*(s16 *)(*(u8 **)(arg0 + 0x1A0) + 0xB8) + arg0, 0x1B, arg1);
             M2C_FIELD(arg0, f32 *, 0x44) = 1.0f;
             sp74 = 64.0f;
-            sp30 = D_80341648;
+            sp30 = 10.7f;
             sp2C = -0.5f;
             break;
         case 0x86:
             M2C_FIELD(*(void **)(arg0 + 0x1A0), void (**)(void *, s32, s32), 0xBC)(*(s16 *)(*(u8 **)(arg0 + 0x1A0) + 0xB8) + arg0, 0x1C, arg1);
             M2C_FIELD(arg0, f32 *, 0x44) = 2.0f;
             sp74 = 32.0f;
-            sp30 = D_8034164C;
+            sp30 = 4.6f;
             sp2C = -0.5f;
             break;
         case 0x87:
             M2C_FIELD(*(void **)(arg0 + 0x1A0), void (**)(void *, s32, s32), 0xBC)(*(s16 *)(*(u8 **)(arg0 + 0x1A0) + 0xB8) + arg0, 0x1D, arg1);
             M2C_FIELD(arg0, f32 *, 0x44) = 7.0f;
             sp74 = 12.0f;
-            sp30 = D_80341650;
+            sp30 = 6.2f;
             sp2C = -0.5f;
             break;
         case 0x88:
             M2C_FIELD(*(void **)(arg0 + 0x1A0), void (**)(void *, s32, s32), 0xBC)(*(s16 *)(*(u8 **)(arg0 + 0x1A0) + 0xB8) + arg0, 0x1E, arg1);
             M2C_FIELD(arg0, f32 *, 0x44) = 3.0f;
             sp74 = 8.0f;
-            sp30 = D_80341644;
+            sp30 = 6.2f;
             sp2C = -0.5f;
             break;
     }
-    temp_v1 = arg0 + 0x1A4;
+    do { do { do { temp_v1 = arg0 + 0x1A4; } while (0); } while (0); } while (0);
     M2C_FIELD(arg0, void **, 0xC) = temp_v1;
     sp20 = temp_v1;
     M2C_FIELD(*(void **)(arg0 + 0x27C), void (**)(void *), 0x1C)(*(s16 *)(*(u8 **)(arg0 + 0x27C) + 0x18) + arg0 + 0x1A4);
@@ -107,8 +107,8 @@ void func_802B3EE4(u8 *arg0, s32 arg1) {
     M2C_FIELD(*(void **)(arg0 + 0x1A0), void (**)(void *, s32), 0xB4)(*(s16 *)(*(u8 **)(arg0 + 0x1A0) + 0xB0) + arg0, 5);
     func_80318E00(arg0, func_803096D8(sp74, M2C_FIELD(arg0, s32 *, 0x14), 0));
     func_80318E7C(arg0, 0);
-    M2C_FIELD(arg0, f32 *, 0x69C) = M2C_FIELD(arg0, f32 *, 0x698) = D_80341658;
     M2C_FIELD(arg0, f32 *, 0x690) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x69C) = M2C_FIELD(arg0, f32 *, 0x698) = 0.01f;
     M2C_FIELD(arg0, f32 *, 0x694) = 0.0f;
     math_mtx4Identity(sp34);
     func_8022A0D0(sp34, 0.0f, sp30, sp2C);
@@ -138,4 +138,4 @@ void func_802B3EE4(u8 *arg0, s32 arg1) {
         return;
     }
     M2C_FIELD(arg0, s8 *, 0x68C) = 1;
-}
+} }

@@ -6,11 +6,11 @@ void *func_802474B0();                              /* extern */
 s32 __osViSwapContext();                            /* extern */
 s32 osRecvMesg(s32);           /* extern */
 s32 osSendMesg(s32, s32, s32);              /* extern */
-extern u16 D_80284C00;
-extern s32 D_80285F60;
+extern u16 gViMgrRetraceCountdown;
+extern s32 __osCurrentTime;
 extern u32 D_80285F64;
-extern u32 D_80285F68;
-extern s32 D_80285F6C;
+extern u32 __osBaseCounter;
+extern s32 gVideoFrameCounter;
 
 void gl_viMgrMain(void *arg0) {
     u16 *sp2C;
@@ -34,7 +34,7 @@ void gl_viMgrMain(void *arg0) {
     sp34 = func_802474B0();
     sp24[1] = 0;
     temp_t7 = (*(u16 *)((char *)(sp34) + 2));
-    __base_D_80284C00 = &D_80284C00;
+    __base_D_80284C00 = &gViMgrRetraceCountdown;
     (*__base_D_80284C00) = temp_t7;
     if ((s32)temp_t7 == 0) {
         (*__base_D_80284C00) = 1;
@@ -62,15 +62,15 @@ loop_3:
             }
             (*__base_D_80284C00) = (*(u16 *)((char *)(sp34) + 2));
         }
-        D_80285F6C++;
+        gVideoFrameCounter++;
         if (sp24[1] != 0) {
-            __base_D_80285F60 = &D_80285F60;
+            __base_D_80285F60 = &__osCurrentTime;
             sp24[0] = func_80238B80();
             (*__base_D_80285F60) = 0;
             (*__base_D_80285F64) = sp24[0];
             sp24[1] = 0;
         }
-        __base_D_80285F68 = &D_80285F68;
+        __base_D_80285F68 = &__osBaseCounter;
         (*__base_D_80285F68) = func_80238B80();
         sp24[0] = (*__base_D_80285F68);
         temp_t8 = (*__base_D_80285F68) - sp24[0];

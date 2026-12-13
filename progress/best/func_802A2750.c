@@ -73,7 +73,7 @@ s32 __repair_phase_sp30;
     if (!temp_t6)
     {
       __repair_phase_sp30 = temp_t6; temp_t6 = 0;
-      func_80231A24(D_80324CA8, 4);
+      func_80231A24(D_80324CA8, arg1, 4);
       var_t2 = __repair_phase_sp30;
     }
     else

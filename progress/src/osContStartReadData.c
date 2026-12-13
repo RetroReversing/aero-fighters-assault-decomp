@@ -6,29 +6,29 @@ s32 osContStartReadData(OSMesgQueue* mq) {
 
     D_80245AD0();
 
-    if (D_80285EB0 != 1 ) {
+    if (__osContLastCmd != 1 ) {
         __osPackReadData();
-        ret = __osSiRawStartDma(1 , D_80285E70.ramarray);
+        ret = __osSiRawStartDma(1 , __osContPifRam.ramarray);
         osRecvMesg(mq, 0 , 1 );
     }
 
 
                  
     for (i = 0; i < 16; i++) {
-        D_80285E70.ramarray[i] = 0xFF;
+        __osContPifRam.ramarray[i] = 0xFF;
     }
-    D_80285E70.pifstatus = 0;
+    __osContPifRam.pifstatus = 0;
 
 
-    ret = __osSiRawStartDma(0 , D_80285E70.ramarray);
-    D_80285EB0 = 1 ;
+    ret = __osSiRawStartDma(0 , __osContPifRam.ramarray);
+    __osContLastCmd = 1 ;
     D_80245B14();
 
     return ret;
 }
 
 void osContGetReadData(OSContPad* data) {
-    u8* ptr = (u8*) D_80285E70.ramarray;
+    u8* ptr = (u8*) __osContPifRam.ramarray;
     __OSContReadFormat readformat;
     int i;
 
@@ -47,19 +47,19 @@ void osContGetReadData(OSContPad* data) {
 }
 
 void __osPackReadData(void) {
-    u8* ptr = (u8*) D_80285E70.ramarray;
+    u8* ptr = (u8*) __osContPifRam.ramarray;
     __OSContReadFormat readformat;
     int i;
 
 
-    for (i = 0; i < ((s32)(sizeof(D_80285E70.ramarray) / sizeof(D_80285E70.ramarray[0])))  + 1; i++) {
+    for (i = 0; i < ((s32)(sizeof(__osContPifRam.ramarray) / sizeof(__osContPifRam.ramarray[0])))  + 1; i++) {
 
 
 
-        D_80285E70.ramarray[i] = 0;
+        __osContPifRam.ramarray[i] = 0;
     }
 
-    D_80285E70.pifstatus = 1 ;
+    __osContPifRam.pifstatus = 1 ;
     readformat.dummy = 0xff ;
     readformat.txsize = 1 ;
     readformat.rxsize = 4 ;

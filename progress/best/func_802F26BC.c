@@ -26,7 +26,7 @@ M2C_UNK func_802230E4();                            /* extern */
 M2C_UNK func_8022331C();                            /* extern */
 M2C_UNK func_8022337C();                            /* extern */
 M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
-M2C_UNK func_8022A848(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, f32); /* extern */
+M2C_UNK func_8022A848(M2C_UNK *, f32, f32, f32, f32); /* extern */
 M2C_UNK func_8023413C(s32);                         /* extern */
 M2C_UNK func_802EDFD0(void *);                      /* extern */
 M2C_UNK func_802F1444(void *, M2C_UNK, M2C_UNK, s32); /* extern */
@@ -50,7 +50,7 @@ void func_802F26BC(void *arg0) {
     func_802EDFD0(arg0);
     func_8022331C();
     math_mtx4Identity(&sp64);
-    func_8022A848(&sp64, 0x41800000, 0x43980000, 0x41800000, 224.0f);
+    func_8022A848(&sp64, 16.0f, 304.0f, 16.0f, 224.0f);
     func_80221B2C(&sp64);
     math_mtx4Identity(&sp64);
     func_8022149C(&sp64);

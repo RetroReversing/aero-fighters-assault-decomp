@@ -35,16 +35,18 @@ extern M2C_UNK D_80349418;
 extern M2C_UNK D_80349440;
 
 void func_8031A79C(s32 arg0) {
+    f32 temp_fs2;
+    s32 arg0_late;
+    u8 staged_global0;
   f32 __repair_entry_temp_fs2;
     int record_index;
     int unused_choice;
     s32 spD4;
-    f32 sp88;
+    char sp88[0x4C];
     f32 sp7C[3];
     M2C_UNK *var_s1;
     M2C_UNK *var_s3;
     M2C_UNK *var_s4;
-    f32 temp_fs2;
     f32 temp_fs5;
     f32 temp_ft3;
     f32 temp_ft4;
@@ -53,8 +55,10 @@ void func_8031A79C(s32 arg0) {
     u8 *temp_v0;
     void *temp_v0_2;
 
+    arg0_late = arg0;
+    staged_global0 = D_8032BCD8;
     spD4 = D_8032AA74;
-    if (D_8032BCD8 == 0) {
+    if (staged_global0 == 0) {
         D_8032BCD8 = 1;
         do { do { temp_fs5 = D_803476A4[0]; } while (0); } while (0);
         var_s3 = &D_803493C8;
@@ -63,28 +67,28 @@ void func_8031A79C(s32 arg0) {
         do {
             __repair_entry_temp_fs2 = temp_fs2;
             do { do { temp_fs2 = func_8023499C() * 2.0f * temp_fs5; } while (0); } while (0);
-            do { math_mtx4Identity(&sp88);
-            func_802D0154(&sp88, __repair_entry_temp_fs2, 0x7A); } while (0);
+            do { math_mtx4Identity(sp88);
+            func_802D0154(sp88, __repair_entry_temp_fs2, 0x7A); } while (0);
             sp7C[0] = 0.0f;
             sp7C[2] = 0.0f;
             record_index = 1;
             unused_choice = arg0 ? 1 : 2;
             sp7C[record_index] = 1.0f;
-            func_80320264(sp7C, sp7C, &sp88);
+            func_80320264(sp7C, sp7C, sp88);
             temp_ft4 = sp7C[record_index];
-            sp7C[record_index] = -0.5f;
             sp7C[2] = 0.0f;
+            sp7C[record_index] = -0.5f;
             M2C_FIELD(var_s3, f32 *, 0) = (f32) (sp7C[0] + 0.5f);
             M2C_FIELD(var_s3, f32 *, 4) = (f32) (temp_ft4 + 0.5f);
             sp7C[0] = D_803476A4[record_index];
-            func_80320264(sp7C, sp7C, &sp88);
+            func_80320264(sp7C, sp7C, sp88);
             temp_ft3 = sp7C[record_index];
-            sp7C[record_index] = -0.5f;
             sp7C[2] = 0.0f;
+            sp7C[record_index] = -0.5f;
             M2C_FIELD(var_s4, f32 *, 0) = (f32) (sp7C[0] + 0.5f);
             M2C_FIELD(var_s4, f32 *, 4) = (f32) (temp_ft3 + 0.5f);
             sp7C[0] = D_803476A4[2];
-            func_80320264(sp7C, sp7C, &sp88);
+            func_80320264(sp7C, sp7C, sp88);
             var_s1 += 2;
             var_s3 += 2;
             var_s4 += 2;
@@ -101,7 +105,7 @@ void func_8031A79C(s32 arg0) {
                 func_80231A24(&D_8032BD0C, temp_v0, M2C_FIELD(temp_v0, s16 *, 0));
             } else if (M2C_FIELD(temp_v0, s16 *, 0x68) > 0) {
                 temp_v0_2 = M2C_FIELD(temp_v0, M2C_UNK **, 0xB0);
-                M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, s32), 0x14)(M2C_FIELD(temp_v0_2, s16 *, 0x10) + temp_v0, arg0);
+                M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, s32), 0x14)(M2C_FIELD(temp_v0_2, s16 *, 0x10) + temp_v0, arg0_late);
             }
             var_s0 += 1;
         } while (var_s0 < func_8031A360());

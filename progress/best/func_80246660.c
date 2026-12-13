@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80238E34(s32, s32);                        /* extern */
+s32 __osPfsGetStatus(s32, s32);                        /* extern */
 M2C_UNK func_80245AD0();                            /* extern */
 M2C_UNK func_80245B14();                            /* extern */
 M2C_UNK __osSiRawStartDma(M2C_UNK, M2C_UNK *);          /* extern */
-M2C_UNK func_8024685C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK __osPackRamWriteData(s32, s32, M2C_UNK);           /* extern */
 s32 func_8024A640(M2C_UNK);                         /* extern */
 M2C_UNK osRecvMesg(s32, M2C_UNK, M2C_UNK);          /* extern */
-extern M2C_UNK D_80283970;
-extern s8 D_80285EB0;
+extern M2C_UNK gContPifBuffer;
+extern s8 __osContLastCmd;
 
 s32 func_80246660(s32 arg0, s32 arg1, s32 arg2, M2C_UNK arg3, s32 arg4) {
     union {
@@ -48,13 +48,13 @@ s32 func_80246660(s32 arg0, s32 arg1, s32 arg2, M2C_UNK arg3, s32 arg4) {
         return 0;
     }
     func_80245AD0();
-    D_80285EB0 = 3;
-    func_8024685C(arg1, temp_s0 & 0xFFFF, arg3);
-    __osSiRawStartDma(1, &D_80283970);
+    __osContLastCmd = 3;
+    __osPackRamWriteData(arg1, temp_s0 & 0xFFFF, arg3);
+    __osSiRawStartDma(1, &gContPifBuffer);
     osRecvMesg(arg0, 0, 1);
 loop_5:
-    var_s0 = &D_80283970;
-    __osSiRawStartDma(0, &D_80283970);
+    var_s0 = &gContPifBuffer;
+    __osSiRawStartDma(0, &gContPifBuffer);
     osRecvMesg(arg0, 0, 1);
     var_t2 = &m2c_initial_frame.view_sp4C.value;
     if (arg1 != 0) {
@@ -91,7 +91,7 @@ loop_12:
     var_s2 = (s32) (m2c_initial_frame.view_sp4E.value & 0xC0) >> 4;
     if (var_s2 == 0) {
         if (m2c_initial_frame.view_sp72.value != func_8024A640(arg3)) {
-            temp_v0 = func_80238E34(arg0, arg1);
+            temp_v0 = __osPfsGetStatus(arg0, arg1);
             var_s2 = temp_v0;
             if (temp_v0 != 0) {
                 func_80245B14();

@@ -1,15 +1,24 @@
 s32 func_802C5150(f32, f32, void *);
 s32 func_802D0154(void *, f32, s32, void *);
 extern f32 D_80341AD8;
-void func_802C12FC(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, void *arg7)
+void func_802C12FC(void *arg0_in_in, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, void *arg7)
 {
+  void * arg0_in;
+  void * arg0;
     void *temp_a1;
     f32 f;
     u8 *obj;
+  void *arg0_in2;
+  f32 *temp;
+  arg0_in2 = arg0_in_in;
+  arg0_in_in = 0;
+  arg0 = arg0_in2;
+  arg0_in = 0;
 
-    f = D_80341AD8;
+    f = 0.0174533f;
     obj = arg0;
-    *((f32 *)(obj + 0x54)) = arg3;
+    temp = (f32 *)(obj + 0x54);
+    *temp = arg3;
     *((f32 *)(obj + 0x84)) = arg2;
     temp_a1 = obj + 0x88;
     *((f32 *)(obj + 0x50)) = arg4;

@@ -9,9 +9,9 @@ void *func_8031FB94(void *arg0) {
     f32 one;
     s32 v;
     if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x164)) != NULL)) {
-        func_8031F520(arg0);
+        do { func_8031F520(arg0); } while (0);
         sp20 = (u8 *)arg0 + 0xEC;
-        SystemHeap_RunBlockFunc8(sp20, 0xA, 0xC, &func_8028A440);
+        do { SystemHeap_RunBlockFunc8(sp20, 0xA, 0xC, &func_8028A440); } while (0);
         *(s16 *)((u8 *)arg0 + 0x0) = 2;
         *(s16 *)((u8 *)arg0 + 0xD6) = 0xA;
         *(s16 *)((u8 *)arg0 + 0xA6) = 1;

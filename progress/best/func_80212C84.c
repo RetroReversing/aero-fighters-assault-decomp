@@ -3,11 +3,11 @@
 s32 func_80231A24();
 s32 func_80234C78(f32,  s32);
 s32 func_80234D30();
-extern char D_80252EA8[];
-extern char D_80252ED0[];
-extern char D_80252EE4[];
-extern char D_80252EF8[];
-extern char D_80252F0C[];
+extern char sUvSurfGetNormBadNormalMsg[];
+extern char sUvSurfGetNormVtxIdsMsg[];
+extern char sUvSurfGetNormVtxDumpMsg[];
+extern char sUvSurfGetNormVtxDump1Msg[];
+extern char sUvSurfGetNormVtxDump2Msg[];
 
 typedef struct { short field_0; short field_2; short field_4; } __repair_record_temp_v1;
 s32 func_80212C84(s32 arg0_in, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -39,11 +39,11 @@ s32 func_80212C84(s32 arg0_in, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     sp38[2] = (f32) (*(s16 *)((char *)(temp_s1) + 4)) - temp_fa0;
     do { func_80234C78(temp_fa0,  arg4); } while (0);
     if (func_80234D30(arg4, arg4) == 0) {
-        func_80231A24(D_80252EA8);
-        func_80231A24(D_80252ED0, arg1, arg2, arg3);
-        func_80231A24(D_80252EE4, (s32) (*(s16 *)((char *)(sp28) + 0)), (s32) (*(s16 *)((char *)(sp28) + 2)), (s32) (*(s16 *)((char *)(sp28) + 4)));
-        func_80231A24(D_80252EF8, (s32) (*(s16 *)((char *)(temp_s0) + 0)), (s32) (*(s16 *)((char *)(temp_s0) + 2)), (s32) (*(s16 *)((char *)(temp_s0) + 4)));
-        func_80231A24(D_80252F0C, (s32) (*(s16 *)((char *)(temp_s1) + 0)), (s32) (*(s16 *)((char *)(temp_s1) + 2)), (s32) (*(s16 *)((char *)(temp_s1) + 4)));
+        func_80231A24(sUvSurfGetNormBadNormalMsg);
+        func_80231A24(sUvSurfGetNormVtxIdsMsg, arg1, arg2, arg3);
+        func_80231A24(sUvSurfGetNormVtxDumpMsg, (s32) (*(s16 *)((char *)(sp28) + 0)), (s32) (*(s16 *)((char *)(sp28) + 2)), (s32) (*(s16 *)((char *)(sp28) + 4)));
+        func_80231A24(sUvSurfGetNormVtxDump1Msg, (s32) (*(s16 *)((char *)(temp_s0) + 0)), (s32) (*(s16 *)((char *)(temp_s0) + 2)), (s32) (*(s16 *)((char *)(temp_s0) + 4)));
+        func_80231A24(sUvSurfGetNormVtxDump2Msg, (s32) (*(s16 *)((char *)(temp_s1) + 0)), (s32) (*(s16 *)((char *)(temp_s1) + 2)), (s32) (*(s16 *)((char *)(temp_s1) + 4)));
         return 0;
     }
     return 1;

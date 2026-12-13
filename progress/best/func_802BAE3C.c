@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_8020664C(M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_802297A8(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_8022A0D0(void *, M2C_UNK, f32, f32);   /* extern */
+M2C_UNK func_8022A0D0(void *, f32, f32, f32);   /* extern */
 M2C_UNK func_8023413C(s32);                         /* extern */
 M2C_UNK func_802344F4(); /* extern */
 f32 func_80234B48(f32);                             /* extern */
@@ -166,11 +166,11 @@ void func_802BAE3C(u8 *arg0, M2C_UNK32 arg1) {
         }
         if (var_v0 != 0)
         {
-            if ((func_80317D90(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C) == 0) || (func_80317D90(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C) == 0))
+            if ((func_80317D90(M2C_FIELD(arg0, s8 **, 0) + 0x365C) == 0) || (func_80317D90(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C) == 0))
             {
                 D_803267F8 = 0;
-                D_803267F4 = 0;
                 D_80326800 = 0;
+                D_803267F4 = 0;
                 D_803267FC = 0;
                 return;
             }
@@ -205,7 +205,7 @@ void func_802BAE3C(u8 *arg0, M2C_UNK32 arg1) {
                 return;
             }
             sp15C = func_80318490(temp_a2, temp_v0 + 0x4E3C, temp_a2);
-            temp_fv0_2 = func_802E6DCC(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C);
+            temp_fv0_2 = func_802E6DCC(M2C_FIELD(arg0, s8 **, 0) + 0x4E3C);
             sp14C = temp_fv0_2;
             if (sp15C < temp_fv0_2)
             {
@@ -349,10 +349,10 @@ block_34:
         func_802CF148(M2C_FIELD(arg0, M2C_UNK **, 0x220) + 8, &sp284, &sp284, &sp284, &sp280, &sp27C, &sp278);
         sp140 = 4.0f * sp44;
         func_803003A4(sp27C);
-        func_8022A0D0(M2C_FIELD(arg0, M2C_UNK **, 0x220) + 8, 0, sp14C, -func_80234B48(func_803003A4(sp27C + D_803417F8)) * sp140);
+        func_8022A0D0(M2C_FIELD(arg0, M2C_UNK **, 0x220) + 8, 0.0f, sp14C, -func_80234B48(func_803003A4(sp27C + D_803417F8)) * sp140);
         M2C_FIELD(arg0, M2C_UNK **, 0x220) = (void *) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x220), M2C_UNK **, 0x48);
-        temp_ft1 = (s32) ((sp274 * 144.0f) + 144.0f);
         temp_ft0 = (s32) ((sp270 * 104.0f) + 104.0f);
+        temp_ft1 = (s32) ((sp274 * 144.0f) + 144.0f);
         temp_ft5 = (s32) ((sp268 * 144.0f) + 144.0f);
         temp_ft3 = (s32) ((sp264 * 104.0f) + 104.0f);
         if (sp77 != 0)

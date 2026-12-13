@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80285F80;
-extern s32 D_80285FBC;
+extern M2C_UNK gEepPifCmdBuffer;
+extern s32 gEepromStatusProbeFlag;
 
 void __osPackEepWriteData(s32 arg0, u8 *arg1) {
     u8 sp[256];
@@ -32,14 +32,14 @@ void __osPackEepWriteData(s32 arg0, u8 *arg1) {
     u8 temp_t6;
 
     var_a1 = arg1;
-    sp14 = &D_80285F80;
+    sp14 = &gEepPifCmdBuffer;
     sp4 = 0;
     do {
-        *(&D_80285F80 + (sp4 * 4)) = 0xFF;
+        *(&gEepPifCmdBuffer + (sp4 * 4)) = 0xFF;
         temp_t1 = sp4 + 1;
         sp4 = temp_t1;
     } while (temp_t1 < 0x10);
-    D_80285FBC = 1;
+    gEepromStatusProbeFlag = 1;
     sp8[0] = 0xA;
     sp8[1] = 1;
     sp8[2] = 5;

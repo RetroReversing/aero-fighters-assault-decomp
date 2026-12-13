@@ -92,8 +92,9 @@ void func_802FD728(u8 *arg0) {
         func_80318E94(var_s1, 2);
         func_80318E74(var_s1, 2);
         func_802AB22C(M2C_FIELD(arg0, s32 *, 0x14), var_s1);
+        var_s2 += 848;
+        var_s2 += 848;
         var_s1 += 0x6A0;
         var_s3 += 0x6A0;
-        var_s2 += 0x6A0;
     } while (var_s3 != 0x13E0);
 }

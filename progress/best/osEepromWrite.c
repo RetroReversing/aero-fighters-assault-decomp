@@ -22,9 +22,9 @@ s32 __osSiRawStartDma(M2C_UNK, M2C_UNK *);              /* extern */
 M2C_UNK __osPackEepWriteData(u8, s32);                     /* extern */
 s32 __osEepStatus(s32, u16 *);                      /* extern */
 M2C_UNK osRecvMesg(s32, M2C_UNK, M2C_UNK);          /* extern */
-extern s8 D_80285EB0;
-extern M2C_UNK D_80285F80;
-extern s32 D_80285FBC;
+extern s8 __osContLastCmd;
+extern M2C_UNK gEepPifCmdBuffer;
+extern s32 gEepromStatusProbeFlag;
 
 s32 osEepromWrite(s32 arg0, u8 arg1, s32 arg2) {
 int *__repair_home0 = &arg0;
@@ -40,7 +40,7 @@ int *__repair_home0 = &arg0;
     s32 temp_t8;
 
     sp34 = 0;
-    sp2C = &D_80285F80;
+    sp2C = &gEepPifCmdBuffer;
     if ((s32) arg1 >= 0x41) {
         return -1;
     }
@@ -55,17 +55,17 @@ int *__repair_home0 = &arg0;
         } while (sp1E & 0x80);
     }
     __osPackEepWriteData(arg1, arg2);
-    sp34 = __osSiRawStartDma(1, &D_80285F80);
+    sp34 = __osSiRawStartDma(1, &gEepPifCmdBuffer);
     osRecvMesg((*__repair_home0), 0, 1);
     sp30 = 0;
     do {
-        *(&D_80285F80 + (sp30 * 4)) = 0xFF;
+        *(&gEepPifCmdBuffer + (sp30 * 4)) = 0xFF;
         temp_t8 = sp30 + 1;
         sp30 = temp_t8;
     } while (temp_t8 < 0x10);
-    D_80285FBC = 0;
-    sp34 = __osSiRawStartDma(0, &D_80285F80);
-    D_80285EB0 = 5;
+    gEepromStatusProbeFlag = 0;
+    sp34 = __osSiRawStartDma(0, &gEepPifCmdBuffer);
+    __osContLastCmd = 5;
     osRecvMesg((*__repair_home0), 0, 1);
     sp30 = 0;
     do {

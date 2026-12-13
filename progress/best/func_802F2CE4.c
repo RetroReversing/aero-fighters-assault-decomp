@@ -56,9 +56,10 @@ typedef struct {
     s32 m1D4;
 } Rec_func_802F2CE4_arg0;
 
-void func_802F2CE4(u8 *arg0) {
-    s32 sp3C;
-    M2C_UNK sp30;
+void func_802F2CE4(u8 *arg0_in) {
+  u8 * arg0;
+int __repair_literal;
+
     s32 temp_a0;
     s32 temp_v0;
     s32 temp_v0_4;
@@ -68,6 +69,9 @@ void func_802F2CE4(u8 *arg0) {
     s32 var_a2;
     u8 temp_v0_2;
     u8 temp_v0_3;
+    s32 sp3C;
+    char sp30[0xC];
+  arg0 = arg0_in;
 
     func_802EDFD0();
     func_802EDD04(arg0);
@@ -159,10 +163,10 @@ void func_802F2CE4(u8 *arg0) {
         (((Rec_func_802F2CE4_arg0 *) arg0)->m164) = temp_v0_5;
         var_a2 = temp_v0_5;
     }
-    func_8023072C(&sp30, &D_8032874C, var_a2);
-    sp3C = 8 - (func_8022FF90(&sp30) % 8);
+    func_8023072C(sp30, &D_8032874C, var_a2);
+    sp3C = 8 - (func_8022FF90(sp30) % 8);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
-    func_8021E87C((sp3C * 8) + 0xBE, 0x7A, &sp30);
+    func_8021E87C((sp3C * 8) + 0xBE, 0x7A, sp30);
     func_8021E66C(1);
     update_rgba(0x58, 0x80, 0xF8, 0xFF);
     func_8021E87C(0x30, 0x7A, &D_80328750);
@@ -173,8 +177,10 @@ void func_802F2CE4(u8 *arg0) {
     if (temp_v0_6 < D_80348238) {
         D_80348238 = temp_v0_6;
     }
-    func_8023072C(&sp30, &D_8032875C, D_80348238);
-    func_8021E87C(((0xA - (func_8022FF90(&sp30) % 10)) * 8) + 0xBE, 0x26, &sp30);
+    func_8023072C(sp30, &D_8032875C, D_80348238);
+__repair_literal = 8;
+
+    func_8021E87C(((0xA - (func_8022FF90(sp30) % 10)) * __repair_literal) + 0xBE, 0x26, sp30);
     func_8021E66C(0);
     func_8021E6EC(D_803443D0, D_803443D0);
     func_8021E87C(0x28, 0x26, &D_80328760);

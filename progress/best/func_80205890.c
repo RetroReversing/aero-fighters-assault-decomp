@@ -16,34 +16,34 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80205D70(s32, s32, s32, s32, s32);     /* extern */
+s32 func_80205D70(void *);     /* extern */
 s32 func_8022B780(s32, s32, s32);           /* extern */
 s32 func_8022BA58(s32);                             /* extern */
 s32 math_mtx4Identity(void *);                  /* extern */
-extern s32 D_8025BEA0;
-extern s32 D_8025BEAC;
-extern s32 D_8025BEB0;
-extern s32 D_8025BEB4;
-extern s32 D_80280BC0;
+extern s32 gChanRecords;
+extern s32 gPendingSortOrder;
+extern s32 gPendingEntryListA;
+extern s32 gPendingEntryListB;
+extern s32 gPoolConfig;
 
 void func_80205890(void) {
     u16 var_s1;
     s32 var_s2;
     u8 *temp_s0;
 
-    D_8025BEA0 = func_8022BA58((*(u16 *)((s8 *)&D_80280BC0 + 0x2E)) * 0x2D8);
-    D_8025BEAC = func_8022BA58((*(u16 *)((s8 *)&D_80280BC0 + 0x30)));
-    D_8025BEB0 = func_8022BA58((*(u16 *)((s8 *)&D_80280BC0 + 0x30)) * 0x24);
-    D_8025BEB4 = func_8022BA58((*(u16 *)((s8 *)&D_80280BC0 + 0x32)) * 0x24);
-    func_8022B780(D_8025BEA0, 0, (*(u16 *)((s8 *)&D_80280BC0 + 0x2E)) * 0x2D8);
-    func_8022B780(D_8025BEAC, 0, (*(u16 *)((s8 *)&D_80280BC0 + 0x30)));
-    func_8022B780(D_8025BEB0, 0, (*(u16 *)((s8 *)&D_80280BC0 + 0x30)) * 0x24);
-    func_8022B780(D_8025BEB4, 0, (*(u16 *)((s8 *)&D_80280BC0 + 0x32)) * 0x24);
+    gChanRecords = func_8022BA58((*(u16 *)((s8 *)&gPoolConfig + 0x2E)) * 0x2D8);
+    gPendingSortOrder = func_8022BA58((*(u16 *)((s8 *)&gPoolConfig + 0x30)));
+    gPendingEntryListA = func_8022BA58((*(u16 *)((s8 *)&gPoolConfig + 0x30)) * 0x24);
+    gPendingEntryListB = func_8022BA58((*(u16 *)((s8 *)&gPoolConfig + 0x32)) * 0x24);
+    func_8022B780(gChanRecords, 0, (*(u16 *)((s8 *)&gPoolConfig + 0x2E)) * 0x2D8);
+    func_8022B780(gPendingSortOrder, 0, (*(u16 *)((s8 *)&gPoolConfig + 0x30)));
+    func_8022B780(gPendingEntryListA, 0, (*(u16 *)((s8 *)&gPoolConfig + 0x30)) * 0x24);
+    func_8022B780(gPendingEntryListB, 0, (*(u16 *)((s8 *)&gPoolConfig + 0x32)) * 0x24);
     var_s1 = 0;
     var_s2 = 0;
-    if ((s32) (*(u16 *)((s8 *)&D_80280BC0 + 0x2E)) > 0) {
+    if ((s32) (*(u16 *)((s8 *)&gPoolConfig + 0x2E)) > 0) {
         do {
-            temp_s0 = var_s2 + D_8025BEA0;
+            temp_s0 = var_s2 + gChanRecords;
             (*(s8 *)((s8 *)temp_s0 + 0)) = 0;
             (*(s16 *)((s8 *)temp_s0 + 2)) = 0;
             (*(s16 *)((s8 *)temp_s0 + 4)) = 0;
@@ -68,8 +68,8 @@ void func_80205890(void) {
             (*(s16 *)((s8 *)temp_s0 + 0x2CA)) = 0xF0;
             (*(s32 *)((s8 *)temp_s0 + 0x2CC)) = 0;
             var_s2 += 0x2D8;
-            func_80205D70(var_s1, 0 & 0xFFFF, 0x140 & 0xFFFF, 0 & 0xFFFF, 0xF0 & 0xFFFF);
+            func_80205D70(0 & 0xFFFF);
             var_s1 += 1;
-        } while (var_s1 < (s32) (*(u16 *)((s8 *)&D_80280BC0 + 0x2E)));
+        } while (var_s1 < (s32) (*(u16 *)((s8 *)&gPoolConfig + 0x2E)));
     }
 }

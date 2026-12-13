@@ -21,16 +21,16 @@ M2C_UNK func_802165D0(f32, f32, f32, f32, void *);  /* extern */
 f32 func_8022AA40(f32, f32);                        /* extern */
 M2C_UNK func_80231C58(s32, M2C_UNK *, M2C_UNK *);   /* extern */
 M2C_UNK func_80234D30(void *, void *);              /* extern */
-extern void *D_8024E710;
-extern s32 D_8025C394;
-extern s32 D_8025C398;
-extern s32 D_8025C39C;
-extern s32 D_8025C3A0;
-extern s32 D_8025C3A4;
-extern s32 D_8025C3E0;
+extern void *gChanState;
+extern s32 gLastHitPacked;
+extern s32 gHitCount;
+extern s32 gHitIdArray;
+extern s32 gHitScoreArray;
+extern s32 gHitPosArray;
+extern s32 gEntityTable;
 extern s32 D_8025C3E4;
-extern M2C_UNK D_80280BC0;
-extern M2C_UNK D_80280BD8;
+extern M2C_UNK gPoolConfig;
+extern M2C_UNK gHitQueryCapacity;
 
 s32 func_80214E7C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
 char *__repair_addr;
@@ -42,8 +42,6 @@ char *__repair_addr;
     f32 temp_fv0_2;
     f32 temp_fv1;
     f32 temp_fv1_2;
-    f32 var_fs0;
-    s32 temp_a0;
     s32 var_s4;
     u16 temp_v0;
     void *temp_s0;
@@ -51,29 +49,30 @@ char *__repair_addr;
     void *temp_s1;
     void *temp_s2;
 
-    var_fs0 = arg3;
-    D_8025C398 = 0;
+    gHitCount = 0;
     var_s4 = 0;
-    if ((s32) M2C_FIELD(&D_80280BC0, u16 *, 0x26) > 0) {
+    if ((s32) M2C_FIELD(&gPoolConfig, u16 *, 0x26) > 0) {
+        f32 var_fs0;
+        var_fs0 = arg3;
 loop_2:
-        temp_s0 = (((var_s4 * 9) << 2)) + D_8025C3E0;
+        temp_s0 = (((var_s4 * 9) << 2)) + gEntityTable;
         temp_v0 = M2C_FIELD(temp_s0, u16 *, 0);
-        if ((temp_v0 != 0xFFFF) && (M2C_FIELD(temp_s0, u8 *, 8) & 1) && (temp_s2 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x1C) + (temp_v0 * 4)), (temp_s2 != NULL))) {
+        if ((temp_v0 != 0xFFFF) && (M2C_FIELD(temp_s0, u8 *, 8) & 1) && (temp_s2 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (temp_v0 * 4)), (temp_s2 != NULL))) {
             temp_fv0 = M2C_FIELD(temp_s0, f32 *, 0xC);
             temp_s1 = (*M2C_FIELD(temp_s0, u16 **, 4) << 6) + D_8025C3E4;
             var_fs0 *= M2C_FIELD(temp_s2, f32 *, 0x1C) / temp_fv0;
             if (func_802164C8(arg0, arg1, arg2, var_fs0, M2C_FIELD(temp_s1, f32 *, 0x30), M2C_FIELD(temp_s1, f32 *, 0x34), M2C_FIELD(temp_s1, f32 *, 0x38), temp_fv0) != 0) {
-                D_8025C394 = var_s4;
+                gLastHitPacked = var_s4;
                 if (M2C_FIELD(temp_s2, u8 *, 0x11) & 6) {
                     func_802165D0(arg0, arg1, arg2, var_fs0, temp_s0);
-                    if (D_8025C398 >= (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x18)) {
+                    if (gHitCount >= (s32) M2C_FIELD(&gPoolConfig, u16 *, 0x18)) {
 
                     } else {
                         goto block_14;
                     }
                 } else {
-                    *(s32 *)(D_8025C39C + (D_8025C398 * 4)) = D_8025C394;
-                    temp_s0_2 = (D_8025C398 * 0xC) + D_8025C3A4;
+                    *(s32 *)(gHitIdArray + (gHitCount * 4)) = gLastHitPacked;
+                    temp_s0_2 = (gHitCount * 0xC) + gHitPosArray;
                     M2C_FIELD(temp_s0_2, f32 *, 0) = (f32) (arg0 - M2C_FIELD(temp_s1, f32 *, 0x30));
                     M2C_FIELD(temp_s0_2, f32 *, 4) = (f32) (arg1 - M2C_FIELD(temp_s1, f32 *, 0x34));
                     M2C_FIELD(temp_s0_2, f32 *, 8) = (f32) (arg2 - M2C_FIELD(temp_s1, f32 *, 0x38));
@@ -83,17 +82,15 @@ loop_2:
                     temp_fa1 = M2C_FIELD(temp_s0_2, f32 *, 8);
                     temp_fv1_2 = (M2C_FIELD(temp_s2, f32 *, 0x1C) - func_8022AA40((temp_fv0_2 * temp_fv0_2) + (temp_fv1 * temp_fv1) + (temp_fa1 * temp_fa1), temp_fa1)) / var_fs0;
                     if (temp_fv1_2 < 0.0f) {
-__repair_addr = (char *)(D_8025C3A0 + (D_8025C398 * 4));
 
-                        *(s32 *)(__repair_addr) = temp_fv1_2;
+                        *(s32 *)(((char *)(gHitScoreArray + (gHitCount * 4)))) = temp_fv1_2;
                     } else {
-                        *(s32 *)(D_8025C3A0 + (D_8025C398 * 4)) = __repair_fzero;
+                        *(s32 *)(gHitScoreArray + (gHitCount * 4)) = __repair_fzero;
                     }
-                    temp_a0 = D_8025C398 + 1;
-                    D_8025C398 = temp_a0;
-                    if (temp_a0 >= (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x18)) {
-                        func_80231C58(temp_a0, "DB_NQUERIES", &D_80280BD8);
-                        D_8025C398 -= 1;
+                    gHitCount = gHitCount + 1;
+                    if (gHitCount >= (s32) M2C_FIELD(&gPoolConfig, u16 *, 0x18)) {
+                        func_80231C58(gHitCount, "DB_NQUERIES", &gHitQueryCapacity);
+                        gHitCount -= 1;
                     }
                     goto block_14;
                 }
@@ -104,15 +101,15 @@ block_14:
         } else {
 block_15:
             var_s4 = (var_s4 + 1) & 0xFFFF;
-            if (var_s4 < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x26)) {
+            if (var_s4 < (s32) M2C_FIELD(&gPoolConfig, u16 *, 0x26)) {
                 goto loop_2;
             }
         }
     }
-    if (D_8025C398 != 0) {
-        *arg4 = D_8025C39C;
-        *arg5 = D_8025C3A0;
-        *arg6 = D_8025C3A4;
+    if (gHitCount != 0) {
+        *arg4 = gHitIdArray;
+        *arg5 = gHitScoreArray;
+        *arg6 = gHitPosArray;
     }
-    return D_8025C398;
+    return gHitCount;
 }

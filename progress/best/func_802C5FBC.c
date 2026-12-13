@@ -7,8 +7,8 @@ extern f32 D_80341DAC;
 extern f32 D_80341DB0;
 
 void func_802C5FBC(u8 *arg0, s32 *arg1) {
-    f32 staged_value;
     f32 sp50[16];
+    f32 staged_value;
     f32 f50;
     s32 pad[2];
     s8 *s1;
@@ -27,8 +27,8 @@ void func_802C5FBC(u8 *arg0, s32 *arg1) {
     *(f32 *)(arg0 + 0x50) = 1.5f;
     s1 = *(s8 **)(arg0 + 0xB4);
     *(f32 *)(arg0 + 0x70) = D_80341DA4;
+    temp_ft4 = (s32)(255.0f * D_80341DA8);
     *(s16 *)(arg0 + 0x8E) = 1;
-    temp_ft4 = (s32)(D_80341DA8 * 255.0f);
     staged_value = (s32)(1.0f * 255.0f);
     temp_ft1 = staged_value;
     *(s16 *)(arg0 + 0x7A) = temp_ft4;

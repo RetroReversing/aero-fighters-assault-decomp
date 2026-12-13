@@ -31,8 +31,8 @@ M2C_UNK func_802D0154(M2C_UNK *, f32, M2C_UNK); /* extern */
 M2C_UNK func_802E7868(void *);                      /* extern */
 f32 func_803096D8(M2C_UNK, s32, M2C_UNK);           /* extern */
 M2C_UNK func_803142B4(void *, M2C_UNK, M2C_UNK *, M2C_UNK, s32, s32, s32, s32); /* extern */
-M2C_UNK func_80318C1C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318D84(void *, f32, M2C_UNK, f32);   /* extern */
+M2C_UNK func_80318C1C(void *, f32);             /* extern */
+M2C_UNK func_80318D84(void *, f32, f32, f32);   /* extern */
 M2C_UNK func_80318E00(void *, f32);                 /* extern */
 M2C_UNK func_80318E74(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80318E7C(void *, M2C_UNK);             /* extern */
@@ -73,7 +73,7 @@ void func_8029B2F0(u8 *arg0) {
     void *temp_v1_3;
     void *temp_v1_4;
 
-    if (M2C_FIELD(arg0, u8 *, 0x151C) == 0) {
+    do { if (M2C_FIELD(arg0, u8 *, 0x151C) == 0) {
         temp_v0 = func_8021BA90();
         M2C_FIELD(arg0, s32 *, 0x1518) = temp_v0;
         if (temp_v0 == 0xFFFF) {
@@ -193,8 +193,8 @@ void func_8029B2F0(u8 *arg0) {
         func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 2);
         func_80318E84(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 2);
         func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 2);
-        func_80318D84(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), D_8034052C, 0, D_8034052C);
-        func_80318C1C(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 0);
+        func_80318D84(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 20000.0f, 0.0f, 20000.0f);
+        func_80318C1C(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 0.0f);
         func_802E7868(M2C_FIELD(arg0, M2C_UNK **, 0x14D0));
         temp_v0_6 = func_802AB4F0(D_8032B734, 0x11);
         M2C_FIELD(arg0, M2C_UNK **, 0x14D4) = temp_v0_6;
@@ -204,7 +204,7 @@ void func_8029B2F0(u8 *arg0) {
         func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 2);
         func_80318E84(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 2);
         func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 2);
-        func_80318D84(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), D_80340530, 0, D_80340530);
+        func_80318D84(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 20000.0f, 0, 20000.0f);
         func_80318C1C(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 0);
         func_802E7868(M2C_FIELD(arg0, M2C_UNK **, 0x14D4));
         temp_v0_7 = func_802AB4F0(D_8032B734, 0x11);
@@ -215,7 +215,7 @@ void func_8029B2F0(u8 *arg0) {
         func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 2);
         func_80318E84(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 2);
         func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 2);
-        func_80318D84(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), D_80340534, 0, D_80340534);
+        func_80318D84(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 20000.0f, 0, 20000.0f);
         func_80318C1C(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 0);
         func_802E7868(M2C_FIELD(arg0, M2C_UNK **, 0x14D8));
         temp_v0_8 = func_802AB4F0(D_8032B734, 0x11);
@@ -226,7 +226,7 @@ void func_8029B2F0(u8 *arg0) {
         func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 2);
         func_80318E84(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 2);
         func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 2);
-        func_80318D84(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), D_8034052C, 0, 20000.0f);
+        func_80318D84(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 20000.0f, 0, 20000.0f);
         func_80318C1C(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 0);
         func_802E7868(M2C_FIELD(arg0, M2C_UNK **, 0x14DC));
     }
@@ -262,6 +262,6 @@ void func_8029B2F0(u8 *arg0) {
     M2C_FIELD(arg0, f32 *, 0x1488) = func_803096D8(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
     M2C_FIELD(arg0, f32 *, 0x148C) = func_803096D8(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
     M2C_FIELD(arg0, f32 *, 0x1490) = func_803096D8(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
-    M2C_FIELD(arg0, f32 *, 0x1494) = func_803096D8(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    M2C_FIELD(arg0, f32 *, 0x1494) = func_803096D8(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1); } while (0);
     M2C_FIELD(arg0, f32 *, 0x1498) = func_803096D8(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
 }

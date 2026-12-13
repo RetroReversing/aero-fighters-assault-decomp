@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern unsigned short D_80280BD8;
+extern unsigned short gHitQueryCapacity;
 s32 func_802184F0(f32, f32, f32, f32, f32, f32, f32, f32); /* matched callee */
 void func_80218600(f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* matched callee */
 s32 func_80231C58();
@@ -25,14 +25,14 @@ s32 func_802160EC();
 s32 func_80218884(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
 u16 func_80218EAC(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
 s32 func_80231A24();
-extern void *D_8024E710;
-extern char D_80252DD4[];
-extern f32 D_802530F0;
-extern f32 D_802530F4;
-extern s32 D_8025C398;
-extern s32 D_8025C39C;
-extern s32 D_8025C3A0;
-extern char D_80280BC0[];
+extern void *gChanState;
+extern char sUvTerraGetSegTerraUndefinedMsg[];
+extern f32 sSpatialEdgeEpsilon;
+extern f32 sSpatialEdgeEpsilonAlt;
+extern s32 gHitCount;
+extern s32 gHitIdArray;
+extern s32 gHitScoreArray;
+extern char gPoolConfig[];
 
 typedef struct {
     char pad0[0x4];
@@ -82,7 +82,7 @@ typedef struct {
     u16 m6;
 } Rec_func_80211DA4_temp_v0_2;
 
-extern char D_80252E04[];
+extern char sDbNQueriesLabelMsg[];
 s32 func_80211DA4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, s32 *arg7, s32 *arg8) {
     void *sp184;
     f32 sp170;
@@ -157,17 +157,17 @@ s32 func_80211DA4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     void *temp_v0;
     void *temp_v0_2;
 
-    D_8025C398 = 0;
+    gHitCount = 0;
     if ((arg1 == arg4) && (arg2 == arg5) && (arg3 == arg6)) {
         *arg7 = 0;
         *arg8 = 0;
         return 0;
     }
-    temp_v0 = *(s32 *)((((Rec_func_80211DA4_D_8024E710 *) D_8024E710)->m4) + (arg0 * 4));
+    temp_v0 = *(s32 *)((((Rec_func_80211DA4_D_8024E710 *) gChanState)->m4) + (arg0 * 4));
     sp184 = temp_v0;
     if (temp_v0 == NULL) {
         sp184 = temp_v0;
-        func_80231A24(D_80252DD4, arg0);
+        func_80231A24(sUvTerraGetSegTerraUndefinedMsg, arg0);
     }
     temp_fs1 = (((Rec_func_80211DA4_sp184 *) sp184)->m1C);
     temp_fs0 = arg6 - arg3;
@@ -178,16 +178,16 @@ s32 func_80211DA4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     temp_fs3 = arg5 - arg2;
     func_80218600(&arg1, &arg2, &arg4, &arg5, (((Rec_func_80211DA4_sp184 *) sp184)->m0), (((Rec_func_80211DA4_sp184 *) sp184)->mC), (((Rec_func_80211DA4_sp184 *) sp184)->m4), (((Rec_func_80211DA4_sp184 *) sp184)->m10));
     if (arg1 == (((Rec_func_80211DA4_sp184 *) sp184)->mC)) {
-        arg1 -= D_802530F0 * temp_fs1;
+        arg1 -= sSpatialEdgeEpsilon * temp_fs1;
     }
     if (arg4 == (((Rec_func_80211DA4_sp184 *) sp184)->mC)) {
-        arg4 -= D_802530F4 * temp_fs1;
+        arg4 -= sSpatialEdgeEpsilonAlt * temp_fs1;
     }
     if (arg2 == (((Rec_func_80211DA4_sp184 *) sp184)->m10)) {
-        arg2 -= D_802530F4 * sp128;
+        arg2 -= sSpatialEdgeEpsilonAlt * sp128;
     }
     if (arg5 == (((Rec_func_80211DA4_sp184 *) sp184)->m10)) {
-        arg5 -= D_802530F4 * sp128;
+        arg5 -= sSpatialEdgeEpsilonAlt * sp128;
     }
     sp12C = temp_fs1;
     if (!((arg1 != arg1) && (temp_fs2 != 0.0f))) {
@@ -367,13 +367,13 @@ block_78:
                                                                 } else if (sp124 > 1.0f) {
                                                                     sp124 = 1.0f;
                                                                 }
-                                                                *(s32 *)(D_8025C39C + (D_8025C398 * 4)) = (temp_s5 << 0x16) + ((var_s3 & 0x3FF) << 0xC) + (var_s0_3 & 0xFFF);
-                                                                *(s32 *)(D_8025C3A0 + (D_8025C398 * 4)) = sp124;
-                                                                temp_a0_3 = D_8025C398 + 1;
-                                                                D_8025C398 = temp_a0_3;
-                                                                if (temp_a0_3 >= (s32) (*(unsigned short *)((s8 *)D_80280BC0 + 0x18))) {
-                                                                    func_80231C58(temp_a0_3, (s32) D_80252E04, &D_80280BD8);
-                                                                    D_8025C398 -= 1;
+                                                                *(s32 *)(gHitIdArray + (gHitCount * 4)) = (temp_s5 << 0x16) + ((var_s3 & 0x3FF) << 0xC) + (var_s0_3 & 0xFFF);
+                                                                *(s32 *)(gHitScoreArray + (gHitCount * 4)) = sp124;
+                                                                temp_a0_3 = gHitCount + 1;
+                                                                gHitCount = temp_a0_3;
+                                                                if (temp_a0_3 >= (s32) (*(unsigned short *)((s8 *)gPoolConfig + 0x18))) {
+                                                                    func_80231C58(temp_a0_3, (s32) sDbNQueriesLabelMsg, &gHitQueryCapacity);
+                                                                    gHitCount -= 1;
                                                                 }
                                                             }
                                                         }
@@ -397,7 +397,7 @@ block_78:
             var_a0 += 1;
         } while (spA4 != var_a0);
     }
-    *arg7 = D_8025C39C;
-    *arg8 = D_8025C3A0;
-    return D_8025C398;
+    *arg7 = gHitIdArray;
+    *arg8 = gHitScoreArray;
+    return gHitCount;
 }

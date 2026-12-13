@@ -1,7 +1,7 @@
 void *func_8022FB4C();
 s32 func_80231A24();
-extern char D_80254AFC[];
-extern char D_80254B28[];
+extern char sUvSobjPropsInvalidIdFmt[];
+extern char sUvSobjPropsUnknownPropFmt[];
 void func_8022FBDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 *var_v1;
@@ -15,7 +15,7 @@ void func_8022FBDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   var_v1 = &arg1;
   if (temp_v0 == NULL)
   {
-    func_80231A24(D_80254AFC, arg0);
+    func_80231A24(sUvSobjPropsInvalidIdFmt, arg0);
     return;
   }
   loop_3:
@@ -48,7 +48,7 @@ void func_8022FBDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
       goto loop_3;
 
     default:
-      func_80231A24(D_80254B28, (0, *((s32 *) temp_v1)));
+      func_80231A24(sUvSobjPropsUnknownPropFmt, (0, *((s32 *) temp_v1)));
       break;
 
   }

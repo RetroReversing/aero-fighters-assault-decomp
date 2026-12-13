@@ -1,8 +1,8 @@
 /* Partial candidate from function #47244642610 in project #11; rechecked locally. */
 s32 func_80241EFC();
 s32 __osPopThread();
-extern char D_802516D8[];
-extern char D_80284C10[];
+extern char __osRunQueue[];
+extern char gOsEventStateTab[];
 void __osLeoResume(void)
 {
   char *__base_D_80019510;
@@ -10,7 +10,7 @@ void __osLeoResume(void)
   void *sp28;
   s32 sp24;
   volatile int temp_hi;
-  __base_D_80019510 = ((s32) D_80284C10) & 0xFFFFu;
+  __base_D_80019510 = ((s32) gOsEventStateTab) & 0xFFFFu;
   sp2C = __base_D_80019510 + 0x40;
   sp28 = *((void **) (((char *) __base_D_80019510) + 0x40));
   if (((*((void **) (((char *) __base_D_80019510) + 0x40))) != NULL) && ((*((s32 *) (((char *) (*((void **) (((char *) __base_D_80019510) + 0x40)))) + 8))) < (*((s32 *) (((char *) (*((void **) (((char *) __base_D_80019510) + 0x40)))) + 0x10)))))
@@ -21,7 +21,7 @@ void __osLeoResume(void)
     *((s32 *) (((char *) sp28) + 8)) += 1;
     if ((*(*((s32 **) (((char *) sp28) + 0)))) != (((*((s32 *) (((char *) (*((void **) (((char *) __base_D_80019510) + 0x40)))) + 8))) < (*((s32 *) (((char *) (*((void **) (((char *) __base_D_80019510) + 0x40)))) + 0x10)))) * 0))
     {
-      func_80241EFC(D_802516D8, __osPopThread(sp28));
+      func_80241EFC(__osRunQueue, __osPopThread(sp28));
     }
   }
 }

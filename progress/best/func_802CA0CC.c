@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 func_80233CE8();
 s32 func_80233D58();
-s32 func_802344F4();
+void func_802344F4();
 s32 func_803036F8();
 extern s32 D_80326FE4;
 extern s32 D_8032702C;
@@ -28,12 +28,15 @@ extern s32 D_8032AA8C;
 extern u8 D_80348B9F;
 
 typedef struct { unsigned char pad_0[8]; int field_8; unsigned char pad_C[8]; int field_14; signed char field_18; signed char field_19; unsigned char pad_1A[1]; signed char field_1B; unsigned char pad_1C[20]; signed char field_30; unsigned char pad_31[1]; signed char field_32; unsigned char pad_33[1]; signed char field_34; unsigned char pad_35[87]; int field_8C; int field_90; } __repair_record_arg0;
-void func_802CA0CC(void *arg0) {
+void func_802CA0CC(void *arg0_in) {
+  void * arg0;
     f32 sp38[7];
     
     s32 temp_v0;
     s32 temp;
     typedef struct { s32 w[7]; } __repair_blk7;
+  arg0 = arg0_in;
+  arg0_in = 0;
 
     temp = (((__repair_record_arg0*)arg0)->field_14);
     (((__repair_record_arg0*)arg0)->field_18) = 1;

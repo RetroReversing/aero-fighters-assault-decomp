@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80231A24(M2C_UNK *, s32, void *);      /* extern */
-extern void *D_8024E710;
-extern M2C_UNK D_802551A0;
+extern void *gChanState;
+extern M2C_UNK sUvTxtDrawBadTextureIdMsg;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -32,9 +32,9 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *D_80273B90;
-extern s32 D_80283940;
-extern s32 D_80283944;
+extern Gfx *gDisplayListPtr;
+extern s32 gPoolRecordArray;
+extern u16 *gChannelRecordIndexTable;
 
 typedef struct {
     char pad0[0x2C];
@@ -96,13 +96,14 @@ typedef struct {
 } Rec_func_80233748_temp_v0_6;
 
 void func_80233748(s32 arg0) {
+
     void *_cur1;
     void *_cur2;
     f32 var_ft2;
     f32 var_ft2_2;
     f32 var_ft2_3;
-    s32 temp_ft0;
-    s32 temp_ft0_2;
+    u16 temp_ft0;
+    
     s32 temp_ft0_3;
     s32 temp_ft1;
     
@@ -119,17 +120,16 @@ void func_80233748(s32 arg0) {
     void *temp_t0;
     u8 *temp_v0;
     u8 *temp_v0_2;
-    void *temp_v0_3;
     u8 *temp_v0_4;
     u8 *temp_v0_6;
 
-    _cur1 = D_8024E710;
+    _cur1 = gChanState;
     temp_a2 = *(s32 *)((M2C_FIELD(_cur1, s32 *, 0x2C)) + (arg0 * 4));
     if (temp_a2 == NULL) {
-        func_80231A24(&D_802551A0, arg0, temp_a2);
+        func_80231A24(&sUvTxtDrawBadTextureIdMsg, arg0, temp_a2);
         return;
     }
-    gRawWords(D_80273B90++, 0x06000000, (((Rec_func_80233748_temp_a2 *) temp_a2)->m4) + 0x80000000);
+    gRawWords(gDisplayListPtr++, 0x06000000, (((Rec_func_80233748_temp_a2 *) temp_a2)->m4) + 0x80000000);
     temp_a0 = (((Rec_func_80233748_temp_a2 *) temp_a2)->m18);
     if ((temp_a0 != NULL) && ((((Rec_func_80233748_temp_a0 *) temp_a0)->m1A) != 0)) {
         temp_ft1 = (s32) ((((Rec_func_80233748_temp_a0 *) temp_a0)->m10) * (f32) (((Rec_func_80233748_temp_a2 *) temp_a2)->mA) * 4.0f);
@@ -139,21 +139,21 @@ void func_80233748(s32 arg0) {
             var_ft2 += 4294967296.0f;
         }
         temp_ft0 = (s32) ((((Rec_func_80233748_temp_a0 *) temp_a0)->m14) * var_ft2 * 4.0f);
-        gDPSetTileSize(D_80273B90++, 1, temp_ft1, temp_ft0, (((((Rec_func_80233748_temp_a2 *) temp_a2)->mA) * 4) + temp_ft1) - 1, (((((Rec_func_80233748_temp_a2 *) temp_a2)->mC) * 4) + temp_ft0) - 1);
+        gDPSetTileSize(gDisplayListPtr++, 1, temp_ft1, ((s32) ((((Rec_func_80233748_temp_a0 *) temp_a0)->m14) * var_ft2 * 4.0f)), (((((Rec_func_80233748_temp_a2 *) temp_a2)->mA) * 4) + temp_ft1) - 1, (((((Rec_func_80233748_temp_a2 *) temp_a2)->mC) * 4) + temp_ft0) - 1);
     }
-    temp_v0_3 = (((Rec_func_80233748_temp_a2 *) temp_a2)->m1C);
-    if ((temp_v0_3 != NULL) && ((((Rec_func_80233748_temp_v0_3 *) temp_v0_3)->m1A) != 0)) {
-        _cur2 = D_8024E710;
-        temp_t0 = *(s32 *)((M2C_FIELD(_cur2, s32 *, 0x2C)) + ((((Rec_func_80233748_temp_a2 *) temp_a2)->m14) * 4));
+    temp_a0 = (((Rec_func_80233748_temp_a2 *) temp_a2)->m1C);
+    if ((temp_a0 != NULL) && ((((Rec_func_80233748_temp_v0_3 *) temp_a0)->m1A) != 0)) {
+        temp_t0 = *(s32 *)((M2C_FIELD((gChanState), s32 *, 0x2C)) + ((((Rec_func_80233748_temp_a2 *) temp_a2)->m14) * 4));
         temp_a3 = (((Rec_func_80233748_temp_t0 *) temp_t0)->mA);
         temp_t1 = (((Rec_func_80233748_temp_t0 *) temp_t0)->mC);
-        temp_ft0_3 = (s32) ((((Rec_func_80233748_temp_v0_3 *) temp_v0_3)->m14) * (f32) temp_t1 * 4.0f);
-        temp_ft0_2 = (s32) ((((Rec_func_80233748_temp_v0_3 *) temp_v0_3)->m10) * (f32) temp_a3 * 4.0f);
-        gDPSetTileSize(D_80273B90++, 2, temp_ft0_2, temp_ft0_3, ((temp_a3 * 4) + temp_ft0_2) - 1, ((temp_t1 * 4) + temp_ft0_3) - 1);
+        temp_ft0_3 = (s32) ((((Rec_func_80233748_temp_v0_3 *) temp_a0)->m14) * (f32) temp_t1 * 4.0f);
+        temp_ft0 = (s32) ((((Rec_func_80233748_temp_v0_3 *) temp_a0)->m10) * (f32) temp_a3 * 4.0f);
+        gDPSetTileSize(gDisplayListPtr++, 2, temp_ft0, temp_ft0_3, ((temp_a3 * 4) + temp_ft0) - 1, ((temp_t1 * 4) + temp_ft0_3) - 1);
     }
-    temp_v0_5 = *(u16 *)(D_80283944 + (arg0 * 2));
+
+    temp_v0_5 = gChannelRecordIndexTable[arg0];
     if (temp_v0_5 != 0xFF) {
-        temp_a1 = (temp_v0_5 * 0x1C) + D_80283940;
+        temp_a1 = (((temp_v0_5 << 3) - temp_v0_5) << 2) + gPoolRecordArray;
         if ((((Rec_func_80233748_temp_a1 *) temp_a1)->m1A) != 0) {
             temp_t9 = (((Rec_func_80233748_temp_a2 *) temp_a2)->mA);
             var_ft2_2 = (f32) temp_t9;
@@ -167,7 +167,7 @@ void func_80233748(s32 arg0) {
                 var_ft2_3 += 4294967296.0f;
             }
             temp_ft4 = (s32) ((((Rec_func_80233748_temp_a1 *) temp_a1)->m14) * var_ft2_3 * 4.0f);
-            gDPSetTileSize(D_80273B90++, 1, temp_ft0, temp_ft4, (((((Rec_func_80233748_temp_a2 *) temp_a2)->mA) * 4) + temp_ft0) - 1, (((((Rec_func_80233748_temp_a2 *) temp_a2)->mC) * 4) + temp_ft4) - 1);
+            gDPSetTileSize(gDisplayListPtr++, 1, temp_ft0, temp_ft4, (((((Rec_func_80233748_temp_a2 *) temp_a2)->mA) * 4) + temp_ft0) - 1, (((((Rec_func_80233748_temp_a2 *) temp_a2)->mC) * 4) + temp_ft4) - 1);
         }
     }
 }

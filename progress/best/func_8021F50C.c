@@ -1,9 +1,9 @@
 s32 func_80231A24(s32 *);
-extern s32 D_80253764;
-extern s32 D_80271B58;
-extern s16 D_80271B5E;
-extern s16 D_80271B60;
-extern void *D_80273B90;
+extern s32 sEndTmeshNotEnoughVtxsMsg;
+extern s32 gGeomVtxRecBuf;
+extern s16 gRecordCursor;
+extern s16 gRecordSubmitMark;
+extern void *gDisplayListPtr;
 void func_8021F50C(void)
 {
   s32 temp_a3;
@@ -17,21 +17,21 @@ void func_8021F50C(void)
   s32 var_t0;
   void *temp_v1;
   void *temp_v1_3;
-  var_t3 = D_80271B5E - D_80271B60;
+  var_t3 = gRecordCursor - gRecordSubmitMark;
   var_t0 = 0;
   if (var_t3 < 3)
   {
-    func_80231A24(&D_80253764);
+    func_80231A24(&sEndTmeshNotEnoughVtxsMsg);
     return;
   }
-  var_t4 = D_80271B60;
+  var_t4 = gRecordSubmitMark;
   if (var_t3 > 0)
   {
     do
     {
       var_a1 = 0;
       var_a3 = 0x10;
-      if (var_t4 != D_80271B60)
+      if (var_t4 != gRecordSubmitMark)
       {
         var_t3 += 2;
       }
@@ -39,10 +39,10 @@ void func_8021F50C(void)
       {
         var_a3 = var_t3;
       }
-      temp_v1 = D_80273B90;
-      D_80273B90 = ((unsigned char *) temp_v1) + 8;
+      temp_v1 = gDisplayListPtr;
+      gDisplayListPtr = ((unsigned char *) temp_v1) + 8;
       *((s32 *) (((char *) temp_v1) + 0)) = (s32) ((((((var_t3 - 1) * 0x10) & 0xFF) << 0x10) | 0x04000000) | ((var_a3 * 0x10) & 0xFFFF));
-      temp_t6 = ((var_t4 * 0x10) + D_80271B58) + 0x80000000;
+      temp_t6 = ((var_t4 * 0x10) + gGeomVtxRecBuf) + 0x80000000;
       temp_a3 = var_t3 - 2;
       var_t3 -= var_a3;
       var_t4 += temp_a3;
@@ -54,16 +54,16 @@ void func_8021F50C(void)
           if (var_t0 != 0)
           {
             temp_lo = var_a1 * 0xA;
-            temp_v1 = D_80273B90;
-            D_80273B90 = ((unsigned char *) temp_v1) + 8;
+            temp_v1 = gDisplayListPtr;
+            gDisplayListPtr = ((unsigned char *) temp_v1) + 8;
             *((s32 *) (((char *) temp_v1) + 0)) = 0xBF000000;
             *((s32 *) (((char *) temp_v1) + 4)) = (s32) ((((temp_lo & 0xFF) << 0x10) | (((temp_lo + 0x14) & 0xFF) << 8)) | (((temp_lo + 0xA) & 0xFF) & 0xFF));
           }
           else
           {
             temp_lo_2 = var_a1 * 0xA;
-            temp_v1_3 = D_80273B90;
-            D_80273B90 = ((unsigned char *) temp_v1_3) + 8;
+            temp_v1_3 = gDisplayListPtr;
+            gDisplayListPtr = ((unsigned char *) temp_v1_3) + 8;
             *((s32 *) (((char *) temp_v1_3) + 0)) = 0xBF000000;
             *((s32 *) (((char *) temp_v1_3) + 4)) = (s32) ((((temp_lo_2 & 0xFF) << 0x10) | (((temp_lo_2 + 0xA) & 0xFF) << 8)) | ((temp_lo_2 + 0x14) & 0xFF));
           }

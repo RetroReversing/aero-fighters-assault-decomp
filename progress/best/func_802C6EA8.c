@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802AA418(void *, s32, s32); /* matched callee */
+void func_802AA418(void *, s32, s32, u8 *); /* matched callee */
 void func_802B43FC(void *, s32, f32, f32, f32); /* matched callee */
 void func_802B4490(s32, s32); /* matched callee */
 void func_802BCEA0(void *); /* matched callee */
@@ -102,6 +102,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     void *temp_v0_8;
     void *temp_v0_9;
     u8 *var_s1;
+    u8 *__fence_arg0;
     u8 *var_s1_2;
 
     void *tmp_d = (void *) D_8032AA74;
@@ -111,7 +112,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     temp_s1 = arg0 + 0x70;
     M2C_FIELD(arg0, M2C_UNK **, 0x14) = tmp_d;
     func_802BF998(temp_s1);
-    func_802AA418(M2C_FIELD(arg0, M2C_UNK **, 0x14), 0, (s32) temp_s1);
+    func_802AA418(M2C_FIELD(arg0, M2C_UNK **, 0x14), 0, (s32) temp_s1, arg3);
     temp_v0 = M2C_FIELD(arg3, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0, s16 *, 0xB0) + arg3, 4);
     func_80318D84(arg3, -1400.0f, -2700.0f, 40.0f);
@@ -147,19 +148,18 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     
     var_s1 = arg0 + 0x2634;
     do {
-        func_80292D74((var_s0 = 0, var_s1));
+        do { func_80292D74((var_s0 = 0, var_s1)); } while (0);
         func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), var_s1);
         var_s0 += 0x414;
-        var_s1 += 0x414;
+        do { do { do { var_s1 += 0x414; } while (0); } while (0); } while (0);
     } while (var_s0 < 0x1878);
     
-    var_s1_2 = arg0 + 0x15E4;
-    do {
-        func_80292D74((var_s0_2 = 0, var_s1_2));
+    loop_1: {
+        do { func_80292D74((var_s0_2 = 0, var_s1_2)); } while (0);
         func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), var_s1_2);
         var_s0_2 += 0x414;
         var_s1_2 += 0x414;
-    } while (var_s0_2 != 0x1050);
+    } if (var_s0_2 != 0x1050) { goto loop_1; }
     temp_s0_4 = arg0 + 0x2634;
     func_80318D84(temp_s0_4, -2922.37f, 1921.465f, -301.406f);
     temp_s1_2 = arg0 + 0x2A48;

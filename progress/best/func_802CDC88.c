@@ -21,13 +21,13 @@ extern f32 D_80342A04;
 extern f32 D_80342A08;
 
 void func_802CDC88(u8 *arg0, s32 arg1, f32 arg2) {
-    s32 spX[12];
-    f32 sp74[16];
+    u8 *spC4;
     f32 spC0;
+    f32 sp74[16];
     s32 *sp70;
     s32 sp30;
+    s32 spX[12];
     f32 temp_fv0;
-    u8 *spC4;
     void *temp_a2;
     void *temp_a2_2;
     void *temp_a2_3;

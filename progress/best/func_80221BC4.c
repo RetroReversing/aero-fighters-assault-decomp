@@ -27,31 +27,31 @@ s32 func_80231C58(s32, M2C_UNK *, M2C_UNK *);       /* extern */
 M2C_UNK osSendMesg(s32, void *, M2C_UNK);           /* extern */
 M2C_UNK osViBlack(M2C_UNK);                         /* extern */
 M2C_UNK osWritebackDCache(s32, M2C_UNK);            /* extern */
-extern M2C_UNK D_8024C360;
-extern f32 D_8024E840[];
-extern s32 D_8024E858;
-extern s32 D_8024E868;
-extern s32 D_8024E86C;
-extern u16 D_8024E874;
-extern s32 D_8024E878[2];
-extern s16 D_8024E884;
-extern M2C_UNK (*D_8024E8A8)(s32, s32);
+extern M2C_UNK gFrameStaticDisplayData;
+extern f32 gFrameTimeByBuf[];
+extern s32 gCurFrameBufferAddr;
+extern s32 gFrameSubmittedFlag;
+extern s32 gGfxBeginFlag;
+extern u16 gActiveBufferIdx;
+extern s32 gFrameDlCmdCount[2];
+extern s16 gDrawSlotIndex;
+extern M2C_UNK (*gFrameEndCallback)(s32, s32);
 extern M2C_UNK D_802508F0;
-extern M2C_UNK D_80253874;
-extern M2C_UNK D_802562B0;
-extern s32 D_80273B88;
-extern s32 D_80273B8C;
-extern u8 *D_80273B90;
-extern M2C_UNK D_80274380;
-extern s32 D_80274388;
-extern M2C_UNK D_80274390;
-extern void *D_802744BC;
-extern M2C_UNK D_802744C0;
-extern M2C_UNK D_80274570;
-extern M2C_UNK D_80275A60;
-extern M2C_UNK D_80280BE0;
-extern M2C_UNK D_80281218;
-extern M2C_UNK D_80281500;
+extern M2C_UNK sUvGfxEndNotBegunMsg;
+extern M2C_UNK gRspUcodeDataSection;
+extern s32 gDrawWorkBufBase;
+extern s32 gDrawWorkBufEnd;
+extern u8 *gDisplayListPtr;
+extern M2C_UNK gPerBufferWorkPtrs;
+extern s32 gAuxFrameBufferAddr;
+extern M2C_UNK gDisplayListBufs;
+extern void *gCurFrameTask;
+extern M2C_UNK gFrameTaskDescs;
+extern M2C_UNK gFrameTaskDataBuf;
+extern M2C_UNK gFrameTaskScratch;
+extern M2C_UNK gDlQueryValues;
+extern M2C_UNK gSysCtx;
+extern M2C_UNK gFrameDoneMesgQueue;
 extern M2C_UNK func_8024AE70;
 extern M2C_UNK func_8024AF40;
 
@@ -65,74 +65,74 @@ void *temp_v0_3;
     u8 *p80273B90;
     int temp2;
 
-    if (D_8024E86C == 0) {
-        func_80231A24(&D_80253874);
+    if (gGfxBeginFlag == 0) {
+        func_80231A24(&sUvGfxEndNotBegunMsg);
         return;
     }
     do {
-        p80273B90 = D_80273B90;
+        p80273B90 = gDisplayListPtr;
         temp_v0 = p80273B90;
     } while (0);
-    D_8024E86C = 0;
-    D_80273B90 = temp_v0 + 8;
+    gGfxBeginFlag = 0;
+    gDisplayListPtr = temp_v0 + 8;
     M2C_FIELD(temp_v0, s32 *, 4) = 0;
     M2C_FIELD(temp_v0, s32 *, 0) = 0xE9000000;
-    p80273B90 = D_80273B90;
+    p80273B90 = gDisplayListPtr;
     __repair_phase_temp_v0 = p80273B90;
-    D_80273B90 = __repair_phase_temp_v0 + 8;
+    gDisplayListPtr = __repair_phase_temp_v0 + 8;
     M2C_FIELD(__repair_phase_temp_v0, s32 *, 4) = 0;
     M2C_FIELD(__repair_phase_temp_v0, s32 *, 0) = 0xB8000000;
-    p80273B90 = D_80273B90;
-    D_8024E878[0] = (s32) (p80273B90 - *((M2C_UNK *)((s8 *)&D_80274390 + (D_8024E874 * 4)))) >> 3;
-    if (func_80231C58(D_8024E878[0], "DL_NELEMENTS", &D_80280BE0) != 0) {
+    p80273B90 = gDisplayListPtr;
+    gFrameDlCmdCount[0] = (s32) (p80273B90 - *((M2C_UNK *)((s8 *)&gDisplayListBufs + (gActiveBufferIdx * 4)))) >> 3;
+    if (func_80231C58(gFrameDlCmdCount[0], "DL_NELEMENTS", &gDlQueryValues) != 0) {
         *(s32 *)0 = (s32)(0);
     }
-    temp2 = D_8024E874 * 4;
-    M2C_FIELD(D_802744BC, s32 *, 0xC) = (s32) *((M2C_UNK *)((s8 *)&D_80274380 + temp2));
-    M2C_FIELD(D_802744BC, s32 *, 0) = 0;
-    M2C_FIELD(D_802744BC, M2C_UNK **, 0x50) = &D_80281500;
-    M2C_FIELD(D_802744BC, M2C_UNK **, 0x54) = &D_802508F0;
-    M2C_FIELD(D_802744BC, s32 *, 8) = 0x53;
-    temp_v0_3 = (((D_8024E874 * 11) << 3)) + 0x10 + (u8 *)&D_802744C0;
+    temp2 = gActiveBufferIdx * 4;
+    M2C_FIELD(gCurFrameTask, s32 *, 0xC) = (s32) *((M2C_UNK *)((s8 *)&gPerBufferWorkPtrs + temp2));
+    M2C_FIELD(gCurFrameTask, s32 *, 0) = 0;
+    M2C_FIELD(gCurFrameTask, M2C_UNK **, 0x50) = &gFrameDoneMesgQueue;
+    M2C_FIELD(gCurFrameTask, M2C_UNK **, 0x54) = &D_802508F0;
+    M2C_FIELD(gCurFrameTask, s32 *, 8) = 0x53;
+    temp_v0_3 = (((gActiveBufferIdx * 11) << 3)) + 0x10 + (u8 *)&gFrameTaskDescs;
     M2C_FIELD(temp_v0_3, s32 *, 0) = 1;
     M2C_FIELD(temp_v0_3, s32 *, 4) = 0;
     M2C_FIELD(temp_v0_3, M2C_UNK **, 8) = &func_8024AE70;
     M2C_FIELD(temp_v0_3, s32 *, 0xC) = (s32) (&func_8024AF40 - (s32) &func_8024AE70);
     M2C_FIELD(temp_v0_3, s32 *, 0x14) = 0x1000;
     M2C_FIELD(temp_v0_3, s32 *, 0x1C) = 0x800;
-    M2C_FIELD(temp_v0_3, M2C_UNK **, 0x20) = &D_80275A60;
+    M2C_FIELD(temp_v0_3, M2C_UNK **, 0x20) = &gFrameTaskScratch;
     M2C_FIELD(temp_v0_3, s32 *, 0x24) = 0x400;
-    M2C_FIELD(temp_v0_3, s32 *, 0x30) = (s32) *((M2C_UNK *)((s8 *)&D_80274390 + (D_8024E874 * 4)));
-    M2C_FIELD(temp_v0_3, s32 *, 0x34) = (s32) (D_8024E878[0] * 8);
-    M2C_FIELD(temp_v0_3, M2C_UNK **, 0x38) = &D_80274570;
+    M2C_FIELD(temp_v0_3, s32 *, 0x30) = (s32) *((M2C_UNK *)((s8 *)&gDisplayListBufs + (gActiveBufferIdx * 4)));
+    M2C_FIELD(temp_v0_3, s32 *, 0x34) = (s32) (gFrameDlCmdCount[0] * 8);
+    M2C_FIELD(temp_v0_3, M2C_UNK **, 0x38) = &gFrameTaskDataBuf;
     M2C_FIELD(temp_v0_3, s32 *, 0x3C) = 0xBA0;
-    M2C_FIELD(temp_v0_3, M2C_UNK **, 0x10) = &D_8024C360;
-    M2C_FIELD(temp_v0_3, M2C_UNK **, 0x18) = &D_802562B0;
-    M2C_FIELD(temp_v0_3, s32 *, 0x28) = (s32) D_80273B88;
-    M2C_FIELD(temp_v0_3, s32 *, 0x2C) = (s32) D_80273B8C;
+    M2C_FIELD(temp_v0_3, M2C_UNK **, 0x10) = &gFrameStaticDisplayData;
+    M2C_FIELD(temp_v0_3, M2C_UNK **, 0x18) = &gRspUcodeDataSection;
+    M2C_FIELD(temp_v0_3, s32 *, 0x28) = (s32) gDrawWorkBufBase;
+    M2C_FIELD(temp_v0_3, s32 *, 0x2C) = (s32) gDrawWorkBufEnd;
     func_8022D560(0, 0x2B, &func_8024AE70);
-    osSendMesg(func_8022CA28(&D_80281218), D_802744BC, 1);
+    osSendMesg(func_8022CA28(&gSysCtx), gCurFrameTask, 1);
     func_80203C18(1, 0);
-    if (D_8024E878[1] == 0) {
+    if (gFrameDlCmdCount[1] == 0) {
         osViBlack(0);
-    } else if (D_8024E868 != 0) {
+    } else if (gFrameSubmittedFlag != 0) {
         func_80230F68(4);
     }
-    D_8024E868 = 1;
-    temp_a0_2 = *((M2C_UNK *)((s8 *)&D_80274380 + ((D_8024E874 ^ 1) * 4)));
-    if (D_8024E8A8 != NULL) {
+    gFrameSubmittedFlag = 1;
+    temp_a0_2 = *((M2C_UNK *)((s8 *)&gPerBufferWorkPtrs + ((gActiveBufferIdx ^ 1) * 4)));
+    if (gFrameEndCallback != NULL) {
         sp20 = temp_a0_2;
-        D_8024E8A8(temp_a0_2, D_80274388);
+        gFrameEndCallback(temp_a0_2, gAuxFrameBufferAddr);
         osWritebackDCache(temp_a0_2, 0x25800);
     }
-    D_8024E840[D_8024E874] = (f32) func_80207130(0x67);
+    gFrameTimeByBuf[gActiveBufferIdx] = (f32) func_80207130(0x67);
     func_80207210(0x67);
     func_8022D560(0, 0x2A);
-    do { D_8024E874 ^= 1; } while (0);
-    D_8024E884 = -1;
-    temp_v1 = D_8024E874 * 4;
-    D_802744BC = (((D_8024E874 * 11) << 3)) + (u8 *)&D_802744C0;
-    D_8024E858 = *((M2C_UNK *)((s8 *)&D_80274380 + (D_8024E874 * 4)));
-    D_80273B90 = *((M2C_UNK *)((s8 *)&D_80274390 + temp_v1));
-    D_8024E878[1] += 1;
+    do { gActiveBufferIdx ^= 1; } while (0);
+    gDrawSlotIndex = -1;
+    temp_v1 = gActiveBufferIdx * 4;
+    gCurFrameTask = (((gActiveBufferIdx * 11) << 3)) + (u8 *)&gFrameTaskDescs;
+    gCurFrameBufferAddr = *((M2C_UNK *)((s8 *)&gPerBufferWorkPtrs + (gActiveBufferIdx * 4)));
+    gDisplayListPtr = *((M2C_UNK *)((s8 *)&gDisplayListBufs + temp_v1));
+    gFrameDlCmdCount[1] += 1;
 }

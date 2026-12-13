@@ -164,7 +164,7 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 var_fa0 = temp_fa1;
             }
             if (var_fa0 < var_fv0_2) {
-                goto block_39;
+                var_fa0 = var_fv0_2;
             }
         } else {
             if (D_80343108 < temp_fv1_2) {
@@ -172,7 +172,6 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             }
             var_fv0_2 = D_8034310C;
             if (var_fa0 < var_fv0_2) {
-block_39:
                 var_fa0 = var_fv0_2;
             }
         }

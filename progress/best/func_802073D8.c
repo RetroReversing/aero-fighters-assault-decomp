@@ -21,35 +21,34 @@ void func_8022A4F4(void *, void *, void *); /* matched callee */
 s32 func_8020765C(void *, void *, void *, void *);  /* extern */
 M2C_UNK func_802076D8(s32, void *, void *, void *, void *, void *); /* extern */
 M2C_UNK func_80207C20(void **, u8 *);               /* extern */
-extern void *D_8024E710;
-extern f32 D_80252B00;
+extern void *gChanState;
+extern f32 sNearZeroEpsilon;
 
 void func_802073D8(u8 *arg0) {
-    void *spA4;
-    void *spA0;
-    void *sp9C;
-    void *sp98;
-    u8 *sp94;
-    f32 sp84[3];
-    M2C_UNK sp54;
-    u8 sp52;
-    void *sp38;
-    void *sp34;
     f32 temp_ft2;
     f32 temp_fv1;
     f32 var_fv0;
     s32 temp_lo;
     s32 temp_t5;
     s32 temp_t7;
-    s32 temp_t9;
     s32 temp_v0;
     s32 temp_v0_2;
+    void *spA4;
+    void *spA0;
+    void *sp9C;
+    void *sp98;
+    u8 *sp94;
     s32 temp_v0_3;
+    f32 sp84[3];
+    M2C_UNK sp54;
+    u8 sp52;
     s32 var_s0;
     s32 var_s0_2;
     s32 var_s0_3;
     void **temp_v1;
     void *temp_a1;
+    void *sp38;
+    void *sp34;
     u8 *temp_a2;
     void *temp_a2_2;
     void *temp_a3;
@@ -76,12 +75,10 @@ void func_802073D8(u8 *arg0) {
     do {
         temp_v0_2 = arg0 + (var_s0_2 * 0xC);
         func_8022A4F4(&sp54, temp_v0_2 + 0x218, temp_v0_2 + 0x1D0);
-        temp_t9 = (var_s0_2 + 1) & 0xFF;
-        var_s0_2 = temp_t9;
-    } while (temp_t9 < 6);
-    if (*(s32 *)(M2C_FIELD(D_8024E710, s32 *, 4) + (M2C_FIELD(arg0, u16 *, 4) * 4)) != 0) {
-        do { do { do { do { temp_fv1 = M2C_FIELD(arg0, f32 *, 0xE0); } while (0); } while (0); } while (0); } while (0);
-        temp_a2 = arg0 + 0x188;
+        var_s0_2 = (var_s0_2 + 1) & 0xFF;
+    } while (var_s0_2 < 6);
+    if (*(s32 *)(M2C_FIELD(gChanState, s32 *, 4) + (M2C_FIELD(arg0, u16 *, 4) * 4)) != 0) {
+        do { do { do { do { temp_fv1 = M2C_FIELD(arg0, f32 *, 0xE0); } while (0); } while (0); } while (0); temp_a2 = arg0 + 0x188; } while (0);
         temp_a3 = temp_a2 + 0xC;
         temp_t0 = temp_a2 + 0x18;
         temp_t1 = temp_a2 + 0x24;
@@ -92,7 +89,7 @@ void func_802073D8(u8 *arg0) {
             var_fv0 = -temp_fv1;
         }
         temp_s0 = arg0 + 0x188;
-        if (var_fv0 <= D_80252B00) {
+        if (var_fv0 <= sNearZeroEpsilon) {
             temp_s1 = temp_s0 + 0xC;
             temp_a2_2 = temp_s0 + 0x18;
             temp_a3_2 = temp_s0 + 0x24;
@@ -132,7 +129,7 @@ void func_802073D8(u8 *arg0) {
             spA0 = temp_t1;
             spA4 = temp_a1;
             sp52 = 5;
-            func_802076D8(*(s32 *)(M2C_FIELD(D_8024E710, s32 *, 4) + (M2C_FIELD(arg0, u16 *, 4) * 4)), temp_a1, temp_a2, temp_a3, temp_t0, temp_t1);
+            func_802076D8(*(s32 *)(M2C_FIELD(gChanState, s32 *, 4) + (M2C_FIELD(arg0, u16 *, 4) * 4)), temp_a1, temp_a2, temp_a3, temp_t0, temp_t1);
             func_80207C20(&sp94, &sp52);
         }
         var_s0_3 = 0;

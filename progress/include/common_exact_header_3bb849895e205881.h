@@ -2284,7 +2284,7 @@ typedef struct OSViContext {
 #endif
 
 extern OSViContext* __osViCurr;
-extern OSViContext* D_80251774;
+extern OSViContext* __osViCurr;
 extern u32 __additional_scanline;
 
 #endif

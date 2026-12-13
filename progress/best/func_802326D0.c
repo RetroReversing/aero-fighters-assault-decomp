@@ -1,4 +1,4 @@
-extern s32 D_8024E8C0;
+extern s32 gWrappedCellGrid;
 u16 func_802326D0(s32 arg0, s32 arg1, s32 arg2, u8 arg3)
 {
   s16 temp_a1_2;
@@ -46,7 +46,7 @@ u16 func_802326D0(s32 arg0, s32 arg1, s32 arg2, u8 arg3)
     {
       var_a2_2 += 0x40;
     }
-    return *((u16 *) (((s8 *) (&D_8024E8C0)) + (((arg0 << 1) << 6) + (var_a2_2 * 2))));
+    return *((u16 *) (((s8 *) (&gWrappedCellGrid)) + (((arg0 << 1) << 6) + (var_a2_2 * 2))));
   }
   temp_v0_3 = temp_a2 - temp_a1;
   if (((temp_v0_3 == (-1)) || (temp_v0_3 == 0)) || ((temp_a1_3 = (arg1 - temp_v0) - 1, temp_v0_3 == 0x3F)))
@@ -73,6 +73,6 @@ u16 func_802326D0(s32 arg0, s32 arg1, s32 arg2, u8 arg3)
   {
     temp_a2 += 0x40;
   }
-  return *((u16 *) (((s8 *) (&D_8024E8C0)) + (((temp_a2 << 2) << 5) + (var_a1 * 2))));
+  return *((u16 *) (((s8 *) (&gWrappedCellGrid)) + (((temp_a2 << 2) << 5) + (var_a1 * 2))));
 }
 

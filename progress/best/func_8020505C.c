@@ -3,11 +3,11 @@ s32 alUnlink();
 s32 fault_assert();
 s32 osPiStartDma();
 s32 osVirtualToPhysical();
-extern s32 D_8024E5A0;
-extern char D_8025B8B0[];
+extern s32 gMsgQueueDrainCount;
+extern char gAudioListHead[];
 extern s32 D_8025B8C0;
-extern s32 D_8025B8D0;
-extern char D_8025B8D8[];
+extern s32 gAudioDmaIoMesgPool;
+extern char gAudioTaskMesgQueue[];
 s32 func_8020505C(u32 arg0_in_in, s32 arg1, s32 arg2)
 {
   u32 arg0_in;
@@ -26,7 +26,7 @@ s32 func_8020505C(u32 arg0_in_in, s32 arg1, s32 arg2)
   arg0_in_in = 0;
   arg0 = arg0_in;
   arg0_in = 0;
-  temp = *((void **) (((char *) D_8025B8B0) + 4));
+  temp = *((void **) (((char *) gAudioListHead) + 4));
   temp_s0 = temp;
   temp_v0_2 = NULL;
   if (temp_s0 != NULL)
@@ -53,44 +53,46 @@ s32 func_8020505C(u32 arg0_in_in, s32 arg1, s32 arg2)
     goto block_5;
   }
   block_5:
-  temp_s0 = *((void **) (((char *) D_8025B8B0) + 8));
+  temp_s0 = *((void **) (((char *) gAudioListHead) + 8));
 
   if (temp_s0 == NULL)
   {
     fault_assert("dmaPtr", "_audiomgr.c", 0x21A);
   }
-  *((void **) (((char *) D_8025B8B0) + 8)) = (void *) (*((void **) (((char *) temp_s0) + 0)));
+  *((void **) (((char *) gAudioListHead) + 8)) = (void *) (*((void **) (((char *) temp_s0) + 0)));
   alUnlink(temp_s0);
   if (temp_v0_2 != NULL)
   {
-    alLink(temp_s0, temp_v0_2);
+    alLink(temp_s0, temp_v0_2, arg2);
+      temp_v0_3 = arg0 & 1;
+      temp_s1 = *((s32 *) (((char *) temp_s0) + 0x10));
   }
   else
   {
     void *temp_v0_2_a1;
-    temp_v0_2_a1 = *((void **) (((char *) D_8025B8B0) + 4));
+    temp_v0_2_a1 = *((void **) (((char *) gAudioListHead) + 4));
     if (temp_v0_2_a1 != NULL)
     {
-      *((void **) (((char *) D_8025B8B0) + 4)) = temp_s0;
+      *((void **) (((char *) gAudioListHead) + 4)) = temp_s0;
       *((void **) (((char *) temp_s0) + 0)) = temp_v0_2_a1;
       *((s32 *) (((char *) temp_s0) + 4)) = 0;
       *((void **) (((char *) temp_v0_2_a1) + 4)) = temp_s0;
     }
     else
     {
-      *((void **) (((char *) D_8025B8B0) + 4)) = temp_s0;
+      *((void **) (((char *) gAudioListHead) + 4)) = temp_s0;
       *((void **) (((char *) temp_s0) + 0)) = NULL;
       *((s32 *) (((char *) temp_s0) + 4)) = 0;
     }
+      temp_v0_3 = arg0 & 1;
+      temp_s1 = *((s32 *) (((char *) temp_s0) + 0x10));
   }
-  temp_v0_3 = arg0 & 1;
-  temp_s1 = *((s32 *) (((char *) temp_s0) + 0x10));
   sp30 = temp_v0_3;
   temp_a3 = arg0 - ((unsigned) temp_v0_3);
   *((s32 *) (((char *) temp_s0) + 8)) = temp_a3;
   *((s32 *) (((char *) temp_s0) + 0xC)) = (s32) (*(&D_8025B8C0));
-  __repair_temp_v0_3_1 = (D_8024E5A0) * 0x18;
-  D_8024E5A0 += 1;
-  osPiStartDma(__repair_temp_v0_3_1 + D_8025B8D0, 1, 0, temp_a3, temp_s1, 0x800, D_8025B8D8);
+  __repair_temp_v0_3_1 = (gMsgQueueDrainCount) * 0x18;
+  gMsgQueueDrainCount += 1;
+  osPiStartDma(__repair_temp_v0_3_1 + gAudioDmaIoMesgPool, 1, 0, temp_a3, temp_s1, 0x800, gAudioTaskMesgQueue);
   return osVirtualToPhysical(temp_s1) + sp30;
 }

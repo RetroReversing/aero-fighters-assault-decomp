@@ -1,10 +1,10 @@
 s32 func_80231790(s32, u32);
-extern s8 D_80275130;
+extern s8 gChannelRecords;
 extern s8 D_80275148;
 extern s8 D_8027514C;
 extern s8 D_80275164;
 extern s32 D_802751D8;
-extern s32 D_80283524;
+extern s32 gControllerConnectedMask;
 void func_80223C60(void)
 {
   s8 *__base_D_80275130;
@@ -19,7 +19,7 @@ void func_80223C60(void)
  if (0) { }
   __base_D_802751D8 = &D_802751D8;
   __base_D_80275148 = &D_80275148;
-  __base_D_80275130 = &D_80275130;
+  __base_D_80275130 = &gChannelRecords;
   var_a2 = __base_D_80275130;
   var_a1 = __base_D_80275130;
   do
@@ -46,7 +46,7 @@ void func_80223C60(void)
   {
     *__base_D_80275148 = 1;
     *__base_D_80275130 = 1;
-    D_80283524 = temp_v0;
+    gControllerConnectedMask = temp_v0;
   }
   else
   {
@@ -56,7 +56,7 @@ void func_80223C60(void)
   {
     D_80275164 = 1;
     D_8027514C = 1;
-    D_80283524 = temp_v0;
+    gControllerConnectedMask = temp_v0;
   }
   else
   {
@@ -67,7 +67,7 @@ void func_80223C60(void)
     var_a1_2 = (void *) (2 * 0x1C); var_a1_2 = (void *) (((char *) var_a1_2) + (0x80275130 & 0xFFFF));
     *((u8 *) (((char *) var_a1_2) + 0x18)) = 1;
     *((s8 *) (((char *) var_a1_2) + 0)) = 1;
-    D_80283524 = temp_v0;
+    gControllerConnectedMask = temp_v0;
   }
   else
   {
@@ -84,7 +84,7 @@ void func_80223C60(void)
   {
     *((u8 *) (((char *) var_a1_2) + 0x34)) = 1;
     *((s8 *) (((char *) var_a1_2) + 0x1C)) = 1;
-    D_80283524 = temp_v0;
+    gControllerConnectedMask = temp_v0;
   }
   else
   {
@@ -94,7 +94,7 @@ void func_80223C60(void)
   {
     *((s8 *) (((char *) var_a1_2) + 0x50)) = 1;
     *((s8 *) (((char *) var_a1_2) + 0x38)) = 1;
-    D_80283524 = temp_v0;
+    gControllerConnectedMask = temp_v0;
   }
   else
   {
@@ -104,7 +104,7 @@ void func_80223C60(void)
   {
     *((s8 *) (((char *) var_a1_2) + 0x6C)) = 1;
     *((s8 *) (((char *) var_a1_2) + 0x54)) = 1;
-    D_80283524 = (int) temp_v0;
+    gControllerConnectedMask = (int) temp_v0;
     return;
   }
   *((s8 *) (((char *) var_a1_2) + 0x6C)) = 0;

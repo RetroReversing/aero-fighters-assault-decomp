@@ -57,7 +57,7 @@ s32 func_8030A56C(s32 arg0, s32 arg1, f32 unused_parameter)
     {
       var_ft5 += 4294967296.0f;
     }
-    var_fv1 = (((var_ft2 * (1.0f - temp_fs0)) * (2.0f + var_ft5)) * 2.0f) + ((f32) (((f64) (((0, D_80348BB4)) & 2)) * D_803465F0));
+    var_fv1 = (((2.0f + var_ft5) * ((1.0f - temp_fs0) * var_ft2)) * 2.0f) + ((f32) (((f64) (((0, D_80348BB4)) & 2)) * D_803465F0));
   }
   else
     if (temp_v0 == 3)

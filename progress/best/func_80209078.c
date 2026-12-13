@@ -20,14 +20,15 @@ s32 func_80208B0C(void *, s32, s32, s32); /* matched callee */
 s32 func_802086CC(void *, void *, s32, s32, s32);   /* extern */
 s32 func_802088E4(void *, void *, s32, s32, s32);   /* extern */
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
-extern void *D_8024E710;
-extern M2C_UNK D_80252BF0;
-extern M2C_UNK D_80252C24;
-extern M2C_UNK D_80252C40;
-extern u16 D_80280BD0;
-extern u16 D_80280BD2;
+extern void *gChanState;
+extern M2C_UNK sUvVattrFindMaxAttrErrorMsg;
+extern M2C_UNK sUvVtxFindTooManyHitsMsg;
+extern M2C_UNK sUvVtxFindTooManyHitsMsgCopy;
+extern u16 gChanStateListBCount;
+extern u16 gChanStateListACount;
 
-s32 func_80209078(s32 arg0, s32 arg1, s32 arg2, s8 arg3) {
+s32 func_80209078(s32 arg0_in, s32 arg1, s32 arg2, s8 arg3) {
+  s32 arg0;
     s32 sp174[16];
     s32 spF4[16];
     s32 sp74[16];
@@ -37,7 +38,7 @@ s32 func_80209078(s32 arg0, s32 arg1, s32 arg2, s8 arg3) {
     s32 sp5C;
     s32 sp48;
     s32 *temp_t7;
-    s32 *var_s0_2;
+    
     s32 *var_s0_3;
     s32 *var_s1;
     s32 *var_s1_2;
@@ -59,12 +60,11 @@ s32 func_80209078(s32 arg0, s32 arg1, s32 arg2, s8 arg3) {
     s32 temp_v1;
     s32 var_fp;
     s32 var_s3;
-    s32 var_s3_2;
+    s32 var_s3_c;
     s32 var_s4;
     s32 var_s4_2;
     s32 var_v0;
     s32 var_v0_3;
-    s32 var_v0_4;
     s32 var_v1;
     s32 var_v1_2;
     s8 *var_s0;
@@ -72,6 +72,7 @@ s32 func_80209078(s32 arg0, s32 arg1, s32 arg2, s8 arg3) {
     void *temp_s6_2;
     void *temp_s7;
     void *temp_s7_2;
+  arg0 = arg0_in;
 
     var_s0 = &arg3;
     sp1FC = 0;
@@ -85,8 +86,8 @@ s32 func_80209078(s32 arg0, s32 arg1, s32 arg2, s8 arg3) {
 loop_3:
     temp_s0_2 = (s32) (var_s0 + 3) & ~3;
     temp_v1 = *(s32 *)temp_s0_2;
-    temp_s0_3 = (temp_s0_2 + 4 + 3) & ~3;
     if (temp_v1 != 0) {
+        temp_s0_3 = (temp_s0_2 + 4 + 3) & ~3;
         temp_s0_4 = (temp_s0_3 + 7) & ~3;
         temp_v0 = var_fp * 4;
         sp210[0] = *(s32 *)temp_s0_3;
@@ -97,7 +98,7 @@ loop_3:
         var_s0 = temp_s0_4 + 4;
         *(&sp74[0] + temp_v0) = *(s32 *)temp_s0_4;
         if (var_fp >= 0x20) {
-            func_80231A24(&D_80252BF0);
+            func_80231A24(&sUvVattrFindMaxAttrErrorMsg);
             var_fp -= 1;
         }
         goto loop_3;
@@ -109,24 +110,23 @@ loop_3:
         var_v0 = 0;
         if (arg2 & 1) {
             var_v0 = 0;
-            var_v1 = D_80280BD2 - 1;
+            var_v1 = gChanStateListACount - 1;
         } else {
             var_v1 = -1;
         }
     }
     sp210[1] = var_v0;
     if (var_v1 >= var_v0) {
-        sp48 = var_v1 + 1;
-        sp5C = var_v0 * 4;
+sp5C = var_v0 * 4; sp48 = var_v1 + 1;
         do {
-            temp_s7 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x24) + sp5C);
+            temp_s7 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x24) + sp5C);
             if (temp_s7 != NULL) {
                 sp210[0] = 0;
                 if ((s32) M2C_FIELD(temp_s7, u16 *, 4) > 0) {
                     do {
-                        var_s4 = 0;
                         var_s3 = 0;
                         temp_s6 = M2C_FIELD(temp_s7, s32 *, 0) + (sp210[0] * 0x10);
+                        var_s4 = 0;
                         if (var_fp > 0) {
                             var_s5 = &sp174[0];
                             var_s1 = &spF4[0];
@@ -145,13 +145,13 @@ loop_3:
                             } while (var_s4 != var_fp);
                         }
                         if (var_s3 == var_fp) {
-                            var_s0_2 = arg1 + (sp1FC * 4);
+                            temp_t7 = arg1 + (sp1FC * 4);
                             if (sp1FC >= arg0) {
-                                func_80231A24(&D_80252C24);
-                                var_s0_2 -= 1;
+                                func_80231A24(&sUvVtxFindTooManyHitsMsg);
+                                temp_t7 -= 1;
                                 sp1FC -= 1;
                             }
-                            *var_s0_2 = (sp210[1] << 0x10) | 0x80000000 | sp210[0];
+                            *temp_t7 = (sp210[1] << 0x10) | 0x80000000 | sp210[0];
                             sp1FC += 1;
                         }
                         temp_t1 = sp210[0] + 1;
@@ -164,13 +164,13 @@ loop_3:
             sp210[1] = temp_t2;
         } while (sp48 != temp_t2);
     }
-    var_v1_2 = sp208;
+    var_v1_2 = sp208;sp208=0;
     if (arg2 & 8) {
         var_v0_3 = var_v1_2;
     } else {
         var_v0_3 = 0;
         if (arg2 & 2) {
-            var_v1_2 = D_80280BD0 - 1;
+            var_v1_2 = gChanStateListBCount - 1;
         } else {
             var_v1_2 = -1;
         }
@@ -180,12 +180,12 @@ loop_3:
         sp5C = var_v0_3 * 4;
         sp48 = var_v1_2 + 1;
         do {
-            temp_s7_2 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x1C) + sp5C);
+            temp_s7_2 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + sp5C);
             if (temp_s7_2 != NULL) {
                 sp210[0] = 0;
                 if ((s32) M2C_FIELD(temp_s7_2, u16 *, 4) > 0) {
                     do {
-                        var_s3_2 = 0;
+                        var_s3_c = 0;
                         var_s4_2 = 0;
                         temp_s6_2 = M2C_FIELD(temp_s7_2, s32 *, 0) + (sp210[0] * 0x10);
                         if (var_fp > 0) {
@@ -195,21 +195,20 @@ loop_3:
                             do {
                                 temp_s0_6 = *var_s5_2;
                                 if (temp_s0_6 & 0x600) {
-                                    var_v0_4 = func_802086CC(temp_s7_2, temp_s6_2, temp_s0_6, *var_s1_2, *var_s2_2);
+                                    var_s3_c + = func_802086CC(temp_s7_2, temp_s6_2, temp_s0_6, *var_s1_2, *var_s2_2);
                                 } else {
-                                    var_v0_4 = func_80208B0C(temp_s6_2, temp_s0_6, *var_s1_2, *var_s2_2);
+                                    var_s3_c + = func_80208B0C(temp_s6_2, temp_s0_6, *var_s1_2, *var_s2_2);
                                 }
-                                var_s3_2 += var_v0_4;
                                 var_s4_2 += 1;
                                 var_s5_2 += 1;
                                 var_s1_2 += 1;
                                 var_s2_2 += 1;
                             } while (var_s4_2 != var_fp);
                         }
-                        if (var_s3_2 == var_fp) {
+                        if (var_s3_c == var_fp) {
                             var_s0_3 = arg1 + (sp1FC * 4);
                             if (sp1FC >= arg0) {
-                                func_80231A24(&D_80252C40);
+                                func_80231A24(&sUvVtxFindTooManyHitsMsgCopy);
                                 var_s0_3 -= 1;
                                 sp1FC -= 1;
                             }

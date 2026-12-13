@@ -57,7 +57,6 @@ typedef struct {
 void func_802D37C4(u8 *arg0, f32 arg1_in, f32 arg2) {
   f32 arg1;
     f32 sp48[3];
-    f32 *sp2C_2;
     f32 temp_fa0;
     f32 temp_fs0;
     f32 temp_fv0;
@@ -71,15 +70,15 @@ void func_802D37C4(u8 *arg0, f32 arg1_in, f32 arg2) {
         sp48[0] = (D_80342E24[0] * (50.0f - (((Rec_func_802D37C4_arg0 *) arg0)->mEC))) - (((Rec_func_802D37C4_arg0 *) arg0)->mF8);
         sp48[1] = (D_80342E24[0] * (50.0f - (((Rec_func_802D37C4_arg0 *) arg0)->mF0))) - (((Rec_func_802D37C4_arg0 *) arg0)->mFC);
         sp48[2] = temp_fa0 - (((Rec_func_802D37C4_arg0 *) arg0)->m100);
-        (((Rec_func_802D37C4_arg0 *) arg0)->m104) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->m104) + (func_8023499C(temp_fa0, D_80342E24[0]) - 0.5f));
+        (((Rec_func_802D37C4_arg0 *) arg0)->m104) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->m104) + (func_8023499C(arg0, temp_fa0, D_80342E24[0]) - 0.5f));
         (((Rec_func_802D37C4_arg0 *) arg0)->m108) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->m108) + (func_8023499C() - 0.5f));
-        temp_fa0 = (((Rec_func_802D37C4_arg0 *) arg0)->m104);
         (((Rec_func_802D37C4_arg0 *) arg0)->m10C) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->m10C) + (func_8023499C() - 0.5f));
+        do { temp_fa0 = (((Rec_func_802D37C4_arg0 *) arg0)->m104); } while (0);
         if (sp48[0] < temp_fa0) {
-do {
+{
             (((Rec_func_802D37C4_arg0 *) arg0)->m104) = sp48[0];
             var_fa1 = D_80342E28;
-} while (0);
+}
 } else {
             var_fa1 = D_80342E2C;
             temp_fv0 = sp48[0] - (50.0f * var_fa1);
@@ -87,8 +86,9 @@ do {
                 (((Rec_func_802D37C4_arg0 *) arg0)->m104) = temp_fv0;
             }
         }
+        temp_fs0 = sp48[1];
         temp_fa0 = (((Rec_func_802D37C4_arg0 *) arg0)->m108);
-        if (sp48[1] < temp_fa0) {
+        if (temp_fs0 < temp_fa0) {
             (((Rec_func_802D37C4_arg0 *) arg0)->m108) = sp48[1];
         } else {
             temp_fv0 = sp48[1] - (50.0f * var_fa1);
@@ -125,15 +125,14 @@ do {
     if (((((Rec_func_802D37C4_arg0 *) arg0)->mDC)) == 0x2A) {
         
         if (arg1 < 120.0f) {
-      f32 unset_f0;
-            sp2C_2 = arg0 + 0x2C;
-            math_mtx4Identity(sp2C_2);
-            func_802D0154(sp2C_2, (((Rec_func_802D37C4_arg0 *) arg0)->m20), 0x7A);
+            
+            math_mtx4Identity((arg0 + 0x2C));
+            func_802D0154((arg0 + 0x2C), (((Rec_func_802D37C4_arg0 *) arg0)->m20), 0x7A);
             temp_fv0 = arg1 - 120.0f;
             (((Rec_func_802D37C4_arg0 *) arg0)->mE0) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->mE0) + ((((Rec_func_802D37C4_arg0 *) arg0)->m10) * arg2));
             (((Rec_func_802D37C4_arg0 *) arg0)->m5C) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->mE0) - (temp_fv0 * D_80342E34[0] * temp_fv0));
-            unset_f0 = func_8022AA40();
-            (((Rec_func_802D37C4_arg0 *) arg0)->m64) = (f32) (((func_803003A4((D_80342E3C[0] * (((1.0f - unset_f0) * 120.0f) - 120.0f)) + D_80342E40) - 1.0f) * 200.0f) + (((Rec_func_802D37C4_arg0 *) arg0)->mE8));
+            temp_fv0 = func_8022AA40();
+            (((Rec_func_802D37C4_arg0 *) arg0)->m64) = (f32) (((func_803003A4((D_80342E3C[0] * (((1.0f - temp_fv0) * 120.0f) - 120.0f)) + D_80342E40) - 1.0f) * 200.0f) + (((Rec_func_802D37C4_arg0 *) arg0)->mE8));
             return;
         }
         (((Rec_func_802D37C4_arg0 *) arg0)->m5C) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->m5C) + ((((Rec_func_802D37C4_arg0 *) arg0)->m10) * arg2));

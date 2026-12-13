@@ -1,7 +1,7 @@
 s32 func_80231A24();
-extern void *D_8024E710;
-extern char D_80252D1C[];
-extern char D_80252D50[];
+extern void *gChanState;
+extern char sUvModelGetPropsModelUndefinedMsg[];
+extern char sUvModelGetPropsUnknownTypeMsg[];
 typedef struct { unsigned char pad_0[8]; void * field_8; unsigned char pad_C[4]; unsigned char field_10; unsigned char field_11; unsigned char pad_12[10]; float field_1C; float field_20; } __repair_record_temp_s2;
 void func_8021178C(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
@@ -29,10 +29,10 @@ void func_8021178C(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
   if (arg0 != 0xFFFF)
   {
     var_s0 = &arg1;
-    temp_s2 = *((s32 *) ((*((s32 *) (((char *) D_8024E710) + 0x1C))) + (arg0 * 4)));
+    temp_s2 = *((s32 *) ((*((s32 *) (((char *) gChanState) + 0x1C))) + (arg0 * 4)));
     if (temp_s2 == NULL)
     {
-      func_80231A24(D_80252D1C);
+      func_80231A24(sUvModelGetPropsModelUndefinedMsg);
       return;
     }
     loop_4:
@@ -97,7 +97,7 @@ void func_8021178C(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
       case 0:
 
       default:
-        func_80231A24(D_80252D50, temp_a1);
+        func_80231A24(sUvModelGetPropsUnknownTypeMsg, temp_a1);
         goto loop_4;
 
     }

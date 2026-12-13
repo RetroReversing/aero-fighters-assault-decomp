@@ -2,7 +2,7 @@ extern f32 D_80347704;
 extern s16 D_80348BC2;
 extern s32 D_80348BC8[];
 
-void func_8031AC94(void *arg0, s32 arg1) {
+void func_8031AC94(void *arg0, f32 unused_parameter, s32 arg1) {
     s32 *p;
     s32 found;
 

@@ -9,6 +9,10 @@ extern f32 D_803439D4;
 extern f64 D_803439D8;
 
 void func_802D9D18(u8 *arg0) {
+    s16 dead_count_0 = 0;
+    s16 dead_count_1 = 0;
+    s16 dead_count_2 = 0;
+    s16 dead_count_3 = 0;
     s32 sp6C;
     s32 sp68;
     u8 sp38[0x30];
@@ -18,7 +22,11 @@ void func_802D9D18(u8 *arg0) {
     s32 temp_v0;
 
     sp20 = arg0 + 0x2C;
-    copy_matrix(sp38, sp20);
+    do { copy_matrix(sp38, sp20);        dead_count_0++;
+        dead_count_1++;
+        dead_count_2++;
+        dead_count_3++;
+ } while (0);
     func_8022A0D0(sp38, 0.0f, -1.5f, 0.0f);
     sp33 = (*(f32 *)(arg0 + 0x64) - func_802DA3D0(arg0, sp68, sp6C)) >= 70.0f;
     temp_v0 = func_802DA46C(arg0);

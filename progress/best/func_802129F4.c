@@ -16,42 +16,41 @@ s32 func_80212C84(s32, u16, u16, u16, void *);      /* extern */
 s32 func_802160EC(void *, f32, f32, f32, f32 *, f32 *, f32 *, s32 *, s32 *, s32); /* extern */
 s32 func_80218C74(f32, f32, s32, void *, void *); /* extern */
 s32 func_80231A24(); /* extern */
-extern void *D_8024E710;
-extern s32 D_80252E10;
-extern s32 D_80252E34;
-extern s32 D_80252E64;
+extern void *gChanState;
+extern s32 sUvTerraGetPlaneNullSurfaceMsg;
+extern s32 sUvTerraGetPlaneNotInDatasetMsg;
+extern s32 sUvTerraGetPlaneBadSidMsg;
 
 void func_802129F4(s32 arg0, u32 arg1, f32 arg2, f32 arg3, f32 *arg4, u8 *arg5) {
-  s32 sp58;
-  s32 sp5A;
-  f32 sp5C;
-  f32 sp60;
-  f32 sp64;
-  s32 sp68;
-  void *sp78;
   f32 temp_fa0;
+  void *temp_t0;
   f32 temp_fa1;
   f32 temp_fv0;
   u8 temp_v0_2;
+  s32 sp68;
+  f32 sp64;
+  f32 sp60;
+  f32 sp5C;
+  s32 sp58 ; s32 sp5A ;
   void *temp_a0;
   void *temp_s1;
   void *temp_s3;
-  void *temp_t0;
+  s32 temp;
   if (arg1 == -1U)
   {
-    func_80231A24(&D_80252E10);
+    func_80231A24(&sUvTerraGetPlaneNullSurfaceMsg);
     return;
   }
-  temp_a0 = *(s32 *)((*(s32 *)((s8 *)D_8024E710 + 4)) + (arg0 * 4));
+  temp_a0 = *(s32 *)((*(s32 *)((s8 *)gChanState + 4)) + (arg0 * 4));
   if (temp_a0 == NULL)
   {
-    func_80231A24(&D_80252E34, arg0);
+    func_80231A24(&sUvTerraGetPlaneNotInDatasetMsg, arg0);
     return;
   }
   temp_t0 = (*(s32 *)((s8 *)temp_a0 + 0x28)) + (((arg1 >> 0x16) & 0x3FF) * 0x4C);
   temp_s1 = (*(s32 **)((s8 *)temp_t0 + 0x40));
-  sp78 = temp_t0;
-  temp_s3 = (*(s32 *)((s8 *)((*(s32 *)((s8 *)temp_s1 + 8)) + (((arg1 >> 0xC) & 0x3FF) * 0x2C)) + 0x10)) + ((arg1 & 0xFFF) * 8);
+  temp = *(s32 *)((s8 *)temp_s1 + 8);
+  temp_s3 = (*(s32 *)((s8 *)(temp + (((arg1 >> 0xC) & 0x3FF) * 0x2C)) + 0x10)) + ((arg1 & 0xFFF) * 8);
   sp68 = (*(s32 *)((s8 *)temp_s1 + 0));
   func_802160EC(temp_a0, arg2, arg3, 0.0f, &sp64, &sp60, &sp5C, &sp5A, &sp58, 0);
   sp64 *= (*(f32 *)((s8 *)temp_s1 + 0x2C));
@@ -59,7 +58,7 @@ void func_802129F4(s32 arg0, u32 arg1, f32 arg2, f32 arg3, f32 *arg4, u8 *arg5) 
   sp5C = sp5C * ((*(f32 *)((s8 *)temp_s1 + 0x2C)));
   if (func_80212C84(sp68, (*(u16 *)((s8 *)temp_s3 + 0)), (*(u16 *)((s8 *)temp_s3 + 2)), (*(u16 *)((s8 *)temp_s3 + 4)), arg5) == 0)
   {
-    func_80231A24(&D_80252E64, arg0, arg1, (f64) arg2, (f64) arg3);
+    func_80231A24(&sUvTerraGetPlaneBadSidMsg, arg0, arg1, (f64) arg2, (f64) arg3);
     (*(f32 *)((s8 *)arg5 + 0)) = 0.0f;
     (*(f32 *)((s8 *)arg5 + 4)) = 0.0f;
     (*(f32 *)((s8 *)arg5 + 8)) = 1.0f;
@@ -71,9 +70,9 @@ void func_802129F4(s32 arg0, u32 arg1, f32 arg2, f32 arg3, f32 *arg4, u8 *arg5) 
   {
     *arg4 = ((((*(f32 *)((s8 *)arg5 + 0)) * ((f32) (*(s16 *)((s8 *)(sp68 + ((*(u16 *)((s8 *)temp_s3 + 0)) * 0x10)) + 0)) - sp64)) + ((*(f32 *)((s8 *)arg5 + 4)) * (temp_fa0 - sp60))) / temp_fv0) + temp_fa1;
     *arg4 /= (*(f32 *)((s8 *)temp_s1 + 0x2C));
-    *arg4 += (*(f32 *)((s8 *)sp78 + 0x38));
+    *arg4 += (*(f32 *)((s8 *)temp_t0 + 0x38));
   }
-  temp_v0_2 = (*(u8 *)((s8 *)sp78 + 0x48));
+  temp_v0_2 = (*(u8 *)((s8 *)temp_t0 + 0x48));
   if (temp_v0_2 != 0)
   {
     func_80218C74(temp_fa0, temp_fa1, ((s32) temp_v0_2 * -1), arg5, arg5 + 4);

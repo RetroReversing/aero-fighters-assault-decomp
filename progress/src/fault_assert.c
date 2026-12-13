@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80231A24(M2C_UNK *, s32, s32, s32);              /* extern */
-extern M2C_UNK D_802550A4;
+extern M2C_UNK sFaultAssertFmt;
 
 void fault_assert(s32 arg0, s32 arg1, s32 arg2) {
-    func_80231A24(&D_802550A4, arg1, arg2, arg0);
+    func_80231A24(&sFaultAssertFmt, arg1, arg2, arg0);
 }

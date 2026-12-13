@@ -222,6 +222,7 @@ void func_802FDC3C(u8 *arg0) {
     
     var_s1_2 = arg0;
     var_s2_2 = arg0 + 0x5FF8;
+    /*__repair_loop_weight*/do {do {do { var_s3 = 0; } while (0);} while (0);} while (0);
     do {
         temp_s0_23 = M2C_FIELD(var_s1_2, M2C_UNK **, 0x6198);
         M2C_FIELD(temp_s0_23, M2C_UNK (**)(void *, M2C_UNK), 0xAC)(M2C_FIELD(temp_s0_23, s16 *, 0xA8) + var_s1_2 + 0x5FF8, 1);
@@ -233,8 +234,9 @@ void func_802FDC3C(u8 *arg0) {
         func_80318E94(var_s2_2, 2);
         func_80318E74(var_s2_2, 2);
         func_802AB22C(M2C_FIELD(arg0, s32 *, 0x14), var_s2_2);
+        var_s1_2 += 838;
+        var_s1_2 += 838;
         var_s3 += 0x68C;
-        var_s1_2 += 0x68C;
         var_s2_2 += 0x68C;
     } while (var_s3 != 0x3AEC);
 }

@@ -20,13 +20,13 @@ void func_80314FC4(u8 *arg0)
   f32 var_ft0;
   s32 temp_v0;
   s32 var_s0;
-  u8 temp_t1;
-  u8 temp_v0_2;
+  s32 temp_v0_2;
   s32 sp34;
-  u8 var_v0;
-  u8 var_v1;
+  s32 var_v1;
   if ((*((f32 *) (((s8 *) arg0) + 0xDC0))) < (*((f32 *) (((s8 *) arg0) + 0xDBC))))
   {
+    u8 var_v0;
+    u8 temp_t1;
     var_v0 = ((*((u8 *) (((s8 *) arg0) + 0xDBA))) + 1) & 0xFF;
     *((u8 *) (((s8 *) arg0) + 0xDBA)) = (*((u8 *) (((s8 *) arg0) + 0xDBA))) + 1;
     if (var_v0 == 0x1D)
@@ -41,13 +41,10 @@ void func_80314FC4(u8 *arg0)
       func_8021ACB0(*((s32 *) (((s8 *) arg0) + 4)), 0x130);
       func_8021B838(*((s32 *) (((s8 *) arg0) + 4)), 3);
       func_8021B4B0(*((s32 *) (((s8 *) arg0) + 4)), 0, &sp34);
-      var_s0 = 4;
-      do
+      for (var_s0 = 4; var_s0 != 9; var_s0++)
       {
         func_802AA424(D_8032B734, *((s32 *) (((s8 *) arg0) + 4)), var_s0 + 2, *((s32 *) (((s8 *) arg0) + 0x14)));
-        var_s0 += 1;
       }
-      while (var_s0 != 9);
       math_mtx4Identity(&sp34);
       func_8022A0D0(&sp34, 0, 0x41200000, 0xC0A00000);
       func_802C572C(arg0 + 0x2AC, &sp34);
@@ -76,7 +73,7 @@ void func_80314FC4(u8 *arg0)
       if (var_v1 == 5)
     {
       *((f32 *) (((s8 *) arg0) + 0xDC4)) = 0.0f * 1.0f;
-      temp_v0_2 = *((u8 *) (((s8 *) arg0) + 0xDB9));
+      do { do { temp_v0_2 = *((u8 *) (((s8 *) arg0) + 0xDB9)); } while (0); } while (0);
     }
     else
       if (var_v1 == 6)

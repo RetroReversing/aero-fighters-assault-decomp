@@ -56,7 +56,8 @@ typedef struct {
     f32 m8;
 } Rec_func_80207260_temp_s0;
 
-void func_80207260(u8 *arg0_in) {
+void func_80207260(u8 *arg0_in_in) {
+  u8 * arg0_in;
   u8 * arg0;
     s32 var_s0;
     s32 var_v1;
@@ -65,13 +66,13 @@ void func_80207260(u8 *arg0_in) {
     u8 *temp_v0;
 
     long long phantom_wide = var_s0;
+  arg0_in = arg0_in_in;
     var_s0 = 0;
   arg0 = arg0_in;
-  arg0_in = 0;
-    var_v1 = 0;
+  do { arg0_in = 0; do { var_v1 = 0; } while (0); } while (0);
     (((Rec_func_80207260_arg0 *) arg0)->m174) = (((Rec_func_80207260_arg0 *) arg0)->m168) = (((Rec_func_80207260_arg0 *) arg0)->m15C) = (((Rec_func_80207260_arg0 *) arg0)->m150) = (((Rec_func_80207260_arg0 *) arg0)->m144) = ((((Rec_func_80207260_arg0 *) arg0)->m134));
     (((Rec_func_80207260_arg0 *) arg0)->m158) = (((((Rec_func_80207260_arg0 *) arg0)->m120) / ((((Rec_func_80207260_arg0 *) arg0)->m130))) * ((((Rec_func_80207260_arg0 *) arg0)->m134)));
-    (((Rec_func_80207260_arg0 *) arg0)->m164) = (((((Rec_func_80207260_arg0 *) arg0)->m120) / ((((Rec_func_80207260_arg0 *) arg0)->m130))) * ((((Rec_func_80207260_arg0 *) arg0)->m134)));
+    do { (((Rec_func_80207260_arg0 *) arg0)->m164) = (((((Rec_func_80207260_arg0 *) arg0)->m120) / ((((Rec_func_80207260_arg0 *) arg0)->m130))) * ((((Rec_func_80207260_arg0 *) arg0)->m134)));
     (((Rec_func_80207260_arg0 *) arg0)->m140) = (((((Rec_func_80207260_arg0 *) arg0)->m124) / ((((Rec_func_80207260_arg0 *) arg0)->m130))) * ((((Rec_func_80207260_arg0 *) arg0)->m134)));
     (((Rec_func_80207260_arg0 *) arg0)->m14C) = (((((Rec_func_80207260_arg0 *) arg0)->m124) / ((((Rec_func_80207260_arg0 *) arg0)->m130))) * ((((Rec_func_80207260_arg0 *) arg0)->m134)));
     (((Rec_func_80207260_arg0 *) arg0)->m184) = (((Rec_func_80207260_arg0 *) arg0)->m180) = (((Rec_func_80207260_arg0 *) arg0)->m17C) = (((Rec_func_80207260_arg0 *) arg0)->m178) = (((Rec_func_80207260_arg0 *) arg0)->m170) = 0.0f;
@@ -80,15 +81,15 @@ void func_80207260(u8 *arg0_in) {
     (((Rec_func_80207260_arg0 *) arg0)->m154) = (((((Rec_func_80207260_arg0 *) arg0)->m12C) / ((((Rec_func_80207260_arg0 *) arg0)->m130))) * ((((Rec_func_80207260_arg0 *) arg0)->m134)));
     (((Rec_func_80207260_arg0 *) arg0)->m160) = (((((Rec_func_80207260_arg0 *) arg0)->m12C) / ((((Rec_func_80207260_arg0 *) arg0)->m130))) * ((((Rec_func_80207260_arg0 *) arg0)->m134)));
     do {
-        temp_v0 = (void *)(arg0); temp_v0 = (void *)((char *)temp_v0 + (s32)((((var_s0 * 3) << 2))));
+        temp_v0 = (void *)(arg0); do { temp_v0 = (void *)((char *)temp_v0 + (s32)((((var_s0 * 3) << 2)))); } while (0);
         temp_s1 = temp_v0 + 0x1D0;
         func_80234C78(temp_s1, arg0 + (((s32) (var_v1 + 1) % 4) * 0xC) + 0x140, temp_v0 + 0x140);
         func_80234D30(temp_s1, temp_s1);
-        var_v1 = (var_s0 + 1) & 0xFF;
-        var_s0 = var_v1;
-        var_v1 = var_s0;
+        do { do { do { var_v1 = (var_s0 + 1) & 0xFF; } while (0); } while (0); } while (0);
+        do { do { do { var_s0 = var_v1; } while (0); } while (0); } while (0);
+        do { do { do { var_v1 = var_s0; } while (0); } while (0); } while (0);
     } while (var_v1 < 4);
-    temp_s0 = arg0 + 0x200;
+    temp_s0 = arg0 + 0x200; } while (0);
     func_80234C14(temp_s0, arg0 + 0x170);
     func_80234D30(temp_s0, temp_s0);
     (((Rec_func_80207260_arg0 *) arg0)->m20C) = (f32) -(((Rec_func_80207260_arg0 *) arg0)->m200);

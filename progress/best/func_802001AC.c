@@ -1,7 +1,7 @@
 s32 func_80231A24();
 s32 fault_assert();
-extern char D_80251BA8[];
-extern char D_80256D70[];
+extern char sMsgUnknownPropertyType[];
+extern char gObjXformTable[];
 void func_802001AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   int *__repair_home0 = &arg0;
@@ -20,7 +20,7 @@ void func_802001AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   {
     fault_assert("earId < AUD_NEARS", "_aear.c", 0x52);
   }
-  temp_a2 = ((*__repair_home0) * 0x50) + D_80256D70;
+  temp_a2 = ((*__repair_home0) * 0x50) + gObjXformTable;
   var_v0 = &arg1;
   loop_3:
   temp_v0 = ((s32) (((s8 *) var_v0) + 3)) & (~3);
@@ -111,7 +111,7 @@ void func_802001AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     case 0:
 
     default:
-      func_80231A24(D_80251BA8);
+      func_80231A24(sMsgUnknownPropertyType);
       break;
 
   }

@@ -38,14 +38,12 @@ void func_80231A24(void *, void *);
 void func_802A72E4(u8 *arg0) {
     typedef struct { s32 w[7]; } W8;
     f32 sp80[16];
-    W8 sp58;
-    W8 sp3C;
     s32 var_v0;
     u8 temp_v0;
     void *temp_v1;
     void *temp_v1_2;
     void *temp_v0_2;
-    void *temp_v0_3;
+    
 
     if ((*(u8 *)(arg0 + 0x3343) == 0) && (*(u8 *)(arg0 + 0x35E0) == 0)) {
         if ((func_802FA208(arg0 + 0x10) == 0) && (*(s32 *)(arg0 + 0x4E18) != 0xD)) {
@@ -61,6 +59,7 @@ void func_802A72E4(u8 *arg0) {
             }
         }
         if ((*(u8 *)(arg0 + 0x4E38) != 0) && (D_80325E74[0] == 0)) {
+      W8 sp58;
             D_80325E74[0] = 1;
             sp58 = *(W8 *)D_80325E78;
             func_8030363C(arg0 + 0x6B8, (f32)((f64)((f32 *)sp58.w)[D_80348B9F[0]] * D_80340D48[0]));
@@ -72,6 +71,7 @@ void func_802A72E4(u8 *arg0) {
             func_8022C314();
         }
         if ((*(u8 *)(arg0 + 0x4E38) == 0) && (D_80325E74[0] != 0)) {
+      W8 sp3C;
             D_80325E74[0] = 0;
             sp3C = *(W8 *)D_80325E94;
             func_8030363C(arg0 + 0x6B8, ((f32 *)sp3C.w)[D_80348B9F[0]]);
@@ -86,12 +86,12 @@ void func_802A72E4(u8 *arg0) {
                 func_80302460(arg0 + 0x8F4);
                 func_80302418(arg0 + 0x8F4, 0, sp80);
                 temp_v1 = *(void **)(arg0 + 0x65FC);
-                temp_v0_2 = *(void **)((s8 *)temp_v1 + 0x6C);
+                { void *__fence_temp_v1; do { __fence_temp_v1 = temp_v1; } while (0); temp_v0_2 = *(void **)((s8 *)__fence_temp_v1 + 0x6C); }
                 ((void (*)(void *))(*(s32 *)((s8 *)temp_v0_2 + 0x54)))((s8 *)temp_v1 + *(s16 *)((s8 *)temp_v0_2 + 0x50));
                 temp_v1_2 = *(void **)(arg0 + 0x65FC);
                 if (temp_v1_2 != NULL) {
-                    temp_v0_3 = *(void **)((s8 *)temp_v1_2 + 0x6C);
-                    ((void (*)(void *, s32))(*(s32 *)((s8 *)temp_v0_3 + 0xC)))((s8 *)temp_v1_2 + *(s16 *)((s8 *)temp_v0_3 + 8), 3);
+                    { void *temp_v0_3; temp_v0_3 = *(void **)((s8 *)temp_v1_2 + 0x6C);
+                    ((void (*)(void *, s32))(*(s32 *)((s8 *)temp_v0_3 + 0xC)))((s8 *)temp_v1_2 + *(s16 *)((s8 *)temp_v0_3 + 8), 3); }
                 }
                 func_8022C314();
                 *(void **)(arg0 + 0x65FC) = NULL;

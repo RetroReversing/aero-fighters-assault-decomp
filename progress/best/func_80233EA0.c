@@ -6,11 +6,11 @@ typedef struct Gfx {
 s32 func_8023CD40(void *, s16, s16, void *);
 s32 spDraw(void *);
 s32 spScale(void *, f32, f32, void *);
-extern void *D_8024E710;
-extern u16 D_8024E874;
-extern Gfx *D_80273B90;
-extern s32 D_80274348;
-extern s32 D_8027434C;
+extern void *gChanState;
+extern u16 gActiveBufferIdx;
+extern Gfx *gDisplayListPtr;
+extern s32 gDisplayStateFlags;
+extern s32 gDisplayStateFlagsShadow;
 
 void func_80233EA0(u8 *arg0) {
     u32 idx;
@@ -25,12 +25,12 @@ void func_80233EA0(u8 *arg0) {
     s32 v0;
     Gfx *g;
 
-    *(s32 *)(arg0 + 0x50) = *(s32 *)((arg0 + 0x5C) + (D_8024E874 * 4));
+    *(s32 *)(arg0 + 0x50) = *(s32 *)((arg0 + 0x5C) + (gActiveBufferIdx * 4));
     *(s32 *)(arg0 + 0x54) = *(s32 *)(arg0 + 0x50);
     s0 = arg0 + 0x18;
     idx = *(u16 *)(arg0 + 0xC);
     if (idx != 0xFFFF) {
-        obj = ((void **)(*(s32 *)((s8 *)D_8024E710 + 0x2C)))[idx];
+        obj = ((void **)(*(s32 *)((s8 *)gChanState + 0x2C)))[idx];
         fx = (f32)*(s16 *)(arg0 + 4);
         
         vx = (f32)(*(u16 *)((u8 *)obj + 0xA));
@@ -49,11 +49,11 @@ void func_80233EA0(u8 *arg0) {
     func_8023CD40(s0, *(s16 *)(arg0 + 8), (s16)(0xF0 - *(s16 *)(arg0 + 0xA)), arg0);
     v0 = spDraw(s0);
     if (v0 != 0) {
-        g = D_80273B90++;
+        g = gDisplayListPtr++;
         g->w0 = 0x06000000;
         g->w1 = v0;
 g->w0 = 0x06000000;
     }
-    D_80274348 = (D_80274348 & ~0xFFF) | 0xFFE;
-    D_8027434C = 0xFFE;
+    gDisplayStateFlags = (gDisplayStateFlags & ~0xFFF) | 0xFFE;
+    gDisplayStateFlagsShadow = 0xFFE;
 }

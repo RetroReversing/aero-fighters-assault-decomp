@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
 s32 func_80231C58(s32, M2C_UNK *, u16 *, s32);      /* extern */
-extern void *D_8024E710;
-extern M2C_UNK D_80252A50;
-extern s32 D_8025BEA0;
-extern s32 D_8025BEA4;
-extern s32 D_8025BEA8;
-extern s32 D_8025BEB0;
-extern s32 D_8025BEB4;
-extern u16 D_80280BEE;
-extern u16 D_80280BF0;
-extern u16 D_80280BF2;
+extern void *gChanState;
+extern M2C_UNK sStrSortAddBadChannelId;
+extern s32 gChanRecords;
+extern s32 gPendingEntryCountA;
+extern s32 gPendingEntryCountB;
+extern s32 gPendingEntryListA;
+extern s32 gPendingEntryListB;
+extern u16 gChanCount;
+extern u16 gPendingEntryCapacityA;
+extern u16 gPendingEntryCapacityB;
 
 typedef struct {
     s8 m0;
@@ -69,7 +69,7 @@ int *__repair_home2 = &arg2;
     s32 temp_v0_6;
     s8 *var_a0_3;
     s8 *var_a0_4;
-    s8 *var_v0_3;
+    
     s8 *var_v0_4;
     s8 *var_v1_3;
     s8 *var_v1_4;
@@ -85,34 +85,34 @@ int *__repair_home2 = &arg2;
     void *var_v1_5;
     s32 upd1;
 
-    if ((arg3 < 0) || ((s32) D_80280BEE < arg3)) {
-        func_80231A24(&D_80252A50);
+    if ((arg3 < 0) || ((s32) gChanCount < arg3)) {
+        func_80231A24(&sStrSortAddBadChannelId);
     }
-    temp_v1 = (arg3 * 0x2D8) + D_8025BEA0;
+    temp_v1 = (arg3 * 0x2D8) + gChanRecords;
     if (arg0 > 0) {
-        temp_t1 = D_8025BEA4 * 0x24;
-        if (D_8025BEA4 >= (s32) D_80280BF0) {
-            return func_80231C58(D_8025BEA4, "CHAN_NDLATER", &D_80280BF0, arg3);
+        temp_t1 = gPendingEntryCountA * 0x24;
+        if (gPendingEntryCountA >= (s32) gPendingEntryCapacityA) {
+            return func_80231C58(gPendingEntryCountA, "CHAN_NDLATER", &gPendingEntryCapacityA, arg3);
         }
-        var_a1 = temp_t1 + D_8025BEB0;
-        D_8025BEA4 += 1;
+        var_a1 = temp_t1 + gPendingEntryListA;
+        gPendingEntryCountA += 1;
         goto block_10;
     }
-    if (D_8025BEA8 >= (s32) D_80280BF2) {
-        return func_80231C58(D_8025BEA8, "CHAN_NDLDOBJS", &D_80280BF2, arg3);
+    if (gPendingEntryCountB >= (s32) gPendingEntryCapacityB) {
+        return func_80231C58(gPendingEntryCountB, "CHAN_NDLDOBJS", &gPendingEntryCapacityB, arg3);
     }
-    temp_t5 = D_8025BEA8 * 0x24;
-    upd1 = D_8025BEA8;
+    temp_t5 = gPendingEntryCountB * 0x24;
+    upd1 = gPendingEntryCountB;
     upd1 += 1;
-    var_a1 = temp_t5 + D_8025BEB4;
-    D_8025BEA8 = upd1;
+    var_a1 = temp_t5 + gPendingEntryListB;
+    gPendingEntryCountB = upd1;
     arg0 = -arg0;
 block_10:
     (((Rec_func_8020672C_var_a1 *) var_a1)->m0) = (s8) arg0;
     (((Rec_func_8020672C_var_a1 *) var_a1)->m4) = arg1;
     (((Rec_func_8020672C_var_a1 *) var_a1)->m14) = (*__repair_home2);
     if ((((Rec_func_8020672C_temp_v1 *) temp_v1)->m0) & 2) {
-        var_v0_2 = *(s32 *)((((Rec_func_8020672C_D_8024E710 *) D_8024E710)->m4) + ((((Rec_func_8020672C_temp_v1 *) temp_v1)->m4) * 4));
+        var_v0_2 = *(s32 *)((((Rec_func_8020672C_D_8024E710 *) gChanState)->m4) + ((((Rec_func_8020672C_temp_v1 *) temp_v1)->m4) * 4));
     } else {
         var_v0_2 = NULL;
     }
@@ -144,7 +144,7 @@ block_10:
             var_v1 = var_v0 - 0x16;
         } else {
             if (temp_v0_4 & 2) {
-                var_v0 = temp_v0_4 + 0xA;
+                do { do { var_v0 = temp_v0_4 + 0xA; } while (0); } while (0);
                 var_a0 = var_v0 - 0x28;
             } else {
                 var_v0 = ((temp_v0_4 + 7) & ~7) + 8;
@@ -168,28 +168,29 @@ block_10:
         return (s32) var_v0;
     case 4:
         if ((s32) &arg6 & 1) {
-            var_v0_3 = &arg7;
-            var_v1_3 = var_v0_3 - 0x16;
+            var_a0_4 = &arg7;
+            var_v1_3 = var_a0_4 - 0x16;
         } else {
             if ((s32) &arg6 & 2) {
-                var_v0_3 = (s8 *) &arg8;
-                var_a0_3 = var_v0_3 - 0x28;
+                var_a0_4 = (s8 *) &arg8;
+                var_a0_3 = var_a0_4 - 0x28;
             } else {
-                var_v0_3 = ((s32) &arg7 & ~7) + 8;
-                var_a0_3 = var_v0_3;
+                var_a0_4 = ((s32) &arg7 & ~7) + 8;
+                var_a0_3 = var_a0_4;
+                var_a0_4 = var_a0_3;
             }
             var_v1_3 = var_a0_3;
         }
         (((Rec_func_8020672C_var_a1 *) var_a1)->m8) = (f32) M2C_FIELD(var_v1_3, f64 *, -8);
-        if ((s32) var_v0_3 & 1) {
-            var_v0_4 = var_v0_3 + 7;
+        if ((s32) var_a0_4 & 1) {
+            do { do { var_v0_4 = var_a0_4 + 7; } while (0); } while (0);
             var_v1_4 = var_v0_4 - 0x16;
         } else {
-            if ((s32) var_v0_3 & 2) {
-                var_v0_4 = var_v0_3 + 0xA;
+            if ((s32) var_a0_4 & 2) {
+                var_v0_4 = var_a0_4 + 0xA;
                 var_a0_4 = var_v0_4 - 0x28;
             } else {
-                var_v0_4 = ((s32) (var_v0_3 + 7) & ~7) + 8;
+                var_v0_4 = ((s32) (var_a0_4 + 7) & ~7) + 8;
                 var_a0_4 = var_v0_4;
             }
             var_v1_4 = var_a0_4;

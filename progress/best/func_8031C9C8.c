@@ -21,25 +21,23 @@ extern M2C_UNK func_8028A440;
 
 void *func_8031C9C8(void *arg0) {
     void *sp24;
-    void *temp_a0;
     void *temp_v0;
-    void *var_s0;
 
-    var_s0 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x258), var_s0 = temp_v0, (temp_v0 != NULL))) {
-        func_8031C3FC(var_s0);
-        temp_a0 = (unsigned char *) var_s0 + 0xF0;
-        sp24 = temp_a0;
-        SystemHeap_RunBlockFunc8(temp_a0, 0x1E, 0xC, &func_8028A440);
-        M2C_FIELD(var_s0, s16 *, 0xBC) = 9;
-        M2C_FIELD(var_s0, M2C_UNK **, 0xB8) = &D_8032CE40;
-        M2C_FIELD(var_s0, s16 *, 0xE4) = 1;
-        M2C_FIELD(var_s0, s16 *, 0xE6) = 0x1E;
-        M2C_FIELD(var_s0, void **, 0xB4) = sp24;
-        M2C_FIELD(var_s0, f32 *, 0xD4) = 0.5f;
-        M2C_FIELD(var_s0, f32 *, 0x64) = 0.5f;
-        M2C_FIELD(var_s0, f32 *, 0xE0) = 8.0f;
-        do { func_8031CABC(var_s0); } while (0);
+    
+    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x258), arg0 = temp_v0, (temp_v0 != NULL))) {
+        func_8031C3FC(arg0);
+        
+        SystemHeap_RunBlockFunc8(((unsigned char *) arg0 + 0xF0), 0x1E, 0xC, &func_8028A440);
+        M2C_FIELD(arg0, void **, 0xB4) = sp24;
+        M2C_FIELD(arg0, s16 *, 0xBC) = 9;
+        M2C_FIELD(arg0, M2C_UNK **, 0xB8) = &D_8032CE40;
+        M2C_FIELD(arg0, s16 *, 0xE4) = 1;
+        M2C_FIELD(arg0, s16 *, 0xE6) = 0x1E;
+        sp24 = ((unsigned char *) arg0 + 0xF0);
+        M2C_FIELD(arg0, f32 *, 0xD4) = 0.5f;
+        M2C_FIELD(arg0, f32 *, 0x64) = 0.5f;
+        M2C_FIELD(arg0, f32 *, 0xE0) = 8.0f;
+        do { func_8031CABC(arg0); } while (0);
     }
-    return var_s0;
+    return arg0;
 }

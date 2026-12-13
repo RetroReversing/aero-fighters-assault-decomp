@@ -14,6 +14,7 @@ void func_80289BDC(u8 *arg0, f32 arg1) {
     void *obj;
     f32 r;
 
+    u8 *old;
     *(f32 *)(arg0 + 0x188C) = arg1;
     t = arg1 * D_8033EAE0;
     p = arg0;
@@ -22,13 +23,14 @@ void func_80289BDC(u8 *arg0, f32 arg1) {
     s5 = arg0 + 0x17D8;
     s6 = arg0 + 0x17DC;
     do {
+        do { old = p; } while (0);
         obj = *(void **)(p + 0xE48);
         ((void (*)(void *, f32))*(void **)((s8 *)obj + 0x54))((s8 *)p + *(s16 *)((s8 *)obj + 0x50) + 0xD98, arg1);
         obj = *(void **)(p + 0xE48);
         ((void (*)(void *, f32))*(void **)((s8 *)obj + 0x6C))((s8 *)p + *(s16 *)((s8 *)obj + 0x68) + 0xD98, t);
         *(f32 *)s4 = (func_8023499C() - (__repair_pin_0 = 0.5f)) * *(f32 *)(arg0 + 0x188C) * (__repair_pin_0 = 0.5f);
         *(f32 *)s5 = (func_8023499C() - (__repair_pin_0 = 0.5f)) * *(f32 *)(arg0 + 0x188C) * (__repair_pin_0 = 0.5f);
-        p += 0x1DC;
+        p = old + 0x1DC;
         s4 += 0xC;
         s5 += 0xC;
         *(f32 *)s6 = (func_8023499C(arg0) + (__repair_pin_0 = 0.5f)) * *(f32 *)(arg0 + 0x188C) * (__repair_pin_0 = 0.5f);
@@ -48,7 +50,7 @@ void func_80289BDC(u8 *arg0, f32 arg1) {
         *(f32 *)(p + 0x13C) = r;
         *(f32 *)s4 = (func_8023499C() - (__repair_pin_0 = 0.5f)) * *(f32 *)(arg0 + 0x188C);
         *(f32 *)s5 = (func_8023499C() - (__repair_pin_0 = 0.5f)) * *(f32 *)(arg0 + 0x188C);
-        *(f32 *)s6 = func_8023499C() * *(f32 *)(arg0 + 0x188C);
+        *(f32 *)s6 = *(f32 *)(arg0 + 0x188C) * func_8023499C();
         i += 0x258;
         p += 0x258;
         s4 += 0xC;

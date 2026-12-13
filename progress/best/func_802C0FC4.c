@@ -6,12 +6,12 @@ f64 func_80207130();
 s32 func_802D0154();
 
 void func_802C0FC4(u8 *arg0, void *arg1) {
-    f32 sp54;
-    f32 sp4C;
-    f32 sp48;
-    s32 sp50;
     f32 *temp_s2;
     void *temp_v0;
+    f32 sp54;
+    s32 sp50;
+    f32 sp4C;
+    f32 sp48;
     f32 one;
     f32 zero;
 
@@ -35,7 +35,7 @@ void func_802C0FC4(u8 *arg0, void *arg1) {
     *(f32 *) (arg0 + 0x8C) = 0.5f;
     sp54 = 1.0f;
     zero = 0.0f;
-    *(s16 *) (arg0 + 0x78) = *(s16 *) (arg0 + 0x76) = (s16) (sp54 * 255.0f);
+    *(s16 *) (arg0 + 0x76) = *(s16 *) (arg0 + 0x78) = (s16) (sp54 * 255.0f);
     *(s16 *) (arg0 + 0x7A) = (s16) (zero * 255.0f);
     copy_matrix(arg0 + 4, temp_s2);
     *(s8 *) (arg0 + 0xAC) = 1;

@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80231C58(s32, M2C_UNK *, u16 *);       /* extern */
-extern u16 D_80280BEC;
-extern void *D_80283950;
+extern u16 gSprtCount;
+extern void *gSpritePool;
 
-extern char D_80255214[];
+extern char sSprtNsprtsLabel[];
 s32 func_80233CE8(void) {
     s32 var_a0;
     void *var_v1;
 
     var_a0 = 0;
-    if ((s32) D_80280BEC > 0) {
-        var_v1 = D_80283950;
+    if ((s32) gSprtCount > 0) {
+        var_v1 = gSpritePool;
 loop_2:
         if (M2C_FIELD(var_v1, u8 *, 1) == 0) {
             M2C_FIELD(var_v1, u8 *, 1) = 1U;
@@ -31,12 +31,12 @@ loop_2:
         }
         var_a0 += 1;
         var_v1 = (unsigned char *) var_v1 + 0x64;
-        if (var_a0 >= (s32) D_80280BEC) {
+        if (var_a0 >= (s32) gSprtCount) {
             goto block_5;
         }
         goto loop_2;
     }
 block_5:
-    func_80231C58(var_a0, D_80255214, &D_80280BEC);
+    func_80231C58(var_a0, sSprtNsprtsLabel, &gSprtCount);
     return -1;
 }

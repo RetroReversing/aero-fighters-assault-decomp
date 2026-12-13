@@ -7,7 +7,7 @@ s32 func_803040B0(void *arg0, f32 arg1, f32 arg2) {
     u8 temp_v0;
     u8 *temp_v0_2;
 
-    temp_v0 = *(u8 *)((s8 *)arg0 + 0x1404);
+    do { temp_v0 = *(u8 *)((s8 *)arg0 + 0x1404); } while (0);
     if (temp_v0 == 2) {
         func_803039A0(arg0, arg1);
     } else if (temp_v0 == 1) {

@@ -67,17 +67,17 @@ int *__repair_home2 = &arg2;
     spC0 = M2C_FIELD(temp_fp, s32 *, 0x28);
     sp78 = temp_fv1;
     temp_fv0 = func_8022AA40((arg3 * arg3) + (arg4 * arg4), arg3);
-    var_fa1 = arg3;
+    
     var_ft4 = arg4;
     var_s5 = 0;
     if (temp_fv0 != 0.0f) {
-        var_fa1 /= temp_fv0;
+        arg3 /= temp_fv0;
         var_ft4 /= temp_fv0;
     }
     var_s3 = 0;
     var_s4 = 0;
     temp_ft0 = (s32) (((-var_ft4 / temp_fv1) * 65536.0f) + 0.5f);
-    temp_ft3 = (s32) (((var_fa1 / temp_fv1) * 65536.0f) + 0.5f);
+    temp_ft3 = (s32) (((arg3 / temp_fv1) * 65536.0f) + 0.5f);
     temp_a0 = temp_ft0 >> 0x10;
     M2C_FIELD(temp_fp, s32 *, 0) = (s16) temp_a0;
     M2C_FIELD(temp_fp, s16 *, 0xA) = (s16) temp_a0;
@@ -85,7 +85,7 @@ int *__repair_home2 = &arg2;
     M2C_FIELD(temp_fp, s16 *, 2) = (s16) (temp_ft3 >> 0x10);
     M2C_FIELD(temp_fp, s16 *, 0x2A) = (s16) temp_ft0;
     M2C_FIELD(temp_fp, s16 *, 0x22) = (s16) temp_ft3;
-    temp_ft3_2 = (s32) (((-var_fa1 / temp_fv1) * 65536.0f) + 0.5f);
+    temp_ft3_2 = (s32) (((-arg3 / temp_fv1) * 65536.0f) + 0.5f);
     M2C_FIELD(temp_fp, s32 *, 8) = (s16) (temp_ft3_2 >> 0x10);
     M2C_FIELD(temp_fp, s32 *, 0x28) = (s16) temp_ft3_2;
     if ((s32) M2C_FIELD(temp_s6, u8 *, 4) > 0) {

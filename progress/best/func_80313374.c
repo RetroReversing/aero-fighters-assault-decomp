@@ -25,57 +25,44 @@ s32 func_80313374(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     f32 sp28;
     f32 sp24;
     f32 sp20;
-    u32 k;
     void *temp_v0;
     void *temp_v0_2;
-    s32 temp;
 
     switch (*(s32 *)((s8 *)arg0 + 0x3F8)) {
     case 3:
         sp2C = D_803470F8;
         sp28 = D_803470FC;
         sp24 = D_80347100;
-        k = 0x43A50000;
-        sp20 = *(f32 *)&k;
+        sp20 = 330.0f;
         break;
     case 4:
         sp2C = D_80347104;
         sp28 = D_80347108;
-        k = 0x42960000;
-        sp24 = *(f32 *)&k;
-        k = 0x43160000;
-        sp20 = *(f32 *)&k;
+        sp24 = 75.0f;
+        sp20 = 150.0f;
         break;
     case 1:
-        k = 0x44E10000;
-        sp2C = *(f32 *)&k;
+        sp2C = 1800.0f;
         sp28 = D_8034710C;
-        k = 0x432F0000;
-        sp24 = *(f32 *)&k;
-        k = 0x41F00000;
-        sp20 = *(f32 *)&k;
+        sp24 = 175.0f;
+        sp20 = 30.0f;
         break;
     case 2:
         sp2C = D_80347110;
         sp28 = D_80347114;
         sp24 = D_80347118;
-        k = 0x43160000;
-        sp20 = *(f32 *)&k;
+        sp20 = 150.0f;
         break;
     case 6:
         sp2C = D_8034711C;
         sp28 = D_80347120;
-        k = 0x435C0000;
-        sp24 = *(f32 *)&k;
-        k = 0xC30A0000;
-        sp20 = *(f32 *)&k;
+        sp24 = 220.0f;
+        sp20 = -138.0f;
         break;
     case 7:
         sp2C = D_80347124;
-        k = 0x43E10000;
-        sp24 = *(f32 *)&k;
-        k = 0x43870000;
-        sp20 = *(f32 *)&k;
+        sp24 = 450.0f;
+        sp20 = 270.0f;
         sp28 = 0.0f;
         break;
     }
@@ -85,8 +72,7 @@ s32 func_80313374(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     func_80318C1C(arg3, *(s32 *)&sp20);
     *(s8 *)((s8 *)func_802AEDD4(*(s32 *)((s8 *)arg0 + 0x14), 1) + 0x968) = 0;
     temp_v0_2 = func_802AED6C(*(s32 *)((s8 *)arg0 + 0x14), 1);
-    temp = *(s32 *)((s8 *)temp_v0_2 + 0x78) & ~0x6000;
-    *(s32 *)((s8 *)temp_v0_2 + 0x78) = temp;
+    *(s32 *)((s8 *)temp_v0_2 + 0x78) = (*(s32 *)((s8 *)temp_v0_2 + 0x78) & ~0x6000);
     switch (*(s32 *)((s8 *)arg0 + 0x3F8)) {
     case 1:
     case 2:

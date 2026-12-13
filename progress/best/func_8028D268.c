@@ -25,7 +25,6 @@ extern u8 D_80348B9F;
 void func_8028D268(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *t6;
     
-    UnkF32 sp34;
 
     t6 = (void *)D_8032AA74;
     *(s32 *)(arg0 + 4) = arg3;
@@ -43,7 +42,7 @@ void func_8028D268(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         func_8028E1D0((s32 *)(p + 0x78), (s32)p);
     }
     func_8028E18C(*(s8 **)arg0 + 0x78, 1);
-    sp34 = D_803235A8;
+    { UnkF32 sp34; sp34 = D_803235A8;
     {
         f32 fv = sp34.f[D_80348B9F];
         func_803036F8(*(s8 **)arg0 + 0x6B8, arg5, fv);
@@ -93,4 +92,4 @@ void func_8028D268(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     func_802344F4(arg3, 9, 0x1C, 2, 0xE5, 0x1B, 0);
     func_80309B08(0, 0, 0);
     func_802CFE58(3, 0, 1, 0, 0);
-}
+} }

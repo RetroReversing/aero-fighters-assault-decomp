@@ -8,10 +8,10 @@ typedef struct {
     u16 unk1E;
 } UnkInfo;
 
-s32 func_80244B3C(u8 *, u16 *, u16 *);
-s32 func_80244C38(void *, u8 *, u8 *);
-s32 func_80244F84(void *, u8 *);
-s32 func_802456A0(void);
+s32 __osIdCheckSum(u8 *, u16 *, u16 *);
+s32 __osRepairPackId(void *, u8 *, u8 *);
+s32 __osCheckPackId(void *, u8 *);
+s32 __osPfsSelectBank(void);
 s32 func_80245710(s32, s32, s32, u8 *);
 
 s32 func_802450E8(void *arg0) {
@@ -30,7 +30,7 @@ s32 func_802450E8(void *arg0) {
     if (*(u8 *)((u8 *)arg0 + 0x65) != 0)
     {
         *(u8 *)((u8 *)arg0 + 0x65) = 0;
-        ret = func_802456A0();
+        ret = __osPfsSelectBank();
         if (ret != 0)
         {
             return ret;
@@ -41,14 +41,14 @@ s32 func_802450E8(void *arg0) {
     {
         return ret;
     }
-    func_80244B3C((u8 *)&sp60, &sp82, &sp80);
+    __osIdCheckSum((u8 *)&sp60, &sp82, &sp80);
     sp38 = &sp60;
     if ((sp60.unk1C != sp82) || (sp60.unk1E != sp80))
     {
-        ret = func_80244F84(arg0, (u8 *)&sp60);
+        ret = __osCheckPackId(arg0, (u8 *)&sp60);
         if (ret == 0xA)
         {
-            ret = func_80244C38(arg0, (u8 *)&sp60, (u8 *)&sp40);
+            ret = __osRepairPackId(arg0, (u8 *)&sp60, (u8 *)&sp40);
             if (ret != 0)
             {
                 return ret;
@@ -65,13 +65,15 @@ s32 func_802450E8(void *arg0) {
     }
     else
     {
-        ret = func_80244C38(arg0, (u8 *)sp38, (u8 *)&sp40);
+        u16 temp;
+        ret = __osRepairPackId(arg0, (u8 *)sp38, (u8 *)&sp40);
         if (ret != 0)
         {
             return ret;
         }
         sp38 = &sp40;
-        if (!(sp38->unk18 & 1))
+        temp = sp38->unk18;
+        if (!(temp & 1))
         {
             return 0xB;
         }
@@ -84,9 +86,9 @@ s32 func_802450E8(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x4C) = sp38->unk1B;
     temp_t7 = sp38->unk1A;
     ret = temp_t7 & 0xFF;
-    *(s32 *)((u8 *)arg0 + 0x50) = 0x10;
     *(s32 *)((u8 *)arg0 + 0x58) = (ret * 8) + 8;
     *(s32 *)((u8 *)arg0 + 0x60) = (ret * 2) + 3;
+    *(s32 *)((u8 *)arg0 + 0x50) = 0x10;
     *(s32 *)((u8 *)arg0 + 0x5C) = ((ret * 8) + 8) + (ret * 8);
     *(s32 *)((u8 *)arg0 + 0x54) = 8;
     *(u8 *)((u8 *)arg0 + 0x64) = temp_t7;

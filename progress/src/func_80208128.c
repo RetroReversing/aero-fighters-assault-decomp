@@ -1,4 +1,4 @@
-extern f32 D_80252B10;
+extern f32 sBBoxMinInitial;
 extern f32 D_80252B14;
 
 void func_80208128(u8 *arg0, f32 *arg1) {
@@ -13,7 +13,7 @@ void func_80208128(u8 *arg0, f32 *arg1) {
     u8 *temp;
 
     temp = arg0 + 0x260;
-    c10 = D_80252B10;
+    c10 = sBBoxMinInitial;
     c14 = D_80252B14;
     i = 0;
     n = arg0[0x2A8];

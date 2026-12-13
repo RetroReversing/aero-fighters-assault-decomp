@@ -20,15 +20,15 @@ M2C_UNK func_8022A2F0(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8022A4F4(M2C_UNK *, f32 *, f32 *);     /* extern */
 M2C_UNK func_80231C58(s32, M2C_UNK *, u16 *);       /* extern */
 extern M2C_UNK D_80000000;
-extern s32 D_8025C394;
-extern s32 D_8025C398;
-extern s32 D_8025C39C;
-extern s32 D_8025C3A0;
-extern s32 D_8025C3A4;
-extern u16 D_80280BD8;
+extern s32 gLastHitPacked;
+extern s32 gHitCount;
+extern s32 gHitIdArray;
+extern s32 gHitScoreArray;
+extern s32 gHitPosArray;
+extern u16 gHitQueryCapacity;
 
 s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 arg5, M2C_UNK *arg6, u8 *arg7, void *arg8) {
-    s32 *__g_D_80280BD8 = &D_80280BD8;
+    s32 *__g_D_80280BD8 = &gHitQueryCapacity;
     s32 sp98[16];
     M2C_UNK sp110;
     M2C_UNK32 sp10C;
@@ -42,7 +42,7 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
     f32 spEC;
     f32 spE8;
     s16 spE4[2];
-    s16 spE0;
+    s16 spE0[2];
     s16 spDE;
     M2C_UNK *var_a0;
     f32 *temp_a1_2;
@@ -61,14 +61,13 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
     s32 temp_t1;
     s32 temp_t3;
     s32 temp_t7;
-    s32 temp_t9;
     s32 temp_v0_3;
     s32 var_s1;
     s32 var_s1_2;
     s32 var_s4;
     u8 temp_v0;
 
-    func_8022A2F0(&sp110, arg6);
+    do { func_8022A2F0(&sp110, arg6); } while (0);
     sp104 = arg0;
     sp108 = arg1;
     sp10C = arg2;
@@ -77,9 +76,9 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
     sp100 = arg5;
     func_8022A4F4(&sp110, &sp104, &sp104);
     func_8022A4F4(&sp110, &spF8, &spF8);
-    spE4[1] = (s16) D_8025C398;
+    spE4[1] = (s16) gHitCount;
     if (M2C_FIELD(arg8, u8 *, 0x11) & 2) {
-        temp_v0 = func_80219B84(sp104, sp108, sp10C, spF8, spFC, sp100, arg7 + 8, &spEC, &spE8, &spE0, &spDE);
+        temp_v0 = func_80219B84(sp104, sp108, sp10C, spF8, spFC, sp100, arg7 + 8, &spEC, &spE8, spE0, &spDE);
         spF7 = temp_v0;
         if (temp_v0 == 0) {
             return -1;
@@ -87,33 +86,32 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
     }
     var_v0_2 = 0;
     if (!(M2C_FIELD(arg8, u8 *, 0x11) & 4)) {
-        func_8021A528(arg6, spE0, (D_8025C398 * 0xC) + D_8025C3A4);
-        *(s32 *)(D_8025C39C + (D_8025C398 * 4)) = D_8025C394;
+        func_8021A528(arg6, spE0[0], (gHitCount * 0xC) + gHitPosArray);
+        *(s32 *)(gHitIdArray + (gHitCount * 4)) = gLastHitPacked;
         if (spF7 == 1) {
-            *(s32 *)(D_8025C3A0 + (D_8025C398 * 4)) = spEC;
+            *(s32 *)(gHitScoreArray + (gHitCount * 4)) = spEC;
         } else if (spF7 == 2) {
-            *(s32 *)(D_8025C3A0 + (D_8025C398 * 4)) = spEC;
-            temp_t9 = D_8025C398 + 1;
-            D_8025C398 = temp_t9;
-            var_s1_2 = temp_t9;
-            if (temp_t9 >= (s32) (*__g_D_80280BD8)) {
-                func_80231C58(temp_t9, "DB_NQUERIES", __g_D_80280BD8);
-                var_s1_2 = D_8025C398 - 1;
-                D_8025C398 = var_s1_2;
+            *(s32 *)(gHitScoreArray + (gHitCount * 4)) = spEC;
+            gHitCount = gHitCount + 1;
+            var_s1_2 = gHitCount;
+            if (gHitCount >= (s32) (*__g_D_80280BD8)) {
+                func_80231C58(gHitCount, "DB_NQUERIES", __g_D_80280BD8);
+                var_s1_2 = gHitCount - 1;
+                gHitCount = var_s1_2;
             }
-            *(s32 *)(D_8025C39C + (var_s1_2 * 4)) = D_8025C394;
-            func_8021A528(arg6, spDE, (D_8025C398 * 0xC) + D_8025C3A4);
-            *(s32 *)(D_8025C3A0 + (D_8025C398 * 4)) = spE8;
+            *(s32 *)(gHitIdArray + (var_s1_2 * 4)) = gLastHitPacked;
+            func_8021A528(arg6, spDE, (gHitCount * 0xC) + gHitPosArray);
+            *(s32 *)(gHitScoreArray + (gHitCount * 4)) = spE8;
         } else if (spF7 == 3) {
-            *(s32 *)(D_8025C3A0 + (D_8025C398 * 4)) = 1.0f;
+            *(s32 *)(gHitScoreArray + (gHitCount * 4)) = 1.0f;
         }
-        temp_t7 = D_8025C398 + 1;
+        temp_t7 = gHitCount + 1;
         var_s1 = temp_t7;
-        D_8025C398 = temp_t7;
+        gHitCount = temp_t7;
         if (temp_t7 >= (s32) (*__g_D_80280BD8)) {
             func_80231C58(temp_t7, "DB_NQUERIES", __g_D_80280BD8);
-            var_s1 = D_8025C398 - 1;
-            D_8025C398 = var_s1;
+            var_s1 = gHitCount - 1;
+            gHitCount = var_s1;
         }
         return (s16) (var_s1 - spE4[1]);
     }
@@ -156,19 +154,19 @@ loop_19:
                     temp_s2 = (&sp98[0])[(s32) (temp_t0 & 0xFF00) / 2560];
                     temp_s3 = (&sp98[0])[(s32) (temp_t0 & 0xFF) / 10];
                     if (func_80215AA8(sp104, sp108, var_a0, sp10C, spF8, spFC, sp100, temp_t1, temp_s1, temp_s2, temp_s3, M2C_FIELD(arg8, f32 *, 0x20), &spF0) != 0) {
-                        *(s32 *)(D_8025C39C + (D_8025C398 * 4)) = D_8025C394;
-                        *(s32 *)(D_8025C3A0 + (D_8025C398 * 4)) = spF0;
-                        func_80212C84(M2C_FIELD(arg8, s32 *, 0), temp_s1, temp_s2, temp_s3, (D_8025C398 * 0xC) + D_8025C3A4);
+                        *(s32 *)(gHitIdArray + (gHitCount * 4)) = gLastHitPacked;
+                        *(s32 *)(gHitScoreArray + (gHitCount * 4)) = spF0;
+                        func_80212C84(M2C_FIELD(arg8, s32 *, 0), temp_s1, temp_s2, temp_s3, (gHitCount * 0xC) + gHitPosArray);
                         M2C_FIELD(arg6, f32 *, 0x30) = 0.0f;
                         M2C_FIELD(arg6, f32 *, 0x34) = 0.0f;
                         M2C_FIELD(arg6, f32 *, 0x38) = 0.0f;
-                        temp_a1_2 = (D_8025C398 * 0xC) + D_8025C3A4;
+                        temp_a1_2 = (gHitCount * 0xC) + gHitPosArray;
                         func_8022A4F4(arg6, temp_a1_2, temp_a1_2);
-                        temp_t3 = D_8025C398 + 1;
-                        D_8025C398 = temp_t3;
+                        temp_t3 = gHitCount + 1;
+                        gHitCount = temp_t3;
                         if (temp_t3 >= (s32) (*__g_D_80280BD8)) {
                             func_80231C58(temp_t3, "DB_NQUERIES", __g_D_80280BD8);
-                            D_8025C398 -= 1;
+                            gHitCount -= 1;
                         }
                     }
 block_29:
@@ -178,8 +176,8 @@ block_29:
             }} while (temp_t6 < (s32) M2C_FIELD(arg7, u8 *, 4));
     }
     var_v0 = -1;
-    temp_v1 = D_8025C398 - spE4[1];
-    if (temp_v1 != 0) {
+    if (gHitCount - spE4[1] != 0) {
+      temp_v1 = gHitCount - spE4[1];
         var_v0 = temp_v1;
     }
     return var_v0;

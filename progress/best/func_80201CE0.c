@@ -1,8 +1,8 @@
 s32 func_802011D0();
 s32 fault_assert();
-extern char D_80251F44[];
-extern s32 D_80256DE4;
-extern u16 D_80280BFA;
+extern char sMsgUnknownPropertyTypeAlt[];
+extern s32 gEmitterPool;
+extern u16 gNumEmitters;
 void func_80201CE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   u32 temp_a1;
@@ -21,15 +21,15 @@ void func_80201CE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   s32 *var_a0_2;
   u16 temp_v1;
   void *temp_a2;
-  temp_v1 = D_80280BFA;
+  temp_v1 = gNumEmitters;
   if (((s32) arg0) >= temp_v1)
   {
     fault_assert("emitId < AUD_NEMITTERS", "_aobj.c", 0x1D5);
   }
-  if ((arg0 < ((s32) D_80280BFA)) && (arg0 != 0xFF))
+  if ((arg0 < ((s32) gNumEmitters)) && (arg0 != 0xFF))
   {
     var_v0 = &arg1;
-    temp_a2 = (arg0 * 0xB4) + D_80256DE4;
+    temp_a2 = (arg0 * 0xB4) + gEmitterPool;
     loop_5:
     temp_v0 = ((s32) (((s8 *) var_v0) + 3)) & (~3);
 
@@ -137,7 +137,7 @@ void func_80201CE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
       case 0:
 
       default:
-        func_802011D0(D_80251F44, temp_a1, temp_a2, -8);
+        func_802011D0(sMsgUnknownPropertyTypeAlt, temp_a1, temp_a2, -8);
         break;
 
     }

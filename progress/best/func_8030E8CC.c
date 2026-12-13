@@ -29,15 +29,15 @@ s32 func_80305E10(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_8030DD50(s32, void *, f32, M2C_UNK, f32); /* extern */
 M2C_UNK func_8030F364(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80318D84(void *, f32, s32, f32);       /* extern */
-extern f32 D_803469BC;
-extern f32 D_803469C0;
-extern f32 D_803469C4;
+extern f32 D_803469BC[];
+extern f32 D_803469C0[];
+extern f32 D_803469C4[];
 extern f32 D_803469C8;
 extern f32 D_803469CC;
 extern f32 D_803469D0;
 extern f32 D_803469D4;
-extern f32 D_803469D8;
-extern f32 D_803469DC;
+extern f32 D_803469D8[];
+extern f32 D_803469DC[];
 
 s32 func_8030E8CC(u8 *arg0, f32 arg1, f32 arg2) {
     s32 spC8;
@@ -106,16 +106,16 @@ s32 func_8030E8CC(u8 *arg0, f32 arg1, f32 arg2) {
         if ((f64) arg1 <= 5.0) {
             temp_fv0 = (arg1 - 1.0f) * 0.25f;
             temp_fv1 = temp_fv0 * temp_fv0;
-            var_fa0 = D_803469C0 * (270.0f - (temp_fv1 * 45.0f));
-            var_fa1 = D_803469C0 * (90.0f - (temp_fv1 * 50.0f));
+            var_fa0 = (270.0f - (temp_fv1 * 45.0f)) * D_803469C0[0];
+            var_fa1 = (90.0f - (temp_fv1 * 50.0f)) * D_803469C0[0];
         } else {
             temp_fv0_2 = (9.0f - arg1) * 0.25f;
             temp_fv1_2 = temp_fv0_2 * temp_fv0_2;
-            var_fa0 = D_803469C4 * (180.0f + (temp_fv1_2 * 45.0f));
-            var_fa1 = D_803469C4 * ((temp_fv1_2 * 50.0f) - 10.0f);
+            var_fa0 = (180.0f + (temp_fv1_2 * 45.0f)) * D_803469C4[0];
+            var_fa1 = ((temp_fv1_2 * 50.0f) - 10.0f) * D_803469C4[0];
         }
         sp80 = var_fa1;
-        sp94 = -140.0f + (arg1 * D_803469BC);
+        sp94 = -140.0f + (arg1 * D_803469BC[0]);
         func_802D0154(M2C_PTR_FROM_F32(M2C_UNK *, var_fa0), var_fa1, &sp98, M2C_PTR_FROM_F32(M2C_UNK *, var_fa0), 0x7A);
         func_802D0154(&sp98, sp80, (M2C_UNK *)0x78);
         var_ft4 = sp94;
@@ -167,10 +167,10 @@ s32 func_8030E8CC(u8 *arg0, f32 arg1, f32 arg2) {
         if (arg1 < 10.0f) {
             var_ft4 = -40.0f;
         } else if (arg1 <= 11.5f) {
-            temp_fv0_3 = (arg1 - 10.0f) * D_803469D8;
+            temp_fv0_3 = (arg1 - 10.0f) * D_803469D8[0];
             var_ft4 = (temp_fv0_3 * (-temp_fv0_3 * temp_fv0_3 * temp_fv0_3) * 400.0f) - 40.0f;
         } else if (arg1 <= 13.0f) {
-            temp_fv0_4 = (13.0f - arg1) * D_803469DC;
+            temp_fv0_4 = (13.0f - arg1) * D_803469DC[0];
             var_ft4 = (temp_fv0_4 * (temp_fv0_4 * temp_fv0_4 * temp_fv0_4) * 400.0f) - 840.0f;
         } else {
             var_ft4 = -840.0f;

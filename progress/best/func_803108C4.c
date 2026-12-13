@@ -61,7 +61,7 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
     s32 sp164;
     s32 sp160;
     void *sp15C;
-    f32 sp114;
+    char sp114[0x40];
     s32 sp104;
     M2C_UNK sp100;
     M2C_UNK spFC;
@@ -86,6 +86,8 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
     u8 *temp_v0_3;
     void *temp_v1;
     u8 *var_s0_2;
+    { long long phantom_wide2 = sp144; }
+    { long long phantom_wide = sp144; }
   arg0 = arg0_in;
   arg0_in = 0;
 
@@ -103,16 +105,24 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
             temp_s0 = func_802B0004((s32) M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
             func_80302900((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             temp_fs0 = D_80346B10;
-            func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x88, temp_fs0, 1.0f);
-            func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, temp_s1, temp_fs0, 1.0f);
-            func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x96, temp_fs0, 1.0f);
+            { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
+                do { func_80302908(sum, 0x88, temp_fs0, 1.0f); } while (0); }
+            { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
+                do { func_80302908(sum, temp_s1, temp_fs0, 1.0f); } while (0); }
+            { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
+                do { func_80302908(sum, 0x96, temp_fs0, 1.0f); } while (0); }
             if (temp_s0 != 0xFF) {
-                func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x97, temp_fs0, 1.0f);
-                func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, temp_s0, temp_fs0, 1.0f);
+                { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
+                    do { func_80302908(sum, 0x97, temp_fs0, 1.0f); } while (0); }
+                { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
+                    do { func_80302908(sum, temp_s0, temp_fs0, 1.0f); } while (0); }
             }
-            func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x98, temp_fs0, 1.0f);
-            func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, sp164, temp_fs0, 1.0f);
-            func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, sp160, temp_fs0, 1.0f);
+            { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
+                do { func_80302908(sum, 0x98, temp_fs0, 1.0f); } while (0); }
+            { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
+                do { func_80302908(sum, sp164, temp_fs0, 1.0f); } while (0); }
+            { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
+                do { func_80302908(sum, sp160, temp_fs0, 1.0f); } while (0); }
             func_803029FC((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
         }
         D_8032ABF4 = 1;
@@ -121,18 +131,20 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
     if (D_8032ABF8 == 0) {
         if (func_80318C8C(func_802AEDD4(M2C_FIELD(arg0, u8 **, 0x14), 1)) == 1) {
             func_80302900((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
-            func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x83, temp_fs0_2, 1.0f);
-            func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x84, temp_fs0_2, 1.0f);
+            { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
+                do { func_80302908(sum, 0x83, temp_fs0_2, 1.0f); } while (0); }
+            { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
+                do { func_80302908(sum, 0x84, temp_fs0_2, 1.0f); } while (0); }
             func_803029FC((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
         }
         D_8032ABF8 = 1;
     }
     if (D_8032ABFC == 0) {
-        math_mtx4Identity(&sp114);
+        math_mtx4Identity(sp114);
         if (func_802AECD8(M2C_FIELD(arg0, u8 **, 0x14)) != 0) {
             temp_v0 = func_80318350(func_802AECD8(M2C_FIELD(arg0, u8 **, 0x14)));
             temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0xD8);
-            M2C_FIELD(temp_v1, M2C_UNK (**)(void *, f32 *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + temp_v0, &sp114);
+            M2C_FIELD(temp_v1, M2C_UNK (**)(void *, f32 *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + temp_v0, sp114);
             temp_v0_2 = func_80214E7C(sp144,  sp148,  sp14C,  0x43C80000,  &spF8);
             sp104 = temp_v0_2;
             /*__repair_loop_weight*/do { var_s3 = 0; } while (0);
@@ -147,8 +159,10 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
                                 temp_v0_3 = M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x14) + var_s0), M2C_UNK **, 0x6F94);
                                 if ((temp_v0_3 != NULL) && (temp_a2 = M2C_FIELD(temp_v0_3, M2C_UNK **, 0x1A0), (M2C_FIELD(temp_a2, s32 (**)(void *, s32, void *), 0x8C)(M2C_FIELD(temp_a2, s16 *, 0x88) + temp_v0_3, ((struct __table_0_s32 *)(spF8))->a[var_s3], temp_a2) != 0))) {
                                     func_80302900((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
-                                    func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x89, temp_fs0_2, 1.0f);
-                                    func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x8A, temp_fs0_2, 1.0f);
+                                    { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
+                                        do { func_80302908(sum, 0x89, temp_fs0_2, 1.0f); } while (0); }
+                                    { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
+                                        do { func_80302908(sum, 0x8A, temp_fs0_2, 1.0f); } while (0); }
                                     func_803029FC((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
                                     D_8032ABFC = 1;
                                     var_v0 = 1 & 0xFF;

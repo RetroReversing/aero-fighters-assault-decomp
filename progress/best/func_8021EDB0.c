@@ -22,15 +22,16 @@ M2C_UNK func_80230164(s32, M2C_UNK, s32 *, M2C_UNK *, s32, s32, s32); /* extern 
 M2C_UNK func_802304A0(f32, s32 *, M2C_UNK *, u8);   /* extern */
 
 void func_8021EDB0(s32 arg0, s32 arg1, u8 *arg2, M2C_UNK arg3) {
-    u8 sp[256];
+char *__repair_addr;
+
+    u8 sp;
     char spF0[0x50];
     s32 spE4;
     u8 sp88;
-    s32 sp74[3];
+    
     s32 sp5C;
     M2C_UNK *var_s1;
     M2C_UNK *var_v0_3;
-    M2C_UNK *var_v1_3;
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;
@@ -66,6 +67,7 @@ void func_8021EDB0(s32 arg0, s32 arg1, u8 *arg2, M2C_UNK arg3) {
     spE4 = 0;
     var_a3 = var_v1;
     if (var_v1 != 0) {
+      s32 sp74[3];
         var_s5 = sp74[0];
         var_s6 = sp74[1];
         var_s3 = sp74[2];
@@ -131,7 +133,7 @@ loop_17:
                                     var_v1_2 = *var_a1_3;
                                     __block_var_a2_2 = 0;
                                     var_a3 = var_v1_2;
-                                    if (((s32) var_v1_2 >= 0x30) && ((s32) var_v1_2 < 0x3A)) {
+                                    if (((s32) (*var_a1_3) >= 0x30) && ((s32) var_v1_2 < 0x3A)) {
                                         var_v0_2 = &sp88;
 loop_25:
                                         *var_v0_2 = var_v1_2;
@@ -147,7 +149,9 @@ loop_25:
                                             }
                                         }
                                     }
-                                    M2C_FIELD((sp + __block_var_a2_2), s8 *, 0x88) = 0;
+__repair_addr = (char *)((&sp + __block_var_a2_2));
+
+                                    M2C_FIELD(__repair_addr, s8 *, 0x88) = 0;
                                 }
                                 if (var_a3 != 0) {
                                     if (var_a3 == 0x78) {
@@ -180,12 +184,11 @@ loop_25:
                                         } else {
                                             if ((s32) var_s1 & 2) {
                                                 var_s1 += 0xA;
-                                                var_v1_3 = var_s1 - 0xA;
+                                                var_v0_3 = var_s1 - 0xA;
                                             } else {
                                                 var_s1 = ((s32) ((s8 *) var_s1 + 7) & ~7) + 8;
-                                                var_v1_3 = var_s1;
+                                                var_v0_3 = var_s1;
                                             }
-                                            var_v0_3 = var_v1_3;
                                           func_802304A0((var_s2 = 0, (f32) M2C_FIELD(var_v0_3, f64 *, -8)), &spE4, spF0, var_a3);
                                         }
                                         var_a1 = arg2 + var_s0;

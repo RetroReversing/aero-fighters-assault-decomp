@@ -12,25 +12,25 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 s32 func_80208230();
 u32 func_8020833C();
-s32 func_80239120();
-s32 func_802392C0();
-s32 func_80239650();
-s32 func_802399C0();
-s32 func_80239F30();
-extern char D_8024E6F0[];
-extern char D_8024E700[];
-extern s32 D_8024E704;
-extern char D_8025C320[];
-void func_8020835C(s32 arg0, u8 *arg1, s32 arg2, s32 *arg3)
+s32 osPfsFindFile();
+s32 osPfsFileState();
+s32 osPfsReadWriteFile();
+s32 osPfsDeleteFile();
+s32 osPfsAllocateFile();
+extern char gSaveFileIdTag[];
+extern char gSaveRecordIds[];
+extern s32 gSaveHeaderParams;
+extern char gSiSaveBuf[];
+void func_8020835C(s32 arg0, u8 *arg1_in, s32 arg2, s32 *arg3)
 {
-  int __repair_literal;
   s32 sp84;
+  char sp20[0x14];
+  u8 * arg1;
+  int __repair_literal;
   s32 sp64;
   s32 *sp60;
   s32 sp58[2];
-  char sp20[0x14];
   char *var_a0;
-  s32 *var_a3;
   
   u32 temp_t0;
   u32 temp_v0;
@@ -40,12 +40,13 @@ void func_8020835C(s32 arg0, u8 *arg1, s32 arg2, s32 *arg3)
   u8 temp_t5;
   void *var_a0_2;
   void *var_v1_2;
-  var_a3 = arg3;
-  if (var_a3 == NULL)
+  arg1 = arg1_in;
+  
+  if (arg3 == NULL)
   {
-    var_a3 = &sp84;
+    arg3 = &sp84;
   }
-  arg3 = var_a3;
+  
   if (func_80208230(arg0) != 0)
   {
     *arg3 = 0;
@@ -64,7 +65,8 @@ void func_8020835C(s32 arg0, u8 *arg1, s32 arg2, s32 *arg3)
       var_a0 = sp20;
       __repair_rows:
       {
- do { temp_t2 = *((u8 *) var_v1); var_a1 += 1; } while (0);
+ do { temp_t2 = *((u8 *) var_v1); var_a1 += 2;
+var_a1--; } while (0);
         var_a0 += 1;
         var_v1 += 1;
         *((u8 *) (((s8 *) var_a0) + (-1))) = temp_t2;
@@ -117,12 +119,12 @@ void func_8020835C(s32 arg0, u8 *arg1, s32 arg2, s32 *arg3)
   sp60 = sp20;
   sp58[1] = temp_t0;
   do { {
-    s32 D_8024E704_held = D_8024E704;
-    func_80239120(D_8025C320, 0x1000, D_8024E704_held, D_8024E6F0, D_8024E700, sp58);
+    s32 D_8024E704_held = gSaveHeaderParams;
+    osPfsFindFile(gSiSaveBuf, 0x1000, D_8024E704_held, gSaveFileIdTag, gSaveRecordIds, sp58);
 } } while (0);
-  func_802399C0(D_8025C320, 0x1000, D_8024E704, D_8024E6F0, D_8024E700);
-  func_80239F30(D_8025C320, 0x1000, D_8024E704, D_8024E6F0, D_8024E700, sp58[1], sp58);
-  func_80239650(D_8025C320, sp58[0], 1, 0, sp58[1], sp60);
-  func_802392C0(D_8025C320, sp58[0], &sp64);
+  osPfsDeleteFile(gSiSaveBuf, 0x1000, gSaveHeaderParams, gSaveFileIdTag, gSaveRecordIds);
+  osPfsAllocateFile(gSiSaveBuf, 0x1000, gSaveHeaderParams, gSaveFileIdTag, gSaveRecordIds, sp58[1], sp58);
+  osPfsReadWriteFile(gSiSaveBuf, sp58[0], 1, 0, sp58[1], sp60);
+  osPfsFileState(gSiSaveBuf, sp58[0], &sp64);
   *arg3 = sp64;
 }

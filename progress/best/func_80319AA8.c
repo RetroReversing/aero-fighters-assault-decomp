@@ -40,8 +40,6 @@ s32 func_80319AA8(void *arg0) {
     u8 var_v1;
     void *temp_a0;
     void *temp_a0_2;
-    u8 *temp_a1;
-    u8 *temp_a1_2;
     s32 temp;
 
     temp = M2C_FIELD(__repair_hdr_arg0, s32 *, 0x14);
@@ -56,15 +54,14 @@ return 0;
 return 0;
 }
     }
-    temp_a1 = D_8032B734;
-    var_s3 = 0;
+    /*__repair_loop_weight*/do {do {do { var_s3 = 0; } while (0);} while (0);} while (0);
     var_s5 = 0;
-    if ((s32) M2C_FIELD(temp_a1, u8 *, 0x6EFC) > 0) {
+    if ((s32) M2C_FIELD(D_8032B734, u8 *, 0x6EFC) > 0) {
 loop_6:
-        temp_a0 = M2C_FIELD((temp_a1 + var_s3), M2C_UNK **, 0x6EEC);
-        if ((temp_a0 != NULL) && (func_80317D90(temp_a0) != 0) && (func_802E4544(M2C_FIELD((D_8032B734 + var_s3), s32 *, 0x6EEC)) != 0) && (temp_a1_2 = D_8032B734, var_s1 = 0, var_s0 = 0, var_v1 = M2C_FIELD(temp_a1_2, u8 *, 0x6FB8), ((s32) var_v1 > 0))) {
+        temp_a0 = M2C_FIELD((D_8032B734 + var_s3), M2C_UNK **, 0x6EEC);
+        if ((temp_a0 != NULL) && (func_80317D90(temp_a0) != 0) && (func_802E4544(M2C_FIELD((D_8032B734 + var_s3), s32 *, 0x6EEC)) != 0) && (var_s1 = 0, var_s0 = 0, var_v1 = M2C_FIELD((D_8032B734), u8 *, 0x6FB8), ((s32) var_v1 > 0))) {
 loop_10:
-            temp_a0_2 = M2C_FIELD((temp_a1_2 + var_s0), M2C_UNK **, 0x6F94);
+            temp_a0_2 = M2C_FIELD(((D_8032B734) + var_s0), M2C_UNK **, 0x6F94);
             if ((s32)temp_a0_2 == (s32)M2C_FIELD(__repair_hdr_arg0, s32 *, 0xE0)) {
                 if ((temp_a0_2 != NULL) && (func_80317D90(temp_a0_2) != 0) && (func_802E4544(M2C_FIELD((D_8032B734 + var_s0), s32 *, 0x6F94)) != 0) && (temp_v1 = M2C_FIELD(M2C_FIELD((D_8032B734 + var_s3), M2C_UNK **, 0x6EEC), s32 *, 0x18), (func_80318784(func_802AEDD4(D_8032B734, 1)) != temp_v1))) {
                     switch (temp_v1) {
@@ -127,8 +124,10 @@ return 1;
                 }
             } else {
 block_27:
-                var_s1 += 1;
-                var_s0 += 4;
+                var_s1 += 2;
+                var_s1--;
+                var_s0 += 2;
+                var_s0 += 2;
                 if (var_s1 >= (s32) var_v1) {
                     goto block_28;
                 }

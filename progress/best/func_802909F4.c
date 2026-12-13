@@ -7,7 +7,7 @@ void * func_802AADE0(s32);
 void math_mtx4Identity(float *);
 s32 func_8021B4B0(s32, s32, f32 *);
 s32 func_8021B838(s32, s32);
-s32 func_8022A0D0(f32 *, s32, s32, s32);
+s32 func_8022A0D0(f32 *, s32, float, s32);
 s32 func_80290D88(void *);
 s32 func_80290F60(void *);
 s32 func_802D0154(f32 *, s32, s32);
@@ -19,15 +19,17 @@ extern f32 D_8033F0E8;
 
 void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
     s32 sp6C;
-    s32 sp2C[15];
     f32 *sp20;
+    s32 sp2C[15];
     u8 *temp_v0;
+    s8 *temp;
 
     sp6C = D_8032AA74;
     switch (arg2) {
         case 0: break;
         case 1:
-            *(s8 *)(arg0 + 0x3D) = 0;
+            temp = (s8 *)(arg0 + 0x3D);
+            *temp = 0;
             func_8021B838(*(s32 *)(arg0 + 0x14), 0);
             break;
         case 4:
@@ -49,7 +51,7 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
             *(f32 *)(arg0 + 0x70) = D_8033F0E0;
             *(f32 *)(arg0 + 0x74) = D_8033F0E4;
             *(f32 *)(arg0 + 0x78) = D_8033F0E8;
-            func_8022A0D0(sp20, 0, 0x447A0000, 0);
+            func_8022A0D0(sp20, 0, 1000.0f, 0);
             func_8021B4B0(*(s32 *)(arg0 + 0x14), 0, sp20);
             func_8021B838(*(s32 *)(arg0 + 0x14), 2);
             break;
@@ -61,7 +63,7 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
             break;
         case 9:
             math_mtx4Identity(sp2C);
-            func_8022A0D0(sp2C, 0xC47A0000, 0xC47A0000, 0xC47A0000);
+            func_8022A0D0(sp2C, 0xC47A0000, -1000.0f, 0xC47A0000);
             *(s16 *)(arg0 + 0x1A) = 4;
             *(s16 *)(arg0 + 0x2C) = 0;
             *(s16 *)(arg0 + 0x34) = 0;
@@ -85,8 +87,7 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
             *(s16 *)(arg0 + 0x34) = 2;
             break;
         case 0xc:
-            *(s16 *)(arg0 + 0x1A) = 4;
-            *(s8 *)(arg0 + 0xC5) = 1;
+            *(s8 *)(arg0 + 0xC5) = 1; *(s16 *)(arg0 + 0x1A) = 4;
             break;
         case 0xd:
             *(s8 *)(arg0 + 0x1C) = 1;

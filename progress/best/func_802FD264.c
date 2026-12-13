@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
-void func_80317D28(void *); /* matched callee */
+f32 func_80317D28(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 f32 func_802AEE88(void *, f32, f32);                /* extern */
 M2C_UNK func_802D0154(f32 *, s32, M2C_UNK);         /* extern */
@@ -53,17 +53,14 @@ void func_802FD264(u8 *arg0_in, void *arg1_in) {
             sp38 = temp_a0;
             math_mtx4Identity(temp_a0);
             temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 0xC);
-            do { M2C_FIELD(temp_v1, M2C_VTableEntry **, 0xD8)[2].fn(temp_v1 + M2C_FIELD(temp_v1, M2C_VTableEntry **, 0xD8)[2].off, sp38); } while (0);
+            { do { M2C_FIELD(temp_v1, M2C_VTableEntry **, 0xD8)[2].fn(temp_v1 + M2C_FIELD(temp_v1, M2C_VTableEntry **, 0xD8)[2].off, sp38); } while (0); }
             func_802CF148(temp_a0, &sp4C, &sp48, &sp44, arg0 + 0x98, arg0 + 0x9C, arg0 + 0xA0);
             sp44 = func_802AEE88(M2C_FIELD(arg0, M2C_UNK **, 0), sp4C, sp48);
-            func_80317D28(arg1);
-            var_v0 = 1;
+            unset_f0 = func_80317D28(arg1);
             M2C_FIELD(arg0, f32 *, 0xA4) = (f32) (unset_f0 - sp44);
             unset_f0 = M2C_FIELD(arg0, f32 *, 0xA4);
-            do { do { limit = 0.0f; } while (0); } while (0);
-            if (unset_f0 < limit) {
-                var_v0 = 0;
-            }
+            { { limit = 0.0f; } }
+            var_v0 = (unset_f0 < limit) ? 0 : 1;
             M2C_FIELD(arg0, s8 *, 0xA8) = var_v0;
             if (unset_f0 < 0.0f) {
                 M2C_FIELD(arg0, f32 *, 0xA4) = 0.0f;

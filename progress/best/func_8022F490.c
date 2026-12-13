@@ -21,9 +21,9 @@ M2C_UNK func_80220C44(s32);                         /* extern */
 M2C_UNK func_802219B8(M2C_UNK *);                   /* extern */
 s32 func_80222FE0(s32, s32, s32, s32, s32);         /* extern */
 M2C_UNK func_80228F38(M2C_UNK *);                   /* extern */
-extern void *D_80273B90;
-extern s32 D_802744B4;
-extern s32 D_802744B8;
+extern void *gDisplayListPtr;
+extern s32 gPendingListCount;
+extern s32 gPendingRecordList;
 
 typedef struct {
     char pad0[0x8];
@@ -84,7 +84,7 @@ void func_8022F490(void *arg0, void *arg1, s32 arg2, void *arg3) {
     f32 spC4;
     f32 spC0;
     f32 spBC;
-    M2C_UNK sp8C;
+    M2C_UNK sp8C[12];
     s32 temp_a0;
     s32 temp_s0;
     s32 temp_s2;
@@ -134,13 +134,13 @@ loop_2:
         temp_s0 = var_s4 * 4;
         var_s3 += 1;
         if (*(s32 *)(temp_v0_2 + temp_s0) != 0) {
-            temp_v1 = D_80273B90;
-            D_80273B90 = temp_v1 + 8;
+            temp_v1 = gDisplayListPtr;
+            gDisplayListPtr = temp_v1 + 8;
             (((Rec_func_8022F490_temp_v1 *) temp_v1)->m0) = 0x01040040;
             (((Rec_func_8022F490_temp_v1 *) temp_v1)->m4) = (s32) *(s32 *)((((Rec_func_8022F490_arg0 *) arg0)->m8) + temp_s0);
         } else {
-            *(s32 *)(D_802744B8 + (D_802744B4 * 4)) = temp_v0_2 + (var_s4 * 4);
-            D_802744B4 += 1;
+            *(s32 *)(gPendingRecordList + (gPendingListCount * 4)) = temp_v0_2 + (var_s4 * 4);
+            gPendingListCount += 1;
             M2C_MEMCPY_ALIGNED(sp, (((Rec_func_8022F490_arg0 *) arg0)->m4) + (var_s4 << 6), 0x40);
             *(s32 *)((((Rec_func_8022F490_arg0 *) arg0)->m8) + temp_s0) = func_80222FE0(subroutine_arg0, subroutine_arg1, subroutine_arg2, subroutine_arg3, 1);
         }
@@ -150,11 +150,11 @@ loop_2:
                 temp_t9 = (((Rec_func_8022F490_arg0 *) arg0)->m4) + (var_s4 << 6);
                 M2C_MEMCPY_ALIGNED(sp + 8, temp_t9, 0x3C);
                 M2C_FIELD((sp + 0x3C), s32 *, 8) = (s32) (((Rec_func_8022F490_temp_t9 *) temp_t9)->m3C);
-                func_80228F38(&sp8C);
+                func_80228F38(sp8C);
                 spBC += (((Rec_func_8022F490_arg3 *) arg3)->m30);
                 spC0 += (((Rec_func_8022F490_arg3 *) arg3)->m34);
                 spC4 += (((Rec_func_8022F490_arg3 *) arg3)->m38);
-                func_802219B8(&sp8C);
+                func_802219B8(sp8C);
             }
             if ((s32) (((Rec_func_8022F490_temp_s1 *) temp_s1)->m4) > 0) {
                 do {

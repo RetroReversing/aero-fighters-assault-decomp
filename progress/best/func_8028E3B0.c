@@ -151,7 +151,7 @@ void func_8028E3B0(u8 *arg0) {
         M2C_FIELD(arg0, f32 *, 0x59C) = (f32) (-5.796f);
         M2C_FIELD(arg0, f32 *, 0x5A0) = (f32) (-0.694f);
         M2C_FIELD(arg0, f32 *, 0x598) = (f32) D_8033EFC8;
-        M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *), 0x1C)(M2C_FIELD(temp_v0_3, s16 *, 0x18) + arg0 + 0x458);
+        M2C_FIELD(temp_v0_3, void (**)(void *), 0x1C)(M2C_FIELD(temp_v0_3, s16 *, 0x18) + arg0 + 0x458);
         temp_v0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x5F8);
         M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *), 0x1C)(M2C_FIELD(temp_v0_4, s16 *, 0x18) + arg0 + 0x548);
         temp_s0_4 = arg0 + 0x364;
@@ -170,7 +170,7 @@ void func_8028E3B0(u8 *arg0) {
         M2C_FIELD(arg0, f32 *, 0x59C) = (f32) D_8033EFCC;
         M2C_FIELD(arg0, f32 *, 0x5A0) = (f32) D_8033EFD0;
         M2C_FIELD(arg0, f32 *, 0x598) = (f32) D_8033EFD8;
-        M2C_FIELD(temp_v0_5, M2C_UNK (**)(void *), 0x1C)(M2C_FIELD(temp_v0_5, s16 *, 0x18) + arg0 + 0x458);
+        M2C_FIELD(temp_v0_5, void (**)(void *), 0x1C)(M2C_FIELD(temp_v0_5, s16 *, 0x18) + arg0 + 0x458);
         temp_v0_6 = M2C_FIELD(arg0, M2C_UNK **, 0x5F8);
         M2C_FIELD(temp_v0_6, M2C_UNK (**)(void *), 0x1C)(M2C_FIELD(temp_v0_6, s16 *, 0x18) + arg0 + 0x548);
         temp_s0_5 = arg0 + 0x364;
@@ -214,9 +214,9 @@ void func_8028E3B0(u8 *arg0) {
         M2C_FIELD(arg0, f32 *, 0x59C) = (f32) D_8033EFEC;
         M2C_FIELD(arg0, f32 *, 0x5A0) = (f32) D_8033EFF0;
         M2C_FIELD(arg0, f32 *, 0x598) = (f32) D_8033EFF8;
-        M2C_FIELD(temp_v0_9, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0_9, s16 *, 0x18) + arg0 + 0x458, 0);
+        M2C_FIELD(temp_v0_9, M2C_UNK (**)(void *), 0x1C)(M2C_FIELD(temp_v0_9, s16 *, 0x18) + arg0 + 0x458);
         temp_v0_10 = M2C_FIELD(arg0, M2C_UNK **, 0x5F8);
-        M2C_FIELD(temp_v0_10, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0_10, s16 *, 0x18) + arg0 + 0x548, 0);
+        M2C_FIELD(temp_v0_10, M2C_UNK (**)(void *), 0x1C)(M2C_FIELD(temp_v0_10, s16 *, 0x18) + arg0 + 0x548);
         func_8021ACB0(M2C_FIELD(arg0, s32 *, 0x638), 0x90);
         break;
     case 0x7C:

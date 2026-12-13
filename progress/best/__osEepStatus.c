@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 s32 __osSiRawStartDma(M2C_UNK, M2C_UNK *);              /* extern */
 M2C_UNK osRecvMesg(s32, M2C_UNK, M2C_UNK);          /* extern */
-extern s8 D_80285EB0;
-extern M2C_UNK D_80285F80;
-extern s32 D_80285FBC;
+extern s8 __osContLastCmd;
+extern M2C_UNK gEepPifCmdBuffer;
+extern s32 gEepromStatusProbeFlag;
 
 s32 __osEepStatus(s32 arg0, void *arg1) {
 int *__repair_home0 = &arg0;
@@ -38,15 +38,15 @@ int *__repair_home0 = &arg0;
     u8 temp_t5;
 
     sp2C = 0;
-    sp24 = &D_80285F80;
+    sp24 = &gEepPifCmdBuffer;
     sp28 = 0;
     do {
-        *(&D_80285F80 + (sp28 * 4)) = 0;
+        *(&gEepPifCmdBuffer + (sp28 * 4)) = 0;
         temp_t0 = sp28 + 1;
         sp28 = temp_t0;
     } while (temp_t0 < 0x10);
-    D_80285FBC = 1;
-    sp24 = &D_80285F80;
+    gEepromStatusProbeFlag = 1;
+    sp24 = &gEepPifCmdBuffer;
     sp28 = 0;
     do {
         M2C_FIELD(sp24, s8 *, 0) = 0;
@@ -66,15 +66,15 @@ int *__repair_home0 = &arg0;
     M2C_FIELD(sp24, M2C_UNK *, 4) = M2C_UNALIGNED32(M2C_FIELD(&sp1C, s32 *, 4));
     sp24 += 8;
     M2C_FIELD(sp24, s8 *, 8) = 0xFE;
-    sp2C = __osSiRawStartDma(1, &D_80285F80);
+    sp2C = __osSiRawStartDma(1, &gEepPifCmdBuffer);
     osRecvMesg((*__repair_home0), 0, 1);
-    D_80285EB0 = 5;
-    sp2C = __osSiRawStartDma(0, &D_80285F80);
+    __osContLastCmd = 5;
+    sp2C = __osSiRawStartDma(0, &gEepPifCmdBuffer);
     osRecvMesg((*__repair_home0), 0, 1);
     if (sp2C != 0) {
         return sp2C;
     }
-    sp24 = &D_80285F80;
+    sp24 = &gEepPifCmdBuffer;
     sp28 = 0;
     do {
         M2C_FIELD(sp24, s8 *, 0) = 0;

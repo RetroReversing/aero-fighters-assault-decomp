@@ -16,23 +16,19 @@ void *func_8031A4DC(void *arg0) {
         if (arg0 == (void *)-0x50) {
             SystemHeap_Malloc(0xC);
         }
-        *(s16 *)((u8 *)arg0 + 0x68) = -2;
-        *(s16 *)((u8 *)arg0 + 0x88) = 1;
-        *(s8 *)((u8 *)arg0 + 0xAC) = 0;
-        *(s16 *)((u8 *)arg0 + 0x86) = 0;
-        *(s16 *)((u8 *)arg0 + 0x70) = 0x14;
+        *(s16 *)((u8 *)arg0 + 0x68) = -2; *(s16 *)((u8 *)arg0 + 0x88) = 1;
+        *(s8 *)((u8 *)arg0 + 0xAC) = 0; *(s16 *)((u8 *)arg0 + 0x86) = 0; *(s16 *)((u8 *)arg0 + 0x70) = 0x14;
         *(s8 *)((u8 *)arg0 + 0x74) = 0;
         *(s16 *)((u8 *)arg0 + 0x8A) = 0;
         one = 1.0f;
         zero = 0.0f;
-        c = D_803476A0;
+        *(f32 *)((u8 *)arg0 + 0x44) = one;
         *(f32 *)((u8 *)arg0 + 0x4C) = one;
         *(f32 *)((u8 *)arg0 + 0x48) = one;
-        *(f32 *)((u8 *)arg0 + 0x44) = one;
         *(f32 *)((u8 *)arg0 + 0x60) = c;
         *(f32 *)((u8 *)arg0 + 0x64) = c;
-        *(f32 *)((u8 *)arg0 + 0x5C) = zero;
         *(f32 *)((u8 *)arg0 + 0xA8) = zero;
+        *(f32 *)((u8 *)arg0 + 0x5C) = zero;
         *(f32 *)((u8 *)arg0 + 0x94) = zero;
         *(f32 *)((u8 *)arg0 + 0x90) = zero;
         *(f32 *)((u8 *)arg0 + 0x50) = zero;

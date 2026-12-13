@@ -1,12 +1,12 @@
 s32 func_80201FB8();
 s32 func_80231A24();
-extern char D_80251FD4[];
-extern char D_80252008[];
-extern s32 D_80256DE0;
-extern s32 D_80256DE4;
-extern u16 D_80280BFA;
-extern char D_80251FEC[];
-extern char D_80251FF8[];
+extern char sFmtEmittersStatus[];
+extern char sFmtEmittersOnPlaylist[];
+extern s32 gActiveEmitterCount;
+extern s32 gEmitterPool;
+extern u16 gNumEmitters;
+extern char sStrReleased[];
+extern char sStrStillInUse[];
 volatile int func_802020D4(s32 arg0)
 {
   int *__repair_home0 = &arg0;
@@ -19,15 +19,15 @@ volatile int func_802020D4(s32 arg0)
   temp_s5 = (*__repair_home0) & 0xFF;
   var_s0 = 0;
   var_s1 = 0;
-  if (((s32) D_80280BFA) > 0)
+  if (((s32) gNumEmitters) > 0)
   {
     do
     {
-      if ((*((u8 *) (((char *) (D_80256DE4 + (var_s0 * 0xB4))) + ((0, 0x8C))))) != 0xFF)
+      if ((*((u8 *) (((char *) (gEmitterPool + (var_s0 * 0xB4))) + ((0, 0x8C))))) != 0xFF)
       {
         if (temp_s5 != 0)
         {
-          *((s32 *) (((char *) (D_80256DE4 + (var_s0 * 0xB4))) + 0x98)) = (*((s32 *) (((char *) (D_80256DE4 + (var_s0 * 0xB4))) + 0x98))) | 0x20;
+          *((s32 *) (((char *) (gEmitterPool + (var_s0 * 0xB4))) + 0x98)) = (*((s32 *) (((char *) (gEmitterPool + (var_s0 * 0xB4))) + 0x98))) | 0x20;
           func_80201FB8(var_s0 & 0xFF);
         }
         var_s1 = (unsigned char)(var_s1 + 1);
@@ -41,23 +41,23 @@ volatile int func_802020D4(s32 arg0)
       ;
       var_s0 = temp_t2;
     }
-    while (temp_t2 < ((s32) D_80280BFA));
+    while (temp_t2 < ((s32) gNumEmitters));
   }
   if (var_s1 > 0)
   {
     if (temp_s5 != 0)
     {
-      var_a2 = D_80251FEC;
+      var_a2 = sStrReleased;
     }
     else
     {
-      var_a2 = D_80251FF8;
+      var_a2 = sStrStillInUse;
     }
-    func_80231A24(D_80251FD4, var_s1, var_a2);
+    func_80231A24(sFmtEmittersStatus, var_s1, var_a2);
   }
-  if (D_80256DE0 > 0)
+  if (gActiveEmitterCount > 0)
   {
-    func_80231A24(D_80252008, D_80256DE0);
+    func_80231A24(sFmtEmittersOnPlaylist, gActiveEmitterCount);
   }
 }
 

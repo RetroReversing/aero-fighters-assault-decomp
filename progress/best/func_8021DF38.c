@@ -1,101 +1,73 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+s32 func_80231A24(s32 *, u32);
+extern s32 sSeqPropsInvalidObjMsg;
+extern s32 sSeqPropsCurFrmOutOfBoundsMsg;
+extern s32 sSeqPropsUnknownTypeMsg;
+extern s32 gRecordPool24;
 
-M2C_UNK func_80231A24(M2C_UNK *, u32);              /* extern */
-extern M2C_UNK D_802535FC;
-extern M2C_UNK D_80253620;
-extern M2C_UNK D_80253644;
-extern s32 D_8025C600;
+void func_8021DF38(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    u8 *s3;
+    u8 *s1;
+    u32 s0;
+    u32 a1;
+    u32 p;
 
-void func_8021DF38(u32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    M2C_UNK *var_s0;
-    M2C_UNK *var_v0;
-    M2C_UNK *var_v1;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_s0_5;
-    s32 temp_t2;
-    s32 temp_t6;
-    s32 temp_t8;
-    s32 temp_v0;
-    u32 temp_a1;
-    u8 *temp_s3;
-
-    temp_s3 = D_8025C600 + (((arg0 * 3) << 3));
-    if ((temp_s3 == NULL) || (var_s0 = &arg1, ((temp_s3 + 8) == NULL))) {
-        func_80231A24(&D_802535FC, arg0);
+    s3 = ((arg0 * 3) << 3) + (u8 *)gRecordPool24;
+    s1 = s3 + 8;
+    if (s3 == NULL || s1 == NULL) {
+        func_80231A24(&sSeqPropsInvalidObjMsg, arg0);
         return;
     }
-loop_4:
-    temp_s0 = (s32) ((s8 *) var_s0 + 3) & ~3;
-    temp_a1 = *(u32 *)temp_s0;
-    var_s0 = temp_s0 + 4;
-    switch (temp_a1) {
-    case 1:
-        temp_s0_2 = (s32) ((s8 *) var_s0 + 3) & ~3;
-        temp_t2 = *(s32 *)temp_s0_2;
-        var_s0 = temp_s0_2 + 4;
-        M2C_FIELD(temp_s3, s8 *, 0) = (s8) temp_t2;
-        goto loop_4;
-    case 3:
-        temp_s0_3 = (s32) ((s8 *) var_s0 + 3) & ~3;
-        temp_v0 = *(s32 *)temp_s0_3;
-        var_s0 = temp_s0_3 + 4;
-        if (temp_v0 >= (s32) M2C_FIELD(temp_s3, u8 *, 8)) {
-            func_80231A24(&D_80253620, temp_a1);
-        } else {
-            M2C_FIELD(temp_s3, s8 *, 2) = (s8) temp_v0;
-        }
-        goto loop_4;
-    case 2:
-        temp_s0_4 = (s32) ((s8 *) var_s0 + 3) & ~3;
-        temp_t6 = *(s32 *)temp_s0_4;
-        var_s0 = temp_s0_4 + 4;
-        M2C_FIELD((temp_s3 + 8), s8 *, 8) = (s8) temp_t6;
-        goto loop_4;
-    case 5:
-        temp_s0_5 = (s32) ((s8 *) var_s0 + 3) & ~3;
-        temp_t8 = *(s32 *)temp_s0_5;
-        var_s0 = temp_s0_5 + 4;
-        M2C_FIELD((temp_s3 + 8), s8 *, 9) = (s8) temp_t8;
-        M2C_FIELD(temp_s3, s8 *, 2) = (s8) (M2C_FIELD(temp_s3, u8 *, 8) - 1);
-        goto loop_4;
-    case 4:
-        if ((s32) var_s0 & 1) {
-            var_s0 += 7;
-            var_v0 = var_s0 - 0x16;
-        } else {
-            if ((s32) var_s0 & 2) {
-                var_s0 += 0xA;
-                var_v1 = var_s0 - 0xA;
+    s0 = (u32)&arg1;
+    for (;;) {
+        s0 = (s0 + 3) & ~3;
+        a1 = *(u32 *)s0;
+        s0 += 4;
+        switch (a1) {
+        case 0:
+            return;
+        case 1:
+            s0 = (s0 + 3) & ~3;
+            *(s8 *)s3 = *(s32 *)s0;
+            s0 += 4;
+            break;
+        case 3:
+            s0 = (s0 + 3) & ~3;
+            if (*(s32 *)s0 < *s1) {
+                s3[2] = *(s32 *)s0;
             } else {
-                var_s0 = ((s32) ((s8 *) var_s0 + 7) & ~7) + 8;
-                var_v1 = var_s0;
+                func_80231A24(&sSeqPropsCurFrmOutOfBoundsMsg, a1);
             }
-            var_v0 = var_v1;
+            s0 += 4;
+            break;
+        case 2:
+            s0 = (s0 + 3) & ~3;
+            s1[8] = *(s32 *)s0;
+            s0 += 4;
+            break;
+        case 5:
+            s0 = (s0 + 3) & ~3;
+            s1[9] = *(s32 *)s0;
+            s0 += 4;
+            s3[2] = *s1 - 1;
+            break;
+        case 4:
+            if (s0 & 1) {
+                s0 += 7;
+                p = s0 - 0x16;
+            } else {
+                if (s0 & 2) {
+                    s0 += 0xA;
+                    p = s0 - 0x28;
+                } else {
+                    s0 = ((s0 + 7) & ~7) + 8;
+                    p = s0;
+                }
+            }
+            *(f32 *)(s1 + 0xC) = *(f64 *)(p - 8);
+            break;
+        default:
+            func_80231A24(&sSeqPropsUnknownTypeMsg, a1);
+            break;
         }
-        M2C_FIELD((temp_s3 + 8), f32 *, 0xC) = (f32) M2C_FIELD(var_v0, f64 *, -8);
-        goto loop_4;
-    case 0:
-    default:
-        func_80231A24(&D_80253644, temp_a1);
-        goto loop_4;
     }
 }

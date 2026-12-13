@@ -1,6 +1,7 @@
 /* Partial candidate from function #141733921043 in project #33; rechecked locally. */
 int func_802380B0(s32 arg0, s32 arg1)
 {
+  s32 arg1_late;
   u8 ret;
   u8 *temp_a3;
   u8 *temp_a3_3;
@@ -15,6 +16,8 @@ int func_802380B0(s32 arg0, s32 arg1)
   void *temp_v0;
   s32 temp;
   s32 temp2;
+  ret = 0;
+  arg1_late = arg1;
   if (1)
   {
     temp = arg0 + arg1;
@@ -23,10 +26,10 @@ int func_802380B0(s32 arg0, s32 arg1)
   temp_a2 = arg0 + (4 * arg1);
   if ((*((u8 *) (((char *) temp_v0) + 0x98))) != 0)
   {
-    temp = arg1 * 4;
+    temp = arg1_late * 4;
     temp_a2_2 = arg0 + temp;
     temp_a3 = *((u8 **) (((char *) temp_a2_2) + 0x58));
-    *((u8 **) (((char *) temp_a2_2) + 0x58)) = (u8 *) (temp_a3 + 1);
+    *((u8 **) (((char *) temp_a2_2) + 0x58)) = (u8 *) ((*((u8 **) (((char *) temp_a2_2) + 0x58))) + 1);
     *((u8 *) (((char *) temp_v0) + 0x98)) = (u8) ((*((u8 *) (((char *) temp_v0) + 0x98))) - 1);
     do
     {
@@ -38,7 +41,7 @@ int func_802380B0(s32 arg0, s32 arg1)
   {
     temp_a3_2 = *((s32 **) (((char *) temp_a2) + 0x18));
     ret = *((u8 *) (((char *) temp_a3_2) + 0));
-    temp_t8 = temp_a3_2 + 1;
+    { u8 *__fence_temp_a3_2; do { __fence_temp_a3_2 = temp_a3_2; } while (0); temp_t8 = __fence_temp_a3_2 + 1; }
     *((s32 **) (((char *) temp_a2) + 0x18)) = temp_t8;
     if (ret == 0xFE)
     {

@@ -188,8 +188,8 @@ typedef union OSTask {
 extern OSThread* D_80074E30;
 extern OSThread* D_80074E28;
 extern OSThread* D_80074E2C;
-extern OSViContext* D_80251774;
-extern OSViContext* D_80251770;
+extern OSViContext* __osViCurr;
+extern OSViContext* gOsViNextContext;
 extern u32 D_80074E10;
 extern u32 D_80074E00;
 extern OSMesg D_8007D308[1];

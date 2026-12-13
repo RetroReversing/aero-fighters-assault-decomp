@@ -20,20 +20,20 @@ void func_80234C14(void *, void *); /* matched callee */
 void func_80234C78(void *, void *, void *); /* matched callee */
 s32 func_80234D30(void *, void *); /* matched callee */
 f32 snoweffects_uso_func_00000000(void *, void *); /* matched callee */
-extern f32 D_802530F8;
-extern f32 D_802530FC;
+extern f32 sPlaneDistEpsilon;
+extern f32 sFarDistSentinel;
 s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, void *arg13, f32 *arg14) {
     f32 sp8C[3];
-    f32 unset_f0;
     f32 sp80[3];
     f32 sp74[3];
+    f32 temp_fv;
+    f32 unset_f0;
     f32 sp68[3];
     M2C_UNK sp5C;
     f32 sp50[3];
     f32 sp44[3];
     f32 sp38[3];
     f32 sp28[2];
-    f32 temp_fv;
     f32 temp_fv0_2;
                     f32 var_fs0;
     f32 var_fv1;
@@ -60,7 +60,7 @@ s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     if (arg3 < var_fv1) {
         return 0;
     }
-    if (var_fv1 < D_802530F8) {
+    if (var_fv1 < sPlaneDistEpsilon) {
         *arg14 = temp_fv;
         M2C_FIELD(arg13, f32 *, 0) = sp8C[0];
         M2C_FIELD(arg13, f32 *, 4) = sp8C[1];
@@ -73,7 +73,7 @@ s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     func_8022AA40();
     func_80234C78(&sp5C, sp8C, sp74);
     func_80234D30(&sp5C, &sp5C);
-    var_fs0 = D_802530FC;
+    var_fs0 = sFarDistSentinel;
     var_fv1_2 = snoweffects_uso_func_00000000(sp68, &sp5C);
     if (var_fv1_2 < 0.0f) {
         var_fs0 = var_fv1_2;
@@ -126,7 +126,7 @@ s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
         func_8022AA40();
         *arg14 = -unset_f0;
         temp_fv = -sp38[1];
-        sp8C[0] = (sp8C[0] * temp_fv) - (sp44[0] * var_fs0);
+        sp8C[0] = (sp8C[0] * temp_fv) - (sp44[0] * (&var_fs0)[0]);
         sp8C[1] = (sp8C[1] * temp_fv) - (sp44[1] * var_fs0);
         sp8C[2] = (sp8C[2] * temp_fv) - (sp44[2] * var_fs0);
         func_80234D30(sp8C, sp8C);

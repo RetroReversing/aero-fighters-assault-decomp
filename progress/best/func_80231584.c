@@ -19,18 +19,18 @@ void *func_8023E6A0();                              /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_80280C70;
-extern M2C_UNK D_80280C88;
-extern s32 D_80280C8C;
+extern M2C_UNK gFaultMesgQueue;
+extern M2C_UNK gFaultMesgBuf;
+extern s32 gDebugBitWord;
 
 void func_80231584(s32 arg0) {
     s32 sp1C;
 
     sp1C = 0;
-    osCreateMesgQueue(&D_80280C70, &D_80280C88, 1);
-    osSetEventMesg(0xC, &D_80280C70, 0x10);
-    osRecvMesg(&D_80280C70, &sp1C, 1);
-    D_80280C8C = M2C_FIELD(func_8023E6A0(), s32 *, 0x11C);
+    osCreateMesgQueue(&gFaultMesgQueue, &gFaultMesgBuf, 1);
+    osSetEventMesg(0xC, &gFaultMesgQueue, 0x10);
+    osRecvMesg(&gFaultMesgQueue, &sp1C, 1);
+    gDebugBitWord = M2C_FIELD(func_8023E6A0(), s32 *, 0x11C);
 loop_1:
     func_80220340();
     func_80231268();

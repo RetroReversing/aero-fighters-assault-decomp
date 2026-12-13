@@ -24,13 +24,15 @@ f32 func_8022AA40(f32, f32);                        /* extern */
 s32 func_80231A24();
 s32 func_802326D0();
 s32 func_8023288C(s16 *, s16 *, u16 *, f32, f32, f32, f32, f32, f32, f32, s32, f32, f32); /* extern */
-extern void *D_8024E710;
-extern char D_80255160[];
-extern f32 D_8025517C;
-extern char D_80283530[];
-extern s32 D_80283930;
+extern void *gChanState;
+extern char sUvTerraDrawNqsAssertMsg[];
+extern f32 sParallelEdgeSentinel;
+extern char gPendingRecordTable[];
+extern s32 gPendingRecordCount;
 
-void func_802320B4(u8 *arg0, s32 arg1) {
+void func_802320B4(u8 *arg0, u8 arg1) {
+void *__repair_cached_pointer = gChanState;
+
     s32 sp188;
     s32 sp184;
     s32 sp17C;
@@ -81,7 +83,7 @@ void func_802320B4(u8 *arg0, s32 arg1) {
     f32 var_ft4;
     f32 var_fv0;
     s32 temp_cond;
-    s32 temp_s0_2;
+    u16 temp_s0_2;
     s32 temp_t5;
     s32 temp_t8;
     s32 temp_t8_2;
@@ -104,8 +106,9 @@ void func_802320B4(u8 *arg0, s32 arg1) {
     void *temp_v0;
     char *var_v1;
 
-    D_80283930 = 0;
-    temp_v0 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 4) + ((arg1 & 0xFF) * 4));
+    { long long phantom_wide = arg1; }
+    gPendingRecordCount = 0;
+    temp_v0 = *(s32 *)(M2C_FIELD(__repair_cached_pointer, s32 *, 4) + (((u8)arg1) * 4));
     if (temp_v0 != NULL) {
         spC8 = temp_v0;
         func_80208128(arg0, arg0 + 0x2AC);
@@ -153,7 +156,7 @@ void func_802320B4(u8 *arg0, s32 arg1) {
                 var_s7 += 1;
                 var_v1 += 0xC;
                 if (temp_cond) {
-                    *(f32 *)var_s3 = D_8025517C;
+                    *(f32 *)var_s3 = sParallelEdgeSentinel;
                     *(f32 *)var_s4 = 0.0f;
                     *(f32 *)var_s5 = temp_fv1_2;
                     if ((var_ft4 - temp_fa1) > 0.0f) {
@@ -200,7 +203,7 @@ void func_802320B4(u8 *arg0, s32 arg1) {
                                 sp148 = M2C_FIELD(temp_s0, f32 *, 0x1C);
                                 temp_v0_4 = M2C_FIELD(temp_s2, u8 *, 0x48);
                                 if (temp_v0_4 != 0) {
-                                    func_80218C74((s16) ((s32) temp_v0_4 * -1), &sp14C, &sp148);
+                                    do { func_80218C74((s16) ((s32) temp_v0_4 * -1), &sp14C, &sp148); } while (0);
                                 }
                                 sp14C += M2C_FIELD(temp_s2, f32 *, 0x30);
                                 sp148 += M2C_FIELD(temp_s2, f32 *, 0x34);
@@ -214,7 +217,7 @@ void func_802320B4(u8 *arg0, s32 arg1) {
 
                                 } else {
                                     temp_fv0_4 = M2C_FIELD(temp_s2, f32 *, 0x30);
-                                    temp_fa0_2 = 0.5f * sp168;
+                                    temp_fa0_2 = 0.5f * temp_ft0;
                                     temp_fv1_3 = M2C_FIELD(temp_s2, f32 *, 0x34);
                                     temp_fa1_2 = 0.5f * sp164;
                                     spDE = 0xFFFF;
@@ -232,7 +235,7 @@ void func_802320B4(u8 *arg0, s32 arg1) {
 loop_38:
                                         func_8023288C(&spCE, &spCC, &spDE, temp_fs2_2, temp_fs3, temp_fs4, temp_fs5, *(f32 *)var_s5_2, *(f32 *)var_s3_2, *(f32 *)var_s4_2, (s32) *(u8 *)var_s1_2, 15.0f / sp168, 15.0f / sp164);
                                         if (spCE >= 0) {
-                                            temp_s0_2 = func_802326D0(M2C_FIELD(temp_s2, u8 *, 0x48), spCE, spCC, 0) & 0xFFFF;
+                                            temp_s0_2 = func_802326D0(M2C_FIELD(temp_s2, u8 *, 0x48), spCE, spCC, 0);
                                             temp_v0_5 = func_802326D0(M2C_FIELD(temp_s2, u8 *, 0x48), spCE, spCC, 1);
                                             var_s6 = (var_s6 | (temp_s0_2 & temp_v0_5)) & 0xFFFF;
                                             if (*(u8 *)var_s1_2 != 0) {
@@ -253,7 +256,7 @@ loop_38:
                                         }
                                     }
                                     if (spDE != 0) {
-                                        temp_s0_3 = (D_80283930 * 0x10) + D_80283530;
+                                        temp_s0_3 = (gPendingRecordCount * 0x10) + gPendingRecordTable;
                                         M2C_FIELD(temp_s0_3, s32 **, 0) = temp_s2;
                                         M2C_FIELD(temp_s0_3, s8 *, 4) = (s8) (spDE & ~var_s6 & 0xFFFF);
                                         M2C_FIELD(temp_s0_3, u16 *, 6) = spDE;
@@ -262,10 +265,10 @@ loop_38:
                                         temp_fv1_4 = M2C_FIELD(arg0, f32 *, 0x108) - M2C_FIELD(temp_s2, f32 *, 0x30);
                                         temp_fa1_3 = M2C_FIELD(arg0, f32 *, 0x10C) - M2C_FIELD(temp_s2, f32 *, 0x34);
                                         M2C_FIELD(temp_s0_3, f32 *, 8) = func_8022AA40((temp_fv0_5 * temp_fv0_5) + ((temp_fv1_4 * temp_fv1_4) + (temp_fa1_3 * temp_fa1_3)), temp_fa1_3);
-                                        temp_t5 = D_80283930 + 1;
-                                        D_80283930 = temp_t5;
+                                        temp_t5 = gPendingRecordCount + 1;
+                                        gPendingRecordCount = temp_t5;
                                         if (temp_t5 >= 0x40) {
-                                            func_80231A24(D_80255160, 0x40);
+                                            func_80231A24(sUvTerraDrawNqsAssertMsg, 0x40);
                                         }
                                     }
                                 }

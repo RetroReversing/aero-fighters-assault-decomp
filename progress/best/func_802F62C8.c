@@ -66,9 +66,11 @@ void func_802F62C8(void *arg0, u8 arg1) {
 
     temp_ret = func_80318784(func_802AEDD4(D_8032AA74, 1));
     temp_v0 = temp_ret;
-    var_v1 = (u32) (u64) temp_ret;
     if ((u32) (temp_v0 - 1) < 0xBU) {
-        switch (temp_v0) {                          /* switch 1 */
+        var_v1 = (u32) (u64) temp_ret;
+        switch (temp_v0) {
+case 0: break;
+                          /* switch 1 */
 case 12: goto switch_1_12;
 case 13: goto switch_1_13;
 case 14: goto switch_1_14;
@@ -76,8 +78,8 @@ case 15: goto switch_1_15;
 case 16: goto switch_1_16;
 case 17: goto switch_1_17;
         case 1:                                     /* switch 1 */
-            var_v1_2 = 4;
 block_8:
+            var_v1_2 = 4;
             sp4C = var_v1_2;
             goto block_9;
         case 2:                                     /* switch 1 */
@@ -107,8 +109,8 @@ switch_1_12:
             M2C_FIELD(arg0, u8 **, 0x58) = func_80233CE8();
             var_a0 = M2C_FIELD(&D_80348B50, u8 *, 0x67);
             var_a1 = &D_80348B6D;
-            var_v1_3 = &sp54[0];
             if ((s32) var_a0 > 0) {
+                var_v1_3 = &sp54[0];
                 loop_0: {
                     temp_v0_2 = *var_a1;
                     if (temp_v0_2 & 1) {
@@ -139,8 +141,7 @@ switch_1_12:
                         var_v0 = &(&sp54[0])[var_a0];
                     }
                     var_v1_3 += 1;
-                    var_a1 += 1;
-                } if ((u32) var_v1_3 < (u32) var_v0) { goto loop_0; }
+                } do { var_a1 += 1; if ((u32) var_v1_3 < (u32) var_v0) { goto loop_0; } } while (0);
             }
             if ((s32) var_a0 > 0) {
                 temp_t7 = M2C_FIELD(arg0, u8 **, 0x50);

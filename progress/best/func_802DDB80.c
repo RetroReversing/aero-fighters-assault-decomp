@@ -116,26 +116,26 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
             sp104 = var_fv0;
             temp_v0 = func_802AED18(D_8032B734);
             temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x6C);
-            var_a3 = arg1;
+            
             if (M2C_FIELD(temp_v1, s32 (**)(void *), 0xAC)(M2C_FIELD(temp_v1, s16 *, 0xA8) + temp_v0) != 6) {
-                if (var_a3 == 0) {
-                    var_a3 = 0;
-                } else if (var_a3 == 0xB) {
+                if (arg1 == 0) {
+                    arg1 = 0;
+                } else if (arg1 == 0xB) {
                     M2C_FIELD(arg0, s32 *, 0xF0) = 0xB;
-                } else if (var_a3 == 5) {
+                } else if (arg1 == 5) {
                     M2C_FIELD(arg0, s32 *, 0xF0) = 5;
                 } else {
                     temp_v0_2 = M2C_FIELD(arg0, s32 *, 0xF0);
                     if (temp_v0_2 == 0xB) {
-                        var_a3 = 0xB;
+                        arg1 = 0xB;
                     } else if (temp_v0_2 == 5) {
-                        var_a3 = 5;
+                        arg1 = 5;
                     }
                 }
             }
         }
     }
-    switch (var_a3) {
+    switch (arg1) {
     case 0:
         temp_v0_3 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, f32), 0x64)(M2C_FIELD(temp_v0_3, s16 *, 0x60) + arg0, arg2);

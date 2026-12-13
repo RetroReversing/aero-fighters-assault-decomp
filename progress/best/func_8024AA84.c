@@ -1,22 +1,22 @@
 s32 func_8024A940();
 s32 func_80246660();
-s32 func_80245710(s32, s32, s32 *);
-extern volatile char D_802872F0;
-extern s32 D_802873F0;
+s32 func_80245710(void *, s32, s32 *);
+extern volatile char gContMotorStartDmaBuffers;
+extern s32 gContPakStatusTable;
 extern s32 data_80287410;
-extern s32 D_80287410;
+extern s32 gContPakSetupFlags;
 s32 func_8024AA84(char arg0, void *arg1, s32 arg2, f32 unused_parameter)
 {
-  s32 sp3C;
-  s32 sp40[7];
-  u8 sp5F;
-  s32 sp60[2];
   s32 *var_a0;
   s32 *var_a0_1;
   s32 *var_v1_3;
   s32 temp_v0;
   s32 var_v0_2;
   s32 var_v1;
+  s32 sp60[2];
+  u8 sp5F;
+  s32 sp40[7];
+  s32 sp3C;
   s32 var_v1_2;
     { long long phantom_wide = arg0; }
   *((s32 *) (((char *) arg1) + 4)) = arg0;
@@ -43,7 +43,7 @@ s32 func_8024AA84(char arg0, void *arg1, s32 arg2, f32 unused_parameter)
   {
     return var_v1_2;
   }
-  temp_v0 = func_80245710(arg2, 0x400, sp40);
+  temp_v0 = func_80245710(arg1, 0x400, sp40);
   var_v1 = temp_v0;
   if (temp_v0 == 2)
   {
@@ -57,8 +57,7 @@ s32 func_8024AA84(char arg0, void *arg1, s32 arg2, f32 unused_parameter)
   {
     return 0xB;
   }
-  var_v1_3 = &D_802873F0;
-  var_a0 = &data_80287410;
+  var_a0 = &data_80287410; var_v1_3 = &gContPakStatusTable;
   __repair_rows:
   {
     var_v1_3 += 1;
@@ -73,13 +72,13 @@ s32 func_8024AA84(char arg0, void *arg1, s32 arg2, f32 unused_parameter)
     *((u8 *) (((char *) var_v1_3) + (-4))) = 0;
   }
 
-  if (var_v1_3 != (&D_80287410))
+  if (var_v1_3 != (&gContPakSetupFlags))
   {
     goto __repair_rows;
   }
   arg2 <<= 6;
   sp3C = arg2;
-  func_8024A940(var_a0, arg2 + (&D_802872F0));
+  func_8024A940(var_a0, arg2 + (&gContMotorStartDmaBuffers));
   func_8024A940();
   return 0;
 }

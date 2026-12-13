@@ -1,5 +1,6 @@
-s32 func_803120FC(void *arg0, s32 arg1)
+s32 func_803120FC(void *arg0, s32 arg1_in)
 {
+  s32 arg1;
   s32 temp_a3;
   s32 temp_a3_2;
   s32 var_a2_2;
@@ -8,6 +9,8 @@ s32 func_803120FC(void *arg0, s32 arg1)
   temp_a3 = *((s32 *) (((char *) arg0) + 0x300));
   var_v1 = 0;
   var_a2_2 = 0;
+  arg1 = arg1_in;
+  arg1_in = 0;
   if (temp_a3 > 0)
   {
     void *var_t0_a1;

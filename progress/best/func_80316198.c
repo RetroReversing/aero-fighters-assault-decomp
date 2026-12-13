@@ -25,19 +25,22 @@ extern s32 D_8032B734;
 s32 func_80316198(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
     s32 arg3_late;
     s32 sp28;
+    s32 sp28_entry;
     f32 var_fv0;
     f32 var_fv1;
     u8 temp_v0;
     u8 temp;
 
     arg3_late = arg3;
-    sp28 = 0;
+    sp28_entry = 0;
     temp = M2C_FIELD(arg0, u8 *, 0xDB8);
     temp_v0 = temp;
     var_fv1 = 0.0f;
     if (temp_v0 != 1) {
-        switch (temp_v0)
+        switch ((u32)temp_v0)
         {
+case 0: break;
+
           case 2:
             switch (arg3) {
             case 2:
@@ -73,12 +76,12 @@ block_14:
     M2C_FIELD(arg0, f32 *, 0x4C) = (f32) (M2C_FIELD(arg0, f32 *, 0x4C) - var_fv1);
     if (M2C_FIELD(arg0, f32 *, 0x4C) < 2.0f) {
         if (M2C_FIELD(arg0, u8 *, 0xDB8) != 4) {
-            M2C_FIELD(arg0, s8 *, 0xDBB) = 1;
+            M2C_FIELD(arg0, u8 *, 0xDBB) = 1;
             M2C_FIELD(arg0, u8 *, 0xDB8) = 4U;
-            M2C_FIELD(arg0, s8 *, 0xDB9) = 1;
+            M2C_FIELD(arg0, u8 *, 0xDB9) = 1;
             M2C_FIELD(arg0, f32 *, 0xDC0) = 4.0f;
             M2C_FIELD(arg0, f32 *, 0xDBC) = 0.0f;
-            func_802D6EA0(arg0 + 0x1A4);
+            do { func_802D6EA0(arg0 + 0x1A4); } while (0);
             M2C_FIELD(arg0, f32 *, 0xDD0) = 0.0f;
             sp28 = M2C_FIELD(arg0, s32 *, 0);
             M2C_FIELD(arg0, s32 *, 0) = 0;

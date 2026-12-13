@@ -1,7 +1,4 @@
-/* Draft from identical target func_802A3870, retargeted and judged independently. */
-/* Draft from identical target func_802A1B60, retargeted and judged independently. */
-/* Draft from identical target func_802A39B0, retargeted and judged independently. */
-/* Draft from identical target func_802A2EB0, retargeted and judged independently. */
+/* Draft from identical target func_802A29C0, retargeted and judged independently. */
 s32 func_80231A24();
 s32 func_80317D90();
 s32 func_802A51EC();
@@ -37,7 +34,7 @@ loop_1:
     if (sp36 != 0) {
         sp38 = *(s32 *)(arg0 + sp37 * 4);
     } else if ((s32) i >= (s32) arg2) {
-        func_80231A24(arg0, D_80324CD0, arg4, *arg1 + 1);
+        func_80231A24(D_80324CD0, arg4, *arg1 + 1);
         *arg3 += 1;
     } else {
         sp2C = (s32 *)(arg0 + i * 4);
@@ -45,7 +42,7 @@ loop_1:
         v = *sp2C;
         sp38 = v;
         if (v == 0) {
-            func_80231A24(D_80324CF0, 4);
+            func_80231A24(D_80324CF0, 4, arg4);
         } else {
             *arg1 += 1;
         }

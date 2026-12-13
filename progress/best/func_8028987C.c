@@ -17,13 +17,15 @@ M2C_UNK func_8031C4E8(void *, M2C_UNK);
 void math_mtx4Identity(f32 *);
 extern s32 D_8032AA74;
 
-void func_8028987C(s8 *arg0, void *arg1) {
+void func_8028987C(s8 *arg0_in, void *arg1) {
+  s8 * arg0;
     f32 __repair_pin_0 = 0.25f;
     M2C_UNK sp54[17];
     s32 var_s0;
     s8 *var_s1;
 s8 *__repair_phase_var_s1;
     s8 *var_s2;
+  arg0 = arg0_in;
 
     M2C_FIELD(arg0, s32 *, 0x1894) = (s32) D_8032AA74;
     M2C_FIELD(arg0, f32 *, 0x1888) = 0.0f;
@@ -38,13 +40,16 @@ s8 *__repair_phase_var_s1;
     var_s2 = arg0;
     var_s1 = arg0;
     do {
+        f32 temp;
         M2C_FIELD((M2C_FIELD(var_s2, void **, 0xE48)), M2C_UNK (**)(void *, f32), 0x1C)(M2C_FIELD((M2C_FIELD(var_s2, void **, 0xE48)), s16 *, 0x18) + var_s2 + 0xD98, (__repair_pin_0 = 0.25f) + ((f32) var_s0 * 0.125f));
+        temp = *(f32 *)&sp54[13];
+        __repair_pin_0 = temp;
         var_s0 += 1;
         var_s2 += 0x1DC;
         var_s1 += 0xC;
-        M2C_FIELD(var_s1, f32 *, 0x1808) = *(f32 *)&sp54[13];
         M2C_FIELD(var_s1, f32 *, 0x180C) = *(f32 *)&sp54[14];
         M2C_FIELD(var_s1, f32 *, 0x1804) = *(f32 *)&sp54[12];
+        M2C_FIELD(var_s1, f32 *, 0x1808) = __repair_pin_0;
     } while (var_s0 < 5);
     M2C_FIELD((M2C_FIELD(arg0, void **, 0xD58)), M2C_UNK (**)(void *, f32), 0x1C)(M2C_FIELD((M2C_FIELD(arg0, void **, 0xD58)), s16 *, 0x18) + arg0 + 0xCA8, 0.0f);
     copy_matrix(arg0 + 0xCAC, sp54);

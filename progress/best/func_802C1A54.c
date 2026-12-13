@@ -28,28 +28,29 @@ s32 func_802C5150();
 extern f32 D_80341AE8;
 
 void func_802C1A54(void *arg0, f32 arg1, s32 arg2) {
-    s32 sp48;
     void *sp3C;
-    void *temp_v0;
     void *sp40;
     void *sp44;
+    f32 k_7p0;
+    f32 sp48[12];
 
-    func_802C5150(arg0, &sp48);
+    func_802C5150(arg0, sp48);
     func_8022A0D0(&sp48, 0.0f, -18.0f, -0.5f);
     sp44 = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, 2.0f, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
     func_8022A0D0(&sp48, 1.0f, 0.0f, 1.0f);
     sp40 = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, 1.5f, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
     func_8022A0D0(&sp48, -1.5f, 0.0f, -1.5f);
-    temp_v0 = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, D_80341AE8, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
-    sp3C = temp_v0;
-    if ((sp44 != NULL) && (sp40 != NULL) && (temp_v0 != NULL)) {
+    
+    sp3C = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, D_80341AE8, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
+    if ((sp44 != NULL) && (sp40 != NULL) && (sp3C != NULL)) {
         func_8029583C(sp44, 0x1A7, 0);
         func_8029583C(sp40, 0x1CC, 0);
         func_8029583C(sp3C, 0x1CC, 0);
         func_80295804(sp44, 0.0f);
         func_80295804(sp40, 0.0f);
         func_80295804(sp3C, 0.0f);
-        func_802957F8(sp44, 7.0f);
+        k_7p0 = 7.0f;
+        func_802957F8(sp44, k_7p0);
         func_802957F8(sp40, 3.0f);
         func_802957F8(sp3C, 4.0f);
     }

@@ -222,7 +222,8 @@ block_37:
             M2C_FIELD(arg0, f32 *, 0x128) = (f32) (M2C_FIELD(arg0, f32 *, 0x128) - arg2);
         } else {
             var_ft0 = M2C_FIELD(arg0, f32 *, 0x110);
-            goto block_37;
+            M2C_FIELD(arg0, f32 *, 0x64) = var_ft0;
+              break;
         }
         break;
     }

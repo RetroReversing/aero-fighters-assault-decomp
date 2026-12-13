@@ -31,8 +31,7 @@ void func_80309964(void)
     if (once_0 < 0xF) {
 s32 __repair_branch_sp30_0;
 
-        __repair_branch_sp30_0 = func_802AEDD4(D_8032AA74, 1);
-        sp24 = func_80318348(func_802AEDD4(D_8032AA74, 1));
+        __repair_branch_sp30_0 = func_802AEDD4(D_8032AA74, 1); sp24 = func_80318348(func_802AEDD4(D_8032AA74, 1));
         fv1 = ((func_80318340(__repair_branch_sp30_0) / sp24) - D_803465C4);
         fv1 *= D_803465C8;
     } else {

@@ -15,6 +15,7 @@ void func_802C9E90(void *arg0_in)
   s32 var_v1;
   s32 var_t0;
   void *var_a3;
+  s32 temp2;
   arg0 = arg0_in;
   arg0 = 0;
   *((s8 *) (((char *) arg0) + 0x18)) = 3;
@@ -54,7 +55,8 @@ void func_802C9E90(void *arg0_in)
     temp_a1 = temp;
     if (temp_a1 == 0)
     {
-      var_v1 = *((s32 *) (((s8 *) D_8032AA94) + var_a2));
+      temp2 = *((s32 *) (((s8 *) D_8032AA94) + var_a2));
+      var_v1 = temp2;
     }
     else
       if (temp_a1 == 1)
@@ -81,9 +83,9 @@ void func_802C9E90(void *arg0_in)
       {
         goto loop_7;
       }
-        var_v0 += 1;
-    }
+        }
     var_a2 += 4;
+    var_v0 += 1;
     var_a3 = ((unsigned char *) var_a3) + 4;
   }
   while (var_v0 != 0xD);

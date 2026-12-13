@@ -1,28 +1,30 @@
 s32 func_802096F4(f32, f32, f32, f32 *, f32 *, f32 *);
 s32 func_80209914(f32, f32, f32, f32 *, f32 *, f32 *);
 
-void func_80211204(u8 * arg0_in, s32 arg1_in, f32 arg2_in, f32 arg3_in, f32 arg4)
+void func_80211204(u8 * arg0_in, s32 arg1_in, f32 arg2_in, f32 arg3_in, f32 arg4_in)
 {
+  f32 arg4;
     u8 * arg0;
     s32 arg1;
     f32 arg2;
     f32 arg3;
-    f32 sp8C;
-    f32 sp88;
-    f32 sp84;
-    f32 sp74;
-    f32 sp70;
     f32 sp6C;
+    f32 sp70;
+    f32 sp74;
+    f32 sp84;
+    f32 sp88;
+    f32 sp8C;
     f32 fa0;
     f32 fa1;
     f32 fv0;
     s32 i;
     u8 *p;
     arg0 = arg0_in;
-    arg1 = arg1_in;
+  arg4 = arg4_in;
     arg2 = arg2_in;
     arg3 = arg3_in;
 
+    arg1 = arg1_in;
     if (arg1 > 0) {
         i = 0;
         do {

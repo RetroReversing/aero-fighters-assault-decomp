@@ -4,12 +4,11 @@ f32 func_802F91CC(s32, s16, s16, void *);
 extern s32 D_80328E04;
 
 f32 func_802FA2B8(u8 *arg0, s16 arg1, f32 unused_parameter) {
-    u8 *v1;
     s32 i;
     s16 a2;
     f32 sp1C;
 
-    v1 = arg0;
+    { u8 *v1; v1 = arg0;
     a2 = -1;
     i = 0;
 loop_1:
@@ -28,4 +27,4 @@ loop_1:
     }
     sp1C = func_802F91CC(*(s32 *)(arg0 + a2 * 4), arg1, a2, arg0);
     return (f32)(func_80207130(0) - (f64)sp1C);
-}
+} }

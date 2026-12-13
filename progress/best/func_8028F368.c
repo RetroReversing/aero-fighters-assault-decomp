@@ -77,8 +77,9 @@ f32 __repair_phase_sp48;                                       /* compiler-manag
     func_8021F4E4();
     temp_fa0 = (f32) 0x58;
     temp_fv0 = (f32) 0x82;
-    do { __repair_phase_sp50 = temp_fa0; } while (0);
+    __repair_phase_sp50 = temp_fa0;
     temp_ft4 = temp_fa0 - 24.0f;
+    do { } while (0);
     sp5C = temp_fv0;
     temp_fv1 = temp_fv0 - 24.0f;
     __repair_phase_sp4C = temp_ft4;
@@ -87,7 +88,7 @@ f32 __repair_phase_sp48;                                       /* compiler-manag
     temp_ft2 = (s32) temp_fv1;
     sp40 = temp_ft5;
     sp54 = temp_ft2;
-    func_8021F35C(temp_ft2, temp_ft5, 0, 0, 0, 0xFF, 0, 0, sp6C[3]);
+    do { func_8021F35C(temp_ft2, temp_ft5, 0, 0, 0, 0xFF, 0, 0, sp6C[3]); } while (0);
     temp_fv1_2 = 24.0f + temp_fv0;
     temp_ft1 = (s32) temp_fv1_2;
     __repair_phase_sp48 = temp_fv1_2;
@@ -151,8 +152,10 @@ f32 __repair_phase_sp48;                                       /* compiler-manag
     func_8021F35C(temp_a0, temp_a1, 0, -0x400, -0x400, 0xFF, 0, 0, temp_ft5_3);
     temp_a0_2 = temp_ft0_2 + 0x82;
     sp4C = temp_a0_2;
+    temp_s0 = __repair_phase_sp58;
     func_8021F35C(temp_a0_2, temp_a1, 0, 0x400, -0x400, 0xFF, 0, 0, __repair_phase_sp54);
-    temp_s0 = __repair_phase_sp58 + 0x58;
+    temp_s0 += 44;
+    temp_s0 += 44;
     func_8021F35C(temp_a0_2, temp_s0, 0, 0x400, 0x400, 0xFF, 0, 0, __repair_phase_sp54);
     func_8021F35C(temp_a0, temp_s0, 0, -0x400, 0x400, 0xFF, 0, 0, __repair_phase_sp54);
     func_8021FCD0();

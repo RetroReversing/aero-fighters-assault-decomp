@@ -1,23 +1,27 @@
 s32 func_80231A24();
-extern void *D_8024E710;
-extern char D_80253528[];
-extern char D_8025354C[];
+extern void *gChanState;
+extern char sUvEnvNotInDatasetMsgAlt[];
+extern char sUvEnvUnknownPropertyMsgAlt[];
 
 #define VA_NEXT(ap, T) ((ap) = ((ap) + 3) & ~3, (ap) += 4, *(T *)((ap) - 4))
 
 void func_8021D228(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
+    s32 arg1_entry = arg1;
+    u32 arg0_entry = arg0;
     u32 ap;
     u8 *s1;
     u32 type;
     f32 zero;
     f32 val;
+    s8 **temp;
 
     zero = 0.0f;
-    s1 = *(s8 **)(*(s32 *)((s8 *)D_8024E710 + 0x14) + arg0 * 4);
-    ap = (u32)&arg1;
+    temp = (s8 **)(*(s32 *)((s8 *)gChanState + 0x14) + arg0_entry * 4);
+    s1 = *temp;
+    ap = (u32)&arg1_entry;
     if (s1 == NULL) {
-        func_80231A24(D_80253528, arg0);
+        func_80231A24(sUvEnvNotInDatasetMsgAlt, arg0_entry);
         return;
     }
     for (;;) {
@@ -39,7 +43,7 @@ void func_8021D228(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
             *(u8 *)VA_NEXT(ap, u32) = s1[9];
             *(u8 *)VA_NEXT(ap, u32) = s1[10];
             *(u8 *)VA_NEXT(ap, u32) = s1[11];
-            break;
+            return;
         case 1:
             *(u8 *)VA_NEXT(ap, u32) = s1[4];
             *(u8 *)VA_NEXT(ap, u32) = s1[5];
@@ -54,7 +58,7 @@ void func_8021D228(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
             break;
         case 0:
         default:
-            func_80231A24(D_8025354C, type);
+            func_80231A24(sUvEnvUnknownPropertyMsgAlt, type);
             break;
         }
     }

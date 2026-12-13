@@ -1,43 +1,45 @@
-s32 func_8022B780(s32, s32, s32);
+void func_8022B780(s32, s32, s32);
 s32 func_8022BA58(volatile unsigned short);
-extern u16 D_8024E874;
-extern s32 D_80271B50;
-extern s32 D_80271B58;
-extern u16 D_80271B5C;
-extern s16 D_80271B5E;
-extern s16 D_80271B66;
-extern s16 D_80271B68;
+extern u16 gActiveBufferIdx;
+extern s32 gGeomVtxRecBufs;
+extern s32 gGeomVtxRecBuf;
+extern u16 gGeomVtxBufIdx;
+extern s16 gRecordCursor;
+extern s16 gRecordRangeStart;
+extern s16 gRecordRangeEnd;
 extern f32 D_80271B6C;
 extern f32 D_80271B70;
 extern s8 D_80271B78;
-extern s32 D_80280BC0;
+extern s32 gPoolConfig;
 void func_8021F1B0(void)
 {
-  s32 __repair_operand;
+  
   int __repair_constant = 0xFF;
   s32 temp_t6;
   s32 temp_t8;
   s32 var_a0;
   void *temp_v0;
   void *temp_v0_2;
-  *((s32 *) (((char *) (&D_80271B50)) + 0)) = func_8022BA58((*((u16 *) (((char *) (&D_80280BC0)) + 0x24))) * 0x10);
-  *((s32 *) (((char *) (&D_80271B50)) + 4)) = func_8022BA58((*((u16 *) (((char *) (&D_80280BC0)) + 0x24))) * 0x10);
-  func_8022B780(*((s32 *) (((char *) (&D_80271B50)) + 0)), 0, (*((u16 *) (((char *) (&D_80280BC0)) + 0x24))) * 0x10);
-  func_8022B780(*((s32 *) (((char *) (&D_80271B50)) + 4)), 0, (*((u16 *) (((char *) (&D_80280BC0)) + 0x24))) * 0x10);
-  D_80271B5C = D_8024E874;
+  s32 old;
+  *((s32 *) (((char *) (&gGeomVtxRecBufs)) + 0)) = func_8022BA58((*((u16 *) (((char *) (&gPoolConfig)) + 0x24))) * 0x10);
+  *((s32 *) (((char *) (&gGeomVtxRecBufs)) + 4)) = func_8022BA58((*((u16 *) (((char *) (&gPoolConfig)) + 0x24))) * 0x10);
+  func_8022B780(*((s32 *) (((char *) (&gGeomVtxRecBufs)) + 0)), 0, (*((u16 *) (((char *) (&gPoolConfig)) + 0x24))) * 0x10);
+  func_8022B780(*((s32 *) (((char *) (&gGeomVtxRecBufs)) + 4)), 0, (*((u16 *) (((char *) (&gPoolConfig)) + 0x24))) * 0x10);
+  gGeomVtxBufIdx = gActiveBufferIdx;
   var_a0 = 0;
-  D_80271B58 = *((&D_80271B50) + ((s16) D_80271B5C));
-  if (((s32) ((unsigned long long) (*((u16 *) (((char *) (&D_80280BC0)) + 0x24))))) > 0)
+  gGeomVtxRecBuf = *((&gGeomVtxRecBufs) + ((s16) gGeomVtxBufIdx));
+  if (((s32) ((unsigned long long) (*((u16 *) (((char *) (&gPoolConfig)) + 0x24))))) > 0)
   {
     do
     {
       temp_t6 = var_a0 * 0x10;
       do
       {
-        var_a0 += 1;
+        do { old = var_a0; } while (0);
+        var_a0 = old + 1;
       }
       while (0);
-      temp_v0 = (*((s32 *) (((char *) (&D_80271B50)) + 0))) + temp_t6;
+      temp_v0 = (*((s32 *) (((char *) (&gGeomVtxRecBufs)) + 0))) + temp_t6;
       *((s16 *) (((char *) temp_v0) + 0)) = 0;
       *((s16 *) (((char *) temp_v0) + 2)) = 0;
       *((s16 *) (((char *) temp_v0) + 4)) = 0;
@@ -49,16 +51,16 @@ void func_8021F1B0(void)
       *((s8 *) (((char *) temp_v0) + 0xE)) = __repair_constant;
       *((s8 *) (((char *) temp_v0) + 0xF)) = __repair_constant;
     }
-    while (var_a0 < ((s32) (*((u16 *) (((char *) (&D_80280BC0)) + 0x24)))));
+    while (var_a0 < ((s32) (*((u16 *) (((char *) (&gPoolConfig)) + 0x24)))));
     var_a0 = 0;
   }
-  if (((s32) (*((u16 *) (((char *) (&D_80280BC0)) + 0x24)))) > 0)
+  if (((s32) (*((u16 *) (((char *) (&gPoolConfig)) + 0x24)))) > 0)
   {
     do
     {
       var_a0 += 1;
-      __repair_operand = *((s32 *) (((char *) (&D_80271B50)) + 4));
-      temp_v0_2 = __repair_operand + (var_a0 * 0x10);
+      temp_t6 = *((s32 *) (((char *) (&gGeomVtxRecBufs)) + 4));
+      temp_v0_2 = temp_t6 + (var_a0 * 0x10);
       *((s16 *) (((char *) temp_v0_2) + 0)) = 0;
       *((s16 *) (((char *) temp_v0_2) + 2)) = 0;
       *((s16 *) (((char *) temp_v0_2) + 4)) = 0;
@@ -68,13 +70,13 @@ void func_8021F1B0(void)
       *((s8 *) (((char *) temp_v0_2) + 0xC)) = __repair_constant;
       *((s8 *) (((char *) temp_v0_2) + 0xD)) = __repair_constant;
       *((u8 *) (((char *) temp_v0_2) + 0xE)) = 0xFF;
-      *((s8 *) (((char *) temp_v0_2) + 0xF)) = 0xFF;
+      *((u8 *) (((char *) temp_v0_2) + 0xF)) = 0xFF;
     }
-    while (var_a0 < ((s32) (*((u16 *) (((char *) (&D_80280BC0)) + 0x24)))));
+    while (var_a0 < ((s32) (*((u16 *) (((char *) (&gPoolConfig)) + 0x24)))));
   }
-  D_80271B5E = 0;
-  D_80271B68 = -1;
-  D_80271B66 = D_80271B68;
+  gRecordCursor = 0;
+  gRecordRangeEnd = -1;
+  gRecordRangeStart = gRecordRangeEnd;
   D_80271B6C = 1.0f;
   D_80271B70 = 1.0f;
   D_80271B78 = 0;

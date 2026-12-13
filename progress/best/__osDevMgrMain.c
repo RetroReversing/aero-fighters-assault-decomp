@@ -23,23 +23,30 @@ void __osDevMgrMain(void *arg0) {
     void *sp38;
     void *sp34;
     s32 sp30;
+    s32 sp30_1;
+    s32 sp30_2;
+    s32 sp30_3;
+    s32 sp30_4;
+    s32 sp30_5;
+    s32 sp30_6;
     void *sp2C;
     s32 sp28;
     void *sp24;
     void *sp20;
-    s32 temp_t1;
     u16 temp_t8;
     u8 *temp_t4;
     void *temp_t9;
+    s32 *temp;
 
     sp28 = 0;
     sp3C = NULL;
     sp30 = 0;
     sp2C = arg0;
 loop_1:
-    osRecvMesg((*(s32 *)((s8 *)sp2C + 8)), &sp3C, 1);
+    temp = (s32 *)((s8 *)sp2C + 8);
+    osRecvMesg((*temp), &sp3C, 1);
     temp_t9 = (*(s32 **)((s8 *)sp3C + 0x14));
-    if ((temp_t9 != NULL) && ((*(u8 *)((s8 *)temp_t9 + 4)) == 2) && ((temp_t1 = (*(s32 *)((s8 *)temp_t9 + 0x14)), (temp_t1 == 0)) || (temp_t1 == 1))) {
+    if ((temp_t9 != NULL) && ((*(u8 *)((s8 *)temp_t9 + 4)) == 2) && ((sp28 = (*(s32 *)((s8 *)temp_t9 + 0x14)), (sp28 == 0)) || (sp28 == 1))) {
         { void *m = sp3C;
         temp_t4 = (*(s32 **)((s8 *)m + 0x14)) + 0x14;
         sp20 = temp_t4;
@@ -51,7 +58,7 @@ loop_1:
         if (((*(u16 *)((s8 *)sp20 + 4)) == 2) && ((*(s32 *)((s8 *)(*(s32 **)((s8 *)sp3C + 0x14)) + 0x14)) == 0)) {
             sp28 = 1;
         } else {
-            sp28 = 0;
+            sp28 -= 1;
         }
         osRecvMesg((*(s32 *)((s8 *)sp2C + 0x10)), &sp34, 1);
         func_8024A840(0x100401);
@@ -74,26 +81,26 @@ loop_12:
     switch (temp_t8) {
     case 11:
         osRecvMesg((*(s32 *)((s8 *)sp2C + 0x10)), &sp34, 1);
-        sp30 = (*(s32 (**)(s32, s32, s32, s32))((s8 *)sp2C + 0x14))(0, (*(s32 *)((s8 *)sp3C + 0xC)), (*(s32 *)((s8 *)sp3C + 8)), (*(s32 *)((s8 *)sp3C + 0x10)));
+        sp30_1 = (*(s32 (**)(s32, s32, s32, s32))((s8 *)sp2C + 0x14))(0, (*(s32 *)((s8 *)sp3C + 0xC)), (*(s32 *)((s8 *)sp3C + 8)), (*(s32 *)((s8 *)sp3C + 0x10)));
         break;
     case 12:
         osRecvMesg((*(s32 *)((s8 *)sp2C + 0x10)), &sp34, 1);
-        sp30 = (*(s32 (**)(s32, s32, s32, s32))((s8 *)sp2C + 0x14))(1, (*(s32 *)((s8 *)sp3C + 0xC)), (*(s32 *)((s8 *)sp3C + 8)), (*(s32 *)((s8 *)sp3C + 0x10)));
+        sp30_2 = (*(s32 (**)(s32, s32, s32, s32))((s8 *)sp2C + 0x14))(1, (*(s32 *)((s8 *)sp3C + 0xC)), (*(s32 *)((s8 *)sp3C + 8)), (*(s32 *)((s8 *)sp3C + 0x10)));
         return;
     case 15:
         osRecvMesg((*(s32 *)((s8 *)sp2C + 0x10)), &sp34, 1);
-        sp30 = (*(s32 (**)(void *, s32, s32, s32, s32))((s8 *)sp2C + 0x18))((*(s32 **)((s8 *)sp3C + 0x14)), 0, (*(s32 *)((s8 *)sp3C + 0xC)), (*(s32 *)((s8 *)sp3C + 8)), (*(s32 *)((s8 *)sp3C + 0x10)));
+        sp30_3 = (*(s32 (**)(void *, s32, s32, s32, s32))((s8 *)sp2C + 0x18))((*(s32 **)((s8 *)sp3C + 0x14)), 0, (*(s32 *)((s8 *)sp3C + 0xC)), (*(s32 *)((s8 *)sp3C + 8)), (*(s32 *)((s8 *)sp3C + 0x10)));
         return;
     case 16:
         osRecvMesg((*(s32 *)((s8 *)sp2C + 0x10)), &sp34, 1);
-        sp30 = (*(s32 (**)(void *, s32, s32, s32, s32))((s8 *)sp2C + 0x18))((*(s32 **)((s8 *)sp3C + 0x14)), 1, (*(s32 *)((s8 *)sp3C + 0xC)), (*(s32 *)((s8 *)sp3C + 8)), (*(s32 *)((s8 *)sp3C + 0x10)));
+        sp30_4 = (*(s32 (**)(void *, s32, s32, s32, s32))((s8 *)sp2C + 0x18))((*(s32 **)((s8 *)sp3C + 0x14)), 1, (*(s32 *)((s8 *)sp3C + 0xC)), (*(s32 *)((s8 *)sp3C + 8)), (*(s32 *)((s8 *)sp3C + 0x10)));
         return;
     case 10:
         osSendMesg((*(s32 *)((s8 *)sp3C + 4)), sp3C, 0);
-        sp30 = -1;
+        sp30_5 = -1;
         return;
     default:
-        sp30 = -1;
+        sp30_6 = -1;
         return;
     }
     if (sp30 != 0) {

@@ -62,7 +62,6 @@ void func_802BA8A4(void **arg0, s32 arg1_in_in, s32 arg2_in, s32 arg3, s32 arg4,
     temp_fv1 = (f32) arg1;
     sp54 = temp_fv1;
     sp4C = temp_a1;
-    sp50 = temp_ft1;
     temp_ft1 = (s32) (temp_fv1 - temp_fv0);
     func_8021F35C(temp_ft1, temp_a1, 0, 0, 0, arg7, arg8, arg9, arg10);
     temp_a3 = var_v0 << 5;

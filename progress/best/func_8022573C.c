@@ -1,4 +1,3 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,41 +14,20 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-M2C_UNK func_80225424();    /* extern */
-M2C_UNK func_8022B460(u16 *, s32, s32);             /* extern */
-u16 *func_8022B948(s32, M2C_UNK);                   /* extern */
-s32 func_80231C58();   /* extern */
-extern f32 D_80253D38;
-extern u8 D_80275A28[];
-extern u32 D_80275A2C;
-extern M2C_UNK D_80280BE8;
-extern M2C_UNK D_80280C04;
+s32 func_80225424();
+s32 func_8022B460();
+u16 *func_8022B948();
+s32 func_80231C58();
+extern f32 sColorByteToFloatScale;
+extern u8 gMaterialTable[];
+extern u32 gMaterialCount;
+extern char gObjNdPartsLimit[];
+extern char gMaterialTotalCount[];
 
 u16 *func_8022573C(s32 arg0) {
     s32 unksp91;
-    u16 *spF4;
-    u16 *spEC;
-    u16 *spE4;
-    u16 *spD8;
-    s32 spD0 ;
-    s32 spCC ;
-    s32 spC8 ;
-    s32 sp98[3];
-    u16 sp93;
-    u16 sp92;
-    u16 sp90;
-    u8 sp8F;
-    u16 sp8C;
-    u16 sp8A;
-    u16 sp88;
-    u16 *sp70;
-    u16 *sp6C;
-    u16 *sp68;
-    u16 *sp64;
-    u16 *sp60;
-    u16 *sp5C;
-    u16 *sp58;
     f32 temp_fs0;
     s16 var_s0;
     char temp_a0;
@@ -57,25 +35,47 @@ u16 *func_8022573C(s32 arg0) {
     s32 temp_t3;
     s32 temp_t7;
     s32 temp_v0_5;
+    u16 *spF4;
     s32 temp_v0_7;
+    u16 *spEC;
     u16 *temp_s1;
+    u16 *spE4;
     u16 *temp_v0;
     u16 *temp_v0_10;
+    u16 *spD8;
     u16 *temp_v0_2;
+    s32 spD0 ;
+    s32 spCC ;
+    s32 spC8 ;
     u16 *temp_v0_3;
     u16 *temp_v0_4;
     u16 *temp_v0_6;
     u16 *temp_v0_9;
-    u16 *var_s5;
+    char *var_s5;
     u16 *var_v1;
     u8 *temp_s0;
     void *temp_v0_8;
-    void *temp_v1;
+    
+    s32 sp98[3];
+    u32 sp93;
+    u16 sp92;
+    u16 sp90;
+    u8 sp8F;
+    u16 sp8C;
+    u16 sp8A;
+    u16 sp88;
     void *temp_v1_2;
     void *temp_v1_3;
-    u8 *var_v0;
+    char *var_v0;
     int temp;
     int temp2;
+    u16 *sp70;
+    u16 *sp6C;
+    u16 *sp68;
+    u16 *sp64;
+    u16 *sp60;
+    u16 *sp5C;
+    u16 *sp58;
 
     func_80225424(&sp8C, &arg0, 2);
     func_80225424(&sp92, &arg0, 1);
@@ -94,13 +94,13 @@ u16 *func_8022573C(s32 arg0) {
         sp70 = temp_v0_3;
         sp98[2] = 0;
         spEC = temp_v0_3;
-        temp_fs0 = D_80253D38;
+        temp_fs0 = sColorByteToFloatScale;
         do {
             temp_s0 = (void *) (((sp98[2] * 8)) + (s32) spEC);
             sp98[1] = 0;
-            func_80225424(temp_s0 + 4, &arg0, 1, spEC);
+            func_80225424(temp_s0 + 4, &arg0, 1);
             func_80225424(temp_s0 + 5, &arg0, 1);
-            func_80231C58(M2C_FIELD(sp70, u8 *, 4), "OBJ_NDPARTS", &D_80280BE8);
+            func_80231C58(M2C_FIELD(sp70, u8 *, 4), "OBJ_NDPARTS", gObjNdPartsLimit);
             temp_v0_4 = func_8022B948(M2C_FIELD(sp70, u8 *, 4) * 0x24, 4);
             var_v1 = temp_v0_4;
             if ((s32) M2C_FIELD(sp70, u8 *, 4) > 0) {
@@ -135,19 +135,19 @@ u16 *func_8022573C(s32 arg0) {
                             func_80225424(&spCC, &arg0, 4);
                             func_80225424(&spC8, &arg0, 4);
                             if (M2C_FIELD(var_s5, s32 *, 0) & 0x40000) {
-                                if ((*(u32 *)((s8 *)D_80275A28 + 0x4)) > 0) {
-                                    var_v0 = D_80275A28;
+                                if ((*(u32 *)((s8 *)gMaterialTable + 0x4)) > 0) {
+                                    var_v0 = gMaterialTable;
 loop_8:
                                     if (((s32) spD0 != M2C_FIELD(var_v0, s32 *, 0x2C)) || ((s32) spCC != M2C_FIELD(var_v0, s32 *, 0x28)) || ((s32) spC8 != M2C_FIELD(var_v0, s32 *, 0x24))) {
                                         var_s0 += 1;
                                         var_v0 += 0x30;
-                                        if (var_s0 < (*(u32 *)((s8 *)D_80275A28 + 0x4))) {
+                                        if (var_s0 < (*(u32 *)((s8 *)gMaterialTable + 0x4))) {
                                             goto loop_8;
                                         }
                                     }
                                 }
-                                if (var_s0 == (*(u32 *)((s8 *)D_80275A28 + 0x4))) {
-                                    temp_a0 = ((*(u32 *)((s8 *)D_80275A28 + 0x4)) * 0x30); temp_v0_8 = temp_a0 + D_80275A28;
+                                if (var_s0 == (*(u32 *)((s8 *)gMaterialTable + 0x4))) {
+                                    temp_a0 = ((*(u32 *)((s8 *)gMaterialTable + 0x4)) * 0x30); temp_v0_8 = temp_a0 + gMaterialTable;
                                     M2C_FIELD(temp_v0_8, s32 *, 0x2C) = (s32) spD0;
                                     M2C_FIELD(temp_v0_8, s32 *, 0x28) = (s32) spCC;
                                     M2C_FIELD(temp_v0_8, s32 *, 0x24) = (s32) spC8;
@@ -161,10 +161,10 @@ loop_8:
                                     M2C_FIELD(temp_v0_8, f32 *, 0) = (f32) ((f32) ((temp_a3 >> 0x18) & 0xFF) * temp_fs0);
                                     M2C_FIELD(temp_v0_8, f32 *, 4) = (f32) ((f32) ((temp_a3 >> 0x10) & 0xFF) * temp_fs0);
                                     M2C_FIELD(temp_v0_8, f32 *, 8) = (f32) ((f32) ((temp_a3 >> 8) & 0xFF) * temp_fs0);
-                                    temp_a0 = (*(u32 *)((s8 *)D_80275A28 + 0x4)) + 1;
-                                    (*(u32 *)((s8 *)D_80275A28 + 0x4)) = temp_a0;
-                                    if (func_80231C58((u8) temp_a0, "MTRL_NMTRLS", &D_80280C04, temp_a3) != 0) {
-                                        (*(u32 *)((s8 *)D_80275A28 + 0x4)) -= 1;
+                                    temp_a0 = (*(u32 *)((s8 *)gMaterialTable + 0x4)) + 1;
+                                    (*(u32 *)((s8 *)gMaterialTable + 0x4)) = temp_a0;
+                                    if (func_80231C58((u8) temp_a0, "MTRL_NMTRLS", gMaterialTotalCount, temp_a3) != 0) {
+                                        (*(u32 *)((s8 *)gMaterialTable + 0x4)) -= 1;
                                     }
                                 }
                                 M2C_FIELD(var_s5, s16 *, 8) = var_s0;
@@ -182,14 +182,14 @@ loop_8:
                                 do {
                                     func_80225424(&sp88, &arg0, 2);
                                     if (sp88 & 0x4000) {
-                                        temp_v1 = (void *) (((var_s0 * 8)) + (s32) temp_v0_9);
+                                        { void *temp_v1; temp_v1 = (void *) (((var_s0 * 8)) + (s32) temp_v0_9);
                                         M2C_FIELD(temp_v1, s32 *, 0) = 0xBF000000;
-                                        M2C_FIELD(temp_v1, s32 *, 4) = (s32) ((((((s32) (sp88 & 0xF00) >> 8) * 0xA) & 0xFF) << 0x10) | (((((s32) (sp88 & 0xF0) >> 4) * 0xA) & 0xFF) << 8) | (((sp88 & 0xF) * 0xA) & 0xFF));
+                                        M2C_FIELD(temp_v1, s32 *, 4) = (s32) ((((((s32) (sp88 & 0xF00) >> 8) * 0xA) & 0xFF) << 0x10) | (((((s32) (sp88 & 0xF0) >> 4) * 0xA) & 0xFF) << 8) | (((sp88 & 0xF) * 0xA) & 0xFF)); }
                                     } else {
                                         func_80225424(&unksp91, &arg0, 1);
                                         temp_t7 = (s32) (unksp91 & 0xF0) >> 4;
                                         temp_v1_2 = (void *) (((var_s0 * 8)) + (s32) temp_v0_9);
-                                        M2C_FIELD(temp_v1_2, M2C_UNK **, 4) = (void *) (((sp88 & 0x3FFF) * 0x10) + spF4 + 0x80000000);
+                                        M2C_FIELD(temp_v1_2, s32 **, 4) = (void *) (((sp88 & 0x3FFF) * 0x10) + spF4 + 0x80000000);
                                         M2C_FIELD(temp_v1_2, s32 *, 0) = (s32) (((((temp_t7 * 0x10) | (unksp91 & 0xF)) & 0xFF) << 0x10) | 0x04000000 | (((temp_t7 * 0x10) + 0x10) & 0xFFFF));
                                     }
                                     var_s0 += 1;

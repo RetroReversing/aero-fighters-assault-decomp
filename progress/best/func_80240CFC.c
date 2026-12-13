@@ -18,23 +18,24 @@ s32 alSynStopVoice(s32, s32 *);             /* extern */
 s32 func_8024023C(s16 *, void *);               /* extern */
 s32 func_802404DC(s16 *);                       /* extern */
 s32 func_80249284(s32 *, s16 *);            /* extern */
-extern f32 D_80255928[];
+extern f32 gScaleF32_500000[];
 
-void func_80240CFC(void *arg0_in) {
+void func_80240CFC(void *arg0_in, f32 unused_parameter) {
+  s32 sentinel_const0 = 1;
+  s32 sentinel_const1 = 1;
   s32 var_s5_b1;
     s32 __repair_unused_frame_0;
-  void * arg0;
     u8 __repair_narrow_0;
-    s32 *temp_s1_3_22;
-s32 *__repair_phase_temp_s1_3_22;
+    s16 spBC;
+s32 *temp_s1_3_22;
     
     
     u32 sp4C;
     s16 *sp50;
     s16 sp88;
     f32 spA8;
-    s16 spBC;
-    s32 *spC0;
+  void * arg0;
+    
     s32 *temp_a0;
     s32 *temp_a1;
     
@@ -64,7 +65,7 @@ s32 __repair_phase_temp_v0;
 
     sp50 = (unsigned char *) arg0 + 0x38;
     var_s5 = (unsigned char *) arg0 + 0x48;
-    loop_goto_1:
+    { s32 *__repair_phase_temp_s1_3_22; loop_goto_1:
     {
         switch (((*(u16 *)((char *)(arg0) + 0x38)))) {                          /* switch 1 */
         case 0:                                     /* switch 1 */
@@ -125,9 +126,9 @@ case 0: break;
             (*(s8 *)((char *)(temp_s1_3_22) + 0x36)) = (s8) (u32) spA8;
             temp_s1_2 = (void *) (*(s32 *)((char *)(temp_s1_3_22) + 0x24)); temp_s0_4 = (void *) (*(s32 *)((char *)(arg0) + 0x1C)); temp_s3 = (u32) temp_s1_2 - (u32) temp_s0_4;
             temp_v0 = (s16)(__vsVol(temp_s1_3_22, arg0));
-            alSynSetVol((*(s32 *)((char *)(arg0) + 0x14)), temp_s1_3_22 + 1, temp_v0, (temp_s3 >= 0) ? (s32) (temp_s3) : (s32) (0x3E8));
+            alSynSetVol((*(s32 *)((char *)(arg0) + 0x14)), (s32 *) ((s8 *) temp_s1_3_22 + 1), temp_v0, (temp_s3 >= 0) ? (s32) (temp_s3) : (s32) (0x3E8));
             spBC = 0x16;
-            spC0 = temp_s1_3_22;
+            __repair_phase_temp_s1_3_22 = temp_s1_3_22;
             temp_s3 = var_s5_b1;
             alEvtqPostEvent(var_s5, &spBC, sp4C);
             break;
@@ -137,9 +138,9 @@ case 0: break;
             temp_s0_3 = (*(u8 *)((char *)(arg0) + 0x44));
             temp_v0 = (*(s32 (**)(s32, f32 *))((char *)(arg0) + 0x74))(sp4C, &spA8);
             (*(f32 *)((char *)(temp_s1_3_22) + 0x2C)) = spA8;
-            alSynSetPitch((*(s32 *)((char *)(arg0) + 0x14)), temp_s1_3_22 + 1, (*(f32 *)((char *)(((*(s32 *)((char *)(arg0) + 0x60)) + (temp_s0_3 * 0x10))) + 0xC)) * ((*(f32 *)((char *)(temp_s1_3_22) + 0x28)) * (*(f32 *)((char *)(temp_s1_3_22) + 0x2C))));
+            alSynSetPitch((*(s32 *)((char *)(arg0) + 0x14)), (s32 *) ((s8 *) temp_s1_3_22 + 1), (*(f32 *)((char *)(((*(s32 *)((char *)(arg0) + 0x60)) + (temp_s0_3 * 0x10))) + 0xC)) * ((*(f32 *)((char *)(temp_s1_3_22) + 0x28)) * (*(f32 *)((char *)(temp_s1_3_22) + 0x2C))));
             spBC = 0x17;
-            spC0 = temp_s1_3_22;
+            __repair_phase_temp_s1_3_22 = temp_s1_3_22;
             temp_s3 = sp4C;
             __repair_narrow_0 = temp_s0_3;
             alEvtqPostEvent(var_s5, &spBC, temp_v0);
@@ -152,7 +153,7 @@ case 0: break;
             func_8024023C(sp50, arg0);
             break;
         case 15:                                    /* switch 1 */
-            if ((*(s32 *)((char *)(arg0) + 0x2C)) != 1) {
+            if ((*(s32 *)((char *)(arg0) + 0x2C)) != sentinel_const1) {
                 (*(s32 *)((char *)(arg0) + 0x2C)) = 1;
                 __postNextSeqEvent(arg0);
             }
@@ -175,14 +176,14 @@ case 0: break;
             }
             break;
         case 17:                                    /* switch 1 */
-            if ((*(s32 *)((char *)(arg0) + 0x2C)) == 1) {
+            if ((*(s32 *)((char *)(arg0) + 0x2C)) == sentinel_const0) {
                 alEvtqFlushType(var_s5, 0);
                 alEvtqFlushType(var_s5, 2);
                 var_s1_17 = (*(s32 **)((char *)(arg0) + 0x64));
                 if (var_s1_17 != NULL) {
                     do {
-                        if (__voiceNeedsNoteKill(arg0, (var_s1_17 + 4), 0xC350) != 0) {
-                            __seqpReleaseVoice(arg0, (var_s1_17 + 4), 0xC350);
+                        if (__voiceNeedsNoteKill(arg0, ((s32 *) ((s8 *) var_s1_17 + 4)), 0xC350) != 0) {
+                            __seqpReleaseVoice(arg0, ((s32 *) ((s8 *) var_s1_17 + 4)), 0xC350);
                         }
                         var_s1_17 = *var_s1_17;
                     } while (var_s1_17 != NULL);
@@ -198,7 +199,7 @@ case 0: break;
             if (var_s1 != NULL) {
                 do {
                     temp_a2_2 = __vsVol(var_s1, arg0);
-                    alSynSetVol((*(s32 *)((char *)(arg0) + 0x14)), var_s1 + 4, temp_a2_2, ((*(s32 *)((char *)(var_s1) + 0x24)) - (*(s32 *)((char *)(arg0) + 0x1C))) >= 0 ? ((*(s32 *)((char *)(var_s1) + 0x24)) - (*(s32 *)((char *)(arg0) + 0x1C))) : 0x3E8);
+                    alSynSetVol((*(s32 *)((char *)(arg0) + 0x14)), (s32 *) ((s8 *) var_s1 + 4), temp_a2_2, ((*(s32 *)((char *)(var_s1) + 0x24)) - (*(s32 *)((char *)(arg0) + 0x1C))) >= 0 ? ((*(s32 *)((char *)(var_s1) + 0x24)) - (*(s32 *)((char *)(arg0) + 0x1C))) : 0x3E8);
                     var_s1 = (*(s32 **)((char *)(var_s1) + 0));
                 } while (var_s1 != NULL);
             }
@@ -215,7 +216,7 @@ case 0: break;
             temp_a1 = (*(s32 **)((char *)(arg0) + 0x3C));
             (*(s32 **)((char *)(arg0) + 0x18)) = temp_a1;
             if (temp_a1 != NULL) {
-                (*(s32 *)((char *)(arg0) + 0x24)) = (s32) ((*(f32 *)((char *)(temp_a1) + 0x14)) * D_80255928[0]);
+                (*(s32 *)((char *)(arg0) + 0x24)) = (s32) ((*(f32 *)((char *)(temp_a1) + 0x14)) * gScaleF32_500000[0]);
             } else {
                 (*(s32 *)((char *)(arg0) + 0x24)) = 0x1E8;
             }
@@ -238,4 +239,4 @@ case 0: break;
         goto loop_goto_1;
     }
     (*(s32 *)((char *)(arg0) + 0x1C)) = (s32) ((*(s32 *)((char *)(arg0) + 0x1C)) + __repair_phase_temp_v0);
-}
+} }

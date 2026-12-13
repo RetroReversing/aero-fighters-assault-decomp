@@ -50,17 +50,18 @@ void func_802CA8E4(void *arg0) {
     func_8021E87C(0x28, 0x74, D_803272A8);
     func_8021E87C(0x28, 0x6A, D_803272C4);
     var_s3 = 0x7B;
-    var_s1 = 0;
-    do {
+    for (var_s1 = 0; ; ) {
         if (sp44 != 0) goto skip_join_1;
          {
             temp = sp44 * 8;
             temp_s0 = D_8032727C + temp + (var_s1 * 4);
             if (func_8022FF90(*temp_s0) != 0) {
-                { s32 *__fence_temp_s0; do { __fence_temp_s0 = temp_s0; } while (0); func_802CB730(arg0, *__fence_temp_s0, var_s3, 0x48, sp44, var_s1); }
+                temp_s0 = D_8032727C + temp + (var_s1 * 4);
+                { s32 *__fence_temp_s0; do { __fence_temp_s0 = temp_s0; } while (0); do { do { func_802CB730(arg0, *__fence_temp_s0, var_s3, 0x48, sp44, var_s1); } while (0); } while (0); }
             }
             var_s3 = var_s3 + func_8021E83C(*temp_s0) + 5;
         }
         do { skip_join_1: var_s1 += 1; } while (0);
-    } while (var_s1 != 2);
+        if (var_s1 == 2) break;
+    }
 }

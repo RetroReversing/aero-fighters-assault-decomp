@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 
 void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 void func_802BBCB4(void *arg0, f32 arg1, void *arg2, f32 *arg3, f32 *arg4) {
-    f32 sp34;
-    f32 sp38;
-    f32 sp3C;
-    f32 sp40;
-    f32 sp44;
-    f32 sp48;
     f32 temp_fv0;
     void *temp_v1;
     u8 *var_v0;
     M2C_UNK *temp;
     M2C_UNK *temp2;
+    f32 sp48;
+    f32 sp44;
+    f32 sp40;
+    f32 sp3C;
+    f32 sp38;
+    f32 sp34;
 
     temp2 = M2C_FIELD(arg0, M2C_UNK **, 0x220);
     temp = temp2;

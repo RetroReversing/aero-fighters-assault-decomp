@@ -39,7 +39,7 @@ M2C_UNK func_802F9668(s32, M2C_UNK);                /* extern */
 M2C_UNK func_802FA148(s32, M2C_UNK);                /* extern */
 s32 func_802FA208(s32);                             /* extern */
 M2C_UNK func_802FD4E4(u8 *);                        /* extern */
-s32 func_802FFF38(f32, u8 *);                       /* extern */
+s32 func_802FFF38(u8 *);                       /* extern */
 M2C_UNK func_8030CAA4(u8);                          /* extern */
 s32 func_80317D90(u8 *);                            /* extern */
 s32 func_803183A0(u8 *);                            /* extern */
@@ -112,10 +112,10 @@ typedef struct {
 } Rec_func_802FEF48_temp_a0_5;
 
 s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
+    u8 sp8C[0x40];
     M2C_UNK sp10C;
     u8 spCC[0x40];
-    u8 sp8C[0x40];
-    u8 sp2C[0x60];
+    
     s32 sp24;
     u8 *sp20;
     s32 temp_a0;
@@ -194,18 +194,17 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
                 func_802FEA78((s32) arg0);
             } else {
                 var_v1 = 0;
-                var_a0 = arg0 + 0x17F4;
                 if ((((Rec_func_802FEF48_arg0 *) arg0)->m9B08) >= 5.0f) {
                     do {
-                        sp24 = var_v1;
-                        sp20 = var_a0;
+                        sp24 = (var_v1 * 1676);
+                        sp20 = ((arg0 + 0x17F4) + var_v1 * 1676);
                         var_s0 = 1;
-                        if (func_80317D90(var_a0) != 0) {
+                        if (func_80317D90(((arg0 + 0x17F4) + var_v1 * 1676)) != 0) {
                             var_s0 = 0;
                         }
-                        var_v1 += 0x68C;
-                        var_a0 += 0x68C;
-                    } while (var_v1 < 0x4804);
+                    
+var_v1 += 1;
+} while (var_v1 < 11);
                     var_v1 = 0;
                     if (var_s0 != 0) {
                         var_a0_2 = arg0 + 0x5FF8;
@@ -247,7 +246,8 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
                     (((Rec_func_802FEF48_arg0 *) arg0)->m9B08) = (f32) ((((Rec_func_802FEF48_arg0 *) arg0)->m9B08) + arg2);
                 }
             }
-        } else if (func_802FFF38(arg1, arg0 + 0x70) != 0) {
+        } else if (func_802FFF38(arg0 + 0x70) != 0) {
+      u8 sp2C[0x60];
             func_802F71A0((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x6D0, 1);
             func_8030CAA4(D_8032AA80);
             math_mtx4Identity(sp2C);

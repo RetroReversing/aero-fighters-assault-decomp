@@ -1139,7 +1139,7 @@ extern u32	osMemSize;	/* Memory Size */
 extern u8	osAppNMIBuffer[];
 
 extern OSIntMask __OSGlobalIntMask;	/* global interrupt mask */
-extern OSPiHandle      *D_802516BC;    /* The head of OSPiHandle link list */
+extern OSPiHandle      *gPiHandleListHead;    /* The head of OSPiHandle link list */
 extern OSPiHandle      *__osDiskHandle; /* For exceptasm to get disk info*/
 
 
@@ -10149,7 +10149,7 @@ extern u64 rspAspMainDataStart[], rspAspMainDataEnd[];
 // this file must include some globally referenced data because it is not called anywhere
 // data, comes shortly before _Ldtob I think, before crash_screen
 
-extern OSPiHandle *D_802516BC;
+extern OSPiHandle *gPiHandleListHead;
 // bss
 OSPiHandle LeoDiskHandle;
 OSPiHandle *__osDiskHandle;

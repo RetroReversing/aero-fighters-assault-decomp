@@ -40,9 +40,10 @@ typedef struct {
     f32 fDC;
 } Obj;
 
-void func_80289128(Obj *arg0, s32 arg1, f32 arg2, f32 unused_parameter, s32 arg3, s32 arg4, s32 arg5) {
+void func_80289128(Obj *arg0, s32 arg1, f32 arg2, f32 unused_parameter, u8 arg3, s32 arg4, s32 arg5) {
     Obj *s0 = arg0;
     s32 v0;
+    s32 unused_pad;
 
     if (s0->f04 == 0xFFFF) {
         v0 = func_8021BA90();
@@ -64,7 +65,7 @@ s0->f4C = arg4;
     func_8021B838(s0->f04, 2);
 
     s0->f81 = arg3;
-    switch (arg3) {
+    switch (arg3 & 0xFF) {
     case 1:
         s0->fCC = 1;
         s0->fCD = 1;

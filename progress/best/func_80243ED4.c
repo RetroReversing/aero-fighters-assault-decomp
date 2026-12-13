@@ -1,7 +1,7 @@
 /* Partial candidate from function #1288490192485 in project #300; rechecked locally. */
 s16 func_80243D04(s32);
 s32 osVirtualToPhysical();
-extern s16 D_80251910;
+extern s16 gAlEnvmixerCosineTable;
 extern s16 D_80251A0E;
 void *func_80243ED4(void)
 {
@@ -58,7 +58,7 @@ void *func_80243ED4(void)
   if ((*((s32 *) (((s8 *) saved_reg_s3) + 0x38))) != 0)
   {
     *((s32 *) (((s8 *) saved_reg_s3) + 0x38)) = 0;
-    *((s16 *) (((s8 *) saved_reg_s3) + 0x28)) = (s16) (((s32) ((*((&D_80251910) + ((*((s16 *) (((s8 *) saved_reg_s3) + 0x18))) * 2))) * (*((s16 *) (((s8 *) saved_reg_s3) + 0x1A))))) >> 0xF);
+    *((s16 *) (((s8 *) saved_reg_s3) + 0x28)) = (s16) (((s32) ((*((&gAlEnvmixerCosineTable) + ((*((s16 *) (((s8 *) saved_reg_s3) + 0x18))) * 2))) * (*((s16 *) (((s8 *) saved_reg_s3) + 0x1A))))) >> 0xF);
     *((s16 *) (((s8 *) saved_reg_s3) + 0x26)) = func_80243D04(*((s32 *) (((s8 *) saved_reg_s3) + 0x34)));
     *((s16 *) (((s8 *) saved_reg_s3) + 0x2E)) = (s16) (((s32) ((*((&D_80251A0E) + (-((*((s16 *) (((s8 *) saved_reg_s3) + 0x18))) * 2)))) * (*((s16 *) (((s8 *) saved_reg_s3) + 0x1A))))) >> 0xF);
     *((s16 *) (((s8 *) saved_reg_s3) + 0x2C)) = func_80243D04(*((s32 *) (((s8 *) saved_reg_s3) + 0x34)));

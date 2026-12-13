@@ -10,7 +10,7 @@ s32 func_802233EC();
 s32 func_8022342C();
 s32 func_8022970C();
 s32 func_8022A848(s32, s32, s32, s32, f32);
-extern s32 D_80280C8C[];
+extern s32 gDebugBitWord[];
 void func_80231268(void)
 {
   register s16 spBA;
@@ -42,7 +42,7 @@ void func_80231268(void)
   {
     temp_s5 = 0x1F - spBA;
     var_s6 = 0;
-    if ((1 << temp_s5) & D_80280C8C[0])
+    if ((1 << temp_s5) & gDebugBitWord[0])
     {
       var_s6 = 0xFF;
       var_s7 = 0xFF;

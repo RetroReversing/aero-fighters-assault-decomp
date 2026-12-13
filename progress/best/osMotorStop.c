@@ -16,9 +16,9 @@ M2C_UNK func_80245AD0();                            /* extern */
 M2C_UNK func_80245B14(s32);                         /* extern */
 M2C_UNK __osSiRawStartDma(M2C_UNK, M2C_UNK *);          /* extern */
 M2C_UNK osRecvMesg(s32, M2C_UNK, M2C_UNK);          /* extern */
-extern M2C_UNK D_80283970;
-extern s8 D_80285EB0;
-extern M2C_UNK D_802871F0;
+extern M2C_UNK gContPifBuffer;
+extern s8 __osContLastCmd;
+extern M2C_UNK gContChannelDmaBuffers;
 
 s32 osMotorStop(void *arg0) {
     union {
@@ -40,13 +40,13 @@ s32 osMotorStop(void *arg0) {
     s32 var_v0;
 
     func_80245AD0();
-    D_80285EB0 = 3;
-    __osSiRawStartDma(1, (M2C_FIELD(arg0, s32 *, 8) << 6) + &D_802871F0);
+    __osContLastCmd = 3;
+    __osSiRawStartDma(1, (M2C_FIELD(arg0, s32 *, 8) << 6) + &gContChannelDmaBuffers);
     osRecvMesg(M2C_FIELD(arg0, s32 *, 4), 0, 1);
-    __osSiRawStartDma(0, &D_80283970);
+    __osSiRawStartDma(0, &gContPifBuffer);
     osRecvMesg(M2C_FIELD(arg0, s32 *, 4), 0, 1);
     temp_a0 = M2C_FIELD(arg0, s32 *, 8);
-    var_v1 = &D_80283970;
+    var_v1 = &gContPifBuffer;
     var_t4 = &m2c_initial_frame.view_sp1C.value;
     if (temp_a0 != 0) {
         var_v0 = 0;

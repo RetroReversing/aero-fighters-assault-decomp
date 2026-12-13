@@ -2712,7 +2712,7 @@ extern s32 	osVersion;
 extern u32	osMemSize;	/* Memory Size */
 extern s32	osAppNMIBuffer[];
 
-extern u64	D_80251680;
+extern u64	gTimerScaleFactor;
 
 extern OSIntMask __OSGlobalIntMask;	/* global interrupt mask */
 
@@ -3185,12 +3185,12 @@ extern "C" {
  *
  */
 
-extern u64 D_80251680;
+extern u64 gTimerScaleFactor;
 
-#define OS_NSEC_TO_CYCLES(n)    (((u64)(n)*(D_80251680))/1000000000LL)
-#define OS_USEC_TO_CYCLES(n)    (((u64)(n)*(D_80251680))/1000000LL)
-#define OS_CYCLES_TO_NSEC(c)    (((u64)(c)*1000000000LL)/(D_80251680))
-#define OS_CYCLES_TO_USEC(c)    (((u64)(c)*1000000LL)/(D_80251680))
+#define OS_NSEC_TO_CYCLES(n)    (((u64)(n)*(gTimerScaleFactor))/1000000000LL)
+#define OS_USEC_TO_CYCLES(n)    (((u64)(n)*(gTimerScaleFactor))/1000000LL)
+#define OS_CYCLES_TO_NSEC(c)    (((u64)(c)*1000000000LL)/(gTimerScaleFactor))
+#define OS_CYCLES_TO_USEC(c)    (((u64)(c)*1000000LL)/(gTimerScaleFactor))
 
 /* OS_K?_TO_PHYSICAL macro bug fix for CodeWarrior */
 #ifndef __MWERKS__

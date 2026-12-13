@@ -1,9 +1,12 @@
-s32 func_802496B8(u8 *arg0) {
+s32 func_802496B8(u8 *arg0_in) {
+  u8 * arg0;
     u8 *p;
     u32 b0;
     u32 b1;
     u32 b2;
     u32 b3;
+  arg0 = arg0_in;
+  arg0_in = 0;
 
     p = *(u8 **)(arg0 + 8);
     b0 = *p;

@@ -13,9 +13,9 @@ extern char D_80328780[];
 extern char D_80328784[];
 void func_802F31B0(void *arg0)
 {
-  s32 temp_v0_arm;
   int __repair_constant = 0x457;
   volatile unsigned long long sp48;
+  s32 temp_v0_arm;
   
   s32 temp_v0;
   s32 temp_v0_2;

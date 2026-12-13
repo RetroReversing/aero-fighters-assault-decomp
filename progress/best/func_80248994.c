@@ -1,6 +1,6 @@
 s32 __osLeoResume();
-extern s32 D_8025168C;
-extern s32 D_802871E4;
+extern s32 gDdStatusFlags;
+extern s32 gDdStatePtr;
 extern volatile int D_A4600010[];
 extern s32 D_A5000510;
 void func_80248994(void)
@@ -12,7 +12,7 @@ void func_80248994(void)
   s32 *__base_D_A4600010;
   s32 *__base_D_A5000510;
   __base_D_A5000510 = &D_A5000510;
-  __base_D_802871E4 = &D_802871E4;
+  __base_D_802871E4 = &gDdStatePtr;
   sp1C = (*__base_D_802871E4) + 0x14;
   __base_D_A4600010 = D_A4600010;
   sp18 = *D_A4600010;
@@ -47,6 +47,6 @@ void func_80248994(void)
     *__base_D_A4600010 = 2;
   }
   while (0);
-  D_8025168C |= 0x100401;
+  gDdStatusFlags |= 0x100401;
 }
 

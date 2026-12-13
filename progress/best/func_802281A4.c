@@ -1,10 +1,10 @@
 s32 func_80231C58(s32, s32 *, s32 *);
-extern u16 D_8024E874;
-extern s32 D_80275A44;
-extern s32 D_80275A48;
-extern s32 D_80275A58;
-extern u16 D_80280BFE;
-extern s32 D_80280C02;
+extern u16 gActiveBufferIdx;
+extern s32 gRecordPool32;
+extern s32 gLightGfxBuffer0;
+extern s32 gLightGfxCount;
+extern u16 gRecordPoolCapacity;
+extern s32 gLightGfxCapacity;
 typedef struct 
 {
   unsigned char field_0;
@@ -29,20 +29,20 @@ void func_802281A4(void *arg0)
   void *temp_s1;
   s32 __repair_narrow_temp_v0;
   var_s3 = 0;
-  if (((s32) D_80280BFE) > 0)
+  if (((s32) gRecordPoolCapacity) > 0)
   {
     do
     {
-      temp_s1 = (var_s3 << 5) + D_80275A44;
+      temp_s1 = (var_s3 << 5) + gRecordPool32;
       if (((__repair_record_temp_s1 *) temp_s1)->field_0 != 0)
       {
-        temp_t3 = D_80275A58 * 0x10;
-        temp_a0 = D_80275A58 + 1;
-        D_80275A58 = temp_a0;
-        temp_s0 = (*((&D_80275A48) + D_8024E874)) + temp_t3;
-        if (func_80231C58(temp_a0, "LIGHT_NLGFXS", &D_80280C02) != 0)
+        temp_t3 = gLightGfxCount * 0x10;
+        temp_a0 = gLightGfxCount + 1;
+        gLightGfxCount = temp_a0;
+        temp_s0 = (*((&gLightGfxBuffer0) + gActiveBufferIdx)) + temp_t3;
+        if (func_80231C58(temp_a0, "LIGHT_NLGFXS", &gLightGfxCapacity) != 0)
         {
-          D_80275A58 -= 1;
+          gLightGfxCount -= 1;
         }
         ((__repair_record_temp_s1 *) temp_s1)->field_1C = temp_s0;
         temp_v0 = (u32) (((*((f32 *) (((char *) arg0) + 0xC))) * 255.0f) * ((__repair_record_temp_s1 *) temp_s1)->field_4);
@@ -65,7 +65,7 @@ void func_802281A4(void *arg0)
       }
       while (0);
     }
-    while (var_s3 < ((s32) D_80280BFE));
+    while (var_s3 < ((s32) gRecordPoolCapacity));
   }
 }
 

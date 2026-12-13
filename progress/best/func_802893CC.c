@@ -15,86 +15,94 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8021B4B0(s32, M2C_UNK, M2C_UNK *);
 M2C_UNK func_8021B6D4(s32, M2C_UNK, M2C_UNK *);
 M2C_UNK copy_matrix(M2C_UNK *, void *);
-M2C_UNK func_8022A0D0(M2C_UNK *, M2C_UNK, f32, M2C_UNK);
+M2C_UNK func_8022A0D0(M2C_UNK *, f32, f32, f32);
 M2C_UNK func_8022A210(M2C_UNK *, f32, f32, f32);
 s32 func_802AF29C(s32, void *, M2C_UNK *, s32, f32, s32, s32);
 s32 func_802AF580(s32, M2C_UNK *, s32, s32, f32, s32, s32);
 M2C_UNK func_802C5150(f32, f32, s32, M2C_UNK *);
-M2C_UNK func_803207A4(void *, M2C_UNK);
+M2C_UNK func_803207A4(void *, f32);
 M2C_UNK func_803208E4(void *, s32, void *);
 extern s32 D_8033E63C;
 
 s32 func_802893CC(void *arg0, M2C_UNK arg1, f32 arg2) {
-    s32 *__base_D_8033E63C;
-    s32 spDC;
-    M2C_UNK sp98;
-    M2C_UNK sp58;
-    f32 sp4C;
-    f32 sp48;
+  s32 spDC;
+  char sp98[0x44];
+  f64 sp58[8];
+  M2C_UNK *temp_s1;
+  f32 temp_fa0;
+  f32 temp_fa1;
+  f32 temp_fv1;
+  s32 temp_v0_2;
+  u8 temp_v0;
+  void *temp_s1_3;
+  spDC = 1;
+  M2C_FIELD(arg0, f32 *, 0x5C) = (f32) (M2C_FIELD(arg0, f32 *, 0x5C) + arg2);
+  func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 1, sp98);
+  do
+  {
+    temp_v0 = M2C_FIELD(arg0, u8 *, 0x80);
+  }
+  while (0);
+  if (temp_v0 == 1)
+  {
+    temp_fa0 = M2C_FIELD(arg0, f32 *, 0x58);
+    if (temp_fa0 < (M2C_FIELD(arg0, f32 *, 0x5C)))
+    {
+      M2C_FIELD(arg0, u8 *, 0x80) = 2U;
+      M2C_FIELD(arg0, f32 *, 0x58) = (f32) M2C_FIELD(arg0, u8 *, 0xCD);
+      M2C_FIELD(arg0, f32 *, 0x5C) = 0.0f;
+    }
+    else
+    {
     f32 sp44;
-    M2C_UNK *temp_s1;
-    M2C_UNK *temp_s1_2;
-    f32 temp_fa0;
-    f32 temp_fa1;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv1;
-    s32 temp_v0_2;
-    u8 temp_v0;
-    void *temp_s1_3;
-
-    spDC = 1;
-    M2C_FIELD(arg0, f32 *, 0x5C) = (f32) (M2C_FIELD(arg0, f32 *, 0x5C) + arg2);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 1, &sp98);
-    do { temp_v0 = M2C_FIELD(arg0, u8 *, 0x80); } while (0);
-    if (temp_v0 == 1) {
-        temp_fa0 = M2C_FIELD(arg0, f32 *, 0x58);
-        temp_fv0 = M2C_FIELD(arg0, f32 *, 0x5C);
-        if (temp_fa0 < temp_fv0) {
-            M2C_FIELD(arg0, u8 *, 0x80) = 2U;
-            M2C_FIELD(arg0, f32 *, 0x58) = (f32) M2C_FIELD(arg0, u8 *, 0xCD);
-            M2C_FIELD(arg0, f32 *, 0x5C) = 0.0f;
-        } else {
-            temp_fa1 = temp_fv0 / temp_fa0;
-            temp_s1 = (M2C_UNK *)((s8 *)arg0 + 0x88);
-            temp_fv1 = temp_fa1 * M2C_FIELD(arg0, f32 *, 0xD0);
-            sp44 = 1.0f;
-            sp44 += (M2C_FIELD(arg0, f32 *, 0xD4) * arg2);
-            M2C_FIELD(arg0, f32 *, 0xD8) = (f32) (200.0f * temp_fv1);
-            sp4C = temp_fa1;
-            sp48 = temp_fv1;
-            func_802C5150(temp_fa0, temp_fa1, M2C_FIELD(arg0, s32 *, 0x84), temp_s1);
-            if (M2C_FIELD(arg0, u8 *, 0x81) == 4) {
-                temp_fv0_2 = temp_fa1 * 3.0f;
-                func_8022A210(temp_s1, temp_fv0_2, temp_fv1, temp_fv0_2);
-            } else {
-                func_8022A210(temp_s1, 1.0f, temp_fv1, 1.0f);
-            }
-            func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 0, temp_s1);
-            func_8022A210(&sp98, sp44, sp44, sp44);
-            func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 1, &sp98);
-        }
-    } else if (temp_v0 == 2) {
-        if (M2C_FIELD(arg0, f32 *, 0x58) < M2C_FIELD(arg0, f32 *, 0x5C)) {
-            func_803207A4(arg0, 0);
-            func_803208E4(arg0, 0, (s8 *)arg0 + 0x88);
-            spDC = 0;
-        } else {
-            temp_s1_2 = (M2C_UNK *)((s8 *)arg0 + 0x88);
-            func_8022A0D0(temp_s1_2, 0, M2C_FIELD(arg0, f32 *, 0xC8) * arg2, 0);
-            func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 0, temp_s1_2);
-        }
+      temp_fa1 = (M2C_FIELD(arg0, f32 *, 0x5C)) / temp_fa0;
+      temp_s1 = (M2C_UNK *)((s8 *)arg0 + 0x88);
+      temp_fv1 = temp_fa1;
+      temp_fv1 *= M2C_FIELD(arg0, f32 *, 0xD0);
+      sp44 = 1.0f;
+      sp44 += (M2C_FIELD(arg0, f32 *, 0xD4) * arg2);
+      M2C_FIELD(arg0, f32 *, 0xD8) = (f32) (200.0f * temp_fv1);
+      func_802C5150(temp_fa0, temp_fa1, M2C_FIELD(arg0, s32 *, 0x84), temp_s1);
+      if (M2C_FIELD(arg0, u8 *, 0x81) == 4)
+      {
+        func_8022A210(temp_s1, (temp_fa1 * 3.0f), temp_fv1, (temp_fa1 * 3.0f));
+      }
+      else
+      {
+        func_8022A210(temp_s1, 1.0f, temp_fv1, 1.0f);
+      }
+      func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 0, temp_s1);
+      func_8022A210(sp98, sp44, sp44, sp44);
+      func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 1, sp98);
     }
-    temp_s1_3 = (s8 *)arg0 + 0x88;
-    copy_matrix(&sp58, temp_s1_3);
-    func_8022A0D0(&sp58, 0, M2C_FIELD(arg0, f32 *, 0xD8), 0);
-    __base_D_8033E63C = &D_8033E63C;
-    temp_v0_2 = func_802AF580((*__base_D_8033E63C), &sp58, M2C_FIELD(arg0, s32 *, 0xDC), M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x54), M2C_FIELD(arg0, s32 *, 0x4C), 1);
-    if (temp_v0_2 != 0) {
-        func_803208E4(arg0, temp_v0_2, temp_s1_3);
+  }
+  else if (temp_v0 == 2)
+  {
+    if (M2C_FIELD(arg0, f32 *, 0x58) < M2C_FIELD(arg0, f32 *, 0x5C))
+    {
+      func_803207A4(arg0, 0.0f);
+      func_803208E4(arg0, 0, (s8 *)arg0 + 0x88);
+      spDC = 0;
     }
-    if (func_802AF29C((*__base_D_8033E63C), temp_s1_3, &sp58, M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x54), M2C_FIELD(arg0, s32 *, 0x4C), 1) == 5) {
-        spDC = 0;
+    else
+    {
+      temp_s1 = (M2C_UNK *)((s8 *)arg0 + 0x88);
+      func_8022A0D0(temp_s1, 0.0f, M2C_FIELD(arg0, f32 *, 0xC8) * arg2, 0);
+      func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 0, temp_s1);
     }
-    return spDC;
+  }
+  temp_s1_3 = (s8 *)arg0 + 0x88;
+  copy_matrix(sp58, temp_s1_3);
+  func_8022A0D0(sp58, 0, M2C_FIELD(arg0, f32 *, 0xD8), 0.0f);
+  temp_v0_2 = func_802AF580((*(&D_8033E63C)), sp58, M2C_FIELD(arg0, s32 *, 0xDC), M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x54), M2C_FIELD(arg0, s32 *, 0x4C), 1);
+  if (temp_v0_2 != 0)
+  {
+    func_803208E4(arg0, temp_v0_2, temp_s1_3);
+  }
+  if (func_802AF29C((*(&D_8033E63C)), temp_s1_3, sp58, M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x54), M2C_FIELD(arg0, s32 *, 0x4C), 1) == 5)
+  {
+    spDC = 0;
+  }
+  return spDC;
 }
+

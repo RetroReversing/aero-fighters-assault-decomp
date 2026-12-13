@@ -42,9 +42,10 @@ s32 func_80303D4C(void *arg0, void *arg1, f32 arg2) {
     func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -7.0f, 0);
     (*(f32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x7160)) = 3.0f;
     *(S7 *)sp34 = *(S7 *)D_8032A674;
+    temp = (*(s32 **)((s8 *)arg0 + 0x14));
     {
         f32 fv = *(f32 *)&sp34[D_80348B9F];
-        func_803036F8((void *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x6B8), 0x11, fv);
+        func_803036F8((void *)((s8 *)temp + 0x6B8), 0x11, fv);
     }
     func_80309B08(0, 0, 0);
     return 1;

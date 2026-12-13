@@ -25,15 +25,15 @@ M2C_UNK func_8022D560(M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK func_80237670(s32, s32);                    /* extern */
 M2C_UNK osSendMesg(s32, void *, M2C_UNK);           /* extern */
 s32 osVirtualToPhysical(s32);                       /* extern */
-extern M2C_UNK D_8024D780;
-extern s32 D_8024E5A4;
-extern M2C_UNK D_80256AB0;
-extern M2C_UNK D_80257628;
-extern M2C_UNK D_80257828;
-extern s32 D_8025B8C4;
-extern s32 D_8025B8C8;
-extern u16 D_80280BF8;
-extern M2C_UNK D_80281218;
+extern M2C_UNK gAudioRspUcodeText;
+extern s32 gAudioBufferIndex;
+extern M2C_UNK gAudioRspUcodeData;
+extern M2C_UNK gAudioPoolBufs;
+extern M2C_UNK gAudioMesgQueue;
+extern s32 gAudioMinSamplesPerFrame;
+extern s32 gAudioSamplesPerFrame;
+extern u16 gAudioDlSize;
+extern M2C_UNK gSysCtx;
 extern M2C_UNK func_8024AE70;
 extern M2C_UNK func_8024AF40;
 
@@ -49,13 +49,13 @@ s32 func_80204E0C(u8 *arg0, void *arg1) {
     if (arg1 != NULL) {
         func_80237670(M2C_FIELD(arg1, s32 *, 0), M2C_FIELD(arg1, s16 *, 4) * 4);
     }
-    M2C_FIELD(arg0, s16 *, 4) = (s16) (((D_8025B8C8 - (func_80237720() >> 2)) + 0x74) & 0xFFF0);
-    if (M2C_FIELD(arg0, s16 *, 4) < D_8025B8C4) {
-        M2C_FIELD(arg0, s16 *, 4) = (s16) D_8025B8C4;
+    M2C_FIELD(arg0, s16 *, 4) = (s16) (((gAudioSamplesPerFrame - (func_80237720() >> 2)) + 0x74) & 0xFFF0);
+    if (M2C_FIELD(arg0, s16 *, 4) < gAudioMinSamplesPerFrame) {
+        M2C_FIELD(arg0, s16 *, 4) = (s16) gAudioMinSamplesPerFrame;
     }
-    temp_v0 = alAudioFrame(*(&D_80257628 + D_8024E5A4), &sp34, sp3C, M2C_FIELD(arg0, s16 *, 4));
+    temp_v0 = alAudioFrame(*(&gAudioPoolBufs + gAudioBufferIndex), &sp34, sp3C, M2C_FIELD(arg0, s16 *, 4));
     var_a3 = temp_v0;
-    sp38 = temp_v0; if ((s32) D_80280BF8 < sp34) {
+    sp38 = temp_v0; if ((s32) gAudioDlSize < sp34) {
         fault_assert((s32) "cmdLen <= AUD_DL_SIZE", (s32) "_audiomgr.c", 0x1AE);
         var_a3 = sp38;
     }
@@ -63,22 +63,22 @@ s32 func_80204E0C(u8 *arg0, void *arg1) {
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x58) = &D_80257828;
+    M2C_FIELD(arg0, M2C_UNK **, 0x58) = &gAudioMesgQueue;
     M2C_FIELD(arg0, M2C_UNK **, 0x5C) = (void *) (arg0 + 0x60);
     M2C_FIELD(arg0, s32 *, 0x10) = 1;
-    M2C_FIELD(arg0, s32 *, 0x48) = (s32) *(&D_80257628 + D_8024E5A4);
-    M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (((s32) (var_a3 - *(&D_80257628 + D_8024E5A4)) >> 3) * 8);
+    M2C_FIELD(arg0, s32 *, 0x48) = (s32) *(&gAudioPoolBufs + gAudioBufferIndex);
+    M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (((s32) (var_a3 - *(&gAudioPoolBufs + gAudioBufferIndex)) >> 3) * 8);
     M2C_FIELD(arg0, s32 *, 0x24) = (s32) (&func_8024AF40 - (s32) &func_8024AE70); M2C_FIELD(arg0, M2C_UNK **, 0x20) = &func_8024AE70; M2C_FIELD(arg0, s32 *, 0x18) = 2;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x28) = &D_8024D780;
-    M2C_FIELD(arg0, M2C_UNK **, 0x30) = &D_80256AB0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x28) = &gAudioRspUcodeText;
+    M2C_FIELD(arg0, M2C_UNK **, 0x30) = &gAudioRspUcodeData;
     M2C_FIELD(arg0, s32 *, 0x34) = 0x800;
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    func_8022D560(0, 0x2C, &D_80257628, var_a3);
-    osSendMesg(func_8022CA28((s32) &D_80281218), arg0 + 8, 1);
-    D_8024E5A4 ^= 1;
+    func_8022D560(0, 0x2C, &gAudioPoolBufs, var_a3);
+    osSendMesg(func_8022CA28((s32) &gSysCtx), arg0 + 8, 1);
+    gAudioBufferIndex ^= 1;
     return 1;
 }

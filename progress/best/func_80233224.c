@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_8022B780(s32, M2C_UNK, s32, s32 *);    /* extern */
 s32 func_8022BA58();                      /* extern */
-extern M2C_UNK D_80280BC0;
-extern s32 D_80283940;
-extern s32 D_80283944;
-extern s32 D_80283948;
-extern s32 D_8028394C;
-extern s8 D_80283954;
+extern M2C_UNK gPoolConfig;
+extern s32 gPoolRecordArray;
+extern s32 gChannelRecordIndexTable;
+extern s32 gPtrListCount;
+extern s32 gPtrListArray;
+extern s8 gPoolUpdateEnabled;
 
 void func_80233224(void) {
     s32 temp_v0;
@@ -32,15 +32,15 @@ void func_80233224(void) {
     
     void *temp_v0_2;
 
-    temp_v0 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x34) * 0x1C);
-    D_80283940 = temp_v0;
-    func_8022B780(temp_v0, 0, M2C_FIELD(&D_80280BC0, u16 *, 0x34) * 0x1C, &D_80283940);
+    temp_v0 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x34) * 0x1C);
+    gPoolRecordArray = temp_v0;
+    func_8022B780(temp_v0, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x34) * 0x1C, &gPoolRecordArray);
     temp_v0 = 0;
-    if ((s32) M2C_FIELD(&D_80280BC0, u16 *, 0x34) > 0) {
+    if ((s32) M2C_FIELD(&gPoolConfig, u16 *, 0x34) > 0) {
         var_a0 = 0;
         do {
             temp_v0 += 1;
-            temp_v0_2 = var_a0 + D_80283940;
+            temp_v0_2 = var_a0 + gPoolRecordArray;
             M2C_FIELD(temp_v0_2, s8 *, 0x1A) = 0;
             M2C_FIELD(temp_v0_2, s8 *, 0x1B) = 0;
             M2C_FIELD(temp_v0_2, f32 *, 0x14) = 0.0f;
@@ -52,24 +52,24 @@ void func_80233224(void) {
             M2C_FIELD(temp_v0_2, s8 *, 0x18) = 0;
             M2C_FIELD(temp_v0_2, s8 *, 0x19) = 0;
             var_a0 += 0x1C;
-        } while (temp_v0 < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x34));
+        } while (temp_v0 < (s32) M2C_FIELD(&gPoolConfig, u16 *, 0x34));
         temp_v0 = 0;
     }
-    if (D_80283944 == 0) {
-        D_80283944 = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x16) * 2, &D_80283944);
+    if (gChannelRecordIndexTable == 0) {
+        gChannelRecordIndexTable = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 2, &gChannelRecordIndexTable);
         temp_v0 = 0;
     }
-    if (D_8028394C == 0) {
-        D_8028394C = func_8022BA58(M2C_FIELD(&D_80280BC0, u16 *, 0x16) * 8, &D_80283944);
+    if (gPtrListArray == 0) {
+        gPtrListArray = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 8, &gChannelRecordIndexTable);
     }
     var_v0 = 0;
-    if ((s32) M2C_FIELD(&D_80280BC0, u16 *, 0x16) > 0) {
+    if ((s32) M2C_FIELD(&gPoolConfig, u16 *, 0x16) > 0) {
         do {
             temp_v0 += 1;
-            *(s16 *)(D_80283944 + var_v0) = 0xFF;
+            *(s16 *)(gChannelRecordIndexTable + var_v0) = 0xFF;
             var_v0 += 2;
-        } while (temp_v0 < (s32) M2C_FIELD(&D_80280BC0, u16 *, 0x16));
+        } while (temp_v0 < (s32) M2C_FIELD(&gPoolConfig, u16 *, 0x16));
     }
-    D_80283948 = 0;
-    D_80283954 = 1;
+    gPtrListCount = 0;
+    gPoolUpdateEnabled = 1;
 }

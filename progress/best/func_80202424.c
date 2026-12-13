@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 void copy_matrix(void *, void *); /* matched callee */
 f32 func_80234C30(s32, s32); /* matched callee */
 f32 snoweffects_uso_func_00000000(void *, void *); /* matched callee */
-extern f32 D_802526B4;
-extern M2C_UNK D_80256D70;
-extern s32 D_80256DE4;
+extern f32 sPlayVolumeScale;
+extern M2C_UNK gObjXformTable;
+extern s32 gEmitterPool;
 
 typedef struct {
     char pad0[0x40];
@@ -66,7 +66,7 @@ typedef struct {
     s8 mAF;
 } Rec_func_80202424_sp2C;
 
-void func_80202424(s32 arg0, s32 arg1) {
+void func_80202424(u8 arg0, u16 arg1) {
     s32 sp40;
     s32 sp44;
     s32 sp6C;
@@ -109,12 +109,13 @@ void func_80202424(s32 arg0, s32 arg1) {
     void *temp_a1;
     void *temp_v0;
 
-    temp_a1 = ((arg1 & 0xFFFF) * 0x50) + (u8 *)&D_80256D70;
-    temp_v1 = (arg0 & 0xFF) * 0xB4;
+    arg1 &= 0xFFFF;
+    temp_a1 = (arg1 * 0x50) + (u8 *)&gObjXformTable;
+    temp_v1 = (arg0) * 0xB4;
     sp30 = (f32) (((Rec_func_80202424_temp_a1 *) temp_a1)->m4C);
     sp38 = (((Rec_func_80202424_temp_a1 *) temp_a1)->m40);
     sp34 = (((Rec_func_80202424_temp_a1 *) temp_a1)->m48);
-    temp_v0 = temp_v1 + D_80256DE4;
+    temp_v0 = temp_v1 + gEmitterPool;
     sp24 = temp_v1;
     sp2C = temp_v0;
     sp28 = (((Rec_func_80202424_temp_v0 *) temp_v0)->m98);
@@ -144,12 +145,19 @@ void func_80202424(s32 arg0, s32 arg1) {
                 if (temp_fv0 < 0.0f) {
                     var_fa1 = (sp94 * sp94) + (sp98 * sp98) + (sp9C * sp9C);
                 } else {
-                    temp_ft3 = spAC - ((temp_fv0 * sp88) + (((Rec_func_80202424_sp2C *) sp2C)->m4C));
+                    loop_goto_1:
+                    {
+ temp_ft3 = spAC - ((temp_fv0 * sp88) + (((Rec_func_80202424_sp2C *) sp2C)->m4C));
                     sp94 = temp_ft3;
                     sp94 = spB0 - ((temp_fv0 * sp8C) + (((Rec_func_80202424_sp2C *) sp2C)->m50));
                     sp98 = sp94;
                     temp_ft1 = spB4 - ((temp_fv0 * sp90) + (((Rec_func_80202424_sp2C *) sp2C)->m54));
                     sp9C = temp_ft1;
+                    }
+                    if (0)
+                    {
+                        goto loop_goto_1;
+                    }
                     var_fa1 = (temp_ft3 * temp_ft3) + (sp94 * sp94) + (temp_ft1 * temp_ft1);
                 }
             }
@@ -163,14 +171,14 @@ void func_80202424(s32 arg0, s32 arg1) {
         }
         temp_fv0_2 = (((Rec_func_80202424_sp2C *) sp2C)->m94);
         if (temp_fv0_2 < var_fa1) {
-            (((Rec_func_80202424_sp2C *) sp2C)->m9C) = (f32) M2C_FIELD((D_80256DE4 + sp24), f32 *, 0x74);
+            (((Rec_func_80202424_sp2C *) sp2C)->m9C) = (f32) M2C_FIELD((gEmitterPool + sp24), f32 *, 0x74);
             (((Rec_func_80202424_sp2C *) sp2C)->mAE) = 0x40;
             (((Rec_func_80202424_sp2C *) sp2C)->mA4) = 0;
             return;
         }
         temp_fv1 = (((Rec_func_80202424_sp2C *) sp2C)->m90);
         if (var_fa1 <= temp_fv1) {
-            var_ft4 = M2C_FIELD((D_80256DE4 + sp24), f32 *, 0x70);
+            var_ft4 = M2C_FIELD((gEmitterPool + sp24), f32 *, 0x70);
         } else {
             var_ft4 = ((((Rec_func_80202424_sp2C *) sp2C)->m70) * (temp_fv0_2 - var_fa1)) / (temp_fv0_2 - temp_fv1);
         }
@@ -207,10 +215,11 @@ void func_80202424(s32 arg0, s32 arg1) {
 block_29:
     if (sp28 & 4) {
         (((Rec_func_80202424_sp2C *) sp2C)->mAF) = (s8) (s32) (sp34 * 127.0f);
+        (((Rec_func_80202424_sp2C *) sp2C)->mAE) = (s8) var_a0;
     } else {
         (((Rec_func_80202424_sp2C *) sp2C)->mAF) = (s8) (s32) ((((Rec_func_80202424_sp2C *) sp2C)->m7C) * 127.0f);
+        (((Rec_func_80202424_sp2C *) sp2C)->mAE) = (s8) var_a0;
     }
-    (((Rec_func_80202424_sp2C *) sp2C)->mAE) = (s8) var_a0;
-    (((Rec_func_80202424_sp2C *) sp2C)->m9C) = (f32) M2C_FIELD((D_80256DE4 + sp24), f32 *, 0x74);
-    (((Rec_func_80202424_sp2C *) sp2C)->mA4) = (s32) (var_ft4 * sp38 * D_802526B4);
+    (((Rec_func_80202424_sp2C *) sp2C)->m9C) = (f32) M2C_FIELD((gEmitterPool + sp24), f32 *, 0x74);
+    (((Rec_func_80202424_sp2C *) sp2C)->mA4) = (s32) (var_ft4 * sp38 * sPlayVolumeScale);
 }

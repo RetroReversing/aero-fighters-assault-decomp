@@ -20,7 +20,7 @@ extern f32 D_80347914;
 extern f32 D_80347918;
 extern M2C_UNK func_8028A440;
 
-void *func_8031FD00(void *arg0) {
+void *func_8031FD00(void *arg0, f32 unused_parameter) {
     s16 __repair_narrow_0;
     s16 __repair_narrow_1;
     void *sp20;
@@ -38,8 +38,8 @@ void *func_8031FD00(void *arg0) {
         temp_a0 = (m + 0xEC);
         }
         sp20 = temp_a0;
-        SystemHeap_RunBlockFunc8(temp_a0, 0x14, 0xC, &func_8028A440);
         M2C_FIELD(var_s0, s16 *, 0) = 3;
+        SystemHeap_RunBlockFunc8(temp_a0, 0x14, 0xC, &func_8028A440);
         temp_s1 = M2C_FIELD(var_s0, M2C_UNK **, 0xB0);
         M2C_FIELD(var_s0, s16 *, 0xB4) = 0x14;
         M2C_FIELD(var_s0, s16 *, 0xD6) = 0xF;
@@ -60,9 +60,9 @@ void *func_8031FD00(void *arg0) {
         __repair_narrow_1 = (s16) (s32) (0.85f * k_255p0);
         M2C_FIELD(var_s0, s16 *, 0xE0) = __repair_narrow_0;
         M2C_FIELD(var_s0, s16 *, 0xE2) = __repair_narrow_1;
+        M2C_FIELD(var_s0, s16 *, 0xE4) = (s16) (s32) (D_80347918 * k_255p0);
         M2C_FIELD(var_s0, s16 *, 0x8A) = 1;
         M2C_FIELD(var_s0, s16 *, 0xE6) = (s16) temp_ft3;
-        M2C_FIELD(var_s0, s16 *, 0xE4) = (s16) (s32) (D_80347918 * k_255p0);
         M2C_FIELD(var_s0, s16 *, 0x7C) = (s16) temp_ft3;
         M2C_FIELD(var_s0, s16 *, 0x76) = (s16) temp_ft3;
         M2C_FIELD(var_s0, s16 *, 0x78) = (s16) (s32) (0.25f * k_255p0);

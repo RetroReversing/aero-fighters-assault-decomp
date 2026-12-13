@@ -49,15 +49,16 @@ typedef struct {
 } Rec_func_8029FDA4_var_s0;
 
 u8 func_8029FDA4(u8 *arg0_in, f32 arg1_in, f32 arg2) {
-    s16 loop_literal0;
+  u8 spE7;
     f32 __repair_pin_0;
     f32 __repair_pin_1;
     f32 __repair_pin_2;
   f32 arg1;
-  u8 spE7;
+    s16 loop_literal0;
     u8 * arg0;
     s32 spA0[8];
     s32 sp7C;
+s32 __repair_phase_sp7C;
     void *sp6C;
     void *sp68;
     f32 temp_fs0;
@@ -68,9 +69,9 @@ u8 func_8029FDA4(u8 *arg0_in, f32 arg1_in, f32 arg2) {
     f32 var_fv0;
     s32 temp_a0_2;
     s32 temp_v0;
-    s32 var_s1;
     
-    s32 var_v0_2;
+    
+    
     void *temp_a0;
     u8 *var_s0;
     u8 *var_v1;
@@ -93,27 +94,27 @@ u8 func_8029FDA4(u8 *arg0_in, f32 arg1_in, f32 arg2) {
     do {
             sp7C = temp_v0;
             sp68 = var_v1;
-            temp_v0 += 1;
+            do { temp_v0 += 1; } while (0);
             var_v1 += 4;
             do { do { (((Rec_func_8029FDA4_var_v1 *) var_v1)->m17C) = (f32) ((func_8023499C() * 0.5f) + arg1); } while (0); } while (0);
         } while (temp_v0 != loop_literal0);
         (((Rec_func_8029FDA4_arg0 *) arg0)->m30C) = 1;
     }
-    var_s1 = 0;
+    __repair_phase_sp7C = 0;
     var_s0 = arg0;
     do {
         copy_matrix(spA0, sp6C);
-        var_v0_2 = var_s1;
+        sp7C = __repair_phase_sp7C;
         (((Rec_func_8029FDA4_arg0 *) arg0)->m304) = (f32) ((__repair_pin_0 = 20.0f) + ((((Rec_func_8029FDA4_arg0 *) arg0)->m5C) * 200.0f));
-        if ((var_s1 >= 4) && (var_s1 < 8)) {
-            var_v0_2 = var_s1 - 4;
-        } else if ((var_s1 >= 8) && (var_s1 < 0xC)) {
-            var_v0_2 = var_s1 - 8;
-        } else if (var_s1 >= 0xC) {
-            var_v0_2 = var_s1 - 0xC;
+        if ((__repair_phase_sp7C >= 4) && (__repair_phase_sp7C < 8)) {
+            sp7C = __repair_phase_sp7C - 4;
+        } else if ((__repair_phase_sp7C >= 8) && (__repair_phase_sp7C < 0xC)) {
+            sp7C = __repair_phase_sp7C - 8;
+        } else if (__repair_phase_sp7C >= 0xC) {
+            sp7C = __repair_phase_sp7C - 0xC;
         }
-        var_fv0 = ((((f32) var_v0_2 + 1.0f) * 0.125f) - 0.0625f) * (((Rec_func_8029FDA4_arg0 *) arg0)->m304);
-        if (var_s1 >= 8) {
+        var_fv0 = ((((f32) sp7C + 1.0f) * 0.125f) - 0.0625f) * (((Rec_func_8029FDA4_arg0 *) arg0)->m304);
+        if (__repair_phase_sp7C >= 8) {
             var_fv0 = -var_fv0;
         }
         func_8022A0D0(spA0, var_fv0 + (((Rec_func_8029FDA4_var_s0 *) var_s0)->m1E0), (((Rec_func_8029FDA4_var_s0 *) var_s0)->m240), (((Rec_func_8029FDA4_var_s0 *) var_s0)->m2A0));
@@ -132,7 +133,7 @@ u8 func_8029FDA4(u8 *arg0_in, f32 arg1_in, f32 arg2) {
             (((Rec_func_8029FDA4_var_s0 *) var_s0)->m240) = (f32) ((func_8023499C() * ((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_1 = 10.0f)) - (((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_2 = 5.0f)));
             temp_fs0_4 = (((Rec_func_8029FDA4_arg0 *) arg0)->m5C);
             (((Rec_func_8029FDA4_var_s0 *) var_s0)->m2A0) = (f32) ((func_8023499C() * temp_fs0_4 * (__repair_pin_1 = 10.0f)) - (temp_fs0_4 * (__repair_pin_2 = 5.0f)));
-            temp_v0 = func_802AA268(D_8033E63C,  (s32) spA0, 3);
+            do { temp_v0 = func_802AA268(D_8033E63C,  (s32) spA0, 3); } while (0);
             (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0) = temp_v0;
             if (temp_v0 != 0) {
                 func_80287D64((void *) temp_v0, 1U);
@@ -143,9 +144,9 @@ u8 func_8029FDA4(u8 *arg0_in, f32 arg1_in, f32 arg2) {
         if (((((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0)) != 0) {
             func_80287DC8((s8 *) ((((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0)));
         }
-        var_s1 += 1;
+        __repair_phase_sp7C += 1;
         var_s0 += 4;
-    } while (var_s1 != 0x18);
+    } while (__repair_phase_sp7C != 0x18);
     (((Rec_func_8029FDA4_arg0 *) arg0)->m5C) = (f32) ((((Rec_func_8029FDA4_arg0 *) arg0)->m5C) + arg2);
     func_80302558((s32) (D_8033E63C + 0x8F4), arg0 + 0x64, (s32) sp6C);
     temp_v0 = func_8029FB20(arg0);

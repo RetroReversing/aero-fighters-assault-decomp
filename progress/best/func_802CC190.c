@@ -16,9 +16,11 @@ s32 func_802CC190(u8 *arg0) {
     s32 var_v0;
     u8 temp_v0;
     u8 *var_a1;
+    u8 temp;
 
     func_802CB998(arg0, arg0[0x89]);
-    temp_v0 = arg0[0x89];
+    temp = arg0[0x89];
+    temp_v0 = temp;
     if (temp_v0 == 1) {
         var_a3 = arg0[0x1B];
     } else {
@@ -26,18 +28,18 @@ s32 func_802CC190(u8 *arg0) {
     }
     sp20 = var_a3;
     if ((func_80223FC4(temp_v0 - 1, 0x1000) != 0) || (sp20 = var_a3, (func_80223FC4(arg0[0x89] - 1, 0x8000) != 0))) {
-        if (var_a3 == 0xE) {
-            func_8030AA50(arg0 + 0x38);
-            func_802B183C(*(s32 *)(arg0 + 8));
-            return 1;
+        if (var_a3 != 0xE) {
+        if (var_a3 != 0xD) {
+if (var_a3 != 0xF) {
+            goto block_18;
         }
-        if (var_a3 == 0xD) {
+} else {
             var_v0 = 0;
             var_a1 = arg0;
             do {
                 temp_v1 = *(s32 *)(var_a1 + 0x38);
                 temp_a0 = (arg0[0x89] - 1) & 0xFF;
-                if (temp_a0 == 0) {
+                if (((arg0[0x89] - 1) & 0xFF) == 0) {
                     *(s32 *)(D_8032AA94 + var_v0) = temp_v1;
                 } else if (temp_a0 == 1) {
                     *(s32 *)(D_8032AAC8 + var_v0) = temp_v1;
@@ -46,16 +48,22 @@ s32 func_802CC190(u8 *arg0) {
                 var_a1 += 4;
             } while (var_v0 != 0x34);
             func_8030BFA0(0, var_a1);
-        } else if (var_a3 != 0xF) {
-            goto block_18;
         }
         func_802B183C(*(s32 *)(arg0 + 8));
         func_802CA21C(arg0);
-    } else {
+    }
+        else {
+            func_8030AA50(arg0 + 0x38);
+            func_802B183C(*(s32 *)(arg0 + 8));
+            return 1;
+        }} else {
 block_18:
         if ((var_a3 != 0xD) && (var_a3 != 0xE) && (var_a3 != 0xF)) {
             func_802CCF54(arg0);
         }
     }
     return 1;
+    func_8030AA50(arg0 + 0x38);
+            func_802B183C(*(s32 *)(arg0 + 8));
+            return 1;
 }

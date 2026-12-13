@@ -64,12 +64,14 @@ void func_8028AD9C(s8 *arg0, f32 arg1) {
     M2C_FIELD(arg0, f32 *, 0x1300) = (f32) ((f64) arg1 * D_8033EB28);
     sp80 = arg1 * arg1 * 0.025f;
     do { f32 *t = sp74; t[1] = arg1 * 0.125f; } while (0);
-    sp74[0] = arg1 * D_8033EB34;
-    do {
-        do { do { temp_fs3 = func_8023499C() + (((f32) var_s5 * 2 * D_8033EB38) / 15.0f); } while (0); } while (0);
+    sp74[0] = arg1 * 0.33333334f;
+    loop_0: {
+        do { do { temp_fs3 = func_8023499C() + (((f32) var_s5 * 2 * 3.1415927f) / 15.0f); } while (0); } while (0);
         temp_fs0 = func_8023499C();
-        temp_fs1 = func_803003A4(temp_fs3 + D_8033EB3C);
-        temp_fs2 = func_8023499C();
+        temp_fs1 = temp_fs3;
+        temp_fs1 += 1.5707964f;
+        temp_fs1 = func_803003A4(temp_fs1);
+        do { do { temp_fs2 = func_8023499C(); } while (0); } while (0);
         temp_ft0 = (temp_fs2 + 1.0f) * func_803003A4(temp_fs3);
         M2C_FIELD(var_s1, f32 *, 0x1194) = (f32) ((temp_fs0 + 1.0f) * temp_fs1);
     M2C_FIELD(var_s1, f32 *, 0x1198) = 0.0f;
@@ -99,5 +101,5 @@ void func_8028AD9C(s8 *arg0, f32 arg1) {
         var_s4 += 0xC;
         var_s3 += 0xC;
         var_s2 += 0x11C;
-    } while (var_s5 != limit);
+    } if (var_s5 != limit) { goto loop_0; }
 }

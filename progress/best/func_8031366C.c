@@ -22,9 +22,9 @@ void func_8031366C(u8 *arg0) {
     s32 unset_v0;
     void *sp5C;
     s32 sp58;
-    s32 *sp54;
     s32 temp_t3;
-    s32 sp38;
+    s32 *sp54;
+    char sp38[0x1C];
     s32 temp_v0;
     u16 temp_t6;
     void *temp_a0;
@@ -44,7 +44,7 @@ void func_8031366C(u8 *arg0) {
                 sp54 = (s32 *)D_8032B4D8;
                 func_802BCE4C(arg0);
                 func_80309D6C(0, 0, 0, *(s16 *)(arg0 + 0x46A));
-                temp_v0 = *(s32 *)(arg0 + 0x468) + 3;
+                do { do { do { do { temp_v0 = *(s32 *)(arg0 + 0x468) + 3; } while (0); } while (0); } while (0); } while (0);
                 *(s32 *)(arg0 + 0x468) = temp_v0;
                 if (temp_v0 < 0) {
                     *(s32 *)(arg0 + 0x468) = 0;
@@ -64,22 +64,22 @@ void func_8031366C(u8 *arg0) {
                 case 3:
                 case 4:
                     func_80311EA8(arg0 + 0x70);
-                    func_8023072C(&sp38, D_8032B4E8, *(u8 *)(arg0 + 0x3EB));
-                    func_80312714((s32)arg0, 0xD7, 0xD5, (s32)&sp38);
+                    func_8023072C(sp38, D_8032B4E8, *(u8 *)(arg0 + 0x3EB));
+                    func_80312714((s32)arg0, 0xD7, 0xD5, (s32)sp38);
                     break;
                 case 6:
-                    func_8023072C(&sp38, D_8032B4F8, *(s16 *)(arg0 + 0x400) - *(u8 *)((s8 *)sp5C + 0x898));
-                    func_80312714((s32)arg0, 0xE6, 0xD5, (s32)&sp38);
+                    func_8023072C(sp38, D_8032B4F8, *(s16 *)(arg0 + 0x400) - *(u8 *)((s8 *)sp5C + 0x898));
+                    func_80312714((s32)arg0, 0xE6, 0xD5, (s32)sp38);
                     break;
                 case 7:
-                    func_8023072C(&sp38, D_8032B504, 5 - *(s16 *)(arg0 + 0x3F4));
-                    func_80312714((s32)arg0, 0xE1, 0xD5, (s32)&sp38);
+                    func_8023072C(sp38, D_8032B504, 5 - *(s16 *)(arg0 + 0x3F4));
+                    func_80312714((s32)arg0, 0xE1, 0xD5, (s32)sp38);
                     break;
                 }
                 break;
             case 11:
-                func_8023072C(&sp38, D_8032B510, (u8)(s32)(func_802AED64(sp5C) - *(f32 *)((s8 *)sp5C + 0x32A8)));
-                func_80312714((s32)arg0, 0x1A, 0xD5, (s32)&sp38);
+                func_8023072C(sp38, D_8032B510, (u8)(s32)(func_802AED64(sp5C) - *(f32 *)((s8 *)sp5C + 0x32A8)));
+                func_80312714((s32)arg0, 0x1A, 0xD5, (s32)sp38);
                 break;
             }
         }

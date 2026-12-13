@@ -76,7 +76,7 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
     { long long phantom_wide = arg1; }
     switch (arg2) {
     case 0:
-        func_80231A24(&D_80326B94);
+        func_80231A24(&D_80326B94, arg1);
         (*(s32 *)((s8 *)(&sp3C[0]) + 0)) = (*(s32 *)((s8 *)D_80326BAC + 0));
         (*(s32 *)((s8 *)(&sp3C[0]) + 4)) = (s32) (*(s32 *)((s8 *)D_80326BAC + 4));
         (*(s32 *)((s8 *)(&sp3C[0]) + 8)) = (s32) (*(s32 *)((s8 *)D_80326BAC + 8));
@@ -103,8 +103,7 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         func_802C8FA0(arg0);
         return;
     case 2:
-        (*(s8 *)((s8 *)arg0 + 0x9518)) = 1;
-        (*(s8 *)((s8 *)arg0 + 0x9519)) = 1;
+        (*(s8 *)((s8 *)arg0 + 0x9519)) = 1; (*(s8 *)((s8 *)arg0 + 0x9518)) = 1;
         (*(s16 *)((s8 *)arg0 + 0x95B6)) = 3;
         func_80309B08(0, 0, 0);
         lit_0p5_2 = 0.5f;
@@ -123,8 +122,8 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         temp_ft2 = (s32) (1.0f * k_255p0);
         temp_ft5 = (s32) (0.0f * k_255p0);
         __repair_narrow_temp_ft2 = (s16) temp_ft2;
-        (*(s16 *)((s8 *)temp_v1 + 0x76)) = __repair_narrow_temp_ft2;
-        temp_v0 = (*(s16 *)((s8 *)temp_v1 + 0x78)); (*(s16 *)((s8 *)temp_v1 + 0x7A)) = temp_v0 = (s16) temp_ft5;
+        (*(volatile s16 *)((s8 *)temp_v1 + 0x76)) = __repair_narrow_temp_ft2;
+        temp_v0 = (*(volatile s16 *)((s8 *)temp_v1 + 0x78)); (*(s16 *)((s8 *)temp_v1 + 0x7A)) = temp_v0 = (s16) temp_ft5;
         temp_v1_2 = (*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71C8));
         (*(s16 *)((s8 *)temp_v1_2 + 0x76)) = __repair_narrow_temp_ft2;
         (*(s16 *)((s8 *)temp_v1_2 + 0x78)) = (s16) temp_ft2;

@@ -71,7 +71,6 @@ typedef struct {
 void func_802B1468(u8 *arg0_in) {
     u8 *__repair_byte_address;
   u8 * arg0;
-    s32 sp28;
     u8 __repair_narrow_1;
     u8 *sp24;
     int temp_a0 ;
@@ -84,7 +83,6 @@ void func_802B1468(u8 *arg0_in) {
     func_802AF76C(arg0);
     if ((((Rec_func_802B1468_arg0 *) arg0)->m3344) == 0) {
         s32 temp_v1 = D_8032AA80;
-        sp28 = (s32) temp_v1;
         (((Rec_func_802B1468_arg0 *) arg0)->m362A) = func_802FB12C(arg0 + 0x3350);
         if ((temp_v1 != 0xC) && (temp_v1 != 0xD) && (temp_v1 != 0xE)) {
             temp_a0 = (((Rec_func_802B1468_arg0 *) arg0)->m362A);
@@ -112,7 +110,6 @@ void func_802B1468(u8 *arg0_in) {
                 D_80348B50.m6C = 0xB;
                 break;
             }
-            sp28 = (s32) temp_v1;
             func_8030CDE0((s32) (((Rec_func_802B1468_arg0 *) arg0)->m362A));
         }
         if ((temp_v1 == 0xC) || (temp_v1 == 0xD) || (temp_v1 == 0xE) || (temp_v1 == 0x22)) {

@@ -21,13 +21,13 @@ extern f32 D_80341AF8;
 extern f32 D_80341AFC;
 s32 func_802C26D0(void *arg0, f32 arg1, s32 arg2)
 {
+  s32 sp120[4];
+  s32 sp110[4];
+  s32 sp100[4];
   u8 sp;
-  s32 sp120;
-  s32 sp110;
-  s32 sp100;
-  s32 spB4[16];
   f32 temp_fs3;
   f32 var_fs0;
+  s32 spB4[16];
   f32 var_fs5;
   f32 var_fv1;
   s32 temp_s5;
@@ -50,7 +50,7 @@ s32 func_802C26D0(void *arg0, f32 arg1, s32 arg2)
     var_fp = 1;
   }
   func_802C5150(arg0, spB4);
-  temp_s5 = func_802AD9D0(*((s32 *) (((s8 *) arg0) + 0)), spB4, &sp120, &sp110, &sp100, 4, *((f32 *) (((s8 *) arg0) + 0x154)), *((f32 *) (((s8 *) arg0) + 0x158)), *((s32 *) (((s8 *) arg0) + 0x8C)));
+  temp_s5 = func_802AD9D0(*((s32 *) (((s8 *) arg0) + 0)), spB4, sp120, sp110, sp100, 4, *((f32 *) (((s8 *) arg0) + 0x154)), *((f32 *) (((s8 *) arg0) + 0x158)), *((s32 *) (((s8 *) arg0) + 0x8C)));
   var_fs0 = *((f32 *) (((s8 *) arg0) + 0xE0));
   func_8022A0D0(spB4, 0.0f, 0, -2.0f);
   var_s1 = 0;

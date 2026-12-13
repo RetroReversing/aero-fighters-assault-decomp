@@ -5,9 +5,9 @@ s32 func_80228D0C();
 s32 func_80228D9C();
 s32 copy_matrix();
 s32 func_8022A210(s32, f32, f32, f32);
-extern void *D_8024E710;
-extern s32 D_8025C394;
-extern s32 D_8025C3E4;
+extern void *gChanState;
+extern s32 gLastHitPacked;
+extern s32 gResourceDataBase;
 typedef struct 
 {
   unsigned short field_0;
@@ -24,7 +24,6 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
   f32 spB8;
   f32 spB4;
   f32 spB0;
-  u8 sp80[0x30];
   f32 temp_fs0;
   f32 temp_fs1;
   f32 temp_fv0;
@@ -36,9 +35,10 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
   s32 temp_s4;
   s32 var_s0;
   s32 temp_fp;
+  u8 sp80[0x30];
   void *temp_s7;
   void *temp_v0;
-  temp_s7 = *((s32 *) ((unsigned long long) ((*((s32 *) (((char *) D_8024E710) + 0x1C))) + (((__repair_record_arg4 *) arg4)->field_0 * 4))));
+  temp_s7 = *((s32 *) ((unsigned long long) ((*((s32 *) (((char *) gChanState) + 0x1C))) + (((__repair_record_arg4 *) arg4)->field_0 * 4))));
   temp_s5 = *((s32 **) (((char *) temp_s7) + 8));
   temp_fv0 = (*((f32 *) (((char *) temp_s7) + 0x1C))) / ((__repair_record_arg4 *) arg4)->field_C;
   temp_fp = *((u8 *) (((char *) temp_s5) + 4));
@@ -68,7 +68,7 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
     }
     if ((var_s0 != 0) || (!((*((u8 *) (((char *) temp_v0) + 7))) & 2)))
     {
-      copy_matrix(sp80, D_8025C3E4 + ((*((s32 *) (((__repair_record_arg4 *) arg4)->field_4 + (var_s3 * 2)))) << 6));
+      copy_matrix(sp80, gResourceDataBase + ((*((s32 *) (((__repair_record_arg4 *) arg4)->field_4 + (var_s3 * 2)))) << 6));
       if (var_s3 == 0)
       {
         temp_fv0_2 = (*((f32 *) (((char *) temp_s7) + 0x20))) * temp_fv0;
@@ -103,7 +103,7 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
       while (0);
       if (var_s0 != 0)
       {
-        D_8025C394 = (D_8025C394 & 0xFFFFFF) | (var_s3 << 0x18);
+        gLastHitPacked = (gLastHitPacked & 0xFFFFFF) | (var_s3 << 0x18);
         spE4 += func_80217940(arg0, arg1, arg2, arg3, func_80228CF0(), (*((s32 *) (((char *) temp_s5) + 0))) + (temp_s4 & 0xFFFFu), temp_s7);
       }
       if (var_s3 == (((u8) temp_fp) - 1))

@@ -40,17 +40,15 @@ void func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp30;
     s32 *var_s0;
     s32 temp_v0_2;
-    u8 temp_v0;
 
     M2C_MEMCPY_ALIGNED(&sp30, D_803285F4, 0x30);
     func_8021E6EC(0.0, 1.0);
-    temp_v0 = *(D_80348B6D + arg3);
-    if (temp_v0 != 4) {
-        if (temp_v0 != 2) {
-            if (temp_v0 != 1) {
-                if (temp_v0 != 8) {
-                    if (temp_v0 != 0x10) {
-                        if (temp_v0 != 0x20) {
+    if ((*(D_80348B6D + arg3)) != 4) {
+        if ((*(D_80348B6D + arg3)) != 2) {
+            if ((*(D_80348B6D + arg3)) != 1) {
+                if ((*(D_80348B6D + arg3)) != 8) {
+                    if ((*(D_80348B6D + arg3)) != 0x10) {
+                        if ((*(D_80348B6D + arg3)) != 0x20) {
                             var_s0 = sp2C;
                         } else {
                             var_s0 = M2C_FIELD(D_80329044, s32 **, 0x14);

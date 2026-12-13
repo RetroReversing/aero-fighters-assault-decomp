@@ -5,10 +5,10 @@ typedef struct {
 void func_80222D4C(s32, s32, s32, s32);
 s32 func_80222E24(void);
 s32 osVirtualToPhysical(s32);
-extern u16 D_8024E874;
-extern u32 *D_80273B90;
-extern s32 D_80273BB0[];
-extern s32 D_80273BB8[];
+extern u16 gActiveBufferIdx;
+extern u32 *gDisplayListPtr;
+extern s32 gDrawItemCount[];
+extern s32 gDrawItemCountB[];
 
 void func_80222FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, u8 arg16) {
     Blk blk;
@@ -30,11 +30,11 @@ void func_80222FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     }
     sp4B = var_t0;var_t0=0;
     temp_v0 = osVirtualToPhysical(func_80222E24());
-    dl = D_80273B90;
-    D_80273B90 = dl + 2;
+    dl = gDisplayListPtr;
+    gDisplayListPtr = dl + 2;
     dl[0] = ((u32)sp4B << 16) | 0x01000040;
     dl[1] = temp_v0;
-    idx = D_8024E874;
-    D_80273BB0[idx] += 1;
-    D_80273BB8[idx] += 1;
+    idx = gActiveBufferIdx;
+    gDrawItemCount[idx] += 1;
+    gDrawItemCountB[idx] += 1;
 }

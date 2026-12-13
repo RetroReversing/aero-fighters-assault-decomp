@@ -1,8 +1,8 @@
-extern f32 D_80253F5C;
-extern f32 D_80253F60;
-extern f32 D_80253F64;
-extern f32 D_80253F68;
-extern f32 D_80253F6C;
+extern f32 sPiOver4F32;
+extern f32 sAtan2CorrectionCoeffF32;
+extern f32 sAtan2HalfPiF32;
+extern f32 sAtan2HalfPiNegSideF32;
+extern f32 sPiF32;
 f32 func_8022AE1C(f32 arg0, f32 arg1)
 {
   f32 sp4;
@@ -50,23 +50,23 @@ f32 func_8022AE1C(f32 arg0, f32 arg1)
     f32 sp8;
     sp8 = var_ft4_2 - var_fv0;
   }
-  var_ft4 = sp4 * D_80253F5C;
-  var_ft4 = var_ft4 + ((D_80253F60 * __repair_sp8_1) * sp4);
+  var_ft4 = sp4 * sPiOver4F32;
+  var_ft4 = var_ft4 + ((sAtan2CorrectionCoeffF32 * __repair_sp8_1) * sp4);
   if (arg1 >= 0.0f)
   {
     if (var_v0 != 0)
     {
-      var_ft4 = D_80253F64 - var_ft4;
+      var_ft4 = sAtan2HalfPiF32 - var_ft4;
     }
   }
   else
     if (var_v0 != 0)
   {
-    var_ft4 += D_80253F68;
+    var_ft4 += sAtan2HalfPiNegSideF32;
   }
   else
   {
-    var_ft4 = D_80253F6C - var_ft4;
+    var_ft4 = sPiF32 - var_ft4;
   }
   if (arg0 >= 0.0f)
   {

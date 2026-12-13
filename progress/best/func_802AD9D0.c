@@ -68,8 +68,6 @@ s32 func_802AD9D0(u8 *arg0, void *arg1, void **arg2, s32 arg3, s32 *arg4, s32 ar
     s32 var_s4_2;
     s32 var_s4_3;
     s32 idx;
-    s32 i;
-    s32 rem;
     f32 *p0;
     f32 *p1;
     s32 *q1;
@@ -90,8 +88,7 @@ s32 func_802AD9D0(u8 *arg0, void *arg1, void **arg2, s32 arg3, s32 *arg4, s32 ar
     var_s1 = 0;
     var_s0_2 = 0;
     if (arg5 > 0) {
-        rem = arg5 & 3;
-        if (rem != 0) {
+        if ((arg5 & 3) != 0) {
             p0 = &spB8[0];
             q1 = arg4;
             do {
@@ -100,10 +97,11 @@ s32 func_802AD9D0(u8 *arg0, void *arg1, void **arg2, s32 arg3, s32 *arg4, s32 ar
                 *q1 = 0;
                 p0 += 1;
                 q1 += 1;
-            } while (rem != var_s0_2);
+            } while ((arg5 & 3) != var_s0_2);
             if (var_s0_2 != arg5) {
                 goto block_5;
             }
+            var_s0_2 = 0;
         } else {
 block_5:
             p0 = &spB8[var_s0_2];
@@ -121,21 +119,22 @@ block_5:
                 q1 += 4;
                 var_s0_2 += 4;
             } while (var_s0_2 != arg5);
+            var_s0_2 = 0;
         }
-        var_s0_2 = 0;
     }
     func_802CF148(arg1, &sp134, &sp134, &sp134, &sp130, &sp12C, &sp128);
     temp_s3 = arg0 + 0x365C;
     if ((arg8 == 2) || (arg8 == 4)) {
+        f32 d_arm;
         if (func_8031877C(temp_s3) == 3) {
             temp_v1 = FLD(arg0, void *, 0x37FC);
             ((void (*)(void *, f32 *))FLD(temp_v1, void *, 0x64))(arg0 + FLD(temp_v1, s16, 0x60) + 0x365C, spE0);
-            d = func_802CF8D4(arg1, spE0);
+            d_arm = func_802CF8D4(arg1, spE0);
             lim = arg6;
             if (func_80319218(temp_s3) != 0) {
                 lim = 500.0f;
             }
-            if (d < lim) {
+            if (d_arm < lim) {
                 d2 = func_802CF698((s32) arg1, (s32) spE0);
                 if (d2 < (D_80340EB4 * arg7)) {
                     *arg2 = temp_s3;
@@ -156,12 +155,12 @@ block_5:
                     obj = FLD(var_s3, void *, 0x6F94);
                     vt = FLD(obj, void *, 0x1A0);
                     ((void (*)(void *, f32 *, void *))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, obj);
-                    d = func_802CF8D4(arg1, spE0);
+                    d_arm = func_802CF8D4(arg1, spE0);
                     lim = arg6;
                     if (func_80319218(FLD(var_s3, void *, 0x6F94)) != 0) {
                         lim = 500.0f;
                     }
-                    if (d < lim) {
+                    if (d_arm < lim) {
                         thr = D_80340EB8 * arg7;
                         d2 = func_802CF698((s32) arg1, (s32) spE0);
                         if (d2 < thr) {
@@ -169,8 +168,8 @@ block_5:
                             if (d2 < var_fs0) {
                                 *(void **)((s8 *)arg2 + idx) = FLD(var_s3, void *, 0x6F94);
                                 spB8[var_s1] = d2;
-                                var_s1 = 0;
                                 var_s0_2 = 1;
+                                var_s1 = 0;
                                 *(s32 *)((s8 *)arg4 + idx) = 1;
                                 var_fs0 = spB8[0];
                                 SCAN(var_fs0, L_scan2)
@@ -190,12 +189,12 @@ block_5:
                 vt = FLD(obj, void *, 0x1A0);
                 sp6C = (void *) var_a2;
                 ((void (*)(void *, f32 *, void *))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, (void *) var_a2);
-                d = func_802CF8D4(arg1, spE0);
+                d_arm = func_802CF8D4(arg1, spE0);
                 lim = arg6;
                 if (func_80319218(FLD(var_s3_2, void *, 0x7050)) != 0) {
                     lim = 500.0f;
                 }
-                if (d < lim) {
+                if (d_arm < lim) {
                     thr = D_80340EBC * arg7;
                     d2 = func_802CF698((s32) arg1, (s32) spE0);
                     if (d2 < thr) {
@@ -221,12 +220,12 @@ block_5:
         if (func_80317D90(a0) != 0) {
             vt = FLD(arg0, void *, 0x4FDC);
             ((void (*)(void *, f32 *))FLD(vt, void *, 0x64))(arg0 + FLD(vt, s16, 0x60) + 0x4E3C, spE0);
-            d = func_802CF8D4(arg1, spE0);
+            d_arm = func_802CF8D4(arg1, spE0);
             lim = arg6;
             if (func_80319218(sp6C) != 0) {
                 lim = 500.0f;
             }
-            if (d < lim) {
+            if (d_arm < lim) {
                 thr = D_80340EC0 * arg7;
                 d2 = func_802CF698((s32) arg1, (s32) spE0);
                 if (d2 < thr) {
@@ -254,12 +253,12 @@ block_5:
                     spE0[12] = spA4;
                     spE0[13] = spA0;
                     spE0[14] = sp9C;
-                    d = func_802CF8D4(arg1, spE0);
+                    d_arm = func_802CF8D4(arg1, spE0);
                     lim = arg6;
                     if (func_8028C3D0(FLD(var_s3_3, void *, 0x6FC0)) != 0) {
                         lim = 500.0f;
                     }
-                    if (d < lim) {
+                    if (d_arm < lim) {
                         thr = D_80340EC4 * arg7;
                         d2 = func_802CF698((s32) arg1, (s32) spE0);
                         if (d2 < thr) {
@@ -267,8 +266,8 @@ block_5:
                             if (d2 < var_fs0) {
                                 *(s32 *)(arg3 + idx) = (s32) FLD(var_s3_3, void *, 0x6FC0);
                                 spB8[var_s1] = d2;
-                                var_s1 = 0;
                                 var_s0_2 = 1;
+                                var_s1 = 0;
                                 *(s32 *)((s8 *)arg4 + idx) = 2;
                                 var_fs0 = spB8[0];
                                 SCAN(var_fs0, L_scan5)
@@ -423,8 +422,7 @@ block_5:
     }
     var_s0 = 0;
     if (arg5 > 0) {
-        i = arg5 & 3;
-        if (i != 0) {
+        if ((arg5 & 3) != 0) {
             p1 = &spB8[var_s4_3];
             do {
                 var_s4_3 += 1;
@@ -432,7 +430,7 @@ block_5:
                     var_s0 += 1;
                 }
                 p1 += 1;
-            } while (i != var_s4_3);
+            } while ((arg5 & 3) != var_s4_3);
             if (var_s4_3 != arg5) {
                 goto block_250;
             }

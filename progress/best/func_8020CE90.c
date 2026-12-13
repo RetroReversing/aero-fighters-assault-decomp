@@ -17,6 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8020CE90(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
+    f32 __repair_pin_0;
+    f32 __repair_pin_1;
+    f32 __repair_pin_2;
+    s32 once_0;
     f32 sp3C[2];
     f32 var_ft0;
     f32 var_ft0_2;
@@ -44,7 +48,6 @@ void func_8020CE90(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     u16 temp_t0;
     u16 temp_v1;
     u8 temp_t1_2;
-    u8 temp_t1_3;
     u8 temp_t2;
     u8 temp_t2_2;
     u8 temp_t4;
@@ -71,7 +74,9 @@ void func_8020CE90(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
                 if ((s32) temp_t6 < 0) {
                     var_ft2 += 4294967296.0f;
                 }
-              M2C_FIELD(var_v0, u8 *, 0xC) = (u8) (s32) ((arg5 * var_ft2) + ((1.0f - arg5) * 255.0f * arg2));
+join_0:
+              M2C_FIELD(var_v0, u8 *, 0xC) = (u8) (s32) ((arg5 * var_ft2) + (((__repair_pin_0 = 1.0f) - arg5) * (__repair_pin_1 = 255.0f) * arg2));
+            do { once_0 = 0; } while (0); if (once_0) goto join_0;
             } else {
                 temp_t7 = M2C_FIELD(var_v0, u8 *, 0xC);
                 var_ft3 = (f32) temp_t7;
@@ -123,30 +128,30 @@ loop_24:
                     temp_t1_2 = M2C_FIELD((((s32) var_v0 * 0x10) + arg0), u8 *, 0xC);
                     var_ft3_3 = (f32) temp_t1_2;
                     if ((s32) temp_t1_2 < 0) {
-                        var_ft3_3 += 4294967296.0f;
+                        var_ft3_3 += (__repair_pin_2 = 4294967296.0f);
                     }
-                    var_fv0_4 = (arg5 * var_ft3_3) + ((1.0f - arg5) * 255.0f * arg2);
+                    var_fv0_4 = (arg5 * var_ft3_3) + (((__repair_pin_0 = 1.0f) - arg5) * (__repair_pin_1 = 255.0f) * arg2);
                 } else {
                     temp_t2_2 = M2C_FIELD((((s32) var_v0 * 0x10) + arg0), u8 *, 0xC);
                     var_ft0_2 = (f32) temp_t2_2;
                     if ((s32) temp_t2_2 < 0) {
-                        var_ft0_2 += 4294967296.0f;
+                        var_ft0_2 += (__repair_pin_2 = 4294967296.0f);
                     }
-                    var_fv0_4 = ((arg5 * arg5 * arg5) * var_ft0_2) + ((1.0f - (arg5 * arg5 * arg5)) * 255.0f * arg2);
+                    var_fv0_4 = ((arg5 * arg5 * arg5) * var_ft0_2) + (((__repair_pin_0 = 1.0f) - (arg5 * arg5 * arg5)) * (__repair_pin_1 = 255.0f) * arg2);
                 }
                 M2C_FIELD((((s32) var_v0 * 0x10) + arg0), u8 *, 0xC) = (u8) (s32) var_fv0_4;
                 if (temp_a2 != 0) {
                     temp_t5_2 = M2C_FIELD((((s32) var_v0 * 0x10) + arg0), u8 *, 0xD);
                     var_ft0_3 = (f32) temp_t5_2;
                     if ((s32) temp_t5_2 < 0) {
-                        var_ft0_3 += 4294967296.0f;
+                        var_ft0_3 += (__repair_pin_2 = 4294967296.0f);
                     }
-                    var_fv0_5 = (arg6 * var_ft0_3) + ((1.0f - arg6) * 255.0f * arg3);
+                    var_fv0_5 = (arg6 * var_ft0_3) + (((__repair_pin_0 = 1.0f) - arg6) * (__repair_pin_1 = 255.0f) * arg3);
                 } else {
                     temp_t6_3 = M2C_FIELD((((s32) var_v0 * 0x10) + arg0), u8 *, 0xD);
                     var_ft1_2 = (f32) temp_t6_3;
                     if ((s32) temp_t6_3 < 0) {
-                        var_ft1_2 += 4294967296.0f;
+                        var_ft1_2 += (__repair_pin_2 = 4294967296.0f);
                     }
                     var_fv0_5 = ((arg6 * arg6 * arg6) * var_ft1_2) + sp3C[1];
                 }
@@ -158,23 +163,23 @@ loop_24:
                 }
                 temp_t0 = M2C_FIELD((s32)arg3, u16 *, 6);
                 if (temp_t0 != 0) {
-                    var_fv0_6 = (arg5 * ((f32) arg1)) + ((1.0f - arg5) * 255.0f * arg2);
+                    var_fv0_6 = (arg5 * ((f32) arg1)) + (((__repair_pin_0 = 1.0f) - arg5) * (__repair_pin_1 = 255.0f) * arg2);
                 } else {
-                    var_fv0_6 = ((arg5 * arg5 * arg5) * ((f32) arg1)) + ((1.0f - (arg5 * arg5 * arg5)) * 255.0f * arg2);
+                    var_fv0_6 = ((arg5 * arg5 * arg5) * ((f32) arg1)) + (((__repair_pin_0 = 1.0f) - (arg5 * arg5 * arg5)) * (__repair_pin_1 = 255.0f) * arg2);
                 }
                 M2C_FIELD((s32)arg3, s8 *, 0xC) = (s8) (s32) var_fv0_6;
                 if (temp_t0 != 0) {
                     temp_t9 = M2C_FIELD((s32)arg3, u8 *, 0xD);
                     var_ft1_3 = (f32) temp_t9;
                     if ((s32) temp_t9 < 0) {
-                        var_ft1_3 += 4294967296.0f;
+                        var_ft1_3 += (__repair_pin_2 = 4294967296.0f);
                     }
-                    var_fv0_7 = (arg6 * var_ft1_3) + ((1.0f - arg6) * 255.0f * arg3);
+                    var_fv0_7 = (arg6 * var_ft1_3) + (((__repair_pin_0 = 1.0f) - arg6) * (__repair_pin_1 = 255.0f) * arg3);
                 } else {
-                    temp_t1_3 = M2C_FIELD((s32)arg3, u8 *, 0xD);
-                    var_ft2_3 = (f32) temp_t1_3;
-                    if ((s32) temp_t1_3 < 0) {
-                        var_ft2_3 += 4294967296.0f;
+                    temp_t9 = M2C_FIELD((s32)arg3, u8 *, 0xD);
+                    var_ft2_3 = (f32) temp_t9;
+                    if ((s32) temp_t9 < 0) {
+                        var_ft2_3 += (__repair_pin_2 = 4294967296.0f);
                     }
                     var_fv0_7 = ((arg6 * arg6 * arg6) * var_ft2_3) + sp3C[1];
                 }
@@ -183,14 +188,14 @@ loop_24:
                     temp_t4 = M2C_FIELD((s32)arg3, u8 *, 0xE);
                     var_ft3_4 = (f32) temp_t4;
                     if ((s32) temp_t4 < 0) {
-                        var_ft3_4 += 4294967296.0f;
+                        var_ft3_4 += (__repair_pin_2 = 4294967296.0f);
                     }
-                    var_fv0_8 = (arg7 * var_ft3_4) + ((1.0f - arg7) * 255.0f * arg4);
+                    var_fv0_8 = (arg7 * var_ft3_4) + (((__repair_pin_0 = 1.0f) - arg7) * (__repair_pin_1 = 255.0f) * arg4);
                 } else {
                     temp_t5_3 = M2C_FIELD((s32)arg3, u8 *, 0xE);
                     var_ft0_4 = (f32) temp_t5_3;
                     if ((s32) temp_t5_3 < 0) {
-                        var_ft0_4 += 4294967296.0f;
+                        var_ft0_4 += (__repair_pin_2 = 4294967296.0f);
                     }
                     var_fv0_8 = ((arg7 * arg7 * arg7) * var_ft0_4) + sp3C[0];
                 }

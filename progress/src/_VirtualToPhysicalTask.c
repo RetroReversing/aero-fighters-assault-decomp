@@ -15,36 +15,36 @@ typedef s32 M2C_UNK32;
 s32 func_80246C70();
 s32 osVirtualToPhysical();
 extern char D_802839B0[];
-extern s32 D_802839C0;
-extern s32 D_802839C8;
-extern s32 D_802839D0;
-extern s32 D_802839D8;
-extern s32 D_802839DC;
-extern s32 D_802839E0;
-extern s32 D_802839E8;
+extern s32 gVtoPTaskPtr0;
+extern s32 gVtoPTaskPtr1;
+extern s32 gVtoPTaskPtr2;
+extern s32 gVtoPTaskPtr3;
+extern s32 gVtoPTaskPtr4;
+extern s32 gVtoPTaskPtr5;
+extern s32 gVtoPTaskPtr6;
 
 s32 *_VirtualToPhysicalTask(s32 arg0) {
     func_80246C70(arg0, D_802839B0, 0x40);
-    if (D_802839C0 != 0) {
-        D_802839C0 = osVirtualToPhysical(D_802839C0);
+    if (gVtoPTaskPtr0 != 0) {
+        gVtoPTaskPtr0 = osVirtualToPhysical(gVtoPTaskPtr0);
     }
-    if (D_802839C8 != 0) {
-        D_802839C8 = osVirtualToPhysical(D_802839C8);
+    if (gVtoPTaskPtr1 != 0) {
+        gVtoPTaskPtr1 = osVirtualToPhysical(gVtoPTaskPtr1);
     }
-    if (D_802839D0 != 0) {
-        D_802839D0 = osVirtualToPhysical(D_802839D0);
+    if (gVtoPTaskPtr2 != 0) {
+        gVtoPTaskPtr2 = osVirtualToPhysical(gVtoPTaskPtr2);
     }
-    if (D_802839D8 != 0) {
-        D_802839D8 = osVirtualToPhysical(D_802839D8);
+    if (gVtoPTaskPtr3 != 0) {
+        gVtoPTaskPtr3 = osVirtualToPhysical(gVtoPTaskPtr3);
     }
-    if (D_802839DC != 0) {
-        D_802839DC = osVirtualToPhysical(D_802839DC);
+    if (gVtoPTaskPtr4 != 0) {
+        gVtoPTaskPtr4 = osVirtualToPhysical(gVtoPTaskPtr4);
     }
-    if (D_802839E0 != 0) {
-        D_802839E0 = osVirtualToPhysical(D_802839E0);
+    if (gVtoPTaskPtr5 != 0) {
+        gVtoPTaskPtr5 = osVirtualToPhysical(gVtoPTaskPtr5);
     }
-    if (D_802839E8 != 0) {
-        D_802839E8 = osVirtualToPhysical(D_802839E8);
+    if (gVtoPTaskPtr6 != 0) {
+        gVtoPTaskPtr6 = osVirtualToPhysical(gVtoPTaskPtr6);
     }
     return D_802839B0;
 }

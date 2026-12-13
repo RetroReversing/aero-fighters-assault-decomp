@@ -21,8 +21,6 @@ u8 func_802CBF94(u8 *arg0) {
     u8 spAE;
     s32 sp6C[16];
     s32 sp68;
-    
-    
 
     spAF = 1;
     if ((func_80223FC4(0, 0x1000) != 0) || (func_80223FC4(0, 0x8000) != 0)) {
@@ -54,7 +52,7 @@ u8 func_802CBF94(u8 *arg0) {
         spAE = *(arg0 + 0x1B);
         func_802CB998(arg0, 1);
         if (spAE != *(arg0 + 0x1B)) {
-      s32 sp28[16];
+            s32 sp28[16];
             sp68 = *(s32 *)((s8 *)&D_80327680 + (*(arg0 + 0x1B) * 4));
             *(f32 *)(arg0 + 0x80) = (f32) *(s32 *)((s8 *)&D_80327690 + (*(arg0 + 0x1B) * 4));
             func_8021B6D4(*(s32 *)(arg0 + 0x78), 0.0f, sp28);
@@ -65,7 +63,7 @@ u8 func_802CBF94(u8 *arg0) {
         }
         math_mtx4Identity(sp6C);
         func_8022A0D0(sp6C, 0, 0x43C80000, *(f32 *)(arg0 + 0x80));
-        func_802D0154(sp6C, *(f32 *)arg0 / 2.0f, 0x7A);
+        func_802D0154(sp6C, *(f32 *)arg0 / (f32)(s32)2, 0x7A);
         func_8021B4B0(*(s32 *)(arg0 + 0x78), 0, sp6C);
     }
     if (spAF == 0) {

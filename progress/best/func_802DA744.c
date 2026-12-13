@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_80207130(f32, f32, s32, s8);           /* extern */
+f64 func_80207130(s32);           /* extern */
 s32 func_8021B4B0(s32, s32, void *);        /* extern */
 s32 func_80231A24(f32, f32, s32 *, s8);     /* extern */
-s32 func_80234990(u32);                         /* extern */
+s32 func_80234990(u32, s32);                         /* extern */
 f32 func_8023499C();                                /* extern */
 s32 func_802DA0DC(void *);                      /* extern */
 s32 func_802DA378(void *);                      /* extern */
 f32 func_802DA3D0(void *, s32, s32);    /* extern */
-s32 func_802DA46C(void *, s32, s32);    /* extern */
+s32 func_802DA46C(void *);    /* extern */
 s32 func_802DA584(void *, s32 *, s32 *); /* extern */
 extern s32 D_80327B4C;
 extern s32 D_80327B78;
@@ -37,6 +37,7 @@ void func_802DA744(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
         func_80231A24(arg2, arg3, &D_80327B4C, arg1);
         return;
     }
+    var_s7 = 0;
     if (arg1 >= 0xF) {
         func_80231A24(arg2, arg3, &D_80327B78, 0xF);
         return;
@@ -46,8 +47,7 @@ void func_802DA744(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     (*(f32 *)((s8 *)arg0 + 8)) = arg2;
     (*(f32 *)((s8 *)arg0 + 0xC)) = arg3;
     sp64 = (s32) arg1;
-    func_80234990((u32) func_80207130(arg2, arg3, 0, arg1));
-    var_s7 = 0;
+    func_80234990((u32) func_80207130(0), arg1);
     if (sp64 > 0) {
         temp_fs2 = D_80343A38;
         do {
@@ -63,7 +63,7 @@ void func_802DA744(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
             (*(f32 *)((s8 *)temp_s2 + 0x1C)) = (f32) ((temp_fs2 / (*(f32 *)((s8 *)temp_s2 + 0x14))) + (*(f32 *)((s8 *)temp_s2 + 0x88)));
 do {
             func_802DA584(arg0, &sp88, &sp84);
-            if (!(func_802DA46C(temp_s1, sp88, sp84) != 0))
+            if (!(func_802DA46C(temp_s1) != 0))
       break;
 
                 arg1 = (var_s0 + 1) & 0xFF;

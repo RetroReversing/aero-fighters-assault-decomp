@@ -30,6 +30,7 @@ extern char D_80328D34[];
 extern char D_80328D70[];
 extern char D_80328D90[];
 
+struct __rows_arg0_2 { char pad[0x8]; struct { s16 m0; } e[1]; };
 void func_802F9668(s32 *arg0, s16 arg1) {
     s32 unset_t3;
     f32 unset_f16;
@@ -198,8 +199,8 @@ block_61:
                 var_s6 = temp_s7 * 0x24;
                 var_s0 = 0;
                 do {
-                    *(s8 *)var_s1_4 = (s8) (u32) func_8022B5E0(sp9C, 2);
                     var_s0 += 1;
+                    *(s8 *)var_s1_4 = (s8) (u32) func_8022B5E0(sp9C, 2);
                     var_s1_4 += 1;
                     temp_t6 = sp9C + 2;
                     sp9C = temp_t6;
@@ -302,7 +303,6 @@ block_61:
                 goto block_61;
             case 24:
                 var_s6 = temp_s7 * 0x24;
-                var_s1_7 = 0;
                 temp_v1_8 = (u32) func_8022B5E0(sp9C, 2);
                 sp9C += 2;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s8 *, 0x21) = (s8) temp_v1_8;
@@ -312,6 +312,7 @@ block_61:
                 temp_t0 = temp_v1_9 & 0xFF;
                 sp9C += 2;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s8 *, 0x20) = (s8) temp_v1_9;
+                var_s1_7 = 0;
                 if (temp_t0 > 0) {
                     var_s0_7 = M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3 + 8;
                     do {
@@ -353,7 +354,7 @@ block_61:
                 goto block_61;
             case 2:
                 *(arg0 + (sp7E * 4)) = temp_v0_2;
-                M2C_FIELD((arg0 + (sp7E * 2)), s16 *, 8) = arg1;
+                (((struct __rows_arg0_2 *)arg0)->e[sp7E].m0) = arg1;
                 func_802238F0(spB0);
                 return;
             default:

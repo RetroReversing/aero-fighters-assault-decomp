@@ -30,7 +30,7 @@ typedef struct { unsigned char pad_0[36]; int field_24; unsigned char pad_28[76]
 void func_80300FF4(u8 *arg0_in, s32 arg1, f32 arg2) {
   u8 * arg0;
     f32 staged_value;
-    s32 sp38;
+    
     void *sp34;
     void *temp_a0_2;
     u8 *temp_v0;
@@ -66,11 +66,12 @@ void func_80300FF4(u8 *arg0_in, s32 arg1, f32 arg2) {
         break;
     case 2:
         if ((((__repair_record_arg0*)arg0)->field_74) >= 29.0f) {
-            math_mtx4Identity(&sp38);
-            func_8022A0D0(&sp38, 0x444E4000, 0.0f, 0x42480000);
+      s32 sp38[15];
+            math_mtx4Identity(sp38);
+            func_8022A0D0(sp38, 0x444E4000, 0.0f, 0x42480000);
             do { { temp_v0_3 = (*(s32 **)((s8 *)arg0 + 0x134)); } } while (0);
             (*(s32 (**)(void *, s32))((s8 *)temp_v0_3 + 0x1C))((*(s16 *)((s8 *)temp_v0_3 + 0x18)) + arg0 + 0x84, 0);
-            copy_matrix(arg0 + 0x88, &sp38);
+            copy_matrix(arg0 + 0x88, sp38);
             (((__repair_record_arg0*)arg0)->field_130) = 1;
             (((__repair_record_arg0*)arg0)->field_78) = 4;
         }

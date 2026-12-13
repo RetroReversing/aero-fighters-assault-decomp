@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80231C58(s32, M2C_UNK *, u16 *);       /* extern */
-extern u8 *D_8025C600;
-extern u16 D_80280BF6;
+extern u8 *gRecordPool24;
+extern u16 gSeqObjCapacity;
 
 s32 func_8021E104(void) {
     u8 **__base_D_8025C600;
@@ -28,8 +28,8 @@ s32 func_8021E104(void) {
     u8 *temp;
 
     var_a0 = 0;
-    if ((s32) D_80280BF6 > 0) {
-        __base_D_8025C600 = &D_8025C600;
+    if ((s32) gSeqObjCapacity > 0) {
+        __base_D_8025C600 = &gRecordPool24;
         var_v1 = (*__base_D_8025C600);
         var_a1 = 0;
 loop_2:
@@ -42,12 +42,12 @@ loop_2:
         var_a0 += 1;
         var_a1 += 0x18;
         var_v1 += 0x18;
-        if (var_a0 >= (s32) D_80280BF6) {
+        if (var_a0 >= (s32) gSeqObjCapacity) {
             goto block_5;
         }
         goto loop_2;
     }
 block_5:
-    func_80231C58(var_a0, "SEQ_NOBJS", &D_80280BF6);
+    func_80231C58(var_a0, "SEQ_NOBJS", &gSeqObjCapacity);
     return 0xFF;
 }

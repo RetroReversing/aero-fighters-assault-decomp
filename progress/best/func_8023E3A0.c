@@ -14,10 +14,10 @@ s32 osWritebackDCache(s32, s32);
 extern s32 D_80000000;
 extern s32 D_8000030C;
 extern s32 D_8000031C;
-extern u32 D_80251680;
-extern s32 D_80251684;
-extern s32 D_80251690;
-extern s32 D_80284C90;
+extern u32 gTimerScaleFactor;
+extern s32 gOsClockRate;
+extern s32 gDdDetected;
+extern s32 gCartBootStarted;
 extern s32 D_A4600010;
 extern s32 D_A5000508;
 extern s32 func_802417E0;
@@ -35,9 +35,9 @@ void func_8023E3A0(void)
   u32 *__base_D_80251680;
   s32 *__base_D_A4600010;
   __base_D_A4600010 = &D_A4600010;
-  __base_D_80251680 = &D_80251680;
+  __base_D_80251680 = &gTimerScaleFactor;
   sp38 = 0;
-  D_80284C90 = 1;
+  gCartBootStarted = 1;
   do
   {
     func_80248010(func_80248020() | 0x20000000);
@@ -85,11 +85,11 @@ void func_8023E3A0(void)
     *__base_D_80251680 = 0;
     *__base_D_80251680 = temp_t9;
   }
-  temp_ret = __ll_mul(*__base_D_80251680, D_80251684);
+  temp_ret = __ll_mul(*__base_D_80251680, gOsClockRate);
   sp20[sp38 * 0] = temp_ret;
   sp20[1] = (u32) ((u64) temp_ret);
   temp_ret_2 = __ull_div(sp20[0], sp20[1], 0, 4);
-  *((0, &D_80251680)) = temp_ret_2;
+  *((0, &gTimerScaleFactor)) = temp_ret_2;
   *__base_D_80251680 = (u32) ((u64) temp_ret_2);
   if (D_8000030C == 0)
   {
@@ -111,7 +111,7 @@ void func_8023E3A0(void)
   sp30[1] = D_A5000508;
   if (!(D_A5000508 & 0xFFFF))
   {
-    __base_D_80251690 = &D_80251690;
+    __base_D_80251690 = &gDdDetected;
     *__base_D_80251690 = 1;
     func_80248260(1, &func_802482B0);
     return;

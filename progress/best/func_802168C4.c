@@ -23,8 +23,8 @@ M2C_UNK func_80217940(f32, f32, M2C_UNK, M2C_UNK, s32, void *, void *); /* exter
 M2C_UNK func_80228D0C(M2C_UNK *);                   /* extern */
 M2C_UNK func_80228F38(M2C_UNK *);                   /* extern */
 M2C_UNK func_8022A210(M2C_UNK *, f32, f32, f32);    /* extern */
-extern void *D_8024E710;
-extern s32 D_8025C394;
+extern void *gChanState;
+extern s32 gLastHitPacked;
 
 void func_802168C4(f32 arg0, f32 arg1, M2C_UNK arg2, M2C_UNK arg3, u16 *arg4, f32 arg5) {
     u8 sp[256];
@@ -45,13 +45,13 @@ void func_802168C4(f32 arg0, f32 arg1, M2C_UNK arg2, M2C_UNK arg3, u16 *arg4, f3
     void *temp_s7;
     void *temp_v0;
 
-    temp_s7 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x1C) + (M2C_FIELD(arg4, u16 *, 0) * 4));
+    temp_s7 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (M2C_FIELD(arg4, u16 *, 0) * 4));
     temp_fp = M2C_FIELD(temp_s7, M2C_UNK **, 8);
     sp106 = (s16) M2C_FIELD(temp_fp, u8 *, 4);
     temp_fs1 = 1.0f / M2C_FIELD(temp_s7, f32 *, 0x20);
-    func_80228CE0();
     var_s2 = 0;
     var_s3 = 0;
+    func_80228CE0();
     if (sp106 > 0) {
 loop_2:
         temp_s4 = var_s3 * 0x24;
@@ -77,7 +77,7 @@ loop_2:
             func_80228D0C(&spA8);
             var_s2 += 1;
             if (var_s0 != 0) {
-                D_8025C394 = (D_8025C394 & 0xFFFFFF) | (var_s3 << 0x18);
+                gLastHitPacked = (gLastHitPacked & 0xFFFFFF) | (var_s3 << 0x18);
                 func_80217940(arg0, arg1, arg2, arg3, func_80228CF0(), temp_s1, temp_s7);
             }
             if (var_s3 == (sp106 - 1)) {

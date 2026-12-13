@@ -24,5 +24,5 @@ void func_802AFC48(s32 arg0)
     func_80231A24(D_803481CC, temp_fa1, &D_80326604, temp_a1, D_803265FC);
     D_803481C8 = temp_fa1;
   }
-  D_803265FC += 1;
+  { s32 old, add, sum; old = D_803265FC;add = 1;sum = old + add;do { D_803265FC = sum; } while (0); }
 }

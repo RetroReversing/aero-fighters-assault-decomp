@@ -107,6 +107,7 @@ typedef struct {
 } Rec_func_802D53A8_D_803278B4;
 
 void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
+    f32 call_r;
     f32 unset_f0;
     f32 sp18C;
     f32 sp188;
@@ -117,6 +118,7 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     f32 sp158;
     f32 sp138;
     f32 sp134;
+    f32 sp1342;
     f64 sp120;
     f64 sp118;
     f32 sp10C;
@@ -284,8 +286,9 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         } else if ((((Rec_func_802D53A8_arg0 *) arg0)->m8C) < (((Rec_func_802D53A8_arg0 *) arg0)->m98)) {
             (((Rec_func_802D53A8_arg0 *) arg0)->m8C) = (((Rec_func_802D53A8_arg0 *) arg0)->m98);
         }
+        call_r = func_80234B48((((Rec_func_802D53A8_arg0 *) arg0)->m90));
+        temp_ft4_2 = (((Rec_func_802D53A8_arg0 *) arg0)->m8C) - (((call_r - 1.0f) / (((Rec_func_802D53A8_arg0 *) arg0)->m94)) * ((((Rec_func_802D53A8_arg0 *) arg0)->mC) - (((Rec_func_802D53A8_arg0 *) arg0)->mA0)));
         temp_fv1_2 = (((Rec_func_802D53A8_arg0 *) arg0)->mF4) * 20.0f;
-        temp_ft4_2 = (((Rec_func_802D53A8_arg0 *) arg0)->m8C) - (((func_80234B48((((Rec_func_802D53A8_arg0 *) arg0)->m90)) - 1.0f) / (((Rec_func_802D53A8_arg0 *) arg0)->m94)) * ((((Rec_func_802D53A8_arg0 *) arg0)->mC) - (((Rec_func_802D53A8_arg0 *) arg0)->mA0)));
         if (temp_fv1_2 > 0.0f) {
             var_fa1_2 = temp_fv1_2;
         } else {
@@ -417,14 +420,15 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 }
             }
             temp_fv0_11 = (((Rec_func_802D53A8_arg0 *) arg0)->m64);
-            sp134 = -1.0f;
             sp138 = 1.5f * (2000.0f - temp_fv0_11) * D_80343238;
             if ((((Rec_func_802D53A8_D_803278B4 *) D_803278B4)->m7168) == 4) {
-                sp134 = -1.5f * temp_fv0_11 * D_80343238;
+                sp1342 = -1.5f * temp_fv0_11 * D_80343238;
+            } else {
+                sp1342 = -1.0f;
             }
             temp_fv1_9 = (((Rec_func_802D53A8_arg0 *) arg0)->m24);
             temp_ft4_6 = sp138 - temp_fv1_9;
-            temp_ft5_4 = sp134 - temp_fv1_9;
+            temp_ft5_4 = sp1342 - temp_fv1_9;
             if ((((Rec_func_802D53A8_arg0 *) arg0)->m80) <= 0.0f) {
                 var_fv1_3 = temp_ft4_6 * 2.0f;
                 if (var_fv1_3 > 1.0f) {
@@ -469,8 +473,8 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             temp_fv1_11 = (((Rec_func_802D53A8_arg0 *) arg0)->m24);
             if (sp138 < temp_fv1_11) {
                 (((Rec_func_802D53A8_arg0 *) arg0)->m24) = sp138;
-            } else if (temp_fv1_11 < sp134) {
-                (((Rec_func_802D53A8_arg0 *) arg0)->m24) = sp134;
+            } else if (temp_fv1_11 < sp1342) {
+                (((Rec_func_802D53A8_arg0 *) arg0)->m24) = sp1342;
             }
         } else {
             sp104 = (func_803003A4((((Rec_func_802D53A8_arg0 *) arg0)->m24) + D_80343248, temp_fa1_2) * D_8034324C) / (((Rec_func_802D53A8_arg0 *) arg0)->m10);
@@ -510,11 +514,11 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             temp_fv0_15 = (f32) var_fv1_4;
             (((Rec_func_802D53A8_arg0 *) arg0)->mE4) = temp_fv0_15;
             sp18C = (((Rec_func_802D53A8_arg0 *) arg0)->m5C);
-            sp188 = (((Rec_func_802D53A8_arg0 *) arg0)->m60);
             spE8 = (f32) temp_ft5_6;
             spEC = temp_fv0_15;
             spF0 = (f32) sp120;
             sp184 = (((Rec_func_802D53A8_arg0 *) arg0)->m64);
+            sp188 = (((Rec_func_802D53A8_arg0 *) arg0)->m60);
             func_80234B80(&spE8);
             if (unset_f0 != 0.0f) {
                 spFC = unset_f0;

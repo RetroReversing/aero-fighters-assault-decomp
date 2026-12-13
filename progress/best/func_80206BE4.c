@@ -1,7 +1,7 @@
-extern f32 D_80252AB4;
-extern s32 D_8025BEA4;
-extern u8 *D_8025BEAC;
-extern u8 *D_8025BEB0;
+extern f32 sPendingSortSentinel;
+extern s32 gPendingEntryCountA;
+extern u8 *gPendingSortOrder;
+extern u8 *gPendingEntryListA;
 
 void func_80206BE4(void)
 {
@@ -13,38 +13,38 @@ void func_80206BE4(void)
     u8 * e_c;
 
     i = 0;
-    if (D_8025BEA4 > 0) {
+    if (gPendingEntryCountA > 0) {
         do {
             max = -1000000.0f;
             j = 0;
-            if (D_8025BEA4 > 0) {
+            if (gPendingEntryCountA > 0) {
                 k = 0;
-                e = D_8025BEB0;
+                e = gPendingEntryListA;
                 do {
                     if (max < *(f32 *)(e + 4)) {
-                        D_8025BEAC[i] = j;
-                        e = D_8025BEB0 + k;
+                        gPendingSortOrder[i] = j;
+                        e = gPendingEntryListA + k;
                         max = *(f32 *)(e + 4);
                     }
                     j++;
                     k += 0x24;
                     e += 0x24;
-                } while (j < D_8025BEA4);
+                } while (j < gPendingEntryCountA);
             }
-            *(f32 *)(D_8025BEB0 + D_8025BEAC[i] * 0x24 + 4) = -*(f32 *)(D_8025BEB0 + D_8025BEAC[i] * 0x24 + 4);
+            *(f32 *)(gPendingEntryListA + gPendingSortOrder[i] * 0x24 + 4) = -*(f32 *)(gPendingEntryListA + gPendingSortOrder[i] * 0x24 + 4);
             i++;
-        } while (i < D_8025BEA4);
+        } while (i < gPendingEntryCountA);
         i = 0;
     }
-    if (D_8025BEA4 > 0) {
+    if (gPendingEntryCountA > 0) {
         j = 0;
         do {
             i++;
-            e_c = D_8025BEB0 + j;
+            e_c = gPendingEntryListA + j;
             if (*(f32 *)(e_c + 4) < 0.0f) {
                 *(f32 *)(e_c + 4) = -*(f32 *)(e_c + 4);
             }
             j += 0x24;
-        } while (i < D_8025BEA4);
+        } while (i < gPendingEntryCountA);
     }
 }

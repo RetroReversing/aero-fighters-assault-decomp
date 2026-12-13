@@ -5,9 +5,7 @@ extern f32 D_8033E91C;
 void func_80287DF8(s8 *arg0, f32 arg1);
 
 s32 func_802879C0(s8 *arg0, s32 arg1, f32 arg2) {
-    f32 sp20;
     f32 sp1C;
-    f32 sp18;
     f32 temp_ft5;
     f32 var_fa0;
     f32 var_fa1;
@@ -16,18 +14,14 @@ s32 func_802879C0(s8 *arg0, s32 arg1, f32 arg2) {
     f32 var_fv1;
     s32 temp_ft1;
     s32 var_v1;
-    f32 temp;
-    float temp2;
-    f32 temp3;
+    u8 temp4;
 
-    temp2 = 1.0f;
-    sp1C = temp2;
-    sp20 = temp2;
+    sp1C = (1.0f);
+    { f32 sp20; sp20 = (1.0f);
     var_v1 = 1;
-    temp3 = *(f32 *)(arg0 + 0x64) * *(f32 *)(arg0 + 0x68);
-    temp = temp3;
-    temp_ft5 = temp;
-    if (*(u8 *)(arg0 + 4) != 0) {
+    temp_ft5 = (*(f32 *)(arg0 + 0x64) * *(f32 *)(arg0 + 0x68));
+    temp4 = *(u8 *)(arg0 + 4);
+    if (temp4 != 0) {
         if (temp_ft5 < 0.5f) {
             var_fv1 = 1.0f;
         } else {
@@ -69,10 +63,7 @@ s32 func_802879C0(s8 *arg0, s32 arg1, f32 arg2) {
         *(s16 *)(arg0 + 0xE8) = (s16)(s32)(var_fv0 * 255.0f);
     }
     if (*(u8 *)(arg0 + 8) != 0) {
-      s32 sp24;
-        *(f32 *)(arg0 + 0x10) = (f32)(*(f32 *)(arg0 + 0x10) + (*(f32 *)(arg0 + 0x14) * arg2));
-        sp18 = temp_ft5;
-        sp24 = 1;
+        *(f32 *)(arg0 + 0x10) = (f32)((*(f32 *)(arg0 + 0x14) * arg2) + *(f32 *)(arg0 + 0x10));
         func_80287DF8(arg0, *(f32 *)(arg0 + 0x10));
         var_v1 = 1;
         if (*(f32 *)(arg0 + 0x68) <= (*(f32 *)(arg0 + 0x60) * D_8033E914)) {
@@ -87,4 +78,4 @@ s32 func_802879C0(s8 *arg0, s32 arg1, f32 arg2) {
         var_v1 = 0;
     }
     return var_v1;
-}
+} }

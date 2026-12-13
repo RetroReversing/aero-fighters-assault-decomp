@@ -19,16 +19,15 @@ s32 func_8021C52C(void *, f32);                     /* extern */
 M2C_UNK func_8021C5AC(void *, void *, s32);         /* extern */
 f32 func_8022AA40(f32);                             /* extern */
 M2C_UNK func_80231A24(M2C_UNK *, u16, u8 *);        /* extern */
-extern void *D_8024E710;
-extern M2C_UNK D_80253438;
-extern s32 D_8025BEA0;
-extern s32 D_8025C3E0;
+extern void *gChanState;
+extern M2C_UNK sDobjsDrawModelNotInDatasetMsg;
+extern s32 gChanRecords;
+extern s32 gEntityTable;
 extern s32 D_8025C3E4;
-extern s16 D_8025C3F8;
-extern u16 D_80280BE6;
+extern s16 gProcessedEntityCount;
+extern u16 gEntityCount;
 
 void func_8021BE28(u8 *arg0, s32 arg1) {
-char *__repair_addr;
 
     u8 spC7;
     f32 spA0[3];
@@ -41,63 +40,65 @@ char *__repair_addr;
     f32 temp_fv0;
     f32 temp_fv0_2;
     f32 temp_fv0_3;
-    f32 temp_fv1;
     s32 temp_s5;
     s32 var_s3 = 0;
     s32 var_v0;
     s32 var_v1;
     s32 var_v1_2;
-    s32 temp_v0 ;
     s32 temp_v1 ;
     u8 temp_a0;
     void *temp_s1;
     void *temp_s2;
     void *temp_v0_2;
 
-    temp_s5 = (s32) ((s32) arg0 - (s32) D_8025BEA0) / 728;
+    temp_s5 = (s32) ((s32) arg0 - (s32) gChanRecords) / 728;
     if (arg1 == 0)
     {
-        D_8025C3F8 = 0;
+        gProcessedEntityCount = 0;
     }
-    temp_v0 = D_80280BE6;
     spA0[2] = M2C_FIELD(arg0, f32 *, 0xB8);
     spA0[1] = M2C_FIELD(arg0, f32 *, 0xBC);
     spA0[0] = M2C_FIELD(arg0, f32 *, 0xC0);
-    if ((s32) temp_v0 > 0)
+    if ((s32) gEntityCount > 0)
     {
         do
         {
-            temp_s2 = var_s3 + D_8025C3E0;
+            temp_s2 = var_s3 + gEntityTable;
             temp_v1 = M2C_FIELD(temp_s2, u16 *, 0);
             if (temp_v1 == 0xFFFF)
             {
-                var_v1 = temp_v0 * 9;
+                var_v1 = gEntityCount * 9;
+                do { var_s3 += 0x24; } while (0);
             }
             else
             {
                 temp_a0 = M2C_FIELD(temp_s2, u8 *, 8);
                 if (!(temp_a0 & 2))
                 {
-                    var_v1 = temp_v0 * 9;
+                    var_v1 = gEntityCount * 9;
+                    do { var_s3 += 0x24; } while (0);
                 }
                 else if (temp_a0 & 4)
                 {
-                    var_v1 = temp_v0 * 9;
+                    var_v1 = gEntityCount * 9;
+                    do { var_s3 += 0x24; } while (0);
                 }
                 else
                 {
-                    temp_s1 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x1C) + (temp_v1 * 4));
+                    temp_s1 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (temp_v1 * 4));
                     if (temp_s1 == NULL)
                     {
-                        func_80231A24(&D_80253438, temp_v1, &spC7);
-                        var_v1 = D_80280BE6 * 9;
+                        func_80231A24(&sDobjsDrawModelNotInDatasetMsg, temp_v1, &spC7);
+                        var_v1 = gEntityCount * 9;
+                        do { var_s3 += 0x24; } while (0);
                     }
                     else
                     {
                         func_8021178C(temp_v1, 5, &spC7, 0);
                         if (spC7 != arg1)
                         {
-                            var_v1 = D_80280BE6 * 9;
+                            var_v1 = gEntityCount * 9;
+                            do { var_s3 += 0x24; } while (0);
                         }
                         else
                         {
@@ -108,12 +109,12 @@ char *__repair_addr;
                             temp_fs2 = temp_fs5 - spA0[1];
                             temp_fs0 = M2C_FIELD(temp_v0_2, f32 *, 0x38) - spA0[0];
                             temp_fv0_2 = func_8022AA40((temp_fs1 * temp_fs1) + (temp_fs2 * temp_fs2) + (temp_fs0 * temp_fs0));
-                            temp_fv1 = M2C_FIELD(temp_s2, f32 *, 0xC);
-                            if (temp_fv0_2 < (M2C_FIELD(arg0, f32 *, 0x134) + temp_fv1))
+                            if (temp_fv0_2 < (M2C_FIELD(arg0, f32 *, 0x134) + (M2C_FIELD(temp_s2, f32 *, 0xC))))
                             {
-                                if (!(M2C_FIELD(temp_s2, u8 *, 8) & 0x40) && (func_8020802C(arg0 + 0x218, temp_fs1, temp_fs2, temp_fs0, temp_fv1) == 0))
+                                if (!(M2C_FIELD(temp_s2, u8 *, 8) & 0x40) && (func_8020802C(arg0 + 0x218, temp_fs1, temp_fs2, temp_fs0, (M2C_FIELD(temp_s2, f32 *, 0xC))) == 0))
                                 {
-                                    var_v1 = D_80280BE6 * 9;
+                                    var_v1 = gEntityCount * 9;
+                                    do { var_s3 += 0x24; } while (0);
                                 }
                                 else
                                 {
@@ -131,18 +132,19 @@ char *__repair_addr;
                                     }
                                     if (var_v1_2 == 0xFF)
                                     {
-                                        var_v1 = D_80280BE6 * 9;
+                                        var_v1 = gEntityCount * 9;
+                                        do { var_s3 += 0x24; } while (0);
                                     }
                                     else if (arg1 != 0)
                                     {
                                         func_8021C5AC(temp_s2, temp_s1, var_v0 & 0xFF);
-                                        var_v1 = D_80280BE6 * 9;
+                                        var_v1 = gEntityCount * 9;
+                                        do { var_s3 += 0x24; } while (0);
                                     }
                                     else
                                     {
-__repair_addr = (char *)((M2C_FIELD(temp_s1, s32 *, 8) + (var_v1_2 * 8)));
 
-                                        if (M2C_FIELD(__repair_addr, u8 *, 5) != 0)
+                                        if (M2C_FIELD(((char *)((M2C_FIELD(temp_s1, s32 *, 8) + (var_v1_2 * 8)))), u8 *, 5) != 0)
                                         {
                                             if (M2C_FIELD(temp_s1, u8 *, 0x11) & 1)
                                             {
@@ -173,13 +175,13 @@ __repair_addr = (char *)((M2C_FIELD(temp_s1, s32 *, 8) + (var_v1_2 * 8)));
                             else
                             {
 block_32:
-                                var_v1 = D_80280BE6 * 9;
+                                var_v1 = gEntityCount * 9;
+                                do { var_s3 += 0x24; } while (0);
                             }
                         }
                     }
                 }
             }
-            var_s3 += 0x24;
         } while (var_s3 < (var_v1 * 4));
     }
 }

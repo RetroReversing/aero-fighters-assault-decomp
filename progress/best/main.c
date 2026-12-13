@@ -22,9 +22,9 @@ M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, s32, M2C_UNK *, s32); /* e
 M2C_UNK osPiRawReadIo(s32, u8 *);                   /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80100010;
-extern M2C_UNK D_8027CB60;
-extern s32 D_80280C0C;
-extern M2C_UNK D_80281068;
+extern M2C_UNK gBootThreadStack;
+extern s32 gBootAltModeFlag;
+extern M2C_UNK gBootThreadBlock;
 extern M2C_UNK func_8023169C;
 
 void main(s32 arg0) {
@@ -46,13 +46,13 @@ void main(s32 arg0) {
     var_v0 = *__g_D_80100010;
     var_v0_2 = var_v0;
     do {
-        M2C_FIELD(var_v0_2, s32 *, -0xC) = 0;
-        M2C_FIELD(var_v0_2, s32 *, -8) = 0;
-        M2C_FIELD(var_v0_2, s32 *, -4) = 0;
+        { M2C_FIELD(var_v0_2, s32 *, -0xC) = 0;
+        do { M2C_FIELD(var_v0_2, s32 *, -8) = 0; M2C_FIELD(var_v0_2, s32 *, -4) = 0; } while (0);
+        }
         M2C_FIELD(var_v0_2, s32 *, -0x10) = 0;
     } while (var_v0_2 != (M2C_UNK *)0x80125800);
-    var_s1 = 0xFFB000;
     func_8023E3A0();
+    var_s1 = 0xFFB000;
     var_s0 = &sp3C;
     do {
         osPiRawReadIo(var_s1, var_s0);
@@ -61,11 +61,11 @@ void main(s32 arg0) {
     } while ((s32)var_s0 != (s32)sp7C);
     if (sp3C == 0x2D) {
         if (var_s1 == 0x64) {
-            D_80280C0C = 1;
+            gBootAltModeFlag = 1;
         } else if (var_s1 == 0x7A) {
             func_8022B088();
         }
     }
-    osCreateThread(&D_80281068, 1, &func_8023169C, arg0, &D_8027CB60, 0xC);
-    osStartThread(&D_80281068);
+    osCreateThread(&gBootThreadBlock, 1, &func_8023169C, arg0, &gBootThreadStack, 0xC);
+    osStartThread(&gBootThreadBlock);
 }

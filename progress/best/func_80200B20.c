@@ -1,8 +1,8 @@
 s32 func_802009A8();
 s32 func_80200C28(f32, void *, f32, s32);
 s32 func_80231A24(s32);
-extern void *D_8024E710;
-extern char D_80251C10[];
+extern void *gChanState;
+extern char sMsgAnimApplyLineNotDefined[];
 void func_80200B20(s32 arg0, char arg1, f32 arg2)
 {
   volatile unsigned short sp46;
@@ -14,10 +14,10 @@ void func_80200B20(s32 arg0, char arg1, f32 arg2)
   s32 *sp34;
   char sp10[0x18];
   void *temp_v0;
-  temp_v0 = *((s32 *) ((((*((s32 *) (((char *) D_8024E710) + 0x3C))) + (arg1 * 4)) & 0xFF) & 0xFFFFFFFFFFFFFFFFu));
+  temp_v0 = *((s32 *) ((((*((s32 *) (((char *) gChanState) + 0x3C))) + (arg1 * 4)) & 0xFF) & 0xFFFFFFFFFFFFFFFFu));
   if (temp_v0 == NULL)
   {
-    func_80231A24(D_80251C10);
+    func_80231A24(sMsgAnimApplyLineNotDefined);
     return;
   }
   sp34 = sp10;

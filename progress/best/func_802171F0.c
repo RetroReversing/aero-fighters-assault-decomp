@@ -23,9 +23,9 @@ void func_80228D9C(void); /* matched callee */
 void func_8022A210(void *, f32, f32, f32); /* matched callee */
 M2C_UNK func_80219500(f32, f32, s32, s32, f32, f32, s32, s32, void *); /* extern */
 M2C_UNK func_80228D0C(f32 *);                       /* extern */
-extern void *D_8024E710;
-extern s32 D_8025C394;
-extern s32 D_8025C3E4;
+extern void *gChanState;
+extern s32 gLastHitPacked;
+extern s32 gResourceDataBase;
 
 typedef struct { unsigned short field_0; unsigned char pad_2[2]; int field_4; unsigned char pad_8[8]; int field_10; } __repair_record_arg6;
 s32 func_802171F0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, u16 *arg6) {
@@ -40,7 +40,7 @@ char *__repair_addr;
     s32 spCC;
     s16 spFE;
     f32 spD8[3];
-    f32 spA8[3];
+    
     f32 sp84[3];
     f32 temp_fv0;
     f32 var_fs1;
@@ -58,7 +58,7 @@ char *__repair_addr;
     
 
     { long long phantom_wide = arg2; }
-    temp_fp = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x1C) + (((__repair_record_arg6*)arg6)->field_0 * 4));
+    temp_fp = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (((__repair_record_arg6*)arg6)->field_0 * 4));
     temp_s6 = M2C_FIELD(temp_fp, M2C_UNK **, 8);
     spFE = (s16) M2C_FIELD(temp_s6, u8 *, 4);
     func_80228CE0();
@@ -66,7 +66,9 @@ char *__repair_addr;
     var_s3 = 0;
     var_fs3 = sp84[2];
     if (spFE > 0) {
-        var_fs2 = sp84[1];
+        f32 temp2;
+        temp2 = sp84[1];
+        var_fs2 = temp2;
         var_fs1 = sp84[0];
 loop_2:
         temp_s4 = var_s3 * 0x24;
@@ -75,12 +77,15 @@ loop_2:
             var_s0 = 0;
         }
         if ((var_s0 != 0) || !(M2C_FIELD(temp_v0, u8 *, 7) & 2)) {
+      f32 spA8[3];
 __repair_addr = (char *)(((__repair_record_arg6*)arg6)->field_4 + (var_s3 * 2));
 
-            copy_matrix(spA8, D_8025C3E4 + (*(s32 *)(__repair_addr) << 6));
+            copy_matrix(spA8, gResourceDataBase + (*(s32 *)(__repair_addr) << 6));
             if (var_s3 == 0) {
+                f32 temp;
+                temp = (spA8[2] * spA8[2]) + ((spA8[0] * spA8[0]) + (spA8[1] * spA8[1]));
                 temp_fv0 = M2C_FIELD(temp_fp, f32 *, 0x20);
-                var_fs1 = ((spA8[2] * spA8[2]) + ((spA8[0] * spA8[0]) + (spA8[1] * spA8[1]))) * temp_fv0;
+                var_fs1 = temp * temp_fv0;
                 var_fs2 = ((spC0 * spC0) + ((spB8 * spB8) + (spBC * spBC))) * temp_fv0;
                 var_fs3 = ((spD0 * spD0) + ((spC8 * spC8) + (spCC * spCC))) * temp_fv0;
                 func_8022A210(spA8, (__repair_pin_0 = 1.0f) / var_fs1, (__repair_pin_0 = 1.0f) / var_fs2, (__repair_pin_0 = 1.0f) / var_fs3);
@@ -88,12 +93,12 @@ __repair_addr = (char *)(((__repair_record_arg6*)arg6)->field_4 + (var_s3 * 2));
                 spD8[0] *= var_fs1;
                 spD8[1] *= var_fs2;
                 spD8[2] *= var_fs3;
-                func_8022A210(spA8, (__repair_pin_0 = 1.0f) / ((spA8[2] * spA8[2]) + ((spA8[0] * spA8[0]) + (spA8[1] * spA8[1]))), (__repair_pin_0 = 1.0f) / ((spC0 * spC0) + ((spB8 * spB8) + (spBC * spBC))), (__repair_pin_0 = 1.0f) / ((spD0 * spD0) + ((spC8 * spC8) + (spCC * spCC))));
+                func_8022A210(spA8, (__repair_pin_0 = 1.0f) / (((spA8[0] * spA8[0]) + (spA8[1] * spA8[1])) + (spA8[2] * spA8[2])), (__repair_pin_0 = 1.0f) / ((spC0 * spC0) + ((spB8 * spB8) + (spBC * spBC))), (__repair_pin_0 = 1.0f) / ((spD0 * spD0) + ((spC8 * spC8) + (spCC * spCC))));
             }
             func_80228D0C(spA8);
             var_s2 += 1;
             if (var_s0 != 0) {
-                spC0 = (D_8025C394 & 0xFFFFFF); D_8025C394 = spC0 | (var_s3 << 0x18);
+                spC0 = (gLastHitPacked & 0xFFFFFF); gLastHitPacked = spC0 | (var_s3 << 0x18);
                 func_80219500(arg0, arg1, arg2, arg3, arg4, arg5, func_80228CF0(), M2C_FIELD(temp_s6, s32 *, 0) + temp_s4, temp_fp);
             }
             if (var_s3 == (spFE - 1)) {

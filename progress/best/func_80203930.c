@@ -1,13 +1,13 @@
 extern u8 data_80256EA0[];
-extern u8 D_80256EA0[];
+extern u8 gAudioEventCallbackTable[];
 extern s32 D_802572D8;
-extern s32 D_80257390;
+extern s32 gAudioEventCallbackLists;
 extern s32 D_80257534;
-extern s32 D_80257538;
-extern s32 D_80257540;
-extern s32 D_80257548;
+extern s32 gCallbackEntryA;
+extern s32 gCallbackEntryB;
+extern s32 gCallbackEntryC;
 extern s32 func_80203FC4;
-extern s32 func_80204190;
+extern void func_80204190(void);
 extern s32 func_80204360;
 void func_80203930(void)
 {
@@ -22,8 +22,8 @@ void func_80203930(void)
   void *var_a0_2;
   s32 *__base_D_802572D8;
   __base_D_802572D8 = &D_802572D8;
-  var_v1 = D_80256EA0;
-  var_a0 = D_80256EA0;
+  var_v1 = gAudioEventCallbackTable;
+  var_a0 = gAudioEventCallbackTable;
   do
   {
     var_a0 += 9;
@@ -39,8 +39,8 @@ void func_80203930(void)
     *((s32 *) (((char *) var_v1) + (-4))) = 0;
   }
   while (((u32) var_a0) < ((u32) __base_D_802572D8));
-  var_a1 = &D_80257390;
-  var_v1_2 = &D_80257390;
+  var_a1 = &gAudioEventCallbackLists;
+  var_v1_2 = &gAudioEventCallbackLists;
   loop_1: {
     *((s32 *) (((char *) var_a1) + 0)) = 0;
     *((s32 *) (((char *) var_a1) + 4)) = 0;
@@ -67,28 +67,28 @@ void func_80203930(void)
       goto loop_4;
     }
     var_a1 += 21;
-    var_v1_2 += 0x54;
+    var_v1_2 += 21;
   } if (var_a1 != (&D_80257534)) { goto loop_1; }
-  *((s32 **) (((char *) (&D_80257538)) + 0)) = &func_80203FC4;
-  *((s32 *) (((char *) (&D_80257538)) + 4)) = 0;
+  *((s32 **) (((char *) (&gCallbackEntryA)) + 0)) = &func_80203FC4;
+  *((s32 *) (((char *) (&gCallbackEntryA)) + 4)) = 0;
   temp_t1 = data_80256EA0 + ((*((s32 *) (((char *) data_80256EA0) + 0x20))) * 8);
   *((s32 **) (((char *) temp_t1) + 0)) = &func_80203FC4;
-  *((s32 *) (((char *) temp_t1) + 4)) = (s32) (*((s32 *) (((char *) (&D_80257538)) + 4)));
+  *((s32 *) (((char *) temp_t1) + 4)) = (s32) (*((s32 *) (((char *) (&gCallbackEntryA)) + 4)));
   if (1)
   {
     *((s32 *) (((char *) data_80256EA0) + 0x20)) = (s32) ((*((s32 *) (((char *) data_80256EA0) + 0x20))) + 1);
-    *((s32 **) (((char *) (&D_80257540)) + 0)) = &func_80204190;
-    *((s32 *) (((char *) (&D_80257540)) + 4)) = 0;
+    *((s32 **) (((char *) (&gCallbackEntryB)) + 0)) = &func_80204190;
+    *((s32 *) (((char *) (&gCallbackEntryB)) + 4)) = 0;
     temp_t9 = data_80256EA0 + ((*((s32 *) (((char *) data_80256EA0) + 0x44))) * 8);
     *((s32 **) (((char *) temp_t9) + 0x24)) = &func_80204190;
-    *((s32 *) (((char *) temp_t9) + 0x28)) = (s32) (*((s32 *) (((char *) (&D_80257540)) + 4)));
+    *((s32 *) (((char *) temp_t9) + 0x28)) = (s32) (*((s32 *) (((char *) (&gCallbackEntryB)) + 4)));
     *((s32 *) (((char *) data_80256EA0) + 0x44)) = (s32) ((*((s32 *) (((char *) data_80256EA0) + 0x44))) + 1);
-    *((s32 **) (((char *) (&D_80257548)) + 0)) = &func_80204360;
+    *((s32 **) (((char *) (&gCallbackEntryC)) + 0)) = &func_80204360;
   }
-  *((s32 *) (((char *) (&D_80257548)) + 4)) = 0;
+  *((s32 *) (((char *) (&gCallbackEntryC)) + 4)) = 0;
   temp_t7 = data_80256EA0 + ((*((s32 *) (((char *) data_80256EA0) + 0x68))) * 8);
   *((s32 **) (((char *) temp_t7) + 0x48)) = &func_80204360;
-  *((s32 *) (((char *) temp_t7) + 0x4C)) = (s32) (*((s32 *) (((char *) (&D_80257548)) + 4)));
+  *((s32 *) (((char *) temp_t7) + 0x4C)) = (s32) (*((s32 *) (((char *) (&gCallbackEntryC)) + 4)));
   *((s32 *) (((char *) data_80256EA0) + 0x68)) = (s32) ((*((s32 *) (((char *) data_80256EA0) + 0x68))) + 1);
 }
 

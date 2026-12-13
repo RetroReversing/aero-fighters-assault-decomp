@@ -1,17 +1,17 @@
 s32 func_802011D0();
-extern char D_80252030[];
-extern char D_80256DC0[];
-extern char D_80256DD0[];
-extern u8 D_80256DE0[];
+extern char sStrSoundBegin[];
+extern char gActiveEmitterIds[];
+extern char gVoiceSlotEmitterMap[];
+extern u8 gActiveEmitterCount[];
 void func_802021EC(void)
 {
   int __repair_constant = 0xFF;
   s32 *var_a0;
   s32 *__base_D_80256DE0;
   s32 *var_v1;
-  func_802011D0(D_80252030);
-  var_a0 = D_80256DC0;
-  var_v1 = (int) D_80256DD0;
+  func_802011D0(sStrSoundBegin);
+  var_a0 = gActiveEmitterIds;
+  var_v1 = (int) gVoiceSlotEmitterMap;
   __repair_rows:
   {
     *((u8 *) (((char *) var_a0) + 1)) = 0xFF;
@@ -27,7 +27,7 @@ void func_802021EC(void)
     *((s8 *) (((char *) var_v1) + (-4))) = __repair_constant;
   }
 
-  __base_D_80256DE0 = D_80256DE0;
+  __base_D_80256DE0 = gActiveEmitterCount;
   if (var_v1 != __base_D_80256DE0)
   {
  do { } while (0 != 0U);

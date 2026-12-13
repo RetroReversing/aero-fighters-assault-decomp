@@ -56,6 +56,9 @@ extern u8 D_8032AA80;
 
 s32 func_802A8C48(u8 *arg0) {
     s32 spBC ; s32 spB4 ;
+    s32 sp24 ; s32 temp_v0 ;
+    s32 var_a0;
+    u8 *var_v1;
     s32 spA8 ; s32 spA0 ;
     s32 sp9C ; s32 sp98 ;
     void *sp94;
@@ -82,9 +85,6 @@ s32 func_802A8C48(u8 *arg0) {
     void *sp38;
     s32 sp34 ; s32 sp30 ;
     s32 sp2C ; s32 sp28 ;
-    s32 sp24 ; s32 temp_v0 ;
-    s32 var_a0;
-    u8 *var_v1;
     u32 temp;
     u8 *__base_D_8032AA80;
 

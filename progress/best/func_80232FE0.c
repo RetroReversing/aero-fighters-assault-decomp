@@ -17,11 +17,11 @@ M2C_UNK func_80218C74(s16, f32 *, f32 *);           /* extern */
 M2C_UNK func_8022363C(M2C_UNK);                     /* extern */
 f32 func_8022AA40(f32);                             /* extern */
 M2C_UNK func_802331C0(void *);                      /* extern */
-extern f32 D_80255190;
+extern f32 sRadiusRatioThreshold;
 
+typedef struct { unsigned char pad_0[22]; unsigned short field_16; unsigned char pad_18[4]; float field_1C; float field_20; float field_24; float field_28; } __repair_record_var_s0;
 void func_80232FE0(u8 *arg0, s32 arg1, void *arg2, void *arg3, u16 arg4_in, u8 arg5) {
   u16 arg4;
-    int arg4_flag;
 int *__repair_home1 = &arg1;
 
     f32 spAC;
@@ -33,30 +33,28 @@ int *__repair_home1 = &arg1;
     f32 temp_fs2;
     f32 temp_fs3;
     f32 temp_fs4;
-    f32 temp_fv1;
     s32 var_s4;
     u8 *var_s0;
   arg4 = arg4_in;
   arg4_in = 0;
 
     var_s4 = 0;
-    do { arg4_flag = arg4; } while (0);
-    if (arg4_flag != 0) {
-        temp_fs4 = D_80255190;
+do { } while (0);
+    if (arg4 != 0) {
+        temp_fs4 = sRadiusRatioThreshold;
         var_s0 = arg3;
         do {
-            if ((*__repair_home1) & (0xFFFF & M2C_FIELD(var_s0, u16 *, 0x16))) {
+            if ((*__repair_home1) & (0xFFFF & ((__repair_record_var_s0*)var_s0)->field_16)) {
                 spA4 = M2C_FIELD(arg0, f32 *, 0x108) - M2C_FIELD(arg2, f32 *, 0x30);
                 spA0 = M2C_FIELD(arg0, f32 *, 0x10C) - M2C_FIELD(arg2, f32 *, 0x34);
                 temp_fs3 = M2C_FIELD(arg0, f32 *, 0x110) - M2C_FIELD(arg2, f32 *, 0x38);
                 func_80218C74((s16) arg5, &spA4, &spA0);
-                temp_fs0 = M2C_FIELD(var_s0, f32 *, 0x1C) - spA4;
-                temp_fs1 = M2C_FIELD(var_s0, f32 *, 0x20) - spA0;
-                temp_fs2 = M2C_FIELD(var_s0, f32 *, 0x24) - temp_fs3;
+                temp_fs0 = ((__repair_record_var_s0*)var_s0)->field_1C - spA4;
+                temp_fs1 = ((__repair_record_var_s0*)var_s0)->field_20 - spA0;
+                temp_fs2 = ((__repair_record_var_s0*)var_s0)->field_24 - temp_fs3;
                 func_80218C74((s16) ((s16) arg5 * -1), (spA4 = temp_fs0, spA8 = temp_fs1, &spA4), &spA8);
-                if (func_8020802C(arg0 + 0x218, spA4, spA8, temp_fs2, M2C_FIELD(var_s0, f32 *, 0x28)) != 0) {
-                    temp_fv1 = M2C_FIELD(var_s0, f32 *, 0x28);
-                    if ((temp_fv1 / (func_8022AA40((temp_fs0 * temp_fs0) + (temp_fs1 * temp_fs1) + (temp_fs2 * temp_fs2)) + temp_fv1)) < temp_fs4) {
+                if (func_8020802C(arg0 + 0x218, spA4, spA8, temp_fs2, ((__repair_record_var_s0*)var_s0)->field_28) != 0) {
+                    if (((((__repair_record_var_s0*)var_s0)->field_28) / (func_8022AA40((temp_fs0 * temp_fs0) + (temp_fs1 * temp_fs1) + (temp_fs2 * temp_fs2)) + (((__repair_record_var_s0*)var_s0)->field_28))) < temp_fs4) {
                         func_8022363C(1);
                     } else {
                         func_8022363C(0);

@@ -14,26 +14,24 @@ typedef s32 M2C_UNK32;
 
 s32 func_8022B948();
 s32 func_80231A24();
-extern void *D_8024E710;
-extern char D_80255244[];
-extern char D_80255284[];
-extern s32 D_80283950;
+extern void *gChanState;
+extern char sUvSprtSetBlitSizeWarnMsg[];
+extern char sSpriteUnsupportedFormatMsg[];
+extern s32 gSpritePool;
 
 void func_802341E0(u8 *arg0, s32 arg1) {
-    void *sp1C;
+    void *var_v1;
     s16 temp_a1;
     s16 temp_v0_2;
     s32 temp_v0_3;
     s32 temp_v0_4;
     u16 temp_v0;
     void *var_v0;
-    void *var_v1;
 
     temp_v0 = M2C_FIELD(arg0, u16 *, 0xC);
-    var_v1 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x4C) + (arg1 * 4));
+    var_v1 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x4C) + (arg1 * 4));
     if (((temp_v0 == 0xFFFF) || (temp_v0 != 0xFFF)) && ((M2C_FIELD(var_v1, s16 *, 6) != M2C_FIELD(arg0, s16 *, 4)) || (M2C_FIELD(var_v1, s16 *, 8) != M2C_FIELD(arg0, s16 *, 6)))) {
-        sp1C = var_v1;
-        func_80231A24(D_80255244, (s32) ((s32) D_80283950 - (s32) arg0) / 100, arg0);
+        func_80231A24(sUvSprtSetBlitSizeWarnMsg, (s32) ((s32) gSpritePool - (s32) arg0) / 100, arg0);
         M2C_FIELD(arg0, s32 *, 0x5C) = 0;
         M2C_FIELD(arg0, s32 *, 0x60) = 0;
     }
@@ -50,32 +48,27 @@ void func_802341E0(u8 *arg0, s32 arg1) {
     M2C_FIELD(arg0, s16 *, 0x46) = (s16) M2C_FIELD(var_v1, s16 *, 0xC);
     M2C_FIELD(arg0, s8 *, 0x48) = (s8) M2C_FIELD(var_v1, s16 *, 2);
     temp_v0_2 = M2C_FIELD(var_v1, s16 *, 4);
-    if (temp_v0_2 != 4) {
-        if (temp_v0_2 != 8) {
-            if (temp_v0_2 != 0x10) {
-                if (temp_v0_2 != 0x20) {
-
-                } else {
-                    M2C_FIELD(arg0, s8 *, 0x49) = 3;
-                }
-            } else {
-                M2C_FIELD(arg0, s8 *, 0x49) = 2;
-            }
-        } else {
+    switch (temp_v0_2) {
+        case 4:
+            M2C_FIELD(arg0, s8 *, 0x49) = 0;
+            break;
+        case 8:
             M2C_FIELD(arg0, s8 *, 0x49) = 1;
-        }
-    } else {
-        M2C_FIELD(arg0, s8 *, 0x49) = 0;
+            break;
+        case 0x10:
+            M2C_FIELD(arg0, s8 *, 0x49) = 2;
+            break;
+        case 0x20:
+            M2C_FIELD(arg0, s8 *, 0x49) = 3;
+            break;
     }
     M2C_FIELD(arg0, s16 *, 0x3C) = 0;
     M2C_FIELD(arg0, s16 *, 0x3E) = 1;
     if (M2C_FIELD(arg0, s32 *, 0x5C) == 0) {
-        sp1C = var_v1;
         temp_v0_3 = func_8022B948((M2C_FIELD(var_v1, s16 *, 0xE) * 0xC * 8) + 0xC0, 8, arg0, 0xC);
         M2C_FIELD(arg0, s32 *, 0x5C) = temp_v0_3;
     }
     if (M2C_FIELD(arg0, s32 *, 0x60) == 0) {
-        sp1C = var_v1;
         temp_v0_4 = func_8022B948((M2C_FIELD(var_v1, s16 *, 0xE) * 0xC * 8) + 0xC0, 8, arg0, 0xC);
         M2C_FIELD(arg0, s32 *, 0x60) = temp_v0_4;
     }
@@ -102,7 +95,7 @@ void func_802341E0(u8 *arg0, s32 arg1) {
         default:
             var_v0 = arg0 + 0x18;
             var_v0 = arg0 + 0x18;
-            func_80231A24(D_80255284, (s32) temp_v0_2, arg0);
+            func_80231A24(sSpriteUnsupportedFormatMsg, (s32) temp_v0_2, arg0);
             do { var_v0 = arg0 + 0x18; } while (0);
             M2C_FIELD(var_v0, s16 *, 0x14) = 0x222;
             break;

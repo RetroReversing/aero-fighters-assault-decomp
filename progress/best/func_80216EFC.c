@@ -5,9 +5,9 @@ s32 func_80228D0C();
 s32 func_80228D9C();
 s32 copy_matrix();
 s32 func_8022A210(s32, f32, f32, f32);
-extern void *D_8024E710;
-extern s32 D_8025C394;
-extern s32 D_8025C3E4;
+extern void *gChanState;
+extern s32 gLastHitPacked;
+extern s32 gResourceDataBase;
 typedef struct 
 {
   unsigned short field_0;
@@ -40,7 +40,7 @@ s16 func_80216EFC(f32 arg0, f32 arg1, s32 arg2, void *arg3)
   s32 var_s0;
   register void *temp_v0_2;
   s32 sp6C;
-  temp_v0 = (*((s32 *) ((*((s32 *) (((char *) D_8024E710) + 0x1C))) + (((__repair_record_arg3 *) arg3)->field_0 * 4)))) & 0xFFFFFFFFFFFFFFFF;
+  temp_v0 = (*((s32 *) ((*((s32 *) (((char *) gChanState) + 0x1C))) + (((__repair_record_arg3 *) arg3)->field_0 * 4)))) & 0xFFFFFFFFFFFFFFFF;
   temp_s5 = *((s32 **) (((char *) temp_v0) + 8));
   temp_fv0 = (*((f32 *) (((char *) temp_v0) + 0x1C))) / ((__repair_record_arg3 *) arg3)->field_C;
   temp_fp = *((u8 *) (((char *) temp_s5) + 4));
@@ -62,7 +62,7 @@ s16 func_80216EFC(f32 arg0, f32 arg1, s32 arg2, void *arg3)
     }
     if (var_s0 || (!((*((u8 *) (((char *) temp_v0_2) + 7))) & 2)))
     {
-      copy_matrix(&sp6C, D_8025C3E4 + (((*((s32 *) (((__repair_record_arg3 *) arg3)->field_4 + (var_s3 * 2)))) << 5) << 1));
+      copy_matrix(&sp6C, gResourceDataBase + (((*((s32 *) (((__repair_record_arg3 *) arg3)->field_4 + (var_s3 * 2)))) << 5) << 1));
       if (!var_s3)
       {
         temp_fv0_2 = (*((f32 *) (((char *) spB0) + 0x20))) * temp_fv0;
@@ -90,7 +90,7 @@ s16 func_80216EFC(f32 arg0, f32 arg1, s32 arg2, void *arg3)
       while (0);
       if (var_s0 != 0)
       {
-        D_8025C394 = (((s32) D_8025C394) & 0xFFFFFF) | (var_s3 << 0x18);
+        gLastHitPacked = (((s32) gLastHitPacked) & 0xFFFFFF) | (var_s3 << 0x18);
         var_v1 = func_80216534(arg0, arg1, arg2, func_80228CF0(), (*((s32 *) (((char *) temp_s5) + 0))) + temp_s4);
       }
       else

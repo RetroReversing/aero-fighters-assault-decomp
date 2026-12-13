@@ -60,8 +60,8 @@ void func_802ABF54(void *arg0, u8 arg1) {
     s32 temp_a0;
     f32 k_16p0;
     s32 spB8[2];
-    s32 sp70[16];
-    s32 sp30[16];
+    s32 sp70[18];
+    s32 sp30[14];
 
     func_8022331C();
     k_16p0 = 16.0f;

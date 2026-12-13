@@ -19,10 +19,8 @@ extern s32 D_803270BC;
 s32 func_802CCF54(u8 *arg0) {
     u8 sp24;
     s32 temp_a0;
-    s32 temp_a1;
     s32 temp_t0;
     
-    s32 temp_t7;
     s32 temp_t9;
     s32 var_v0;
     u8 temp_v0;
@@ -102,28 +100,30 @@ s32 func_802CCF54(u8 *arg0) {
         var_v0 = 0xC;
 block_30:
         temp_a2 = arg0 + (var_a3 * 4);
-        temp_a1 = *(&D_803270BC + var_v0);
+        temp_t9 = *(&D_803270BC + var_v0);
         temp_t0 = (*(s32 *)((s8 *)temp_a2 + 0x38));
-        if (temp_a1 == temp_t0) {
-            return 1;
+        if (temp_t9 == temp_t0) {
+            __shared_return_1:
+    return 1;
         }
 loop_32:
-        temp_v1 = arg0 + (temp_v0 + (temp_v0 * 3));
+        temp_v1 = arg0 + (temp_v0 + (temp_v0 + (temp_v0 << 1)));
         { void *__fence_temp_v1; do { __fence_temp_v1 = temp_v1; } while (0); temp_a0 = (*(s32 *)((s8 *)__fence_temp_v1 + 0x38)); }
-        if ((temp_a1 == temp_a0) && (temp_t9 = temp_a0 ^ temp_t0, (temp_v0 != var_a3))) {
+        if ((temp_t9 == temp_a0) && (temp_t9 = temp_a0 ^ temp_t0, (temp_v0 != var_a3))) {
             (*(s32 *)((s8 *)temp_v1 + 0x38)) = temp_t9;
             temp_t0 = (*(s32 *)((s8 *)temp_a2 + 0x38)) ^ temp_t9;
             (*(s32 *)((s8 *)temp_a2 + 0x38)) = temp_t0;
             (*(s32 *)((s8 *)temp_v1 + 0x38)) = (s32) ((*(s32 *)((s8 *)temp_v1 + 0x38)) ^ temp_t0);
         } else {
-            temp_t7 = (temp_v0 + 1) & 0xFF;
-            temp_v0 = temp_t7;
-            if (temp_t7 < 0xD) {
-                goto loop_32;
+            temp_t9 = (temp_v0 + 1) & 0xFF;
+            temp_v0 = temp_t9;
+            temp_t9 = temp_v0;
+            if (temp_t9 < 0xD) {
+                do { goto loop_32; } while (0);
             }
         }
         func_802B183C((*(s32 *)((s8 *)arg0 + 8)));
         return 0;
     }
-    return 1;
+    goto __shared_return_1;
 }

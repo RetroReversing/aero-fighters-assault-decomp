@@ -4,19 +4,17 @@ s32 func_802C572C(void *, s32 *);           /* extern */
 s32 func_80314640(void *, s32 *, s32, s32); /* extern */
 extern s32 D_8032B6AC;
 
-void func_80315764(u8 *arg0_in, f32 arg1, f32 arg2) {
-  u8 * arg0;
-  s32 sp5C;
-  s32 sp9C;
-  s32 spA8;
-  s32 spE8;
-  s32 sp128;
-  s32 sp168;
-  s32 sp1A8;
-  s32 sp1EC;
+void func_80315764(u8 *arg0_in_in, f32 arg1, f32 arg2) {
+  u8 * arg0_in;
+u8 * arg0;
+
+  char *__repair_addr;
+  s32 sp9C ; s32 sp5C ;
+  s32 spE8 ; s32 spA8 ;
+  s32 sp168 ; s32 sp128 ;
+  s32 sp1EC ; s32 sp1A8 ;
   s32 *var_s1_2;
-  s32 var_s1;
-  s32 var_s2;
+  s32 var_s2 ; s32 var_s1 ;
   void *temp_s0;
   void *temp_s0_2;
   void *temp_s0_3;
@@ -27,6 +25,8 @@ void func_80315764(u8 *arg0_in, f32 arg1, f32 arg2) {
   void *temp_v0_5;
   u8 *var_s0;
   u8 *var_s0_2;
+  arg0_in = arg0_in_in;
+  arg0_in_in = 0;
   arg0 = arg0_in;
   arg0_in = 0;
   if ((*(u8 *)((s8 *)arg0 + 0xDBB)) == 0)
@@ -34,7 +34,9 @@ void func_80315764(u8 *arg0_in, f32 arg1, f32 arg2) {
     if (((((*(u8 *)((s8 *)arg0 + 0xDB8))) == 1) && ((*(u8 *)((s8 *)arg0 + 0xDB9)) == 0)) || ((((*(u8 *)((s8 *)arg0 + 0xDB8))) == 3) && ((*(u8 *)((s8 *)arg0 + 0xDB9)) == 1)))
     {
       temp_v0 = (*(s32 **)((s8 *)arg0 + 0x1A0));
-      (*(s32 (**)(void *, s32 *))((s8 *)temp_v0 + 0x64))((*(s16 *)((s8 *)temp_v0 + 0x60)) + arg0, &sp1EC);
+__repair_addr = (char *)((s8 *)temp_v0 + 0x60);
+
+      (*(s32 (**)(void *, s32 *))((s8 *)temp_v0 + 0x64))((*(s16 *)(__repair_addr)) + arg0, &sp1EC);
       temp_s0 = arg0 + 0x2AC;
       func_802C5364(temp_s0, arg1, arg2, &sp1EC, 0.0f);
       func_802C53E8(temp_s0, arg1, arg2);
@@ -49,6 +51,7 @@ void func_80315764(u8 *arg0_in, f32 arg1, f32 arg2) {
     }
     if ((((*(u8 *)((s8 *)arg0 + 0xDB8))) == 2) && ((*(u8 *)((s8 *)arg0 + 0xDB9)) == 4))
     {
+      arg0 = arg0_in;
       temp_v0_3 = (*(s32 **)((s8 *)arg0 + 0x1A0));
       (*(s32 (**)(void *, s32 *))((s8 *)temp_v0_3 + 0x64))((*(s16 *)((s8 *)temp_v0_3 + 0x60)) + arg0, &sp168);
       var_s1 = 2;

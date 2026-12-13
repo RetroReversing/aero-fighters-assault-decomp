@@ -62,12 +62,12 @@ typedef struct {
 
 s32 func_802B2B64(u8 *arg0, f32 arg1, f32 arg2, f32 unused_parameter) {
     void *temp_a0_2;
-    u8 *temp_a0;
-    u8 sp33;
-    s32 sp20;
-    s32 var_v1;
     u8 var_a1;
-    u8 var_v0_2;
+    u8 *temp_a0;
+    s32 sp20;
+    u8 sp33;
+    s32 var_v1;
+    s32 var_v0_2;
     u8 *temp_a0_3;
     void *temp_a0_4;
     u8 *var_s0;

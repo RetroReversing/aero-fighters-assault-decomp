@@ -91,6 +91,7 @@ s32 func_8030BFA0(s32 arg0) {
     u8 temp_t0;
     u8 temp_t9;
     u8 temp_v0;
+    u8 temp_v0_b1;
     u8 temp_v1;
 
     if ((D_8032AA80 != 0xC) && (D_8032AA80 != 0xD) && (D_8032AA80 != 0xE)) {
@@ -103,17 +104,17 @@ s32 func_8030BFA0(s32 arg0) {
     var_v1 = &D_80348B58;
     do {
         temp_t4 = *var_v1;
-        var_v0 += 4;
+        /*__repair_loop_weight*/do { var_v0 += 4; } while (0);
         (*(s8 *)((s8 *)var_v0 + (-4))) = (s8) ((s32) *var_v1 >> 0x18);
         (*(s8 *)((s8 *)var_v0 + (-3))) = (s8) ((s32) *var_v1 >> 0x10);
         (*(s8 *)((s8 *)var_v0 + (-2))) = (s8) ((s32) *var_v1 >> 8);
-        var_v1 += 4;
+        do { var_v1 += 4; } while (0);
         (*(s8 *)((s8 *)var_v0 + (-1))) = (s8) temp_t4;
     } while ((u32) var_v0 < (u32) &D_8034895C);
     var_v1_2 = &D_80348950;
     var_a0 = &D_80348B64;
     do {
-        var_v1_2 += 3;
+        do { var_v1_2 += 3; } while (0);
         (*(u8 *)((s8 *)var_v1_2 + 9)) = (u8) (*(u8 *)((s8 *)var_a0 + 0));
         (*(u8 *)((s8 *)var_v1_2 + 0xA)) = (*(u8 *)((s8 *)var_a0 + 1));
         temp_v0 = (*(u8 *)((s8 *)var_v1_2 + 0xA));
@@ -124,8 +125,8 @@ s32 func_8030BFA0(s32 arg0) {
     var_a0_2 = &D_80348B6D;
     do {
         temp_v1 = *var_a0_2;
-        var_v0_2 += 1;
-        var_a0_2 += 1;
+        do { var_v0_2 += 1; } while (0);
+        do { var_a0_2 += 1; } while (0);
         (*(u8 *)((s8 *)var_v0_2 + 0x14)) = temp_v1;
     } while ((u32) var_v0_2 < (u32) &D_80348953);
     D_80348968 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x28)) >> 0x18);
@@ -285,9 +286,9 @@ s32 func_8030BFA0(s32 arg0) {
     D_80348A08 = (*(u8 *)((s8 *)&D_80348B50 + 0x6B));
     do {
         temp_t4_2 = *var_a0_3;
-        var_v0_3 += 2;
+        do { var_v0_3 += 2; } while (0);
         (*(s8 *)((s8 *)var_v0_3 + 0xBB)) = (s8) ((s32) *var_a0_3 >> 8);
-        var_a0_3 += 2;
+        do { var_a0_3 += 2; } while (0);
         (*(s8 *)((s8 *)var_v0_3 + 0xBC)) = (s8) temp_t4_2;
     } while ((s32)var_v0_3 != (s32)&D_80348956);
     (&D_80348A10)[-1] = (*(u8 *)((s8 *)&D_80348B7C + 0));
@@ -314,11 +315,11 @@ s32 func_8030BFA0(s32 arg0) {
     D_80348A20 = (s8) (*(u16 *)((s8 *)&D_80348B50 + 0));
     var_a1 = D_80348950 + D_80348951;
     do {
-        temp_v0 = (*(u8 *)((s8 *)var_v0_4 + 2));
+        temp_v0_b1 = (*(u8 *)((s8 *)var_v0_4 + 2));
         temp_t0 = (*(u8 *)((s8 *)var_v0_4 + 3));
         temp_a1 = var_a1 + (*(u8 *)((s8 *)var_v0_4 + 0)) + (*(u8 *)((s8 *)var_v0_4 + 1));
-        var_v0_4 += 4;
-        var_a1 = temp_a1 + temp_v0 + temp_t0;
+        do { var_v0_4 += 4; } while (0);
+        var_a1 = temp_a1 + temp_v0_b1 + temp_t0;
     } while ((s32)var_v0_4 != (s32)&D_80348A4E);
     temp_t1 = var_a1 & 0xFF;
     D_80348A4E = temp_t1 | 0; D_80348A4E &= 0xFF;

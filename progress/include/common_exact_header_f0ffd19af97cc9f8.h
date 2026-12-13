@@ -17,5 +17,5 @@ typedef double f64;
 
 
 
-extern s32 D_80251778;
+extern s32 gAiSystemClockHz;
 

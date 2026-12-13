@@ -35,7 +35,7 @@ void func_80302C60(u8 *arg0_in) {
     var_v0 = 1;
     loop_0: {
         temp_t8 = (temp = arg0 + (var_v1 * 0x24) + 0x2000);
-        temp_lo = var_v0 * 0x24;
+        temp_lo = ((var_v0 * 9) << 2);
         var_v1 = (var_v0 + 1) & 0xFF;
         var_v0 = var_v1;
         var_v1 = var_v0;
@@ -49,6 +49,7 @@ void func_80302C60(u8 *arg0_in) {
         temp_lo_2 = var_v0_2 * 0x24;
         var_v1_2 = (var_v0_2 + 1) & 0xFF;
         var_v0_2 = var_v1_2;
+        var_v1_2 = var_v0_2;
         M2C_FIELD((arg0 + temp_lo_2), M2C_UNK **, 0x2040) = temp_t5;
     } while (var_v1_2 < 0x3F);
     temp_v1 = arg0 + 0x2024;

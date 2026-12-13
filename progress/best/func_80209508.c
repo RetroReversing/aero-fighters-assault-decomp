@@ -1,9 +1,9 @@
-extern s32 D_8025C398;
-extern s32 *D_8025C39C;
-extern f32 *D_8025C3A0;
-extern f32 *D_8025C3A4;
-extern u16 D_80280BD8;
-extern char D_80252C5C[];
+extern s32 gHitCount;
+extern s32 *gHitIdArray;
+extern f32 *gHitScoreArray;
+extern f32 *gHitPosArray;
+extern u16 gHitQueryCapacity;
+extern char sUvDbSortHitsTooManyHitsMsg[];
 void func_80231A24(char *);
 
 void func_80209508(void) {
@@ -16,41 +16,41 @@ void func_80209508(void) {
     f32 v1a;
     f32 v2a;
 
-    if ((count = D_8025C398) >= D_80280BD8) {
-        func_80231A24(D_80252C5C);
+    if ((count = gHitCount) >= gHitQueryCapacity) {
+        func_80231A24(sUvDbSortHitsTooManyHitsMsg);
         return;
     }
     for (i = 0; i < count; i++) {
         for (j = i; j < count; j++) {
-            if (D_8025C3A0[j] < D_8025C3A0[i]) {
-                idTmp = D_8025C39C[i];
-                keyI = D_8025C3A0[i];
-                v0a = *(f32 *)((s8 *)D_8025C3A4 + i * 12);
-                v1a = *(f32 *)((s8 *)D_8025C3A4 + i * 12 + 4);
-                v2a = *(f32 *)((s8 *)D_8025C3A4 + i * 12 + 8);
-                D_8025C39C[i] = D_8025C39C[j];
-                D_8025C3A0[i] = D_8025C3A0[j];
-                *(f32 *)((s8 *)D_8025C3A4 + i * 12) = *(f32 *)((s8 *)D_8025C3A4 + j * 12);
-                *(f32 *)((s8 *)D_8025C3A4 + i * 12 + 4) = *(f32 *)((s8 *)D_8025C3A4 + j * 12 + 4);
-                *(f32 *)((s8 *)D_8025C3A4 + i * 12 + 8) = *(f32 *)((s8 *)D_8025C3A4 + j * 12 + 8);
-                D_8025C39C[j] = idTmp;
-                D_8025C3A0[j] = keyI;
-                *(f32 *)((s8 *)D_8025C3A4 + j * 12) = v0a;
-                *(f32 *)((s8 *)D_8025C3A4 + j * 12 + 4) = v1a;
-                *(f32 *)((s8 *)D_8025C3A4 + j * 12 + 8) = v2a;
-                count = D_8025C398;
+            if (gHitScoreArray[j] < gHitScoreArray[i]) {
+                idTmp = gHitIdArray[i];
+                keyI = gHitScoreArray[i];
+                v0a = *(f32 *)((s8 *)gHitPosArray + i * 12);
+                v1a = *(f32 *)((s8 *)gHitPosArray + i * 12 + 4);
+                v2a = *(f32 *)((s8 *)gHitPosArray + i * 12 + 8);
+                gHitIdArray[i] = gHitIdArray[j];
+                gHitScoreArray[i] = gHitScoreArray[j];
+                *(f32 *)((s8 *)gHitPosArray + i * 12) = *(f32 *)((s8 *)gHitPosArray + j * 12);
+                *(f32 *)((s8 *)gHitPosArray + i * 12 + 4) = *(f32 *)((s8 *)gHitPosArray + j * 12 + 4);
+                *(f32 *)((s8 *)gHitPosArray + i * 12 + 8) = *(f32 *)((s8 *)gHitPosArray + j * 12 + 8);
+                gHitIdArray[j] = idTmp;
+                gHitScoreArray[j] = keyI;
+                *(f32 *)((s8 *)gHitPosArray + j * 12) = v0a;
+                *(f32 *)((s8 *)gHitPosArray + j * 12 + 4) = v1a;
+                *(f32 *)((s8 *)gHitPosArray + j * 12 + 8) = v2a;
+                count = gHitCount;
             }
         }
     }
     if (count != 0) {
         do { } while (0);
         do {
-            v1a = D_8025C3A0[count - 1];
+            v1a = gHitScoreArray[count - 1];
             count = count - 1;
             if (v1a != 2.0f) {
                 break;
             }
-            D_8025C398 = count;
+            gHitCount = count;
         } while (count != 0);
     }
 }

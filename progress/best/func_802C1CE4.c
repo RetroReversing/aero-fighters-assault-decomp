@@ -1,6 +1,6 @@
 typedef struct { s32 w[6]; } Blk;
 
-void func_8022A0D0(void *, s32, f32, f32);
+void func_8022A0D0(void *, f32, f32, f32);
 f32 func_8023499C(void);
 void func_80295794(s32, s32);
 void func_802957F8(s32, f32);
@@ -11,7 +11,7 @@ void func_802958C0(s32, f32);
 void func_802958CC(s32, f32);
 void func_802958D8(s32, f32, f32, f32);
 s32 func_802AA674(s32, s32 *, f32, f32, f32, f32, s32, s32, s32);
-void func_802C5150(void *);
+void func_802C5150(u8 *, void *);
 extern Blk D_80326A94;
 extern Blk D_80326AAC;
 extern f32 D_80341AEC;
@@ -21,7 +21,7 @@ void func_802C1CE4(u8 *arg0, s32 arg1, s32 arg2) {
     Blk spA4;
     Blk spBC;
     s32 spD4[6];
-    s32 spF0[10];
+    s32 spF0[12];
     s32 i;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -33,15 +33,15 @@ void func_802C1CE4(u8 *arg0, s32 arg1, s32 arg2) {
 
     spBC = D_80326A94;
     spA4 = D_80326AAC;
-    func_802C5150(&spF0);
-    func_8022A0D0(&spF0, 0, -5.0f, -0.5f);
-    temp_v0 = func_802AA674(*(s32 *)arg0, (s32 *)&spF0, *(f32 *)(arg0 + 0xE0) / 2.0f, 1.0f, 1.0f, 2.0f, *(s32 *)(arg0 + 0x8C), 0xD, 1);
+    func_802C5150(arg0, &spF0);
+    func_8022A0D0(&spF0, 0.0f, -5.0f, -0.5f);
+    temp_v0 = func_802AA674(*(s32 *)arg0, (s32 *)&spF0, *(f32 *)(arg0 + 0xE0) / fs3, 1.0f, 1.0f, 2.0f, *(s32 *)(arg0 + 0x8C), 0xD, 1);
     if (temp_v0 != 0) {
         func_8029583C(temp_v0, 0x1A7, 0);
         func_80295804(temp_v0, 0);
         func_802957F8(temp_v0, 7.0f);
     }
-    fs2 = D_80341AEC;
+    fs2 = 0.05f;
     for (i = 0; i < 6; i++) {
         temp_v0_2 = func_802AA674(*(s32 *)arg0, (s32 *)&spF0, *(f32 *)(arg0 + 0xE0), 7.0f, 160.0f, func_8023499C() + 5.0f, *(s32 *)(arg0 + 0x8C), 0xF, 2);
         spD4[i] = temp_v0_2;
@@ -54,10 +54,13 @@ void func_802C1CE4(u8 *arg0, s32 arg1, s32 arg2) {
             func_80295898(spD4[i], spA4.w[i], 0, spBC.w[i]);
             func_802958C0(spD4[i], 7.0f);
             func_802958CC(spD4[i], 0.07f);
-            fs0 = func_8023499C();
+            fs3 = func_8023499C();
             fs1 = func_8023499C();
+            {
+            f32 *global_address = &D_80341AF0;
             f2 = func_8023499C();
-            func_802958D8(spD4[i], fs0 * D_80341AF0, -fs1 * fs2, -f2 * fs2);
+            func_802958D8(spD4[i], fs3 * *global_address, -fs1 * fs2, -f2 * fs2);
+            }
         }
     }
     *(f32 *)(arg0 + 0xF4) = *(f32 *)&arg1;

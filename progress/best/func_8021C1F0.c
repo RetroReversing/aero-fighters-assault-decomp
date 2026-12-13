@@ -25,15 +25,17 @@ M2C_UNK func_80222818(M2C_UNK);                     /* extern */
 M2C_UNK func_8022A784(f32, f32, M2C_UNK *, f32, f32, f32, f32, f32, f32); /* extern */
 f32 func_8022AA40(f32, u16);                        /* extern */
 typedef struct { u32 w0; u32 w1; } __repair_cmd;
-extern void *D_8024E710;
-extern f32 D_80253478;
-extern s32 D_8025C3E0;
-extern s32 D_8025C3E4;
-extern s32 D_8025C3F0;
-extern u16 D_8025C3FA;
-extern void *D_80273B90;
+extern void *gChanState;
+extern f32 sMinEntityRadiusF;
+extern s32 gEntityTable;
+extern s32 gResourceDataBase;
+extern s32 gActiveEntityIds;
+extern u16 gActiveEntityCount;
+extern void *gDisplayListPtr;
 
 void func_8021C1F0(void *arg0) {
+char *__repair_addr;
+
     M2C_UNK spC8;
     f32 temp_fa0;
     f32 temp_fa0_2;
@@ -51,7 +53,6 @@ void func_8021C1F0(void *arg0) {
     s32 temp_a2;
     s32 var_s3;
     s32 var_v0;
-    u16 temp_a1;
     u16 temp_v1;
     void *temp_s0;
     void *temp_s1;
@@ -59,15 +60,16 @@ void func_8021C1F0(void *arg0) {
     u8 *temp_v1_2;
     u8 *temp_v1_3;
 
-    if (D_8025C3FA != 0) {
+    if (gActiveEntityCount != 0) {
         func_802223E0(M2C_FIELD(arg0, u16 *, 6));
         func_80222818(1);
-        temp_a1 = D_8025C3FA;
         var_s3 = 0;
-        if ((s32) temp_a1 > 0) {
+        if ((s32) gActiveEntityCount > 0) {
             temp_fs5 = 0.1f;
             do {
-                temp_a2 = (*(s32 *)(D_8025C3F0 + var_s3) * 0x24); temp_s0 = temp_a2 + D_8025C3E0;
+__repair_addr = (char *)(gActiveEntityIds + var_s3);
+
+                temp_a2 = (*(s32 *)(__repair_addr) * 0x24); temp_s0 = temp_a2 + gEntityTable;
                 temp_v1 = M2C_FIELD(temp_s0, u16 *, 0);
                 if (temp_v1 == 0xFFFF) {
 
@@ -75,12 +77,12 @@ void func_8021C1F0(void *arg0) {
 
                 } else {
                     s32 temp_a2_a1;
-                    temp_v0 = (*M2C_FIELD(temp_s0, u16 **, 4) << 6) + D_8025C3E4;
+                    temp_a2 = (*M2C_FIELD(temp_s0, u16 **, 4) << 6); temp_v0 = temp_a2 + gResourceDataBase;
                     temp_fs3 = M2C_FIELD(temp_v0, f32 *, 0x30) - M2C_FIELD(arg0, f32 *, 0xB8);
                     temp_fs4 = M2C_FIELD(temp_v0, f32 *, 0x34) - M2C_FIELD(arg0, f32 *, 0xBC);
                     temp_fv0 = M2C_FIELD(temp_v0, f32 *, 0x38) - M2C_FIELD(arg0, f32 *, 0xC0);
-                    temp_s1 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x1C) + (temp_v1 * 4));
-                    temp_fv0_2 = func_8022AA40((temp_fs3 * temp_fs3) + (temp_fs4 * temp_fs4) + (temp_fv0 * temp_fv0), temp_a1);
+                    temp_s1 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (temp_v1 * 4));
+                    temp_fv0_2 = func_8022AA40((temp_fs3 * temp_fs3) + (temp_fs4 * temp_fs4) + (temp_fv0 * temp_fv0), gActiveEntityCount);
                     temp_fv1 = M2C_FIELD(temp_s0, f32 *, 0xC);
                     temp_fa0 = temp_fv0_2 - temp_fv1;
                     temp_fs2 = temp_fv1 + temp_fv0_2;
@@ -94,7 +96,7 @@ void func_8021C1F0(void *arg0) {
                     temp_fa1 = M2C_FIELD(arg0, f32 *, 0x12C) * temp_fv0_3;
                     func_8022A784(temp_fa0_2, temp_fa1, &spC8, M2C_FIELD(arg0, f32 *, 0x120) * temp_fv0_3, temp_fa0_2, M2C_FIELD(arg0, f32 *, 0x128) * temp_fv0_3, temp_fa1, var_fs0, temp_fs2);
                     func_80221B2C(&spC8);
-                    { __repair_cmd *_g = (*(__repair_cmd **) &D_80273B90)++; _g->w0 = 0xBC00000E; do { do { _g->w1 = (u32) ((s32) (s16) (s32) (131072.0f / (temp_fs2 + var_fs0))); } while (0); } while (0); }
+                    { __repair_cmd *_g = (*(__repair_cmd **) &gDisplayListPtr)++; _g->w0 = 0xBC00000E; do { do { _g->w1 = (u32) ((s32) (s16) (s32) (131072.0f / (temp_fs2 + var_fs0))); } while (0); } while (0); }
                     temp_fv0_4 = M2C_FIELD(arg0, f32 *, 0x13C);
                     if (temp_fv0_4 == 1.0f) {
                         var_v0 = func_8021C52C(temp_s1, temp_fv0_2);
@@ -107,15 +109,15 @@ void func_8021C1F0(void *arg0) {
 
                     }break;default:{
                         if (M2C_FIELD((M2C_FIELD(temp_s1, s32 *, 8) + (var_v0 * 8)), u8 *, 5) != 0) {
-                            func_8021C9C0(temp_s0, temp_s1, temp_a2_a1, temp_fs3, temp_fs4);
+                            do { func_8021C9C0(temp_s0, temp_s1, temp_a2_a1, temp_fs3, temp_fs4); } while (0);
                         } else {
                             func_8021C5AC(temp_s0, temp_s1, temp_a2_a1);
                         }
-                        { __repair_cmd *_g = (*(__repair_cmd **) &D_80273B90)++; _g->w0 = 0xBD000000; _g->w1 = (u32) (1); }
+                        { __repair_cmd *_g = (*(__repair_cmd **) &gDisplayListPtr)++; _g->w0 = 0xBD000000; _g->w1 = (u32) (1); }
                     }break;}
                 }
                 var_s3 += 2;
-            } while (var_s3 < (temp_a1 * 2));
+            } while (var_s3 < (gActiveEntityCount * 2));
         }
     }
 }

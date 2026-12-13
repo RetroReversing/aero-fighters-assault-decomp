@@ -41,7 +41,7 @@ extern s32 __OSGlobalIntMask;
 extern s32 func_800066B0(void);
 extern void func_800066D0(s32);
 extern void func_80003D0C(s32*);
-extern void* D_802516E0;
+extern void* __osRunningThread;
 extern s32 __osRunQueue;
 extern s32 piacs_piAccessBuf;
 extern s32 func_800009D8(void*, s32, s32, void*);
