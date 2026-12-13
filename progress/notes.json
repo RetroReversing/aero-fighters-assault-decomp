@@ -4818,15 +4818,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2363c72137a5212903a3518f2746b6d372b9926ef628075732e24e99f42c0a79"
  },
  {
-  "function": "func_802BF76C",
-  "text": "Best 120 (same shape/mismatch as sibling func_8029206C): target prologue `addiu sp; sw s0; or s0,a0; bnez a0,.Lskip; sw ra,0x1C(sp)` i.e. ra save sits in the bnez delay slot; ours hoists sw ra before the bnez. Tried: temp_v0 OR form (120), `(var_s0=Malloc)!=NULL` (120), negated-and form (120), early-return form (worse, 880+). try_local_repairs families had nothing untried. Next step: find a form where the ra store is scheduled after the branch, possibly by making the Malloc path call-free before the branch or by declaring var_s0 as the only local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796599223.989654,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d50831437c0e919369e17de1b951e07e41f571dc556196fe8ff0479a15ea4c2"
- },
- {
   "function": "func_802B27D4",
   "text": "Best 1528 (revision e294ca0ce60cda30bf21). Target facts: frame 0x28, ra@0x24, s0@0x20 (s0=arg0, set before the if: `or s0,a0`), arg1 spilled @0x2C. First test: `addiu v0,a0,0x7FFF; lbu v0,0x6DB7(v0); bne v0,1` (ours folds to lbu 0x6DB6 off a0+0x8000). Using `u8 *p = arg0+0x7FFF; p[0x6DB7]` gets the addiu/lbu shape. Remaining: our frame is 0x38 (spills p to 0x28 across the call and a1 at 0x3C); target keeps only s0 live across the call and recomputes arg0+0x8000 (ori at,0x8000; addu v0,s0,at) after it. Variants tried with no gain: `p = var_s0+0x8000` reuse, extra `p=0` tail. Next step: avoid a second pointer variable live across the call (e.g. no `p` reuse; write the final store as `*(f32*)(var_s0 + 0x8000 + 0x6DB8)` with `p` declared only in the if block) and check the 0x28 frame; or try_local_repairs(spill_normalization, stack_padding) on e294ca0ce60cda30bf21.",
   "by": "api-claude-haiku-5-5-20",
@@ -19408,15 +19399,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2363c72137a5212903a3518f2746b6d372b9926ef628075732e24e99f42c0a79"
  },
  {
-  "function": "func_802BF76C",
-  "text": "Same problem as sibling func_8029206C: the best (120, the logical-OR form, revision a32ca5fcc1cb7c86fb35 or saved_best) hoists sw ra before bnez; target puts it in the bnez delay slot. The null-check-then-Malloc form (`if (var_s0 == NULL) var_s0 = Malloc(0xF34); if (var_s0 != NULL) {...}`) gives 760 (bnez/beql layout wrong, and the final field store is sw where target has sb; use *(u8*)(var_s0+0xF1C)=0 for the byte store). Next step: as for func_8029206C, find a form where IDO places the ra save in the delay slot of the first bnez; untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796684212.3229141,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d50831437c0e919369e17de1b951e07e41f571dc556196fe8ff0479a15ea4c2"
- },
- {
   "function": "func_8028FB04",
   "text": "Best stays 60 (saved_best switch with case 15 first; revision 17bfe79d9ed98b22b571). Target layout: cmp 0x18 first (beq out-of-line case-24 block, a1=9), then cmp 0xF (beql to case-15 block, a1=7, placed at end), fallthrough `b END` (no-match path, delay lw a0), case-24 block then `b END`, case-15 block falls through to END which does the a1=2 call to func_8029025C(*arg0+0x78,2). Also target reloads *arg0 each call. Tried this session: if / else-if on ==24 then ==15 (725; bne layout, extra loads), not repeated the 24-first switch (noted earlier at 435). Next step: a form where the 0x18 test is a beq into the out-of-line block; e.g. `if (D != 24) { if (D == 15) {B} } else {A}` with the else block carrying the case-24 calls; untested.",
   "by": "api-claude-haiku-5-5-20",
@@ -23476,15 +23458,6 @@
   "created_at": 1796697168.533538,
   "score_before": 830,
   "score_after": 830
- },
- {
-  "function": "func_802BF76C",
-  "text": "Still 120 (best, revision a32ca5fcc1cb7c86fb35). Mismatch: target has sw ra in the bnez delay slot; candidate hoists sw ra before bnez. Tried this session: (a) `(var_s0 = Malloc) != NULL` in the OR form: 120 (same); (b) temp-var OR with &&-comma form: 952; (c) ternary fixup after OR: 560; (d) if(arg0==NULL){Malloc; if null goto done;} with a label: 120 (same mismatch). Next step: find a form where the ra save lands in bnez's delay slot, e.g. put the null-check in a separate helper-free block with the Malloc call first-statement, or accept as unmatched. Same issue as sibling func_8029206C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697190.065131,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d50831437c0e919369e17de1b951e07e41f571dc556196fe8ff0479a15ea4c2"
  },
  {
   "function": "func_8028FB04",
@@ -28384,14 +28357,6 @@
   "created_at": 1796777910.181483,
   "score_before": 830,
   "score_after": 830
- },
- {
-  "function": "func_802BF76C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Same residual as func_8029206C: best 120 (OR form, rev a32ca5fcc1cb7c86fb35); target puts sw ra in the bnez delay slot, ours hoists it before the branch. Next step: test a form where the frame store is forced after the branch (e.g. wrap the Malloc in a separate non-inlined helper-free path), or a try_local_repairs(branch_orientation) run on rev a32ca5fcc1cb7c86fb35.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796777922.453103,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_8028FB04",
@@ -36945,14 +36910,6 @@
   "score_after": 60
  },
  {
-  "function": "func_802BF76C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity; no compile). Existing handoff stands: best 120 at rev a32ca5fcc1cb7c86fb35. Next step: find a form where sw ra lands in the bnez delay slot (same residual as func_8029206C).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803862.044734,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_8028FB04",
   "text": "This session: compiled if/else-if forms only, all worse than saved best 60 (rev 17bfe79d9ed98b22b571). if(==15) else if(==24) = 915; if(==24) else if(==15) = 725. Target compares 0x18 first with beq to an out-of-line a1=9 block, then beql 0xf to an a1=7 block, and the block-end reload is lw $a0,($s0). Next step: try a goto-based or switch form that emits the case-24 test first with the 0xf test as a beql (e.g. if(D_8032AA80!=24){if(D_8032AA80==15){...}} else {...} with the case-24 body placed after).",
   "by": "api-claude-haiku-5-5-20",
@@ -37375,14 +37332,6 @@
   "score_after": 645
  },
  {
-  "function": "func_802BF76C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used; no compile). Best 120 stands (rev a32ca5fcc1cb7c86fb35, OR form). Same residual as func_8029206C: target puts sw ra in the bnez delay slot; ours hoists it before the branch. Next step: test a form where the frame store is forced after the branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804815.9342139,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_802C12FC",
   "text": "Not matched. Saved best stays 1732 (rev db6664ddb86b8ef8ab70: obj = arg0 copy, f local, temp_a1 = obj+0x88). Target frame is 0x20: arg0 is spilled to its home slot 0x20(sp), reloaded into a3 (obj lives in a3 after arg3 is consumed by mtc1). Tried: (1) dropping locals and using (u8*)arg0 directly -> 2320 (worse; regalloc puts obj in a0 and arg7 in a2). (2) adding `void **home = &arg0;` to the saved best -> frame 0x30, 2316. Neither matches the home-slot spill. Next step: try forcing arg0 into its home slot with an address-taken use placed AFTER the first float stores (not before), or try_local_repairs spill_normalization on the saved best rather than a new frame-size hack.",
   "by": "api-claude-haiku-5-5-20",
@@ -37748,14 +37697,6 @@
   "created_at": 1796805779.291849,
   "score_before": 645,
   "score_after": 645
- },
- {
-  "function": "func_802BF76C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for budget). Best 120 at rev a32ca5fcc1cb7c86fb35 (OR form). Same residual as func_8029206C: the target puts sw ra in the bnez delay slot, ours hoists it before the branch. Next step: find a form where the frame store lands after the branch (try moving the var_s0 assignment, or the malloc call, inside the second operand of ||).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805786.1983519,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_80223E48",
@@ -45837,14 +45778,6 @@
   "score_after": 645
  },
  {
-  "function": "func_802BF76C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 120 (rev a32ca5fcc1cb7c86fb35, OR form) stands. Same residual as func_8029206C: the target puts sw ra in the bnez delay slot, ours hoists it before the branch. Next step: test a form where the frame store is forced after the branch, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827841.454679,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_802B27D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 55 (rev 9a4fc83f7347b90a1d4c) stands. Next step: use p = arg0 + 0x7FFF and index p[0x6DB7] directly, with no var_s0 hoist before the if, so the a1 spill and frame 0x28 match; compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -48820,15 +48753,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f1909a1446b2e59cab92333a06b6cb455b1d6298888b7922fc8f338e00896510"
  },
  {
-  "function": "func_802BF76C",
-  "text": "Saved best stays 120 at rev a32ca5fcc1cb7c86fb35 (OR form). Same residual as func_8029206C: target stores ra in bnez delay slot after s0 spill; ours hoists sw ra. Tried this session: swapped decl order (void *temp_v0 after u8 *var_s0): 120; `||` with var_s0 reused in malloc test: 120; return cast: 120; separate `if (var_s0==NULL){malloc}` then `if (var_s0!=NULL)` (the non-OR null-check form): 560, worse (adds beql/lw ra). Next step: the target layout is `bnez a0,L; sw ra; jal malloc; beqz v0,ret; or s0,v0` so the ra store must sit in the bnez delay slot; try a form where malloc result is assigned via a separate pointer `void *tmp = SystemHeap_Malloc(...)` declared before the if, or try_local_repairs(guard_forward_jump, branch_orientation).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834395.463069,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d50831437c0e919369e17de1b951e07e41f571dc556196fe8ff0479a15ea4c2"
- },
- {
   "function": "func_802B27D4",
   "text": "Saved best stays 55 (rev 091ccf3c9084375fffb0). Clean rewrite (no do-while, p=arg0+0x7FFF; if (p[0x6DB7]==1) {...}; tail via var_s0+0x8000) scores 1528: frame is 0x38 not 0x28 (target frame 0x28 saves ra 0x24, s0 0x20, a1 spill 0x2C), and IDO folds p into `ori at,0x8000; addu` so the lbu becomes 0x6DB6. Target real shape: `addiu v0,a0,0x7FFF; lbu v0,0x6DB7(v0); li at,1; or s0,a0; bne v0,at,skip; lui at,1; addu at,at,a0; lwc1 -0x1248(at)` then call with a0=lw 0x14(a0), a1=s0+0x70, and tail `ori at,0x8000; addu v0,s0,at; lwc1 0x6DB8(v0)`. Variants of the lbu/tail expression (inline offsets) gave 1528 again. Next step: keep the 0x7FFF base as its own u8* local used ONLY for the lbu (no reuse with 0x8000 base), and make the tail a separate s0-based expression, so the frame drops to 0x28; try_local_repairs(spill_normalization, stack_padding) on the 1473089 rev.",
   "by": "api-claude-haiku-5-5-20",
@@ -51236,15 +51160,6 @@
   "score_before": 650,
   "score_after": 650,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f1909a1446b2e59cab92333a06b6cb455b1d6298888b7922fc8f338e00896510"
- },
- {
-  "function": "func_802BF76C",
-  "text": "Saved best stays 120 (rev a32ca5fcc1cb7c86fb35, OR form). Tried: `((temp = Malloc) != NULL && (var_s0 = temp, 1))` inside the OR: 560 (worse; target's beqz v0 to the epilogue is turned into beql). Same residual as func_8029206C: target sets up s0 spill, then `bnez a0` with `sw ra` in its delay slot; ours hoists sw ra before the branch. This is a frame/prologue scheduling issue shared by the whole malloc-or-reuse family (func_8029206C, func_802BF76C); a fix found for one should be tried on the other. Next step: find a C form where the Malloc call's result is the only assignment to var_s0 inside the if and the NULL test sits outside the OR, keeping the early return of var_s0 (v0=s0 at the epilogue).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839120.9241102,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d50831437c0e919369e17de1b951e07e41f571dc556196fe8ff0479a15ea4c2"
  },
  {
   "function": "func_802B27D4",
@@ -87528,14 +87443,6 @@
   "score_after": 645
  },
  {
-  "function": "func_802BF76C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 120 at rev a32ca5fcc1cb7c86fb35 (OR form). Same prologue residual as func_8029206C (target stores ra in the bnez delay slot after the s0 spill; ours hoists sw ra). Next step: test that prologue pattern on func_8029206C and this one together; if it fixes one, apply the same form to the other.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074887.839,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_802B27D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Saved best 55 at rev 091ccf3c9084375fffb0 stands. Clean rewrites score 1528 because the frame is 0x38 vs target 0x28 (ra 0x24, s0 0x20, a1 spill 0x2C) and IDO folds p = arg0+0x7FFF into a lui/ori form. Next step: keep the saved 55 C, and try to get the 0x28 frame by reading p[0x6DB7] through a u8 local declared after var_s0 rather than a do-while wrapper.",
   "by": "api-claude-haiku-5-5-20",
@@ -92858,14 +92765,6 @@
   "score_after": 645
  },
  {
-  "function": "func_802BF76C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 120 at rev a32ca5fcc1cb7c86fb35 (OR form). Same prologue residual as func_8029206C: ours hoists sw ra before the bnez, while the target places sw ra in the bnez delay slot after the s0 spill. Next step: test the prologue pattern on func_8029206C first; if it fixes that one, apply it here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082693.77694,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_802B27D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping to conserve context. Saved best 55 (rev 091ccf3c9084375fffb0) stands. Clean rewrites score 1528 because the frame is 0x38 vs the target's 0x28 (ra at 0x24, s0 at 0x20, a1 spill at 0x2C). Next step: keep the saved C and try to get the 0x28 frame by reading p[0x6DB7] directly, with no var_s0 hoist.",
   "by": "api-claude-haiku-5-5-20",
@@ -93468,14 +93367,6 @@
   "created_at": 1797083643.221209,
   "score_before": 645,
   "score_after": 645
- },
- {
-  "function": "func_802BF76C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Best 120 at rev a32ca5fcc1cb7c86fb35 (OR form). Same prologue residual as func_8029206C: the target stores ra in the bnez delay slot after the s0 spill; ours hoists sw ra before the bnez. Next step: test the func_8029206C prologue pattern here once it is verified there.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083646.8801541,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_802B27D4",
@@ -99585,5 +99476,114 @@
   "created_at": 1797107856.472297,
   "score_before": 555,
   "score_after": 60
+ },
+ {
+  "function": "func_802BF76C",
+  "text": "Best 120 (same shape/mismatch as sibling func_8029206C): target prologue `addiu sp; sw s0; or s0,a0; bnez a0,.Lskip; sw ra,0x1C(sp)` i.e. ra save sits in the bnez delay slot; ours hoists sw ra before the bnez. Tried: temp_v0 OR form (120), `(var_s0=Malloc)!=NULL` (120), negated-and form (120), early-return form (worse, 880+). try_local_repairs families had nothing untried. Next step: find a form where the ra store is scheduled after the branch, possibly by making the Malloc path call-free before the branch or by declaring var_s0 as the only local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796599223.989654,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d50831437c0e919369e17de1b951e07e41f571dc556196fe8ff0479a15ea4c2"
+ },
+ {
+  "function": "func_802BF76C",
+  "text": "Same problem as sibling func_8029206C: the best (120, the logical-OR form, revision a32ca5fcc1cb7c86fb35 or saved_best) hoists sw ra before bnez; target puts it in the bnez delay slot. The null-check-then-Malloc form (`if (var_s0 == NULL) var_s0 = Malloc(0xF34); if (var_s0 != NULL) {...}`) gives 760 (bnez/beql layout wrong, and the final field store is sw where target has sb; use *(u8*)(var_s0+0xF1C)=0 for the byte store). Next step: as for func_8029206C, find a form where IDO places the ra save in the delay slot of the first bnez; untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796684212.3229141,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d50831437c0e919369e17de1b951e07e41f571dc556196fe8ff0479a15ea4c2"
+ },
+ {
+  "function": "func_802BF76C",
+  "text": "Still 120 (best, revision a32ca5fcc1cb7c86fb35). Mismatch: target has sw ra in the bnez delay slot; candidate hoists sw ra before bnez. Tried this session: (a) `(var_s0 = Malloc) != NULL` in the OR form: 120 (same); (b) temp-var OR with &&-comma form: 952; (c) ternary fixup after OR: 560; (d) if(arg0==NULL){Malloc; if null goto done;} with a label: 120 (same mismatch). Next step: find a form where the ra save lands in bnez's delay slot, e.g. put the null-check in a separate helper-free block with the Malloc call first-statement, or accept as unmatched. Same issue as sibling func_8029206C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697190.065131,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d50831437c0e919369e17de1b951e07e41f571dc556196fe8ff0479a15ea4c2"
+ },
+ {
+  "function": "func_802BF76C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Same residual as func_8029206C: best 120 (OR form, rev a32ca5fcc1cb7c86fb35); target puts sw ra in the bnez delay slot, ours hoists it before the branch. Next step: test a form where the frame store is forced after the branch (e.g. wrap the Malloc in a separate non-inlined helper-free path), or a try_local_repairs(branch_orientation) run on rev a32ca5fcc1cb7c86fb35.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796777922.453103,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_802BF76C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity; no compile). Existing handoff stands: best 120 at rev a32ca5fcc1cb7c86fb35. Next step: find a form where sw ra lands in the bnez delay slot (same residual as func_8029206C).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803862.044734,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_802BF76C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used; no compile). Best 120 stands (rev a32ca5fcc1cb7c86fb35, OR form). Same residual as func_8029206C: target puts sw ra in the bnez delay slot; ours hoists it before the branch. Next step: test a form where the frame store is forced after the branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804815.9342139,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_802BF76C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for budget). Best 120 at rev a32ca5fcc1cb7c86fb35 (OR form). Same residual as func_8029206C: the target puts sw ra in the bnez delay slot, ours hoists it before the branch. Next step: find a form where the frame store lands after the branch (try moving the var_s0 assignment, or the malloc call, inside the second operand of ||).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805786.1983519,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_802BF76C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 120 (rev a32ca5fcc1cb7c86fb35, OR form) stands. Same residual as func_8029206C: the target puts sw ra in the bnez delay slot, ours hoists it before the branch. Next step: test a form where the frame store is forced after the branch, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827841.454679,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_802BF76C",
+  "text": "Saved best stays 120 at rev a32ca5fcc1cb7c86fb35 (OR form). Same residual as func_8029206C: target stores ra in bnez delay slot after s0 spill; ours hoists sw ra. Tried this session: swapped decl order (void *temp_v0 after u8 *var_s0): 120; `||` with var_s0 reused in malloc test: 120; return cast: 120; separate `if (var_s0==NULL){malloc}` then `if (var_s0!=NULL)` (the non-OR null-check form): 560, worse (adds beql/lw ra). Next step: the target layout is `bnez a0,L; sw ra; jal malloc; beqz v0,ret; or s0,v0` so the ra store must sit in the bnez delay slot; try a form where malloc result is assigned via a separate pointer `void *tmp = SystemHeap_Malloc(...)` declared before the if, or try_local_repairs(guard_forward_jump, branch_orientation).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834395.463069,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d50831437c0e919369e17de1b951e07e41f571dc556196fe8ff0479a15ea4c2"
+ },
+ {
+  "function": "func_802BF76C",
+  "text": "Saved best stays 120 (rev a32ca5fcc1cb7c86fb35, OR form). Tried: `((temp = Malloc) != NULL && (var_s0 = temp, 1))` inside the OR: 560 (worse; target's beqz v0 to the epilogue is turned into beql). Same residual as func_8029206C: target sets up s0 spill, then `bnez a0` with `sw ra` in its delay slot; ours hoists sw ra before the branch. This is a frame/prologue scheduling issue shared by the whole malloc-or-reuse family (func_8029206C, func_802BF76C); a fix found for one should be tried on the other. Next step: find a C form where the Malloc call's result is the only assignment to var_s0 inside the if and the NULL test sits outside the OR, keeping the early return of var_s0 (v0=s0 at the epilogue).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839120.9241102,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d50831437c0e919369e17de1b951e07e41f571dc556196fe8ff0479a15ea4c2"
+ },
+ {
+  "function": "func_802BF76C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 120 at rev a32ca5fcc1cb7c86fb35 (OR form). Same prologue residual as func_8029206C (target stores ra in the bnez delay slot after the s0 spill; ours hoists sw ra). Next step: test that prologue pattern on func_8029206C and this one together; if it fixes one, apply the same form to the other.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074887.839,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_802BF76C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 120 at rev a32ca5fcc1cb7c86fb35 (OR form). Same prologue residual as func_8029206C: ours hoists sw ra before the bnez, while the target places sw ra in the bnez delay slot after the s0 spill. Next step: test the prologue pattern on func_8029206C first; if it fixes that one, apply it here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082693.77694,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_802BF76C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Best 120 at rev a32ca5fcc1cb7c86fb35 (OR form). Same prologue residual as func_8029206C: the target stores ra in the bnez delay slot after the s0 spill; ours hoists sw ra before the bnez. Next step: test the func_8029206C prologue pattern here once it is verified there.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083646.8801541,
+  "score_before": 120,
+  "score_after": 120
  }
 ]
