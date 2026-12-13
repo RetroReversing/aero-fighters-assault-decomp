@@ -1208,14 +1208,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
  },
  {
-  "function": "func_8031AC94",
-  "text": "Range check #1: is this part of the game built by IDO 5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul? An agent's C for a function next to func_8031AC94 matches with it. Match func_8031AC94 as usual; then try_compiler(\"func_8031AC94\", \"ido-5.3\", \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\"). Matching with IDO 5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
-  "by": "autopilot",
-  "created_at": 1795348638.59201,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80299788",
   "text": "func_80299788 matched on first proper rewrite of retargeted draft. Key fixes: replaced bogus func_8031FCB8(3-arg) call with real chain func_8028D238(void*, s32, s32)(arg0+0x70, 2, arg0) -> func_80308654(void*, s32)(arg0, 0) -> func_802C679C(s32)(arg0). Store: *(s32*)((s8*)arg0+0x6C) = (s32)&D_8033FF50. if(arg0!=0){...if(arg1&1){func_802C679C(arg0);}} Structure was correct; only callee decls/types were wrong. Matched score 0, candidate rev 012e157aabd5817bde49.",
   "by": "opencode-flint-40b-free-3",
@@ -4211,14 +4203,6 @@
   "score_before": 4220,
   "score_after": 2075,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f7f7f323f29ac2780958b83891fc2af7bf7274c8dd40d770ffe15cfd4c626e79"
- },
- {
-  "function": "func_8031AC94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; handing back unworked. The machine draft is broken (undefined D_80348BC8 / D_80347704 in its compile, and a list-removal loop over D_80348BC8 with count D_80348BC2, 4-byte entries). Next step: check the ido-5.3 -O2 profile suggested in the handoff, and write the loop as an explicit array (extern s32 D_80348BC8[]) with a removal of arg0 from it, then set 0x60 = (f32)D_80347704, 0x68 = -2, 0xAC = 0, 0xA8 = 0.0f.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796594022.77231,
-  "score_before": 1245,
-  "score_after": 1245
  },
  {
   "function": "func_803185F8",
@@ -17048,14 +17032,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f7f7f323f29ac2780958b83891fc2af7bf7274c8dd40d770ffe15cfd4c626e79"
  },
  {
-  "function": "func_8031AC94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Draft is broken (undefined D_80348BC8/D_80347704 in its compile; list-removal loop over an array of 4-byte entries with count D_80348BC2). Next step: write the loop over an explicit extern array (s32 entries), then try_compiler with ido-5.3 -O2 and ido-7.1 -O2 profiles per the handoff notes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674264.905886,
-  "score_before": 1190,
-  "score_after": 1190
- },
- {
   "function": "func_803185F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending this session to stay within the turn allowance. The machine draft is broken (undefined D_8032BB24/D_8032BB3C, an lvalue error on `0 = 0x29A`). Next step: write the null store as `*(s32 *)NULL = 0x29A` as the matched twin func_80317ED4 does, declare D_8032BB24 as char[] (address only), then compare against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -17583,15 +17559,6 @@
   "score_before": 1115,
   "score_after": 1115,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f7f7f323f29ac2780958b83891fc2af7bf7274c8dd40d770ffe15cfd4c626e79"
- },
- {
-  "function": "func_8031AC94",
-  "text": "Not matched. Recovered semantics from asm: count=D_80348BC2 (s16, lh into a1); if count>0 loop p from D_80348BC8 (s32 array) while (u32)p < base+count*4: if arg0==*p {count--; D_80348BC2=count; found=1; *p=p[1];} else if found {*p=p[1];} p++. Tail: arg0+0x60 = D_80347704 (f32), sh -2 at 0x68, sb 0 at 0xAC, f32 0.0 at 0xA8. Best C so far (1690 with local count var, 2040 without); saved best 1190 (m2c draft under ido-5.3). Remaining diffs: target keeps arg0 in $a0 and loop pointer in $v1 (no move $a1,$a0), spills arg1 to 4(sp), computes D_80348BC8 base via two separate lui/addiu pairs (t0 for hit path, t2 for else), and loads count into a1 in prologue. Next step: try a form where the loop pointer is a separate reg from arg0 and the hit/else end computations are duplicated as separate expressions to force two base loads.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676116.4078531,
-  "score_before": 1195,
-  "score_after": 1195,
-  "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a61e081a18a122beb8ebf9bc1eb557505d3bf19d65381410d40d17559186438"
  },
  {
   "function": "func_803185F8",
@@ -18200,14 +18167,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:92f3d3a7145ff16edd43afb81f68dad7f19f8053b017e843e4482384f7737ffc"
  },
  {
-  "function": "func_8031AC94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; no compile. Released to keep the claim from sitting idle. Best stays at the saved draft (1190; the 1180 ido-7.1 profile variant is recorded). Next step: the m2c draft is undefined-symbol broken (D_80348BC8 and D_80347704 need extern declarations as s32 array/f32; the 'Unacceptable operand of ==' error is from comparing arg0 with a char-pointer field). Rewrite the loop over an explicit extern s32 array (base D_80348BC8, count D_80348BC2 as s16), with the list-removal body (if arg0 == p[i] { count--; D_80348BC2=count; found=1; p[i]=p[i+1]; } else if found p[i]=p[i+1]), then the tail stores arg0+0x60 (f32 D_80347704), 0x68 = -2 (s16), 0xAC = 0 (u8), 0xA8 = 0.0f.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677759.289402,
-  "score_before": 1190,
-  "score_after": 1190
- },
- {
   "function": "func_803185F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (no compile); ending the session to stay within the turn allowance. Best stays 238 (rev f6c17125d04599f14204). Draft is broken: undefined D_8032BB24/D_8032BB3C (declare as char[] for address use), and `0 = 0x29A` is an lvalue error. Next step: write the null store as *(s32 *)NULL = 0x29A as matched twin func_80317ED4 does, drop the do/while(0) wrapper, and compile_and_diff against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -18638,14 +18597,6 @@
   "created_at": 1796679444.3677719,
   "score_before": 60,
   "score_after": 60
- },
- {
-  "function": "func_8031AC94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked to keep the claim from sitting idle. Best recorded is 1180 under ido-7.1 -O2 -mips2 -G 0 (profile variant), 1190 under the function's own profile. Next step: recheck the 1180 variant with try_compiler(ido-7.1, the stated flags), then fix the m2c-undefined symbols (D_80348BC8 as an s32 array, D_80347704 as f32) and rewrite the search loop as a plain pointer walk over D_80348BC8 with count = D_80348BC2 and the found-flag shift.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796679465.598499,
-  "score_before": 1190,
-  "score_after": 1190
  },
  {
   "function": "func_803185F8",
@@ -26858,15 +26809,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f7f7f323f29ac2780958b83891fc2af7bf7274c8dd40d770ffe15cfd4c626e79"
  },
  {
-  "function": "func_8031AC94",
-  "text": "Best 1015 (75%, rev 562f2f03ea7f885499cb). Source: uses arg1 as the count variable: `arg1 = D_80348BC2; found = 0; if (arg1 > 0) { p = D_80348BC8; do { if ((s32)arg0 == *p) { D_80348BC2 = arg1 - 1; arg1 = D_80348BC2; found = 1; } if (found != 0) *p = p[1]; p++; } while ((u32)p < (u32)(D_80348BC8 + arg1)); }` then the four stores (0x60 f32 = D_80347704, 0x68 s16 -2, 0xAC s8 0, 0xA8 f32 0.0f). D_80348BC8 is an s32[] array, D_80348BC2 s16. Remaining diff: target computes `end` (sll t1,a1,2 + base) at loop top and keeps the base in v1 (lui/addiu D_80348BC8 twice); target's loop-top bne uses a0 directly; the -2 constant is in t4 and the arg1 home store sw a1,4(sp) is missing from ours. Tried: separate `end` pointer assigned in both branches (1115, worse); n local instead of arg1 (1885/1645, worse). Next step: try declaring `s32 *end` but computing it only once before the if-branches with the new count, or try_local_repairs on rev 562f2f03ea7f885499cb (register families).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796772764.378762,
-  "score_before": 1195,
-  "score_after": 1015,
-  "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a61e081a18a122beb8ebf9bc1eb557505d3bf19d65381410d40d17559186438"
- },
- {
   "function": "func_803185F8",
   "text": "Best stays 238 in saved_best (rev f6c17125d04599f14204, from earlier). Current working candidate 7a53adc372ea9b60501d scores 358 (91%). Working source: `extern char D_8032BB10[]; extern char D_8032BB24[]; extern char D_8032BB3C[];` non-null undefined symbols fixed by declaring as char arrays; `*(s32 *)NULL = 0x29A;` for the null store; second branch uses `if (arg1 == 0)` (not `!arg1`); locals: `u32 sp20[2]` plus sp28 volatile u64, sp2C, sp30 f32, sp34 u32, sp38/sp3C f32. Target frame is 0x40 with ra at 0x14, arg0 at 0x40, arg1 at 0x44 (our frame 0x38). Remaining diff is stack layout: target puts sp30 at 0x30 (&sp30 passed as a1 in the first call), sp2C at 0x2C, sp28 at 0x28, sp34 at 0x34, sp38 at 0x38, sp3C at 0x3C. Tried: local-ordering permutations and an u32 sp18[4]/sp20[2] padding (360, 358, 367). Next step: pick the declaration order so that sp30 and sp2C end at 0x30/0x2C with a 0x40 frame (e.g., add `u32 pad[2]` before the float locals and make sp20 into the 0x20-0x28 pad); then check the arg0/arg1 home stores move to 0x40/0x44.",
   "by": "api-claude-haiku-5-5-20",
@@ -27406,14 +27348,6 @@
   "score_after": 1115
  },
  {
-  "function": "func_8031AC94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 1015 (rev 562f2f03ea7f885499cb) kept; no new compile this session. Remaining issues: m2c symbols undefined (D_80348BC8 needs to be declared as an array of s32 and D_80347704 as f32 extern in the shared header), and the list-remove loop needs the target's exact counting shape. Next step: set_global_type for D_80348BC8 (s32[]) and D_80347704 (f32), recompile, then compare the loop's store order against the target before editing registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774426.7138638,
-  "score_before": 1015,
-  "score_after": 1015
- },
- {
   "function": "func_8031278C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; saved best stays (660 native; 505 under ido-5.3 profile per earlier handoff). No compile run. Next step: try_compiler(function=\"func_8031278C\", compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\", source=<the 505 C in the previous handoff>), then fix the reloads of 0x54C: target computes c=cnt+1, stores cnt=c, and reloads cnt for the block2/3 decrement-then-increment pattern.",
   "by": "api-claude-haiku-5-5-20",
@@ -27929,14 +27863,6 @@
   "score_before": 1115,
   "score_after": 1115,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f7f7f323f29ac2780958b83891fc2af7bf7274c8dd40d770ffe15cfd4c626e79"
- },
- {
-  "function": "func_8031AC94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief: best stays 1015 (rev 562f2f03ea7f885499cb). Compile blockers: D_80348BC8 needs a declared s32 array and D_80347704 an f32 extern in the shared header (set_global_type or edit_context), then the list-remove loop must match the target's counting shape. Next step: declare the globals, compile the saved best, and fix the loop count variable from the diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775551.431843,
-  "score_before": 1015,
-  "score_after": 1015
  },
  {
   "function": "func_8031278C",
@@ -35322,15 +35248,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f7f7f323f29ac2780958b83891fc2af7bf7274c8dd40d770ffe15cfd4c626e79"
  },
  {
-  "function": "func_8031AC94",
-  "text": "Best 1015 at rev cf594f3576f96ff7003c (globals declared: D_80348BC8 as s32[] and D_80347704 as f32 extern compile now; the set_global_type tool does not accept these names, so the extern lines in the C are what define them). Remaining diff is structural: the target stores arg1 to 4($sp) before the loop (sw a1,4(sp)), computes the loop bound with sll a1,2 and reads D_80348BC8 via two lui/addiu pairs (one for the list base in v1, one for the shifting store in t0), and the 'found=1' is a v0 move in the match path; the target's blez a1 skips the loop with v0=0 already set. Next step: rewrite the loop so the list base is recomputed inside the match branch (not hoisted), and keep arg1 as the count variable (no separate D_80348BC2 reload), then check whether IDO then emits the sw a1,4(sp) spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799063.89577,
-  "score_before": 1015,
-  "score_after": 1015,
-  "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a61e081a18a122beb8ebf9bc1eb557505d3bf19d65381410d40d17559186438"
- },
- {
   "function": "func_8031D2C4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief; saved best stays 362 (rev 6239c13def80ba4a01a5). Same family as func_8031D650 and func_80315C64: the `||` form gives a correct 0x28 frame but the sp24 spill lands at 0x20 instead of the target's 0x24, and the lui/mtc1 constant pairs are hoisted above the sp24 store. Next step: check whether the sp24 spill slot moves to 0x24 when the sp24 local is declared after the two float constants are stored (or when temp_a0 is dropped and the RunBlockFunc8 call takes var_s0 + 0xF0 inline).",
   "by": "api-claude-haiku-5-5-20",
@@ -35741,14 +35658,6 @@
   "score_after": 1115
  },
  {
-  "function": "func_8031AC94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for capacity). Best 1015 at rev cf594f3576f96ff7003c stands. Remaining diff is structural: the target stores arg1 to 4($sp) before the loop, computes the loop bound with sll a1,2, and reads D_80348BC8 via lui/addiu pairs. Next step: write the list-remove loop with the bound as a counted index (i from 0 to count) so the loop shape matches, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800074.8268359,
-  "score_before": 1015,
-  "score_after": 1015
- },
- {
   "function": "func_8031D2C4",
   "text": "Not matched; best 631 (rev d96e99adb13190f8096b, clean || form, arg0 reused, sp24 local). Frame 0x28 is correct, but the sp24 spill lands at 0x20 (target 0x24), and our float-constant lui/mtc1 pairs are hoisted above the 0xBC/0xB8 stores while the target loads them after the sp24 reload. Tried: dummy extra locals (void *sp20; f32 sp20; s32 sp28) -> 632; sp24=sp24 no-op -> 631; f32 half/eight locals after the call -> compile error (not retried cleanly); try_local_repairs spill_normalization/stack_padding -> nothing applicable. Next step: declare an extra 4-byte pointer local before sp24 whose lifetime spans the call, or move the 0xB4 store to use a second copy of arg0+0xF0 so the spill slot shifts to 0x24.",
   "by": "api-claude-haiku-5-5-20",
@@ -36128,15 +36037,6 @@
   "created_at": 1796801032.685997,
   "score_before": 1115,
   "score_after": 1115
- },
- {
-  "function": "func_8031AC94",
-  "text": "Tried a counted-index loop (i<arg1 bound, i++) with the arg1 reassignment kept: scored 2400 at rev d1e471bf61e5fffc4959, worse than saved best 1015 (rev cf594f3576f96ff7003c). Target keeps arg1 spilled to 4($sp) and computes the loop bound with sll a1,2 (index*4 for the end pointer) and reloads D_80348BC8 through two lui/addiu pairs; our version puts the found flag in v0 and reuses a0 for the pointer. Next step: restore saved best 1015 and rewrite the loop bound as (u32)p < (u32)(D_80348BC8 + arg1) with arg1 kept as the original parameter (not reassigned from D_80348BC2) so the stack spill of arg1 is preserved.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801043.205041,
-  "score_before": 1015,
-  "score_after": 1015,
-  "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a61e081a18a122beb8ebf9bc1eb557505d3bf19d65381410d40d17559186438"
  },
  {
   "function": "func_802DA9C4",
@@ -45385,14 +45285,6 @@
   "score_after": 1115
  },
  {
-  "function": "func_8031AC94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for capacity. Saved best 1015 (rev cf594f3576f96ff7003c) stands; the current candidate has undefined-symbol compile errors (D_80348BC8 and D_80347704 need extern declarations at file scope with matching types) and should not be used as a base. Next step: declare the globals properly, then restructure the list-remove loop per the earlier notes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796825993.232831,
-  "score_before": 1015,
-  "score_after": 1015
- },
- {
   "function": "func_803185F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for capacity. Best saved 238 (rev f6c17125d04599f14204). Working candidate 7a53adc372ea9b60501d scores 358 (undefined-symbol errors fixed with char-array externs). Next step: resolve the remaining frame/spill layout from the 358 candidate.",
   "by": "api-claude-haiku-5-5-20",
@@ -47961,14 +47853,6 @@
   "score_after": 1115
  },
  {
-  "function": "func_8031AC94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; saved best 1015 (rev cf594f3576f96ff7003c) stands. The current candidate (562f2f03ea7f885499cb) has undeclared-symbol errors; do not use it as a base. Next step: declare D_80348BC8 (s32 array) and D_80347704 (f32) at file scope, then restructure from the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832079.742038,
-  "score_before": 1015,
-  "score_after": 1015
- },
- {
   "function": "func_803185F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; saved best 238 (rev f6c17125d04599f14204) stands. Working candidate 7a53adc372ea9b60501d scores 358 with char-array externs for the undefined symbols. Next step: resolve the frame and spill layout from the 358 candidate.",
   "by": "api-claude-haiku-5-5-20",
@@ -48554,14 +48438,6 @@
   "created_at": 1796833097.068993,
   "score_before": 1115,
   "score_after": 1115
- },
- {
-  "function": "func_8031AC94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for capacity. Saved best 1015 (rev cf594f3576f96ff7003c) stands. Current candidate 562f2f03ea7f885499cb has undeclared-symbol errors (D_80348BC8 needs a file-scope extern s32 array, D_80347704 an extern f32); do not use it as a base. Next step: declare the globals with matching types and restructure from the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833104.742839,
-  "score_before": 1015,
-  "score_after": 1015
  },
  {
   "function": "func_80302A04",
@@ -87418,14 +87294,6 @@
   "score_after": 1115
  },
  {
-  "function": "func_8031AC94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session effort budget nearly used). Saved best 1015 at rev cf594f3576f96ff7003c. The current machine draft (562f2f03ea7f885499cb) has undeclared globals: D_80348BC8 needs a file-scope s32 array extern, and D_80347704 needs an f32 extern. Do not use it as a base. Next step: declare both globals at file scope with those types, then restructure from the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074176.113533,
-  "score_before": 1015,
-  "score_after": 1015
- },
- {
   "function": "func_8031D2C4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session effort budget nearly used). Saved best 362 at rev 6239c13def80ba4a01a5 (do-while/sp24 form, frame 0x38 vs target 0x28). This is the sibling of func_8031D650 with the same frame issue. Next step: start from the sp24-local form (rev 72c6e1d760c4, frame 0x28, spill at 0x20 vs target 0x24) and fix the spill offset with a 4-byte local.",
   "by": "api-claude-haiku-5-5-20",
@@ -92139,14 +92007,6 @@
   "score_after": 1115
  },
  {
-  "function": "func_8031AC94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, no compile. Saved best 1015 at rev cf594f3576f96ff7003c stands. Current candidate 562f2f03ea7f885499cb has undeclared symbols (D_80348BC8 needs a file-scope s32 array extern, D_80347704 an f32 extern), so do not use it as a base. Next step: declare both globals with matching types and restructure the loop from the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080803.18624,
-  "score_before": 1015,
-  "score_after": 1015
- },
- {
   "function": "func_8031D2C4",
   "text": "Best now 631 at rev d96e99adb13190f8096b (no-or-temp form: arg0 reused, sp24 local, if((arg0!=NULL)||((arg0=SystemHeap_Malloc(0x1E0))!=NULL))). Frame is now 0x28 (matches). Remaining: sp24 spill at 0x20($sp) vs target 0x24($sp); and float constants/ D_803320A8 store order differ (target: sp24 spilled, call, then lw t6 sp24, then lui/mtc1 float consts, then stores with t8 computed first). Tried: sp24 local vs inline (752/631), stack_padding/spill_normalization families (no change), extra s32 pad locals before/after sp24 and in the if block (632, no gain), reordering declarations. Next step: try declaring the float constants as local f32 variables (f32 f0=0.5f; f32 f1=8.0f) or move the sp24 computation after func_8031C3FC with a 4-byte dummy local declared before the sp24 pointer so it lands at 0x24.",
   "by": "api-claude-haiku-5-5-20",
@@ -92806,15 +92666,6 @@
   "score_before": 1115,
   "score_after": 1115,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f7f7f323f29ac2780958b83891fc2af7bf7274c8dd40d770ffe15cfd4c626e79"
- },
- {
-  "function": "func_8031AC94",
-  "text": "Compiled with the globals declared (rev 562f2f03ea7f885499cb): 1015, same as the saved best (rev cf594f3576f96ff7003c). Target differs in loop shape: it spills arg1 to 4($sp) (sw a1,4(sp)) before the loop, computes sll t1,a1,2 for the index and uses t2/t0 for D_80348BC8 (two separate lui/addiu pairs), the bne to the loop tail is at 0x68 (ours 0x44), and the -2 store uses t4. Not tried further. Next step: write the loop with an explicit index `s32 i` and `s32 *base = D_80348BC8` so that the index scale (sll a1,2) is computed once before the compare, and keep the found flag as a separate int local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081771.296513,
-  "score_before": 1015,
-  "score_after": 1015,
-  "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a61e081a18a122beb8ebf9bc1eb557505d3bf19d65381410d40d17559186438"
  },
  {
   "function": "func_8031D2C4",
@@ -99585,5 +99436,154 @@
   "created_at": 1797103886.489992,
   "score_before": 160,
   "score_after": 917
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "Range check #1: is this part of the game built by IDO 5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul? An agent's C for a function next to func_8031AC94 matches with it. Match func_8031AC94 as usual; then try_compiler(\"func_8031AC94\", \"ido-5.3\", \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\"). Matching with IDO 5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
+  "by": "autopilot",
+  "created_at": 1795348638.59201,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; handing back unworked. The machine draft is broken (undefined D_80348BC8 / D_80347704 in its compile, and a list-removal loop over D_80348BC8 with count D_80348BC2, 4-byte entries). Next step: check the ido-5.3 -O2 profile suggested in the handoff, and write the loop as an explicit array (extern s32 D_80348BC8[]) with a removal of arg0 from it, then set 0x60 = (f32)D_80347704, 0x68 = -2, 0xAC = 0, 0xA8 = 0.0f.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796594022.77231,
+  "score_before": 1245,
+  "score_after": 1245
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Draft is broken (undefined D_80348BC8/D_80347704 in its compile; list-removal loop over an array of 4-byte entries with count D_80348BC2). Next step: write the loop over an explicit extern array (s32 entries), then try_compiler with ido-5.3 -O2 and ido-7.1 -O2 profiles per the handoff notes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674264.905886,
+  "score_before": 1190,
+  "score_after": 1190
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "Not matched. Recovered semantics from asm: count=D_80348BC2 (s16, lh into a1); if count>0 loop p from D_80348BC8 (s32 array) while (u32)p < base+count*4: if arg0==*p {count--; D_80348BC2=count; found=1; *p=p[1];} else if found {*p=p[1];} p++. Tail: arg0+0x60 = D_80347704 (f32), sh -2 at 0x68, sb 0 at 0xAC, f32 0.0 at 0xA8. Best C so far (1690 with local count var, 2040 without); saved best 1190 (m2c draft under ido-5.3). Remaining diffs: target keeps arg0 in $a0 and loop pointer in $v1 (no move $a1,$a0), spills arg1 to 4(sp), computes D_80348BC8 base via two separate lui/addiu pairs (t0 for hit path, t2 for else), and loads count into a1 in prologue. Next step: try a form where the loop pointer is a separate reg from arg0 and the hit/else end computations are duplicated as separate expressions to force two base loads.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676116.4078531,
+  "score_before": 1195,
+  "score_after": 1195,
+  "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a61e081a18a122beb8ebf9bc1eb557505d3bf19d65381410d40d17559186438"
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; no compile. Released to keep the claim from sitting idle. Best stays at the saved draft (1190; the 1180 ido-7.1 profile variant is recorded). Next step: the m2c draft is undefined-symbol broken (D_80348BC8 and D_80347704 need extern declarations as s32 array/f32; the 'Unacceptable operand of ==' error is from comparing arg0 with a char-pointer field). Rewrite the loop over an explicit extern s32 array (base D_80348BC8, count D_80348BC2 as s16), with the list-removal body (if arg0 == p[i] { count--; D_80348BC2=count; found=1; p[i]=p[i+1]; } else if found p[i]=p[i+1]), then the tail stores arg0+0x60 (f32 D_80347704), 0x68 = -2 (s16), 0xAC = 0 (u8), 0xA8 = 0.0f.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677759.289402,
+  "score_before": 1190,
+  "score_after": 1190
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked to keep the claim from sitting idle. Best recorded is 1180 under ido-7.1 -O2 -mips2 -G 0 (profile variant), 1190 under the function's own profile. Next step: recheck the 1180 variant with try_compiler(ido-7.1, the stated flags), then fix the m2c-undefined symbols (D_80348BC8 as an s32 array, D_80347704 as f32) and rewrite the search loop as a plain pointer walk over D_80348BC8 with count = D_80348BC2 and the found-flag shift.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796679465.598499,
+  "score_before": 1190,
+  "score_after": 1190
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "Best 1015 (75%, rev 562f2f03ea7f885499cb). Source: uses arg1 as the count variable: `arg1 = D_80348BC2; found = 0; if (arg1 > 0) { p = D_80348BC8; do { if ((s32)arg0 == *p) { D_80348BC2 = arg1 - 1; arg1 = D_80348BC2; found = 1; } if (found != 0) *p = p[1]; p++; } while ((u32)p < (u32)(D_80348BC8 + arg1)); }` then the four stores (0x60 f32 = D_80347704, 0x68 s16 -2, 0xAC s8 0, 0xA8 f32 0.0f). D_80348BC8 is an s32[] array, D_80348BC2 s16. Remaining diff: target computes `end` (sll t1,a1,2 + base) at loop top and keeps the base in v1 (lui/addiu D_80348BC8 twice); target's loop-top bne uses a0 directly; the -2 constant is in t4 and the arg1 home store sw a1,4(sp) is missing from ours. Tried: separate `end` pointer assigned in both branches (1115, worse); n local instead of arg1 (1885/1645, worse). Next step: try declaring `s32 *end` but computing it only once before the if-branches with the new count, or try_local_repairs on rev 562f2f03ea7f885499cb (register families).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796772764.378762,
+  "score_before": 1195,
+  "score_after": 1015,
+  "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a61e081a18a122beb8ebf9bc1eb557505d3bf19d65381410d40d17559186438"
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 1015 (rev 562f2f03ea7f885499cb) kept; no new compile this session. Remaining issues: m2c symbols undefined (D_80348BC8 needs to be declared as an array of s32 and D_80347704 as f32 extern in the shared header), and the list-remove loop needs the target's exact counting shape. Next step: set_global_type for D_80348BC8 (s32[]) and D_80347704 (f32), recompile, then compare the loop's store order against the target before editing registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774426.7138638,
+  "score_before": 1015,
+  "score_after": 1015
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief: best stays 1015 (rev 562f2f03ea7f885499cb). Compile blockers: D_80348BC8 needs a declared s32 array and D_80347704 an f32 extern in the shared header (set_global_type or edit_context), then the list-remove loop must match the target's counting shape. Next step: declare the globals, compile the saved best, and fix the loop count variable from the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775551.431843,
+  "score_before": 1015,
+  "score_after": 1015
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "Best 1015 at rev cf594f3576f96ff7003c (globals declared: D_80348BC8 as s32[] and D_80347704 as f32 extern compile now; the set_global_type tool does not accept these names, so the extern lines in the C are what define them). Remaining diff is structural: the target stores arg1 to 4($sp) before the loop (sw a1,4(sp)), computes the loop bound with sll a1,2 and reads D_80348BC8 via two lui/addiu pairs (one for the list base in v1, one for the shifting store in t0), and the 'found=1' is a v0 move in the match path; the target's blez a1 skips the loop with v0=0 already set. Next step: rewrite the loop so the list base is recomputed inside the match branch (not hoisted), and keep arg1 as the count variable (no separate D_80348BC2 reload), then check whether IDO then emits the sw a1,4(sp) spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799063.89577,
+  "score_before": 1015,
+  "score_after": 1015,
+  "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a61e081a18a122beb8ebf9bc1eb557505d3bf19d65381410d40d17559186438"
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for capacity). Best 1015 at rev cf594f3576f96ff7003c stands. Remaining diff is structural: the target stores arg1 to 4($sp) before the loop, computes the loop bound with sll a1,2, and reads D_80348BC8 via lui/addiu pairs. Next step: write the list-remove loop with the bound as a counted index (i from 0 to count) so the loop shape matches, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800074.8268359,
+  "score_before": 1015,
+  "score_after": 1015
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "Tried a counted-index loop (i<arg1 bound, i++) with the arg1 reassignment kept: scored 2400 at rev d1e471bf61e5fffc4959, worse than saved best 1015 (rev cf594f3576f96ff7003c). Target keeps arg1 spilled to 4($sp) and computes the loop bound with sll a1,2 (index*4 for the end pointer) and reloads D_80348BC8 through two lui/addiu pairs; our version puts the found flag in v0 and reuses a0 for the pointer. Next step: restore saved best 1015 and rewrite the loop bound as (u32)p < (u32)(D_80348BC8 + arg1) with arg1 kept as the original parameter (not reassigned from D_80348BC2) so the stack spill of arg1 is preserved.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801043.205041,
+  "score_before": 1015,
+  "score_after": 1015,
+  "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a61e081a18a122beb8ebf9bc1eb557505d3bf19d65381410d40d17559186438"
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for capacity. Saved best 1015 (rev cf594f3576f96ff7003c) stands; the current candidate has undefined-symbol compile errors (D_80348BC8 and D_80347704 need extern declarations at file scope with matching types) and should not be used as a base. Next step: declare the globals properly, then restructure the list-remove loop per the earlier notes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796825993.232831,
+  "score_before": 1015,
+  "score_after": 1015
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; saved best 1015 (rev cf594f3576f96ff7003c) stands. The current candidate (562f2f03ea7f885499cb) has undeclared-symbol errors; do not use it as a base. Next step: declare D_80348BC8 (s32 array) and D_80347704 (f32) at file scope, then restructure from the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832079.742038,
+  "score_before": 1015,
+  "score_after": 1015
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for capacity. Saved best 1015 (rev cf594f3576f96ff7003c) stands. Current candidate 562f2f03ea7f885499cb has undeclared-symbol errors (D_80348BC8 needs a file-scope extern s32 array, D_80347704 an extern f32); do not use it as a base. Next step: declare the globals with matching types and restructure from the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833104.742839,
+  "score_before": 1015,
+  "score_after": 1015
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session effort budget nearly used). Saved best 1015 at rev cf594f3576f96ff7003c. The current machine draft (562f2f03ea7f885499cb) has undeclared globals: D_80348BC8 needs a file-scope s32 array extern, and D_80347704 needs an f32 extern. Do not use it as a base. Next step: declare both globals at file scope with those types, then restructure from the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074176.113533,
+  "score_before": 1015,
+  "score_after": 1015
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, no compile. Saved best 1015 at rev cf594f3576f96ff7003c stands. Current candidate 562f2f03ea7f885499cb has undeclared symbols (D_80348BC8 needs a file-scope s32 array extern, D_80347704 an f32 extern), so do not use it as a base. Next step: declare both globals with matching types and restructure the loop from the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080803.18624,
+  "score_before": 1015,
+  "score_after": 1015
+ },
+ {
+  "function": "func_8031AC94",
+  "text": "Compiled with the globals declared (rev 562f2f03ea7f885499cb): 1015, same as the saved best (rev cf594f3576f96ff7003c). Target differs in loop shape: it spills arg1 to 4($sp) (sw a1,4(sp)) before the loop, computes sll t1,a1,2 for the index and uses t2/t0 for D_80348BC8 (two separate lui/addiu pairs), the bne to the loop tail is at 0x68 (ours 0x44), and the -2 store uses t4. Not tried further. Next step: write the loop with an explicit index `s32 i` and `s32 *base = D_80348BC8` so that the index scale (sll a1,2) is computed once before the compare, and keep the found flag as a separate int local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081771.296513,
+  "score_before": 1015,
+  "score_after": 1015,
+  "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a61e081a18a122beb8ebf9bc1eb557505d3bf19d65381410d40d17559186438"
  }
 ]

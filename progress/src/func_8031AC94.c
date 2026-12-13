@@ -15,8 +15,8 @@ void func_8031AC94(void *arg0, f32 unused_parameter, s32 arg1) {
                 D_80348BC2 = arg1 - 1;
                 arg1 = D_80348BC2;
                 found = 1;
-            }
-            if (found != 0) {
+                *p = p[1];
+            } else if (found != 0) {
                 *p = p[1];
             }
             p++;
