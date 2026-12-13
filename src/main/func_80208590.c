@@ -2,7 +2,7 @@
 #line 1 "func.c"
 /* identical to func_8020854C (matched), with its names changed by decompdecomp */
 s32 func_80208230(s32 arg0);
-s32 func_802392C0();
+s32 osPfsFileState();
 extern char gSiSaveBuf[];
 
 s32 func_80208590(s32 arg0, s32 arg1, s32 arg2) {
@@ -11,7 +11,7 @@ s32 func_80208590(s32 arg0, s32 arg1, s32 arg2) {
     if (ret != 0) {
         return ret;
     } else {
-        return func_802392C0(gSiSaveBuf, arg1, arg2);
+        return osPfsFileState(gSiSaveBuf, arg1, arg2);
     }
 }
 
