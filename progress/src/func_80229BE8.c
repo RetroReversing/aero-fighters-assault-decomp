@@ -11,8 +11,7 @@ void func_80229BE8(f32 *arg0)
   s32 var_s4;
   f32 *var_s1;
   func_80231A24(&sMtxDumpBlockOpenFmt);
-  var_s4 = 0;
-  for (var_s5 = arg0; ; ) {
+  for (var_s4 = 0, var_s5 = arg0; ; ) {
     func_80231A24(sMtxDumpRowOpenFmt);
     var_s0 = 0;
     var_s1 = var_s5;
