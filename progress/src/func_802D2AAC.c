@@ -11,6 +11,7 @@ extern f32 D_80342CD0;
 void func_802D2AAC(void *arg0)
 {
   f32 temp_ft2;
+  f32 two = 2.0f;
   *((f32 *) (((char *) arg0) + 0xE0)) = 0.0f;
   *((f32 *) (((char *) arg0) + 0xE4)) = 0.0f;
   *((s8 *) (((char *) arg0) + 0x1D)) = 1;
@@ -22,10 +23,9 @@ void func_802D2AAC(void *arg0)
   *((f32 *) (((char *) arg0) + 0xF8)) = (f32) D_80342CC8;
   *((f32 *) (((char *) arg0) + 0x104)) = 3.0f;
   *((f32 *) (((char *) arg0) + 0x118)) = 0.0f;
-  *((f32 *) (((char *) arg0) + 0x11C)) = (f32) ((func_8023499C() * ((unsigned int) 2.0f)) * D_80342CCC);
-  temp_ft2 = func_8023499C() * 2.0f;
-  *((f32 *) (((char *) arg0) + 0x10)) = 10.0f;
+  *((f32 *) (((char *) arg0) + 0x11C)) = (f32) ((func_8023499C() * two) * D_80342CCC);
+  temp_ft2 = func_8023499C() * two;
   *((f32 *) (((char *) arg0) + 0x120)) = (f32) (temp_ft2 * D_80342CD0);
+  *((f32 *) (((char *) arg0) + 0x10)) = 10.0f;
   *((s8 *) (((char *) arg0) + 0x12C)) = 0;
 }
-

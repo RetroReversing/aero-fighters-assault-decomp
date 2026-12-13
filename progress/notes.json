@@ -9666,14 +9666,6 @@
   "score_after": 1465
  },
  {
-  "function": "func_802D2AAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session capacity ending. The machine draft uses a non-compiling cast on the 2.0f multiplier ((unsigned int) 2.0f) and undefined extern names; rewrite cleanly as f32 stores with func_8023499C() returning f32 and the D_80342CB0..CD0 externs before trying.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796645219.001175,
-  "score_before": 610,
-  "score_after": 610
- },
- {
   "function": "func_802CA8E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session capacity ending. The draft has goto/fence artifacts and undefined externs (D_803272A8, D_803272C4, D_8032727C); the `sp44` loop variable is uninitialised in the draft. Rewrite from the assembly as a clean two-iteration loop over D_8032727C table entries before judging.",
   "by": "api-claude-haiku-5-5-20",
@@ -20679,14 +20671,6 @@
   "score_after": 1301
  },
  {
-  "function": "func_802D2AAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (context nearly used). Next step: rewrite the machine draft cleanly. Remove the (unsigned int) 2.0f cast (use 2.0f), declare D_80342CCC and D_80342CD0 (the errors say they are undefined in the compile, so check the extern list), and make func_8023499C return f32. Then compile_and_diff the whole function.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691637.158834,
-  "score_before": 610,
-  "score_after": 610
- },
- {
   "function": "func_802CA8E4",
   "text": "Not matched. Clean C rewrite (for-loop over var_s1, `if (sp44 == 0)` guard, sp44 uninitialised local, temp_v0 = u8* from lw 0x28 + lbu 0x1B) scores 847 (88 vs 85 insns). Main diffs: target saves s0-s7 (arg0 kept in s7, frame 0x48, sp44 read from 0x44($sp)); mine uses s0-s6 with arg0 in s6. Target hoists 0x48 and 2 into s6/s4 (two `addiu ...,0x48` and `addiu ...,2` in regs), table base in s5. Adding `var_s6` local (=0x48, passed as a3) gave 632 but grew frame to 0x58 and moved sp44 to 0x54, so the stack layout is wrong. Also target loads lw 0x28 before lbu 0x1B (mine reverses it, adds an extra lbu). Next step: try a local holding arg0 copy declared before the 0x48 local, and move sp44 declaration so it lands at 0x44 with frame 0x48; try temp_v0 expression written as in the m2c draft so lw comes first.",
   "by": "api-claude-haiku-5-5-20",
@@ -25312,14 +25296,6 @@
   "score_after": 1301
  },
  {
-  "function": "func_802D2AAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session capacity nearly used. Compile error is undefined externs D_80342CCC and D_80342CD0 (declared in the list, but the compile sees them undefined in this build: check the extern names/types). Also drop the (unsigned int) 2.0f cast and make func_8023499C return f32. Next step: fix those, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768159.6959171,
-  "score_before": 610,
-  "score_after": 610
- },
- {
   "function": "func_802CA8E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session capacity nearly used. Draft has undefined externs (D_803272A8, D_803272C4, D_8032727C) and sp44 is read uninitialised in the loop guard. Next step: rewrite cleanly as a two-iteration loop over D_8032727C entries (temp_s0 = table + sp44*8 + var_s1*4), with the sp44 value taken from the frame, then compile_and_diff. The saved 618 candidate is a better start than this draft.",
   "by": "api-claude-haiku-5-5-20",
@@ -26243,15 +26219,6 @@
   "created_at": 1796771311.707092,
   "score_before": 1301,
   "score_after": 1301
- },
- {
-  "function": "func_802D2AAC",
-  "text": "Not matched. Dropping the (unsigned int)2.0f cast and writing `func_8023499C() * 2.0f` gives score 1285 at revision ea2fafa9071e656dae3c (saved best 610 is still better). The remaining difference is that the target multiplies by a 2.0f constant loaded with lui $at,0x4000 + mtc1 (mul.s), while IDO folds `x * 2.0f` into add.s x,x in the candidate. Next step: keep the 2.0f value as a non-foldable value, e.g. a volatile-free local `f32 two = 2.0f;` or a call-result product `(f32)((s32)2) * x`, and check whether it emits the mul.s form. The D_80342CCC/CD0 \"undefined\" compile errors from the handoff do not reproduce with the current extern list.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796771324.3646379,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:df7cb3998f5c40d2971751639fed5cd55f014325db06f7a52f67e481c90eb93d"
  },
  {
   "function": "func_802CA8E4",
@@ -29599,14 +29566,6 @@
   "score_before": 1441,
   "score_after": 1441,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d15286c16dc99c7b1cbd66cd4953f81619ed557140bf8e712f138e8f0a09f8e9"
- },
- {
-  "function": "func_802D2AAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending the session on low effort with context nearly used. Carry forward the previous handoff: saved best is the 610 candidate. Next step: fix the undefined externs D_80342CCC/D_80342CD0 by checking the build's extern declarations, drop the (unsigned int)2.0f cast so func_8023499C returns f32, and keep the 2.0f multiplier as a non-foldable value (target uses lui 0x4000 + mtc1 + mul.s).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783050.173391,
-  "score_before": 610,
-  "score_after": 610
  },
  {
   "function": "func_802CA8E4",
@@ -38839,14 +38798,6 @@
   "score_after": 1301
  },
  {
-  "function": "func_802D2AAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context budget nearly used, no compile run. The saved candidate fails to build: externs D_80342CCC and D_80342CD0 are declared in the list but the draft's use compiles as undefined in this build, and the `(unsigned int)2.0f` cast is a leftover. Prior best is 610 (earlier revision). Next step: start from the 610 candidate, keep func_8023499C() returning f32 and the 2.0f multiply as a non-foldable mul.s (e.g. via a local f32 two = 2.0f), and check the D_ externs against the data symbols.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809365.878556,
-  "score_before": 610,
-  "score_after": 610
- },
- {
   "function": "func_802CA8E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context budget nearly used; no compile beyond the inherited draft. The draft's guard `if (sp44 != 0) goto skip_join_1;` reads sp44 uninitialised and the externs D_803272A8, D_803272C4 and D_8032727C are undefined in this build (declare them as extern char arrays or s32 symbols matching the data). Next step: rewrite as a two-iteration loop over the D_8032727C table with a plain index, drop the goto, and compile_and_diff against the asm; the saved 618 draft is the baseline to beat.",
   "by": "api-claude-haiku-5-5-20",
@@ -39245,14 +39196,6 @@
   "created_at": 1796810362.207077,
   "score_before": 1301,
   "score_after": 1301
- },
- {
-  "function": "func_802D2AAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used; no compile run. Saved C (610) fails to build with undefined D_80342CCC/D_80342CD0 in this build's draft form; check the extern list and the (unsigned int)2.0f leftover cast before compiling. Next step: fix those two items, then compile and compare the store order at 0xE0..0x124.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810370.3581922,
-  "score_before": 610,
-  "score_after": 610
  },
  {
   "function": "func_802CA8E4",
@@ -46622,14 +46565,6 @@
   "score_after": 1301
  },
  {
-  "function": "func_802D2AAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used; no compile run. Saved C (610) does not build as-is: D_80342CCC/D_80342CD0 are declared extern f32 in the list, but the draft errors say undefined, so check the declarations are in the compiled header. The (unsigned int)2.0f cast at 0x11C is a leftover. Next step: fix those, compile, then compare store order at 0xE0..0x124 and the func_8023499C call count.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830521.0583198,
-  "score_before": 610,
-  "score_after": 610
- },
- {
   "function": "func_802CA8E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used; no compile run. Inherited draft does not build (D_803272A8, D_803272C4, D_8032727C undefined as used; sp44 read uninitialised in the loop guard). Next step: rewrite as a plain two-iteration loop over the D_8032727C table (s32 index, pointer loads from the table), no skip_join goto, then compile and compare.",
   "by": "api-claude-haiku-5-5-20",
@@ -49385,14 +49320,6 @@
   "score_after": 1301
  },
  {
-  "function": "func_802D2AAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, no compile by me. The saved C does not build as-is: D_80342CCC and D_80342CD0 are declared extern f32 in the list but the draft reports them undefined, so check the header declarations. The (unsigned int)2.0f cast at 0x11C is a leftover; replace with 2.0f. Next step: fix those, compile, then compare the store order at 0xE0..0x124.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836406.29043,
-  "score_before": 610,
-  "score_after": 610
- },
- {
   "function": "func_802CA8E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: ending the session on context budget, no compile by me. The inherited draft does not build: D_803272A8, D_803272C4 and D_8032727C are used as pointers but declared as char arrays, and sp44 is read uninitialised in the loop guard. Next step: rewrite as a plain two-iteration loop over the D_8032727C table (s32 index, pointer loads from the table) with no skip_join goto, then compile and compare the call order.",
   "by": "api-claude-haiku-5-5-20",
@@ -51705,14 +51632,6 @@
   "created_at": 1796840491.762651,
   "score_before": 1301,
   "score_after": 1301
- },
- {
-  "function": "func_802D2AAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping on context budget, no compile run on this claim. Saved C (610) does not build as-is: D_80342CCC and D_80342CD0 are undefined in the draft's compile, so check the extern declarations are in the header. The (unsigned int)2.0f cast at 0x11C is a leftover; replace with 2.0f. Next step: fix those, compile, then compare the four stores of func_8023499C results against the target order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840495.323286,
-  "score_before": 610,
-  "score_after": 610
  },
  {
   "function": "func_802CA8E4",
@@ -87914,15 +87833,6 @@
   "score_after": 1301
  },
  {
-  "function": "func_802D2AAC",
-  "text": "Found: IDO turns `x * 2.0f` into `add.s x,x` when written literally; use a local `f32 two;` set to 2.0f at the top (rev da5a01441edc9059d625, score 835, instruction count equal to target). Remaining diff: the 10.0f store to +0x10 is emitted with its constant (lui 0x4120/mtc1) and the D_80342CD0 lui/lwc1 are reordered, and the 2.0 constant load is hoisted; the target does temp_ft2 = call*2 via a freshly loaded 2.0, then store 10.0 (lui 0x4120; mtc1; swc1), then lui D_80342CD0; lwc1; mul; swc1 0x120. Tried target_constant local repair: no untried proposal. Saved best (610) remains better; next step: try a `f32 ten;` local set just before the 0x10 store, or move the 0x120 line before the 0x10 store to reorder constant loads.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076252.6358888,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:df7cb3998f5c40d2971751639fed5cd55f014325db06f7a52f67e481c90eb93d"
- },
- {
   "function": "func_802CA8E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping on session budget before any compile on this claim. The inherited draft does not build as-is: D_803272A8, D_803272C4 and D_8032727C are used as pointers but declared as char arrays; sp44 is read uninitialised in the loop guard. Next step: declare D_803272A8/D_803272C4 as `extern void *` (or s32 *), D_8032727C as an array of s32 pointers, remove the sp44 loop guard (the target loads sp44 from 0x44($sp) and never stores it here), then compile and diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -93738,15 +93648,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d15286c16dc99c7b1cbd66cd4953f81619ed557140bf8e712f138e8f0a09f8e9"
  },
  {
-  "function": "func_802D2AAC",
-  "text": "Best current candidate 1fab48b63b51c7ad8b7a scores 640 (saved historical 610). Uses `f32 two = 2.0f` local for both call*2 products; it fixes the 2.0 constant form. Tried: literal `*2.0f` in temp_ft2 only -> 810; literal in both (no local) -> 1132; swapping sb 0x12C and 10.0f store order -> no change; moving 0x10 store before temp -> 740. Remaining diff: target loads 0x41200000 (10.0f) right after the second call's mul, and reloads D_80342CD0 before the mul; candidate hoists 10.0f constant earlier and loads D_80342CD0 later. Next step: try placing `*((f32*)(arg0+0x10)) = 10.0f;` between the temp_ft2 line and the 0x12C store, with D_80342CD0 read inline in the 0x120 store, or try_local_repairs(target_constant) on revision 1fab48b63b51c7ad8b7a.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084999.344173,
-  "score_before": 750,
-  "score_after": 640,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:df7cb3998f5c40d2971751639fed5cd55f014325db06f7a52f67e481c90eb93d"
- },
- {
   "function": "func_802208B4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still 110 at rev 87148f03203b2f07eae3 (22 register rows). Tried this session: try_local_repairs 6 families (all 110 or worse: fence 110, unused param 110, byte index 460, late const 120, ptr byte offset 255); explicit patches: copying sp into a local Buf64 cp then passing it (score 1676, frame/copy changed), *(Buf64*)&sp cast (110). Target copy loop uses $at for each word and t8 as loop end; ours uses t8/t0 for loaded values. Next step: match the 16-word by-value copy loop register pattern first (target: lw $at / sw $at pairs, loop end in $t8 = sp+0x8C), possibly via a struct copy into the outgoing area with a loop-friendly type, then the gDisplayListPtr load into v0.",
   "by": "api-claude-haiku-5-5-20",
@@ -94314,14 +94215,6 @@
   "score_before": 1441,
   "score_after": 1441,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d15286c16dc99c7b1cbd66cd4953f81619ed557140bf8e712f138e8f0a09f8e9"
- },
- {
-  "function": "func_802D2AAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, no compile on this claim. Starting point: best candidate c3879bc1f63f70096817 (saved 640 per handoff). Handoff says the 2.0f literal should be a local 'two' and the 10.0f store/D_80342CD0 load order differs. Next step: from the saved best, compile a variant with 'f32 two = 2.0f;' used for both products and the 0x10 store moved after the 0x120 store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085905.9405818,
-  "score_before": 610,
-  "score_after": 610
  },
  {
   "function": "func_802F3F2C",
@@ -99585,5 +99478,112 @@
   "created_at": 1797084195.738896,
   "score_before": 120,
   "score_after": 120
+ },
+ {
+  "function": "func_802D2AAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session capacity ending. The machine draft uses a non-compiling cast on the 2.0f multiplier ((unsigned int) 2.0f) and undefined extern names; rewrite cleanly as f32 stores with func_8023499C() returning f32 and the D_80342CB0..CD0 externs before trying.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796645219.001175,
+  "score_before": 610,
+  "score_after": 610
+ },
+ {
+  "function": "func_802D2AAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (context nearly used). Next step: rewrite the machine draft cleanly. Remove the (unsigned int) 2.0f cast (use 2.0f), declare D_80342CCC and D_80342CD0 (the errors say they are undefined in the compile, so check the extern list), and make func_8023499C return f32. Then compile_and_diff the whole function.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691637.158834,
+  "score_before": 610,
+  "score_after": 610
+ },
+ {
+  "function": "func_802D2AAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session capacity nearly used. Compile error is undefined externs D_80342CCC and D_80342CD0 (declared in the list, but the compile sees them undefined in this build: check the extern names/types). Also drop the (unsigned int) 2.0f cast and make func_8023499C return f32. Next step: fix those, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768159.6959171,
+  "score_before": 610,
+  "score_after": 610
+ },
+ {
+  "function": "func_802D2AAC",
+  "text": "Not matched. Dropping the (unsigned int)2.0f cast and writing `func_8023499C() * 2.0f` gives score 1285 at revision ea2fafa9071e656dae3c (saved best 610 is still better). The remaining difference is that the target multiplies by a 2.0f constant loaded with lui $at,0x4000 + mtc1 (mul.s), while IDO folds `x * 2.0f` into add.s x,x in the candidate. Next step: keep the 2.0f value as a non-foldable value, e.g. a volatile-free local `f32 two = 2.0f;` or a call-result product `(f32)((s32)2) * x`, and check whether it emits the mul.s form. The D_80342CCC/CD0 \"undefined\" compile errors from the handoff do not reproduce with the current extern list.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796771324.3646379,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:df7cb3998f5c40d2971751639fed5cd55f014325db06f7a52f67e481c90eb93d"
+ },
+ {
+  "function": "func_802D2AAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending the session on low effort with context nearly used. Carry forward the previous handoff: saved best is the 610 candidate. Next step: fix the undefined externs D_80342CCC/D_80342CD0 by checking the build's extern declarations, drop the (unsigned int)2.0f cast so func_8023499C returns f32, and keep the 2.0f multiplier as a non-foldable value (target uses lui 0x4000 + mtc1 + mul.s).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783050.173391,
+  "score_before": 610,
+  "score_after": 610
+ },
+ {
+  "function": "func_802D2AAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context budget nearly used, no compile run. The saved candidate fails to build: externs D_80342CCC and D_80342CD0 are declared in the list but the draft's use compiles as undefined in this build, and the `(unsigned int)2.0f` cast is a leftover. Prior best is 610 (earlier revision). Next step: start from the 610 candidate, keep func_8023499C() returning f32 and the 2.0f multiply as a non-foldable mul.s (e.g. via a local f32 two = 2.0f), and check the D_ externs against the data symbols.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809365.878556,
+  "score_before": 610,
+  "score_after": 610
+ },
+ {
+  "function": "func_802D2AAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used; no compile run. Saved C (610) fails to build with undefined D_80342CCC/D_80342CD0 in this build's draft form; check the extern list and the (unsigned int)2.0f leftover cast before compiling. Next step: fix those two items, then compile and compare the store order at 0xE0..0x124.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810370.3581922,
+  "score_before": 610,
+  "score_after": 610
+ },
+ {
+  "function": "func_802D2AAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used; no compile run. Saved C (610) does not build as-is: D_80342CCC/D_80342CD0 are declared extern f32 in the list, but the draft errors say undefined, so check the declarations are in the compiled header. The (unsigned int)2.0f cast at 0x11C is a leftover. Next step: fix those, compile, then compare store order at 0xE0..0x124 and the func_8023499C call count.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830521.0583198,
+  "score_before": 610,
+  "score_after": 610
+ },
+ {
+  "function": "func_802D2AAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, no compile by me. The saved C does not build as-is: D_80342CCC and D_80342CD0 are declared extern f32 in the list but the draft reports them undefined, so check the header declarations. The (unsigned int)2.0f cast at 0x11C is a leftover; replace with 2.0f. Next step: fix those, compile, then compare the store order at 0xE0..0x124.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836406.29043,
+  "score_before": 610,
+  "score_after": 610
+ },
+ {
+  "function": "func_802D2AAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping on context budget, no compile run on this claim. Saved C (610) does not build as-is: D_80342CCC and D_80342CD0 are undefined in the draft's compile, so check the extern declarations are in the header. The (unsigned int)2.0f cast at 0x11C is a leftover; replace with 2.0f. Next step: fix those, compile, then compare the four stores of func_8023499C results against the target order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840495.323286,
+  "score_before": 610,
+  "score_after": 610
+ },
+ {
+  "function": "func_802D2AAC",
+  "text": "Found: IDO turns `x * 2.0f` into `add.s x,x` when written literally; use a local `f32 two;` set to 2.0f at the top (rev da5a01441edc9059d625, score 835, instruction count equal to target). Remaining diff: the 10.0f store to +0x10 is emitted with its constant (lui 0x4120/mtc1) and the D_80342CD0 lui/lwc1 are reordered, and the 2.0 constant load is hoisted; the target does temp_ft2 = call*2 via a freshly loaded 2.0, then store 10.0 (lui 0x4120; mtc1; swc1), then lui D_80342CD0; lwc1; mul; swc1 0x120. Tried target_constant local repair: no untried proposal. Saved best (610) remains better; next step: try a `f32 ten;` local set just before the 0x10 store, or move the 0x120 line before the 0x10 store to reorder constant loads.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076252.6358888,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:df7cb3998f5c40d2971751639fed5cd55f014325db06f7a52f67e481c90eb93d"
+ },
+ {
+  "function": "func_802D2AAC",
+  "text": "Best current candidate 1fab48b63b51c7ad8b7a scores 640 (saved historical 610). Uses `f32 two = 2.0f` local for both call*2 products; it fixes the 2.0 constant form. Tried: literal `*2.0f` in temp_ft2 only -> 810; literal in both (no local) -> 1132; swapping sb 0x12C and 10.0f store order -> no change; moving 0x10 store before temp -> 740. Remaining diff: target loads 0x41200000 (10.0f) right after the second call's mul, and reloads D_80342CD0 before the mul; candidate hoists 10.0f constant earlier and loads D_80342CD0 later. Next step: try placing `*((f32*)(arg0+0x10)) = 10.0f;` between the temp_ft2 line and the 0x12C store, with D_80342CD0 read inline in the 0x120 store, or try_local_repairs(target_constant) on revision 1fab48b63b51c7ad8b7a.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084999.344173,
+  "score_before": 750,
+  "score_after": 640,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:df7cb3998f5c40d2971751639fed5cd55f014325db06f7a52f67e481c90eb93d"
+ },
+ {
+  "function": "func_802D2AAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, no compile on this claim. Starting point: best candidate c3879bc1f63f70096817 (saved 640 per handoff). Handoff says the 2.0f literal should be a local 'two' and the 10.0f store/D_80342CD0 load order differs. Next step: from the saved best, compile a variant with 'f32 two = 2.0f;' used for both products and the 0x10 store moved after the 0x120 store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085905.9405818,
+  "score_before": 610,
+  "score_after": 610
  }
 ]
