@@ -3796,15 +3796,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b60fea4b4ecc82cb5be86910ee1e61093fab55b5532f871cea9580d7e0221039"
  },
  {
-  "function": "func_803164D8",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796590745.695728,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
- },
- {
   "function": "func_8031C724",
   "text": "Best 20 (99%) at revision 6ce7bf1d4a39ffd8172d. Remaining: target creates 0x1E9 (addiu t7) before 1 (t8), then stores t8=1 to 0xA6 first and t7=0x1E9 to 0x9C second. Current C stores 0x9C=0x1E9 first then 0xA6=1, and putting `s16 k = 0x1E9;` at top gives same 20. Swapping the store order alone gives 30. Next step: keep `s16 k` declared at top, store 0xA6 = 1 literal before 0x9C = k, with 0x1E9 computed early (try also `*(s16*)(arg0+0x9C)=k` placed after the 0x98/0x9A stores).",
   "by": "api-claude-haiku-5-5-20",
@@ -16906,14 +16897,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
  },
  {
-  "function": "func_803164D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly exhausted. Claimed and released unchanged. Saved best is the machine draft (120 per earlier agent). Next step: compile a clean version of the draft (remove the M2C macros/extern comment, type the function-pointer call through a typed struct) and compare with the target's indirect call sequence.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796673776.4589272,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_803030A8",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSession 2: score stays 80. Tried if/else form (else return 0) and a ret-variable form: same 80, beqz 0x40 vs ours 0x44 unchanged. Guard-goto (320) and early-return inversion (320) worse. Target puts the return-0 block after a 'b end' tail; ours is one instruction off in the true branch. Next step: try a version where the 0xFF/1 result is assigned to a s32 and the zero case is a separate trailing 'return 0' written after a volatile-free join, or check ido-5.3 with this source via try_compiler.",
   "by": "api-claude-haiku-5-5-20",
@@ -17447,15 +17430,6 @@
   "score_before": 490,
   "score_after": 490,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
- },
- {
-  "function": "func_803164D8",
-  "text": "Best 120 (revision 71828f664246b10df75c, same as saved). Finding: the indirect callee takes (ptr, s32 0, arg0) \u2014 the target passes arg0 in a2 (saved to 0x18(sp) and reloaded), and a1 = 0 is set in the jalr delay slot (`addiu $a1,$zero,0`), with a nop in the other slot. Typed as `(*(s32 (**)(void *, s32, void *))...)(computed, 0, arg0)` it scored 300 (the zero moves before jalr and a nop appears). Remaining diff is the arg setup order only. Next step: try `(void *)0` or a local `s32 zero = 0` passed as the second argument, or keep the original 2-arg call and check whether the 0 in a1 comes from the func_8031F780 call's setup; compare with the saved 120 draft.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675512.219176,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
  },
  {
   "function": "func_8030DC9C",
@@ -18142,15 +18116,6 @@
   "score_before": 490,
   "score_after": 415,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
- },
- {
-  "function": "func_803164D8",
-  "text": "Best 200 (revision 25d4fb3d1ac121c6bbed). Structure now correct: signature func(void *arg0, s32 arg1); temp_v0 = *(void**)(arg0+0x100); *(s16*)(arg0+0x1B4)=0; indirect call ((s32(*)(void*,s32,void*))*(s32*)(temp_v0+0x7C))(arg0 + lh(temp_v0+0x78) + 0x50, arg1, arg0); then func_8031F780(arg0+0x50, 0) with s32 prototype (void*, s32). Only diff: target `addiu $a1,$zero,0` for the literal 0 second arg, ours `move $a1,$zero`. Tried (no change): (s32)0, 0x0, (u32)0 casts; prototypes with u8/void*/s16/s8 second parameter not applied in the last batch (anchor/limit). Next step: try a non-literal zero that IDO folds to addiu (e.g. a local s32 zero = 0 declared at top, or the literal passed as a struct field value).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677408.872588,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
  },
  {
   "function": "func_8030DC9C",
@@ -26812,15 +26777,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
  },
  {
-  "function": "func_803164D8",
-  "text": "Structure matches with signature func(u8 *arg0, s32 arg1): temp_v0=*(void**)(arg0+0x100); *(s16*)(arg0+0x1B4)=0; ((void(*)(void*,s32,void*))*(s32*)(temp_v0+0x7C))((s8*)arg0+lh(temp_v0+0x78)+0x50, arg1, arg0); func_8031F780(arg0+0x50, 0). Score 200 (rev 9a813aaa51fbeac49b88). Only diff: target `addiu $a1,$zero,0` before final jal, ours `move $a1,$zero`. Tried for the literal 0 arg: (s16)0, (u8)0, 0x0, (s8)0 all 200; prototype void/u32/void*/u8 variants 200. Next step: find a source form that makes IDO emit addiu for the constant (e.g. pass a s32 local initialised to 0, or cast through a different int type in the 2nd call).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796772019.826265,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
- },
- {
   "function": "func_803030A8",
   "text": "Best stays 80 (rev 70ecd9e3e0c8d145e682 / 41ef69a3962a527eace3, same source). Target true-branch is 11 insns: lw a0; lw v0,0(a0); lwc1 ft1; lwc1 ft0; addiu v0,0xFF (BEFORE compare); c.lt.s; nop; bc1f .tail; nop; b .tail; addiu v0,1. So the 0xFF is in $v0 and bc1f jumps straight to the epilogue. Ours (ret var, s32) puts 0xFF in $v1 and adds `move $v0,$v1` (true branch 12 insns, beqz 0x44 vs 0x40, 425). Tried this session: ret=0xFF before temp load (80/425), `return 1` in branch with `return ret` (425), `return ret & 0xFF` (425), u8/s8 ret (80 or 220), s32 ret decl order (80). Next step: get the `return 0xFF` value into $v0 before the c.lt.s without the move: e.g. a ternary-style `return (cond) ? 1 : 0xFF;` inside the nested if, or write the 0xFF as a constant in a second return path such that the bc1f jumps directly to the epilogue.",
   "by": "api-claude-haiku-5-5-20",
@@ -28745,15 +28701,6 @@
   "score_before": 220,
   "score_after": 220,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
- },
- {
-  "function": "func_803164D8",
-  "text": "Best 200 at rev d480276afe991863848b: func_803164D8(u8 *arg0, s32 arg1): temp_v0 = *(void**)(arg0+0x100); *(s16*)(arg0+0x1B4)=0; ((void(*)(void*,s32,void*))*(s32*)(temp_v0+0x7C))((u8*)arg0 + lh(temp_v0+0x78) + 0x50, arg1, arg0); func_8031F780(arg0+0x50, 0) with prototype s32 func_8031F780(void*, s32). Whole structure matches; only diff is the final call's literal-0 arg: target 'addiu $a1,$zero,0' (after lw a2 spill), ours 'move $a1,$zero'. Tried this round, all still 200: prototypes with u8/u16/s8/s16/void* second arg; (s32)0; 0*arg1; arg1-arg1; arg1&0; s32 zero=0 local. Next step: check the matched neighbour's call sites for the same addiu-zero pattern (find_similar) or try a second-arg of type s16/u8 typed as a struct field read of zero.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796778373.6167932,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
  },
  {
   "function": "func_803030A8",
@@ -45363,14 +45310,6 @@
   "score_after": 25
  },
  {
-  "function": "func_803164D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Best recorded 120 (prior notes cite 200 at rev 9a813aaa51fbeac49b88, and a 210 local-repair result). Only diff noted: target `addiu $a1,$zero,0` before the final jal, ours `move $a1,$zero`. Next step: compile the saved best revision, then try the literal 0 as a separate explicit s32 local set to 0 before the final call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796825637.305422,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_803030A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 80 at rev 70ecd9e3e0c8d145e682. Target puts 0xFF into v0 before c.lt.s, so bc1f goes straight to the epilogue; ours computes 0xFF after the compare and adds a move. Next step: s32 ret = 0xFF assigned before the float compare, with the true path setting ret = 1, judged against that revision.",
   "by": "api-claude-haiku-5-5-20",
@@ -47978,15 +47917,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
- },
- {
-  "function": "func_803164D8",
-  "text": "Structure matches except the final call's literal 0: target `addiu $a1,$zero,0` (after the jalr), ours `move $a1,$zero`. Current best e1d0307aa16c6812b780 (score 200): `void func_803164D8(u8 *arg0, s32 arg1)` with `temp_v0 = *(void**)(arg0+0x100); *(s16*)(arg0+0x1B4)=0; ((void(*)(void*,s32,void*))(*(s32*)((s8*)temp_v0+0x7C)))((u8*)arg0 + *(s16*)((s8*)temp_v0+0x78) + 0x50, arg1, arg0); func_8031F780(arg0+0x50, 0);` with prototype `s32 func_8031F780(void*, s32)`. Note the saved best is 120 (different shape, not reproduced here). Judged no better: (s32)0, 0x0, arg1-arg1, (u8*) cast, arg1&0, 0*arg1 (520), `s32 zero=0` local, `arg1=0` before call, `arg1 = arg1` dummy. Next step: reproduce the 120-scored shape from its history (autopilot address-probe) and check whether its last arg is produced differently, or try moving `*(s16*)(arg0+0x1B4)=0` after the first call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796831793.729156,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
  },
  {
   "function": "func_803030A8",
@@ -87518,14 +87448,6 @@
   "score_after": 25
  },
  {
-  "function": "func_803164D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Structure matches the saved best except the final call's literal 0: target emits addiu $a1,$zero,0 after the jalr, ours emits move $a1,$zero. Next step: compile the saved best revision first, then write the final literal as a separate expression (e.g. an s32 zero local or a cast ((s32)0)) so IDO emits the addiu immediate form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074061.224923,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_803030A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Saved best 80 (rev 70ecd9e3e0c8d145e682) is 96.3%. Remaining diff: target emits addiu $v0,$zero,0xFF after the two lwc1 and before c.lt.s, so its beqz is at 0x40; ours emits the 0xFF after the branch, so beqz is at 0x44 and an extra b appears. Next step: restructure so the 0xFF return is the fall-through of the compare (if/else with 1 in the taken arm), or try try_local_repairs(target_constant) on the saved best.",
   "by": "api-claude-haiku-5-5-20",
@@ -92256,14 +92178,6 @@
   "score_after": 25
  },
  {
-  "function": "func_803164D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). Structure matches the saved best (score 120, rev as stored) except the final call's literal 0: target emits addiu $a1,$zero,0 after the jalr, ours emits move $a1,$zero. Next step: compile the saved best revision first, then write the final literal as a separate expression (e.g. an s32 zero local or ((s32)0)) so IDO emits addiu rather than move.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080623.688496,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_803030A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried 12 more variants this session, all stuck at score 80 (saved best 70ecd9e3e0c8d145e682 unchanged). Tried: s32 ret=0xFF before/after loads and before compare with `return ret` at end; ternary `? 1 : 0xFF`; `!(cmp)` inversion; if/else; early `return 0` form with r=0xFF local. Worse variants: 320-1573. Target layout: lw v0; lwc1 x2; addiu v0,0xFF; c.lt.s; bc1f END; nop; b END; addiu v0,1; L40: b END; or v0,0. The beqz at 0x10 targets 0x40 (the `return 0` path), ours targets 0x44 because we emit an extra instruction before that label. Next step: find source shape where the `return 0` block is laid out directly after the 0xFF/1 pair with no extra b, e.g. a single `s32 r` with if(cond){r=1;} and the outer `else r=0` assignment; or try_local_repairs(target_constant) on 70ecd9e3e0c8d145e682.",
   "by": "api-claude-haiku-5-5-20",
@@ -92910,15 +92824,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
- },
- {
-  "function": "func_803164D8",
-  "text": "Not matched. Saved best 120 (the previous m2c-based form) remains best. Findings from target asm: arg0 is spilled to 0x18(sp) and reloaded as a2 after the first jalr; the first indirect call (via *(vtable+0x7C), a0 = ptr+lh(0x78)+arg0+0x50) sets a0 and a2=arg0 but leaves a1 UNSET (delay slot is nop), so the callee's second parameter is an f32 (or otherwise unused) slot; the second call func_8031F780(arg0+0x50) sets a1=0 AFTER the reload (addiu $a1,$zero,0 between lw a2 and jal), so func_8031F780 takes (void*, s32). Tried: passing s32 0 as 2nd arg of first call (300, a1 set by move/nop mismatch); passing f32 uninitialized local (408, creates an extra 8-byte stack frame); NULL as 2nd arg (no compile). Next step: find a way to make the first indirect call's a1 unset (e.g. pass a float parameter with the value unused, or make the spill of arg0 happen in the callee-typed call with declared (void*, f32, void*)), and make func_8031F780 two-arg: its second arg must be literal 0 emitted after the reload.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081588.77703,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
  },
  {
   "function": "func_803030A8",
@@ -99585,5 +99490,100 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
+ },
+ {
+  "function": "func_803164D8",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796590745.695728,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
+ },
+ {
+  "function": "func_803164D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly exhausted. Claimed and released unchanged. Saved best is the machine draft (120 per earlier agent). Next step: compile a clean version of the draft (remove the M2C macros/extern comment, type the function-pointer call through a typed struct) and compare with the target's indirect call sequence.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796673776.4589272,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_803164D8",
+  "text": "Best 120 (revision 71828f664246b10df75c, same as saved). Finding: the indirect callee takes (ptr, s32 0, arg0) \u2014 the target passes arg0 in a2 (saved to 0x18(sp) and reloaded), and a1 = 0 is set in the jalr delay slot (`addiu $a1,$zero,0`), with a nop in the other slot. Typed as `(*(s32 (**)(void *, s32, void *))...)(computed, 0, arg0)` it scored 300 (the zero moves before jalr and a nop appears). Remaining diff is the arg setup order only. Next step: try `(void *)0` or a local `s32 zero = 0` passed as the second argument, or keep the original 2-arg call and check whether the 0 in a1 comes from the func_8031F780 call's setup; compare with the saved 120 draft.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675512.219176,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
+ },
+ {
+  "function": "func_803164D8",
+  "text": "Best 200 (revision 25d4fb3d1ac121c6bbed). Structure now correct: signature func(void *arg0, s32 arg1); temp_v0 = *(void**)(arg0+0x100); *(s16*)(arg0+0x1B4)=0; indirect call ((s32(*)(void*,s32,void*))*(s32*)(temp_v0+0x7C))(arg0 + lh(temp_v0+0x78) + 0x50, arg1, arg0); then func_8031F780(arg0+0x50, 0) with s32 prototype (void*, s32). Only diff: target `addiu $a1,$zero,0` for the literal 0 second arg, ours `move $a1,$zero`. Tried (no change): (s32)0, 0x0, (u32)0 casts; prototypes with u8/void*/s16/s8 second parameter not applied in the last batch (anchor/limit). Next step: try a non-literal zero that IDO folds to addiu (e.g. a local s32 zero = 0 declared at top, or the literal passed as a struct field value).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677408.872588,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
+ },
+ {
+  "function": "func_803164D8",
+  "text": "Structure matches with signature func(u8 *arg0, s32 arg1): temp_v0=*(void**)(arg0+0x100); *(s16*)(arg0+0x1B4)=0; ((void(*)(void*,s32,void*))*(s32*)(temp_v0+0x7C))((s8*)arg0+lh(temp_v0+0x78)+0x50, arg1, arg0); func_8031F780(arg0+0x50, 0). Score 200 (rev 9a813aaa51fbeac49b88). Only diff: target `addiu $a1,$zero,0` before final jal, ours `move $a1,$zero`. Tried for the literal 0 arg: (s16)0, (u8)0, 0x0, (s8)0 all 200; prototype void/u32/void*/u8 variants 200. Next step: find a source form that makes IDO emit addiu for the constant (e.g. pass a s32 local initialised to 0, or cast through a different int type in the 2nd call).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796772019.826265,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
+ },
+ {
+  "function": "func_803164D8",
+  "text": "Best 200 at rev d480276afe991863848b: func_803164D8(u8 *arg0, s32 arg1): temp_v0 = *(void**)(arg0+0x100); *(s16*)(arg0+0x1B4)=0; ((void(*)(void*,s32,void*))*(s32*)(temp_v0+0x7C))((u8*)arg0 + lh(temp_v0+0x78) + 0x50, arg1, arg0); func_8031F780(arg0+0x50, 0) with prototype s32 func_8031F780(void*, s32). Whole structure matches; only diff is the final call's literal-0 arg: target 'addiu $a1,$zero,0' (after lw a2 spill), ours 'move $a1,$zero'. Tried this round, all still 200: prototypes with u8/u16/s8/s16/void* second arg; (s32)0; 0*arg1; arg1-arg1; arg1&0; s32 zero=0 local. Next step: check the matched neighbour's call sites for the same addiu-zero pattern (find_similar) or try a second-arg of type s16/u8 typed as a struct field read of zero.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778373.6167932,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
+ },
+ {
+  "function": "func_803164D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Best recorded 120 (prior notes cite 200 at rev 9a813aaa51fbeac49b88, and a 210 local-repair result). Only diff noted: target `addiu $a1,$zero,0` before the final jal, ours `move $a1,$zero`. Next step: compile the saved best revision, then try the literal 0 as a separate explicit s32 local set to 0 before the final call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796825637.305422,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_803164D8",
+  "text": "Structure matches except the final call's literal 0: target `addiu $a1,$zero,0` (after the jalr), ours `move $a1,$zero`. Current best e1d0307aa16c6812b780 (score 200): `void func_803164D8(u8 *arg0, s32 arg1)` with `temp_v0 = *(void**)(arg0+0x100); *(s16*)(arg0+0x1B4)=0; ((void(*)(void*,s32,void*))(*(s32*)((s8*)temp_v0+0x7C)))((u8*)arg0 + *(s16*)((s8*)temp_v0+0x78) + 0x50, arg1, arg0); func_8031F780(arg0+0x50, 0);` with prototype `s32 func_8031F780(void*, s32)`. Note the saved best is 120 (different shape, not reproduced here). Judged no better: (s32)0, 0x0, arg1-arg1, (u8*) cast, arg1&0, 0*arg1 (520), `s32 zero=0` local, `arg1=0` before call, `arg1 = arg1` dummy. Next step: reproduce the 120-scored shape from its history (autopilot address-probe) and check whether its last arg is produced differently, or try moving `*(s16*)(arg0+0x1B4)=0` after the first call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831793.729156,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
+ },
+ {
+  "function": "func_803164D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Structure matches the saved best except the final call's literal 0: target emits addiu $a1,$zero,0 after the jalr, ours emits move $a1,$zero. Next step: compile the saved best revision first, then write the final literal as a separate expression (e.g. an s32 zero local or a cast ((s32)0)) so IDO emits the addiu immediate form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074061.224923,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_803164D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). Structure matches the saved best (score 120, rev as stored) except the final call's literal 0: target emits addiu $a1,$zero,0 after the jalr, ours emits move $a1,$zero. Next step: compile the saved best revision first, then write the final literal as a separate expression (e.g. an s32 zero local or ((s32)0)) so IDO emits addiu rather than move.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080623.688496,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_803164D8",
+  "text": "Not matched. Saved best 120 (the previous m2c-based form) remains best. Findings from target asm: arg0 is spilled to 0x18(sp) and reloaded as a2 after the first jalr; the first indirect call (via *(vtable+0x7C), a0 = ptr+lh(0x78)+arg0+0x50) sets a0 and a2=arg0 but leaves a1 UNSET (delay slot is nop), so the callee's second parameter is an f32 (or otherwise unused) slot; the second call func_8031F780(arg0+0x50) sets a1=0 AFTER the reload (addiu $a1,$zero,0 between lw a2 and jal), so func_8031F780 takes (void*, s32). Tried: passing s32 0 as 2nd arg of first call (300, a1 set by move/nop mismatch); passing f32 uninitialized local (408, creates an extra 8-byte stack frame); NULL as 2nd arg (no compile). Next step: find a way to make the first indirect call's a1 unset (e.g. pass a float parameter with the value unused, or make the spill of arg0 happen in the callee-typed call with declared (void*, f32, void*)), and make func_8031F780 two-arg: its second arg must be literal 0 emitted after the reload.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081588.77703,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c4c98b40eac063251a1e32f6f9c64c18133d13cddb38a1fd059c73b16bec98d"
  }
 ]
