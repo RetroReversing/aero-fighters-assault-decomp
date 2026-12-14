@@ -9274,15 +9274,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
  },
  {
-  "function": "func_802F3F2C",
-  "text": "Best 1315 at revision a151f99d95c49bb360d1 (base 5dd3d3492525644bc41c = u8 sp2C[0xC] instead of s32 sp2C[4]; this fixed the frame to 0x38 and the stack offsets). Clean C from the target asm (args spilled at 0x3C..0x50, sp28 at 0x28, sp2C at 0x2C). Remaining: register only. Target loads arg2 into $v0 (lw v0,0x40 for the arg2<var_a2 slt and the var_a2==arg2 compare), we load it into $v1 and the slt uses $v1; try_local_repairs gave declaration_order 1315 best; swapping compare operands, casts on func_802EA070 arg, and the arg4-=7 / arg5 copy variants did not help. Also `arg2*0` vs `arg2-arg2` for the 0x158 store: target uses subu t7,v0,v0 (so arg2-arg2 with v0 = arg2 is right in shape). Next step: make the arg2 reload land in v0 by declaring a local `s32 var_v0 = arg2;` used for the first compare, then keep var_a2 separate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796646411.685527,
-  "score_before": 654,
-  "score_after": 654,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:476c98ccc5205e69687c4e19cc0e860e7dadc75aac99b3dc8b93727000e7b097"
- },
- {
   "function": "func_802FBC84",
   "text": "Best saved 3674 (historical, from another source); my rewrites scored 3880. Findings: the switch on sp44 is a 12-entry jump table at D_803448C0 with mapping 0->case0(sp34=0), 1->1, 2->2, 3->3, 4->4, 5->5, 6->6, 7->6, 8->4, 9->2, 10->5, 11->6 (targets 0x10C,0x114,0x120,0x12C,0x138,0x144,0x150 ...). The compiled table we emit has different entries, so the case grouping/ordering is wrong, plus the frame: target is 0x48 with sp44 stored at 0x44 right after the first call (sw v0,0x44) and sp34 at 0x34 (lw s3,0x34 reload before the loop), so both are stack locals kept across calls. Our versions get 0x38 frame and register-only sp44/sp34. The first calls are straight literal calls (arg0,0,0),(arg0,1,1),(arg0,2,2),(arg0,3,3), then guard call (4,4) if temp_s0, then (5,5) if temp_s3; after that var_s1=6 on the s3==0 path. Next step: force sp44 and sp34 to stack (e.g. store sp34 into a volatile-like path or read sp44 via a pointer), then make the switch have a jump table (case order 0..6 with dummy cases) and verify the table entries match D_803448C0 via the data diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -19390,15 +19381,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
  },
  {
-  "function": "func_802F3F2C",
-  "text": "Best 135 at revision 3148726fa4a68f7ca4c4 (98.7%). Structure matches; remaining diff is register allocation only. Key facts: arg5 lives in a2 (spilled 0x4C), arg2 is spilled at 0x40 and target keeps it in $v0 (we get $v1). Target loads 0x158 into t6 right after the lw of arg2; the 0x158 store is 'subu t7,v0,v0' (arg5-arg2 after arg5=arg2 compiles to subu v0,a2 or v0,v0 depending on placement). Tried: inline t6 load vs temp (175/315), arg2-arg2 (folded to sw zero), t6 declared/moved early (235-600), arg5 placement variants (680), try_local_repairs 6 families (no gain). Next step: try making the 0x158 store use a variable copy of arg2 declared before arg5 is reassigned so IDO allocates arg2 to v0 first; or reorder so 'lw arg2' is the first load after the jal func_8021E66C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692468.392676,
-  "score_before": 305,
-  "score_after": 135,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:476c98ccc5205e69687c4e19cc0e860e7dadc75aac99b3dc8b93727000e7b097"
- },
- {
   "function": "func_802CAC54",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 50 at 8e497ed47f541e6d5d30; only diff is lui order (target lui s6=D_80348B50, s3=D_803273C8, s7=D_8032AA90; ours s3,s7,s6). Tried: swapping stmt order of base/var_s2 assignment, (char*)&D_803273C8 cast, (void)D_80348B50 reference, extra casts: all unchanged output. Next step: try declaring D_80348B50 pointer local at top of function (char *p = D_80348B50) and using p in the i==5 test, or reorder the i==5 condition's terms to change lui emission order.",
   "by": "api-claude-haiku-5-5-20",
@@ -23558,15 +23540,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:96939312cb0052d05283a619f2ca18814355ad4f282728afd9f229b375e39be4"
  },
  {
-  "function": "func_802F3F2C",
-  "text": "Best remains rev 225c3629101ceb1d9354 (score 110, register-only diff). try_local_repairs (parameter_carriers, 6 variants: renaming the t6 phase var to arg1/arg2 or __repair_phase_t6) all worse (620-850). First mismatch: target `lw $t6,0x158($s0)` at the top of the `arg2 < arg5` block gets $t6, we get $v1; the later `t6 = 8 - ...` and the function-tail `__repair_phase_t6` both need to land in t6. Next step: try a separate local for the 0x158 load declared before arg5 clamp (e.g. read *(s32*)(arg0+0x158) into t6 at the very top, before func_8021E66C(7)), or use a s32 t6 declared only in the inner if.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768753.0883121,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:476c98ccc5205e69687c4e19cc0e860e7dadc75aac99b3dc8b93727000e7b097"
- },
- {
   "function": "func_802FED98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released at session budget before any compile. Candidate d620a8cc7cab3f138a50 is the m2c draft (ido 7.1). Known from previous handoff: best 3075 at ea5001944a93ea785661 with float literal args (1950.0f, -1950.0f, 100.0f, 55.0f). Target frame 0x20, s0 = arg0 (move $s0,$a0), args arg1/arg2/arg3 spilled to 0x24/0x28/0x2c and reloaded before calls. Next step: rewrite cleanly with arg0 in s0 and the spills, then check the frame size with compile_and_diff before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -27274,15 +27247,6 @@
   "created_at": 1796783677.336919,
   "score_before": 1107,
   "score_after": 1107
- },
- {
-  "function": "func_802F3F2C",
-  "text": "Stalled at score 75 (register-only, 15 rows). Target computes t6 = 8 - (v0 % 8) with subu into $t0 and spills it at 0x28(sp); we put the same value in $v1. Tried this session: try_local_repairs 6 variants (renaming t6 to __repair_phase_t6 / arg1 / arg2 in the tail or the phase computation): all worse (585-746). compile_variants: split the modulo into a separate temp, and a __repair_phase_t6 intermediate: both still 75. Next step: the register choice is decided by the temp order around the update_rgba call; try declaring the phase temp after the sp2C call results or a 'd = func(sp2C); t6 = 8 - (d % 8)' form with the d declared after t6.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783754.568356,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:476c98ccc5205e69687c4e19cc0e860e7dadc75aac99b3dc8b93727000e7b097"
  },
  {
   "function": "func_802CAC54",
@@ -42771,14 +42735,6 @@
   "score_after": 1107
  },
  {
-  "function": "func_802F3F2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Start from saved best a151f99d95c49bb360d1 (score ~654 or better per handoff) and not from this candidate; the candidate here has a stray __repair_phase_t6 and a t6 double-use. Remaining known diff: register only. Target computes t6 = 8-(v0%8) into $t0 and spills to 0x28(sp), ours puts it in $v1; arg2 should be loaded into $v0 for the slt/compare. Next step: try the subu target register by swapping which temp holds the modulo result.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830706.043178,
-  "score_before": 70,
-  "score_after": 70
- },
- {
   "function": "func_802CAC54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (session budget nearly used). Best stays rev 8e497ed47f541e6d5d30 (score 50). The only remaining diff is the lui order: target loads s6=D_80348B50 first, then s3=D_803273C8, then s7=D_8032AA90; ours loads s3, s7, s6. Tried earlier: a top-level `char *__p6 = D_80348B50;` local (no change). Next step: move the D_80348B50 use into the first statement (before var_s3 assignment) as a single patch, and judge with compile_variants.",
   "by": "api-claude-haiku-5-5-20",
@@ -45113,14 +45069,6 @@
   "score_after": 1107
  },
  {
-  "function": "func_802F3F2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Start from the saved best (rev a151f99d95c49bb360d1, the u8 sp2C[0xC] base that fixed the frame to 0x38), not from this candidate, which has a stray __repair_phase_t6 variable and a double-used t6. Remaining known diff is register only: the target loads arg2 into $v0 (lw v0,0x40 for the arg2<var_a2 slt and the var_a2==arg2 compare), while ours loads it into $v1. Also the target computes t6 = 8-(v0%8) into $t0 and spills it to 0x28(sp). Next step: adjust where arg2 is first read so the slt uses v0, then re-check the t6 spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836729.6949818,
-  "score_before": 70,
-  "score_after": 70
- },
- {
   "function": "func_802CAC54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Near match, not finished (context budget nearly used). Saved best rev 8e497ed47f541e6d5d30 scores 50. The only remaining diff is lui order: target loads s6=D_80348B50 first, then s3=D_803273C8, then s7=D_8032AA90; ours loads s3, s7, s6. Tried: a top-level `char *__p6 = D_80348B50;` local (no change); a u16 local for the 0x52 field was a compile error when split into two variants. Next step: retry the u16 `*(D_80348B50+0x52)` local as ONE patch (not split), or reorder the first use of D_80348B50 so it is read before the D_803273C8 assignment.",
   "by": "api-claude-haiku-5-5-20",
@@ -47104,14 +47052,6 @@
   "created_at": 1796840753.963893,
   "score_before": 1107,
   "score_after": 1107
- },
- {
-  "function": "func_802F3F2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in depth this session (low-effort budget nearly used). Current candidate 637d32cc9fdb0ba0e814 has a stray __repair_phase_t6 variable and a double-used t6; start from the saved best (rev a151f99d95c49bb360d1, the u8 sp2C[0xC] base that fixed the frame to 0x38) instead. Remaining known diff is register only: target puts t6 = 8-(v0%8) into $t0 and spills it to 0x28(sp), and loads arg2 into $v0 (lw v0,0x40 for arg2). Next step: from the saved best, separate the t6 spill and the arg2 load so the t6 temp is not reused, then try_local_repairs on the register rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840759.081271,
-  "score_before": 70,
-  "score_after": 70
  },
  {
   "function": "func_802CAC54",
@@ -62365,14 +62305,6 @@
   "score_after": 13113
  },
  {
-  "function": "func_802F3F2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, nothing compiled. Start from the saved best rev a151f99d95c49bb360d1 (score 70; the u8 sp2C[0xC] base fixed the frame to 0x38), not from the current candidate 637d32cc9fdb0ba0e814, which has a stray __repair_phase_t6 variable and a double-used t6. Remaining known diff is register only: the target loads arg2 into $v0 (lw v0,0x40 for the call), and the t6 value is kept across calls. Next step: from the saved best, remove the __repair_phase_t6 temporary and use a single t6 for the final `arg0+0xA0` update, then compile and read the first 'r' mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796956073.213577,
-  "score_before": 70,
-  "score_after": 70
- },
- {
   "function": "func_8031366C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, nothing compiled. Start from the saved best rev 4150482e (score 2473, or 2284 at rev 32fa24a2). Splitting case 11 out of the switch into `if (temp_t6 == 11)` and using switch cases 0,1,2,4,3,6,5 gives the target's jump-table dispatch. The remaining problem is the frame: target 0x60 with sp5C at 0x5C. The saved candidate also references D_8032B504 and D_8032B510 without declaring them (they are declared as char[] extern in the header, so check that). Next step: fix the frame size with the sp5C/sp58/sp54/sp38 declaration order, then read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -62525,14 +62457,6 @@
   "created_at": 1796956960.118952,
   "score_before": 5115,
   "score_after": 5115
- },
- {
-  "function": "func_802F3F2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, ending here. Start from the saved best rev a151f99d95c49bb360d1 (score 70; the u8 sp2C[0xC] base fixed the frame to 0x38), not the current candidate 637d32cc9fdb0ba0e814, which has a stray __repair_phase_t6 variable and a double-used t6. The remaining known diff is register-only. Next step: from the saved best, adjust only the t6 register assignment with a single compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796957009.545655,
-  "score_before": 70,
-  "score_after": 70
  },
  {
   "function": "func_8031366C",
@@ -62849,14 +62773,6 @@
   "score_after": 1107
  },
  {
-  "function": "func_802F3F2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; nothing compiled this session because the budget is nearly used. Start from the saved best rev a151f99d95c49bb360d1 (score 70, with the u8 sp2C[0xC] base giving the 0x38 frame), not the current candidate 637d32cc9fdb0ba0e814. The current candidate has a stray __repair_phase_t6 variable and a double-used t6. The remaining known diff is register-only. Next step: from a151f99d, remove __repair_phase_t6 and write the `*(s32 *)(arg0+0xA0) += *(s32 *)(arg0+0x158)` update inline, then judge with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796958230.283592,
-  "score_before": 70,
-  "score_after": 70
- },
- {
   "function": "func_8031366C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; nothing compiled this session because the budget is nearly used. Start from the saved best rev 4150482e (score 2473; 2284 at rev 32fa24a2). Splitting case 11 out of the switch into `if (temp_t6 == 11)` and using switch cases 0,1,2,4,3,6,5 gives the target's jump-table dispatch. The remaining problem is the frame: target 0x60 with sp5C at 0x5C, and the current candidate's locals are wrong. Next step: from rev 4150482e, fix the locals block to match the 0x60 frame before touching the case bodies.",
   "by": "api-claude-haiku-5-5-20",
@@ -63135,14 +63051,6 @@
   "score_after": 1107
  },
  {
-  "function": "func_802F3F2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget. Start from the saved best (rev a151f99d95c49bb360d1, score 70; the u8 sp2C[0xC] base gives the 0x38 frame), not the current candidate 637d32cc9fdb0ba0e814, which has a stray __repair_phase_t6 variable and a reused t6. Remaining known diff is register-only. Next step: from the saved best, try try_local_repairs on the t6 temporary lifetime in the 8 - (func_8022FF90 % 8) expression and the arg0+0xA0 update.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796959146.783158,
-  "score_before": 70,
-  "score_after": 70
- },
- {
   "function": "func_8021DF38",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no compile. The draft is a variadic-style command parser: args are read as aligned s32 from a u8 cursor (cursor += 4), u32 switch on cases 1,3,2,5,4 with default calling func_80231A24 with strings D_802535FC/D_80253620/D_80253644, and case 4 reads an f64 at an 8-aligned cursor. The draft has goto loop_4 and unset var_v0/var_v1 uses, so it does not compile yet. Next step: rewrite as a while(1) loop with one cursor variable, fix the case-4 alignment branches, then compile and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -63369,14 +63277,6 @@
   "created_at": 1796960124.2865448,
   "score_before": 1107,
   "score_after": 1107
- },
- {
-  "function": "func_802F3F2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no compile. Start from saved best rev a151f99d95c49bb360d1 (score 70, u8 sp2C[0xC] gives the 0x38 frame), not the current candidate 637d32cc9fdb0ba0e814, which has a stray __repair_phase_t6 and a reused t6. Remaining diff is register-only per the handoff. Next step: from a151f99d, drop the t6 reuse in the final block and try try_local_repairs on the register allocation of the func_8022FF90 result.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796960132.347137,
-  "score_before": 70,
-  "score_after": 70
  },
  {
   "function": "func_8021DF38",
@@ -66281,14 +66181,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03f679d83bde8903c2b598a8f3e98a2d3e17e6289dfd2510df5f7741b68777de"
- },
- {
-  "function": "func_802F3F2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Start from saved best rev a151f99d95c49bb360d1 (score 70; u8 sp2C[0xC] gives the 0x38 frame), not the current candidate 637d32cc9fdb0ba0e814 (stray __repair_phase_t6 and reused t6). Remaining known diff is register-only. Next step: from the saved best, try a single temp for the (t6 + (t6<<=3)) value so the t6 register matches the target's allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797007883.5483148,
-  "score_before": 70,
-  "score_after": 70
  },
  {
   "function": "func_802CAC54",
@@ -69321,14 +69213,6 @@
   "score_after": 100
  },
  {
-  "function": "func_802F3F2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used); no compile on this claim. Start from the saved best at revision a151f99d95c49bb360d1 (score 70; u8 sp2C[0xC] gives the 0x38 frame), not the current candidate 637d32cc9fdb0ba0e814, which has a stray __repair_phase_t6 local and a reused t6. Remaining diff is register-only per earlier notes. Next step: from a151f99d, drop the repair local and try a single t6 temporary for the *(arg0+0xA0) update.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016263.13335,
-  "score_before": 70,
-  "score_after": 70
- },
- {
   "function": "func_802CAC54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still score 50 at rev 8e497ed47f541e6d5d30; only the lui order differs (target: s6=D_80348B50, s3=D_803273C8, s7=D_8032AA90; ours: s3, s7, s6). This session: swapping var_s0/var_s3 init order, a top-level __p6 = D_80348B50 local, a dummy D_8032AA90 self-assign, and a trailing (void)D_80348B50 all judged 50 or worse (520 for one). try_local_repairs (narrow_load_subtraction, one_shot_scope, debug_statement_boundary) had no applicable untried families. Next step: rewrite the loop condition so D_80348B50 is first referenced before D_803273C8 in source order (e.g., hoist the var_s0==5 block's pointer read into a scoped local declared before var_s3), and check whether the D_8032AA90 use order flips the lui sequence.",
   "by": "api-claude-haiku-5-5-20",
@@ -69699,15 +69583,6 @@
   "created_at": 1797017214.5676951,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_802F3F2C",
-  "text": "Not matched. Best measured: score 70 (local repair variant 6 = t6_2 split of the second assignment in the if-block), 14 register-only rows left. Stray __repair_phase_t6 removed in the revision. Target wants the first `8 - (f%8)` result in $t0 (subu $t0,$t9,$t8; sw $t0,0x28($sp); lw $t2 reload), candidate puts it in $v1. Tried: local repairs (parameter_carriers, narrow_widening, array_address_rebase, statement_slide, unused_parameter_insert) all worse or equal. Next step: try a separate local for the first 8-(f%8) value (e.g. s32 t0 declared and used only for the sll/addu expression) so the spill slot 0x28 is reloaded into a different register than the subu result.\ntry_local_repairs families on the 921a375 candidate (variant 6 split of second t6 use)\nscore 80 -> 70; remaining diffs are register-only",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797017252.506559,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:476c98ccc5205e69687c4e19cc0e860e7dadc75aac99b3dc8b93727000e7b097"
  },
  {
   "function": "func_802CAC54",
@@ -80495,14 +80370,6 @@
   "score_after": 1107
  },
  {
-  "function": "func_802F3F2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked: current candidate 637d32cc9fdb0ba0e814 scores 70 (register-only, 14 rows); try_local_repairs variants (renaming t6 to __repair_phase_t6 -> 80/590; arg1 carrier -> 771) all worse; baseline kept. Target puts the first `8 - (f%8)` result in $t0 (subu $t0,$t9,$t8; sw $t0,0x28($sp)), candidate uses $v1. Next step: use the saved best at a151f99d95c49bb360d1 (score 70) and try a separate temp declared before the call (so the first result gets a distinct live range) and check that the 0x28 spill matches; drop the stray __repair_phase_t6 local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076446.4849029,
-  "score_before": 70,
-  "score_after": 70
- },
- {
   "function": "func_802CAC54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked at saved best 8e497ed47f541e6d5d30 (score 50). try_local_repairs (call_one_shot_scope wraps) all stay at 50. Remaining diff: only the lui/register order of the three %hi globals (target s6=D_80348B50, s3=D_803273C8, s7=D_8032AA90; ours s3, s7, s6). Next step: reorder the first-use of D_80348B50 (e.g. read *(u16*)(D_80348B50+0x52) before the first update_rgba) so IDO allocates s6 first; keep D_80348B50 as the base for the lhu 0x52.",
   "by": "api-claude-haiku-5-5-20",
@@ -85962,14 +85829,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d15286c16dc99c7b1cbd66cd4953f81619ed557140bf8e712f138e8f0a09f8e9"
  },
  {
-  "function": "func_802F3F2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping at session budget, no new compile. Saved best 637d32cc9fdb0ba0e814 (score 70, register-only). Handoff: target keeps the first `8 - (f%8)` result in $t0 (subu $t0,$t9,$t8; sw $t0,0x28($sp); lw $t2 reload), candidate uses $v1. Next step: from the saved best, try declaring t6 as the result of the first modulo expression before the update_rgba call, so its virtual register is created before the second assignment.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085911.205452,
-  "score_before": 70,
-  "score_after": 70
- },
- {
   "function": "func_802CAC54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping at session budget, no compile on this claim. Saved best 8e497ed47f541e6d5d30 (score 50). Remaining diff is only the lui order of three %hi globals (target s6=D_80348B50, s3=D_803273C8, s7=D_8032AA90; ours s3, s7, s6). Next step: reorder the first use of D_80348B50 relative to D_8032AA90 in the loop condition, keeping D_80348B50+0x52 as the base (per the earlier note, D_80348BA2 directly gives a worse score).",
   "by": "api-claude-haiku-5-5-20",
@@ -86407,14 +86266,6 @@
   "score_before": 1107,
   "score_after": 1107,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
- },
- {
-  "function": "func_802F3F2C",
-  "text": "No match. Saved best 637d32cc9fdb0ba0e814 (score 70, register-only). This session: try_local_repairs (6 variants: arg1/arg2 carriers 530-771, t6 renames) all worse; compile_variants with t6*8 instead of <<=3 (75), and a separate s32 t8 temp (compile error). Target keeps `8 - (f%8)` in $t0 and spills it to 0x28($sp); candidate puts it in $v1. Next step: try keeping the first result in a dedicated local declared after sp2C with `t6 = t8 = ...` chained, or use a `(s32)` cast on the modulo result, and compare the register rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086909.492587,
-  "score_before": 70,
-  "score_after": 70
  },
  {
   "function": "func_802CAC54",
@@ -100440,5 +100291,172 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d862833058f9e5afa101fdb552d19c12ae629db725540a1afca7a8604667c8f"
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "Best 1315 at revision a151f99d95c49bb360d1 (base 5dd3d3492525644bc41c = u8 sp2C[0xC] instead of s32 sp2C[4]; this fixed the frame to 0x38 and the stack offsets). Clean C from the target asm (args spilled at 0x3C..0x50, sp28 at 0x28, sp2C at 0x2C). Remaining: register only. Target loads arg2 into $v0 (lw v0,0x40 for the arg2<var_a2 slt and the var_a2==arg2 compare), we load it into $v1 and the slt uses $v1; try_local_repairs gave declaration_order 1315 best; swapping compare operands, casts on func_802EA070 arg, and the arg4-=7 / arg5 copy variants did not help. Also `arg2*0` vs `arg2-arg2` for the 0x158 store: target uses subu t7,v0,v0 (so arg2-arg2 with v0 = arg2 is right in shape). Next step: make the arg2 reload land in v0 by declaring a local `s32 var_v0 = arg2;` used for the first compare, then keep var_a2 separate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796646411.685527,
+  "score_before": 654,
+  "score_after": 654,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:476c98ccc5205e69687c4e19cc0e860e7dadc75aac99b3dc8b93727000e7b097"
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "Best 135 at revision 3148726fa4a68f7ca4c4 (98.7%). Structure matches; remaining diff is register allocation only. Key facts: arg5 lives in a2 (spilled 0x4C), arg2 is spilled at 0x40 and target keeps it in $v0 (we get $v1). Target loads 0x158 into t6 right after the lw of arg2; the 0x158 store is 'subu t7,v0,v0' (arg5-arg2 after arg5=arg2 compiles to subu v0,a2 or v0,v0 depending on placement). Tried: inline t6 load vs temp (175/315), arg2-arg2 (folded to sw zero), t6 declared/moved early (235-600), arg5 placement variants (680), try_local_repairs 6 families (no gain). Next step: try making the 0x158 store use a variable copy of arg2 declared before arg5 is reassigned so IDO allocates arg2 to v0 first; or reorder so 'lw arg2' is the first load after the jal func_8021E66C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692468.392676,
+  "score_before": 305,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:476c98ccc5205e69687c4e19cc0e860e7dadc75aac99b3dc8b93727000e7b097"
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "Best remains rev 225c3629101ceb1d9354 (score 110, register-only diff). try_local_repairs (parameter_carriers, 6 variants: renaming the t6 phase var to arg1/arg2 or __repair_phase_t6) all worse (620-850). First mismatch: target `lw $t6,0x158($s0)` at the top of the `arg2 < arg5` block gets $t6, we get $v1; the later `t6 = 8 - ...` and the function-tail `__repair_phase_t6` both need to land in t6. Next step: try a separate local for the 0x158 load declared before arg5 clamp (e.g. read *(s32*)(arg0+0x158) into t6 at the very top, before func_8021E66C(7)), or use a s32 t6 declared only in the inner if.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768753.0883121,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:476c98ccc5205e69687c4e19cc0e860e7dadc75aac99b3dc8b93727000e7b097"
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "Stalled at score 75 (register-only, 15 rows). Target computes t6 = 8 - (v0 % 8) with subu into $t0 and spills it at 0x28(sp); we put the same value in $v1. Tried this session: try_local_repairs 6 variants (renaming t6 to __repair_phase_t6 / arg1 / arg2 in the tail or the phase computation): all worse (585-746). compile_variants: split the modulo into a separate temp, and a __repair_phase_t6 intermediate: both still 75. Next step: the register choice is decided by the temp order around the update_rgba call; try declaring the phase temp after the sp2C call results or a 'd = func(sp2C); t6 = 8 - (d % 8)' form with the d declared after t6.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783754.568356,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:476c98ccc5205e69687c4e19cc0e860e7dadc75aac99b3dc8b93727000e7b097"
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Start from saved best a151f99d95c49bb360d1 (score ~654 or better per handoff) and not from this candidate; the candidate here has a stray __repair_phase_t6 and a t6 double-use. Remaining known diff: register only. Target computes t6 = 8-(v0%8) into $t0 and spills to 0x28(sp), ours puts it in $v1; arg2 should be loaded into $v0 for the slt/compare. Next step: try the subu target register by swapping which temp holds the modulo result.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830706.043178,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Start from the saved best (rev a151f99d95c49bb360d1, the u8 sp2C[0xC] base that fixed the frame to 0x38), not from this candidate, which has a stray __repair_phase_t6 variable and a double-used t6. Remaining known diff is register only: the target loads arg2 into $v0 (lw v0,0x40 for the arg2<var_a2 slt and the var_a2==arg2 compare), while ours loads it into $v1. Also the target computes t6 = 8-(v0%8) into $t0 and spills it to 0x28(sp). Next step: adjust where arg2 is first read so the slt uses v0, then re-check the t6 spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836729.6949818,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in depth this session (low-effort budget nearly used). Current candidate 637d32cc9fdb0ba0e814 has a stray __repair_phase_t6 variable and a double-used t6; start from the saved best (rev a151f99d95c49bb360d1, the u8 sp2C[0xC] base that fixed the frame to 0x38) instead. Remaining known diff is register only: target puts t6 = 8-(v0%8) into $t0 and spills it to 0x28(sp), and loads arg2 into $v0 (lw v0,0x40 for arg2). Next step: from the saved best, separate the t6 spill and the arg2 load so the t6 temp is not reused, then try_local_repairs on the register rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840759.081271,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, nothing compiled. Start from the saved best rev a151f99d95c49bb360d1 (score 70; the u8 sp2C[0xC] base fixed the frame to 0x38), not from the current candidate 637d32cc9fdb0ba0e814, which has a stray __repair_phase_t6 variable and a double-used t6. Remaining known diff is register only: the target loads arg2 into $v0 (lw v0,0x40 for the call), and the t6 value is kept across calls. Next step: from the saved best, remove the __repair_phase_t6 temporary and use a single t6 for the final `arg0+0xA0` update, then compile and read the first 'r' mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796956073.213577,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, ending here. Start from the saved best rev a151f99d95c49bb360d1 (score 70; the u8 sp2C[0xC] base fixed the frame to 0x38), not the current candidate 637d32cc9fdb0ba0e814, which has a stray __repair_phase_t6 variable and a double-used t6. The remaining known diff is register-only. Next step: from the saved best, adjust only the t6 register assignment with a single compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796957009.545655,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; nothing compiled this session because the budget is nearly used. Start from the saved best rev a151f99d95c49bb360d1 (score 70, with the u8 sp2C[0xC] base giving the 0x38 frame), not the current candidate 637d32cc9fdb0ba0e814. The current candidate has a stray __repair_phase_t6 variable and a double-used t6. The remaining known diff is register-only. Next step: from a151f99d, remove __repair_phase_t6 and write the `*(s32 *)(arg0+0xA0) += *(s32 *)(arg0+0x158)` update inline, then judge with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796958230.283592,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget. Start from the saved best (rev a151f99d95c49bb360d1, score 70; the u8 sp2C[0xC] base gives the 0x38 frame), not the current candidate 637d32cc9fdb0ba0e814, which has a stray __repair_phase_t6 variable and a reused t6. Remaining known diff is register-only. Next step: from the saved best, try try_local_repairs on the t6 temporary lifetime in the 8 - (func_8022FF90 % 8) expression and the arg0+0xA0 update.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796959146.783158,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no compile. Start from saved best rev a151f99d95c49bb360d1 (score 70, u8 sp2C[0xC] gives the 0x38 frame), not the current candidate 637d32cc9fdb0ba0e814, which has a stray __repair_phase_t6 and a reused t6. Remaining diff is register-only per the handoff. Next step: from a151f99d, drop the t6 reuse in the final block and try try_local_repairs on the register allocation of the func_8022FF90 result.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796960132.347137,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Start from saved best rev a151f99d95c49bb360d1 (score 70; u8 sp2C[0xC] gives the 0x38 frame), not the current candidate 637d32cc9fdb0ba0e814 (stray __repair_phase_t6 and reused t6). Remaining known diff is register-only. Next step: from the saved best, try a single temp for the (t6 + (t6<<=3)) value so the t6 register matches the target's allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797007883.5483148,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used); no compile on this claim. Start from the saved best at revision a151f99d95c49bb360d1 (score 70; u8 sp2C[0xC] gives the 0x38 frame), not the current candidate 637d32cc9fdb0ba0e814, which has a stray __repair_phase_t6 local and a reused t6. Remaining diff is register-only per earlier notes. Next step: from a151f99d, drop the repair local and try a single t6 temporary for the *(arg0+0xA0) update.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016263.13335,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "Not matched. Best measured: score 70 (local repair variant 6 = t6_2 split of the second assignment in the if-block), 14 register-only rows left. Stray __repair_phase_t6 removed in the revision. Target wants the first `8 - (f%8)` result in $t0 (subu $t0,$t9,$t8; sw $t0,0x28($sp); lw $t2 reload), candidate puts it in $v1. Tried: local repairs (parameter_carriers, narrow_widening, array_address_rebase, statement_slide, unused_parameter_insert) all worse or equal. Next step: try a separate local for the first 8-(f%8) value (e.g. s32 t0 declared and used only for the sll/addu expression) so the spill slot 0x28 is reloaded into a different register than the subu result.\ntry_local_repairs families on the 921a375 candidate (variant 6 split of second t6 use)\nscore 80 -> 70; remaining diffs are register-only",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797017252.506559,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:476c98ccc5205e69687c4e19cc0e860e7dadc75aac99b3dc8b93727000e7b097"
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked: current candidate 637d32cc9fdb0ba0e814 scores 70 (register-only, 14 rows); try_local_repairs variants (renaming t6 to __repair_phase_t6 -> 80/590; arg1 carrier -> 771) all worse; baseline kept. Target puts the first `8 - (f%8)` result in $t0 (subu $t0,$t9,$t8; sw $t0,0x28($sp)), candidate uses $v1. Next step: use the saved best at a151f99d95c49bb360d1 (score 70) and try a separate temp declared before the call (so the first result gets a distinct live range) and check that the 0x28 spill matches; drop the stray __repair_phase_t6 local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076446.4849029,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping at session budget, no new compile. Saved best 637d32cc9fdb0ba0e814 (score 70, register-only). Handoff: target keeps the first `8 - (f%8)` result in $t0 (subu $t0,$t9,$t8; sw $t0,0x28($sp); lw $t2 reload), candidate uses $v1. Next step: from the saved best, try declaring t6 as the result of the first modulo expression before the update_rgba call, so its virtual register is created before the second assignment.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085911.205452,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "No match. Saved best 637d32cc9fdb0ba0e814 (score 70, register-only). This session: try_local_repairs (6 variants: arg1/arg2 carriers 530-771, t6 renames) all worse; compile_variants with t6*8 instead of <<=3 (75), and a separate s32 t8 temp (compile error). Target keeps `8 - (f%8)` in $t0 and spills it to 0x28($sp); candidate puts it in $v1. Next step: try keeping the first result in a dedicated local declared after sp2C with `t6 = t8 = ...` chained, or use a `(s32)` cast on the modulo result, and compare the register rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086909.492587,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "Plateau: saved best 70 at rev b8d2f01e37390819f664 (frame matches, 14 register diffs). Tried since: keep __repair_phase_t6 filler (98, frame 0x40), swap `d`/`t6` declaration order (80), `t6 = 8 - (...)` without `d` (80, same diff). All variants leave the first `8 - (f%8)` result in $v1 where the target uses $t0 (sw $t0,0x28($sp) then reload into $t2). Next step: the difference is register choice only; try a different temporary for the modulo result (e.g. `s32 m = func_8022FF90(sp2C) % 8;` then `t6 = 8 - m;`) or compile_variants on the statement order around update_rgba.",
+  "by": "claude-haiku-61",
+  "created_at": 1797193932.632417,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:476c98ccc5205e69687c4e19cc0e860e7dadc75aac99b3dc8b93727000e7b097"
+ },
+ {
+  "function": "func_802F3F2C",
+  "text": "Saved best 70 (rev 637d32cc9fdb0ba0e814) stands; frame and instruction sequence match, only 14 register rows differ. Re-judged this session: same source, no improvement. Prior trials (45 local repairs, 22 patches) all scored 70 or worse, including t6*8 (75), arg carriers (530-771), __repair_phase_t6 filler (98). Key observation: target keeps 8-(f%8) in $t0 and spills to 0x28($sp), then reloads into $t2; candidate puts it in $v1. Not yet tried: a second statement-level split that makes the spilled value a distinct source-level temp (e.g. separate `s32 pad = 8 - (...)` before t6 assignment).",
+  "by": "claude-haiku-60",
+  "created_at": 1797199723.811472,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:476c98ccc5205e69687c4e19cc0e860e7dadc75aac99b3dc8b93727000e7b097"
  }
 ]

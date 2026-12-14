@@ -11,15 +11,13 @@ extern u8 D_803287D8[];
 
 s32 func_802F3F2C(s8 *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6) {
     u8 sp2C[0xC];
-    s32 t6;
-    s32 __repair_phase_t6;
+    s32 sp28;
 
     func_8021E66C(7);
     if (arg5 < 0) {
         arg5 = 0;
     }
     if (arg2 < arg5) {
-        t6 = *(s32 *)(arg0 + 0x158);
         *(s32 *)(arg0 + 8) = 0;
         arg5 = arg2;
         *(f32 *)(arg0 + 0xC8) = 0.0f;
@@ -34,17 +32,16 @@ s32 func_802F3F2C(s8 *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 
     } else {
         func_8023072C(sp2C, D_803287D8, arg5);
     }
-    t6 = 8 - (func_8022FF90(sp2C) % 8);
+    sp28 = 8 - (func_8022FF90(sp2C) % 8);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
-    func_8021E87C((t6 + ((t6 <<= 3))) + arg3, arg4 - 7, sp2C);
+    func_8021E87C(arg3 + (sp28 * 9), arg4 - 7, sp2C);
     func_8021EC9C();
     if ((*(f32 *)(arg0 + 0xC8) > 1.0f) && ((f64)*(f32 *)(arg0 + 0xCC) <= 0.0)) {
-        *(s32 *)(arg0 + 8) = *(s32 *)(arg0 + 8) + *(s32 *)(arg0 + 0x158);
+        *(s32 *)(arg0 + 8) += *(s32 *)(arg0 + 0x158);
         if (*(u8 *)(arg0 + 0xC0) != 0) {
             func_803032A8((s32)(arg0 + 0x180));
         }
-        __repair_phase_t6 = *(s32 *)(arg0 + 0xA0) + *(s32 *)(arg0 + 0x158);
-        *(s32 *)(arg0 + 0xA0) = __repair_phase_t6;
+        *(s32 *)(arg0 + 0xA0) += *(s32 *)(arg0 + 0x158);
         *(f32 *)(arg0 + 0xCC) = *(f32 *)(arg0 + 0xD0);
     }
     return 1;
