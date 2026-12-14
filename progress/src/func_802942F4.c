@@ -62,7 +62,7 @@ void func_802942F4(u8 *arg0, s32 arg1, s32 arg2) {
     case 3:
         M2C_FIELD(arg0, s8 *, 0x12F) = 1;
         return;
-    case 4:
+    
         return;
     default:
         return;
