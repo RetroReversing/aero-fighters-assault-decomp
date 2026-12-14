@@ -4291,15 +4291,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f631d22b1450845c1ff1d3de1ad2f8bf6bbd59c88f2da6feeb060904a0456ba3"
  },
  {
-  "function": "func_80315B5C",
-  "text": "Sibling of func_80307368 (same code shape, offsets 0xDD6/0xDE0, float const 0x3F63D70A). Plain-form C (no local copy) scores 696 under own profile, same as the copy form; the blocker is identical: IDO keeps arg0 in $s0 (frame 0x38, ra at 0x24) while target keeps it in $a3 and spills it to 0x28(sp) after the first call, frame 0x28 with ra at 0x1C and arg1 spilled at 0x2c. Next step: see func_80307368 notes; try a form where arg0 is consumed only as an argument (no pointer temp live across the call) so the spill slot is a3 copy, or check whether the -O2 target expects s0 unused via a different arg order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796594879.815469,
-  "score_before": 696,
-  "score_after": 696,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
- },
- {
   "function": "func_8031ABE4",
   "text": "Saved best 115 (autopilot form) remains better than anything I got. My rewrite with `s16 n = D_80348BC2` local, do-while-free goto loop, and `(&D_80348BC8)[n]` reached 510 (revision 147cef7b9c10f20854f9). Remaining diffs: IDO loads D_80348BC2 into a2 but target uses a2 as the address base and a1 for the count (so the lh result lives in a1, address in a2); the target also does mtc1 a1->f12 before the lh, and the early-return branch layout is `bnez $at` to the append path. Tried: declaring n as s32 (1015 worse), reversing comparison (no change), named `n` with two gotos (6340 first attempt). Next step: keep the 115 saved form and attack only the arg1 mtc1 placement (move `f32 f = arg1` use before the first D_80348BC2 read) or try an explicit `s16 *cnt = &D_80348BC2;` pointer so the lh uses cnt and lui/addiu are on a2.",
   "by": "api-claude-haiku-5-5-20",
@@ -6714,14 +6705,6 @@
   "created_at": 1796473848.264262,
   "score_before": 690,
   "score_after": 541
- },
- {
-  "function": "func_80315B5C",
-  "text": "Profile probe: this saved C scores 277 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 696 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473850.5631082,
-  "score_before": 696,
-  "score_after": 277
  },
  {
   "function": "func_8022F378",
@@ -14308,14 +14291,6 @@
   "score_after": 3054
  },
  {
-  "function": "func_80315B5C",
-  "text": "Profile probe: this saved C scores 277 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 686 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796661402.2967758,
-  "score_before": 686,
-  "score_after": 277
- },
- {
   "function": "func_80309F58",
   "text": "Profile probe: this saved C scores 1925 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -15090,14 +15065,6 @@
   "created_at": 1796661364.7313411,
   "score_before": 830,
   "score_after": 3054
- },
- {
-  "function": "func_80315B5C",
-  "text": "Profile probe: this saved C scores 277 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 686 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796661402.2967758,
-  "score_before": 686,
-  "score_after": 277
  },
  {
   "function": "func_80309F58",
@@ -16869,15 +16836,6 @@
   "score_after": 177
  },
  {
-  "function": "func_80315B5C",
-  "text": "Sibling of func_80307368 (offsets 0xDD6/0xDE0). Best 696 at revision 93a7d2d48bfa729d2fcf (saved best 686 is under another profile). Correct: call func_80305E10(0x1F4,0xFA,0,arg0) with 4th arg arg0 (prototype s32(s32,s32,s32,void*)); float constant is 0.89f (0x3F63D70A). Remaining blocker: target frame is 0x28 with ra at 0x1C and arg1 spilled to 0x2c; IDO keeps arg0 in s0 (frame 0x30). Next step: find a form where arg0 is not kept in s0 across the first call (its only post-call use is the 0x28 home reload), so IDO uses frame 0x28 and spills a1 at entry.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674607.826705,
-  "score_before": 696,
-  "score_after": 696,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
- },
- {
   "function": "func_8031ABE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. Saved best 115 (autopilot form) is retained; the prior agent's 510 rewrite is not better. Next step: start from the saved best and fix the a1/a2 register roles for the D_80348BC2 load.",
   "by": "api-claude-haiku-5-5-20",
@@ -17375,14 +17333,6 @@
   "score_before": 177,
   "score_after": 177,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d6570bddb917ff41165922c17a339968563d4d2ff13d8a233ce8087bc9ac0ddb"
- },
- {
-  "function": "func_80315B5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond a profile probe: the saved C (revision aff39890d2163792f965 / 93a7d2d48bfa729d2fcf) under ido-7.1 -O3 scores 277, still not exact (frame 0x30 vs target 0x28; arg0 goes through t0 rather than a3; arg1 home spill at 0x2c missing). Same unresolved frame/spill issue as func_80307368. Next step: make the frame 0x28 by removing the separate temp_a1/sp20 locals (use arg0+0xDE0 inline in both calls) and check the a1 home spill; compare with the -O2 lean form that matched frame size on func_8031CEA0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676258.870379,
-  "score_before": 686,
-  "score_after": 686
  },
  {
   "function": "func_8031ABE4",
@@ -17940,14 +17890,6 @@
   "score_after": 372
  },
  {
-  "function": "func_80315B5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Best 696 (rev 93a7d2d48bfa729d2fcf, ido-7.1 -O2 profile). Same frame blocker as func_80307368 (target 0x28, ra at 0x1C, arg1 home spill at 0x2c; C gives 0x30 with arg0 in s0). Next step: test the arg1 spill-to-0x2c shape from func_80307368 with compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677918.223923,
-  "score_before": 686,
-  "score_after": 686
- },
- {
   "function": "func_8031ABE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Keep saved best 115. Next step: start from the saved best and fix the a1/a2 register roles for the D_80348BC2 load, as the previous handoff suggests.",
   "by": "api-claude-haiku-5-5-20",
@@ -18358,14 +18300,6 @@
   "score_before": 372,
   "score_after": 372,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
- },
- {
-  "function": "func_80315B5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end the session cleanly. Carry-over from the earlier handoff: saved best 686 (rev 93a7d2d48bfa); under ido-7.1 -O3 the saved C scores 277 (frame 0x30 vs target 0x28, arg0 via t0 not a3, arg1 home spill at 0x2c missing). Next step: as in func_80307368, try making arg1 a separate home local so the spill lands at 0x2c and the frame drops to 0x28, with compile_variants on the 0x28 frame shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796679717.645391,
-  "score_before": 686,
-  "score_after": 686
  },
  {
   "function": "func_8031ABE4",
@@ -26376,14 +26310,6 @@
   "score_after": 177
  },
  {
-  "function": "func_80315B5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: ending because the session turn allowance is nearly used. Saved best 686 (rev 93a7d2d48bfa). Same family as func_80307368 / func_80305D50: target frame 0x28, arg0 reloaded from its home slot 0x28 after func_80305E10, arg1 home spill at 0x2c. Next step: apply the func_80307368 approach (4-argument func_80305E10 call with arg0 as 4th argument, arg1 kept as a separate home local) with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796773142.2491379,
-  "score_before": 686,
-  "score_after": 686
- },
- {
   "function": "func_8031ABE4",
   "text": "Best 115 (rev 7bbe883d3c9600ad60eb): arg1 is passed in a1 as bits (mtc1 $a1,$f12 later), the call passes f12=arg1, a0=&D_8032BE74, a1=count, a2=&D_80348BC2. The remaining diff is register roles: candidate puts &D_80348BC2 in a3 and count in a2, target has address in a2 and count in a1 (lh a1,(a2) right after lui/addiu a2, before mtc1). Tried: local `s16 *cnt = &D_80348BC2` with *cnt everywhere -> 2185 (worse, reloads count). Not tried yet: variants of the `if (D_80348BC2 > 0)` form (0 < x), (s16*) cast in the call. Next step: from rev 7bbe883d3c9600ad60eb compile_variants with those small patches.",
   "by": "api-claude-haiku-5-5-20",
@@ -26853,14 +26779,6 @@
   "score_before": 177,
   "score_after": 177,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d6570bddb917ff41165922c17a339968563d4d2ff13d8a233ce8087bc9ac0ddb"
- },
- {
-  "function": "func_80315B5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end cleanly. Prior best 686 under its own profile (rev aff39890d2163792f965 is the start). Carry-over: same family as func_80307368 (arg1 home spill at 0x2c, arg0 kept for the 4th argument of func_80305E10). Next step: check the target frame (0x28 vs ours 0x30) before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774562.976485,
-  "score_before": 686,
-  "score_after": 686
  },
  {
   "function": "func_80309F58",
@@ -27334,15 +27252,6 @@
   "created_at": 1796775568.6523361,
   "score_before": 177,
   "score_after": 177
- },
- {
-  "function": "func_80315B5C",
-  "text": "Under the function's own profile (-O2) the best stays 686-696: IDO keeps arg0 in s0 (frame 0x38-0x40), while the target uses a3 copy + spill to home 0x28 with frame 0x28. Under ido-7.1 -O3 (try_compiler, not applied) the clean form `if (arg0[0xDD6] != 0xFF) { if (arg1 & 0xFF) { temp_v0 = func_80305E10(0x1F4,0xFA,0,arg0); temp_a1 = arg0+0xDE0; if (func_803021B8(D_8032B734+0x8F4, temp_a1, arg0[0xDD6], temp_v0, 8)!=0) func_803025E4(D_8032B734+0x8F4,temp_a1,0.89f);} else func_80302394(D_8032B734+0x8F4,arg0+0xDE0);}}` scores 277-279. Remaining O3 diff: our frame is 0x30 (temp at 0x24, arg0 spill at 0x30) vs target 0x28 (temp at 0x20, arg0 spill at 0x28); target also stores arg1 to its home 0x2c at entry, which none of the variants (u8 arg1, sp20 copy) reproduce. Next step: find a way to make IDO drop the 0x24 slot (e.g. remove temp_a1 local and use arg0+0xDE0 twice in O3) and check whether the arg1 home store appears; func_80307368 (same family, score 30) uses an extra unused f32 parameter, which may be the trick for the arg1 home store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775675.864872,
-  "score_before": 696,
-  "score_after": 696,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
   "function": "func_80309F58",
@@ -34632,14 +34541,6 @@
   "score_after": 177
  },
  {
-  "function": "func_80315B5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Same family as func_80305D50/func_80307368 (arg0 a3 copy spilled to home 0x28, frame 0x28). Best under own profile 686-696 (s0 kept). Per prior notes, try_compiler ido-7.1 -O3 gave 277 (not applied). Next step: check whether the -O3 profile matches the frame/spill shape, then tune.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799194.959907,
-  "score_before": 686,
-  "score_after": 686
- },
- {
   "function": "func_80309F58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Saved best 1575 (rev 2bc4882dd3f365ef5844, ido-7.1 -O2). Next step: match the 4-entry jump table and the lbu/andi order in the case bodies; ido-5.3 gives the right sltiu shape (score 750, via try_compiler).",
   "by": "api-claude-haiku-5-5-20",
@@ -35018,15 +34919,6 @@
   "created_at": 1796800271.650652,
   "score_before": 177,
   "score_after": 177
- },
- {
-  "function": "func_80315B5C",
-  "text": "Best 20 at revision 4aaaffccfb6e90bdc8dc: target is 44 insns, frame 0x28, same shape as func_80307368 (sibling, best 20). Working recipe: prototype func_80305E10(s32,s32,s32) (3 args, NOT 4); signature (u8 *arg0, f32 unused_parameter, s32 arg1); use arg0 directly (no local copy: local copies force s0 and frame 0x38); call func_803021B8 with arg0+0xDE0 and arg0[0xDD6]. Remaining diffs: t6/t7 register swap on lbu/andi, and in this version arg1 is read from a2 (andi $t7,$a2) instead of a1. Tried: try_local_repairs 6 families, no gain. Next step: fix the arg1 register (a1 vs a2) by keeping arg1 as the 2nd parameter while still getting the a1 store at 0x2c, or try the same local-repair trick that worked for sibling variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800445.877588,
-  "score_before": 696,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
   "function": "func_80309F58",
@@ -35408,15 +35300,6 @@
   "score_before": 920,
   "score_after": 920,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:47866c73c30fe34073602eee42ec9c4a7d273128a793cf22a280bcf768a1730e"
- },
- {
-  "function": "func_80315B5C",
-  "text": "Best 20 at revision 4aaaffccfb6e90bdc8dc (same as sibling func_80307368). Remaining: lbu t7 vs t6 (register swap) plus the flag: the target's andi reads a1 (the s32 arg1 is in a1 in the target, and the prologue spills a1 to 0x2c), while this C reads a2 for andi (the f32 'unused' param takes a1). A signature without the f32 param (u8 *arg0, s32 arg1) gives the right a1 read but drops the 0x2c spill (score 130 on the sibling). Next step: find a way to keep a1 as the integer flag and force its home spill at 0x2c, e.g. read the flag through a u8 local live across the first call, or try the -O3 profile noted in the earlier handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801386.3773482,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
   "function": "func_80309F58",
@@ -35820,15 +35703,6 @@
   "created_at": 1796802287.3934,
   "score_before": 60,
   "score_after": 60
- },
- {
-  "function": "func_80315B5C",
-  "text": "Best stays 20 at 4aaaffccfb6e90bdc8dc. Tried this session: (a) 2-arg signature (u8*arg0, s32 arg1) -> score 130 (drops the 0x2c spill); (b) a local `u8 t = arg0[0xDD6]` before the if -> score 32; try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source: no applicable repair. Residual: target loads lbu into t7 and andi into t6; candidate does the reverse. Next step: a 3-arg signature where arg1 is read through a1 while the f32 slot is kept (sibling func_80307368 has the same issue), or try compiler_experiments on flag variants for the spill/register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802338.7444322,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
   "function": "func_802AFD20",
@@ -44380,15 +44254,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d6570bddb917ff41165922c17a339968563d4d2ff13d8a233ce8087bc9ac0ddb"
  },
  {
-  "function": "func_80315B5C",
-  "text": "Sibling of func_80307368 (same residual: lbu 0xDD6 into t6 vs target t7, andi on a2 vs a1). Judged this session: a s32 sp20 = arg1 & 0xFF local (separate patch) gave 27 at most; the two-patch form failed to compile because patches are independent, so the local-to-if link was not tested. Best stays 20 at 4aaaffccfb6e90bdc8dc. Next step: a single compile_patch combining `s32 sp20 = arg1 & 0xFF;` before the if and `if (sp20)` in one edit.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796826657.9979498,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
- },
- {
   "function": "func_80309F58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Best stays 1575 under ido-7.1. The ido-5.3 candidate in the brief (score 750) fails to compile as written: D_80348BB2..4 are undeclared in that profile's build, so the extern declarations need checking before judging. Next step: try_compiler with ido-5.3 flags on the brief's C, fix the extern/undefined errors, then compare the jump-table shape (4 cases plus dummy case for the sltiu immediate).",
   "by": "api-claude-haiku-5-5-20",
@@ -46836,15 +46701,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d6570bddb917ff41165922c17a339968563d4d2ff13d8a233ce8087bc9ac0ddb"
  },
  {
-  "function": "func_80315B5C",
-  "text": "Not matched. Best 20 at 4aaaffccfb6e90bdc8dc (sibling of func_80307368, same residual). Tried this session: `s32 sp20 = arg1 & 0xFF;` hoisted before the if (score 27, frame 0x30 vs 0x28 target, t6/t7 swap unchanged). Next step: the frame-size issue (0x30 vs 0x28) is shared with the sibling; fixing the extra 8 bytes of locals first (e.g. remove temp_v0 and call func_80305E10 inline) may unblock the register swap.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832187.266031,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
- },
- {
   "function": "func_80309F58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Best stays 1575 at 2bc4882dd3f365ef5844 under ido-7.1. Next step: fix the ido-5.3 candidate's undeclared D_80348BB2..4 (extern declarations are missing in that profile build), then judge with try_compiler on ido-5.3 flags; the jump-table dispatch with 4 cases needs the dummy-case trick from the shared knowledge (add a trailing `case 5: break;`, already in the 5.3 candidate).",
   "by": "api-claude-haiku-5-5-20",
@@ -47392,15 +47248,6 @@
   "score_before": 177,
   "score_after": 177,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:33686551733448bde87a8240fefc4d92eaf1a50489039f70ed7658d6655796a8"
- },
- {
-  "function": "func_80315B5C",
-  "text": "Best 20 (rev 9c77e28b749f16467fcd, 99.5%): residual is only the t6/t7 swap for the 0xDD6 flag load and the andi. Dropping the f32 param gives 130: the target spills a1 to 0x2c(sp) (sw $a1,0x2c), and arg1 is read from $a1 in the andi, so the target seems to take arg1 as the second int slot with a 0x28 frame and an extra 8-byte spill. Untested next step: keep the f32 param and find a way to make IDO spill a1 at 0x2c, with a 0x28 frame, so the flag load lands in t7. Same family as func_80307368.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833427.3468711,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
   "function": "func_80309F58",
@@ -69338,14 +69185,6 @@
   "score_after": 265
  },
  {
-  "function": "func_80315B5C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 277 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 696 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796993075.704704,
-  "score_before": 20,
-  "score_after": 277
- },
- {
   "function": "func_8022B780",
   "text": "Profile probe: this saved C scores 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 25 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -76778,14 +76617,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e4de33782c061b918ab5327b2fde8aee8c7fb0b348467b5b092987898853176"
  },
  {
-  "function": "func_80315B5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). Saved best 20 stands; no compile on this claim. Same shape as func_80307368 (offsets 0xDD6/0xDE0, float 0x3F63D70A). Residual: t6/t7 swap on the flag load and andi. Next step: the f32-parameter variant gives 20; try the same register-order fix that is pending for the sibling function, and check whether the f32 parameter should be an s32 spilled to 0x2c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797022967.730141,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_8030596C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget used). Saved best 27 stands; no compile on this claim. Same shape as func_80305D50 (offsets 0xC40/0xC44, float bits 0x3F63D70A). Unresolved: IDO keeps arg0 in s0 (0x38 frame) in clean C, whereas target keeps it in a3 with a 0x28 spill. Next step: see func_80305D50 notes; the same fix should apply.",
   "by": "api-claude-haiku-5-5-20",
@@ -76851,14 +76682,6 @@
   "score_before": 87,
   "score_after": 87,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e4de33782c061b918ab5327b2fde8aee8c7fb0b348467b5b092987898853176"
- },
- {
-  "function": "func_80315B5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Tried 3 independent variants this session: flag-compare reorder (0xFF != arg0[0xDD6]) and arg1 != 0 guard both score 20 (no change); the other variant scores 480. Saved best 20 stands. Target keeps arg0 in $a3, spills it to 0x28($sp) across the call, reloads into $v1 before use; candidate loads the flag into $t6 where target uses $t7. Residual is register/spill allocation of arg0 and the flag load. Next step: try a parameter-copy local declared after the call-site temp (per proposal #51539607573 pattern) so the arg0 home lands at 0x28, then reorder the flag load.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025370.183567,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_8030596C",
@@ -77898,15 +77721,6 @@
   "score_before": 87,
   "score_after": 87,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e4de33782c061b918ab5327b2fde8aee8c7fb0b348467b5b092987898853176"
- },
- {
-  "function": "func_80315B5C",
-  "text": "Tried this session: `arg1 != 0` instead of `arg1 & 0xFF` scores 420 (worse, the compiler emits beql/beqz on a2). Saved best stays at 20 (same shape as func_80307368). Residual: the 0xDD6 flag load is in t6 vs target t7, and the target has `move $a3,$a0` and an 0x28 frame. Next step: keep `arg1 & 0xFF` and try the arg0 alias or flag-hoist variants that were tested on the sibling func_80307368 (no gain there), or a register-order change in the first condition.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028254.556937,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
   "function": "func_8030596C",
@@ -80676,14 +80490,6 @@
   "score_after": 87
  },
  {
-  "function": "func_80315B5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the brief. Sibling of func_80307368 with the same shape (flag at arg0[0xDD6], buffer arg0+0xDE0, float 0x3F63D70A). Saved best rev 4aaaffccfb6e90bdc8dc scores 20. Residual: the 0xDD6 flag load is in t6 where the target uses t7, and the target keeps arg0 in $a3 with a 0x28 frame. Variants tried: arg1 != 0 guard (420), flag-compare reorder (20, no change). Next step: apply whatever register-order fix works on func_80307368 (rev de6a5ab0344768f70834) to this one, since the two share the same residual.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034757.086308,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_8030596C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the brief; no compile this claim. Saved best rev 351c942e05a9d9b689e0 scores 27. Sibling of func_80315B5C with offsets 0xC40/0xC44 and an extra func_80302558 call with arg2 after the if. The machine draft (690) carries __repair_home1 and fence scaffolding that should be removed. Next step: write the clean form (plain `if (arg1 & 0xFF)`, arg0 used directly, no sp20 temp), then apply whatever register fix works for func_80307368 and func_80315B5C.",
   "by": "api-claude-haiku-5-5-20",
@@ -81243,15 +81049,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e4de33782c061b918ab5327b2fde8aee8c7fb0b348467b5b092987898853176"
  },
  {
-  "function": "func_80315B5C",
-  "text": "Best still 20 (rev 4aaaffccfb6e90bdc8dc, f32 unused_parameter signature). Findings this session: the target's a1 spill at 0x2c and frame 0x28 are reproduced by the `int *__repair_home1 = &arg1;` scaffold with signature (u8 *arg0, s32 arg1) (score 37; frame 0x30, a1 home 0x34, 0xDD6 load in t6, andi in t8). Dropping the f32 param alone without the scaffold: 136 (no a1 spill). Adding a dummy local `s32 temp_zz` to the saved best: 27 (frame 0x30). Next step: on the repair_home signature variant (rev 8372ffb107e31fac5c05), remove 8 bytes of frame: the sibling func_80305D50 with the same scaffold also has frame 0x40 vs 0x28, so the extra locals come from the scaffold. Try declaring temp_v0 inside the if block, or dropping `temp_v0` by passing the call result directly into func_803021B8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035805.017039,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
- },
- {
   "function": "func_8030596C",
   "text": "Not matched. Saved best is 27 (rev 351c942e05a9d9b689e0, the machine-draft scaffold with fences). Best this session: rev 00752adadd23fcea6e3e, score 97 (98%): the 80305D50 scaffold (int *__repair_home1 = &arg1; three fence blocks around temp_a1; extern void *D_8032B734; (s32)((s8*)D_8032B734 + 0x8F4)) with the 0xC40/0xC44 offsets and the conditional func_803025E4 (0x3F63D70A) then unconditional func_80302558(arg2). Only difference left: frame 0x38 vs target 0x28 (a1 home 0x3c vs 0x2c); registers t7/t6 and t8/t9 for the 8 argument also differ. Removing the fences and temp_a1 (inline arg0+0xC44) gives 1297 (arg0 goes to s0, frame 0x38). Next step: on rev 00752adadd23fcea6e3e, find where the extra 0x10 frame comes from (the sibling 80305D50 had 0x18 extra with the same scaffold; try one fence block per call site, or move the func_80302558 fence into the first if-block so only two fence temps exist).",
   "by": "api-claude-haiku-5-5-20",
@@ -81676,14 +81473,6 @@
   "created_at": 1797036708.755368,
   "score_before": 105,
   "score_after": 105
- },
- {
-  "function": "func_80315B5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending on turn budget. Saved best rev 4aaaffccfb6e90bdc8dc scores 20 (sibling of func_80307368). Residual per prior notes: the 0xDD6 flag load lands in t6 where target uses t7, and target keeps arg0 in $a3 with frame 0x28. Next step: the a1 spill scaffold (int *__repair_home1 = &arg1; signature (u8 *arg0, s32 arg1)) gave frame 0x30 (score 37); try to reproduce the 0x28 frame with the f32 unused parameter kept and the flag read hoisted into a u8 before the outer if.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036714.834578,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_8022AF68",
@@ -85661,14 +85450,6 @@
   "created_at": 1797074238.2799292,
   "score_before": 177,
   "score_after": 177
- },
- {
-  "function": "func_80315B5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; sibling of func_80307368 with the same 4-row register residual (0xDD6 flag lbu in t6 vs target t7). Best 20 at rev 4aaaffccfb6e90bdc8dc. Next step: same as func_80307368 handoff: try splitting the arg1 test into a separate u8 local declared after the flag read, or the a1 spill scaffold noted by the previous agent (score 37, frame mismatch).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074262.773302,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_80309F58",
@@ -90255,14 +90036,6 @@
   "score_after": 177
  },
  {
-  "function": "func_80315B5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session turn budget used up. Sibling of func_80307368 (saved best 20 at rev 4aaaffccfb6e90bdc8dc, register-only residual: the 0xDD6 flag lbu lands in t6 where the target uses t7; target frame 0x28 with arg1 spilled at 0x2c). Adding a u8 flag local grew the frame to 0x30 on the sibling, so avoid new locals. Next step: keep the saved form and try reordering only the flag load relative to the arg1 test via compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080921.6324868,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_80309F58",
   "text": "Not matched. Best stays 1575 (rev 2bc4882dd3f365ef5844, dummy case 5 + default). Target: arg1 loaded from stack (lbu 0x1F), addiu -1, sltiu $at,4, jump table with 5 ROM entries (9fd0,9fb8,9fa0,9fe8,a088 at jtbl_803465CC) with default path zeroing v1 at function start. Without a dummy case, IDO emits a beq chain (score 5265); removing case 5 but keeping default and switch(arg1) also gave 5265; switch(arg1) with default gave 1745 (jtbl data mismatch). Next step: find a switch shape where min case=1 and jump table has 5 entries (try case 0 label plus cases 1..4 with switch on arg1 as u8 and a default that does not write v1, or restructure with an explicit table-like form), then compare the jtbl diagnostic.",
   "by": "api-claude-haiku-5-5-20",
@@ -90871,14 +90644,6 @@
   "created_at": 1797081917.608285,
   "score_before": 177,
   "score_after": 177
- },
- {
-  "function": "func_80315B5C",
-  "text": "Still score 20 at rev 4aaaffccfb6e90bdc8dc. Residual is register-only: target lbu $t7,0xDD6($a0) right after sw $a1,0x2c; candidate loads the flag into $t6. Judged this session: local repairs (signedness, parameter_width, call_arity, callee_parameter_width) give 20/27/220/435; u8 arg1 param 435; 'arg1 != 0' style 27; (arg1&0xFF)!=0, reversed flag compare, (s32)0 cast, extra pad local all 20 (no change). Next step: the flag value must be in t7 when the andi t6 for arg1 is created; try reading the flag through a u8 local declared after the arg1 test (watch frame size, avoid growing to 0x30), or write the arg0 copy as a separate 'u8 *p = arg0' so the lbu base is a different virtual reg.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081950.814532,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_80309F58",
@@ -99666,5 +99431,266 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7949fd8bd3cdcaa929172159a70aa05c4df7bf55bb0eaac54cababef5f2b1f40"
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Sibling of func_80307368 (same code shape, offsets 0xDD6/0xDE0, float const 0x3F63D70A). Plain-form C (no local copy) scores 696 under own profile, same as the copy form; the blocker is identical: IDO keeps arg0 in $s0 (frame 0x38, ra at 0x24) while target keeps it in $a3 and spills it to 0x28(sp) after the first call, frame 0x28 with ra at 0x1C and arg1 spilled at 0x2c. Next step: see func_80307368 notes; try a form where arg0 is consumed only as an argument (no pointer temp live across the call) so the spill slot is a3 copy, or check whether the -O2 target expects s0 unused via a different arg order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796594879.815469,
+  "score_before": 696,
+  "score_after": 696,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Profile probe: this saved C scores 277 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 696 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473850.5631082,
+  "score_before": 696,
+  "score_after": 277
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Profile probe: this saved C scores 277 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 686 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796661402.2967758,
+  "score_before": 686,
+  "score_after": 277
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Profile probe: this saved C scores 277 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 686 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796661402.2967758,
+  "score_before": 686,
+  "score_after": 277
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Sibling of func_80307368 (offsets 0xDD6/0xDE0). Best 696 at revision 93a7d2d48bfa729d2fcf (saved best 686 is under another profile). Correct: call func_80305E10(0x1F4,0xFA,0,arg0) with 4th arg arg0 (prototype s32(s32,s32,s32,void*)); float constant is 0.89f (0x3F63D70A). Remaining blocker: target frame is 0x28 with ra at 0x1C and arg1 spilled to 0x2c; IDO keeps arg0 in s0 (frame 0x30). Next step: find a form where arg0 is not kept in s0 across the first call (its only post-call use is the 0x28 home reload), so IDO uses frame 0x28 and spills a1 at entry.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674607.826705,
+  "score_before": 696,
+  "score_after": 696,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond a profile probe: the saved C (revision aff39890d2163792f965 / 93a7d2d48bfa729d2fcf) under ido-7.1 -O3 scores 277, still not exact (frame 0x30 vs target 0x28; arg0 goes through t0 rather than a3; arg1 home spill at 0x2c missing). Same unresolved frame/spill issue as func_80307368. Next step: make the frame 0x28 by removing the separate temp_a1/sp20 locals (use arg0+0xDE0 inline in both calls) and check the a1 home spill; compare with the -O2 lean form that matched frame size on func_8031CEA0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676258.870379,
+  "score_before": 686,
+  "score_after": 686
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Best 696 (rev 93a7d2d48bfa729d2fcf, ido-7.1 -O2 profile). Same frame blocker as func_80307368 (target 0x28, ra at 0x1C, arg1 home spill at 0x2c; C gives 0x30 with arg0 in s0). Next step: test the arg1 spill-to-0x2c shape from func_80307368 with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677918.223923,
+  "score_before": 686,
+  "score_after": 686
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end the session cleanly. Carry-over from the earlier handoff: saved best 686 (rev 93a7d2d48bfa); under ido-7.1 -O3 the saved C scores 277 (frame 0x30 vs target 0x28, arg0 via t0 not a3, arg1 home spill at 0x2c missing). Next step: as in func_80307368, try making arg1 a separate home local so the spill lands at 0x2c and the frame drops to 0x28, with compile_variants on the 0x28 frame shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796679717.645391,
+  "score_before": 686,
+  "score_after": 686
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: ending because the session turn allowance is nearly used. Saved best 686 (rev 93a7d2d48bfa). Same family as func_80307368 / func_80305D50: target frame 0x28, arg0 reloaded from its home slot 0x28 after func_80305E10, arg1 home spill at 0x2c. Next step: apply the func_80307368 approach (4-argument func_80305E10 call with arg0 as 4th argument, arg1 kept as a separate home local) with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773142.2491379,
+  "score_before": 686,
+  "score_after": 686
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end cleanly. Prior best 686 under its own profile (rev aff39890d2163792f965 is the start). Carry-over: same family as func_80307368 (arg1 home spill at 0x2c, arg0 kept for the 4th argument of func_80305E10). Next step: check the target frame (0x28 vs ours 0x30) before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774562.976485,
+  "score_before": 686,
+  "score_after": 686
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Under the function's own profile (-O2) the best stays 686-696: IDO keeps arg0 in s0 (frame 0x38-0x40), while the target uses a3 copy + spill to home 0x28 with frame 0x28. Under ido-7.1 -O3 (try_compiler, not applied) the clean form `if (arg0[0xDD6] != 0xFF) { if (arg1 & 0xFF) { temp_v0 = func_80305E10(0x1F4,0xFA,0,arg0); temp_a1 = arg0+0xDE0; if (func_803021B8(D_8032B734+0x8F4, temp_a1, arg0[0xDD6], temp_v0, 8)!=0) func_803025E4(D_8032B734+0x8F4,temp_a1,0.89f);} else func_80302394(D_8032B734+0x8F4,arg0+0xDE0);}}` scores 277-279. Remaining O3 diff: our frame is 0x30 (temp at 0x24, arg0 spill at 0x30) vs target 0x28 (temp at 0x20, arg0 spill at 0x28); target also stores arg1 to its home 0x2c at entry, which none of the variants (u8 arg1, sp20 copy) reproduce. Next step: find a way to make IDO drop the 0x24 slot (e.g. remove temp_a1 local and use arg0+0xDE0 twice in O3) and check whether the arg1 home store appears; func_80307368 (same family, score 30) uses an extra unused f32 parameter, which may be the trick for the arg1 home store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775675.864872,
+  "score_before": 696,
+  "score_after": 696,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Same family as func_80305D50/func_80307368 (arg0 a3 copy spilled to home 0x28, frame 0x28). Best under own profile 686-696 (s0 kept). Per prior notes, try_compiler ido-7.1 -O3 gave 277 (not applied). Next step: check whether the -O3 profile matches the frame/spill shape, then tune.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799194.959907,
+  "score_before": 686,
+  "score_after": 686
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Best 20 at revision 4aaaffccfb6e90bdc8dc: target is 44 insns, frame 0x28, same shape as func_80307368 (sibling, best 20). Working recipe: prototype func_80305E10(s32,s32,s32) (3 args, NOT 4); signature (u8 *arg0, f32 unused_parameter, s32 arg1); use arg0 directly (no local copy: local copies force s0 and frame 0x38); call func_803021B8 with arg0+0xDE0 and arg0[0xDD6]. Remaining diffs: t6/t7 register swap on lbu/andi, and in this version arg1 is read from a2 (andi $t7,$a2) instead of a1. Tried: try_local_repairs 6 families, no gain. Next step: fix the arg1 register (a1 vs a2) by keeping arg1 as the 2nd parameter while still getting the a1 store at 0x2c, or try the same local-repair trick that worked for sibling variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800445.877588,
+  "score_before": 696,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Best 20 at revision 4aaaffccfb6e90bdc8dc (same as sibling func_80307368). Remaining: lbu t7 vs t6 (register swap) plus the flag: the target's andi reads a1 (the s32 arg1 is in a1 in the target, and the prologue spills a1 to 0x2c), while this C reads a2 for andi (the f32 'unused' param takes a1). A signature without the f32 param (u8 *arg0, s32 arg1) gives the right a1 read but drops the 0x2c spill (score 130 on the sibling). Next step: find a way to keep a1 as the integer flag and force its home spill at 0x2c, e.g. read the flag through a u8 local live across the first call, or try the -O3 profile noted in the earlier handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801386.3773482,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Best stays 20 at 4aaaffccfb6e90bdc8dc. Tried this session: (a) 2-arg signature (u8*arg0, s32 arg1) -> score 130 (drops the 0x2c spill); (b) a local `u8 t = arg0[0xDD6]` before the if -> score 32; try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source: no applicable repair. Residual: target loads lbu into t7 and andi into t6; candidate does the reverse. Next step: a 3-arg signature where arg1 is read through a1 while the f32 slot is kept (sibling func_80307368 has the same issue), or try compiler_experiments on flag variants for the spill/register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802338.7444322,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Sibling of func_80307368 (same residual: lbu 0xDD6 into t6 vs target t7, andi on a2 vs a1). Judged this session: a s32 sp20 = arg1 & 0xFF local (separate patch) gave 27 at most; the two-patch form failed to compile because patches are independent, so the local-to-if link was not tested. Best stays 20 at 4aaaffccfb6e90bdc8dc. Next step: a single compile_patch combining `s32 sp20 = arg1 & 0xFF;` before the if and `if (sp20)` in one edit.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796826657.9979498,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Not matched. Best 20 at 4aaaffccfb6e90bdc8dc (sibling of func_80307368, same residual). Tried this session: `s32 sp20 = arg1 & 0xFF;` hoisted before the if (score 27, frame 0x30 vs 0x28 target, t6/t7 swap unchanged). Next step: the frame-size issue (0x30 vs 0x28) is shared with the sibling; fixing the extra 8 bytes of locals first (e.g. remove temp_v0 and call func_80305E10 inline) may unblock the register swap.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832187.266031,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Best 20 (rev 9c77e28b749f16467fcd, 99.5%): residual is only the t6/t7 swap for the 0xDD6 flag load and the andi. Dropping the f32 param gives 130: the target spills a1 to 0x2c(sp) (sw $a1,0x2c), and arg1 is read from $a1 in the andi, so the target seems to take arg1 as the second int slot with a 0x28 frame and an extra 8-byte spill. Untested next step: keep the f32 param and find a way to make IDO spill a1 at 0x2c, with a 0x28 frame, so the flag load lands in t7. Same family as func_80307368.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833427.3468711,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 277 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 696 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796993075.704704,
+  "score_before": 20,
+  "score_after": 277
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). Saved best 20 stands; no compile on this claim. Same shape as func_80307368 (offsets 0xDD6/0xDE0, float 0x3F63D70A). Residual: t6/t7 swap on the flag load and andi. Next step: the f32-parameter variant gives 20; try the same register-order fix that is pending for the sibling function, and check whether the f32 parameter should be an s32 spilled to 0x2c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797022967.730141,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried 3 independent variants this session: flag-compare reorder (0xFF != arg0[0xDD6]) and arg1 != 0 guard both score 20 (no change); the other variant scores 480. Saved best 20 stands. Target keeps arg0 in $a3, spills it to 0x28($sp) across the call, reloads into $v1 before use; candidate loads the flag into $t6 where target uses $t7. Residual is register/spill allocation of arg0 and the flag load. Next step: try a parameter-copy local declared after the call-site temp (per proposal #51539607573 pattern) so the arg0 home lands at 0x28, then reorder the flag load.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025370.183567,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Tried this session: `arg1 != 0` instead of `arg1 & 0xFF` scores 420 (worse, the compiler emits beql/beqz on a2). Saved best stays at 20 (same shape as func_80307368). Residual: the 0xDD6 flag load is in t6 vs target t7, and the target has `move $a3,$a0` and an 0x28 frame. Next step: keep `arg1 & 0xFF` and try the arg0 alias or flag-hoist variants that were tested on the sibling func_80307368 (no gain there), or a register-order change in the first condition.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028254.556937,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the brief. Sibling of func_80307368 with the same shape (flag at arg0[0xDD6], buffer arg0+0xDE0, float 0x3F63D70A). Saved best rev 4aaaffccfb6e90bdc8dc scores 20. Residual: the 0xDD6 flag load is in t6 where the target uses t7, and the target keeps arg0 in $a3 with a 0x28 frame. Variants tried: arg1 != 0 guard (420), flag-compare reorder (20, no change). Next step: apply whatever register-order fix works on func_80307368 (rev de6a5ab0344768f70834) to this one, since the two share the same residual.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034757.086308,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Best still 20 (rev 4aaaffccfb6e90bdc8dc, f32 unused_parameter signature). Findings this session: the target's a1 spill at 0x2c and frame 0x28 are reproduced by the `int *__repair_home1 = &arg1;` scaffold with signature (u8 *arg0, s32 arg1) (score 37; frame 0x30, a1 home 0x34, 0xDD6 load in t6, andi in t8). Dropping the f32 param alone without the scaffold: 136 (no a1 spill). Adding a dummy local `s32 temp_zz` to the saved best: 27 (frame 0x30). Next step: on the repair_home signature variant (rev 8372ffb107e31fac5c05), remove 8 bytes of frame: the sibling func_80305D50 with the same scaffold also has frame 0x40 vs 0x28, so the extra locals come from the scaffold. Try declaring temp_v0 inside the if block, or dropping `temp_v0` by passing the call result directly into func_803021B8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035805.017039,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending on turn budget. Saved best rev 4aaaffccfb6e90bdc8dc scores 20 (sibling of func_80307368). Residual per prior notes: the 0xDD6 flag load lands in t6 where target uses t7, and target keeps arg0 in $a3 with frame 0x28. Next step: the a1 spill scaffold (int *__repair_home1 = &arg1; signature (u8 *arg0, s32 arg1)) gave frame 0x30 (score 37); try to reproduce the 0x28 frame with the f32 unused parameter kept and the flag read hoisted into a u8 before the outer if.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036714.834578,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; sibling of func_80307368 with the same 4-row register residual (0xDD6 flag lbu in t6 vs target t7). Best 20 at rev 4aaaffccfb6e90bdc8dc. Next step: same as func_80307368 handoff: try splitting the arg1 test into a separate u8 local declared after the flag read, or the a1 spill scaffold noted by the previous agent (score 37, frame mismatch).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074262.773302,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session turn budget used up. Sibling of func_80307368 (saved best 20 at rev 4aaaffccfb6e90bdc8dc, register-only residual: the 0xDD6 flag lbu lands in t6 where the target uses t7; target frame 0x28 with arg1 spilled at 0x2c). Adding a u8 flag local grew the frame to 0x30 on the sibling, so avoid new locals. Next step: keep the saved form and try reordering only the flag load relative to the arg1 test via compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080921.6324868,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Still score 20 at rev 4aaaffccfb6e90bdc8dc. Residual is register-only: target lbu $t7,0xDD6($a0) right after sw $a1,0x2c; candidate loads the flag into $t6. Judged this session: local repairs (signedness, parameter_width, call_arity, callee_parameter_width) give 20/27/220/435; u8 arg1 param 435; 'arg1 != 0' style 27; (arg1&0xFF)!=0, reversed flag compare, (s32)0 cast, extra pad local all 20 (no change). Next step: the flag value must be in t7 when the andi t6 for arg1 is created; try reading the flag through a u8 local declared after the arg1 test (watch frame size, avoid growing to 0x30), or write the arg0 copy as a separate 'u8 *p = arg0' so the lbu base is a different virtual reg.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081950.814532,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Cannot get closer: this is the sibling of func_80307368 and shares its blocker. The saved-form source scores 20 with only 4 register differences (lbu $t7 vs $t6, andi on $a1 vs $a2). The `f32 unused_parameter` placeholder is what puts arg1 into a2, while the target reads arg1 from a1 and spills it to 0x2c. Removing the placeholder fixes the arg register but drops the a1 spill (130 on the sibling). Next step: find a parameter shape that keeps arg1 in a1 and the 0x2c spill, or a statement-order change that swaps the t6/t7 allocation.",
+  "by": "claude-haiku-60",
+  "created_at": 1797178650.934369,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new progress this session. Still score 20 at rev 4aaaffccfb6e90bdc8dc; residual is the lbu register choice after the a1 spill. Blocked on the same arg1 placeholder issue as func_80307368. Next step: resolve the parameter placement for func_80307368 first, then reuse that fix here.",
+  "by": "claude-haiku-60",
+  "created_at": 1797180856.808432,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80315B5C",
+  "text": "Best stays at 20 (register-only). Tried: s0-saved arg0 form (696, frame 0x38, wrong: target keeps arg0 in a3 and spills it at 0x28); u8 temp t = arg0[0xDD6] (score 32, frame 0x30, extra 8-byte slot); (u8)arg1 != 0 (20, same 4 register rows). Remaining diff: target loads lbu into t7 and andi into t6, I do the reverse. Next step: change which value's lifetime gets the t7 register, e.g. read arg1 into a local before the arg0 test, without adding a stack slot.",
+  "by": "claude-haiku-61",
+  "created_at": 1797181867.662352,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  }
 ]
