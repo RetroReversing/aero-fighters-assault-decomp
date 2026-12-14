@@ -5429,15 +5429,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9f92accd999351a95689c487f15dbc17aea6844546a2c58c115605f85c2908af"
  },
  {
-  "function": "func_802D6DC4",
-  "text": "Not matched. Clean C (no repair hacks) reaches score ~1435 (rev e3b01cce37a9a6568f34, locals two/one/sum for 2.0f/1.0f). Target is a 0x18-frame non-leaf: sw ra 0x14, sw a0 0x18, sw a1 0x1c (home slots), so args a0 and a1 are spilled; the clean C spills only ra. Findings: (1) `int *h = &arg1` hack forces the a1 spill (score 1305) but loses a0 spill; (2) `void **h0=&arg0` as well makes the function reload arg0 from the stack for every store (score 4945, bad). (3) Using a plain `2.0f + 1.0f` literal gets constant-folded to 3.0f (lui 0x4040); target computes add.s of fv0=2.0 and fv1=1.0 at run time, so the sum must come from separate f32 variables (two/one/sum) - this part works. (4) Target uses a2 as the arg0 copy: `or $a2,$a0` in the bne delay slot of the temp==1 test, and stores branch-2 fields through a2 (a2 reloaded from 0x18(sp) after the call). (5) try_local_repairs families: u16 temp (1950), declaration tweaks: no gain. Next step: find a source shape that keeps a0 live across the call through a stack home (e.g. arg0 used after func call in the target's `lw $a2,0x18($sp); sw $v0,0xDC($a2)`) without making every store reload from the stack; try a `void *p = arg0` copy made after the sh and used only in the second branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796609041.909178,
-  "score_before": 2685,
-  "score_after": 1305,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
- },
- {
   "function": "func_802CA21C",
   "text": "Not matched. Saved best 370 (historical). Tried today: clean C with the do/while loop (score 595, rev 272aae67af4bb3cedf4c, best of my variants with the loop shape), n=8 local for 0x19 and n-1 for 0x32 (IDO folds the constants back, no change, 595-610), address locals p1/p2/p3 (no change, 610), for-loop form (610). Remaining diff: target hoists the three address loads (lui t8=D_8032700C, lui t9=D_80327054, lui t0=D_8032709C) to the top before the first store, then uses them in store order 0x20/0x28/0x2C; and the 0x32 store uses t2=t1-1 where t1 is the 8 register; loop uses a1=0xD compare register and v0 index. Also, the D_80327054 = 0 store is `sb zero,(t9)` in target, ours uses v1 . Next step: try reordering the leading stores (put the 0x20/0x28/0x2C pointer stores before 0x18/0x19/0x1B), or store `D_80327054 = 0` first, and check whether the 0x18/0x19/0x1B byte stores with the n local match the target ordering from the saved 370 candidate.",
   "by": "api-claude-haiku-5-5-20",
@@ -17791,14 +17782,6 @@
   "score_after": 7
  },
  {
-  "function": "func_802D6DC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked because this session is near its turn/context limit. No compile this claim. The saved best is the clean C at revision e3b01cce37a9a6568f34 (score ~1435 per the previous handoff; the 1305 variant uses the `int *h = &arg1` home hack). Untested next step: keep the clean version and find a way to spill arg0 as well as arg1 (target sw a0 0x18, sw a1 0x1c, sw ra 0x14) without the extra `void **h0 = &arg0` hack, e.g. by using arg0 after a call in the else branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796682232.381951,
-  "score_before": 985,
-  "score_after": 985
- },
- {
   "function": "func_802CA21C",
   "text": "Not matched. Saved best 370 (historical, from earlier session). Tried today: a local `s32 n = 8;` used for the 0x19 store and `n - 1` for the 0x32 store (rev 3e428a24654e9cd17584): still 510, no change, since IDO folds the constants back. Remaining diff: target computes `addiu $t1,$zero,8` and hoists all three `lui` address loads (D_8032700C, D_80327054, D_8032709C) to the top before the stores, and the 0x28 store uses t9 from the hoisted address. Our output materialises the constants later and reorders the lui's. Next step: try declaring the three address pointers as locals assigned at the top (e.g. s8 *p = &D_80327054; s32 *q = &D_8032700C; ...) with the 0x20/0x28/0x2C stores after, and check whether the loop's 4 lw of 0x28 are kept.",
   "by": "api-claude-haiku-5-5-20",
@@ -21526,14 +21509,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
  },
  {
-  "function": "func_802D6DC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session nearly out of turn allowance). No compile this claim. Inherit saved best (rev e3b01cce37a9a6568f34, score ~1435 clean C; 1305 with int *h=&arg1 home hack). Target is a 0x18-frame non-leaf spilling a0 and a1 to home slots (sw ra 0x14, a0 0x18, a1 0x1c). Next step: find a non-hack way to spill both a0 and a1, e.g. use arg1 after the call in the final expression.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696952.951443,
-  "score_before": 985,
-  "score_after": 985
- },
- {
   "function": "func_802E756C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session turn allowance nearly used). No compile this claim. Inherit saved best (score 430). Main mismatch per previous handoff: target uses addiu $a1,$zero,0 for the 0-arg fn-pointer calls at 0x54, ours emits move; and vtable 0x100 load regalloc (v1 vs v0). Next step: try an explicit local holding the literal 0 passed as the second argument, or reorder the two vtable loads.",
   "by": "api-claude-haiku-5-5-20",
@@ -22430,15 +22405,6 @@
   "score_before": 7,
   "score_after": 7,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
- },
- {
-  "function": "func_802D6DC4",
-  "text": "Not matched; saved best stays 985 (revision e6ae4198204230b8ec31, uses the `int *__repair_home1 = &arg1` home hack to force the a1 spill to 0x1c). Clean C without the hack (revision 799ecdb429f358c95180, with 2.0f+1.0f folded and `temp_v0 == 1/2/3` chain) scores 2030: frame and spill slots differ (target: sw ra 0x14, sw a0 0x18, sw a1 0x1c; we spill ra only), and the 1.0f/2.0f constants are loaded in a different order (target: mtc1 at,f0 for 2.0f, then 0x3F800000 into f2 for 1.0f, add.s f4=f0+f2). Next step: keep the hack version (985) and try to make a0 also spill to its home, e.g. by taking &arg0 the same way (`void **__repair_home0 = &arg0;` plus a use before the stores) and then drop the separate temp_v0 so the 1.0f+2.0f add is computed as f0+f2 in the target order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765302.4122748,
-  "score_before": 1305,
-  "score_after": 1305,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
  },
  {
   "function": "func_802E756C",
@@ -25671,15 +25637,6 @@
   "created_at": 1796776381.630392,
   "score_before": 7,
   "score_after": 7
- },
- {
-  "function": "func_802D6DC4",
-  "text": "Not matched. This session: clean C with separate `s32 temp_v0; void *a2 = arg0;` and no home hack compiles to 2770 (worse; prologue lacks sw ra/a0/a1 spills, uses v1 for the constant 1, and loads 2.0f/1.0f through separate mtc1s). try_local_repairs on saved best e6ae4198204230b8ec31 (6 trials: unused_parameter, int temp/s32 swap, u32 temp_v0, cast-store swap, temp=arg1 without home pointer, __else_if_read local) gave 985 (no change), 1145, 1260, so the saved best stays 985. Remaining gap: the target spills a0 to 0x18 and a1 to 0x1c as well as ra to 0x14, and reuses `or a2,a0` in the first branch delay slot. Next step: find a non-hack way to keep arg1 live until the sh store (so IDO spills it to 0x1c) and keep arg0 as a0 for the first branch and a2 copy for the rest; try arg1 declared as a local copy assigned before the first if, with arg0 copied into a second void* local declared after it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796776457.982,
-  "score_before": 1305,
-  "score_after": 985,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
  },
  {
   "function": "func_802CA21C",
@@ -33113,14 +33070,6 @@
   "score_after": 7
  },
  {
-  "function": "func_802D6DC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best stays 985 at e6ae4198204230b8ec31. Target prologue: addiu sp,-0x18; sw ra 0x14; sw a0 0x18; sw a1 0x1C; sh a1,0xE2(a0); lh v0; mtc1 a2->fa0; bne v0,1 -> .L802D6E1C; or a2,a0,zero (a2 copy of arg0 used only in the v0==2 / ==3 branches). Constants 2.0f and 1.0f are built with lui+mtc1 (not pool loads); 2.0f+1.0f is computed at runtime with add.s. The home-pointer hack is what forces the a1 spill; clean C gets sw ra only (score 2030/2770). Next step: try arg0 copied into a second void* local declared after temp (so IDO assigns a2 only on the else path) while keeping the __repair_home1 hack for the a1 spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802209.493943,
-  "score_before": 985,
-  "score_after": 985
- },
- {
   "function": "func_802E8138",
   "text": "Not matched. Best measured: score 922 at revision a18d87cc265268c85c3c (u8 return, guards as nested if with sb 0x7D1=0 and return 0; main path calls func_80302908 twice with a0 spilled). Target: andi v0,zero,0xff at top; beql t6(0x968),zero -> sb zero,0x7D1 in delay, return 0; bnel t7(0x7D1),zero -> same sb and return 0; main path sets v0 via andi t8,0xff. Tried a flat early-return rewrite (revision 7ff82e7b62ea): worse (1622), since IDO emits a reloaded lbu of 0x7D1 and a b to the common return. Next step: keep the 922 structure, and try to get the guard to compile as a single `||` condition (if (x968==0 || x7D1!=0) { sb 0x7D1=0; return 0; }) so the two guards share one delay-slot sb.",
   "by": "api-claude-haiku-5-5-20",
@@ -33380,14 +33329,6 @@
   "created_at": 1796803327.586863,
   "score_before": 7,
   "score_after": 7
- },
- {
-  "function": "func_802D6DC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile. Best stays 985 at e6ae4198204230b8ec31. Prologue differs: target spills ra/a0/a1 and uses a separate copy of arg0 in a2 for the v0==2/3 branches. Next step: write the function with arg0 kept in a2 copy only in the branches that use it, and judge the prologue with one compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803334.26433,
-  "score_before": 985,
-  "score_after": 985
  },
  {
   "function": "func_802CA21C",
@@ -33723,15 +33664,6 @@
   "score_before": 7,
   "score_after": 7,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
- },
- {
-  "function": "func_802D6DC4",
-  "text": "Not matched. Saved best remains 985 (rev e6ae4198204230b8ec31). Tried this session: (a) void **home0=&arg0 extra address-taken local: 4350 (worse). (b) clean C with no __repair hacks, arithmetic 2.0f+1.0f: 2030. (c) clean C with locals one=1.0f/two=2.0f so stores use fv0/fv1 and F0 = two+one stored last: 1780 (rev 64a43480e0840eed2db2), best structural base so far, but still lacks the target's frame: target spills a0 at 0x18 and a1 at 0x1C in the prologue and copies arg0 into a2 in the delay slot of the first bne (`or a2,a0,zero`), used by the v0==2/3 branches and the tail. (d) s8 *p = arg0 copy declared before the if: no effect (compiler folds it back to arg0). Remaining diffs: prologue spills, a2 copy, branch-2 uses D_80343468 via lui/lwc1 with separate addiu, v0==3 path uses lui 0x3F000000/mtc1 ft2 with nop. Next step: find C that forces arg0 and arg1 to stack homes at entry without the __repair_home address-taken trick (try a volatile-free dummy use of arg1 in the else-if chain, e.g. compare arg1 directly in branch 1 and keep the sh of the s16 value), then a2 copy via `s8 *p = arg0;` used only in else-branches.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804438.1609468,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
  },
  {
   "function": "func_802CA21C",
@@ -41432,15 +41364,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26cd76304241e437dbe1c295aa209b365616866a0ac0fa2a94318aef800320e2"
  },
  {
-  "function": "func_802D6DC4",
-  "text": "Saved best stays 985 (rev e6ae4198204230b8ec31). Clean rewrite without __repair hacks (if/else-if chain, 2.0f+1.0f) scored 2030: target has a frame with sw ra/a0/a1 spills at 0x14/0x18/0x1c and a separate arg copy for the v0==2/3 branches; the target also computes 1.0f into $f0 before 2.0f into $f2 for the F0 store. Next step: start from the saved 985 C (get_candidate saved_best), keep the __repair_home1 prologue, and try the arg0-copy-in-a2 idea only in the branches that store to arg0 (prologue spills ra/a0/a1).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827527.491044,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
- },
- {
   "function": "func_802CA21C",
   "text": "Saved best 370 (get_candidate saved_best); the rewrite with indexed stores scored 1375 (rev c395662bb2c288e3c14c), worse. Target hoists the three lui address loads (D_8032700C, D_80327054, D_8032709C) and computes n=8 in t1 first (addiu t1,zero,8, then sb t1 at 0x19), and t2=t1-1 for the 0x32 store. Next step: from the 370/510 candidate, declare the three address pointers as locals before any stores and use a local `s32 n = 8;` for both the 0x19 store and the n-1 store.",
   "by": "api-claude-haiku-5-5-20",
@@ -43543,14 +43466,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
  },
  {
-  "function": "func_802D6DC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used). Saved best 985 at rev e6ae4198204230b8ec31 stands; clean rewrites score 1780-2030 and a void **home0 extra local scores 4350. Next step: start from saved_best 985 and keep the __repair_home1 hack, then fix the frame (sw ra/a0/a1 at 0x14/0x18/0x1c) before the F0/F4 stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832880.201589,
-  "score_before": 985,
-  "score_after": 985
- },
- {
   "function": "func_802CA21C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used). Saved best 510 stands (370 at saved_best revision; recover with get_candidate base=saved_best). Indexed-store rewrite scored 1375. Next step: from the 510 candidate, keep the three lui address locals and make the 0x19 store use a local n=8 declared before the stores, so the target's addiu t1,zero,8 is hoisted.",
   "by": "api-claude-haiku-5-5-20",
@@ -43928,14 +43843,6 @@
   "created_at": 1796833984.653903,
   "score_before": 7,
   "score_after": 7
- },
- {
-  "function": "func_802D6DC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Reviewed saved_best 985 at rev e6ae4198204230b8ec31 (contains __repair_home1 hack). Target: frame with ra/a0/a1 spills at 0x14/0x18/0x1c; the 1.0f constant is loaded into $fv1 and 2.0f into $fv0 before the F0 add.s store; v0==2 branch uses D_80343468 directly; v0==3 stores 0.5f into F8. Next step: from saved 985, remove the __repair_home1 hack and rebuild the v0==1 branch so that 2.0f+1.0f is computed via a local f32 temp, then check frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833992.120211,
-  "score_before": 985,
-  "score_after": 985
  },
  {
   "function": "func_802CA21C",
@@ -79358,14 +79265,6 @@
   "score_after": 200
  },
  {
-  "function": "func_802D6DC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly used). Saved best 985 at rev e6ae4198204230b8ec31 (uses a __repair_home1 hack); clean rewrites score 1780-2030. Next step: from saved best 985, fix the frame (ra/a0/a1 spills at 0x14/0x18/0x1c) and the 1.0f/2.0f constant loads into $fv1/$fv0 before the F0 add.s store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074715.625109,
-  "score_before": 985,
-  "score_after": 985
- },
- {
   "function": "func_802CA21C",
   "text": "Not matched. Best 370 (saved_best, a permuter result). Current source (rev 810699d2cc6e6ed43311) scores 510. Remaining diff: target keeps constant 8 in a register (addiu $t1,$zero,8, used for sb 0x19 and then addiu $t2,$t1,-1 for the 0x32 store), but IDO constant-folds a local n=8, so the 0x32 store becomes addiu $t0,$zero,7. Tried: n=(s32)arg0*0+8 (520), D_80327054=0 duplicate (510), extra unused local (510). Target also schedules the lui for D_8032700C first, then D_80327054, then D_8032709C. Next step: keep the 8 live across the address setup, e.g. write 0x19 and 0x32 from a value that IDO cannot fold (for example, read n from a global/struct field the target actually loads, or reorder so n is first used after the lui block), and check the register order (t8=&D_8032700C, t9=&D_80327054, t0=&D_8032709C).",
   "by": "api-claude-haiku-5-5-20",
@@ -83529,15 +83428,6 @@
   "score_after": 200
  },
  {
-  "function": "func_802D6DC4",
-  "text": "Not matched. Saved best 985 (rev e6ae4198204230b8ec31, uses __repair_home1 hack). Clean rewrite (ec9a37e6, if-else chain on s16 0xE2 with fv/one locals) scores 1670: missing the frame (target has sw ra/a0/a1 spills at 0x14/0x18/0x1c, frame 0x18, a1 spilled as home), 'or a2,a0,zero' move, and 2.0f/1.0f constants in fv1/fv0 before the add. Target also loads D_80343468 via lui/lwc1 and branches to a shared tail (.L802D6E6C). Next step: keep the spill-forcing home for arg0 and arg1 (e.g. take &arg0/&arg1 as in the saved best, but without the stray store), then restructure so the arg0 copy goes into a2 (a2 = arg0 used for the v0!=1 branch stores), and compare the 2.0f/1.0f constant placement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081442.0151072,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
- },
- {
   "function": "func_8030361C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still saved best 5 (rev 313f04ebe155d36190be). This session judged without gain: s32 arg1 signature (105), u8 t=arg1 temp (30-105), s32 t=arg1&0xFF store+diff (30), inline (arg1&0xFF) store and diff (30). Only remaining row: target 'sb $t6,4($a0)' stores the andi'd value; ours 'sb $a1'. Next step: a store-only cast that IDO keeps as an andi, e.g. `*(u8 *)((u8 *)arg0 + 4) = (u8)(arg1 & 0xFF)` with the diff computed from the stored byte re-read, or compile_patch on the current best trying a volatile-free u8 temp declared AFTER the diff line.",
   "by": "api-claude-haiku-5-5-20",
@@ -84021,14 +83911,6 @@
   "created_at": 1797082454.923344,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_802D6DC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for turn allowance. Saved best 985 at rev e6ae4198204230b8ec31 (uses a __repair_home1 hack); clean rewrites score 1670-2030. Next step: from saved best 985, fix the frame (ra/a0/a1 spills at 0x14/0x18/0x1c) and the 1.0f/2.0f constant loads into $fv1/$fv0 before the F0 add.s store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082463.104022,
-  "score_before": 985,
-  "score_after": 985
  },
  {
   "function": "func_802CA21C",
@@ -100458,5 +100340,141 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:476c98ccc5205e69687c4e19cc0e860e7dadc75aac99b3dc8b93727000e7b097"
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "Not matched. Clean C (no repair hacks) reaches score ~1435 (rev e3b01cce37a9a6568f34, locals two/one/sum for 2.0f/1.0f). Target is a 0x18-frame non-leaf: sw ra 0x14, sw a0 0x18, sw a1 0x1c (home slots), so args a0 and a1 are spilled; the clean C spills only ra. Findings: (1) `int *h = &arg1` hack forces the a1 spill (score 1305) but loses a0 spill; (2) `void **h0=&arg0` as well makes the function reload arg0 from the stack for every store (score 4945, bad). (3) Using a plain `2.0f + 1.0f` literal gets constant-folded to 3.0f (lui 0x4040); target computes add.s of fv0=2.0 and fv1=1.0 at run time, so the sum must come from separate f32 variables (two/one/sum) - this part works. (4) Target uses a2 as the arg0 copy: `or $a2,$a0` in the bne delay slot of the temp==1 test, and stores branch-2 fields through a2 (a2 reloaded from 0x18(sp) after the call). (5) try_local_repairs families: u16 temp (1950), declaration tweaks: no gain. Next step: find a source shape that keeps a0 live across the call through a stack home (e.g. arg0 used after func call in the target's `lw $a2,0x18($sp); sw $v0,0xDC($a2)`) without making every store reload from the stack; try a `void *p = arg0` copy made after the sh and used only in the second branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796609041.909178,
+  "score_before": 2685,
+  "score_after": 1305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked because this session is near its turn/context limit. No compile this claim. The saved best is the clean C at revision e3b01cce37a9a6568f34 (score ~1435 per the previous handoff; the 1305 variant uses the `int *h = &arg1` home hack). Untested next step: keep the clean version and find a way to spill arg0 as well as arg1 (target sw a0 0x18, sw a1 0x1c, sw ra 0x14) without the extra `void **h0 = &arg0` hack, e.g. by using arg0 after a call in the else branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796682232.381951,
+  "score_before": 985,
+  "score_after": 985
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session nearly out of turn allowance). No compile this claim. Inherit saved best (rev e3b01cce37a9a6568f34, score ~1435 clean C; 1305 with int *h=&arg1 home hack). Target is a 0x18-frame non-leaf spilling a0 and a1 to home slots (sw ra 0x14, a0 0x18, a1 0x1c). Next step: find a non-hack way to spill both a0 and a1, e.g. use arg1 after the call in the final expression.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696952.951443,
+  "score_before": 985,
+  "score_after": 985
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "Not matched; saved best stays 985 (revision e6ae4198204230b8ec31, uses the `int *__repair_home1 = &arg1` home hack to force the a1 spill to 0x1c). Clean C without the hack (revision 799ecdb429f358c95180, with 2.0f+1.0f folded and `temp_v0 == 1/2/3` chain) scores 2030: frame and spill slots differ (target: sw ra 0x14, sw a0 0x18, sw a1 0x1c; we spill ra only), and the 1.0f/2.0f constants are loaded in a different order (target: mtc1 at,f0 for 2.0f, then 0x3F800000 into f2 for 1.0f, add.s f4=f0+f2). Next step: keep the hack version (985) and try to make a0 also spill to its home, e.g. by taking &arg0 the same way (`void **__repair_home0 = &arg0;` plus a use before the stores) and then drop the separate temp_v0 so the 1.0f+2.0f add is computed as f0+f2 in the target order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765302.4122748,
+  "score_before": 1305,
+  "score_after": 1305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "Not matched. This session: clean C with separate `s32 temp_v0; void *a2 = arg0;` and no home hack compiles to 2770 (worse; prologue lacks sw ra/a0/a1 spills, uses v1 for the constant 1, and loads 2.0f/1.0f through separate mtc1s). try_local_repairs on saved best e6ae4198204230b8ec31 (6 trials: unused_parameter, int temp/s32 swap, u32 temp_v0, cast-store swap, temp=arg1 without home pointer, __else_if_read local) gave 985 (no change), 1145, 1260, so the saved best stays 985. Remaining gap: the target spills a0 to 0x18 and a1 to 0x1c as well as ra to 0x14, and reuses `or a2,a0` in the first branch delay slot. Next step: find a non-hack way to keep arg1 live until the sh store (so IDO spills it to 0x1c) and keep arg0 as a0 for the first branch and a2 copy for the rest; try arg1 declared as a local copy assigned before the first if, with arg0 copied into a second void* local declared after it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776457.982,
+  "score_before": 1305,
+  "score_after": 985,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best stays 985 at e6ae4198204230b8ec31. Target prologue: addiu sp,-0x18; sw ra 0x14; sw a0 0x18; sw a1 0x1C; sh a1,0xE2(a0); lh v0; mtc1 a2->fa0; bne v0,1 -> .L802D6E1C; or a2,a0,zero (a2 copy of arg0 used only in the v0==2 / ==3 branches). Constants 2.0f and 1.0f are built with lui+mtc1 (not pool loads); 2.0f+1.0f is computed at runtime with add.s. The home-pointer hack is what forces the a1 spill; clean C gets sw ra only (score 2030/2770). Next step: try arg0 copied into a second void* local declared after temp (so IDO assigns a2 only on the else path) while keeping the __repair_home1 hack for the a1 spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802209.493943,
+  "score_before": 985,
+  "score_after": 985
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile. Best stays 985 at e6ae4198204230b8ec31. Prologue differs: target spills ra/a0/a1 and uses a separate copy of arg0 in a2 for the v0==2/3 branches. Next step: write the function with arg0 kept in a2 copy only in the branches that use it, and judge the prologue with one compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803334.26433,
+  "score_before": 985,
+  "score_after": 985
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "Not matched. Saved best remains 985 (rev e6ae4198204230b8ec31). Tried this session: (a) void **home0=&arg0 extra address-taken local: 4350 (worse). (b) clean C with no __repair hacks, arithmetic 2.0f+1.0f: 2030. (c) clean C with locals one=1.0f/two=2.0f so stores use fv0/fv1 and F0 = two+one stored last: 1780 (rev 64a43480e0840eed2db2), best structural base so far, but still lacks the target's frame: target spills a0 at 0x18 and a1 at 0x1C in the prologue and copies arg0 into a2 in the delay slot of the first bne (`or a2,a0,zero`), used by the v0==2/3 branches and the tail. (d) s8 *p = arg0 copy declared before the if: no effect (compiler folds it back to arg0). Remaining diffs: prologue spills, a2 copy, branch-2 uses D_80343468 via lui/lwc1 with separate addiu, v0==3 path uses lui 0x3F000000/mtc1 ft2 with nop. Next step: find C that forces arg0 and arg1 to stack homes at entry without the __repair_home address-taken trick (try a volatile-free dummy use of arg1 in the else-if chain, e.g. compare arg1 directly in branch 1 and keep the sh of the s16 value), then a2 copy via `s8 *p = arg0;` used only in else-branches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804438.1609468,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "Saved best stays 985 (rev e6ae4198204230b8ec31). Clean rewrite without __repair hacks (if/else-if chain, 2.0f+1.0f) scored 2030: target has a frame with sw ra/a0/a1 spills at 0x14/0x18/0x1c and a separate arg copy for the v0==2/3 branches; the target also computes 1.0f into $f0 before 2.0f into $f2 for the F0 store. Next step: start from the saved 985 C (get_candidate saved_best), keep the __repair_home1 prologue, and try the arg0-copy-in-a2 idea only in the branches that store to arg0 (prologue spills ra/a0/a1).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827527.491044,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used). Saved best 985 at rev e6ae4198204230b8ec31 stands; clean rewrites score 1780-2030 and a void **home0 extra local scores 4350. Next step: start from saved_best 985 and keep the __repair_home1 hack, then fix the frame (sw ra/a0/a1 at 0x14/0x18/0x1c) before the F0/F4 stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832880.201589,
+  "score_before": 985,
+  "score_after": 985
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Reviewed saved_best 985 at rev e6ae4198204230b8ec31 (contains __repair_home1 hack). Target: frame with ra/a0/a1 spills at 0x14/0x18/0x1c; the 1.0f constant is loaded into $fv1 and 2.0f into $fv0 before the F0 add.s store; v0==2 branch uses D_80343468 directly; v0==3 stores 0.5f into F8. Next step: from saved 985, remove the __repair_home1 hack and rebuild the v0==1 branch so that 2.0f+1.0f is computed via a local f32 temp, then check frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833992.120211,
+  "score_before": 985,
+  "score_after": 985
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly used). Saved best 985 at rev e6ae4198204230b8ec31 (uses a __repair_home1 hack); clean rewrites score 1780-2030. Next step: from saved best 985, fix the frame (ra/a0/a1 spills at 0x14/0x18/0x1c) and the 1.0f/2.0f constant loads into $fv1/$fv0 before the F0 add.s store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074715.625109,
+  "score_before": 985,
+  "score_after": 985
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "Not matched. Saved best 985 (rev e6ae4198204230b8ec31, uses __repair_home1 hack). Clean rewrite (ec9a37e6, if-else chain on s16 0xE2 with fv/one locals) scores 1670: missing the frame (target has sw ra/a0/a1 spills at 0x14/0x18/0x1c, frame 0x18, a1 spilled as home), 'or a2,a0,zero' move, and 2.0f/1.0f constants in fv1/fv0 before the add. Target also loads D_80343468 via lui/lwc1 and branches to a shared tail (.L802D6E6C). Next step: keep the spill-forcing home for arg0 and arg1 (e.g. take &arg0/&arg1 as in the saved best, but without the stray store), then restructure so the arg0 copy goes into a2 (a2 = arg0 used for the v0!=1 branch stores), and compare the 2.0f/1.0f constant placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081442.0151072,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for turn allowance. Saved best 985 at rev e6ae4198204230b8ec31 (uses a __repair_home1 hack); clean rewrites score 1670-2030. Next step: from saved best 985, fix the frame (ra/a0/a1 spills at 0x14/0x18/0x1c) and the 1.0f/2.0f constant loads into $fv1/$fv0 before the F0 add.s store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082463.104022,
+  "score_before": 985,
+  "score_after": 985
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "Best 300 (rev 5febaa12d3aa23917ae6, 94.5%). Key facts: arg1 must be `u16 arg1` (sh stores it; mine as s32 added sll/sra and scored 1115); arg2 is f32 in a2 (mtc1 a2->fa0), arg3 int in a3; v is s32 read back via lh from 0xE2; v==1 loads 2.0f/1.0f into fv0/fv1 then add.s to F0; v==3 stores 0.5f via direct mtc1 from $at; tail calls func_802AEDD4(D_803278B4, 1) and stores v0 to 0xDC. Remaining diff: v==2 block. Target order: lui at D_80343468; lwc1 D; lui at 0x3f80; mtc1 -> f2; stores EC/E8/E4 then F4 (D), F8 (1.0), then F0 = D+1.0. Mine always loads the 1.0 constant first (before D) and uses bnel vs bne. Tried: moving `one`/`sum` statements, `d` first, and 1.0 inlined: all 300. Next step: force D load before the 1.0 constant (e.g. put a volatile-free use of D before the EC store, or write `sum = d + 1.0f` with `one` declared only in the v==1 block); also check the prologue spill order (target sw ra 0x14, a0 0x18, a1 0x1c).",
+  "by": "claude-haiku-60",
+  "created_at": 1797183117.192814,
+  "score_before": 985,
+  "score_after": 300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
+ },
+ {
+  "function": "func_802D6DC4",
+  "text": "Best stays 300 (rev 5febaa12d3aa23917ae6). This round: also tried putting `one = 1.0f` and the 0xF8 store before the 0xF4 store, with `d + one` in the 0xF0 store (rev 40fa26e60d41d7b93ddd): still 300, no change in the diff. Both forms leave the 1.0f lui/mtc1 ahead of the D_80343468 lui in the v==2 arm. Next step: keep the v==2 arm as the target orders it (global load first, then the constant), and try writing the 1.0f constant as a separate local assigned after the 0xF4 store inside a block, or check whether the constant is shared with the v==1 arm; untested.",
+  "by": "claude-haiku-61",
+  "created_at": 1797185807.30449,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
  }
 ]
