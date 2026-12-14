@@ -11903,14 +11903,6 @@
   "score_after": 2457
  },
  {
-  "function": "func_802AC678",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on (session stopping for context budget). The machine draft references D_803265B4 and D_803265B0 as extern char arrays which are undefined in the default profile compile; declare them in the header before judging. Local sp48[0x4C] looks like a matrix plus padding; check the frame against the target before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657949.840987,
-  "score_before": 1749,
-  "score_after": 1749
- },
- {
   "function": "func_80298AB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on (session stopping for context budget). The m2c draft does not compile: it passes a double constant as a pointer (func_80231A24 calls with 5.367157323e-315 and (f64)&D_80324290 casts), and it uses M2C_BITS_F32 bit-casts. Rewrite those calls with the real f32/f64 arguments from the target first. The stack frame (0xF0 with spBC/sp88..sp48 locals) is untested.",
   "by": "api-claude-haiku-5-5-20",
@@ -29255,14 +29247,6 @@
   "score_after": 1325
  },
  {
-  "function": "func_802AC678",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked for turn budget. The draft needs extern char D_803265B0[] and D_803265B4[] declared in the source (they are in the header only in the saved best). Known issues: sp48[0x4C] local is a matrix plus padding, and the frame should be checked against the target before tuning registers. Next step: compile once with the two externs added, then compare the frame size with the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795276.0219252,
-  "score_before": 1324,
-  "score_after": 1324
- },
- {
   "function": "func_80298AB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked for turn budget. The m2c draft does not compile. It passes double constants as pointers (func_80231A24 calls with 5.367157323e-315 and (f64)&D_80324290), uses M2C_BITS_F32 bit-casts, and reads spF0 uninitialised. Next step: rewrite the func_80231A24 calls with the real f32/f64 arguments from the target assembly, then fix the spF0 use and the 0xF0 frame before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -37560,14 +37544,6 @@
   "created_at": 1796820520.850989,
   "score_before": 1325,
   "score_after": 1325
- },
- {
-  "function": "func_802AC678",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end. The machine draft needs extern char D_803265B0[] and D_803265B4[] declared in the source. The sp48[0x4C] local is a matrix plus padding; check the frame against the target before tuning registers. Next step: add the externs, compile once, then compare the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820526.456296,
-  "score_before": 1324,
-  "score_after": 1324
  },
  {
   "function": "func_80298AB0",
@@ -47738,15 +47714,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
  },
  {
-  "function": "func_802AC678",
-  "text": "Draft compiles now (externs D_803265B0/B4 are in the source). Best this session 1339 at revision 54e6bbacd798b4181b14 (saved best 1324 is from older source; check it). Found: func_80221F44 prototype (s32,s32,f32,f32) and calls func_80221F44(0,0,0.0f,255.0f) match the target's arg passing for the two calls (the target passes 0.0 via mtc1 $zero,$f12 / mfc1 $a2 / mov.s $f14). Remaining diffs: our 0.0f is loaded as addiu $a2,$zero,0 instead of the mtc1/mfc1/mov.s round-trip (try a f32 local zero, e.g. f32 z = 0.0f; passing z); the lw of arg0 uses $v1 where target uses $v0 (register choice); sp34 sits at 0x30 vs target 0x34 (stack layout, try declaring sp34 before sp40/sp48 or changing sp48 size). Next step: try `f32 z = 0.0f;` local for the 3rd arg and reorder locals sp34/sp40/sp48.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848519.272524,
-  "score_before": 1324,
-  "score_after": 1324,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7991e6029427a69c325b3f33c60f3ab17c0be77e985e87a40819d76757b3231b"
- },
- {
   "function": "func_80298AB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly spent. Draft does not compile: func_80231A24 calls pass double constants as pointers and M2C_BITS_F32 casts; spF0 read uninitialised. Next step: rewrite the func_80231A24 calls with real f32 args from the target assembly, compile once, then fix the stack frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -52488,14 +52455,6 @@
   "score_after": 901
  },
  {
-  "function": "func_802AC678",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; released to end the session within the context budget. Inherited best 1339 (rev 54e6bbacd798b4181b14). Draft needs externs D_803265B0/B4 (already in the candidate source). Next step: compile the best revision once, then check the frame: sp48[0x4C] matrix + sp94/sp34/sp40 locals against the target's frame size, and the func_80221F44(0,0,0.0f,255.0f) float-argument passing noted in the handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864201.783112,
-  "score_before": 1324,
-  "score_after": 1324
- },
- {
   "function": "func_80298AB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released at the end of this session's context budget. The m2c draft does not compile: func_80231A24 is called with double constants passed as pointers (5.367157323e-315 and (f64)&D_80324290) and with M2C_BITS_F32 casts; spF0 is read uninitialised (sp vs spF0 frame slot). Next step: rewrite the func_80231A24 calls with the real f32/f64 arguments taken from the target assembly, compile once, then fix the frame (sp48..sp88 locals, spBC) against the target's frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -56670,14 +56629,6 @@
   "score_after": 901
  },
  {
-  "function": "func_802AC678",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Inherited best is 1339 (revision 54e6bbacd798b4181b14; saved best 1324 is older). Known points: the draft's externs D_803265B0/B4 are declared but the judge reported them undefined on the inherited revision, so check that they are in the header. func_80221F44(0,0,0.0f,255.0f) matches the target's argument passing for the two calls. Next step: compile revision 54e6bbacd798b4181b14 once, then check the frame size (sp48[0x4C] matrix plus sp94/sp34/sp40) against the target before editing registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875543.009057,
-  "score_before": 1324,
-  "score_after": 1324
- },
- {
   "function": "func_80298AB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. The m2c draft does not compile: func_80231A24 is called with double constants passed as pointers (5.367157323e-315 and (f64)&D_80324290) plus M2C_BITS_F32 casts, and spF0 is read uninitialised (the frame slot it should be is unknown). Next step: rewrite the func_80231A24 calls with real f32 arguments taken from the target assembly, make spF0 a real local, compile once, then fix the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -59330,14 +59281,6 @@
   "score_after": 901
  },
  {
-  "function": "func_802AC678",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: no compile, ending for session budget. Inherited best 1339 (rev 54e6bbacd798b4181b14). Next step: compile that revision once, then compare the frame against the target (sp48[0x4C] matrix plus sp94/sp34/sp40 locals), and check that D_803265B0/B4 are declared in the header.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796957249.683133,
-  "score_before": 1324,
-  "score_after": 1324
- },
- {
   "function": "func_802FEF48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: no compile, ending on session budget. Start from saved best rev ec6e9d70f394348f18d4 (5962); the raw-offset rewrite scored 15411 (worse). Key lead: accesses at offsets >= 0x8000 are biased by `addiu $t6,$a0,0x7fff` in the target, so the arg0 struct may need a split pointer or corrected offsets. Next step: check the lwc1 at -0x64f8($at) vs the draft's 0x1b08($s0) residual and test a split-pointer form for the high offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -59654,14 +59597,6 @@
   "score_after": 901
  },
  {
-  "function": "func_802AC678",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile. Inherited best 1339 (rev 54e6bbacd798b4181b14; saved best 1324 is older). Next step: compile that revision once, check the frame against target (sp48[0x4C] matrix plus sp94/sp34/sp40 locals), and confirm D_803265B0/B4 are declared in the header (judge reported them undefined on the inherited revision).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796958420.891186,
-  "score_before": 1324,
-  "score_after": 1324
- },
- {
   "function": "func_802927D8",
   "text": "Rewrote from assembly. Best candidate c09485ba05cb0eab97d4 scores 826 (from 2665). Structure matches: 2 loops over arg0 pointer table (+0x2A4/+0x2B8 and +0x28C/+0x298, 5 and 3 iterations), func_80316B10 called with int literal bit patterns 0x40A00000 / 0x40400000 and f32 args, final -0x4C clamp block. Remaining: frame is 0x128 vs target 0x120 - the two local char arrays are placed the wrong way round (target: sp80 at 0x80, spC8 at 0xC8, ret at 0x10C; ours puts spC8 at 0x9c and sp80 at 0xe0). Declaration reorders and s32 arrays did not change the frame. Also 'ret = 0' initialiser (target stores 0 to 0x10C at entry) was removed to reach 826; restoring it gives 926 and must be re-placed for correct semantics (ret should be 0 on the fall-through path). Also loop-2 bound 0xC is hoisted into s3 as lui 0x4040 in ours; target keeps addiu s3,zero,0xC inside the loop. Next step: find a declaration/initialisation order that puts ret at 0x10C with arrays at 0x80/0xC8 (try ret declared first and initialised at top with 'ret = 0;' before the id load), then fix the loop-2 constant hoisting by writing the 0x40400000 call literal as a separate statement.",
   "by": "api-claude-haiku-5-5-20",
@@ -59920,14 +59855,6 @@
   "created_at": 1796959381.09283,
   "score_before": 901,
   "score_after": 901
- },
- {
-  "function": "func_802AC678",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort budget; no compile this claim. Inherited best 1339 (rev 54e6bbacd798b4181b14); the saved best 1324 is older. Next step: compile rev 54e6bbacd798b4181b14 once, compare the frame with the target (sp48[0x4C] matrix plus sp94/sp34/sp40 locals), and check that D_803265B0/B4 are declared in the header (the judge reported them undefined).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796959396.457667,
-  "score_before": 1324,
-  "score_after": 1324
  },
  {
   "function": "func_80217940",
@@ -64300,14 +64227,6 @@
   "created_at": 1797013154.5075881,
   "score_before": 901,
   "score_after": 901
- },
- {
-  "function": "func_802AC678",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session effort budget nearly used; no compile). Next step: compile rev 54e6bbacd798b4181b14 once (inherited best 1339; saved best 1324 is older), compare the frame with the target (sp48[0x4C] matrix plus sp94/sp34/sp40 locals), and confirm D_803265B0/B4 are declared in the header (the judge reported them undefined).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013164.547638,
-  "score_before": 1324,
-  "score_after": 1324
  },
  {
   "function": "func_802171F0",
@@ -69705,14 +69624,6 @@
   "score_after": 901
  },
  {
-  "function": "func_802AC678",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: low effort budget; no compile this claim. Inherited best 1339 (rev 54e6bbacd798b4181b14; saved best 1324 is older). Declarations in the inherited C are incomplete: the judge reported D_803265B0/D_803265B4 as undefined, so add `extern char D_803265B0[], D_803265B4[];` to the shared header or the file before judging. Frame: target matrix sp48[0x4C] plus sp94/sp34/sp40 locals; the candidate's stack is not yet compared. Next step: compile rev 54e6bbacd798b4181b14 once, then read the first stack row with last_diff and fix the sp40/sp34 order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033275.775223,
-  "score_before": 1324,
-  "score_after": 1324
- },
- {
   "function": "func_802171F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: low effort budget; no compile this claim. The m2c draft above is not usable as-is (__repair_ artifacts, goto structure). Start from get_candidate(base=\"saved_best\") (recorded 11745). Target facts from the previous handoff: frame 0x100; args arg0..arg5 spill to 0x100..0x10C; arg6 (u16*) is a stack argument. Next step: compile the saved best once, then compare the frame with the target before touching the loop body.",
   "by": "api-claude-haiku-5-5-20",
@@ -72763,14 +72674,6 @@
   "created_at": 1797041220.899647,
   "score_before": 901,
   "score_after": 901
- },
- {
-  "function": "func_802AC678",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (low effort budget, no compile). Saved best 1324 (older); inherited best 1339 (rev 54e6bbacd798b4181b14). Declarations are incomplete: the judge reports D_803265B0 and D_803265B4 undefined even though the C declares them, so check the shared header for a duplicate or conflicting declaration. The frame needs the 0x4C sp48 matrix plus sp94/sp34/sp40 locals. Next step: compile rev 54e6bbacd798b4181b14 once, fix the extern declarations, then compare the frame with the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041226.0578282,
-  "score_before": 1324,
-  "score_after": 1324
  },
  {
   "function": "func_802171F0",
@@ -100923,5 +100826,102 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
+ },
+ {
+  "function": "func_802AC678",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on (session stopping for context budget). The machine draft references D_803265B4 and D_803265B0 as extern char arrays which are undefined in the default profile compile; declare them in the header before judging. Local sp48[0x4C] looks like a matrix plus padding; check the frame against the target before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657949.840987,
+  "score_before": 1749,
+  "score_after": 1749
+ },
+ {
+  "function": "func_802AC678",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked for turn budget. The draft needs extern char D_803265B0[] and D_803265B4[] declared in the source (they are in the header only in the saved best). Known issues: sp48[0x4C] local is a matrix plus padding, and the frame should be checked against the target before tuning registers. Next step: compile once with the two externs added, then compare the frame size with the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795276.0219252,
+  "score_before": 1324,
+  "score_after": 1324
+ },
+ {
+  "function": "func_802AC678",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end. The machine draft needs extern char D_803265B0[] and D_803265B4[] declared in the source. The sp48[0x4C] local is a matrix plus padding; check the frame against the target before tuning registers. Next step: add the externs, compile once, then compare the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820526.456296,
+  "score_before": 1324,
+  "score_after": 1324
+ },
+ {
+  "function": "func_802AC678",
+  "text": "Draft compiles now (externs D_803265B0/B4 are in the source). Best this session 1339 at revision 54e6bbacd798b4181b14 (saved best 1324 is from older source; check it). Found: func_80221F44 prototype (s32,s32,f32,f32) and calls func_80221F44(0,0,0.0f,255.0f) match the target's arg passing for the two calls (the target passes 0.0 via mtc1 $zero,$f12 / mfc1 $a2 / mov.s $f14). Remaining diffs: our 0.0f is loaded as addiu $a2,$zero,0 instead of the mtc1/mfc1/mov.s round-trip (try a f32 local zero, e.g. f32 z = 0.0f; passing z); the lw of arg0 uses $v1 where target uses $v0 (register choice); sp34 sits at 0x30 vs target 0x34 (stack layout, try declaring sp34 before sp40/sp48 or changing sp48 size). Next step: try `f32 z = 0.0f;` local for the 3rd arg and reorder locals sp34/sp40/sp48.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848519.272524,
+  "score_before": 1324,
+  "score_after": 1324,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7991e6029427a69c325b3f33c60f3ab17c0be77e985e87a40819d76757b3231b"
+ },
+ {
+  "function": "func_802AC678",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; released to end the session within the context budget. Inherited best 1339 (rev 54e6bbacd798b4181b14). Draft needs externs D_803265B0/B4 (already in the candidate source). Next step: compile the best revision once, then check the frame: sp48[0x4C] matrix + sp94/sp34/sp40 locals against the target's frame size, and the func_80221F44(0,0,0.0f,255.0f) float-argument passing noted in the handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864201.783112,
+  "score_before": 1324,
+  "score_after": 1324
+ },
+ {
+  "function": "func_802AC678",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Inherited best is 1339 (revision 54e6bbacd798b4181b14; saved best 1324 is older). Known points: the draft's externs D_803265B0/B4 are declared but the judge reported them undefined on the inherited revision, so check that they are in the header. func_80221F44(0,0,0.0f,255.0f) matches the target's argument passing for the two calls. Next step: compile revision 54e6bbacd798b4181b14 once, then check the frame size (sp48[0x4C] matrix plus sp94/sp34/sp40) against the target before editing registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875543.009057,
+  "score_before": 1324,
+  "score_after": 1324
+ },
+ {
+  "function": "func_802AC678",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: no compile, ending for session budget. Inherited best 1339 (rev 54e6bbacd798b4181b14). Next step: compile that revision once, then compare the frame against the target (sp48[0x4C] matrix plus sp94/sp34/sp40 locals), and check that D_803265B0/B4 are declared in the header.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796957249.683133,
+  "score_before": 1324,
+  "score_after": 1324
+ },
+ {
+  "function": "func_802AC678",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile. Inherited best 1339 (rev 54e6bbacd798b4181b14; saved best 1324 is older). Next step: compile that revision once, check the frame against target (sp48[0x4C] matrix plus sp94/sp34/sp40 locals), and confirm D_803265B0/B4 are declared in the header (judge reported them undefined on the inherited revision).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796958420.891186,
+  "score_before": 1324,
+  "score_after": 1324
+ },
+ {
+  "function": "func_802AC678",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort budget; no compile this claim. Inherited best 1339 (rev 54e6bbacd798b4181b14); the saved best 1324 is older. Next step: compile rev 54e6bbacd798b4181b14 once, compare the frame with the target (sp48[0x4C] matrix plus sp94/sp34/sp40 locals), and check that D_803265B0/B4 are declared in the header (the judge reported them undefined).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796959396.457667,
+  "score_before": 1324,
+  "score_after": 1324
+ },
+ {
+  "function": "func_802AC678",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session effort budget nearly used; no compile). Next step: compile rev 54e6bbacd798b4181b14 once (inherited best 1339; saved best 1324 is older), compare the frame with the target (sp48[0x4C] matrix plus sp94/sp34/sp40 locals), and confirm D_803265B0/B4 are declared in the header (the judge reported them undefined).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013164.547638,
+  "score_before": 1324,
+  "score_after": 1324
+ },
+ {
+  "function": "func_802AC678",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: low effort budget; no compile this claim. Inherited best 1339 (rev 54e6bbacd798b4181b14; saved best 1324 is older). Declarations in the inherited C are incomplete: the judge reported D_803265B0/D_803265B4 as undefined, so add `extern char D_803265B0[], D_803265B4[];` to the shared header or the file before judging. Frame: target matrix sp48[0x4C] plus sp94/sp34/sp40 locals; the candidate's stack is not yet compared. Next step: compile rev 54e6bbacd798b4181b14 once, then read the first stack row with last_diff and fix the sp40/sp34 order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033275.775223,
+  "score_before": 1324,
+  "score_after": 1324
+ },
+ {
+  "function": "func_802AC678",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (low effort budget, no compile). Saved best 1324 (older); inherited best 1339 (rev 54e6bbacd798b4181b14). Declarations are incomplete: the judge reports D_803265B0 and D_803265B4 undefined even though the C declares them, so check the shared header for a duplicate or conflicting declaration. The frame needs the 0x4C sp48 matrix plus sp94/sp34/sp40 locals. Next step: compile rev 54e6bbacd798b4181b14 once, fix the extern declarations, then compare the frame with the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041226.0578282,
+  "score_before": 1324,
+  "score_after": 1324
  }
 ]

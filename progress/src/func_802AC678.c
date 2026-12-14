@@ -1,3 +1,6 @@
+extern char D_803265B0[];
+extern char D_803265B4[];
+extern u8 D_8032AA80;
 s32 func_8021E66C();
 s32 update_rgba();
 s32 func_8021E87C();
@@ -8,7 +11,7 @@ s32 func_8021FB54();
 s32 func_8021FCD0();
 s32 func_8022149C();
 s32 func_80221B2C();
-s32 func_80221F44(s32, s32, s32, f32);
+s32 func_80221F44(f32, f32, f32, f32);
 s32 func_80222AE0();
 s32 func_802230E4();
 s32 func_8022331C();
@@ -20,9 +23,6 @@ s32 func_8023072C();
 f32 func_802AED64();
 s32 func_802CE2E0();
 s32 func_802CEE34();
-extern char D_803265B0[];
-extern char D_803265B4[];
-extern u8 D_8032AA80;
 void func_802AC678(void *arg0, u8 arg1)
 {
   s32 sp94;
@@ -31,7 +31,6 @@ void func_802AC678(void *arg0, u8 arg1)
   s32 sp40;
   if (D_8032AA80 == 0xC)
   {
-    s32 temp_a1;
     func_8022331C();
     func_8022A848(sp48, 16.0f, 304.0f, 16.0f, 224.0f);
     func_80221B2C(sp48);
@@ -79,13 +78,12 @@ void func_802AC678(void *arg0, u8 arg1)
           func_8021E87C(func_802CE2E0(&sp40, 0, 0x140), 0x72, &sp40);
         }
       }
-      temp_a1 = sp94 + 8;
+      sp34 = sp94 + 8;
       if (arg1 != 0)
       {
-        temp_a1 = sp94 - 8;
-        sp34 = temp_a1;
-        func_802CEE34(0, temp_a1, 0x89, sp94, 0, 0, 0, 0xFF);
-        func_802CEE34(0xB7, temp_a1, 0x140, sp94, 0, 0, 0, 0xFF);
+        sp34 = sp94 - 8;
+        func_802CEE34(0, sp34, 0x89, sp94, 0, 0, 0, 0xFF);
+        func_802CEE34(0xB7, sp34, 0x140, sp94, 0, 0, 0, 0xFF);
         func_80222AE0(0, 0x140, 0, 0xF0);
         func_80221F44(0, 0, 0, 255.0f);
         func_8021FB54(0, 0, 0x10, 0xF0);
@@ -94,9 +92,8 @@ void func_802AC678(void *arg0, u8 arg1)
       }
       else
       {
-        sp34 = temp_a1;
-        func_802CEE34(0, temp_a1, 0x89, sp94, 0, 0, 0, 0xFF);
-        func_802CEE34(0xB7, temp_a1, 0x140, sp94, 0, 0, 0, 0xFF);
+        func_802CEE34(0, sp34, 0x89, sp94, 0, 0, 0, 0xFF);
+        func_802CEE34(0xB7, sp34, 0x140, sp94, 0, 0, 0, 0xFF);
       }
       func_8021EC9C();
     }
@@ -111,4 +108,3 @@ void func_802AC678(void *arg0, u8 arg1)
   func_8021FB54(0x12F, 0, 0x140, 0xF0);
   func_8021FB54(0, 0xE2, 0x140, 0xF0);
 }
-
