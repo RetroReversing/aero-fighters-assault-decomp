@@ -9174,15 +9174,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057736d54bd87b265deb2d634955d39e8cb65cbd1be7a8073be4c57084a5ab2c"
  },
  {
-  "function": "func_8029E9BC",
-  "text": "Stalled. Best kept is the saved draft at 1490; my hand-typed C scores 2620 (worse). Target spills arg2 (f12) to 0x38($sp) and reloads it before each later call, with frame 0x30 and s0 at 0x18. Mine keeps arg2 live in callee-saved $f20 (sdc1 $f20 at 0x18), frame 0x40, so the spill/reload and frame size both differ. Tried: sp20/loop rewrite with while(1) and explicit j-loop, s32 cast on the float product (compile error). Next step: keep arg2 as a plain f32 parameter with no float reuse after the first call so IDO spills it to a stack slot, and make the frame-size/s0 slot match by adding an s32 pad local rather than changing the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796642586.128336,
-  "score_before": 1490,
-  "score_after": 1490,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a7ead9f1ab0af3ec6320bd070b98b4eca9624ee2d5ac4a087d7699358e883459"
- },
- {
   "function": "func_802975F0",
   "text": "Best so far 1265 (rev 6eee593bfe9303ccb096). Using arg0+0x44 directly in the three calls (no sp34 local) fixed the 0x50 frame; remaining diffs: spill is at 0x30 not 0x34 (target keeps a0+0x44 spill at 0x34 and a float spill is not wanted at 0x38). Clamp block: target is `if(f<0){v0=0}`, then `if(f<0) goto store0` with fv1=0.0 in $f2 via swc1 and `b .Ld8`; mine uses bc1fl + extra lwc1 reload of 0xA4 into f2. Tried: adding var_fv1=0.0f before var_v0 (1570, worse, reg $f12); sp34 local pointer + arg0+0x44 (1638/1453 earlier, frame 0x58). Next step: keep the 1265 source, try a sp34 pointer local declared as the FIRST local with only the 0x44 pointer (no other locals) to get spill at 0x34, and restructure clamp as if/else-if with explicit store of 0.0f.",
   "by": "api-claude-haiku-5-5-20",
@@ -21249,14 +21240,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057736d54bd87b265deb2d634955d39e8cb65cbd1be7a8073be4c57084a5ab2c"
  },
  {
-  "function": "func_8029E9BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing unchanged to stop here. Current best draft is m2c-style with repair hacks (score ~1490 per prior handoff). Next step: rewrite cleanly from the target: spill arg2 (f12) to 0x38($sp) and reload before each call, frame 0x30, s0 saved at 0x18; drop the __repair_loop_weight / do-while(0) scaffolding and the var_v1 loop hack, and write the 3-iteration loop as a plain for loop over f32 at +0x2F0/+0x308 offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693635.7821288,
-  "score_before": 19,
-  "score_after": 19
- },
- {
   "function": "func_802975F0",
   "text": "Not matched. Findings this session: (1) The target's spill slot for arg0+0x44 is at 0x34($sp); sp34 is needed as a local `void *sp34 = arg0 + 0x44;` to get it there, and sp4C/sp48/sp44 must be declared in order sp4C, sp48, sp44 to match `addiu a1,$sp,0x4c / a2 0x48 / a3 0x44`. (2) Adding the sp34 local together with the v0/t temps gave frame 0x58 (score 516, wrong frame). Dropping the temps (rev 777d0e6ec359) gives frame 0x50, but the score is 965 because the sb-0xA8 value goes in $t1 and uses bc1fl, not the target's `addiu v0,zero,1; bc1f; move v0,zero; sb v0`. Best historical remains saved_best 106 (rev in saved_best). Next step: start from a version with an int v0 that is the only extra local (no float t, no v0 of other type), with sp34 declared; then fix the 0xA8 store to the target's `v0=1; if(f<0) v0=0; sb v0` form and check the frame stays 0x50.\nRemoved the float temp and v0 local, so the frame matches 0x50 with direct arg0+0x44 calls; then rewrote the 0xA8 store as an if/else.\nFrame and the calls match, but the 0xA8 store still uses $t1 with bc1fl (score 965). The if/else form made no difference.",
   "by": "api-claude-haiku-5-5-20",
@@ -25768,14 +25751,6 @@
   "score_after": 71
  },
  {
-  "function": "func_8029E9BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached). Carries the earlier handoff: the target spills arg2 (f12) to 0x38($sp) and reloads it before later calls, frame 0x30, s0 saved at 0x18; the saved draft has repair scaffolding (do{do{}while(0)}while(0), __repair_arg0) and should be rewritten cleanly from the assembly rather than tuned. Next step: write a clean C version with arg2 kept in a stack local (f32 spill) and check the frame-size diff first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770042.3944478,
-  "score_before": 19,
-  "score_after": 19
- },
- {
   "function": "func_802975F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached). Best saved 1265 (rev 6eee593bfe9303ccb096) per earlier handoff; the candidate shown here is the machine draft. Residual per deep-permuter: clamp block uses c.lt.s + bc1f with an extra lwc1 reload of 0x4c($sp) where the target reuses $f2 = 0.0 via swc1 and branches (b .Ld8). Next step: write the clamp as `if (f < 0.0f) { v0 = 0; } else { ... }` with fv1 = 0.0f assigned before the branch, and check the spill slot 0x34 vs 0x30.",
   "by": "api-claude-haiku-5-5-20",
@@ -30036,15 +30011,6 @@
   "created_at": 1796785202.712969,
   "score_before": 71,
   "score_after": 71
- },
- {
-  "function": "func_8029E9BC",
-  "text": "Not matched. Target facts: frame 0x30, s0 saved 0x18, ra 0x1C, sp20 (arg0+0x80) at 0x20, sp2F byte at 0x2F, arg1 home 0x34, arg2 (f12, from $a2 via mtc1) spilled to its caller-side home 0x38 before the first call and reloaded (lwc1 $f12,0x38) before each later call. Clean C with plain arg2 gives frame 0x40 because IDO keeps arg2 in callee-saved f20 (sdc1). Tried: f32 local sp38=arg2 (still f20, 1390); (void)&arg2 (1390, f20 again); f32 *pa2=&arg2 (1992, frame 0x38, messy); volatile f32 sp38 (1846, spill goes to a local 0x24 not home 0x38). spill_normalization/stack_padding had no applicable repairs. Next step: find a source form where the float param lives only in its home slot (e.g. param usage pattern that makes IDO spill rather than allocate f20); the loops at the end are straightforward (for i=2..0 flag/break on f32 at arg0+0x2F0+4i < temp; then for i<3 add arg2 to f32 at arg0+0x308+4i if byte arg0[0x2EC+i]; then 0x5C += arg2; if D_803246D4 call 803208E4).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796785373.369041,
-  "score_before": 19,
-  "score_after": 19,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a7ead9f1ab0af3ec6320bd070b98b4eca9624ee2d5ac4a087d7699358e883459"
  },
  {
   "function": "func_802975F0",
@@ -39566,14 +39532,6 @@
   "score_after": 468
  },
  {
-  "function": "func_8029E9BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the clean C (plain arg2, sp20 local, i/p loop form) scores 1270 (85.2%), same as ido-7.1 best. Two ido-5.3 trials this session gave identical 1270 output. Core difference: target keeps float arg2 in $f12 and spills it to its own caller-side home slot 0x38($sp) before each call (swc1 $f12,0x38 / lwc1 $f12,0x38), frame 0x30, no callee-saved FP; IDO instead keeps arg2 in $f20 (sdc1, frame 0x40). Target sp20 at 0x20, sp2F at 0x2F, arg1 home 0x34. Untested next step: find a C form where arg2 is a parameter with fewer live-across-call uses so IDO picks the home-slot spill (e.g. move the final '+ arg2' and the loop '+ arg2' through a single temp, or reorder the func_803207A4 call); the earlier f32 local sp38=arg2 also gave 1390 under ido-7.1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811857.1646001,
-  "score_before": 19,
-  "score_after": 19
- },
- {
   "function": "func_802975F0",
   "text": "Best score 9 (rev 58122673eba480ed7c31). Only difference: frame is 0x58 vs target 0x50. Target: s0 at 0x28, ra 0x2C, a0 spill 0x34, sp44/48/4C at 0x44/0x48/0x4C, arg1 home 0x54. Ours has the same layout shifted up by 8 (locals at 0x4C-0x58, arg1 at 0x5C), so there is an extra 8 bytes below the locals. Tried this session (all still score 9 or worse): reordering sp44/48/4C declarations (11, 9, 14); adding s32 pad (9); s8 var_v0 (9); moving var_fv1 after s32 var_v0 (9); dropping var_fv1 local and using D_8033FDC0 directly (compile error on remaining use, one variant still 9); dropping var_v0 (974); dropping temp_v0 (compile error). try_local_repairs spill_normalization/stack_padding: no applicable repairs. Next step: find which local or temp forces an extra 8-byte slot (perhaps a double-aligned temp); try removing 'temp_fv0' by reading *(f32*)(arg0+0xA4) directly in the switch-result store, keeping the other locals.",
   "by": "api-claude-haiku-5-5-20",
@@ -44165,14 +44123,6 @@
   "score_before": 1558,
   "score_after": 1558,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
- },
- {
-  "function": "func_8029E9BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 1270 under ido-7.1 (clean C). try_compiler ido-5.3 with the clean C this session: 1270 (85.2%), not a match. Diff: target frame 0x30 with arg2 kept in $f12 and spilled to its caller home slot 0x38 (swc1 $f12,0x38($sp) before first call, lwc1 reloads before later calls, incl. the one feeding func_803207A4); ours keeps arg2 in callee-saved $f20 (sdc1 0x18), frame 0x40. Next step: write arg2 reads so it is not live across calls in a register: e.g. read arg2 only through a local copy taken after func_8022A0D0 or re-read from the parameter after each call, and check whether IDO then spills to 0x38 instead of using $f20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796823893.094632,
-  "score_before": 19,
-  "score_after": 19
  },
  {
   "function": "func_802975F0",
@@ -49623,14 +49573,6 @@
   "score_after": 468
  },
  {
-  "function": "func_8029E9BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Start from the ido-5.3 profile (score 19, best overall). Core difference (from prior notes): target keeps float arg2 in $f12 and spills it to the caller home slot 0x38($sp) (swc1 $f12,0x38($sp) before the first call; lwc1 reloads before later calls, including the one feeding func_803207A4); ours keeps arg2 in a saved FP register. Next step: under ido-5.3, declare arg2 so it stays in $f12 across the first call (e.g. store it to a local only where the target stores it), and check the frame size 0x30.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796837495.651849,
-  "score_before": 19,
-  "score_after": 19
- },
- {
   "function": "func_802975F0",
   "text": "Best overall is saved_best score 4 (historical); tested this session: declaring temp_fv0 first then sp44,sp48,sp4C gives 6 (rev 79da58e693fc26acfbe2), remaining diff is only stack offsets: target sp4C at 0x4c, sp48 at 0x48, sp44 at 0x44 (so sp44 must be the highest-addressed of the three after reorder, i.e. declare sp4C first, then sp48, then sp44). Next step: from rev 79da58e, try the declaration order sp4C, sp48, sp44 (then temp_fv0) with compile_patch; the frame should stay 0x50 with these slots.",
   "by": "api-claude-haiku-5-5-20",
@@ -51871,14 +51813,6 @@
   "score_before": 468,
   "score_after": 468,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1325c9c09b530da615ce729f13aaa6b5c47382deb42e93f89790370a9ed3deb6"
- },
- {
-  "function": "func_8029E9BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Checked this session: the saved clean C under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) scores 1270, not 19 as the older note claimed (the 19 came from an older source). Diff: the target keeps arg2 in $f12 and spills it once to the caller home slot 0x38($sp) (swc1 $f12,0x38($sp) before the first call, lwc1 reloads before later calls); ours moves arg2 into callee-saved $f20 and saves it with sdc1, giving frame 0x40 vs target 0x30. Also the sp2F/sp20 slots are off by 0x10. Next step: write the code so arg2 is used directly as an f32 parameter (no local copy, no f20 use) and the call to func_803207A4 gets `arg2` as its first argument; then check whether the frame drops to 0x30 and the slots move to 0x18/0x1c/0x20/0x24/0x2f/0x34.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796841451.215604,
-  "score_before": 19,
-  "score_after": 19
  },
  {
   "function": "func_80287824",
@@ -57210,14 +57144,6 @@
   "created_at": 1796852770.077971,
   "score_before": 468,
   "score_after": 468
- },
- {
-  "function": "func_8029E9BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, via try_compiler) the m2c-style C with do{do{do{var_v1=2;}while(0);}while(0);}while(0) wrappers, a `f32 temp = *(f32*)(arg0+0x5C)` local, temp_a0/temp_v0/var_a0/__repair_arg0 pointers scores 239 (best so far, not exact). Removing the f32 temp -> 303; index-based loops with var_v0 pointer -> 306 (frame 0x38); index-only loop1 with `arg0+var_v1*4+8+0x2F0` -> 768 but frame correct at 0x30. Remaining structural problem: the target frame is 0x30 with sp2F stored at 0x2F and sp20 at 0x20; our variants either get frame 0x38/0x48 (extra 8/0x18 bytes, shifting every slot by 4/8) or sp2F at 0x2B/0x33/0x27. Target keeps arg2 in $f12 and spills it to the caller home 0x38 (swc1/lwc1 around the 3 calls); ours with a `temp` f32 local loads arg2 as f20 (sdc1 frame) in the 1270 profile. Next step: find a local/pointer combination giving frame 0x30 AND sp2F at 0x2F (e.g. an extra u8/s16 local or sp2F declared as the last local), comparing with the 768 variant as the base.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796852880.298987,
-  "score_before": 19,
-  "score_after": 19
  },
  {
   "function": "func_80287824",
@@ -87869,14 +87795,6 @@
   "score_after": 468
  },
  {
-  "function": "func_8029E9BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Correction: the saved clean C scores 1270 under the own profile and 19 under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) only for the older source. Residual under ido-5.3: target keeps arg2 in $f12 and spills it once to the caller home slot 0x38($sp) (swc1 $f12,0x38($sp) before the first call, then reload). Next step: from the ido-5.3 19-score source, add a local copy of arg2 stored before the first call so IDO spills it to the home slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077010.592698,
-  "score_before": 19,
-  "score_after": 19
- },
- {
   "function": "func_80287824",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Start from the saved best 165 (revision f1d8e29054b0b86f44f7). Remaining diff: frame 0x40 vs target 0x38 (target arg4 home at 0x48, arg1 spill 0x3C, temp pointer at 0x28, ra 0x24, ours pointer slot 0x2C). Register: target computes arg0+0x6C into $v1 and reuses it for the store to 0x28(sp) and later sb/lw; ours uses a fresh register. Next step: keep one pointer temp for arg0+0x6C and check the spill slot order.",
   "by": "api-claude-haiku-5-5-20",
@@ -94346,14 +94264,6 @@
   "score_after": 468
  },
  {
-  "function": "func_8029E9BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: budget nearly used, no compile. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the best earlier score was 19 (older source) and the m2c-style wrapper variant 239. Start from the own-profile best 1270 (revision 14b8a5fe6584eaa61cd7 is the current candidate). Residual under ido-5.3: target keeps arg2 in $f12 and spills it once to the caller home slot 0x38($sp) (swc1 $f12,0x38($sp)). Next step: re-run try_compiler(ido-5.3) on the clean candidate, then work the arg2 home-slot spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087093.097513,
-  "score_before": 19,
-  "score_after": 19
- },
- {
   "function": "func_802B26B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: budget nearly used, no compile. Start from saved best rev a6c2e3898c23e08e050b (score 2232), not the served C, which has an undeclared D_8032AA80 and a stage local. Target facts: arg0 stays in s0 (unshifted); the byte test is addiu v0,a0,0x7fff; lbu v0,0x6db7(v0), so the +0x7FFF is kept as a separate temp; s = arg0+0x70 is computed in the beq delay slot into a1; the 0xA branch calls func_802B1F64(s, s); a1 (=s) is spilled to 0x2C and reloaded. arg1 is f32 passed in $a1. Next step: declare arg1 as s32 and read *(f32*)&arg1 to get the spill/reload shape, then keep the +0x7FFF as a separate temp.",
   "by": "api-claude-haiku-5-5-20",
@@ -94952,14 +94862,6 @@
   "created_at": 1797088010.287919,
   "score_before": 468,
   "score_after": 468
- },
- {
-  "function": "func_8029E9BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (low effort budget); no compile on this claim. Start from the own-profile best (revision 14b8a5fe6584eaa61cd7, score 1270). The ido-5.3 profile scored 19 only for an older source. Residual under ido-5.3: the target keeps arg2 in $f12 and spills it once to the caller home slot 0x38($sp) (swc1 $f12,0x38($sp)), while ours does not. Next step: check arg2 use order against that spill, then recheck via try_compiler(ido-5.3) with the current C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088015.029321,
-  "score_before": 19,
-  "score_after": 19
  },
  {
   "function": "func_80287824",
@@ -96788,14 +96690,6 @@
   "created_at": 1797105006.956095,
   "score_before": 1250,
   "score_after": 9495
- },
- {
-  "function": "func_8029E9BC",
-  "text": "Profile probe: this saved C scores 19 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1797105013.0283751,
-  "score_before": 1270,
-  "score_after": 19
  },
  {
   "function": "func_802B0AC4",
@@ -99630,5 +99524,120 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:51505a79949c0394bec2d87fb8899c3516154b9bf18f14c676e1dd982cc83e52"
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "Stalled. Best kept is the saved draft at 1490; my hand-typed C scores 2620 (worse). Target spills arg2 (f12) to 0x38($sp) and reloads it before each later call, with frame 0x30 and s0 at 0x18. Mine keeps arg2 live in callee-saved $f20 (sdc1 $f20 at 0x18), frame 0x40, so the spill/reload and frame size both differ. Tried: sp20/loop rewrite with while(1) and explicit j-loop, s32 cast on the float product (compile error). Next step: keep arg2 as a plain f32 parameter with no float reuse after the first call so IDO spills it to a stack slot, and make the frame-size/s0 slot match by adding an s32 pad local rather than changing the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796642586.128336,
+  "score_before": 1490,
+  "score_after": 1490,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a7ead9f1ab0af3ec6320bd070b98b4eca9624ee2d5ac4a087d7699358e883459"
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing unchanged to stop here. Current best draft is m2c-style with repair hacks (score ~1490 per prior handoff). Next step: rewrite cleanly from the target: spill arg2 (f12) to 0x38($sp) and reload before each call, frame 0x30, s0 saved at 0x18; drop the __repair_loop_weight / do-while(0) scaffolding and the var_v1 loop hack, and write the 3-iteration loop as a plain for loop over f32 at +0x2F0/+0x308 offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693635.7821288,
+  "score_before": 19,
+  "score_after": 19
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached). Carries the earlier handoff: the target spills arg2 (f12) to 0x38($sp) and reloads it before later calls, frame 0x30, s0 saved at 0x18; the saved draft has repair scaffolding (do{do{}while(0)}while(0), __repair_arg0) and should be rewritten cleanly from the assembly rather than tuned. Next step: write a clean C version with arg2 kept in a stack local (f32 spill) and check the frame-size diff first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770042.3944478,
+  "score_before": 19,
+  "score_after": 19
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "Not matched. Target facts: frame 0x30, s0 saved 0x18, ra 0x1C, sp20 (arg0+0x80) at 0x20, sp2F byte at 0x2F, arg1 home 0x34, arg2 (f12, from $a2 via mtc1) spilled to its caller-side home 0x38 before the first call and reloaded (lwc1 $f12,0x38) before each later call. Clean C with plain arg2 gives frame 0x40 because IDO keeps arg2 in callee-saved f20 (sdc1). Tried: f32 local sp38=arg2 (still f20, 1390); (void)&arg2 (1390, f20 again); f32 *pa2=&arg2 (1992, frame 0x38, messy); volatile f32 sp38 (1846, spill goes to a local 0x24 not home 0x38). spill_normalization/stack_padding had no applicable repairs. Next step: find a source form where the float param lives only in its home slot (e.g. param usage pattern that makes IDO spill rather than allocate f20); the loops at the end are straightforward (for i=2..0 flag/break on f32 at arg0+0x2F0+4i < temp; then for i<3 add arg2 to f32 at arg0+0x308+4i if byte arg0[0x2EC+i]; then 0x5C += arg2; if D_803246D4 call 803208E4).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796785373.369041,
+  "score_before": 19,
+  "score_after": 19,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a7ead9f1ab0af3ec6320bd070b98b4eca9624ee2d5ac4a087d7699358e883459"
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the clean C (plain arg2, sp20 local, i/p loop form) scores 1270 (85.2%), same as ido-7.1 best. Two ido-5.3 trials this session gave identical 1270 output. Core difference: target keeps float arg2 in $f12 and spills it to its own caller-side home slot 0x38($sp) before each call (swc1 $f12,0x38 / lwc1 $f12,0x38), frame 0x30, no callee-saved FP; IDO instead keeps arg2 in $f20 (sdc1, frame 0x40). Target sp20 at 0x20, sp2F at 0x2F, arg1 home 0x34. Untested next step: find a C form where arg2 is a parameter with fewer live-across-call uses so IDO picks the home-slot spill (e.g. move the final '+ arg2' and the loop '+ arg2' through a single temp, or reorder the func_803207A4 call); the earlier f32 local sp38=arg2 also gave 1390 under ido-7.1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811857.1646001,
+  "score_before": 19,
+  "score_after": 19
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 1270 under ido-7.1 (clean C). try_compiler ido-5.3 with the clean C this session: 1270 (85.2%), not a match. Diff: target frame 0x30 with arg2 kept in $f12 and spilled to its caller home slot 0x38 (swc1 $f12,0x38($sp) before first call, lwc1 reloads before later calls, incl. the one feeding func_803207A4); ours keeps arg2 in callee-saved $f20 (sdc1 0x18), frame 0x40. Next step: write arg2 reads so it is not live across calls in a register: e.g. read arg2 only through a local copy taken after func_8022A0D0 or re-read from the parameter after each call, and check whether IDO then spills to 0x38 instead of using $f20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796823893.094632,
+  "score_before": 19,
+  "score_after": 19
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Start from the ido-5.3 profile (score 19, best overall). Core difference (from prior notes): target keeps float arg2 in $f12 and spills it to the caller home slot 0x38($sp) (swc1 $f12,0x38($sp) before the first call; lwc1 reloads before later calls, including the one feeding func_803207A4); ours keeps arg2 in a saved FP register. Next step: under ido-5.3, declare arg2 so it stays in $f12 across the first call (e.g. store it to a local only where the target stores it), and check the frame size 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837495.651849,
+  "score_before": 19,
+  "score_after": 19
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Checked this session: the saved clean C under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) scores 1270, not 19 as the older note claimed (the 19 came from an older source). Diff: the target keeps arg2 in $f12 and spills it once to the caller home slot 0x38($sp) (swc1 $f12,0x38($sp) before the first call, lwc1 reloads before later calls); ours moves arg2 into callee-saved $f20 and saves it with sdc1, giving frame 0x40 vs target 0x30. Also the sp2F/sp20 slots are off by 0x10. Next step: write the code so arg2 is used directly as an f32 parameter (no local copy, no f20 use) and the call to func_803207A4 gets `arg2` as its first argument; then check whether the frame drops to 0x30 and the slots move to 0x18/0x1c/0x20/0x24/0x2f/0x34.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841451.215604,
+  "score_before": 19,
+  "score_after": 19
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, via try_compiler) the m2c-style C with do{do{do{var_v1=2;}while(0);}while(0);}while(0) wrappers, a `f32 temp = *(f32*)(arg0+0x5C)` local, temp_a0/temp_v0/var_a0/__repair_arg0 pointers scores 239 (best so far, not exact). Removing the f32 temp -> 303; index-based loops with var_v0 pointer -> 306 (frame 0x38); index-only loop1 with `arg0+var_v1*4+8+0x2F0` -> 768 but frame correct at 0x30. Remaining structural problem: the target frame is 0x30 with sp2F stored at 0x2F and sp20 at 0x20; our variants either get frame 0x38/0x48 (extra 8/0x18 bytes, shifting every slot by 4/8) or sp2F at 0x2B/0x33/0x27. Target keeps arg2 in $f12 and spills it to the caller home 0x38 (swc1/lwc1 around the 3 calls); ours with a `temp` f32 local loads arg2 as f20 (sdc1 frame) in the 1270 profile. Next step: find a local/pointer combination giving frame 0x30 AND sp2F at 0x2F (e.g. an extra u8/s16 local or sp2F declared as the last local), comparing with the 768 variant as the base.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852880.298987,
+  "score_before": 19,
+  "score_after": 19
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Correction: the saved clean C scores 1270 under the own profile and 19 under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) only for the older source. Residual under ido-5.3: target keeps arg2 in $f12 and spills it once to the caller home slot 0x38($sp) (swc1 $f12,0x38($sp) before the first call, then reload). Next step: from the ido-5.3 19-score source, add a local copy of arg2 stored before the first call so IDO spills it to the home slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077010.592698,
+  "score_before": 19,
+  "score_after": 19
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: budget nearly used, no compile. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the best earlier score was 19 (older source) and the m2c-style wrapper variant 239. Start from the own-profile best 1270 (revision 14b8a5fe6584eaa61cd7 is the current candidate). Residual under ido-5.3: target keeps arg2 in $f12 and spills it once to the caller home slot 0x38($sp) (swc1 $f12,0x38($sp)). Next step: re-run try_compiler(ido-5.3) on the clean candidate, then work the arg2 home-slot spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087093.097513,
+  "score_before": 19,
+  "score_after": 19
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (low effort budget); no compile on this claim. Start from the own-profile best (revision 14b8a5fe6584eaa61cd7, score 1270). The ido-5.3 profile scored 19 only for an older source. Residual under ido-5.3: the target keeps arg2 in $f12 and spills it once to the caller home slot 0x38($sp) (swc1 $f12,0x38($sp)), while ours does not. Next step: check arg2 use order against that spill, then recheck via try_compiler(ido-5.3) with the current C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088015.029321,
+  "score_before": 19,
+  "score_after": 19
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "Profile probe: this saved C scores 19 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797105013.0283751,
+  "score_before": 1270,
+  "score_after": 19
+ },
+ {
+  "function": "func_8029E9BC",
+  "text": "Not matched this session (low effort). Findings: (1) The saved-best m2c draft (revision 16682d47fa8e48966fa6) scores 19 under ido-5.3 (try_compiler). Remaining diff there: frame is 0x48 vs target 0x30, so every spill is shifted by 0x18 (a1 spill 0x4c vs 0x34, arg2 f12 spill 0x50 vs 0x38); the 0x10..0x2f locals (s0 0x18, ra 0x1c, sp20 0x20, sp2F 0x2f) already match. (2) A clean rewrite (no m2c repair hacks: sp20 = arg0+0x80; flag u8; search loop for i=2..0 with break; accumulate loop for i=0..2) under ido-7.1 scores 1390: the compiler keeps arg2 in callee-saved $f20 (sdc1 frame 0x40) instead of spilling it to 0x38($sp). Next step: under ido-5.3, find what adds the extra 0x18 to the frame in the draft (the unused var_a0/__repair_arg0/temp_v0 temporaries are the first suspects), then remove them and recheck the spill offsets.",
+  "by": "claude-haiku-60",
+  "created_at": 1797204373.936335,
+  "score_before": 19,
+  "score_after": 19,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a7ead9f1ab0af3ec6320bd070b98b4eca9624ee2d5ac4a087d7699358e883459"
  }
 ]
