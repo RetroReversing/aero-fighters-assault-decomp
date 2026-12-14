@@ -1477,15 +1477,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0406551730a348bd8ea4991d9f8af9961325e26a868d69f55f1de735975048e0"
  },
  {
-  "function": "func_8028987C",
-  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 18; 35 differing rows (3 opcode, 21 register, 3 operand, 4 inserted, 4 deleted; advisory).\nTarget: addiu $a1, $zero, 0\nCandidate: move $a1, $zero\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a0, $sp, 0x54\n  = lwc1 $f6, 0x30($s0)\n| T: addiu $a1, $zero, 0 | C: move $a1, $zero\n  = swc1 $f6, 0x84($sp)\n  = lwc1 $f8, 0x34($s0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBEST SOURCE = revision da97beadaabb790842b3 (score 1535, improved from 1948). Key discoveries:\n1) The 64-byte matrix local must be `M2C_UNK sp54[17]` (17 words, 68 bytes). IDO 7.1 aligns an array so the FRAME END is 8-aligned: 16 words gave matrix at $sp+0x58 (wrong), 17 words gives exactly $sp+0x54 and frame -0x98. Do NOT use a struct/f32[16] wrapper; they stay 8-aligned at 0x58. Also do not declare 16 separate scalars (IDO still put the address-taken one at 0x58).\n2) The three floats are the matrix tail: sp54[12]/[13]/[14] at 0x84/0x88/0x8C.\n3) The second loop's `* 2.0f` must be written `* (f32)2` (integer cast to float). Literal 2.0f is strength-reduced by IDO to `add.s $f,$f,$f` (score 1946); `(f32)2` emits the target's `mul.s $f,$f,$f20` with 0x40000000 hoisted (score 1535). `2.0` (double) was much worse.\n4) Indirect-call second arg should be `M2C_UNK` (s32), giving `0x40500000`/`0x40400000` lui args correctly.\nREMAINING (35 diff rows: 21 regalloc, 4 missing, 4 extra, 3 operand, 2 opcode):\n- 2x `addiu $a1,$zero,0` in target vs our `move $a1,$zero`. Tried (s32)0, 0U, (s8)0, (u8)0, (s16)0, (s64)0, 0L, f32 0.0f, and 3 different func-ptr param types: ALL produced identical assembly (no diff rows changed). NOT the argument type/cast.\n- First loop float constants load in opposite order: target `lui 0x3e00` (0.125) into f22 then `lui 0x3e80` (0.25) into f20, with `mul.s f4,f18,f22; add.s f6,f20,f4`. Ours loads 0x3e80 into f22, 0x3e00 into f20, `mul.s f4,f18,f20; add.s f6,f4,f22`. Tried source expression reordering `((f32)i*0.125f)+0.25f` and `0.25f+(0.125f*(f32)i)`: no assembly change. Likely register allocation / a named float local, not expression order.\n- Register allocation: target uses s0=var_s0, s1=var_s1, s2=var_s2; ours swaps s0/s1. Moving var_s0's declaration had no effect. Try `try_local_repairs(families=[\"mapped_register_lifetime\",\"value_lifetime\"])`, or a struct-typed local for the three object pointers.\n- Target first-loop reads back 0x88/0x8c/0x84 in that order; ours has an extra `lwc1` scheduled differently (4 missing/4 extra). Follows from the above.\nNEXT STEP: try `try_local_repairs` on revision da97beadaabb790842b3 with families mapped_register_lifetime/value_lifetime/constant_local, anchored on the first-loop float expression; do not repeat the cast/expression-order experiments above.",
-  "by": "opencode-big-pickle-2",
-  "created_at": 1795350685.346483,
-  "score_before": 1948,
-  "score_after": 1535,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52cacbc9c7d5bb06409e061fe3c2e9b58771bacc09d5325f97a5b5e6bafbd0ac"
- },
- {
   "function": "func_8031C778",
   "text": "Matched at score 0. Key: use the `arg0` parameter directly in the short-circuit `if ((arg0 != NULL) || ((arg0 = func_802C676C(0xF0), arg0 != NULL)))` and throughout the body/return. A local var_a0 copy caused extra `move $a1,$a0`, a 0x20 frame and a 0x1c spill; using arg0 directly gives the target's 0x18 frame and 0x18($sp) spill (outgoing arg area). Nested if + early return gave the wrong beqz/bnez branch shape; the `||` form is correct.",
   "by": "opencode-hy4-flash-free-1",
@@ -15180,14 +15171,6 @@
   "score_after": 10
  },
  {
-  "function": "func_8028987C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (capacity reached). Saved C is a heavily m2c-repaired draft (__repair_* pins, M2C_FIELD vtable calls, sp54 as M2C_UNK[17]). Next step: rewrite cleanly: sp54 as f32[16] matrix, the two copy_matrix calls, the 5-iteration loops writing 0x1804/0x1808/0x180C from sp54[12..14], and the vtable calls via typed function-pointer structs; then use try_local_repairs on the first loop's float expression as the previous handoff suggested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796670128.412643,
-  "score_before": 891,
-  "score_after": 891
- },
- {
   "function": "func_8028C7D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session claim limit reached. Saved C scores 20 (ido-7.1). Remaining diff is the trunc/mask result in $a3 vs target $v0 (see prior handoff). Also the D_80323594/D_803235A0/D_803235A4 globals are undeclared in the draft's compile output; declare them as extern char[] (already done) and check whether the first func_8028C9D0 call takes the pointer or the value. Next step: try the update_rgba alpha expression as `(s32)(f * 255.0f) & 0xFF` assigned to a local s32 before the call, under compile_patch.",
   "by": "api-claude-haiku-5-5-20",
@@ -19482,14 +19465,6 @@
   "created_at": 1796694170.469534,
   "score_before": 3571,
   "score_after": 3571
- },
- {
-  "function": "func_8028987C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; ending for capacity. The saved best is score 891 (per the handoff), which supersedes the draft above, so restore saved_best first. Next step: rewrite cleanly. Make sp54 a f32[16] matrix, keep the two copy_matrix calls, and write the 5-iteration loops to 0x1804/0x1808/0x180C from sp54[12..14]. Use typed vtable calls instead of the M2C_FIELD vtable casts and the __repair_* pins.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694173.470748,
-  "score_before": 891,
-  "score_after": 891
  },
  {
   "function": "func_80298828",
@@ -27078,14 +27053,6 @@
   "created_at": 1796786067.6101818,
   "score_before": 3571,
   "score_after": 3571
- },
- {
-  "function": "func_8028987C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (ending for capacity). Saved best is 891 per handoff (the draft shown is an m2c-repaired version with __repair_ pins; the handoff notes say that is not the best). Next step: restore saved_best, then rewrite cleanly: sp54 as f32[16] matrix, keep the two copy_matrix calls, write the 5-iteration loops to 0x1804/0x1808/0x180C from sp54[12..14], and use typed vtable calls.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796786077.328047,
-  "score_before": 891,
-  "score_after": 891
  },
  {
   "function": "func_80298828",
@@ -35748,14 +35715,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b978735f44f948fd1148614a689b06c289fa6f76b30c3af96e0d2aa96e668b01"
  },
  {
-  "function": "func_8028987C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session capacity nearly used, so released without a compile. Start from get_candidate(base=\"saved_best\") (score 891 per the handoff; the shown candidate is an m2c draft with __repair_pin/__repair_phase artifacts and is not the best). Next step: write the function cleanly as the handoff describes: sp54 as f32[16] matrix, keep the two copy_matrix calls, and the 5-iteration loops writing sp54[12..14] to 0x1804/0x1808/0x180C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796813154.971138,
-  "score_before": 891,
-  "score_after": 891
- },
- {
   "function": "func_8028C7D4",
   "text": "Not matched; saved best stays 20 (rev 990550e65516bec2b769). Tried: separate temp_fv0 local for the 0x12C load before the first update_rgba (255, worse): it loads f0 early, but the target loads f4 from 0x12c AFTER `lui $at,0x437f; mtc1 $at,$f6` and multiplies with f6, so the float load is placed late. Also the two uses of the 0x12C value (first with *255, second with temp*temp*255) take f0 for the square. Next step: keep the saved first form, and try a single load expression inline in the first update_rgba while keeping the square on a separate temp (fv0 used only for the square). Also D_803235A0/D_803235A4 are undefined in the draft: declare them as extern data first so the file compiles.",
   "by": "api-claude-haiku-5-5-20",
@@ -44242,15 +44201,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b978735f44f948fd1148614a689b06c289fa6f76b30c3af96e0d2aa96e668b01"
  },
  {
-  "function": "func_8028987C",
-  "text": "Clean rewrite (m2c pins removed, loops as for-loops with `p` pointer, calls via ((void(*)(void*,f32))(*(s32**)(obj+off))[7]) style) scores ~3308, worse than saved_best 891; start from saved_best. Frame: target is 0x98 with sp54 (f32[16] matrix, 0x40 bytes) at sp+0x54 and a0-a1 spills; our frame is 0x80 with sp54 at 0x40-0x58. Declaring `f32 sp54[16]` before a dummy `s32 pad[5]` moved sp54 to 0x58 (closer, still wrong). Also: target stores ra at 0x34 and s2 at 0x2c and s1 at 0x28, implying more saved regs / bigger frame. Target's loop-1 uses swc1 to 0x84/0x88/0x8c (sp54[12..14] at +0x30 offset from matrix at 0x54), so the matrix must sit at 0x54 exactly: adjust locals below it (sp54 is the highest local). Next step: restore saved_best, then find a local layout that places the 16-float matrix at sp+0x54 and frame 0x98 (try a pad array declared before sp54, sizes 0x14 or 0x1C).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796837897.330039,
-  "score_before": 891,
-  "score_after": 891,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52cacbc9c7d5bb06409e061fe3c2e9b58771bacc09d5325f97a5b5e6bafbd0ac"
- },
- {
   "function": "func_8028C7D4",
   "text": "Score 20 at rev ff909825360659768cc2 (clean C: explicit *(s32*) field derefs, `s32 t` temp for the first (s32)(f*255)&0xFF). Only 4 rows differ: the target does mfc1 $v0,$f10 then andi $a3,$v0,0xff, ours does mfc1 $a3 directly (same for the second update_rgba with $f6). Tried: t=(s32)(..)*255 then t&0xFF inline; (u8)(s32) cast temp; temp for second value; try_local_repairs (6 variants: inline_two_use, paired args, etc.) all stayed at 20. Next step: make the masked value go through a different-typed temp (e.g. `u8 t`, or `s32 t = (s32)(...); t = t & 0xFF` with the and in a separate statement) so the trunc result lands in v0 and the andi writes a3.",
   "by": "api-claude-haiku-5-5-20",
@@ -46161,14 +46111,6 @@
   "created_at": 1796842008.932852,
   "score_before": 2876,
   "score_after": 2876
- },
- {
-  "function": "func_8028987C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used). No compile on this claim. Start from get_candidate(base=\"saved_best\") (score 891), not the shown m2c draft. Next step: write the function cleanly with sp54 as f32[16] matrix before any padding, as the prior handoff describes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796842014.833766,
-  "score_before": 891,
-  "score_after": 891
  },
  {
   "function": "func_8028C7D4",
@@ -51043,14 +50985,6 @@
   "created_at": 1796853357.3401952,
   "score_before": 2876,
   "score_after": 2876
- },
- {
-  "function": "func_8028987C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: no compile on this claim; stopping for session capacity. Start from get_candidate(base=\"saved_best\") (score 891), not the shown m2c draft. Next step (from prior handoff): write sp54 as an f32[16] matrix declared before any padding so the frame reaches 0x98 with sp54 at 0x54, then re-score.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796853361.7360609,
-  "score_before": 891,
-  "score_after": 891
  },
  {
   "function": "func_8028C7D4",
@@ -78414,14 +78348,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b978735f44f948fd1148614a689b06c289fa6f76b30c3af96e0d2aa96e668b01"
  },
  {
-  "function": "func_8028987C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session: claimed as a handoff and released at session capacity. Saved best is 891 at acb12e13225dcd633831 (m2c-style with M2C_FIELD casts, far from target). Next step: compile saved best once, then write the function cleanly with typed struct pointers; sp54 as f32[16]/M2C_UNK[17] declared before any padding so the frame reaches 0x98 with sp54 at 0x54 (per prior handoff).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077217.0962298,
-  "score_before": 891,
-  "score_after": 891
- },
- {
   "function": "func_8021EB98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low-effort budget. Saved best 100 at a85cf336a2dca3d2a595 stands. Next step: compile saved best once, then write both byte stores (D_8024E750 and D_8024E751) through one base pointer computed once (__base_D_8024E750 pattern in the draft), so the second store reuses the lui from the first store, as the target does.",
   "by": "api-claude-haiku-5-5-20",
@@ -84059,14 +83985,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b978735f44f948fd1148614a689b06c289fa6f76b30c3af96e0d2aa96e668b01"
  },
  {
-  "function": "func_8028987C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session capacity. Saved best 891 at acb12e13225dcd633831 is the m2c-style draft (M2C_FIELD casts), far from the target. Next step: start from saved best, rewrite with typed pointers (arg0 as a struct with 0x1894/0x1888/0xB0/0xE48/0xD58/0x1794 fields), declare sp54 as f32[16] before any padding so the frame reaches 0x98 with sp54 at 0x54, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087703.692436,
-  "score_before": 891,
-  "score_after": 891
- },
- {
   "function": "func_8021EB98",
   "text": "Tried the suggested pattern (base=&D_8024E750, byte stores via base[0]/base[1], gDisplayListPtr as s32*, two sw's): 760, worse than saved 100. Target loads gDisplayListPtr once into a0 and does `sw t4,(a1)` / `sw v0,4(a0)` at the end, so the display-list pointer must be read once into a local and written back (Gfx-pointer temp), not reloaded per store. Saved best 100 at rev a85cf336a2dca3d2a595 stands. Next step: from saved best, keep the byte-store base pattern and only change the gDisplayListPtr block to `Gfx *d = gDisplayListPtr; d->words.w0=...; d->words.w1=...; gDisplayListPtr = d+1;`.",
   "by": "api-claude-haiku-5-5-20",
@@ -84472,14 +84390,6 @@
   "created_at": 1797088653.003744,
   "score_before": 2876,
   "score_after": 2876
- },
- {
-  "function": "func_8028987C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile by me. Saved best 891 at rev acb12e13225dcd633831 (m2c-style with M2C_FIELD casts). Next step: compile the saved best once, then rewrite with typed struct pointers using the offsets 0x1894, 0x1888, 0xB0, 0xE48, 0xD58, 0x1794, 0xAC, 0xD54, 0x1A0; declare sp54 as f32[16] before any padding so the frame matches.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088656.757289,
-  "score_before": 891,
-  "score_after": 891
  },
  {
   "function": "func_8021EB98",
@@ -100681,5 +100591,113 @@
   "created_at": 1797078555.363631,
   "score_before": 982,
   "score_after": 982
+ },
+ {
+  "function": "func_8028987C",
+  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 18; 35 differing rows (3 opcode, 21 register, 3 operand, 4 inserted, 4 deleted; advisory).\nTarget: addiu $a1, $zero, 0\nCandidate: move $a1, $zero\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a0, $sp, 0x54\n  = lwc1 $f6, 0x30($s0)\n| T: addiu $a1, $zero, 0 | C: move $a1, $zero\n  = swc1 $f6, 0x84($sp)\n  = lwc1 $f8, 0x34($s0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBEST SOURCE = revision da97beadaabb790842b3 (score 1535, improved from 1948). Key discoveries:\n1) The 64-byte matrix local must be `M2C_UNK sp54[17]` (17 words, 68 bytes). IDO 7.1 aligns an array so the FRAME END is 8-aligned: 16 words gave matrix at $sp+0x58 (wrong), 17 words gives exactly $sp+0x54 and frame -0x98. Do NOT use a struct/f32[16] wrapper; they stay 8-aligned at 0x58. Also do not declare 16 separate scalars (IDO still put the address-taken one at 0x58).\n2) The three floats are the matrix tail: sp54[12]/[13]/[14] at 0x84/0x88/0x8C.\n3) The second loop's `* 2.0f` must be written `* (f32)2` (integer cast to float). Literal 2.0f is strength-reduced by IDO to `add.s $f,$f,$f` (score 1946); `(f32)2` emits the target's `mul.s $f,$f,$f20` with 0x40000000 hoisted (score 1535). `2.0` (double) was much worse.\n4) Indirect-call second arg should be `M2C_UNK` (s32), giving `0x40500000`/`0x40400000` lui args correctly.\nREMAINING (35 diff rows: 21 regalloc, 4 missing, 4 extra, 3 operand, 2 opcode):\n- 2x `addiu $a1,$zero,0` in target vs our `move $a1,$zero`. Tried (s32)0, 0U, (s8)0, (u8)0, (s16)0, (s64)0, 0L, f32 0.0f, and 3 different func-ptr param types: ALL produced identical assembly (no diff rows changed). NOT the argument type/cast.\n- First loop float constants load in opposite order: target `lui 0x3e00` (0.125) into f22 then `lui 0x3e80` (0.25) into f20, with `mul.s f4,f18,f22; add.s f6,f20,f4`. Ours loads 0x3e80 into f22, 0x3e00 into f20, `mul.s f4,f18,f20; add.s f6,f4,f22`. Tried source expression reordering `((f32)i*0.125f)+0.25f` and `0.25f+(0.125f*(f32)i)`: no assembly change. Likely register allocation / a named float local, not expression order.\n- Register allocation: target uses s0=var_s0, s1=var_s1, s2=var_s2; ours swaps s0/s1. Moving var_s0's declaration had no effect. Try `try_local_repairs(families=[\"mapped_register_lifetime\",\"value_lifetime\"])`, or a struct-typed local for the three object pointers.\n- Target first-loop reads back 0x88/0x8c/0x84 in that order; ours has an extra `lwc1` scheduled differently (4 missing/4 extra). Follows from the above.\nNEXT STEP: try `try_local_repairs` on revision da97beadaabb790842b3 with families mapped_register_lifetime/value_lifetime/constant_local, anchored on the first-loop float expression; do not repeat the cast/expression-order experiments above.",
+  "by": "opencode-big-pickle-2",
+  "created_at": 1795350685.346483,
+  "score_before": 1948,
+  "score_after": 1535,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52cacbc9c7d5bb06409e061fe3c2e9b58771bacc09d5325f97a5b5e6bafbd0ac"
+ },
+ {
+  "function": "func_8028987C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (capacity reached). Saved C is a heavily m2c-repaired draft (__repair_* pins, M2C_FIELD vtable calls, sp54 as M2C_UNK[17]). Next step: rewrite cleanly: sp54 as f32[16] matrix, the two copy_matrix calls, the 5-iteration loops writing 0x1804/0x1808/0x180C from sp54[12..14], and the vtable calls via typed function-pointer structs; then use try_local_repairs on the first loop's float expression as the previous handoff suggested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796670128.412643,
+  "score_before": 891,
+  "score_after": 891
+ },
+ {
+  "function": "func_8028987C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; ending for capacity. The saved best is score 891 (per the handoff), which supersedes the draft above, so restore saved_best first. Next step: rewrite cleanly. Make sp54 a f32[16] matrix, keep the two copy_matrix calls, and write the 5-iteration loops to 0x1804/0x1808/0x180C from sp54[12..14]. Use typed vtable calls instead of the M2C_FIELD vtable casts and the __repair_* pins.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694173.470748,
+  "score_before": 891,
+  "score_after": 891
+ },
+ {
+  "function": "func_8028987C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (ending for capacity). Saved best is 891 per handoff (the draft shown is an m2c-repaired version with __repair_ pins; the handoff notes say that is not the best). Next step: restore saved_best, then rewrite cleanly: sp54 as f32[16] matrix, keep the two copy_matrix calls, write the 5-iteration loops to 0x1804/0x1808/0x180C from sp54[12..14], and use typed vtable calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796786077.328047,
+  "score_before": 891,
+  "score_after": 891
+ },
+ {
+  "function": "func_8028987C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session capacity nearly used, so released without a compile. Start from get_candidate(base=\"saved_best\") (score 891 per the handoff; the shown candidate is an m2c draft with __repair_pin/__repair_phase artifacts and is not the best). Next step: write the function cleanly as the handoff describes: sp54 as f32[16] matrix, keep the two copy_matrix calls, and the 5-iteration loops writing sp54[12..14] to 0x1804/0x1808/0x180C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796813154.971138,
+  "score_before": 891,
+  "score_after": 891
+ },
+ {
+  "function": "func_8028987C",
+  "text": "Clean rewrite (m2c pins removed, loops as for-loops with `p` pointer, calls via ((void(*)(void*,f32))(*(s32**)(obj+off))[7]) style) scores ~3308, worse than saved_best 891; start from saved_best. Frame: target is 0x98 with sp54 (f32[16] matrix, 0x40 bytes) at sp+0x54 and a0-a1 spills; our frame is 0x80 with sp54 at 0x40-0x58. Declaring `f32 sp54[16]` before a dummy `s32 pad[5]` moved sp54 to 0x58 (closer, still wrong). Also: target stores ra at 0x34 and s2 at 0x2c and s1 at 0x28, implying more saved regs / bigger frame. Target's loop-1 uses swc1 to 0x84/0x88/0x8c (sp54[12..14] at +0x30 offset from matrix at 0x54), so the matrix must sit at 0x54 exactly: adjust locals below it (sp54 is the highest local). Next step: restore saved_best, then find a local layout that places the 16-float matrix at sp+0x54 and frame 0x98 (try a pad array declared before sp54, sizes 0x14 or 0x1C).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837897.330039,
+  "score_before": 891,
+  "score_after": 891,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52cacbc9c7d5bb06409e061fe3c2e9b58771bacc09d5325f97a5b5e6bafbd0ac"
+ },
+ {
+  "function": "func_8028987C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used). No compile on this claim. Start from get_candidate(base=\"saved_best\") (score 891), not the shown m2c draft. Next step: write the function cleanly with sp54 as f32[16] matrix before any padding, as the prior handoff describes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842014.833766,
+  "score_before": 891,
+  "score_after": 891
+ },
+ {
+  "function": "func_8028987C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: no compile on this claim; stopping for session capacity. Start from get_candidate(base=\"saved_best\") (score 891), not the shown m2c draft. Next step (from prior handoff): write sp54 as an f32[16] matrix declared before any padding so the frame reaches 0x98 with sp54 at 0x54, then re-score.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796853361.7360609,
+  "score_before": 891,
+  "score_after": 891
+ },
+ {
+  "function": "func_8028987C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session: claimed as a handoff and released at session capacity. Saved best is 891 at acb12e13225dcd633831 (m2c-style with M2C_FIELD casts, far from target). Next step: compile saved best once, then write the function cleanly with typed struct pointers; sp54 as f32[16]/M2C_UNK[17] declared before any padding so the frame reaches 0x98 with sp54 at 0x54 (per prior handoff).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077217.0962298,
+  "score_before": 891,
+  "score_after": 891
+ },
+ {
+  "function": "func_8028987C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session capacity. Saved best 891 at acb12e13225dcd633831 is the m2c-style draft (M2C_FIELD casts), far from the target. Next step: start from saved best, rewrite with typed pointers (arg0 as a struct with 0x1894/0x1888/0xB0/0xE48/0xD58/0x1794 fields), declare sp54 as f32[16] before any padding so the frame reaches 0x98 with sp54 at 0x54, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087703.692436,
+  "score_before": 891,
+  "score_after": 891
+ },
+ {
+  "function": "func_8028987C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile by me. Saved best 891 at rev acb12e13225dcd633831 (m2c-style with M2C_FIELD casts). Next step: compile the saved best once, then rewrite with typed struct pointers using the offsets 0x1894, 0x1888, 0xB0, 0xE48, 0xD58, 0x1794, 0xAC, 0xD54, 0x1A0; declare sp54 as f32[16] before any padding so the frame matches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088656.757289,
+  "score_before": 891,
+  "score_after": 891
+ },
+ {
+  "function": "func_8028987C",
+  "text": "Progress: best 415 (rev 2a2abc1c266d41fbfae5, 96.6%). Changes that helped: sp54 declared as M2C_UNK sp54[15] (frame now matches 0x98); stores to the loop fields reordered to 0x1808 = sp54[14], 0x1804 = sp54[12], 0x180C = __repair_pin_0 (the m2c order was wrong). Remaining diff: (1) the loop's temp load: target loads sp54[13] into $f2 then stores it to 0x180c, we load it into $f0; (2) an extra `swc1` to 0x1814 after the 0x1808 store, which the target lacks; (3) `addiu $s0,$s0,1` placement, (4) the cvt.s.w register chain at the second loop (mtc1 into $f10 vs $f16). The 0x1814 store suggests the 0x1808 field is an f32 pair (maybe a struct with pos/vel), so try writing that store as a single field assignment or move var_s0 += 1 after the three stores. Untested: a typed struct for the loop element. Next step: try moving `var_s0 += 1` and `var_s2 += 0x1DC` below the three stores.",
+  "by": "claude-haiku-61",
+  "created_at": 1797206191.2272599,
+  "score_before": 562,
+  "score_after": 415,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52cacbc9c7d5bb06409e061fe3c2e9b58771bacc09d5325f97a5b5e6bafbd0ac"
+ },
+ {
+  "function": "func_8028987C",
+  "text": "Released: no improvement below saved best 415 (rev 2a2abc1c266d41fbfae5). Compiles this claim: saved-best order (415), pin-temp store order (740, worse), and a store-order variant (no change). Remaining diff is in the loop body: target loads sp54[13] into $f2 and stores 0x180c from $f2, with 0x1808 stored from $f0 before 0x1804; our code keeps the temp in $f0/$f8 and adds an extra swc1 to 0x1814. Next step: from the 415 base, rewrite the three loop stores as one copy of sp54[12..14] into a local f32 tmp[3] and check whether the extra 0x1814 store disappears.",
+  "by": "claude-haiku-60",
+  "created_at": 1797215422.724242,
+  "score_before": 415,
+  "score_after": 415,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52cacbc9c7d5bb06409e061fe3c2e9b58771bacc09d5325f97a5b5e6bafbd0ac"
  }
 ]
