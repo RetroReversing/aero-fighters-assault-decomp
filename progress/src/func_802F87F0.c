@@ -12,14 +12,12 @@ void math_mtx4Identity(void *);
 void func_8022A848(void *, f32, f32, f32, f32);
 
 void func_802F87F0(void *arg0) {
-    u8 *temp_v0;
-    u8 sp53;
-    u8 sp52;
-    u8 sp51;
-    u8 sp50;
-    char sp58[0x38];
+    f32 sp58[4][4];
+    f32 t;
+    u8 sp53, sp52, sp51, sp50;
 
-    if (*(f32 *)(*(s8 **)((s8 *)arg0 + 0x44) + 4) <= (f32)(func_80207130(0) - *(f32 *)((s8 *)arg0 + 0x20))) {
+    t = func_80207130(0) - *(f32 *)((s8 *)arg0 + 0x20);
+    if (t >= *(f32 *)(*(s8 **)((s8 *)arg0 + 0x44) + 4)) {
         *((s8 *)arg0 + 0x1C) = 0;
     }
     func_8022331C();
@@ -28,11 +26,10 @@ void func_802F87F0(void *arg0) {
     math_mtx4Identity(sp58);
     func_8022149C(sp58);
     func_802233EC(0xC20FFF);
-    temp_v0 = *(u8 **)((s8 *)arg0 + 0x44);
-    sp53 = temp_v0[0];
-    sp52 = temp_v0[1];
-    sp51 = temp_v0[2];
-    sp50 = temp_v0[3];
+    sp53 = (*(u8 **)((s8 *)arg0 + 0x44))[0];
+    sp52 = (*(u8 **)((s8 *)arg0 + 0x44))[1];
+    sp51 = (*(u8 **)((s8 *)arg0 + 0x44))[2];
+    sp50 = (*(u8 **)((s8 *)arg0 + 0x44))[3];
     func_8021F4E4();
     func_8021F35C(0, 0, 0, 0, 0, sp53, sp52, sp51, sp50);
     func_8021F35C(0x140, 0, 0, 0, 0, sp53, sp52, sp51, sp50);
