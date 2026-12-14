@@ -10563,15 +10563,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aa9418539bb745a2098551bf5c449a7db89d55d60a76edad71da97d3ce3b6678"
  },
  {
-  "function": "func_802A6700",
-  "text": "Best 1270 at revision fdfe3707009625de4a23. Clean C: frame/stack now matches (sp2E u8 declared after v, sp20 void*; declared as 'u8 v; u8 sp2E; void *sp20;'); block condition must be (s32)sp2E <= 0 and (s32)D_80348B50[0x48] <= 0 (bgtzl). The else arm 'if (v != 0xE || v != 0xD) { sh 0x52 = 0 }' is needed to match. Remaining diff is register allocation: target loads 0x3624 into v0 for the first 'if (==1)' test and reuses v0 after the call, mine uses t1 and has the 8/5 stores in t2/t3/t4. try_local_repairs families (statement_tree_switch, join_call_into_arms, reloaded_global_array, etc.) all worse. Next step: try declaring a 'u8 t' local for the 0x3624 value read before the if-chain (so the first load gets v0), or move the 0x3628=8 store under the else arm of the v==E/D test.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796654099.322839,
-  "score_before": 3515,
-  "score_after": 1270,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8930fb797acee0d8275b58927832e51c75c497f5368a11c141f7493d94d0bc19"
- },
- {
   "function": "func_8029C248",
   "text": "Best 684 at revision 0eb212ff64fe255e9a65. Key findings: the 0x30..0x38 block is a 12-byte struct Vec3F {f32 x,y,z} = {0,0,15} passed by value as a1..a3 (copied via lw/sw) to func_8028C384(s32, Vec3F); the 0x38 literal is the 5th arg; func_803021B8/func_803025E4 take s32 args with float bit-pattern constants 0x3D4CCCCD, 0x3F800000, 0x3F63D70A. Remaining diff: stack slot for 'void *a' (sp+0x2c, target 0x28) and the struct placed at sp+0x3c instead of 0x30, i.e. local frame layout is 0xC too high. Tried: reordering decls (a/t/v permutations) -> 824 or worse; removing t -> same 684. Next step: make the struct/temporaries smaller or change where 'a' is taken, e.g. pass arg0+0x1510 inline into func_803021B8 and drop 'a' entirely, so only v (12 bytes) and the call temp occupy the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -20832,14 +20823,6 @@
   "score_after": 1208
  },
  {
-  "function": "func_802A6700",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session: session budget nearly used. Saved best 1270 (revision fdfe3707009625de4a23, per the previous handoff). Next step: keep the 0x3624 load in v0 for the first comparison (target loads 0x3624 into v0 before the block-condition test), then re-check the else-arm 'v != 0xE || v != 0xD' store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696668.294276,
-  "score_before": 987,
-  "score_after": 987
- },
- {
   "function": "func_802C78E0",
   "text": "Not matched. Best under own profile: revision d47f4ead077ac8821334 (score 1077) = local `s8 *b = (s8*)arg0 + 0x7FFF;` with b+0x14CD / b+0x14D1. Target uses plain lw/sw at 0x14CD/0x14D1 from a0+0x7FFF and keeps arg0 in a1 across the jal (frame 0x18, only ra + one spill). Our variants: local b -> frame 0x28 and lwl/lwr for the 0x14D1 accesses (IDO treats the odd 0x7FFF-based pointer as unaligned); inline ((s8*)arg0+0x7FFF)+0x14D1 -> 1372 (worse); direct arg0+0x94CC -> 1362 (IDO splits to ori 0x8000 + addu). Next step: find a base expression IDO considers aligned (e.g. a struct/pointer typed so offset 0x94CC is an s32 field of a larger struct), so the store after the call reuses arg0 in a1 without a frame growth; try a struct pointer typed with a big array member rather than raw char arithmetic.",
   "by": "api-claude-haiku-5-5-20",
@@ -28407,14 +28390,6 @@
   "created_at": 1796790227.748559,
   "score_before": 1208,
   "score_after": 1208
- },
- {
-  "function": "func_802A6700",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (context budget). Best seen 1270 (revision fdfe3707009625de4a23) per the previous handoff; frame and stack now match. Next step: keep the 0x3624 load in v0 before the block-condition test, then recheck the else-arm `v != 0xE || v != 0xD` store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796790235.3944142,
-  "score_before": 987,
-  "score_after": 987
  },
  {
   "function": "func_802934B8",
@@ -36990,14 +36965,6 @@
   "created_at": 1796816428.655712,
   "score_before": 1208,
   "score_after": 1208
- },
- {
-  "function": "func_802A6700",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (capacity nearly used). Carried-over handoff: best seen 1270 (revision fdfe3707009625de4a23); frame and stack reportedly match. Next step: keep the 0x3624 load in v0 before the block-condition test, then recheck the else-arm 'v != 0xE || v != 0xD' store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796816434.7244852,
-  "score_before": 987,
-  "score_after": 987
  },
  {
   "function": "func_802934B8",
@@ -47443,15 +47410,6 @@
   "score_before": 1208,
   "score_after": 1208,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aa9418539bb745a2098551bf5c449a7db89d55d60a76edad71da97d3ce3b6678"
- },
- {
-  "function": "func_802A6700",
-  "text": "Best saved 982 (rev 9c58bd688ddfb53f8add: `if (t == 1)` instead of the (u8) cast, sp20 still a local). Target frame 0x30: ra 0x1C, s0 0x18, the spilled v is `sw $v0,0x20($sp)` (around func_80205AA0 call), sp2E u8 at 0x2E. Ours puts sp2E at 0x2B/0x2F and the spill at 0x24, so the stack layout is off. Tried: removing sp20 as a local (inline arg0+0x3570): spill at 0x24, sp2E at 0x2F, 986/984. Declaring v as s32 or reordering v/sp2E: 1110+ (worse). Remaining mismatch: branch shape for the else-arm, target `beq $v0,1` ... `b`, ours `bnel`. Next step: keep sp20 as a local but declare v after sp2E in a separate block so the spill lands at 0x20; or try `u8 v` declared inside the if block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796845676.9440389,
-  "score_before": 987,
-  "score_after": 982,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8930fb797acee0d8275b58927832e51c75c497f5368a11c141f7493d94d0bc19"
  },
  {
   "function": "func_802934B8",
@@ -65104,14 +65062,6 @@
   "score_after": 419
  },
  {
-  "function": "func_802A6700",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for session budget. Saved best 982 (rev 9c58bd688ddfb53f8add); an earlier handoff reported 1270 at fdfe3707009625de4a23 (not rechecked). Stack layout is the main diff: target frame 0x30 with ra at 0x1C, s0 at 0x18, the spilled v at sw $v0,0x20($sp) around the func_80205AA0 call, sp2E u8 at 0x2E. Ours puts sp2E at 0x2B/0x2F and the spill at 0x24. Tried: removing sp20 as a local (inline arg0+0x3570) gave 986/984. Next step: from 9c58bd688ddfb53f8add, keep the 0x3624 load in v0 before the block-condition test, then recheck the else-arm `v != 0xE || v != 0xD` store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797010536.0773141,
-  "score_before": 982,
-  "score_after": 982
- },
- {
   "function": "func_8028CB5C",
   "text": "No match. Findings on the first switch (on h=*(s16*)(arg0+8)): the jump table at D_8033EDC0 has 4 entries (h=2..5): [2]=CBA8 (19.0f store), [3]=CBB8 and [4]=CBB8 (SAME block: if 0x130 {calls; 0x130=0; f=0.0f}; state=5), [5]=CBF4 (if 0x130 {calls; 0x130=0; f=6.0f}; state=0, and if 0x130==0 it skips the float store), default (CC30): if 0x130 {calls; 0x130=0}; f=D_8033EDD0. So cases 3 and 4 must fall through to one body; the old candidate's case 4 (6.0f/state 0) was wrong. Second switch on v0 (2,3,4) matches. Measured: rewriting with 3/4 fallthrough and 5 separate, default separate gives score 3057 (beq chain, not jump table: 4 labels give comparisons). Adding 'case 1:' (variant 6, score 1367) gives a jump table but with addiu -1 / sltiu 5 and 5 entries (extra entry = default), so the table shape still differs. Frame 0x30 vs 0x20 also persists. Next step: find a source shape giving a 4-entry jump table with min=2 (sltiu 4); e.g. test whether a 5th label at value 2..5 with duplicate body (none available) or restructure so the default code is not a switch label; try compiler_experiments on the 3/4-fallthrough revision 244ee8b0de88b13e63c5.",
   "by": "api-claude-haiku-5-5-20",
@@ -69052,14 +69002,6 @@
   "score_after": 419
  },
  {
-  "function": "func_802A6700",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: stopping for session budget. Saved best 982 (rev 9c58bd688ddfb53f8add) is a stack-layout mismatch (target frame 0x30, ra 0x1C, s0 0x18, spill sw $v0,0x20($sp) around func_80205AA0, sp2E u8 at 0x2E; ours spill at 0x24, sp2E at 0x2F). Untested next step: keep sp20 as a block-scoped local declared after sp2E, or move the func_80205AA0 call into its own branch so the spill gets 0x20; verify with compile_patch on rev 9c58bd688ddfb53f8add.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026166.2776132,
-  "score_before": 982,
-  "score_after": 982
- },
- {
   "function": "func_8028CB5C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: stopping for session budget. Best saved 1217 (rev 6cb6c9cdb1fdd3b91551 per earlier handoff; the candidate above is the older C). Remaining: frame 0x30 vs 0x20; first switch compare is sltiu 5 vs target sltiu 4 (cases 2..5 span); register order (t1 for 0x130 check, t2 for second, t3 for 0x1B5). Untested next step: restructure the first switch so the case span is 2..5 with 6 and default merged, then check the jump-table entries at D_8033EDC0 against the ROM before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -70733,14 +70675,6 @@
   "created_at": 1797031368.5650702,
   "score_before": 2854,
   "score_after": 2854
- },
- {
-  "function": "func_802A6700",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget). Saved best 982 (rev 9c58bd688ddfb53f8add) is a stack-layout mismatch: target frame 0x30 with ra at 0x1C, s0 at 0x18, the spill sw $v0,0x20($sp) around func_80205AA0, and sp2E u8 at 0x2E; ours has the spill at 0x24 and sp2E at 0x2F. Next step: keep sp20 as a block-scoped local declared after sp2E so the spill lands at 0x20, then recheck the frame before touching the branches.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031376.1589801,
-  "score_before": 982,
-  "score_after": 982
  },
  {
   "function": "func_8028CB5C",
@@ -79350,14 +79284,6 @@
   "created_at": 1797078551.102558,
   "score_before": 1208,
   "score_after": 1208
- },
- {
-  "function": "func_802A6700",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session budget nearly used). Carry the earlier handoff: saved best 982 at rev 9c58bd688ddfb53f8add is a stack-layout mismatch: target frame 0x30 (ra@0x1C, s0@0x18), spill sw $v0,0x20($sp) around func_80205AA0, sp2E u8 at 0x2E; ours has the spill at 0x24 and sp2E at 0x2F. Next step: declare sp20 as a block-scoped local after sp2E so the spill lands at 0x20, then check sp2E offset; do not retry the already-tried 18 explicit patches.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078555.363631,
-  "score_before": 982,
-  "score_after": 982
  },
  {
   "function": "func_802934B8",
@@ -100681,5 +100607,79 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
+ },
+ {
+  "function": "func_802A6700",
+  "text": "Best 1270 at revision fdfe3707009625de4a23. Clean C: frame/stack now matches (sp2E u8 declared after v, sp20 void*; declared as 'u8 v; u8 sp2E; void *sp20;'); block condition must be (s32)sp2E <= 0 and (s32)D_80348B50[0x48] <= 0 (bgtzl). The else arm 'if (v != 0xE || v != 0xD) { sh 0x52 = 0 }' is needed to match. Remaining diff is register allocation: target loads 0x3624 into v0 for the first 'if (==1)' test and reuses v0 after the call, mine uses t1 and has the 8/5 stores in t2/t3/t4. try_local_repairs families (statement_tree_switch, join_call_into_arms, reloaded_global_array, etc.) all worse. Next step: try declaring a 'u8 t' local for the 0x3624 value read before the if-chain (so the first load gets v0), or move the 0x3628=8 store under the else arm of the v==E/D test.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796654099.322839,
+  "score_before": 3515,
+  "score_after": 1270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8930fb797acee0d8275b58927832e51c75c497f5368a11c141f7493d94d0bc19"
+ },
+ {
+  "function": "func_802A6700",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session: session budget nearly used. Saved best 1270 (revision fdfe3707009625de4a23, per the previous handoff). Next step: keep the 0x3624 load in v0 for the first comparison (target loads 0x3624 into v0 before the block-condition test), then re-check the else-arm 'v != 0xE || v != 0xD' store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696668.294276,
+  "score_before": 987,
+  "score_after": 987
+ },
+ {
+  "function": "func_802A6700",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (context budget). Best seen 1270 (revision fdfe3707009625de4a23) per the previous handoff; frame and stack now match. Next step: keep the 0x3624 load in v0 before the block-condition test, then recheck the else-arm `v != 0xE || v != 0xD` store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790235.3944142,
+  "score_before": 987,
+  "score_after": 987
+ },
+ {
+  "function": "func_802A6700",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (capacity nearly used). Carried-over handoff: best seen 1270 (revision fdfe3707009625de4a23); frame and stack reportedly match. Next step: keep the 0x3624 load in v0 before the block-condition test, then recheck the else-arm 'v != 0xE || v != 0xD' store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796816434.7244852,
+  "score_before": 987,
+  "score_after": 987
+ },
+ {
+  "function": "func_802A6700",
+  "text": "Best saved 982 (rev 9c58bd688ddfb53f8add: `if (t == 1)` instead of the (u8) cast, sp20 still a local). Target frame 0x30: ra 0x1C, s0 0x18, the spilled v is `sw $v0,0x20($sp)` (around func_80205AA0 call), sp2E u8 at 0x2E. Ours puts sp2E at 0x2B/0x2F and the spill at 0x24, so the stack layout is off. Tried: removing sp20 as a local (inline arg0+0x3570): spill at 0x24, sp2E at 0x2F, 986/984. Declaring v as s32 or reordering v/sp2E: 1110+ (worse). Remaining mismatch: branch shape for the else-arm, target `beq $v0,1` ... `b`, ours `bnel`. Next step: keep sp20 as a local but declare v after sp2E in a separate block so the spill lands at 0x20; or try `u8 v` declared inside the if block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796845676.9440389,
+  "score_before": 987,
+  "score_after": 982,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8930fb797acee0d8275b58927832e51c75c497f5368a11c141f7493d94d0bc19"
+ },
+ {
+  "function": "func_802A6700",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for session budget. Saved best 982 (rev 9c58bd688ddfb53f8add); an earlier handoff reported 1270 at fdfe3707009625de4a23 (not rechecked). Stack layout is the main diff: target frame 0x30 with ra at 0x1C, s0 at 0x18, the spilled v at sw $v0,0x20($sp) around the func_80205AA0 call, sp2E u8 at 0x2E. Ours puts sp2E at 0x2B/0x2F and the spill at 0x24. Tried: removing sp20 as a local (inline arg0+0x3570) gave 986/984. Next step: from 9c58bd688ddfb53f8add, keep the 0x3624 load in v0 before the block-condition test, then recheck the else-arm `v != 0xE || v != 0xD` store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797010536.0773141,
+  "score_before": 982,
+  "score_after": 982
+ },
+ {
+  "function": "func_802A6700",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: stopping for session budget. Saved best 982 (rev 9c58bd688ddfb53f8add) is a stack-layout mismatch (target frame 0x30, ra 0x1C, s0 0x18, spill sw $v0,0x20($sp) around func_80205AA0, sp2E u8 at 0x2E; ours spill at 0x24, sp2E at 0x2F). Untested next step: keep sp20 as a block-scoped local declared after sp2E, or move the func_80205AA0 call into its own branch so the spill gets 0x20; verify with compile_patch on rev 9c58bd688ddfb53f8add.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026166.2776132,
+  "score_before": 982,
+  "score_after": 982
+ },
+ {
+  "function": "func_802A6700",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget). Saved best 982 (rev 9c58bd688ddfb53f8add) is a stack-layout mismatch: target frame 0x30 with ra at 0x1C, s0 at 0x18, the spill sw $v0,0x20($sp) around func_80205AA0, and sp2E u8 at 0x2E; ours has the spill at 0x24 and sp2E at 0x2F. Next step: keep sp20 as a block-scoped local declared after sp2E so the spill lands at 0x20, then recheck the frame before touching the branches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031376.1589801,
+  "score_before": 982,
+  "score_after": 982
+ },
+ {
+  "function": "func_802A6700",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session budget nearly used). Carry the earlier handoff: saved best 982 at rev 9c58bd688ddfb53f8add is a stack-layout mismatch: target frame 0x30 (ra@0x1C, s0@0x18), spill sw $v0,0x20($sp) around func_80205AA0, sp2E u8 at 0x2E; ours has the spill at 0x24 and sp2E at 0x2F. Next step: declare sp20 as a block-scoped local after sp2E so the spill lands at 0x20, then check sp2E offset; do not retry the already-tried 18 explicit patches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078555.363631,
+  "score_before": 982,
+  "score_after": 982
  }
 ]
