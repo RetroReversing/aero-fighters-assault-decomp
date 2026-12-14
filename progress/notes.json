@@ -4554,15 +4554,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:07752757a3027423184a48881ff6f3f7d9448d06e867342ee6ee631739c3b5ab"
  },
  {
-  "function": "func_802AB22C",
-  "text": "Target: v1 = loop counter (starts 0, +4 at loop top), a2 = walking pointer from a0, v0 = 0xA0 limit (loaded before loop); loop bottom bne v1,v0 with addiu a2,4 in delay slot. Best 35 (m2c goto form, rev fc88c7e0). Best structural form (score 40, all register diffs): goto loop_1 with var_v1 += 4 at top, var_a2 = (s8*)var_a2+4 before `if (var_v1 != 0xA0) goto loop_1;` (rev 4d0ad93203b3a0628c71). Remaining: compiler gives counter v0, pointer v1, limit a2 (swapped). Tried without gain: declaration order swap, 0xA0 != v1, u32 counter, wide_sum temp, separate own-local pointer, do-while form (2905, bad), for-like forms. Next step: try making the counter a u32 or unsigned with the 0xA0 compare inverted, or declare var_a2 before var_v1 in the 40-score form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796597872.175935,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
- },
- {
   "function": "func_8029E8D4",
   "text": "Best exact-structure C (score 200, rev 94ab5b53\u2026): func_80320CFC(arg0, 0); temp_v0=*(void**)(arg0+0x1B4); ((void(*)(s8*,s32,u8*))(*(s32**)(temp_v0+0x54)))((s8*)arg0 + *(s16*)(temp_v0+0x50) + 0x104, 0, arg0). Prologue spill of arg0 and frame already match. Only mismatch: the target's final-call a1 constant is `addiu $a1,$zero,0` (li form) while ours is `move $a1,$zero`. Tried without change: (s32)0, 0x0, -0, s32 local zero=0, u32/s8/s16/void* arg type on the fn pointer (all 200 or worse). Changing func_80320CFC's first arg to f32 0.0f (try_local_repairs variant) gives 120 but breaks the spill/first-call (addiu in first call). Next step: find a source form where the first call's 0 is `or a1,$zero,$zero` (move) and the second call's 0 is li-style, e.g. the second call's arg typed as a float-converted or a u8 cast of 0, or the call routed through a second function pointer.",
   "by": "api-claude-haiku-5-5-20",
@@ -18585,15 +18576,6 @@
   "score_after": 280
  },
  {
-  "function": "func_802AB22C",
-  "text": "Not matched. Target: v1 = counter (0, +4 at loop top), a2 = walking pointer (from a0), v0 = 0xA0 limit hoisted before loop; loop bottom bne v1,v0 with addiu a2,4 in delay slot. Best structure: goto loop_1 form (score 40 at rev c9aea5fcf22c04f4549f; saved best 35 at fc88c7e0 is the m2c draft). Every remaining diff is register allocation: ours assigns v0 as counter, v1 as pointer, a2 as limit. Tried: do-while form (2905, badly wrong structure), u32 counter / u8* pointer types (35/40, no change), reordering declarations (35, no change), lim local for 0xA0 (40), try_local_repairs six families (none better). Next step: try a version where the counter is typed as a pointer-free unsigned or the pointer is declared before the counter with the limit compared as 'var_v1 != 0xA0' inside the bne form, or try compiler_experiments with ido-5.3 to see if the allocation changes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796682929.558602,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
- },
- {
   "function": "func_8029E8D4",
   "text": "Best stays 120 (rev 795d22054e5cf2f47a22). Only diff: the two zero-arg setups are swapped. Target: jal func_80320CFC; or $a1,$zero,$zero (delay slot); lw $a2,0x18($sp); addiu $a1,$zero,0; lw $v0. Ours: jal; addiu $a1,0 (delay); lw $a2; move $a1,$zero. Tried without gain: first call int 0 literal (120), s32 prototype for func_80320CFC (200 \u2014 worse), explicit 0x0 in second call (120), a local s32 z=0 shared by both calls (120, no change), try_local_repairs six families (none better). Next step: try making the first call's zero come from a register copy (e.g. a variable set from another zero source) so IDO emits 'or' in the delay slot, or try the f32 arg via a separate f32 local set to 0.0f.",
   "by": "api-claude-haiku-5-5-20",
@@ -22527,14 +22509,6 @@
   "score_after": 280
  },
  {
-  "function": "func_802AB22C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). No compile this claim. Inherit saved best 35 (m2c goto form, rev fc88c7e0) or the structural form scoring 40 (rev 4d0ad93203b3a0628c71, all register diffs). Next step: in the 40-scoring form, try swapping which variable is the counter versus the pointer via declaration order, to get v1=counter, a2=pointer, v0=limit.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696979.725096,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_8028DE50",
   "text": "Not matched. Saved best 35 (rev 09d221a02192d4f595b3) is still the best. Target keeps a loop-carried preload: `lw $at,0(a1)` before the loop and again in the bnel delay slot, and copies word0 via $at, word1 via $t9, word2 via $at (lw -4(a1) after a1+=0xC). Tried this session: C with a temp_at preload carried through the loop (score 1180: compiler assigns a3/a2/t8 and reorders loads, with the first iteration's copies emitted differently); a void*-based variant with the same preload (1180, same diff). Both tried paths break the register/order pattern worse than the 35 version. Next step: write the loop with the copies in the same statement order as the 35 version but keep the `lw` for word0 as a separate statement inside the body before v1 increment, or try compiler_experiments with the 35 revision plus flag variants on the loop-tail preload.",
   "by": "api-claude-haiku-5-5-20",
@@ -23504,14 +23478,6 @@
   "created_at": 1796765518.6363242,
   "score_before": 280,
   "score_after": 280
- },
- {
-  "function": "func_802AB22C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (context nearly used). Inherited: saved best 35 (m2c goto form, rev fc88c7e0); structural goto loop_1 form scores 40 (rev c9aea5fcf22c04f4549f), all remaining diffs are register allocation (v0/v1/a2 roles of counter, pointer, limit). Next step: from rev c9aea5fcf22c04f4549f, swap the counter and pointer declaration order and hoist the 0xA0 limit into a named local before the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765522.911804,
-  "score_before": 35,
-  "score_after": 35
  },
  {
   "function": "func_8028DE50",
@@ -27003,15 +26969,6 @@
   "created_at": 1796777282.675179,
   "score_before": 280,
   "score_after": 280
- },
- {
-  "function": "func_802AB22C",
-  "text": "Best 35 (rev 9a2230ae9881ab86f849 = ptr declared first, counter second, goto loop_1 form; fc88c7e0 saved best also 35). Target regs: counter v1 (`move v1,zero`, `addiu v1,v1,4`), ptr a2 (`move a2,a0`, `lw t6,0x7050(a2)`, `addiu a2,a2,4`), limit v0 (`addiu v0,zero,0xa0`, `bne v1,v0`). Ours: ptr v0, counter v1, limit a2. Tried, no change or worse: while/do-while structured (3005 with a body-local s32 t; 40 with the same rewritten shape), declaration reorder (35 best), u32 counter (35), 0xA0 on left side (35), local lim=0xA0 declared first or last (35/compile error for the unused-decl variant). Next step: make the limit the first-declared variable (e.g. `s32 lim` before the pointer) inside a for-loop form, or write the counter as `s32 var_v1 = 0` initializer so IDO creates it before the pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796777392.4815009,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
  },
  {
   "function": "func_8029E8D4",
@@ -34839,14 +34796,6 @@
   "score_after": 280
  },
  {
-  "function": "func_802AB22C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping because the session allowance is nearly used. Saved best 35 (rev fc88c7e0). The remaining diffs are register allocation only: counter v1, pointer a2, limit v0 in the target. Next step: from rev c9aea5fcf22c04f4549f (score 40), swap the counter and pointer declaration order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802385.805423,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_8029E8D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping because the session allowance is nearly used. Saved best 120 (rev 795d22054e5cf2f47a22). Only diff: the two zero-argument setups are swapped. Target: jal func_80320CFC; or a1,zero,zero (delay); lw a2,0x18(sp); addiu a1,zero,0; lw v0. Ours has the addiu in the delay slot and the move before the indirect call. Next step: try a split of the indirect-call argument so the literal 0 is materialised after the lw of 0x1B4, not before.",
   "by": "api-claude-haiku-5-5-20",
@@ -35148,14 +35097,6 @@
   "created_at": 1796803522.395127,
   "score_before": 280,
   "score_after": 280
- },
- {
-  "function": "func_802AB22C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; stopping at my effort allowance. Best stays 35 (rev fc88c7e06001ac649524; 9a2230ae9881ab86f849 is equal). Remaining diff is register allocation only: target counter in v1, pointer in a2, limit (0xA0) in v0; ours pointer v0, counter v1, limit a2. Next step: from rev c9aea5fcf22c04f4549f (score 40), swap the counter and pointer declaration order and try a `s32 limit = 0xA0;` local declared last.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803530.6606069,
-  "score_before": 35,
-  "score_after": 35
  },
  {
   "function": "func_8029E8D4",
@@ -35552,15 +35493,6 @@
   "created_at": 1796804582.215363,
   "score_before": 280,
   "score_after": 280
- },
- {
-  "function": "func_802AB22C",
-  "text": "Best stays 35 (rev fc88c7e06001ac649524, and a3f7136068c468b94c64 is the clean-deref equivalent at 35). Remaining diff is pure register allocation: target counter v1, ptr copy a2, limit 0xA0 in v0; ours ptr v0, counter v1, limit a2. Tried this session: local repairs (6 families, none better), declaration reorder, var_v1 init before var_a2 copy (35), using >= (35), `var_v1 = var_v1 + 4` (40 worse, 1 variant). Next step: write the loop as for(i=0;...) or with the limit compared as a pointer-free expression, or make the compare use `var_v1 != 0xA0` after the store block, to shift which value gets the lowest free register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804603.453197,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
  },
  {
   "function": "func_8028DE50",
@@ -43643,15 +43575,6 @@
   "score_after": 280
  },
  {
-  "function": "func_802AB22C",
-  "text": "Still 35 at best (rev fc88c7e06001ac649524). This session: a dead local `lim=0xA0` (no change, 35), `160` literal instead of 0xA0 (35), swapping copy order (40), and a do-while rewrite of the loop (2900, wrong structure). Residual is pure register allocation (target: v1 counter, a2 pointer copy, v0 limit; ours: v0 pointer, v1 counter, a2 limit). Next step: try a for-loop with the pointer as the induction variable and the counter compared against an end pointer (arg0+0x280) instead of 0xA0, which may change which value IDO assigns to v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827721.406044,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
- },
- {
   "function": "func_8029E8D4",
   "text": "Still 120 (rev 795d22054e5cf2f47a22). This session: appending a no-op `(void)0` after the indirect call (120), and passing integer 0 instead of 0.0f to func_80320CFC (120, same mismatch). The residual is the order of the second zero setup (a1=0) relative to lw a2,0x18(sp) after the jal. Next step: try reading arg0 into a local before the first call (so the spill/reload of a0 changes) or passing the second zero through a named s32 local declared after temp_v0.",
   "by": "api-claude-haiku-5-5-20",
@@ -46377,15 +46300,6 @@
   "score_after": 60
  },
  {
-  "function": "func_802AB22C",
-  "text": "Still best 35 (rev fc88c7e06001ac649524). Target: v1=0 counter, a2=a0 ptr copy, v0=0xA0 limit (defined in that order); loop body lw 0x7050(a2), bnez skip, sw/lbu/addiu/sb store path, skip: bne v1,v0 with addiu a2,a2,4 in delay slot. Tried this session: swapping var_v1/var_a2 init order (40), if(v1!=0xA0) goto form (35), reordering decls (35), >= compare (845), do-while with lim local (4650, wrong structure), early-return variants (35). All residual is register allocation (ours ptr v0, counter v1, limit a2). Next step: try a for(;;) form with the pointer as u8* arithmetic or a separate 'end' pointer local (end = arg0+0x280) and compare to counter, which may change allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834136.611518,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
- },
- {
   "function": "func_8029E8D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still 120 (rev 795d22054e5cf2f47a22). Target: sw a0,0x18(sp); jal func_80320CFC (delay or a1,zero,zero); lw a2,0x18(sp); addiu a1,zero,0; lw v0,0x1B4(a2)... Ours emits the a1=0 before the lw a2 reload. Tried this session: local `s32 zero=0` before indirect call (120), (u8*)arg0 third arg (120), arg0+0 (120). Next step: the reload of arg0 is placed after the first call's delay slot in the target; try making the third argument a value that is not arg0 itself until after the first call (e.g. a local `u8 *self = arg0;` declared after the first call), or a sequence `temp_v0 = ...` computed before func_80320CFC.",
   "by": "api-claude-haiku-5-5-20",
@@ -48654,15 +48568,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4519ce4b291f8a7c1dbc6e32b13cfef150dbf2220217331e5436fb4e1c94ad4c"
- },
- {
-  "function": "func_802AB22C",
-  "text": "Structure matches the target (same instruction sequence, only registers differ). Best scores: 35 (rev c1ef9469135d2d81b178, the loop_counter_init_sink variant with var_a2=arg0 moved above var_v1=0). Target wants v1=counter(0), a2=ptr copy, v0=0xA0 limit. Our allocation always puts the pointer in v0 or v1 and the limit in a2. Tried this session: do-while with i/p/lim locals (4510), while-form with bne v1,v0 (40), declaring lim as an extra local (35), reordering decls and copy order (35/40/435/140/55). Next step: try a for-loop with the pointer as the induction variable, or add a dummy use of arg0 before the loop so the pointer copy is created earlier.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796838956.147723,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
  },
  {
   "function": "func_8029E8D4",
@@ -83829,14 +83734,6 @@
   "score_after": 600
  },
  {
-  "function": "func_802AB22C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly used. Saved best 35 at rev fc88c7e06001ac649524 stands. Structure matches; only registers differ. Target wants v1=counter (0), a2=pointer copy, v0=0xA0 limit, defined in that order; ours puts the pointer in v0/v1 and the limit in a2. Next step: define the 0xA0 limit in v0 first (declare it before the pointer copy) and keep the counter in v1, then run try_local_repairs on that revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074772.249235,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_8029E8D4",
   "text": "Still 120 at rev 795d22054e5cf2f47a22. This session also tried: (s32)(x&0) mask for the indirect-call middle arg (528), an extra `arg0 = arg0` before temp load (120), arg0-derived pointer for third arg (370), `if(0){}` after first call (120), local-repair inline/temp-inline/unused-param families (230-683, 120). Residual: target order is jal(delay or a1,zero,zero); lw a2,0x18(sp); addiu a1,zero,0; lw v0; ... but ours emits addiu a1 before lw a2. Next step: find a C form where the spilled arg0 reload is forced before the zero-materialisation, e.g. make the middle arg depend on a value loaded after the call (a volatile-like read of arg0 field) or compile with the 3rd arg taken from a fresh (u8*)arg0 cast local declared after the call.",
   "by": "api-claude-haiku-5-5-20",
@@ -88870,14 +88767,6 @@
   "score_after": 600
  },
  {
-  "function": "func_802AB22C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; claimed and released to hand off. Saved best 35 at fc88c7e06001ac649524 unchanged. Prior agents: 39 explicit and 24 local-repair trials; the structure matches and only registers differ (target: v1=counter, a2=pointer copy, v0=0xA0 limit; ours puts the pointer in v0/v1 and the limit in a2). Next step: declare the 0xA0 limit as a local initialised before the pointer copy, then compile once with compile_patch to see whether v0 takes the limit.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082612.91293,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_8029E8D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; released to hand off. Saved best 120 at 795d22054e5cf2f47a22 unchanged (43 explicit and 16 local-repair trials already). Residual per prior notes: target puts `or a1,zero,zero` in the jal delay slot, reloads a2 from 0x18(sp), then `addiu a1,zero,0`; ours hoists the second zero before the reload. Next step: pass the middle indirect-call arg as a separate volatile-free expression evaluated after the first call (e.g. store 0 to a local declared after temp_v0), then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -89404,14 +89293,6 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7c53f77ffbf6b6b4f646caa69177857f5fa4e0fc7316ce93e094482d71b82546"
- },
- {
-  "function": "func_802AB22C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best 35 at fc88c7e06001ac649524 stands. Structure matches; only registers differ. Next step: define the 0xA0 limit in v0 first, then the counter in v1 and the pointer copy in a2, as in the handoff notes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083567.657053,
-  "score_before": 35,
-  "score_after": 35
  },
  {
   "function": "func_8029E8D4",
@@ -99914,5 +99795,149 @@
   "score_before": 33,
   "score_after": 33,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c537845e0ee4b7c304e3cdc3b393129f53afe623d5d16b352e97f82227b0b6e"
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "Target: v1 = loop counter (starts 0, +4 at loop top), a2 = walking pointer from a0, v0 = 0xA0 limit (loaded before loop); loop bottom bne v1,v0 with addiu a2,4 in delay slot. Best 35 (m2c goto form, rev fc88c7e0). Best structural form (score 40, all register diffs): goto loop_1 with var_v1 += 4 at top, var_a2 = (s8*)var_a2+4 before `if (var_v1 != 0xA0) goto loop_1;` (rev 4d0ad93203b3a0628c71). Remaining: compiler gives counter v0, pointer v1, limit a2 (swapped). Tried without gain: declaration order swap, 0xA0 != v1, u32 counter, wide_sum temp, separate own-local pointer, do-while form (2905, bad), for-like forms. Next step: try making the counter a u32 or unsigned with the 0xA0 compare inverted, or declare var_a2 before var_v1 in the 40-score form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796597872.175935,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "Not matched. Target: v1 = counter (0, +4 at loop top), a2 = walking pointer (from a0), v0 = 0xA0 limit hoisted before loop; loop bottom bne v1,v0 with addiu a2,4 in delay slot. Best structure: goto loop_1 form (score 40 at rev c9aea5fcf22c04f4549f; saved best 35 at fc88c7e0 is the m2c draft). Every remaining diff is register allocation: ours assigns v0 as counter, v1 as pointer, a2 as limit. Tried: do-while form (2905, badly wrong structure), u32 counter / u8* pointer types (35/40, no change), reordering declarations (35, no change), lim local for 0xA0 (40), try_local_repairs six families (none better). Next step: try a version where the counter is typed as a pointer-free unsigned or the pointer is declared before the counter with the limit compared as 'var_v1 != 0xA0' inside the bne form, or try compiler_experiments with ido-5.3 to see if the allocation changes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796682929.558602,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). No compile this claim. Inherit saved best 35 (m2c goto form, rev fc88c7e0) or the structural form scoring 40 (rev 4d0ad93203b3a0628c71, all register diffs). Next step: in the 40-scoring form, try swapping which variable is the counter versus the pointer via declaration order, to get v1=counter, a2=pointer, v0=limit.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696979.725096,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (context nearly used). Inherited: saved best 35 (m2c goto form, rev fc88c7e0); structural goto loop_1 form scores 40 (rev c9aea5fcf22c04f4549f), all remaining diffs are register allocation (v0/v1/a2 roles of counter, pointer, limit). Next step: from rev c9aea5fcf22c04f4549f, swap the counter and pointer declaration order and hoist the 0xA0 limit into a named local before the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765522.911804,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "Best 35 (rev 9a2230ae9881ab86f849 = ptr declared first, counter second, goto loop_1 form; fc88c7e0 saved best also 35). Target regs: counter v1 (`move v1,zero`, `addiu v1,v1,4`), ptr a2 (`move a2,a0`, `lw t6,0x7050(a2)`, `addiu a2,a2,4`), limit v0 (`addiu v0,zero,0xa0`, `bne v1,v0`). Ours: ptr v0, counter v1, limit a2. Tried, no change or worse: while/do-while structured (3005 with a body-local s32 t; 40 with the same rewritten shape), declaration reorder (35 best), u32 counter (35), 0xA0 on left side (35), local lim=0xA0 declared first or last (35/compile error for the unused-decl variant). Next step: make the limit the first-declared variable (e.g. `s32 lim` before the pointer) inside a for-loop form, or write the counter as `s32 var_v1 = 0` initializer so IDO creates it before the pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796777392.4815009,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping because the session allowance is nearly used. Saved best 35 (rev fc88c7e0). The remaining diffs are register allocation only: counter v1, pointer a2, limit v0 in the target. Next step: from rev c9aea5fcf22c04f4549f (score 40), swap the counter and pointer declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802385.805423,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; stopping at my effort allowance. Best stays 35 (rev fc88c7e06001ac649524; 9a2230ae9881ab86f849 is equal). Remaining diff is register allocation only: target counter in v1, pointer in a2, limit (0xA0) in v0; ours pointer v0, counter v1, limit a2. Next step: from rev c9aea5fcf22c04f4549f (score 40), swap the counter and pointer declaration order and try a `s32 limit = 0xA0;` local declared last.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803530.6606069,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "Best stays 35 (rev fc88c7e06001ac649524, and a3f7136068c468b94c64 is the clean-deref equivalent at 35). Remaining diff is pure register allocation: target counter v1, ptr copy a2, limit 0xA0 in v0; ours ptr v0, counter v1, limit a2. Tried this session: local repairs (6 families, none better), declaration reorder, var_v1 init before var_a2 copy (35), using >= (35), `var_v1 = var_v1 + 4` (40 worse, 1 variant). Next step: write the loop as for(i=0;...) or with the limit compared as a pointer-free expression, or make the compare use `var_v1 != 0xA0` after the store block, to shift which value gets the lowest free register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804603.453197,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "Still 35 at best (rev fc88c7e06001ac649524). This session: a dead local `lim=0xA0` (no change, 35), `160` literal instead of 0xA0 (35), swapping copy order (40), and a do-while rewrite of the loop (2900, wrong structure). Residual is pure register allocation (target: v1 counter, a2 pointer copy, v0 limit; ours: v0 pointer, v1 counter, a2 limit). Next step: try a for-loop with the pointer as the induction variable and the counter compared against an end pointer (arg0+0x280) instead of 0xA0, which may change which value IDO assigns to v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827721.406044,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "Still best 35 (rev fc88c7e06001ac649524). Target: v1=0 counter, a2=a0 ptr copy, v0=0xA0 limit (defined in that order); loop body lw 0x7050(a2), bnez skip, sw/lbu/addiu/sb store path, skip: bne v1,v0 with addiu a2,a2,4 in delay slot. Tried this session: swapping var_v1/var_a2 init order (40), if(v1!=0xA0) goto form (35), reordering decls (35), >= compare (845), do-while with lim local (4650, wrong structure), early-return variants (35). All residual is register allocation (ours ptr v0, counter v1, limit a2). Next step: try a for(;;) form with the pointer as u8* arithmetic or a separate 'end' pointer local (end = arg0+0x280) and compare to counter, which may change allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834136.611518,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "Structure matches the target (same instruction sequence, only registers differ). Best scores: 35 (rev c1ef9469135d2d81b178, the loop_counter_init_sink variant with var_a2=arg0 moved above var_v1=0). Target wants v1=counter(0), a2=ptr copy, v0=0xA0 limit. Our allocation always puts the pointer in v0 or v1 and the limit in a2. Tried this session: do-while with i/p/lim locals (4510), while-form with bne v1,v0 (40), declaring lim as an extra local (35), reordering decls and copy order (35/40/435/140/55). Next step: try a for-loop with the pointer as the induction variable, or add a dummy use of arg0 before the loop so the pointer copy is created earlier.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838956.147723,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly used. Saved best 35 at rev fc88c7e06001ac649524 stands. Structure matches; only registers differ. Target wants v1=counter (0), a2=pointer copy, v0=0xA0 limit, defined in that order; ours puts the pointer in v0/v1 and the limit in a2. Next step: define the 0xA0 limit in v0 first (declare it before the pointer copy) and keep the counter in v1, then run try_local_repairs on that revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074772.249235,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; claimed and released to hand off. Saved best 35 at fc88c7e06001ac649524 unchanged. Prior agents: 39 explicit and 24 local-repair trials; the structure matches and only registers differ (target: v1=counter, a2=pointer copy, v0=0xA0 limit; ours puts the pointer in v0/v1 and the limit in a2). Next step: declare the 0xA0 limit as a local initialised before the pointer copy, then compile once with compile_patch to see whether v0 takes the limit.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082612.91293,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best 35 at fc88c7e06001ac649524 stands. Structure matches; only registers differ. Next step: define the 0xA0 limit in v0 first, then the counter in v1 and the pointer copy in a2, as in the handoff notes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083567.657053,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "Best 35 (saved): `var_a2 = arg0` version with void *var_a2 declared before s32 var_v1 (order of arg0 assignment vs var_v1=0 flips regs). Remaining 7 register diffs: target has i=$v1, pointer=$a2, limit 0xA0=$v0; every ordering tried (limit as a local, decl orders, do-while, break form) put the pointer in $v0 or $v1. Tried and worse: do-while with early return (3100-3975), if/else nesting (3975), limit local (40). Next step: try a for-loop form, or find a compile where the limit constant is loaded after the pointer.",
+  "by": "claude-haiku-60",
+  "created_at": 1797185375.038759,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c0922aa24ec53d5a56dc6b0096ae69792df014e2029b18cd8c57d80a38474c3"
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claude Haiku 5.5: not worked this session; released unchanged. Saved best 35 (register-only residual, 41 prior compiles on that best). Next step: compiler_passes(passes=[\"greg\"]) per the near-match guide, then score_permutations over the two loop-var declaration orders.",
+  "by": "claude-haiku-60",
+  "created_at": 1797188086.148206,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_802AB22C",
+  "text": "Releasing: it can't get closer from here in this session. Prior agents ran about 69 trials (best 35, all register-only residual: pointer in $a2, i in $v1, limit 0xA0 in $v0; every decl order and loop form tried put the pointer in $v0/$v1). My one compile this claim dropped the M2C_DEFINES header and was a syntax error, so it measured nothing. Next step: compiler_passes(passes=[\"greg\"]) and score_permutations over the two loop-var declaration orders, starting from saved best 35 with its header included.\nsingle m2c-style loop with var_a2 pointer and var_v1 counter\ncompile error from missing M2C_DEFINES header in my own compile; no score",
+  "by": "claude-haiku-61",
+  "created_at": 1797195525.409118,
+  "score_before": 35,
+  "score_after": 35
  }
 ]
