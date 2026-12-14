@@ -7414,15 +7414,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
  },
  {
-  "function": "func_80218C74",
-  "text": "Decoded control flow: arg0 (s16) is sign-extended once (sll/sra 16) into t7 and used as var_a0 (`move $a0,$t7`). If t7<0: a0 = t7+4 (sign-extended). Else if t7>=4: a0 = t7 % 4 (IDO emits andi 3 plus dead beqz/addiu -4 block). Then switch on a0 0..3: case0 store (a,b); case1 *a1=b, *a2=-a; case2 *a1=-a, *a2=-b; case3 *a1=-b, *a2=a; a=*a1 (f0 via $fv0), b=*a2 ($fv1) loaded before the branch. Best so far: revision d38d239ec95fb22d3e25 scored 435 (fully-written C with arg0 % 4 and sign-ext via var). The saved best 305 is from another source. Problem: IDO re-sign-extends arg0 at each use (sll/sra x3) and loads temp_fv0/temp_fv1 in the wrong registers. Next step: write the sign extension once into a s32 local (e.g. `s32 t = (s16)arg0;`) and use that for the sign test, and load *arg1 into f2 / *arg2 into f0 (swap the temp names) to fix the fv0/fv2 register assignment.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796613900.0206609,
-  "score_before": 305,
-  "score_after": 305,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
- },
- {
   "function": "func_80228758",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Machine draft is a loop over 0x20-byte records at D_80275A44 (flag byte at +1 set to 1, bytes/floats set at +0,+4,+8,+C,+0x10,+0x14,+0x18), D_80275A30 incremented, calls func_80228894(index), then func_80231C58(index, D_80253D60, &D_80280BFE) on fall-through and returns 0xFFFF. Start from the draft; check the record stride with the target's sll.",
   "by": "api-claude-haiku-5-5-20",
@@ -18209,14 +18200,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
  },
  {
-  "function": "func_80218C74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget reached). Handoff from the prior agent stands: the saved C (score 305) decodes arg0 sign-extension, the t7<0 / t7>=4 % 4 path, and a 4-way switch storing a/b with negations. Next step: compile the saved best unchanged first, then remove the dead `(4 & 0xFFFFFFFF)` arithmetic and check the switch layout with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689001.3223412,
-  "score_before": 305,
-  "score_after": 305
- },
- {
   "function": "func_80228758",
   "text": "Best 430 at rev e4195fe39cc3b74e5699: clean loop form `count = D_80280BFE; if ((s32)count > 0) do { rec = D_80275A44 + (i<<5); if (rec[1]==0) {...; func_80228894(i); D_80275A30++; return i;} i++; } while (i < (s32)count); func_80231C58(i, D_80253D60, &D_80280BFE); return 0xFFFF;`, with D_80275A44 declared as u8*. Remaining diff: the compiler CSEs the &D_80280BFE address with the first load (lui a2 + lhu (a2)), while target does lui v1 / lhu %lo(D_80280BFE)(v1) and rebuilds lui a2/addiu a2 only before the call. Loop compare is slt a0,v1 with v1 = count (good). Tried: (u16*) cast on the call arg (430), extra dummy statements (432 worse). Next step: find a source form where the call's address argument is not hoisted with the count load (e.g. pass a separately-declared pointer, or move the count load so the address is materialized after the loop).",
   "by": "api-claude-haiku-5-5-20",
@@ -21595,14 +21578,6 @@
   "score_after": 189
  },
  {
-  "function": "func_80218C74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session context budget nearly used. Carry-over: saved best 305. Next step: compile the saved best unchanged first, then remove the dead `(4 & 0xFFFFFFFF)` arithmetic and check the t7<0 / t7>=4 path against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697675.246859,
-  "score_before": 305,
-  "score_after": 305
- },
- {
   "function": "func_802207E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session context budget nearly used. Carry-over: best 723 (rev 5a4c78195bd0474df9e0). Key finding from prior agent: function takes a 0x3C-byte struct by value (words past a3 read from the caller's outgoing area at sp+0x50); target frame 0x50. Next step: check the struct-by-value signature against the callers (func_80220340, func_8022149C) before tuning locals.",
   "by": "api-claude-haiku-5-5-20",
@@ -22441,15 +22416,6 @@
   "created_at": 1796766349.499548,
   "score_before": 189,
   "score_after": 189
- },
- {
-  "function": "func_80218C74",
-  "text": "Best this session: rev b9b5e5879f81beec6657 scores 385 (saved best 305 is an older source with dead-code artifacts). Key C: s16 arg0 param; `temp_fv0 = *arg1; temp_fv1 = *arg2;` (loads swapped order); var_a0 = (s16)arg0; if(var_a0<0) var_a0+=4; else if(var_a0>=4) var_a0%=4; switch 0..3 with case1 = {*arg1=fv1; *arg2=-fv0}, case2 = {-fv0,-fv1}, case3 = {-fv1, fv0}. Remaining diff: target starts with `sw $a0,0($sp)` spill (not reproduced by any variant tried: s32 param, address-of trick untested), target computes sign-extend into t7 then `move a0,t7` while ours sign-extends in place (sll/sra twice). Variants tried and worse: `var_a0 = arg0` (no cast) equal 385; `s32 t` temp equal 385; `var_a0 = var_a0 + 4` equal 385; load order fv1-first 430. Next step: try a s32 param with `(s16)` only in the if-chain, or find what triggers the sw $a0,0($sp) home spill (maybe a param used as address/volatile-like), then check the sll/sra scheduling.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766416.4947698,
-  "score_before": 305,
-  "score_after": 305,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
  },
  {
   "function": "func_802CEF48",
@@ -25988,14 +25954,6 @@
   "created_at": 1796780526.4395719,
   "score_before": 189,
   "score_after": 189
- },
- {
-  "function": "func_80218C74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used); no compile on this claim. Saved best 385 at rev b9b5e5879f81beec6657 per prior handoff (the 305 source has dead-code artifacts). Next step: compile b9b5e5879f81beec6657 first, then remove the dead (4 & 0xFFFFFFFF) arithmetic and check the arg0<0 / arg0>=4 path against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780537.547023,
-  "score_before": 305,
-  "score_after": 305
  },
  {
   "function": "func_80228758",
@@ -33587,15 +33545,6 @@
   "score_before": 189,
   "score_after": 189,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
- },
- {
-  "function": "func_80218C74",
-  "text": "Best 165 at rev 456c00a1e9b786d87189: switch on arg0 directly (s16 param), `if (arg0<0) arg0+=4; else if (arg0>=4) arg0%=4;`, loads temp_fv1=*arg2 then *arg1 inline, case1 = {*arg1=fv1; *arg2=-fv0}, case2={-fv0,-fv1}, case3={-fv1,fv0}. Target structure now matches: signed %4 via andi/bgez/beqz/addiu, beq chain, no jump table. Remaining diff: target does `sll t6,a0,16; sra t7,t6,16; or a0,t7,0` (s16 cast copied into a0 via a temp, t7), and all the regalloc uses t7/t8/t0/t1 while mine uses v0. Local repair families gave no improvement. Tried: var_a0 local copy (435), s32 signature (worse), %4 vs &3 (worse), load-order swap (fv0 first gives 435 vs 625). Next step: try a local `s16 t = arg0;` used for the sign test and assign arg0 = t in the negative path so that the cast result lives in a separate temp from the param register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805662.9805639,
-  "score_before": 305,
-  "score_after": 165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
  },
  {
   "function": "func_8028FA98",
@@ -41225,15 +41174,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
  },
  {
-  "function": "func_80218C74",
-  "text": "Not matched. Saved best stays 165 (rev 456c00a1e9b786d87189). Remaining diff is the sign-extension of arg0: target does sll t6,a0,16; sra t7,t6,16; move a0,t7 (the extended value is copied into a0, then bgez t7 / addiu a0,t7,4 / sll t8,a0,16 / sra a0,t8,16 for the wrap), while ours reuses a0 directly and the register order of the two lwc1 loads is swapped. Tried: swapping the lwc1 order (210, worse), adding arg0 = (s16)arg0 at top (210), copying arg0 into a s16 var_a0 and switching on it (435, worse: the copy lands in $v0). Next step: find a source form that makes IDO emit a separate s16 temp for the sign-extension (e.g. a local s32 holding (s16)arg0 that is then assigned back to arg0), keeping the lwc1 order f2 from arg2 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828517.740757,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
- },
- {
   "function": "func_80228758",
   "text": "Not matched. Saved best 430 (rev 3886bc57c2ade94c5e82, same as 7ca325fb8a5ddc692c50). Diff: the count load is folded in the target (lui v1,%hi(D_80280BFE); lhu v1,%lo(v1)) but IDO CSEs &D_80280BFE into $a2 (lui a2 / addiu a2 / lhu (a2)), which is then reused for the func_80231C58 tail. The loop test is also different: target uses slt at,a0,v1 with count kept in v1; ours emits bnel a0,v1 (i != count). Tried this session: count as u16 (430), (s32) cast on the loop test (430), u16 i (1474), 0 < count (430). Next step: make the tail use a fresh &D_80280BFE in a separate block, or read the count with a cast through a different global type (e.g. s16) so the address is not shared; the slt-vs-bne difference suggests the loop bound type should be signed 16-bit.",
   "by": "api-claude-haiku-5-5-20",
@@ -46824,14 +46764,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:233a1e94289c2c371ab3455c7a2c47168741e2ba3b74459dbe014b4f8c520cf3"
  },
  {
-  "function": "func_80218C74",
-  "text": "Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler, not recorded), clean C reaches score 10 (2 regalloc diffs). Best source: params (s16 arg0, f32 *arg1, f32 *arg2); decls `f32 temp_fv1; f32 temp_fv0;`; body `temp_fv1 = *arg2; temp_fv0 = *arg1;`?? NO - best was decls fv1 then fv0 with `temp_fv0 = *arg1; temp_fv1 = *arg2;` (score 10). Wrap: `if (arg0 < 0) arg0 += 4; else if (arg0 >= 4) arg0 = arg0 % 4;` then the switch with case 0..3 as in the saved C (case1: *arg1=fv1, *arg2=-fv0; case2: both neg; case3: *arg1=-fv1, *arg2=fv0). Remaining diff: target loads *arg2 (f2) first then *arg1 (f0) in the bgez delay slot; every ordering tried gave either 10 (a1 first, regs swapped) or 55 (a2 first, f0=fv1). Initializer decls gave 310; load placed after the if gave 55. Next step: find a way to load a2 first while keeping fv1 in f2 (e.g. swap which variable is declared first with a dummy use, or move one load into the else branch), judged with ido-5.3 via try_compiler. Under the function's own profile (ido-7.1) the clean version is worse; the saved best 80 (rev 0368bb422052) is the ido-7.1 record.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796842001.235324,
-  "score_before": 80,
-  "score_after": 80
- },
- {
   "function": "func_80295900",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used). No compile on this claim. Saved best 2876 at rev 54441301df32eef99c2e per prior handoff. Next step: compile 54441301df32eef99c2e first, then check the frame size difference (target frame 0x28, ours 0x30) per the prior notes.",
   "by": "api-claude-haiku-5-5-20",
@@ -50945,15 +50877,6 @@
   "score_after": 1336
  },
  {
-  "function": "func_80218C74",
-  "text": "Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, via try_compiler) the best source is score 10 (99.8%): decls `f32 temp_fv1; f32 temp_fv0;` then `temp_fv0 = *arg1; temp_fv1 = *arg2;` and the body with arg0 normalisation (if arg0<0 arg0+=4; else if arg0>=4 arg0%=4) and the 4-case switch exactly as in the saved C. Remaining 2 diffs are f0/f2 register swap on the two lwc1 loads and the neg.s operand. Swapping the load order gives 55 under ido-5.3, and compile_and_diff under the function's own ido-7.1 profile gives 210, so the function's profile needs the ido-5.3 setup to match. Next step: keep the ido-5.3 source above and try f32 locals declared as the loaded values (e.g. temp_fv0 from arg1 declared after temp_fv1), or check whether the 2 regalloc diffs come from the switch-case order under ido-5.3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850980.884912,
-  "score_before": 80,
-  "score_after": 80,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
- },
- {
   "function": "func_80225424",
   "text": "Not matched; saved best stays 15 at fbeae665ac7348a3a64a. This session I tried a clean rewrite with a u64 temp and temp_v0=(u32)(temp>>32), temp_v1=(u32)temp, storing v0 at +0 and v1 at +4 in case 8. It scored 3399: the compiler spills arg0/arg1/arg2 into s0-s2 and grows the frame to 0x30 against the target's 0x20. Target keeps arg0 in $s0, arg1 in $s1 (beqz on the arg2<9 check, then move $a3,$a1 before lw $a0,($a1)), and loads arg2 back from 0x28($sp) after the call. The remaining difference in the best candidate is the case-8 store order (target stores the high word from $v0 at +0 and the low word from $v1 at +4). Next step: from the saved best, try structuring the call so arg2 is reloaded from a stack slot after func_8022B5E0 (e.g. keep arg2 live across the call via a local copy declared after the call), and avoid the temp_ret=0 clobber.",
   "by": "api-claude-haiku-5-5-20",
@@ -51289,14 +51212,6 @@
   "score_before": 4522,
   "score_after": 4077,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5d496e214061faa8e12d9c0bdafad1fba68e00cc341ce7373956c8f2651bd80"
- },
- {
-  "function": "func_80218C74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, try_compiler, not recorded) best is score 10 (99.8%): params (s16 arg0, f32 *arg1, f32 *arg2); decls `f32 temp_fv0; f32 temp_fv1;` (fv0 first); stmts `temp_fv0 = *arg1; temp_fv1 = *arg2;` (or decl fv1 first with stmts fv0 then fv1, also 10); arg0 normalisation if(<0)+=4 else if(>=4)%=4; switch 0..3 as saved. Remaining 2 diffs: target loads *arg2 into f2 FIRST and *arg1 into f0 second; ours loads *arg1 first into f0. Tried (all worse): stmt order fv1 first (55, a2 gets f0), loads split around the if-chain (120, 310), decl orders x stmt orders (55). Also ido-5.3 target has `sw $a0,($sp)`-free arg0 path and `slti/bnez, bgez, andi/beqz, addiu -4, sll/sra 16` normalisation, which the C reproduces. Next step: a compiler-profile check of whether the target is really ido-5.3 (the own-profile score was 80), or a source form where the first-loaded float gets f2 (e.g. loads via local f32 pointers, or neg written as 0.0f-x).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851951.9734972,
-  "score_before": 80,
-  "score_after": 80
  },
  {
   "function": "func_802CBF94",
@@ -63107,14 +63022,6 @@
   "created_at": 1796993252.1455529,
   "score_before": 61,
   "score_after": 26
- },
- {
-  "function": "func_80218C74",
-  "text": "Profile probe: this saved C scores 10 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 80 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796993344.075885,
-  "score_before": 80,
-  "score_after": 10
  },
  {
   "function": "func_80221B2C",
@@ -78456,14 +78363,6 @@
   "score_after": 189
  },
  {
-  "function": "func_80218C74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) via try_compiler, the first-listed C (decls fv0 then fv1; stmts fv0=*arg1, fv1=*arg2) scores 10 (99.8%), not exact. Only residual: the two float regs are swapped (target loads lwc1 $f2,(a2) then lwc1 $f0,(a1); ours loads f0 from a1 first, and the negations/stores follow the swap). Tried: decl fv1 first with stmts fv1=*arg2, fv0=*arg1 -> 55; decl fv0 first with stmts fv1 then fv0 -> 55. Not recorded to the project. Next step: under ido-5.3, keep the first C but change which pointer is loaded into the f2 temp (e.g. swap the parameter names arg1/arg2 roles via a temp copy) and re-run try_compiler; if still 10, release with not_c=false.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075362.873898,
-  "score_before": 80,
-  "score_after": 80
- },
- {
   "function": "func_80228758",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget). Saved best 315 (rev dcf840c9f8660ce4952a, plain form) stands. Remaining diff: target folds &gRecordPoolCapacity into lui $v1 + lhu %lo($v1); ours CSEs that address with the final func_80231C58 argument (lui $a2 + addiu + lhu). Next step: keep the final call's &gRecordPoolCapacity as a separate expression (not the same local) so the first load keeps its own lui/lhu pair.",
   "by": "api-claude-haiku-5-5-20",
@@ -82988,14 +82887,6 @@
   "score_after": 189
  },
  {
-  "function": "func_80218C74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the clean form (decls fv0 then fv1; stmts fv0=*arg1, fv1=*arg2; switch with negations) scores 10, not exact. Only residual: float register numbering. Target loads *arg2 into $f2 first, then *arg1 into $f0; ours loads *arg1 into $f0 first. Tried: swapping the two load statements gives 55 (worse, registers swap throughout). Swapping the decl order (fv1 then fv0) with the original load order still gives 10. Next step: find a way to make the first-loaded float take $f2, e.g. by declaring a dummy f32 before the temps, or by loading *arg2 into a temp used only in the cases that need it, then compare under ido-5.3 with try_compiler.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083090.954237,
-  "score_before": 80,
-  "score_after": 80
- },
- {
   "function": "func_80228758",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile on this claim. Saved best 315 (rev dcf840c9f8660ce4952a, or 58ad151a8f7bd17b5cde) stands. Remaining diff: the target loads gRecordPoolCapacity once as lui $v1,%hi + lhu %lo($v1), with the address folded. Ours CSEs that address with the final func_80231C58 argument (lui $a2 + addiu + lhu). Next step: pass &gRecordPoolCapacity to func_80231C58 through a separate local pointer declared after the loop, so the final call's address is not CSE'd with the loaded count.",
   "by": "api-claude-haiku-5-5-20",
@@ -83423,14 +83314,6 @@
   "created_at": 1797084050.1391392,
   "score_before": 189,
   "score_after": 189
- },
- {
-  "function": "func_80218C74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Under ido-5.3 with the function's flags (try_compiler, not under its own ido-7.1 profile) the clean form scores 10. Residual: float register order. Target loads *arg2 into $f2 before *arg1 into $f0; ours loads *arg1 first. Next step: declare fv1 before fv0 (or load *arg2 first) and re-check under ido-5.3 via try_compiler; if exact, report via suggest as a compiler-profile change.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084054.192907,
-  "score_before": 80,
-  "score_after": 80
  },
  {
   "function": "func_80228758",
@@ -86657,14 +86540,6 @@
   "created_at": 1797101384.773101,
   "score_before": 61,
   "score_after": 26
- },
- {
-  "function": "func_80218C74",
-  "text": "Profile probe: this saved C scores 10 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (89 functions of this project were built with it), 80 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1797101442.340665,
-  "score_before": 80,
-  "score_after": 10
  },
  {
   "function": "func_80305D50",
@@ -100539,5 +100414,139 @@
   "score_before": 311,
   "score_after": 311,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ef4f27c37c144caaa67e41177d42d4cdae712b81444278671deeae2acd08b53"
+ },
+ {
+  "function": "func_80218C74",
+  "text": "Decoded control flow: arg0 (s16) is sign-extended once (sll/sra 16) into t7 and used as var_a0 (`move $a0,$t7`). If t7<0: a0 = t7+4 (sign-extended). Else if t7>=4: a0 = t7 % 4 (IDO emits andi 3 plus dead beqz/addiu -4 block). Then switch on a0 0..3: case0 store (a,b); case1 *a1=b, *a2=-a; case2 *a1=-a, *a2=-b; case3 *a1=-b, *a2=a; a=*a1 (f0 via $fv0), b=*a2 ($fv1) loaded before the branch. Best so far: revision d38d239ec95fb22d3e25 scored 435 (fully-written C with arg0 % 4 and sign-ext via var). The saved best 305 is from another source. Problem: IDO re-sign-extends arg0 at each use (sll/sra x3) and loads temp_fv0/temp_fv1 in the wrong registers. Next step: write the sign extension once into a s32 local (e.g. `s32 t = (s16)arg0;`) and use that for the sign test, and load *arg1 into f2 / *arg2 into f0 (swap the temp names) to fix the fv0/fv2 register assignment.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796613900.0206609,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
+ },
+ {
+  "function": "func_80218C74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget reached). Handoff from the prior agent stands: the saved C (score 305) decodes arg0 sign-extension, the t7<0 / t7>=4 % 4 path, and a 4-way switch storing a/b with negations. Next step: compile the saved best unchanged first, then remove the dead `(4 & 0xFFFFFFFF)` arithmetic and check the switch layout with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689001.3223412,
+  "score_before": 305,
+  "score_after": 305
+ },
+ {
+  "function": "func_80218C74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session context budget nearly used. Carry-over: saved best 305. Next step: compile the saved best unchanged first, then remove the dead `(4 & 0xFFFFFFFF)` arithmetic and check the t7<0 / t7>=4 path against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697675.246859,
+  "score_before": 305,
+  "score_after": 305
+ },
+ {
+  "function": "func_80218C74",
+  "text": "Best this session: rev b9b5e5879f81beec6657 scores 385 (saved best 305 is an older source with dead-code artifacts). Key C: s16 arg0 param; `temp_fv0 = *arg1; temp_fv1 = *arg2;` (loads swapped order); var_a0 = (s16)arg0; if(var_a0<0) var_a0+=4; else if(var_a0>=4) var_a0%=4; switch 0..3 with case1 = {*arg1=fv1; *arg2=-fv0}, case2 = {-fv0,-fv1}, case3 = {-fv1, fv0}. Remaining diff: target starts with `sw $a0,0($sp)` spill (not reproduced by any variant tried: s32 param, address-of trick untested), target computes sign-extend into t7 then `move a0,t7` while ours sign-extends in place (sll/sra twice). Variants tried and worse: `var_a0 = arg0` (no cast) equal 385; `s32 t` temp equal 385; `var_a0 = var_a0 + 4` equal 385; load order fv1-first 430. Next step: try a s32 param with `(s16)` only in the if-chain, or find what triggers the sw $a0,0($sp) home spill (maybe a param used as address/volatile-like), then check the sll/sra scheduling.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766416.4947698,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
+ },
+ {
+  "function": "func_80218C74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used); no compile on this claim. Saved best 385 at rev b9b5e5879f81beec6657 per prior handoff (the 305 source has dead-code artifacts). Next step: compile b9b5e5879f81beec6657 first, then remove the dead (4 & 0xFFFFFFFF) arithmetic and check the arg0<0 / arg0>=4 path against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780537.547023,
+  "score_before": 305,
+  "score_after": 305
+ },
+ {
+  "function": "func_80218C74",
+  "text": "Best 165 at rev 456c00a1e9b786d87189: switch on arg0 directly (s16 param), `if (arg0<0) arg0+=4; else if (arg0>=4) arg0%=4;`, loads temp_fv1=*arg2 then *arg1 inline, case1 = {*arg1=fv1; *arg2=-fv0}, case2={-fv0,-fv1}, case3={-fv1,fv0}. Target structure now matches: signed %4 via andi/bgez/beqz/addiu, beq chain, no jump table. Remaining diff: target does `sll t6,a0,16; sra t7,t6,16; or a0,t7,0` (s16 cast copied into a0 via a temp, t7), and all the regalloc uses t7/t8/t0/t1 while mine uses v0. Local repair families gave no improvement. Tried: var_a0 local copy (435), s32 signature (worse), %4 vs &3 (worse), load-order swap (fv0 first gives 435 vs 625). Next step: try a local `s16 t = arg0;` used for the sign test and assign arg0 = t in the negative path so that the cast result lives in a separate temp from the param register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805662.9805639,
+  "score_before": 305,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
+ },
+ {
+  "function": "func_80218C74",
+  "text": "Not matched. Saved best stays 165 (rev 456c00a1e9b786d87189). Remaining diff is the sign-extension of arg0: target does sll t6,a0,16; sra t7,t6,16; move a0,t7 (the extended value is copied into a0, then bgez t7 / addiu a0,t7,4 / sll t8,a0,16 / sra a0,t8,16 for the wrap), while ours reuses a0 directly and the register order of the two lwc1 loads is swapped. Tried: swapping the lwc1 order (210, worse), adding arg0 = (s16)arg0 at top (210), copying arg0 into a s16 var_a0 and switching on it (435, worse: the copy lands in $v0). Next step: find a source form that makes IDO emit a separate s16 temp for the sign-extension (e.g. a local s32 holding (s16)arg0 that is then assigned back to arg0), keeping the lwc1 order f2 from arg2 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828517.740757,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
+ },
+ {
+  "function": "func_80218C74",
+  "text": "Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler, not recorded), clean C reaches score 10 (2 regalloc diffs). Best source: params (s16 arg0, f32 *arg1, f32 *arg2); decls `f32 temp_fv1; f32 temp_fv0;`; body `temp_fv1 = *arg2; temp_fv0 = *arg1;`?? NO - best was decls fv1 then fv0 with `temp_fv0 = *arg1; temp_fv1 = *arg2;` (score 10). Wrap: `if (arg0 < 0) arg0 += 4; else if (arg0 >= 4) arg0 = arg0 % 4;` then the switch with case 0..3 as in the saved C (case1: *arg1=fv1, *arg2=-fv0; case2: both neg; case3: *arg1=-fv1, *arg2=fv0). Remaining diff: target loads *arg2 (f2) first then *arg1 (f0) in the bgez delay slot; every ordering tried gave either 10 (a1 first, regs swapped) or 55 (a2 first, f0=fv1). Initializer decls gave 310; load placed after the if gave 55. Next step: find a way to load a2 first while keeping fv1 in f2 (e.g. swap which variable is declared first with a dummy use, or move one load into the else branch), judged with ido-5.3 via try_compiler. Under the function's own profile (ido-7.1) the clean version is worse; the saved best 80 (rev 0368bb422052) is the ido-7.1 record.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842001.235324,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_80218C74",
+  "text": "Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, via try_compiler) the best source is score 10 (99.8%): decls `f32 temp_fv1; f32 temp_fv0;` then `temp_fv0 = *arg1; temp_fv1 = *arg2;` and the body with arg0 normalisation (if arg0<0 arg0+=4; else if arg0>=4 arg0%=4) and the 4-case switch exactly as in the saved C. Remaining 2 diffs are f0/f2 register swap on the two lwc1 loads and the neg.s operand. Swapping the load order gives 55 under ido-5.3, and compile_and_diff under the function's own ido-7.1 profile gives 210, so the function's profile needs the ido-5.3 setup to match. Next step: keep the ido-5.3 source above and try f32 locals declared as the loaded values (e.g. temp_fv0 from arg1 declared after temp_fv1), or check whether the 2 regalloc diffs come from the switch-case order under ido-5.3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850980.884912,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
+ },
+ {
+  "function": "func_80218C74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, try_compiler, not recorded) best is score 10 (99.8%): params (s16 arg0, f32 *arg1, f32 *arg2); decls `f32 temp_fv0; f32 temp_fv1;` (fv0 first); stmts `temp_fv0 = *arg1; temp_fv1 = *arg2;` (or decl fv1 first with stmts fv0 then fv1, also 10); arg0 normalisation if(<0)+=4 else if(>=4)%=4; switch 0..3 as saved. Remaining 2 diffs: target loads *arg2 into f2 FIRST and *arg1 into f0 second; ours loads *arg1 first into f0. Tried (all worse): stmt order fv1 first (55, a2 gets f0), loads split around the if-chain (120, 310), decl orders x stmt orders (55). Also ido-5.3 target has `sw $a0,($sp)`-free arg0 path and `slti/bnez, bgez, andi/beqz, addiu -4, sll/sra 16` normalisation, which the C reproduces. Next step: a compiler-profile check of whether the target is really ido-5.3 (the own-profile score was 80), or a source form where the first-loaded float gets f2 (e.g. loads via local f32 pointers, or neg written as 0.0f-x).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851951.9734972,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_80218C74",
+  "text": "Profile probe: this saved C scores 10 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 80 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796993344.075885,
+  "score_before": 80,
+  "score_after": 10
+ },
+ {
+  "function": "func_80218C74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) via try_compiler, the first-listed C (decls fv0 then fv1; stmts fv0=*arg1, fv1=*arg2) scores 10 (99.8%), not exact. Only residual: the two float regs are swapped (target loads lwc1 $f2,(a2) then lwc1 $f0,(a1); ours loads f0 from a1 first, and the negations/stores follow the swap). Tried: decl fv1 first with stmts fv1=*arg2, fv0=*arg1 -> 55; decl fv0 first with stmts fv1 then fv0 -> 55. Not recorded to the project. Next step: under ido-5.3, keep the first C but change which pointer is loaded into the f2 temp (e.g. swap the parameter names arg1/arg2 roles via a temp copy) and re-run try_compiler; if still 10, release with not_c=false.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075362.873898,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_80218C74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the clean form (decls fv0 then fv1; stmts fv0=*arg1, fv1=*arg2; switch with negations) scores 10, not exact. Only residual: float register numbering. Target loads *arg2 into $f2 first, then *arg1 into $f0; ours loads *arg1 into $f0 first. Tried: swapping the two load statements gives 55 (worse, registers swap throughout). Swapping the decl order (fv1 then fv0) with the original load order still gives 10. Next step: find a way to make the first-loaded float take $f2, e.g. by declaring a dummy f32 before the temps, or by loading *arg2 into a temp used only in the cases that need it, then compare under ido-5.3 with try_compiler.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083090.954237,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_80218C74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Under ido-5.3 with the function's flags (try_compiler, not under its own ido-7.1 profile) the clean form scores 10. Residual: float register order. Target loads *arg2 into $f2 before *arg1 into $f0; ours loads *arg1 first. Next step: declare fv1 before fv0 (or load *arg2 first) and re-check under ido-5.3 via try_compiler; if exact, report via suggest as a compiler-profile change.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084054.192907,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_80218C74",
+  "text": "Profile probe: this saved C scores 10 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (89 functions of this project were built with it), 80 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797101442.340665,
+  "score_before": 80,
+  "score_after": 10
+ },
+ {
+  "function": "func_80218C74",
+  "text": "Best this session: rev 6495ce0c0bd396e8592b, score 210 (95.6%), using s16 arg0 with the saved-best if/else+switch shape and f32 temps loaded as temp_fv1=*arg2 then temp_fv0=*arg1. Remaining diff: target copies the sign-extended arg0 into a second reg (move a0,t7) and tests t7; candidate re-sign-extends into a0. Tried and worse: s32 arg0 with s16 var (540); local s16 var_t copy with else branch (1020); var_a0 copy with %-chain (625). Saved best 80 is under another source with fv0 loaded first. Next step: from rev 6495ce0c, try a local s16 whose value is assigned from the sign extension once and used both for the sign test and as the arg0 copy (declare it as the only temp, no separate else branch), and try the ido-5.3 profile noted on the function (score 10) for this shape.",
+  "by": "claude-haiku-60",
+  "created_at": 1797189562.365073,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
  }
 ]
