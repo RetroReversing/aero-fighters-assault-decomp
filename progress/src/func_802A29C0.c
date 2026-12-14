@@ -1,42 +1,35 @@
+/* identical to func_802A1B60 (matched), with its names changed by decompdecomp */
 s32 func_80231A24();
 s32 func_8028C238();
 s32 func_802A5260();
 extern char D_80324D18[];
 extern char D_80324D38[];
 
-s32 func_802A29C0(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4) {
+s32 func_802A29C0(s32 *arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4) {
     s32 *sp2C;
     s32 sp38;
     u8 sp37;
     u8 sp36;
-    s32 i;
+    u8 i;
     s32 v;
 
     sp38 = 0;
     sp36 = 0;
-    i = 0;
-    if ((s32) *arg1 > 0) {
-loop_1:
-        v = ((s32 *)arg0)[i];
+    for (i = 0; i < *arg1; i++) {
+        v = arg0[i];
         if ((v != 0) && (func_8028C238(v) == 0)) {
             sp37 = i;
             sp36 = 1;
-        } else {
-            i = i + 1;
-            v = (u8) i;
-            i = v;
-            if (v < (s32) *arg1) {
-                goto loop_1;
-            }
+            break;
         }
     }
     if (sp36 != 0) {
-        sp38 = *(s32 *)(arg0 + sp37 * 4);
+        sp38 = arg0[sp37];
     } else if ((s32) i >= (s32) arg2) {
-        func_80231A24(D_80324D18, arg4, *arg1 + 1);
+        func_80231A24(D_80324D18, arg4, *arg1 + 1, arg2);
         *arg3 += 1;
     } else {
-        sp2C = (s32 *)(arg0 + i * 4);
+        sp2C = (s32 *)((u32)arg0 + (u32)i * 4);
         func_802A5260(sp2C);
         v = *sp2C;
         sp38 = v;

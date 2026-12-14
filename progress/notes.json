@@ -15472,15 +15472,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a28d6196531c7c221af366f91db9b9e1cd9e721c2c4ab109b07b0efab7d70d9"
  },
  {
-  "function": "func_802A29C0",
-  "text": "Not matched. Saved best is 438 (revision 99c348849fae577a5ecb, the m2c draft with sp2C/sp36/sp37/sp38 locals). Rewrites tried this session: a clean do/while version with u8 i/found/idx scored 1936 (frame 0x40 but wrong spill/reg order: target saves s2 at 0x20, s1 at 0x1c, s0 at 0x18; arg2/arg3 spill at 0x48/0x4c). A version with arg0 as s32 and u8 i (no sp2C-style temp) scored 902: frame came out 0x38 and locals sit at 0x2c-0x33 instead of 0x36-0x38. Key facts: arg2 is u8 (lbu 0x4B), arg3 is u8* (lw 0x4C, lbu, addiu, sb), arg4 at 0x50, the locals found/idx/ret must sit at 0x36/0x37/0x38, and a 0x40 frame is needed. Next step: keep the 438 draft and try to force a 0x40 frame by adding a stack-filler local (e.g. a u8 array or s32 pad) that lands the found/idx bytes at 0x36/0x37 rather than changing the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796672398.7530549,
-  "score_before": 438,
-  "score_after": 438,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a03b7d405ea69ef60b6ff81c48b792d01dc910ec63c93175f53b81533a820c1e"
- },
- {
   "function": "func_802A2D70",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 15; 20 differing rows (16 register, 2 stack, 1 operand, 1 deleted; advisory).\nTarget: addu $t8, $s1, $t7\nCandidate: addu $t8, $t7, $s1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $s0, $zero\n  = sll $t7, $s0, 2\nr T: addu $t8, $s1, $t7 | C: addu $t8, $t7, $s1\n  = lw $a0, ($t8)\n  = beql $a0, $zero, 0x6c\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 332 at revision d48ada1f6f28f36da139. Frame 0x40 now matches. Key wins: declare sp36 before sp37 (u8 sp37 first is wrong; order below matches target stack), loop as `i = i + 1; v = (u8) i; i = v; if (v < (s32)*arg1) goto loop_1;` (temp must be a separate var so andi goes to t0 and the move follows), and reuse one s32 temp `v` (an extra s32 temp grows frame to 0x48). Remaining diffs: sp2C sits at 0x28 instead of 0x2c; register choice (addu t8 order, lbu t0 vs t1, andi v0 vs t0). Declaration-order variants of sp2C/sp38/i/v scored 332-353 (no gain). try_local_repairs gave no gain. Next step: find a declaration order that puts sp2C at 0x2c (e.g. make sp2C a non-pointer s32 local or reuse v for the pointer and drop sp2C entirely).",
   "by": "api-claude-haiku-5-5-20",
@@ -31576,14 +31567,6 @@
   "score_after": 311
  },
  {
-  "function": "func_802A29C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort limit); no new compile. Sibling of func_802A2880 (same loop/spill shape, same handoff). Saved best 438 (rev 99c348849fae577a5ecb, m2c draft). Previous agent's findings stand: clean do/while with u8 i/found/idx gives frame 0x40 but wrong spill/reg order (target saves s2 at 0x20, s1 at 0x1c, s0 at 0x18; arg2/arg3 spilled at 0x48/0x4c). Next step: use the func_802A2880 frame recipe (sp2C first, then u8 slot, then u8 found, then s32 ret) on this function and then fix the loop tail.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798600.443802,
-  "score_before": 438,
-  "score_after": 438
- },
- {
   "function": "func_802A2D70",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort limit); no new compile. Fifth sibling of the func_802A2880 family (loop over arg0 pointer array, u8 found/slot spills, func_802A53BC call). Saved best 311/332 is already a close draft; the open diff is the loop tail (`addu t8,t7,s1` operand order and the `v = (u8) i; i = v;` form) plus frame layout. Next step: fix frame layout with the func_802A2880 recipe, then reorder the index-add operands via try_local_repairs.",
   "by": "api-claude-haiku-5-5-20",
@@ -40264,14 +40247,6 @@
   "created_at": 1796823692.017306,
   "score_before": 311,
   "score_after": 311
- },
- {
-  "function": "func_802A29C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (effort limit); no compile here. Same loop/spill family as func_802A2880 and func_802A2290 (see those notes). Saved best 438 at rev 99c348849fae577a5ecb is an m2c draft with repair artifacts (__repair_addr, temp_a1, sp2C). Known from earlier handoff: target saves s2 at 0x20, s1 at 0x1c, s0 at 0x18; arg2/arg3 spill at 0x48/0x4c; frame 0x40. Next step: take the saved best and remove the __repair_addr indirection (write the element address as a plain expression) before touching the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796823699.4030771,
-  "score_before": 438,
-  "score_after": 438
  },
  {
   "function": "func_802A2D70",
@@ -51035,14 +51010,6 @@
   "score_after": 311
  },
  {
-  "function": "func_802A29C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Third sibling of func_802A2290/func_802A2880 (same loop-with-found-flag and two error-print paths). Saved best 438 (rev 99c348849fae) is an m2c draft with repair artifacts (__repair_addr, temp_a1, sp2C). Target saves s2 at 0x20, s1 at 0x1C, s0 at 0x18. Next step: take func_802A2880's matched-layout C (once it matches) as the template, swap the callee names/strings, and compile once to see the register-order diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850498.39825,
-  "score_before": 438,
-  "score_after": 438
- },
- {
   "function": "func_802A2D70",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Sixth sibling of the func_802A2880 loop family. Best saved 311/332 (close draft). Open items: frame layout (target 0x40: ret 0x38, found 0x36, idx 0x37, a2/a3 spills 0x48/0x4c) and the loop tail (`addu t8,t7,s1` operand order; the `v = (u8) i; i = v;` form). Next step: compile the best saved revision once and read the stack diff first; the callee D_80320CE0 here is a function name in the draft, confirm via get_assembly before editing.",
   "by": "api-claude-haiku-5-5-20",
@@ -55976,14 +55943,6 @@
   "score_after": 311
  },
  {
-  "function": "func_802A29C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Compiled 99c34884 once: score 538 on this rechecked source (historical 438 is stale). Frame 0x50 vs target 0x40; target saves s2 at 0x20, s1 at 0x1c, s0 at 0x18, ra at 0x24. The C is an m2c draft with repair artifacts (__repair_addr, temp_a1, sp2C, char temp_t0). Local matched_integer_prototype variant (unsigned char func_8028C238) scored the same 538. Next step: apply the sibling func_802A2880 layout (s32 *sp2C first, then u8 slot, u8 found, s32 ret) and remove __repair_addr; the frame drop from 0x50 to 0x40 needs two fewer 4-byte locals. Unverified.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796867487.9489238,
-  "score_before": 438,
-  "score_after": 438
- },
- {
   "function": "func_802A2D70",
   "text": "[Released without compiling it once; notes not checked by a compile.] Compiled 18953070 once: score 311 (same as func_802A2880 sibling; frame and register roles identical). Remaining: frame layout and loop-tail register roles. Target loads the limit into $t1 (lbu $t1,($s2)) and the index in $t0; ours loads limit into $t0 and index in $v0. Local branch_orientation (swap on v != 0) scored 1132, worse. Next step: the same as func_802A2880 notes: separate `u8 lim = *arg1;` local for the limit so it lands in $t1. Unverified. I stopped this claim for context budget.",
   "by": "api-claude-haiku-5-5-20",
@@ -60510,14 +60469,6 @@
   "created_at": 1796878561.102944,
   "score_before": 311,
   "score_after": 311
- },
- {
-  "function": "func_802A29C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Best stays rev 99c348849fae (score 538 on the recheck). Target frame 0x40 vs 0x50 here; target saves s2 at 0x20, s1 at 0x1C, s0 at 0x18, ra at 0x24. Third sibling of func_802A2290 / func_802A2880 (same loop-with-found-flag and two error-print paths). Next step: take the func_802A2880 clean layout (s32 *sp2C, u8 slot, u8 found, s32 ret) and drop the __repair_addr and temp_a1 artifacts, then check the stack size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796878567.287908,
-  "score_before": 438,
-  "score_after": 438
  },
  {
   "function": "func_802A2D70",
@@ -68005,15 +67956,6 @@
   "score_after": 654
  },
  {
-  "function": "func_802A29C0",
-  "text": "Best now rev c448f1273bcce019aee9, score 107 (was 311 saved; 438 earlier). Fixed the undefined-symbol errors by passing arg4 to the printf-style calls, and used func_80231A24(D_80324D18, arg4, *arg1+1, arg2) and func_80231A24(D_80324D38, 4, arg4). Remaining diff is register-only (21 regalloc rows): target loads the arg1 byte into t1 and computes (u8)i into t0; ours loads into t0 and uses v0 for (u8)i. Tried: i=(u8)(i+1) (502), v=(u8)(i+1) (507), i++ form (107, no change). try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source: none applicable. Next step: try declaring a separate u8 temp for (u8)i before the loop-found flag, or reorder sp36/sp37 declarations so the byte-load allocation swaps t0/t1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014368.2937028,
-  "score_before": 311,
-  "score_after": 107,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a03b7d405ea69ef60b6ff81c48b792d01dc910ec63c93175f53b81533a820c1e"
- },
- {
   "function": "func_80300320",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best rev c978385ad6a169a11df1, score 15 (unchanged). Remaining diff is only the loop counter: target does addiu s0,s0,1 (increment in place), sll t8,s0,16, sra s0,t8,16; ours does addiu v0,s0,1 then sll s0,v0,16. This session: i = (s16)(i+1) as a separate statement after the store with var_fs0 += first (780, worse); i=(s16)(((s16)i)+1) in place (560, worse). Earlier agents: s16 counter 70, i=i+1 then i=(s16)i 475. Next step: try i as s32 with `i = i + 1; i = (s16) i;` placed after the float add, or `i++` on a s16 typed counter, so IDO writes the increment into s0 directly.",
   "by": "api-claude-haiku-5-5-20",
@@ -73756,14 +73698,6 @@
   "score_after": 649
  },
  {
-  "function": "func_802A29C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief. Saved best c448f1273bcce019aee9 scores 107, register-only (21 regalloc rows). Target loads the arg1 byte into t1 and computes (u8)i into t0; ours loads into t0 and uses v0 for the cast. Next step: try the declaration-order trick (declare the byte load first, then the (u8) index copy) with compile_patch, and check the frame: target saves s2 at 0x20, s1 at 0x1C, s0 at 0x18. Sibling functions func_802A2290 and func_802A2880 share the same loop shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034732.960275,
-  "score_before": 107,
-  "score_after": 107
- },
- {
   "function": "func_80305D50",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief and the draft. Saved best (rev 7509a2807bce33c1a54d, score 87) stands. Earlier clean if-structures scored 698 with frame 0x30 or 0x38 against the target's 0x28, and the target keeps the arg0 copy in a3 and spills it to arg0's home slot 0x28 in the jal delay slot. Next step: drop the __repair_home1 and fence-block scaffolding, write the body as the plain if/if with arg0 used directly, and fix the frame to 0x28 first (no s-registers), then the a3 copy of arg0.",
   "by": "api-claude-haiku-5-5-20",
@@ -76975,14 +76909,6 @@
   "created_at": 1797042350.338086,
   "score_before": 649,
   "score_after": 649
- },
- {
-  "function": "func_802A29C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief and saved best (c448f1273bcce019aee9, score 107, register-only: 21 regalloc rows). Target loads the arg1 byte into t1 and computes (u8)i into t0; ours loads into t0 and uses v0 for the cast. Next step: try the declaration-order trick (declare the byte load first, then the (u8) index copy) with compile_patch on the saved revision, judging each variant before anything broader.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042380.5716228,
-  "score_before": 107,
-  "score_after": 107
  },
  {
   "function": "func_80230D70",
@@ -100537,6 +100463,80 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; read the brief and saved draft only. Fourth of the loop family (func_802A2290, 2880, 29C0, 2C30). The saved draft fails to compile: 'Dereferenced a non-pointer' at *(arg0 + var_s0*4) because arg0 is s32. Use ((s32 *)arg0)[i] or declare arg0 as a pointer. Next step: fix that cast, compile once, then compare the frame (target 0x40, ra at 0x24, s2 at 0x20) before touching registers. The same fix likely carries to func_802A29C0 (its register-only diff is the (u8)i byte-load ordering).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797042392.511443,
+  "score_before": 107,
+  "score_after": 107
+ },
+ {
+  "function": "func_802A29C0",
+  "text": "Not matched. Saved best is 438 (revision 99c348849fae577a5ecb, the m2c draft with sp2C/sp36/sp37/sp38 locals). Rewrites tried this session: a clean do/while version with u8 i/found/idx scored 1936 (frame 0x40 but wrong spill/reg order: target saves s2 at 0x20, s1 at 0x1c, s0 at 0x18; arg2/arg3 spill at 0x48/0x4c). A version with arg0 as s32 and u8 i (no sp2C-style temp) scored 902: frame came out 0x38 and locals sit at 0x2c-0x33 instead of 0x36-0x38. Key facts: arg2 is u8 (lbu 0x4B), arg3 is u8* (lw 0x4C, lbu, addiu, sb), arg4 at 0x50, the locals found/idx/ret must sit at 0x36/0x37/0x38, and a 0x40 frame is needed. Next step: keep the 438 draft and try to force a 0x40 frame by adding a stack-filler local (e.g. a u8 array or s32 pad) that lands the found/idx bytes at 0x36/0x37 rather than changing the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796672398.7530549,
+  "score_before": 438,
+  "score_after": 438,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a03b7d405ea69ef60b6ff81c48b792d01dc910ec63c93175f53b81533a820c1e"
+ },
+ {
+  "function": "func_802A29C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort limit); no new compile. Sibling of func_802A2880 (same loop/spill shape, same handoff). Saved best 438 (rev 99c348849fae577a5ecb, m2c draft). Previous agent's findings stand: clean do/while with u8 i/found/idx gives frame 0x40 but wrong spill/reg order (target saves s2 at 0x20, s1 at 0x1c, s0 at 0x18; arg2/arg3 spilled at 0x48/0x4c). Next step: use the func_802A2880 frame recipe (sp2C first, then u8 slot, then u8 found, then s32 ret) on this function and then fix the loop tail.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798600.443802,
+  "score_before": 438,
+  "score_after": 438
+ },
+ {
+  "function": "func_802A29C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (effort limit); no compile here. Same loop/spill family as func_802A2880 and func_802A2290 (see those notes). Saved best 438 at rev 99c348849fae577a5ecb is an m2c draft with repair artifacts (__repair_addr, temp_a1, sp2C). Known from earlier handoff: target saves s2 at 0x20, s1 at 0x1c, s0 at 0x18; arg2/arg3 spill at 0x48/0x4c; frame 0x40. Next step: take the saved best and remove the __repair_addr indirection (write the element address as a plain expression) before touching the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796823699.4030771,
+  "score_before": 438,
+  "score_after": 438
+ },
+ {
+  "function": "func_802A29C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Third sibling of func_802A2290/func_802A2880 (same loop-with-found-flag and two error-print paths). Saved best 438 (rev 99c348849fae) is an m2c draft with repair artifacts (__repair_addr, temp_a1, sp2C). Target saves s2 at 0x20, s1 at 0x1C, s0 at 0x18. Next step: take func_802A2880's matched-layout C (once it matches) as the template, swap the callee names/strings, and compile once to see the register-order diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850498.39825,
+  "score_before": 438,
+  "score_after": 438
+ },
+ {
+  "function": "func_802A29C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Compiled 99c34884 once: score 538 on this rechecked source (historical 438 is stale). Frame 0x50 vs target 0x40; target saves s2 at 0x20, s1 at 0x1c, s0 at 0x18, ra at 0x24. The C is an m2c draft with repair artifacts (__repair_addr, temp_a1, sp2C, char temp_t0). Local matched_integer_prototype variant (unsigned char func_8028C238) scored the same 538. Next step: apply the sibling func_802A2880 layout (s32 *sp2C first, then u8 slot, u8 found, s32 ret) and remove __repair_addr; the frame drop from 0x50 to 0x40 needs two fewer 4-byte locals. Unverified.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796867487.9489238,
+  "score_before": 438,
+  "score_after": 438
+ },
+ {
+  "function": "func_802A29C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Best stays rev 99c348849fae (score 538 on the recheck). Target frame 0x40 vs 0x50 here; target saves s2 at 0x20, s1 at 0x1C, s0 at 0x18, ra at 0x24. Third sibling of func_802A2290 / func_802A2880 (same loop-with-found-flag and two error-print paths). Next step: take the func_802A2880 clean layout (s32 *sp2C, u8 slot, u8 found, s32 ret) and drop the __repair_addr and temp_a1 artifacts, then check the stack size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796878567.287908,
+  "score_before": 438,
+  "score_after": 438
+ },
+ {
+  "function": "func_802A29C0",
+  "text": "Best now rev c448f1273bcce019aee9, score 107 (was 311 saved; 438 earlier). Fixed the undefined-symbol errors by passing arg4 to the printf-style calls, and used func_80231A24(D_80324D18, arg4, *arg1+1, arg2) and func_80231A24(D_80324D38, 4, arg4). Remaining diff is register-only (21 regalloc rows): target loads the arg1 byte into t1 and computes (u8)i into t0; ours loads into t0 and uses v0 for (u8)i. Tried: i=(u8)(i+1) (502), v=(u8)(i+1) (507), i++ form (107, no change). try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source: none applicable. Next step: try declaring a separate u8 temp for (u8)i before the loop-found flag, or reorder sp36/sp37 declarations so the byte-load allocation swaps t0/t1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014368.2937028,
+  "score_before": 311,
+  "score_after": 107,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a03b7d405ea69ef60b6ff81c48b792d01dc910ec63c93175f53b81533a820c1e"
+ },
+ {
+  "function": "func_802A29C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief. Saved best c448f1273bcce019aee9 scores 107, register-only (21 regalloc rows). Target loads the arg1 byte into t1 and computes (u8)i into t0; ours loads into t0 and uses v0 for the cast. Next step: try the declaration-order trick (declare the byte load first, then the (u8) index copy) with compile_patch, and check the frame: target saves s2 at 0x20, s1 at 0x1C, s0 at 0x18. Sibling functions func_802A2290 and func_802A2880 share the same loop shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034732.960275,
+  "score_before": 107,
+  "score_after": 107
+ },
+ {
+  "function": "func_802A29C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief and saved best (c448f1273bcce019aee9, score 107, register-only: 21 regalloc rows). Target loads the arg1 byte into t1 and computes (u8)i into t0; ours loads into t0 and uses v0 for the cast. Next step: try the declaration-order trick (declare the byte load first, then the (u8) index copy) with compile_patch on the saved revision, judging each variant before anything broader.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042380.5716228,
   "score_before": 107,
   "score_after": 107
  }
