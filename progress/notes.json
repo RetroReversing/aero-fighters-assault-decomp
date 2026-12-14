@@ -3969,22 +3969,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f77dc95c4cd30e40b7a6705d1158100f695bca34ceee41e497b82b7bb27242a"
  },
  {
-  "function": "func_80315A84",
-  "text": "Small-model attempt at func_80315A84: 13 tries.\n  best 104 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 104 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 104 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 239 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 2355 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nBest 104 (own = ido-7.1 -O2). Tried: plain params (993, homes needed), inline call result (1073-1211), hoisting arg1 mask (239), single f32 local with sp2C first (104 layout). Frame is 0x38 vs target 0x30; the saved double-assign sp20 = (sp20 = ...) keeps the 104. Remaining diffs: regalloc (andi t7 vs v1), stack slots, call order.",
-  "by": "manual-0593c8e6eae74d7d",
-  "created_at": 1796593921.979831,
-  "score_before": 104,
-  "score_after": 104
- },
- {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80315A84: 13 tries.\n  best 104 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 104 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 104 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 239 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 2355 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nBest 104 (own = ido-7.1 -O2). Tried: plain params (993, homes needed), inline call result (1073-1211), hoisting arg1 mask (239), single f32 local with sp2C first (104 layout). Frame is 0x38 vs target 0x30; the saved double-assign sp20 = (sp20 = ...) keeps the 104. Remaining diffs: regalloc (andi t7 vs v1), stack slots, call order.",
-  "by": "manual-0593c8e6eae74d7d",
-  "created_at": 1796593921.992183,
-  "score_before": 104,
-  "score_after": 104
- },
- {
   "function": "func_8031829C",
   "text": "Not matched (best 2075, revision 06e863d245174807cc34). Target is a float-to-unsigned-byte conversion with IDO's exception-checked path: f=*(f32*)(a0+0x50); set FCSR RM=1 (ctc1 v0=1, then cvt.w.s, cfc1 check andi 0x78); if no exception use mfc1 value, else retry with sub.s f-2^31 (lui 0x4f00 constant), cvt.w.s, OR 0x80000000; negative result -> -1; final return (v & 0xFF). Plain (s32)f gives trunc.w.s (wrong, mips2 path), (u32)f gives cvt.w.s without the retry/exception branch. Next step: write the two-path structure explicitly, e.g. f32 g = f - 2147483648.0f on the overflow path with a u32 cast, and check if branch layout matches ('bnel v0,0' with addiu v0=-1 in delay slot).",
   "by": "api-claude-haiku-5-5-20",
@@ -13252,14 +13236,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released unchanged to end the session. Prior best is score 104 (ido-7.1 -O2 -mips2). Next step: check the float argument (f32 sp2C / var_fv0) order against the target's register use, and the D_8032B734 + 0x8F4 base computation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796661511.815007,
-  "score_before": 104,
-  "score_after": 104
- },
- {
   "function": "func_802D4F90",
   "text": "Tried this session: (1) rewrite without sp1C/sp18/temp_a2 locals and with temp_v0 removed (inline arg0+temp_t0) -> frame 0x30 or 0x28, still 129-131; (2) try_local_repairs spill_normalization/stack_padding: no applicable repairs. Core mismatch: target frame is 0x20 (ra@0x14, t0 spill@0x18, a2 spill@0x1C, a3 spill into the a0 home slot @0x20), candidate gets 0x28-0x30 frame and v0/v1 register swap for temp_v1 (target keeps arg1+1 in v1 and copies arg0 to a3 in the beqz delay slot). Next step: try a version where the arg1+1 value is kept in a separate scope only in the first if, or where the post-call reload of a3 is expressed via arg0 (not a local), to reduce spills to exactly t0/a2/a3.",
   "by": "api-claude-haiku-5-5-20",
@@ -15685,15 +15661,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
  },
  {
-  "function": "func_80315A84",
-  "text": "Not matched. Best is 104 (revision cd9e26c4c02dfb09a77f, same logic as saved best with __repair_home arg homes). Remaining difference is the frame: target is addiu sp,-0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, sw ra 0x1C, spill t7 at 0x24, f32 at 0x2C, sp20 at 0x20; ours is frame 0x40 with homes at 0x40 (an extra 0x10 of locals). Plain version without homes (no __repair_home) scores 991 (frame 0x38). Tried and judged: removing sp2C decl/assignment, removing temp and temp_v0 locals (104 or compile error or 239); inlining func_80305E10 into the call (1211, worse, reorders a0/0x1F4 load). Note the spill-slot check: the f32 sp2C is needed (swc1 before the jal). Next step: shrink locals to 0x30 frame while keeping the arg homes: e.g. drop sp20 by recomputing arg0+0xDD8 twice, keeping temp_t7 and sp2C, then check whether frame becomes 0x30.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675184.314601,
-  "score_before": 104,
-  "score_after": 104,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
- },
- {
   "function": "func_8030A850",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session and not worked; released unchanged so the claim does not lapse. No compile was run on it. Start from the handoff notes: frame 0x28, 6-byte prologue copy from D_8032AAFC, and the mask/sum loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -16091,15 +16058,6 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
- },
- {
-  "function": "func_80315A84",
-  "text": "Not matched. Best saved is 104 (revision cd9e26c4c02dfb09a77f, __repair_home version, frame 0x40). Plain version (no homes) scores 991 with frame 0x38; the target frame is 0x30 with args at caller homes 0x30/0x34/0x38, sp20 at 0x20, temp_v0 spill at 0x24, f32 at 0x2C, ra at 0x1C. Tried: computing temp_t6 = arg1&0xFF before the branch (993, slot shuffle only). Next step: find a local layout that leaves a 0x28-0x2C gap (e.g. an unused s32 pad between temp_v0 and the f32 local) so the f32 lands at 0x2C while keeping the frame at 0x30; the target reads arg0 via lw 0x30($sp) after the call, meaning arg0 is reloaded from its home, not kept in a register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676476.526929,
-  "score_before": 104,
-  "score_after": 104,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
  },
  {
   "function": "func_8030A850",
@@ -16562,14 +16520,6 @@
   "score_after": 2
  },
  {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session turn budget nearly used. Start from the saved best (revision cd9e26c4c02dfb09a77f, score 104), not the m2c draft shown (it has undefined D_8032B734 and a broken sp20 expression). Remaining diff is frame layout: target frame 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, sw ra 0x1C, sp20 at 0x20, spill at 0x24, f32 at 0x2C; saved best has frame 0x40. Next step: try a single s32 local for the temp_v0 spill ahead of sp2C and remove the extra __repair_home declarations one at a time, checking frame size with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796678153.0057569,
-  "score_before": 104,
-  "score_after": 104
- },
- {
   "function": "func_8030A850",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session turn budget nearly used. Saved best is far off (5651 under ido-7.1; ido-5.3 variant 5976 per earlier record). The m2c draft has a broken goto/labelled-block loop and needs a rewrite before tuning. Next step: write a clean loop for the 4-byte unrolled sum over a copied 6-byte local (sp20 at 0x20, prologue copy from D_8032AAFC via lwl/lwr + lbu/sb), with the head loop handling arg0 & 3 leftover bytes, and compare with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -16902,14 +16852,6 @@
   "created_at": 1796680385.727871,
   "score_before": 2,
   "score_after": 2
- },
- {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for context budget. Start from the saved best cd9e26c4c02dfb09a77f (score 104, __repair_home version, frame 0x40). The m2c draft shown has undefined D_8032B734 and a broken sp20 expression, so do not use it. Target frame is 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, ra at 0x1C, sp20 at 0x20, temp_v0 spill at 0x24, f32 at 0x2C. Next step: from cd9e26c4c02dfb09a77f, shrink the frame from 0x40 to 0x30 by dropping one of the __repair_home declarations and check whether the spill moves to 0x24.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796680391.6370518,
-  "score_before": 104,
-  "score_after": 104
  },
  {
   "function": "func_8030A850",
@@ -23910,14 +23852,6 @@
   "score_after": 2
  },
  {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Start from the saved best cd9e26c4c02dfb09a77f (score 104, frame 0x40), not the m2c draft (undefined D_8032B734, broken sp20 expression). Remaining diff is frame layout: target frame 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, ra at 0x1C, sp20 at 0x20, spill at 0x24. Next step: compile the saved best, then shrink the frame by removing the __repair_home locals and keeping only one sp20 int local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796773643.5853682,
-  "score_before": 104,
-  "score_after": 104
- },
- {
   "function": "func_8030A850",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Saved best is far off (5651 under ido-7.1; 5976 under ido-5.3). The m2c draft's goto/labelled-block loop needs a clean rewrite first: a 4-byte-unrolled masked sum over a 6-byte copy of D_8032AAFC (sp20, frame 0x28). Next step: rewrite the loop as a plain for/while over the copied bytes, then tune the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -24298,14 +24232,6 @@
   "created_at": 1796774659.306299,
   "score_before": 2,
   "score_after": 2
- },
- {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used). Released unchanged; the shown C is the m2c draft with undefined D_8032B734. Start from the saved best revision cd9e26c4c02dfb09a77f (score 104, frame 0x40), not this draft. Target frame is 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, ra at 0x1C, sp20 at 0x20, spill at 0x24. Next step: compile cd9e26c4c02dfb09a77f and reduce the frame from 0x40 to 0x30 by dropping the extra home copies.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774662.9179661,
-  "score_before": 104,
-  "score_after": 104
  },
  {
   "function": "func_8030A850",
@@ -24706,14 +24632,6 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
- },
- {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for turn budget. Start from saved best cd9e26c4c02dfb09a77f (score 104, frame 0x40), not the m2c draft (undefined D_8032B734). Remaining diff is frame layout: target frame 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, ra at 0x1C, sp20 at 0x20, spill at 0x24. Next step: compile the saved best, then shrink the locals to reach a 0x30 frame (e.g., drop the sp2C local or the __repair_home declarations) and re-check the spill offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775846.604474,
-  "score_before": 104,
-  "score_after": 104
  },
  {
   "function": "func_8030A850",
@@ -31242,15 +31160,6 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9c6aa0912b2cf8d31dfd16fb74b6d46fbd2a91dbf9e90fefe5d7a4841d767db2"
- },
- {
-  "function": "func_80315A84",
-  "text": "Best 247 (95.4%) at revision 2212658a2b1d3f90b563: the only remaining diffs are the frame size (0x38 vs target 0x30) and the resulting stack offsets. Target homes for a0/a1/a2 are at 0x30/0x34/0x38; target spills temp_v0 at 0x24, the f32 at 0x2C, sp20 at 0x20. Hoisting (*arg1)&0xFF before the branch matches the target order but adds a local and grows the frame to 0x40 (score 241). Next step: remove a local so the frame is 0x30.\nClean C with the repair-home pointers (&arg0/&arg1/&arg2) kept, var_fv0 = 1.0f set first, sp20 and temp_v0 locals, and the saved-best structure. Also tried reordering locals and adding a temp_t6 = (*home1)&0xFF local hoisted before the branch (revision 7a9b6f75f4492c5c42a6).\nBest 247 (95.4%) at 2212658a2b1d3f90b563: frame 0x38 vs target 0x30, and spill slots shifted by 4-8 bytes. The temp_t6 hoist gave 241 but frame grew to 0x40. Local reordering alone gave 852 (worse) and was not kept.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799514.919042,
-  "score_before": 104,
-  "score_after": 104,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
  },
  {
   "function": "func_8030A850",
@@ -39852,14 +39761,6 @@
   "score_after": 610
  },
  {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: turn/context allowance nearly used. Start from saved best (rev 2212658a2b1d3f90b563, score 247 per earlier note; 104 in metadata). Remaining diff is frame layout only: target frame 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, ra at 0x1C, sp20 at 0x20, spill at 0x24, f32 at 0x2C; IDO gives 0x38. The m2c draft has undefined D_8032B734 unless declared. Next step: compile the saved best, then remove one of the __repair_home locals to shrink the frame to 0x30.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796826779.1195798,
-  "score_before": 104,
-  "score_after": 104
- },
- {
   "function": "func_8030A850",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: turn/context allowance nearly used. Saved C (score 5651 under ido-7.1, 5976 under ido-5.3) is far off, and the m2c draft uses repair hacks; do not start from it. Next step: write a plain C version: the prologue copies 6 bytes from D_8032AAFC into a 0x28-frame local sp20 (lwl/lwr + lbu/sb), then a masked sum (arg & 0xFF) over those bytes, unrolled by 4, return sum & 0xFF.",
   "by": "api-claude-haiku-5-5-20",
@@ -41864,15 +41765,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
  },
  {
-  "function": "func_80315A84",
-  "text": "Saved best rev 20f98e45acea9250ee57 (score 104, unmatched). Rechecked this session. Tried: plain C without __repair_home hacks (rev 496c5ad..., score 993: arg homes absent, frame 0x38, wrong order); removing 'int temp' and inlining (*__repair_home1) (score 239); swapping f32 decl order (106); removing 'sp2C = var_fv0' (104, no change). try_local_repairs spill_normalization/stack_padding: no applicable proposals. Remaining diff: frame size 0x40 in the current compile vs target 0x30; target stores a0/a1/a2 at 0x30/0x34/0x38 (caller area), ra 0x1C, sp20 0x20, temp_v0 spill 0x24, f32 0x2C. Next step: find a local arrangement that gives exactly three 4-byte locals plus the three arg homes; e.g. make sp20 a plain s32 declared after sp2C with no self-assignment, and drop temp_t7 in favour of a direct `(arg2 & 0xFF)` in the compare only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832383.145437,
-  "score_before": 104,
-  "score_after": 104,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
- },
- {
   "function": "func_8030A850",
   "text": "Best rev 6c30609e4bf55a160558 (score 5315, stub; loop/control flow is only partly there). Target copies 6 bytes from D_8032AAFC into a 0x28-frame local sp20 at 0x20 using lwl/lwr + swl/swr for the first 4 bytes (unaligned word copy, target loads D_8032AAFC into $t9 first), then lbu/sb of bytes 4 and 5, and stores a0/a1 to 0x28/0x2C. Tried: per-byte copy (6400), u32 cast copy (5315, compiler emits lw/sw, not lwl/lwr). Missing: the target's unaligned copy shape and the loop body (masked sum with n=arg0&0xFF, unrolled by 4 with a tail loop on n&3). Next step: find C that makes IDO emit lwl/lwr for D_8032AAFC (e.g. memcpy-like byte-struct copy or a local u8 array copied via an unaligned u32 pointer through a union), then rebuild the 4x-unrolled loop from the target assembly around .L8030A8D8.",
   "by": "api-claude-haiku-5-5-20",
@@ -42294,14 +42186,6 @@
   "created_at": 1796833590.940063,
   "score_before": 290,
   "score_after": 290
- },
- {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used). Saved best 104 at 20f98e45acea9250ee57. Remaining diff is frame layout only: target frame 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, ra at 0x1C, sp20 at 0x20, spill at 0x24, f32 at 0x2C; IDO gives 0x38. Tried per prior notes: plain C without __repair_home (993), inlined homes (239), f32 decl swap (106). Next step: keep the arg homes but declare the f32 local before the s32 sp20 so the spill slot moves to 0x24, then check the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833601.202723,
-  "score_before": 104,
-  "score_after": 104
  },
  {
   "function": "func_8030A850",
@@ -68496,14 +68380,6 @@
   "score_after": 290
  },
  {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget used). Saved best 104 stands; no compile on this claim. Remaining diff is frame layout (target 0x30 with arg homes at 0x30/0x34/0x38, sp20 at 0x20, spill at 0x24, f32 at 0x2C; IDO gives 0x38). Next step: see prior notes; try the f32 declaration order swap combined with the sp20 declaration moved after sp2C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797023044.000198,
-  "score_before": 104,
-  "score_after": 104
- },
- {
   "function": "func_80249238",
   "text": "Identified as libultra 2.0I SDK static helper readVarLen(ALSeq *seq) from src/audio/seq.c (right before SDK-flagged alSeqNextEvent at 0x80249284, alSeqNewMarker at 0x80249408, etc.). Compiling ultralib-source/src/audio/seq.c with ido-5.3 -O3 or ido-7.1 -O3 (-mips2 -G 0 -non_shared -D_FINALROM -DNDEBUG) reproduces func_80249238 100% byte-for-byte, including andi $t6, $v0, 0x7f / andi $t7, $v0, 0x80 in the loop. Compiling the identical readVarLen source standalone (or non-static with a caller) under ido-5.3 or ido-7.1 at -O2 or -O3 always emits andi $t0, $v0, 0x7f / andi $t1, $v0, 0x80 (score 20) because IDO -O3 interprocedural register allocation (IPRA) only constrains $t0..$t5 for static callees compiled in the full translation unit. Saved best (score 15) uses six redundant & 0xFF masks plus * 0 scaffolding that shifts andi to $t6/$t7 at the cost of moving lbu from $v0 to $t5. Recommended resolution: mark/set aside as SDK (libultra 2.0I src/audio/seq.c static readVarLen) or match at TU level with -O3.",
   "by": "manual-be827359d0ea4b6d",
@@ -68535,14 +68411,6 @@
   "created_at": 1797025399.285692,
   "score_before": 290,
   "score_after": 290
- },
- {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; not worked, no compile on this claim. Saved best 104 (rev 20f98e45acea9250ee57) stands. Remaining diff is frame layout only (target 0x30 frame, arg homes 0x30/0x34/0x38, sp20 at 0x20, spill 0x24, f32 at 0x2C; IDO gives 0x38). Next step: apply the proposal #51539607573 pattern (move the single parameter-copy declaration after the large locals) and check the f32 declaration order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025416.8864489,
-  "score_before": 104,
-  "score_after": 104
  },
  {
   "function": "func_803207A4",
@@ -69500,14 +69368,6 @@
   "created_at": 1797028272.173676,
   "score_before": 290,
   "score_after": 290
- },
- {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile on this claim. Saved best stays 104 (rev 20f98e45acea9250ee57). The draft here uses the broken __repair_home form and does not compile (D_8032B734 undefined in the draft shown); do not reuse it as is. Residual is frame layout only: target has a 0x30 frame with arg homes at 0x30/0x34/0x38, sp20 at 0x20, spill at 0x24, f32 at 0x2C; IDO gives 0x38. Next step: start from the saved best C and apply the proposal #51539607573 pattern (move the single parameter-copy declaration after the local arrays or f32 locals), then recheck the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028280.1988149,
-  "score_before": 104,
-  "score_after": 104
  },
  {
   "function": "func_803207A4",
@@ -72036,15 +71896,6 @@
   "score_after": 290
  },
  {
-  "function": "func_80315A84",
-  "text": "Best remains 104 (rev cd9e26c4c02dfb09a77f, the saved-best source with __repair_home arg-address homes; it compiles). Plain C without address-taken args (rev 36ed...) scores 991: it loses the target's caller-area arg stores at 0x30/0x34/0x38, so the address-taken homes are needed. Remaining diff is frame only: candidate uses addiu sp,-0x40 and spills at 0x40+; target is -0x30 with arg homes 0x30/0x34/0x38, sp20 at 0x20, spill 0x24, f32 at 0x2C, outgoing 0x10. Also register diff: candidate computes andi into v1 then moves to a3, target uses t7 and v0. Variants tried on 104 base: dropping the `int temp` local -> 239; removing the sp20 double assignment -> 104 unchanged; reordering sp20/temp_t7 declarations -> 110. Next step: shrink the frame by making temp_t7 and temp_v0 share one s32 local, or remove the sp2C local and store var_fv0 directly into the 0x2C slot via a f32 declared after sp20, then recheck the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034854.1299572,
-  "score_before": 104,
-  "score_after": 104,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
- },
- {
   "function": "func_80200144",
   "text": "Best now 130 (rev 7cd23ed327cd1cf88595): `s32 v; v = arg0 & 0xFFFF; if (v > 0) { arg0 = v; fault_assert(...); } copy_matrix(gObjXformTable + arg0 * 0x50, arg1);` with arg0 u16. Remaining: IDO emits andi twice (once into v1 at entry, again into v0 before the mul); target does one andi into a3 used by blez and by the index math, and round-trips through sh/lhu 0x1A($sp) around fault_assert. Tried this session: `s32 v = arg0 & 0xFFFF` in one line (130, same); adding a second andi after the store (130); arg0 as s32 (620). Next step: keep the single `v` and remove the `arg0 = v;` line entirely, using `(u16) v * 0x50` in the copy_matrix index, then try a `u16 v2 = v;` local declared after fault_assert to get the sh/lhu reload.",
   "by": "api-claude-haiku-5-5-20",
@@ -72486,15 +72337,6 @@
   "score_after": 290
  },
  {
-  "function": "func_80315A84",
-  "text": "Not matched. Saved best 104 (rev 20f98e45acea9250ee57, __repair_home0/1/2 address-taken arg homes). Current residual is frame only: candidate 0x40 vs target 0x30. Target layout: ra 0x1C, a0/a1/a2 homes 0x30/0x34/0x38, float local 0x2C, v0 spill 0x24, sp20 0x20. The plain C (no address-taken args, rev 2cf770ae50aaaa2db341) scores 849 and loses the arg homes; the local_repairs (6 families) all worsen (112 to 842). Next step: keep the saved-best scaffold but drop the redundant `int temp;` and `temp_v0` locals (one of them probably adds the 0x08 and 0x08 of extra frame); try declaring sp20 and sp2C as u8-free s32 locals only if the f32 spill slot can be shared with the float var.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035872.8747048,
-  "score_before": 104,
-  "score_after": 104,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
- },
- {
   "function": "func_80200144",
   "text": "Not matched. Saved best 130 (rev 7cd23ed327cd1cf88595) remains. This session's patch (fault_assert before reassigning v = arg0 & 0xFFFF) scored 425: it loses the sh/lhu round-trip of the masked value around fault_assert. Residual on the best: target keeps andi into $a3 (tested by blez $a3 and used for index math), spills it with sh $a3,0x1a($sp) before fault_assert and reloads lhu $a3 after; frame 0x18 vs ours 0x20 with sw $a0 spill at 0x18. Next step: write the masked value as a u16 local (`u16 v = arg0;` then `if (v > 0) { fault_assert(...); }` then use v) so the sh/lhu pair comes from a u16 local living across the call; earlier `u16 v = arg0;` alone scored 425, so try combined with a `s32 idx = v;` used only in the multiply.",
   "by": "api-claude-haiku-5-5-20",
@@ -72844,14 +72686,6 @@
   "created_at": 1797036805.8358662,
   "score_before": 290,
   "score_after": 290
- },
- {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim beyond reading the handoff; session turn budget nearly used. Saved best rev 20f98e45acea9250ee57 (score 104) stays. Residual per prior notes: frame size only (candidate -0x40 vs target -0x30; target arg homes 0x30/0x34/0x38, float local 0x2C, v0 spill 0x24, sp20 0x20). Next step: reduce locals so the frame is 0x30, e.g. drop the sp2C float temp (use var_fv0 directly after the call) and check whether the sp20 double assignment is the extra 0x10.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036812.7180722,
-  "score_before": 104,
-  "score_after": 104
  },
  {
   "function": "func_80200144",
@@ -76557,14 +76391,6 @@
   "created_at": 1797074411.513381,
   "score_before": 435,
   "score_after": 435
- },
- {
-  "function": "func_80315A84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session budget nearly used; no compile). Saved best 104 (rev 20f98e45acea9250ee57) stands; residual is frame size only (candidate 0x40 vs target 0x30). Next step: reduce the number of address-taken homes/locals so the frame is 0x30 (keep arg homes at 0x30/0x34/0x38, float sp2C at 0x2C, v0 spill at 0x24, sp20 at 0x20), testing one __repair_home removal at a time.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074415.995689,
-  "score_before": 104,
-  "score_after": 104
  },
  {
   "function": "func_8030A850",
@@ -80530,15 +80356,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
  },
  {
-  "function": "func_80315A84",
-  "text": "Not matched. Best 104 (rev 20f98e45acea9250ee57, rechecked; the current revision cd9e26c4c02dfb09a77f with the same source scores 104 too). Residual is frame size only: candidate -0x40 vs target -0x30 (arg homes at 0x30/0x34/0x38, float local 0x2C, v0 spill 0x24, sp20 0x20). Next step: drop one address-taken home (keep only __repair_home0 and __repair_home1) and reduce the locals so the frame drops to 0x30.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081016.00129,
-  "score_before": 104,
-  "score_after": 104,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
- },
- {
   "function": "func_8030A850",
   "text": "Not matched. Findings: (1) Target copies 6 bytes of D_8032AAFC into a local at sp+0x20 via lwl/lwr through $at; the 'W4' struct copy (typedef struct{u8 b[4];}) reproduces the lwl/lwr pair, and u8 sp20[8] keeps frame -0x28, but the copy is scheduled differently (target: lwl,lwr,lbu t4 5(t9),swl,swr,lbu at 4(t9),sb,sb). (2) Target spills a0 to 0x28(sp) and a1 to 0x2c(sp) at entry (caller home slots); no C variant I tried produced this. Adding an address-taken local (pa=&arg0) made it worse (2096-2668) and changed the frame. The 'arg2' signature variant gives frame -0x30 and spills a2, wrong. (3) Scores: best saved 1517 (arg2 signature + Blk, frame wrong); W4 version 1985 is structurally closest in copy form. Next step: find a C shape that makes IDO spill two args to home slots at entry without adding stack (maybe args used after a struct copy or a sized-array parameter), then fix the lwl/lwr scheduling with statement order (copy byte 5 before the word store).",
   "by": "api-claude-haiku-5-5-20",
@@ -80988,15 +80805,6 @@
   "created_at": 1797081990.875964,
   "score_before": 435,
   "score_after": 435
- },
- {
-  "function": "func_80315A84",
-  "text": "Not matched. Best still score 104 (revision 0465c4980ef80fccc3bf, sp20 = (*__repair_home0)+0xDD8 without the double assignment; same score, shape now differs only in frame size and register/stack offsets). Tried: dropping the homes and using arg0/arg1/arg2 directly -> 993 (worse, frame 0x38, arg stores lost). Residual: candidate frame 0x40 vs target 0x30, so the arg spill slots land at 0x40-0x48 instead of 0x30-0x38, and the v0 spill / float slots are shifted. Next step: keep the two-home structure but find a source form that drops the frame by 0x10 (e.g. a single address-taken arg home instead of three, with sp20 declared before sp2C).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082016.309841,
-  "score_before": 104,
-  "score_after": 104,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
  },
  {
   "function": "func_8030A850",
@@ -100717,5 +100525,215 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03f679d83bde8903c2b598a8f3e98a2d3e17e6289dfd2510df5f7741b68777de"
+ },
+ {
+  "function": "func_80315A84",
+  "text": "Small-model attempt at func_80315A84: 13 tries.\n  best 104 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 104 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 104 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 239 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 2355 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nBest 104 (own = ido-7.1 -O2). Tried: plain params (993, homes needed), inline call result (1073-1211), hoisting arg1 mask (239), single f32 local with sp2C first (104 layout). Frame is 0x38 vs target 0x30; the saved double-assign sp20 = (sp20 = ...) keeps the 104. Remaining diffs: regalloc (andi t7 vs v1), stack slots, call order.",
+  "by": "manual-0593c8e6eae74d7d",
+  "created_at": 1796593921.979831,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80315A84: 13 tries.\n  best 104 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 104 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 104 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 239 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 2355 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nBest 104 (own = ido-7.1 -O2). Tried: plain params (993, homes needed), inline call result (1073-1211), hoisting arg1 mask (239), single f32 local with sp2C first (104 layout). Frame is 0x38 vs target 0x30; the saved double-assign sp20 = (sp20 = ...) keeps the 104. Remaining diffs: regalloc (andi t7 vs v1), stack slots, call order.",
+  "by": "manual-0593c8e6eae74d7d",
+  "created_at": 1796593921.992183,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released unchanged to end the session. Prior best is score 104 (ido-7.1 -O2 -mips2). Next step: check the float argument (f32 sp2C / var_fv0) order against the target's register use, and the D_8032B734 + 0x8F4 base computation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796661511.815007,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "Not matched. Best is 104 (revision cd9e26c4c02dfb09a77f, same logic as saved best with __repair_home arg homes). Remaining difference is the frame: target is addiu sp,-0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, sw ra 0x1C, spill t7 at 0x24, f32 at 0x2C, sp20 at 0x20; ours is frame 0x40 with homes at 0x40 (an extra 0x10 of locals). Plain version without homes (no __repair_home) scores 991 (frame 0x38). Tried and judged: removing sp2C decl/assignment, removing temp and temp_v0 locals (104 or compile error or 239); inlining func_80305E10 into the call (1211, worse, reorders a0/0x1F4 load). Note the spill-slot check: the f32 sp2C is needed (swc1 before the jal). Next step: shrink locals to 0x30 frame while keeping the arg homes: e.g. drop sp20 by recomputing arg0+0xDD8 twice, keeping temp_t7 and sp2C, then check whether frame becomes 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675184.314601,
+  "score_before": 104,
+  "score_after": 104,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
+ },
+ {
+  "function": "func_80315A84",
+  "text": "Not matched. Best saved is 104 (revision cd9e26c4c02dfb09a77f, __repair_home version, frame 0x40). Plain version (no homes) scores 991 with frame 0x38; the target frame is 0x30 with args at caller homes 0x30/0x34/0x38, sp20 at 0x20, temp_v0 spill at 0x24, f32 at 0x2C, ra at 0x1C. Tried: computing temp_t6 = arg1&0xFF before the branch (993, slot shuffle only). Next step: find a local layout that leaves a 0x28-0x2C gap (e.g. an unused s32 pad between temp_v0 and the f32 local) so the f32 lands at 0x2C while keeping the frame at 0x30; the target reads arg0 via lw 0x30($sp) after the call, meaning arg0 is reloaded from its home, not kept in a register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676476.526929,
+  "score_before": 104,
+  "score_after": 104,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session turn budget nearly used. Start from the saved best (revision cd9e26c4c02dfb09a77f, score 104), not the m2c draft shown (it has undefined D_8032B734 and a broken sp20 expression). Remaining diff is frame layout: target frame 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, sw ra 0x1C, sp20 at 0x20, spill at 0x24, f32 at 0x2C; saved best has frame 0x40. Next step: try a single s32 local for the temp_v0 spill ahead of sp2C and remove the extra __repair_home declarations one at a time, checking frame size with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678153.0057569,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for context budget. Start from the saved best cd9e26c4c02dfb09a77f (score 104, __repair_home version, frame 0x40). The m2c draft shown has undefined D_8032B734 and a broken sp20 expression, so do not use it. Target frame is 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, ra at 0x1C, sp20 at 0x20, temp_v0 spill at 0x24, f32 at 0x2C. Next step: from cd9e26c4c02dfb09a77f, shrink the frame from 0x40 to 0x30 by dropping one of the __repair_home declarations and check whether the spill moves to 0x24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680391.6370518,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Start from the saved best cd9e26c4c02dfb09a77f (score 104, frame 0x40), not the m2c draft (undefined D_8032B734, broken sp20 expression). Remaining diff is frame layout: target frame 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, ra at 0x1C, sp20 at 0x20, spill at 0x24. Next step: compile the saved best, then shrink the frame by removing the __repair_home locals and keeping only one sp20 int local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773643.5853682,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used). Released unchanged; the shown C is the m2c draft with undefined D_8032B734. Start from the saved best revision cd9e26c4c02dfb09a77f (score 104, frame 0x40), not this draft. Target frame is 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, ra at 0x1C, sp20 at 0x20, spill at 0x24. Next step: compile cd9e26c4c02dfb09a77f and reduce the frame from 0x40 to 0x30 by dropping the extra home copies.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774662.9179661,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for turn budget. Start from saved best cd9e26c4c02dfb09a77f (score 104, frame 0x40), not the m2c draft (undefined D_8032B734). Remaining diff is frame layout: target frame 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, ra at 0x1C, sp20 at 0x20, spill at 0x24. Next step: compile the saved best, then shrink the locals to reach a 0x30 frame (e.g., drop the sp2C local or the __repair_home declarations) and re-check the spill offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775846.604474,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "Best 247 (95.4%) at revision 2212658a2b1d3f90b563: the only remaining diffs are the frame size (0x38 vs target 0x30) and the resulting stack offsets. Target homes for a0/a1/a2 are at 0x30/0x34/0x38; target spills temp_v0 at 0x24, the f32 at 0x2C, sp20 at 0x20. Hoisting (*arg1)&0xFF before the branch matches the target order but adds a local and grows the frame to 0x40 (score 241). Next step: remove a local so the frame is 0x30.\nClean C with the repair-home pointers (&arg0/&arg1/&arg2) kept, var_fv0 = 1.0f set first, sp20 and temp_v0 locals, and the saved-best structure. Also tried reordering locals and adding a temp_t6 = (*home1)&0xFF local hoisted before the branch (revision 7a9b6f75f4492c5c42a6).\nBest 247 (95.4%) at 2212658a2b1d3f90b563: frame 0x38 vs target 0x30, and spill slots shifted by 4-8 bytes. The temp_t6 hoist gave 241 but frame grew to 0x40. Local reordering alone gave 852 (worse) and was not kept.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799514.919042,
+  "score_before": 104,
+  "score_after": 104,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: turn/context allowance nearly used. Start from saved best (rev 2212658a2b1d3f90b563, score 247 per earlier note; 104 in metadata). Remaining diff is frame layout only: target frame 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, ra at 0x1C, sp20 at 0x20, spill at 0x24, f32 at 0x2C; IDO gives 0x38. The m2c draft has undefined D_8032B734 unless declared. Next step: compile the saved best, then remove one of the __repair_home locals to shrink the frame to 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796826779.1195798,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "Saved best rev 20f98e45acea9250ee57 (score 104, unmatched). Rechecked this session. Tried: plain C without __repair_home hacks (rev 496c5ad..., score 993: arg homes absent, frame 0x38, wrong order); removing 'int temp' and inlining (*__repair_home1) (score 239); swapping f32 decl order (106); removing 'sp2C = var_fv0' (104, no change). try_local_repairs spill_normalization/stack_padding: no applicable proposals. Remaining diff: frame size 0x40 in the current compile vs target 0x30; target stores a0/a1/a2 at 0x30/0x34/0x38 (caller area), ra 0x1C, sp20 0x20, temp_v0 spill 0x24, f32 0x2C. Next step: find a local arrangement that gives exactly three 4-byte locals plus the three arg homes; e.g. make sp20 a plain s32 declared after sp2C with no self-assignment, and drop temp_t7 in favour of a direct `(arg2 & 0xFF)` in the compare only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832383.145437,
+  "score_before": 104,
+  "score_after": 104,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used). Saved best 104 at 20f98e45acea9250ee57. Remaining diff is frame layout only: target frame 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38, ra at 0x1C, sp20 at 0x20, spill at 0x24, f32 at 0x2C; IDO gives 0x38. Tried per prior notes: plain C without __repair_home (993), inlined homes (239), f32 decl swap (106). Next step: keep the arg homes but declare the f32 local before the s32 sp20 so the spill slot moves to 0x24, then check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833601.202723,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget used). Saved best 104 stands; no compile on this claim. Remaining diff is frame layout (target 0x30 with arg homes at 0x30/0x34/0x38, sp20 at 0x20, spill at 0x24, f32 at 0x2C; IDO gives 0x38). Next step: see prior notes; try the f32 declaration order swap combined with the sp20 declaration moved after sp2C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797023044.000198,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; not worked, no compile on this claim. Saved best 104 (rev 20f98e45acea9250ee57) stands. Remaining diff is frame layout only (target 0x30 frame, arg homes 0x30/0x34/0x38, sp20 at 0x20, spill 0x24, f32 at 0x2C; IDO gives 0x38). Next step: apply the proposal #51539607573 pattern (move the single parameter-copy declaration after the large locals) and check the f32 declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025416.8864489,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile on this claim. Saved best stays 104 (rev 20f98e45acea9250ee57). The draft here uses the broken __repair_home form and does not compile (D_8032B734 undefined in the draft shown); do not reuse it as is. Residual is frame layout only: target has a 0x30 frame with arg homes at 0x30/0x34/0x38, sp20 at 0x20, spill at 0x24, f32 at 0x2C; IDO gives 0x38. Next step: start from the saved best C and apply the proposal #51539607573 pattern (move the single parameter-copy declaration after the local arrays or f32 locals), then recheck the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028280.1988149,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "Best remains 104 (rev cd9e26c4c02dfb09a77f, the saved-best source with __repair_home arg-address homes; it compiles). Plain C without address-taken args (rev 36ed...) scores 991: it loses the target's caller-area arg stores at 0x30/0x34/0x38, so the address-taken homes are needed. Remaining diff is frame only: candidate uses addiu sp,-0x40 and spills at 0x40+; target is -0x30 with arg homes 0x30/0x34/0x38, sp20 at 0x20, spill 0x24, f32 at 0x2C, outgoing 0x10. Also register diff: candidate computes andi into v1 then moves to a3, target uses t7 and v0. Variants tried on 104 base: dropping the `int temp` local -> 239; removing the sp20 double assignment -> 104 unchanged; reordering sp20/temp_t7 declarations -> 110. Next step: shrink the frame by making temp_t7 and temp_v0 share one s32 local, or remove the sp2C local and store var_fv0 directly into the 0x2C slot via a f32 declared after sp20, then recheck the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034854.1299572,
+  "score_before": 104,
+  "score_after": 104,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
+ },
+ {
+  "function": "func_80315A84",
+  "text": "Not matched. Saved best 104 (rev 20f98e45acea9250ee57, __repair_home0/1/2 address-taken arg homes). Current residual is frame only: candidate 0x40 vs target 0x30. Target layout: ra 0x1C, a0/a1/a2 homes 0x30/0x34/0x38, float local 0x2C, v0 spill 0x24, sp20 0x20. The plain C (no address-taken args, rev 2cf770ae50aaaa2db341) scores 849 and loses the arg homes; the local_repairs (6 families) all worsen (112 to 842). Next step: keep the saved-best scaffold but drop the redundant `int temp;` and `temp_v0` locals (one of them probably adds the 0x08 and 0x08 of extra frame); try declaring sp20 and sp2C as u8-free s32 locals only if the f32 spill slot can be shared with the float var.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035872.8747048,
+  "score_before": 104,
+  "score_after": 104,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim beyond reading the handoff; session turn budget nearly used. Saved best rev 20f98e45acea9250ee57 (score 104) stays. Residual per prior notes: frame size only (candidate -0x40 vs target -0x30; target arg homes 0x30/0x34/0x38, float local 0x2C, v0 spill 0x24, sp20 0x20). Next step: reduce locals so the frame is 0x30, e.g. drop the sp2C float temp (use var_fv0 directly after the call) and check whether the sp20 double assignment is the extra 0x10.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036812.7180722,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session budget nearly used; no compile). Saved best 104 (rev 20f98e45acea9250ee57) stands; residual is frame size only (candidate 0x40 vs target 0x30). Next step: reduce the number of address-taken homes/locals so the frame is 0x30 (keep arg homes at 0x30/0x34/0x38, float sp2C at 0x2C, v0 spill at 0x24, sp20 at 0x20), testing one __repair_home removal at a time.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074415.995689,
+  "score_before": 104,
+  "score_after": 104
+ },
+ {
+  "function": "func_80315A84",
+  "text": "Not matched. Best 104 (rev 20f98e45acea9250ee57, rechecked; the current revision cd9e26c4c02dfb09a77f with the same source scores 104 too). Residual is frame size only: candidate -0x40 vs target -0x30 (arg homes at 0x30/0x34/0x38, float local 0x2C, v0 spill 0x24, sp20 0x20). Next step: drop one address-taken home (keep only __repair_home0 and __repair_home1) and reduce the locals so the frame drops to 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081016.00129,
+  "score_before": 104,
+  "score_after": 104,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
+ },
+ {
+  "function": "func_80315A84",
+  "text": "Not matched. Best still score 104 (revision 0465c4980ef80fccc3bf, sp20 = (*__repair_home0)+0xDD8 without the double assignment; same score, shape now differs only in frame size and register/stack offsets). Tried: dropping the homes and using arg0/arg1/arg2 directly -> 993 (worse, frame 0x38, arg stores lost). Residual: candidate frame 0x40 vs target 0x30, so the arg spill slots land at 0x40-0x48 instead of 0x30-0x38, and the v0 spill / float slots are shifted. Next step: keep the two-home structure but find a source form that drops the frame by 0x10 (e.g. a single address-taken arg home instead of three, with sp20 declared before sp2C).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082016.309841,
+  "score_before": 104,
+  "score_after": 104,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
+ },
+ {
+  "function": "func_80315A84",
+  "text": "Not matched this session. Saved best stays 104 (rev 20f98e45acea9250ee57; the claimed C with __repair_home0/1/2 address-taken homes). Tried a clean version without homes (plain arg0/arg1/arg2, sp20 = arg0 + 0xDD8): 991, frame 0x38 with arg stores at 0x38, not 0x30. So the address-taken homes are needed to get the 0x30 frame. Residual with best: frame 0x40 vs target 0x30; target arg spills at 0x30/0x34/0x38, float local at 0x2C, v0 spill 0x24, sp20 at 0x20. Next step: keep the __repair_home pattern but drop one home and shrink locals (sp2C/var_fv0 ordering) to bring the frame to 0x30.",
+  "by": "claude-haiku-60",
+  "created_at": 1797178752.790043,
+  "score_before": 104,
+  "score_after": 104,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
+ },
+ {
+  "function": "func_80315A84",
+  "text": "Not matched (claude-haiku-61). Saved best 104 (rev 20f98e45acea9250ee57) is the start; recompiles at 104. Frame is 0x40 vs target 0x30: the target spills a0/a1/a2 at 0x30/0x34/0x38 and the float at 0x2c, sp20 at 0x20, v0 at 0x24. Dropping the f32 sp2C local made it 112 (worse: frame 0x38, float spill at 0x28). Keep sp2C. Next step: keep the saved best's __repair_home scaffolding and shrink the frame by 16 bytes by removing the separate sp20 local (use only the homes and the float local), so that the homes land at 0x30..0x38 instead of 0x40..0x48.",
+  "by": "claude-haiku-61",
+  "created_at": 1797182249.873806,
+  "score_before": 104,
+  "score_after": 104,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7cb08063d3a91c9f2f692d96d6ca7809193dc960e140c9b2f2eaeb9d991dba02"
  }
 ]
