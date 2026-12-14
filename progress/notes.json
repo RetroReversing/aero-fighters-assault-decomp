@@ -9174,14 +9174,6 @@
   "score_after": 3244
  },
  {
-  "function": "func_802CC2F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Draft uses extern M2C_UNK D_8032AA94 / D_8032AAC8 / D_80348B50 etc. (undefined at compile time in the draft). Next step: declare these as char arrays (extern char D_8032AA94[]) and compile_and_diff the draft before any tuning; the struct at D_80348B50 is accessed with offsets 0x5C-0x6B and 0x28-0x40.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796644896.382754,
-  "score_before": 435,
-  "score_after": 435
- },
- {
   "function": "func_802DD03C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Same family as func_802DD17C / func_802DD2A8 (func_80303428 calls with temp_fs1 = D_xxx and 1.0f). Expect the same f20/f22 swap; first compile the draft as-is. Note the odd `sp34`/`temp_a0` pair before the 0xC24 call and a second call on temp_a0 (0x51) that may be a shared pointer. Next step: compile_and_diff the draft, then use the f20/f22 fix from func_802DD17C's notes.",
   "by": "api-claude-haiku-5-5-20",
@@ -19581,15 +19573,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a43b35b23ef383d021e5e670750baab6abc94d698ed334744be35553a320e974"
  },
  {
-  "function": "func_802CC2F4",
-  "text": "No match. Best: revision 07696af3ed4c7e1a839d (score 800), from the local repair `leading_argument_widen` (func_802CB998(arg0, 1) signature is consistent with the target's a1=1 setup). Key finding: the arg0+0x28 field is a pointer, and the byte is read via `**(u8 **)((s8 *)arg0 + 0x28)` (score 925 -> 885). Remaining: (1) the target loads the pointer into t6 and reads lbu into v0 (we use t7 and reload 0x28(s0) again); (2) the prologue stores ra at 0x1C before s0 at 0x18 and does `move $s0,$a0` after the stores, our order is s0 first. Next step: write the byte read as `u8 *p` with the declaration added to the function (my compile failed only because the declaration was missing), then try the register/ordering with try_local_repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691577.052045,
-  "score_before": 375,
-  "score_after": 375,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
- },
- {
   "function": "func_802DD03C",
   "text": "Near match: revision 834324bcf537483a0f1d scores 2 (only the frame differs: ours addiu sp,-0x40 / +0x40, target -0x38 / +0x38). Saves (fs0 at 0x18, fs1 at 0x20, s0 at 0x28, ra at 0x2C) already agree. Tried with no change to the frame: removing the temp_a0 local (score 2 via one patch, but the other two variants scored 4 and an error), adding a pad s32 (score 4), extern D_80343B64 with temp_fs1 = D_80343B64 (declaration error, not retried). Next step: find the local that adds 8 bytes; try removing the `temp_a0` pointer entirely (use arg0 + 0xC24 in both calls) and drop the 0.25f/1.0f literal arguments in favour of a shared f32, then recheck the frame line first.",
   "by": "api-claude-haiku-5-5-20",
@@ -27760,14 +27743,6 @@
   "created_at": 1796782903.147081,
   "score_before": 2209,
   "score_after": 2209
- },
- {
-  "function": "func_802CC2F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stop on context budget, no compile run. Saved best is revision 07696af3ed4c7e1a839d (score 800, local repair leading_argument_widen; func_802CB998(arg0, 1)). Key finding: arg0+0x28 is a pointer, and the byte is read as **(u8 **)((s8 *)arg0 + 0x28) (score 925 -> 885). Next step: from 07696af3ed4c7e1a839d, load the pointer into t6 and read lbu into v0 as the target does, and declare the D_ symbols as extern char arrays so the draft compiles.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782909.443132,
-  "score_before": 375,
-  "score_after": 375
  },
  {
   "function": "func_802DD03C",
@@ -36316,15 +36291,6 @@
   "score_after": 2209
  },
  {
-  "function": "func_802CC2F4",
-  "text": "Not matched. Best this session: revision 28d125a763efc756dca1 (score 455; s32 var_v0 from narrow_widening). Fixed compile: externs declared in the source, func_802CB998(0, 1), arg0 read as **(u8 **)((s8 *)arg0 + 0x28). Tried without gain: arg0 as s32, var_v0 init, arg0_in copy (475), other local repairs (475-1675). Remaining diff: prologue order. Target saves ra (0x1c) then s0 (0x18), then or s0,a0; ours saves s0, then move s0,a0, then ra. Also store address scheduling: target computes B70 address before the B58 stores; ours hoists lui for B58 early. Next step: find a source form where ra is saved first (e.g. move arg0 into s0 after the first call), and fix the store order for D_80348B70/D_80348B58.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809124.040323,
-  "score_before": 375,
-  "score_after": 375,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
- },
- {
   "function": "func_80309B08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; released to keep the claim from being held while I stop for context budget. The saved draft (score 6255) is messy: it declares D_80100000 as an extern s16 but the draft also uses it as an array via &(&D_80100000)[i], which fails to compile. Next step: declare D_80100000 as an array (e.g. extern s16 D_80100000[]) and rewrite the two VRAM fill loops (outer rows of 0x140 halfwords, inner 4 halfwords unrolled) as plain loops using s16 pointers.",
   "by": "api-claude-haiku-5-5-20",
@@ -43701,15 +43667,6 @@
   "score_before": 2209,
   "score_after": 1116,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a43b35b23ef383d021e5e670750baab6abc94d698ed334744be35553a320e974"
- },
- {
-  "function": "func_802CC2F4",
-  "text": "Not matched; best 455 at rev 35a22739d49bfb670ddd (clean C, no m2c macros; func_802CB998 takes (s32,s32) called as (0,1); var_v0 must be s32 not u8; arg0 copy via arg0_in). Remaining diff: prologue. Target saves ra at 0x1c then s0 at 0x18, then 'or s0,a0' before the first jal; ours emits sw s0 first and move s0,a0 late, so the arg0 save is scheduled wrong. Also the address-materialisation order: target lui a1/B70 right after func_8030BF18 call, ours hoists lui a2/B58 there. Tried: arg0 param vs copy (same), B70 as s16 (1000), B58 reordered decl, local_repairs (no gain). Next step: find a source form that keeps arg0 live across the first call (e.g. use arg0 inside the first if-condition before func_802CB998, or move func_802CB998 call after a read of arg0+0x28).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830365.27072,
-  "score_before": 375,
-  "score_after": 375,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
  },
  {
   "function": "func_802DD03C",
@@ -67504,15 +67461,6 @@
   "score_after": 589
  },
  {
-  "function": "func_802CC2F4",
-  "text": "Not matched. Best 475 at rev 0cd9c1279660dec1b518 (clean C: func_802CB998(0,1); arg0 copy from arg0_in; s32 var_v0; stores in target order). Only the prologue differs: target saves ra (0x1c) then s0 (0x18) then 'or s0,a0' before the first jal; ours saves s0 first and places the move late, which also moves var_v0 to v1. Tried without gain: arg0 used directly as param (475), extra pad local (475), 'void *arg0 = arg0_in' init (475), self-assign (475), local repairs store_run_move/raw_store_width/strip_param_in_alias/call_args_before_stores (475 best; 915-1875 worse). Next step: find a source shape that makes IDO emit the ra save before the s0 save, e.g. a call-first shape with arg0 assigned after func_802CB998 via a separate local, or compile_flags search on the prologue only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797002574.2510889,
-  "score_before": 375,
-  "score_after": 375,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
- },
- {
   "function": "func_802AB0D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed wall documented in docs/learnings/experiment/ido-loop-vtable-pointer-v1.md (best score 15, only 3 regalloc diffs: lw/lh/lw vtable ptr in $v0 vs target $v1). Tested prove_chain --families all (400 judged, all >=15), ido-7.1 -O2/-O3/-g/-g3/-mips1/-mips3, static helpers at -O3, return count, register/const VTable, and ido-7.1-ncc -O2/-O3 (member subobj, base cast, multi-fn TU, inline clearRet/clearInt/clearVoid, comma arg, ref slot, m->arr[i] arg): all >=15. Moving on.",
   "by": "manual-0d34512dd64046c3",
@@ -71082,15 +71030,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a86cb1cdbd36e33b8dabd41705207c698b4157e3114776e370ea2a0ee1df02e4"
  },
  {
-  "function": "func_802CC2F4",
-  "text": "Best 330 at f2cdf5d47e656362471e (clean C, no m2c macros; prototype func_802CB998(void*,s32) called as func_802CB998(arg0, 1); var_v0 declared s32). Remaining: the compiler hoists lui/addiu for D_80348B58 (a2) ahead of the D_80348B70 block (target: lui/addiu a1 for B70 first, sh stores, then a2 for B58); also var_v0 lives in v1 instead of v0. Tried: var_v0 u8 vs s32 (s32 better); moving the sw B58 zeroing before B70 stores gave 580 (worse); appending calls into the B70 block gave 1875 (wrong, do not repeat). Next step: try a u8* or s16* pointer temp for the B70 block, or set var_v0 via a separate temp to coax v0; keep the B70 stores before the B58 stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016057.6762161,
-  "score_before": 375,
-  "score_after": 330,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
- },
- {
   "function": "__osPfsRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Inherited best 2036 at 023efdbd9fdad61f10c2. Next step: follow the handoff: keep the Blk struct, force the arg0 spill to 0x18(sp) (frame 0x18, Blk at 0xC..0x13), and copy the 8-byte block with lw/swl/swr as the target does.",
   "by": "api-claude-haiku-5-5-20",
@@ -71496,14 +71435,6 @@
   "score_after": 200
  },
  {
-  "function": "func_802CC2F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Start from best rev f2cdf5d47e656362471e (score 330), not the machine draft. Remaining: compiler hoists lui/addiu for D_80348B58 (a2) before the D_80348B70 block, target does B70 stores first; var_v0 lives in v1 instead of v0. Untested next step: reorder the stores so D_80348B70 (a1) address is first, and try declaring var_v0 as the first local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016980.8825228,
-  "score_before": 330,
-  "score_after": 330
- },
- {
   "function": "func_802CA0CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Start from saved best rev 98e3b6aadcbf32ce1442 (825); cleaner rewrite 7692df08fd3cb517a5a9 scores 1071. Untested next step: from the 825 draft, load constant 6 into $t0 right after addiu v0,1, and check the Blk7 struct copy from D_803270F0 against the target's word-pair lw/sw.",
   "by": "api-claude-haiku-5-5-20",
@@ -71782,14 +71713,6 @@
   "created_at": 1797017905.518462,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_802CC2F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session budget nearly used; no improvement. Best stays 330 at rev f2cdf5d47e656362471e. Tried: moving the D_80348B58 s32 zero-stores after the D_80348B50 0x66 store (score 560, worse); removing them entirely (510, worse). Target emits lui/addiu $a1 for D_80348B70 before the B58 address setup; the candidate hoists $a2 (B58) first. Next step: keep the B58 stores after the B70 s16 stores but before func_8030AA50 calls, or split the B50 block so the B70 stores come right after func_8030BF18.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797017915.691722,
-  "score_before": 330,
-  "score_after": 330
  },
  {
   "function": "func_80222FE0",
@@ -82576,14 +82499,6 @@
   "score_after": 1116
  },
  {
-  "function": "func_802CC2F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Best stays 330 at rev f2cdf5d47e656362471e. Remaining: compiler hoists lui/addiu for D_80348B58 before the D_80348B70 block; target does B70 stores first. Next step: reorder the B70 stores ahead of the B58 zero-stores in the source and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076195.230264,
-  "score_before": 330,
-  "score_after": 330
- },
- {
   "function": "func_802CA660",
   "text": "Tried the inherited next step: flat sequence of 13 separate `if (arg3 == K) var_s0 = &D_...;` statements in target order (revision cde9323d55031458a5ce). Scored 7960, worse than saved best 2880. Compiler turns it into bne/bnel chains with interleaved test/body blocks, not the target's 13 beq tests followed by 13 bodies. Earlier nested-if (4060/3420) and else-if (7010) and switch (4060) forms also failed. Target shape: 13 `addiu $at,const; beq a3,$at,block` tests in order 8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100, then a `b` to default (s0=NULL), then 13 bodies each `lui/addiu D_; b join`, then beqz s0. Next step: restore saved_best and only try source shapes that place the test chain before bodies (e.g. a goto-free switch with dummy cases or the bodies reached via a shared join), not more if/else variants.",
   "by": "api-claude-haiku-5-5-20",
@@ -87861,14 +87776,6 @@
   "score_after": 1116
  },
  {
-  "function": "func_802CC2F4",
-  "text": "Best stays 330 at rev f2cdf5d47e656362471e. Tried this session: (1) goto/label variant that moves B58 zero-stores after the 0x5C store: compile error (label). (2) Moving the B50 0x66/0x30/0x28/0x38/0x40 stores in front of the B58 block: 830, worse. Remaining diff: target does lui $a1 (B70) before lui $a2 (B58); candidate always hoists lui $a2 above lui $a1 regardless of store order in source. Next step: try a local temp pointer (e.g. `u8 *p70 = D_80348B70;` declared before the B50 stores, and `u8 *p58 = D_80348B58;` declared after) so IDO creates the B70 address virtual register first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084863.496187,
-  "score_before": 330,
-  "score_after": 330
- },
- {
   "function": "func_802CA660",
   "text": "Not matched; saved best stays 2880 (rev c701daddb993167d0783). Tried this session: a 13-case switch with `var_s0 = &D_...; break;` in target order (rev d9776ed2d8da25b1da5c) scored 4060. IDO turns it into a slti/bnez binary-search tree, not the target's linear chain of 13 `addiu $at,$zero,K; beq $a3,$at` tests (K = 8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100) followed by bodies in the same order. Earlier forms (flat ifs, nested ifs, else-if, switch with dummy break) also failed per prior handoffs. Next step: find a source shape that forces IDO to keep a linear beq chain, e.g. a switch with a `default:` case that holds the NULL assignment, or a dense-looking form that the compiler keeps linear; untested.",
   "by": "api-claude-haiku-5-5-20",
@@ -88357,14 +88264,6 @@
   "score_before": 1116,
   "score_after": 1116,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a43b35b23ef383d021e5e670750baab6abc94d698ed334744be35553a320e974"
- },
- {
-  "function": "func_802CC2F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 330 at rev f2cdf5d47e656362471e. Judged this session: (a) moving the three B70 s16 stores before the B58 block: no change (330 stays); (b) moving B58 zero-stores after the 0x5C store: 1150/560 (worse); (c) removing B58 block entirely: 560-ish. The target orders: lui v1/addiu v1 (B50), lui a1/addiu a1 (B70), sh x3 to B70, sb block, then lui a2/addiu a2 (B58), sw x3, then lui a0 for D_8032AA94. Candidate hoists lui a2/addiu a2 above lui a1 regardless of source order, so the B70 and B58 address materialization is scheduled together. Next step: try binding the B58 base to a local pointer declared after the B70 stores (e.g. `u8 *p58 = D_80348B58;` placed right before the sw block) so IDO emits its lui after the sb-0x5C store, or use D_80348B70 via a local alias pointer for the sh stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085787.906224,
-  "score_before": 330,
-  "score_after": 330
  },
  {
   "function": "func_802CA660",
@@ -100180,5 +100079,124 @@
   "score_before": 50,
   "score_after": 50,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3ff1a7232dd0069bbba3fddaff51219850ffac441dd4211427d3b4e0d143e1ea"
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Draft uses extern M2C_UNK D_8032AA94 / D_8032AAC8 / D_80348B50 etc. (undefined at compile time in the draft). Next step: declare these as char arrays (extern char D_8032AA94[]) and compile_and_diff the draft before any tuning; the struct at D_80348B50 is accessed with offsets 0x5C-0x6B and 0x28-0x40.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796644896.382754,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "No match. Best: revision 07696af3ed4c7e1a839d (score 800), from the local repair `leading_argument_widen` (func_802CB998(arg0, 1) signature is consistent with the target's a1=1 setup). Key finding: the arg0+0x28 field is a pointer, and the byte is read via `**(u8 **)((s8 *)arg0 + 0x28)` (score 925 -> 885). Remaining: (1) the target loads the pointer into t6 and reads lbu into v0 (we use t7 and reload 0x28(s0) again); (2) the prologue stores ra at 0x1C before s0 at 0x18 and does `move $s0,$a0` after the stores, our order is s0 first. Next step: write the byte read as `u8 *p` with the declaration added to the function (my compile failed only because the declaration was missing), then try the register/ordering with try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691577.052045,
+  "score_before": 375,
+  "score_after": 375,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stop on context budget, no compile run. Saved best is revision 07696af3ed4c7e1a839d (score 800, local repair leading_argument_widen; func_802CB998(arg0, 1)). Key finding: arg0+0x28 is a pointer, and the byte is read as **(u8 **)((s8 *)arg0 + 0x28) (score 925 -> 885). Next step: from 07696af3ed4c7e1a839d, load the pointer into t6 and read lbu into v0 as the target does, and declare the D_ symbols as extern char arrays so the draft compiles.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782909.443132,
+  "score_before": 375,
+  "score_after": 375
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "Not matched. Best this session: revision 28d125a763efc756dca1 (score 455; s32 var_v0 from narrow_widening). Fixed compile: externs declared in the source, func_802CB998(0, 1), arg0 read as **(u8 **)((s8 *)arg0 + 0x28). Tried without gain: arg0 as s32, var_v0 init, arg0_in copy (475), other local repairs (475-1675). Remaining diff: prologue order. Target saves ra (0x1c) then s0 (0x18), then or s0,a0; ours saves s0, then move s0,a0, then ra. Also store address scheduling: target computes B70 address before the B58 stores; ours hoists lui for B58 early. Next step: find a source form where ra is saved first (e.g. move arg0 into s0 after the first call), and fix the store order for D_80348B70/D_80348B58.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809124.040323,
+  "score_before": 375,
+  "score_after": 375,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "Not matched; best 455 at rev 35a22739d49bfb670ddd (clean C, no m2c macros; func_802CB998 takes (s32,s32) called as (0,1); var_v0 must be s32 not u8; arg0 copy via arg0_in). Remaining diff: prologue. Target saves ra at 0x1c then s0 at 0x18, then 'or s0,a0' before the first jal; ours emits sw s0 first and move s0,a0 late, so the arg0 save is scheduled wrong. Also the address-materialisation order: target lui a1/B70 right after func_8030BF18 call, ours hoists lui a2/B58 there. Tried: arg0 param vs copy (same), B70 as s16 (1000), B58 reordered decl, local_repairs (no gain). Next step: find a source form that keeps arg0 live across the first call (e.g. use arg0 inside the first if-condition before func_802CB998, or move func_802CB998 call after a read of arg0+0x28).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830365.27072,
+  "score_before": 375,
+  "score_after": 375,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "Not matched. Best 475 at rev 0cd9c1279660dec1b518 (clean C: func_802CB998(0,1); arg0 copy from arg0_in; s32 var_v0; stores in target order). Only the prologue differs: target saves ra (0x1c) then s0 (0x18) then 'or s0,a0' before the first jal; ours saves s0 first and places the move late, which also moves var_v0 to v1. Tried without gain: arg0 used directly as param (475), extra pad local (475), 'void *arg0 = arg0_in' init (475), self-assign (475), local repairs store_run_move/raw_store_width/strip_param_in_alias/call_args_before_stores (475 best; 915-1875 worse). Next step: find a source shape that makes IDO emit the ra save before the s0 save, e.g. a call-first shape with arg0 assigned after func_802CB998 via a separate local, or compile_flags search on the prologue only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797002574.2510889,
+  "score_before": 375,
+  "score_after": 375,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "Best 330 at f2cdf5d47e656362471e (clean C, no m2c macros; prototype func_802CB998(void*,s32) called as func_802CB998(arg0, 1); var_v0 declared s32). Remaining: the compiler hoists lui/addiu for D_80348B58 (a2) ahead of the D_80348B70 block (target: lui/addiu a1 for B70 first, sh stores, then a2 for B58); also var_v0 lives in v1 instead of v0. Tried: var_v0 u8 vs s32 (s32 better); moving the sw B58 zeroing before B70 stores gave 580 (worse); appending calls into the B70 block gave 1875 (wrong, do not repeat). Next step: try a u8* or s16* pointer temp for the B70 block, or set var_v0 via a separate temp to coax v0; keep the B70 stores before the B58 stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016057.6762161,
+  "score_before": 375,
+  "score_after": 330,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Start from best rev f2cdf5d47e656362471e (score 330), not the machine draft. Remaining: compiler hoists lui/addiu for D_80348B58 (a2) before the D_80348B70 block, target does B70 stores first; var_v0 lives in v1 instead of v0. Untested next step: reorder the stores so D_80348B70 (a1) address is first, and try declaring var_v0 as the first local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016980.8825228,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session budget nearly used; no improvement. Best stays 330 at rev f2cdf5d47e656362471e. Tried: moving the D_80348B58 s32 zero-stores after the D_80348B50 0x66 store (score 560, worse); removing them entirely (510, worse). Target emits lui/addiu $a1 for D_80348B70 before the B58 address setup; the candidate hoists $a2 (B58) first. Next step: keep the B58 stores after the B70 s16 stores but before func_8030AA50 calls, or split the B50 block so the B70 stores come right after func_8030BF18.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797017915.691722,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Best stays 330 at rev f2cdf5d47e656362471e. Remaining: compiler hoists lui/addiu for D_80348B58 before the D_80348B70 block; target does B70 stores first. Next step: reorder the B70 stores ahead of the B58 zero-stores in the source and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076195.230264,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "Best stays 330 at rev f2cdf5d47e656362471e. Tried this session: (1) goto/label variant that moves B58 zero-stores after the 0x5C store: compile error (label). (2) Moving the B50 0x66/0x30/0x28/0x38/0x40 stores in front of the B58 block: 830, worse. Remaining diff: target does lui $a1 (B70) before lui $a2 (B58); candidate always hoists lui $a2 above lui $a1 regardless of store order in source. Next step: try a local temp pointer (e.g. `u8 *p70 = D_80348B70;` declared before the B50 stores, and `u8 *p58 = D_80348B58;` declared after) so IDO creates the B70 address virtual register first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084863.496187,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 330 at rev f2cdf5d47e656362471e. Judged this session: (a) moving the three B70 s16 stores before the B58 block: no change (330 stays); (b) moving B58 zero-stores after the 0x5C store: 1150/560 (worse); (c) removing B58 block entirely: 560-ish. The target orders: lui v1/addiu v1 (B50), lui a1/addiu a1 (B70), sh x3 to B70, sb block, then lui a2/addiu a2 (B58), sw x3, then lui a0 for D_8032AA94. Candidate hoists lui a2/addiu a2 above lui a1 regardless of source order, so the B70 and B58 address materialization is scheduled together. Next step: try binding the B58 base to a local pointer declared after the B70 stores (e.g. `u8 *p58 = D_80348B58;` placed right before the sw block) so IDO emits its lui after the sb-0x5C store, or use D_80348B70 via a local alias pointer for the sh stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085787.906224,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "Stalled, not closer. Saved best 50 (rev d03c976b3eae47477cfd) is the start. Two more compiles this session did not improve it: plain stores scored 180, pointer-local variant scored 1790. The remaining difference is the compiler's placement of lui $a2,%hi(D_80348B58) relative to the B70 and D_8032AA94 address setup, which statement reordering and pointer temporaries do not move. Next step: use try_local_repairs on saved_best for temporary lifetimes of the B58 address only.",
+  "by": "claude-haiku-61",
+  "created_at": 1797193073.573772,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
+ },
+ {
+  "function": "func_802CC2F4",
+  "text": "Not matched. Recompiling the exact source printed as the saved 50 candidate (rev d03c976b3eae) gives 330 now, not 50, so the 50 result did not reproduce; treat 50 as unverified. Tried: pointer locals p50/p70/p58 (330), p58 moved after the 0x5C store (330), no change. Target emits lui/addiu for D_80348B70 (a1) before lui a2 for D_80348B58, then sh x3 to B70 and sw x3 to B58, then lui a0 for D_8032AA94. My C always puts the B58 address materialization first. Next step: break the B58 stores into their own statement after the three sh stores to B70, and check whether the lui a2 moves after the sh block.",
+  "by": "claude-haiku-60",
+  "created_at": 1797198615.426821,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
  }
 ]
