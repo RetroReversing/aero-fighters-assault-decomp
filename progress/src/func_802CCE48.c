@@ -43,7 +43,7 @@ u8 func_802CCE48(void *arg0) {
         case 0:
             (*(u8 *)((s8 *)arg0 + 0x86)) = 2U;
             break;
-        case 4:
+        
             break;
         }
         D_8032AA80 = 0xE;
