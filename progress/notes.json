@@ -1352,15 +1352,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:12f247071987764fa532f3ecb66c41d0f6e8ad7b0893706e059f680226a5fc14"
  },
  {
-  "function": "func_802A1B60",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 0; 52 differing rows (2 opcode, 18 register, 4 stack, 3 branch target, 2 operand, 10 reordered, 6 inserted, 7 deleted; advisory).\nTarget: addiu $sp, $sp, -0x40\nCandidate: addiu $sp, $sp, -0x48\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x40 | C: addiu $sp, $sp, -0x48\n  = sw $ra, 0x24($sp)\n  = sw $s2, 0x20($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-flint-40b-free-3",
-  "created_at": 1795349657.818881,
-  "score_before": 431,
-  "score_after": 431,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
- },
- {
   "function": "func_8029DAB0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 1; 11 differing rows (4 register, 2 branch target, 1 operand, 4 inserted; advisory).\nTarget: \nCandidate: sw $ra, 0x14($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x18\n> T:  | C: sw $ra, 0x14($sp)\n> T:  | C: sw $a0, 0x18($sp)\ni T: bnez $a0, 0x1c | C: bnez $a0, 0x28\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match best score 130 (autopilot source with `if(1)` + `int *__repair_home0 = &arg0;`). Best C is the saved_best, target 15 insns / candidate 16. ONLY remaining diff: candidate has an extra `sw $ra,0x14($sp)` at index 1 (before `bnez`) and an extra `sw $a0,0x18($sp)` in the bnez delay slot (index 3); target has `bnez $a0` at index 1 with `sw $ra,0x14($sp)` in its delay slot, and only ONE `sw $a0,0x18($sp)` (at the `jal func_8031C778` delay slot, index 8). Branch offsets consequently off by 4. Everything else byte-identical. FINDINGS: the early `sw a0` comes from taking `&arg0`; the jal-delay-slot `sw a0` comes from the explicit `(*__repair_home0) = var_a0;` store. Removing that store \u2192 score 330: jal delay slot becomes `nop`, early spill remains. Taking address of a local instead (362), delaying `&arg0` into the block (450), volatile home pointer, one-line layout, natural if/return forms (300-520), goto forms, two-if forms \u2014 all worse. try_local_repairs (signedness/declaration_order/assignment_at_use) all 130 unchanged. Identical twin func_80308B40 also stuck at 130. Next step: find the source construct that yields the jal-delay-slot spill/reload of a0 across the init call WITHOUT an early parameter-home spill; consider that the original might not take any address at all and the spill is ido's register-pressure choice with a different local lifetime. Try compiler_experiments with other compilers/flags to see if any emits `sw ra` in the bnez delay slot for natural C.",
   "by": "opencode-hy4-flash-free-2",
@@ -1386,15 +1377,6 @@
   "score_before": 911,
   "score_after": 911,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
- },
- {
-  "function": "func_802A1B60",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 7; 29 differing rows (1 opcode, 11 register, 8 stack, 4 branch target, 4 operand, 1 deleted; advisory).\nTarget: sw $zero, 0x38($sp)\nCandidate: sw $zero, 0x34($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a2, 0x48($sp)\n  = sw $a3, 0x4c($sp)\ns T: sw $zero, 0x38($sp) | C: sw $zero, 0x34($sp)\ns T: sb $zero, 0x36($sp) | C: sb $zero, 0x32($sp)\n  = lbu $t6, ($a1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFRAME-SIZE BREAKTHROUGH (opencode-hy4-flash-free-2): The inherited best (rev 506350693486b4129af9, score 431) has a dead local `s32 *temp_a1;` plus an uninitialized `sp2C = temp_a1;`. Those force frame `-0x48` (8 bytes too large) but leave locals at the CORRECT offsets (sp2C 0x2C, sp36 0x36, sp37 0x37, sp38 0x38). I compiled a clean rewrite REMOVING temp_a1 and that dead assignment, using `sp2C = (s32*)(arg0 + var_s0*4); func_802A4CF0(sp2C); temp_a0 = *sp2C;`: score 443 (slightly worse) BUT the frame became the CORRECT `-0x40` and `sw $a2,0x48($sp)` matched! The only local problem is that ALL locals shifted DOWN 4 bytes: sp38 0x34 (want 0x38), sp36 0x32 (want 0x36), sp37 0x33 (want 0x37), sp2C 0x28 (want 0x2C). So `temp_a1` was occupying 0x28-0x2B. NEXT STEP: start from that clean rewrite and add a 4-byte local (an unused dummy `s32`, or reorder declarations) to reclaim slot 0x28-0x2B so sp2C lands back at 0x2C, WITHOUT growing the frame past 0x40. Also: do NOT use single-cast `var_s0=(u8)(var_s0+1)` \u2014 that scored 626, generating `andi $s0,$s0,0xff` (mask in place) + wrong delay slot. Target wants `addiu $s0,$s0,1; andi $t0,$s0,0xff; slt $at,$t0,$t1; bnez; move $s0,$t0` \u2014 needs a SEPARATE u8 temp whose masked value is compared and then moved into var_s0 (try `u8 temp; temp = var_s0 + 1; var_s0 = temp; if (temp < *arg1) goto loop_1;`). The 2-mask m2c version is closer. Finally, the else branch has a reorder: target `lw $a1,0x2C($sp); lw $a2,0x50($sp); lw $a0,($a1)` vs candidate doing `lw $a0,($a1)` before loading arg4 into a2.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795349985.8364108,
-  "score_before": 431,
-  "score_after": 431,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
  },
  {
   "function": "func_802A3F0C",
@@ -15277,15 +15259,6 @@
   "score_after": 40
  },
  {
-  "function": "func_802A1B60",
-  "text": "Not matched. Two rewrites this session (clean C using arg0 as s32*, removed the bogus sp2C/temp_a1 lines, else-branch as func_802A4CF0(&arg0[i]); sp38=*temp; if zero func_80231A24(D_803249D8,4) else *arg1+=1) score 1936, worse than saved best 431. Structural mismatch: target saves only s0,s1,s2 and keeps the return value sp38 in a stack slot (sw $zero,0x38($sp) ... lw at 0x38 before return), and spills a1 to 0x2c around func_802A4CF0 (sw a1,0x2c; lw a1,0x2c). Mine keeps sp38 in $s3 (move $s3,$zero), so an extra callee-saved reg appears. Also target loads *arg1 via lbu into $t1 in the loop head while mine uses $t0. Stack arg copies: a2 -> 0x48, a3 -> 0x4c, arg4 read from 0x50. Next step: make sp38 a stack-resident variable (e.g. address-taken or declared via a volatile-like pattern) so no s-reg is used, then fix the loop-head load register. The saved best 431 (with 0x37/0x36 flags at right offsets) is the better starting point.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796669866.087819,
-  "score_before": 431,
-  "score_after": 431,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
- },
- {
   "function": "func_8028B070",
   "text": "Not matched. Best source kept: saved C (score 471 historical, 576 rechecked). Frame-layout experiments: adding unused-ish f32 sp20[N] local: sp20[8] before sp60 -> frame 0xb8 (score 720); sp20[2] before sp60 -> frame 0xa0 (matches target frame) but sp60 sits at 0x40 not 0x60 (score 573); sp60 then sp20[8] -> sp60 at 0x60 (matches target) but frame 0xb8 (score 568). Target: frame 0xa0, sp60 at 0x60, a1 spill at 0xa4, sdc1 f20 at 0x10, sw s7 at 0x38 (s7 holds &sp60, s6 holds const 1). Candidate also keeps the loop counter in s1 with s4=0xf and s5=0xc, target uses s4=0xf, s5=0xc, s6=1, s3=arg0+0xF0. Next step: find a local set giving sp60 at 0x60 with total frame 0xa0 (e.g. 8-byte local declared before sp60 plus a 16-byte local that is not on stack), and make var_s3 = s0+0xF0 with sb via s6 constant register.",
   "by": "api-claude-haiku-5-5-20",
@@ -19597,14 +19570,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14f885cef3b5d3edb8ea9094a44d11ac9fe384da7d9c3a99a25e9a0afa4f97c5"
  },
  {
-  "function": "func_802A1B60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: released at session context budget. Same family as func_802A3740 (see its notes: the target keeps the return value in a stack slot sp38 and only s0-s2 saved; a clean rewrite with a found flag + break and a single return variable gave the best structure there). Next step: start from the saved best (431) and apply the func_802A3740 handoff: keep arg1/arg3 reloaded from memory after calls so only one callee-saved register is used.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693546.206165,
-  "score_before": 327,
-  "score_after": 327
- },
- {
   "function": "func_8029F24C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session context budget reached). Machine draft (saved score 1760) uses math_mtx4Identity(&sp58) on a local f32 matrix, a 10-iteration loop (s16 limit 0xA, var_s1 counter, var_s0 += 0x1DC) that is gated on s16 at +0x68 >= 0, updates f32 fields at 0x1310/0x1314/0x1318 from 0x1298/0x129C/0x12A0, builds sp88[3] and calls copy_matrix(var_s0+4, &sp58), sets +0xAC = 1; afterwards returns 0 if arg0->0x68 < 0 else 1. Next step: compile a clean version with the same loop shape (the draft's *(2.0f * ...) term needs checking against the asm), then judge the register use of arg0 (likely fp/s-regs) before tuning.",
   "by": "api-claude-haiku-5-5-20",
@@ -23643,15 +23608,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14f885cef3b5d3edb8ea9094a44d11ac9fe384da7d9c3a99a25e9a0afa4f97c5"
  },
  {
-  "function": "func_802A1B60",
-  "text": "Not matched. Current best 500 at revision 808d7e684c68609c3ed6 (historical saved best 327 is the sibling family's C, check it). Target: loop over arg0[i] (s32*) up to *arg1 with (u8) i step, first non-zero entry with func_80320CE0(v)==0 records idx and breaks; then found path returns arg0[idx] via sp38 stack slot (sw $zero,0x38; sb 0 at 0x36; sb idx at 0x37); else-branch uses i >= arg2. Remaining diff: loop-body register/branch shape: target does `bnez $at` with `move $s0,$t0` (i kept in s0, andi into t0 then move), we emit `bnel` with `sll t7` (the break/continue shape differs). Tried: do-while vs for(;;) with break, u8 i vs s32 i, (s32)(u8) casts: 500-502. Next step: write the loop as `i = (u8)(i+1)` assigned into a fresh u8 temp v then `i = v` before the condition (the sibling family's winning shape), and keep found/idx as u8 locals in the stack.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796769784.989218,
-  "score_before": 327,
-  "score_after": 327,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
- },
- {
   "function": "func_8029F24C",
   "text": "Not matched. Target frame 0x98: sp58 is a 12-float (0x30) block at sp+0x58 (math_mtx4Identity and copy_matrix get sp+0x58), sp88[3] at 0x88..0x93, sdc1 $f20 at 0x18, arg2 kept in $f20 across calls (mtc1 $a2,$f20 twice). Best C attempts (sp58[12] with sp88[3]) give frame 0x88, sp58 at 0x4C, and arg2 spilled to stack (lwc1 0x90($sp)) instead of kept in $f20: scores 2052-2055. Swapping decl order or adding pad[6] did not help (2053-2055). Saved best (1559) is a different m2c-style draft with a single f32 sp58 and &sp58, not better structurally. Next step: make arg2 live in a callee-saved float (e.g. copy into a local f32 declared before the loop, or use arg2 in the first expression so IDO allocates $f20), and find a local layout that puts the 0x30 block at 0x58 (maybe an extra 0x18-byte local is present in the target frame).",
   "by": "api-claude-haiku-5-5-20",
@@ -27371,14 +27327,6 @@
   "created_at": 1796784770.229752,
   "score_before": 1095,
   "score_after": 1095
- },
- {
-  "function": "func_802A1B60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted with new C this session (budget). Same search-loop family as func_802A3610/3740/3AF0 (found index stored u8 on stack, arg2 compare, func_802A4CF0 call, and the sp38 return slot). Inherited best is 431 (500 at revision 808d7e684c68609c3ed6 per prior note); 28 local repairs and 23 patches already tried without a match. Next step: try the family's clean rewrite under ido-5.3 -O2 -mips2 -G 0 (try_compiler) keeping the sp38 return slot; the four sibling functions have not yet been matched, so a fix found on one should be applied to all four.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784779.965129,
-  "score_before": 311,
-  "score_after": 311
  },
  {
   "function": "func_8029F24C",
@@ -35956,14 +35904,6 @@
   "score_after": 1095
  },
  {
-  "function": "func_802A1B60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for budget. Same search-loop family as func_802A3740/3AF0 (target frame, found index sb at sp+0x37, found flag, arg2 compare, func_802A4CF0(slot) call, return slot sp38). Draft is wrong on arg order of func_80231A24 (should be D_803249B8, arg4, *arg1+1 - three args, not four). Next step: clean rewrite using the 3740 pattern (s32 found/idx/i/cnt locals, return inside branches), and confirm the func_80231A24 argument count from the asm before compiling.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811577.92181,
-  "score_before": 311,
-  "score_after": 311
- },
- {
   "function": "func_8029F24C",
   "text": "Best 1558 (rev 65877df40bf59478225e). Key finding: declaring sp58 as f32 sp58[16] (math_mtx4Identity(sp58), copy_matrix(var_s0+4, sp58), sp58[12..14] for the sp88 values) plus an unused pad local f32 a2f makes the frame 0x98 like the target. Still missing: arg2 is spilled to its home slot (lwc1 0xa0($sp)) instead of living in $f20 (target: mtc1 $a2,$f20 at entry, sdc1 $f20,0x18($sp)). Tried without effect: a2f=arg2 before the math call; 2.0f reordering; f32 two local (compile error, variants are independent). Next step: find a source form where arg2 is consumed before the jal math_mtx4Identity (or make the 2.0f constant share f20), so IDO keeps arg2 in a callee-saved FP reg and the 8-byte fs0 save appears.\nMoved a2f = arg2 before math_mtx4Identity and used a2f in the add; also reordered 2.0f multiply.\nNo change: arg2 still spilled to the home slot, no sdc1 $f20 save, sp58 at 0x54 instead of 0x58.",
   "by": "api-claude-haiku-5-5-20",
@@ -36328,14 +36268,6 @@
   "score_before": 1100,
   "score_after": 1100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14f885cef3b5d3edb8ea9094a44d11ac9fe384da7d9c3a99a25e9a0afa4f97c5"
- },
- {
-  "function": "func_802A1B60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: ending for budget, no compiles run by me. Next step: start from the inherited best (431, revision 808d7e684c68609c3ed6) and check the search-loop family (func_802A3610/3740/3AF0) for a matched twin before rewriting; the draft's func_80231A24 argument order is wrong (three args, not four), and D_803249B8/D_803249D8 need declarations.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812631.960287,
-  "score_before": 311,
-  "score_after": 311
  },
  {
   "function": "func_8029F24C",
@@ -45009,15 +44941,6 @@
   "score_after": 1095
  },
  {
-  "function": "func_802A1B60",
-  "text": "Not matched. Corrected call signatures from asm: func_80231A24 takes 3 args in the 'found none, i>=arg2' path: (D_803249B8, arg4, *arg1+1) then *arg3 += 1; in the 'i<arg2' path with v==0: func_80231A24(D_803249D8, 4, arg4). arg2 is at 0x4B($sp) (u8), arg3 ptr at 0x4C, arg4 at 0x50. Best candidate with correct calls and same instruction count: revision 4f128db5360af2ae00af (score 1517, 80 insns vs 80). Remaining diff is the inner loop: target keeps *arg1 in t1 and truncated i in t0 (andi t0,s0,0xff; slt at,t0,t1; bnez), candidate puts the truncated value in v0 and *arg1 in t0. Tried on 4f128: 'i=(u8)(i+1); if(i<*arg1)' style variants (3 forms) and 'i<*arg1' form: all worse (1912). Saved-best 311 (b92ec) uses wrong call args and does not match. Next step: rewrite the loop so that the loop-compare reads *arg1 into a separate s32 local before the compare (e.g. 'n = *arg1;' at loop top) to force t1 for the count, and keep 'v' as the loaded element only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796837437.799705,
-  "score_before": 311,
-  "score_after": 311,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
- },
- {
   "function": "func_8029F24C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Inherited best (1558, rev 65877df40bf59478225e) is the state to start from. Known remaining diff per prior notes: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of living in $f20 across calls (target: mtc1 $a2,$f20 twice, sdc1 $f20,0x18($sp)); stack slots 0x30/0x20 vs target 0x38/0x28; addiu $s6 at 0x54 vs 0x58. Next step: keep the f32 sp58[16] block and pad local, add `f32 keep = arg2;` before math_mtx4Identity and use keep in the temp computation, then reorder the saved-register/stack slot declarations to get 0x38/0x28.",
   "by": "api-claude-haiku-5-5-20",
@@ -46975,15 +46898,6 @@
   "created_at": 1796841337.587713,
   "score_before": 1095,
   "score_after": 1095
- },
- {
-  "function": "func_802A1B60",
-  "text": "Semantics now fully derived from asm (not matched). Args: arg0 s32*, arg1 u8* count, arg2 u8 at 0x4B, arg3 u8* at 0x4C, arg4 s32 at 0x50. Loop i in [0,*arg1): v=arg0[i]; if v!=0 && func_80320CE0(v)==0 -> idx=i, found=1, break; else i++ while (s32)i < *arg1 (count reloaded each iter). If found: ret=arg0[idx]. Else if i>=arg2: func_80231A24(D_803249B8, arg4, *arg1+1); *arg3+=1. Else p=&arg0[i]; func_802A4CF0(p); ret=*p; if ret==0 func_80231A24(D_803249D8, 4, arg4) else *arg1+=1. Return ret. Best candidate 485 at revision 272b565f4757e85b6654 (ret,found,idx decl order variants changed stack slots but not overall). Remaining diffs: stack slots (target ret=0x38, found=0x36, idx=0x37; 0x48/0x4C arg saves) and loop shape: target ends loop with `bnez $at,loop; or $s0,$t0,$zero` (move in delay slot, i in t0), candidate emits `bnel`/`sll`. Next step: try a do-while with explicit `u8 t = i+1` temp assigned to i in the loop tail so the increment lands in t0 and the move happens in the delay slot; then fix stack layout via declaration order (found must be lowest address, idx next, ret highest).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796841387.119756,
-  "score_before": 311,
-  "score_after": 311,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
  },
  {
   "function": "func_8029F24C",
@@ -52024,14 +51938,6 @@
   "score_before": 1100,
   "score_after": 1100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14f885cef3b5d3edb8ea9094a44d11ac9fe384da7d9c3a99a25e9a0afa4f97c5"
- },
- {
-  "function": "func_802A1B60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the brief; same family as func_802A3740/func_802A3AF0 (search loop over arg0 pointer array with flag byte, then func_802A4CF0 / func_80231A24 calls). Known pitfall in those siblings: the masked arg2 (andi a2,0xff) lives in a2 and the copy to a3 happens before bnez; a separate local for it gets spilled and pushes the frame to 0x40 instead of 0x38. Best clean sibling score so far 1628-1630. Next step: start from the sibling template and fix arg2 type/mask first, then check frame size before register tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796852753.643293,
-  "score_before": 311,
-  "score_after": 311
  },
  {
   "function": "func_8029F24C",
@@ -80063,14 +79969,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14f885cef3b5d3edb8ea9094a44d11ac9fe384da7d9c3a99a25e9a0afa4f97c5"
  },
  {
-  "function": "func_802A1B60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and not compiled. Nothing new tried. Start from saved best 431 (revision b92ec9c75d592094525e). Next step: check the arg2 mask and loop-exit variables against the sibling notes for func_802A3740 (masked u8 arg2 copied to a temp).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076984.789353,
-  "score_before": 311,
-  "score_after": 311
- },
- {
   "function": "func_8029F24C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Start from inherited best 1558 (revision 65877df40bf59478225e), not the m2c draft shown (the draft needs its M2C macros included). Known residual: arg2 (f32) is spilled (lwc1 0xa0($sp)) rather than kept in $f20 across calls; target does mtc1 $a2,$f20 twice and sdc1 $f20,0x18($sp); stack slots 0x30/0x20 differ. Next step: write arg2 into a local f32 copy before the first call so IDO keeps it in a callee-saved FP register, then check the stack offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -85718,14 +85616,6 @@
   "score_after": 361
  },
  {
-  "function": "func_802A1B60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session budget nearly used, no compile. Start from saved best rev b92ec9c75d592094525e (score 431), not the served C, which has undeclared D_803249B8/D_803249D8 errors. Sibling family: func_802A3740 / func_802A3AF0 (search loop over arg0 pointer array with flag byte, then func_802A4CF0 / func_80231A24). Next step: check the arg2 mask (andi a2,0xff) and loop-exit variables against func_802A3740, keeping the masked u8 arg2 in a2 before the bnez.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087066.6009972,
-  "score_before": 107,
-  "score_after": 107
- },
- {
   "function": "func_8029F24C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: budget nearly used, no compile. Start from inherited best rev 65877df40bf59478225e (score 1558), not the m2c draft (it needs the M2C macros). Known residual: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of living in $f20 across calls; target does mtc1 $a2,$f20 twice and sdc1 $f20,0x18($sp); stack slots differ. Next step: keep arg2 in a local f32 copied before the first call, so IDO allocates it to $f20.",
   "by": "api-claude-haiku-5-5-20",
@@ -86267,15 +86157,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
  },
  {
-  "function": "func_802A1B60",
-  "text": "Compiled the draft as-is (rev 44e9cab08bcda2603317): score 107, 80 vs 80 insns, no missing/extra. Remaining diffs are register allocation only: target loads the loop byte arg1[0] into $t1 and computes i via andi into $t0 (candidate uses $v0/$t0 swapped). Stack 0x36/0x37 slot usage also differs in order. try_local_repairs (scratch_role_reuse, parameter_carriers, dead_copy_source) found nothing applicable. Next step: try declaring the loop counter as u8 separately from the int i (e.g. u8 j = i + 1 used for the compare and store), so the andi result lands in a different virtual register; or swap the order of the sp37/sp36 assignments.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087987.988729,
-  "score_before": 107,
-  "score_after": 107,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
- },
- {
   "function": "func_8029F24C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (low effort budget); no compile was run on this claim. Start from inherited best rev 65877df40bf59478225e (score 1558), not the m2c draft (needs M2C macros). Known residual from the prior handoff: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of kept in $f20 across calls; target does mtc1 $a2,$f20 twice and sdc1 $f20,0x18($sp). Next step: keep arg2 in a local f32 copy declared before the loop so it lives in a callee-saved FPR across math_mtx4Identity/copy_matrix calls.",
   "by": "api-claude-haiku-5-5-20",
@@ -86669,14 +86550,6 @@
   "created_at": 1797088888.9262521,
   "score_before": 470,
   "score_after": 470
- },
- {
-  "function": "func_802A1B60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. The served draft does not compile (undefined D_803249B8 and D_803249D8 extern arrays need declaring as data symbols or the calls need the right types). Start from the saved best rev b92ec9c75d592094525e (score 431), not the served C. Next step: check the sibling func_802A3740 / func_802A3AF0 search loops for the same flag-byte structure, then tune the loop register allocation (target loads arg1[0] into $t1 and computes i via andi into $t0).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088893.42842,
-  "score_before": 107,
-  "score_after": 107
  },
  {
   "function": "func_8022AE1C",
@@ -100521,5 +100394,150 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5cbbd5a3e72f6af0f79ec021d4e63003b1a5b6f10210a365e3c50c4ec16c363"
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 0; 52 differing rows (2 opcode, 18 register, 4 stack, 3 branch target, 2 operand, 10 reordered, 6 inserted, 7 deleted; advisory).\nTarget: addiu $sp, $sp, -0x40\nCandidate: addiu $sp, $sp, -0x48\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x40 | C: addiu $sp, $sp, -0x48\n  = sw $ra, 0x24($sp)\n  = sw $s2, 0x20($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-flint-40b-free-3",
+  "created_at": 1795349657.818881,
+  "score_before": 431,
+  "score_after": 431,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 7; 29 differing rows (1 opcode, 11 register, 8 stack, 4 branch target, 4 operand, 1 deleted; advisory).\nTarget: sw $zero, 0x38($sp)\nCandidate: sw $zero, 0x34($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a2, 0x48($sp)\n  = sw $a3, 0x4c($sp)\ns T: sw $zero, 0x38($sp) | C: sw $zero, 0x34($sp)\ns T: sb $zero, 0x36($sp) | C: sb $zero, 0x32($sp)\n  = lbu $t6, ($a1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFRAME-SIZE BREAKTHROUGH (opencode-hy4-flash-free-2): The inherited best (rev 506350693486b4129af9, score 431) has a dead local `s32 *temp_a1;` plus an uninitialized `sp2C = temp_a1;`. Those force frame `-0x48` (8 bytes too large) but leave locals at the CORRECT offsets (sp2C 0x2C, sp36 0x36, sp37 0x37, sp38 0x38). I compiled a clean rewrite REMOVING temp_a1 and that dead assignment, using `sp2C = (s32*)(arg0 + var_s0*4); func_802A4CF0(sp2C); temp_a0 = *sp2C;`: score 443 (slightly worse) BUT the frame became the CORRECT `-0x40` and `sw $a2,0x48($sp)` matched! The only local problem is that ALL locals shifted DOWN 4 bytes: sp38 0x34 (want 0x38), sp36 0x32 (want 0x36), sp37 0x33 (want 0x37), sp2C 0x28 (want 0x2C). So `temp_a1` was occupying 0x28-0x2B. NEXT STEP: start from that clean rewrite and add a 4-byte local (an unused dummy `s32`, or reorder declarations) to reclaim slot 0x28-0x2B so sp2C lands back at 0x2C, WITHOUT growing the frame past 0x40. Also: do NOT use single-cast `var_s0=(u8)(var_s0+1)` \u2014 that scored 626, generating `andi $s0,$s0,0xff` (mask in place) + wrong delay slot. Target wants `addiu $s0,$s0,1; andi $t0,$s0,0xff; slt $at,$t0,$t1; bnez; move $s0,$t0` \u2014 needs a SEPARATE u8 temp whose masked value is compared and then moved into var_s0 (try `u8 temp; temp = var_s0 + 1; var_s0 = temp; if (temp < *arg1) goto loop_1;`). The 2-mask m2c version is closer. Finally, the else branch has a reorder: target `lw $a1,0x2C($sp); lw $a2,0x50($sp); lw $a0,($a1)` vs candidate doing `lw $a0,($a1)` before loading arg4 into a2.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795349985.8364108,
+  "score_before": 431,
+  "score_after": 431,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "Not matched. Two rewrites this session (clean C using arg0 as s32*, removed the bogus sp2C/temp_a1 lines, else-branch as func_802A4CF0(&arg0[i]); sp38=*temp; if zero func_80231A24(D_803249D8,4) else *arg1+=1) score 1936, worse than saved best 431. Structural mismatch: target saves only s0,s1,s2 and keeps the return value sp38 in a stack slot (sw $zero,0x38($sp) ... lw at 0x38 before return), and spills a1 to 0x2c around func_802A4CF0 (sw a1,0x2c; lw a1,0x2c). Mine keeps sp38 in $s3 (move $s3,$zero), so an extra callee-saved reg appears. Also target loads *arg1 via lbu into $t1 in the loop head while mine uses $t0. Stack arg copies: a2 -> 0x48, a3 -> 0x4c, arg4 read from 0x50. Next step: make sp38 a stack-resident variable (e.g. address-taken or declared via a volatile-like pattern) so no s-reg is used, then fix the loop-head load register. The saved best 431 (with 0x37/0x36 flags at right offsets) is the better starting point.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796669866.087819,
+  "score_before": 431,
+  "score_after": 431,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: released at session context budget. Same family as func_802A3740 (see its notes: the target keeps the return value in a stack slot sp38 and only s0-s2 saved; a clean rewrite with a found flag + break and a single return variable gave the best structure there). Next step: start from the saved best (431) and apply the func_802A3740 handoff: keep arg1/arg3 reloaded from memory after calls so only one callee-saved register is used.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693546.206165,
+  "score_before": 327,
+  "score_after": 327
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "Not matched. Current best 500 at revision 808d7e684c68609c3ed6 (historical saved best 327 is the sibling family's C, check it). Target: loop over arg0[i] (s32*) up to *arg1 with (u8) i step, first non-zero entry with func_80320CE0(v)==0 records idx and breaks; then found path returns arg0[idx] via sp38 stack slot (sw $zero,0x38; sb 0 at 0x36; sb idx at 0x37); else-branch uses i >= arg2. Remaining diff: loop-body register/branch shape: target does `bnez $at` with `move $s0,$t0` (i kept in s0, andi into t0 then move), we emit `bnel` with `sll t7` (the break/continue shape differs). Tried: do-while vs for(;;) with break, u8 i vs s32 i, (s32)(u8) casts: 500-502. Next step: write the loop as `i = (u8)(i+1)` assigned into a fresh u8 temp v then `i = v` before the condition (the sibling family's winning shape), and keep found/idx as u8 locals in the stack.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796769784.989218,
+  "score_before": 327,
+  "score_after": 327,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted with new C this session (budget). Same search-loop family as func_802A3610/3740/3AF0 (found index stored u8 on stack, arg2 compare, func_802A4CF0 call, and the sp38 return slot). Inherited best is 431 (500 at revision 808d7e684c68609c3ed6 per prior note); 28 local repairs and 23 patches already tried without a match. Next step: try the family's clean rewrite under ido-5.3 -O2 -mips2 -G 0 (try_compiler) keeping the sp38 return slot; the four sibling functions have not yet been matched, so a fix found on one should be applied to all four.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784779.965129,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for budget. Same search-loop family as func_802A3740/3AF0 (target frame, found index sb at sp+0x37, found flag, arg2 compare, func_802A4CF0(slot) call, return slot sp38). Draft is wrong on arg order of func_80231A24 (should be D_803249B8, arg4, *arg1+1 - three args, not four). Next step: clean rewrite using the 3740 pattern (s32 found/idx/i/cnt locals, return inside branches), and confirm the func_80231A24 argument count from the asm before compiling.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811577.92181,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: ending for budget, no compiles run by me. Next step: start from the inherited best (431, revision 808d7e684c68609c3ed6) and check the search-loop family (func_802A3610/3740/3AF0) for a matched twin before rewriting; the draft's func_80231A24 argument order is wrong (three args, not four), and D_803249B8/D_803249D8 need declarations.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812631.960287,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "Not matched. Corrected call signatures from asm: func_80231A24 takes 3 args in the 'found none, i>=arg2' path: (D_803249B8, arg4, *arg1+1) then *arg3 += 1; in the 'i<arg2' path with v==0: func_80231A24(D_803249D8, 4, arg4). arg2 is at 0x4B($sp) (u8), arg3 ptr at 0x4C, arg4 at 0x50. Best candidate with correct calls and same instruction count: revision 4f128db5360af2ae00af (score 1517, 80 insns vs 80). Remaining diff is the inner loop: target keeps *arg1 in t1 and truncated i in t0 (andi t0,s0,0xff; slt at,t0,t1; bnez), candidate puts the truncated value in v0 and *arg1 in t0. Tried on 4f128: 'i=(u8)(i+1); if(i<*arg1)' style variants (3 forms) and 'i<*arg1' form: all worse (1912). Saved-best 311 (b92ec) uses wrong call args and does not match. Next step: rewrite the loop so that the loop-compare reads *arg1 into a separate s32 local before the compare (e.g. 'n = *arg1;' at loop top) to force t1 for the count, and keep 'v' as the loaded element only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837437.799705,
+  "score_before": 311,
+  "score_after": 311,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "Semantics now fully derived from asm (not matched). Args: arg0 s32*, arg1 u8* count, arg2 u8 at 0x4B, arg3 u8* at 0x4C, arg4 s32 at 0x50. Loop i in [0,*arg1): v=arg0[i]; if v!=0 && func_80320CE0(v)==0 -> idx=i, found=1, break; else i++ while (s32)i < *arg1 (count reloaded each iter). If found: ret=arg0[idx]. Else if i>=arg2: func_80231A24(D_803249B8, arg4, *arg1+1); *arg3+=1. Else p=&arg0[i]; func_802A4CF0(p); ret=*p; if ret==0 func_80231A24(D_803249D8, 4, arg4) else *arg1+=1. Return ret. Best candidate 485 at revision 272b565f4757e85b6654 (ret,found,idx decl order variants changed stack slots but not overall). Remaining diffs: stack slots (target ret=0x38, found=0x36, idx=0x37; 0x48/0x4C arg saves) and loop shape: target ends loop with `bnez $at,loop; or $s0,$t0,$zero` (move in delay slot, i in t0), candidate emits `bnel`/`sll`. Next step: try a do-while with explicit `u8 t = i+1` temp assigned to i in the loop tail so the increment lands in t0 and the move happens in the delay slot; then fix stack layout via declaration order (found must be lowest address, idx next, ret highest).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841387.119756,
+  "score_before": 311,
+  "score_after": 311,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the brief; same family as func_802A3740/func_802A3AF0 (search loop over arg0 pointer array with flag byte, then func_802A4CF0 / func_80231A24 calls). Known pitfall in those siblings: the masked arg2 (andi a2,0xff) lives in a2 and the copy to a3 happens before bnez; a separate local for it gets spilled and pushes the frame to 0x40 instead of 0x38. Best clean sibling score so far 1628-1630. Next step: start from the sibling template and fix arg2 type/mask first, then check frame size before register tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852753.643293,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and not compiled. Nothing new tried. Start from saved best 431 (revision b92ec9c75d592094525e). Next step: check the arg2 mask and loop-exit variables against the sibling notes for func_802A3740 (masked u8 arg2 copied to a temp).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076984.789353,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session budget nearly used, no compile. Start from saved best rev b92ec9c75d592094525e (score 431), not the served C, which has undeclared D_803249B8/D_803249D8 errors. Sibling family: func_802A3740 / func_802A3AF0 (search loop over arg0 pointer array with flag byte, then func_802A4CF0 / func_80231A24). Next step: check the arg2 mask (andi a2,0xff) and loop-exit variables against func_802A3740, keeping the masked u8 arg2 in a2 before the bnez.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087066.6009972,
+  "score_before": 107,
+  "score_after": 107
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "Compiled the draft as-is (rev 44e9cab08bcda2603317): score 107, 80 vs 80 insns, no missing/extra. Remaining diffs are register allocation only: target loads the loop byte arg1[0] into $t1 and computes i via andi into $t0 (candidate uses $v0/$t0 swapped). Stack 0x36/0x37 slot usage also differs in order. try_local_repairs (scratch_role_reuse, parameter_carriers, dead_copy_source) found nothing applicable. Next step: try declaring the loop counter as u8 separately from the int i (e.g. u8 j = i + 1 used for the compare and store), so the andi result lands in a different virtual register; or swap the order of the sp37/sp36 assignments.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087987.988729,
+  "score_before": 107,
+  "score_after": 107,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. The served draft does not compile (undefined D_803249B8 and D_803249D8 extern arrays need declaring as data symbols or the calls need the right types). Start from the saved best rev b92ec9c75d592094525e (score 431), not the served C. Next step: check the sibling func_802A3740 / func_802A3AF0 search loops for the same flag-byte structure, then tune the loop register allocation (target loads arg1[0] into $t1 and computes i via andi into $t0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088893.42842,
+  "score_before": 107,
+  "score_after": 107
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "Best is 77 (revision 2e7d2fe2fb34e523c3ee: `i = i + 1; v = (u8) i; i = v;` loop, `s32 sp38; u8 sp37; u8 sp36; s32 i; s32 v; s32 *sp2C;` declarations). Remaining diffs: (1) register allocation in the loop condition: target loads *arg1 into t1 and computes andi t0 separately before slt; ours reuses t0 for the loaded byte. (2) sp2C at 0x28 in ours vs 0x2c in target. Tried and worse: moving `s32 *sp2C;` first (98, sp38 shifts to 0x3c) and `i = (u8)(i+1); v = i;` (472, bnel branch form). Next step: from revision 2e7d2fe2fb34e523c3ee, try separate temp for (u8)i, or drop the `v` variable and use `v` only as the loaded array element, to get the andi into a fresh register.",
+  "by": "claude-haiku-60",
+  "created_at": 1797195393.391978,
+  "score_before": 77,
+  "score_after": 77,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
+ },
+ {
+  "function": "func_802A1B60",
+  "text": "Stopping for this low-effort session. Best 77 (99% match) is the source in revision bce46eb0990caa042192 (declarations s32 *sp2C; s32 sp38; u8 sp37; u8 sp36; s32 i; s32 v; loop_1 goto form, `v = (u8) i; i = v;`). Remaining diffs: (1) loop register allocation: target loads *arg1 into t1 and andi into t0; ours reuses t0. (2) sp2C at 0x28 in ours vs 0x2c in target. Tried and worse: moving s32 *sp2C to the last declaration gives 98 (sp38 moves to 0x3c and the sb/sw offsets shift). Next step: keep the 77 source and try a stack-only change that moves sp2C from 0x28 to 0x2c without shifting sp38 (e.g. a 4-byte filler local between sp36 and sp2C).",
+  "by": "claude-haiku-61",
+  "created_at": 1797205142.937859,
+  "score_before": 77,
+  "score_after": 77,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
  }
 ]
