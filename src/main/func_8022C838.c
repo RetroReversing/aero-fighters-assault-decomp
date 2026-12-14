@@ -1,0 +1,82 @@
+#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#line 1 "func.c"
+void func_80207210(s32);
+void func_8022D4EC(void);
+void osCreateMesgQueue(void *, void *, s32);
+void osCreateThread(void *, s32, void *, void *, s32, s32);
+void osCreateViManager(s32);
+void osSetEventMesg(s32, void *, s32);
+void osStartThread(void *);
+void osViBlack(s32);
+void osViSetEvent(void *, s32, u8);
+void osViSetMode(void *);
+void osViSwapBuffer(s32);
+typedef struct { u8 pad[0x50]; } OSViMode;
+extern OSViMode gViModeTable[];
+extern s32 gRspTaskPending;
+extern s32 gRspTaskPtrs;
+extern s8 gRspTaskSentFlag;
+extern s8 gRspTaskStateChar;
+extern s8 gRspTaskPendingFlag;
+extern s8 gRspTaskStartedFlag;
+extern s8 gRspTaskYieldFlag;
+extern s8 gRspTaskQueueWriteIdx;
+extern s8 gRspTaskSlotOffset;
+extern s8 gRspTaskAckFlag;
+extern s8 gRspTaskTimeoutFrames;
+extern s32 gRspTaskSubmitCount;
+extern s32 gRspLogIndex;
+extern s32 D_8027873C;
+extern s32 gRspTaskBusy;
+extern s32 gRspLogRingValid;
+extern s32 gRspLogEnabled;
+extern void func_8022CA30(void);
+
+void func_8022C838(u8 *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4) {
+    void *temp_s1;
+    void *temp_s1_2;
+
+    gRspTaskPending = *(s32 *)((s8 *)&gRspTaskPtrs + 0) = *(s32 *)((s8 *)&gRspTaskPtrs + 4) = 0;
+    gRspTaskSentFlag = 0;
+    gRspTaskStateChar = 0;
+    gRspTaskPendingFlag = 0;
+    gRspTaskStartedFlag = 0;
+    gRspTaskYieldFlag = 0;
+    gRspTaskQueueWriteIdx = 0;
+    gRspTaskSlotOffset = 0;
+    gRspTaskAckFlag = 0;
+    gRspTaskTimeoutFrames = 0;
+    gRspTaskSubmitCount = 0;
+    gRspLogIndex = 0;
+    D_8027873C = 0;
+    gRspTaskBusy = 0;
+    gRspLogRingValid = 1;
+    gRspLogEnabled = 1;
+    *(s32 *)(arg0 + 0x260) = 0;
+    *(s32 *)(arg0 + 0x274) = 0;
+    *(s32 *)(arg0 + 0x278) = 0;
+    *(s32 *)(arg0 + 0x27C) = 0;
+    *(s32 *)(arg0 + 0x264) = 0;
+    *(s32 *)(arg0 + 0x268) = 0;
+    *(s32 *)(arg0 + 0x26C) = (s32)(arg0 + 0x264);
+    *(s32 *)(arg0 + 0x270) = (s32)(arg0 + 0x268);
+    *(s16 *)(arg0 + 0) = 1;
+    *(s16 *)(arg0 + 0x20) = 4;
+    temp_s1 = arg0 + 0x40;
+    osCreateMesgQueue(temp_s1, arg0 + 0x58, 8);
+    osCreateMesgQueue(arg0 + 0x78, arg0 + 0x90, 8);
+    osCreateViManager(0xFE);
+    osViSetMode(&gViModeTable[arg3]);
+    osViSwapBuffer(0x80100000);
+    osViBlack(1);
+    osSetEventMesg(4, temp_s1, 0x29B);
+    osSetEventMesg(9, temp_s1, 0x29C);
+    osSetEventMesg(0xE, temp_s1, 0x29D);
+    osViSetEvent(temp_s1, 0x29A, arg4);
+    temp_s1_2 = arg0 + 0xB0;
+    osCreateThread(temp_s1_2, 4, func_8022CA30, arg0, arg1, arg2);
+    osStartThread(temp_s1_2);
+    func_80207210(0x69);
+    func_8022D4EC();
+}
+
