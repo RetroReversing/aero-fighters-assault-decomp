@@ -9990,15 +9990,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fd325785697250ec3f41b0ef3a288965aa7ba5ed450c9880f0b0e389b1d36377"
  },
  {
-  "function": "func_80206BE4",
-  "text": "Best = revision 3ad4bb47f8656aeb024f, score 120 (98.3%). Fixes that worked: the negate store must be float (*(f32*)(...) = -*(f32*)(...)), not s32 cast (625->120). Remaining diff is only register/address assignment of the two globals: target has lui t0,%hi(D_8025BEAC) for the index array (i-indexed store) and lui t1,%hi(D_8025BEB0) for entries; ours has them swapped (t0=BEB0, t1=BEAC). Tried: swapping extern declaration order (no change), *(D_8025BEAC+i) form (no change), e=D_8025BEB0+0 (no change), try_local_repairs families (declaration_order, loop_stride, counter splits: 475-720, worse). Next step: try making the index array a separate pointer local set up before the loop (e.g. u8 *idx = D_8025BEAC; and write idx[i]), or use ido-5.3 profile (its score was 515 per the brief; check with try_compiler).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796648591.819299,
-  "score_before": 520,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e7b71b41f2acaedcba0fba2f5a6e74219e9ea9ea6c176008a753de8f7d7779"
- },
- {
   "function": "func_8022AF68",
   "text": "Best = revision b73bef6a4e3231a238a7 (score 330, 95.4%). Structure is right (plain s32 stores at (s8*)&D_80275E80 + off, t1 = func_80204530()+0x80000400 stored at 0x1C after the 0x2C store, D_80275F84 must be `extern volatile long`, D_80275E80 fields stored as s32). Remaining diff is register allocation only: target keeps the constant 0x80000400 in $at and uses v1 for &D_80275F84; ours uses a1 for the constant and t6 for &F84. Tried: t1 = 0x80000400 + func(), store order swaps, D_80275E74 before E70 (345/365, worse). ido-5.3 gives identical 330. Next step: try writing D_80275E80 via a pointer local (s32 *tab = (s32*)&D_80275E80) so v1 is the table base for all stores and the 0x80000400 constant is hoisted as a single lui/ori into at; also try moving the func_80204530 call after the first 7 stores with the same ordering.",
   "by": "api-claude-haiku-5-5-20",
@@ -21094,14 +21085,6 @@
   "score_after": 210
  },
  {
-  "function": "func_80206BE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Best saved is 3ad4bb47f8656aeb024f (score 120): the only remaining diff is register/address assignment of the two globals. Target uses lui t0,%hi(D_8025BEAC) for the index array (i-indexed store) and lui t1,%hi(D_8025BEB0) for entries, while the candidate has them swapped. Next step: swap the declaration/first-use order of D_8025BEAC and D_8025BEB0 in the inner loop (e.g. read D_8025BEAC[i] before touching D_8025BEB0) with compile_patch against 3ad4bb47f8656aeb024f.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694544.662821,
-  "score_before": 105,
-  "score_after": 105
- },
- {
   "function": "func_8022AF68",
   "text": "Best candidate stays revision 95e95211a0c004a0ecb5 (score 265). Only remaining diff: register allocation of the constant 0x80000400. Target loads 0x80000400 into $t0 before the jal (for the 0x18 store), then re-materializes it into $at after the jal for addu and the 0x2C store. Ours CSEs it into one register ($a1 after the call). Judged this session with no improvement: local repairs (loop_address_hoist, scalar_storage_reuse, signedness, declaration_order, local_widening, spill_slot_copy_collapse; scores 2415/265/265/510/975), and compile_variants that change the constant spelling (0x80000400 + 0, 0x80000000 + 0x400, 0x80000400 - 0, or swapping the addend order). Next step: find a source form that stops IDO CSE of the 0x80000400 constant across the call, e.g. a separate volatile-free store ordering or splitting the 0x18 store from the 0x2C store, and check it with compile_patch.",
   "by": "api-claude-haiku-5-5-20",
@@ -29230,15 +29213,6 @@
   "created_at": 1796786512.768032,
   "score_before": 285,
   "score_after": 285
- },
- {
-  "function": "func_80206BE4",
-  "text": "Best = revision 31a190cd9281db3a2f7f, score 105 (98.5%). Only diff: the lui/addiu register assignment of the two globals (target t0=&D_8025BEAC index array, t1=&D_8025BEB0 entries; ours swapped). Tried, all score 105 or worse: swapping extern declaration order (no effect); local_repairs families same_line_store_reverse, declaration_order, counter_companion, late_constant_local (no effect); loop_stride_from_counter and reused_counter_split_scope (worse, 550/460); *(D_8025BEAC + i) store form (no effect); extra u8 *idx=D_8025BEAC local (no effect); e = D_8025BEB0 + 0 (no effect); (u8) cast on index (1725, worse). Next step: try hoisting an address-only use of D_8025BEB0 (e.g. a u8 *entries = D_8025BEB0 local declared before the outer loop, used for all entry accesses) so the first lui emitted is for entries, or try the index array via a separate pointer declared after entries.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796786630.0942678,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e7b71b41f2acaedcba0fba2f5a6e74219e9ea9ea6c176008a753de8f7d7779"
  },
  {
   "function": "func_8022AF68",
@@ -44816,15 +44790,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7af9a4f71f58983328fc461693f19bf30ad235419a9b3e1243328aad2ee8b0e"
- },
- {
-  "function": "func_80206BE4",
-  "text": "Best 105 (saved, rev 31a190cd9281db3a2f7f; this claim's revision 382b6c6d6f631a8669a6 is the same score). Only remaining diff: the two global address loads are register-swapped (target: lui t1,%hi(D_8025BEB0) then lui t0,%hi(D_8025BEAC); ours reversed, so index array and entries get t0/t1 swapped). Judged this session, all 105 or worse: local families (explicit_loop_backedge, signedness, declaration_order, operand_temporary, sum_shape, temporary_hoist_pair: 105..1940); extra `D_8025BEAC[i]=0` / `j = D_8025BEAC[i] = 0` pre-writes (970-1940); casting `e = (u8*)D_8025BEB0 + k` (105, no change); a `e_c = D_8025BEAC` pre-assignment (170). Next step: make the first textual use of D_8025BEB0 in the function be the `e = D_8025BEB0 + k` assignment inside the inner loop with `D_8025BEAC[i] = j` placed after it, or declare `u8 *base_entries = D_8025BEB0;` at the top and use it for all entry accesses, so the entries pointer gets the earlier virtual register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796831298.024056,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e7b71b41f2acaedcba0fba2f5a6e74219e9ea9ea6c176008a753de8f7d7779"
  },
  {
   "function": "func_802228FC",
@@ -69539,14 +69504,6 @@
   "score_after": 285
  },
  {
-  "function": "func_80206BE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; session context is nearly used. Saved best is 105 (rev 31a190cd9281db3a2f7f), only the lui register swap remains (target t1=&D_8025BEB0 loaded before t0=&D_8025BEAC). Prior notes list the local families as tried with no gain. Next step: restore saved_best and try declaring the entry-array global pointer local before the index-array pointer local (reverse creation order), then judge with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797008793.1749,
-  "score_before": 105,
-  "score_after": 105
- },
- {
   "function": "func_8022AF68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; session context nearly used. Saved best 220 (per prior notes; rev 8d359384f1002ced8f62 scored 265 in its own run). Remaining: the (unsigned char) cast on __repair_operand adds an andi after addu (target has none), and the 0x80000400 constant should be reloaded into $at after the jal, not sent to $a1. Next step: restore the saved best, replace the (unsigned char) cast with a s32 temp declared before the call, and write the 0x80000400 store as a reused constant so IDO keeps it in $at.",
   "by": "api-claude-haiku-5-5-20",
@@ -72771,14 +72728,6 @@
   "score_after": 537
  },
  {
-  "function": "func_80206BE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (context budget nearly used). Saved best 105 at 31a190cd9281db3a2f7f; the only remaining difference per prior notes is the swapped t0/t1 global address loads (target loads &D_8025BEB0 into t1 before &D_8025BEAC into t0). Next step: restore saved_best and try swapping the declaration order of the two global-pointer locals (declare the D_8025BEB0-based entry pointer before the D_8025BEAC index pointer).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016843.459855,
-  "score_before": 105,
-  "score_after": 105
- },
- {
   "function": "func_8022AF68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (context budget nearly used). Saved best 220 (rev 8d359384f1002ced8f62 scored 265 in its own run). Remaining per prior notes: the (unsigned char) cast on __repair_operand adds an andi after addu (target has none); removing the cast fixes the andi but scores 325-330; the 0x80000400 constant should be reloaded into $at after the jal rather than passed in $a1. Next step: restore saved_best and compile once to see which of these two rows is first.",
   "by": "api-claude-haiku-5-5-20",
@@ -73214,15 +73163,6 @@
   "score_before": 285,
   "score_after": 285,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ed402ebb8928ca0f3fadd483fcdfe87ca66b4bdc6accf188b400a83a95ec998"
- },
- {
-  "function": "func_80206BE4",
-  "text": "Still 105 (saved best, rev d8c44e4a3c706b949097). Remaining diff: global address materialisation order: target loads lui t1=%hi(gPendingEntryListA) first and lui t0=%hi(gPendingSortOrder) second; mine is swapped. Tried this session: try_local_repairs 6 families (best stays 105; loop-label, unsigned i, temp hoists all worse 115-1030); extra local `u8 *lst = gPendingEntryListA;` used in the sort-negate line (compile error: scope bug, lst declared after the first block\u2014fix by declaring at top, untested properly); `ord = gPendingSortOrder` local (no change). Next step: declare `u8 *lst = gPendingEntryListA;` at the top with the other locals (before `i = 0;`, which the failed attempt did already, so check it compiles), and use lst in every gPendingEntryListA use in the sort-negate line, then try the global pointer local for gPendingSortOrder in the first loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797018200.163413,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e7b71b41f2acaedcba0fba2f5a6e74219e9ea9ea6c176008a753de8f7d7779"
  },
  {
   "function": "func_8022AF68",
@@ -75949,14 +75889,6 @@
   "score_after": 285
  },
  {
-  "function": "func_80206BE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Start from saved best 105 (rev d8c44e4a3c706b949097), not the shown draft. Remaining diff per earlier notes: global address materialisation order. Target loads lui t1=%hi(gPendingEntryListA) before lui t0=%hi(gPendingSortOrder); ours is swapped. Earlier passes (24 local repairs, 23 explicit patches) did not move it below 105. Next step: change which global is first mentioned in the function body (e.g. read gPendingEntryListA into a local at the top before any gPendingSortOrder use) and check the t0/t1 order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797030079.043811,
-  "score_before": 105,
-  "score_after": 105
- },
- {
   "function": "func_8022AF68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Start from saved best 220 (rev 8d359384f1002ced8f62), not the shown draft. Remaining per earlier notes: the (unsigned char) cast on __repair_operand adds an andi after the addu that the target lacks; removing the cast fixes that but scores 325-330. The 0x80000400 constant should be reloaded into $at after the jal rather than kept in a register. Next step: keep the cast-free expression for the gMemBlockRanges+0x1C store and move the func_80204530() call so the constant is rematerialised after it.",
   "by": "api-claude-haiku-5-5-20",
@@ -78473,14 +78405,6 @@
   "score_after": 285
  },
  {
-  "function": "func_80206BE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort nearly used); no compile run. Start from the saved best 105 (rev d8c44e4a3c706b949097), not the shown draft. Remaining diff: global address materialisation order. The target emits lui t1=%hi(gPendingEntryListA) before lui t0=%hi(gPendingSortOrder); ours is swapped. Earlier local repairs (24 trials) and explicit patches (23 trials) did not beat 105. Next step: change which global is first referenced in the sort loop (e.g. read gPendingEntryListA into a local before the first gPendingSortOrder store) and recheck the lui order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035434.6818938,
-  "score_before": 105,
-  "score_after": 105
- },
- {
   "function": "func_8022AF68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort nearly used); no compile run. Start from the saved best 220 (rev 8d359384f1002ced8f62), not the shown draft. Remaining: the (unsigned char) cast on __repair_operand adds an andi after the addu that the target lacks; removing it scores 325-330 in earlier trials. The 0x80000400 constant should be reloaded into $at after the jal instead of kept live. Next step: drop the u8 temp and keep the int operand, then fix the constant reload order.",
   "by": "api-claude-haiku-5-5-20",
@@ -78995,14 +78919,6 @@
   "score_before": 285,
   "score_after": 285,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ed402ebb8928ca0f3fadd483fcdfe87ca66b4bdc6accf188b400a83a95ec998"
- },
- {
-  "function": "func_80206BE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending on turn budget. Saved best rev d8c44e4a3c706b949097 scores 105. Remaining diff per prior notes: global address materialisation order (target lui t1=%hi(gPendingEntryListA) before lui t0=%hi(gPendingSortOrder)). Next step: reorder which global is first read in the source (e.g. touch gPendingEntryListA before gPendingSortOrder in the inner loop) and compile on d8c44e4a.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036708.755368,
-  "score_before": 105,
-  "score_after": 105
  },
  {
   "function": "func_8022AF68",
@@ -84928,14 +84844,6 @@
   "created_at": 1797077320.022754,
   "score_before": 285,
   "score_after": 285
- },
- {
-  "function": "func_80206BE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. Start from the saved best (105, rev d8c44e4a3c706b949097). Remaining diff: target emits lui t1=%hi(gPendingEntryListA) before lui t0=%hi(gPendingSortOrder); ours is swapped. Next step: change which global is first read in the source so the address materialisation order flips, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077324.300054,
-  "score_before": 105,
-  "score_after": 105
  },
  {
   "function": "func_8022AF68",
@@ -91257,15 +91165,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ed402ebb8928ca0f3fadd483fcdfe87ca66b4bdc6accf188b400a83a95ec998"
  },
  {
-  "function": "func_80206BE4",
-  "text": "Not matched; best 105 (rev 9f8393ba, same as saved). Remaining diff is only the address-materialisation order at the top: target emits lui $t1,%hi(gPendingEntryListA) then lui $t0,%hi(gPendingSortOrder) (and register roles: $t0 = EntryListA, $t1 = SortOrder in the loop), ours has the two globals swapped, so every later load differs in register name only. Tried earlier (per notes): 24 local repairs and 23 patches, best 105. Next step: swap the first-use order of gPendingEntryListA and gPendingSortOrder in the first loop (e.g. read gPendingEntryListA into a local `u8 *list = gPendingEntryListA;` before touching gPendingSortOrder in the outer loop), then judge with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087861.1659489,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e7b71b41f2acaedcba0fba2f5a6e74219e9ea9ea6c176008a753de8f7d7779"
- },
- {
   "function": "func_8022AF68",
   "text": "No match. Cast-free form (rev f1efd5bfcc2bff927ead) scores 325, worse than saved best 265. Remaining diff: target reloads the constant 0x80000400 into $at AFTER the jal (lui at / ori at / addu t1,v0,at, then reused for sw at,0x2C), while candidate hoists it into a1 before the stores. Also gHeapResetMark/gHeapCurPtr register roles swapped, and gMemBlockCount's 6 is materialised in t6 after the D_80349530 store. Next step: keep the cast-free form but split the 0x80000400 into a separate temp computed after the call (e.g. declare a second int after func_80204530 call and use it for the 0x2C store), or try a statement order that places the 0x2C store after the 0x1C store.",
   "by": "api-claude-haiku-5-5-20",
@@ -91743,14 +91642,6 @@
   "score_before": 285,
   "score_after": 285,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ed402ebb8928ca0f3fadd483fcdfe87ca66b4bdc6accf188b400a83a95ec998"
- },
- {
-  "function": "func_80206BE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best stays 105 (rev d8c44e4a3c706b949097). This session: two more patches (e = gPendingEntryListA + 0; and an early k = gPendingSortOrder[0] load) gave 105 (no change) and 235 (worse). Remaining diff is still the global address materialisation order at the top (target lui $t1=%hi(gPendingEntryListA) first, then lui $t0=%hi(gPendingSortOrder)). Next step: try declaring gPendingEntryListA before gPendingSortOrder in the extern block, or first-use of gPendingEntryListA in a pointer-typed local before the loop, and check the register roles.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088795.591546,
-  "score_before": 105,
-  "score_after": 105
  },
  {
   "function": "func_8022AF68",
@@ -100001,5 +99892,132 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:460c42010c9054da029eae3295ea020f52be721a3846fc7c192d16963fa9efe2"
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "Best = revision 3ad4bb47f8656aeb024f, score 120 (98.3%). Fixes that worked: the negate store must be float (*(f32*)(...) = -*(f32*)(...)), not s32 cast (625->120). Remaining diff is only register/address assignment of the two globals: target has lui t0,%hi(D_8025BEAC) for the index array (i-indexed store) and lui t1,%hi(D_8025BEB0) for entries; ours has them swapped (t0=BEB0, t1=BEAC). Tried: swapping extern declaration order (no change), *(D_8025BEAC+i) form (no change), e=D_8025BEB0+0 (no change), try_local_repairs families (declaration_order, loop_stride, counter splits: 475-720, worse). Next step: try making the index array a separate pointer local set up before the loop (e.g. u8 *idx = D_8025BEAC; and write idx[i]), or use ido-5.3 profile (its score was 515 per the brief; check with try_compiler).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796648591.819299,
+  "score_before": 520,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e7b71b41f2acaedcba0fba2f5a6e74219e9ea9ea6c176008a753de8f7d7779"
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Best saved is 3ad4bb47f8656aeb024f (score 120): the only remaining diff is register/address assignment of the two globals. Target uses lui t0,%hi(D_8025BEAC) for the index array (i-indexed store) and lui t1,%hi(D_8025BEB0) for entries, while the candidate has them swapped. Next step: swap the declaration/first-use order of D_8025BEAC and D_8025BEB0 in the inner loop (e.g. read D_8025BEAC[i] before touching D_8025BEB0) with compile_patch against 3ad4bb47f8656aeb024f.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694544.662821,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "Best = revision 31a190cd9281db3a2f7f, score 105 (98.5%). Only diff: the lui/addiu register assignment of the two globals (target t0=&D_8025BEAC index array, t1=&D_8025BEB0 entries; ours swapped). Tried, all score 105 or worse: swapping extern declaration order (no effect); local_repairs families same_line_store_reverse, declaration_order, counter_companion, late_constant_local (no effect); loop_stride_from_counter and reused_counter_split_scope (worse, 550/460); *(D_8025BEAC + i) store form (no effect); extra u8 *idx=D_8025BEAC local (no effect); e = D_8025BEB0 + 0 (no effect); (u8) cast on index (1725, worse). Next step: try hoisting an address-only use of D_8025BEB0 (e.g. a u8 *entries = D_8025BEB0 local declared before the outer loop, used for all entry accesses) so the first lui emitted is for entries, or try the index array via a separate pointer declared after entries.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796786630.0942678,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e7b71b41f2acaedcba0fba2f5a6e74219e9ea9ea6c176008a753de8f7d7779"
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "Best 105 (saved, rev 31a190cd9281db3a2f7f; this claim's revision 382b6c6d6f631a8669a6 is the same score). Only remaining diff: the two global address loads are register-swapped (target: lui t1,%hi(D_8025BEB0) then lui t0,%hi(D_8025BEAC); ours reversed, so index array and entries get t0/t1 swapped). Judged this session, all 105 or worse: local families (explicit_loop_backedge, signedness, declaration_order, operand_temporary, sum_shape, temporary_hoist_pair: 105..1940); extra `D_8025BEAC[i]=0` / `j = D_8025BEAC[i] = 0` pre-writes (970-1940); casting `e = (u8*)D_8025BEB0 + k` (105, no change); a `e_c = D_8025BEAC` pre-assignment (170). Next step: make the first textual use of D_8025BEB0 in the function be the `e = D_8025BEB0 + k` assignment inside the inner loop with `D_8025BEAC[i] = j` placed after it, or declare `u8 *base_entries = D_8025BEB0;` at the top and use it for all entry accesses, so the entries pointer gets the earlier virtual register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831298.024056,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e7b71b41f2acaedcba0fba2f5a6e74219e9ea9ea6c176008a753de8f7d7779"
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; session context is nearly used. Saved best is 105 (rev 31a190cd9281db3a2f7f), only the lui register swap remains (target t1=&D_8025BEB0 loaded before t0=&D_8025BEAC). Prior notes list the local families as tried with no gain. Next step: restore saved_best and try declaring the entry-array global pointer local before the index-array pointer local (reverse creation order), then judge with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797008793.1749,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (context budget nearly used). Saved best 105 at 31a190cd9281db3a2f7f; the only remaining difference per prior notes is the swapped t0/t1 global address loads (target loads &D_8025BEB0 into t1 before &D_8025BEAC into t0). Next step: restore saved_best and try swapping the declaration order of the two global-pointer locals (declare the D_8025BEB0-based entry pointer before the D_8025BEAC index pointer).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016843.459855,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "Still 105 (saved best, rev d8c44e4a3c706b949097). Remaining diff: global address materialisation order: target loads lui t1=%hi(gPendingEntryListA) first and lui t0=%hi(gPendingSortOrder) second; mine is swapped. Tried this session: try_local_repairs 6 families (best stays 105; loop-label, unsigned i, temp hoists all worse 115-1030); extra local `u8 *lst = gPendingEntryListA;` used in the sort-negate line (compile error: scope bug, lst declared after the first block\u2014fix by declaring at top, untested properly); `ord = gPendingSortOrder` local (no change). Next step: declare `u8 *lst = gPendingEntryListA;` at the top with the other locals (before `i = 0;`, which the failed attempt did already, so check it compiles), and use lst in every gPendingEntryListA use in the sort-negate line, then try the global pointer local for gPendingSortOrder in the first loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018200.163413,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e7b71b41f2acaedcba0fba2f5a6e74219e9ea9ea6c176008a753de8f7d7779"
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Start from saved best 105 (rev d8c44e4a3c706b949097), not the shown draft. Remaining diff per earlier notes: global address materialisation order. Target loads lui t1=%hi(gPendingEntryListA) before lui t0=%hi(gPendingSortOrder); ours is swapped. Earlier passes (24 local repairs, 23 explicit patches) did not move it below 105. Next step: change which global is first mentioned in the function body (e.g. read gPendingEntryListA into a local at the top before any gPendingSortOrder use) and check the t0/t1 order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030079.043811,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort nearly used); no compile run. Start from the saved best 105 (rev d8c44e4a3c706b949097), not the shown draft. Remaining diff: global address materialisation order. The target emits lui t1=%hi(gPendingEntryListA) before lui t0=%hi(gPendingSortOrder); ours is swapped. Earlier local repairs (24 trials) and explicit patches (23 trials) did not beat 105. Next step: change which global is first referenced in the sort loop (e.g. read gPendingEntryListA into a local before the first gPendingSortOrder store) and recheck the lui order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035434.6818938,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending on turn budget. Saved best rev d8c44e4a3c706b949097 scores 105. Remaining diff per prior notes: global address materialisation order (target lui t1=%hi(gPendingEntryListA) before lui t0=%hi(gPendingSortOrder)). Next step: reorder which global is first read in the source (e.g. touch gPendingEntryListA before gPendingSortOrder in the inner loop) and compile on d8c44e4a.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036708.755368,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. Start from the saved best (105, rev d8c44e4a3c706b949097). Remaining diff: target emits lui t1=%hi(gPendingEntryListA) before lui t0=%hi(gPendingSortOrder); ours is swapped. Next step: change which global is first read in the source so the address materialisation order flips, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077324.300054,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "Not matched; best 105 (rev 9f8393ba, same as saved). Remaining diff is only the address-materialisation order at the top: target emits lui $t1,%hi(gPendingEntryListA) then lui $t0,%hi(gPendingSortOrder) (and register roles: $t0 = EntryListA, $t1 = SortOrder in the loop), ours has the two globals swapped, so every later load differs in register name only. Tried earlier (per notes): 24 local repairs and 23 patches, best 105. Next step: swap the first-use order of gPendingEntryListA and gPendingSortOrder in the first loop (e.g. read gPendingEntryListA into a local `u8 *list = gPendingEntryListA;` before touching gPendingSortOrder in the outer loop), then judge with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087861.1659489,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e7b71b41f2acaedcba0fba2f5a6e74219e9ea9ea6c176008a753de8f7d7779"
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best stays 105 (rev d8c44e4a3c706b949097). This session: two more patches (e = gPendingEntryListA + 0; and an early k = gPendingSortOrder[0] load) gave 105 (no change) and 235 (worse). Remaining diff is still the global address materialisation order at the top (target lui $t1=%hi(gPendingEntryListA) first, then lui $t0=%hi(gPendingSortOrder)). Next step: try declaring gPendingEntryListA before gPendingSortOrder in the extern block, or first-use of gPendingEntryListA in a pointer-typed local before the loop, and check the register roles.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088795.591546,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "Not matched. Saved best 105 (rev d8c44e4a3c706b949097) remains the best. This session's trials: (1) hoisting `n = gPendingEntryCountA` and an early `e = gPendingEntryListA` with a restructured inner loop: 910. (2) Saved-best structure with the post-loop negate written as `e_c = gPendingEntryListA + gPendingSortOrder[i]*0x24; *(f32*)(e_c+4) = -...`: 115. Its only remaining diff is the global-address materialisation order: the target emits lui gPendingEntryListA ($t1) then lui gPendingSortOrder ($t0), and the candidate swaps the two, so every later load differs in register name only. Moving the globals' first-use across statements has not reproduced the target order. Next step: try a source where the first use of gPendingSortOrder is the inner-loop store (as in saved best) but the first use of gPendingEntryListA is a separate statement placed before the outer `i = 0` init, and compare; otherwise consider compiler_experiments on the -O2 scheduling flags for the address load order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797207268.832577,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e7b71b41f2acaedcba0fba2f5a6e74219e9ea9ea6c176008a753de8f7d7779"
+ },
+ {
+  "function": "func_80206BE4",
+  "text": "Best is 35 (rev e9ac22c8cc53d139b0b9), 99.5% match, register-only diff. Every other row matches. The first mismatch is in the tail negate statement after the inner loop: the target loads gPendingSortOrder (t0) into t3 and gPendingEntryListA (t1) into t9, then computes addu t4=t3+v0, lbu t5. Ours takes t9 for the sort-order pointer and t6 for the list pointer. Tried this session: try_local_repairs loop_weight variants (all 35 or worse, best 35); rewriting the tail as `e_c = gPendingEntryListA + gPendingSortOrder[i]*0x24` (45, worse). Earlier sessions found the hoisted-count/early-e restructure at 910 and a post-loop negate rewrite at 115.\ntry_local_repairs loop-weight scope (6 variants) and a single-pointer tail `e_c = gPendingEntryListA + gPendingSortOrder[i]*0x24` (45)\nno gain; the 35-score base is unchanged, the tail still has the register swap",
+  "by": "claude-haiku-60",
+  "created_at": 1797222821.131681,
+  "score_before": 105,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e7b71b41f2acaedcba0fba2f5a6e74219e9ea9ea6c176008a753de8f7d7779"
  }
 ]
