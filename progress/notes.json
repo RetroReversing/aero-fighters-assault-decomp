@@ -10207,15 +10207,6 @@
   "score_after": 655
  },
  {
-  "function": "func_802DD944",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction shape; first differing row 49; 6 differing rows (6 reordered; advisory).\nTarget: \nCandidate: lui $a1, %hi(D_8032AAB0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sb $zero, 0x792($s0)\n  = lw $a0, 0x20($s0)\no T:  | C: lui $a1, %hi(D_8032AAB0)\n  = addiu $at, $zero, 1\no T: lui $a1, %hi(D_8032AAB0) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 180 at revision 6b903f94cdc1d98061e6 (u8 t, four sel blocks written as `if (t==0) sel=AAxx; else if (t==1) sel=AAyy; else sel=AAxx;`). Remaining diff: in the second sel block (AAB0/AAE4) the target puts `lui $a1,%hi(AAB0)` after `addiu $at,1` (before andi), candidate hoists it before `lw a0,0x20`. Tried: reordering sel=AAB0 first then if t==1 (score 1550/worse), `if (t!=1)` form (worse), duplicating t-block (no change). Next step: try declaring the second block's t as separate local or reading arg0[0x20] inline in the second block only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796653093.1021702,
-  "score_before": 2907,
-  "score_after": 180,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e2596c77d5c4b635b6e23c6b6d50b0939f98364153c8bbf07b29724f194fdd1"
- },
- {
   "function": "func_802CC65C",
   "text": "Not matched. Saved best 275 (get_candidate saved_best). Structure: switch on arg0[0x1B] with 6 cases; case 5 is the hard block (reads D_80348BA2 via lhu, tests bits 0x400, 0x40, 0x200, and D_8032AA90). Target loads lhu into $v1 and reuses $v1 for andi 0x40 / sltu, then `andi $t9..0x200; sltu; sltiu $v1,$t9,1; bnez $v1` \u2014 the 0x200 test is inverted (goes to the func_80231A24 path when bit 0x200 is set). Best attempts: 740 at revision 6749a874e8433dcada05 (nested-if form with t8 local, `t8 = 0;` before the if). Register swap $v0 vs $v1 for the lhu remains. Next step: try declaring the lhu value as its own u16 local so IDO allocates it to $v1, or write the 0x200 condition as `(D_80348BA2 & 0x200) == 0` on the else branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -20165,15 +20156,6 @@
   "score_after": 233
  },
  {
-  "function": "func_802DD944",
-  "text": "Best 180 at revision 6b903f94cdc1d98061e6 (only 6 reordered rows, all around the second `sel = D_8032AAB0` lui). try_local_repairs this session: call_one_shot_scope/narrowing/sentinel/padding variants all equal or worse (180-1850). Next step: hoist or sink the second block's `sel` selection (the D_8032AAB0 / D_8032AAE4 branch) relative to the first `*(s8*)(arg0+0x792)` store, e.g. by writing the second selection as its own statement before the first func_802C5974 call, and compare the reorder rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696099.03676,
-  "score_before": 180,
-  "score_after": 180,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e2596c77d5c4b635b6e23c6b6d50b0939f98364153c8bbf07b29724f194fdd1"
- },
- {
   "function": "func_802CC65C",
   "text": "Not matched. Best saved remains 255 (historical source; get_candidate saved_best). Findings: case 5 logic decodes to success = (bits!=0) && !(bits&0x400) && (AA90==0) && !((bits&0x40) && (bits&0x200)), else func_80231A24(D_803276E0). Success path: D_8032AA80=func_8030A2A8(); arg0->0x18=0; arg0->0x88=1; sp1F=0. Target keeps the lhu value in $v0 (move $v0,$v1 after the 0x400 test) and computes t8=(v1&0x40)!=0 then v1=t8 in a delay slot, then (v0&0x200) via sltu/sltiu; my variants (local u16 bits, nested ifs, combined || form) compile to 545..1160 and never reproduce the 'move' placement. Also the case-5 switch with a non-matching block breaks the jump table data (D_80342804 mismatch) so keep 6 cases intact. Next step: try writing case 5 as a flat if-chain with `bits` loaded once and the 0x200 test as `s32 t = bits & 0x200; ... (t == 0)` so IDO keeps the value in v0 across the andi 0x40; or try_local_repairs(scratch_role_reuse, parameter_carriers) on the a7e6d101 revision (score 1040, closest structure).",
   "by": "api-claude-haiku-5-5-20",
@@ -27502,15 +27484,6 @@
   "created_at": 1796789418.0231628,
   "score_before": 233,
   "score_after": 233
- },
- {
-  "function": "func_802DD944",
-  "text": "Best score 180 (143 insns, 6 reordered rows). Remaining diff is only the placement of the three `lui $a1,%hi(D_8032AAxx)` selections in the sel-chains: target puts `addiu $at,$zero,1` before the second block's `lui AAB0`, while the candidate emits the lui earlier (rows 49/51, 78/80, 110/112). Tried this session: 3 variants of the second block (t==1 only / sel=AAB0 default then if / t!=1 inverted) -> 735, 1550, 1055 (all worse). Earlier local repairs also worse. Next step: try hoisting the `addiu at` in a different expression form, or restructure the three selection blocks together so the lui for each block is emitted after the andi/bnez of the previous one, e.g. replace the chain with a switch on t (case 0 / case 1 / default) to see if IDO orders the lui differently.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789463.605346,
-  "score_before": 180,
-  "score_after": 180,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e2596c77d5c4b635b6e23c6b6d50b0939f98364153c8bbf07b29724f194fdd1"
  },
  {
   "function": "func_802CC65C",
@@ -35870,15 +35843,6 @@
   "created_at": 1796815872.499224,
   "score_before": 233,
   "score_after": 233
- },
- {
-  "function": "func_802DD944",
-  "text": "Still 180 at 6b903f94cdc1d98061e6. Tried 3 more block-2 sel rewrites this session (default-then-if = 1550, t!=1 inverted = 1055, direct *(arg0+0x20)==0 without t = 910); all worse. Remaining diff: target places `addiu $at,$zero,1` before the second block's `lui $a1,%hi(D_8032AAB0)`; candidate emits lui earlier (rows 49/51, 78/80, 110/112). Next step: try hoisting the block-2 t/sel computation above block 1's `if (func_80223FC4...)` (watch that callees could alter arg0+0x20), or try a sel selection written with `t == 1` tested first (`if (t == 1) sel = AAE4; else sel = AAB0;`) combined with the block-3 form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815901.931103,
-  "score_before": 180,
-  "score_after": 180,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e2596c77d5c4b635b6e23c6b6d50b0939f98364153c8bbf07b29724f194fdd1"
  },
  {
   "function": "func_802CC65C",
@@ -45952,15 +45916,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78f3d4d6c623cead2bc7e78a00a5de6306fb02332abe4fb4234fc33a2a7d566c"
  },
  {
-  "function": "func_802DD944",
-  "text": "Still 180 (6 reordered rows) at 6b903f94cdc1d98061e6; no match. This session: block-2 rewrites (if t==1 / else AAB0 without t==0 branch) = 735; ternary = 735; nested t!=0 form = 855; try_local_repairs (6 families) best 180, others 186-546. Target shape for block 2: `lw a0,0x20(s0); addiu at,zero,1; lui a1,%hi(AAB0); andi v1,a0,0xFF; bnez v1 -> (bne v1,at -> lw AAB0 / lui AAE4 path); t==0 path: lui AAB0 then lw`. So the lui for AAB0 is hoisted above the andi/branches and shared by t==0 and default. Next step: try an explicit local `s32 *p = &D_8032AAB0` / or `sel = D_8032AAB0` assigned before `t` is computed, followed by `if (t == 1) sel = D_8032AAE4;` with the t==0 check removed, and check the first differing row is the lui position.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844756.013968,
-  "score_before": 180,
-  "score_after": 180,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e2596c77d5c4b635b6e23c6b6d50b0939f98364153c8bbf07b29724f194fdd1"
- },
- {
   "function": "func_802CC65C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a new compile: the inherited best (255 own profile; 250 under ido-5.3) is a 34-attempt function, and the handoff already covers the case-5 lhu/bit-test block. Reviewed the draft: it still has undefined D_803276E0 usage in a draft variant and a `goto block_27` that needs replacing with a plain if/else. Next step: take the saved best, keep the case-5 block as a single `lhu` into a local (u16), then compare the $v0/$v1 move after the 0x400 test (try ido-5.3 via try_compiler on the saved best first).",
   "by": "api-claude-haiku-5-5-20",
@@ -50738,14 +50693,6 @@
   "score_after": 534
  },
  {
-  "function": "func_802DD944",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn budget nearly used). Saved best 180 at rev 6b903f94cdc1d98061e6 (6 reordered rows). Next step: hoist the block-2 t/sel computation above the first block's call so the `addiu $at,$zero,1` precedes the second block's `lui $a1,%hi(D_8032AAB0)`; the draft's lui is emitted too early (rows 49/51, 78/80, 110/112).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796856144.6681118,
-  "score_before": 180,
-  "score_after": 180
- },
- {
   "function": "func_802CC65C",
   "text": "Not matched. Saved best stays 255 (ido-7.1). Under ido-5.3 the 250 variant still differs by the case-5 register pattern. Tried this session: (a) full clean rewrite with a single || fail-condition for case 5 (score 955); (b) nested-if case 5 with s32 t8 temp (1255, worse); (c) variant !t8 || (BA2&0x200) (no change). Target case 5 order: lhu BA2 into v1, lui a0 hoisted before branches, AA90 checked before the 0x40 test, then move v0,v1 and sltu/andi chain; the C variants all get v0 for the lhu and produce lui/lhu ordering differences. Next step: try the case-5 block with the lhu copied into a local u16 declared before the switch (e.g. u16 t = D_80348BA2; then the && chain on t) and check with try_local_repairs on the 255 revision for the register swap (v0/v1).",
   "by": "api-claude-haiku-5-5-20",
@@ -54562,14 +54509,6 @@
   "score_before": 534,
   "score_after": 534,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78f3d4d6c623cead2bc7e78a00a5de6306fb02332abe4fb4234fc33a2a7d566c"
- },
- {
-  "function": "func_802DD944",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the target. Saved best 180 (rev 6b903f94cdc1d98061e6), 6 reordered rows; the remaining differences are the placement of the block-2 `lui $a1,%hi(D_8032AAB0)` relative to the first block's call/branches. Target block 1 is `lw a0,0x20(s0); andi v1,a0,0xFF; bnez v1 -> (addiu at,zero,1; bne v1,at -> lw AAA8 ; lui AADC ...)`, i.e. the first 'lui' for the t==1 path is emitted before the else branch's lw. Prior variants (if/else rewrites, ternary, nested t!=0) all scored 735-855. Next step: keep the saved draft and try hoisting only the `sel` computation for block 2 above the first func_80223FC4 call via a separate `u8 t2 = ...` declared at function top, then check the lui order with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871283.637573,
-  "score_before": 180,
-  "score_after": 180
  },
  {
   "function": "func_802CC65C",
@@ -63199,14 +63138,6 @@
   "score_after": 2638
  },
  {
-  "function": "func_802DD944",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session: context nearly exhausted. Best is 180 at revision 6b903f94cdc1d98061e6, with 6 reordered rows only. Remaining gap: the block-2 `lui $a1,%hi(D_8032AAB0)` is emitted too early relative to the first block's call and branches. Earlier local repairs (24 trials) and explicit patches (14 trials) did not beat 180. Next step: from the 180 revision, hoist the block-2 selector computation above the first block's call so that `addiu $at,$zero,1` precedes the second block's `lui`, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797010389.813283,
-  "score_before": 180,
-  "score_after": 180
- },
- {
   "function": "func_802CC65C",
   "text": "Not matched. Saved best 255 (ido-7.1, m2c-style with temp_t8_2/var_v1 in case 5) stays. Tried clean rewrite without M2C macros (score 1435): the case-5 condition as a single && chain with (BA2&0x40)==0 || (BA2&0x200)==0 loses the target's boolean materialization (target has move $v0,$v1; andi $v1,$v1,0x40; sltu $t8,$zero,$v1 twice, sltiu $v1,$t9,1) and the case-5 branch order differs (lhu BA2 into v1, branches to 0x22c). Also note: M2C_FIELD macro must be defined in the source or compile fails; use *(u8 *)((s8 *)arg0 + off) instead. Next step: write case 5 with explicit s32 temps mirroring the target: t = BA2 & 0x40; u = (t != 0); then compare u and (BA2&0x200) with sltu-style booleans, keeping the 255 structure for other cases.",
   "by": "api-claude-haiku-5-5-20",
@@ -66986,14 +66917,6 @@
   "score_after": 2638
  },
  {
-  "function": "func_802DD944",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Start from saved best rev 6b903f94cdc1d98061e6 (score 180, six reordered rows). Remaining gap: block-2 'lui $a1,%hi(D_8032AAB0)' is emitted too early relative to block 1's call and branches. Earlier 24 local repairs and 14 explicit patches did not beat 180. Next step: compile the saved best once, then try moving the 'sel = D_8032AAB0' selection (and its t reload) to just before the block-2 func_80223FC4 call, so the lui lands after the block-1 branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025967.6931489,
-  "score_before": 180,
-  "score_after": 180
- },
- {
   "function": "func_802CC65C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Saved best is 255 under ido-7.1 (250 under ido-5.3, not exact). Residual: target 'bnez $t6,0x22c' vs ours 0x224, plus an extra 'move $v0,$v1' in the case-5 block. Earlier notes say the clean && rewrite of case 5 (score 1435) loses the target's double boolean materialization (andi/sltu twice, sltiu v1,t9,1). Next step: keep the saved best's case-5 block, and try splitting the case-5 test into nested ifs so the 'D_8032AA90 == 0' test is evaluated after the 0x40 boolean is stored into a temp.",
   "by": "api-claude-haiku-5-5-20",
@@ -67853,14 +67776,6 @@
   "created_at": 1797028681.2513971,
   "score_before": 2638,
   "score_after": 2638
- },
- {
-  "function": "func_802DD944",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Start from saved best rev 6b903f94cdc1d98061e6 (score 180, six reordered rows). Remaining gap: block-2 'lui $a1,%hi(D_8032AAB0)' is emitted too early relative to block 1's call and branches. Earlier 24 local repairs and 14 explicit patches did not beat 180. Next step: compile the saved best once, then split the block-2 sel computation so that its D_8032AAB0 load sits after the block-1 func_802C53E8 call, e.g. by moving the whole block-2 'sel' if/else after the block-1 closing brace.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028689.892549,
-  "score_before": 180,
-  "score_after": 180
  },
  {
   "function": "func_802CC65C",
@@ -76893,14 +76808,6 @@
   "created_at": 1797078319.773839,
   "score_before": 534,
   "score_after": 534
- },
- {
-  "function": "func_802DD944",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this claim: session context budget is nearly used. Saved best rev 6b903f94cdc1d98061e6 scores 180 (six reordered rows). The held machine draft does not compile (undefined D_8032AAAC, D_8032AAD8, D_8032AAA4 are declared extern in the candidate, but the draft text uses them inline). Remaining gap: block-2 `lui $a1,%hi(D_8032AAB0)` is emitted too early relative to block 1's call and branches. Earlier 24 local repairs and 14 explicit patches did not beat 180. Next step: compile the saved best once, then try moving the `sel = D_8032AAB0` selection after the first func_802C5974 block so its lui is scheduled after the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078323.9157162,
-  "score_before": 180,
-  "score_after": 180
  },
  {
   "function": "func_802CC65C",
@@ -100941,5 +100848,107 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
+ },
+ {
+  "function": "func_802DD944",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction shape; first differing row 49; 6 differing rows (6 reordered; advisory).\nTarget: \nCandidate: lui $a1, %hi(D_8032AAB0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sb $zero, 0x792($s0)\n  = lw $a0, 0x20($s0)\no T:  | C: lui $a1, %hi(D_8032AAB0)\n  = addiu $at, $zero, 1\no T: lui $a1, %hi(D_8032AAB0) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 180 at revision 6b903f94cdc1d98061e6 (u8 t, four sel blocks written as `if (t==0) sel=AAxx; else if (t==1) sel=AAyy; else sel=AAxx;`). Remaining diff: in the second sel block (AAB0/AAE4) the target puts `lui $a1,%hi(AAB0)` after `addiu $at,1` (before andi), candidate hoists it before `lw a0,0x20`. Tried: reordering sel=AAB0 first then if t==1 (score 1550/worse), `if (t!=1)` form (worse), duplicating t-block (no change). Next step: try declaring the second block's t as separate local or reading arg0[0x20] inline in the second block only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796653093.1021702,
+  "score_before": 2907,
+  "score_after": 180,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e2596c77d5c4b635b6e23c6b6d50b0939f98364153c8bbf07b29724f194fdd1"
+ },
+ {
+  "function": "func_802DD944",
+  "text": "Best 180 at revision 6b903f94cdc1d98061e6 (only 6 reordered rows, all around the second `sel = D_8032AAB0` lui). try_local_repairs this session: call_one_shot_scope/narrowing/sentinel/padding variants all equal or worse (180-1850). Next step: hoist or sink the second block's `sel` selection (the D_8032AAB0 / D_8032AAE4 branch) relative to the first `*(s8*)(arg0+0x792)` store, e.g. by writing the second selection as its own statement before the first func_802C5974 call, and compare the reorder rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696099.03676,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e2596c77d5c4b635b6e23c6b6d50b0939f98364153c8bbf07b29724f194fdd1"
+ },
+ {
+  "function": "func_802DD944",
+  "text": "Best score 180 (143 insns, 6 reordered rows). Remaining diff is only the placement of the three `lui $a1,%hi(D_8032AAxx)` selections in the sel-chains: target puts `addiu $at,$zero,1` before the second block's `lui AAB0`, while the candidate emits the lui earlier (rows 49/51, 78/80, 110/112). Tried this session: 3 variants of the second block (t==1 only / sel=AAB0 default then if / t!=1 inverted) -> 735, 1550, 1055 (all worse). Earlier local repairs also worse. Next step: try hoisting the `addiu at` in a different expression form, or restructure the three selection blocks together so the lui for each block is emitted after the andi/bnez of the previous one, e.g. replace the chain with a switch on t (case 0 / case 1 / default) to see if IDO orders the lui differently.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789463.605346,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e2596c77d5c4b635b6e23c6b6d50b0939f98364153c8bbf07b29724f194fdd1"
+ },
+ {
+  "function": "func_802DD944",
+  "text": "Still 180 at 6b903f94cdc1d98061e6. Tried 3 more block-2 sel rewrites this session (default-then-if = 1550, t!=1 inverted = 1055, direct *(arg0+0x20)==0 without t = 910); all worse. Remaining diff: target places `addiu $at,$zero,1` before the second block's `lui $a1,%hi(D_8032AAB0)`; candidate emits lui earlier (rows 49/51, 78/80, 110/112). Next step: try hoisting the block-2 t/sel computation above block 1's `if (func_80223FC4...)` (watch that callees could alter arg0+0x20), or try a sel selection written with `t == 1` tested first (`if (t == 1) sel = AAE4; else sel = AAB0;`) combined with the block-3 form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815901.931103,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e2596c77d5c4b635b6e23c6b6d50b0939f98364153c8bbf07b29724f194fdd1"
+ },
+ {
+  "function": "func_802DD944",
+  "text": "Still 180 (6 reordered rows) at 6b903f94cdc1d98061e6; no match. This session: block-2 rewrites (if t==1 / else AAB0 without t==0 branch) = 735; ternary = 735; nested t!=0 form = 855; try_local_repairs (6 families) best 180, others 186-546. Target shape for block 2: `lw a0,0x20(s0); addiu at,zero,1; lui a1,%hi(AAB0); andi v1,a0,0xFF; bnez v1 -> (bne v1,at -> lw AAB0 / lui AAE4 path); t==0 path: lui AAB0 then lw`. So the lui for AAB0 is hoisted above the andi/branches and shared by t==0 and default. Next step: try an explicit local `s32 *p = &D_8032AAB0` / or `sel = D_8032AAB0` assigned before `t` is computed, followed by `if (t == 1) sel = D_8032AAE4;` with the t==0 check removed, and check the first differing row is the lui position.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844756.013968,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e2596c77d5c4b635b6e23c6b6d50b0939f98364153c8bbf07b29724f194fdd1"
+ },
+ {
+  "function": "func_802DD944",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn budget nearly used). Saved best 180 at rev 6b903f94cdc1d98061e6 (6 reordered rows). Next step: hoist the block-2 t/sel computation above the first block's call so the `addiu $at,$zero,1` precedes the second block's `lui $a1,%hi(D_8032AAB0)`; the draft's lui is emitted too early (rows 49/51, 78/80, 110/112).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796856144.6681118,
+  "score_before": 180,
+  "score_after": 180
+ },
+ {
+  "function": "func_802DD944",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the target. Saved best 180 (rev 6b903f94cdc1d98061e6), 6 reordered rows; the remaining differences are the placement of the block-2 `lui $a1,%hi(D_8032AAB0)` relative to the first block's call/branches. Target block 1 is `lw a0,0x20(s0); andi v1,a0,0xFF; bnez v1 -> (addiu at,zero,1; bne v1,at -> lw AAA8 ; lui AADC ...)`, i.e. the first 'lui' for the t==1 path is emitted before the else branch's lw. Prior variants (if/else rewrites, ternary, nested t!=0) all scored 735-855. Next step: keep the saved draft and try hoisting only the `sel` computation for block 2 above the first func_80223FC4 call via a separate `u8 t2 = ...` declared at function top, then check the lui order with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871283.637573,
+  "score_before": 180,
+  "score_after": 180
+ },
+ {
+  "function": "func_802DD944",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session: context nearly exhausted. Best is 180 at revision 6b903f94cdc1d98061e6, with 6 reordered rows only. Remaining gap: the block-2 `lui $a1,%hi(D_8032AAB0)` is emitted too early relative to the first block's call and branches. Earlier local repairs (24 trials) and explicit patches (14 trials) did not beat 180. Next step: from the 180 revision, hoist the block-2 selector computation above the first block's call so that `addiu $at,$zero,1` precedes the second block's `lui`, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797010389.813283,
+  "score_before": 180,
+  "score_after": 180
+ },
+ {
+  "function": "func_802DD944",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Start from saved best rev 6b903f94cdc1d98061e6 (score 180, six reordered rows). Remaining gap: block-2 'lui $a1,%hi(D_8032AAB0)' is emitted too early relative to block 1's call and branches. Earlier 24 local repairs and 14 explicit patches did not beat 180. Next step: compile the saved best once, then try moving the 'sel = D_8032AAB0' selection (and its t reload) to just before the block-2 func_80223FC4 call, so the lui lands after the block-1 branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025967.6931489,
+  "score_before": 180,
+  "score_after": 180
+ },
+ {
+  "function": "func_802DD944",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Start from saved best rev 6b903f94cdc1d98061e6 (score 180, six reordered rows). Remaining gap: block-2 'lui $a1,%hi(D_8032AAB0)' is emitted too early relative to block 1's call and branches. Earlier 24 local repairs and 14 explicit patches did not beat 180. Next step: compile the saved best once, then split the block-2 sel computation so that its D_8032AAB0 load sits after the block-1 func_802C53E8 call, e.g. by moving the whole block-2 'sel' if/else after the block-1 closing brace.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028689.892549,
+  "score_before": 180,
+  "score_after": 180
+ },
+ {
+  "function": "func_802DD944",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this claim: session context budget is nearly used. Saved best rev 6b903f94cdc1d98061e6 scores 180 (six reordered rows). The held machine draft does not compile (undefined D_8032AAAC, D_8032AAD8, D_8032AAA4 are declared extern in the candidate, but the draft text uses them inline). Remaining gap: block-2 `lui $a1,%hi(D_8032AAB0)` is emitted too early relative to block 1's call and branches. Earlier 24 local repairs and 14 explicit patches did not beat 180. Next step: compile the saved best once, then try moving the `sel = D_8032AAB0` selection after the first func_802C5974 block so its lui is scheduled after the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078323.9157162,
+  "score_before": 180,
+  "score_after": 180
+ },
+ {
+  "function": "func_802DD944",
+  "text": "Releasing deliberately: the saved C scores 180 here (saved best 120 at another revision). The only gap is six reordered rows: the target emits each `lui $a1,%hi(D_8032AAB0 / AAAC / AAA4)` one instruction earlier, before the preceding branch/call. Earlier agents ran 24 local repairs and 14 explicit patches without beating 180, so this needs a structural change, not more reorders. Next step: try hoisting the `t`/`sel` selection for each block above the previous block's final call, or a single `sel = (t == 1) ? X : Y` form, and compare against the saved 120 candidate first.",
+  "by": "claude-haiku-61",
+  "created_at": 1797278834.103335,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e2596c77d5c4b635b6e23c6b6d50b0939f98364153c8bbf07b29724f194fdd1"
  }
 ]
