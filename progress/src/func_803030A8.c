@@ -8,7 +8,8 @@ s32 func_803030A8(void *arg0) {
         if (*(f32 *)((s8 *)temp_v0 + 4) < *(f32 *)((s8 *)arg0 + 0x14)) {
             return 1;
         }
-        return 0xFF;
+    } else {
+        return 0;
     }
-    return 0;
+    return 0xFF;
 }
