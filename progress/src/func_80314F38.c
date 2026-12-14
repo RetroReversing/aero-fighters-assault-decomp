@@ -18,7 +18,7 @@ void func_80314F38(u8 *arg0, s32 arg1, f32 arg2) {
     case 4:
         func_80315224();
         return;
-    case 5:
+    
         break;
     }
 }
