@@ -9562,15 +9562,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:873b929ff55ce468aa90509c4624916379ec7e9174c9704bd25388714e42ec0e"
  },
  {
-  "function": "func_80228500",
-  "text": "Best: score 460 (95.4%), revision bbb18998218115a58dce. Source: f32 *arg0 with arg0[0..2] as colour terms, D_80275A38 as f32 via (&D_80275A38)[i], r/g/b s32 clamped to 0..0xFF, temp_v0 = (u8*)(D_80275A5C*8 + D_80275A50[D_8024E874]) with six byte stores, then D_80273B90 display-list write (+8). Reordering the add operands for r gave 460 (g and b reorders worse). Remaining diff is register allocation only: target uses t2 for &D_80275A5C (lui/addiu t2), t3 for D_8024E874, a1/a2 for r, f8/f10/f16 ordering. Tried and no change: s32 *pc = &D_80275A5C with *pc in calls; declaration reorders of r/g/b/temp; try_local_repairs families (hoisting &D_80275A38, unsigned r, merged byte stores) - no gain. Next step: try moving the D_80275A5C read so the t2 pointer is live across the clamp (e.g. use pc for the counter increment only, `(*pc)*8` after the clamps) or swap the order of the first two float expressions.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796650183.106097,
-  "score_before": 1315,
-  "score_after": 460,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dec66614cdb4846407f8c7067b8d89a770dd779382f7a581212706917e9ff33e"
- },
- {
   "function": "func_80202288",
   "text": "Control flow is understood: n=D_80280BFA; s2=0 (loop counter, also s0=(u8)s2 each iter); if n>0: s1=0 (offset, +=0xB4 per iter); do { rec=*(&D_80256DE4)+s1 (reload global each iter, s3 holds &D_80256DE4); if rec[0xAC]==1 { v1=rec[0xA0]; s0=s2&0xFF; if (v1==1||v1==2||v1==8||rec[0xA8]==0x10) { if v1==2: rec[0xB0]++; func_80202424(s0,arg0); if (rec[0x88]+rec[0xA4]==0 || (rec[0xA0]==2 && rec[0xB0]>=5)) { func_802011D0(&D_8025204C,s2); if (*(rec+0x98)&0x10) func_80201FB8(s0); else {func_80201FB8(s0); func_80201F14(s0);} } else func_8020292C(s0); n=D_80280BFA; } } s2++; s1+=0xB4; } while (s2<n). Best under this claim: 2380 (revision ac0fb6c0d5945bc444ae). Hoisting &D_80256DE4 / &D_8025204C into locals at function top (revision abb51dbe97c061c07d19) made it worse (2780): the compiler then reloads the global in-loop and puts the lui in the wrong place. Saved best from elsewhere is 1025: restore it with get_candidate(base=saved_best) before continuing. Next step: keep `D_80256DE4` read as a plain global in the loop (not via pointer) and move the `if (v1==2)` increment after the func_80202424 call to see whether the s2/s1 register roles (target: s1 offset, s2 counter, s3 &D_80256DE4, fp &D_8025204C, s4=2, s5=1, s6=8, s7=0x10) line up.",
   "by": "api-claude-haiku-5-5-20",
@@ -19463,15 +19454,6 @@
   "score_after": 1580
  },
  {
-  "function": "func_80228500",
-  "text": "Best candidate 1bc291c24ce842d5bf6a, score 125. Remaining diff is register-only (25 rows): target uses $t3 for lui D_8024E874 and $t2 for D_80275A5C address, candidate uses $t9. Tried this session: try_local_repairs (6 trials: loop_weight_scope and declaration-order variants; 510 or 125), explicit patches (reordering the temp_v0 add operands, (&D_80275A50)[idx], a hoisted local idx, a cast on the index; best stays 125, one gives 1450). Next step: hoist D_8024E874 load into a local declared before the if, or split the D_80275A5C*8 term into its own temporary, then check the lui register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695328.8376698,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dec66614cdb4846407f8c7067b8d89a770dd779382f7a581212706917e9ff33e"
- },
- {
   "function": "func_80202288",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Draft has undeclared symbols D_80280BFA, D_80256DE4, D_8025204C; the saved best is 2380. Next step: declare them as extern (u16, s32, s32), write the record loop with a typed struct pointer (field offsets 0x88, 0xA0, 0xA4, 0xA8, 0xAC, 0xB0; stride 0xB4), then compile to see the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -26579,15 +26561,6 @@
   "score_before": 4260,
   "score_after": 4260,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:873b929ff55ce468aa90509c4624916379ec7e9174c9704bd25388714e42ec0e"
- },
- {
-  "function": "func_80228500",
-  "text": "Best stays 125 (rev 69ae0ff49d4206da3269 with a no-op temp_v0 self-assign; rev 1bc291c24ce842d5bf6a is equal). Still register-only (25 rows): target uses t3 for lui D_8024E874, t2 for D_80275A5C; float temps swapped in g and b lines. Tried this session without gain: reversing operands of g and b sums (130, 140), swapping g/b statement order (240), hoisting temp_v0 before r (1929). Next step: try_local_repairs with families scratch_role_reuse and parameter_carriers on 69ae0ff49d4206da3269, or declare temp_v0 after upd1 to shift the t-register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796787676.057195,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dec66614cdb4846407f8c7067b8d89a770dd779382f7a581212706917e9ff33e"
  },
  {
   "function": "func_80202288",
@@ -34986,14 +34959,6 @@
   "score_before": 4260,
   "score_after": 4260,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:873b929ff55ce468aa90509c4624916379ec7e9174c9704bd25388714e42ec0e"
- },
- {
-  "function": "func_80228500",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session context nearly used; no new compile on this function. Saved best 125 (rev 1bc291c24ce842d5bf6a) is still register-only (target uses t3 for lui D_8024E874 and t2 for the D_80275A5C address; candidate uses t9). Previous agents' reorder and local-repair attempts did not improve it. Next step: check the float temp order (g and b lines) with compile_variants that swap only the declaration order of temp_v0 and temp_a1 relative to upd1, and try a `(u16)` cast on D_8024E874 in the index.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814374.92432,
-  "score_before": 125,
-  "score_after": 125
  },
  {
   "function": "func_80202288",
@@ -44959,14 +44924,6 @@
   "score_after": 1759
  },
  {
-  "function": "func_80228500",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; session context is nearly used. Best stays 125 (rev 1bc291c24ce842d5bf6a). Still register-only: target uses t3 for lui D_8024E874 and t2 for the D_80275A5C address, candidate uses t9; float temps swapped in the g and b lines. Next step: write the lui of D_8024E874 as a separate local load before the D_80275A5C address is formed, then compile once to read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796842901.9841979,
-  "score_before": 125,
-  "score_after": 125
- },
- {
   "function": "func_80202288",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 320 (rev 54df775c9adb1f7cb0aa / c13f05f72dcc1bf96c32), control-flow only, 5 rows. Target: then-path of bit-0x10 test is `jal func_80201FB8; b .L802023C8`, else-path is `jal FB8; jal F14; (fall into) .L802023C8: lui a1,%hi(D_80280BFA); b .L802023E4; lhu a1` and the no-cond path also reloads D_80280BFA then falls to s2++. Ours emits `jal FB8; b .L150; nop`, i.e. skips the reload and jumps to the loop test. Tried this session: inverting the bit-0x10 if/else (score 790) and adding a duplicate `var_a1 = D_80280BFA` reload in the outer else (score 1705). Both worse. Next step: write the reload as a shared tail of the 0x10 branch (e.g. assign a flag in each arm, then a single `if (flag) ...` test before var_a1 reload) so the compiler keeps a separate join block for the lui/lhu.",
   "by": "api-claude-haiku-5-5-20",
@@ -49744,14 +49701,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:50f11a7e33b73bfa355b46c2cc4bded94239980d467e2a6a73778b9b416257c2"
  },
  {
-  "function": "func_80228500",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session context nearly used. Best stays rev 1bc291c24ce842d5bf6a (score 125, register-only). Next step: check the float temp order for the g and b lines and the lui of D_8024E874 as a separate local load before the D_80275A5C address.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854556.607583,
-  "score_before": 125,
-  "score_after": 125
- },
- {
   "function": "func_80202288",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session context nearly used. Best stays rev c13f05f72dcc1bf96c32 (score 320, control-flow only, about 5 rows). Next step: compile the saved best once and check the bit-0x10 branch around func_80201FB8/func_80201F14 so both paths reach the shared lui/lhu reload of D_80280BFA (declare it extern u16).",
   "by": "api-claude-haiku-5-5-20",
@@ -53482,14 +53431,6 @@
   "created_at": 1796869271.766912,
   "score_before": 267,
   "score_after": 267
- },
- {
-  "function": "func_80228500",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Nothing compiled this claim. Best stays rev 1bc291c24ce842d5bf6a (score 125, register-only). Target uses t3 for the lui of D_8024E874 and t2 for the D_80275A5C address; ours uses t9. The float temps in the g and b lines are swapped. Next step: load D_8024E874 into a separate local before the D_80275A5C address computation, then compile once to see whether the t3/t2 assignment moves.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796869279.948459,
-  "score_before": 125,
-  "score_after": 125
  },
  {
   "function": "func_80202288",
@@ -62390,14 +62331,6 @@
   "score_after": 1580
  },
  {
-  "function": "func_80228500",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for capacity). Keep best rev 1bc291c24ce842d5bf6a (score 125, register-only). Next step: load D_8024E874 into a separate local before the D_80275A5C address computation (target uses t3 for the lui of D_8024E874 and t2 for the D_80275A5C address; ours uses t9), and check the float temp order in the g and b lines.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009275.442561,
-  "score_before": 125,
-  "score_after": 125
- },
- {
   "function": "func_80214CE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 5: the only remaining diff is one regalloc row, `beql $s6,$v1` expected vs `beql $v1,$s6` (the 0xFFFF compare in `if (t != 0xFFFF && (s0[8]&1))`). Tried under ido-5.3: `0xFFFF != t` (5), `!(t == 0xFFFF)` (5), `(s0[8]&1) && t != 0xFFFF` (130), `u16 t` (30), `t != (u16)0xFFFF` (5). Not applied. Next step: try the t-declaration/cast variants or assignment order (e.g. load t into a temp after the s0[8] test) under ido-5.3 via compiler_experiments; then suggest() the exact C for that profile.",
   "by": "api-claude-haiku-5-5-20",
@@ -65594,14 +65527,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:873b929ff55ce468aa90509c4624916379ec7e9174c9704bd25388714e42ec0e"
  },
  {
-  "function": "func_80228500",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing for capacity. Keep the best revision 1bc291c24ce842d5bf6a (score 125, register-only). Next step: per prior handoff, load D_8024E874 into a separate local before the D_80275A5C address computation (target uses t3 for the lui of D_8024E874 and t2 for the D_80275A5C address), then check the swapped float temp order in the g and b lines.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797018812.479845,
-  "score_before": 125,
-  "score_after": 125
- },
- {
   "function": "func_80214CE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked this session: the saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 5 (not exact). Only diff: one regalloc row, target `beql $s6,$v1,0x14c` vs ours `beql $v1,$s6,0x14c` (the t != 0xFFFF compare). Previously tried `0xFFFF != t` and `!(t == 0xFFFF)` under ido-5.3, both still 5. Next step: under ido-5.3, try swapping the order of the s0[8]&1 test and the t != 0xFFFF test, or making t a u16 local, and compile with try_compiler; if exact, suggest() with that profile for this function only. Own-profile score is 215 (ido-7.1), so the ido-5.3 profile is the lead.",
   "by": "api-claude-haiku-5-5-20",
@@ -66050,15 +65975,6 @@
   "score_before": 4260,
   "score_after": 3408,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:873b929ff55ce468aa90509c4624916379ec7e9174c9704bd25388714e42ec0e"
- },
- {
-  "function": "func_80228500",
-  "text": "Not matched. Compiled the current C once (rev 2f31e4cdedc2fb2da7ee, score 125, 98.7%). Only register-allocation differences remain (25 rows): the target loads gActiveBufferIdx via lui $t3 and computes the add.s/mul.s pair in a different order ($f10/$f16 swapped), and the upd1/temp_a1 registers differ. Saved best is the same score (125, rev 1bc291c24ce842d5bf6a). Next step: from the saved best, put the `gSceneLightCount * 8 + gLightColorBuffer0[gActiveBufferIdx]` address in a separate local computed before the light-count update, then try swapping the operand order of the `arg0[7]`/`(&gActiveRecordCentroid)[1]` multiply and the `arg0[8]`/`[2]` multiply with try_local_repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019908.0837178,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dec66614cdb4846407f8c7067b8d89a770dd779382f7a581212706917e9ff33e"
  },
  {
   "function": "func_80214CE0",
@@ -67955,14 +67871,6 @@
   "score_before": 1040,
   "score_after": 1040,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4fe9ea9d684dad2c77ea61a651ce18041bbdd8aa3a0c72e9cee01485d2166ab"
- },
- {
-  "function": "func_80228500",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 125 (register-only, 25 rows; saved best rev 1bc291c24ce842d5bf6a). This session: try_local_repairs (6 variants: loop-weight wraps, decl reorder) all 125 or worse (510). compile_variants: hoisting the gLightColorBuffer0/gActiveBufferIdx temp_v0 computation before r (2875), moving it after the gSceneLightCount increment (125, no change), (u16) cast (no change), a local bi = gActiveBufferIdx (no change). Target hoists 'lui $t3,%hi(gActiveBufferIdx)' right after the function's first lwc1 block, before the mul.s chain, and uses t2 for &gSceneLightCount and v1 for its loaded value. Next step: try declaring the gActiveBufferIdx read as the first statement inside the if (before r), or using a separate u16 pointer-free temp; or the reverse-creation-order trick (declare the temp_a1 gDisplayListPtr load before the temp_v0 chain).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797030644.782597,
-  "score_before": 125,
-  "score_after": 125
  },
  {
   "function": "func_80214CE0",
@@ -70742,14 +70650,6 @@
   "score_after": 1040
  },
  {
-  "function": "func_80228500",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget reached); no compile on this claim. Saved best 1bc291c24ce8 (score 125, 98.7%) stands. Only register-allocation differences remain (25 rows): the target loads gActiveBufferIdx via lui $t3 and orders the add.s/mul.s pair differently ($f10/$f16 swapped); upd1/temp_a1 registers differ. Tried earlier without gain: hoisting the gLightColorBuffer0 index computation (2875), moving it after the gSceneLightCount increment (125), loop-weight wraps and decl reorders (125 or 510). Next step: from the saved best, move the gActiveRecordCentroid loads so the f10/f16 products are computed in the target order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797037538.795696,
-  "score_before": 125,
-  "score_after": 125
- },
- {
   "function": "func_80214CE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked saved best (rev b2f167a01e9d7f8fe370). Under ido-7.1 it stays at 215. try_compiler ido-5.3 with the same flags gives score 5: one regalloc row, beql $s6,$v1 (target) vs beql $v1,$s6 (ours) on the t != 0xFFFF compare. suggest() refused: the C is not an exact match under ido-5.3, so no setup change is recorded. Earlier operand-flip and u16 variants (per prior notes) did not fix it under 7.1. Next step: under ido-7.1, try reshaping the t != 0xFFFF test so IDO's beq operand order flips (e.g. compare via a separate u16 local loaded from s0 after the s0[8] test, or hoist the test out of the do/while wrappers), and judge against the 7.1 profile.",
   "by": "api-claude-haiku-5-5-20",
@@ -70898,14 +70798,6 @@
   "created_at": 1797038557.462029,
   "score_before": 1040,
   "score_after": 1040
- },
- {
-  "function": "func_80228500",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile made. Saved best 1bc291c24ce8 (score 125) stands. Remaining diff is register-only (25 rows): gActiveBufferIdx lui $t3 load order and add.s/mul.s $f10/$f16 swap. Next step: try a temp declared for the gLightColorBuffer0 index before the r/g/b computations, scoring with compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797038573.93713,
-  "score_before": 125,
-  "score_after": 125
  },
  {
   "function": "func_80214CE0",
@@ -76023,14 +75915,6 @@
   "created_at": 1797077637.666741,
   "score_before": 1580,
   "score_after": 1580
- },
- {
-  "function": "func_80228500",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Low effort session, no compile on this claim. Saved best 1bc291c24ce8 (score 125) stands. Remaining diff is register-only: gActiveBufferIdx load order and the add.s/mul.s operand order. Next step: declare a temp for the gLightColorBuffer0 index before the r/g/b computations, then score with compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077641.777347,
-  "score_before": 125,
-  "score_after": 125
  },
  {
   "function": "func_80214CE0",
@@ -81725,14 +81609,6 @@
   "created_at": 1797089013.919817,
   "score_before": 1580,
   "score_after": 1580
- },
- {
-  "function": "func_80228500",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Best stays 125 at rev 1bc291c24ce8. Remaining diff is register-only: gActiveBufferIdx load order and add.s/mul.s operand order. Next step: declare a temp for the gLightColorBuffer0[gActiveBufferIdx] index before the r/g/b computations, then score with compile_variants on rev 1bc291c24ce8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089017.970422,
-  "score_before": 125,
-  "score_after": 125
  },
  {
   "function": "func_80214CE0",
@@ -100985,5 +100861,138 @@
   "score_before": 125,
   "score_after": 125,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:be0a80e54454b24c117854341d4e497e2c3cc97b7a12442e18b3a80938ce0419"
+ },
+ {
+  "function": "func_80228500",
+  "text": "Best: score 460 (95.4%), revision bbb18998218115a58dce. Source: f32 *arg0 with arg0[0..2] as colour terms, D_80275A38 as f32 via (&D_80275A38)[i], r/g/b s32 clamped to 0..0xFF, temp_v0 = (u8*)(D_80275A5C*8 + D_80275A50[D_8024E874]) with six byte stores, then D_80273B90 display-list write (+8). Reordering the add operands for r gave 460 (g and b reorders worse). Remaining diff is register allocation only: target uses t2 for &D_80275A5C (lui/addiu t2), t3 for D_8024E874, a1/a2 for r, f8/f10/f16 ordering. Tried and no change: s32 *pc = &D_80275A5C with *pc in calls; declaration reorders of r/g/b/temp; try_local_repairs families (hoisting &D_80275A38, unsigned r, merged byte stores) - no gain. Next step: try moving the D_80275A5C read so the t2 pointer is live across the clamp (e.g. use pc for the counter increment only, `(*pc)*8` after the clamps) or swap the order of the first two float expressions.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796650183.106097,
+  "score_before": 1315,
+  "score_after": 460,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dec66614cdb4846407f8c7067b8d89a770dd779382f7a581212706917e9ff33e"
+ },
+ {
+  "function": "func_80228500",
+  "text": "Best candidate 1bc291c24ce842d5bf6a, score 125. Remaining diff is register-only (25 rows): target uses $t3 for lui D_8024E874 and $t2 for D_80275A5C address, candidate uses $t9. Tried this session: try_local_repairs (6 trials: loop_weight_scope and declaration-order variants; 510 or 125), explicit patches (reordering the temp_v0 add operands, (&D_80275A50)[idx], a hoisted local idx, a cast on the index; best stays 125, one gives 1450). Next step: hoist D_8024E874 load into a local declared before the if, or split the D_80275A5C*8 term into its own temporary, then check the lui register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695328.8376698,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dec66614cdb4846407f8c7067b8d89a770dd779382f7a581212706917e9ff33e"
+ },
+ {
+  "function": "func_80228500",
+  "text": "Best stays 125 (rev 69ae0ff49d4206da3269 with a no-op temp_v0 self-assign; rev 1bc291c24ce842d5bf6a is equal). Still register-only (25 rows): target uses t3 for lui D_8024E874, t2 for D_80275A5C; float temps swapped in g and b lines. Tried this session without gain: reversing operands of g and b sums (130, 140), swapping g/b statement order (240), hoisting temp_v0 before r (1929). Next step: try_local_repairs with families scratch_role_reuse and parameter_carriers on 69ae0ff49d4206da3269, or declare temp_v0 after upd1 to shift the t-register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796787676.057195,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dec66614cdb4846407f8c7067b8d89a770dd779382f7a581212706917e9ff33e"
+ },
+ {
+  "function": "func_80228500",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session context nearly used; no new compile on this function. Saved best 125 (rev 1bc291c24ce842d5bf6a) is still register-only (target uses t3 for lui D_8024E874 and t2 for the D_80275A5C address; candidate uses t9). Previous agents' reorder and local-repair attempts did not improve it. Next step: check the float temp order (g and b lines) with compile_variants that swap only the declaration order of temp_v0 and temp_a1 relative to upd1, and try a `(u16)` cast on D_8024E874 in the index.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814374.92432,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_80228500",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; session context is nearly used. Best stays 125 (rev 1bc291c24ce842d5bf6a). Still register-only: target uses t3 for lui D_8024E874 and t2 for the D_80275A5C address, candidate uses t9; float temps swapped in the g and b lines. Next step: write the lui of D_8024E874 as a separate local load before the D_80275A5C address is formed, then compile once to read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842901.9841979,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_80228500",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session context nearly used. Best stays rev 1bc291c24ce842d5bf6a (score 125, register-only). Next step: check the float temp order for the g and b lines and the lui of D_8024E874 as a separate local load before the D_80275A5C address.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854556.607583,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_80228500",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Nothing compiled this claim. Best stays rev 1bc291c24ce842d5bf6a (score 125, register-only). Target uses t3 for the lui of D_8024E874 and t2 for the D_80275A5C address; ours uses t9. The float temps in the g and b lines are swapped. Next step: load D_8024E874 into a separate local before the D_80275A5C address computation, then compile once to see whether the t3/t2 assignment moves.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869279.948459,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_80228500",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for capacity). Keep best rev 1bc291c24ce842d5bf6a (score 125, register-only). Next step: load D_8024E874 into a separate local before the D_80275A5C address computation (target uses t3 for the lui of D_8024E874 and t2 for the D_80275A5C address; ours uses t9), and check the float temp order in the g and b lines.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009275.442561,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_80228500",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing for capacity. Keep the best revision 1bc291c24ce842d5bf6a (score 125, register-only). Next step: per prior handoff, load D_8024E874 into a separate local before the D_80275A5C address computation (target uses t3 for the lui of D_8024E874 and t2 for the D_80275A5C address), then check the swapped float temp order in the g and b lines.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018812.479845,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_80228500",
+  "text": "Not matched. Compiled the current C once (rev 2f31e4cdedc2fb2da7ee, score 125, 98.7%). Only register-allocation differences remain (25 rows): the target loads gActiveBufferIdx via lui $t3 and computes the add.s/mul.s pair in a different order ($f10/$f16 swapped), and the upd1/temp_a1 registers differ. Saved best is the same score (125, rev 1bc291c24ce842d5bf6a). Next step: from the saved best, put the `gSceneLightCount * 8 + gLightColorBuffer0[gActiveBufferIdx]` address in a separate local computed before the light-count update, then try swapping the operand order of the `arg0[7]`/`(&gActiveRecordCentroid)[1]` multiply and the `arg0[8]`/`[2]` multiply with try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019908.0837178,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dec66614cdb4846407f8c7067b8d89a770dd779382f7a581212706917e9ff33e"
+ },
+ {
+  "function": "func_80228500",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 125 (register-only, 25 rows; saved best rev 1bc291c24ce842d5bf6a). This session: try_local_repairs (6 variants: loop-weight wraps, decl reorder) all 125 or worse (510). compile_variants: hoisting the gLightColorBuffer0/gActiveBufferIdx temp_v0 computation before r (2875), moving it after the gSceneLightCount increment (125, no change), (u16) cast (no change), a local bi = gActiveBufferIdx (no change). Target hoists 'lui $t3,%hi(gActiveBufferIdx)' right after the function's first lwc1 block, before the mul.s chain, and uses t2 for &gSceneLightCount and v1 for its loaded value. Next step: try declaring the gActiveBufferIdx read as the first statement inside the if (before r), or using a separate u16 pointer-free temp; or the reverse-creation-order trick (declare the temp_a1 gDisplayListPtr load before the temp_v0 chain).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030644.782597,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_80228500",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget reached); no compile on this claim. Saved best 1bc291c24ce8 (score 125, 98.7%) stands. Only register-allocation differences remain (25 rows): the target loads gActiveBufferIdx via lui $t3 and orders the add.s/mul.s pair differently ($f10/$f16 swapped); upd1/temp_a1 registers differ. Tried earlier without gain: hoisting the gLightColorBuffer0 index computation (2875), moving it after the gSceneLightCount increment (125), loop-weight wraps and decl reorders (125 or 510). Next step: from the saved best, move the gActiveRecordCentroid loads so the f10/f16 products are computed in the target order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797037538.795696,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_80228500",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile made. Saved best 1bc291c24ce8 (score 125) stands. Remaining diff is register-only (25 rows): gActiveBufferIdx lui $t3 load order and add.s/mul.s $f10/$f16 swap. Next step: try a temp declared for the gLightColorBuffer0 index before the r/g/b computations, scoring with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797038573.93713,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_80228500",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Low effort session, no compile on this claim. Saved best 1bc291c24ce8 (score 125) stands. Remaining diff is register-only: gActiveBufferIdx load order and the add.s/mul.s operand order. Next step: declare a temp for the gLightColorBuffer0 index before the r/g/b computations, then score with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077641.777347,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_80228500",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Best stays 125 at rev 1bc291c24ce8. Remaining diff is register-only: gActiveBufferIdx load order and add.s/mul.s operand order. Next step: declare a temp for the gLightColorBuffer0[gActiveBufferIdx] index before the r/g/b computations, then score with compile_variants on rev 1bc291c24ce8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089017.970422,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_80228500",
+  "text": "Session 2 (haiku), final: best is 125 at rev 2f31e4cdedc2 (inline gActiveBufferIdx, same as saved). Remaining diff is register-only: add.s/mul.s operand order for g and b, and lui $t3/$t9 for gActiveBufferIdx. Tried: idx temp before r/g/b (1120); g/b with arg0 first (145); swapped-b rechecks (125). Next step: try_local_repairs on rev 2f31e4cdedc2 for the float operand order (try the b line only), and do not retry the idx temp or the arg0-first forms.",
+  "by": "claude-haiku-61",
+  "created_at": 1797273500.592593,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dec66614cdb4846407f8c7067b8d89a770dd779382f7a581212706917e9ff33e"
  }
 ]
