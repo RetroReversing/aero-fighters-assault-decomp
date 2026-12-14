@@ -4756,15 +4756,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa44924f3714543c09ffe56c783c9554f4044a6d277a75d07687655745191c4"
  },
  {
-  "function": "func_80222F30",
-  "text": "Small-model attempt at func_80222F30: 13 tries.\n  best 95 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 95 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 130 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 915 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5267 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nScore 95 (own) from saved 106: added the arg0 parameter and passed it to func_80222CBC. Remaining diff is register allocation around D_80273B90 (target t1, ours a3) and the sp1F reload order. Tried: declaring the pointer first (moves sp1F stack slot, 101), field read twice (1610), separate scaled temp (95), no if(1) scaffolding (120), separate address local (95), u8 pointer (95), swapped pointer declarations (95), swapped base use (1165).",
-  "by": "manual-5e8dfab147894d16",
-  "created_at": 1796600982.103936,
-  "score_before": 106,
-  "score_after": 95,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
- },
- {
   "function": "func_8028DB0C",
   "text": "Loop copying 4 five-float records (+0x14 strides) to arg0 at offsets 0x1D4..0x1E0, then tail-call func_8028C3E0(arg0, 1, a2, a3). Best attempt f7aa649d7e72754587d1 scores 2755 (49.9%). The target keeps values in registers: t0=0 -> +1 before the beq against t3=4; a1=1 with `sll a0,a1,2` (not folded to 4). IDO folds my `t0=0; t0+=1; if(t0!=4)` and `i=1; a0=i<<2` into constants, so the target's non-folded shape is missing. Tried: m2c draft (2875), rewrite with t0/a0 as locals (2755), variant with i as an s32 counter (2760), no match. Next step: write the loop as a for/do over an index that is also the call argument, so the value of a1 stays live, then fix register order (target: a2=arg0 via move from a0, t1 from a0 later).",
   "by": "api-claude-haiku-5-5-20",
@@ -15074,15 +15065,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26175ce97eba400aa755a81ace2f76de78d0c25ddd01e9a0e95a5ff0effd0e2c"
  },
  {
-  "function": "func_80222F30",
-  "text": "Best stays saved draft (score 85, revision 89d799b67671b4072193). Clean rewrite (u8 sp1F, if/else, (sp1F<<25)|0x01000040, temp_t4 pointer offsets) scores 700: IDO emits the D_80273B90 load into a separate $v1 and the flag shift as sll 0x19 etc. The target keeps sp1F as a byte load (lbu $t8,0x1f($sp)) and shifts it by 16 after the store-address load (sll $t9,$t8,0x10; or with $at=0x1000000). Changing the shift to <<16 did not change the score (700). Tried variants: s32 sp1F, separate temp for sp1F<<16 (1045, worse). Next step: keep the saved draft and attack its register residual (lui $t1/addiu $t1 for D_80273B90 and lbu $t8 0x1f($sp) reload), e.g. by moving the sp1F shift expression after the D_80273B90 read.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796668983.58494,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
- },
- {
   "function": "func_8023169C",
   "text": "Init function: osCreatePiManager/osCreateMesgQueue/osCreateThread/osStartThread/func_80230FF8/osCreateThread/osSetThreadPri then infinite loop, followed by an epilogue in the original. Body calls now match in order and args (osCreateMesgQueue has 3rd arg 1 = a2; osCreateThread(D_80280EB8,0,&func_80231584,0,D_8027AB60,0xFA) with stack args; second thread takes arg0 via 0x20(sp) as a3). Best candidate rev 7b6e91b34aa2f7ec10b4 scores 700 (saved best 140 from earlier agent). Remaining diff is only 7 extra nops after the loop's `b .Ldc` (target has b; nop; lw ra...). Variants tried without change: `while(1){}; return;`, `while(1){;}`, `do{}while(1)`, `loop_3: goto loop_3;`. Next step: check the tail \u2014 e.g. the unreachable epilogue may need a statement after the loop or the body rearranged so the loop is not an empty block; compare with the saved 140 variant (m2c goto form) which may have fewer nops.",
   "by": "api-claude-haiku-5-5-20",
@@ -18061,14 +18043,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26175ce97eba400aa755a81ace2f76de78d0c25ddd01e9a0e95a5ff0effd0e2c"
- },
- {
-  "function": "func_80222F30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best stays 85 (rev 89d799b67671b4072193). Per the previous handoff: the target keeps sp1F as a byte load (lbu $t8,0x1f($sp)) and shifts it by 16 after the store-address load; the clean if/else rewrite scored 700 because IDO loads D_80273B90 into a separate $v1. Next step: start from the saved 85 revision, not the 700 rewrite, and only change the sp1F shift order (sll by 16 after the store-address load) with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796688858.37609,
-  "score_before": 85,
-  "score_after": 85
  },
  {
   "function": "func_80232004",
@@ -21443,14 +21417,6 @@
   "score_after": 100
  },
  {
-  "function": "func_80222F30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for session capacity. Saved best 85 at 89d799b67671b4072193 stays. Clean if/else rewrite (u8 sp1F) scores 700 because IDO loads D_80273B90 into a separate register. Next step: from the saved 85 source, change only the sp1F flag expression so the byte load lbu from 0x1f(sp) is kept and shifted by 16 after the store-address load (sll 0x10 then or with 0x1000000).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697642.249398,
-  "score_before": 85,
-  "score_after": 85
- },
- {
   "function": "func_8023D6E4",
   "text": "Not matched. Target hoists &D_80285EB1 into $a3 (lui/addiu at top) and reloads the bound via lbu 0($a3) at loop bottom; our C puts the address in $t0, which collides with the spC copy dest (target: sp+0xC via $t0). Local repair variant 6 (inline temp_t2 into var_a1[3]: `var_a1[3] = (spC.b2 & 0xC0) >> 4; if (!(var_a1[3] & 0xFF))`) improves 2096 -> 1336 (rev a8dbf751e08c7d6fd357). Variant 5 (arg1 instead of var_a1) gives 2066. Next step: on a8dbf751e08c7d6fd357, try the struct copy as explicit lwl/lwr-friendly form or a separate loop-bound local so the global address stays in a3; also the target's struct copy is 8 bytes via two 4-byte lwl/lwr pairs into sp+0xC/sp+0x10, check spC layout vs frame 0x18.",
   "by": "api-claude-haiku-5-5-20",
@@ -22281,15 +22247,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26175ce97eba400aa755a81ace2f76de78d0c25ddd01e9a0e95a5ff0effd0e2c"
- },
- {
-  "function": "func_80222F30",
-  "text": "Saved best stays 85 (rev 89d799b67671b4072193, the shifted-expression form). New clean form at rev 30ef03cc080a9fc565e1 scores 120 with register-only diffs: `*(s32*)temp_a0 = ((sp1F << 16) | 0x01000000) | 0x40;` with sp1F as u8 set by if/else (4 or 0), D_80273B90 read into temp_a0, then `temp_v0 = D_8024E874*4; *(s32*)(D_80273BB0 + temp_v0) += 1; *(s32*)(D_80273BB8 + temp_v0) += 1;`. Remaining: target keeps the D_80273B90 address in t1 (lui t1 / addiu t1 then lw a0,(t1), sw t7,(t1)) and does lbu t8 / sll t9,t8,16 / or t2,t9,at / ori t3,t2,0x40, and loads D_8024E874 into a1 (lui a1). Local repairs (6 trials: param/temp renames) gave 120-130, none better. Next step: from the 120 source, try declaring the sp1F-derived value via a temp so that IDO's register pool matches t1/t8/t9/t2/t3 (or use the saved 85 expression with a register-only tweak).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766340.236149,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
  },
  {
   "function": "func_8023D6E4",
@@ -25774,15 +25731,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26175ce97eba400aa755a81ace2f76de78d0c25ddd01e9a0e95a5ff0effd0e2c"
- },
- {
-  "function": "func_80222F30",
-  "text": "Best this session 145 (rev b749416ff3909f3bf657): clean form with u8 sp1F, pp=&D_80273B90 pointer, p/idx locals, shifted-free store expression. Structure matches; 29 register-only diffs: target keeps sp1F in t0 (addiu t0,zero,4 / move t0,zero, sb t0 in jal delay slot), D_80273B90 address in t1, p in a0; ours gives sp1F a3, pointer t0, p v1. Tried: s32 sp1F (535), declaration reorders (145-155), ternary sp1F (145), pp cast (145), local repairs (best 145). The saved 85 (rev 89d799b67671b4072193) keeps the 'if(1){}' filler form and is still the best score. Next step: try allocation via a different idx/pp order combined with the saved-85 filler form, or compiler_experiments on the 145 candidate to see if register numbering changes with -O flags.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780487.48864,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
  },
  {
   "function": "func_80232004",
@@ -40916,14 +40864,6 @@
   "score_after": 100
  },
  {
-  "function": "func_80222F30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Inherited best 85 at rev 89d799b67671b4072193; the clean form at rev 30ef03cc080a9fc565e1 scores 120 with register-only diffs (sp1F spilled/kept in t0 vs a3, D_80273B90 in t1, p in a0). Next step: from 30ef03cc080a9fc565e1, try local repairs on register order (declaration order of sp1F vs temp_a0) since the remaining diff is register-only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828365.7742012,
-  "score_before": 85,
-  "score_after": 85
- },
- {
   "function": "func_80232004",
   "text": "Not matched. Saved best remains 1160 (rev 78997deeb8345a89a5d9). This session: (a) clean walk with separate cnt, else-branch reload and end pointer (rev 1a6b4d0db989ecc3fb9f) scores 1635: frame 0x38 with extra s3 holding &D_80283930 (IDO CSEs the global's address across the call), and arg0 copied to s2 instead of s1. (b) Same with a fresh D_80283930 read in the else-branch and no cnt variable (1849, frame 0x40, extra s4). (c) volatile reads (*(volatile s32*)&D_80283930) in either place still give 1635: the address CSE persists. Target keeps lui/lw folded per access and rematerialises D_80283530's lui inside the loop (t7 for then-branch, t9 for else), which our form does not reproduce. Target frame 0x30 saves s0,s1,fs0(sdc1 0x18),ra; a1 spilled at 0x34. Next step: try a form where the loop walks s0 and the then-branch address is computed from a fresh &D_80283530 expression in the same block (e.g. end = (char*)&D_80283530[0] + cnt*16), to stop the s3/s4 address CSE, or accept the 1160 permuter result.",
   "by": "api-claude-haiku-5-5-20",
@@ -43296,15 +43236,6 @@
   "score_after": 100
  },
  {
-  "function": "func_80222F30",
-  "text": "No match. Saved best stays 85 (rev 89d799b67671b4072193, ugly if(1) form). Clean rewrite (rev 02a7a302...) scores 830: sp1F lands in a3 (target t0), p pointer in v1 (target a0 via t1 = &D_80273B90), idx in a0/a1 differ. Ternary sp1F = (arg1!=0)?4:0 -> 730 (best clean form). Target facts: sp1F is stored with sb in the delay slot of jal func_80222E24, arg1 spilled to 0x24 before func_80222CBC, the D_80273B90 read (lw a0,0(t1)) happens after the osVirtualToPhysical call, then sw t7 back. Next step: keep ternary form and get sp1F into t0 (e.g. declare sp1F after p/idx so it gets allocated earlier), or reorder the D_80273B90 read to after the osVirtualToPhysical result.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835241.539231,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
- },
- {
   "function": "func_8023D6E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached after six functions). No new compile on this claim. Inherited saved best 1336 (rev a8dbf751e08c7d6fd357) stays; the 1483 hoisted-pointer variant is worse. Next step: per the previous handoff, split the byte compare and the spC copy into separate statements and declare spC before the pointer locals so the spC address lands in $t0 and the hoisted &D_80285EB1 in $a3.",
   "by": "api-claude-haiku-5-5-20",
@@ -45283,14 +45214,6 @@
   "created_at": 1796839647.133227,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_80222F30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort/context budget). Inherited best 85 (rev 89d799b67671b4072193). Next step: from the clean form rev 30ef03cc080a9fc565e1 (score 120, register-only diffs: sp1F in t0 vs a3, D_80273B90 in t1, p in a0), try declaration-order and temp-lifetime local repairs on sp1F and the two table pointers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839650.900256,
-  "score_before": 85,
-  "score_after": 85
  },
  {
   "function": "func_8023D6E4",
@@ -62503,14 +62426,6 @@
   "score_after": 335
  },
  {
-  "function": "func_80222F30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget). Saved best 85 (rev 89d799b67671b4072193) stays. Clean form rev 30ef03cc080a9fc565e1 scores 120 with register-only diffs (sp1F in t0 vs a3, D_80273B90 in t1, p in a0). Next step: try declaration-order and temp-lifetime local repairs on sp1F and the two table pointers from the clean form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796992653.379253,
-  "score_before": 85,
-  "score_after": 85
- },
- {
   "function": "func_80232004",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget). Saved best 1160 (rev 78997deeb8345a89a5d9) stays. Clean variants (direct D_80283930 reads, else-branch reload) score 1635 with an extra s3 holding &D_80283930. Next step: keep the saved 1160 source and try local repairs on the loop-variable order (s0/s1 swap) rather than rewriting the global reads.",
   "by": "api-claude-haiku-5-5-20",
@@ -62936,14 +62851,6 @@
   "created_at": 1796995182.152031,
   "score_before": 400,
   "score_after": 400
- },
- {
-  "function": "func_80222F30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 85 (rev 89d799b67671b4072193); clean form rev 30ef03cc080a9fc565e1 scores 120 with register-only diffs (sp1F in t0 vs a3, D_80273B90 in t1, p in a0). Next step: declaration-order and temp-lifetime local repairs on sp1F and the two table pointers from the clean form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796995245.787946,
-  "score_before": 85,
-  "score_after": 85
  },
  {
   "function": "func_80232004",
@@ -63582,14 +63489,6 @@
   "score_after": 100
  },
  {
-  "function": "func_80222F30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: the saved best candidate (rev e923c616d019b929a6d1, historical 85) is an ugly form with dummy if(1){} blocks; the clean form (rev 30ef03cc080a9fc565e1, 120) is register-only (sp1F in t0 vs a3, D_80273B90 in t1, p in a0). Next step: from the clean form, apply declaration-order and temp-lifetime local repairs on sp1F and the two table pointers (temp_a2/temp_a3), as the earlier handoff says.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796999422.389497,
-  "score_before": 85,
-  "score_after": 85
- },
- {
   "function": "func_80232004",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session budget). Saved best 1160 (rev 78997deeb8345a89a5d9) stays; the current m2c draft in the brief fails to compile (D_80283930/D_80283530 undefined; use gPendingRecordCount and gPendingRecordTable directly). Clean variants with direct reads scored 1635 with an extra s3 for &D_80283930. Next step: from saved 1160, try local repairs on the loop-variable order (s0/s1 swap), as the previous handoff says.",
   "by": "api-claude-haiku-5-5-20",
@@ -63868,15 +63767,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26175ce97eba400aa755a81ace2f76de78d0c25ddd01e9a0e95a5ff0effd0e2c"
- },
- {
-  "function": "func_80222F30",
-  "text": "Clean form (rev 2af7619ab1068f1553b3, score 110) is register-only: target uses t0 for sp1F and t1 for gDisplayListPtr, then t8/t9/t2/t3 chain; candidate puts sp1F in a3, gDisplayListPtr in t0, gActiveBufferIdx base in v1. Saved best 85 (rev e923c616d019b929a6d1) uses dummy if(1){} blocks. Also a warning: &gDrawItemCount pointer arithmetic gives incompatible-pointer warnings (use a s8* base like the saved best's __base_D_80273BB0). Next step: from the clean form, declare gDisplayListPtr temp before sp1F (or swap sp1F/temp_a0 declaration order) and try compile_variants on the sp1F store positions.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797001159.996091,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
  },
  {
   "function": "func_80232004",
@@ -77822,15 +77712,6 @@
   "score_after": 100
  },
  {
-  "function": "func_80222F30",
-  "text": "Not matched. Saved best stays 85 (rev e923c616d019b929a6d1, dummy if(1){} form). Clean rewrite (rev 42548d1d0608c1800ebb, score 120) is register-only: target keeps sp1F in t0 (li 4 / move 0 then sb to 0x1f($sp) after the osVirtualToPhysical call setup), dl in t1, gActiveBufferIdx base in a1; candidate puts sp1F in a3, dl in t0/v1. Local repairs (declaration_order, parameter_carriers, idx reuse of arg0/arg1) gave 120/130/150, none better. Next step: from the saved best (e923c616d019), replace dummy if(1) blocks with a single-branch variant that keeps sp1F in a short-lived temp, or try declaring the sp1F local after dl/idx so its register allocates to t0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075332.565004,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
- },
- {
   "function": "func_80232004",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session allowance nearly used). Start from the saved best (rev 78997deeb8345a89a5d9, historical 1160) or current 82bc43a640fa1b2aca99 (1635). Target frame 0x30 saves only s0,s1,ra,fs0; the candidate's direct record-table reads give a 0x40 frame and an extra s3/s4 address register. Next step: keep the gPendingRecordCount read through one s32 local so no second address register is held across the call.",
   "by": "api-claude-haiku-5-5-20",
@@ -82306,14 +82187,6 @@
   "score_after": 100
  },
  {
-  "function": "func_80222F30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile on this claim. Saved best 85 (rev e923c616d019b929a6d1) stands. Open issue per prior handoff: register allocation only. Target keeps sp1F in t0 and gDisplayListPtr in t1; the clean form puts sp1F in a3. Next step: declare sp1F after the gDisplayListPtr temp, or use the dummy if(1) blocks from rev e923c616d019b929a6d1 with the clean pointer setup, then run try_local_repairs declaration_order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083059.424932,
-  "score_before": 85,
-  "score_after": 85
- },
- {
   "function": "func_80232004",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile on this claim. Saved best 1160 (rev 78997deeb8345a89a5d9) and current 1635 (rev 82bc43a640fa1b2aca99) both stand. Target frame 0x30 saves only s0, s1, ra, fs0 (sdc1 at 0x18), with no s2/s3/s4. Next step: from rev 82bc43a640fa1b2aca99, keep the count read once into s32 temp_v1 at the top, and re-read gPendingRecordCount into temp_v1 in the else branch after the call so no temp is live across the call. Then run try_local_repairs on the register diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -82733,14 +82606,6 @@
   "created_at": 1797084034.322609,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_80222F30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Saved best 85 (rev e923c616d019b929a6d1) stands. Register-only mismatch: target keeps sp1F in t0 and gDisplayListPtr in t1; ours puts sp1F in a3. Next step: declare sp1F after the gDisplayListPtr temp on the saved best, or try the declaration_order family.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084038.774282,
-  "score_before": 85,
-  "score_after": 85
  },
  {
   "function": "func_80232004",
@@ -100600,5 +100465,158 @@
   "score_before": 87,
   "score_after": 87,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e4de33782c061b918ab5327b2fde8aee8c7fb0b348467b5b092987898853176"
+ },
+ {
+  "function": "func_80222F30",
+  "text": "Small-model attempt at func_80222F30: 13 tries.\n  best 95 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 95 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 130 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 915 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5267 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nScore 95 (own) from saved 106: added the arg0 parameter and passed it to func_80222CBC. Remaining diff is register allocation around D_80273B90 (target t1, ours a3) and the sp1F reload order. Tried: declaring the pointer first (moves sp1F stack slot, 101), field read twice (1610), separate scaled temp (95), no if(1) scaffolding (120), separate address local (95), u8 pointer (95), swapped pointer declarations (95), swapped base use (1165).",
+  "by": "manual-5e8dfab147894d16",
+  "created_at": 1796600982.103936,
+  "score_before": 106,
+  "score_after": 95,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
+ },
+ {
+  "function": "func_80222F30",
+  "text": "Best stays saved draft (score 85, revision 89d799b67671b4072193). Clean rewrite (u8 sp1F, if/else, (sp1F<<25)|0x01000040, temp_t4 pointer offsets) scores 700: IDO emits the D_80273B90 load into a separate $v1 and the flag shift as sll 0x19 etc. The target keeps sp1F as a byte load (lbu $t8,0x1f($sp)) and shifts it by 16 after the store-address load (sll $t9,$t8,0x10; or with $at=0x1000000). Changing the shift to <<16 did not change the score (700). Tried variants: s32 sp1F, separate temp for sp1F<<16 (1045, worse). Next step: keep the saved draft and attack its register residual (lui $t1/addiu $t1 for D_80273B90 and lbu $t8 0x1f($sp) reload), e.g. by moving the sp1F shift expression after the D_80273B90 read.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796668983.58494,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
+ },
+ {
+  "function": "func_80222F30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best stays 85 (rev 89d799b67671b4072193). Per the previous handoff: the target keeps sp1F as a byte load (lbu $t8,0x1f($sp)) and shifts it by 16 after the store-address load; the clean if/else rewrite scored 700 because IDO loads D_80273B90 into a separate $v1. Next step: start from the saved 85 revision, not the 700 rewrite, and only change the sp1F shift order (sll by 16 after the store-address load) with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688858.37609,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_80222F30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for session capacity. Saved best 85 at 89d799b67671b4072193 stays. Clean if/else rewrite (u8 sp1F) scores 700 because IDO loads D_80273B90 into a separate register. Next step: from the saved 85 source, change only the sp1F flag expression so the byte load lbu from 0x1f(sp) is kept and shifted by 16 after the store-address load (sll 0x10 then or with 0x1000000).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697642.249398,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_80222F30",
+  "text": "Saved best stays 85 (rev 89d799b67671b4072193, the shifted-expression form). New clean form at rev 30ef03cc080a9fc565e1 scores 120 with register-only diffs: `*(s32*)temp_a0 = ((sp1F << 16) | 0x01000000) | 0x40;` with sp1F as u8 set by if/else (4 or 0), D_80273B90 read into temp_a0, then `temp_v0 = D_8024E874*4; *(s32*)(D_80273BB0 + temp_v0) += 1; *(s32*)(D_80273BB8 + temp_v0) += 1;`. Remaining: target keeps the D_80273B90 address in t1 (lui t1 / addiu t1 then lw a0,(t1), sw t7,(t1)) and does lbu t8 / sll t9,t8,16 / or t2,t9,at / ori t3,t2,0x40, and loads D_8024E874 into a1 (lui a1). Local repairs (6 trials: param/temp renames) gave 120-130, none better. Next step: from the 120 source, try declaring the sp1F-derived value via a temp so that IDO's register pool matches t1/t8/t9/t2/t3 (or use the saved 85 expression with a register-only tweak).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766340.236149,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
+ },
+ {
+  "function": "func_80222F30",
+  "text": "Best this session 145 (rev b749416ff3909f3bf657): clean form with u8 sp1F, pp=&D_80273B90 pointer, p/idx locals, shifted-free store expression. Structure matches; 29 register-only diffs: target keeps sp1F in t0 (addiu t0,zero,4 / move t0,zero, sb t0 in jal delay slot), D_80273B90 address in t1, p in a0; ours gives sp1F a3, pointer t0, p v1. Tried: s32 sp1F (535), declaration reorders (145-155), ternary sp1F (145), pp cast (145), local repairs (best 145). The saved 85 (rev 89d799b67671b4072193) keeps the 'if(1){}' filler form and is still the best score. Next step: try allocation via a different idx/pp order combined with the saved-85 filler form, or compiler_experiments on the 145 candidate to see if register numbering changes with -O flags.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780487.48864,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
+ },
+ {
+  "function": "func_80222F30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Inherited best 85 at rev 89d799b67671b4072193; the clean form at rev 30ef03cc080a9fc565e1 scores 120 with register-only diffs (sp1F spilled/kept in t0 vs a3, D_80273B90 in t1, p in a0). Next step: from 30ef03cc080a9fc565e1, try local repairs on register order (declaration order of sp1F vs temp_a0) since the remaining diff is register-only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828365.7742012,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_80222F30",
+  "text": "No match. Saved best stays 85 (rev 89d799b67671b4072193, ugly if(1) form). Clean rewrite (rev 02a7a302...) scores 830: sp1F lands in a3 (target t0), p pointer in v1 (target a0 via t1 = &D_80273B90), idx in a0/a1 differ. Ternary sp1F = (arg1!=0)?4:0 -> 730 (best clean form). Target facts: sp1F is stored with sb in the delay slot of jal func_80222E24, arg1 spilled to 0x24 before func_80222CBC, the D_80273B90 read (lw a0,0(t1)) happens after the osVirtualToPhysical call, then sw t7 back. Next step: keep ternary form and get sp1F into t0 (e.g. declare sp1F after p/idx so it gets allocated earlier), or reorder the D_80273B90 read to after the osVirtualToPhysical result.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835241.539231,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
+ },
+ {
+  "function": "func_80222F30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort/context budget). Inherited best 85 (rev 89d799b67671b4072193). Next step: from the clean form rev 30ef03cc080a9fc565e1 (score 120, register-only diffs: sp1F in t0 vs a3, D_80273B90 in t1, p in a0), try declaration-order and temp-lifetime local repairs on sp1F and the two table pointers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839650.900256,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_80222F30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget). Saved best 85 (rev 89d799b67671b4072193) stays. Clean form rev 30ef03cc080a9fc565e1 scores 120 with register-only diffs (sp1F in t0 vs a3, D_80273B90 in t1, p in a0). Next step: try declaration-order and temp-lifetime local repairs on sp1F and the two table pointers from the clean form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796992653.379253,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_80222F30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 85 (rev 89d799b67671b4072193); clean form rev 30ef03cc080a9fc565e1 scores 120 with register-only diffs (sp1F in t0 vs a3, D_80273B90 in t1, p in a0). Next step: declaration-order and temp-lifetime local repairs on sp1F and the two table pointers from the clean form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796995245.787946,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_80222F30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: the saved best candidate (rev e923c616d019b929a6d1, historical 85) is an ugly form with dummy if(1){} blocks; the clean form (rev 30ef03cc080a9fc565e1, 120) is register-only (sp1F in t0 vs a3, D_80273B90 in t1, p in a0). Next step: from the clean form, apply declaration-order and temp-lifetime local repairs on sp1F and the two table pointers (temp_a2/temp_a3), as the earlier handoff says.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796999422.389497,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_80222F30",
+  "text": "Clean form (rev 2af7619ab1068f1553b3, score 110) is register-only: target uses t0 for sp1F and t1 for gDisplayListPtr, then t8/t9/t2/t3 chain; candidate puts sp1F in a3, gDisplayListPtr in t0, gActiveBufferIdx base in v1. Saved best 85 (rev e923c616d019b929a6d1) uses dummy if(1){} blocks. Also a warning: &gDrawItemCount pointer arithmetic gives incompatible-pointer warnings (use a s8* base like the saved best's __base_D_80273BB0). Next step: from the clean form, declare gDisplayListPtr temp before sp1F (or swap sp1F/temp_a0 declaration order) and try compile_variants on the sp1F store positions.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797001159.996091,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
+ },
+ {
+  "function": "func_80222F30",
+  "text": "Not matched. Saved best stays 85 (rev e923c616d019b929a6d1, dummy if(1){} form). Clean rewrite (rev 42548d1d0608c1800ebb, score 120) is register-only: target keeps sp1F in t0 (li 4 / move 0 then sb to 0x1f($sp) after the osVirtualToPhysical call setup), dl in t1, gActiveBufferIdx base in a1; candidate puts sp1F in a3, dl in t0/v1. Local repairs (declaration_order, parameter_carriers, idx reuse of arg0/arg1) gave 120/130/150, none better. Next step: from the saved best (e923c616d019), replace dummy if(1) blocks with a single-branch variant that keeps sp1F in a short-lived temp, or try declaring the sp1F local after dl/idx so its register allocates to t0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075332.565004,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
+ },
+ {
+  "function": "func_80222F30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile on this claim. Saved best 85 (rev e923c616d019b929a6d1) stands. Open issue per prior handoff: register allocation only. Target keeps sp1F in t0 and gDisplayListPtr in t1; the clean form puts sp1F in a3. Next step: declare sp1F after the gDisplayListPtr temp, or use the dummy if(1) blocks from rev e923c616d019b929a6d1 with the clean pointer setup, then run try_local_repairs declaration_order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083059.424932,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_80222F30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Saved best 85 (rev e923c616d019b929a6d1) stands. Register-only mismatch: target keeps sp1F in t0 and gDisplayListPtr in t1; ours puts sp1F in a3. Next step: declare sp1F after the gDisplayListPtr temp on the saved best, or try the declaration_order family.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084038.774282,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_80222F30",
+  "text": "Saved best 85 (rev e923c616d019b929a6d1) stands; nothing better found. Tried this session: clean form without dummy if(1) blocks = 100; temp_a0 declared before sp1F = 110; sp1F as s32 = 480 (target stores a byte at 0x1f, so sp1F must stay u8); try_local_repairs on saved best: all variants 85-125, none better. Remaining issue is register allocation (target: sp1F in t0, gDisplayListPtr in t1; ours: sp1F in a3, pointer in a3/t0). Next step: try declaring temp_a3 before temp_a2 on the saved best with the if(1) blocks kept, or use compiler_experiments on the decl order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797189491.214091,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
+ },
+ {
+  "function": "func_80222F30",
+  "text": "Best this session: 120 (rev f74bde07d4873da92780), NOT saved best 85. Using s32 gDrawItemCount[]/gDrawItemCountB[] arrays fixed the frame (0x20, no stack rows). Remaining diff is register-only: target keeps sp1F in t0 (addiu t0,zero,4 / sb t0,0x1f), gDisplayListPtr addr in t1, value in a0; ours uses a3/t0/v1. Tried: declaring temp_a0 before sp1F = 130; u8 vs s32 sp1F, fence/statement-slide local repairs = 510-1065. Next step: try reversing the if/else so sp1F=0 is assigned first, or compile_variants with the if/else branches swapped.",
+  "by": "claude-haiku-60",
+  "created_at": 1797196474.491215,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
  }
 ]
