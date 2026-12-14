@@ -7266,15 +7266,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:41f0d8f8156e7e1e9fff0ac02219db582ccc35c39aaf77423f96e92aed213e0b"
  },
  {
-  "function": "alSeqpSetVol",
-  "text": "Not matched. Best 131 (pad[2] declared before volEvt, s16 vol, on base 52eddacec99a9c4f9fb0; revision 87fbaeaa1b5890526699). Target frame: addiu sp,-0x28; sw ra,0x14; sw a1,0x2c (a1 spilled to home slot, a0 NOT spilled); struct at 0x18 (type) and 0x1c (arg); pad presumably 0x20-0x27; alEvtqPostEvent(a0+0x48, &volEvt, 0). Candidates always spill a0 to 0x28 and miss the a1 spill; s32 vol param gives 317 (worse). Removing pad, adding dummy sp28 local, casting seqp, and (s16) cast all worse (132-141). The PENNY RACERS same-name source lead in the tool output is from another game and was not used. Next step: find what makes IDO spill a1 (the vol param) instead of a0 \u2014 e.g. a parameter used after a call or a different arg order/type such as seqp as a struct pointer with field at 0x48 (guess_struct) rather than s32 arithmetic.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796611011.3891368,
-  "score_before": 132,
-  "score_after": 131,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:4963ef614f683ba4384602a76adf1575ef34a8f2546ddd847a84bdfe4ea32f86"
- },
- {
   "function": "func_802233EC",
   "text": "Best score 4 (99.7%), revision faca635f3bd3b86033d5: arg0 is s32 (a0 only, not u64); body: s32 buf[4]; s32 temp; temp = arg0 | D_80274348; if (temp != D_80274348) { buf[0]=temp; *(u16*)&buf[2]=0xFFFF; buf[3]=0; func_80220C44(buf); }. Only remaining diff: the local block sits at sp+0x20 instead of sp+0x1c (all four stack offsets +4; frame 0x30 correct, ra at 0x14 correct). Tried and worse: struct locals (16 bytes, a/p1/b/p2/c) also +4; adding pad s32 before buf -> frame 0x38 (score 6); buf[5] -> frame 0x38 (6); removing temp -> beq operand swap and +4 still (9); buf[3]/s16 temp variants (204 or worse). Target 8-byte-aligned-looking local at 0x1c suggests an align-4 aggregate of size 0x0d..0x10 or a different local set. Next step: find a local layout (align-4 struct of ~0x10 bytes, or 3 scalars with an s16) that IDO places at 0x1c within the 0x30 frame, without adding a dummy that grows the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -7476,22 +7467,6 @@
   "score_after": 122
  },
  {
-  "function": "alSeqpSetVol",
-  "text": "Compiler detection: alSeqpSetVol's saved C scores 20 under ido-5.3 -O3 -mips2 -Wab,-r4300_mul -non_shared -G 0, 131 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "restored",
-  "created_at": 1796611299.042133,
-  "score_before": 131,
-  "score_after": 20
- },
- {
-  "function": "alSeqpSetVol",
-  "text": "Profile probe: this saved C scores 21 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 131 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796611311.240435,
-  "score_before": 131,
-  "score_after": 21
- },
- {
   "function": "func_8022B2F4",
   "text": "Profile probe: this saved C scores 135 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (49 functions of this project were built with it), 180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7546,22 +7521,6 @@
   "created_at": 1796611200.741256,
   "score_before": 8552,
   "score_after": 122
- },
- {
-  "function": "alSeqpSetVol",
-  "text": "Compiler detection: alSeqpSetVol's saved C scores 20 under ido-5.3 -O3 -mips2 -Wab,-r4300_mul -non_shared -G 0, 131 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "restored",
-  "created_at": 1796611299.042133,
-  "score_before": 131,
-  "score_after": 20
- },
- {
-  "function": "alSeqpSetVol",
-  "text": "Profile probe: this saved C scores 21 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 131 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796611311.240435,
-  "score_before": 131,
-  "score_after": 21
  },
  {
   "function": "func_8022B2F4",
@@ -15712,14 +15671,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d13aeff0ea6cd755fcc34e51b7a04e662becadad47491a78767d5c8a2eb0c24"
  },
  {
-  "function": "alSeqpSetVol",
-  "text": "Profile probe: this saved C scores 21 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 119 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796669743.994924,
-  "score_before": 119,
-  "score_after": 21
- },
- {
   "function": "func_802306D0",
   "text": "Profile probe: this saved C scores 25 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (66 functions of this project were built with it), 165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -18754,15 +18705,6 @@
   "created_at": 1796685618.7776089,
   "score_before": 112,
   "score_after": 112
- },
- {
-  "function": "alSeqpSetVol",
-  "text": "Not matched. Best ido-7.1 -O2 candidate bb6da134a46540466939 scores 126: `void alSeqpSetVol(s32 seqp, s32 vol){ s32 pad; SeqpVolEvt volEvt; volEvt.type=0xA; volEvt.arg=vol; alEvtqPostEvent(seqp+0x48,&volEvt,0); }` with struct {s16 type; s16 pad; s16 arg;}. Frame 0x28 and ra slot now match. Remaining diff: target spills a1 (vol) to caller home 0x2c right after sw ra, then move t6,a1; no a0 spill. Tried: s16 vol param (frame 0x20, a0 spill); pad[2] (frame 0x30); pad after volEvt (141); s16 vol with s32 pad (127); u16 fields, (s16) cast, extra local copy (no change or worse). Next step: find a source shape that makes IDO home vol (a1) to 0x2c while keeping a0 unspilled, e.g. a local s16 copy of vol used after the volEvt.type store, or the target's 0x20 slot holding a second local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796685670.993567,
-  "score_before": 119,
-  "score_after": 119,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:4963ef614f683ba4384602a76adf1575ef34a8f2546ddd847a84bdfe4ea32f86"
  },
  {
   "function": "func_8021F440",
@@ -27011,14 +26953,6 @@
   "score_after": 25
  },
  {
-  "function": "alSeqpSetVol",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further. Saved best 119 (historical) / 126 (current) stands. Proposed set_aside_sdk for user review: libaudio-style sequence player wrapper. Remaining diff: target spills a1 (vol) to caller home 0x2c before the struct build.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796779223.2140522,
-  "score_before": 119,
-  "score_after": 119
- },
- {
   "function": "func_80238AA0",
   "text": "Not matched; saved best 450 kept. This session tried: store order variants (type/b0/b1/b3/b4/b5 first or last) 460-469; arithmetic hoisted to a s32 temp t (469, frame 0x30); void *arg0 signature (450, unchanged); try_local_repairs families (none better). Persistent diffs: target copies arg1 into a temp (move $t4,$a1) and does the b5 store last; ours stores sb $a1 directly; ours also spills arg0 to the caller home slot (sw $a0,0x28) which the target never does. Target frame 0x28 with ra at 0x14 and struct at 0x18 (type) .. 0x25. Next step: find a source shape where arg0 is not spilled (maybe arg0 used only once via addiu before the call) and arg1 is copied into a separate u8 temp before stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -35163,14 +35097,6 @@
   "score_after": 25
  },
  {
-  "function": "alSeqpSetVol",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The saved C carries a same-name source lead from another game's project (PENNY RACERS). I did not use it, since a match must come from our own C. Under this project the best is 119 (126 current); the ido-7.1 -O3 profile score 21 is from the earlier trial. Remaining diff per prior notes: target spills a1 (vol) to the caller home 0x2c after sw ra. Next step: a reviewer should decide the set_aside_sdk proposal for this libaudio wrapper before more compiles.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805269.035018,
-  "score_before": 119,
-  "score_after": 119
- },
- {
   "function": "func_802021EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; inherited best 160 (rev c3548b955412ac55173f) is not re-verified. The saved C is a messy repair-rule rewrite with undefined symbols (D_80256DD0, D_80256DC0, D_80256DE0 declared but the machine draft errored on them). Next step: write a clean C from get_assembly: call func_802011D0(D_80252030) first, then a loop storing 0xFF bytes at a0+1..3 and v1-3..-1 with a0+=4, v1+=4, ending when a0 reaches D_80256DE0; compile_and_diff it.",
   "by": "api-claude-haiku-5-5-20",
@@ -35447,14 +35373,6 @@
   "created_at": 1796806178.662668,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "alSeqpSetVol",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The saved candidate's header comment and source lead reference another game's project (PENNY RACERS); I did not build on it, since a match must come from our own C. Provenance should be reviewed before anyone uses that C. Prior notes: ido-7.1 -O3 profile scored 21 on it, so only the profile lead is usable. Next step: write fresh C from the target asm (sequence player event post, struct on stack with a1 spilled to caller home 0x2c) without the external lead.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806185.96492,
-  "score_before": 119,
-  "score_after": 119
  },
  {
   "function": "func_802021EC",
@@ -43129,14 +43047,6 @@
   "score_after": 25
  },
  {
-  "function": "alSeqpSetVol",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (stopping for capacity). The saved C header comment cites another game's project (PENNY RACERS) as a source lead; I did not build on it and the provenance should be reviewed before reuse. Under this project the best is 119. Next step: write a fresh C from the target assembly, not from the saved lead.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828045.96102,
-  "score_before": 119,
-  "score_after": 119
- },
- {
   "function": "func_80238AA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (stopping for capacity). Saved best 450 (rev a6fdc485923a27bc6f55); the ido-7.1 -O3 profile scores 335 on the same C. Persistent diffs: target copies arg1 into a temp (move $t4,$a1) and does the b5 store last; ours stores sb $a1 directly and spills arg0. Next step: copy arg1 into a local s32 first, then store b5 from that local after the other fields.",
   "by": "api-claude-haiku-5-5-20",
@@ -45771,14 +45681,6 @@
   "score_after": 25
  },
  {
-  "function": "alSeqpSetVol",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. I did not build on the saved C: its header cites another game's project as a source lead, so its provenance should be reviewed before anyone reuses it. Next step: write fresh C from this game's target assembly alone (a 60-byte function that builds a 6-byte event on the stack and calls alEvtqPostEvent with seqp+0x48), without the saved lead.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834698.143357,
-  "score_before": 119,
-  "score_after": 119
- },
- {
   "function": "func_80238AA0",
   "text": "Not matched. Key finding: Evt struct field order was wrong in the saved C. Target stores 0xFF (b0) at struct offset 8 and 0x51 (b1) at offset 9, so the struct must be s16 type; u8 pad[6]; u8 b0; u8 b1; u8 pad2; u8 b3; u8 b4; u8 b5 (b1/b0 swapped vs saved C). With that fix, ido-7.1 -O2 scores 455 (saved best 450 is from the wrong struct). Under -O3 -mips2 -G 0 (same flags otherwise), the fixed struct scores 340 with the same frame size (0x28 target, ours 0x30 from the a0 spill, which -O3 does not produce). Remaining diff: target does `move $t4,$a1` then stores b5 last (after b3/b4 stores); ours stores b5 first from $a1. Tried at O2: arg1 copied into s32 t and b5 stored last (469, frame 0x30); u8 t5 copy (459); arg0 side-effect variants (no change). Under O3: s32 t copy with b5 last gives 344 (frame 0x30 still). Next step: under -O3, find a source shape that makes b5 store last without a0 spill (e.g. compute the arg0+0x48 pointer after the stores, or use arg1 & 0xFF as the b5 value).",
   "by": "api-claude-haiku-5-5-20",
@@ -47971,15 +47873,6 @@
   "created_at": 1796839355.159744,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "alSeqpSetVol",
-  "text": "Fresh C from target asm (did not use the PENNY RACERS lead). Target: frame 0x28, sw ra 0x14, sw a1 0x2C (vol homed as s32 in caller area), t6=a1, t7=0xA, sh t7 at 0x18 (type), sh t6 at 0x1C (arg), a1=sp+0x18, a0+=0x48, a2=0, jal alEvtqPostEvent. Results: struct {s16 type; s16 pad; s16 arg} with (s32 seqp, s32 vol) -> frame 0x20, 128; (s32, s16 vol) with s32 pad[2] -> frame 0x28 but a0 spilled to 0x28 and extra sw ra, 131; reordering assignments -> 130; (s32, s32) with pad -> 316. Remaining: the target homes vol but not seqp, which I could not reproduce with pad arrays. Next step: try a struct that is 0x8 bytes with padding (e.g. s32 pad0 and struct at offset 8) or a union so that frame is 0x28 without a0 spill; tried removing pad only gives 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839386.0475829,
-  "score_before": 119,
-  "score_after": 119,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:4963ef614f683ba4384602a76adf1575ef34a8f2546ddd847a84bdfe4ea32f86"
  },
  {
   "function": "func_80200144",
@@ -82532,15 +82425,6 @@
   "score_after": 25
  },
  {
-  "function": "alSeqpSetVol",
-  "text": "Best fresh C: score 126 at revision 7475eac6346c9a0df052 (void alSeqpSetVol(s32 seqp, s32 vol) { s32 pad[2]; s16 evt[3]; evt[0]=0xA; evt[2]=vol; alEvtqPostEvent(seqp+0x48, evt, 0); }). Target: frame 0x28, sw ra 0x14, sw a1 at 0x2C (vol homed in caller arg slot), move t6=a1, t7=0xA, sh t7 at 0x18, sh t6 at 0x1C. Ours spills a0 to 0x28 instead and loads 0xA into t6. Tried: s16 vol param (130/128), s32 pad[3], pad ordering, (s16) cast, reversed store order, extra vol=0 use: none beat 126. Next step: find a C shape that makes IDO home the second arg (vol) but not seqp, e.g. vol used after the call or copied into a second local before the struct stores. The saved C's provenance cites another game's project, so it was not reused.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075045.0758321,
-  "score_before": 119,
-  "score_after": 119,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:4963ef614f683ba4384602a76adf1575ef34a8f2546ddd847a84bdfe4ea32f86"
- },
- {
   "function": "func_80238AA0",
   "text": "Best stays saved 165 (rev b62a612b95a05e704b45). Target: frame 0x28, sw ra 0x14, no arg spill; struct Evt at sp+0x18 (type 0x18, b0 0x20, b1 0x21, b3 0x23, b4 0x24, b5 0x25 from a `move t4,a1`, stored last). Ours with 3-arg prototype alEvtqPostEvent(void*,s32) style and arg0+0x48 inline: 465 (spurious sw a0,0x28 spill, andi/sra register swaps). Re-ordering b5 first: 385; arg0 += 0x48 before call: 375 (worse). Not resolved. Next step: keep the saved 4-arg prototype path and test whether the extra 'sw a0' spill disappears if arg0 is declared s32 and the struct is filled via a u8 *p = (u8*)&e pointer, to break the aliasing that forces the home store.",
   "by": "api-claude-haiku-5-5-20",
@@ -87448,14 +87332,6 @@
   "score_after": 25
  },
  {
-  "function": "alSeqpSetVol",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used; no compile this claim. Saved best 119 stays (126 in an older note). Do not use the outside-project 'PENNY RACERS' lead in the handoff; it is not this project's source. Next step, from this project's own target: under ido-7.1 -O3 (the closer 21 profile), try_compiler the 'seqp_in' copy version, then keep vol as s32 and the struct with 0xA stored first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082827.665896,
-  "score_before": 119,
-  "score_after": 119
- },
- {
   "function": "func_80238AA0",
   "text": "No match. Tried this session: clean 3-arg form alEvtqPostEvent(arg0+0x48,&e,0) with stores in target order (type, b0, b1, b3, b4, b5 last): 465, with a spurious sw a0,0x28 spill and no sw ra at 0x14 in the right place. Dropping the b5 store: 375 worse; adding an unused s32 temp: 385 variant; arg0+=0x48 before the call: 375. Saved best stays 165 (rev b62a612b95a05e704b45). Next step: the target's `move $t4,$a1` suggests arg1 is copied into a fresh register before the b5 store; try a local `s32 v = arg1;` that is used only for the b5 store (not an unused temp) while keeping arg0 untouched until the call.",
   "by": "api-claude-haiku-5-5-20",
@@ -87924,14 +87800,6 @@
   "created_at": 1797083769.09662,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "alSeqpSetVol",
-  "text": "Session budget nearly used. Current profile best stays 119 (rechecked). Target frame is 0x28 with sw ra 0x14 and sw a1 at 0x2c (vol homed in caller arg slot), then move t6=a1, t7=0xA, sh t7 at 0x18, sh t6 at 0x1c. Our C gets frame 0x30 and spills a1 to 0x34 when seqp is copied to a local; the seqp_in copy version is worse. Under -O3 the plain 2-arg C scores 216 (missing sw a1 / move t6). Variants that reorder the two stores or copy vol into a local had compile errors (my mistake: seqp undefined), so they were not really judged. Next step: a clean variant with the seqp_in copy removed and only the pad[2] + volEvt locals, try s32 pad[2] swapped with an s16 array of 3 (evt[3]) under -O2 to get frame 0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083788.1053061,
-  "score_before": 119,
-  "score_after": 119
  },
  {
   "function": "func_80238AA0",
@@ -91849,14 +91717,6 @@
   "created_at": 1797103890.280125,
   "score_before": 2,
   "score_after": 1530
- },
- {
-  "function": "alSeqpSetVol",
-  "text": "Profile probe: this saved C scores 21 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 41 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797103892.159036,
-  "score_before": 41,
-  "score_after": 21
  },
  {
   "function": "func_8031C9C8",
@@ -100108,5 +99968,163 @@
   "created_at": 1797089247.597093,
   "score_before": 35,
   "score_after": 35
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "Not matched. Best 131 (pad[2] declared before volEvt, s16 vol, on base 52eddacec99a9c4f9fb0; revision 87fbaeaa1b5890526699). Target frame: addiu sp,-0x28; sw ra,0x14; sw a1,0x2c (a1 spilled to home slot, a0 NOT spilled); struct at 0x18 (type) and 0x1c (arg); pad presumably 0x20-0x27; alEvtqPostEvent(a0+0x48, &volEvt, 0). Candidates always spill a0 to 0x28 and miss the a1 spill; s32 vol param gives 317 (worse). Removing pad, adding dummy sp28 local, casting seqp, and (s16) cast all worse (132-141). The PENNY RACERS same-name source lead in the tool output is from another game and was not used. Next step: find what makes IDO spill a1 (the vol param) instead of a0 \u2014 e.g. a parameter used after a call or a different arg order/type such as seqp as a struct pointer with field at 0x48 (guess_struct) rather than s32 arithmetic.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796611011.3891368,
+  "score_before": 132,
+  "score_after": 131,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:4963ef614f683ba4384602a76adf1575ef34a8f2546ddd847a84bdfe4ea32f86"
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "Compiler detection: alSeqpSetVol's saved C scores 20 under ido-5.3 -O3 -mips2 -Wab,-r4300_mul -non_shared -G 0, 131 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1796611299.042133,
+  "score_before": 131,
+  "score_after": 20
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "Profile probe: this saved C scores 21 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 131 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796611311.240435,
+  "score_before": 131,
+  "score_after": 21
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "Compiler detection: alSeqpSetVol's saved C scores 20 under ido-5.3 -O3 -mips2 -Wab,-r4300_mul -non_shared -G 0, 131 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1796611299.042133,
+  "score_before": 131,
+  "score_after": 20
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "Profile probe: this saved C scores 21 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 131 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796611311.240435,
+  "score_before": 131,
+  "score_after": 21
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "Profile probe: this saved C scores 21 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 119 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796669743.994924,
+  "score_before": 119,
+  "score_after": 21
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "Not matched. Best ido-7.1 -O2 candidate bb6da134a46540466939 scores 126: `void alSeqpSetVol(s32 seqp, s32 vol){ s32 pad; SeqpVolEvt volEvt; volEvt.type=0xA; volEvt.arg=vol; alEvtqPostEvent(seqp+0x48,&volEvt,0); }` with struct {s16 type; s16 pad; s16 arg;}. Frame 0x28 and ra slot now match. Remaining diff: target spills a1 (vol) to caller home 0x2c right after sw ra, then move t6,a1; no a0 spill. Tried: s16 vol param (frame 0x20, a0 spill); pad[2] (frame 0x30); pad after volEvt (141); s16 vol with s32 pad (127); u16 fields, (s16) cast, extra local copy (no change or worse). Next step: find a source shape that makes IDO home vol (a1) to 0x2c while keeping a0 unspilled, e.g. a local s16 copy of vol used after the volEvt.type store, or the target's 0x20 slot holding a second local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796685670.993567,
+  "score_before": 119,
+  "score_after": 119,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:4963ef614f683ba4384602a76adf1575ef34a8f2546ddd847a84bdfe4ea32f86"
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further. Saved best 119 (historical) / 126 (current) stands. Proposed set_aside_sdk for user review: libaudio-style sequence player wrapper. Remaining diff: target spills a1 (vol) to caller home 0x2c before the struct build.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796779223.2140522,
+  "score_before": 119,
+  "score_after": 119
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The saved C carries a same-name source lead from another game's project (PENNY RACERS). I did not use it, since a match must come from our own C. Under this project the best is 119 (126 current); the ido-7.1 -O3 profile score 21 is from the earlier trial. Remaining diff per prior notes: target spills a1 (vol) to the caller home 0x2c after sw ra. Next step: a reviewer should decide the set_aside_sdk proposal for this libaudio wrapper before more compiles.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805269.035018,
+  "score_before": 119,
+  "score_after": 119
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The saved candidate's header comment and source lead reference another game's project (PENNY RACERS); I did not build on it, since a match must come from our own C. Provenance should be reviewed before anyone uses that C. Prior notes: ido-7.1 -O3 profile scored 21 on it, so only the profile lead is usable. Next step: write fresh C from the target asm (sequence player event post, struct on stack with a1 spilled to caller home 0x2c) without the external lead.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806185.96492,
+  "score_before": 119,
+  "score_after": 119
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (stopping for capacity). The saved C header comment cites another game's project (PENNY RACERS) as a source lead; I did not build on it and the provenance should be reviewed before reuse. Under this project the best is 119. Next step: write a fresh C from the target assembly, not from the saved lead.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828045.96102,
+  "score_before": 119,
+  "score_after": 119
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. I did not build on the saved C: its header cites another game's project as a source lead, so its provenance should be reviewed before anyone reuses it. Next step: write fresh C from this game's target assembly alone (a 60-byte function that builds a 6-byte event on the stack and calls alEvtqPostEvent with seqp+0x48), without the saved lead.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834698.143357,
+  "score_before": 119,
+  "score_after": 119
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "Fresh C from target asm (did not use the PENNY RACERS lead). Target: frame 0x28, sw ra 0x14, sw a1 0x2C (vol homed as s32 in caller area), t6=a1, t7=0xA, sh t7 at 0x18 (type), sh t6 at 0x1C (arg), a1=sp+0x18, a0+=0x48, a2=0, jal alEvtqPostEvent. Results: struct {s16 type; s16 pad; s16 arg} with (s32 seqp, s32 vol) -> frame 0x20, 128; (s32, s16 vol) with s32 pad[2] -> frame 0x28 but a0 spilled to 0x28 and extra sw ra, 131; reordering assignments -> 130; (s32, s32) with pad -> 316. Remaining: the target homes vol but not seqp, which I could not reproduce with pad arrays. Next step: try a struct that is 0x8 bytes with padding (e.g. s32 pad0 and struct at offset 8) or a union so that frame is 0x28 without a0 spill; tried removing pad only gives 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839386.0475829,
+  "score_before": 119,
+  "score_after": 119,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:4963ef614f683ba4384602a76adf1575ef34a8f2546ddd847a84bdfe4ea32f86"
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "Best fresh C: score 126 at revision 7475eac6346c9a0df052 (void alSeqpSetVol(s32 seqp, s32 vol) { s32 pad[2]; s16 evt[3]; evt[0]=0xA; evt[2]=vol; alEvtqPostEvent(seqp+0x48, evt, 0); }). Target: frame 0x28, sw ra 0x14, sw a1 at 0x2C (vol homed in caller arg slot), move t6=a1, t7=0xA, sh t7 at 0x18, sh t6 at 0x1C. Ours spills a0 to 0x28 instead and loads 0xA into t6. Tried: s16 vol param (130/128), s32 pad[3], pad ordering, (s16) cast, reversed store order, extra vol=0 use: none beat 126. Next step: find a C shape that makes IDO home the second arg (vol) but not seqp, e.g. vol used after the call or copied into a second local before the struct stores. The saved C's provenance cites another game's project, so it was not reused.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075045.0758321,
+  "score_before": 119,
+  "score_after": 119,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:4963ef614f683ba4384602a76adf1575ef34a8f2546ddd847a84bdfe4ea32f86"
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used; no compile this claim. Saved best 119 stays (126 in an older note). Do not use the outside-project 'PENNY RACERS' lead in the handoff; it is not this project's source. Next step, from this project's own target: under ido-7.1 -O3 (the closer 21 profile), try_compiler the 'seqp_in' copy version, then keep vol as s32 and the struct with 0xA stored first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082827.665896,
+  "score_before": 119,
+  "score_after": 119
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "Session budget nearly used. Current profile best stays 119 (rechecked). Target frame is 0x28 with sw ra 0x14 and sw a1 at 0x2c (vol homed in caller arg slot), then move t6=a1, t7=0xA, sh t7 at 0x18, sh t6 at 0x1c. Our C gets frame 0x30 and spills a1 to 0x34 when seqp is copied to a local; the seqp_in copy version is worse. Under -O3 the plain 2-arg C scores 216 (missing sw a1 / move t6). Variants that reorder the two stores or copy vol into a local had compile errors (my mistake: seqp undefined), so they were not really judged. Next step: a clean variant with the seqp_in copy removed and only the pad[2] + volEvt locals, try s32 pad[2] swapped with an s16 array of 3 (evt[3]) under -O2 to get frame 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083788.1053061,
+  "score_before": 119,
+  "score_after": 119
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "Profile probe: this saved C scores 21 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 41 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797103892.159036,
+  "score_before": 41,
+  "score_after": 21
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "Still unmatched after 4 more compiles (no better than 126). The earlier best C (s16 evt[4] with s32 pad[2], evt[0]=0xA, evt[2]=vol, vol as s32) under ido-7.1 -O3 scores 216, so that profile is wrong too. The target keeps vol in a1, spills it to 0x2c (caller home) and copies it to t6 before storing 0xA; none of my variants reproduce that. Next step: try an explicit `s32 t = vol;` copy placed before the 0xA store with the pad[2] frame, or leave it for a fresh agent.",
+  "by": "claude-haiku-61",
+  "created_at": 1797188363.081162,
+  "score_before": 41,
+  "score_after": 41,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:4963ef614f683ba4384602a76adf1575ef34a8f2546ddd847a84bdfe4ea32f86"
+ },
+ {
+  "function": "alSeqpSetVol",
+  "text": "ido-7.1 -O3 try_compiler: s16 vol with struct {type,pad,arg} and pad[2], arg stored before type (score 21 best, 98.6%); s32 vol with temp copy (219); s32 vol with arg-before-type (407); s16 vol with pad[1] under the function's own profile (131, frame 0x20 vs target 0x28 wrong).\nBest measured is 21 under -O3 (not the function's own profile); under the own profile the saved best 41 remains. Target frame 0x28 with a1 spilled to 0x2c, t6=a1 copied before 0xA is loaded into t7, type stored at 0x18, arg at 0x1c.",
+  "by": "claude-haiku-60",
+  "created_at": 1797196010.0670679,
+  "score_before": 41,
+  "score_after": 41,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:4963ef614f683ba4384602a76adf1575ef34a8f2546ddd847a84bdfe4ea32f86"
  }
 ]
