@@ -4511,15 +4511,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fc491740081b5a057dc4880d46a87e700ca561957cad3000706a4de56f38d0af"
  },
  {
-  "function": "func_80312E24",
-  "text": "Small-model attempt at func_80312E24: 12 tries.\n  best 120 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 120 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 120 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 330 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 12147 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStart: saved C (180). Win: the do/while loop rewritten as for (var_s1 = 0, var_s0 = var_s2; var_s1 != 0x32; ...), 180 -> 120. Left: move $s2,$a0 sits in the bnez delay slot instead of the prologue (sdc1 $f20 takes the slot), and addiu $s4 comes after the loop-init moves. Tried and worse: loop init swapped (190), for-init swapped (130), early-return shape (775), field re-read in the compare (225), address held in a local (120, scaffolding), var_s2 init at declaration (120), if on var_s2 (120), u32 counter (120), s8 pointer (120), u8 cast in compare (120).",
-  "by": "manual-836e71fa71194c71",
-  "created_at": 1796599570.506298,
-  "score_before": 180,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
- },
- {
   "function": "func_8029F9FC",
   "text": "Target: f32 args a1,a2 in regs, a3 and the rest on stack (lwc1 0x10/0x14/0x18(sp)). Stores: (s16)trunc(arg1*255)->0x160, trunc(arg2*255)->0x162, trunc(arg3*255)->0x164, constant c=trunc(1.0f*255) -> 0x166 and 0xFC, arg4->0xF6, arg5->0xF8, arg6->0xFA, 1 -> 0x10A. Key issue: the target computes 1.0f*255.0f at RUNTIME (lui 0x3F80 / mtc1 / mul.s with fv0=255). Plain (s32)(1.0f*255.0f) and a local f32 one=1.0f both get constant-folded to 255, so no mul.s appears (scores 1725/1740). Saved best 716 (old source) is better; not recovered. Next step: find a form IDO will not fold (e.g. a 1.0f value passed through a helper or an f32 local that is reassigned in a branch), keeping the 255.0f multiplier in the store expressions.",
   "by": "api-claude-haiku-5-5-20",
@@ -14806,14 +14797,6 @@
   "score_after": 5
  },
  {
-  "function": "func_80312E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session allowance nearly used). Prior best 120 (ido-7.1 -O2 -mips2). Next step: start from the saved best rather than the m2c draft; the draft's `var_s2 == (void *)-0x550` test is wrong and should be the allocation-failure check on the 0x550 field. Try the order of the three flag stores (0x3F8, 0x548, 0x549) and the 0x32 loop with `s0 += 4` against the 'Recover the order of one group' objective.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796669484.5385249,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_802CCD30",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session allowance nearly used). Prior best 150 (ido-7.1 -O2 -mips2). Draft is a switch on arg0+0x1B with cases 0..2 and irregular jump table; its D_8032AA84 handling is wrong (it is a byte array, not a pointer). Next step: start from the saved best, not this draft; a sibling function func_802CCE48 (same unit, same shape) has a 4-case switch that may share the dispatch form.",
   "by": "api-claude-haiku-5-5-20",
@@ -18004,14 +17987,6 @@
   "created_at": 1796690567.099026,
   "score_before": 882,
   "score_after": 882
- },
- {
-  "function": "func_80312E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session; ending for session allowance. Saved best 120 (ido-7.1) stays. Next step: start from the saved best, not the m2c draft (its `var_s2 == (void *)-0x550` test is wrong; it should be the allocation-failure check on the 0x550 field), then try the order of the three flag stores (0x3F8, 0x548, 0x549).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796690570.61708,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_8031A38C",
@@ -21232,15 +21207,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f78704754dcbb991d832ca58f0beb3e6d8bcac2261f5e848369eb36568b7fd0f"
  },
  {
-  "function": "func_80312E24",
-  "text": "Still 120 (3 reordered rows, near match). Saved C is the m2c draft with the var_s2 == -0x550 check, which is correct (target s3=-0x550). Judged today: flag-store reorders (0x3F8/0x548/0x549) give 180/200/180, worse; local repairs (do-while wraps, s32 prototypes) all 120. Remaining diff is prologue: target puts `move $s2,$a0` after `sw $s2,0x30` and sdc1 $f20 (0x18) sits in the bnez delay slot; candidate has sdc1 $f20 before the branch and move later. Next step: try moving the 1.5f/5.0f float-constant mtc1 (lui 0x40A0 -> fs0, lui 0x3FC0 -> fs1) to after the SystemHeap_Malloc null-check, or declare the 5.0f constant as a local f32 inside the loop, to push the fs0 spill into the branch delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796698302.587306,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
- },
- {
   "function": "func_8031A38C",
   "text": "Not matched. Saved best 2695 (historical). This session: the s16-return rewrite (declaring the return type s16 with literal returns) scored 4240, worse than the saved best; a `(s16) 0` return change had no effect. The target materialises each s16 return as `sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero` (shared through t4), and the `arg1 & 0xFF` prologue is `andi $t6` then `beqz $t6`, so the arg1 test needs a temp. Next step: keep the saved best (2695) and try a single shared s16 local `ret` assigned on every path and returned once, so the sll/sra/or chain is emitted once per return site; the `-2`/`-1` status stores are `addiu` then `sh` into 0x68.",
   "by": "api-claude-haiku-5-5-20",
@@ -22016,15 +21982,6 @@
   "score_before": 892,
   "score_after": 892,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f78704754dcbb991d832ca58f0beb3e6d8bcac2261f5e848369eb36568b7fd0f"
- },
- {
-  "function": "func_80312E24",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 120 (98.5%). Only diff: target copies arg0 to s2 (`or $s2,$a0`) right after `sw $s2,0x30`, before sw ra; ours puts move $s2,$a0 in the bnez delay slot and sdc1 $f20 before it. Tried: separate if(var_s2==NULL){alloc} form (430, extra beql); `if ((var_s2 != NULL) || ((var_s2 = alloc) != NULL))` (120, best, rev 7ed67dce9f5698904e7c); `if (((var_s2 = arg0) != NULL) || ...)` and dropping temp_v0 (120, no change); try_local_repairs families (no change). Next step: find a source form that makes IDO hoist the s2 copy above the prologue saves, e.g. use arg0 directly in the condition/first call, or declare var_s2 as u8* assigned from arg0 in the loop initializer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767241.6011698,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
  },
  {
   "function": "func_8031A38C",
@@ -25449,14 +25406,6 @@
   "created_at": 1796782154.758291,
   "score_before": 882,
   "score_after": 882
- },
- {
-  "function": "func_80312E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Saved best scores 120 (98.5%, rev c7b9989bb66f). Only remaining diff is the prologue: target does `move $s2,$a0` right after `sw $s2,0x30` and before sw ra; ours puts the move in the bnez delay slot and sdc1 $f20 earlier. The ||-form with SystemHeap_Malloc scored 120 too. Next step: try writing the NULL check as an explicit if with var_s2 = arg0 assigned before the call sequence, or move func_803085E8 call before the arg copy, and judge the sw/move order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782160.400092,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_8031A38C",
@@ -32931,15 +32880,6 @@
   "score_after": 882
  },
  {
-  "function": "func_80312E24",
-  "text": "Saved best 120 (rev c7b9989bb66f533815d6, 98.5%) stays. This session: replacing the ||-form with a ternary (var_s2 = arg0 != NULL ? arg0 : temp_v0) scored 792 (worse; frame becomes 0x60 with a spill at 0x54). Remaining diff is the prologue: target does sw $s2,0x30 then move $s2,$a0 before sw ra; ours puts the move in the bnez delay slot. Next step: from c7b9989bb66f533815d6, try a single 'var_s2 = arg0;' placed before the if (not inside) with the ||-form that assigns temp_v0 to var_s2 only in the second branch, or try_local_repairs spill_normalization on the 120 candidate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807411.171822,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
- },
- {
   "function": "func_80208260",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best 1617 (rev 84bda2d281199240f754) stands; the current candidate shown is messy (do/while and dummy_label clutter). Next step: from 84bda2d281199240f754, rewrite as clean C without do/while/dummy_label, keep frame 0x50, then compare sp4C/sp2C/sp28 stack homes against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -33322,14 +33262,6 @@
   "created_at": 1796808434.89918,
   "score_before": 882,
   "score_after": 882
- },
- {
-  "function": "func_80312E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Saved best 120 (rev c7b9989bb66f533815d6, 98.5%) stays. Remaining diff is the prologue: the target does `move $s2,$a0` right after `sw $s2,0x30` and before `sw ra`, while the candidate puts the move in the bnez delay slot and saves $f20 earlier. Next step: from c7b9989bb66f533815d6, split the entry test so var_s2 = arg0 is written in its own statement before the `if`, and check the prologue order with one compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808443.6482759,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_8031A38C",
@@ -40128,14 +40060,6 @@
   "score_after": 882
  },
  {
-  "function": "func_80312E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session context nearly used). Saved best 120 (rev c7b9989bb66f533815d6, 98.5%) stays. Remaining diff is the prologue: the target does sw $s2,0x30 then move $s2,$a0 before sw ra; the candidate puts the move in the bnez delay slot. Ternary form scored 792 (worse). Next step: from c7b9989bb66f533815d6, try splitting the initial var_s2 = arg0 assignment so the move is emitted before the call setup, one patch at a time.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796829855.0427399,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_8031A38C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session context nearly used). Best measured remains 4010 at rev 0ca3fc12f8e947f685d6 (s16 return type). Target materialises each s16 return via sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero with a shared t4 for literal 0/1 returns; -2/-1 status stores precede a shared return. Next step: from 0ca3fc12f8e947f685d6, make the return type s16 and write the status returns through a single shared return variable so IDO emits the shared t4 sign-extension sequence; one patch at a time.",
   "by": "api-claude-haiku-5-5-20",
@@ -42269,14 +42193,6 @@
   "score_after": 882
  },
  {
-  "function": "func_80312E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context budget nearly used, so no compile. Saved best 120 (rev c7b9989bb66f533815d6, about 98.5%) remains the start. Remaining diff is the prologue: target does sw $s2,0x30 then move $s2,$a0 before sw ra; candidate puts the move in the bnez delay slot and saves $f20 earlier. Next step: from c7b9989bb66f533815d6, try splitting the if-condition so arg0 is copied to var_s2 in a separate statement before the null test (no ternary; ternary scored 792).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835986.83972,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_8031A38C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context budget nearly used, so no compile. Start from the saved best (rev 0ca3fc12f8e947f685d6, score 4010, s16 return type), not the current draft 2a37599abf2fc944be49 (worse). Target materialises each s16 return via sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero with a shared t4 for the literal 0/1 returns; -2/-1 status stores precede a shared return. Next step: from 0ca3fc12f8e947f685d6, make the -2/-1 status stores fall into one shared return block.",
   "by": "api-claude-haiku-5-5-20",
@@ -44128,14 +44044,6 @@
   "created_at": 1796840144.837572,
   "score_before": 882,
   "score_after": 882
- },
- {
-  "function": "func_80312E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 120 (rev c7b9989bb66f533815d6, ~98.5%). Remaining diff is the prologue: target does sw $s2,0x30 then `or $s2,$a0,$zero` before sw $ra; candidate places the move in the bnez delay slot and saves $f20 earlier. This session: var_s2 renamed-compare variant and an extra unused void* local both stayed at 120; branch_orientation flip scored 1180 (worse). Untried: forcing the copy to be an early statement (e.g. separate `s32 *tmp = arg0` before the if, or making var_s2 the only use of arg0), and restructuring the for-loop so the loop counter is not compared to 0x32 with the -0x550 test first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840162.693006,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_8031A38C",
@@ -75538,15 +75446,6 @@
   "score_after": 797
  },
  {
-  "function": "func_80312E24",
-  "text": "Still 120 (98.5%) after renaming arg0 to var_s2 in the null-check condition (rev a80da73bfd7e954e196d, also 120). Remaining diff is prologue order: target does `move $s2,$a0` before `sdc1 $f20`/`bnez`, candidate puts the move after the sdc1 and in the bnez delay slot. Prior sessions: 23 local repair trials and 12 explicit patches all at best 120. Next step: try an explicit split like `var_s2 = arg0; if (var_s2 == NULL) { var_s2 = SystemHeap_Malloc(0x61C); if (var_s2 == NULL) goto ret; }` with a goto-style return, to force the move before the branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075969.725746,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
- },
- {
   "function": "func_8031A38C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: out of working budget, no compile. Start from saved best (rev 0ca3fc12f8e947f685d6, score 4010 per prior notes, or 2695 in another record), not the current draft 2a37599 which fails to compile (undefined D_8032BCD4; needs extern declared in context). Target materialises each s16 return via sll/sra/or with a shared zero temp. Next step: declare extern f32 D_8032BCD4 in the header, then compile the direct-return variant.",
   "by": "api-claude-haiku-5-5-20",
@@ -80191,14 +80090,6 @@
   "score_after": 797
  },
  {
-  "function": "func_80312E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Saved best 120 (rev c7b9989bb66f533815d6, ~98.5%). Remaining diff is the prologue: target does sw $s2,0x30 then or $s2,$a0,$zero before sw $ra; candidate puts the move in the bnez delay slot and saves $f20 earlier. Next step: split the pointer copy into a standalone statement before the null test (var_s2 = arg0; if (var_s2 == NULL) { var_s2 = SystemHeap_Malloc(0x61C); }) so the move is scheduled before the saves.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084474.109644,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_8031A38C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Start from saved best (rev 0ca3fc12f8e947f685d6, score 2695 or 4010 in another record), not the current draft 2a37599, which fails to compile because D_8032BCD4 is undeclared in the header. The s16 return values must be materialised with sll/sra/or; the direct-return form scored 3950 (rev 814ed6f24e49d848345a). Next step: keep the saved best and try a single shared return with an s32 temp, checking the sll/sra pair against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -80623,15 +80514,6 @@
   "score_before": 797,
   "score_after": 797,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f78704754dcbb991d832ca58f0beb3e6d8bcac2261f5e848369eb36568b7fd0f"
- },
- {
-  "function": "func_80312E24",
-  "text": "Still 120 (98.5%) on the saved best. This session: the var_s2-only condition (rev a80da73bfd7e954e196d) is also 120. An explicit nested null-check form (rev c0f87c03db5633f6ab7a) scored 630, worse: it emits beqz/b .L12c and a different epilogue. Remaining diff is prologue order: target does move $s2,$a0 before sdc1 $f20 and the bnez; candidate puts the move after the sdc1 and in the bnez delay slot. Next step: keep the logical-OR form and try moving the sdc1 of the float temporary earlier (e.g. declare the f32 temp before var_s2 assignment) or try_local_repairs with structured_backedge/guard_forward_jump on a80da73bfd7e954e196d.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085437.855911,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
  },
  {
   "function": "func_8031A38C",
@@ -100923,5 +100805,141 @@
   "created_at": 1797041226.0578282,
   "score_before": 1324,
   "score_after": 1324
+ },
+ {
+  "function": "func_80312E24",
+  "text": "Small-model attempt at func_80312E24: 12 tries.\n  best 120 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 120 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 120 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 330 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 12147 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nStart: saved C (180). Win: the do/while loop rewritten as for (var_s1 = 0, var_s0 = var_s2; var_s1 != 0x32; ...), 180 -> 120. Left: move $s2,$a0 sits in the bnez delay slot instead of the prologue (sdc1 $f20 takes the slot), and addiu $s4 comes after the loop-init moves. Tried and worse: loop init swapped (190), for-init swapped (130), early-return shape (775), field re-read in the compare (225), address held in a local (120, scaffolding), var_s2 init at declaration (120), if on var_s2 (120), u32 counter (120), s8 pointer (120), u8 cast in compare (120).",
+  "by": "manual-836e71fa71194c71",
+  "created_at": 1796599570.506298,
+  "score_before": 180,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
+ },
+ {
+  "function": "func_80312E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session allowance nearly used). Prior best 120 (ido-7.1 -O2 -mips2). Next step: start from the saved best rather than the m2c draft; the draft's `var_s2 == (void *)-0x550` test is wrong and should be the allocation-failure check on the 0x550 field. Try the order of the three flag stores (0x3F8, 0x548, 0x549) and the 0x32 loop with `s0 += 4` against the 'Recover the order of one group' objective.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796669484.5385249,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80312E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session; ending for session allowance. Saved best 120 (ido-7.1) stays. Next step: start from the saved best, not the m2c draft (its `var_s2 == (void *)-0x550` test is wrong; it should be the allocation-failure check on the 0x550 field), then try the order of the three flag stores (0x3F8, 0x548, 0x549).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690570.61708,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80312E24",
+  "text": "Still 120 (3 reordered rows, near match). Saved C is the m2c draft with the var_s2 == -0x550 check, which is correct (target s3=-0x550). Judged today: flag-store reorders (0x3F8/0x548/0x549) give 180/200/180, worse; local repairs (do-while wraps, s32 prototypes) all 120. Remaining diff is prologue: target puts `move $s2,$a0` after `sw $s2,0x30` and sdc1 $f20 (0x18) sits in the bnez delay slot; candidate has sdc1 $f20 before the branch and move later. Next step: try moving the 1.5f/5.0f float-constant mtc1 (lui 0x40A0 -> fs0, lui 0x3FC0 -> fs1) to after the SystemHeap_Malloc null-check, or declare the 5.0f constant as a local f32 inside the loop, to push the fs0 spill into the branch delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796698302.587306,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
+ },
+ {
+  "function": "func_80312E24",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 120 (98.5%). Only diff: target copies arg0 to s2 (`or $s2,$a0`) right after `sw $s2,0x30`, before sw ra; ours puts move $s2,$a0 in the bnez delay slot and sdc1 $f20 before it. Tried: separate if(var_s2==NULL){alloc} form (430, extra beql); `if ((var_s2 != NULL) || ((var_s2 = alloc) != NULL))` (120, best, rev 7ed67dce9f5698904e7c); `if (((var_s2 = arg0) != NULL) || ...)` and dropping temp_v0 (120, no change); try_local_repairs families (no change). Next step: find a source form that makes IDO hoist the s2 copy above the prologue saves, e.g. use arg0 directly in the condition/first call, or declare var_s2 as u8* assigned from arg0 in the loop initializer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767241.6011698,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
+ },
+ {
+  "function": "func_80312E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Saved best scores 120 (98.5%, rev c7b9989bb66f). Only remaining diff is the prologue: target does `move $s2,$a0` right after `sw $s2,0x30` and before sw ra; ours puts the move in the bnez delay slot and sdc1 $f20 earlier. The ||-form with SystemHeap_Malloc scored 120 too. Next step: try writing the NULL check as an explicit if with var_s2 = arg0 assigned before the call sequence, or move func_803085E8 call before the arg copy, and judge the sw/move order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782160.400092,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80312E24",
+  "text": "Saved best 120 (rev c7b9989bb66f533815d6, 98.5%) stays. This session: replacing the ||-form with a ternary (var_s2 = arg0 != NULL ? arg0 : temp_v0) scored 792 (worse; frame becomes 0x60 with a spill at 0x54). Remaining diff is the prologue: target does sw $s2,0x30 then move $s2,$a0 before sw ra; ours puts the move in the bnez delay slot. Next step: from c7b9989bb66f533815d6, try a single 'var_s2 = arg0;' placed before the if (not inside) with the ||-form that assigns temp_v0 to var_s2 only in the second branch, or try_local_repairs spill_normalization on the 120 candidate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807411.171822,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
+ },
+ {
+  "function": "func_80312E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Saved best 120 (rev c7b9989bb66f533815d6, 98.5%) stays. Remaining diff is the prologue: the target does `move $s2,$a0` right after `sw $s2,0x30` and before `sw ra`, while the candidate puts the move in the bnez delay slot and saves $f20 earlier. Next step: from c7b9989bb66f533815d6, split the entry test so var_s2 = arg0 is written in its own statement before the `if`, and check the prologue order with one compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808443.6482759,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80312E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session context nearly used). Saved best 120 (rev c7b9989bb66f533815d6, 98.5%) stays. Remaining diff is the prologue: the target does sw $s2,0x30 then move $s2,$a0 before sw ra; the candidate puts the move in the bnez delay slot. Ternary form scored 792 (worse). Next step: from c7b9989bb66f533815d6, try splitting the initial var_s2 = arg0 assignment so the move is emitted before the call setup, one patch at a time.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829855.0427399,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80312E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context budget nearly used, so no compile. Saved best 120 (rev c7b9989bb66f533815d6, about 98.5%) remains the start. Remaining diff is the prologue: target does sw $s2,0x30 then move $s2,$a0 before sw ra; candidate puts the move in the bnez delay slot and saves $f20 earlier. Next step: from c7b9989bb66f533815d6, try splitting the if-condition so arg0 is copied to var_s2 in a separate statement before the null test (no ternary; ternary scored 792).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835986.83972,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80312E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 120 (rev c7b9989bb66f533815d6, ~98.5%). Remaining diff is the prologue: target does sw $s2,0x30 then `or $s2,$a0,$zero` before sw $ra; candidate places the move in the bnez delay slot and saves $f20 earlier. This session: var_s2 renamed-compare variant and an extra unused void* local both stayed at 120; branch_orientation flip scored 1180 (worse). Untried: forcing the copy to be an early statement (e.g. separate `s32 *tmp = arg0` before the if, or making var_s2 the only use of arg0), and restructuring the for-loop so the loop counter is not compared to 0x32 with the -0x550 test first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840162.693006,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80312E24",
+  "text": "Still 120 (98.5%) after renaming arg0 to var_s2 in the null-check condition (rev a80da73bfd7e954e196d, also 120). Remaining diff is prologue order: target does `move $s2,$a0` before `sdc1 $f20`/`bnez`, candidate puts the move after the sdc1 and in the bnez delay slot. Prior sessions: 23 local repair trials and 12 explicit patches all at best 120. Next step: try an explicit split like `var_s2 = arg0; if (var_s2 == NULL) { var_s2 = SystemHeap_Malloc(0x61C); if (var_s2 == NULL) goto ret; }` with a goto-style return, to force the move before the branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075969.725746,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
+ },
+ {
+  "function": "func_80312E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Saved best 120 (rev c7b9989bb66f533815d6, ~98.5%). Remaining diff is the prologue: target does sw $s2,0x30 then or $s2,$a0,$zero before sw $ra; candidate puts the move in the bnez delay slot and saves $f20 earlier. Next step: split the pointer copy into a standalone statement before the null test (var_s2 = arg0; if (var_s2 == NULL) { var_s2 = SystemHeap_Malloc(0x61C); }) so the move is scheduled before the saves.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084474.109644,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80312E24",
+  "text": "Still 120 (98.5%) on the saved best. This session: the var_s2-only condition (rev a80da73bfd7e954e196d) is also 120. An explicit nested null-check form (rev c0f87c03db5633f6ab7a) scored 630, worse: it emits beqz/b .L12c and a different epilogue. Remaining diff is prologue order: target does move $s2,$a0 before sdc1 $f20 and the bnez; candidate puts the move after the sdc1 and in the bnez delay slot. Next step: keep the logical-OR form and try moving the sdc1 of the float temporary earlier (e.g. declare the f32 temp before var_s2 assignment) or try_local_repairs with structured_backedge/guard_forward_jump on a80da73bfd7e954e196d.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085437.855911,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
+ },
+ {
+  "function": "func_80312E24",
+  "text": "Stuck at 120 (98.5%) at rev 055e579b826014cee142 (saved best). Tried this session: branch_orientation local repair (1180, worse); `if ((var_s2 != NULL)...` and no-op `var_s2 = var_s2;` (both 120, no change); restructured nested-if version with separate temp_v0 and early return NULL (rev 9a6b80a440972051ffda, 1125, worse: the target keeps the single `||` malloc-fallback shape, and IDO emits extra b/nop). Target prologue: `sw $s2,0x30` precedes `or $s2,$a0,$zero`, and `sdc1 $fs0,0x18` sits in the bnez delay slot; candidate puts the move in the delay slot. Next step: only try a source form that keeps the `||` fallback and varies the float local declaration order (f32 temp_fv1 declared before var_s2) to see whether the prologue store order changes; otherwise leave for a person.",
+  "by": "claude-haiku-61",
+  "created_at": 1797192017.513388,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
+ },
+ {
+  "function": "func_80312E24",
+  "text": "Not matched. Saved best 120 (98.5%, rev c7b9989bb66f533815d6) stands. Compiled a de-m2c'd version with direct pointer field stores (rev e3ac7ba8ecd2d293d531): still 120, same 3 reordered prologue rows. try_local_repairs (6 variants: do-while wrappers, s32 prototypes) also gave 120. The target starts with `move $s2,$a0` before `sdc1 $f20,0x18($sp)`, then `bnez $a0,0x44`; ours emits the sdc1 first and the move in the bnez delay slot. Next step: test whether IDO hoists the move when var_s2 is assigned from arg0 in a separate statement after an unconditional use of arg0; do not add nested-if forms (630).",
+  "by": "claude-haiku-60",
+  "created_at": 1797197730.616405,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
  }
 ]
