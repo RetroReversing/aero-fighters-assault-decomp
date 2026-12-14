@@ -9740,14 +9740,6 @@
   "score_after": 3775
  },
  {
-  "function": "func_80222B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session; released without a compile. The candidate has a syntax error (u8 *temp_v0 declared then used as Gfx/int arithmetic). Structure is a display-list emit: gRawWords into D_80273B90 with 0x03800010 and a pointer-sum word, a second G-command with 4.0f scaled s16 fields masked to 0xFFF (texture/vertex coords, 0xF0 - y), then four s16 copies into D_8027439C..D_802743A2. Next step: rewrite with temp_v0 as s16 *, keep the 4.0f casts, and compare the 0xED000000 word order against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796649081.441417,
-  "score_before": 775,
-  "score_after": 775
- },
- {
   "function": "func_8022B80C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session; released without a compile. Draft is a free-list style loop over 8-byte records at D_80275ED0 indexed by D_80275E78, calling func_80231A24 with D_80254060/D_8025409C and globals D_80275E74/D_80275F7C/D_80275F88. Next step: write a clean version with the loop bounds and the ((x+a-1)&~(a-1)) alignment, then compile.",
   "by": "api-claude-haiku-5-5-20",
@@ -20381,14 +20373,6 @@
   "score_after": 3775
  },
  {
-  "function": "func_80222B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on low effort setting. Saved C has a syntax error (u8 *temp_v0 used as integer arithmetic). Next step: fix the declaration to s32 temp_v0, then compile and diff the display-list emit against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694691.132085,
-  "score_before": 70,
-  "score_after": 70
- },
- {
   "function": "func_8022B80C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on low effort setting. Saved C has undefined symbols (D_80254060, D_80275E74, D_8025409C used as plain names) and a placeholder for(;;) body. Next step: rewrite from asm as a clean free-list loop over 8-byte records at D_80275ED0 (index D_80275E78), with the alignment ((x+a-1)&~(a-1)).",
   "by": "api-claude-haiku-5-5-20",
@@ -28093,14 +28077,6 @@
   "score_before": 3775,
   "score_after": 579,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:459659080644e982d93307586548ed8104378f60896dfca4a7aa20fb713fb5cf"
- },
- {
-  "function": "func_80222B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Saved C has a syntax error (u8 *temp_v0 used as integer arithmetic at the first gRawWords line). Next step: change temp_v0 to s32 (or a plain pointer cast), compile, then diff the display-list emit against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796786868.353961,
-  "score_before": 70,
-  "score_after": 70
  },
  {
   "function": "func_8022B80C",
@@ -37022,14 +36998,6 @@
   "score_after": 579
  },
  {
-  "function": "func_80222B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (allowance nearly used). Saved C has a syntax error (u8 *temp_v0 used in integer arithmetic `(arg0 << 5) + D_80274398`). Next step: declare temp_v0 as s32 (or a char* cast of D_80274398 + (arg0<<5)), drop the do/while(0) and temp_a1 locals, compile once, then diff the display-list emit (0x03800010 word, then 0xED000000 word with the four s16 fields *4.0f) against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796813718.182934,
-  "score_before": 70,
-  "score_after": 70
- },
- {
   "function": "func_8022B80C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (allowance nearly used). Saved C references undefined globals (D_80254060, D_80275E74, D_8025409C) and has a placeholder for(;;) body. Next step: declare the globals with real types (D_80275E74 as s32, D_80254060/D_8025409C as char arrays or s32 values per the asm), rewrite as a clean free-list loop over 8-byte records at D_80275ED0 indexed by D_80275E78 with alignment ((x+a-1)&~(a-1)), then compile once and diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -45859,15 +45827,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:459659080644e982d93307586548ed8104378f60896dfca4a7aa20fb713fb5cf"
  },
  {
-  "function": "func_80222B90",
-  "text": "Saved best is 70 (messy C, do/while, u8* temp_v0 with compile error in the draft, so recover via get_candidate(saved_best)). Clean rewrite (rev c994c56be78ae8cbdebf, 1270) gets the instruction set right: w0=0x03800010, w1=temp_v0+0x80000010, two Gfx stores with 0xED000000 | (s16 h8*4 &0xFFF)<<12 | ((0xF0-hE)*4 &0xFFF), w1 = (hA*4&0xFFF)<<12 | ((0xF0-hC)*4&0xFFF), then 4 sh to D_8027439C/9E/A0/A2. Only register allocation differs: target keeps &D_80273B90 in a3 and the loaded Gfx* in a1 (lw a1,(a3)); ours puts address in a1 and loaded pointer in v1. Tried: pp=&D_80273B90 pointer temp, decl reordering, extern s32 for D_80273B90 (all 1270). Next step: try writing the two loads as `Gfx *temp_a1 = *(Gfx **)&D_80273B90;` or load via a temp declared before temp_v0, or use try_local_repairs(scratch_role_reuse, parameter_carriers).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796838291.97424,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d862833058f9e5afa101fdb552d19c12ae629db725540a1afca7a8604667c8f"
- },
- {
   "function": "func_8022B80C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Saved C is invalid (undeclared globals D_80254060/D_80275E74/D_8025409C, placeholder for(;;) and do/while(0)). Target: loop over 8-byte records at D_80275ED0 indexed from D_80275F7C (s2 = &D_80275F7C, s1 = &D_80275E78, s3 = &D_80275E74, s6 = &D_80254060, s7 = &D_80275ED0), uses arg1 mask (~(arg1-1)) and arg0 size, updates D_80275F88 += arg0 on success; saves s0-s7, fp, ra (frame 0x?). Next step: declare the globals with real types (D_80275E74 as s32, D_80254060 as char[]), rewrite as a clean while loop, compile once, then diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -47842,15 +47801,6 @@
   "created_at": 1796842334.0046132,
   "score_before": 579,
   "score_after": 579
- },
- {
-  "function": "func_80222B90",
-  "text": "Best this session: rev e95cfe28551dd1565075 (score 1260, D_80273B90 declared as GfxW *, `g = D_80273B90++;` form, rec computed first). Structure is right (same 75 insns) but register allocation differs: target keeps &D_80273B90 in $a3 across both pointer loads/stores (lui/addiu a3 then lw a1,(a3)/sw t8,(a3)); candidate reloads into $a2 and the w0/w1 operand order for the second packet differs (target loads rec+8 and rec+0xE first, w1 uses rec+0xA/0xC after). Tried: pointer-to-global `Gfx **pp=&D_80273B90` (1270), reordering rec before pp (1270), s32 global (1270). Saved best 70 is a different, messier source. Next step: try the `gRawWords(D_80273B90++, ...)` macro form with Gfx union typedef and the second packet's w0 expression split into two named temporaries (t_h8 = rec+8 loaded first, t_hE), to flip the operand order of the lh loads.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796842381.58637,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d862833058f9e5afa101fdb552d19c12ae629db725540a1afca7a8604667c8f"
  },
  {
   "function": "func_8022B80C",
@@ -52940,14 +52890,6 @@
   "created_at": 1796854003.90918,
   "score_before": 579,
   "score_after": 579
- },
- {
-  "function": "func_80222B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 70 at rev b6606e7c371a38cc0d60 (checked this claim). Remaining 14 diffs are register-only: target loads field_C into $t3 and field_E into $t9 with 0xF0-hE subu in $t1, ours uses $t8 for field_C. Tried: swapping declaration order of temp_a1/temp_v0 (no change, 70), reordering the D_8027439E/A0/A2 stores (120, 150). Next step: try the D_802743A0 store (field_C) placed before the D_8027439E store while keeping A2 last, or compute the 0xF0 - field_C subtraction as its own s32 local before the w1 build.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854024.194082,
-  "score_before": 70,
-  "score_after": 70
  },
  {
   "function": "func_8022B80C",
@@ -66564,15 +66506,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:459659080644e982d93307586548ed8104378f60896dfca4a7aa20fb713fb5cf"
  },
  {
-  "function": "func_80222B90",
-  "text": "Not matched. Saved best 70 (rev b6606e7c371a) is still the best; the clean rewrite (no do-while, direct gDrawRect* stores from temp_v0 fields) scored 90 at rev cffdd85ab449. Remaining 18 diffs are register-only: target reads field_C into $t3 and field_E into $t9 for the subu, ours uses $t8. Untested next step: from saved best 70, reverse the declaration order of temp_a1/temp_v0 or stage the field_E load before the field_C load so the subu operand register matches.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797008884.825675,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d862833058f9e5afa101fdb552d19c12ae629db725540a1afca7a8604667c8f"
- },
- {
   "function": "func_8022B80C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Inherited best 470 is invalid C per earlier notes; the clean loop rewrite at rev a84b4fd6d37c scored 975, and the notes' semantics (s0 index, v0=&D_80275ED0[s0*8] in the loop, return aligned v1, bump gHeapOverflowBytes) should be used as the starting point. Untested next step: from the clean rewrite, restore the loop, then fix the register/stack order on the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -69639,14 +69572,6 @@
   "score_after": 579
  },
  {
-  "function": "func_80222B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (context budget nearly used). Saved best 70 at rev b6606e7c371a38cc0d60. Remaining diffs are register-only: target loads field_C into $t3 and field_E into $t9 for the 0xF0-hE subu in $t1; ours uses $t8 for field_C. Previously tried: swapping temp_a1/temp_v0 declaration order (no change), reordering the D_8027439E/A0/A2 stores (worse). Next step: from saved best 70, stage the field_E load into a separate local declared before field_C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016876.896113,
-  "score_before": 70,
-  "score_after": 70
- },
- {
   "function": "func_8022B80C",
   "text": "Not matched; best valid C rev 3d106fc823977aece6e4 (score 1090, 79 insns both). Semantics fully read from asm (see prior notes): idx=gImgMemBlockIdx; entry=gImgMemBlockTable+idx*8; v1=(gHeapCurPtr+arg1-1)&~(arg1-1) (u32); a0=v1+arg0; unsigned compare entry[1]>=a0 succeeds -> gHeapCurPtr=a0, gHeapOverflowBytes+=arg0, return v1; fail -> gImgMemBlockIdx=idx+1, func_80231A24(sMemOverAllocMsg, idx+2, gImgMemBlockTotal), reload idx, bounds check vs gImgMemBlockTotal, else gHeapCurPtr=entry[0]. Remaining diff is only prologue register allocation: target does lui $s0 + folded lw $s0,%lo(gImgMemBlockIdx) for the initial read and keeps a separate lui/addiu $s1 for later stores; mine CSEs the address into $s1. Tried without gain: temp t4 split (1090), a0=arg0+v1 (1090), volatile global (1470), local-global-direct variant (1090), try_local_repairs families (none). Next step: try forcing the global read to not share the address with the stores (e.g. take the address of gImgMemBlockIdx once in a pointer declared after the first read), or try a register-pressure change via declaring entry before idx.",
   "by": "api-claude-haiku-5-5-20",
@@ -70016,14 +69941,6 @@
   "created_at": 1797018233.878918,
   "score_before": 579,
   "score_after": 579
- },
- {
-  "function": "func_80222B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing at session capacity. Prior handoff: start from saved best 70 (rev b6606e7c371a38cc0d60), not the current draft (rewrite scored 90). Remaining diffs are register-only: target loads field_C into $t3 and field_E into $t9 for the 0xF0-hE subu in $t1, ours uses $t8 for field_C. Next step: from saved best 70, reverse declaration order of temp_a1/temp_v0 or stage the field_E load before field_C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797018242.692717,
-  "score_before": 70,
-  "score_after": 70
  },
  {
   "function": "func_8022B80C",
@@ -81188,14 +81105,6 @@
   "score_after": 579
  },
  {
-  "function": "func_80222B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Current candidate 5b409c99400e766a71b1 scores 70 (rechecked). Remaining diff is register-only: first mismatch at 'lh $t3,0xc($v0)' (target) vs 'lh $t8,0xc($v0)' (ours). Tried this session via try_local_repairs (6 variants, all independent): declaration move of temp_v0 (70, no change), merging field_A/field_8 stores into one block (70), swapping w0/w1 to int (70), adding a __repair_operand temp (290, worse), splitting temp_v0 casts (70), unsigned->int w1 reorder (105, worse). Next step: rewrite the second gRawWords so the field_C and field_E loads are scheduled as separate statements (e.g. load field_E into a s16 local before the subu for the w1 low half) so the subu of 0xF0-field_E gets $t9 and field_C gets $t3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077358.339264,
-  "score_before": 70,
-  "score_after": 70
- },
- {
   "function": "func_8022B80C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing unclaimed-in-practice to leave it for another agent. Saved best per prior handoff is 470 (rev from earlier attempts); current draft scores 965. Next step: start from the saved best, hoist &gImgMemBlockIdx, &gHeapCurPtr, &gImgMemBlockTotal into registers so stores go through them as in the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -87112,15 +87021,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:459659080644e982d93307586548ed8104378f60896dfca4a7aa20fb713fb5cf"
  },
  {
-  "function": "func_80222B90",
-  "text": "Not matched. Saved best is 70 (rev b6606e7c371a38cc0d60); my compile of a flattened variant scored 215 (rev 6029de024bc8ea6d2df8), worse. Remaining diff in the best is register-only: target loads gDisplayListPtr into $a3 and keeps field_C in $t3 and field_E in $t9 for the 0xF0-hE subtraction; ours uses $t8 for field_C. Next step: from saved best b6606e7c371a38cc0d60, try reordering the two gRawWords statements' field reads (declare the field_E temp before field_C) via compile_variants; the register-only diff suggests a declaration-order change, not a logic change.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087937.681034,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d862833058f9e5afa101fdb552d19c12ae629db725540a1afca7a8604667c8f"
- },
- {
   "function": "func_8022B80C",
   "text": "Not matched; session budget nearly used. My flattened rewrite (rev 97ad3fa63d1881c6152c) scores 1520, worse than saved best 470. Key mismatches: target's temp_s0 starts from a lui/lw of gImgMemBlockIdx and the table pointer is built from gImgMemBlockTable (lui t7) not a data_80275ED0 offset; the constant 0x80275F7C is the address of gImgMemBlockTable-related data (our literal 0x80275E78 from data_80275ED0 is wrong, the Raw MIPS address at row 33 is 0x80275F7C). Also the var_v0 type is wrong (warning 709: pointer type). Next step: from saved best 470, check that var_v0 is declared as a pointer to a struct of size 8 (u32 at +4) and that data_80275ED0 is not the right base for the table index; confirm the address via get_data_unit before trying register-order fixes.",
   "by": "api-claude-haiku-5-5-20",
@@ -87551,14 +87451,6 @@
   "score_before": 579,
   "score_after": 579,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:459659080644e982d93307586548ed8104378f60896dfca4a7aa20fb713fb5cf"
- },
- {
-  "function": "func_80222B90",
-  "text": "Still 70 (rev b6606e7c371a38cc0d60 is the saved best; rev 5b409c99400e766a71b1 is the same score). Register-only residual: target 'lh $t3,0xc($v0)' where ours uses $t8. This session's try_local_repairs (6 variants: temp declaration move, unused f32 parameter, gbi swap, constant local hoist, narrow conversion, const gGfxWindowTable) were all 70 or worse (170 to 4845). Next step: from the saved best b6606e7c371a38cc0d60, reorder the gRawWords lines or the field_C/field_E loads so the field_C load is scheduled after the gDisplayListPtr load, forcing $t3 and $t9 for the 0xF0-h subtractions.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088884.558325,
-  "score_before": 70,
-  "score_after": 70
  },
  {
   "function": "func_8022B80C",
@@ -100422,5 +100314,131 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
+ },
+ {
+  "function": "func_80222B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session; released without a compile. The candidate has a syntax error (u8 *temp_v0 declared then used as Gfx/int arithmetic). Structure is a display-list emit: gRawWords into D_80273B90 with 0x03800010 and a pointer-sum word, a second G-command with 4.0f scaled s16 fields masked to 0xFFF (texture/vertex coords, 0xF0 - y), then four s16 copies into D_8027439C..D_802743A2. Next step: rewrite with temp_v0 as s16 *, keep the 4.0f casts, and compare the 0xED000000 word order against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796649081.441417,
+  "score_before": 775,
+  "score_after": 775
+ },
+ {
+  "function": "func_80222B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on low effort setting. Saved C has a syntax error (u8 *temp_v0 used as integer arithmetic). Next step: fix the declaration to s32 temp_v0, then compile and diff the display-list emit against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694691.132085,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_80222B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Saved C has a syntax error (u8 *temp_v0 used as integer arithmetic at the first gRawWords line). Next step: change temp_v0 to s32 (or a plain pointer cast), compile, then diff the display-list emit against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796786868.353961,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_80222B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (allowance nearly used). Saved C has a syntax error (u8 *temp_v0 used in integer arithmetic `(arg0 << 5) + D_80274398`). Next step: declare temp_v0 as s32 (or a char* cast of D_80274398 + (arg0<<5)), drop the do/while(0) and temp_a1 locals, compile once, then diff the display-list emit (0x03800010 word, then 0xED000000 word with the four s16 fields *4.0f) against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796813718.182934,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_80222B90",
+  "text": "Saved best is 70 (messy C, do/while, u8* temp_v0 with compile error in the draft, so recover via get_candidate(saved_best)). Clean rewrite (rev c994c56be78ae8cbdebf, 1270) gets the instruction set right: w0=0x03800010, w1=temp_v0+0x80000010, two Gfx stores with 0xED000000 | (s16 h8*4 &0xFFF)<<12 | ((0xF0-hE)*4 &0xFFF), w1 = (hA*4&0xFFF)<<12 | ((0xF0-hC)*4&0xFFF), then 4 sh to D_8027439C/9E/A0/A2. Only register allocation differs: target keeps &D_80273B90 in a3 and the loaded Gfx* in a1 (lw a1,(a3)); ours puts address in a1 and loaded pointer in v1. Tried: pp=&D_80273B90 pointer temp, decl reordering, extern s32 for D_80273B90 (all 1270). Next step: try writing the two loads as `Gfx *temp_a1 = *(Gfx **)&D_80273B90;` or load via a temp declared before temp_v0, or use try_local_repairs(scratch_role_reuse, parameter_carriers).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838291.97424,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d862833058f9e5afa101fdb552d19c12ae629db725540a1afca7a8604667c8f"
+ },
+ {
+  "function": "func_80222B90",
+  "text": "Best this session: rev e95cfe28551dd1565075 (score 1260, D_80273B90 declared as GfxW *, `g = D_80273B90++;` form, rec computed first). Structure is right (same 75 insns) but register allocation differs: target keeps &D_80273B90 in $a3 across both pointer loads/stores (lui/addiu a3 then lw a1,(a3)/sw t8,(a3)); candidate reloads into $a2 and the w0/w1 operand order for the second packet differs (target loads rec+8 and rec+0xE first, w1 uses rec+0xA/0xC after). Tried: pointer-to-global `Gfx **pp=&D_80273B90` (1270), reordering rec before pp (1270), s32 global (1270). Saved best 70 is a different, messier source. Next step: try the `gRawWords(D_80273B90++, ...)` macro form with Gfx union typedef and the second packet's w0 expression split into two named temporaries (t_h8 = rec+8 loaded first, t_hE), to flip the operand order of the lh loads.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842381.58637,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d862833058f9e5afa101fdb552d19c12ae629db725540a1afca7a8604667c8f"
+ },
+ {
+  "function": "func_80222B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 70 at rev b6606e7c371a38cc0d60 (checked this claim). Remaining 14 diffs are register-only: target loads field_C into $t3 and field_E into $t9 with 0xF0-hE subu in $t1, ours uses $t8 for field_C. Tried: swapping declaration order of temp_a1/temp_v0 (no change, 70), reordering the D_8027439E/A0/A2 stores (120, 150). Next step: try the D_802743A0 store (field_C) placed before the D_8027439E store while keeping A2 last, or compute the 0xF0 - field_C subtraction as its own s32 local before the w1 build.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854024.194082,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_80222B90",
+  "text": "Not matched. Saved best 70 (rev b6606e7c371a) is still the best; the clean rewrite (no do-while, direct gDrawRect* stores from temp_v0 fields) scored 90 at rev cffdd85ab449. Remaining 18 diffs are register-only: target reads field_C into $t3 and field_E into $t9 for the subu, ours uses $t8. Untested next step: from saved best 70, reverse the declaration order of temp_a1/temp_v0 or stage the field_E load before the field_C load so the subu operand register matches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797008884.825675,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d862833058f9e5afa101fdb552d19c12ae629db725540a1afca7a8604667c8f"
+ },
+ {
+  "function": "func_80222B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (context budget nearly used). Saved best 70 at rev b6606e7c371a38cc0d60. Remaining diffs are register-only: target loads field_C into $t3 and field_E into $t9 for the 0xF0-hE subu in $t1; ours uses $t8 for field_C. Previously tried: swapping temp_a1/temp_v0 declaration order (no change), reordering the D_8027439E/A0/A2 stores (worse). Next step: from saved best 70, stage the field_E load into a separate local declared before field_C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016876.896113,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_80222B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing at session capacity. Prior handoff: start from saved best 70 (rev b6606e7c371a38cc0d60), not the current draft (rewrite scored 90). Remaining diffs are register-only: target loads field_C into $t3 and field_E into $t9 for the 0xF0-hE subu in $t1, ours uses $t8 for field_C. Next step: from saved best 70, reverse declaration order of temp_a1/temp_v0 or stage the field_E load before field_C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018242.692717,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_80222B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Current candidate 5b409c99400e766a71b1 scores 70 (rechecked). Remaining diff is register-only: first mismatch at 'lh $t3,0xc($v0)' (target) vs 'lh $t8,0xc($v0)' (ours). Tried this session via try_local_repairs (6 variants, all independent): declaration move of temp_v0 (70, no change), merging field_A/field_8 stores into one block (70), swapping w0/w1 to int (70), adding a __repair_operand temp (290, worse), splitting temp_v0 casts (70), unsigned->int w1 reorder (105, worse). Next step: rewrite the second gRawWords so the field_C and field_E loads are scheduled as separate statements (e.g. load field_E into a s16 local before the subu for the w1 low half) so the subu of 0xF0-field_E gets $t9 and field_C gets $t3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077358.339264,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_80222B90",
+  "text": "Not matched. Saved best is 70 (rev b6606e7c371a38cc0d60); my compile of a flattened variant scored 215 (rev 6029de024bc8ea6d2df8), worse. Remaining diff in the best is register-only: target loads gDisplayListPtr into $a3 and keeps field_C in $t3 and field_E in $t9 for the 0xF0-hE subtraction; ours uses $t8 for field_C. Next step: from saved best b6606e7c371a38cc0d60, try reordering the two gRawWords statements' field reads (declare the field_E temp before field_C) via compile_variants; the register-only diff suggests a declaration-order change, not a logic change.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087937.681034,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d862833058f9e5afa101fdb552d19c12ae629db725540a1afca7a8604667c8f"
+ },
+ {
+  "function": "func_80222B90",
+  "text": "Still 70 (rev b6606e7c371a38cc0d60 is the saved best; rev 5b409c99400e766a71b1 is the same score). Register-only residual: target 'lh $t3,0xc($v0)' where ours uses $t8. This session's try_local_repairs (6 variants: temp declaration move, unused f32 parameter, gbi swap, constant local hoist, narrow conversion, const gGfxWindowTable) were all 70 or worse (170 to 4845). Next step: from the saved best b6606e7c371a38cc0d60, reorder the gRawWords lines or the field_C/field_E loads so the field_C load is scheduled after the gDisplayListPtr load, forcing $t3 and $t9 for the 0xF0-h subtractions.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088884.558325,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_80222B90",
+  "text": "Best remains 70 (rev 5b409c99400e). Tried this session: (a) direct gDrawRect* stores in the original order Left,Right,Top,Bottom from rev cffdd85 -> 90 (current candidate, register-only diff). (b) reordering stores to Bottom,Top,Right,Left -> 170, worse: target keeps the original store order, so do not reorder. (c) splitting field reads into locals -> 1340. Remaining diff on the 90 variant is register allocation: target loads field_8 into $t3 and field_E into $t9 before the 0xF0- subtraction; ours uses $t8/$t4. Next step: keep original store order and direct field reads, and try moving the 0xF0 subtraction into a separate s32 local or swapping which of field_E/field_C is subtracted first in the second gRawWords.",
+  "by": "claude-haiku-60",
+  "created_at": 1797208582.479198,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d862833058f9e5afa101fdb552d19c12ae629db725540a1afca7a8604667c8f"
+ },
+ {
+  "function": "func_80222B90",
+  "text": "Not matched. Saved best 70 (rev 5b409c99400e766a71b1) stays the base. Tried: clean record-read rewrite (rev 06c7a3e20803b826470e) is a stub, 5990, drop it. Splitting the gDrawRectTop read into a local `s16 top` (rev 233a353c86491c20a579) gives the right instruction set with 43 register-only differences, score 215: the statement-level structure is correct, only allocation differs (target keeps the display-list pointer in $a3, ours in $t0; target loads field_C into $t3 and field_E into $t9).\nNext step: from rev 233a353c86491c20a579, try try_local_repairs with scratch_role_reuse and parameter_carriers, aiming at keeping gDisplayListPtr in $a3 (declare the local pointer 'Gfx *dl' and use dl = gDisplayListPtr once, then dl++ and store back) before any other change.",
+  "by": "claude-haiku-61",
+  "created_at": 1797268741.215743,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d862833058f9e5afa101fdb552d19c12ae629db725540a1afca7a8604667c8f"
  }
 ]
