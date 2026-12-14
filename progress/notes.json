@@ -15481,15 +15481,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a03b7d405ea69ef60b6ff81c48b792d01dc910ec63c93175f53b81533a820c1e"
  },
  {
-  "function": "func_802A2C30",
-  "text": "Not matched. Twin func_802A3260 (same shape, also unmatched, best 457/557) has the same problem. Best here is 497 (saved). The draft (sp2C/sp36/sp37/sp38 locals, var_s0 u8) gives frame 0x50 with locals at 0x36/0x37/0x38 replaced by 0x3b/0x47/0x48: the target frame is 0x40 with ret at 0x38, found at 0x36, idx at 0x37, spills of a2/a3 at 0x48/0x4c. Next step: the frame size is the first thing to fix; try dropping the sp2C temp (use a single s32 temp_a1 only) so the frame shrinks to 0x40, then fix the byte slots.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796672410.044883,
-  "score_before": 431,
-  "score_after": 431,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7078824fecbfc93f7196f3d4c7896dc0d990aae11b33e0ae3b50d684e21cc4b6"
- },
- {
   "function": "func_802A2D70",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 15; 20 differing rows (16 register, 2 stack, 1 operand, 1 deleted; advisory).\nTarget: addu $t8, $s1, $t7\nCandidate: addu $t8, $t7, $s1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $s0, $zero\n  = sll $t7, $s0, 2\nr T: addu $t8, $s1, $t7 | C: addu $t8, $t7, $s1\n  = lw $a0, ($t8)\n  = beql $a0, $zero, 0x6c\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 332 at revision d48ada1f6f28f36da139. Frame 0x40 now matches. Key wins: declare sp36 before sp37 (u8 sp37 first is wrong; order below matches target stack), loop as `i = i + 1; v = (u8) i; i = v; if (v < (s32)*arg1) goto loop_1;` (temp must be a separate var so andi goes to t0 and the move follows), and reuse one s32 temp `v` (an extra s32 temp grows frame to 0x48). Remaining diffs: sp2C sits at 0x28 instead of 0x2c; register choice (addu t8 order, lbu t0 vs t1, andi v0 vs t0). Declaration-order variants of sp2C/sp38/i/v scored 332-353 (no gain). try_local_repairs gave no gain. Next step: find a declaration order that puts sp2C at 0x2c (e.g. make sp2C a non-pointer s32 local or reuse v for the pointer and drop sp2C entirely).",
   "by": "api-claude-haiku-5-5-20",
@@ -31593,14 +31584,6 @@
   "score_after": 438
  },
  {
-  "function": "func_802A2C30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort limit); no new compile. Fourth sibling of the func_802A2880 / func_802A29C0 / func_802A3260 family (same loop over arg0 pointer array with found index in a u8 spill, and the not-found path calling func_802A5348 / func_80231A24). Its saved draft has a dereference error in the m2c output (temp_a0_2 = *(arg0 + ...)); fix by casting arg0 to s32 * first. Handoff: the frame recipe from func_802A2880 (declare sp2C first, then u8 slot, then u8 found, then s32 ret) is the thing to try first, then the loop tail.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798608.018474,
-  "score_before": 431,
-  "score_after": 431
- },
- {
   "function": "func_802A2D70",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort limit); no new compile. Fifth sibling of the func_802A2880 family (loop over arg0 pointer array, u8 found/slot spills, func_802A53BC call). Saved best 311/332 is already a close draft; the open diff is the loop tail (`addu t8,t7,s1` operand order and the `v = (u8) i; i = v;` form) plus frame layout. Next step: fix frame layout with the func_802A2880 recipe, then reorder the index-add operands via try_local_repairs.",
   "by": "api-claude-haiku-5-5-20",
@@ -40289,14 +40272,6 @@
   "created_at": 1796823699.4030771,
   "score_before": 438,
   "score_after": 438
- },
- {
-  "function": "func_802A2C30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (effort limit); no compile here. Fourth function of the same loop family (func_802A2290, func_802A2880, func_802A29C0, func_802A3260). Its draft has a dereference error: temp_a0 = *(s32 *)(arg0 + ...) on arg0 typed s32; cast arg0 to s32 * or char * before indexing. Frame target 0x40 (ret 0x38, found 0x36, idx 0x37, a2/a3 spills 0x48/0x4c). Next step: fix the dereference error, then match the frame first, as in func_802A2880's notes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796823704.897102,
-  "score_before": 431,
-  "score_after": 431
  },
  {
   "function": "func_802A2D70",
@@ -51068,14 +51043,6 @@
   "score_after": 438
  },
  {
-  "function": "func_802A2C30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Fourth member of the loop family (func_802A2290/2880/29C0/3260). Saved draft fails to compile: 'Dereferenced a non-pointer' at `*(arg0 + (var_s0 * 4))` because arg0 is typed s32; use `((s32 *)arg0)[var_s0]` or declare arg0 as a pointer. Next step: fix that cast, compile once, and compare the frame against the 0x40 target layout (ret 0x38, found 0x36, idx 0x37).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850502.4546728,
-  "score_before": 431,
-  "score_after": 431
- },
- {
   "function": "func_802A2D70",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Sixth sibling of the func_802A2880 loop family. Best saved 311/332 (close draft). Open items: frame layout (target 0x40: ret 0x38, found 0x36, idx 0x37, a2/a3 spills 0x48/0x4c) and the loop tail (`addu t8,t7,s1` operand order; the `v = (u8) i; i = v;` form). Next step: compile the best saved revision once and read the stack diff first; the callee D_80320CE0 here is a function name in the draft, confirm via get_assembly before editing.",
   "by": "api-claude-haiku-5-5-20",
@@ -56017,14 +55984,6 @@
   "score_after": 438
  },
  {
-  "function": "func_802A2C30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Compiled 6d66bbec once: current source scores 1157 (historical 497 stale); the draft compiles but has the same frame problem: 0x50 vs target 0x40 (ra at 0x24, s2 at 0x20). Same loop family as func_802A2880/29C0. Local matched_integer_prototype (unsigned char func_80320CE0) made it worse-equal at 1157. Next step: start from the func_802A2880 layout (s32 *sp2C, u8 slot, u8 found, s32 ret) and remove temp_a0/temp_t0 extra locals; target frame 0x40 needs ra at 0x24, s2 at 0x20. Unverified.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796867503.9996312,
-  "score_before": 431,
-  "score_after": 431
- },
- {
   "function": "func_802A2D70",
   "text": "[Released without compiling it once; notes not checked by a compile.] Compiled 18953070 once: score 311 (same as func_802A2880 sibling; frame and register roles identical). Remaining: frame layout and loop-tail register roles. Target loads the limit into $t1 (lbu $t1,($s2)) and the index in $t0; ours loads limit into $t0 and index in $v0. Local branch_orientation (swap on v != 0) scored 1132, worse. Next step: the same as func_802A2880 notes: separate `u8 lim = *arg1;` local for the limit so it lands in $t1. Unverified. I stopped this claim for context budget.",
   "by": "api-claude-haiku-5-5-20",
@@ -60559,14 +60518,6 @@
   "created_at": 1796878567.287908,
   "score_before": 438,
   "score_after": 438
- },
- {
-  "function": "func_802A2C30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Fourth member of the loop family (func_802A2290 / 2880 / 29C0 / 2C30). Saved draft fails to compile: 'Dereferenced a non-pointer' at *(arg0 + (var_s0 * 4)) because arg0 is typed s32; use ((s32 *)arg0)[var_s0] or declare arg0 as a pointer. Target frame 0x40 (ra at 0x24, s2 at 0x20). Next step: fix that cast, compile once, then take the func_802A2880 layout (s32 *sp2C, u8 slot, u8 found, s32 ret).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796878572.616592,
-  "score_before": 431,
-  "score_after": 431
  },
  {
   "function": "func_802A2D70",
@@ -68063,15 +68014,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a03b7d405ea69ef60b6ff81c48b792d01dc910ec63c93175f53b81533a820c1e"
  },
  {
-  "function": "func_802A2C30",
-  "text": "Best rev 0e59a268754468612de9, score 107. This is the sibling of func_802A29C0 (same loop, same diff): the draft with the arg4 printf fix (D_80324DA8 call takes arg4, *arg1+1, arg2; D_80324DC8 call takes 4, arg4) compiles and gives the same 21 register rows as 29C0 (target loads arg1 byte into t1 and computes (u8)i into t0; ours uses t0/v0). Shared fix attempts on 29C0 (i=(u8)(i+1) 502, v=(u8)(i+1) 507, i++ 107) did not change it. Frame already matches (no stack diff beyond the regalloc rows). Next step: same as 29C0, try reordering the sp36/sp37 declarations or a separate u8 temp for the (u8)i before the flag test.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014381.256744,
-  "score_before": 311,
-  "score_after": 107,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7078824fecbfc93f7196f3d4c7896dc0d990aae11b33e0ae3b50d684e21cc4b6"
- },
- {
   "function": "func_80300320",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best rev c978385ad6a169a11df1, score 15 (unchanged). Remaining diff is only the loop counter: target does addiu s0,s0,1 (increment in place), sll t8,s0,16, sra s0,t8,16; ours does addiu v0,s0,1 then sll s0,v0,16. This session: i = (s16)(i+1) as a separate statement after the store with var_fs0 += first (780, worse); i=(s16)(((s16)i)+1) in place (560, worse). Earlier agents: s16 counter 70, i=i+1 then i=(s16)i 475. Next step: try i as s32 with `i = i + 1; i = (s16) i;` placed after the float add, or `i++` on a s16 typed counter, so IDO writes the increment into s0 directly.",
   "by": "api-claude-haiku-5-5-20",
@@ -73822,14 +73764,6 @@
   "score_after": 107
  },
  {
-  "function": "func_802A2C30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief and the draft. Fourth member of the loop family (func_802A2290, 2880, 29C0, 2C30). The saved draft does not compile ('Dereferenced a non-pointer' at *(arg0 + var_s0*4) because arg0 is s32). Use ((s32 *)arg0)[i] instead. Compiled 6d66bbec: 1157 with the frame at 0x50 against the target's 0x40 (ra at 0x24, s2 at 0x20). Next step: copy the working func_802A29C0 C (rev c448f1273bcce019aee9, score 107) and rename the callees and data (D_80324DA8, D_80324DC8, func_80320CE0, func_802A5348), then fix the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034740.106466,
-  "score_before": 107,
-  "score_after": 107
- },
- {
   "function": "func_80305D50",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief and the draft. Saved best (rev 7509a2807bce33c1a54d, score 87) stands. Earlier clean if-structures scored 698 with frame 0x30 or 0x38 against the target's 0x28, and the target keeps the arg0 copy in a3 and spills it to arg0's home slot 0x28 in the jal delay slot. Next step: drop the __repair_home1 and fence-block scaffolding, write the body as the plain if/if with arg0 used directly, and fix the frame to 0x28 first (no s-registers), then the a3 copy of arg0.",
   "by": "api-claude-haiku-5-5-20",
@@ -77047,14 +76981,6 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief and saved best (c448f1273bcce019aee9, score 107, register-only: 21 regalloc rows). Target loads the arg1 byte into t1 and computes (u8)i into t0; ours loads into t0 and uses v0 for the cast. Next step: try the declaration-order trick (declare the byte load first, then the (u8) index copy) with compile_patch on the saved revision, judging each variant before anything broader.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797042380.5716228,
-  "score_before": 107,
-  "score_after": 107
- },
- {
-  "function": "func_802A2C30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; read the brief and saved draft only. Fourth of the loop family (func_802A2290, 2880, 29C0, 2C30). The saved draft fails to compile: 'Dereferenced a non-pointer' at *(arg0 + var_s0*4) because arg0 is s32. Use ((s32 *)arg0)[i] or declare arg0 as a pointer. Next step: fix that cast, compile once, then compare the frame (target 0x40, ra at 0x24, s2 at 0x20) before touching registers. The same fix likely carries to func_802A29C0 (its register-only diff is the (u8)i byte-load ordering).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042392.511443,
   "score_before": 107,
   "score_after": 107
  },
@@ -100539,5 +100465,79 @@
   "score_before": 77,
   "score_after": 77,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e3c9e0527a88b1b1ce5573814a8caaa74dcfcc60458448f9a36c45d36a69d"
+ },
+ {
+  "function": "func_802A2C30",
+  "text": "Not matched. Twin func_802A3260 (same shape, also unmatched, best 457/557) has the same problem. Best here is 497 (saved). The draft (sp2C/sp36/sp37/sp38 locals, var_s0 u8) gives frame 0x50 with locals at 0x36/0x37/0x38 replaced by 0x3b/0x47/0x48: the target frame is 0x40 with ret at 0x38, found at 0x36, idx at 0x37, spills of a2/a3 at 0x48/0x4c. Next step: the frame size is the first thing to fix; try dropping the sp2C temp (use a single s32 temp_a1 only) so the frame shrinks to 0x40, then fix the byte slots.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796672410.044883,
+  "score_before": 431,
+  "score_after": 431,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7078824fecbfc93f7196f3d4c7896dc0d990aae11b33e0ae3b50d684e21cc4b6"
+ },
+ {
+  "function": "func_802A2C30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort limit); no new compile. Fourth sibling of the func_802A2880 / func_802A29C0 / func_802A3260 family (same loop over arg0 pointer array with found index in a u8 spill, and the not-found path calling func_802A5348 / func_80231A24). Its saved draft has a dereference error in the m2c output (temp_a0_2 = *(arg0 + ...)); fix by casting arg0 to s32 * first. Handoff: the frame recipe from func_802A2880 (declare sp2C first, then u8 slot, then u8 found, then s32 ret) is the thing to try first, then the loop tail.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798608.018474,
+  "score_before": 431,
+  "score_after": 431
+ },
+ {
+  "function": "func_802A2C30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (effort limit); no compile here. Fourth function of the same loop family (func_802A2290, func_802A2880, func_802A29C0, func_802A3260). Its draft has a dereference error: temp_a0 = *(s32 *)(arg0 + ...) on arg0 typed s32; cast arg0 to s32 * or char * before indexing. Frame target 0x40 (ret 0x38, found 0x36, idx 0x37, a2/a3 spills 0x48/0x4c). Next step: fix the dereference error, then match the frame first, as in func_802A2880's notes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796823704.897102,
+  "score_before": 431,
+  "score_after": 431
+ },
+ {
+  "function": "func_802A2C30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Fourth member of the loop family (func_802A2290/2880/29C0/3260). Saved draft fails to compile: 'Dereferenced a non-pointer' at `*(arg0 + (var_s0 * 4))` because arg0 is typed s32; use `((s32 *)arg0)[var_s0]` or declare arg0 as a pointer. Next step: fix that cast, compile once, and compare the frame against the 0x40 target layout (ret 0x38, found 0x36, idx 0x37).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850502.4546728,
+  "score_before": 431,
+  "score_after": 431
+ },
+ {
+  "function": "func_802A2C30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Compiled 6d66bbec once: current source scores 1157 (historical 497 stale); the draft compiles but has the same frame problem: 0x50 vs target 0x40 (ra at 0x24, s2 at 0x20). Same loop family as func_802A2880/29C0. Local matched_integer_prototype (unsigned char func_80320CE0) made it worse-equal at 1157. Next step: start from the func_802A2880 layout (s32 *sp2C, u8 slot, u8 found, s32 ret) and remove temp_a0/temp_t0 extra locals; target frame 0x40 needs ra at 0x24, s2 at 0x20. Unverified.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796867503.9996312,
+  "score_before": 431,
+  "score_after": 431
+ },
+ {
+  "function": "func_802A2C30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Fourth member of the loop family (func_802A2290 / 2880 / 29C0 / 2C30). Saved draft fails to compile: 'Dereferenced a non-pointer' at *(arg0 + (var_s0 * 4)) because arg0 is typed s32; use ((s32 *)arg0)[var_s0] or declare arg0 as a pointer. Target frame 0x40 (ra at 0x24, s2 at 0x20). Next step: fix that cast, compile once, then take the func_802A2880 layout (s32 *sp2C, u8 slot, u8 found, s32 ret).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796878572.616592,
+  "score_before": 431,
+  "score_after": 431
+ },
+ {
+  "function": "func_802A2C30",
+  "text": "Best rev 0e59a268754468612de9, score 107. This is the sibling of func_802A29C0 (same loop, same diff): the draft with the arg4 printf fix (D_80324DA8 call takes arg4, *arg1+1, arg2; D_80324DC8 call takes 4, arg4) compiles and gives the same 21 register rows as 29C0 (target loads arg1 byte into t1 and computes (u8)i into t0; ours uses t0/v0). Shared fix attempts on 29C0 (i=(u8)(i+1) 502, v=(u8)(i+1) 507, i++ 107) did not change it. Frame already matches (no stack diff beyond the regalloc rows). Next step: same as 29C0, try reordering the sp36/sp37 declarations or a separate u8 temp for the (u8)i before the flag test.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014381.256744,
+  "score_before": 311,
+  "score_after": 107,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7078824fecbfc93f7196f3d4c7896dc0d990aae11b33e0ae3b50d684e21cc4b6"
+ },
+ {
+  "function": "func_802A2C30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief and the draft. Fourth member of the loop family (func_802A2290, 2880, 29C0, 2C30). The saved draft does not compile ('Dereferenced a non-pointer' at *(arg0 + var_s0*4) because arg0 is s32). Use ((s32 *)arg0)[i] instead. Compiled 6d66bbec: 1157 with the frame at 0x50 against the target's 0x40 (ra at 0x24, s2 at 0x20). Next step: copy the working func_802A29C0 C (rev c448f1273bcce019aee9, score 107) and rename the callees and data (D_80324DA8, D_80324DC8, func_80320CE0, func_802A5348), then fix the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034740.106466,
+  "score_before": 107,
+  "score_after": 107
+ },
+ {
+  "function": "func_802A2C30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; read the brief and saved draft only. Fourth of the loop family (func_802A2290, 2880, 29C0, 2C30). The saved draft fails to compile: 'Dereferenced a non-pointer' at *(arg0 + var_s0*4) because arg0 is s32. Use ((s32 *)arg0)[i] or declare arg0 as a pointer. Next step: fix that cast, compile once, then compare the frame (target 0x40, ra at 0x24, s2 at 0x20) before touching registers. The same fix likely carries to func_802A29C0 (its register-only diff is the (u8)i byte-load ordering).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042392.511443,
+  "score_before": 107,
+  "score_after": 107
  }
 ]
