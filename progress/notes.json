@@ -3937,14 +3937,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9570bdf8c56ae2e6ff1529971d91e1d0d8cb5deddbaa495632ef7ee3552d9d11"
  },
  {
-  "function": "func_8031CE0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not yet compiled. The machine draft is noisy (__repair_pin temporaries, do/while(0), `if (1 != 0)`, and a reference to D_803477BC which needs a `extern f32 D_803477BC;` declaration). Stores: s16 +0 = 6, f32 +0x64 = D_803477BC, s16 +0xA6 = 0xC, s16 +0x9C = 0x18D, +0xA4 = 1, +0x9A = 0x20, +0x98 = 0x20, +0x8A = 1, f32 +0x4C/+0x48 = 10.0f, +0x44 = 10.0f, +0xA0 = 15.0f, f32 +0x8C = 0.5f, and s16 +0x76/+0x78/+0x7A from one temp computed as 255.0f*1.0f. Next step: rewrite as straight-line C without the pin temporaries, and check the register and constant order with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796593702.307117,
-  "score_before": 785,
-  "score_after": 785
- },
- {
   "function": "func_8031414C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session. Handoff only: the machine draft has a float-argument call through func_802CF1FC with D_803471A0 scaling three fields (0xC, 0x10, 0x14), and the saved C scores 420 under its own profile and 335 under ido-5.3 -O2. Next step: check the arg order and the float-vs-int argument types (fields at 0, 4 are f32 and 8 is s32) with compile_and_diff, then try try_compiler with ido-5.3 as the note suggests.",
   "by": "api-claude-haiku-5-5-20",
@@ -15534,14 +15526,6 @@
   "score_after": 122
  },
  {
-  "function": "func_8031CE0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session allowance. The draft is noisy (__repair_pin temporaries, if (1 != 0), undeclared D_803477BC). Next step: declare extern f32 D_803477BC, drop the pin temporaries and the if(1) wrapper, and compile the plain stores in target order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674180.722295,
-  "score_before": 360,
-  "score_after": 360
- },
- {
   "function": "func_8031414C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session allowance. Best 420 (own profile) or 335 under ido-5.3. Next step: check arg order and float-vs-int argument types for the func_802CF1FC call (fields at 0 and 4 as f32, 8 as s32; D_803471A0 scales fields 0xC, 0x10, 0x14).",
   "by": "api-claude-haiku-5-5-20",
@@ -15906,15 +15890,6 @@
   "score_before": 122,
   "score_after": 122,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9570bdf8c56ae2e6ff1529971d91e1d0d8cb5deddbaa495632ef7ee3552d9d11"
- },
- {
-  "function": "func_8031CE0C",
-  "text": "Best stays 360 (saved draft-derived C, revision 0983f2deae840cbb7932). Target is a straight-line set of stores: sh 0 = 6; f32 0x64 = D_803477BC (lwc1); sh 0xA6 = 0xC; sh 0x9C = 0x18D; sh 0xA4 = 1; sh 0x98 = 0x20; sh 0x9A = 0x20; sh 0x8A = 1; f32 0x4C/0x48/0x44 = 10.0 (one fv0 reg); f32 0xA0 = 15.0; f32 0x8C = 0.5; then v = trunc(1.0f*255.0f) stored as s16 to 0x76, 0x78, 0x7A. Clean C with plain locals (f1=1.0f, f255=255.0f, v=(s32)(f1*f255)) scored 1560: the mul/trunc is hoisted and the s16 stores reorder. Next step: keep the saved draft's __repair_pin temporaries (which force the product into the right slot), drop the `if (1 != 0)` wrapper, and only tune statement order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675680.801151,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
  },
  {
   "function": "func_80317594",
@@ -16455,15 +16430,6 @@
   "score_before": 122,
   "score_after": 122,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9570bdf8c56ae2e6ff1529971d91e1d0d8cb5deddbaa495632ef7ee3552d9d11"
- },
- {
-  "function": "func_8031CE0C",
-  "text": "Not matched; saved best stays 360 (rev 0983f2deae840cbb7932). Target: 10.0f (lui 0x4120) materialised once and used for 0x4C/0x48/0x44; sh 6 at offset 0 is the first store; target store order is 0,0x64,0xA6,0x9C,0xA4,0x98,0x9A,0x8A,4C,48,44,A0,8C,76,78,7A. Target computes 1.0f*255.0f at runtime (mul.s), so constants must be pinned (not folded). Tried: volatile locals (spills to stack, 2440); plain pinned version in target store order (1560): the v1/a1 constant register assignment is swapped (target v1=0x20, a1=1) and the 1.0/255 mul/trunc ordering differs. try_local_repairs on saved best: best variant remains 360, only small operand/reg diffs. Next step: on the saved best, try defining the 0x20 constant first (e.g. store 0x98/0x9A=0x20 before the A4/8A=1 stores) so v1 holds 0x20, and keep pins for 1.0f/255.0f so mul.s appears between the 0x3F000000 load and the swc1 of D_803477BC.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677704.280709,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
  },
  {
   "function": "func_8031C3FC",
@@ -23856,14 +23822,6 @@
   "score_after": 122
  },
  {
-  "function": "func_8031CE0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: claimed and released for session capacity before any compile. Best stays 360 (revision 0983f2deae840cbb7932). Target is straight-line stores with 10.0f materialised once for 0x4C/0x48/0x44, and runtime 1.0f*255.0f mul.s before the s16 stores to 0x76/0x78/0x7A. Next step: write a clean version with plain locals in the target store order from the handoff (sh 0, f32 0x64 from D_803477BC, sh 0xA6, sh 0x9C, ...), keeping the 10.0f literal shared.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796772397.9696178,
-  "score_before": 360,
-  "score_after": 360
- },
- {
   "function": "func_8031C3FC",
   "text": "Best stays 335 (rev 8008667435742116a453). Key insight: target's frame is 0x18 with only ra at 0x14; the `sw $a1,0x18($sp)` in the jal delay slot is the caller-arg home slot for a1, so the variable kept in $a1 behaves like a SECOND PARAMETER. Tried: (1) local v with || idiom: 348 (frame 0x20). (2) `void *func(void *arg0, void *arg1){ arg1 = arg0; if ((arg1!=NULL)||((arg1=SystemHeap_Malloc(0xF0))!=NULL)) {...arg1...} return arg1; }`: score 346, frame 0x18 now correct, but the copy goes to $a2 (move $a2,$a0; $a1 reloaded from 0x1c) and an extra move $a1,$a2 before func_8031A4DC. (3) if/else form with arg1: 1241 (wrong branch layout). (4) two-level nested if-arg1 variant: 1872. Next step: keep the 2-param signature (variant 2, 346) and fix only the register: find a way to make arg1 get $a1 rather than $a2 (e.g. drop the self-assignment `arg1 = arg0` and instead write the bnez-null test on arg0 with arg1 assigned only in both branches, or declare the parameter as arg0 and use arg1 as the carrier name).",
   "by": "api-claude-haiku-5-5-20",
@@ -24296,14 +24254,6 @@
   "score_after": 122
  },
  {
-  "function": "func_8031CE0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 360 (rev 0983f2deae840cbb7932) unchanged; no new compile this session. The saved C is a pinned-constant mess (volatile locals spill, 2440). Target stores 10.0f once for 0x4C/0x48/0x44 and does a runtime 1.0f*255.0f mul.s before the s16 stores to 0x76/0x78/0x7A, with store order 0,0x64,0xA6,0x9C,0xA4,0x98,0x9A,0x8A,4C,48,44,A0,8C,76,78,7A. Next step: rewrite cleanly with plain float locals (f32 one = 1.0f; f32 k = 255.0f) in the store order above, check the 10.0f hoist with a single local, and compare with a matched sibling via find_similar before more pins.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774419.672339,
-  "score_before": 360,
-  "score_after": 360
- },
- {
   "function": "func_8031829C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 1115 (rev f4da5768122597158cac) unchanged; no new compile this session. Target is IDO's float-to-u32 helper pattern with FCSR save/restore (cfc1 at entry, ctc1 RM=1, cvt.w.s, exception check andi 0x78, slow path subtracting 2^31 with lui 0x4f00 and OR 0x80000000, ctc1 restore, andi 0xFF). Candidate lacks the entry cfc1 and uses $f0/$f4 instead of $f4/$f6. Next step: check whether a sibling matched function already has this (u32)f conversion via find_similar, and copy its shape before rewriting.",
   "by": "api-claude-haiku-5-5-20",
@@ -24723,15 +24673,6 @@
   "score_before": 122,
   "score_after": 122,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9570bdf8c56ae2e6ff1529971d91e1d0d8cb5deddbaa495632ef7ee3552d9d11"
- },
- {
-  "function": "func_8031CE0C",
-  "text": "Saved best stays 360 (rev 0983f2deae840cbb7932, pinned-constant version). A clean straight-line rewrite (f32 one=1.0f; v=(s32)(one*255.0f); stores of 10.0f to 0x4C/0x48/0x44, 15.0f to 0xA0, 0.5f to 0x8C, D_803477BC to 0x64) scored 1560: the target keeps 1.0f and 255.0f in separate FP regs (lui 0x3F800000 / 0x437F0000 loads, mul.s, trunc.w.s to v0), materializes 10.0f once in fv0 (lui 0x41200000) and uses it for 0x4C/0x48/0x44, and the sh stores of 0x20/1/0xC/0x18D are scheduled between FP ops. Target's first insns: lui 0x41200000->fv0; addiu t6,6; sh t6,0(a0); lwc1 D_803477BC->ft0; lui 0x41700000->ft1 (15.0f); lui 0x3F800000->ft2 (1.0f); lui 0x437F0000->ft3 (255.0f); mul.s ft4=ft2*ft3; swc1 ft0->0x64; lui 0x3F000000 ->ft0 (0.5f) at 0x8C. Next step: keep the pinned version and reorder the sh stores and the float constant loads to match this exact order, rather than the plain form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775526.4915042,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
  },
  {
   "function": "func_8031829C",
@@ -31259,15 +31200,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9570bdf8c56ae2e6ff1529971d91e1d0d8cb5deddbaa495632ef7ee3552d9d11"
  },
  {
-  "function": "func_8031CE0C",
-  "text": "Saved best 360 (rev 0983f2deae840cbb7932) left as is. Clean straight-line rewrite (ten=10.0f local stored to 0x4C/0x48/0x44, v=(s32)(one*k255) with one=1.0f, k255=255.0f, 0.5f to 0x8C, 15.0f to 0xA0) scored 1560: the target loads constants per store with separate lui/mtc1 pairs (1.0f=0x3F800000 into ft2, 255.0f=0x437F0000 into ft3, mul.s runtime, trunc.w.s to v0 for 0x76/0x78/0x7A), 0x3F000000 (0.5f) and 0x41700000 (15.0f) get their own FP regs, and the store order is 0,0x64,0xA6,0x9C,0xA4,0x98,0x9A,0x8A,4C,48,44,A0,8C,76,78,7A, with the 0x44 store using mul.s of 10.0f*1.0f. Next step: write the body as one long sequence of per-store statements in exactly that order, each float constant written inline at its store (no shared locals), and check the 0x44 mul.s form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798944.131605,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
- },
- {
   "function": "func_8031C3FC",
   "text": "Saved best stays 335 (rev 8008667435742116a453). Target keeps the pointer in $a1 from entry: bnez a0 / or a1,a0 in delay slot, malloc path or a1,v0, then or a0,a1 before jal func_8031A4DC, and sw a1,0x18(sp) in the jal delay slot, frame 0x18 with ra at 0x14. Tried this session: (void*arg0, void*arg1){arg1=arg0; ...} -> 346 (frame now 0x18 correct, spill at 0x18 correct, but the copy/malloc result still goes to $a2 and the post-call reload is a2); var_a1 local -> 348 (frame 0x20); s32 second param -> 1016; nested if (arg0!=NULL) arg1=arg0 -> compile-invalid/worse. Next step: the copy register is the allocator's choice; try writing the copy as the function's second param with the malloc result assigned to arg1 and the first test on arg0 only (no ||), e.g. if (arg0 == NULL) { arg1 = SystemHeap_Malloc(0xF0); if (arg1 == NULL) return arg1; } else arg1 = arg0;, to see whether the allocator then picks $a1.",
   "by": "api-claude-haiku-5-5-20",
@@ -31587,14 +31519,6 @@
   "score_after": 20
  },
  {
-  "function": "func_8031CE0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for capacity). Saved best 360 (rev 0983f2deae840cbb7932) stands. Clean straight-line rewrites scored 1560: the target loads constants per store (1.0f and 255.0f in separate FP regs, mul.s, trunc.w.s to v0 for 0x76/0x78/0x7A) and materializes 10.0f once. Next step: keep the pinned-constant version and reorder only the 0x76/0x78/0x7A stores relative to the float stores with compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800056.1552799,
-  "score_before": 360,
-  "score_after": 360
- },
- {
   "function": "func_8031829C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for capacity). Saved best 1115 (rev ee35e7cb8ce1f9ab7345) stands. Target is IDO's float-to-u32 sequence with FCSR save/restore (cfc1/ctc1 RM=1, cvt.w.s, exception check andi 0x78, slow path sub.s 2^31). Remaining diff: register and branch shape (f in $f4 vs ours $f0, bnel target 0x78 vs ours 0x74). Next step: try a two-stage conversion that keeps the first cvt result in a separate u32 before the 2^31 subtraction slow path, then compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -31888,15 +31812,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
- },
- {
-  "function": "func_8031CE0C",
-  "text": "Straight-line rewrite (stores in target order, literal constants, v=(s32)(1.0f*255.0f) stored to 0x76/0x78/0x7A) scored 1870 at rev cf2f29f87713b9582aa0, worse than saved best 360. The compiler folded/reordered constants: target loads 0x41200000 (10.0f) once into $fv0 for 0x4C/0x48/0x44, reloads 1.0f/255.0f/0.5f per use via separate lui+mtc1 pairs, and computes trunc(1.0f*255.0f) at runtime via mul.s. Next step: keep the saved best 360 (pinned-constants version, rev 0983f2deae840cbb7932) and try making the mul operands volatile-like via pinned locals placed exactly as the target order (1.0f pinned right before 255.0f, mul feeding trunc), plus the 0x4C/0x48/0x44 stores all fed by one 10.0f local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801020.979669,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
  },
  {
   "function": "func_8031829C",
@@ -39947,15 +39862,6 @@
   "score_after": 122
  },
  {
-  "function": "func_8031CE0C",
-  "text": "Not matched. Best stays 360 (rev 0983f2deae840cbb7932, pinned-constant form; 7c49e680f0349bfe0ae2 with literal 10.0f in the 0x44 store also scores 360). Tried this session: straight-line rewrite with stores in target order and literal constants scores 1560 (compiler reloads 1.0f/255.0f per use, puts 0x44/0xA0 constants in different regs, trunc of 1.0f*255.0f not folded). Target order: lui 10.0f->$fv0; sh 6 at offset 0 is the first store; 0x64 from D_803477BC; 0xA6=0xC; 0x9C=0x18D; 0xA4=1; 0x98/0x9A=0x20; 0x8A=1; 4C/48/44 stored from $fv0; 0xA0 from ft1 (15.0f); 0x8C=0.5f; 76/78/7A from v0 (trunc of mul.s 1.0*255). Next step: a version whose first statement is the offset-0 store of 6, then keep the pinned constants and try the remaining store order via score_permutations on the 0x9C/0xA4/0x98/0x9A/0x8A block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796825880.149487,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
- },
- {
   "function": "func_8031C3FC",
   "text": "Still 335 (rev 8008667435742116a453). Target: entry bnez a0 with 'or a1,a0' in delay slot; malloc path 'or a1,v0'; then 'or a0,a1' before jal func_8031A4DC(p,p); delay slot sw a1,0x18(sp); frame 0x18. Our candidate copies into a2 ('move $a2,$a0') at entry. Tried this session: local var p=arg0 with || idiom -> 335 (no change); explicit if-block form with early return -> 1200; second param arg1 with arg1=arg0 -> 705; var_a1 naming -> 348 earlier. try_local_repairs (parameter_carriers, dead_copy_source, scratch_role_reuse): nothing applicable. Next step: try a two-stage form where the pointer is copied to a1 via an extra unused-later local declared after arg0 (e.g. void *a = arg0; with the malloc result assigned to a separate local then merged) so IDO allocates the entry copy to $a1.",
   "by": "api-claude-haiku-5-5-20",
@@ -41985,14 +41891,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9570bdf8c56ae2e6ff1529971d91e1d0d8cb5deddbaa495632ef7ee3552d9d11"
  },
  {
-  "function": "func_8031CE0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not worked this session beyond reading the handoff. Best stays 360 at rev 0983f2deae840cbb7932 (pinned-constant form). Straight-line rewrites in target store order scored 1560-1870 (compiler reloads 1.0f/255.0f per use, puts 0x44/0xA0 constants in different regs, does not fold trunc(1.0f*255.0f)). Next step: keep the pinned-constant form and vary only where the 10.0f constant is held (one pin shared across 0x4C/0x48/0x44) to get the $fv0 reuse order; try a single compile_patch on the 0x44 store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832034.545065,
-  "score_before": 360,
-  "score_after": 360
- },
- {
   "function": "func_8031C3FC",
   "text": "Not matched; best stays 335 (rev 8008667435742116a453). Remaining diff is register allocation at entry: target keeps the pointer in $a1 (bnez a0 / or a1,a0 in delay slot; malloc path or a1,v0; then or a0,a1 before jal func_8031A4DC; sw a1,0x18(sp) in delay slot; lw a1 reload), while candidate copies to $a2 (move $a2,$a0). Tried this session: local p=arg0 with || idiom (335), p assigned after if (335), second param a1 with arg0=a1 copy (816/705 variants, worse). Next step: try a pointer-typed second parameter that is the real variable (func(void *a0, void *a1) with a1 as the working pointer and a0 only tested for NULL), or try_local_repairs with parameter_carriers.",
   "by": "api-claude-haiku-5-5-20",
@@ -42432,15 +42330,6 @@
   "score_before": 122,
   "score_after": 122,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9570bdf8c56ae2e6ff1529971d91e1d0d8cb5deddbaa495632ef7ee3552d9d11"
- },
- {
-  "function": "func_8031CE0C",
-  "text": "Best stays 360 at rev 0983f2deae840cbb7932 (pinned-constant form). This session: plain straight-line rewrite (stores in roughly target order, one/scale locals with t=(s32)(one*scale), literal 10.0f/15.0f/0.5f) scored 1560: the compiler does not reproduce target's runtime mul.s of 1.0f*255.0f with trunc (it folds/reorders), and the 0x20/0x1 and 0x18D/0xC register-immediate assignments come out swapped versus target (target: v1=0x20 for sh 0x98/0x9A, a1=1 for sh 0xA4/0x8A, t7=0x18D for sh 0x9C, t8=0xC for sh 0xA6). Target starts with lui 0x4120 (10.0f) into fv0 used for 0x4C/0x48/0x44 stores, then sh 6 at 0, lwc1 D_803477BC into ft0 used for 0x64 store. Next step: keep the pinned form and reorder only the immediate-setting statements so that the 0x20 value is declared/used before the 1 value, checking immediates with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833023.97917,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
  },
  {
   "function": "func_8031C3FC",
@@ -63000,14 +62889,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa44924f3714543c09ffe56c783c9554f4044a6d277a75d07687655745191c4"
  },
  {
-  "function": "func_8031CE0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort budget; not compiled or worked this session. Saved best 360 at rev 0983f2deae840cbb7932 stands (pinned-constant form). Prior handoff: straight-line rewrites in target store order scored 1560-1870. Next step: start from the pinned-constant saved best and try reordering only the 0x9C/0xA6 immediate stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796997153.6465201,
-  "score_before": 360,
-  "score_after": 360
- },
- {
   "function": "func_802A9B84",
   "text": "Profile probe: this saved C scores 82 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 377 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -63383,14 +63264,6 @@
   "created_at": 1796999988.948982,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_8031CE0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for budget). Saved best 360 (rev 0983f2deae840cbb7932, pinned-constant form) stands; the current machine draft references undefined D_803477BC and does not compile. Next step: start from the 0983f2de saved best and reorder only the 0x9C/0xA6 immediate stores, then try_local_repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797000035.122758,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "func_80302A04",
@@ -63865,15 +63738,6 @@
   "created_at": 1797002759.815951,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_8031CE0C",
-  "text": "Not matched; saved best 100 at rev fd6a79de3bf271c0793c (messy __repair_pin form, not clean). Clean rewrite fails: the target computes trunc.w.s(mul.s(1.0f,255.0f)) with both constants loaded into FP registers (lui 0x3f80 / lui 0x437f, mtc1) and a mul.s, but IDO folds 1.0f*255.0f into a constant (trunc.w.s of a literal), so the mul and the two loads disappear (scores 1560-1565). Also the store order differs (0x64 store after the first sh of 6 and before the mul; 0xA6 sh of 0xC after the mul/trunc), and the register roles for 0xC/0x18D/0x20/1 are swapped relative to my ordering. Next step: keep the one*k product opaque (e.g. pass 1.0f through a s32 bit cast or store one/k in locals that are reassigned) so IDO emits mul.s, then reorder the immediate stores to target order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797002808.8142982,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
  },
  {
   "function": "func_80302A04",
@@ -76861,15 +76725,6 @@
   "score_after": 122
  },
  {
-  "function": "func_8031CE0C",
-  "text": "Not matched. Target stores in order: sh 0x00=6 first, then float store 0x64 from D_803477BC, sh 0xA6=0xC, sh 0x9C=0x18D, sh 0xA4=1, sh 0x98=0x20, sh 0x9A=0x20, sh 0x8A=1, swc1 0x4C/0x48/0x44 (10.0f), 0xA0 (15.0f), 0x8C (0.5f), then sh 0x76/0x78/0x7A from trunc(1.0f*255.0f). Clean C (f1*f255 local floats) scores 975-980: the mismatch is mostly register/schedule, and IDO's constant folding hides the mul in some forms. Constants appear in the order lui 0x4170, 0x3f80, 0x437f, 0x3f00 in the target. Next step: keep the statement order above exactly (sh 0 first, float 0x64 second) and reorder only the immediate-valued sh statements, using score_permutations over the 0x98/0x9A/0x8A/0xA4/0xA6/0x9C lines.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074160.902497,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
- },
- {
   "function": "func_8031829C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session effort budget nearly used). Saved best 1115 at rev ee35e7cb8ce1f9ab7345; the current machine draft is not a match. Target is an IDO float-to-u32 with FCSR save/restore (cfc1/ctc1 rounding mode), cvt.w.s, the andi 0x78 exception check, and a slow path doing sub.s 2^31 (lui 0x4F000000). Next step: start from the saved best and fix the $f4 vs $f0 register mismatch and the bnel on the FCSR restore path.",
   "by": "api-claude-haiku-5-5-20",
@@ -80860,14 +80715,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9570bdf8c56ae2e6ff1529971d91e1d0d8cb5deddbaa495632ef7ee3552d9d11"
  },
  {
-  "function": "func_8031CE0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, no compile. Saved best 100 at rev fd6a79de3bf271c0793c stands. Per prior handoffs the clean rewrite folds 1.0f*255.0f into a constant and loses the mul.s; the store order also differs. Next step: keep the store order from the target (sh 0x00 first, then swc1 0x64, sh 0xA6, ...) and find a way to keep the trunc(mul.s) with both constants loaded into FP regs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080786.443746,
-  "score_before": 100,
-  "score_after": 100
- },
- {
   "function": "func_8031829C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, no compile. Saved best 1115 at rev ee35e7cb8ce1f9ab7345 stands. Target is an IDO float-to-u32 with FCSR save/restore (cfc1/ctc1 rounding mode), cvt.w.s, andi 0x78 exception check, and a slow path doing sub.s 2^31 (lui 0x4F000000). Next step: start from the saved best and fix the f-register mismatch first.",
   "by": "api-claude-haiku-5-5-20",
@@ -81331,15 +81178,6 @@
   "score_before": 122,
   "score_after": 122,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9570bdf8c56ae2e6ff1529971d91e1d0d8cb5deddbaa495632ef7ee3552d9d11"
- },
- {
-  "function": "func_8031CE0C",
-  "text": "Saved C (rev d78a77f5693507610a7f) scores 100 (97% match); instructions are the target's but register and order differ. Target stores: addiu t6,0,6 then sh t6,(a0) first; then sh t8 (0xC) to 0xA6; sh a1 (=1) to 0xA4; the 0x8A=1 store uses a1; lui 0x3f80 and 0x437f order swapped vs ours (1.0f then 255.0f loaded in target at the 0x76/0x78/0x7A area). Tried this session: only the saved C compiled (no improvement). Next step: reorder the 0xA4/0xA6/(0) stores so the value-6 store comes first and the value-1 store reuses a register loaded once; try score_permutations over the statement lines of the saved C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081739.916019,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
  },
  {
   "function": "func_8031829C",
@@ -100654,5 +100492,194 @@
   "score_before": 94,
   "score_after": 94,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not yet compiled. The machine draft is noisy (__repair_pin temporaries, do/while(0), `if (1 != 0)`, and a reference to D_803477BC which needs a `extern f32 D_803477BC;` declaration). Stores: s16 +0 = 6, f32 +0x64 = D_803477BC, s16 +0xA6 = 0xC, s16 +0x9C = 0x18D, +0xA4 = 1, +0x9A = 0x20, +0x98 = 0x20, +0x8A = 1, f32 +0x4C/+0x48 = 10.0f, +0x44 = 10.0f, +0xA0 = 15.0f, f32 +0x8C = 0.5f, and s16 +0x76/+0x78/+0x7A from one temp computed as 255.0f*1.0f. Next step: rewrite as straight-line C without the pin temporaries, and check the register and constant order with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796593702.307117,
+  "score_before": 785,
+  "score_after": 785
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping for session allowance. The draft is noisy (__repair_pin temporaries, if (1 != 0), undeclared D_803477BC). Next step: declare extern f32 D_803477BC, drop the pin temporaries and the if(1) wrapper, and compile the plain stores in target order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674180.722295,
+  "score_before": 360,
+  "score_after": 360
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "Best stays 360 (saved draft-derived C, revision 0983f2deae840cbb7932). Target is a straight-line set of stores: sh 0 = 6; f32 0x64 = D_803477BC (lwc1); sh 0xA6 = 0xC; sh 0x9C = 0x18D; sh 0xA4 = 1; sh 0x98 = 0x20; sh 0x9A = 0x20; sh 0x8A = 1; f32 0x4C/0x48/0x44 = 10.0 (one fv0 reg); f32 0xA0 = 15.0; f32 0x8C = 0.5; then v = trunc(1.0f*255.0f) stored as s16 to 0x76, 0x78, 0x7A. Clean C with plain locals (f1=1.0f, f255=255.0f, v=(s32)(f1*f255)) scored 1560: the mul/trunc is hoisted and the s16 stores reorder. Next step: keep the saved draft's __repair_pin temporaries (which force the product into the right slot), drop the `if (1 != 0)` wrapper, and only tune statement order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675680.801151,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "Not matched; saved best stays 360 (rev 0983f2deae840cbb7932). Target: 10.0f (lui 0x4120) materialised once and used for 0x4C/0x48/0x44; sh 6 at offset 0 is the first store; target store order is 0,0x64,0xA6,0x9C,0xA4,0x98,0x9A,0x8A,4C,48,44,A0,8C,76,78,7A. Target computes 1.0f*255.0f at runtime (mul.s), so constants must be pinned (not folded). Tried: volatile locals (spills to stack, 2440); plain pinned version in target store order (1560): the v1/a1 constant register assignment is swapped (target v1=0x20, a1=1) and the 1.0/255 mul/trunc ordering differs. try_local_repairs on saved best: best variant remains 360, only small operand/reg diffs. Next step: on the saved best, try defining the 0x20 constant first (e.g. store 0x98/0x9A=0x20 before the A4/8A=1 stores) so v1 holds 0x20, and keep pins for 1.0f/255.0f so mul.s appears between the 0x3F000000 load and the swc1 of D_803477BC.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677704.280709,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: claimed and released for session capacity before any compile. Best stays 360 (revision 0983f2deae840cbb7932). Target is straight-line stores with 10.0f materialised once for 0x4C/0x48/0x44, and runtime 1.0f*255.0f mul.s before the s16 stores to 0x76/0x78/0x7A. Next step: write a clean version with plain locals in the target store order from the handoff (sh 0, f32 0x64 from D_803477BC, sh 0xA6, sh 0x9C, ...), keeping the 10.0f literal shared.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796772397.9696178,
+  "score_before": 360,
+  "score_after": 360
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 360 (rev 0983f2deae840cbb7932) unchanged; no new compile this session. The saved C is a pinned-constant mess (volatile locals spill, 2440). Target stores 10.0f once for 0x4C/0x48/0x44 and does a runtime 1.0f*255.0f mul.s before the s16 stores to 0x76/0x78/0x7A, with store order 0,0x64,0xA6,0x9C,0xA4,0x98,0x9A,0x8A,4C,48,44,A0,8C,76,78,7A. Next step: rewrite cleanly with plain float locals (f32 one = 1.0f; f32 k = 255.0f) in the store order above, check the 10.0f hoist with a single local, and compare with a matched sibling via find_similar before more pins.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774419.672339,
+  "score_before": 360,
+  "score_after": 360
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "Saved best stays 360 (rev 0983f2deae840cbb7932, pinned-constant version). A clean straight-line rewrite (f32 one=1.0f; v=(s32)(one*255.0f); stores of 10.0f to 0x4C/0x48/0x44, 15.0f to 0xA0, 0.5f to 0x8C, D_803477BC to 0x64) scored 1560: the target keeps 1.0f and 255.0f in separate FP regs (lui 0x3F800000 / 0x437F0000 loads, mul.s, trunc.w.s to v0), materializes 10.0f once in fv0 (lui 0x41200000) and uses it for 0x4C/0x48/0x44, and the sh stores of 0x20/1/0xC/0x18D are scheduled between FP ops. Target's first insns: lui 0x41200000->fv0; addiu t6,6; sh t6,0(a0); lwc1 D_803477BC->ft0; lui 0x41700000->ft1 (15.0f); lui 0x3F800000->ft2 (1.0f); lui 0x437F0000->ft3 (255.0f); mul.s ft4=ft2*ft3; swc1 ft0->0x64; lui 0x3F000000 ->ft0 (0.5f) at 0x8C. Next step: keep the pinned version and reorder the sh stores and the float constant loads to match this exact order, rather than the plain form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775526.4915042,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "Saved best 360 (rev 0983f2deae840cbb7932) left as is. Clean straight-line rewrite (ten=10.0f local stored to 0x4C/0x48/0x44, v=(s32)(one*k255) with one=1.0f, k255=255.0f, 0.5f to 0x8C, 15.0f to 0xA0) scored 1560: the target loads constants per store with separate lui/mtc1 pairs (1.0f=0x3F800000 into ft2, 255.0f=0x437F0000 into ft3, mul.s runtime, trunc.w.s to v0 for 0x76/0x78/0x7A), 0x3F000000 (0.5f) and 0x41700000 (15.0f) get their own FP regs, and the store order is 0,0x64,0xA6,0x9C,0xA4,0x98,0x9A,0x8A,4C,48,44,A0,8C,76,78,7A, with the 0x44 store using mul.s of 10.0f*1.0f. Next step: write the body as one long sequence of per-store statements in exactly that order, each float constant written inline at its store (no shared locals), and check the 0x44 mul.s form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798944.131605,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for capacity). Saved best 360 (rev 0983f2deae840cbb7932) stands. Clean straight-line rewrites scored 1560: the target loads constants per store (1.0f and 255.0f in separate FP regs, mul.s, trunc.w.s to v0 for 0x76/0x78/0x7A) and materializes 10.0f once. Next step: keep the pinned-constant version and reorder only the 0x76/0x78/0x7A stores relative to the float stores with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800056.1552799,
+  "score_before": 360,
+  "score_after": 360
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "Straight-line rewrite (stores in target order, literal constants, v=(s32)(1.0f*255.0f) stored to 0x76/0x78/0x7A) scored 1870 at rev cf2f29f87713b9582aa0, worse than saved best 360. The compiler folded/reordered constants: target loads 0x41200000 (10.0f) once into $fv0 for 0x4C/0x48/0x44, reloads 1.0f/255.0f/0.5f per use via separate lui+mtc1 pairs, and computes trunc(1.0f*255.0f) at runtime via mul.s. Next step: keep the saved best 360 (pinned-constants version, rev 0983f2deae840cbb7932) and try making the mul operands volatile-like via pinned locals placed exactly as the target order (1.0f pinned right before 255.0f, mul feeding trunc), plus the 0x4C/0x48/0x44 stores all fed by one 10.0f local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801020.979669,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "Not matched. Best stays 360 (rev 0983f2deae840cbb7932, pinned-constant form; 7c49e680f0349bfe0ae2 with literal 10.0f in the 0x44 store also scores 360). Tried this session: straight-line rewrite with stores in target order and literal constants scores 1560 (compiler reloads 1.0f/255.0f per use, puts 0x44/0xA0 constants in different regs, trunc of 1.0f*255.0f not folded). Target order: lui 10.0f->$fv0; sh 6 at offset 0 is the first store; 0x64 from D_803477BC; 0xA6=0xC; 0x9C=0x18D; 0xA4=1; 0x98/0x9A=0x20; 0x8A=1; 4C/48/44 stored from $fv0; 0xA0 from ft1 (15.0f); 0x8C=0.5f; 76/78/7A from v0 (trunc of mul.s 1.0*255). Next step: a version whose first statement is the offset-0 store of 6, then keep the pinned constants and try the remaining store order via score_permutations on the 0x9C/0xA4/0x98/0x9A/0x8A block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796825880.149487,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not worked this session beyond reading the handoff. Best stays 360 at rev 0983f2deae840cbb7932 (pinned-constant form). Straight-line rewrites in target store order scored 1560-1870 (compiler reloads 1.0f/255.0f per use, puts 0x44/0xA0 constants in different regs, does not fold trunc(1.0f*255.0f)). Next step: keep the pinned-constant form and vary only where the 10.0f constant is held (one pin shared across 0x4C/0x48/0x44) to get the $fv0 reuse order; try a single compile_patch on the 0x44 store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832034.545065,
+  "score_before": 360,
+  "score_after": 360
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "Best stays 360 at rev 0983f2deae840cbb7932 (pinned-constant form). This session: plain straight-line rewrite (stores in roughly target order, one/scale locals with t=(s32)(one*scale), literal 10.0f/15.0f/0.5f) scored 1560: the compiler does not reproduce target's runtime mul.s of 1.0f*255.0f with trunc (it folds/reorders), and the 0x20/0x1 and 0x18D/0xC register-immediate assignments come out swapped versus target (target: v1=0x20 for sh 0x98/0x9A, a1=1 for sh 0xA4/0x8A, t7=0x18D for sh 0x9C, t8=0xC for sh 0xA6). Target starts with lui 0x4120 (10.0f) into fv0 used for 0x4C/0x48/0x44 stores, then sh 6 at 0, lwc1 D_803477BC into ft0 used for 0x64 store. Next step: keep the pinned form and reorder only the immediate-setting statements so that the 0x20 value is declared/used before the 1 value, checking immediates with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833023.97917,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort budget; not compiled or worked this session. Saved best 360 at rev 0983f2deae840cbb7932 stands (pinned-constant form). Prior handoff: straight-line rewrites in target store order scored 1560-1870. Next step: start from the pinned-constant saved best and try reordering only the 0x9C/0xA6 immediate stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796997153.6465201,
+  "score_before": 360,
+  "score_after": 360
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for budget). Saved best 360 (rev 0983f2deae840cbb7932, pinned-constant form) stands; the current machine draft references undefined D_803477BC and does not compile. Next step: start from the 0983f2de saved best and reorder only the 0x9C/0xA6 immediate stores, then try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797000035.122758,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "Not matched; saved best 100 at rev fd6a79de3bf271c0793c (messy __repair_pin form, not clean). Clean rewrite fails: the target computes trunc.w.s(mul.s(1.0f,255.0f)) with both constants loaded into FP registers (lui 0x3f80 / lui 0x437f, mtc1) and a mul.s, but IDO folds 1.0f*255.0f into a constant (trunc.w.s of a literal), so the mul and the two loads disappear (scores 1560-1565). Also the store order differs (0x64 store after the first sh of 6 and before the mul; 0xA6 sh of 0xC after the mul/trunc), and the register roles for 0xC/0x18D/0x20/1 are swapped relative to my ordering. Next step: keep the one*k product opaque (e.g. pass 1.0f through a s32 bit cast or store one/k in locals that are reassigned) so IDO emits mul.s, then reorder the immediate stores to target order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797002808.8142982,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "Not matched. Target stores in order: sh 0x00=6 first, then float store 0x64 from D_803477BC, sh 0xA6=0xC, sh 0x9C=0x18D, sh 0xA4=1, sh 0x98=0x20, sh 0x9A=0x20, sh 0x8A=1, swc1 0x4C/0x48/0x44 (10.0f), 0xA0 (15.0f), 0x8C (0.5f), then sh 0x76/0x78/0x7A from trunc(1.0f*255.0f). Clean C (f1*f255 local floats) scores 975-980: the mismatch is mostly register/schedule, and IDO's constant folding hides the mul in some forms. Constants appear in the order lui 0x4170, 0x3f80, 0x437f, 0x3f00 in the target. Next step: keep the statement order above exactly (sh 0 first, float 0x64 second) and reorder only the immediate-valued sh statements, using score_permutations over the 0x98/0x9A/0x8A/0xA4/0xA6/0x9C lines.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074160.902497,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, no compile. Saved best 100 at rev fd6a79de3bf271c0793c stands. Per prior handoffs the clean rewrite folds 1.0f*255.0f into a constant and loses the mul.s; the store order also differs. Next step: keep the store order from the target (sh 0x00 first, then swc1 0x64, sh 0xA6, ...) and find a way to keep the trunc(mul.s) with both constants loaded into FP regs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080786.443746,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "Saved C (rev d78a77f5693507610a7f) scores 100 (97% match); instructions are the target's but register and order differ. Target stores: addiu t6,0,6 then sh t6,(a0) first; then sh t8 (0xC) to 0xA6; sh a1 (=1) to 0xA4; the 0x8A=1 store uses a1; lui 0x3f80 and 0x437f order swapped vs ours (1.0f then 255.0f loaded in target at the 0x76/0x78/0x7A area). Tried this session: only the saved C compiled (no improvement). Next step: reorder the 0xA4/0xA6/(0) stores so the value-6 store comes first and the value-1 store reuses a register loaded once; try score_permutations over the statement lines of the saved C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081739.916019,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "Saved best 100 kept. Target is a scheduled block: the first 14 instructions load constants (10.0f fv0, 6 stored to 0(a0), D_803477BC to ft0, 15.0f ft1, 1.0f ft2, 255.0f ft3, 0.5f ft0 later), then mul.s ft2*ft3 with trunc.w.s to s16 at 0x76/0x78/0x7A. Clean rewrite with named float locals scored 1560 (the compiler reorders the constant stores and the immediate loads differently: target loads 0x20 into v1 and 1 into a1, my version swaps them). Also the 0x3f80 load for 1.0f is folded away in my version. Next step: keep the 100 candidate as the base; try moving the `sh 6` store and the D_803477BC store to after the 0x18D/0xC immediates, and check whether the mul.s needs `one` as a function-scope local rather than a temp.",
+  "by": "claude-haiku-60",
+  "created_at": 1797178395.40238,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "Saved best stays 100 (rev d78a77f5693507610a7f). A clean rewrite with plain constants scored 2120 (wrong order of the float immediates; the target loads 0x3f80/0x437f/0x4170 as lui pairs and a mul.s of 1.0f*255.0f before the 0x64 store). Repair-artifact variants of the saved C are noisy. Next step: take the saved best and fix only the immediate order: target's first stores are 6 then 1 to 0xA4, and the mul.s block (lui 0x3f80, lui 0x437f, mtc1, mul.s, trunc.w.s) comes after the 0x64 store; try moving the 0x64 store and the 0xA0/0x44 stores to match that order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797179553.152299,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
+ },
+ {
+  "function": "func_8031CE0C",
+  "text": "Saved best (100) stays. Tried this session: f32 temporaries for 1.0f/255.0f/10.0f/15.0f with sh/swc1 stores in source order (2910, constant loads land in wrong order and the lui/0x3f80 row is missing). Target order: sh 6 at 0, lwc1 D_803477BC then swc1 to 0x64 after the first mul; constants 10.0f (0x41200000), 15.0f (0x41700000), 0.5f (0x3F000000), 1.0f and 255.0f used via mul.s then trunc.w.s to s16. Next step: build the mul.s/trunc.w.s chain as one expression (s16)(1.0f*255.0f) and keep the store order from the saved best's first 0x64 store.",
+  "by": "claude-haiku-61",
+  "created_at": 1797182066.125686,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
  }
 ]
