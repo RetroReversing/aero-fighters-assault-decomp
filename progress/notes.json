@@ -9731,15 +9731,6 @@
   "score_after": 3906
  },
  {
-  "function": "func_80231D58",
-  "text": "Best so far: revision 68cf7a3d54028086fd47, score 223 (97.6%). It is a variadic-style key/value parser: `home = &arg0` forces arg0 to memory, the value pointer `ap` is a u8* aligned with ((u32)ap+3)&~3, then `ap += 4; val = *(s32*)(ap-4)`; a 24-case switch on key (14..36, jump table jtbl_80255104) writing s16 at D_80280BC0+off; default calls func_80231A24(D_802550E0, key). Remaining diffs: (1) frame is 0x28 vs target 0x30; the target keeps four callee-saved regs (s0..s3, ra at 0x24), with s3 = &D_802550E0 hoisted across the loop and s2 = -4 mask, while ours keeps only three. (2) That shifts the jump table entries by 4 bytes (jtbl data mismatch, which is a consequence, not a separate bug). Local repairs (declaration_order on key/val/home) and stack_padding/spill_normalization gave no change (223). Next step: make the D_802550E0 address live across the loop (e.g. use it in both the default and another use, or declare `s32 *fmt = D_802550E0;` before the loop and pass fmt in the default call) so IDO allocates s3 for it and grows the frame to 0x30; then re-check the -4 mask register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796649969.858967,
-  "score_before": 477,
-  "score_after": 223,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a4ff7b475b1572fd2a08b9bda11c3c821666a33f38f5096a5943099ba793c54"
- },
- {
   "function": "func_80215578",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: ending the session for context budget. Next agent: a point-in-triangle style test on three s16 vertex pairs (stride 0x10 from arg2 + index arg4/arg5/&arg3), scaled by 1/arg6 when arg6 != 1.0f, then three cross-product sign tests returning 0 or 1. The draft's &arg3 home trick and the register-qualified floats need checking against the assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -20080,14 +20071,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c09e5c655fad2027dc5353aacb77cbb972a8f7fbd8befd09e8e62bc472597a26"
  },
  {
-  "function": "func_80231D58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session turn/context allowance is nearly used. Saved draft (best 223 per prior handoff) is unverified this session. Next agent: start from saved_best, compile once, and check the variadic-style ap/home logic against the assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695284.113895,
-  "score_before": 87,
-  "score_after": 87
- },
- {
   "function": "func_80215578",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session context allowance is nearly used. Next agent: the draft's &arg3 home trick and register-qualified floats are unverified. Check the mul/compare order against the assembly, and use one compile to measure the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -27573,15 +27556,6 @@
   "score_before": 2758,
   "score_after": 2758,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c09e5c655fad2027dc5353aacb77cbb972a8f7fbd8befd09e8e62bc472597a26"
- },
- {
-  "function": "func_80231D58",
-  "text": "Not matched; best stays 87 (rev 11a32450994710c7e0a5, 99%). Compiled once: frame is 0x28 vs target 0x30, so args sit at 0x28.. instead of 0x30... and every register/offset after that is shifted. Tried adding unused locals (s32 pad[2], s32 pad[4], u8 pad[8], s32 extra): all dropped by the compiler, score unchanged at 87. Next step: make the frame 8 bytes larger with a local that is actually used (e.g. keep ap or key in a stack slot, or split the home copy), then re-check the lw of arg0 at the frame's bottom and the $s1 offset.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796787341.674637,
-  "score_before": 87,
-  "score_after": 87,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a4ff7b475b1572fd2a08b9bda11c3c821666a33f38f5096a5943099ba793c54"
  },
  {
   "function": "func_80215578",
@@ -36275,14 +36249,6 @@
   "score_after": 2758
  },
  {
-  "function": "func_80231D58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (context budget nearly used). Saved best 87 (rev 11a32450994710c7e0a5, ~99%). Remaining known diff: frame is 0x28 vs target 0x30, so the args sit at 0x28 instead of 0x30 and later offsets shift. Unused pad locals are dropped by the compiler. Next step: add a used local (or make the varargs home a 4-word array such as s32 home[4] with the ap pointer taken from it) so the frame grows to 0x30, then recheck the register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814175.08912,
-  "score_before": 87,
-  "score_after": 87
- },
- {
   "function": "func_80215578",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (context budget nearly used). The machine draft's &arg3 home trick and register-qualified floats are unverified. Next step: compile once to measure the first mismatch, then check the multiply/compare order against the assembly (triangle sign tests on three s16 vertex pairs scaled by 1/arg6 when arg6 != 1.0f).",
   "by": "api-claude-haiku-5-5-20",
@@ -44820,14 +44786,6 @@
   "score_after": 2758
  },
  {
-  "function": "func_80231D58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a long session; released without a new compile. Saved best stays 87 (rev 11a32450994710c7e0a5, ~99%). Remaining diff: frame 0x28 vs target 0x30, so args sit at 0x28 instead of 0x30. Unused pad locals are dropped. Next step: add a local that is actually used and makes the frame 8 bytes larger, such as a second `home` pointer or a copy of arg3 kept across the call to func_80231A24, then compile once and check whether the args move to 0x30.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796838564.128669,
-  "score_before": 87,
-  "score_after": 87
- },
- {
   "function": "func_80215578",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a long session; released without work. The draft is a point-in-triangle test (three s16 vertex pairs, scaled by 1/arg6 when arg6 != 1.0f, then three cross-product sign tests). Its &arg3 home trick and register-qualified floats are unverified. Next step: compile once to measure the first mismatch, then check the multiply and compare order against the assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -46730,15 +46688,6 @@
   "created_at": 1796842853.006413,
   "score_before": 2758,
   "score_after": 2758
- },
- {
-  "function": "func_80231D58",
-  "text": "Still best 87 (rev 11a32450994710c7e0a5); frame 0x28 vs target 0x30. Tried this session: adding a used spare s32 array of 2 (copying arg2/arg3) scored 87 (no change, frame still 0x28); spare[2] with arg2 only 105; spare[4] of all args 352 (also changes the jump table data). try_local_repairs stack_padding and spill_normalization: no untried applicable repairs. Next step: find a local that the compiler keeps (not dropped as unused), e.g. a live temp across the switch default call, so the frame grows by 8 while the args stay at 0x30 offsets; or check whether the target's extra 8 bytes come from a 0x8-byte temp for a double/s64.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796842865.612214,
-  "score_before": 87,
-  "score_after": 87,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a4ff7b475b1572fd2a08b9bda11c3c821666a33f38f5096a5943099ba793c54"
  },
  {
   "function": "func_80215578",
@@ -51656,14 +51605,6 @@
   "created_at": 1796854464.52833,
   "score_before": 2758,
   "score_after": 2758
- },
- {
-  "function": "func_80231D58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (ending for capacity). Saved best rev 11a32450994710c7e0a5 (score 87, ~99%): the only remaining diff is frame 0x28 vs target 0x30, so the args sit at 0x28 instead of 0x30. Previous attempts: spare used s32 array of 2 gave 87 (frame unchanged); spare[2] with arg2 only gave 105; spare[4] of all args gave 352. Next step: add a used local that makes the frame 8 bytes larger without changing the varargs spill, e.g. a second pointer kept live across the switch, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854469.212436,
-  "score_before": 87,
-  "score_after": 87
  },
  {
   "function": "func_80215578",
@@ -64860,14 +64801,6 @@
   "score_after": 2758
  },
  {
-  "function": "func_80231D58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for capacity). Saved best 87 (rev 11a32450994710c7e0a5) is the starting point; only remaining diff is frame 0x28 vs target 0x30 (args sit 8 bytes lower). Tried earlier: spare s32[2] copy 87 (no change), spare[2] with arg2 only 105, spare[4] of all args 352. Next step: try declaring the parameter copies in a different order (arg3 before arg2) or a local struct of 2 words used for the va-list pointer, checking the frame with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009237.762353,
-  "score_before": 87,
-  "score_after": 87
- },
- {
   "function": "func_80203C18",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for capacity). Keep the saved best (1037, revision f26a6d478fb6d75ef437, buf[4], frame 0x90 matches). Remaining diff: target copy is a count&3 peel loop then a 4x-unrolled copy; buf sits at sp+0x64 in target vs sp+0x70 in ours. Next step: pad the frame below buf (s32 pad[3]) so buf lands at sp+0x64, then try a 4-way unrolled copy in the source.",
   "by": "api-claude-haiku-5-5-20",
@@ -68225,14 +68158,6 @@
   "score_after": 2758
  },
  {
-  "function": "func_80231D58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget nearly used, so released unworked. Start from the saved best (score 87, rev 11a32450994710c7e0a5). The only remaining diff is the frame: 0x28 in ours vs 0x30 in the target, so the args sit 8 bytes lower. Earlier tries: spare s32[2] copy gave 87 (no change), spare[2] with arg2 only gave 105, spare[4] of all args gave 35. Next step: declare the parameter copy `home` after the locals (or as a 2-word spare with arg3 included) to move the args to 0x30 without growing the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797018674.4058082,
-  "score_before": 87,
-  "score_after": 87
- },
- {
   "function": "func_80203C18",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget nearly used. Saved best 1037 (revision f26a6d478fb6d75ef437, buf[4]). The ido-5.3 profile trial scored 4 earlier (not recorded). Next step: under ido-5.3 with the handoff C, check the count&3 peel-then-unrolled copy loop and the buf position (sp+0x64 target), and try a pad below buf.",
   "by": "api-claude-haiku-5-5-20",
@@ -68713,14 +68638,6 @@
   "created_at": 1797019764.615484,
   "score_before": 2758,
   "score_after": 2758
- },
- {
-  "function": "func_80231D58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on, no compile run. Session budget nearly used. Next step: start from the saved best (rev 11a32450994710c7e0a5, score 87); the only remaining diff is the frame (0x28 ours vs 0x30 target, args 8 bytes lower). Try declaring the parameter copies in a different order relative to ap/key/val.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019770.104465,
-  "score_before": 87,
-  "score_after": 87
  },
  {
   "function": "func_80203C18",
@@ -70724,14 +70641,6 @@
   "created_at": 1797030502.095905,
   "score_before": 2485,
   "score_after": 2485
- },
- {
-  "function": "func_80231D58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim. Current candidate 57cbd454570dbda5a583 is the unsaved draft; start from saved best rev 11a32450994710c7e0a5 (score 87), whose only remaining diff is frame: ours 0x28 vs target 0x30, args sit 8 bytes lower. Previously tried without success: spare s32[2] copy (87), spare[2] with arg2 only (105), spare[4] variants. Next step: try a variadic-style local of size 0x8 declared before `home`, or take the address of arg2 and arg3 (not just arg0) so all four parameter homes are kept, then recheck the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797030509.632544,
-  "score_before": 87,
-  "score_after": 87
  },
  {
   "function": "func_80203C18",
@@ -73596,15 +73505,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
  },
  {
-  "function": "func_80231D58",
-  "text": "Session: stuck at score 87 (best rev 11a32450994710c7e0a5 / d5e6006f0a173bd086ce with unused spare[2]). Only diff is frame: target sp -0x30 with args at sp+0x30..0x3c, ours -0x28 with args at 0x28. Tried this session without improvement: adding arg4/arg5 params (no effect, 87); spare[4] made to be used via address-taking stores (888, frame 0x48, worse, rejected). Unused spare locals are optimized away. Next step: find a 8-byte local layout that IDO keeps (e.g. a used u8/s16 local, or key/val declared as s16/u8 pair) without adding stores; or check whether the target's extra 8 bytes is a frame-only pad by testing `s32 pad[2]` declared before ap.\nspare[2] unused local; arg4/arg5 extra params; spare[4] with address-taking stores\nno change (87) for first two; spare[4] stores worse (888)",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797037385.720347,
-  "score_before": 87,
-  "score_after": 87,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a4ff7b475b1572fd2a08b9bda11c3c821666a33f38f5096a5943099ba793c54"
- },
- {
   "function": "func_803207A4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget reached); no compile run on this claim. Saved best 8cf15354b0ee (score 287). Next step: start from the saved best, which carries the frame mismatch 0x50 vs target 0x48; try shrinking by 8 bytes without changing the arg1 type, e.g. dropping pad_unused and one of the sp2C/sp28 locals.",
   "by": "api-claude-haiku-5-5-20",
@@ -73810,15 +73710,6 @@
   "score_before": 2540,
   "score_after": 2540,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
- },
- {
-  "function": "func_80231D58",
-  "text": "Best remains 87 (saved rev 11a32450994710c7e0a5 / d5e6006f0a173bd086ce). Only diff is the frame: target sp -0x30 with a0..a3 spilled at 0x30..0x3C, ours -0x28 with spills at 0x28..0x34, so every stack slot and the s1 pointer are 8 bytes off. Tried this session, none helped: `s64`/`f64` dummy locals (87 / 906), `func_80231A24(&arg0)` or `(home)` escapes (906), `s32 spare[2]` or `[4]` used via call (906 \u2014 jump-table relocation changed, so those are invalid), `pad0` (87), adding arg4 (compile error/no effect). Varargs prototype `(s32 arg0, ...)` fails to compile. Next step: keep the saved 87 source and try declaring the function with arg4/arg5 AND a 2-word local array actually read so IDO keeps a 0x8 frame bump without changing the jtbl relocation; or accept 87 as the stalled state.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797038425.7636108,
-  "score_before": 87,
-  "score_after": 87,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a4ff7b475b1572fd2a08b9bda11c3c821666a33f38f5096a5943099ba793c54"
  },
  {
   "function": "func_8022AC20",
@@ -79125,14 +79016,6 @@
   "created_at": 1797077597.145165,
   "score_before": 2485,
   "score_after": 2485
- },
- {
-  "function": "func_80231D58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Start from the saved best (rev 11a32450994710c7e0a5, score 87), not the draft here. Only remaining diff is the frame: target sp -0x30 with a0..a3 spilled at 0x30..0x3C; ours -0x28 with spills at 0x28..0x34. Earlier attempts (s64/f64 dummy locals, address escapes, spare arrays, extra params) did not change it. Next step: try a declaration that makes the four arg slots start 8 bytes higher, e.g. a 0x8-byte local array declared before the args are spilled, and check the s1 pointer offset after that.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077601.203857,
-  "score_before": 87,
-  "score_after": 87
  },
  {
   "function": "func_80215578",
@@ -85173,14 +85056,6 @@
   "score_after": 2309
  },
  {
-  "function": "func_80231D58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Did not recompile this session (low effort budget). Start from the saved best rev 11a32450994710c7e0a5 (score 87), not the current candidate 57cbd454570dbda5a583. The only remaining diff per earlier notes is the frame: target sp -0x30 with a0..a3 spilled at 0x30..0x3C; ours -0x28 with spills at 0x28..0x34, so stack slots and s1 are 8 bytes off. Dummy s64/f64 locals, address escapes and spare arrays were tried without success. Next step: try a local that forces an extra 8-byte frame growth (e.g. a second pointer-typed home for arg1..arg3 declared after ap/key/val) on the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088939.151961,
-  "score_before": 87,
-  "score_after": 87
- },
- {
   "function": "func_80215578",
   "text": "Compiled once (rev 4c59d349c0b3a26b9b06, score 267, 97.2%). Cleaned draft (no __repair_home3 trick, typed locals as f32) scores the same 267. First real diff: target has `andi $t6,$a3,0xffff` (u16 cast of arg3 computed once and kept) where ours reloads `lhu $t6,0x2e($sp)`; stack slots off by 4 (target lhu 0x2e / lwc1 0x30, ours 0x32 / 0x34); float register assignment for var_fv0/var_fs0 swapped. Next step: write the (u16)arg3 product as a separate u16 local used in the temp_v0 address, and declare the u16 args as stack homes (arg4/arg5 spilled at 0x2e region) to fix the stack offset, then re-check register pairing of the three cross products.",
   "by": "api-claude-haiku-5-5-20",
@@ -85792,14 +85667,6 @@
   "created_at": 1797089875.014525,
   "score_before": 2309,
   "score_after": 2309
- },
- {
-  "function": "func_80231D58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best 87 at rev 11a32450994710c7e0a5 (saved_best). Only diff is frame: target addiu sp,-0x30 with a0-a3 spilled at 0x30..0x3C; ours -0x28. This session, on rev 57cbd454570dbda5a583 (score 87), adding `s32 spare[2];` or `s64 dummy;` after `s32 *home;` both kept score 87 with no row change. Next step: try a jump-table-independent frame fix, e.g. declare the callee-saved s0..s3 usage via a local `s32 *tmp` array of 4 words, or move `home` to be a u8 array local sized 0x10 so the frame grows by 8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089896.4381142,
-  "score_before": 87,
-  "score_after": 87
  },
  {
   "function": "func_80215578",
@@ -100618,5 +100485,147 @@
   "score_before": 85,
   "score_after": 85,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
+ },
+ {
+  "function": "func_80231D58",
+  "text": "Best so far: revision 68cf7a3d54028086fd47, score 223 (97.6%). It is a variadic-style key/value parser: `home = &arg0` forces arg0 to memory, the value pointer `ap` is a u8* aligned with ((u32)ap+3)&~3, then `ap += 4; val = *(s32*)(ap-4)`; a 24-case switch on key (14..36, jump table jtbl_80255104) writing s16 at D_80280BC0+off; default calls func_80231A24(D_802550E0, key). Remaining diffs: (1) frame is 0x28 vs target 0x30; the target keeps four callee-saved regs (s0..s3, ra at 0x24), with s3 = &D_802550E0 hoisted across the loop and s2 = -4 mask, while ours keeps only three. (2) That shifts the jump table entries by 4 bytes (jtbl data mismatch, which is a consequence, not a separate bug). Local repairs (declaration_order on key/val/home) and stack_padding/spill_normalization gave no change (223). Next step: make the D_802550E0 address live across the loop (e.g. use it in both the default and another use, or declare `s32 *fmt = D_802550E0;` before the loop and pass fmt in the default call) so IDO allocates s3 for it and grows the frame to 0x30; then re-check the -4 mask register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796649969.858967,
+  "score_before": 477,
+  "score_after": 223,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a4ff7b475b1572fd2a08b9bda11c3c821666a33f38f5096a5943099ba793c54"
+ },
+ {
+  "function": "func_80231D58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session turn/context allowance is nearly used. Saved draft (best 223 per prior handoff) is unverified this session. Next agent: start from saved_best, compile once, and check the variadic-style ap/home logic against the assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695284.113895,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
+  "function": "func_80231D58",
+  "text": "Not matched; best stays 87 (rev 11a32450994710c7e0a5, 99%). Compiled once: frame is 0x28 vs target 0x30, so args sit at 0x28.. instead of 0x30... and every register/offset after that is shifted. Tried adding unused locals (s32 pad[2], s32 pad[4], u8 pad[8], s32 extra): all dropped by the compiler, score unchanged at 87. Next step: make the frame 8 bytes larger with a local that is actually used (e.g. keep ap or key in a stack slot, or split the home copy), then re-check the lw of arg0 at the frame's bottom and the $s1 offset.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796787341.674637,
+  "score_before": 87,
+  "score_after": 87,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a4ff7b475b1572fd2a08b9bda11c3c821666a33f38f5096a5943099ba793c54"
+ },
+ {
+  "function": "func_80231D58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (context budget nearly used). Saved best 87 (rev 11a32450994710c7e0a5, ~99%). Remaining known diff: frame is 0x28 vs target 0x30, so the args sit at 0x28 instead of 0x30 and later offsets shift. Unused pad locals are dropped by the compiler. Next step: add a used local (or make the varargs home a 4-word array such as s32 home[4] with the ap pointer taken from it) so the frame grows to 0x30, then recheck the register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814175.08912,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
+  "function": "func_80231D58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a long session; released without a new compile. Saved best stays 87 (rev 11a32450994710c7e0a5, ~99%). Remaining diff: frame 0x28 vs target 0x30, so args sit at 0x28 instead of 0x30. Unused pad locals are dropped. Next step: add a local that is actually used and makes the frame 8 bytes larger, such as a second `home` pointer or a copy of arg3 kept across the call to func_80231A24, then compile once and check whether the args move to 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838564.128669,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
+  "function": "func_80231D58",
+  "text": "Still best 87 (rev 11a32450994710c7e0a5); frame 0x28 vs target 0x30. Tried this session: adding a used spare s32 array of 2 (copying arg2/arg3) scored 87 (no change, frame still 0x28); spare[2] with arg2 only 105; spare[4] of all args 352 (also changes the jump table data). try_local_repairs stack_padding and spill_normalization: no untried applicable repairs. Next step: find a local that the compiler keeps (not dropped as unused), e.g. a live temp across the switch default call, so the frame grows by 8 while the args stay at 0x30 offsets; or check whether the target's extra 8 bytes come from a 0x8-byte temp for a double/s64.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842865.612214,
+  "score_before": 87,
+  "score_after": 87,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a4ff7b475b1572fd2a08b9bda11c3c821666a33f38f5096a5943099ba793c54"
+ },
+ {
+  "function": "func_80231D58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (ending for capacity). Saved best rev 11a32450994710c7e0a5 (score 87, ~99%): the only remaining diff is frame 0x28 vs target 0x30, so the args sit at 0x28 instead of 0x30. Previous attempts: spare used s32 array of 2 gave 87 (frame unchanged); spare[2] with arg2 only gave 105; spare[4] of all args gave 352. Next step: add a used local that makes the frame 8 bytes larger without changing the varargs spill, e.g. a second pointer kept live across the switch, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854469.212436,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
+  "function": "func_80231D58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for capacity). Saved best 87 (rev 11a32450994710c7e0a5) is the starting point; only remaining diff is frame 0x28 vs target 0x30 (args sit 8 bytes lower). Tried earlier: spare s32[2] copy 87 (no change), spare[2] with arg2 only 105, spare[4] of all args 352. Next step: try declaring the parameter copies in a different order (arg3 before arg2) or a local struct of 2 words used for the va-list pointer, checking the frame with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009237.762353,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
+  "function": "func_80231D58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget nearly used, so released unworked. Start from the saved best (score 87, rev 11a32450994710c7e0a5). The only remaining diff is the frame: 0x28 in ours vs 0x30 in the target, so the args sit 8 bytes lower. Earlier tries: spare s32[2] copy gave 87 (no change), spare[2] with arg2 only gave 105, spare[4] of all args gave 35. Next step: declare the parameter copy `home` after the locals (or as a 2-word spare with arg3 included) to move the args to 0x30 without growing the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018674.4058082,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
+  "function": "func_80231D58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on, no compile run. Session budget nearly used. Next step: start from the saved best (rev 11a32450994710c7e0a5, score 87); the only remaining diff is the frame (0x28 ours vs 0x30 target, args 8 bytes lower). Try declaring the parameter copies in a different order relative to ap/key/val.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019770.104465,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
+  "function": "func_80231D58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim. Current candidate 57cbd454570dbda5a583 is the unsaved draft; start from saved best rev 11a32450994710c7e0a5 (score 87), whose only remaining diff is frame: ours 0x28 vs target 0x30, args sit 8 bytes lower. Previously tried without success: spare s32[2] copy (87), spare[2] with arg2 only (105), spare[4] variants. Next step: try a variadic-style local of size 0x8 declared before `home`, or take the address of arg2 and arg3 (not just arg0) so all four parameter homes are kept, then recheck the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030509.632544,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
+  "function": "func_80231D58",
+  "text": "Session: stuck at score 87 (best rev 11a32450994710c7e0a5 / d5e6006f0a173bd086ce with unused spare[2]). Only diff is frame: target sp -0x30 with args at sp+0x30..0x3c, ours -0x28 with args at 0x28. Tried this session without improvement: adding arg4/arg5 params (no effect, 87); spare[4] made to be used via address-taking stores (888, frame 0x48, worse, rejected). Unused spare locals are optimized away. Next step: find a 8-byte local layout that IDO keeps (e.g. a used u8/s16 local, or key/val declared as s16/u8 pair) without adding stores; or check whether the target's extra 8 bytes is a frame-only pad by testing `s32 pad[2]` declared before ap.\nspare[2] unused local; arg4/arg5 extra params; spare[4] with address-taking stores\nno change (87) for first two; spare[4] stores worse (888)",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797037385.720347,
+  "score_before": 87,
+  "score_after": 87,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a4ff7b475b1572fd2a08b9bda11c3c821666a33f38f5096a5943099ba793c54"
+ },
+ {
+  "function": "func_80231D58",
+  "text": "Best remains 87 (saved rev 11a32450994710c7e0a5 / d5e6006f0a173bd086ce). Only diff is the frame: target sp -0x30 with a0..a3 spilled at 0x30..0x3C, ours -0x28 with spills at 0x28..0x34, so every stack slot and the s1 pointer are 8 bytes off. Tried this session, none helped: `s64`/`f64` dummy locals (87 / 906), `func_80231A24(&arg0)` or `(home)` escapes (906), `s32 spare[2]` or `[4]` used via call (906 \u2014 jump-table relocation changed, so those are invalid), `pad0` (87), adding arg4 (compile error/no effect). Varargs prototype `(s32 arg0, ...)` fails to compile. Next step: keep the saved 87 source and try declaring the function with arg4/arg5 AND a 2-word local array actually read so IDO keeps a 0x8 frame bump without changing the jtbl relocation; or accept 87 as the stalled state.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797038425.7636108,
+  "score_before": 87,
+  "score_after": 87,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a4ff7b475b1572fd2a08b9bda11c3c821666a33f38f5096a5943099ba793c54"
+ },
+ {
+  "function": "func_80231D58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Start from the saved best (rev 11a32450994710c7e0a5, score 87), not the draft here. Only remaining diff is the frame: target sp -0x30 with a0..a3 spilled at 0x30..0x3C; ours -0x28 with spills at 0x28..0x34. Earlier attempts (s64/f64 dummy locals, address escapes, spare arrays, extra params) did not change it. Next step: try a declaration that makes the four arg slots start 8 bytes higher, e.g. a 0x8-byte local array declared before the args are spilled, and check the s1 pointer offset after that.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077601.203857,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
+  "function": "func_80231D58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Did not recompile this session (low effort budget). Start from the saved best rev 11a32450994710c7e0a5 (score 87), not the current candidate 57cbd454570dbda5a583. The only remaining diff per earlier notes is the frame: target sp -0x30 with a0..a3 spilled at 0x30..0x3C; ours -0x28 with spills at 0x28..0x34, so stack slots and s1 are 8 bytes off. Dummy s64/f64 locals, address escapes and spare arrays were tried without success. Next step: try a local that forces an extra 8-byte frame growth (e.g. a second pointer-typed home for arg1..arg3 declared after ap/key/val) on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088939.151961,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
+  "function": "func_80231D58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best 87 at rev 11a32450994710c7e0a5 (saved_best). Only diff is frame: target addiu sp,-0x30 with a0-a3 spilled at 0x30..0x3C; ours -0x28. This session, on rev 57cbd454570dbda5a583 (score 87), adding `s32 spare[2];` or `s64 dummy;` after `s32 *home;` both kept score 87 with no row change. Next step: try a jump-table-independent frame fix, e.g. declare the callee-saved s0..s3 usage via a local `s32 *tmp` array of 4 words, or move `home` to be a u8 array local sized 0x10 so the frame grows by 8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089896.4381142,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
+  "function": "func_80231D58",
+  "text": "Stuck at 87; this session cannot get closer by padding. Best kept: saved_best rev 11a32450994710c7e0a5 (87). Only remaining diff: frame. Target addiu sp,-0x30 with a0..a3 spilled at 0x30..0x3C and s0..s3/ra at 0x14..0x24; ours -0x28 with spills at 0x28..0x34. Tried, none helped: `s32 spare[2]` and `s64 dummy` (unused, dropped, 87); `s32 spare[4]` unused (87); `spare[0]=spare[1]=0` (373, the frame became -0x48 with s0..s3/ra saved, and the jump table data at jtbl_80255104 differed, so it is wrong). Next step: the frame needs 8 more bytes of locals without adding saved registers, and the target saves s0..s3 plus ra, so the extra local must be an s32 that is live across the loop. Try a loop-local s32 that is used, or check compiler_experiments for the frame rule. Do not add more spare/dummy padding.",
+  "by": "claude-haiku-61",
+  "created_at": 1797272782.870011,
+  "score_before": 87,
+  "score_after": 87,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6a4ff7b475b1572fd2a08b9bda11c3c821666a33f38f5096a5943099ba793c54"
  }
 ]
