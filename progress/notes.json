@@ -9491,15 +9491,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a0e4c0920c4e88207dff9944c1efea32e2b9e6a53f147aeddf24b458e82456a"
  },
  {
-  "function": "func_802FD4E4",
-  "text": "Best candidate 274dfc55f59eda73ba6c (score 1043, 88.6%). Loop over 4 entries (arg0+0x8000 flag byte, struct at arg0+temp_s0+0x9B0C, vtable call, func_8022ADA8 distance check, then func_8022EE60/math_mtx4Identity/func_802AF1D4). Frame in target is 0xC0 with s7=sp+0x7C (sp7C is 0x7C-offset array, 0x68 is sp68 out-pointer), ours is 0xE0-ish with s7=sp+0x78/a2=sp+0xB0. Key fixes that helped: `volatile f32 spAC/spB0` (2040->1043), sp7C[12]. Target keeps arg0+0x8000 as s2 (addu s2,a0,at with ori at,0x8000 before loop) and ours recomputes via fp. Tried: sp7C sizes 8/16 (no better), pad arrays (1325/1045), 'arg0+0x8000+0x1B0C' form (not tested in full). Next step: make the struct pointer offset and var_s2 use a single base (s2) like target, e.g. declare var_s2 as u8* initialised before the loop and index var_s2[0x1B1C]; then tune sp7C size to get s7=sp+0x7C and a2=sp+0x68.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796645605.992651,
-  "score_before": 2075,
-  "score_after": 1043,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a78a699c76b6e1d0d92ed08fa64a78138d52a61964e9463cb9afb0092c49b055"
- },
- {
   "function": "func_802C18E0",
   "text": "Not matched. Best saved is d7e8dd23 (score 1946, its C is not semantically faithful: it drops the float args of func_8022A0D0). Target frame is 0x90 (sp50 at 0x50, sp48 at 0x48, f20 saved at 0x28, ra at 0x3c, s0 0x34, s1 0x38); every candidate I tried has frame ~0x58 (ra at 0x34), so the frame/local-layout is the first blocker. Target calls: func_8022A0D0(sp50, 1.0f, 0, 1.0f) with floats passed as int bit patterns (mfc1 from $f20, which holds 1.0f across calls), then func_802AA674(...,1.5f) with stack args, then func_8022A0D0(sp50,-1.5f,0,-1.5f), then func_802AA674(...,D_80341AE4); stores result to 0x48 and uses it later. A clean rewrite with a float local `one` (fs0 kept across calls) scored 2736 with the same frame problem. try_local_repairs on d7e8 gave only 2066 variants (no gain). Next step: find what locals make IDO allocate 0x40 extra bytes (e.g. an additional 8-byte double local live across the calls) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -20125,15 +20116,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a0e4c0920c4e88207dff9944c1efea32e2b9e6a53f147aeddf24b458e82456a"
  },
  {
-  "function": "func_802FD4E4",
-  "text": "Best remains 34 (rev 5272d100242ff70b88f8). Remaining diff: target loads *temp_s3 first, then spAC, then *temp_s4, then spB0 for the two sub.s args; ours loads spB0 first. Tried: local dx/dy float temps (frame grows 0xC0->0xC8 and score 1185), using temp_s4 in the call (still 34), try_local_repairs families (best 34; temp_v1 restructure 322; for-loop 34 variants), sp68 array (612). Stack frame target 0xC0 with sp7C at 0x7C, sp68 out-pointer at 0x68; ours is off. Next step: try declaring spAC/spB0 as non-volatile or moving the spB0 store/reload so the second sub's load is scheduled after the s3 deref; or check whether the sp7C array / sp68 declared as one struct gives the 0xC0 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691936.719996,
-  "score_before": 34,
-  "score_after": 34,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a78a699c76b6e1d0d92ed08fa64a78138d52a61964e9463cb9afb0092c49b055"
- },
- {
   "function": "func_802C18E0",
   "text": "Best 1160 (rev b4fdc9fd13c8652106ef, also 9dac7ccde5fa9f89c8b2). Key fix found: callee func_8022A0D0 must be prototyped `s32 func_8022A0D0(void *, f32, s32, f32);` (float args passed via mfc1 into a1/a3). Frame 0x90 and stack offsets now match. Remaining diff: target uses `addiu $a2,$zero,0` (x4, and addiu a1,zero,0 for func_80295804) where we emit `move $a2,$zero`; target also keeps 1.0f in f20 (mtc1 once, mfc1 to a1/a3 and swc1 to 0x10) and recomputes `addiu $a1,$sp,0x50` each call, while we spill sp50 address to 0x40($sp). Tried: (s32)0 casts, &sp50[0], prototypes for func_80295804, a `f32 one` local (frame grows to 0x98, score 1312), try_local_repairs families (no gain). Next step: find a source shape making IDO keep 1.0f in a callee-saved fs0 across calls (e.g. a single f32 local used in all four 1.0 positions while keeping frame at 0x90, maybe by declaring it before sp50 or making sp50 declared as s32 array) and check why zero args become move.\nf32 one local used for 1.0f args; (s32)0 casts; &sp50[0]; func_80295804 prototype\none-local raised frame to 0x98 and score 1312; others no change (1160)",
   "by": "api-claude-haiku-5-5-20",
@@ -24570,14 +24552,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e9877e43a82a225bbc068a0d91f970d24969ce2dac2062debf2dcd2e433f39f"
  },
  {
-  "function": "func_802FD4E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new progress this session; best remains 34 (rev 5272d100242ff70b88f8). I did not run compiles on it. Residual per prior handoff: target loads *temp_s3 before spAC, then *temp_s4, then spB0 for the sub.s args; ours loads spB0 first, and the frame is 0xC0 vs ours larger. Next step: try a float-cast of the sub.s args as separate statements (f32 a = *temp_s3 - spAC; f32 b = *temp_s4 - spB0) only if the frame stays 0xC0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768260.2583082,
-  "score_before": 34,
-  "score_after": 34
- },
- {
   "function": "func_802C18E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Start from saved best 1160 (rev b4fdc9fd13c8652106ef). Key fix already found: prototype func_8022A0D0 as s32 func_8022A0D0(void *, f32, s32, f32). Remaining: frame should be 0x90 (sp50 at 0x50, sp48 at 0x48, ra 0x3c, s0 0x34, s1 0x38, f20 0x28); target uses addiu $a2,$zero,0 where ours emits move. Next step: fix the frame layout first, then the zero-argument encoding.",
   "by": "api-claude-haiku-5-5-20",
@@ -25467,15 +25441,6 @@
   "created_at": 1796771351.238382,
   "score_before": 6,
   "score_after": 6
- },
- {
-  "function": "func_802FD4E4",
-  "text": "Still best 34 at rev 5272d100242ff70b88f8. This session tried 3 variants (not cumulative): replacing the second sub.s arg with *temp_s4 (still 34 path, but changed loads to i/r mismatches, 612 with the spB0 pre-load). Pre-loading spB0 at loop top gives 612 and dropping the cast gives 612 too. Target order: lwc1 *temp_s3, spAC, *temp_s4, spB0, then sub.s args; candidate reads spB0 first. Frame and &sp68 offset (0xb4 vs 0x68) residual is unresolved. Next step: try a struct-based access for the volatile stack floats (e.g. one volatile struct local holding both f32s) so IDO allocates the two stack slots at 0xAC/0xB0 with the target's load order; check frame size 0xC0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796771381.123888,
-  "score_before": 34,
-  "score_after": 34,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a78a699c76b6e1d0d92ed08fa64a78138d52a61964e9463cb9afb0092c49b055"
  },
  {
   "function": "func_802C18E0",
@@ -28596,14 +28561,6 @@
   "created_at": 1796783107.11009,
   "score_before": 6,
   "score_after": 6
- },
- {
-  "function": "func_802FD4E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session at low effort with context nearly used. Best remains score 34 at revision 5272d100242ff70b88f8. Residual per prior handoff: target loads *temp_s3 before spAC, then *temp_s4, then spB0 for the sub.s args; the candidate reads spB0 first, and frame size differs (target 0xC0). Next step: from 5272d100242ff70b88f8, reorder the two volatile loads so the first sub.s operand is read from *temp_s3 before spAC is stored, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783124.809459,
-  "score_before": 34,
-  "score_after": 34
  },
  {
   "function": "func_802C18E0",
@@ -37528,14 +37485,6 @@
   "score_after": 2
  },
  {
-  "function": "func_802FD4E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort stop). Best stays 34 at 5272d100242ff70b88f8. The draft uses undefined D_803291C4/D_803291E4 externs as char arrays (they compile as f32/s32 values in the saved best). Target frame 0xC0; loads order: *temp_s3, spAC, *temp_s4, spB0 before the sub.s args. Next step: keep the saved best and fix only the load order/frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809703.865762,
-  "score_before": 34,
-  "score_after": 34
- },
- {
   "function": "func_802C0FC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 395 (trial 68f2272d7be74011f80c; zero/one locals, no sp54=1.0 store). Target frame is 0x58 with sp54@0x54, sp50@0x50, sp4C@0x4c, sp48@0x48, and 1.0f/0.0f are runtime mtc1 values multiplied by 255.0f (not folded). Every variant tried keeps frame 0x60 with an extra 8-byte slot at 0x48/0x4c (suspect the f64 result of func_80207130 or a local). Adding an f64 temp: 397; assigning the f64 via a temp: doesn't compile. Under ido-7.1 the best is 1105. Next step: find which local creates the extra 8-byte slot (try removing the one/zero locals entirely and writing 255 products through a volatile-free helper, or check whether the call with func_802CF148 needs &sp54 shared with sp4C/sp48 by address).",
   "by": "api-claude-haiku-5-5-20",
@@ -37886,14 +37835,6 @@
   "score_before": 6,
   "score_after": 6,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e9877e43a82a225bbc068a0d91f970d24969ce2dac2062debf2dcd2e433f39f"
- },
- {
-  "function": "func_802FD4E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at low effort, context nearly used). Best remains 34 at 5272d100242ff70b88f8. Next step: keep the saved best; the draft's externs D_803291C4/D_803291E4 are undefined in the header, so declare them as the saved best does; then match the target order (load *temp_s3 before spAC, then *temp_s4, then spB0 before the sub.s args) and the frame size 0xC0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810792.3583848,
-  "score_before": 34,
-  "score_after": 34
  },
  {
   "function": "func_802C0FC4",
@@ -44999,15 +44940,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e9877e43a82a225bbc068a0d91f970d24969ce2dac2062debf2dcd2e433f39f"
  },
  {
-  "function": "func_802FD4E4",
-  "text": "Not matched. Best remains saved_best (score 34); my rewrite using `*temp_s4` instead of `*(f32*)(temp_s0+D_803291E4)` scored 612 (worse), and declaration-order variants of sp68/sp7C/var_s1 scored 612 or 757. Remaining diffs: target sp68 at 0x68 (below sp7C at 0x7C, frame 0xC0), ours at 0xB4; load order target: *temp_s3, spAC, *temp_s4, spB0 before the sub.s args; func_8022EE60 arg type warning on &sp68. Next step: start from saved_best (get_candidate base=saved_best), keep the D_803291E4 pointer-arithmetic form, and try ordering the volatile spAC/spB0 declarations relative to sp7C[12] to move sp68 down to 0x68.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830588.625626,
-  "score_before": 34,
-  "score_after": 34,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a78a699c76b6e1d0d92ed08fa64a78138d52a61964e9463cb9afb0092c49b055"
- },
- {
   "function": "func_802C18E0",
   "text": "Best now 760 at revision d6e3a7f9ed636e782f5c (C in the candidate above; the prior 1160 source is worse). Remaining diffs: target keeps addiu $a1,$sp,0x50 recomputed before each func_802AA674 call (we spill it to 0x40($sp) and reload); target uses addiu $a1,$zero,0 for literal 0 args of func_80295804/func_8029583C where we emit move. Tried in this session only the one compile. Next step: try writing the literal-0 args as an int-typed expression (e.g. (s32)0 via a non-pointer variable) to get addiu forms, and restructure so sp50 address is recomputed in each call rather than kept in a temp.",
   "by": "api-claude-haiku-5-5-20",
@@ -47583,14 +47515,6 @@
   "score_after": 6
  },
  {
-  "function": "func_802FD4E4",
-  "text": "Still 34 at 5272d100242ff70b88f8. Tried this session: sp68 declared as s32 (compile error on deref), sp68 moved before/after spAC/spB0 and sp7C reorderings: 178-320, worse. Target frame has sp68 at 0x68 below sp7C at 0x7C; our sp68 lands at 0xB4. Next step: try declaring sp68 as an s32 array (e.g. s32 sp68[1]) with &sp68[0] passed, or a separate declaration in the inner block to change stack slot order; also load *temp_s3 before spAC as target order requires.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836472.875092,
-  "score_before": 34,
-  "score_after": 34
- },
- {
   "function": "func_802C18E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at low effort, context nearly used). Best remains saved (760 at d6e3a7f9ed636e782f5c per prior notes). Next step: from the saved best, make literal-0 args of func_8029583C/func_80295804 compile to addiu $aN,$zero,0 and recompute addiu $a1,$sp,0x50 before each func_802AA674 call instead of spilling it.",
   "by": "api-claude-haiku-5-5-20",
@@ -49808,14 +49732,6 @@
   "created_at": 1796840590.6220028,
   "score_before": 6,
   "score_after": 6
- },
- {
-  "function": "func_802FD4E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked by me this session; ending the session on context budget. Current saved best 34 at 5272d100242ff70b88f8 (inherited notes apply). Next step: from the saved best, try declaring sp68 as a separate s32 array (s32 sp68[1]) and pass &sp68[0], or move the sp68 declaration into the inner if-block, then check whether the sp68 slot moves to 0x68.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840597.367723,
-  "score_before": 34,
-  "score_after": 34
  },
  {
   "function": "func_802C18E0",
@@ -85031,14 +84947,6 @@
   "score_after": 3922
  },
  {
-  "function": "func_802FD4E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing at session budget with no compile on this claim. Saved best 34 at 5272d100242ff70b88f8 (near match). Remaining issue: the target frame has sp68 at 0x68 below sp7C at 0x7C, but ours lands sp68 at 0xB4. Tried sp68 declared as s32 (deref compile error), sp68 moved before/after spAC/spB0 and sp7C reorderings: 178-320, worse. Next step: declare sp68 as s32 array (s32 sp68[1]) and pass &sp68[0], or declare it in the inner if-block, to change the stack slot order; then compile and diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076276.6795,
-  "score_before": 34,
-  "score_after": 34
- },
- {
   "function": "func_802C18E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best rev a6cfe0694a8e5964f14a (score 760) unchanged. Tried this session: 8 variants total (compile_variants) replacing sp50 with (sp50 + 0) or &sp50[0] at the func_802AA674 calls, func_8022A0D0 and func_802C5150 calls: all 760, no change. Remaining diff: target recomputes addiu $a1,$sp,0x50 before each func_802AA674 call; ours computes the sp50 address once and spills it to 0x40($sp). Next step: try restructuring so the first func_8022A0D0(sp50,...) call is not between the two func_802AA674 uses (e.g. inline the second call's args), or try_local_repairs with temporaries family on this revision.",
   "by": "api-claude-haiku-5-5-20",
@@ -90706,14 +90614,6 @@
   "score_after": 3922
  },
  {
-  "function": "func_802FD4E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, so no compile on this claim. Saved best 34 at rev 5272d100242ff70b88f8 (near match). Remaining issue: the target frame has sp68 at 0x68 below sp7C at 0x7C, but ours puts sp68 at 0xB4. Next step: from the saved best, declare sp68 as a separate s32 array (s32 sp68[1]) and pass &sp68[0], or move the sp68 declaration into the inner if-block, then check the sp68 slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085334.6287732,
-  "score_before": 34,
-  "score_after": 34
- },
- {
   "function": "func_802C18E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, so no compile on this claim. Saved best 760 at rev a6cfe0694a8e5964f14a stands. Next step: make the func_802AA674 sp50 address argument recomputed before each call (addiu $a1,$sp,0x50) instead of spilled to 0x40($sp), and pass literal 0 as addiu $a1,$zero,0 to func_80295804/func_8029583C.",
   "by": "api-claude-haiku-5-5-20",
@@ -91292,14 +91192,6 @@
   "created_at": 1797086238.122169,
   "score_before": 3922,
   "score_after": 3922
- },
- {
-  "function": "func_802FD4E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session budget nearly used, no compile on this claim. Saved best 34 at rev 5272d100242ff70b88f8 (near match). Remaining issue is stack layout: target puts sp68 at 0x68, below sp7C at 0x7C; ours puts it at 0xB4. Next step: from the saved best, try declaring the 0x68 slot as a separate s32 local declared right before sp7C, or swapping the spAC/spB0 volatile declarations relative to sp68.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086242.579245,
-  "score_before": 34,
-  "score_after": 34
  },
  {
   "function": "func_802C18E0",
@@ -99878,5 +99770,131 @@
   "created_at": 1797195744.50599,
   "score_before": 32,
   "score_after": 32
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "Best candidate 274dfc55f59eda73ba6c (score 1043, 88.6%). Loop over 4 entries (arg0+0x8000 flag byte, struct at arg0+temp_s0+0x9B0C, vtable call, func_8022ADA8 distance check, then func_8022EE60/math_mtx4Identity/func_802AF1D4). Frame in target is 0xC0 with s7=sp+0x7C (sp7C is 0x7C-offset array, 0x68 is sp68 out-pointer), ours is 0xE0-ish with s7=sp+0x78/a2=sp+0xB0. Key fixes that helped: `volatile f32 spAC/spB0` (2040->1043), sp7C[12]. Target keeps arg0+0x8000 as s2 (addu s2,a0,at with ori at,0x8000 before loop) and ours recomputes via fp. Tried: sp7C sizes 8/16 (no better), pad arrays (1325/1045), 'arg0+0x8000+0x1B0C' form (not tested in full). Next step: make the struct pointer offset and var_s2 use a single base (s2) like target, e.g. declare var_s2 as u8* initialised before the loop and index var_s2[0x1B1C]; then tune sp7C size to get s7=sp+0x7C and a2=sp+0x68.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796645605.992651,
+  "score_before": 2075,
+  "score_after": 1043,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a78a699c76b6e1d0d92ed08fa64a78138d52a61964e9463cb9afb0092c49b055"
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "Best remains 34 (rev 5272d100242ff70b88f8). Remaining diff: target loads *temp_s3 first, then spAC, then *temp_s4, then spB0 for the two sub.s args; ours loads spB0 first. Tried: local dx/dy float temps (frame grows 0xC0->0xC8 and score 1185), using temp_s4 in the call (still 34), try_local_repairs families (best 34; temp_v1 restructure 322; for-loop 34 variants), sp68 array (612). Stack frame target 0xC0 with sp7C at 0x7C, sp68 out-pointer at 0x68; ours is off. Next step: try declaring spAC/spB0 as non-volatile or moving the spB0 store/reload so the second sub's load is scheduled after the s3 deref; or check whether the sp7C array / sp68 declared as one struct gives the 0xC0 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691936.719996,
+  "score_before": 34,
+  "score_after": 34,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a78a699c76b6e1d0d92ed08fa64a78138d52a61964e9463cb9afb0092c49b055"
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new progress this session; best remains 34 (rev 5272d100242ff70b88f8). I did not run compiles on it. Residual per prior handoff: target loads *temp_s3 before spAC, then *temp_s4, then spB0 for the sub.s args; ours loads spB0 first, and the frame is 0xC0 vs ours larger. Next step: try a float-cast of the sub.s args as separate statements (f32 a = *temp_s3 - spAC; f32 b = *temp_s4 - spB0) only if the frame stays 0xC0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768260.2583082,
+  "score_before": 34,
+  "score_after": 34
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "Still best 34 at rev 5272d100242ff70b88f8. This session tried 3 variants (not cumulative): replacing the second sub.s arg with *temp_s4 (still 34 path, but changed loads to i/r mismatches, 612 with the spB0 pre-load). Pre-loading spB0 at loop top gives 612 and dropping the cast gives 612 too. Target order: lwc1 *temp_s3, spAC, *temp_s4, spB0, then sub.s args; candidate reads spB0 first. Frame and &sp68 offset (0xb4 vs 0x68) residual is unresolved. Next step: try a struct-based access for the volatile stack floats (e.g. one volatile struct local holding both f32s) so IDO allocates the two stack slots at 0xAC/0xB0 with the target's load order; check frame size 0xC0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796771381.123888,
+  "score_before": 34,
+  "score_after": 34,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a78a699c76b6e1d0d92ed08fa64a78138d52a61964e9463cb9afb0092c49b055"
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session at low effort with context nearly used. Best remains score 34 at revision 5272d100242ff70b88f8. Residual per prior handoff: target loads *temp_s3 before spAC, then *temp_s4, then spB0 for the sub.s args; the candidate reads spB0 first, and frame size differs (target 0xC0). Next step: from 5272d100242ff70b88f8, reorder the two volatile loads so the first sub.s operand is read from *temp_s3 before spAC is stored, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783124.809459,
+  "score_before": 34,
+  "score_after": 34
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort stop). Best stays 34 at 5272d100242ff70b88f8. The draft uses undefined D_803291C4/D_803291E4 externs as char arrays (they compile as f32/s32 values in the saved best). Target frame 0xC0; loads order: *temp_s3, spAC, *temp_s4, spB0 before the sub.s args. Next step: keep the saved best and fix only the load order/frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809703.865762,
+  "score_before": 34,
+  "score_after": 34
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at low effort, context nearly used). Best remains 34 at 5272d100242ff70b88f8. Next step: keep the saved best; the draft's externs D_803291C4/D_803291E4 are undefined in the header, so declare them as the saved best does; then match the target order (load *temp_s3 before spAC, then *temp_s4, then spB0 before the sub.s args) and the frame size 0xC0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810792.3583848,
+  "score_before": 34,
+  "score_after": 34
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "Not matched. Best remains saved_best (score 34); my rewrite using `*temp_s4` instead of `*(f32*)(temp_s0+D_803291E4)` scored 612 (worse), and declaration-order variants of sp68/sp7C/var_s1 scored 612 or 757. Remaining diffs: target sp68 at 0x68 (below sp7C at 0x7C, frame 0xC0), ours at 0xB4; load order target: *temp_s3, spAC, *temp_s4, spB0 before the sub.s args; func_8022EE60 arg type warning on &sp68. Next step: start from saved_best (get_candidate base=saved_best), keep the D_803291E4 pointer-arithmetic form, and try ordering the volatile spAC/spB0 declarations relative to sp7C[12] to move sp68 down to 0x68.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830588.625626,
+  "score_before": 34,
+  "score_after": 34,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a78a699c76b6e1d0d92ed08fa64a78138d52a61964e9463cb9afb0092c49b055"
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "Still 34 at 5272d100242ff70b88f8. Tried this session: sp68 declared as s32 (compile error on deref), sp68 moved before/after spAC/spB0 and sp7C reorderings: 178-320, worse. Target frame has sp68 at 0x68 below sp7C at 0x7C; our sp68 lands at 0xB4. Next step: try declaring sp68 as an s32 array (e.g. s32 sp68[1]) with &sp68[0] passed, or a separate declaration in the inner block to change stack slot order; also load *temp_s3 before spAC as target order requires.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836472.875092,
+  "score_before": 34,
+  "score_after": 34
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked by me this session; ending the session on context budget. Current saved best 34 at 5272d100242ff70b88f8 (inherited notes apply). Next step: from the saved best, try declaring sp68 as a separate s32 array (s32 sp68[1]) and pass &sp68[0], or move the sp68 declaration into the inner if-block, then check whether the sp68 slot moves to 0x68.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840597.367723,
+  "score_before": 34,
+  "score_after": 34
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing at session budget with no compile on this claim. Saved best 34 at 5272d100242ff70b88f8 (near match). Remaining issue: the target frame has sp68 at 0x68 below sp7C at 0x7C, but ours lands sp68 at 0xB4. Tried sp68 declared as s32 (deref compile error), sp68 moved before/after spAC/spB0 and sp7C reorderings: 178-320, worse. Next step: declare sp68 as s32 array (s32 sp68[1]) and pass &sp68[0], or declare it in the inner if-block, to change the stack slot order; then compile and diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076276.6795,
+  "score_before": 34,
+  "score_after": 34
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, so no compile on this claim. Saved best 34 at rev 5272d100242ff70b88f8 (near match). Remaining issue: the target frame has sp68 at 0x68 below sp7C at 0x7C, but ours puts sp68 at 0xB4. Next step: from the saved best, declare sp68 as a separate s32 array (s32 sp68[1]) and pass &sp68[0], or move the sp68 declaration into the inner if-block, then check the sp68 slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085334.6287732,
+  "score_before": 34,
+  "score_after": 34
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session budget nearly used, no compile on this claim. Saved best 34 at rev 5272d100242ff70b88f8 (near match). Remaining issue is stack layout: target puts sp68 at 0x68, below sp7C at 0x7C; ours puts it at 0xB4. Next step: from the saved best, try declaring the 0x68 slot as a separate s32 local declared right before sp7C, or swapping the spAC/spB0 volatile declarations relative to sp68.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086242.579245,
+  "score_before": 34,
+  "score_after": 34
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "Saved-best C (s32 *sp68 local, &sp68 to func_8022EE60, *sp68 to func_802AF1D4) recompiled: score 34. Variants that failed: sp68 as scalar s32 (553), s32 sp68[1] (553), sp68 declared after sp7C (320), s32 sp68[5] (555, frame 0xd0 vs 0xc0).\nScore 34 (99.6%). Only diff: target's pointer local sits at sp+0x68 (below sp7C at 0x7c, frame 0xc0); ours at 0xb4. Changing declaration order or array size moves the frame and breaks the other slots.",
+  "by": "claude-haiku-61",
+  "created_at": 1797193570.308954,
+  "score_before": 34,
+  "score_after": 34,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a78a699c76b6e1d0d92ed08fa64a78138d52a61964e9463cb9afb0092c49b055"
+ },
+ {
+  "function": "func_802FD4E4",
+  "text": "Still saved best 34 (rev 5272d100242ff70b88f8). Ruled out: (a) sp68 declared first -> 34 (sp68 still at 0xbc); (b) swapping spAC/spB0 -> 39; (c) sp68 + spAC/spB0 folded into one struct {s32 *p; volatile f32 x,y;} -> 39, identical diff (rev 2676cd4ce5d9a11672a7). IDO places the address-taken pointer after the volatile f32 pair regardless of declaration order or struct grouping, so the 0x68 slot is not reached by local reordering. Next step: check whether the target's frame 0xC0 comes from an extra local placed before sp7C (e.g. a dummy 4-byte or a larger sp7C dimension), or whether the function is one of an ido-7.1 layout pattern seen in find_similar. Remaining diff is stack layout only (sp68 0x68 vs 0xBC, spAC/spB0 0xAC/0xB0 vs 0xB0/0xB4).",
+  "by": "claude-haiku-60",
+  "created_at": 1797199004.274312,
+  "score_before": 34,
+  "score_after": 34,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a78a699c76b6e1d0d92ed08fa64a78138d52a61964e9463cb9afb0092c49b055"
  }
 ]
