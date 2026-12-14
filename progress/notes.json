@@ -4245,15 +4245,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:177cae559e0601f9fdcc33d9e54c039efedc99c48297a21d21836e5ce5289ae6"
  },
  {
-  "function": "func_80315CF8",
-  "text": "Best 200 (about 97%) at revision 6d2bcad952e6aca08dd4. Two differences left: (1) the zero first arg to the function-pointer call is emitted as `move $a1,$zero` but the target has `addiu $a1,$zero,0` (the literal 0 cast to (s32)0x0 or 0x00000000 did not change it); (2) frame is 0x38 with arg1 spill at 0x3c; target frame 0x30 with arg1 at 0x34 and the fn spill at 0x28. Tried: adding an s32 pad local (204, worse), fn as s32 (score 375 with the void* pointer spelling, s32 spelling same 200), fn as void* (same 200). The extra 8 bytes come from the fn local plus the temp; the next step is to test removing the braces-scoped temp_v0 block by reading the pointer inline (already done in the 200 version) and then a 0x30 frame via a 4-byte struct local or moving `fn` to be a file-scope-free expression.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796596251.538867,
-  "score_before": 304,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
- },
- {
   "function": "func_80302C60",
   "text": "Best hand-written C scores 855 at revision b085254526dce33e984f (three loops over arg0 with 0x24 stride, i/j counters, p temp). Saved best is 840 (m2c draft, deep permuter statement_interleave), so the saved best is still better. Remaining diffs are register allocation: target puts the first counter in $v1 with stride 0x24 in $a2 and the second stride in $a1; ours uses $a3 for the stride and swaps v0/v1. Swapping the first two assignments (i=1 then j=1 vs j=1 then i=1) gave 890, worse. Next step: keep the 855 source and try declaring the stride as a separate s32 local (e.g. `s32 stride = 0x24;`) so IDO allocates a2 and a1 for it, or reorder the declarations of i and j.",
   "by": "api-claude-haiku-5-5-20",
@@ -15488,14 +15479,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:177cae559e0601f9fdcc33d9e54c039efedc99c48297a21d21836e5ce5289ae6"
  },
  {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session and not worked; released unchanged (best 200 at 6d2bcad952e6aca08dd4). Remaining: target uses addiu $a1,$zero,0 for the zero first call arg where ours uses move, and the frame is 0x38 vs 0x30 with the arg1 spill at 0x34 in target. Next step: try a volatile or separately declared zero for the function-pointer call and drop the pad local to shrink the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675225.431421,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_80302C60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session and not worked; released unchanged. Start from the handoff: best hand C 855 (revision b085254526dce33e984f, saved best 840 from m2c draft). Remaining diffs are register allocation of the counters and stride (target: first counter in $v1, stride 0x24 in $a2, second stride in $a1). Next step: try separate counters per loop with the stride as a named local.",
   "by": "api-claude-haiku-5-5-20",
@@ -15885,14 +15868,6 @@
   "score_before": 331,
   "score_after": 331,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:177cae559e0601f9fdcc33d9e54c039efedc99c48297a21d21836e5ce5289ae6"
- },
- {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; session effort budget is nearly used, so not worked further in this session. Best 200 (revision 6d2bcad952e6aca08dd4). Remaining per handoff: zero first arg to the fn-pointer call is move $a1,$zero in ours vs addiu $a1,$zero,0 in target; frame 0x38 vs 0x30 with the arg1 spill at 0x34 in target. Next step: make arg1 a local copied before the first call so its home moves to 0x34, and pass a separately declared s32 zero for the fn call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676511.251693,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_80302C60",
@@ -16346,14 +16321,6 @@
   "score_after": 331
  },
  {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session turn budget nearly used. Start from the saved best (revision 6d2bcad952e6aca08dd4, score 200). Remaining: the zero first argument of the fn-pointer call is move $a1,$zero in ours but addiu $a1,$zero,0 in the target; the frame is 0x38 vs target 0x30 with the arg1 spill at 0x34. Next step: make arg1 a local that is read only after the first call, then compare the frame with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796678168.624005,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_80302C60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session turn budget nearly used. Start from the hand-written best (revision b085254526dce33e984f, score 855; the saved best is 840 from the m2c draft, so compare both). Remaining: register allocation of the counters and stride (target keeps the first counter in $v1, stride 0x24 in $a2, second stride in $a1; ours uses $a3 and swaps v0/v1). Next step: write the three loops as plain for-loops with a single index each (i from 1 to 63, then 0 to 62, then 0 to 63), so the counter and stride registers match the target order.",
   "by": "api-claude-haiku-5-5-20",
@@ -16679,15 +16646,6 @@
   "score_before": 331,
   "score_after": 331,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:177cae559e0601f9fdcc33d9e54c039efedc99c48297a21d21836e5ce5289ae6"
- },
- {
-  "function": "func_80315CF8",
-  "text": "Still 200 (best). Tried this session: (1) (s32)0 cast on the fn-pointer call's zero arg: no change (still move $a1,$zero vs target addiu $a1,$zero,0); (2) local flags=arg1 copy: compile error (declared after use context); (3) typed fn-pointer local with arg1*0: score 220. Frame is still 0x38 vs target 0x30 with arg1 spill at 0x34. Next step: target wants a constant 0 materialised via addiu, suggesting the 0 is not a literal but a value IDO keeps in a register (e.g. a variable initialised from an s32 that is a compile-time 0 in a separate local); try `s32 zero = 0;` local passed as the arg, and move arg1 use (arg1&1) to a local copied before the first call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796680518.740536,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
  },
  {
   "function": "func_80302C60",
@@ -23518,15 +23476,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:02ecf01723eea3b9a222d77b69aaff5be9567f050e247267d37751ad6e242a30"
  },
  {
-  "function": "func_80315CF8",
-  "text": "Saved best 200 (6d2bcad952e6aca08dd4), 1 remaining diff: target `addiu $a1,$zero,0` for the zero second arg of the fn-pointer call (IDO emits move $a1,$zero in ours). Tried this session, all no change or worse: (s16)0, (u16)0, (s8)0, (u8)0, (u32)0 casts (200 each); local z=0 (200); arg1-arg1 (200); arg1*0 (206). Frame/spill issue noted earlier also unchanged. Next step: try declaring the fn pointer with a typed prototype local `s32 (*call)(void *, s32) = (s32 (*)(void *, s32))(...)` and passing the zero through a s16 or s32 member, or use search_repair_examples for addiu-zero-constant-argument fixes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796773813.2937112,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
- },
- {
   "function": "func_80302C60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for turn budget. Start from the hand-written best (revision 0a3aa33657cd7b538ede, score 645 per the earlier handoff; saved best 600 from m2c draft). Next step: fix register allocation of the first counter (target keeps it in $v1, stride 0x24 in $a2, second stride in $a1) by separating the two 0x24 multiplications into distinct expressions.",
   "by": "api-claude-haiku-5-5-20",
@@ -24549,15 +24498,6 @@
   "score_before": 700,
   "score_after": 700,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65ce667c868286fb16306232905c5e0db043c5307ec4d0eaf9e7e0baaec8d7ec"
- },
- {
-  "function": "func_80315CF8",
-  "text": "Best 120 (rev 5f7c7556c5f29d0b7cd1, the current C with the float call). Only diff left: target emits addiu $a1,$zero,0 for the fn-pointer call's literal 0 (first call, after lw v0,0xEA4) and or/move $a1,$zero for func_8031731C's 0.0f arg; ours is swapped (move for the first, addiu for the last). Tried (all 120 or worse): 0.0f -> 0, 0.0 (double), (f32)0, (f32)(s32)0, local f32 zf=0.0f passed, s32 zero local unused, prototype func_8031731C(void*, s32) (200 alone; 120 with arg 0), moving the float call before DE2C (570), an early return (2629), local f32 zf in the call (126). Next step: find a source form where the 0.0f constant is emitted as a register copy ($zero) at the end and the fn-pointer literal as a fresh addiu; e.g., call the fn pointer via a typed local 'fp' variable.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796777188.9795232,
-  "score_before": 200,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
  },
  {
   "function": "func_802AFD20",
@@ -30716,14 +30656,6 @@
   "score_after": 5651
  },
  {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Carried over the previous handoff: best 120 (rev 5f7c7556c5f29d0b7cd1). The only diff is the zero literal arg of the function-pointer call (target addiu $a1,$zero,0 vs our move $a1,$zero) and the func_8031731C 0.0f arg order. Next step: compile rev 5f7c7556c5f29d0b7cd1 and try moving the func_8031731C call or the fn-pointer call relative to the func_8031DE2C call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799529.1089349,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_80302C60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Carried over the previous handoff: saved best 600/645 (the m2c draft scores far worse). Target is three u8-index loops over arg0+0x2000 with stride 0x24 (see prior handoff). Next step: start from the saved best and fix the loop-1 store-address multiply order.",
   "by": "api-claude-haiku-5-5-20",
@@ -30989,15 +30921,6 @@
   "created_at": 1796800629.4624178,
   "score_before": 5651,
   "score_after": 5651
- },
- {
-  "function": "func_80315CF8",
-  "text": "Still 120 at revision 5d2472d42d87056f9f2a (saved best, same source). try_local_repairs call_one_shot_scope variants (do-while wraps on four calls) all 120, no change. Remaining diff: target emits addiu $a1,$zero,0 for the fn-pointer call's literal 0 and or/move for the 0.0f arg in func_8031731C; ours swapped. Next step: try making the fn-pointer call's second arg a non-literal (e.g. s32 zero=0 local) while keeping func_8031731C(arg0, 0.0f) and check that the order of the two calls is unchanged.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800642.013706,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
  },
  {
   "function": "func_80302C60",
@@ -31312,14 +31235,6 @@
   "created_at": 1796801602.91092,
   "score_before": 5651,
   "score_after": 5651
- },
- {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: turn/context allowance nearly used. Saved best 120 at revision 5d2472d42d87056f9f2a. Remaining diff is the zero literal arg of the function-pointer call (target addiu $a1,$zero,0 vs ours move $a1,$zero) and the 0.0f arg order for func_8031731C. Next step: on 5d2472, make the fn-pointer call's second arg a non-literal (s32 zero = 0 local) and test the order of the func_8031731C float arg with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801607.97458,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_802E81D4",
@@ -39185,14 +39100,6 @@
   "score_after": 438
  },
  {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: turn/context allowance nearly used. Start from saved best 5d2472d42d87056f9f2a (score 120). Remaining diff: target emits addiu $a1,$zero,0 for the literal 0 in the function-pointer call, ours emits move $a1,$zero; in func_8031731C's 0.0f argument the or/move order is swapped. Earlier explicit patches (34 trials) and call_one_shot_scope do-while variants stayed at 120. Next step: make the function-pointer call's second argument a non-literal (for example an s32 zero=0 local) and check whether the addiu form appears.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796826794.165809,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_80302C60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: turn/context allowance nearly used. Start from the saved best (600 by earlier notes; the 1645 figure is from explicit patches). The m2c draft is far worse, so do not start from it. Target is three u8-index loops over arg0+0x2000 with stride 0x24. Next step: from the saved best, fix the loop-1 store-address multiply order (two separate multu per iteration from the same counter, counter kept in $v0 with a move).",
   "by": "api-claude-haiku-5-5-20",
@@ -41129,15 +41036,6 @@
   "created_at": 1796832417.233684,
   "score_before": 438,
   "score_after": 438
- },
- {
-  "function": "func_80315CF8",
-  "text": "Saved best stays 5d2472d42d87056f9f2a (120). Tried this session: (a) literal 0x0 / (f32)0.0 casts: no change (120). (b) Hoisting the fn-pointer load into a block-local `void *tp = *(void **)(arg0+0xEA4);` and calling through a cast: 144 (frame 0x38 vs target 0x30, arg1 home 0x3c vs 0x34, call-arg order now matches). (c) Same with the function-pointer local `tf` removed: 126 (rev 129c168533bdb3bc5ed0). Both (b),(c) fix the 0 arg order but add a stack slot, so frame is still 0x38 vs 0x30. Next step: keep the tp-block form (it gets the jalr/arg order right) and find a way to avoid the extra 8 bytes of frame, e.g. drop arg1 usage into a local with a different type, or move the `tp` declaration to the top with the other locals so IDO allocates it in the same slot as the old temporary.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832439.9760551,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
  },
  {
   "function": "func_80302C60",
@@ -43661,14 +43559,6 @@
   "score_before": 695,
   "score_after": 695,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc80514ae667332690150f0e319a2e7abc1262eadc420d87030967c7a5f66793"
- },
- {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (allowance nearly used). Start from saved best 5d2472d42d87056f9f2a (score 120). Per earlier handoff: the target emits addiu $a1,$zero,0 for the literal 0 in the function-pointer call while ours emits move $a1,$zero; the 0.0f argument to func_8031731C has the or/move order swapped. Hoisting the fn-pointer load into a block-local gave 144 (frame 0x38 vs target 0x30); removing the local gave 126. Next step: compile the saved best first, then try the literal-0 argument as an explicit (s32)0 in the call and the 0.0f argument as a separate local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796838802.680116,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_80301C74",
@@ -49042,14 +48932,6 @@
   "score_after": 2870
  },
  {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used). Start from saved best 5d2472d42d87056f9f2a (score 120). Open diffs per earlier handoff: literal 0 in the function-pointer call is addiu $a1,$zero,0 in the target vs move $a1,$zero here; the 0.0f argument to func_8031731C has or/move order swapped. Hoisting the fn-pointer load into a block-local lowered the score to 144 (frame 0x38 vs 0x30). Next step: try the func_8031731C float argument as a separate f32 local set before the SystemHeap_Free branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850722.8023171,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_80301C74",
   "text": "Not matched. Saved best stays 490 (rev 9e5aa76427c809b32330, m2c-style with &arg3 hack). Clean rewrite (rev 486258285c4d, no &arg3, u8 idx, p = arg0+(idx<<5)) scored 2136: the target does andi $s0,$v0,0xff right after the jal (idx lives in s0 across calls, 0x28 frame, arg1..arg3 spilled at 0x2c/0x30/0x34, arg4 read from caller 0x38), but the clean version puts idx in a2 and emits bnel + duplicated sll. Making idx s32 (rev 89b22231a0d4) gave 1695: removes the andi, compare uses a0 constant. Changing `temp_v0 == 0xFF` to `0xFF == temp_v0` did not help. Cast-only variants did not help. Next step: from the saved-best 490 source, keep the u8 idx in a variable live across func_80301C20 (use it as the second arg and as the index for p) and avoid the &arg3 address-taking; check the 0x28 frame with the spills at 0x2c..0x34.",
   "by": "api-claude-haiku-5-5-20",
@@ -49303,15 +49185,6 @@
   "created_at": 1796851624.717589,
   "score_before": 2870,
   "score_after": 2870
- },
- {
-  "function": "func_80315CF8",
-  "text": "Best 120 (only diff: 2 swapped instructions). Target: `addiu $a1,$zero,0` for the literal 0 arg of the fn-pointer call (row 12) and `or $a1,$zero,$zero` for the 0.0f arg of func_8031731C (row 45); ours has them swapped (move for the fn-call literal, addiu for 0.0f). Tried, all no change or worse: 0.0 / (f32)0 for the float arg; (s32)0 / (arg0+0xDF4) reshaping for the literal; local typed fn-pointer temp `tf` (146, worse); `0.0f + 0.0f*arg1` (worse); local_repairs do{}while(0) wraps (no change). Next step: try ordering the fn-pointer call after func_8031731C in a separate statement block, or try an `s32 zero = 0;` local passed to both calls.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851664.894989,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
  },
  {
   "function": "func_802D89F8",
@@ -60723,14 +60596,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
  },
  {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 5d2472d42d87056f9f2a scores 120; only diff is two swapped ops: target `addiu $a1,$zero,0` for the literal 0 arg of the fn-pointer call (ours `move`), and target `or $a1,$zero,$zero` for the 0.0f arg of func_8031731C (ours addiu-style). This session tried: (s32)0*1 for the literal (no change), (f32)arg1*0.0f for the float arg (worse, 126), an extra s32 z=0 local (no change). Earlier handoff tried 0.0/(f32)0 and (s32)0 / arg0+0xDF4 reshaping. Next step: try hoisting the fn-pointer load (*(arg0+0xEA4)) into a typed local before the call and/or moving the func_8031731C call's float argument into a local f32 assigned from 0.0f, so IDO schedules the literal's register materialization differently.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796992457.568259,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_802CD738",
   "text": "Found the callee signature: target calls func_80221F44(arg0, <a1 passed through unchanged>, 0.0f, 255.0f) (mtc1 $zero->$fa0, lui a3=0x437F0000, mfc1 a2, mov.s fa1,fa0), so declare `void func_80221F44(void *, s32, f32, f32);` and call with (arg0, arg1, 0.0f, 255.0f). Tried this session: that version scores 910 (worse than saved best 510 at rev 9bdfc1b6a75170ffdc79). The 910 diff is control flow: target uses `beql $v0,$at` with `lw $ra,0x14($sp)` in the delay slot (branch-likely early exit, so the `sw $a0,0x18($sp)` spill precedes `sw $ra`), ours uses beq and a different frame layout. Next step: starting from saved best 9bdfc1b6 (510), keep the 0.0f/255.0f float-arg call with the new prototype, and restructure the guards so the early return is a branch-likely that reloads $ra; do not use the plain prototype alone.",
   "by": "api-claude-haiku-5-5-20",
@@ -60954,14 +60819,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
  },
  {
-  "function": "func_80315CF8",
-  "text": "Stalled at saved best 120 (rev 5d2472d42d87056f9f2a); still only the two swapped zero-arg instructions differ. This session: (s32)(arg1 & 0) for the fn-pointer literal: 120 (no change); (f32)(arg1 - arg1) for 0.0f: 120; s32 zero local for the literal: compile error (declared in wrong scope) so untested as written. Target: addiu $a1,$zero,0 for the fn-pointer call's literal, or $a1,$zero,$zero for the 0.0f arg to func_8031731C. Next step: declare `s32 zero = 0;` at the top of the function body (before the if) and pass zero to the fn-pointer call, and try 0.0f passed through a float local set to 0.0f before the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796993404.069201,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_802CD738",
   "text": "No match. Target: lbu v0,0x18(a0); beql v0,0 -> ret; beql v0,8 -> ret; then body. Early-return forms (`if (t==0||t==8) return;`, nested `!=0`/`!=8`) and the && form all score 920 in this session; the 920 variants lose the early `sw $a0,0x18($sp)` spill (target spills arg0 before the branch, reloads it as lw t7,0x18(sp) after the calls). Saved best 510 (&& form, callee func_80221F44(void*, s32, f32, f32) called with 0.0f,255.0f) is still the best. Next step: from saved best 9bdfc1b6a75170ffdc79, find a source form that makes IDO spill arg0 before the branch (e.g. touch arg0 in the first statement) and emit beql for both guards.",
   "by": "api-claude-haiku-5-5-20",
@@ -61075,14 +60932,6 @@
   "created_at": 1796994477.543496,
   "score_before": 6962,
   "score_after": 122
- },
- {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 120 at rev 5d2472d42d87056f9f2a. Only diff: target has `addiu $a1,$zero,0` (literal 0 arg of the fn-pointer call, placed after the lw $v0,0xEA4 and before lh/lw t9); ours emits `move $a1,$zero` in a different slot. This session tried: explicit 0x0 literal, (s32)0 literal, reordering the fn-ptr arg expression (arg0+0xDF4+off): all 120. try_local_repairs (call_one_shot_scope wraps) also 120. Next step: change how the fn-pointer call is written so the 0 is an immediate in the addiu slot (e.g. call through a local `s32 (*fp)(void*,s32)` assigned before the argument computation, or move the fn-pointer load after the 0x50 load).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796994496.3252878,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_80233EA0",
@@ -61337,15 +61186,6 @@
   "score_before": 220,
   "score_after": 220,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
- },
- {
-  "function": "func_80315CF8",
-  "text": "Best stays 120 (rev 5d2472d42d87056f9f2a). Tried adding `s32 zero; zero = 0;` local at top: score 126 (97.7%). It fixes the literal-0 ordering (now only frame differs), but the extra local makes the frame 0x38 vs target 0x30, shifting all stack slots by 8. Next step: keep the zero-literal trick but get rid of the frame growth, e.g. reuse fn/another existing local or make the zero a `s32` declared inside an inner block, or drop one of the 0x8 spill slots by restructuring; check with compile_patch on rev f7fbfc6ea0abf9806f77.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796996386.9560618,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
  },
  {
   "function": "func_80301C74",
@@ -61893,14 +61733,6 @@
   "score_after": 435
  },
  {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-attempted this session (stopping for budget). Saved best 120 (rev 5d2472d42d87056f9f2a) stands. Only diff: target emits `addiu $a1,$zero,0` for the literal 0 argument of the function-pointer call, placed after the lw of 0xEA4 and before lh/lw t9; ours emits `move $a1,$zero` in a different slot. Adding a `s32 zero` local fixes the order (126) but grows the frame to 0x38 (target 0x30). Next step: find a way to make the literal 0 a constant without a new local, e.g. passing the 0 through the fn-pointer cast expression.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797000297.489482,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_80302C60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for budget). Saved best 400 stands (the m2c-style loops at 600 were earlier; 645 and 1435 are worse). Target: three u8-index loops over arg0 with stride 0x24, using a multu per iteration. Next step: start from the saved best, check the three loops' store-address multiplies first, then try_local_repairs.",
   "by": "api-claude-haiku-5-5-20",
@@ -62335,14 +62167,6 @@
   "score_before": 435,
   "score_after": 435,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
- },
- {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best 120 at rev 5d2472d42d87056f9f2a. Only diff: the literal 0 argument of the function-pointer call. Target emits addiu a1,zero,0 right after lw v0,0xEA4(s0) and before lh t7 / lw t9; ours emits move a1,zero later. Tried this session without gain: a block-local void *p holding *(arg0+0xEA4) (126, the extra local grows the frame), arg1*0 (120), (s32)(arg0-arg0) (120). Earlier: s32 zero local (126, frame 0x38 vs 0x30). Next step: find a non-local zero source that IDO materialises with addiu, e.g. pass a 0 from a small inline helper or a const s32 global read, or keep the literal and reorder the call arguments so the fn-pointer load comes before the first stack-spill store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797003018.250804,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_80302C60",
@@ -65124,14 +64948,6 @@
   "created_at": 1797014401.564791,
   "score_before": 695,
   "score_after": 695
- },
- {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best stays rev 5d2472d42d87056f9f2a (score 120). This session: a block-local `s32 zero = 0;` passed as the second argument gave 126 (worse), so the extra local shifts the constant's slot. Target: addiu a1,zero,0 right after lw v0,0xEA4(s0), before lh t7,0x50(v0) and lw t9,0x54(v0). Ours: move a1,zero later. Next step: find an order where the 0xEA4 pointer load is hoisted into its own statement (e.g. a void *p = *(void **)(arg0+0xEA4) at block scope before the call) so the zero materialises between the lw and the lh.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014409.463694,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_80303894",
@@ -75011,14 +74827,6 @@
   "score_after": 438
  },
  {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session budget nearly used; no compile). Saved best 120 (rev 5d2472d42d87056f9f2a) stands; only diff is the literal 0 argument of the function-pointer call (target: addiu a1,zero,0 right after lw v0,0xEA4(s0), before lh t7,0x50(v0)/lw t9,0x54(v0); ours: move a1,zero later). Next step: express the 0 as an argument computed before the (arg0 + 0xDF4) pointer arithmetic, e.g. evaluate the call's fn pointer into a local first, without adding a new block-scope local (a block-local s32 zero gave 126).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074427.904321,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_80302C60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session budget nearly used; no compile). Saved best 400 stands (m2c-style loops; the clean u8-index rewrite scored 1775). Target: three u8-index loops over arg0 with stride 0x24 and a multu per iteration; IDO keeps the index in v0 and a masked copy in v1. Next step: start from the saved best, check the three loops' store-address multiplies first, then try_local_repairs.",
   "by": "api-claude-haiku-5-5-20",
@@ -78893,14 +78701,6 @@
   "score_after": 438
  },
  {
-  "function": "func_80315CF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No improvement this session (best stays 120, rev 5d2472d42d87056f9f2a). Tried: splitting the fn-pointer load into a block local `void *p` (score 126, worse); casting the literal 0 to (s32)0 (120, unchanged). The only remaining diff is the placement of 'addiu $a1,$zero,0' before 'lh $t7,0x50($v0)'; the constant is materialised as move instead. Next step: find a statement order where the 0 argument is evaluated before the second field load (e.g. call through a temp fn pointer assigned from p->0x54 before the arg expression), or compile the call with the 0 first via a comma expression.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081112.494217,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_80302C60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: ending for session budget before any compile. Saved best 400 stands. Carry-over: the target has three u8-index loops over arg0 with stride 0x24; the clean u8-index rewrite scored 1775. Next step: follow the previous handoff, keep the index in v0 and a masked copy in v1, and check the constant 0x24 held in a1/a2.",
   "by": "api-claude-haiku-5-5-20",
@@ -79343,15 +79143,6 @@
   "score_before": 438,
   "score_after": 438,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:02ecf01723eea3b9a222d77b69aaff5be9567f050e247267d37751ad6e242a30"
- },
- {
-  "function": "func_80315CF8",
-  "text": "Still 120 (97.8%), rev 5d2472d42d87056f9f2a; compiled once this session, no change. Only diff: target computes addiu $a1,$zero,0 right after lw v0,0xEA4(s0), before lh t7,0x50(v0); candidate uses move $a1,$zero later. Prior tries (block-local void *p: 126; (s32)0 cast: 120). Next step: move the literal 0 argument into a separate statement before reading the 0x50/0x54 fields (e.g. evaluate the fn-pointer and the 0x50 offset after a `s32 zero = 0;` declared at function top).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082037.9727921,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
  },
  {
   "function": "func_80302C60",
@@ -100905,5 +100696,232 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:762cd7d05978af7433ac9e4defb0c6aeb21af659831db7a3a67a8cec5fad2398"
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "Best 200 (about 97%) at revision 6d2bcad952e6aca08dd4. Two differences left: (1) the zero first arg to the function-pointer call is emitted as `move $a1,$zero` but the target has `addiu $a1,$zero,0` (the literal 0 cast to (s32)0x0 or 0x00000000 did not change it); (2) frame is 0x38 with arg1 spill at 0x3c; target frame 0x30 with arg1 at 0x34 and the fn spill at 0x28. Tried: adding an s32 pad local (204, worse), fn as s32 (score 375 with the void* pointer spelling, s32 spelling same 200), fn as void* (same 200). The extra 8 bytes come from the fn local plus the temp; the next step is to test removing the braces-scoped temp_v0 block by reading the pointer inline (already done in the 200 version) and then a 0x30 frame via a 4-byte struct local or moving `fn` to be a file-scope-free expression.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796596251.538867,
+  "score_before": 304,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session and not worked; released unchanged (best 200 at 6d2bcad952e6aca08dd4). Remaining: target uses addiu $a1,$zero,0 for the zero first call arg where ours uses move, and the frame is 0x38 vs 0x30 with the arg1 spill at 0x34 in target. Next step: try a volatile or separately declared zero for the function-pointer call and drop the pad local to shrink the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675225.431421,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; session effort budget is nearly used, so not worked further in this session. Best 200 (revision 6d2bcad952e6aca08dd4). Remaining per handoff: zero first arg to the fn-pointer call is move $a1,$zero in ours vs addiu $a1,$zero,0 in target; frame 0x38 vs 0x30 with the arg1 spill at 0x34 in target. Next step: make arg1 a local copied before the first call so its home moves to 0x34, and pass a separately declared s32 zero for the fn call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676511.251693,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session turn budget nearly used. Start from the saved best (revision 6d2bcad952e6aca08dd4, score 200). Remaining: the zero first argument of the fn-pointer call is move $a1,$zero in ours but addiu $a1,$zero,0 in the target; the frame is 0x38 vs target 0x30 with the arg1 spill at 0x34. Next step: make arg1 a local that is read only after the first call, then compare the frame with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678168.624005,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "Still 200 (best). Tried this session: (1) (s32)0 cast on the fn-pointer call's zero arg: no change (still move $a1,$zero vs target addiu $a1,$zero,0); (2) local flags=arg1 copy: compile error (declared after use context); (3) typed fn-pointer local with arg1*0: score 220. Frame is still 0x38 vs target 0x30 with arg1 spill at 0x34. Next step: target wants a constant 0 materialised via addiu, suggesting the 0 is not a literal but a value IDO keeps in a register (e.g. a variable initialised from an s32 that is a compile-time 0 in a separate local); try `s32 zero = 0;` local passed as the arg, and move arg1 use (arg1&1) to a local copied before the first call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680518.740536,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "Saved best 200 (6d2bcad952e6aca08dd4), 1 remaining diff: target `addiu $a1,$zero,0` for the zero second arg of the fn-pointer call (IDO emits move $a1,$zero in ours). Tried this session, all no change or worse: (s16)0, (u16)0, (s8)0, (u8)0, (u32)0 casts (200 each); local z=0 (200); arg1-arg1 (200); arg1*0 (206). Frame/spill issue noted earlier also unchanged. Next step: try declaring the fn pointer with a typed prototype local `s32 (*call)(void *, s32) = (s32 (*)(void *, s32))(...)` and passing the zero through a s16 or s32 member, or use search_repair_examples for addiu-zero-constant-argument fixes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773813.2937112,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "Best 120 (rev 5f7c7556c5f29d0b7cd1, the current C with the float call). Only diff left: target emits addiu $a1,$zero,0 for the fn-pointer call's literal 0 (first call, after lw v0,0xEA4) and or/move $a1,$zero for func_8031731C's 0.0f arg; ours is swapped (move for the first, addiu for the last). Tried (all 120 or worse): 0.0f -> 0, 0.0 (double), (f32)0, (f32)(s32)0, local f32 zf=0.0f passed, s32 zero local unused, prototype func_8031731C(void*, s32) (200 alone; 120 with arg 0), moving the float call before DE2C (570), an early return (2629), local f32 zf in the call (126). Next step: find a source form where the 0.0f constant is emitted as a register copy ($zero) at the end and the fn-pointer literal as a fresh addiu; e.g., call the fn pointer via a typed local 'fp' variable.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796777188.9795232,
+  "score_before": 200,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Carried over the previous handoff: best 120 (rev 5f7c7556c5f29d0b7cd1). The only diff is the zero literal arg of the function-pointer call (target addiu $a1,$zero,0 vs our move $a1,$zero) and the func_8031731C 0.0f arg order. Next step: compile rev 5f7c7556c5f29d0b7cd1 and try moving the func_8031731C call or the fn-pointer call relative to the func_8031DE2C call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799529.1089349,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "Still 120 at revision 5d2472d42d87056f9f2a (saved best, same source). try_local_repairs call_one_shot_scope variants (do-while wraps on four calls) all 120, no change. Remaining diff: target emits addiu $a1,$zero,0 for the fn-pointer call's literal 0 and or/move for the 0.0f arg in func_8031731C; ours swapped. Next step: try making the fn-pointer call's second arg a non-literal (e.g. s32 zero=0 local) while keeping func_8031731C(arg0, 0.0f) and check that the order of the two calls is unchanged.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800642.013706,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: turn/context allowance nearly used. Saved best 120 at revision 5d2472d42d87056f9f2a. Remaining diff is the zero literal arg of the function-pointer call (target addiu $a1,$zero,0 vs ours move $a1,$zero) and the 0.0f arg order for func_8031731C. Next step: on 5d2472, make the fn-pointer call's second arg a non-literal (s32 zero = 0 local) and test the order of the func_8031731C float arg with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801607.97458,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: turn/context allowance nearly used. Start from saved best 5d2472d42d87056f9f2a (score 120). Remaining diff: target emits addiu $a1,$zero,0 for the literal 0 in the function-pointer call, ours emits move $a1,$zero; in func_8031731C's 0.0f argument the or/move order is swapped. Earlier explicit patches (34 trials) and call_one_shot_scope do-while variants stayed at 120. Next step: make the function-pointer call's second argument a non-literal (for example an s32 zero=0 local) and check whether the addiu form appears.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796826794.165809,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "Saved best stays 5d2472d42d87056f9f2a (120). Tried this session: (a) literal 0x0 / (f32)0.0 casts: no change (120). (b) Hoisting the fn-pointer load into a block-local `void *tp = *(void **)(arg0+0xEA4);` and calling through a cast: 144 (frame 0x38 vs target 0x30, arg1 home 0x3c vs 0x34, call-arg order now matches). (c) Same with the function-pointer local `tf` removed: 126 (rev 129c168533bdb3bc5ed0). Both (b),(c) fix the 0 arg order but add a stack slot, so frame is still 0x38 vs 0x30. Next step: keep the tp-block form (it gets the jalr/arg order right) and find a way to avoid the extra 8 bytes of frame, e.g. drop arg1 usage into a local with a different type, or move the `tp` declaration to the top with the other locals so IDO allocates it in the same slot as the old temporary.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832439.9760551,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (allowance nearly used). Start from saved best 5d2472d42d87056f9f2a (score 120). Per earlier handoff: the target emits addiu $a1,$zero,0 for the literal 0 in the function-pointer call while ours emits move $a1,$zero; the 0.0f argument to func_8031731C has the or/move order swapped. Hoisting the fn-pointer load into a block-local gave 144 (frame 0x38 vs target 0x30); removing the local gave 126. Next step: compile the saved best first, then try the literal-0 argument as an explicit (s32)0 in the call and the 0.0f argument as a separate local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838802.680116,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used). Start from saved best 5d2472d42d87056f9f2a (score 120). Open diffs per earlier handoff: literal 0 in the function-pointer call is addiu $a1,$zero,0 in the target vs move $a1,$zero here; the 0.0f argument to func_8031731C has or/move order swapped. Hoisting the fn-pointer load into a block-local lowered the score to 144 (frame 0x38 vs 0x30). Next step: try the func_8031731C float argument as a separate f32 local set before the SystemHeap_Free branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850722.8023171,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "Best 120 (only diff: 2 swapped instructions). Target: `addiu $a1,$zero,0` for the literal 0 arg of the fn-pointer call (row 12) and `or $a1,$zero,$zero` for the 0.0f arg of func_8031731C (row 45); ours has them swapped (move for the fn-call literal, addiu for 0.0f). Tried, all no change or worse: 0.0 / (f32)0 for the float arg; (s32)0 / (arg0+0xDF4) reshaping for the literal; local typed fn-pointer temp `tf` (146, worse); `0.0f + 0.0f*arg1` (worse); local_repairs do{}while(0) wraps (no change). Next step: try ordering the fn-pointer call after func_8031731C in a separate statement block, or try an `s32 zero = 0;` local passed to both calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851664.894989,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 5d2472d42d87056f9f2a scores 120; only diff is two swapped ops: target `addiu $a1,$zero,0` for the literal 0 arg of the fn-pointer call (ours `move`), and target `or $a1,$zero,$zero` for the 0.0f arg of func_8031731C (ours addiu-style). This session tried: (s32)0*1 for the literal (no change), (f32)arg1*0.0f for the float arg (worse, 126), an extra s32 z=0 local (no change). Earlier handoff tried 0.0/(f32)0 and (s32)0 / arg0+0xDF4 reshaping. Next step: try hoisting the fn-pointer load (*(arg0+0xEA4)) into a typed local before the call and/or moving the func_8031731C call's float argument into a local f32 assigned from 0.0f, so IDO schedules the literal's register materialization differently.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796992457.568259,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "Stalled at saved best 120 (rev 5d2472d42d87056f9f2a); still only the two swapped zero-arg instructions differ. This session: (s32)(arg1 & 0) for the fn-pointer literal: 120 (no change); (f32)(arg1 - arg1) for 0.0f: 120; s32 zero local for the literal: compile error (declared in wrong scope) so untested as written. Target: addiu $a1,$zero,0 for the fn-pointer call's literal, or $a1,$zero,$zero for the 0.0f arg to func_8031731C. Next step: declare `s32 zero = 0;` at the top of the function body (before the if) and pass zero to the fn-pointer call, and try 0.0f passed through a float local set to 0.0f before the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796993404.069201,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 120 at rev 5d2472d42d87056f9f2a. Only diff: target has `addiu $a1,$zero,0` (literal 0 arg of the fn-pointer call, placed after the lw $v0,0xEA4 and before lh/lw t9); ours emits `move $a1,$zero` in a different slot. This session tried: explicit 0x0 literal, (s32)0 literal, reordering the fn-ptr arg expression (arg0+0xDF4+off): all 120. try_local_repairs (call_one_shot_scope wraps) also 120. Next step: change how the fn-pointer call is written so the 0 is an immediate in the addiu slot (e.g. call through a local `s32 (*fp)(void*,s32)` assigned before the argument computation, or move the fn-pointer load after the 0x50 load).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796994496.3252878,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "Best stays 120 (rev 5d2472d42d87056f9f2a). Tried adding `s32 zero; zero = 0;` local at top: score 126 (97.7%). It fixes the literal-0 ordering (now only frame differs), but the extra local makes the frame 0x38 vs target 0x30, shifting all stack slots by 8. Next step: keep the zero-literal trick but get rid of the frame growth, e.g. reuse fn/another existing local or make the zero a `s32` declared inside an inner block, or drop one of the 0x8 spill slots by restructuring; check with compile_patch on rev f7fbfc6ea0abf9806f77.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796996386.9560618,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-attempted this session (stopping for budget). Saved best 120 (rev 5d2472d42d87056f9f2a) stands. Only diff: target emits `addiu $a1,$zero,0` for the literal 0 argument of the function-pointer call, placed after the lw of 0xEA4 and before lh/lw t9; ours emits `move $a1,$zero` in a different slot. Adding a `s32 zero` local fixes the order (126) but grows the frame to 0x38 (target 0x30). Next step: find a way to make the literal 0 a constant without a new local, e.g. passing the 0 through the fn-pointer cast expression.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797000297.489482,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best 120 at rev 5d2472d42d87056f9f2a. Only diff: the literal 0 argument of the function-pointer call. Target emits addiu a1,zero,0 right after lw v0,0xEA4(s0) and before lh t7 / lw t9; ours emits move a1,zero later. Tried this session without gain: a block-local void *p holding *(arg0+0xEA4) (126, the extra local grows the frame), arg1*0 (120), (s32)(arg0-arg0) (120). Earlier: s32 zero local (126, frame 0x38 vs 0x30). Next step: find a non-local zero source that IDO materialises with addiu, e.g. pass a 0 from a small inline helper or a const s32 global read, or keep the literal and reorder the call arguments so the fn-pointer load comes before the first stack-spill store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797003018.250804,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best stays rev 5d2472d42d87056f9f2a (score 120). This session: a block-local `s32 zero = 0;` passed as the second argument gave 126 (worse), so the extra local shifts the constant's slot. Target: addiu a1,zero,0 right after lw v0,0xEA4(s0), before lh t7,0x50(v0) and lw t9,0x54(v0). Ours: move a1,zero later. Next step: find an order where the 0xEA4 pointer load is hoisted into its own statement (e.g. a void *p = *(void **)(arg0+0xEA4) at block scope before the call) so the zero materialises between the lw and the lh.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014409.463694,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session budget nearly used; no compile). Saved best 120 (rev 5d2472d42d87056f9f2a) stands; only diff is the literal 0 argument of the function-pointer call (target: addiu a1,zero,0 right after lw v0,0xEA4(s0), before lh t7,0x50(v0)/lw t9,0x54(v0); ours: move a1,zero later). Next step: express the 0 as an argument computed before the (arg0 + 0xDF4) pointer arithmetic, e.g. evaluate the call's fn pointer into a local first, without adding a new block-scope local (a block-local s32 zero gave 126).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074427.904321,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No improvement this session (best stays 120, rev 5d2472d42d87056f9f2a). Tried: splitting the fn-pointer load into a block local `void *p` (score 126, worse); casting the literal 0 to (s32)0 (120, unchanged). The only remaining diff is the placement of 'addiu $a1,$zero,0' before 'lh $t7,0x50($v0)'; the constant is materialised as move instead. Next step: find a statement order where the 0 argument is evaluated before the second field load (e.g. call through a temp fn pointer assigned from p->0x54 before the arg expression), or compile the call with the 0 first via a comma expression.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081112.494217,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "Still 120 (97.8%), rev 5d2472d42d87056f9f2a; compiled once this session, no change. Only diff: target computes addiu $a1,$zero,0 right after lw v0,0xEA4(s0), before lh t7,0x50(v0); candidate uses move $a1,$zero later. Prior tries (block-local void *p: 126; (s32)0 cast: 120). Next step: move the literal 0 argument into a separate statement before reading the 0x50/0x54 fields (e.g. evaluate the fn-pointer and the 0x50 offset after a `s32 zero = 0;` declared at function top).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082037.9727921,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "Still best 120 (rev 5d2472d42d87056f9f2a, has the `s32 (*fn)` local). Tried this session: (a) separate `s32 zero; zero = 0;` before the call: frame grows to 0x38, score 126; (b) dropping the fn local and passing func_802C4950 directly: score 122, a3 spill moves to 0x2c; (c) reading the 0x50 offset into a local `s16 off` before the call: score 155, frame still 0x38 and register allocation changes. Every extra local bumps the frame to 0x38 while the target is 0x30. Remaining diff in the best candidate: target does `addiu $a1,$zero,0` before `lh $t7,0x50($v0)`; candidate emits `move $a1,$zero` after the address loads. Next step: keep the 120 candidate's locals exactly as they are and try reordering only the two calls to func_8031DE2C and func_802C4950 is not the issue; instead try the literal 0 as `(s16)0` in the call or swapping the order of the `arg0 + 0x1A0` store and the func_8021BAE0 call.",
+  "by": "claude-haiku-60",
+  "created_at": 1797178793.965858,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
+ },
+ {
+  "function": "func_80315CF8",
+  "text": "Session claude-haiku-61 stopping early on low effort budget. Saved best stays 120 (rev 5d2472d42d87056f9f2a). This session's only other attempt, a separate `void *p` local for the 0x50/0x54 pointer read, scored 126: frame 0x38 vs target 0x30 and the literal-0 argument is materialized differently. The frame mismatch is the blocker; earlier notes already record the other single-change variants (122, 126, 155). Next step: restore saved_best, then shrink or drop one local to reach a 0x30 frame before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797182329.09493,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
  }
 ]
