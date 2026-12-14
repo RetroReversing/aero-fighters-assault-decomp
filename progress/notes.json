@@ -12413,15 +12413,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7878f1591546651039a6f474394e7324505538f6d0ac3780c2ef59aa4d3e290"
  },
  {
-  "function": "func_802F31B0",
-  "text": "Best is saved_best (score 60, rev ed79e048a792707a63c1, with __repair_constant/volatile unsigned long long sp48 hacks). Remaining diff: register allocation only (target: temp_v0=v0 loaded from 0xB4, D_80328768 reloaded into t0 via lui at + sw t9,%lo; ours: temp in a2, sw to (v1)). Also the target's frame is 0x58 (ours 0x50 in clean versions), which the volatile unsigned long long sp48 hack provides. Tried, all no better than 60: try_local_repairs families (stack_argument_tail, global_update_weight_split, symbol_value_via_declared_base, volatile_global_loop_inc (extern volatile D_8032876C -> 515), global_rmw_fence, same_line_store_reverse); reordering the 0xB4 load before the += (265/no better); extra dummy s32 local (no change). Next step: try making D_80328768 a volatile-free two-step update (tmp = D_80328768 + 0x457; D_80328768 = tmp;) with the 0xB4 load assigned to a fresh local declared before temp_v0, to force v0 for the compared value.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657539.815232,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
- },
- {
   "function": "func_802E7914",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. The m2c draft has unresolved calls with mismatched arity (e.g. M2C_UNK (**)(void*,void*,M2C_UNK) vs (void*,void*) call at 0x1C; line 194 error) that need fixing before compiling. Next step: fix the prototypes/arity of the vtable calls (case 3 and 2 use 3-arg forms), then compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -31471,14 +31462,6 @@
   "score_after": 6878
  },
  {
-  "function": "func_802F31B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Handoff says the saved best (score 49-60, ed79e048a792707a63c1) differs only in register allocation: target loads temp_v0 from 0xB4 into v0 and reloads D_80328768 into t0 via lui at + sw t9,%lo; and the target frame is 0x58 while clean versions give 0x50. Next step: start from the saved best, not the draft here, and try declaration-order or temp_v0/temp_v0_arm lifetime swaps to fix the register choice.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794905.678431,
-  "score_before": 49,
-  "score_after": 49
- },
- {
   "function": "func_802E7914",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context nearly used). The m2c draft has arity-mismatched vtable calls (case 2 uses a 3-arg slot-0x1C call with (D_80343FEC, ..., 0); case 3/1/11 use NULL 2-arg forms), plus a sp88[3] and sp4C[2] pair swapped via copies, and gotos-free but heavy M2C_FIELD use. Next step: fix the vtable call arities to match the slots (0x1C with 2 args in cases 3/1/11, 3 args in case 2), then compile_and_diff and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -40525,15 +40508,6 @@
   "created_at": 1796819720.572257,
   "score_before": 6878,
   "score_after": 6878
- },
- {
-  "function": "func_802F31B0",
-  "text": "Best remains score 49 (rev b3c6dd50fec66d423eab, the saved_best C with sp48 non-volatile moved after temp_v0_arm/__repair_constant). Remaining diff is stack layout: target has temp_v0_arm at 0x44($sp) and sp48 at 0x48($sp), frame 0x58; we place temp at 0x54 (non-volatile sp48) or sp48 at 0x50 and temp at 0x4c (sp48 declared first). Tried: reorder decls (sp48 first/last, temp first), sp48[2] arrays, volatile sp48, volatile D_ globals, unsigned temp: all 49-627 or worse. Register diffs (lw t5/t4 for D_8032876C, slt at/t6) also remain. Next step: find a declaration arrangement where temp_v0_arm is the lowest 4-byte local and sp48 is 8-byte aligned directly above it (e.g. make the D_8032876C block a separate scope or give sp48 padding via a preceding 4-byte local used in the first block).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819798.1620412,
-  "score_before": 49,
-  "score_after": 49,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
  },
  {
   "function": "func_802E7914",
@@ -51909,14 +51883,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7878f1591546651039a6f474394e7324505538f6d0ac3780c2ef59aa4d3e290"
  },
  {
-  "function": "func_802F31B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; session context nearly used. Saved best 49 (rev b3c6dd50fec66d423eab) per prior notes. Remaining diff is stack layout only: target has temp_v0_arm at 0x44($sp) and sp48 at 0x48($sp), frame 0x58. Next step: from the saved best, try declaring sp48 as a struct/array of 2 s32 so its alignment pushes temp to 0x44, or try a single extra s32 pad after sp48 to shift the frame to 0x58 before trying register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848284.707959,
-  "score_before": 49,
-  "score_after": 49
- },
- {
   "function": "func_802E7914",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, so I am ending here. Saved best ~10532-10562 from the prior notes. Next step: fix the vtable call arities in the m2c draft: the slot-0x1C calls in cases 1/3/11 take 2 args (ptr, NULL), while case 2/10 take 3 args; and check that the sp88[3] / sp4C[2] save-restore around math_mtx4Identity matches the target's 0x98 frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -57073,15 +57039,6 @@
   "score_after": 6278
  },
  {
-  "function": "func_802F31B0",
-  "text": "Best now 45 at rev 6ee64590dd548b6a049c (the saved C with `volatile unsigned long long sp48;` and `s32 temp_v0_arm;` declared after sp48 and __repair_constant: that reorder took 49 -> 45). Remaining diff is register-only: target computes the shift as `sll $t4,$a0,3; addiu $a0,$t4,0xc8` for the 0x59 call, we use `sll $a0,$a0,3`. Tried this session: local repairs (6, best stays 45: volatile drop 400, volatile globals 750, separate temp_v0 names 112/345). Renaming the TAIL computation to temp_v0 (rev 256a9f754bf0e704ef9b) gave 615: wrong, it also changes the D_80328768 register allocation. Next step: keep the 45 C and only change the final expression so the (temp*8)+0xC8 value gets a fresh temp (e.g. `s32 t = temp_v0_arm * 8; func(t + 0xC8, ...)`) to get the $t4 scheduling; check the 0x44 spill order too.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796863473.9352589,
-  "score_before": 49,
-  "score_after": 45,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
- },
- {
   "function": "func_802E7914",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Draft has compile errors: the slot-0x1C calls in cases 1/3/11 pass 2 args (ptr, NULL) while the declared fn-pointer type takes 3; cases 2/10 pass 3. Fix the call arities/casts first. Saved best ~10532 from the m2c draft. Frame is 0x98 with sp58 as a 0x40-byte Mtx (math_mtx4Identity(&sp58), copy_matrix(arg0+0x8F4,&sp58)) and sp88[3] / sp4C[2] as a save/restore around the identity call. Next step: fix the arities, then declare sp58 as a 16-float Mtx and check the frame size against 0x98.",
   "by": "api-claude-haiku-5-5-20",
@@ -61481,14 +61438,6 @@
   "score_after": 5808
  },
  {
-  "function": "func_802F31B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for low effort budget. Saved best 45 (rev 6ee64590dd548b6a049c) per prior notes. Remaining diff is register-only: target computes the 0x59 call's size as `sll $t4,$a0,3; addiu $a0,$t4,0xc8`, ours `sll $a0,$a0,3` then add. Next step: from the 45 candidate, try writing `(temp_v0_arm * 8) + 0xC8` into a separate temp before the call, or reorder the update_rgba call relative to the func_8022FF90 call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875151.1190772,
-  "score_before": 45,
-  "score_after": 45
- },
- {
   "function": "func_802E7914",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for low effort budget. Draft still has compile errors: vtable slot-0x1C calls in cases 1/3/11 pass 2 args (ptr, NULL) but the cast declares 3 (or the reverse for cases 2/10); fix arities first, then recheck the sp88/sp4C save-restore around math_mtx4Identity. Saved best ~10532 from prior notes. Next step: correct the call arities and compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -61814,14 +61763,6 @@
   "created_at": 1796876079.2901871,
   "score_before": 3955,
   "score_after": 3955
- },
- {
-  "function": "func_802F31B0",
-  "text": "Saved best 6ee64590 stays at 45, register-only. Target: temp (8-(func_8022FF90(&sp48)%8)) is spilled to 0x44(sp) right after the first func_8022FF90 call, reloaded to a0 before the 0x59 call, and the shift goes to a fresh $t4 (sll t4,a0,3; addiu a0,t4,0xC8), whereas ours shifts in place (sll a0,a0,3). Judged this session: `0xC8 + (t<<3)` form, `(void*)&sp48` cast, reordering update_rgba before func_8023072C (score 730, worse), separate `s32 sh = temp*8` local (45 or 57), and try_local_repairs 6 families (best 45; the others 165-750 or compile error). Next step: make the spilled value a separate local that is copied out of the statement's expression, e.g. `s32 sp44 = temp_v0_arm;` declared after the first call, then call func_8021E87C(sp44 * 8 + 0xC8, ...), to force the shift into a fresh pseudo. Untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876113.092778,
-  "score_before": 45,
-  "score_after": 45
  },
  {
   "function": "func_80226790",
@@ -64399,15 +64340,6 @@
   "score_after": 7636
  },
  {
-  "function": "func_802F31B0",
-  "text": "Best 45 (register-only, 9 rows). Tried this session: `0xC8 + (temp_v0_arm << 3)` in the first 0x59 call; still 45, the sll stays in place ($a0). Remaining: the target puts the shift in a fresh $t4 (sll $t4,$a0,3; addiu $a0,$t4,0xC8), and the later D_8032876C += 0x457 lw uses $t5 not $t4 (rows 236-245). Next step: give the shifted value its own declared temp (s32 t = temp_v0_arm * 8; then pass t + 0xC8) so it gets a new register, then check the D_8032876C block's temp order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796956586.182872,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
- },
- {
   "function": "func_80218884",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: the inherited candidate is unusable (__repair_* artifacts, locals read before assignment, arg7 compared with itself, arg3_in/arg1_in zeroed after copy). Session budget nearly used. Next step: discard it and write a clean clip/interpolation function from the target asm, one local per float temp, compile once, then read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -64630,14 +64562,6 @@
   "created_at": 1796957653.749464,
   "score_before": 7636,
   "score_after": 7636
- },
- {
-  "function": "func_802F31B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). No compile performed. Saved best 45 at rev 6ee64590dd548b6a049c, register-only. Next step: give the shifted value its own declared temp (s32 t = temp_v0_arm * 8; pass t + 0xC8) so IDO allocates a fresh register for the sll, as the target does with $t4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796957670.92505,
-  "score_before": 45,
-  "score_after": 45
  },
  {
   "function": "func_80288974",
@@ -65006,15 +64930,6 @@
   "score_after": 400
  },
  {
-  "function": "func_802F31B0",
-  "text": "Saved best 45 at 6ee64590dd548b6a049c. Tried the suggested temp split (s32 t_shift = temp_v0_arm * 8; func(t_shift + 0xC8, ...)): 57, worse; frame becomes 0x60 vs target 0x58 (sp48 at 0x50 vs 0x48, sp48 is volatile unsigned long long; the extra 8 bytes come from the frame, not the shift). Next step: on the 45 source, change the frame first (try removing the 'int __repair_constant' local or making sp48 a non-volatile u64/s32[2]) so sp48 lands at 0x48 and the frame is 0x58; then recheck the sll/lw $t4 register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796958879.405306,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
- },
- {
   "function": "func_80288974",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (capacity nearly used). Best saved 15 at 9787a23ed888a138a530 per earlier notes: only frame size differs (0x88 vs 0x80); body otherwise matches. Next step: from 9787a23e, adjust the padding that places sp34 (target sp34 at 0x34, sp40 at 0x40, ra at 0x2C, s0 at 0x28, frame 0x80); try removing one 4-byte dead local so the frame shrinks by 8 bytes.",
   "by": "api-claude-haiku-5-5-20",
@@ -65370,14 +65285,6 @@
   "created_at": 1796960012.320142,
   "score_before": 7830,
   "score_after": 7830
- },
- {
-  "function": "func_802F31B0",
-  "text": "Saved best 45 remains at 6ee64590dd548b6a049c (not overwritten). This session: removing the `int __repair_constant` local (rev fcb8d01053fb0f537d49) fails to compile because the constant is still referenced; replacing both uses with the literal 0x457 via compile_variants also fails since the local is still referenced in the broken candidate. Redo from 6ee64590dd548b6a049c, apply both `0x457` replacements in one compile_patch-free source, and then compile once. Next step: that literal-only source to see whether the frame drops from 0x60 to 0x58 (the sp48 volatile slot at 0x50 vs 0x48).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796960054.993393,
-  "score_before": 45,
-  "score_after": 45
  },
  {
   "function": "func_802E8AB0",
@@ -70198,14 +70105,6 @@
   "created_at": 1797012852.285707,
   "score_before": 6278,
   "score_after": 6278
- },
- {
-  "function": "func_802F31B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked on: ending the session for capacity. Saved best 45 at rev 6ee64590dd548b6a049c (unchanged). Next step: start from that revision, replace `int __repair_constant` with the literal 0x457 at every use (it's a clean constant, not a variable), and fix the `func_8023413C(*((0, (s32 *)...)))` comma-expression typo, which is probably a repair artifact. Then compare the frame size (target 0x58; sp48 should sit at 0x48). Prior attempts: a temp split for the shift gave 57 (worse); removing the local alone failed to compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012860.14416,
-  "score_before": 45,
-  "score_after": 45
  },
  {
   "function": "func_802FA5F0",
@@ -76240,15 +76139,6 @@
   "score_after": 6278
  },
  {
-  "function": "func_802F31B0",
-  "text": "Tried the handoff idea: rewrote with literal 0x457 (no __repair_constant) and plain ifs, dropping the do{}while(0) wrappers. Score 1122 (worse than saved 45, rev 6ee64590dd548b6a049c, which must stay the base). Result: frame 0x50 vs target 0x58, and the target keeps the 'D_80328768 += 0x457; temp = arg0->0xB4; if (temp < D_80328768) D_80328768 = temp' sequence with a live temp in $t0 (lui/lw/sw of D_80328768 reloaded), i.e. the do{}while(0) block matters for the extra stack slot. Next step: start from 6ee64590dd548b6a049c, keep the do-while blocks, and only replace the __repair_constant uses with literal 0x457 via compile_patch (one patch per use, check frame stays 0x58), then fix the callee-arg typo func_8023413C(*((0, ...))) if still present.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032977.883052,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
- },
- {
   "function": "func_802FA5F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul): saved C scores 473. Changing sp60 from s32[16] to f32[16] (so the 'sp60[D_80348B9F]' index is a float load, target has lwc1 $f0,($t4); mfc1 $a2,$f0) with func_803036F8 prototype (s32, M2C_UNK, f32) scores 490 under 5.3: the float element type is right, but the frame goes to 0x100 vs 0xC8 and sp60 lands above sp88 (target: sp60 at 0x60, sp88 at 0x88, frame 0xC8). Next step: sp60 as f32 sp60[7] (0x1C, the __repair_block7 size) so sp60 sits at 0x60..0x7C below sp88[16] at 0x88; check the frame is 0xC8, then the mfc1/lwc1 order and the 'addiu $s2,$sp,0x88' pointer. Test with try_compiler(ido-5.3) since the function's own profile (7.1) gives 543.",
   "by": "api-claude-haiku-5-5-20",
@@ -79614,14 +79504,6 @@
   "created_at": 1797041105.437273,
   "score_before": 6278,
   "score_after": 6278
- },
- {
-  "function": "func_802F31B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-compiled this session (session budget reached). Saved best 45 at rev 6ee64590dd548b6a049c is a near-match. Residual: target uses t4 for the scaled index (sll $t4,$a0,3; addiu $a0,$t4,0xc8) while ours reuses a0. Prior 24 local repairs and 2900+ deep-permuter trials did not fix it. Next step: introduce a separate local for the (temp_v0_arm * 8) term so its live range is distinct from arg-register reuse, e.g. compute `s32 x = temp_v0_arm * 8;` before the call; judge with compile_patch on the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041113.018961,
-  "score_before": 45,
-  "score_after": 45
  },
  {
   "function": "func_802FA5F0",
@@ -100144,5 +100026,123 @@
   "score_before": 47,
   "score_after": 47,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0a21a9c889fb88d5576de705b1e37d5fa2e1188efe0a31ba0e9f5aad8066cb24"
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "Best is saved_best (score 60, rev ed79e048a792707a63c1, with __repair_constant/volatile unsigned long long sp48 hacks). Remaining diff: register allocation only (target: temp_v0=v0 loaded from 0xB4, D_80328768 reloaded into t0 via lui at + sw t9,%lo; ours: temp in a2, sw to (v1)). Also the target's frame is 0x58 (ours 0x50 in clean versions), which the volatile unsigned long long sp48 hack provides. Tried, all no better than 60: try_local_repairs families (stack_argument_tail, global_update_weight_split, symbol_value_via_declared_base, volatile_global_loop_inc (extern volatile D_8032876C -> 515), global_rmw_fence, same_line_store_reverse); reordering the 0xB4 load before the += (265/no better); extra dummy s32 local (no change). Next step: try making D_80328768 a volatile-free two-step update (tmp = D_80328768 + 0x457; D_80328768 = tmp;) with the 0xB4 load assigned to a fresh local declared before temp_v0, to force v0 for the compared value.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657539.815232,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Handoff says the saved best (score 49-60, ed79e048a792707a63c1) differs only in register allocation: target loads temp_v0 from 0xB4 into v0 and reloads D_80328768 into t0 via lui at + sw t9,%lo; and the target frame is 0x58 while clean versions give 0x50. Next step: start from the saved best, not the draft here, and try declaration-order or temp_v0/temp_v0_arm lifetime swaps to fix the register choice.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794905.678431,
+  "score_before": 49,
+  "score_after": 49
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "Best remains score 49 (rev b3c6dd50fec66d423eab, the saved_best C with sp48 non-volatile moved after temp_v0_arm/__repair_constant). Remaining diff is stack layout: target has temp_v0_arm at 0x44($sp) and sp48 at 0x48($sp), frame 0x58; we place temp at 0x54 (non-volatile sp48) or sp48 at 0x50 and temp at 0x4c (sp48 declared first). Tried: reorder decls (sp48 first/last, temp first), sp48[2] arrays, volatile sp48, volatile D_ globals, unsigned temp: all 49-627 or worse. Register diffs (lw t5/t4 for D_8032876C, slt at/t6) also remain. Next step: find a declaration arrangement where temp_v0_arm is the lowest 4-byte local and sp48 is 8-byte aligned directly above it (e.g. make the D_8032876C block a separate scope or give sp48 padding via a preceding 4-byte local used in the first block).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819798.1620412,
+  "score_before": 49,
+  "score_after": 49,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; session context nearly used. Saved best 49 (rev b3c6dd50fec66d423eab) per prior notes. Remaining diff is stack layout only: target has temp_v0_arm at 0x44($sp) and sp48 at 0x48($sp), frame 0x58. Next step: from the saved best, try declaring sp48 as a struct/array of 2 s32 so its alignment pushes temp to 0x44, or try a single extra s32 pad after sp48 to shift the frame to 0x58 before trying register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848284.707959,
+  "score_before": 49,
+  "score_after": 49
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "Best now 45 at rev 6ee64590dd548b6a049c (the saved C with `volatile unsigned long long sp48;` and `s32 temp_v0_arm;` declared after sp48 and __repair_constant: that reorder took 49 -> 45). Remaining diff is register-only: target computes the shift as `sll $t4,$a0,3; addiu $a0,$t4,0xc8` for the 0x59 call, we use `sll $a0,$a0,3`. Tried this session: local repairs (6, best stays 45: volatile drop 400, volatile globals 750, separate temp_v0 names 112/345). Renaming the TAIL computation to temp_v0 (rev 256a9f754bf0e704ef9b) gave 615: wrong, it also changes the D_80328768 register allocation. Next step: keep the 45 C and only change the final expression so the (temp*8)+0xC8 value gets a fresh temp (e.g. `s32 t = temp_v0_arm * 8; func(t + 0xC8, ...)`) to get the $t4 scheduling; check the 0x44 spill order too.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863473.9352589,
+  "score_before": 49,
+  "score_after": 45,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for low effort budget. Saved best 45 (rev 6ee64590dd548b6a049c) per prior notes. Remaining diff is register-only: target computes the 0x59 call's size as `sll $t4,$a0,3; addiu $a0,$t4,0xc8`, ours `sll $a0,$a0,3` then add. Next step: from the 45 candidate, try writing `(temp_v0_arm * 8) + 0xC8` into a separate temp before the call, or reorder the update_rgba call relative to the func_8022FF90 call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875151.1190772,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "Saved best 6ee64590 stays at 45, register-only. Target: temp (8-(func_8022FF90(&sp48)%8)) is spilled to 0x44(sp) right after the first func_8022FF90 call, reloaded to a0 before the 0x59 call, and the shift goes to a fresh $t4 (sll t4,a0,3; addiu a0,t4,0xC8), whereas ours shifts in place (sll a0,a0,3). Judged this session: `0xC8 + (t<<3)` form, `(void*)&sp48` cast, reordering update_rgba before func_8023072C (score 730, worse), separate `s32 sh = temp*8` local (45 or 57), and try_local_repairs 6 families (best 45; the others 165-750 or compile error). Next step: make the spilled value a separate local that is copied out of the statement's expression, e.g. `s32 sp44 = temp_v0_arm;` declared after the first call, then call func_8021E87C(sp44 * 8 + 0xC8, ...), to force the shift into a fresh pseudo. Untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876113.092778,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "Best 45 (register-only, 9 rows). Tried this session: `0xC8 + (temp_v0_arm << 3)` in the first 0x59 call; still 45, the sll stays in place ($a0). Remaining: the target puts the shift in a fresh $t4 (sll $t4,$a0,3; addiu $a0,$t4,0xC8), and the later D_8032876C += 0x457 lw uses $t5 not $t4 (rows 236-245). Next step: give the shifted value its own declared temp (s32 t = temp_v0_arm * 8; then pass t + 0xC8) so it gets a new register, then check the D_8032876C block's temp order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796956586.182872,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). No compile performed. Saved best 45 at rev 6ee64590dd548b6a049c, register-only. Next step: give the shifted value its own declared temp (s32 t = temp_v0_arm * 8; pass t + 0xC8) so IDO allocates a fresh register for the sll, as the target does with $t4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796957670.92505,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "Saved best 45 at 6ee64590dd548b6a049c. Tried the suggested temp split (s32 t_shift = temp_v0_arm * 8; func(t_shift + 0xC8, ...)): 57, worse; frame becomes 0x60 vs target 0x58 (sp48 at 0x50 vs 0x48, sp48 is volatile unsigned long long; the extra 8 bytes come from the frame, not the shift). Next step: on the 45 source, change the frame first (try removing the 'int __repair_constant' local or making sp48 a non-volatile u64/s32[2]) so sp48 lands at 0x48 and the frame is 0x58; then recheck the sll/lw $t4 register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796958879.405306,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "Saved best 45 remains at 6ee64590dd548b6a049c (not overwritten). This session: removing the `int __repair_constant` local (rev fcb8d01053fb0f537d49) fails to compile because the constant is still referenced; replacing both uses with the literal 0x457 via compile_variants also fails since the local is still referenced in the broken candidate. Redo from 6ee64590dd548b6a049c, apply both `0x457` replacements in one compile_patch-free source, and then compile once. Next step: that literal-only source to see whether the frame drops from 0x60 to 0x58 (the sp48 volatile slot at 0x50 vs 0x48).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796960054.993393,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked on: ending the session for capacity. Saved best 45 at rev 6ee64590dd548b6a049c (unchanged). Next step: start from that revision, replace `int __repair_constant` with the literal 0x457 at every use (it's a clean constant, not a variable), and fix the `func_8023413C(*((0, (s32 *)...)))` comma-expression typo, which is probably a repair artifact. Then compare the frame size (target 0x58; sp48 should sit at 0x48). Prior attempts: a temp split for the shift gave 57 (worse); removing the local alone failed to compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012860.14416,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "Tried the handoff idea: rewrote with literal 0x457 (no __repair_constant) and plain ifs, dropping the do{}while(0) wrappers. Score 1122 (worse than saved 45, rev 6ee64590dd548b6a049c, which must stay the base). Result: frame 0x50 vs target 0x58, and the target keeps the 'D_80328768 += 0x457; temp = arg0->0xB4; if (temp < D_80328768) D_80328768 = temp' sequence with a live temp in $t0 (lui/lw/sw of D_80328768 reloaded), i.e. the do{}while(0) block matters for the extra stack slot. Next step: start from 6ee64590dd548b6a049c, keep the do-while blocks, and only replace the __repair_constant uses with literal 0x457 via compile_patch (one patch per use, check frame stays 0x58), then fix the callee-arg typo func_8023413C(*((0, ...))) if still present.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032977.883052,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
+ },
+ {
+  "function": "func_802F31B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-compiled this session (session budget reached). Saved best 45 at rev 6ee64590dd548b6a049c is a near-match. Residual: target uses t4 for the scaled index (sll $t4,$a0,3; addiu $a0,$t4,0xc8) while ours reuses a0. Prior 24 local repairs and 2900+ deep-permuter trials did not fix it. Next step: introduce a separate local for the (temp_v0_arm * 8) term so its live range is distinct from arg-register reuse, e.g. compute `s32 x = temp_v0_arm * 8;` before the call; judge with compile_patch on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041113.018961,
+  "score_before": 45,
+  "score_after": 45
  }
 ]

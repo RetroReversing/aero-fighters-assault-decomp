@@ -72,7 +72,7 @@ void func_802F31B0(void *arg0)
   D_8032876C += __repair_constant;
   temp_v0 = D_8032876C;
   temp_v0_2 = *((s32 *) (((char *) arg0) + 0x1D0));
-  if ((temp_v0_2 < temp_v0) != 0)
+  if (temp_v0_2 < temp_v0)
   {
     D_8032876C = temp_v0_2;
     temp_v0 = temp_v0_2;
