@@ -8395,15 +8395,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fa6c6f554dfec9f9231f3dda90fe8547ca7c8ed3445ef07efb4476fc3313b179"
  },
  {
-  "function": "func_803015A8",
-  "text": "Not matched. Best 878 (revision 933a77cd450717941639). The call sequence is right (func_80318418 with &sp44/&sp40/&sp3C, then func_8021CEF8 with f64 arg). Remaining differences: (1) stack layout: target saves s0 at 0x20 and ra at 0x24, mine at 0x28/0x2c, so my locals are placed differently; (2) FP register allocation: target uses $f16/$f18 for the constants where the candidate uses $f2; (3) the arg1 f32 reload from 0x4C($sp) and the mfc1 $a1 passing are not yet matched. try_local_repairs: join_call_into_arms, entry_copy_cse_barrier (890), param_copy_label_guard, inline_two_use_ptr_temp, param_tail_copy_split (compile error), else_if_chain_label (1763) all no gain. Next step: fix the frame first by trying sp locals as s32 sp44 and f32 sp3C declared in a different order, or drop the (s32) casts on &locals; then retarget the FP constants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796639427.963871,
-  "score_before": 878,
-  "score_after": 878,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739e4bc45cdfc01474c318fb32e2a807b4714c4fb0c58be94d5f5ecbb4fb2d94"
- },
- {
   "function": "func_802DA3D0",
   "text": "EXACT under ido-7.1-ncc (IDO 7.1 C++ driver NCC, same flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712): the plain C of revision 14be5acb59e59bea9907 (locals sp44, sp40, sp3C, s32 ret, f32 var_fv1; ret = func_802141C8(4, arg1, arg2, 200.0f, arg1, arg2, 10.0f, &sp44, &sp40, &sp3C); if (ret) var_fv1 = 200.0f - 200.0f * *sp40 + 3.5f;) scores 0 in fast_judge --toolchain ido-7.1-ncc. Under cfe (ido-7.1) the only row is mul.s operand order (cfe puts the indirect load first; NCC keeps source order); no C spelling fixed it (see docs/learnings/finding/ido71-ncc-float-mul-source-order.md). The running app does not list ido-7.1-ncc yet: PR #5929 (merged) adds it to the N64 compilers. After the app restarts: compiler_experiments trial with compiler ido-7.1-ncc on that revision, then suggest(function, trial_id).",
   "by": "manual-8df3d3bb12e94142",
@@ -19604,15 +19595,6 @@
   "score_after": 370
  },
  {
-  "function": "func_803015A8",
-  "text": "Not matched. Best remains 875 (revision c77b0e0619027f218060: adds `f64 sp28;` before sp3C). Frame size now matches (0x48), but saved regs are at 0x28/0x2c instead of 0x20/0x24. The target has 0x14 bytes of unexplained locals at 0x28-0x3B between ra and sp3C (locals sp3C/sp40/sp44 at 0x3C/0x40/0x44; arg1/arg2 spilled to 0x4C/0x50). Tried: stack_padding, spill_normalization, declaration_order (no gain); extra locals f64 sp28, f64 sp30, s32 sp28[3], f32 sp28[5], s32 sp28[2]+f64 sp30 (all 883-885, worse or equal). FP regalloc still uses $f2 where target uses $f16/$f18 for the constants. Next step: find which 0x14-byte local the target has (maybe a struct or array never referenced in the shown code, or the inner-block temp/temp2 moved to function scope), then re-check the f32 constant register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691065.138411,
-  "score_before": 601,
-  "score_after": 601,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739e4bc45cdfc01474c318fb32e2a807b4714c4fb0c58be94d5f5ecbb4fb2d94"
- },
- {
   "function": "func_803021B8",
   "text": "Not matched. Best 115 (revision 7d5bbd26e31183e315a2). Progress: 761 -> 365 with the clean C (arg0 s32, arg1 u8*, if/else tree, `*(u8*)((s8*)arg0+(arg1[4]<<5)+0x1F)`); 365 -> 115 by declaring `s32 *p = (s32*)((s8*)arg0 + (arg1[4]<<5) + 0x14); *p &= ~8;` in a block. Remaining diff: pure register allocation, target has s1=arg1 (a1) and s2=arg0 (a0), we have them swapped (so all the lbu/addu use the wrong base). Tried, no gain: try_local_repairs (matched_integer_prototype, unused_parameter_insert, return_arm_into_prior_arm etc.), changing arg0 to void*/u8*/s8* in the signature (115 or worse), a `u8 *t1 = arg1;` copy (no gain). Next step: try the reverse-creation-order trick (declare a local copy of arg1 BEFORE a local copy of arg0 and use only those copies in the body) or rewrite the body with `u8 *base = arg1;` loads so the arg1 live range starts earlier.",
   "by": "api-claude-haiku-5-5-20",
@@ -27862,14 +27844,6 @@
   "score_before": 370,
   "score_after": 335,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fa6c6f554dfec9f9231f3dda90fe8547ca7c8ed3445ef07efb4476fc3313b179"
- },
- {
-  "function": "func_803015A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session beyond reading the handoff; releasing to keep context budget. Inherited saved best (878, revision 933a77cd450717941639) has the call sequence right: func_80318418(*(arg0+0x4170), &sp44, &sp40, &sp3C), then func_8021CEF8 with an f64 arg built from D_80344FB4 - v^3. Open differences per handoff: stack layout (target saves s0 at 0x20 and ra at 0x24, candidate at 0x28/0x2c, so locals sit in different slots; target has ~0x14 bytes of extra locals between ra and sp3C), and FP register allocation (target uses $f16/$f18 for constants where candidate uses $f2). Next step: from 933a77cd, try declaring the f64 temp for the func_8021CEF8 argument as a local before sp3C, and test a declaration-order change for sp44/sp40/sp3C to fix the saved-register offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782414.189234,
-  "score_before": 601,
-  "score_after": 601
  },
  {
   "function": "func_803021B8",
@@ -36467,14 +36441,6 @@
   "score_after": 345
  },
  {
-  "function": "func_803015A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Best measured 875 (rev c77b0e0619027f218060, frame 0x48 matches, saved regs at 0x28/0x2c vs 0x20/0x24). Inherited saved best 878 (rev 933a77cd4507) has the call order right. Next step: from c77b0e0619027f218060, add locals so the 0x14 bytes at 0x28-0x3B are accounted for, then fix the saved-register offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808474.731481,
-  "score_before": 601,
-  "score_after": 601
- },
- {
   "function": "func_803021B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Best 30 (rev 4cd700809726769a73ef) stays; the 6 remaining rows are addu operand order (target addu $v0,$s2,$t3 with arg0 first, ours has the index first). Local repairs (24 trials) and explicit patches (8) did not improve it. Next step: rewrite each (arg1[4] << 5) occurrence as ((s32)arg1[4] << 5) with one compile, then check the addu order.",
   "by": "api-claude-haiku-5-5-20",
@@ -36745,14 +36711,6 @@
   "created_at": 1796809378.905646,
   "score_before": 115,
   "score_after": 115
- },
- {
-  "function": "func_803015A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context budget nearly used; no compile run. Inherited best 878 at revision 933a77cd450717941639 has the call order right. Open items: stack layout (save slots at 0x28/0x2c vs target 0x20/0x24) and the f64 argument built from D_80344FB4 - v^3. Next step: from 933a77cd450717941639, adjust locals so ra/s-saves land at 0x20/0x24, keeping the func_80318418 call with &sp44,&sp40,&sp3C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809383.998754,
-  "score_before": 601,
-  "score_after": 601
  },
  {
   "function": "func_803021B8",
@@ -43970,14 +43928,6 @@
   "score_after": 335
  },
  {
-  "function": "func_803015A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); released without compiling so the claim is not held. Handoff from the previous claim still applies: best 875-878 (revision 933a77cd450717941639 has the call order right; c77b0e0619027f218060 has frame 0x48 matching). Open items: saved regs at 0x28/0x2c vs target 0x20/0x24, and the f64 argument built from D_80344FB4 - v^3. Next step: from c77b0e0619027f218060, add locals so the 0x14 bytes at 0x28-0x3B are accounted for, then fix the saved-register slots.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830015.2362502,
-  "score_before": 601,
-  "score_after": 601
- },
- {
   "function": "func_803021B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); released without a new compile. Best stays score 30 at revision 4cd700809726769a73ef. The remaining 6 rows are addu operand order (target addu $v0,$s2,$t3 with the base first). Previous handoff's (arg1[4]<<5) cast rewrite was already tried with no change. Next step: express each array-base add as an explicit pointer (s8 *base = (s8 *)arg0 + index) so the base is the left operand.",
   "by": "api-claude-haiku-5-5-20",
@@ -46490,14 +46440,6 @@
   "score_after": 335
  },
  {
-  "function": "func_803015A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, so no compile. Best revision 933a77cd450717941639 (score 875-878) keeps the call order right. Open items: the saved regs sit at 0x28/0x2c versus the target's 0x20/0x24, and the f64 argument built from D_80344FB4 - v^3 needs its own check. Next step: from 933a77cd450717941639, adjust the locals so the ra and s-register save slots move to 0x20/0x24.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836118.6061351,
-  "score_before": 601,
-  "score_after": 601
- },
- {
   "function": "func_803021B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, so no compile. Best revision 4cd700809726769a73ef (score 30). Remaining diffs are 6 addu operand-order rows (target addu $tX,$s2,$tY with the base first; ours emits the index first). Previous attempts: (arg1[4] << 5) cast rewrite and local repairs (24 trials) gave no change. Next step: express each array index as a pointer base plus index in a different order, or use a temp for the base pointer.",
   "by": "api-claude-haiku-5-5-20",
@@ -48644,14 +48586,6 @@
   "created_at": 1796840259.652297,
   "score_before": 335,
   "score_after": 335
- },
- {
-  "function": "func_803015A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile made. Carry-over: best 875-878 at revision 933a77cd450717941639 (call order right). Open: saved regs at 0x28/0x2c vs target 0x20/0x24, and the f64 argument D_80344FB4 - v^3 needs checking. Next step: from 933a77cd450717941639, adjust local declarations to move the saved registers down by 8 and compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840264.105382,
-  "score_before": 601,
-  "score_after": 601
  },
  {
   "function": "func_803021B8",
@@ -53919,14 +53853,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fa6c6f554dfec9f9231f3dda90fe8547ca7c8ed3445ef07efb4476fc3313b179"
  },
  {
-  "function": "func_803015A8",
-  "text": "Not reached a good score this session. Current draft b032ced9d0a4ec259dcd scored 569 historically. Carry-over best 875-878 at rev 933a77cd450717941639 (call order right). My rewrite (facb7767a5b11208b7b2) failed to build only because the extern floats D_80344FB0/FB4/FB8 were not declared in the source passed; add `extern f32 D_80344FB0; extern f32 D_80344FB4; extern f32 D_80344FB8;` before retrying. Open: saved regs at 0x28/0x2c vs target 0x20/0x24; the f64 argument D_80344FB4 - v^3 needs checking. Next step: from 933a77cd450717941639, adjust local declarations to shift the saved registers, and compare the frame size against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851170.5315368,
-  "score_before": 569,
-  "score_after": 569
- },
- {
   "function": "func_80303A74",
   "text": "Best: rev 66107e426d7b64a4dfad (score 375; 5 labels case 1..5 with empty case 5, char sp38[0x38]). Blocker: the ROM jump table D_80345C54 has exactly 4 entries (1..4, then float 10000.0f data). With a case 5 label IDO emits a 5-entry table (sltiu 5), so the data differs. With only 4 labels (case 1..4, with or without default) IDO emits a beq chain (scores 3860/3952). Switch on (x-1) with cases 0..3 also gives a beq chain (3952). Learnings say IDO 7.1 never builds a jump table for a 4-case switch, so this needs a different source shape. Also: stack frame wants 0x80 with sp38 ending at 0x38 and sp30 at 0x30, and D_80345C64 (10000.0f?) needs a proper f32 extern (the 0x80345C64 float is 0x461C4000 = 10000.0f; the draft used the float as a load, which is correct: lwc1 from D_80345C64). Next step: find a 4-entry-table source shape (e.g. cases with shared bodies or a case 0 label with a non-zero min trick) or accept as blocked.",
   "by": "api-claude-haiku-5-5-20",
@@ -58922,15 +58848,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f78704754dcbb991d832ca58f0beb3e6d8bcac2261f5e848369eb36568b7fd0f"
  },
  {
-  "function": "func_803015A8",
-  "text": "Not matched. Saved best 569 (rev b032ced9d0a4ec259dcd, per the saved_best base). This session's rewrite (rev 98af779cf3c7783526c7, scored 590, 95.0%) is worse. Remaining: frame 0x50 vs target 0x48 (the sp40/sp44 locals are one slot too far up, and the sp3C local sits at 0x48 rather than 0x3C), and register choices for the 200.0f/400.0f constants (target $f16 holds the 200/400 constants; ours uses $f2). Earlier notes say the 875 carry-over at rev 933a77cd450717941639 had the right call order; check that before using this one. Next step: from 933a77cd450717941639, reduce the locals by one 4-byte slot so the frame becomes 0x48, with sp3C declared before sp40 and sp44.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796868137.929287,
-  "score_before": 569,
-  "score_after": 569,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739e4bc45cdfc01474c318fb32e2a807b4714c4fb0c58be94d5f5ecbb4fb2d94"
- },
- {
   "function": "func_80303A74",
   "text": "Blocked by switch jump-table size. ROM D_80345C54 has exactly 4 entries (cases 1..4 mapped via sltiu $at,$t7,4 on x-1), followed by float data 0x461C4000. Tried this session: switch(x-1) with cases 0..3 and no default -> beq chain (3963). Adding default -> 3963. Adding dummy case 4 -> sltiu 5 + 5-entry table (372), table data mismatch in last entry. Saved best remains 350 (rev 66107e426d7b64a4dfad). Conclusion: IDO emits a 4-entry table only with a shape we have not found. Next step: try a switch whose 4 real cases plus default sit inside a larger case set that still produces sltiu 4 (e.g. switch on a clamped/unsigned value), or check whether a 4-entry jump table comes from case labels 0..3 with default written as a separate explicit case sharing the end label.",
   "by": "api-claude-haiku-5-5-20",
@@ -59157,15 +59074,6 @@
   "score_before": 797,
   "score_after": 797,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f78704754dcbb991d832ca58f0beb3e6d8bcac2261f5e848369eb36568b7fd0f"
- },
- {
-  "function": "func_803015A8",
-  "text": "Best 569 (95.2%) at rev b032ced9d0a4ec259dcd. Remaining: frame 0x58 vs target 0x48 (every sp local sits 0x10 too high: target sp3C/sp40/sp44 at 0x3C/0x40/0x44 and the arg-save slots a1/a2 at 0x4C/0x50; ours at 0x4C/0x48/0x4C and 0x5C/0x60). Likely cause: the extra block-scope locals (temp2/temp3/temp) and the `limit` local and the do{do{}while}while literal add slots. Also the 200.0f/400.0f constants should be in $f16 (target `mtc1 $at,$f18` for 0.5f, ours $f2). Next step: remove the temp/temp2/temp3 block locals (inline the field loads) and the `limit` local (use 0.5f directly), then check whether the frame drops to 0x48 before touching the constant registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796869133.4055219,
-  "score_before": 569,
-  "score_after": 569,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739e4bc45cdfc01474c318fb32e2a807b4714c4fb0c58be94d5f5ecbb4fb2d94"
  },
  {
   "function": "func_80303A74",
@@ -83446,14 +83354,6 @@
   "score_after": 6255
  },
  {
-  "function": "func_803015A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; saved best 569 (rev b032ced9d0a4ec259dcd) is unchanged. Remaining: frame 0x58 vs target 0x48, with every sp local 0x10 too high. The extra block-scope locals (temp2/temp3/temp), the `limit` local and the do{do{}while}while wrappers likely add slots. Also the 200.0f/400.0f constants are in $f2 where the target uses $f16. Next step: drop the do/while(0) wrappers and the limit local (use 0.5f directly), keep only sp3C/sp40/sp44 as the locals, and recheck the frame before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076097.270154,
-  "score_before": 569,
-  "score_after": 569
- },
- {
   "function": "func_8031FD00",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; saved best (rev 4fc0f3b9711948f0db29, about 2528) is unchanged. Remaining: frame 0x38 vs target 0x28. Writing the float constants inline scored 3742 (worse). Next step: remove the k_255p0 local and the __repair_narrow temps, use direct (s16) casts of 255.0f, then compile once to see whether the frame shrinks to 0x28 before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -88810,14 +88710,6 @@
   "score_after": 6255
  },
  {
-  "function": "func_803015A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context nearly used, no compile made. Saved best 569 at rev b032ced9d0a4ec259dcd is unchanged. Next step: remove the do{do{...}while(0)}while(0) wrappers and the block-scope temp2/temp3/temp locals, keep limit as a single f32 local, and check that the sp3C/sp40/sp44 slots land at 0x3C/0x40/0x44 (target frame 0x48, not 0x58).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084659.5162182,
-  "score_before": 569,
-  "score_after": 569
- },
- {
   "function": "func_8031FD00",
   "text": "Not matched. Saved best 2357 at rev 4fc0f3b9711948f0db29 is unchanged. This session: replacing the k_255p0 local and __repair_narrow temps with inline (s16)(s32)255.0f casts scored 4752 (worse), and the target's frame is 0x28 vs ours 0x48. The target computes mul.s by a float constant four times, then trunc.w.s/mfc1, so the constants likely come from a real f32 local or a different expression shape. Next step: keep the saved-best source, and try one f32 local per product (e.g. f32 k = 255.0f; with each scaled value as its own statement) while watching for the stack size dropping to 0x28.",
   "by": "api-claude-haiku-5-5-20",
@@ -89289,14 +89181,6 @@
   "created_at": 1797085560.29157,
   "score_before": 6255,
   "score_after": 6255
- },
- {
-  "function": "func_803015A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released unattempted because the session effort budget is nearly used. Start state: saved best 569 at rev b032ced9d0a4ec259dcd. Remaining: frame 0x58 vs target 0x48, with every sp local 0x10 too high. The block-scope temp2/temp3/temp locals, the limit local and the do{do{}while}while wrappers likely add slots. Next step: remove the wrappers and block-scope locals, keep limit as a single f32 local, and check that the sp3C/sp40/sp44 slots land at 0x3C/0x40/0x44.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085565.377874,
-  "score_before": 569,
-  "score_after": 569
  },
  {
   "function": "func_802DA1B0",
@@ -100090,5 +99974,139 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
+ },
+ {
+  "function": "func_803015A8",
+  "text": "Not matched. Best 878 (revision 933a77cd450717941639). The call sequence is right (func_80318418 with &sp44/&sp40/&sp3C, then func_8021CEF8 with f64 arg). Remaining differences: (1) stack layout: target saves s0 at 0x20 and ra at 0x24, mine at 0x28/0x2c, so my locals are placed differently; (2) FP register allocation: target uses $f16/$f18 for the constants where the candidate uses $f2; (3) the arg1 f32 reload from 0x4C($sp) and the mfc1 $a1 passing are not yet matched. try_local_repairs: join_call_into_arms, entry_copy_cse_barrier (890), param_copy_label_guard, inline_two_use_ptr_temp, param_tail_copy_split (compile error), else_if_chain_label (1763) all no gain. Next step: fix the frame first by trying sp locals as s32 sp44 and f32 sp3C declared in a different order, or drop the (s32) casts on &locals; then retarget the FP constants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796639427.963871,
+  "score_before": 878,
+  "score_after": 878,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739e4bc45cdfc01474c318fb32e2a807b4714c4fb0c58be94d5f5ecbb4fb2d94"
+ },
+ {
+  "function": "func_803015A8",
+  "text": "Not matched. Best remains 875 (revision c77b0e0619027f218060: adds `f64 sp28;` before sp3C). Frame size now matches (0x48), but saved regs are at 0x28/0x2c instead of 0x20/0x24. The target has 0x14 bytes of unexplained locals at 0x28-0x3B between ra and sp3C (locals sp3C/sp40/sp44 at 0x3C/0x40/0x44; arg1/arg2 spilled to 0x4C/0x50). Tried: stack_padding, spill_normalization, declaration_order (no gain); extra locals f64 sp28, f64 sp30, s32 sp28[3], f32 sp28[5], s32 sp28[2]+f64 sp30 (all 883-885, worse or equal). FP regalloc still uses $f2 where target uses $f16/$f18 for the constants. Next step: find which 0x14-byte local the target has (maybe a struct or array never referenced in the shown code, or the inner-block temp/temp2 moved to function scope), then re-check the f32 constant register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691065.138411,
+  "score_before": 601,
+  "score_after": 601,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739e4bc45cdfc01474c318fb32e2a807b4714c4fb0c58be94d5f5ecbb4fb2d94"
+ },
+ {
+  "function": "func_803015A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session beyond reading the handoff; releasing to keep context budget. Inherited saved best (878, revision 933a77cd450717941639) has the call sequence right: func_80318418(*(arg0+0x4170), &sp44, &sp40, &sp3C), then func_8021CEF8 with an f64 arg built from D_80344FB4 - v^3. Open differences per handoff: stack layout (target saves s0 at 0x20 and ra at 0x24, candidate at 0x28/0x2c, so locals sit in different slots; target has ~0x14 bytes of extra locals between ra and sp3C), and FP register allocation (target uses $f16/$f18 for constants where candidate uses $f2). Next step: from 933a77cd, try declaring the f64 temp for the func_8021CEF8 argument as a local before sp3C, and test a declaration-order change for sp44/sp40/sp3C to fix the saved-register offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782414.189234,
+  "score_before": 601,
+  "score_after": 601
+ },
+ {
+  "function": "func_803015A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Best measured 875 (rev c77b0e0619027f218060, frame 0x48 matches, saved regs at 0x28/0x2c vs 0x20/0x24). Inherited saved best 878 (rev 933a77cd4507) has the call order right. Next step: from c77b0e0619027f218060, add locals so the 0x14 bytes at 0x28-0x3B are accounted for, then fix the saved-register offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808474.731481,
+  "score_before": 601,
+  "score_after": 601
+ },
+ {
+  "function": "func_803015A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context budget nearly used; no compile run. Inherited best 878 at revision 933a77cd450717941639 has the call order right. Open items: stack layout (save slots at 0x28/0x2c vs target 0x20/0x24) and the f64 argument built from D_80344FB4 - v^3. Next step: from 933a77cd450717941639, adjust locals so ra/s-saves land at 0x20/0x24, keeping the func_80318418 call with &sp44,&sp40,&sp3C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809383.998754,
+  "score_before": 601,
+  "score_after": 601
+ },
+ {
+  "function": "func_803015A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); released without compiling so the claim is not held. Handoff from the previous claim still applies: best 875-878 (revision 933a77cd450717941639 has the call order right; c77b0e0619027f218060 has frame 0x48 matching). Open items: saved regs at 0x28/0x2c vs target 0x20/0x24, and the f64 argument built from D_80344FB4 - v^3. Next step: from c77b0e0619027f218060, add locals so the 0x14 bytes at 0x28-0x3B are accounted for, then fix the saved-register slots.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830015.2362502,
+  "score_before": 601,
+  "score_after": 601
+ },
+ {
+  "function": "func_803015A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, so no compile. Best revision 933a77cd450717941639 (score 875-878) keeps the call order right. Open items: the saved regs sit at 0x28/0x2c versus the target's 0x20/0x24, and the f64 argument built from D_80344FB4 - v^3 needs its own check. Next step: from 933a77cd450717941639, adjust the locals so the ra and s-register save slots move to 0x20/0x24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836118.6061351,
+  "score_before": 601,
+  "score_after": 601
+ },
+ {
+  "function": "func_803015A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile made. Carry-over: best 875-878 at revision 933a77cd450717941639 (call order right). Open: saved regs at 0x28/0x2c vs target 0x20/0x24, and the f64 argument D_80344FB4 - v^3 needs checking. Next step: from 933a77cd450717941639, adjust local declarations to move the saved registers down by 8 and compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840264.105382,
+  "score_before": 601,
+  "score_after": 601
+ },
+ {
+  "function": "func_803015A8",
+  "text": "Not reached a good score this session. Current draft b032ced9d0a4ec259dcd scored 569 historically. Carry-over best 875-878 at rev 933a77cd450717941639 (call order right). My rewrite (facb7767a5b11208b7b2) failed to build only because the extern floats D_80344FB0/FB4/FB8 were not declared in the source passed; add `extern f32 D_80344FB0; extern f32 D_80344FB4; extern f32 D_80344FB8;` before retrying. Open: saved regs at 0x28/0x2c vs target 0x20/0x24; the f64 argument D_80344FB4 - v^3 needs checking. Next step: from 933a77cd450717941639, adjust local declarations to shift the saved registers, and compare the frame size against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851170.5315368,
+  "score_before": 569,
+  "score_after": 569
+ },
+ {
+  "function": "func_803015A8",
+  "text": "Not matched. Saved best 569 (rev b032ced9d0a4ec259dcd, per the saved_best base). This session's rewrite (rev 98af779cf3c7783526c7, scored 590, 95.0%) is worse. Remaining: frame 0x50 vs target 0x48 (the sp40/sp44 locals are one slot too far up, and the sp3C local sits at 0x48 rather than 0x3C), and register choices for the 200.0f/400.0f constants (target $f16 holds the 200/400 constants; ours uses $f2). Earlier notes say the 875 carry-over at rev 933a77cd450717941639 had the right call order; check that before using this one. Next step: from 933a77cd450717941639, reduce the locals by one 4-byte slot so the frame becomes 0x48, with sp3C declared before sp40 and sp44.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796868137.929287,
+  "score_before": 569,
+  "score_after": 569,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739e4bc45cdfc01474c318fb32e2a807b4714c4fb0c58be94d5f5ecbb4fb2d94"
+ },
+ {
+  "function": "func_803015A8",
+  "text": "Best 569 (95.2%) at rev b032ced9d0a4ec259dcd. Remaining: frame 0x58 vs target 0x48 (every sp local sits 0x10 too high: target sp3C/sp40/sp44 at 0x3C/0x40/0x44 and the arg-save slots a1/a2 at 0x4C/0x50; ours at 0x4C/0x48/0x4C and 0x5C/0x60). Likely cause: the extra block-scope locals (temp2/temp3/temp) and the `limit` local and the do{do{}while}while literal add slots. Also the 200.0f/400.0f constants should be in $f16 (target `mtc1 $at,$f18` for 0.5f, ours $f2). Next step: remove the temp/temp2/temp3 block locals (inline the field loads) and the `limit` local (use 0.5f directly), then check whether the frame drops to 0x48 before touching the constant registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869133.4055219,
+  "score_before": 569,
+  "score_after": 569,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739e4bc45cdfc01474c318fb32e2a807b4714c4fb0c58be94d5f5ecbb4fb2d94"
+ },
+ {
+  "function": "func_803015A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; saved best 569 (rev b032ced9d0a4ec259dcd) is unchanged. Remaining: frame 0x58 vs target 0x48, with every sp local 0x10 too high. The extra block-scope locals (temp2/temp3/temp), the `limit` local and the do{do{}while}while wrappers likely add slots. Also the 200.0f/400.0f constants are in $f2 where the target uses $f16. Next step: drop the do/while(0) wrappers and the limit local (use 0.5f directly), keep only sp3C/sp40/sp44 as the locals, and recheck the frame before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076097.270154,
+  "score_before": 569,
+  "score_after": 569
+ },
+ {
+  "function": "func_803015A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context nearly used, no compile made. Saved best 569 at rev b032ced9d0a4ec259dcd is unchanged. Next step: remove the do{do{...}while(0)}while(0) wrappers and the block-scope temp2/temp3/temp locals, keep limit as a single f32 local, and check that the sp3C/sp40/sp44 slots land at 0x3C/0x40/0x44 (target frame 0x48, not 0x58).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084659.5162182,
+  "score_before": 569,
+  "score_after": 569
+ },
+ {
+  "function": "func_803015A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released unattempted because the session effort budget is nearly used. Start state: saved best 569 at rev b032ced9d0a4ec259dcd. Remaining: frame 0x58 vs target 0x48, with every sp local 0x10 too high. The block-scope temp2/temp3/temp locals, the limit local and the do{do{}while}while wrappers likely add slots. Next step: remove the wrappers and block-scope locals, keep limit as a single f32 local, and check that the sp3C/sp40/sp44 slots land at 0x3C/0x40/0x44.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085565.377874,
+  "score_before": 569,
+  "score_after": 569
+ },
+ {
+  "function": "func_803015A8",
+  "text": "Best so far 320 (97.3%) at revision 1e246b25b6582be35949; not matched. Key finding: the call is func_8021CEF8(4, 3, (f64)(D_80344FB4 - v*v*v), 0), with NO float arg: the f32 sp3C is in $f12 only because it was loaded earlier. Locals must be declared as: s32 sp44; s32 sp40; f32 sp3C; f32 var_fv0; s8 *p; s8 *temp2; s32 pad[2]; (pad last, else sp3C slot shifts by 8). The 0xE0A branch needs `temp2 = (s8 *)*(s8 **)((s8 *)arg0_in + 0x14) + 0x6D0;` (reloads the pointer; the separate p-based form folds to 0x840 and scores 580). Remaining diff: (a) target keeps sp3C in $f12 (ours $f2) and constants in $f14/$f16 (ours $f14/$f16 shifted) \u2014 register-only; (b) target has one extra `mov.s $f0,$f16` in the first branch (var_fv0=0.0f) where ours emits nothing. Tried: swapping decl order of sp3C/var_fv0 (326, worse); try_local_repairs families branch_orientation, store_run_move, entry_parameter_clobber (710/920/727, all worse). Next step: check whether the else-branch `var_fv0 = 0.0f` should be a separate store/copy from a constant register (e.g. `var_fv0 = 0.0f;` assigned in the first if-branch via a temp f32 zero), and try `f32 zero = 0.0f` style local to get the mov.s.",
+  "by": "claude-haiku-60",
+  "created_at": 1797192613.972121,
+  "score_before": 558,
+  "score_after": 320,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739e4bc45cdfc01474c318fb32e2a807b4714c4fb0c58be94d5f5ecbb4fb2d94"
+ },
+ {
+  "function": "func_803015A8",
+  "text": "Best is 60 at rev 80d9900f5aa7 (not matched). It comes from try_local_repairs variant 6, which replaces D_80344FAC with the literal 0.0025f. That literal value is unverified against the global's data, so check D_80344FAC's value before keeping it. Remaining diffs: register allocation (sp3C in $f12 in the target, $f2 in the candidate) and the sp3C spill offset (0x3c target, 0x38 when var_fv0 is declared first, which scored 62). Next step: find a local order that keeps sp3C at 0x3c with the 0.0025f variant, then try_local_repairs for the f16/f14 swap. Not tried: compiler_experiments. Releasing now because the remaining diffs need the global's value checked before more compiles.",
+  "by": "claude-haiku-61",
+  "created_at": 1797198154.622887,
+  "score_before": 320,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739e4bc45cdfc01474c318fb32e2a807b4714c4fb0c58be94d5f5ecbb4fb2d94"
  }
 ]
