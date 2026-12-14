@@ -4450,15 +4450,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac873dad57c3f8b5d3f84e9ebbb46c1818ce52363bc90aa81da17ef4cadcc63"
  },
  {
-  "function": "func_8029206C",
-  "text": "Best score 120 (one mismatch: target puts `sw $ra,0x1c($sp)` in the delay slot of `bnez $a0,.L80292090` after `or $s0,$a0,$zero`; ours hoists sw $ra before the branch). Tried: logical-OR form with temp_v0 (120, saved best), `(var_s0 = Malloc) != NULL` variants (560/120), early-return if form (880, worse). Next step: find a source shape where IDO schedules the ra save into the branch delay slot (e.g. ra save appearing only on the alloc path), or accept 120.\ntry_local_repairs families structured_backedge/guard_forward_jump/branch_orientation (blocked: budget exhausted on this claim)\nnot measured",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796599102.697553,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:762cd7d05978af7433ac9e4defb0c6aeb21af659831db7a3a67a8cec5fad2398"
- },
- {
   "function": "func_80292744",
   "text": "Not matched. Structure is understood: target = (1) if a0[4]==key {v1=1; a0[0xAC4]=arg1; return andi(v1)} (bne t6,v0 with t6=a0[4] loaded first); (2) loop over a0+0x2A4 (5 iters, counter a3 stepping by 4 with slti 0x14, ptr t0), found -> v1=1, store, b to 2nd loop; (3) second loop over a0+0x28C with counter a3 reset and compare a3 != 0xC, found -> store, return andi(v1). Problems: IDO constant-folds var_v1=1 into `addiu v0,zero,1` instead of keeping andi(v1,0xff); register numbering wrong (target counter a3, ptr t0; ours uses a2/a3). Tried: `return var_v1 & 0xFF` (best 785-985 range), `(u8)var_v1` (worse), u8 var_v1 full rewrite (1125), operand swap in first compare (no change). Next step: keep v1 live across the found-path return (e.g. make var_v1 volatile-like via a separate found flag set in both loops and single return), or try ptr t0 as s32 / arg0-based index to fix registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -17222,15 +17213,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
  },
  {
-  "function": "func_8029206C",
-  "text": "Best stays 120 (logical-OR form, revision b4fc5a39cc9bca3e8074). Remaining diff: target stores ra in the delay slot of bnez a0 (after `or s0,a0`), ours stores ra before the branch. Tried this session: explicit if (arg0==NULL) block with early return (880), var_s0 != NULL in the or-form (120), temp-reassign inside the && form (560), extra unused u8 var (120). Next step: a variant where the malloc path is a separate function-level early branch, or declaring var_s0 as void* with the NULL test on the Malloc result pre-assigned; untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796684086.823435,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:762cd7d05978af7433ac9e4defb0c6aeb21af659831db7a3a67a8cec5fad2398"
- },
- {
   "function": "func_80292744",
   "text": "Structure now understood, but not matched. Best saved is 645 (other source); my rewrite 11c33112eee0b07f7fd4 scores 1000. Target: lw t6,4(a0); v0=a1&0xFFFFFF; bne t6,v0 with delay `or v1,zero,zero`; fallthrough v1=1, sw a1,0xAC4(a0), return andi(v1). Loop 1 uses i=a3 and pointer t0 over a0+0x2A4 (step 4, bound slti 0x14, bne at); loop 2 uses i=a3 reset, pointer t0 over a0+0x28C, bound a2=0xC. Problems: IDO folds v1 to a constant in my return (it emits addiu v0,zero,1 not andi v1), the counter lands in a2 instead of a3 and the pointer in a3 instead of t0, and the branch operands are swapped (key==word gives bne v0,t6). Tried: operand order swap, declaring p before i, return (s8)v1 (all 1000). Next step: keep v1 live past the store (e.g. return v1 & 0xFF from a single shared exit label) so the andi survives, and declare the pointer before the counter to get t0/a3.",
   "by": "api-claude-haiku-5-5-20",
@@ -20723,14 +20705,6 @@
   "score_after": 20
  },
  {
-  "function": "func_8029206C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; saved best 120 (logical-OR form, rev b4fc5a39cc9bca3e8074) stands. Residual per the handoff: target stores ra in the bnez delay slot after `or s0,a0,0`; ours stores ra before the branch. Next step: try a form where the malloc result is assigned only on the null path inside the else of an explicit if, keeping the logical-OR shape for the store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697164.525747,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_802956FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; saved best 830 (rev 62e9454121c1f3026c3e) stands. Layout per the handoff: func_80320CFC(arg0,arg1) first; the ==1 block is emitted at the end of the function (beq with delay move a1,zero), the ==2 block precedes it. Next step: reproduce that block order by putting the ==1 call in the last branch of the else-chain, and check the ==2 store (0xFFFF) order against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -21579,14 +21553,6 @@
   "created_at": 1796765675.4895492,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "func_8029206C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session; saved best 120 (logical-OR form, rev b4fc5a39cc9bca3e8074) stands. Residual per the earlier handoff: target stores ra in the bnez delay slot after `or s0,a0,0`; ours stores ra before the branch. Next step: test a variant that moves the arg0-to-var_s0 copy into the branch delay path, keeping the logical-OR form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765680.061784,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_802956FC",
@@ -24679,15 +24645,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
- },
- {
-  "function": "func_8029206C",
-  "text": "Best 120 (rev 6dade6df23844049da58, logical-OR form with plain s32 types; the M2C_FIELD macro form fails to compile without the defines block). Residual: target order is sw s0,0x18; or s0,a0; bnez a0; sw ra in delay slot; ours stores ra before the bnez. Tried this session: the same OR form with var_s0 inside the condition (120, no change), and the explicit if (var_s0==NULL){malloc; if NULL return} split (880). Next step: try a form where the sw ra is forced after the branch, e.g. making the call to func_803172C4 the first statement in the branch body with a separate early var, or try_local_repairs(branch_orientation) on the 6dade6df revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796777896.171555,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:762cd7d05978af7433ac9e4defb0c6aeb21af659831db7a3a67a8cec5fad2398"
  },
  {
   "function": "func_80292744",
@@ -31949,14 +31906,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
  },
  {
-  "function": "func_8029206C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for budget). Saved best 120 (rev b4fc5a39cc9bca3e8074) stands. Next step: test the logical-OR form with the store of arg0 into var_s0 placed so the `sw ra` lands in the bnez delay slot, as the handoff suggests.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803665.508676,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_80292744",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for budget). Saved best 645 stands; the 1000-scoring rewrite is not better. Next step: follow the structure in the prior handoff (early-return check on a0+4 vs a1&0xFFFFFF, loop over a0+0x2A4 step 4 with bound 0x14, second loop over a0+0x28C with bound 0xC) and write the loops with explicit pointer and counter variables.",
   "by": "api-claude-haiku-5-5-20",
@@ -32284,14 +32233,6 @@
   "score_after": 20
  },
  {
-  "function": "func_8029206C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used; no compile). Best 120 stands (rev 6dade6df23844049da58, logical-OR form). Residual: target order is sw s0,0x18; or s0,a0; bnez a0 with sw ra in the delay slot; ours stores ra before the bnez. Next step: test the logical-OR form with the var_s0 store placed so the sw ra lands in the bnez delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804802.0157719,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_80292744",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used; no compile). Best 645 stands (the 985 goto-form candidate in this claim's history is worse). Prior handoff structure still applies: (1) if a0[4]==(a1&0xFFFFFF) {a0[0xAC4]=a1; return 1}; (2) loop over a0+0x2A4 with counter step 4, bound 0x14, found -> v1=1 and store a1 to 0xAC4; (3) second loop over a0+0x28C, counter reset, bound 0xC. Next step: write the two loops as explicit pointer loops with a shared counter and compare the register order against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -32555,14 +32496,6 @@
   "created_at": 1796805767.970109,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "func_8029206C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for budget). Best 120 at rev b4fc5a39cc9bca3e8074 (logical-OR form). Residual per handoff: target stores s0 at 0x18 then `or s0,a0`, with sw ra in the bnez delay slot; ours stores ra before the bnez. Next step: on the logical-OR form, move the var_s0 store so that sw ra lands in the bnez delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805773.587181,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_80292744",
@@ -39658,14 +39591,6 @@
   "score_after": 20
  },
  {
-  "function": "func_8029206C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 120 (rev b4fc5a39cc9bca3e8074, logical-OR form) stands. Residual: target stores s0 at 0x18 then `or s0,a0`, with sw ra in the bnez delay slot; ours stores ra before the bnez. Next step: on the logical-OR form, move the var_s0 store so that sw ra lands in the bnez delay slot, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827832.7887099,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_80292744",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 645 stands; the 985 goto-form rewrites are worse. Next step: write it in the structure from the prior handoff: (1) if a0[4]==(a1&0xFFFFFF) {a0[0xAC4]=a1; return 1}; (2) loop over a0+0x2A4 with counter step 4, bound 0x14, on match v1=1 and store a1 to 0xAC4; (3) second loop over a0+0x28C with the same counter, returning v1 at the end. Compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -41934,14 +41859,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
  },
  {
-  "function": "func_8029206C",
-  "text": "Best stays 120 at rev b4fc5a39cc9bca3e8074. Tried this session, none better: single-`||` form with var_s0 reused in the malloc test (560, worse); `&&`-comma form (120); void*/s8* var_s0 (120/120, compile error on +0x1A4 for void*); extra `arg0 = var_s0` (120). Target: sw s0,0x18 first, then `or s0,a0`, bnez a0 with sw ra in its delay slot; ours emits sw ra before bnez and the moves reordered. Next step: try an explicit early `s0`-style copy declared as its own variable before the if (e.g. `u8 *var_s0 = arg0;` as declaration) so the s0 spill is scheduled before the ra store, or use try_local_repairs(guard_forward_jump, branch_orientation).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834352.488551,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_80292744",
   "text": "Saved best stays 645 (rev from prior agent; restore with get_candidate saved_best). Structure from target asm (verified by reading): v1=0 (found flag) set in the delay slot before the first bne; early match path `addiu v1,1; sw a1,0xAC4(a0); jr; andi v0,v1,0xff` so the function returns a u8 masked from found (andi, not addiu 1). Loop1 pointer t0 and counter a3 (both start after the bne: a3=0,t0=a0), counter a3+=4 then slti a3<0x14 tested before bne on t7; on match v1=1, store a1, then b to loop2 (loop2 reuses a3=0,t0=a0, a2=0xC). Loop2 match: v1=1, store, return andi v1. C attempts this session (u8 return + found flag + do/while + break): 1140-1200, worse. Problem: our counter/pointer go to a2/a3 and the pointer gets a3 instead of t0; a2 holds the 0xC bound only in loop2. Next step: keep the 645 source and try separating counter from the pointer (pointer as s8* p declared after the counter, or loop bound 0xC as a literal compare `i != 0xC` in loop2 only) via try_local_repairs(structured_backedge, guard_forward_jump).",
   "by": "api-claude-haiku-5-5-20",
@@ -43866,15 +43783,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dad43935051a4d3ec0c4f067cc33b3deb641c45b67813e57b2252c2a79e78de8"
- },
- {
-  "function": "func_8029206C",
-  "text": "Saved best stays 120 (rev b4fc5a39cc9bca3e8074, logical-OR form). Judged this session: (a) early-return form `if (arg0 == NULL) { var_s0 = Malloc; if (var_s0 == NULL) return var_s0; }` with s32 externs: 880, branch structure wrong (target has one bnez a0 with sw ra in delay slot and beqz v0 to epilogue); (b) `if ((var_s0 != NULL) || ((var_s0 = Malloc) != NULL))`: 460 (worse); (c) `&&`-comma temp form: 120 (equal). Target prologue stores s0 at 0x18 before `or s0,a0`, and sw ra sits in the bnez delay slot; ours emits sw ra first. Note: M2C_UNK is not a valid type in the compile header (use s32). Next step: try a 3-statement form where the Malloc result goes to a separate u8* temp declared before var_s0 and the NULL-return path returns var_s0 directly, keeping the || shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839088.5504398,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:762cd7d05978af7433ac9e4defb0c6aeb21af659831db7a3a67a8cec5fad2398"
  },
  {
   "function": "func_80292744",
@@ -75398,14 +75306,6 @@
   "score_after": 340
  },
  {
-  "function": "func_8029206C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 120 at rev b4fc5a39cc9bca3e8074 (logical-OR form). Per prior notes the target does sw s0,0x18 before `or s0,a0`, and bnez a0 carries sw ra in its delay slot; ours emits sw ra before bnez. Next step: one compile of a form that stores the saved register before the move, judged against the 120 baseline.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074878.375843,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_80292744",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Saved best (645 per notes; restore with get_candidate saved_best) remains the reference. The current candidate in the brief is a goto-based rewrite, not the best. Next step: from saved_best, one structural check on the first loop's compare (store of arg1 to +0xAC4 in the match path, and the andi v0,v1,0xff return) before any further register tuning.",
   "by": "api-claude-haiku-5-5-20",
@@ -79734,14 +79634,6 @@
   "score_after": 340
  },
  {
-  "function": "func_8029206C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 120 at rev b4fc5a39cc9bca3e8074 (logical-OR form). Next step: one compile of a form that stores the saved register s0 before the or, so the sw ra lands in the bnez delay slot as in the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082684.255209,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "func_80292744",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Saved best (645 per notes) remains the reference; the goto-based candidate in the brief is not it. Next step: from saved_best, one structural check on the first loop's compare with the store of arg1 to +0xAC4 in the matched branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -80126,14 +80018,6 @@
   "created_at": 1797083635.647638,
   "score_before": 340,
   "score_after": 340
- },
- {
-  "function": "func_8029206C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Best 120 at rev b4fc5a39cc9bca3e8074 (logical-OR form). Next step: one compile of a form that stores the saved register s0 before the or, so the sw ra lands in the bnez delay slot as in the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083639.366806,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "func_80292744",
@@ -100887,5 +100771,139 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e8cfde9a758ba7ddc840bde6012a3ec4229c27215920600c3494b358357b37da"
+ },
+ {
+  "function": "func_8029206C",
+  "text": "Best score 120 (one mismatch: target puts `sw $ra,0x1c($sp)` in the delay slot of `bnez $a0,.L80292090` after `or $s0,$a0,$zero`; ours hoists sw $ra before the branch). Tried: logical-OR form with temp_v0 (120, saved best), `(var_s0 = Malloc) != NULL` variants (560/120), early-return if form (880, worse). Next step: find a source shape where IDO schedules the ra save into the branch delay slot (e.g. ra save appearing only on the alloc path), or accept 120.\ntry_local_repairs families structured_backedge/guard_forward_jump/branch_orientation (blocked: budget exhausted on this claim)\nnot measured",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796599102.697553,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:762cd7d05978af7433ac9e4defb0c6aeb21af659831db7a3a67a8cec5fad2398"
+ },
+ {
+  "function": "func_8029206C",
+  "text": "Best stays 120 (logical-OR form, revision b4fc5a39cc9bca3e8074). Remaining diff: target stores ra in the delay slot of bnez a0 (after `or s0,a0`), ours stores ra before the branch. Tried this session: explicit if (arg0==NULL) block with early return (880), var_s0 != NULL in the or-form (120), temp-reassign inside the && form (560), extra unused u8 var (120). Next step: a variant where the malloc path is a separate function-level early branch, or declaring var_s0 as void* with the NULL test on the Malloc result pre-assigned; untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796684086.823435,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:762cd7d05978af7433ac9e4defb0c6aeb21af659831db7a3a67a8cec5fad2398"
+ },
+ {
+  "function": "func_8029206C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; saved best 120 (logical-OR form, rev b4fc5a39cc9bca3e8074) stands. Residual per the handoff: target stores ra in the bnez delay slot after `or s0,a0,0`; ours stores ra before the branch. Next step: try a form where the malloc result is assigned only on the null path inside the else of an explicit if, keeping the logical-OR shape for the store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697164.525747,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_8029206C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session; saved best 120 (logical-OR form, rev b4fc5a39cc9bca3e8074) stands. Residual per the earlier handoff: target stores ra in the bnez delay slot after `or s0,a0,0`; ours stores ra before the branch. Next step: test a variant that moves the arg0-to-var_s0 copy into the branch delay path, keeping the logical-OR form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765680.061784,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_8029206C",
+  "text": "Best 120 (rev 6dade6df23844049da58, logical-OR form with plain s32 types; the M2C_FIELD macro form fails to compile without the defines block). Residual: target order is sw s0,0x18; or s0,a0; bnez a0; sw ra in delay slot; ours stores ra before the bnez. Tried this session: the same OR form with var_s0 inside the condition (120, no change), and the explicit if (var_s0==NULL){malloc; if NULL return} split (880). Next step: try a form where the sw ra is forced after the branch, e.g. making the call to func_803172C4 the first statement in the branch body with a separate early var, or try_local_repairs(branch_orientation) on the 6dade6df revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796777896.171555,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:762cd7d05978af7433ac9e4defb0c6aeb21af659831db7a3a67a8cec5fad2398"
+ },
+ {
+  "function": "func_8029206C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for budget). Saved best 120 (rev b4fc5a39cc9bca3e8074) stands. Next step: test the logical-OR form with the store of arg0 into var_s0 placed so the `sw ra` lands in the bnez delay slot, as the handoff suggests.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803665.508676,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_8029206C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used; no compile). Best 120 stands (rev 6dade6df23844049da58, logical-OR form). Residual: target order is sw s0,0x18; or s0,a0; bnez a0 with sw ra in the delay slot; ours stores ra before the bnez. Next step: test the logical-OR form with the var_s0 store placed so the sw ra lands in the bnez delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804802.0157719,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_8029206C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for budget). Best 120 at rev b4fc5a39cc9bca3e8074 (logical-OR form). Residual per handoff: target stores s0 at 0x18 then `or s0,a0`, with sw ra in the bnez delay slot; ours stores ra before the bnez. Next step: on the logical-OR form, move the var_s0 store so that sw ra lands in the bnez delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805773.587181,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_8029206C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 120 (rev b4fc5a39cc9bca3e8074, logical-OR form) stands. Residual: target stores s0 at 0x18 then `or s0,a0`, with sw ra in the bnez delay slot; ours stores ra before the bnez. Next step: on the logical-OR form, move the var_s0 store so that sw ra lands in the bnez delay slot, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827832.7887099,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_8029206C",
+  "text": "Best stays 120 at rev b4fc5a39cc9bca3e8074. Tried this session, none better: single-`||` form with var_s0 reused in the malloc test (560, worse); `&&`-comma form (120); void*/s8* var_s0 (120/120, compile error on +0x1A4 for void*); extra `arg0 = var_s0` (120). Target: sw s0,0x18 first, then `or s0,a0`, bnez a0 with sw ra in its delay slot; ours emits sw ra before bnez and the moves reordered. Next step: try an explicit early `s0`-style copy declared as its own variable before the if (e.g. `u8 *var_s0 = arg0;` as declaration) so the s0 spill is scheduled before the ra store, or use try_local_repairs(guard_forward_jump, branch_orientation).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834352.488551,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_8029206C",
+  "text": "Saved best stays 120 (rev b4fc5a39cc9bca3e8074, logical-OR form). Judged this session: (a) early-return form `if (arg0 == NULL) { var_s0 = Malloc; if (var_s0 == NULL) return var_s0; }` with s32 externs: 880, branch structure wrong (target has one bnez a0 with sw ra in delay slot and beqz v0 to epilogue); (b) `if ((var_s0 != NULL) || ((var_s0 = Malloc) != NULL))`: 460 (worse); (c) `&&`-comma temp form: 120 (equal). Target prologue stores s0 at 0x18 before `or s0,a0`, and sw ra sits in the bnez delay slot; ours emits sw ra first. Note: M2C_UNK is not a valid type in the compile header (use s32). Next step: try a 3-statement form where the Malloc result goes to a separate u8* temp declared before var_s0 and the NULL-return path returns var_s0 directly, keeping the || shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839088.5504398,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:762cd7d05978af7433ac9e4defb0c6aeb21af659831db7a3a67a8cec5fad2398"
+ },
+ {
+  "function": "func_8029206C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 120 at rev b4fc5a39cc9bca3e8074 (logical-OR form). Per prior notes the target does sw s0,0x18 before `or s0,a0`, and bnez a0 carries sw ra in its delay slot; ours emits sw ra before bnez. Next step: one compile of a form that stores the saved register before the move, judged against the 120 baseline.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074878.375843,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_8029206C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 120 at rev b4fc5a39cc9bca3e8074 (logical-OR form). Next step: one compile of a form that stores the saved register s0 before the or, so the sw ra lands in the bnez delay slot as in the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082684.255209,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_8029206C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Best 120 at rev b4fc5a39cc9bca3e8074 (logical-OR form). Next step: one compile of a form that stores the saved register s0 before the or, so the sw ra lands in the bnez delay slot as in the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083639.366806,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "func_8029206C",
+  "text": "Tried an early-return rewrite (`if (var_s0 == NULL) { malloc; if NULL return; }` then the body): scored 880, worse than saved 120. The target keeps a single exit that returns `var_s0`, with `bnez $a0` guarding the body. Its prologue saves `s0` before `ra` and runs `move $s0,$a0` before the branch. Keep the saved 120 structure (the `||` form with a comma-expression malloc). Next step: try forcing the `s0` save order by reading arg0 into var_s0 before any call, with the `||` guard kept, or test a `void *var_s0 = arg0;` declaration with the comma expression.",
+  "by": "claude-haiku-61",
+  "created_at": 1797187015.027361,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:762cd7d05978af7433ac9e4defb0c6aeb21af659831db7a3a67a8cec5fad2398"
+ },
+ {
+  "function": "func_8029206C",
+  "text": "Claude Haiku 5.5: the `if ((arg0 != NULL) || (temp = SystemHeap_Malloc(0xE24), ...))` form with `u8 *var_s0`, s32 externs and `*(s32 **)(var_s0+0x1A0)` scores 120 (best, saved). Residual: target emits `sw $ra` in the delay slot of `bnez $a0` (after `or $s0,$a0,$zero`); ours puts `sw $ra` before the bnez. Restructured as `if (p==NULL) p=Malloc; if (p!=NULL){...}` gives 560 (worse, reorders the branch). Next step: try a plain `if (arg0 == NULL)` nested form with the early-return path (beqz v0 -> return) or a `return` inside the Malloc branch.",
+  "by": "claude-haiku-60",
+  "created_at": 1797188056.520439,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:762cd7d05978af7433ac9e4defb0c6aeb21af659831db7a3a67a8cec5fad2398"
  }
 ]
