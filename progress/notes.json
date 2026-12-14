@@ -11515,14 +11515,6 @@
   "score_after": 11780
  },
  {
-  "function": "func_802281A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending on low effort). The saved C is a machine-generated light-setup loop with artefacts: undefined globals D_80275A48 / D_80280C02 (the cfe errors), a bogus '& 0xFFFFFFFFFFFFFFFF' on a char, and a fake do-while(0). Next step: declare D_80275A48 as an array/pointer table indexed by D_8024E874, write the record as a proper struct pointer, remove the do-while(0), then compile and read the first mismatch. Two earlier variants gave identical output, so change the hypothesis rather than the spelling.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796656506.985003,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "func_8022F490",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Draft is a sibling of func_8022F7F4 (same loop over 0x24-byte records, same func_802230E4 / func_80220C44 calls) and has the same artefacts: uninitialised var_s2 / spBC / spC0 / spC4, the subroutine_arg0..3 locals passed to func_80222FE0 (fix: pass real values), and an unknown 0x01040040 display-list write. Next step: initialise the float accumulators and var_s2 before use, pass real arguments to func_80222FE0, compile, then read the first mismatch. Compare with func_8022F7F4 once it matches.",
   "by": "api-claude-haiku-5-5-20",
@@ -29008,14 +29000,6 @@
   "score_after": 11780
  },
  {
-  "function": "func_802281A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending for context budget. Draft has undefined globals (D_80275A48 must be a pointer table indexed by D_8024E874; D_80280C02 is a string-name data symbol) and artefacts (`& 0xFFFFFFFFFFFFFFFF` on a char, a fake do-while(0), a `^ 0`). Next step: declare the table and the string/data symbols, delete the artefacts, compile, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796793751.7939022,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "func_8022F490",
   "text": "Not matched. Clean rewrite of m2c draft (struct-copy of 0x40-byte blocks via Blk64 typedef, s2/s1/s7 pointer logic) scores 9259 (saved best 8881 from draft). Control flow looks right: outer loop over count (u8 at s7+4) with entries of 0x24 bytes; block for m7&2 with s4<count-1 loops s2=(m6-m2A) times calling func_802230E4 decrementing s3; main path does display-list write or copy+func_80222FE0, then float accumulate (arg3 +0x30/34/38) and func_802219B8. Main blocker: STACK FRAME. Target frame is 0xE8 (ra@0x74, s0-s7/fp@0x50-0x70, a2/a3 spilled at 0xF0/0xF4), candidate is 0x100 with ra at 0x44. Target's 5-arg call stores the 5th arg (1) at 0x40($sp) and loads a0-a3 from 0..0xC, which suggests the 0x40-byte copy buffer sits at sp+0 and is passed as first 4 words; this does not match a plain 5-arg call prototype (IDO would use 0x10). Unresolved how the 0x40 slot arises. Next step: find how other callers of func_80222FE0 pass 5 args (get_callers) to see whether the 5th arg lives at 0x40 (maybe a 5-arg prototype with a struct/array param), then fix frame before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -37417,14 +37401,6 @@
   "created_at": 1796819021.175183,
   "score_before": 11780,
   "score_after": 11780
- },
- {
-  "function": "func_802281A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping for context budget. Draft errors: D_80275A48 and D_80280C02 are undeclared/mis-typed (D_80275A48 is a pointer table indexed by D_8024E874 \u2014 declare as `extern void *D_80275A48[];` or similar, and pass `&D_80280C02` as a string-name data symbol); remove artefacts (`& 0xFFFFFFFFFFFFFFFF` on a char, `^ 0`, a fake do{}while(0)); D_80280BFE is u16 count. Structure: loop over 0x20-byte records at D_80275A44 with field_0 flag, allocates a 0x10-byte light record from D_80275A58 counter, writes RGB/alpha bytes from arg0 floats (*255). Next step: write the clean C, compile, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819029.2554119,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "func_8022F490",
@@ -47682,14 +47658,6 @@
   "score_after": 11780
  },
  {
-  "function": "func_802281A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. Handoff: the draft has undeclared globals (D_80275A48 should be a pointer table indexed by D_8024E874, D_80280C02 is a string-name data symbol), plus artefacts (`& 0xFFFFFFFFFFFFFFFF`, `^ 0`, a fake do-while(0)). Next step: declare the globals, delete the artefacts, compile and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847667.008491,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "func_8022F490",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session context nearly used. Handoff: the draft (saved 8881; a clean Blk64 rewrite scored 9259 on the other sibling) still has M2C_MEMCPY_ALIGNED (unknown symbol), uninitialised spBC/spC0/spC4 accumulators, and subroutine_arg0..3 passed without values. Next step: replace the memcpy with a typed 64-byte struct copy, initialise the accumulators, and compile to read the first mismatch. Same loop-over-0x24-records shape as func_8022F7F4 and func_802281A4; share fixes between them.",
   "by": "api-claude-haiku-5-5-20",
@@ -52476,14 +52444,6 @@
   "score_after": 11780
  },
  {
-  "function": "func_802281A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled. Draft at revision de2527fb60384f622911 has undeclared globals: D_80275A48 should be a pointer table indexed by D_8024E874 (declare `extern void *D_80275A48[];`), D_80280C02 is a string-name data symbol (declare as a u8 array and pass its address). Remove artefacts (`& 0xFFFFFFFFFFFFFFFF`, `^ 0`, fake do-while(0)). Next step: fix declarations, compile, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796862006.658835,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "func_8022F490",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled. Draft at revision 96026c357277c7c5901c still has M2C_MEMCPY_ALIGNED (unknown symbol), uninitialised spBC/spC0/spC4 accumulators, and subroutine_arg0..3 passed without values. Next step: replace the memcpy with a typed 64-byte copy into sp, initialise the accumulators from the arg3 vector as the original does, then compile and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -56544,14 +56504,6 @@
   "created_at": 1796874397.416657,
   "score_before": 11780,
   "score_after": 11780
- },
- {
-  "function": "func_802281A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget used up, nothing compiled. The draft has undeclared globals. D_80275A48 is a pointer table indexed by D_8024E874 (declare `extern void *D_80275A48[];`), and D_80280C02 is a string-name data symbol (declare as a u8 array and pass its address). Also remove the artefacts (`& 0xFFFFFFFFFFFFFFFF`, `^ 0`, the fake do-while(0)). Next step: declare the globals, delete the artefacts, compile once, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874402.554784,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "func_8022F490",
@@ -64564,14 +64516,6 @@
   "score_after": 11780
  },
  {
-  "function": "func_802281A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, ending). The draft has undeclared globals: gActiveBufferIdx, D_80280C02 (a string-name data symbol, declare as u8 array and pass its address), and gLightGfxBuffer0 is used as an array of pointers (declare extern void *gLightGfxBuffer0[]). Remove artefacts (`& 0xFFFFFFFFFFFFFFFF`, `^ 0`, `& 0xFFFFFFFFFFFFFFFFu`). Next step: fix the declarations and the byte stores to plain (s8 *) forms, compile once, then compare the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012461.7080069,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "func_8022F490",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, stopping). The draft cannot compile: M2C_MEMCPY_ALIGNED is unknown (replace with a typed 16-word copy), spBC/spC0/spC4 accumulators are uninitialised, and subroutine_arg0..3 are passed without values. Best known: saved 8881, explicit trial 9259 (rev 96026c357277c7c5901c). Next step: replace the memcpy with typed u32 copies, initialise the accumulators and the subroutine args, compile once, then check the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -68363,14 +68307,6 @@
   "score_after": 11780
  },
  {
-  "function": "func_802281A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget; stopping). The draft has undeclared globals: gActiveBufferIdx (u16), D_80280C02 (string-name data, pass its address as a u8 array), gLightGfxBuffer0 is an array of pointers (declare extern void *gLightGfxBuffer0[]). Artefacts to remove: `& 0xFFFFFFFFFFFFFFFF`, `^ 0`, the __repair_narrow_temp_v0 hack. Next step: fix the declarations and remove the artefacts, compile to get a real score, then check the store order and the 0x10 record stride against the asm.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028038.6514869,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "func_8022F490",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget; stopping). The draft cannot compile: M2C_MEMCPY_ALIGNED is unknown (replace with a typed 16-word copy), spBC/spC0/spC4 accumulators and subroutine_arg0..3 are uninitialised, sp8C is untyped, and var_s2 is read before it is set on one path. Best known: saved 8881, explicit trial 9259 (rev 96026c357277c7c5901c). Next step: replace the memcpy calls with typed u32 copies from arg0->m4 + (var_s4 << 6), initialise the accumulators, then compile for a real score.",
   "by": "api-claude-haiku-5-5-20",
@@ -70008,14 +69944,6 @@
   "created_at": 1797032693.944719,
   "score_before": 11780,
   "score_after": 11780
- },
- {
-  "function": "func_802281A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: low effort budget, ending session. The draft has undeclared globals (gActiveBufferIdx u16; gLightGfxBuffer0 is an array of pointers, so declare extern void *gLightGfxBuffer0[]), and D_80280C02 is string-name data to pass by address. Remove the artefacts (`& 0xFFFFFFFFFFFFFFFF`, `^ 0`, the __repair_narrow_temp hack). Next step: clean the draft with those fixes, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032699.831893,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "func_8022F490",
@@ -72895,15 +72823,6 @@
   "score_after": 5411
  },
  {
-  "function": "func_802281A4",
-  "text": "Rewrote the draft as clean C (no artefacts): RecordTemp struct (0x20 bytes: u8 active, f32 @4/8/C/10/14/18, u8* @1C), gLightGfxBuffer0 as void*[], gActiveBufferIdx u16, sLightNlgfxsName char[]. Best: score 430 (revision ad71af01b3ac4b6f8012), 215 insns vs 215 \u2014 all instructions and the float->u8 conversion sequence match; only register allocation differs. Target assigns i=s3, &gLightGfxCount=s2 (hoisted lui/addiu before loop, accessed as lw 0(s2)), arg0=s4, rec=s1, out=s0. Mine gives i=s2, count addr=s3. Tried: swapping i/cnt declaration order (430, same), moving rec/out/cnt before i (430, same), a `s32 *countp = &gLightGfxCount` pointer version (2825: worse, emits lui $at per store). Next step: find a source form that makes the gLightGfxCount address a loop-invariant pointer with higher priority than i (e.g. hoist a `s32 *countp` declared before i and use it only in the reads, or use i as u16/loop with while(i<cap) form), and verify with try_local_repairs(target_constant) on the 430 revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040514.334659,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80ea072c2438cae615e4a28fa7b2fffb7b79076f1e275dc2d046c14306ab204b"
- },
- {
   "function": "func_80311B70",
   "text": "Session effort budget nearly used, so stopping here. Tried switch(arg1 - 1) with cases 0..3 (case order as in the target's jump table): score 9770, worse than saved best 4575. The target dispatch is `addiu t6,a1,-1; sltiu at,t6,4; beqz at,END`, then a jump table, so the cases must be 1..4 in source terms. The C compiles to a beq chain, not a jump table. Next step: try the dummy-case trick (proposal #51539607566): keep the real case labels 1..4 and add a trailing `case 5: break;` (or more) so IDO emits the jump table, then check the sltiu immediate and the table order. Also check the 0x27C/0x1A0 vtable call offsets (0xA4, 0xA0, 0x94, 0x90, 0xB4, 0xB0) once the dispatch matches.",
   "by": "api-claude-haiku-5-5-20",
@@ -74210,14 +74129,6 @@
   "created_at": 1797042892.410808,
   "score_before": 5411,
   "score_after": 5411
- },
- {
-  "function": "func_802281A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Brief notes: the draft has undeclared globals (gActiveBufferIdx u16; gLightGfxBuffer0 is an array of pointers, so declare extern void *gLightGfxBuffer0[]); D_80280C02 is string-name data to pass by address. Remove the artefacts (`& 0xFFFFFFFFFFFFFFFF`, `^ 0`, the __repair_narrow_temp hack). Prior best 430 with all instructions matching; only register allocation differs (target assigns i=s3, &gLightGfxCount=s2). Next step: clean rewrite of the draft with those fixes, then try register-order tweaks on the loop counter.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042901.684279,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "func_80233748",
@@ -100851,5 +100762,94 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:106e83a98f5c02ece07ae204c2483136e0b6ebfc974024d0bfe347186219f341"
+ },
+ {
+  "function": "func_802281A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending on low effort). The saved C is a machine-generated light-setup loop with artefacts: undefined globals D_80275A48 / D_80280C02 (the cfe errors), a bogus '& 0xFFFFFFFFFFFFFFFF' on a char, and a fake do-while(0). Next step: declare D_80275A48 as an array/pointer table indexed by D_8024E874, write the record as a proper struct pointer, remove the do-while(0), then compile and read the first mismatch. Two earlier variants gave identical output, so change the hypothesis rather than the spelling.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796656506.985003,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_802281A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending for context budget. Draft has undefined globals (D_80275A48 must be a pointer table indexed by D_8024E874; D_80280C02 is a string-name data symbol) and artefacts (`& 0xFFFFFFFFFFFFFFFF` on a char, a fake do-while(0), a `^ 0`). Next step: declare the table and the string/data symbols, delete the artefacts, compile, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796793751.7939022,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802281A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping for context budget. Draft errors: D_80275A48 and D_80280C02 are undeclared/mis-typed (D_80275A48 is a pointer table indexed by D_8024E874 \u2014 declare as `extern void *D_80275A48[];` or similar, and pass `&D_80280C02` as a string-name data symbol); remove artefacts (`& 0xFFFFFFFFFFFFFFFF` on a char, `^ 0`, a fake do{}while(0)); D_80280BFE is u16 count. Structure: loop over 0x20-byte records at D_80275A44 with field_0 flag, allocates a 0x10-byte light record from D_80275A58 counter, writes RGB/alpha bytes from arg0 floats (*255). Next step: write the clean C, compile, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819029.2554119,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802281A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. Handoff: the draft has undeclared globals (D_80275A48 should be a pointer table indexed by D_8024E874, D_80280C02 is a string-name data symbol), plus artefacts (`& 0xFFFFFFFFFFFFFFFF`, `^ 0`, a fake do-while(0)). Next step: declare the globals, delete the artefacts, compile and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847667.008491,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802281A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled. Draft at revision de2527fb60384f622911 has undeclared globals: D_80275A48 should be a pointer table indexed by D_8024E874 (declare `extern void *D_80275A48[];`), D_80280C02 is a string-name data symbol (declare as a u8 array and pass its address). Remove artefacts (`& 0xFFFFFFFFFFFFFFFF`, `^ 0`, fake do-while(0)). Next step: fix declarations, compile, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796862006.658835,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802281A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget used up, nothing compiled. The draft has undeclared globals. D_80275A48 is a pointer table indexed by D_8024E874 (declare `extern void *D_80275A48[];`), and D_80280C02 is a string-name data symbol (declare as a u8 array and pass its address). Also remove the artefacts (`& 0xFFFFFFFFFFFFFFFF`, `^ 0`, the fake do-while(0)). Next step: declare the globals, delete the artefacts, compile once, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874402.554784,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802281A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, ending). The draft has undeclared globals: gActiveBufferIdx, D_80280C02 (a string-name data symbol, declare as u8 array and pass its address), and gLightGfxBuffer0 is used as an array of pointers (declare extern void *gLightGfxBuffer0[]). Remove artefacts (`& 0xFFFFFFFFFFFFFFFF`, `^ 0`, `& 0xFFFFFFFFFFFFFFFFu`). Next step: fix the declarations and the byte stores to plain (s8 *) forms, compile once, then compare the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012461.7080069,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802281A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget; stopping). The draft has undeclared globals: gActiveBufferIdx (u16), D_80280C02 (string-name data, pass its address as a u8 array), gLightGfxBuffer0 is an array of pointers (declare extern void *gLightGfxBuffer0[]). Artefacts to remove: `& 0xFFFFFFFFFFFFFFFF`, `^ 0`, the __repair_narrow_temp_v0 hack. Next step: fix the declarations and remove the artefacts, compile to get a real score, then check the store order and the 0x10 record stride against the asm.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028038.6514869,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802281A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: low effort budget, ending session. The draft has undeclared globals (gActiveBufferIdx u16; gLightGfxBuffer0 is an array of pointers, so declare extern void *gLightGfxBuffer0[]), and D_80280C02 is string-name data to pass by address. Remove the artefacts (`& 0xFFFFFFFFFFFFFFFF`, `^ 0`, the __repair_narrow_temp hack). Next step: clean the draft with those fixes, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032699.831893,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802281A4",
+  "text": "Rewrote the draft as clean C (no artefacts): RecordTemp struct (0x20 bytes: u8 active, f32 @4/8/C/10/14/18, u8* @1C), gLightGfxBuffer0 as void*[], gActiveBufferIdx u16, sLightNlgfxsName char[]. Best: score 430 (revision ad71af01b3ac4b6f8012), 215 insns vs 215 \u2014 all instructions and the float->u8 conversion sequence match; only register allocation differs. Target assigns i=s3, &gLightGfxCount=s2 (hoisted lui/addiu before loop, accessed as lw 0(s2)), arg0=s4, rec=s1, out=s0. Mine gives i=s2, count addr=s3. Tried: swapping i/cnt declaration order (430, same), moving rec/out/cnt before i (430, same), a `s32 *countp = &gLightGfxCount` pointer version (2825: worse, emits lui $at per store). Next step: find a source form that makes the gLightGfxCount address a loop-invariant pointer with higher priority than i (e.g. hoist a `s32 *countp` declared before i and use it only in the reads, or use i as u16/loop with while(i<cap) form), and verify with try_local_repairs(target_constant) on the 430 revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040514.334659,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80ea072c2438cae615e4a28fa7b2fffb7b79076f1e275dc2d046c14306ab204b"
+ },
+ {
+  "function": "func_802281A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Brief notes: the draft has undeclared globals (gActiveBufferIdx u16; gLightGfxBuffer0 is an array of pointers, so declare extern void *gLightGfxBuffer0[]); D_80280C02 is string-name data to pass by address. Remove the artefacts (`& 0xFFFFFFFFFFFFFFFF`, `^ 0`, the __repair_narrow_temp hack). Prior best 430 with all instructions matching; only register allocation differs (target assigns i=s3, &gLightGfxCount=s2). Next step: clean rewrite of the draft with those fixes, then try register-order tweaks on the loop counter.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042901.684279,
+  "score_before": 110,
+  "score_after": 110
  }
 ]
