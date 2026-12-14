@@ -15463,15 +15463,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
  },
  {
-  "function": "func_802A2D70",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 15; 20 differing rows (16 register, 2 stack, 1 operand, 1 deleted; advisory).\nTarget: addu $t8, $s1, $t7\nCandidate: addu $t8, $t7, $s1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $s0, $zero\n  = sll $t7, $s0, 2\nr T: addu $t8, $s1, $t7 | C: addu $t8, $t7, $s1\n  = lw $a0, ($t8)\n  = beql $a0, $zero, 0x6c\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 332 at revision d48ada1f6f28f36da139. Frame 0x40 now matches. Key wins: declare sp36 before sp37 (u8 sp37 first is wrong; order below matches target stack), loop as `i = i + 1; v = (u8) i; i = v; if (v < (s32)*arg1) goto loop_1;` (temp must be a separate var so andi goes to t0 and the move follows), and reuse one s32 temp `v` (an extra s32 temp grows frame to 0x48). Remaining diffs: sp2C sits at 0x28 instead of 0x2c; register choice (addu t8 order, lbu t0 vs t1, andi v0 vs t0). Declaration-order variants of sp2C/sp38/i/v scored 332-353 (no gain). try_local_repairs gave no gain. Next step: find a declaration order that puts sp2C at 0x2c (e.g. make sp2C a non-pointer s32 local or reuse v for the pointer and drop sp2C entirely).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796672463.319105,
-  "score_before": 438,
-  "score_after": 332,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba3e0faf46e12aa4d4a8daa61770b950abaf9a979fda929ee6bdcce345c4d848"
- },
- {
   "function": "func_802A3120",
   "text": "Best 327 at revision 5748314b98d7cd1557b7 (twin family with func_802A2D70/func_802A2EB0). Frame 0x40 matches. Remaining: sp2C slot at 0x28 vs target 0x2c; loop register choice (lbu t0 / andi v0 vs target lbu t1 / andi t0). Tried: sp2C declaration-order permutations and pad variants (335-357, worse), try_local_repairs previously no gain. Next step: attack the loop temp register assignment (e.g. make the temp u8-typed) and the sp2C slot together.",
   "by": "api-claude-haiku-5-5-20",
@@ -31541,14 +31532,6 @@
   "score_after": 639
  },
  {
-  "function": "func_802A2D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort limit); no new compile. Fifth sibling of the func_802A2880 family (loop over arg0 pointer array, u8 found/slot spills, func_802A53BC call). Saved best 311/332 is already a close draft; the open diff is the loop tail (`addu t8,t7,s1` operand order and the `v = (u8) i; i = v;` form) plus frame layout. Next step: fix frame layout with the func_802A2880 recipe, then reorder the index-add operands via try_local_repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798617.009336,
-  "score_before": 311,
-  "score_after": 311
- },
- {
   "function": "func_802A3120",
   "text": "Twin of func_802A2EB0 with the same best C (score 311, revision d37bb9991d1e059dc4b4). Same residual: loop temps (target lbu t1 for *arg1, andi t0; ours lbu t0, andi v0), and sp2C at 0x28 vs target 0x2c. Tried: try_local_repairs families (branch_orientation, single_use_inline, address_temporary, branch_polarity, array_address_rebase, base_offset_member_index) -> none better than 311 (some 346 to 1537). Next step: restructure the loop so the (u8)i value is not a named s32 local, e.g. keep i as u8-typed variable with for-like do/while, to change which temp gets v0.",
   "by": "api-claude-haiku-5-5-20",
@@ -40204,14 +40187,6 @@
   "created_at": 1796823685.528051,
   "score_before": 639,
   "score_after": 639
- },
- {
-  "function": "func_802A2D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (effort limit); no compile here. Sixth member of the func_802A2880 loop family. Saved best 311/332 is close. The open items are the frame layout (target frame 0x40: ret 0x38, found 0x36, idx 0x37, a2/a3 spills 0x48/0x4c) and the loop tail (`addu t8,s1,t7` operand order, and the `v = (u8) i; i = v;` form). Next step: fix the frame layout first using the sp2C/sp37/sp36 declaration order from func_802A2880's notes, then the loop tail.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796823712.665579,
-  "score_before": 311,
-  "score_after": 311
  },
  {
   "function": "func_802A3120",
@@ -50951,14 +50926,6 @@
   "score_after": 639
  },
  {
-  "function": "func_802A2D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Sixth sibling of the func_802A2880 loop family. Best saved 311/332 (close draft). Open items: frame layout (target 0x40: ret 0x38, found 0x36, idx 0x37, a2/a3 spills 0x48/0x4c) and the loop tail (`addu t8,t7,s1` operand order; the `v = (u8) i; i = v;` form). Next step: compile the best saved revision once and read the stack diff first; the callee D_80320CE0 here is a function name in the draft, confirm via get_assembly before editing.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850506.07811,
-  "score_before": 311,
-  "score_after": 311
- },
- {
   "function": "func_802A3120",
   "text": "Twin of func_802A2EB0 (same C, score 311). Tried `if (*arg1 > v)` loop tail: no change (311). Same residual: loop temps (target lbu t1 for *arg1 and andi t0; ours lbu t0 and andi v0), sp2C spill 0x28 vs 0x2c. Next step: same as func_802A2EB0 handoff: separate u8 bound local loaded from *arg1 at loop entry to shift register allocation.",
   "by": "api-claude-haiku-5-5-20",
@@ -55867,14 +55834,6 @@
   "score_after": 639
  },
  {
-  "function": "func_802A2D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Compiled 18953070 once: score 311 (same as func_802A2880 sibling; frame and register roles identical). Remaining: frame layout and loop-tail register roles. Target loads the limit into $t1 (lbu $t1,($s2)) and the index in $t0; ours loads limit into $t0 and index in $v0. Local branch_orientation (swap on v != 0) scored 1132, worse. Next step: the same as func_802A2880 notes: separate `u8 lim = *arg1;` local for the limit so it lands in $t1. Unverified. I stopped this claim for context budget.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796867519.8872662,
-  "score_before": 311,
-  "score_after": 311
- },
- {
   "function": "func_802A3120",
   "text": "[Released without compiling it once; notes not checked by a compile.] Twin of func_802A2EB0 (same loop family), saved 311. Tried separate u8 temp for loop increment (u8 nxt = i+1; i = nxt; compare nxt to *arg1): 546, worse. Same residual as the twin: target lbu t1 for *arg1 and andi t0 for the increment; ours lbu t0 and andi v0; sp2C spill 0x28 vs 0x2c. Next step: on func_802A2EB0 first, test reversing virtual-register creation (load of *arg1 declared before the increment temp) and if it fixes the loop regs, port to this twin.",
   "by": "api-claude-haiku-5-5-20",
@@ -60376,14 +60335,6 @@
   "created_at": 1796878555.2112389,
   "score_before": 639,
   "score_after": 639
- },
- {
-  "function": "func_802A2D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile this claim; reviewed the work packet and target body only. Prior attempts (11 local-repair trials, 8 explicit patches) peaked at 332 and the sibling func_802A2880 sticks at 311. Open mismatches: stack frame layout (target ret 0x38, found 0x36 / idx 0x37, spills 0x48/0x4c) and loop-tail register roles (target loads limit into $t1 and index into $t0; ours uses $t0/$v0). Next step: a compile_patch that moves the u8 flag/index locals (sp36/sp37) to declaration order after the s32 locals, then check whether the frame offsets shift to 0x36/0x37 targets; try a single-use inline of arg1 limit read in the loop tail.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796878586.766216,
-  "score_before": 311,
-  "score_after": 311
  },
  {
   "function": "func_802A3120",
@@ -82061,15 +82012,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
  },
  {
-  "function": "func_802A2D70",
-  "text": "Applied sibling fix (arg2 as s32, (s32)(u8)arg2 compares/calls, do-while loop): score 502 at revision 6bd3508ba37c88b99ec1 (saved best remains 311 at 18953070). Remaining diff: loop tail (target: addiu s0,s0,1; andi t0,s0,0xff; lbu t1,0(s2); slt at,t0,t1; bnez at; move s0,t0 \u2014 mine: bnel with sll at loop head) and register roles t0/t1 swapped. Next step: try the goto-loop form from the saved 311 candidate but with arg2 as s32 and (s32)(u8)arg2 compare.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080476.9643068,
-  "score_before": 311,
-  "score_after": 311,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba3e0faf46e12aa4d4a8daa61770b950abaf9a979fda929ee6bdcce345c4d848"
- },
- {
   "function": "func_802A3120",
   "text": "Same loop-tail family as func_802A2880/2D70/2EB0. The s32 arg2 + (s32)(u8)arg2 + do/while version scores 502 (d42b2b33), worse than saved 311 (d37bb999). Residual: loop-tail register roles (lbu t1 for *arg1, andi t0 for i+1, slt at,t0,t1, bnez at + move s0,t0 delay slot). Not solved by u8 temps, dead tails, or goto/do-while variants. Next step: the family needs a different loop shape (e.g. count-down or pointer-walk) to get IDO to put the increment in t0; untested.",
   "by": "api-claude-haiku-5-5-20",
@@ -100539,5 +100481,63 @@
   "score_before": 311,
   "score_after": 311,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b0b707170972b35d8e37354b8834715f88635c6662023db250bbebc17f9a26e8"
+ },
+ {
+  "function": "func_802A2D70",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 15; 20 differing rows (16 register, 2 stack, 1 operand, 1 deleted; advisory).\nTarget: addu $t8, $s1, $t7\nCandidate: addu $t8, $t7, $s1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $s0, $zero\n  = sll $t7, $s0, 2\nr T: addu $t8, $s1, $t7 | C: addu $t8, $t7, $s1\n  = lw $a0, ($t8)\n  = beql $a0, $zero, 0x6c\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 332 at revision d48ada1f6f28f36da139. Frame 0x40 now matches. Key wins: declare sp36 before sp37 (u8 sp37 first is wrong; order below matches target stack), loop as `i = i + 1; v = (u8) i; i = v; if (v < (s32)*arg1) goto loop_1;` (temp must be a separate var so andi goes to t0 and the move follows), and reuse one s32 temp `v` (an extra s32 temp grows frame to 0x48). Remaining diffs: sp2C sits at 0x28 instead of 0x2c; register choice (addu t8 order, lbu t0 vs t1, andi v0 vs t0). Declaration-order variants of sp2C/sp38/i/v scored 332-353 (no gain). try_local_repairs gave no gain. Next step: find a declaration order that puts sp2C at 0x2c (e.g. make sp2C a non-pointer s32 local or reuse v for the pointer and drop sp2C entirely).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796672463.319105,
+  "score_before": 438,
+  "score_after": 332,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba3e0faf46e12aa4d4a8daa61770b950abaf9a979fda929ee6bdcce345c4d848"
+ },
+ {
+  "function": "func_802A2D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort limit); no new compile. Fifth sibling of the func_802A2880 family (loop over arg0 pointer array, u8 found/slot spills, func_802A53BC call). Saved best 311/332 is already a close draft; the open diff is the loop tail (`addu t8,t7,s1` operand order and the `v = (u8) i; i = v;` form) plus frame layout. Next step: fix frame layout with the func_802A2880 recipe, then reorder the index-add operands via try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798617.009336,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A2D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (effort limit); no compile here. Sixth member of the func_802A2880 loop family. Saved best 311/332 is close. The open items are the frame layout (target frame 0x40: ret 0x38, found 0x36, idx 0x37, a2/a3 spills 0x48/0x4c) and the loop tail (`addu t8,s1,t7` operand order, and the `v = (u8) i; i = v;` form). Next step: fix the frame layout first using the sp2C/sp37/sp36 declaration order from func_802A2880's notes, then the loop tail.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796823712.665579,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A2D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Sixth sibling of the func_802A2880 loop family. Best saved 311/332 (close draft). Open items: frame layout (target 0x40: ret 0x38, found 0x36, idx 0x37, a2/a3 spills 0x48/0x4c) and the loop tail (`addu t8,t7,s1` operand order; the `v = (u8) i; i = v;` form). Next step: compile the best saved revision once and read the stack diff first; the callee D_80320CE0 here is a function name in the draft, confirm via get_assembly before editing.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850506.07811,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A2D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Compiled 18953070 once: score 311 (same as func_802A2880 sibling; frame and register roles identical). Remaining: frame layout and loop-tail register roles. Target loads the limit into $t1 (lbu $t1,($s2)) and the index in $t0; ours loads limit into $t0 and index in $v0. Local branch_orientation (swap on v != 0) scored 1132, worse. Next step: the same as func_802A2880 notes: separate `u8 lim = *arg1;` local for the limit so it lands in $t1. Unverified. I stopped this claim for context budget.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796867519.8872662,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A2D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile this claim; reviewed the work packet and target body only. Prior attempts (11 local-repair trials, 8 explicit patches) peaked at 332 and the sibling func_802A2880 sticks at 311. Open mismatches: stack frame layout (target ret 0x38, found 0x36 / idx 0x37, spills 0x48/0x4c) and loop-tail register roles (target loads limit into $t1 and index into $t0; ours uses $t0/$v0). Next step: a compile_patch that moves the u8 flag/index locals (sp36/sp37) to declaration order after the s32 locals, then check whether the frame offsets shift to 0x36/0x37 targets; try a single-use inline of arg1 limit read in the loop tail.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796878586.766216,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A2D70",
+  "text": "Applied sibling fix (arg2 as s32, (s32)(u8)arg2 compares/calls, do-while loop): score 502 at revision 6bd3508ba37c88b99ec1 (saved best remains 311 at 18953070). Remaining diff: loop tail (target: addiu s0,s0,1; andi t0,s0,0xff; lbu t1,0(s2); slt at,t0,t1; bnez at; move s0,t0 \u2014 mine: bnel with sll at loop head) and register roles t0/t1 swapped. Next step: try the goto-loop form from the saved 311 candidate but with arg2 as s32 and (s32)(u8)arg2 compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080476.9643068,
+  "score_before": 311,
+  "score_after": 311,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba3e0faf46e12aa4d4a8daa61770b950abaf9a979fda929ee6bdcce345c4d848"
  }
 ]
