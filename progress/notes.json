@@ -4760,15 +4760,6 @@
   "score_after": 140
  },
  {
-  "function": "func_8029C0AC",
-  "text": "Best 212 (95.4%), revision f7749c4a37354bf25f59. Key win: declare the callback as `void *sp24; sp24 = func_802C490C;` (extern func_802C490C without s32 type) and pass sp24 to both RunBlockFunc8 calls; this produces the spilled `sw $a3,0x24($sp)`/reload. Remaining diffs: frame is 0x30 (target 0x28); target puts `sw $ra` in the bnez delay slot (ours saves ra before bnez); v1/a0 constant regs swapped (0xFF/0x37 order). Tried without effect: unused locals (s32[2], f64, s16[4]), stack_padding / spill_normalization / spill_declaration_order families, reordering the 0x37/0xFF stores (242, worse), s32 sp24 (607). Next step: find a C shape where ra save falls into the delay slot of the bnez (e.g. restructure the null check as nested if with arg0 assignment before the call), which may also shrink the frame to 0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796599790.9723678,
-  "score_before": 582,
-  "score_after": 212,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
- },
- {
   "function": "func_8021EB98",
   "text": "Small-model attempt at func_8021EB98: 12 tries.\n  best 100 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 100 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 100 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 885 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 7172 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 tries. Best 100 (own profile, ido-7.1 -O2). Saved C 150 -> 100 by writing the second byte store to D_8024E751 (was D_8024E750). Left: ido emits an extra lui $at,%hi(D_8024E751) before the second sb, where the target reuses the lui from the first store. Tried: base pointer +1, &D+1, array [2], struct fields (addiu, 465), one-line stores, block-scoped temp (175), reversed store order. Remaining diff is one instruction.",
   "by": "manual-dcd73c06fbc846a8",
@@ -18393,15 +18384,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83855f243a2bd91e1d99b3c086d3ba6638d5b3984ea8beedd405fc9a01690b4e"
  },
  {
-  "function": "func_8029C0AC",
-  "text": "Best 197 (rev 87fc2c0307fc3b26081e; the do{...}while(0) form, sp24 void* local = func_802C490C reused for both RunBlockFunc8 calls). Remaining: frame is 0x30 in ours vs 0x28 in target (sp24 spill at 0x24 matches; extra 8 bytes come from somewhere). Tried without gain: sp24 declared as s32/u32/function pointer (197 / 592 worse), sp24 declared after var_s0 (212), reordering the sp24 assignment before the 0x1A0 store (212 family), var_s0 comparison using var_s0 instead of arg0 (compile error or equal). Also the 0xFF/0x37 constants land in v0/v1 vs target v1/a0. Next step: try an arg0-only (no var_s0) body with the if/|| form, or a 4-byte padded local to see whether IDO drops a frame slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796684667.775211,
-  "score_before": 197,
-  "score_after": 197,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
- },
- {
   "function": "func_80289710",
   "text": "Best 122 (rev 88398a28660db5347f81: adds unused s32 sp20 before sp24). Frame still differs: target 0x28 with the a3 spill at 0x24; ours 0x30 (spill at 0x20) without sp20, 0x38 with it. So the extra local forces a bigger frame rather than filling the gap. Tried: sp24 as function pointer (no change or worse), sp20 declared in other positions (122 / 125). Same frame problem as func_8029C0AC (0x30 vs 0x28). Next step: find what occupies the extra 8 bytes; try a trailing local after var_s0 or a struct-free padding that the target uses at 0x20, or check whether temp_v0 gets a stack slot (drop it: 125 earlier).",
   "by": "api-claude-haiku-5-5-20",
@@ -26500,15 +26482,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83855f243a2bd91e1d99b3c086d3ba6638d5b3984ea8beedd405fc9a01690b4e"
  },
  {
-  "function": "func_8029C0AC",
-  "text": "Best 92 at rev 82af9a1c628950fb4421: arg0-form rewrite (if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x152C)) != NULL)) {...} return arg0;, sp24 local). Remaining: (1) spill slot: ours sw a3 at 0x20(sp), target 0x24 (the sp24 spill needs to sit 4 bytes higher; adding an unused s32 or u8* local before/after sp24 gave 92/122/512, no gain); (2) byte-store registers: target uses v1=0xFF for 0x14E8/0x14FC and a0=0x37 for 0x14E9/0x14FD; ours uses v0=0xFF and v1=0x37. Moving the 0x37 stores first gave no gain. Target order: sw t6,0x1A0 is before sw a3 spill, and the 0x14B9/0x14BA stores come last. Next step: try declaring the byte constants as locals (u8 k = 0xFF; s8 k2 = 0x37) or reorder the three RunBlockFunc8 calls via the do-while(0) form that was at 197.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796778277.574522,
-  "score_before": 197,
-  "score_after": 92,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
- },
- {
   "function": "func_80289710",
   "text": "Best 2 at rev 85bcf004ab8f263635eb (arg0-form rewrite, sp24 spill, plus 's32 pad;' declared before sp24). Without pad the rev 219775ecd1169fa61db1 scores 3: frame matches (0x28) but spill is at 0x20 vs target 0x24. With pad, spill matches at 0x24 but frame is 0x30 vs 0x28. Pad variants tried: s16 pad, u8 pad[2], u8 pad[4], u8 pad[8], u8 pad[1], pad after sp24, two pads, f64 pad (5/3/5/2 etc.). None gives frame 0x28 with spill 0x24. Same frame problem as func_8029C0AC. Next step: find a 4-byte local whose slot is in alignment slack, e.g. declare sp24 as the second local after a u8 pad[4] that's only read in an unused branch, or move the sp24 spill into a function-pointer-typed local with s32 cast on the RunBlockFunc8 call.",
   "by": "api-claude-haiku-5-5-20",
@@ -34430,14 +34403,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83855f243a2bd91e1d99b3c086d3ba6638d5b3984ea8beedd405fc9a01690b4e"
  },
  {
-  "function": "func_8029C0AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Saved best 92 (rev 82af9a1c628950fb4421). Next step: on that revision, the sp24 spill sits at 0x20(sp) versus the target's 0x24; try an s32 local declared before sp24 for the byte-store register (v1=0xFF for 0x14E8) and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803951.864915,
-  "score_before": 77,
-  "score_after": 77
- },
- {
   "function": "func_80289710",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further (ending at context budget). Best 2 at rev 85bcf004ab8f263635eb (s32 pad before sp24). Without pad (rev 219775ecd1169fa61db1) frame matches 0x28 but the a3 spill is at 0x20 versus target 0x24; with pad the spill matches but the frame is 0x30. Same frame problem as func_8029C0AC and func_802C6AE0. Next step: find a local whose type keeps the frame at 0x28 while placing the spill at 0x24, e.g. pass sp24 through a second local declared after it.",
   "by": "api-claude-haiku-5-5-20",
@@ -34762,15 +34727,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83855f243a2bd91e1d99b3c086d3ba6638d5b3984ea8beedd405fc9a01690b4e"
  },
  {
-  "function": "func_8029C0AC",
-  "text": "Best 77 at rev 7ca1ed1d7d37e3bbee8f (sp24 = (void *)func_802C490C; the cast fixed the undefined-symbol error and gave 122->77). Tried: moving the D_803403F0 store (0x1A0) after the first RunBlockFunc call -> 497 (worse; the target keeps the store first, it is the lui t6/addiu t6 pair then sw before the lui a3 pair). Remaining: sp24 spill at 0x20(sp) vs target 0x24; the 0x37 byte stores use v0 where target uses a0 (addiu a0,zero,0x37 must come after the 0xFF store). Next step: on 7ca1ed1d7d37e3bbee8f, try declaring an extra s32 local after sp24 to push the spill to 0x24, or move the 0x14E8 store after the 0x37 stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805058.7148569,
-  "score_before": 77,
-  "score_after": 77,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
- },
- {
   "function": "func_80289710",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best 2 at rev 85bcf004ab8f263635eb (with s32 pad before sp24). Pad-free rev 219775ecd1169fa61db1 gives frame 0x28 but spill at 0x20 vs target 0x24; pad gives spill 0x24 but frame 0x30. Same stack-frame problem as func_8029C0AC. Next step: try an s32 local declared AFTER sp24 that is used (not dead) so IDO keeps the spill slot at 0x24 without growing the frame, or place sp24 as a function-pointer local of type void (*)(void) instead of void *.",
   "by": "api-claude-haiku-5-5-20",
@@ -35060,15 +35016,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83855f243a2bd91e1d99b3c086d3ba6638d5b3984ea8beedd405fc9a01690b4e"
- },
- {
-  "function": "func_8029C0AC",
-  "text": "Best 77 at rev 054194d1b8b147abff24 (the sp24 = (void *)func_802C490C cast form). Remaining: (1) the sp24 spill is at 0x20(sp), target 0x24(sp); adding an extra s32 pad or u8 local before/after sp24 leaves 77 (no change). (2) Target stores the D_803403F0 pointer (lui/addiu t6 pair, sw 0x1A0) before the lui a3 pair; ours puts sw 0x1A0 after the a3 setup, and reordering the store after the first RunBlockFunc call gave 497 (worse). (3) The 0x37 byte stores use $v0 where target uses $a0 (register only; follows from the 0x14E8 store placement). Next step: try a local `s32 k = 0x37;` declared before the stores so the value is a named temp, and a second stack local ordered so sp24 lands at 0x24 (one pad local declared AFTER sp24 with a pointer type, e.g. `void *pad2;`).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805994.127986,
-  "score_before": 77,
-  "score_after": 77,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
  },
  {
   "function": "func_802208B4",
@@ -42631,15 +42578,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83855f243a2bd91e1d99b3c086d3ba6638d5b3984ea8beedd405fc9a01690b4e"
  },
  {
-  "function": "func_8029C0AC",
-  "text": "Best 77 (rev a6d8c56479c7e302a065, same as saved). Re-judged this session, no change. Remaining diffs: target stores the D_803403F0 pointer (sw t6,0x1a0) before the lui a3 setup; ours emits it after. Spill slot is 0x24(sp) in target vs 0x20(sp) ours; 0x37 byte stores use $a0 in target vs $v0 ours. Prior attempts: moving the 0x1A0 store after the first RunBlockFunc -> 497; pad locals on sp24 -> no change. Next step: try a separate `void *t = (void *)D_803403F0;` local declared before the do-block so the lui/addiu t6 pair is scheduled first, and check whether a u8 temp shifts the 0x37 value into $a0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827922.909019,
-  "score_before": 77,
-  "score_after": 77,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
- },
- {
   "function": "func_80289710",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session; best 2 at rev 85bcf004ab8f263635eb (s32 pad before sp24) stands. Same stack problem as func_8029C0AC: pad-free rev 219775ecd1169fa61db1 matches frame 0x28 but spill at 0x20 (target 0x24); with pad the spill matches but frame is 0x30. Next step: place the pad after sp24 declaration or use a u8 pad of a different size so the a3 spill lands at 0x24 while the frame stays 0x28; untested.",
   "by": "api-claude-haiku-5-5-20",
@@ -45213,14 +45151,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83855f243a2bd91e1d99b3c086d3ba6638d5b3984ea8beedd405fc9a01690b4e"
  },
  {
-  "function": "func_8029C0AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 77 at rev a6d8c56479c7e302a065 stands. Next step: the D_803403F0 store (sw t6,0x1a0) must come before the lui a3 setup in the target; try writing the 0x1A0 store as its own statement directly after the Malloc test (before the do-block) so the spill slot moves to 0x24(sp).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834493.5955951,
-  "score_before": 77,
-  "score_after": 77
- },
- {
   "function": "func_80289710",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Best 2 at rev 85bcf004ab8f263635eb stands. Same frame/spill conflict as func_8029C0AC: pad-free gives frame 0x28 with spill at 0x20 (target 0x24); with s32 pad spill matches but frame is 0x30. Next step: put the pad declaration after sp24 (or make pad a u8 array of 4) and check the frame; compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -47372,14 +47302,6 @@
   "created_at": 1796839139.890423,
   "score_before": 5,
   "score_after": 5
- },
- {
-  "function": "func_8029C0AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used; no compile). Saved best 77 (rev a6d8c56479c7e302a065) stands. Next step: as the prior handoff says, write the D_803403F0 store (*(s8**)(arg0+0x1A0)) as its own statement directly after the Malloc test, before the do-block, so it lands before the lui a3 setup; then compile once and check the sp24 spill slot (0x24 target vs 0x20 ours).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839143.2558742,
-  "score_before": 77,
-  "score_after": 77
  },
  {
   "function": "func_80289710",
@@ -81523,14 +81445,6 @@
   "score_after": 245
  },
  {
-  "function": "func_8029C0AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Saved best 77 at rev a6d8c56479c7e302a065 stands. Next step (from prior handoff): write the D_803403F0 store to +0x1A0 as its own statement directly after the Malloc test, before the do-block, so it lands before the lui a3 setup; then one compile judged against 77.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074900.700447,
-  "score_before": 77,
-  "score_after": 77
- },
- {
   "function": "func_802B01E0",
   "text": "Best 997 (revision 9de77a1340bfd36ec181): struct-field copy loop (dst->a=src->a; etc.) instead of struct assignment. Remaining blocker: our frame is 0x40 vs target 0x38 (target sp8 at sp+8, arg spill at 0x38). Adding an explicit `Tri *end` precomputed pointer gave 4581 (worse, lost copy shape). s32-array rewrite gave 4581 too. try_local_repairs stack_padding/spill_normalization: no untried applicable repairs. Earlier ido-5.3 profile gave 603 with the saved C (see handoff). Next step: try ido-5.3 profile on the field-copy revision 9de77a1340bfd36ec181 (try_compiler), and check whether the extra 8 bytes come from the f64 expression (e.g. try splitting it into an f64 local) since the 0x30 array alone fits a 0x38 frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -86364,14 +86278,6 @@
   "score_after": 245
  },
  {
-  "function": "func_8029C0AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Saved best 77 at rev a6d8c56479c7e302a065 stands. Next step: write the D_803403F0 store (*(s8**)(arg0+0x1A0)) as its own statement directly after the Malloc test, before the do-block, so it lands before the lui a3 setup; then compile once against 77.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082708.848408,
-  "score_before": 77,
-  "score_after": 77
- },
- {
   "function": "func_802B01E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping to conserve effort). Handoff from prior agent stands: best 997 at rev 9de77a1340bfd36ec181; ido-5.3 variant scores 603. Next step: compile the ido-5.3 variant via try_compiler and compare frame (target 0x38, ours 0x40).",
   "by": "api-claude-haiku-5-5-20",
@@ -86832,15 +86738,6 @@
   "score_before": 245,
   "score_after": 245,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64dc4b51a5aeee38d4dbbb791c027967f56ec4921c7f35dba7ab70704ad5efda"
- },
- {
-  "function": "func_8029C0AC",
-  "text": "Best 77 at rev 231e02e7c52a2e2c7f00. Found the store ordering: the D_803403F0 store to +0x1A0 must come AFTER sp24 = func_802C490C and BEFORE the first SystemHeap_RunBlockFunc8 call (score 77, was 497 when placed before the do-block). Remaining diffs: stack slot sw/lw $a3 at 0x24($sp) in target vs 0x20($sp) here (needs 4 more bytes of frame/locals placed above sp24, a pad local did not change it: score 77 still), and the 0x37 byte stores use $a0 in target (addiu $a0,$zero,0x37) vs $v0 here. Tried: void (*sp24)(void) type (77), pad s32 local (77), changing 0x14E8 value (347). Next step: find which extra local moves sp24 to 0x24($sp) without changing register use (e.g., a second 0x37 temp variable s32 declared before sp24 so the 0x37 value lives in a0), then compile once against 77.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083715.620051,
-  "score_before": 77,
-  "score_after": 77,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
  },
  {
   "function": "func_802B01E0",
@@ -100233,5 +100130,117 @@
   "created_at": 1797223516.883142,
   "score_before": 50,
   "score_after": 50
+ },
+ {
+  "function": "func_8029C0AC",
+  "text": "Best 212 (95.4%), revision f7749c4a37354bf25f59. Key win: declare the callback as `void *sp24; sp24 = func_802C490C;` (extern func_802C490C without s32 type) and pass sp24 to both RunBlockFunc8 calls; this produces the spilled `sw $a3,0x24($sp)`/reload. Remaining diffs: frame is 0x30 (target 0x28); target puts `sw $ra` in the bnez delay slot (ours saves ra before bnez); v1/a0 constant regs swapped (0xFF/0x37 order). Tried without effect: unused locals (s32[2], f64, s16[4]), stack_padding / spill_normalization / spill_declaration_order families, reordering the 0x37/0xFF stores (242, worse), s32 sp24 (607). Next step: find a C shape where ra save falls into the delay slot of the bnez (e.g. restructure the null check as nested if with arg0 assignment before the call), which may also shrink the frame to 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796599790.9723678,
+  "score_before": 582,
+  "score_after": 212,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
+ },
+ {
+  "function": "func_8029C0AC",
+  "text": "Best 197 (rev 87fc2c0307fc3b26081e; the do{...}while(0) form, sp24 void* local = func_802C490C reused for both RunBlockFunc8 calls). Remaining: frame is 0x30 in ours vs 0x28 in target (sp24 spill at 0x24 matches; extra 8 bytes come from somewhere). Tried without gain: sp24 declared as s32/u32/function pointer (197 / 592 worse), sp24 declared after var_s0 (212), reordering the sp24 assignment before the 0x1A0 store (212 family), var_s0 comparison using var_s0 instead of arg0 (compile error or equal). Also the 0xFF/0x37 constants land in v0/v1 vs target v1/a0. Next step: try an arg0-only (no var_s0) body with the if/|| form, or a 4-byte padded local to see whether IDO drops a frame slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796684667.775211,
+  "score_before": 197,
+  "score_after": 197,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
+ },
+ {
+  "function": "func_8029C0AC",
+  "text": "Best 92 at rev 82af9a1c628950fb4421: arg0-form rewrite (if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x152C)) != NULL)) {...} return arg0;, sp24 local). Remaining: (1) spill slot: ours sw a3 at 0x20(sp), target 0x24 (the sp24 spill needs to sit 4 bytes higher; adding an unused s32 or u8* local before/after sp24 gave 92/122/512, no gain); (2) byte-store registers: target uses v1=0xFF for 0x14E8/0x14FC and a0=0x37 for 0x14E9/0x14FD; ours uses v0=0xFF and v1=0x37. Moving the 0x37 stores first gave no gain. Target order: sw t6,0x1A0 is before sw a3 spill, and the 0x14B9/0x14BA stores come last. Next step: try declaring the byte constants as locals (u8 k = 0xFF; s8 k2 = 0x37) or reorder the three RunBlockFunc8 calls via the do-while(0) form that was at 197.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778277.574522,
+  "score_before": 197,
+  "score_after": 92,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
+ },
+ {
+  "function": "func_8029C0AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Saved best 92 (rev 82af9a1c628950fb4421). Next step: on that revision, the sp24 spill sits at 0x20(sp) versus the target's 0x24; try an s32 local declared before sp24 for the byte-store register (v1=0xFF for 0x14E8) and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803951.864915,
+  "score_before": 77,
+  "score_after": 77
+ },
+ {
+  "function": "func_8029C0AC",
+  "text": "Best 77 at rev 7ca1ed1d7d37e3bbee8f (sp24 = (void *)func_802C490C; the cast fixed the undefined-symbol error and gave 122->77). Tried: moving the D_803403F0 store (0x1A0) after the first RunBlockFunc call -> 497 (worse; the target keeps the store first, it is the lui t6/addiu t6 pair then sw before the lui a3 pair). Remaining: sp24 spill at 0x20(sp) vs target 0x24; the 0x37 byte stores use v0 where target uses a0 (addiu a0,zero,0x37 must come after the 0xFF store). Next step: on 7ca1ed1d7d37e3bbee8f, try declaring an extra s32 local after sp24 to push the spill to 0x24, or move the 0x14E8 store after the 0x37 stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805058.7148569,
+  "score_before": 77,
+  "score_after": 77,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
+ },
+ {
+  "function": "func_8029C0AC",
+  "text": "Best 77 at rev 054194d1b8b147abff24 (the sp24 = (void *)func_802C490C cast form). Remaining: (1) the sp24 spill is at 0x20(sp), target 0x24(sp); adding an extra s32 pad or u8 local before/after sp24 leaves 77 (no change). (2) Target stores the D_803403F0 pointer (lui/addiu t6 pair, sw 0x1A0) before the lui a3 pair; ours puts sw 0x1A0 after the a3 setup, and reordering the store after the first RunBlockFunc call gave 497 (worse). (3) The 0x37 byte stores use $v0 where target uses $a0 (register only; follows from the 0x14E8 store placement). Next step: try a local `s32 k = 0x37;` declared before the stores so the value is a named temp, and a second stack local ordered so sp24 lands at 0x24 (one pad local declared AFTER sp24 with a pointer type, e.g. `void *pad2;`).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805994.127986,
+  "score_before": 77,
+  "score_after": 77,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
+ },
+ {
+  "function": "func_8029C0AC",
+  "text": "Best 77 (rev a6d8c56479c7e302a065, same as saved). Re-judged this session, no change. Remaining diffs: target stores the D_803403F0 pointer (sw t6,0x1a0) before the lui a3 setup; ours emits it after. Spill slot is 0x24(sp) in target vs 0x20(sp) ours; 0x37 byte stores use $a0 in target vs $v0 ours. Prior attempts: moving the 0x1A0 store after the first RunBlockFunc -> 497; pad locals on sp24 -> no change. Next step: try a separate `void *t = (void *)D_803403F0;` local declared before the do-block so the lui/addiu t6 pair is scheduled first, and check whether a u8 temp shifts the 0x37 value into $a0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827922.909019,
+  "score_before": 77,
+  "score_after": 77,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
+ },
+ {
+  "function": "func_8029C0AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 77 at rev a6d8c56479c7e302a065 stands. Next step: the D_803403F0 store (sw t6,0x1a0) must come before the lui a3 setup in the target; try writing the 0x1A0 store as its own statement directly after the Malloc test (before the do-block) so the spill slot moves to 0x24(sp).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834493.5955951,
+  "score_before": 77,
+  "score_after": 77
+ },
+ {
+  "function": "func_8029C0AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used; no compile). Saved best 77 (rev a6d8c56479c7e302a065) stands. Next step: as the prior handoff says, write the D_803403F0 store (*(s8**)(arg0+0x1A0)) as its own statement directly after the Malloc test, before the do-block, so it lands before the lui a3 setup; then compile once and check the sp24 spill slot (0x24 target vs 0x20 ours).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839143.2558742,
+  "score_before": 77,
+  "score_after": 77
+ },
+ {
+  "function": "func_8029C0AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Saved best 77 at rev a6d8c56479c7e302a065 stands. Next step (from prior handoff): write the D_803403F0 store to +0x1A0 as its own statement directly after the Malloc test, before the do-block, so it lands before the lui a3 setup; then one compile judged against 77.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074900.700447,
+  "score_before": 77,
+  "score_after": 77
+ },
+ {
+  "function": "func_8029C0AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Saved best 77 at rev a6d8c56479c7e302a065 stands. Next step: write the D_803403F0 store (*(s8**)(arg0+0x1A0)) as its own statement directly after the Malloc test, before the do-block, so it lands before the lui a3 setup; then compile once against 77.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082708.848408,
+  "score_before": 77,
+  "score_after": 77
+ },
+ {
+  "function": "func_8029C0AC",
+  "text": "Best 77 at rev 231e02e7c52a2e2c7f00. Found the store ordering: the D_803403F0 store to +0x1A0 must come AFTER sp24 = func_802C490C and BEFORE the first SystemHeap_RunBlockFunc8 call (score 77, was 497 when placed before the do-block). Remaining diffs: stack slot sw/lw $a3 at 0x24($sp) in target vs 0x20($sp) here (needs 4 more bytes of frame/locals placed above sp24, a pad local did not change it: score 77 still), and the 0x37 byte stores use $a0 in target (addiu $a0,$zero,0x37) vs $v0 here. Tried: void (*sp24)(void) type (77), pad s32 local (77), changing 0x14E8 value (347). Next step: find which extra local moves sp24 to 0x24($sp) without changing register use (e.g., a second 0x37 temp variable s32 declared before sp24 so the 0x37 value lives in a0), then compile once against 77.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083715.620051,
+  "score_before": 77,
+  "score_after": 77,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
+ },
+ {
+  "function": "func_8029C0AC",
+  "text": "Session: clean if/malloc rewrite (no do-while) scores 90 (revision 1411c47e0774502399e2). Remaining diffs: (1) store `*(s32**)(arg0+0x1A0)=D_803403F0` is emitted before the `lui/addiu` of func_802C490C, target emits the store after loading the func pointer into a3; (2) constant register assignment: target puts 0xFF in v1 and 0x37 in a0, ours v0/v1; (3) with a local `void *fp` holding func_802C490C (used for the 1st and 2nd RunBlockFunc8 calls), the spill lands at sp+0x20 instead of target sp+0x24, so the frame slot differs. Next step: keep the 90 source; find a declaration that makes the spill land at 0x24 with the fp local (e.g. a 4-byte-aligned extra local or the fp declared as `s32` cast), then fix the constant registers by swapping the 0x37 and 0xFF store blocks. Not to be confused with the saved 75 do-while form.",
+  "by": "claude-haiku-60",
+  "created_at": 1797187529.359398,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
  }
 ]
