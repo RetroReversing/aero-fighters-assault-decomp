@@ -4347,15 +4347,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:109169bba695c0a1e8e55cc8f68617c8205fe0b8d9edc6850a4030cb9767ef92"
  },
  {
-  "function": "func_8030596C",
-  "text": "Not matched. Saved best stays 136 (m2c-style draft with M2C_FIELD casts). My clean rewrite (arg0[0xC40] byte access, sp20 = arg0+0xC44, 0x3F63D70A passed as s32 to func_803025E4) scored 1187: frame is 0x38 vs target 0x28, ra at 0x24 vs 0x1C, and IDO keeps arg0 in s0 (target keeps it in a3 and spills it to 0x28, reloads into v1). Target spills arg1 to 0x2c and arg2 to 0x30 and reloads sp20 from 0x20. Next step: start from the saved 136 draft; reduce the frame to 0x28 by making sp20 the only local (no separate temp_v0 across the call), and try storing arg0 into a `void *` local that is reloaded after func_80305E10 (the 0x28 spill/reload pattern at target lines 15-16).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796595780.959622,
-  "score_before": 136,
-  "score_after": 136,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
- },
- {
   "function": "func_80308C40",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session budget nearly used, so I released it unworked. The saved C is an m2c draft (2452). Next step: compile a clean version from the assembly (sp6C pointer, sp5C f32[3] copied from D_8032AA74+0x4C0..0x4C8, math_mtx4Identity(&sp2C), func_8022A0D0(&sp2C,0,0xC1700000,0), copy_matrix(arg0+4,&sp2C), set arg0+0xAC=1, arg0+0x7C = 255, arg0+0x68 == -1 gives return 0).",
   "by": "api-claude-haiku-5-5-20",
@@ -6116,14 +6107,6 @@
   "created_at": 1796473525.710714,
   "score_before": 180,
   "score_after": 135
- },
- {
-  "function": "func_8030596C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 279 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1187 under its own settings (the saved C: 136); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473527.851001,
-  "score_before": 136,
-  "score_after": 279
  },
  {
   "function": "func_8023169C",
@@ -16714,15 +16697,6 @@
   "score_after": 5
  },
  {
-  "function": "func_8030596C",
-  "text": "Score 699 (revision f568a92b98e7bc00d283): copying the parameter into a local (`u8 *arg0; arg0 = arg0_in;`) improved 1187 -> 699. Still unmatched: target frame is 0x28 and uses no s-registers (arg0 copy is spilled to 0x28 with `sw a3` in the delay slot of the first jal, reloaded into v1; arg1/arg2 spilled to 0x2c/0x30 homes; sp20 at 0x20). Candidate uses s0 for arg0 -> frame 0x38. Tried: removing temp_v0 arg (arity change) 954-1452; void* vs u8* sp20/temp types (same 699); extern const / float-typed 0.89f literal (worse). Next step: find a source shape where the arg0 copy is not kept in an s-register across the first call (e.g. move the first `arg0[0xC40]` load before the copy, or pass arg0 through a different local).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674775.625134,
-  "score_before": 136,
-  "score_after": 136,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
- },
- {
   "function": "func_8030F364",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 (try_compiler) the saved C scores 65 (98.8%): remaining diffs are scheduling only. Target: sll t0,t9,1; addu t1,a0,t0; sh t9,0x1C4A(a0); lh t2,0x1C34(t1). Ours (ido-5.3): sll; sh t9 BEFORE addu (store scheduled too early); addu operand order is t0,a0 instead of a0,t0. Tried under ido-5.3 via compiler_experiments: (a) computing `u8 *p = arg0 + temp_v0*2` before the store and comparing via p -> still 65; (b) moving the store into the if-body with goto -> does not compile. Not tried: the store placed after the compare via a separate statement order, or swapping the `arg0 + temp*2` operand order (`(temp*2) + arg0`). Next step: under ido-5.3, try `M2C_FIELD(arg0,s16*,0x1C4A)=temp_v0` after the `if` computing the pointer (store then compare in source order that yields addu before sh), and check the `addu` operand order.",
   "by": "api-claude-haiku-5-5-20",
@@ -17202,14 +17176,6 @@
   "created_at": 1796676379.571732,
   "score_before": 5,
   "score_after": 5
- },
- {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: turn budget nearly used. Best per handoff is score 136 (m2c draft with M2C_FIELD casts) or 699 at revision f568a92b98e7bc00d283 (arg0 copied into a local). Target frame is 0x28 with no s-registers, and arg0 is kept in a3 and spilled to 0x28. Next step: from revision f568a92b98e7bc00d283, avoid the s0 copy by using the parameter directly and check whether the frame drops to 0x28 before touching register choice.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676386.748312,
-  "score_before": 136,
-  "score_after": 136
  },
  {
   "function": "func_8030F364",
@@ -17724,14 +17690,6 @@
   "score_after": 785
  },
  {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent; released at session end. Saved best 699 at revision f568a92b98e7bc00d283 (arg0 copied into a local: `u8 *arg0; arg0 = arg0_in;`). Target frame is 0x28 with no s-registers: arg0 copy spilled to 0x28 via sw a3 in the first jal delay slot and reloaded into v1; arg1/arg2 homes at 0x2c/0x30; sp20 at 0x20. The candidate uses s0 for arg0, giving frame 0x38. Next step: from f568a92b98e7bc00d283, remove the s0 copy so the parameter stays in a3, and declare sp20 after the parameter copy to fix the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796678068.978542,
-  "score_before": 136,
-  "score_after": 136
- },
- {
   "function": "func_8030F364",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent; released at session end. Under ido-5.3 -O2 the saved C scores 65 (98.8%); own-profile best is 290. Remaining diff is scheduling only: target does sll t0,t9,1; addu t1,a0,t0; sh t9,0x1C4A(a0); lh t2,0x1C34(t1). Ours puts the sh before the addu and uses addu t0,a0 operand order. Next step: under ido-5.3 (try_compiler), move the 0x1C4A store to after the pointer computation, e.g. compute the element pointer into a local before storing temp_v0, and check the addu operand order.",
   "by": "api-claude-haiku-5-5-20",
@@ -18105,15 +18063,6 @@
   "score_before": 790,
   "score_after": 790,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f984a5b98f5c1a94b48ae417aa6eef36263ad35b5ad81278ba28ba92b4d11062"
- },
- {
-  "function": "func_8030596C",
-  "text": "Best honest C scores 699 (revision 4ef68ea4732168c8b129: `u8 *arg0; arg0 = arg0_in;` local copy, sp20 assigned after the first call, 0.89f for the 0x3F63D70A constant). Remaining diff: IDO keeps arg0 in $s0 (frame 0x38, sw s0 at 0x20) whereas target has frame 0x28, no s-regs, arg0 spilled via `sw $a3,0x28` before func_80305E10 and reloaded into $v1 after it; sp20 spilled to 0x20; arg2 at 0x30. Target's 0.89f constant is 0x3F63D70A (lui/ori), not 0.0f. Tried: removing arg0 copy (uses arg0_in directly) -> 1187; inlining sp20 into call args -> 1187/699 variants; a variant with unassigned `arg0` local scored 690 but is invalid C (reads uninitialised). try_local_repairs spill_normalization/stack_padding: no applicable repairs. Next step: find C where arg0 is live across the first call but not held in an s-register (e.g. make the 0x1F4 call's 4th argument the only use before a reload, or pass arg0 through a helper); the 0x30 frame variant suggests arg0 reload from a home slot is the closest shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796680239.841892,
-  "score_before": 136,
-  "score_after": 136,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
  },
  {
   "function": "func_8030F364",
@@ -25952,14 +25901,6 @@
   "score_after": 785
  },
  {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used); released so the claim is not held. Saved best 699 at rev 4ef68ea4732168c8b129 (arg0 copied into a local `u8 *arg0; arg0 = arg0_in;`, sp20 assigned after the first call). Remaining: IDO keeps arg0 in $s0 (frame 0x38) while the target has frame 0x28 with no s-regs; the target spills arg0 via `sw $a3,0x28` in the first jal delay slot and reloads into $v1 after the call. Next step: from the saved best, make the arg0 copy only live across the first call (declare it after the call or use the `||` form) to remove the s-register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796773345.5657768,
-  "score_before": 136,
-  "score_after": 136
- },
- {
   "function": "func_8030F364",
   "text": "No exact match. Under ido-5.3 -O2 the best I reached is score 60 (98.8%): p = (s16*)((arg0 + 0x1C34) + (temp_v0 * 2)); then `if (arg1 != *p)`, with the store M2C_FIELD(arg0,s16*,0x1C4A)=temp_v0 placed before the sll. Registers now match; the only remaining diff is the sh of the counter, which IDO 5.3 hoists above the sll (target puts it between addu and lh). Tried and judged under 5.3: store-after-p (60, same), cnt pointer store (60, same), store via (s8*)p - temp*2 + 0x16 (175, extra subu), store via off variable (175), moving the store into the branch with temp_v0=0 (675). Under the function's own ido-7.1 profile the 60-variant scores 500, so the saved 290 remains best. Next step: under ido-5.3 find a way to make the sh depend on the addu result (e.g. store value or address derived from p without an extra subu), then suggest to the user for ido-5.3.",
   "by": "api-claude-haiku-5-5-20",
@@ -26387,14 +26328,6 @@
   "score_before": 790,
   "score_after": 790,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f984a5b98f5c1a94b48ae417aa6eef36263ad35b5ad81278ba28ba92b4d11062"
- },
- {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session turn allowance nearly used). Released unchanged. Prior handoff: best 699 at rev 4ef68ea4732168c8b129; remaining diff is register/frame layout (IDO keeps arg0 in $s0, frame 0x38; target frame 0x28 with no s-regs, arg0 spilled before func_80305E10 and reloaded into $v1). Next step: try spilling arg0 across the first call by keeping the pointer in a call-clobbered temp (declaration order/copy trick) and check frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774636.739808,
-  "score_before": 136,
-  "score_after": 136
  },
  {
   "function": "func_8030F364",
@@ -26826,14 +26759,6 @@
   "created_at": 1796775739.29461,
   "score_before": 35,
   "score_after": 35
- },
- {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Start from the saved best (699 at rev 4ef68ea4732168c8b129; 690 by explicit patch). Same family as func_80315B5C: IDO keeps arg0 in $s0 (frame 0x38) while the target has frame 0x28 with no s-regs and spills arg0 to 0x28 before reloading it into $v1 after func_80305E10. Next step: try the ido-7.1 -O3 profile on the saved best (try_compiler), since -O3 removed the s0 save in func_80315B5C (score 277, frame 0x30).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775747.822867,
-  "score_before": 136,
-  "score_after": 136
  },
  {
   "function": "func_8030F364",
@@ -34038,14 +33963,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f984a5b98f5c1a94b48ae417aa6eef36263ad35b5ad81278ba28ba92b4d11062"
  },
  {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: this session is ending (turn budget). Claim released unchanged. Saved best per handoff: 699 at rev 4ef68ea4732168c8b129 (690 by explicit patch). Remaining diff is register/frame layout: IDO keeps arg0 in $s0 (frame 0x38) while target has frame 0x28 with no s-regs and spills arg0 to 0x28 before reloading it into $v1 after func_80305E10. Next step: from the 699 revision, spill arg0 across the func_80305E10 call through a local, and check the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799378.357857,
-  "score_before": 136,
-  "score_after": 136
- },
- {
   "function": "func_8030F364",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Re-checked the ido-5.3 profile (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the separate-pointer C (p = arg0+0x1C34+temp*2 computed before the counter store): score 60 (98.8%), not a match. Remaining diff: target order is sll, addu, sh 0x1C4A, lh 0x1C34; ours is sll, sh 0x1C4A, addu, lh. Next step: under ido-5.3 move the store M2C_FIELD(arg0,s16*,0x1C4A)=temp_v0 to after the pointer computation but before the lh (or after the lh and before the compare); judge with compile_patch on the ido-5.3 profile.",
   "by": "api-claude-haiku-5-5-20",
@@ -34378,14 +34295,6 @@
   "created_at": 1796800483.292016,
   "score_before": 785,
   "score_after": 785
- },
- {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session turn allowance used. Start from saved best 699 (rev 4ef68ea4732168c8b129; 690 by explicit patch). Same family as func_80315B5C: use 3-arg prototype for func_80305E10, avoid local copies of arg0 (they force s0 and frame 0x38), and check the f32 unused-parameter signature trick. Next step: reproduce the frame 0x28 with the arg0 spill to 0x28 before the func_80305E10 call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800498.7549691,
-  "score_before": 136,
-  "score_after": 136
  },
  {
   "function": "func_8030F364",
@@ -34738,14 +34647,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e1630fe801b3f704be3d21db5a30f8bd15b0859471bdd1fbe2dbe32fcd8bb4ac"
- },
- {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: turn/context allowance nearly used. Start from saved best 699 (rev 4ef68ea4732168c8b129; 690 by explicit patch) per prior handoff. Remaining diff is register/frame layout (IDO keeps arg0 in $s0 with frame 0x38; target frame 0x28, no s-regs, spills arg0 to 0x28). Next step: use the saved best, drop local copies of arg0, and test the 3-arg prototype for func_80305E10 with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801568.8281531,
-  "score_before": 136,
-  "score_after": 136
  },
  {
   "function": "func_8030F364",
@@ -43553,14 +43454,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f984a5b98f5c1a94b48ae417aa6eef36263ad35b5ad81278ba28ba92b4d11062"
  },
  {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: turn/context allowance nearly used. Start from saved best 699 (rev 4ef68ea4732168c8b129; 690 by explicit patch), not from the m2c draft above. Remaining diff is register/frame layout: IDO keeps arg0 in $s0 with frame 0x38 while the target has frame 0x28 with no s-regs and spills arg0 to 0x28. Next step: use a 3-arg prototype for func_80305E10 and avoid local copies of arg0 (they force $s0), then check the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796826749.238791,
-  "score_before": 136,
-  "score_after": 136
- },
- {
   "function": "func_8030F364",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the pointer-first candidate (p = arg0+0x1C34+temp_v0*2 computed before the 0x1C4A store, then if (arg1 != *p)) scores 60 (98.8%). Remaining diff: target has the sh 0x1C4A store after the lh/addu, IDO 5.3 hoists it above sll. Tried the else-branch form (store 0 or temp_v0 in if/else) under ido-5.3: scored 715, worse. Next step: under ido-5.3, try the store placed after the p computation with a temporary for the sll result, or a u16 temp for the counter.",
   "by": "api-claude-haiku-5-5-20",
@@ -45929,15 +45822,6 @@
   "score_after": 785
  },
  {
-  "function": "func_8030596C",
-  "text": "Not matched. Target uses no s-regs (frame 0x28): a3=arg0 copy is spilled to arg0 home 0x28 before call1 (func_80305E10) and reloaded to v1 after; arg1/arg2 homes 0x2c/0x30 used as spills; temp arg0+0xC44 is stored to local 0x20 (sp20) and reloaded for calls 2/3. Clean C (no fences, arg0[0xC40] indexing, inline or sp20 local) always makes arg0 live in $s0 with frame 0x30-0x38, score 1187. Saved-best m2c draft (136) is closest. try_local_repairs spill_normalization/stack_padding: no untried repairs. Next step: find a source shape where arg0 is not held in a callee-saved reg across func_80305E10 (e.g. arg0 consumed only by the call's 4th arg and re-derived from a reload), or try the m2c fence form with sp20 declared after temp_v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832286.284162,
-  "score_before": 136,
-  "score_after": 136,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
- },
- {
   "function": "func_8030F364",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the pointer-first C scores 60 (98.8%), confirmed via try_compiler. Remaining diff: target order is sll, addu, sh 0x1C4A, lh 0x1C34; ours schedules sh before addu. Tried three variants of the pointer computation (p = (s16*)((arg0+0x1C34)+temp_v0*2); p = (s16*)(arg0+0x1C34)+temp_v0; p = (s16*)(arg0+0x1C34+temp_v0*2)): all 60, same order. Next step: try forcing the store after the address computation via a different dependency (e.g., compute p from the stored value, or move the sh after the if-test with a duplicate store on both paths).",
   "by": "api-claude-haiku-5-5-20",
@@ -46446,14 +46330,6 @@
   "created_at": 1796833568.428334,
   "score_before": 785,
   "score_after": 785
- },
- {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used). Start from the saved best 699 (rev 4ef68ea4732168c8b129; 690 by explicit patch), not the m2c draft. Remaining diff is frame/register layout: clean C keeps arg0 in $s0 with frame 0x38, target has frame 0x28 with no s-regs and spills arg0 to 0x28(sp). Next step: write the arg0 use through a local copy spilled to the arg0 home before the first call, then reload into v1 after it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833580.3098822,
-  "score_before": 136,
-  "score_after": 136
  },
  {
   "function": "func_8030F364",
@@ -52886,14 +52762,6 @@
   "score_after": 408
  },
  {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used). Do not start from the m2c draft above (it has __repair_home1 and __fence_sp20 artifacts). Start from saved_best (rev 4ef68ea4732168c8b129, 699 per handoff; 690 with an explicit patch). Remaining diff is frame/register layout: IDO keeps arg0 in $s0 with frame 0x38, the target has frame 0x28 with no s-regs and spills arg0 to 0x28(sp). Next step: write the arg0 uses through one local (u8 *p = arg0 + 0xC44 etc.) and drop the s0-saving branch so the function needs no callee-saved register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847214.4165812,
-  "score_before": 136,
-  "score_after": 136
- },
- {
   "function": "func_802C5FBC",
   "text": "Compiled current candidate once: score 2034 (91% match, 229 target vs 228 insns). Still differs in: statement order (target loads s1 from 0xB4 after the 0x50 store, then 0x8E/0x70 stores ordered differently), constant materialization (target uses lui 0x437f/0x3fc0 for 255.0f/1.5f in a different order, and 50.0f as f32 arg staged differently), addiu $a1,$zero,0 vs move $a1,$zero (indicates the call arg 0 is written as 0 int with addiu form, try `(s32)0` or a 0 literal in an s32 arg slot), and sp50 offset (target addiu $a0,$sp,0x50 vs ours 0x4c, so sp50 needs 4 more bytes of frame, perhaps an extra local before sp50). Next step: add one extra 4-byte s32 local declared before sp50 to shift the stack offset, then re-run and address the constant order with try_local_repairs.",
   "by": "api-claude-haiku-5-5-20",
@@ -54949,14 +54817,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b973e9639a34899ee58587b6d29819344aaa8344e5ed7f7484a9b43aeb747f88"
  },
  {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Do not start from the m2c draft (__repair_home1 and __fence_sp20 artifacts). Start from saved_best (best 699 per handoff; 690 with an explicit patch). Target: frame 0x28, ra at 0x1C, no s-regs; arg0 spilled to home 0x28(sp) in the delay slot of func_80305E10 call and reloaded after it (same pattern as func_80305D50, which is its near twin with arg0 at 0xC41 and 0xC4C). Clean C keeps arg0 in $s0 with frame 0x38. Next step: copy the func_80305D50 handling (see its notes: the fence-block form gives frame 0x40/0x38, plain form gives s0) and add the extra func_803025E4 call with float 0x3F63D70A on the nonzero return path.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850713.4249961,
-  "score_before": 40,
-  "score_after": 40
- },
- {
   "function": "func_8030A850",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session capacity nearly used. Saved C is a stub (5315). Target copies 6 bytes of D_8032AAFC into a 0x28-frame local, then runs a 4x-unrolled byte-sum loop with a remainder prologue (andi t1,count,3). Next step: rebuild the loop and control flow from get_assembly before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -55293,14 +55153,6 @@
   "created_at": 1796851613.5438132,
   "score_before": 182,
   "score_after": 182
- },
- {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session budget nearly used. Do not start from the m2c draft (__repair_home1 and __fence_sp20 artifacts). Start from saved_best (rev 4ef68ea4732168c8b129, score 699; 690 with an explicit patch). Remaining diff: frame/register layout. IDO keeps arg0 in s0 (frame 0x38) while the target has frame 0x28, ra at 0x1C, no s-regs, and arg0 spilled to 0x28(sp) in the delay slot of the func_80305E10 call. Sibling func_80305D50 has the same shape. Next step: drop the __repair_home1 hack and pass arg0 as the 4th argument of func_80305E10 so IDO keeps it in a3 and spills it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851616.984721,
-  "score_before": 40,
-  "score_after": 40
  },
  {
   "function": "func_802F87F0",
@@ -68097,14 +67949,6 @@
   "score_after": 490
  },
  {
-  "function": "func_8030596C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 279 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1187 under its own settings (the saved C: 40); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796993156.215672,
-  "score_before": 40,
-  "score_after": 279
- },
- {
   "function": "func_8028E210",
   "text": "Profile probe: this saved C scores 45 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 50 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -68167,15 +68011,6 @@
   "created_at": 1796993344.075885,
   "score_before": 80,
   "score_after": 10
- },
- {
-  "function": "func_8030596C",
-  "text": "Stalled; saved best stays 27 (m2c-based source, rev 351c942e05a9d9b689e0). Target: frame 0x28, no s-regs. arg0 copied to a3 for the 4th call arg and spilled to its home 0x28(sp), reloaded as v1 after the call; temp_a1 (arg0+0xC44) spilled to 0x20(sp); arg1 stored at entry 0x2c, arg2 at 0x30. Tried this session: clean C (no hacks) 1187 with s0 and 0x38 frame; adding &arg0 and &arg2 address-taken homes 1176 (frame 0x30); adding &arg1 and &arg2 homes 1297 (frame 0x40, s0 used). Root issue: IDO keeps arg0 in s0 in my clean forms, while target never uses s-regs. Next step: write the call so arg0 is only live through the first call (e.g. store temp_v1 = arg0 into a local before the call, or reuse the a0 home via a pointer taken to arg0) and keep the m2c __repair_home1 for arg1 only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796993344.191691,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
  },
  {
   "function": "func_80221B2C",
@@ -68367,15 +68202,6 @@
   "score_before": 490,
   "score_after": 490,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:070292c9cf663817acd1fc3d5a1c52b2feb9332b6d670a05d31239527e527965"
- },
- {
-  "function": "func_8030596C",
-  "text": "Not matched. Saved best stays 27 (rev 351c942e05a9d9b689e0, m2c-based source with __repair_home1). Clean C (no hacks, rev ef6153cad2ee92aa6bf6) scores 1187: uses s0 for arg0 and a 0x38 frame; target has no s-regs, frame 0x28, spills arg0 (copied via a3 into 4th call arg) to local 0x28(sp) and reloads it as v1 after the call; temp_a1 (arg0+0xC44) spilled to 0x20(sp) and reloaded for the second call; arg1/arg2 stored at 0x2c/0x30 (caller arg homes). Tried this session: volatile local copy of arg0, dummy self-assignments: no change or worse (1796). Next step: find a source shape where arg0 is kept in a stack local (e.g. a local u8 *p declared after the first call, or reading arg0 through a struct pointer) so the allocator spills rather than uses s0; the 0x28 frame requires no saved s-regs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796994384.3900218,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
  },
  {
   "function": "func_802A9F70",
@@ -68669,15 +68495,6 @@
   "created_at": 1796996202.8548539,
   "score_before": 87,
   "score_after": 87
- },
- {
-  "function": "func_8030596C",
-  "text": "Not matched. Saved best stays 27 (rev 351c942e05a9d9b689e0, hack with __repair_home1). Clean C (rev 232f62276613b481068f, s32 for func_803025E4 3rd arg, which is correct: target passes 0x3F63D70A as integer in a2) scores 1177. Remaining: our code keeps arg0 in s0 (0x38 frame, move $s0,$a0 x3); target has no s-regs, frame 0x28, copies arg0 into a3 before the first beq, spills it to 0x28(sp) before the func_80305E10 call and reloads as v1; temp_a1 (arg0+0xC44) stored at 0x20(sp) and reloaded for the later calls; the 4th-arg 8 is stored to 0x10(sp). Next step: find a source shape where arg0 is not live across a call in a callee-saved reg (e.g. re-deriving arg0 via a3 copy before the branch), and check whether a try_local_repairs spill_normalization on the clean C converges to frame 0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796996268.237101,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
  },
  {
   "function": "func_802C65D8",
@@ -75405,14 +75222,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e4de33782c061b918ab5327b2fde8aee8c7fb0b348467b5b092987898853176"
  },
  {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget used). Saved best 27 stands; no compile on this claim. Same shape as func_80305D50 (offsets 0xC40/0xC44, float bits 0x3F63D70A). Unresolved: IDO keeps arg0 in s0 (0x38 frame) in clean C, whereas target keeps it in a3 with a 0x28 spill. Next step: see func_80305D50 notes; the same fix should apply.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797022989.924315,
-  "score_before": 27,
-  "score_after": 27
- },
- {
   "function": "func_8030F364",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the pointer-first C (s32 externs, s16 temp, p = (s16*)(arg0+0x1C34)+ temp_v0 or the explicit form) scores 60 (98.8%). Only remaining diff: target does sll, addu, sh 0x1C4A, lh 0x1C34; ours does sll, sh, addu, lh (store scheduled before the address add). Two spellings of p tried, same result. Not saved (not exact, and suggest needs an exact match). Next step: make the store to 0x1C4A depend on p (e.g. store through a pointer computed from the address) or move the arg1 compare to a separate local, so the sh lands after addu.",
   "by": "api-claude-haiku-5-5-20",
@@ -75461,14 +75270,6 @@
   "score_before": 87,
   "score_after": 87,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e4de33782c061b918ab5327b2fde8aee8c7fb0b348467b5b092987898853176"
- },
- {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; not worked, no compile on this claim. Saved best 27 (rev 351c942e05a9d9b689e0) stands. Same shape as func_80315B5C (sibling with offsets 0xC40/0xC44). Next step: apply the func_80315B5C handoff, the parameter-copy local declared after the call-site temp so arg0 spills to 0x28, then fix the flag-load register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025382.63216,
-  "score_before": 27,
-  "score_after": 27
  },
  {
   "function": "func_8030F364",
@@ -76500,14 +76301,6 @@
   "score_before": 87,
   "score_after": 87,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e4de33782c061b918ab5327b2fde8aee8c7fb0b348467b5b092987898853176"
- },
- {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile on this claim. Saved best is 27 (rev 351c942e05a9d9b689e0); the machine draft is a 690 match and needs cleaning. Same shape as func_80315B5C (offsets 0xC40/0xC44, float 0x3F63D70A, extra func_80302558 call with arg2). Next step: write the clean form with `if (arg1 & 0xFF)`, arg0 offsets 0xC40/0xC44 and the 0x3F63D70A float, then apply the func_80305D50 parameter-copy fix.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028264.561423,
-  "score_before": 27,
-  "score_after": 27
  },
  {
   "function": "func_8030F364",
@@ -79234,14 +79027,6 @@
   "score_after": 87
  },
  {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the brief; no compile this claim. Saved best rev 351c942e05a9d9b689e0 scores 27. Sibling of func_80315B5C with offsets 0xC40/0xC44 and an extra func_80302558 call with arg2 after the if. The machine draft (690) carries __repair_home1 and fence scaffolding that should be removed. Next step: write the clean form (plain `if (arg1 & 0xFF)`, arg0 used directly, no sp20 temp), then apply whatever register fix works for func_80307368 and func_80315B5C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034764.147414,
-  "score_before": 27,
-  "score_after": 27
- },
- {
   "function": "func_8030F364",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the pointer-first C scores 60 (re-verified with try_compiler). Residual is only the store placement: target is sll, addu, sh 0x1C4A, lh 0x1C34; ours is sll, sh, addu, lh. Judged this session (all under ido-5.3, all 60 or worse): store moved before/after p computation; p = (s16*)(arg0+0x1C34)+temp_v0; store via a second s16* alias (q=(s16*)(arg0+0x1C4A); *q=temp_v0) -> still 60; reading *p via M2C_FIELD(p,s16*,0) -> still 60; if/else form storing temp_v0 in else branch -> 715 (worse, changes branch shape). Next step: try a different scheduling cue, e.g. make the sh's source a different expression (temp_v0 kept as s32 then cast at store, or store (s16)(temp_v0) explicitly), or write the store after a dummy use of arg0+0x1C34 address so the addu is forced earlier.",
   "by": "api-claude-haiku-5-5-20",
@@ -79766,15 +79551,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e4de33782c061b918ab5327b2fde8aee8c7fb0b348467b5b092987898853176"
  },
  {
-  "function": "func_8030596C",
-  "text": "Not matched. Saved best is 27 (rev 351c942e05a9d9b689e0, the machine-draft scaffold with fences). Best this session: rev 00752adadd23fcea6e3e, score 97 (98%): the 80305D50 scaffold (int *__repair_home1 = &arg1; three fence blocks around temp_a1; extern void *D_8032B734; (s32)((s8*)D_8032B734 + 0x8F4)) with the 0xC40/0xC44 offsets and the conditional func_803025E4 (0x3F63D70A) then unconditional func_80302558(arg2). Only difference left: frame 0x38 vs target 0x28 (a1 home 0x3c vs 0x2c); registers t7/t6 and t8/t9 for the 8 argument also differ. Removing the fences and temp_a1 (inline arg0+0xC44) gives 1297 (arg0 goes to s0, frame 0x38). Next step: on rev 00752adadd23fcea6e3e, find where the extra 0x10 frame comes from (the sibling 80305D50 had 0x18 extra with the same scaffold; try one fence block per call site, or move the func_80302558 fence into the first if-block so only two fence temps exist).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035824.6093812,
-  "score_before": 27,
-  "score_after": 27,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
- },
- {
   "function": "func_8030F364",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) best is 60, residual only the store placement: target sll, addu, sh 0x1c4a, lh 0x1c34; ours sll, sh, addu, lh. Tried this session under ido-5.3: pointer computed first then store (60), store first then pointer (60), pointer inline in the if with store before (60). IDO keeps the sh before the addu in every ordering. Not matched. Next step: try a temp for the index (s16 idx = *(s16*)(arg0+0x1C4A)+1; then store idx; then p = arg0+0x1C34+idx*2 as separate u8* local) so the address add is a separate value that IDO schedules after the store, or use `(arg0 + 0x1C34) + (temp_v0 << 1)`.",
   "by": "api-claude-haiku-5-5-20",
@@ -80182,15 +79958,6 @@
   "created_at": 1797036726.6525068,
   "score_before": 1224,
   "score_after": 1224
- },
- {
-  "function": "func_8030596C",
-  "text": "Not matched. Best saved rev 351c942e05a9d9b689e0 (score 27, fence/__repair_home1 scaffold). Only remaining diff is frame size: target `addiu sp,-0x28`, ours -0x40 (extra locals from the fences/__repair_home1). Clean versions without fences (sp20 as plain local, arg1 tested directly, arg0 used directly) give frame 0x38 with s0 saved (score 699 best clean, 1177 with temps); IDO keeps the pointer in $s0 across calls. Removing only the fence from sp20 in the saved best scored 1297. Target: arg0 spilled to its home slot 0x28 (sw a3 in jal delay slot), arg1/arg2 homes 0x2c/0x30, sp20 at 0x20, no s-regs. Next step: find a source shape that keeps the pointer as a stack spill without s-regs and without extra 0x18 of locals (e.g. volatile-free temp that is re-derived from arg0 after each call, with arg1 kept as the home slot via __repair_home1 only).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036773.691092,
-  "score_before": 27,
-  "score_after": 27,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
  },
  {
   "function": "func_8030F364",
@@ -84118,15 +83885,6 @@
   "score_before": 790,
   "score_after": 790,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f984a5b98f5c1a94b48ae417aa6eef36263ad35b5ad81278ba28ba92b4d11062"
- },
- {
-  "function": "func_8030596C",
-  "text": "Not matched. Clean C (no fences/__repair_home) at rev 6d6be52261a8669df4b7 scores 1187: frame 0x38 with $s0 saved, because arg0 is live across the first call (func_80305E10). Target has NO callee-saved reg: frame 0x28, ra at 0x1C, sp20 at 0x20, entry stores a1->0x2C and a2->0x30 (arg homes), and arg0 copy spilled to 0x28 (a0 home) with `sw a3,0x28` in the jal delay slot, reloaded as `lw v1,0x28` after the call; D_8032B734 loaded after the call. Tried: unused temp, arg1 reassign, (u8)arg1 != 0 variants (all 1187, no change); try_local_repairs spill_normalization/stack_padding: no applicable repairs. Saved best remains the fence scaffold (27, frame -0x40 vs -0x28). Next step: find a source shape where arg0 is not live across the call in a callee-saved register, e.g. make the post-call pointer come from a reload of a stack value (a 0x28 home-slot pointer), or keep arg0 address-taken via a home-pointer so IDO spills it to the arg home instead of $s0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074367.7463748,
-  "score_before": 27,
-  "score_after": 27,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
  },
  {
   "function": "func_8030F364",
@@ -88635,15 +88393,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f984a5b98f5c1a94b48ae417aa6eef36263ad35b5ad81278ba28ba92b4d11062"
  },
  {
-  "function": "func_8030596C",
-  "text": "Not matched. Saved best remains 27 (rev 351c942e05a9d9b689e0, fence/__repair_home scaffold with frame -0x40). Clean version without fences (rev 08de9f85d358744947e0) scores 1177: IDO keeps arg0 in $s0 across the first call, giving frame 0x40. Target has no callee-saved reg: frame 0x28, ra at 0x1C, a1/a2 homes at 0x2C/0x30, arg0 copy spilled to 0x28 with sw a3 in the jal delay slot and reloaded as lw v1,0x28 after the call. Next step: avoid holding arg0 across the call (store arg0 into a local only after the first call, or pass arg0 twice) so the frame shrinks to 0x28 without s0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080994.670065,
-  "score_before": 27,
-  "score_after": 27,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
- },
- {
   "function": "func_8030F364",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the pointer-first C (p = arg0+0x1C34+temp*2; store temp; if arg1 != *p reset) scores 60 (rechecked this session via try_compiler). Residual: only the placement of `sh $t9,0x1c4a($a0)` (target: sll, addu, sh, lh; ours: sll, sh, addu, lh). Under the function's own ido-7.1 profile the best is 290 (the machine draft form). Next step: under ido-5.3, try computing p before the temp store but with the store expressed via the pointer (e.g. *(s16*)(arg0+0x1C4A)=temp written after p via a separate local) so the sh schedules after addu.",
   "by": "api-claude-haiku-5-5-20",
@@ -89203,14 +88952,6 @@
   "created_at": 1797081971.425257,
   "score_before": 785,
   "score_after": 785
- },
- {
-  "function": "func_8030596C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Best 27 at rev 351c942e05a9d9b689e0 (fence scaffold). Clean form scores about 1180 because IDO keeps arg0 in s0 across the first call (frame 0x38). Target has no callee-saved register: frame 0x28, arg0 copy spilled to 0x28 with sw a3 in the jal delay slot. Next step: this is the same sp24/arg0-home family as func_80315B5C; find a form where arg0 is not live across the call (for example, reload from a copy stored before the call).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081980.8364558,
-  "score_before": 27,
-  "score_after": 27
  },
  {
   "function": "func_8030F364",
@@ -93978,14 +93719,6 @@
   "created_at": 1797101265.716605,
   "score_before": 240,
   "score_after": 2
- },
- {
-  "function": "func_8030596C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 279 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1187 under its own settings (the saved C: 27); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1797101268.715281,
-  "score_before": 27,
-  "score_after": 279
  },
  {
   "function": "func_8028E210",
@@ -99844,5 +99577,290 @@
   "score_before": 27,
   "score_after": 27,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6dd2f673e4d5050bc04e338a6b05bacaea241ea0569fdc4cb90766ffca4777da"
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Not matched. Saved best stays 136 (m2c-style draft with M2C_FIELD casts). My clean rewrite (arg0[0xC40] byte access, sp20 = arg0+0xC44, 0x3F63D70A passed as s32 to func_803025E4) scored 1187: frame is 0x38 vs target 0x28, ra at 0x24 vs 0x1C, and IDO keeps arg0 in s0 (target keeps it in a3 and spills it to 0x28, reloads into v1). Target spills arg1 to 0x2c and arg2 to 0x30 and reloads sp20 from 0x20. Next step: start from the saved 136 draft; reduce the frame to 0x28 by making sp20 the only local (no separate temp_v0 across the call), and try storing arg0 into a `void *` local that is reloaded after func_80305E10 (the 0x28 spill/reload pattern at target lines 15-16).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796595780.959622,
+  "score_before": 136,
+  "score_after": 136,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 279 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1187 under its own settings (the saved C: 136); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473527.851001,
+  "score_before": 136,
+  "score_after": 279
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Score 699 (revision f568a92b98e7bc00d283): copying the parameter into a local (`u8 *arg0; arg0 = arg0_in;`) improved 1187 -> 699. Still unmatched: target frame is 0x28 and uses no s-registers (arg0 copy is spilled to 0x28 with `sw a3` in the delay slot of the first jal, reloaded into v1; arg1/arg2 spilled to 0x2c/0x30 homes; sp20 at 0x20). Candidate uses s0 for arg0 -> frame 0x38. Tried: removing temp_v0 arg (arity change) 954-1452; void* vs u8* sp20/temp types (same 699); extern const / float-typed 0.89f literal (worse). Next step: find a source shape where the arg0 copy is not kept in an s-register across the first call (e.g. move the first `arg0[0xC40]` load before the copy, or pass arg0 through a different local).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674775.625134,
+  "score_before": 136,
+  "score_after": 136,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: turn budget nearly used. Best per handoff is score 136 (m2c draft with M2C_FIELD casts) or 699 at revision f568a92b98e7bc00d283 (arg0 copied into a local). Target frame is 0x28 with no s-registers, and arg0 is kept in a3 and spilled to 0x28. Next step: from revision f568a92b98e7bc00d283, avoid the s0 copy by using the parameter directly and check whether the frame drops to 0x28 before touching register choice.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676386.748312,
+  "score_before": 136,
+  "score_after": 136
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent; released at session end. Saved best 699 at revision f568a92b98e7bc00d283 (arg0 copied into a local: `u8 *arg0; arg0 = arg0_in;`). Target frame is 0x28 with no s-registers: arg0 copy spilled to 0x28 via sw a3 in the first jal delay slot and reloaded into v1; arg1/arg2 homes at 0x2c/0x30; sp20 at 0x20. The candidate uses s0 for arg0, giving frame 0x38. Next step: from f568a92b98e7bc00d283, remove the s0 copy so the parameter stays in a3, and declare sp20 after the parameter copy to fix the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678068.978542,
+  "score_before": 136,
+  "score_after": 136
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Best honest C scores 699 (revision 4ef68ea4732168c8b129: `u8 *arg0; arg0 = arg0_in;` local copy, sp20 assigned after the first call, 0.89f for the 0x3F63D70A constant). Remaining diff: IDO keeps arg0 in $s0 (frame 0x38, sw s0 at 0x20) whereas target has frame 0x28, no s-regs, arg0 spilled via `sw $a3,0x28` before func_80305E10 and reloaded into $v1 after it; sp20 spilled to 0x20; arg2 at 0x30. Target's 0.89f constant is 0x3F63D70A (lui/ori), not 0.0f. Tried: removing arg0 copy (uses arg0_in directly) -> 1187; inlining sp20 into call args -> 1187/699 variants; a variant with unassigned `arg0` local scored 690 but is invalid C (reads uninitialised). try_local_repairs spill_normalization/stack_padding: no applicable repairs. Next step: find C where arg0 is live across the first call but not held in an s-register (e.g. make the 0x1F4 call's 4th argument the only use before a reload, or pass arg0 through a helper); the 0x30 frame variant suggests arg0 reload from a home slot is the closest shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680239.841892,
+  "score_before": 136,
+  "score_after": 136,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used); released so the claim is not held. Saved best 699 at rev 4ef68ea4732168c8b129 (arg0 copied into a local `u8 *arg0; arg0 = arg0_in;`, sp20 assigned after the first call). Remaining: IDO keeps arg0 in $s0 (frame 0x38) while the target has frame 0x28 with no s-regs; the target spills arg0 via `sw $a3,0x28` in the first jal delay slot and reloads into $v1 after the call. Next step: from the saved best, make the arg0 copy only live across the first call (declare it after the call or use the `||` form) to remove the s-register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773345.5657768,
+  "score_before": 136,
+  "score_after": 136
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session turn allowance nearly used). Released unchanged. Prior handoff: best 699 at rev 4ef68ea4732168c8b129; remaining diff is register/frame layout (IDO keeps arg0 in $s0, frame 0x38; target frame 0x28 with no s-regs, arg0 spilled before func_80305E10 and reloaded into $v1). Next step: try spilling arg0 across the first call by keeping the pointer in a call-clobbered temp (declaration order/copy trick) and check frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774636.739808,
+  "score_before": 136,
+  "score_after": 136
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Start from the saved best (699 at rev 4ef68ea4732168c8b129; 690 by explicit patch). Same family as func_80315B5C: IDO keeps arg0 in $s0 (frame 0x38) while the target has frame 0x28 with no s-regs and spills arg0 to 0x28 before reloading it into $v1 after func_80305E10. Next step: try the ido-7.1 -O3 profile on the saved best (try_compiler), since -O3 removed the s0 save in func_80315B5C (score 277, frame 0x30).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775747.822867,
+  "score_before": 136,
+  "score_after": 136
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: this session is ending (turn budget). Claim released unchanged. Saved best per handoff: 699 at rev 4ef68ea4732168c8b129 (690 by explicit patch). Remaining diff is register/frame layout: IDO keeps arg0 in $s0 (frame 0x38) while target has frame 0x28 with no s-regs and spills arg0 to 0x28 before reloading it into $v1 after func_80305E10. Next step: from the 699 revision, spill arg0 across the func_80305E10 call through a local, and check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799378.357857,
+  "score_before": 136,
+  "score_after": 136
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session turn allowance used. Start from saved best 699 (rev 4ef68ea4732168c8b129; 690 by explicit patch). Same family as func_80315B5C: use 3-arg prototype for func_80305E10, avoid local copies of arg0 (they force s0 and frame 0x38), and check the f32 unused-parameter signature trick. Next step: reproduce the frame 0x28 with the arg0 spill to 0x28 before the func_80305E10 call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800498.7549691,
+  "score_before": 136,
+  "score_after": 136
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: turn/context allowance nearly used. Start from saved best 699 (rev 4ef68ea4732168c8b129; 690 by explicit patch) per prior handoff. Remaining diff is register/frame layout (IDO keeps arg0 in $s0 with frame 0x38; target frame 0x28, no s-regs, spills arg0 to 0x28). Next step: use the saved best, drop local copies of arg0, and test the 3-arg prototype for func_80305E10 with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801568.8281531,
+  "score_before": 136,
+  "score_after": 136
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: turn/context allowance nearly used. Start from saved best 699 (rev 4ef68ea4732168c8b129; 690 by explicit patch), not from the m2c draft above. Remaining diff is register/frame layout: IDO keeps arg0 in $s0 with frame 0x38 while the target has frame 0x28 with no s-regs and spills arg0 to 0x28. Next step: use a 3-arg prototype for func_80305E10 and avoid local copies of arg0 (they force $s0), then check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796826749.238791,
+  "score_before": 136,
+  "score_after": 136
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Not matched. Target uses no s-regs (frame 0x28): a3=arg0 copy is spilled to arg0 home 0x28 before call1 (func_80305E10) and reloaded to v1 after; arg1/arg2 homes 0x2c/0x30 used as spills; temp arg0+0xC44 is stored to local 0x20 (sp20) and reloaded for calls 2/3. Clean C (no fences, arg0[0xC40] indexing, inline or sp20 local) always makes arg0 live in $s0 with frame 0x30-0x38, score 1187. Saved-best m2c draft (136) is closest. try_local_repairs spill_normalization/stack_padding: no untried repairs. Next step: find a source shape where arg0 is not held in a callee-saved reg across func_80305E10 (e.g. arg0 consumed only by the call's 4th arg and re-derived from a reload), or try the m2c fence form with sp20 declared after temp_v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832286.284162,
+  "score_before": 136,
+  "score_after": 136,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used). Start from the saved best 699 (rev 4ef68ea4732168c8b129; 690 by explicit patch), not the m2c draft. Remaining diff is frame/register layout: clean C keeps arg0 in $s0 with frame 0x38, target has frame 0x28 with no s-regs and spills arg0 to 0x28(sp). Next step: write the arg0 use through a local copy spilled to the arg0 home before the first call, then reload into v1 after it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833580.3098822,
+  "score_before": 136,
+  "score_after": 136
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (allowance nearly used). Do not start from the m2c draft above (it has __repair_home1 and __fence_sp20 artifacts). Start from saved_best (rev 4ef68ea4732168c8b129, 699 per handoff; 690 with an explicit patch). Remaining diff is frame/register layout: IDO keeps arg0 in $s0 with frame 0x38, the target has frame 0x28 with no s-regs and spills arg0 to 0x28(sp). Next step: write the arg0 uses through one local (u8 *p = arg0 + 0xC44 etc.) and drop the s0-saving branch so the function needs no callee-saved register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847214.4165812,
+  "score_before": 136,
+  "score_after": 136
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Do not start from the m2c draft (__repair_home1 and __fence_sp20 artifacts). Start from saved_best (best 699 per handoff; 690 with an explicit patch). Target: frame 0x28, ra at 0x1C, no s-regs; arg0 spilled to home 0x28(sp) in the delay slot of func_80305E10 call and reloaded after it (same pattern as func_80305D50, which is its near twin with arg0 at 0xC41 and 0xC4C). Clean C keeps arg0 in $s0 with frame 0x38. Next step: copy the func_80305D50 handling (see its notes: the fence-block form gives frame 0x40/0x38, plain form gives s0) and add the extra func_803025E4 call with float 0x3F63D70A on the nonzero return path.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850713.4249961,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session budget nearly used. Do not start from the m2c draft (__repair_home1 and __fence_sp20 artifacts). Start from saved_best (rev 4ef68ea4732168c8b129, score 699; 690 with an explicit patch). Remaining diff: frame/register layout. IDO keeps arg0 in s0 (frame 0x38) while the target has frame 0x28, ra at 0x1C, no s-regs, and arg0 spilled to 0x28(sp) in the delay slot of the func_80305E10 call. Sibling func_80305D50 has the same shape. Next step: drop the __repair_home1 hack and pass arg0 as the 4th argument of func_80305E10 so IDO keeps it in a3 and spills it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851616.984721,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 279 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1187 under its own settings (the saved C: 40); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796993156.215672,
+  "score_before": 40,
+  "score_after": 279
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Stalled; saved best stays 27 (m2c-based source, rev 351c942e05a9d9b689e0). Target: frame 0x28, no s-regs. arg0 copied to a3 for the 4th call arg and spilled to its home 0x28(sp), reloaded as v1 after the call; temp_a1 (arg0+0xC44) spilled to 0x20(sp); arg1 stored at entry 0x2c, arg2 at 0x30. Tried this session: clean C (no hacks) 1187 with s0 and 0x38 frame; adding &arg0 and &arg2 address-taken homes 1176 (frame 0x30); adding &arg1 and &arg2 homes 1297 (frame 0x40, s0 used). Root issue: IDO keeps arg0 in s0 in my clean forms, while target never uses s-regs. Next step: write the call so arg0 is only live through the first call (e.g. store temp_v1 = arg0 into a local before the call, or reuse the a0 home via a pointer taken to arg0) and keep the m2c __repair_home1 for arg1 only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796993344.191691,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Not matched. Saved best stays 27 (rev 351c942e05a9d9b689e0, m2c-based source with __repair_home1). Clean C (no hacks, rev ef6153cad2ee92aa6bf6) scores 1187: uses s0 for arg0 and a 0x38 frame; target has no s-regs, frame 0x28, spills arg0 (copied via a3 into 4th call arg) to local 0x28(sp) and reloads it as v1 after the call; temp_a1 (arg0+0xC44) spilled to 0x20(sp) and reloaded for the second call; arg1/arg2 stored at 0x2c/0x30 (caller arg homes). Tried this session: volatile local copy of arg0, dummy self-assignments: no change or worse (1796). Next step: find a source shape where arg0 is kept in a stack local (e.g. a local u8 *p declared after the first call, or reading arg0 through a struct pointer) so the allocator spills rather than uses s0; the 0x28 frame requires no saved s-regs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796994384.3900218,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Not matched. Saved best stays 27 (rev 351c942e05a9d9b689e0, hack with __repair_home1). Clean C (rev 232f62276613b481068f, s32 for func_803025E4 3rd arg, which is correct: target passes 0x3F63D70A as integer in a2) scores 1177. Remaining: our code keeps arg0 in s0 (0x38 frame, move $s0,$a0 x3); target has no s-regs, frame 0x28, copies arg0 into a3 before the first beq, spills it to 0x28(sp) before the func_80305E10 call and reloads as v1; temp_a1 (arg0+0xC44) stored at 0x20(sp) and reloaded for the later calls; the 4th-arg 8 is stored to 0x10(sp). Next step: find a source shape where arg0 is not live across a call in a callee-saved reg (e.g. re-deriving arg0 via a3 copy before the branch), and check whether a try_local_repairs spill_normalization on the clean C converges to frame 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796996268.237101,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget used). Saved best 27 stands; no compile on this claim. Same shape as func_80305D50 (offsets 0xC40/0xC44, float bits 0x3F63D70A). Unresolved: IDO keeps arg0 in s0 (0x38 frame) in clean C, whereas target keeps it in a3 with a 0x28 spill. Next step: see func_80305D50 notes; the same fix should apply.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797022989.924315,
+  "score_before": 27,
+  "score_after": 27
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; not worked, no compile on this claim. Saved best 27 (rev 351c942e05a9d9b689e0) stands. Same shape as func_80315B5C (sibling with offsets 0xC40/0xC44). Next step: apply the func_80315B5C handoff, the parameter-copy local declared after the call-site temp so arg0 spills to 0x28, then fix the flag-load register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025382.63216,
+  "score_before": 27,
+  "score_after": 27
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile on this claim. Saved best is 27 (rev 351c942e05a9d9b689e0); the machine draft is a 690 match and needs cleaning. Same shape as func_80315B5C (offsets 0xC40/0xC44, float 0x3F63D70A, extra func_80302558 call with arg2). Next step: write the clean form with `if (arg1 & 0xFF)`, arg0 offsets 0xC40/0xC44 and the 0x3F63D70A float, then apply the func_80305D50 parameter-copy fix.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028264.561423,
+  "score_before": 27,
+  "score_after": 27
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the brief; no compile this claim. Saved best rev 351c942e05a9d9b689e0 scores 27. Sibling of func_80315B5C with offsets 0xC40/0xC44 and an extra func_80302558 call with arg2 after the if. The machine draft (690) carries __repair_home1 and fence scaffolding that should be removed. Next step: write the clean form (plain `if (arg1 & 0xFF)`, arg0 used directly, no sp20 temp), then apply whatever register fix works for func_80307368 and func_80315B5C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034764.147414,
+  "score_before": 27,
+  "score_after": 27
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Not matched. Saved best is 27 (rev 351c942e05a9d9b689e0, the machine-draft scaffold with fences). Best this session: rev 00752adadd23fcea6e3e, score 97 (98%): the 80305D50 scaffold (int *__repair_home1 = &arg1; three fence blocks around temp_a1; extern void *D_8032B734; (s32)((s8*)D_8032B734 + 0x8F4)) with the 0xC40/0xC44 offsets and the conditional func_803025E4 (0x3F63D70A) then unconditional func_80302558(arg2). Only difference left: frame 0x38 vs target 0x28 (a1 home 0x3c vs 0x2c); registers t7/t6 and t8/t9 for the 8 argument also differ. Removing the fences and temp_a1 (inline arg0+0xC44) gives 1297 (arg0 goes to s0, frame 0x38). Next step: on rev 00752adadd23fcea6e3e, find where the extra 0x10 frame comes from (the sibling 80305D50 had 0x18 extra with the same scaffold; try one fence block per call site, or move the func_80302558 fence into the first if-block so only two fence temps exist).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035824.6093812,
+  "score_before": 27,
+  "score_after": 27,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Not matched. Best saved rev 351c942e05a9d9b689e0 (score 27, fence/__repair_home1 scaffold). Only remaining diff is frame size: target `addiu sp,-0x28`, ours -0x40 (extra locals from the fences/__repair_home1). Clean versions without fences (sp20 as plain local, arg1 tested directly, arg0 used directly) give frame 0x38 with s0 saved (score 699 best clean, 1177 with temps); IDO keeps the pointer in $s0 across calls. Removing only the fence from sp20 in the saved best scored 1297. Target: arg0 spilled to its home slot 0x28 (sw a3 in jal delay slot), arg1/arg2 homes 0x2c/0x30, sp20 at 0x20, no s-regs. Next step: find a source shape that keeps the pointer as a stack spill without s-regs and without extra 0x18 of locals (e.g. volatile-free temp that is re-derived from arg0 after each call, with arg1 kept as the home slot via __repair_home1 only).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036773.691092,
+  "score_before": 27,
+  "score_after": 27,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Not matched. Clean C (no fences/__repair_home) at rev 6d6be52261a8669df4b7 scores 1187: frame 0x38 with $s0 saved, because arg0 is live across the first call (func_80305E10). Target has NO callee-saved reg: frame 0x28, ra at 0x1C, sp20 at 0x20, entry stores a1->0x2C and a2->0x30 (arg homes), and arg0 copy spilled to 0x28 (a0 home) with `sw a3,0x28` in the jal delay slot, reloaded as `lw v1,0x28` after the call; D_8032B734 loaded after the call. Tried: unused temp, arg1 reassign, (u8)arg1 != 0 variants (all 1187, no change); try_local_repairs spill_normalization/stack_padding: no applicable repairs. Saved best remains the fence scaffold (27, frame -0x40 vs -0x28). Next step: find a source shape where arg0 is not live across the call in a callee-saved register, e.g. make the post-call pointer come from a reload of a stack value (a 0x28 home-slot pointer), or keep arg0 address-taken via a home-pointer so IDO spills it to the arg home instead of $s0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074367.7463748,
+  "score_before": 27,
+  "score_after": 27,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Not matched. Saved best remains 27 (rev 351c942e05a9d9b689e0, fence/__repair_home scaffold with frame -0x40). Clean version without fences (rev 08de9f85d358744947e0) scores 1177: IDO keeps arg0 in $s0 across the first call, giving frame 0x40. Target has no callee-saved reg: frame 0x28, ra at 0x1C, a1/a2 homes at 0x2C/0x30, arg0 copy spilled to 0x28 with sw a3 in the jal delay slot and reloaded as lw v1,0x28 after the call. Next step: avoid holding arg0 across the call (store arg0 into a local only after the first call, or pass arg0 twice) so the frame shrinks to 0x28 without s0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080994.670065,
+  "score_before": 27,
+  "score_after": 27,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
+ },
+ {
+  "function": "func_8030596C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Best 27 at rev 351c942e05a9d9b689e0 (fence scaffold). Clean form scores about 1180 because IDO keeps arg0 in s0 across the first call (frame 0x38). Target has no callee-saved register: frame 0x28, arg0 copy spilled to 0x28 with sw a3 in the jal delay slot. Next step: this is the same sp24/arg0-home family as func_80315B5C; find a form where arg0 is not live across the call (for example, reload from a copy stored before the call).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081980.8364558,
+  "score_before": 27,
+  "score_after": 27
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 279 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1187 under its own settings (the saved C: 27); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797101268.715281,
+  "score_before": 27,
+  "score_after": 279
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Not matched. Best saved is 27 (rev 351c942e05a9d9b689e0). This session tried two drafts: s32 literal 0x3F63D70A scored 1187 (frame 0x38, arg0 kept in s0); f32 literal scored 1487. Target frame 0x28: a1/a2 spilled to 0x2c/0x30, arg0 moved to a3 for the func_80305E10 call and stored at 0x28 (sw a3 in the jal delay slot), then reloaded with lw $v1,0x28($sp). Nothing in the target uses a callee-saved register, but every source form I tried keeps arg0 in s0 across the call. Reason for release: the saved best is already 27, two drafts did not reach it, and the remaining gap is a stack/lifetime shape I have not found. Next step: find a C form where arg0 is held in a stack local rather than s0 (for example a copy assigned after the call only, or reading arg0 through a volatile-free alias), so the frame becomes 0x28 before any register tuning.",
+  "by": "claude-haiku-60",
+  "created_at": 1797178692.476505,
+  "score_before": 27,
+  "score_after": 27,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
+ },
+ {
+  "function": "func_8030596C",
+  "text": "Not matched (claude-haiku-61). Saved best 27 (rev 351c942e05a9d9b689e0) is the start. A clean source without the __repair_home/fence scaffolding (arg0[0xC40] direct, p local) scores 1187: arg0 is kept in s0 across calls, giving frame 0x38. Target frame is 0x28: arg0 is copied from $a3 to its home slot 0x28 in the func_80305E10 jal delay slot (sw $a3,0x28) and reloaded via lw $v1,0x28($sp); p is at 0x20, a1/a2 homes at 0x2c/0x30, ra at 0x1c. Next step: start from the saved best and keep its scaffolding, then try to make arg0 spill from $a3 instead of an s0 copy (e.g. a single-use local for the first call's arg0 so IDO reloads from the home slot).",
+  "by": "claude-haiku-61",
+  "created_at": 1797182182.834661,
+  "score_before": 27,
+  "score_after": 27,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
  }
 ]
