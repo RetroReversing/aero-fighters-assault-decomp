@@ -139,7 +139,7 @@ void func_802F1878(void *arg0) {
         func_802F3634(arg0, 0xA8, 0xA0, M2C_FIELD(arg0, s32 *, 0x6C), 0x1869F, 0x2710, 0x4E20);
         func_802F3634(arg0, 0xA8, 0x38, M2C_FIELD(arg0, s32 *, 0x90), 0x1869F, 0x2710, 0x4E20);
         break;
-    case 4: default:
+     default:
         temp_a2_13 = M2C_FIELD(arg0, s32 *, 0x64);
         M2C_FIELD(arg0, s32 *, 0x158) = (10000);
         func_802F3F2C(arg0, 1, temp_a2_13, 0xC8, 0xD7, temp_a2_13, 0);

@@ -13927,15 +13927,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:33c055613920bb27ed5d83d1d9e544a6f16242cfe26d790a1dc4716b9998d1cd"
  },
  {
-  "function": "func_802F1878",
-  "text": "Not matched. Best remains saved 3855 (rev ed741bcb36a43289f8d5). Target dispatches switch(temp_t0 = lbu 0x1CA) with `sltiu $at,$t0,4; beqz $at,<tail>; sll; lui D_80344398; jr` = a 4-entry jump table with no default body; the out-of-range branch goes to the shared tail (.L802F223C, the func_802344F4 0xC block). Removing the default block (rev f89d803026c00be04e4d) made it worse (16280): candidate still compiles the 4-case switch as a beq chain, so the 4-case-no-default form does not produce the jump table. Next step: try the 4 cases plus a shaped tail (default: goto-less empty break) or a 5th dummy case only if sltiu immediate still reads 4; the sltiu immediate fixes entry count at 4, so the table likely needs a non-case default that merges into the tail.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796660213.2605639,
-  "score_before": 3855,
-  "score_after": 3855,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
- },
- {
   "function": "func_802BAE3C",
   "text": "Not close. Draft (rev c20e96dd99608100ad6b) scores 24108; best local variant (da9130d164e1a6f05f3a, pointer_byte_offset_cast on func_80318418 arg) scores 23703. First mismatch is frame size: target `addiu $sp,-0x2a8`, ours `-0x1a8`, so ~0x100 bytes of stack locals (many sp-slots of struct/matrix type, math_mtx4Identity targets) are missing or mis-sized. Also draft has nonsense casts (M2C_UNK **) and a __repair_pin_0 hack; the whole body (about 900 insns, many f32 temps) needs a clean rewrite. Next step: declare the matrix locals as proper Mtx-sized arrays (e.g. f32 mtx[4][4] style sp224/sp1E4/sp1A4/sp164 each 0x40 bytes) and the spF8/spB8 vec3 structs, then re-check frame size before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -34004,15 +33995,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:33c055613920bb27ed5d83d1d9e544a6f16242cfe26d790a1dc4716b9998d1cd"
  },
  {
-  "function": "func_802F1878",
-  "text": "Not matched (best 150, rev 3584cf17422449be9ec0). Target switch: sltiu $at,$t0,4 over lbu 0x1CA, jump table D_80344398 has exactly 4 entries (1A34,1C2C,1E2C,2034), out-of-range branches straight to the post-switch call block. Current C has 5 table entries (case 4: default body) -> sltiu 5 mismatch. Tried: (a) deleting the case-4/default body entirely (rev a7a9870f789c3391d77a) -> IDO emits a beq-chain (16280, 784 insns), no jump table; (b) adding empty `default: break;` after 4 cases (rev fbeef5ce0fecf99d1f64) -> identical 16280. Conclusion: with exactly 4 case labels IDO does not emit the jump table; the target needs a 4-slot table with an extra non-table label. Next step: find a source shape giving range 0..3 with table + tail (e.g. duplicate/dummy labels that don't add table slots, or a switch on a differently-typed temp), or accept as a compiler-shape blocker. Do not reuse the 16280 candidates.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797955.533238,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
- },
- {
   "function": "func_802BAE3C",
   "text": "Far from matched (best 23363, rev 21af2ea61289729253cb). First mismatch is frame size: target addiu $sp,-0x2a8, ours -0x1b0, so about 0xF8 bytes of stack locals are missing (the draft declares about 40 sp-slots but the matrix/struct locals of math_mtx4Identity targets are sized wrong). Local repairs (3 trials: loop-label, sp5F reorder, sp70->sp298 rename) gave 23363/23788, no gain. Draft also has many M2C_UNK-pointer casts that need proper struct types (arg0 is a struct with pointers at 0, 4, 0x220, 0x1A0-based vtable calls). Next step: first fix the locals (declare a 0x100-byte struct/array local, e.g. the 4x4 matrices as f32[4][4] and temp vectors) so the frame reads -0x2a8, then re-judge the control flow.",
   "by": "api-claude-haiku-5-5-20",
@@ -43560,15 +43542,6 @@
   "score_before": 2040,
   "score_after": 2040,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:33c055613920bb27ed5d83d1d9e544a6f16242cfe26d790a1dc4716b9998d1cd"
- },
- {
-  "function": "func_802F1878",
-  "text": "Best 150 (99.8%) at revision 3584cf17422449be9ec0. Only remaining diff: `sltiu $at,$t0,4` in target vs `5` here. Cause: the ROM jump table D_80344398 has exactly 4 entries (1A34,1C2C,1E2C,2034); the 5th word in the candidate's table (1 extra entry 0x80 2f 22 3c) is spurious, and the bytes after the table are a float (3FECCCCC). Tried: `case 4: default:` -> `default:` gives a beq-chain (score 3855); `case 4:\\n default:` no change. Next step: find a switch shape with 4 table entries that still emits a jump table, e.g. case 0..3 with a default that is not a fifth label (try a non-constant case-free dispatch, or put the default body after the switch with `if (x < 4) switch(x)` only if IDO keeps the table), and check that the D_80344398 data symbol in the table does not get a 5th entry. Do not spend many compiles here: the only diff is the sltiu immediate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822843.357195,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
  },
  {
   "function": "func_802BAE3C",
@@ -55578,15 +55551,6 @@
   "score_after": 2040
  },
  {
-  "function": "func_802F1878",
-  "text": "Best 150 at revision 3584cf17422449be9ec0 (99.8%). Only remaining diff: target `sltiu $at,$t0,4` vs candidate `sltiu 5` on the switch on M2C_FIELD(arg0,u8*,0x1CA). ROM jump table D_80344398 has exactly 4 entries (1A34,1C2C,1E2C,2034); candidate's table has a spurious 5th entry. Tried this claim (judged): `case 4: case 5:` (score 160, table 5 entries still plus data mismatch); `default:` in place of `case 4: default:` (3855, beq-chain); `case 3: default:` rejected (duplicate default). Previous agents: deleting case 4 body gives beq-chain. Next step: find a switch shape with 4 jump-table entries and an out-of-range branch to the post-switch block, e.g. cases 0..3 where the default is a bare `break` placed AFTER the switch, or where the 4th case is the post-switch fallthrough; judge with compile_patch on the switch only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850134.057447,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
- },
- {
   "function": "func_802BAE3C",
   "text": "Not matched. Best 22963 at rev 6fbc7395f3331fd5e80a (bce49fb84f1fe3cae0da plus an extra `M2C_UNK sp_frame_pad[0x38/4];` local, which moves the frame from -0x1B0 to -0x1E8). Target frame is -0x2A8 with ra at 0x34, s2 at 0x30, s1 at 0x2C, s0 at 0x28, and the call-result slots near 0x2AC, 0x268, 0x264, 0x70, 0x5F, 0x5E. Our saved slots are about 0x100 too low, and the reg roles differ (target keeps the base pointer in s2, ours in s1). Locals sized by math_mtx4Identity (4x4 f32 = 0x40 each) are at sp224, sp1E4, sp1A4, sp164, and the rest are ordered differently. Repeated local-repair tries gave no gain. Next step: reconstruct the full local layout from the target's sp offsets (sp2AC arg, sp268/sp264 f32, sp70/sp5F/sp5E bytes, sp224/sp1E4/sp1A4/sp164 4x4 mats, spF8/spB8 vec, sp78 mtx) and declare them in that order so the frame is -0x2A8 before touching control flow.",
   "by": "api-claude-haiku-5-5-20",
@@ -60835,14 +60799,6 @@
   "score_after": 2040
  },
  {
-  "function": "func_802F1878",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Reviewed the saved best (score 150, rev 3584cf17422449be9ec0); no compile this claim. Only known diff: target switch on M2C_FIELD(arg0,u8*,0x1CA) has a 4-entry jump table with bounds `sltiu 4`, candidate emits 5 entries (sltiu 5) because `case 4: default:` merges default into the table range. Prior tries (case 4:+5:, default-only -> beq chain score 3855, dummy cases) did not fix it. Next step: write the out-of-range default as a separate block whose body duplicates the case-4 body (cases 0..3 table, default separate), or find a label arrangement giving exactly 4 table entries with the default outside the range; compare with compile_patch on the switch only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866812.940323,
-  "score_before": 150,
-  "score_after": 150
- },
- {
   "function": "func_802BAE3C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: 926 insns / 3704 bytes, and the draft's stack frame is about 0xF8 short of the target (-0x2A8). Needs a full stack-layout pass (math_mtx4Identity and func_802CF148 output structs) before any control-flow tuning, so too large for a single pass. Next step: pin the 0x2A8 frame with explicit sp-named local arrays for the matrices (sp224, sp1E4, sp1A4, sp164, sp78) and check the call-result slots near 0x2AC, 0x268, 0x264, 0x70, 0x5F, 0x5E against the target's sw/sb offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -65558,15 +65514,6 @@
   "score_after": 2040
  },
  {
-  "function": "func_802F1878",
-  "text": "Best 150 at 3584cf17422449be9ec0; only diff is the switch on M2C_FIELD(arg0,u8*,0x1CA): target is sltiu 4 with a 4-entry table at D_80344398 (1A34,1C2C,1E2C,2034), default for index>=4. Candidate has `case 0..3` plus `case 4: default:` and emits sltiu 5 with a spurious 5th table entry (0x2F223C) that displaces the float at 0x3FECCCCC. Judged this claim: try_local_repairs (3 trials: temp renames, u32 temp_a2, extra typedef) all stayed at 150. Earlier claim tried case 4+5, default-only. Next step: the table must have range 0..3 with 5+ labels; a case 4 body must be the default path. Try a dummy label outside the table range, e.g. `case 0x7FFF: break;`, is probably too wide. More promising: put the case 4 body only under `default:` and add dummy labels in the 0..3 span by splitting arms into `case 0: case 1:` etc. only if IDO still keeps the table. Next step: test `switch(x){case 0: ... case 1: ... case 2: ... case 3: ... default: <case4 body>}` with 5 labels by using `case 0: case 0x0:`-style duplicates is illegal, so instead test whether a `default:` body that is fully duplicated under an explicit `case 4:` plus `default: break;` still gives sltiu 4 (probably not).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877817.5930471,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
- },
- {
   "function": "func_802BAE3C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (low effort budget). 926 instructions, frame about 0xF8 short (target -0x2A8, ra 0x34, s2 0x30, s1 0x2C, s0 0x28; ours 0x100 too low). Candidate is raw m2c with goto labels (block_14, block_27, block_34, loop_19), `{ long long phantom_wide = sp2A4; }`, a `__repair_pin_0` local and several M2C_FIELD(M2C_FIELD(...)) double-deref chains that need plain struct access. Next step: derive the frame first by declaring the big local arrays/structs (sp224/sp1E4/sp1A4/sp164 are 4x4 mtx matrices, 0x40 each) in the target's order, then fix the goto structure into if/else before touching register choices.",
   "by": "api-claude-haiku-5-5-20",
@@ -67707,14 +67654,6 @@
   "score_after": 35397
  },
  {
-  "function": "func_802F1878",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best 150 at 3584cf17422449be9ec0. No new compile this claim (low effort budget). The only known diff is the switch on M2C_FIELD(arg0,u8*,0x1CA): the target has sltiu 4 with a 4-entry table (1A34,1C2C,1E2C,2034) and default for index>=4. The candidate emits sltiu 5 with a spurious 5th entry because `case 4: default:` merges the default into the range. Earlier tries (15 local repairs, 5 explicit patches) did not change this. Next step: try a switch with cases 0..3 and a separate `default:` body that duplicates the case-4 statements, or put the default body first, so that the compiler's bounds check becomes sltiu 4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796958113.2733572,
-  "score_before": 150,
-  "score_after": 150
- },
- {
   "function": "func_802EB44C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 61 at 524bf9f090f2e023703d. No new compile this claim (low effort budget). The switch bodies and calls match; the remaining gap is stack layout: the target has sp48 at sp+0x48 with frame 0x58, the candidate has sp48 at 0x54. Earlier attempts (local repairs: explicit_loop_backedge, signedness, declaration_order, callee_parameter_width, unsigned_switch, float_zero_local; sp48 declared as M2C_UNK, s32[3..7], u8[8], u8[12]) left it at 61 or worse. The ido-5.3 variant scores 26 (not rechecked). Next step: try the ido-5.3 profile on the saved best with try_compiler, then tune the sp48 and temp declarations for the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -68178,15 +68117,6 @@
   "score_after": 35397
  },
  {
-  "function": "func_802F1878",
-  "text": "Best stays 150 at rev 3584cf17422449be9ec0. Tried dropping 'case 4:' (leaving only 'default:'): worse, 3855, because the switch then compiles to a beq chain with no jump table. The target uses a 4-entry jump table (sltiu $at,$t0,4; table at D_80344398 with 1A34,1C2C,1E2C,2034) and falls to the default block for index >= 4. Next step: keep 'case 4: default:' and find a form that yields sltiu 4 instead of 5, e.g. a 4-case switch (0..3) with a separate default body that repeats the case-4 code, or move the default body into a shared helper. Do not remove the case 4 label.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796959417.583541,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
- },
- {
   "function": "func_802EB44C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort budget; no compile this claim. Saved best 61 at rev 524bf9f090f2e023703d. Switch bodies and calls match; the remaining diff is stack layout only: the target has sp48 at sp+0x48 with frame 0x58, the candidate has it at 0x54. Earlier local repairs (explicit_loop_backedge, signedness, declaration_order) and the sp48 types (u8[8], array of 3-8) did not fix it. Next step: at the saved best, add one 4-byte padding local ahead of sp48 (or raise sp48 to a 2-word array with the second word unused) and compare the frame size with get_assembly(focus=\"mismatch:1\").",
   "by": "api-claude-haiku-5-5-20",
@@ -68457,14 +68387,6 @@
   "created_at": 1796960499.77426,
   "score_before": 35397,
   "score_after": 35397
- },
- {
-  "function": "func_802F1878",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile on this claim (low effort budget). Best stays 150 at rev 3584cf17422449be9ec0. Only known diff is the switch on M2C_FIELD(arg0,u8*,0x1CA): target has sltiu $at,$t0,4 with a 4-entry jump table (1A34,1C2C,1E2C,2034) and the default block for index>=4. 'case 4: default:' gives sltiu 5 with a spurious 5th entry; plain 'default:' (no case 4) gives a beq chain (3855). Next step: keep the 0..3 cases and a separate default body, and try adding one dummy label that IDO folds away (e.g. a case whose body is the same default code placed before default:) so that the label count reaches the table threshold while the range stays 4; or compile the default body as a shared label reached by goto from default. Do not spend more than a few compiles on the switch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796960514.640976,
-  "score_before": 150,
-  "score_after": 150
  },
  {
   "function": "func_802EB44C",
@@ -74012,14 +73934,6 @@
   "created_at": 1797014031.492089,
   "score_before": 40775,
   "score_after": 40775
- },
- {
-  "function": "func_802F1878",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Best remains 150 at rev 3584cf17422449be9ec0; the open diff is the switch on M2C_FIELD(arg0,u8*,0x1CA). The target uses sltiu $at,$t0,4 with a 4-entry jump table (1A34,1C2C,1E2C,2034) and default for index>=4. 'case 4: default:' gives sltiu 5 with a spurious 5th entry; dropping case 4 gives a beq chain (3855). Next step: keep 'case 4: default:' and test whether the spurious fifth table entry can be removed by making case 4 share the default body without a separate case label (e.g. `default:` with cases 0..3 only, plus a dummy case that the compiler folds), or by reordering the case bodies so the 4th table slot is the default.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014042.649577,
-  "score_before": 150,
-  "score_after": 150
  },
  {
   "function": "func_802BAE3C",
@@ -80353,15 +80267,6 @@
   "score_after": 23440
  },
  {
-  "function": "func_802F1878",
-  "text": "Tried removing the `case 4:` label so the switch is `default:` only (rev 744cf3b745d79ca69c36): score 3855, worse than saved best 150. IDO then emits a beq chain instead of a jump table, so the 4-case-plus-default shape is wrong. The saved best (rev 3584cf17422449be9ec0, score 150) has `case 4: default:`, which gives sltiu 5 instead of the target's sltiu 4. Untested next step: keep the 4 numbered cases 0..3 and move the default body into a single shared tail (e.g. after the switch with a flag), so the switch has exactly 4 labels and no default; check whether IDO then emits sltiu $at,$t0,4 with the jump table at D_80344398.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034517.801308,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
- },
- {
   "function": "func_802BAE3C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The candidate is raw m2c and not usable as-is: goto labels into the middle of if-blocks (block_14, block_27, block_34, loop_19), `{ long long phantom_wide = sp2A4; }` and `__repair_pin_0` hacks, `/*__repair_loop_weight*/` do-while noise, and M2C_FIELD(M2C_FIELD(...)) chains with a pointer-to-pointer type on arg0+0x220. Frame is about 0xF8 short (target -0x2A8). Next step: rewrite arg0 as a struct, remove the goto/phantom hacks, then compile and check the frame size first.",
   "by": "api-claude-haiku-5-5-20",
@@ -83895,15 +83800,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cbb3f74f60230f34b72c0149e114c61a67df1ce0f673a172b932eb5522d157e3"
  },
  {
-  "function": "func_802F1878",
-  "text": "Not attempted this session (low effort budget); released so the claim is not held. Saved best rev 3584cf17422449be9ec0 (score 150) is near-match: the open diff is the switch on M2C_FIELD(arg0,u8*,0x1CA). Target uses sltiu 4 with a 4-entry jump table and default for index>=4; `case 4: default:` gives sltiu 5. Next step: try 4 numbered cases plus a `default:` that is distinct from case 3 only via a dummy statement, or a `if (idx < 4) switch` wrapper, and check the jump table entries.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042200.589108,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
- },
- {
   "function": "func_802BAE3C",
   "text": "Not attempted this session (low effort budget); released so the claim is not held. Saved candidate is raw m2c with goto labels into if-blocks (block_14, block_27, block_34, loop_19), a `{ long long phantom_wide = sp2A4; }` hack, `__repair_pin_0`, `/*__repair_loop_weight*/` do-while noise and M2C_FIELD(M2C_FIELD(...)) chains. Frame is about 0xF8 short of target (-0x2A8). Next step: strip the hacks and gotos into structured if/else, then fix frame size via local declarations before touching the stack offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -84823,14 +84719,6 @@
   "created_at": 1797043684.7428238,
   "score_before": 23440,
   "score_after": 23440
- },
- {
-  "function": "func_802F1878",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Checked the saved best (rev 3584cf17422449be9ec0, score 150). The only remaining row is the switch bound: target `sltiu $at,$t0,4` after lbu of 0x1CA, candidate `sltiu 5` from `case 4: default:`. Analysis: the target's four table entries are cases 0..3, and the default body is a separate copy (the bodies of case 3 and default are textually identical in the candidate, which suggests the original has 4 labels plus a separate default). Removing `case 4:` alone (rev 744cf3b745d79ca69c36) gives a beq chain (score 3855), so a 4-label table needs another trigger. No dummy label can be added without a 5th in-range value. Not tested: a `goto` from default into a copy of the case-3 body, or a temp-declaration order change that shifts IDO's table size decision. Next step: test whether IDO emits sltiu 4 for `switch` with `case 0..3` plus `default` whose body is a copy of case 3 (not a shared label), and compare the jump-table thresholds with compiler_experiments.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043717.709176,
-  "score_before": 150,
-  "score_after": 150
  },
  {
   "function": "func_8022FCDC",
@@ -99692,5 +99580,117 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
+ },
+ {
+  "function": "func_802F1878",
+  "text": "Not matched. Best remains saved 3855 (rev ed741bcb36a43289f8d5). Target dispatches switch(temp_t0 = lbu 0x1CA) with `sltiu $at,$t0,4; beqz $at,<tail>; sll; lui D_80344398; jr` = a 4-entry jump table with no default body; the out-of-range branch goes to the shared tail (.L802F223C, the func_802344F4 0xC block). Removing the default block (rev f89d803026c00be04e4d) made it worse (16280): candidate still compiles the 4-case switch as a beq chain, so the 4-case-no-default form does not produce the jump table. Next step: try the 4 cases plus a shaped tail (default: goto-less empty break) or a 5th dummy case only if sltiu immediate still reads 4; the sltiu immediate fixes entry count at 4, so the table likely needs a non-case default that merges into the tail.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796660213.2605639,
+  "score_before": 3855,
+  "score_after": 3855,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
+ },
+ {
+  "function": "func_802F1878",
+  "text": "Not matched (best 150, rev 3584cf17422449be9ec0). Target switch: sltiu $at,$t0,4 over lbu 0x1CA, jump table D_80344398 has exactly 4 entries (1A34,1C2C,1E2C,2034), out-of-range branches straight to the post-switch call block. Current C has 5 table entries (case 4: default body) -> sltiu 5 mismatch. Tried: (a) deleting the case-4/default body entirely (rev a7a9870f789c3391d77a) -> IDO emits a beq-chain (16280, 784 insns), no jump table; (b) adding empty `default: break;` after 4 cases (rev fbeef5ce0fecf99d1f64) -> identical 16280. Conclusion: with exactly 4 case labels IDO does not emit the jump table; the target needs a 4-slot table with an extra non-table label. Next step: find a source shape giving range 0..3 with table + tail (e.g. duplicate/dummy labels that don't add table slots, or a switch on a differently-typed temp), or accept as a compiler-shape blocker. Do not reuse the 16280 candidates.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797955.533238,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
+ },
+ {
+  "function": "func_802F1878",
+  "text": "Best 150 (99.8%) at revision 3584cf17422449be9ec0. Only remaining diff: `sltiu $at,$t0,4` in target vs `5` here. Cause: the ROM jump table D_80344398 has exactly 4 entries (1A34,1C2C,1E2C,2034); the 5th word in the candidate's table (1 extra entry 0x80 2f 22 3c) is spurious, and the bytes after the table are a float (3FECCCCC). Tried: `case 4: default:` -> `default:` gives a beq-chain (score 3855); `case 4:\\n default:` no change. Next step: find a switch shape with 4 table entries that still emits a jump table, e.g. case 0..3 with a default that is not a fifth label (try a non-constant case-free dispatch, or put the default body after the switch with `if (x < 4) switch(x)` only if IDO keeps the table), and check that the D_80344398 data symbol in the table does not get a 5th entry. Do not spend many compiles here: the only diff is the sltiu immediate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822843.357195,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
+ },
+ {
+  "function": "func_802F1878",
+  "text": "Best 150 at revision 3584cf17422449be9ec0 (99.8%). Only remaining diff: target `sltiu $at,$t0,4` vs candidate `sltiu 5` on the switch on M2C_FIELD(arg0,u8*,0x1CA). ROM jump table D_80344398 has exactly 4 entries (1A34,1C2C,1E2C,2034); candidate's table has a spurious 5th entry. Tried this claim (judged): `case 4: case 5:` (score 160, table 5 entries still plus data mismatch); `default:` in place of `case 4: default:` (3855, beq-chain); `case 3: default:` rejected (duplicate default). Previous agents: deleting case 4 body gives beq-chain. Next step: find a switch shape with 4 jump-table entries and an out-of-range branch to the post-switch block, e.g. cases 0..3 where the default is a bare `break` placed AFTER the switch, or where the 4th case is the post-switch fallthrough; judge with compile_patch on the switch only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850134.057447,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
+ },
+ {
+  "function": "func_802F1878",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reviewed the saved best (score 150, rev 3584cf17422449be9ec0); no compile this claim. Only known diff: target switch on M2C_FIELD(arg0,u8*,0x1CA) has a 4-entry jump table with bounds `sltiu 4`, candidate emits 5 entries (sltiu 5) because `case 4: default:` merges default into the table range. Prior tries (case 4:+5:, default-only -> beq chain score 3855, dummy cases) did not fix it. Next step: write the out-of-range default as a separate block whose body duplicates the case-4 body (cases 0..3 table, default separate), or find a label arrangement giving exactly 4 table entries with the default outside the range; compare with compile_patch on the switch only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866812.940323,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "func_802F1878",
+  "text": "Best 150 at 3584cf17422449be9ec0; only diff is the switch on M2C_FIELD(arg0,u8*,0x1CA): target is sltiu 4 with a 4-entry table at D_80344398 (1A34,1C2C,1E2C,2034), default for index>=4. Candidate has `case 0..3` plus `case 4: default:` and emits sltiu 5 with a spurious 5th table entry (0x2F223C) that displaces the float at 0x3FECCCCC. Judged this claim: try_local_repairs (3 trials: temp renames, u32 temp_a2, extra typedef) all stayed at 150. Earlier claim tried case 4+5, default-only. Next step: the table must have range 0..3 with 5+ labels; a case 4 body must be the default path. Try a dummy label outside the table range, e.g. `case 0x7FFF: break;`, is probably too wide. More promising: put the case 4 body only under `default:` and add dummy labels in the 0..3 span by splitting arms into `case 0: case 1:` etc. only if IDO still keeps the table. Next step: test `switch(x){case 0: ... case 1: ... case 2: ... case 3: ... default: <case4 body>}` with 5 labels by using `case 0: case 0x0:`-style duplicates is illegal, so instead test whether a `default:` body that is fully duplicated under an explicit `case 4:` plus `default: break;` still gives sltiu 4 (probably not).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877817.5930471,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
+ },
+ {
+  "function": "func_802F1878",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best 150 at 3584cf17422449be9ec0. No new compile this claim (low effort budget). The only known diff is the switch on M2C_FIELD(arg0,u8*,0x1CA): the target has sltiu 4 with a 4-entry table (1A34,1C2C,1E2C,2034) and default for index>=4. The candidate emits sltiu 5 with a spurious 5th entry because `case 4: default:` merges the default into the range. Earlier tries (15 local repairs, 5 explicit patches) did not change this. Next step: try a switch with cases 0..3 and a separate `default:` body that duplicates the case-4 statements, or put the default body first, so that the compiler's bounds check becomes sltiu 4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796958113.2733572,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "func_802F1878",
+  "text": "Best stays 150 at rev 3584cf17422449be9ec0. Tried dropping 'case 4:' (leaving only 'default:'): worse, 3855, because the switch then compiles to a beq chain with no jump table. The target uses a 4-entry jump table (sltiu $at,$t0,4; table at D_80344398 with 1A34,1C2C,1E2C,2034) and falls to the default block for index >= 4. Next step: keep 'case 4: default:' and find a form that yields sltiu 4 instead of 5, e.g. a 4-case switch (0..3) with a separate default body that repeats the case-4 code, or move the default body into a shared helper. Do not remove the case 4 label.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796959417.583541,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
+ },
+ {
+  "function": "func_802F1878",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile on this claim (low effort budget). Best stays 150 at rev 3584cf17422449be9ec0. Only known diff is the switch on M2C_FIELD(arg0,u8*,0x1CA): target has sltiu $at,$t0,4 with a 4-entry jump table (1A34,1C2C,1E2C,2034) and the default block for index>=4. 'case 4: default:' gives sltiu 5 with a spurious 5th entry; plain 'default:' (no case 4) gives a beq chain (3855). Next step: keep the 0..3 cases and a separate default body, and try adding one dummy label that IDO folds away (e.g. a case whose body is the same default code placed before default:) so that the label count reaches the table threshold while the range stays 4; or compile the default body as a shared label reached by goto from default. Do not spend more than a few compiles on the switch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796960514.640976,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "func_802F1878",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Best remains 150 at rev 3584cf17422449be9ec0; the open diff is the switch on M2C_FIELD(arg0,u8*,0x1CA). The target uses sltiu $at,$t0,4 with a 4-entry jump table (1A34,1C2C,1E2C,2034) and default for index>=4. 'case 4: default:' gives sltiu 5 with a spurious 5th entry; dropping case 4 gives a beq chain (3855). Next step: keep 'case 4: default:' and test whether the spurious fifth table entry can be removed by making case 4 share the default body without a separate case label (e.g. `default:` with cases 0..3 only, plus a dummy case that the compiler folds), or by reordering the case bodies so the 4th table slot is the default.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014042.649577,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "func_802F1878",
+  "text": "Tried removing the `case 4:` label so the switch is `default:` only (rev 744cf3b745d79ca69c36): score 3855, worse than saved best 150. IDO then emits a beq chain instead of a jump table, so the 4-case-plus-default shape is wrong. The saved best (rev 3584cf17422449be9ec0, score 150) has `case 4: default:`, which gives sltiu 5 instead of the target's sltiu 4. Untested next step: keep the 4 numbered cases 0..3 and move the default body into a single shared tail (e.g. after the switch with a flag), so the switch has exactly 4 labels and no default; check whether IDO then emits sltiu $at,$t0,4 with the jump table at D_80344398.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034517.801308,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
+ },
+ {
+  "function": "func_802F1878",
+  "text": "Not attempted this session (low effort budget); released so the claim is not held. Saved best rev 3584cf17422449be9ec0 (score 150) is near-match: the open diff is the switch on M2C_FIELD(arg0,u8*,0x1CA). Target uses sltiu 4 with a 4-entry jump table and default for index>=4; `case 4: default:` gives sltiu 5. Next step: try 4 numbered cases plus a `default:` that is distinct from case 3 only via a dummy statement, or a `if (idx < 4) switch` wrapper, and check the jump table entries.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042200.589108,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
+ },
+ {
+  "function": "func_802F1878",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Checked the saved best (rev 3584cf17422449be9ec0, score 150). The only remaining row is the switch bound: target `sltiu $at,$t0,4` after lbu of 0x1CA, candidate `sltiu 5` from `case 4: default:`. Analysis: the target's four table entries are cases 0..3, and the default body is a separate copy (the bodies of case 3 and default are textually identical in the candidate, which suggests the original has 4 labels plus a separate default). Removing `case 4:` alone (rev 744cf3b745d79ca69c36) gives a beq chain (score 3855), so a 4-label table needs another trigger. No dummy label can be added without a 5th in-range value. Not tested: a `goto` from default into a copy of the case-3 body, or a temp-declaration order change that shifts IDO's table size decision. Next step: test whether IDO emits sltiu 4 for `switch` with `case 0..3` plus `default` whose body is a copy of case 3 (not a shared label), and compare the jump-table thresholds with compiler_experiments.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043717.709176,
+  "score_before": 150,
+  "score_after": 150
  }
 ]
