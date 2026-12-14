@@ -8560,15 +8560,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444d58c07f9d044bfc41e8e0ada0e00a6b862098727af7ef143f99571893af79"
  },
  {
-  "function": "func_802B1884",
-  "text": "Best 464 (rev ba94806fa8de3a003728, 95%). Clean C with u8* args, sp54/sp50/sp48.. locals, f32 casts for func_802151B8 args. Remaining: target stores sp54=0 in the jal delay slot (`sw $zero,0x54($sp)` after `jal func_80308728`), before `sw $v0,0x50`; mine does the store later. Also register numbering shifted by one (t0/t1 vs v0/t1) on the D_8032AA80 test, so v1 is probably not a separate local in the original; the value sp54 is read back as `lw $v1,0x54($sp)` after func_802141C8. Tried: volatile sp54 (1394), sp54=0 moved after the call (464, no change), v1=0 init (no change). Next step: try declaring the result as `ret` read from sp54 directly (use sp54 as the variable for func_802141C8's return: `sp54 = func_802141C8(...)`) with `if (sp54 > 0) v1 = 5` and v1 initialised from sp54 right after the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796643105.762547,
-  "score_before": 2293,
-  "score_after": 464,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
- },
- {
   "function": "func_8029DBB0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 26; 32 differing rows (26 register, 4 reordered, 2 inserted; advisory).\nTarget: mtc1 $zero, $f8\nCandidate: mtc1 $zero, $f16\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = bc1fl .L138\nr T: mtc1 $zero, $f8 | C: mtc1 $zero, $f16\n  = mtc1 $zero, $f6\n  = lui $at, 0x3f80\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 225 at revision 2cd8892b66f120fdf648. Fixed so far: frame 0x88 via `f32 sp40[12]` (matrix, 0x38 base), `f32 sp70[6]`->sp70[4] + `f32 padC[2]` declared before `f32 sp28`; call func_802D0154(&sp40, 0.0f, 0x7A) (unset_f0 was wrong). Remaining: (1) target's arg1 to func_802D0154 is the return value of func_8031823C (float in $fv0, `mfc1 $a1,$fv0` after the jal), so prototype should be `f32 func_8031823C(void*)` and pass that value; a combined patch attempt gave 550 (not yet isolated, indent-sensitive). (2) 1.0f constant lands in $f12 vs target $f14 (var_fa0 regalloc). Next step: isolate the func_8031823C return-value assignment with correct indentation (4 spaces in the body).",
   "by": "api-claude-haiku-5-5-20",
@@ -19393,15 +19384,6 @@
   "score_after": 380
  },
  {
-  "function": "func_802B1884",
-  "text": "Not matched. Best measured 96 (rev 3d0fe998b59835c8dc22, variant 6: param sp50 + u8 *arg0 local, ret/sp4C layout), but that has the arg0 spill at 0x50 instead of 0x58, so stack is wrong. The 97 version (rev 03796b4ae075e0a79fc1: u8 *arg0 param, locals declared v1,sp50,sp4C,sp48,sp44,sp40,ret in that order, sp54 removed) has all stack offsets right (sp40..sp50 and v1 at 0x54 matched); remaining diff is only register numbering: target uses v0 for the D_8032AA80 flag (lui/lbu v0), arg0 reload into t1, 0x7168 into t2, and addiu temps t3..t7 where ours are t4..t9 (one extra live temp earlier). Tried: sp4C placement variants and 4 local repair families (2 no change, 6 gives 96 but breaks stack). Next step: on rev 03796b4ae075e0a79fc1, find what occupies v0/extra temp before the D_8032AA80 test (try making ret assignment a separate statement or moving the sp4C=ret store into the same if-block as in target lw/sw order), keeping the declaration order that yields the 0x40..0x54 stack layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693779.813895,
-  "score_before": 100,
-  "score_after": 96,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
- },
- {
   "function": "func_8029DBB0",
   "text": "Not matched. Best valid candidate rev 9419a445470d623aa3f8 (score 1025): the whole stack frame now matches (frame 0x88, sp80 at 0x80, arrays sp70/sp40 at 0x70/0x40, sp3C/38/34 at 0x3C/38/34, sp28 at 0x28). Layout that worked: locals declared in this order: s32 pad0; void *sp80; f32 sp70[4]; f32 sp40[12]; f32 sp3C; f32 sp38; f32 sp34; s32 pad1[2]; f32 sp28; f32 padC[1]; f32 fv; f32 var; (declaration order = address order, top first). Remaining diffs: (1) register: target puts 1.0f constant in $f14 (mtc1 $at,$f14), ours $f12; the var/sp28 chain is then shifted accordingly. (2) The 0.0f arguments: target passes 0.0f to func_802D0154 and func_8022A0D0 via `mtc1 $zero,$fv0` then `mfc1 $a1,$fv0` (float zero in an f-reg, moved to integer arg reg), ours emits `addiu $a1,$zero,0`. Tried: replacing 0.0f arg with the sp28 variable (wrong semantics, diagnostic only). Next step: find a C form that makes IDO load 0.0f into an f-reg before mfc1 for the a1/a3 args of func_8022A0D0 (maybe callee prototypes as s32 with float bit-pattern args, since -15.0f is passed as lui 0xC1700000 integer, suggesting callees take s32 params for those slots).",
   "by": "api-claude-haiku-5-5-20",
@@ -23388,14 +23370,6 @@
   "score_after": 380
  },
  {
-  "function": "func_802B1884",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). Best measured 96 at rev 3d0fe998b59835c8dc22 (stack offset wrong: arg0 spill at 0x50, target 0x58). The 97 version rev 03796b4ae075e0a79fc1 has the stack offsets right. Remaining diff from the earlier handoff: target stores sp54=0 in the jal delay slot after func_80308728 before sw $v0,0x50; and the v0/t0/t1 register numbering on the D_8032AA80 test. Next step: start from rev 03796b4ae075e0a79fc1 and move the sp54 zero store into the call's delay slot position (e.g. a local initialised right after the call).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770110.037326,
-  "score_before": 96,
-  "score_after": 96
- },
- {
   "function": "func_802B1DE8",
   "text": "Not matched. Best measured remains 354 at rev cb000d0b4ea2bee421fc (pad removed). Tried changing func_803096D8's first param to f32 (rev dafabe3ea7634be159a1): the target loads 0x447A0000 via `lui $at; mtc1 $at,$f12` (integer bit pattern moved to FPU), so a plain f32 param gives 719 (worse). Passing 1000.0f gives lwc1 from a pool instead, also wrong. Target needs an int-to-float bit move (union/bitcast-style) for that arg. Frame: target 0x30 (ra 0x1C, s0 0x18, sp24 0x24), ours 0x48/0x38; no local-size tweak fixed it. Next step: find a bit-cast form that IDO compiles to lui+mtc1 for the func_803096D8 first argument, then re-check frame with sp24 spill at 0x24.",
   "by": "api-claude-haiku-5-5-20",
@@ -27045,15 +27019,6 @@
   "created_at": 1796785407.87227,
   "score_before": 380,
   "score_after": 380
- },
- {
-  "function": "func_802B1884",
-  "text": "Not matched. Best 95 at rev 1f44af38d3d0fe0ebebd (signature func(u8 *arg0,u8 *arg1,u8 *arg2), locals v1,sp50,sp4C,sp48,sp44,sp40,ret; v1=0 after sp50 decl). Stack offsets now right; remaining diff is register-only: target loads D_8032AA80 into $v0 (lui/lbu $v0) and reloads arg0 into $t1, candidate uses $t1 for the global. Tried this session without gain: unused param, declaration reorder, do-while call wrapper, braces removal (all worse or equal), (s8*) cast on arg0 (worse), removing v1=0 init (worse), sp54 local (worse). Next step: try declaring a temp for D_8032AA80 (e.g. s32 g = D_8032AA80 before the first if) so the global occupies v0 and arg0 reload takes t1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796785451.03818,
-  "score_before": 94,
-  "score_after": 94,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
  },
  {
   "function": "func_8029DBB0",
@@ -41779,15 +41744,6 @@
   "score_before": 361,
   "score_after": 361,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
- },
- {
-  "function": "func_802B1884",
-  "text": "Best 95 at rev 1f44af38d3d0fe0ebebd (signature func(u8*arg0,u8*arg1,u8*arg2); locals v1, sp50, sp4C, sp48, sp44, sp40, ret; v1=0 after decl). Stack frame 0x58 correct now. Remaining diff is register-only: target loads D_8032AA80 into $v0 (lui/lbu $v0) and reloads arg0 into $t1 (lw $t1,0x58); ours puts the global in $t1 and the reload in $t2, and all later temps shift by one. Judged this session: unused extra f32 param (235), do-while wrapping of the call (1634), statement slide (460), base-sum local (610 with reorder), swapping the && operands (610); `(D_8032AA80 == 3)` parenthesised: no change. Next step: find what occupies $v0 in ours before the global load (likely the v1 slot or the sp4C result); try moving `if (sp4C > 0) v1 = 5;` into an if/else form or storing sp4C into a local declared after sp40 so v0 is free at the global load.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796831166.404864,
-  "score_before": 94,
-  "score_after": 94,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
  },
  {
   "function": "func_802B1A00",
@@ -78552,14 +78508,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444d58c07f9d044bfc41e8e0ada0e00a6b862098727af7ef143f99571893af79"
  },
  {
-  "function": "func_802B1884",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 94 (saved best rev c4f72b197f950fba8b9b). try_local_repairs (6 variants: unsigned v1, arg0 declaration order, sp48[2] array, nested guard, sp4C/v1 swap, late_zero constant) gave no gain: 94 equal, others 98-413. Remaining diff is register/stack-layout: target spills arg0 at 0x58($sp) and the global D_8032AA80 is loaded into $v0 while arg0 is reloaded into $t1; candidate uses the 0x50 slot and shifts temps by one. Next step: try a frame-size change (add a 0x8-byte pad local before sp50/sp4C) so the arg0 spill lands at 0x58, then re-check register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077055.4036312,
-  "score_before": 94,
-  "score_after": 94
- },
- {
   "function": "func_8029DBB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 200 (rev fa428cc93e09bc23672e) stays. No compile done this session (session budget reached). Target passes the bit pattern of temp_fv0 (f32 from func_802D2618) as the second arg of func_802D0154 via mfc1, not 0.0f. Writing *(s32*)&temp_fv0 gave 400 (extra store/reload). Next step: from saved best, pass the f32 temp directly as the second argument (or via the M2C_BITS-style reinterpret without a stack round trip) and compile once to see the register/stack diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -84081,15 +84029,6 @@
   "score_after": 661
  },
  {
-  "function": "func_802B1884",
-  "text": "Not matched; saved best 94 (rev c4f72b197f950fba8b9b) unchanged, rechecked this session at 94 (98.9% by metric). Remaining diff: stack layout (target spills arg0 at 0x58($sp), ours at 0x50) plus register order (target keeps global D_8032AA80 loaded into $v0 before reloading arg0 into $t1). Previous session's try_local_repairs gave no gain. Next step: try moving the arg0 cast/declaration so the spill slot shifts by 8 (e.g. declare sp40/ret before sp48..sp4C, or add an 8-byte dummy local), and keep the D_8032AA80 load in the first test.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087236.7971861,
-  "score_before": 94,
-  "score_after": 94,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
- },
- {
   "function": "func_8029DBB0",
   "text": "Not matched; saved best 200 (rev fa428cc93e09bc23672e) stays. Tried: (1) prototype `s32 func_802D0154(f32 *, f32, s32)`, same body: 1000. The 0.0f args became `addiu $a1,$zero,0` where target has `mfc1 $a1,$f0`; IDO folds float 0.0 to an integer zero when the param is f32 in an int slot. (2) Full rewrite without padC/unset_f0 locals: 1018, stack offsets shift by 4, worse. Target keeps 0.0f live in $f0 across the func_8031823C call (mtc1 $zero,$f0 near end; mfc1 $a1,$f0 at the calls to func_802D0154 and func_8022A0D0). Not reproduced. Next step: find a C form that keeps a float zero live in an FP register across func_8031823C while keeping the saved-best stack layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -84596,14 +84535,6 @@
   "score_before": 109,
   "score_after": 109,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d392b7e47377a13ab7e10ac72cf6e947cd2c384157bdd872874f97354dcf634b"
- },
- {
-  "function": "func_802B1884",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile this claim. Start from the saved best (rev c4f72b197f950fba8b9b, score 94) per the earlier handoff. Remaining diff is stack layout (arg0 spill at 0x58 vs ours 0x50) and register order around the D_8032AA80 load. Next step: try moving the arg0 declaration/cast after sp4C/sp48 locals, as the earlier handoff suggests.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088147.807903,
-  "score_before": 94,
-  "score_after": 94
  },
  {
   "function": "func_80220534",
@@ -100627,5 +100558,101 @@
   "created_at": 1797101461.1143732,
   "score_before": 87,
   "score_after": 52
+ },
+ {
+  "function": "func_802B1884",
+  "text": "Best 464 (rev ba94806fa8de3a003728, 95%). Clean C with u8* args, sp54/sp50/sp48.. locals, f32 casts for func_802151B8 args. Remaining: target stores sp54=0 in the jal delay slot (`sw $zero,0x54($sp)` after `jal func_80308728`), before `sw $v0,0x50`; mine does the store later. Also register numbering shifted by one (t0/t1 vs v0/t1) on the D_8032AA80 test, so v1 is probably not a separate local in the original; the value sp54 is read back as `lw $v1,0x54($sp)` after func_802141C8. Tried: volatile sp54 (1394), sp54=0 moved after the call (464, no change), v1=0 init (no change). Next step: try declaring the result as `ret` read from sp54 directly (use sp54 as the variable for func_802141C8's return: `sp54 = func_802141C8(...)`) with `if (sp54 > 0) v1 = 5` and v1 initialised from sp54 right after the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796643105.762547,
+  "score_before": 2293,
+  "score_after": 464,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
+ },
+ {
+  "function": "func_802B1884",
+  "text": "Not matched. Best measured 96 (rev 3d0fe998b59835c8dc22, variant 6: param sp50 + u8 *arg0 local, ret/sp4C layout), but that has the arg0 spill at 0x50 instead of 0x58, so stack is wrong. The 97 version (rev 03796b4ae075e0a79fc1: u8 *arg0 param, locals declared v1,sp50,sp4C,sp48,sp44,sp40,ret in that order, sp54 removed) has all stack offsets right (sp40..sp50 and v1 at 0x54 matched); remaining diff is only register numbering: target uses v0 for the D_8032AA80 flag (lui/lbu v0), arg0 reload into t1, 0x7168 into t2, and addiu temps t3..t7 where ours are t4..t9 (one extra live temp earlier). Tried: sp4C placement variants and 4 local repair families (2 no change, 6 gives 96 but breaks stack). Next step: on rev 03796b4ae075e0a79fc1, find what occupies v0/extra temp before the D_8032AA80 test (try making ret assignment a separate statement or moving the sp4C=ret store into the same if-block as in target lw/sw order), keeping the declaration order that yields the 0x40..0x54 stack layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693779.813895,
+  "score_before": 100,
+  "score_after": 96,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
+ },
+ {
+  "function": "func_802B1884",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). Best measured 96 at rev 3d0fe998b59835c8dc22 (stack offset wrong: arg0 spill at 0x50, target 0x58). The 97 version rev 03796b4ae075e0a79fc1 has the stack offsets right. Remaining diff from the earlier handoff: target stores sp54=0 in the jal delay slot after func_80308728 before sw $v0,0x50; and the v0/t0/t1 register numbering on the D_8032AA80 test. Next step: start from rev 03796b4ae075e0a79fc1 and move the sp54 zero store into the call's delay slot position (e.g. a local initialised right after the call).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770110.037326,
+  "score_before": 96,
+  "score_after": 96
+ },
+ {
+  "function": "func_802B1884",
+  "text": "Not matched. Best 95 at rev 1f44af38d3d0fe0ebebd (signature func(u8 *arg0,u8 *arg1,u8 *arg2), locals v1,sp50,sp4C,sp48,sp44,sp40,ret; v1=0 after sp50 decl). Stack offsets now right; remaining diff is register-only: target loads D_8032AA80 into $v0 (lui/lbu $v0) and reloads arg0 into $t1, candidate uses $t1 for the global. Tried this session without gain: unused param, declaration reorder, do-while call wrapper, braces removal (all worse or equal), (s8*) cast on arg0 (worse), removing v1=0 init (worse), sp54 local (worse). Next step: try declaring a temp for D_8032AA80 (e.g. s32 g = D_8032AA80 before the first if) so the global occupies v0 and arg0 reload takes t1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796785451.03818,
+  "score_before": 94,
+  "score_after": 94,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
+ },
+ {
+  "function": "func_802B1884",
+  "text": "Best 95 at rev 1f44af38d3d0fe0ebebd (signature func(u8*arg0,u8*arg1,u8*arg2); locals v1, sp50, sp4C, sp48, sp44, sp40, ret; v1=0 after decl). Stack frame 0x58 correct now. Remaining diff is register-only: target loads D_8032AA80 into $v0 (lui/lbu $v0) and reloads arg0 into $t1 (lw $t1,0x58); ours puts the global in $t1 and the reload in $t2, and all later temps shift by one. Judged this session: unused extra f32 param (235), do-while wrapping of the call (1634), statement slide (460), base-sum local (610 with reorder), swapping the && operands (610); `(D_8032AA80 == 3)` parenthesised: no change. Next step: find what occupies $v0 in ours before the global load (likely the v1 slot or the sp4C result); try moving `if (sp4C > 0) v1 = 5;` into an if/else form or storing sp4C into a local declared after sp40 so v0 is free at the global load.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831166.404864,
+  "score_before": 94,
+  "score_after": 94,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
+ },
+ {
+  "function": "func_802B1884",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 94 (saved best rev c4f72b197f950fba8b9b). try_local_repairs (6 variants: unsigned v1, arg0 declaration order, sp48[2] array, nested guard, sp4C/v1 swap, late_zero constant) gave no gain: 94 equal, others 98-413. Remaining diff is register/stack-layout: target spills arg0 at 0x58($sp) and the global D_8032AA80 is loaded into $v0 while arg0 is reloaded into $t1; candidate uses the 0x50 slot and shifts temps by one. Next step: try a frame-size change (add a 0x8-byte pad local before sp50/sp4C) so the arg0 spill lands at 0x58, then re-check register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077055.4036312,
+  "score_before": 94,
+  "score_after": 94
+ },
+ {
+  "function": "func_802B1884",
+  "text": "Not matched; saved best 94 (rev c4f72b197f950fba8b9b) unchanged, rechecked this session at 94 (98.9% by metric). Remaining diff: stack layout (target spills arg0 at 0x58($sp), ours at 0x50) plus register order (target keeps global D_8032AA80 loaded into $v0 before reloading arg0 into $t1). Previous session's try_local_repairs gave no gain. Next step: try moving the arg0 cast/declaration so the spill slot shifts by 8 (e.g. declare sp40/ret before sp48..sp4C, or add an 8-byte dummy local), and keep the D_8032AA80 load in the first test.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087236.7971861,
+  "score_before": 94,
+  "score_after": 94,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
+ },
+ {
+  "function": "func_802B1884",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile this claim. Start from the saved best (rev c4f72b197f950fba8b9b, score 94) per the earlier handoff. Remaining diff is stack layout (arg0 spill at 0x58 vs ours 0x50) and register order around the D_8032AA80 load. Next step: try moving the arg0 declaration/cast after sp4C/sp48 locals, as the earlier handoff suggests.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088147.807903,
+  "score_before": 94,
+  "score_after": 94
+ },
+ {
+  "function": "func_802B1884",
+  "text": "Not matched; best 94 kept. Tried `s32 pad;` added after `ret`: still 94, same stack offsets (arg0 at 0x50, sp50 result at 0x58, target has them swapped at 0x58/0x50). Moving `ret` to the top of the locals gives 132. Remaining: the arg0/sp50 spill slots are swapped relative to target, and the sp48/sp44/sp40 pointer block sits 8 bytes low. Next step: try a union or struct local for sp40..sp4C so the 4-byte temps are laid out in one block, or make arg0 a `u8 *` local declared after `sp40`. Run try_local_repairs (spill_normalization, stack_padding) on the 94 source before writing new structure.",
+  "by": "claude-haiku-60",
+  "created_at": 1797204544.520905,
+  "score_before": 94,
+  "score_after": 94,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
+ },
+ {
+  "function": "func_802B1884",
+  "text": "Not matched; saved best 94 (rev c4f72b197f950fba8b9b) kept. This session: moving ret up gives 132 (frame 0x50, arg0 spill at 0x38). Adding two s32 pads after ret gives frame 0x60 and score 132 (worse). Target frame is 0x58 with a0 spill at 0x58 and sp50 at 0x54/0x50. Next step: try a single pad with the 94 source and check the frame lands at 0x58, or restructure sp40..sp4C as one s32 array to get the 0x58 frame, then fix slots.",
+  "by": "claude-haiku-60",
+  "created_at": 1797204664.090593,
+  "score_before": 94,
+  "score_after": 94,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
+ },
+ {
+  "function": "func_802B1884",
+  "text": "Not matched. Saved best 94 (rev c4f72b197f950fba8b9b) kept. This session: (1) the work-packet candidate cb1e3f9b11af (sp[4] array) scored 413, with a0 spill at 0x50 vs target 0x58. (2) Reordering locals to sp40..sp4C, v1, arg0 (rev a17ae94b71f0) scored 132: frame 0x50 vs target 0x58, and the sp40..sp4C block is 4 bytes off. Target needs frame 0x58, a0 spill at 0x58, sp50 result at 0x54, and sp pointer block at 0x40..0x48 (addiu t9,sp,0x40 / t8,sp,0x44 / t7,sp,0x48 for the output pointers). Next step: starting from saved 94, add one extra 4-byte s32 local (or a 16-byte s32 array) that is never used in the code, placed so the frame becomes 0x58 without moving the sp4C..sp40 pointer block; compile once and check the a0 spill offset. Do not reuse the sp[4] array form (413) or the early-ret form (132).",
+  "by": "claude-haiku-61",
+  "created_at": 1797215421.838523,
+  "score_before": 94,
+  "score_after": 94,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a988da524b3072565a3ee96b5427e80c3f45de24dc476bb854413b1a0ac658f7"
  }
 ]
