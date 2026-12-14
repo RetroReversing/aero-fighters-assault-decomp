@@ -3737,14 +3737,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:733e8580e197c5d05a194a31f8f798cf462aac15adcdf1bc6640c2c37067f469"
  },
  {
-  "function": "func_8031C324",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session capacity reached). Inherited draft has undefined D_8034779C (declared extern f32 here, check the data type) and an `if (1)` wrapper that should be removed. Next step: compile a clean version of the 5 stores (0xC0 f32 0, 0xE8 s16 0, 0xEA s8 1, 0xCC f32 0 via temp_a0=arg0+4, 0xC4 f32 D_8034779C) then math_mtx4Identity(), and compare the frame/order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796590480.418695,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_8028DF68",
   "text": "Small-model attempt at func_8028DF68: 10 tries.\n  best 1 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 95 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 95 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 395 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 6530 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nNear-miss 1 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul kept as compiler trial 04d09626cdeceb4d5582 (not applied).\n9 judged tries. Best: scaled local, field read inside the product, own 95 / ido-5.3 1 (no rendered row differs). Tried: no scaled local (own 110), re-read field in stores (same), case label order (same), declaration orders (same), case 0 first (1000).",
   "by": "manual-49c358db8f1940e0",
@@ -16437,15 +16429,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:733e8580e197c5d05a194a31f8f798cf462aac15adcdf1bc6640c2c37067f469"
  },
  {
-  "function": "func_8031C324",
-  "text": "Not matched; saved best 400 (use get_candidate saved_best). Tried this session: flat stores without temp pointer (490); temp pointer temp_a0 = arg0+4 with stores at 0xCC/0xC4 from it (780, stores land at 0xD0/0xC8 so offsets are off by 4 relative to the target). Target order: swc1 f0 stores, then addiu a0,a0,4 before the 0xCC/0xC4 stores' offset window; the target's 0xc0 store is not in the same block. Next step: write the 0xC0 store through the temp pointer too (temp = arg0 + 4 before the 0xC0 store would need offset 0xBC), or keep flat stores and reorder so that the lui/lwc1 of D_8034779C sits before the 0xCC store; drop the `if (1)` wrapper, and declare D_8034779C as extern f32.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796673771.845206,
-  "score_before": 750,
-  "score_after": 490,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
- },
- {
   "function": "func_803030A8",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSession 2: score stays 80. Tried if/else form (else return 0) and a ret-variable form: same 80, beqz 0x40 vs ours 0x44 unchanged. Guard-goto (320) and early-return inversion (320) worse. Target puts the return-0 block after a 'b end' tail; ours is one instruction off in the true branch. Next step: try a version where the 0xFF/1 result is assigned to a s32 and the zero case is a separate trailing 'return 0' written after a volatile-free join, or check ido-5.3 with this source via try_compiler.",
   "by": "api-claude-haiku-5-5-20",
@@ -16910,15 +16893,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
- },
- {
-  "function": "func_8031C324",
-  "text": "Not matched; saved best 400 (use saved_best). Tried clean version (no if(1), D_8034779C declared f32 extern): score 780. Target has a stack frame (addiu sp,-0x18) and does `addiu a0,a0,4` before stores at 0xCC and 0xC4 relative to the new a0, so the stores hit arg0+0xD0 and arg0+0xC8 in our version. Fix: write the offsets from temp_a0 as 0xC8 and 0xC0 (i.e. target offsets are relative to arg0+4), and make the frame appear (needs a call before/around the stores, maybe a local). Next step: compile temp_a0 = arg0 + 4 with stores at 0xC8 (f32 0) and 0xC0 (f32 D_8034779C) and check whether the 0xC0/0xE8/0xEA stores in front keep an 0x18 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675488.005057,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
  },
  {
   "function": "func_8030DC9C",
@@ -17527,15 +17501,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
- },
- {
-  "function": "func_8031C324",
-  "text": "Not matched. Best kept is saved 400 (not this session's 415). Target: mtc1 zero,f0; swc1 f0,0xC0(a0) [before any adjust]; lui at/lwc1 f4 D_8034779C; addiu t6,zero,1; sh E8; sb EA; addiu a0,a0,4; swc1 f0,0xCC(a0); jal math_mtx4Identity; swc1 f4,0xC4(a0). Problem: IDO folds the `arg0 + 4` adjust into the store offsets (or moves the C0 store after it), so the addiu never appears as a real instruction. Tried: f loaded first (565, adjust folded to 0xBC); temp_a0 = arg0+4 with stores at 0xCC/0xC4 (805); f loaded after the C0 store with temp pointer (415; now the adjust is folded: stores at 0xD0/0xC8 and no addiu). Next step: find a source shape where the addiu a0 is a real instruction after the sb, e.g. make the adjusted pointer escape (pass it through a volatile or a struct member copy), or check whether the original takes &arg0->sub (a struct field at +4) that IDO keeps as a live pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677367.453768,
-  "score_before": 490,
-  "score_after": 415,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
  },
  {
   "function": "func_8030DC9C",
@@ -25795,15 +25760,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
  },
  {
-  "function": "func_8031C324",
-  "text": "Best 25 at revision 84ba22c02a2ab8cf80f7 (98.5%). Source: `f32 temp_f4; *(f32*)(arg0+0xC0)=0.0f; temp_f4=D_8034779C; *(s16*)(arg0+0xE8)=0; *(s8*)(arg0+0xEA)=1; arg0=(u8*)arg0+4; *(f32*)(arg0+0xCC)=0.0f; *(f32*)(arg0+0xC4)=temp_f4; math_mtx4Identity();`. Structure, stack frame and offsets now match. Only remaining diff: float register allocation. Target: zero in $f0, loaded D_8034779C in $f4; ours: zero in $f2, load in $f0. Tried (all 25 or worse): load before C0 store (565); extra unused f32 temp_f6 (25); extra f32 temp_f0 = 0.0f (25); extra 0xD0 store (125); do-while/temp pointer/zero-local-repair variants (25-750). Next step: find a way to make the float zero constant allocate to $f0 and the loaded value to $f4 (e.g. declare temp_f4 as a `f32` local initialised from D_8034779C at top with zero stores in a separate later block, or try compiler_experiments with a different float-literal staging).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796771983.863384,
-  "score_before": 415,
-  "score_after": 25,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
- },
- {
   "function": "func_803030A8",
   "text": "Best stays 80 (rev 70ecd9e3e0c8d145e682 / 41ef69a3962a527eace3, same source). Target true-branch is 11 insns: lw a0; lw v0,0(a0); lwc1 ft1; lwc1 ft0; addiu v0,0xFF (BEFORE compare); c.lt.s; nop; bc1f .tail; nop; b .tail; addiu v0,1. So the 0xFF is in $v0 and bc1f jumps straight to the epilogue. Ours (ret var, s32) puts 0xFF in $v1 and adds `move $v0,$v1` (true branch 12 insns, beqz 0x44 vs 0x40, 425). Tried this session: ret=0xFF before temp load (80/425), `return 1` in branch with `return ret` (425), `return ret & 0xFF` (425), u8/s8 ret (80 or 220), s32 ret decl order (80). Next step: get the `return 0xFF` value into $v0 before the c.lt.s without the move: e.g. a ternary-style `return (cond) ? 1 : 0xFF;` inside the nested if, or write the 0xFF as a constant in a second return path such that the bc1f jumps directly to the epilogue.",
   "by": "api-claude-haiku-5-5-20",
@@ -26303,14 +26259,6 @@
   "score_after": 20
  },
  {
-  "function": "func_8031C324",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best stays 25 (rev 84ba22c02a2ab8cf80f7). Only remaining diff is float register allocation: target keeps zero in $f0 and loads D_8034779C into $f4 before the stores. Next step: try declaring a zero f32 local (f32 z = 0.0f) and storing it at 0xC0 and 0xCC, so the zero and the loaded constant get distinct float registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774357.083821,
-  "score_before": 25,
-  "score_after": 25
- },
- {
   "function": "func_80309CC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best stays 685 (rev d82d6cb701e09e23420f). Target loop: t2 starts at D_80100002 with lui/addiu inside the loop, sh -2(t2) after the bump, sltu against 0x80125800; t0 starts 0x800DA800 and bumps by 2. Next step: write the loop with the bump of t2 as an explicit pointer local declared after the t0 pointer, and compare the lui/addiu placement with the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -26780,15 +26728,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
- },
- {
-  "function": "func_8031C324",
-  "text": "Not matched; best stays 25 (rev 84ba22c02a2ab8cf80f7). Only diff: float regs. Target zero in $f0 (mtc1 $zero,$f0), loaded D_8034779C in $f4 (lwc1 ft0 before sh/sb). Ours zeroes into $f2. Tried this session: f32 zero local declared before temp (25); moving temp load to top (565); shared zero local used for both stores (565); wrapping into Field_f32 struct views (25); temp_f4 inline assign (765); void* arg0_in copy (415); try_local_repairs 6 families (best 25). Next step: the target's first f32 is the zero; try declaring temp_f4 as the first local and zero second, or `f32 temp = 0.0f` used in the first store only, to coax IDO into giving the zero the f0 return-class reg.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775371.863369,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
  },
  {
   "function": "func_80309CC8",
@@ -33924,15 +33863,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
  },
  {
-  "function": "func_8031C324",
-  "text": "Best stays 25 (rev 84ba22c02a2ab8cf80f7). Only diff is FP register allocation: target zeroes into $f0 (mtc1 $zero,$f0) and loads D_8034779C into $f4 before the sh/sb; ours zeroes into $f2. Judged this session: zero as separate local assigned after declaration (25); temp load moved before the zero store (565); (f32)0 casts on both zero stores (135); extra f32 temp_f0 = 0.0f local (25). Next step: try a try_local_repairs run on scratch_role_reuse/parameter_carriers, or write the zero into a local declared after temp_f4 with the load in its own statement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798792.542113,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
- },
- {
   "function": "func_803030A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best stays 80 at rev 70ecd9e3e0c8d145e682. Target true branch loads 0xFF into v0 before c.lt.s, so bc1f goes straight to the epilogue; ours puts 0xFF in v1 and adds a move. Next step: try the return value as s32 ret declared with ret = 0xFF before the float compare, and the true path as `ret = 1` inside the if, keeping the early-return structure from the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -34330,15 +34260,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
  },
  {
-  "function": "func_8031C324",
-  "text": "Still 25 (rev 84ba22c02a2ab8cf80f7). Only diff is FP register: target mtc1 $zero,$f0 (fv0) for the zeroed value stored at 0xC0 and 0xCC, lwc1 D_8034779C into $f4 (ft0) before the sh/sb; ours zero in $f2. This session: extra `f32 temp_f0 = 0.0f` local declared after temp_f4 (25, no change); temp load moved first (565); `0.0f + 0.0f` (135); arg0 cast form (25). Next step: try making the zeroed value come from a float-returning expression that IDO allocates to the return reg, e.g. a local `f32 zero` assigned from a call-free expression, or check whether reversing the two zero stores' source (store 0xCC first, then 0xC0) moves the zero into f0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799826.948838,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
- },
- {
   "function": "func_803030A8",
   "text": "Still 80 (rev 70ecd9e3e0c8d145e682). Target order: lwc1 ft1; lwc1 ft0; addiu v0,zero,0xFF (BEFORE c.lt.s); c.lt.s; nop; bc1f end (v0 stays 0xFF); nop; b end; addiu v0,1; .L: b end; or v0,zero,zero. Ours (80) computes 0xFF after the compare, so the 0xFF addiu is in the wrong slot and the beqz is 0x44 vs 0x40 offset. Tried this session: `s32 ret; ret=0xFF` after temp load before compare, ret=1 inside, return ret (425: the ret var lands in v1 and adds a move); u8 ret (80 variants, no change). Next step: find a source form where 0xFF is materialised into v0 before the float compare while keeping `return 1` in the true branch; e.g. compute `s32 r = (*(f32*)... < *(f32*)...) ? 1 : 0xFF` form, or put the 0xFF in a separate statement before the if inside the inner block with `return` on both paths.",
   "by": "api-claude-haiku-5-5-20",
@@ -34612,15 +34533,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
- },
- {
-  "function": "func_8031C324",
-  "text": "Still 25 at 84ba22c02a2ab8cf80f7; only diff is FP register: target `mtc1 $zero,$fv0` (f0) is the first instruction and that zero feeds both stores (0xC0, 0xCC); ours uses $f2. This session, all no better: `f32 temp_f0 = 0.0f` declared at top and used for the 0xC0 store (25); `temp_f0; temp_f0 = 0.0f;` before the store (25); the 0xCC store reusing temp_f0 failed to compile (out of scope in that variant). Next step: try a plain `f32 temp_f0 = 0.0f;` declared before `f32 temp_f4;` and used for BOTH stores in one candidate (compile_and_diff full source), since earlier variants did not change both stores at once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800771.278361,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
  },
  {
   "function": "func_8030DD50",
@@ -43473,14 +43385,6 @@
   "score_after": 20
  },
  {
-  "function": "func_8031C324",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 25 at rev 84ba22c02a2ab8cf80f7; only residual is FP register: target zeroes into $f0 (mtc1 $zero,$f0) and reuses it for both 0xC0 and 0xCC stores, while ours uses $f2. Several local variants judged no better (see prior notes). Next step: try a single f32 zero local declared as the first statement and used for both stores, or a call to math_mtx4Identity wrapped so the zero is live across it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796825634.0000582,
-  "score_before": 25,
-  "score_after": 25
- },
- {
   "function": "func_803030A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 80 at rev 70ecd9e3e0c8d145e682. Target puts 0xFF into v0 before c.lt.s, so bc1f goes straight to the epilogue; ours computes 0xFF after the compare and adds a move. Next step: s32 ret = 0xFF assigned before the float compare, with the true path setting ret = 1, judged against that revision.",
   "by": "api-claude-haiku-5-5-20",
@@ -45911,15 +45815,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
  },
  {
-  "function": "func_8031C324",
-  "text": "Best 25 (98.5%) at bed169eea69239e20dd4 (temp_fv0 = 0.0f used for both 0xC0 and 0xCC stores). Remaining diff is FP register only: target zero in $f0 and D_8034779C loaded into $f4; ours zero in $f2, load in $f0. Judged no better this session: temp_fv0 declared before temp_f4 (25); D load moved before zero (25); `temp_f4 = D + 0.0f` (25); `f32 temp_fv0 = 0.0f` at decl (25); inline `(temp_fv0 = 0.0f)` (25); zero-first order variants with D load before the zero (565, reorders instructions); single inline 0.0f stores (280+); struct-field rewrite (565+); local-repair families (stored_pair_slide, embedded_assign_first_use, stored_temp_reread, fence_store_before_call, float_literal_global, inferred_record_layout) all 25 or worse. Next step: try a volatile-free alternative such as declaring temp_f4 inside a nested block after the zero store, or check search_learnings for FP register-swap fixes (f0/f2 allocation).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796831763.613961,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
- },
- {
   "function": "func_803030A8",
   "text": "Best 80 (96.3%) at 6888048b197dbe18a457: `if (func_80303100(arg0) != 0) { s32 ret; ret = 0xFF; temp_v0 = *(void **)arg0; if (*(f32*)((s8*)temp_v0+4) < *(f32*)((s8*)arg0+0x14)) return 1; return ret; } return 0;`. Remaining diff: target emits `addiu $v0,$zero,0xFF` after the two lwc1 and BEFORE c.lt.s (inside the branch-path, so the beqz is 0x40); ours emits the 0xFF addiu after the `b`, so beqz is 0x44 and the 0xFF is duplicated. Judged no better: ret=0xFF before temp load (same 80 result, 0xFF still late); `s32 ret = 0xFF` declaration init (80); ret=1 in the true path (425, makes `addiu $v1` and extra move). Next step: find a form where the compiler hoists the constant 0xFF above the c.lt.s, e.g. make the compare use a separate local `f32 f = *(f32*)((s8*)temp_v0+4);` after `ret = 0xFF`, or compare via `temp_v0 + 4` read as a separate f32 local declared before `ret`.",
   "by": "api-claude-haiku-5-5-20",
@@ -46327,15 +46222,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
- },
- {
-  "function": "func_8031C324",
-  "text": "Saved best 25 (98.5%) at revision 84ba22c02a2ab8cf80f7, FP register-only: target mtc1 $zero,$f0 and reuses f0 for both 0xC0 and 0xCC stores; D_8034779C loaded to $f4. This session tried without gain: f32 temp_fv0=0.0f declared before temp_f4 (25), named zero local z (25), storing 0xCC from the 0xC0 field (280). Next step: try a version that stores 0.0f via a zero-returning helper-free expression declared after temp_f4, or try_local_repairs(families) on revision 84ba22c02a2ab8cf80f7.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832730.222097,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
  },
  {
   "function": "func_802F8ABC",
@@ -84205,14 +84091,6 @@
   "score_after": 20
  },
  {
-  "function": "func_8031C324",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). Saved best 25 (rev 84ba22c02a2ab8cf80f7 / bed169eea69239e20dd4) is 98.5% and FP register-only: target does mtc1 $zero,$f0 and reuses $f0 for both 0xC0 and 0xCC stores, D_8034779C loaded into $f4; ours has zero in $f2. Several declaration-order variants gave 25 with no change. Next step: try a single f32 zero obtained from an integer move (e.g. a u32 0 cast to f32 via union) so IDO emits mtc1 $zero for it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074056.703004,
-  "score_before": 25,
-  "score_after": 25
- },
- {
   "function": "func_803030A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Saved best 80 (rev 70ecd9e3e0c8d145e682) is 96.3%. Remaining diff: target emits addiu $v0,$zero,0xFF after the two lwc1 and before c.lt.s, so its beqz is at 0x40; ours emits the 0xFF after the branch, so beqz is at 0x44 and an extra b appears. Next step: restructure so the 0xFF return is the fall-through of the compare (if/else with 1 in the taken arm), or try try_local_repairs(target_constant) on the saved best.",
   "by": "api-claude-haiku-5-5-20",
@@ -88732,14 +88610,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
  },
  {
-  "function": "func_8031C324",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Start from saved best 25 (rev 84ba22c02a2ab8cf80f7), not the m2c draft. Next step: compile the saved revision first, then try a version that stores 0.0f through a single zero local declared after temp_f4 so the mtc1 $zero,$f0 is reused for both the 0xC0 and 0xCC stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080617.915539,
-  "score_before": 25,
-  "score_after": 25
- },
- {
   "function": "func_803030A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried 12 more variants this session, all stuck at score 80 (saved best 70ecd9e3e0c8d145e682 unchanged). Tried: s32 ret=0xFF before/after loads and before compare with `return ret` at end; ternary `? 1 : 0xFF`; `!(cmp)` inversion; if/else; early `return 0` form with r=0xFF local. Worse variants: 320-1573. Target layout: lw v0; lwc1 x2; addiu v0,0xFF; c.lt.s; bc1f END; nop; b END; addiu v0,1; L40: b END; or v0,0. The beqz at 0x10 targets 0x40 (the `return 0` path), ours targets 0x44 because we emit an extra instruction before that label. Next step: find source shape where the `return 0` block is laid out directly after the 0xFF/1 pair with no extra b, e.g. a single `s32 r` with if(cond){r=1;} and the outer `else r=0` assignment; or try_local_repairs(target_constant) on 70ecd9e3e0c8d145e682.",
   "by": "api-claude-haiku-5-5-20",
@@ -89293,15 +89163,6 @@
   "created_at": 1797081544.391642,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "func_8031C324",
-  "text": "Still 25 (98.5%), register-only FP diff: target does mtc1 $zero,$f0 and reuses $f0 for both 0xC0 and 0xCC stores; ours zero in $f2. Tried this session: separate `f32 zero = 0.0f` local shared by both stores (rev 617f1f19..., 25, no change); literal 0.0f at both stores (25 via local_repairs variants, no change); inlining D_8034779C into the 0xC4 store (750, worse); struct-cast load of D_8034779C (25). Next step: test whether the zero is materialized before the frame prologue by moving the 0xC0 store after the 0xE8/0xEA stores, or try declaring temp_f4 after the zero local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081559.547741,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
  },
  {
   "function": "func_803030A8",
@@ -99799,5 +99660,171 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3fc7bb523649a16999dea994982348e620d6253fe350924dbddaca7d67e7ccce"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session capacity reached). Inherited draft has undefined D_8034779C (declared extern f32 here, check the data type) and an `if (1)` wrapper that should be removed. Next step: compile a clean version of the 5 stores (0xC0 f32 0, 0xE8 s16 0, 0xEA s8 1, 0xCC f32 0 via temp_a0=arg0+4, 0xC4 f32 D_8034779C) then math_mtx4Identity(), and compare the frame/order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796590480.418695,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Not matched; saved best 400 (use get_candidate saved_best). Tried this session: flat stores without temp pointer (490); temp pointer temp_a0 = arg0+4 with stores at 0xCC/0xC4 from it (780, stores land at 0xD0/0xC8 so offsets are off by 4 relative to the target). Target order: swc1 f0 stores, then addiu a0,a0,4 before the 0xCC/0xC4 stores' offset window; the target's 0xc0 store is not in the same block. Next step: write the 0xC0 store through the temp pointer too (temp = arg0 + 4 before the 0xC0 store would need offset 0xBC), or keep flat stores and reorder so that the lui/lwc1 of D_8034779C sits before the 0xCC store; drop the `if (1)` wrapper, and declare D_8034779C as extern f32.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796673771.845206,
+  "score_before": 750,
+  "score_after": 490,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Not matched; saved best 400 (use saved_best). Tried clean version (no if(1), D_8034779C declared f32 extern): score 780. Target has a stack frame (addiu sp,-0x18) and does `addiu a0,a0,4` before stores at 0xCC and 0xC4 relative to the new a0, so the stores hit arg0+0xD0 and arg0+0xC8 in our version. Fix: write the offsets from temp_a0 as 0xC8 and 0xC0 (i.e. target offsets are relative to arg0+4), and make the frame appear (needs a call before/around the stores, maybe a local). Next step: compile temp_a0 = arg0 + 4 with stores at 0xC8 (f32 0) and 0xC0 (f32 D_8034779C) and check whether the 0xC0/0xE8/0xEA stores in front keep an 0x18 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675488.005057,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Not matched. Best kept is saved 400 (not this session's 415). Target: mtc1 zero,f0; swc1 f0,0xC0(a0) [before any adjust]; lui at/lwc1 f4 D_8034779C; addiu t6,zero,1; sh E8; sb EA; addiu a0,a0,4; swc1 f0,0xCC(a0); jal math_mtx4Identity; swc1 f4,0xC4(a0). Problem: IDO folds the `arg0 + 4` adjust into the store offsets (or moves the C0 store after it), so the addiu never appears as a real instruction. Tried: f loaded first (565, adjust folded to 0xBC); temp_a0 = arg0+4 with stores at 0xCC/0xC4 (805); f loaded after the C0 store with temp pointer (415; now the adjust is folded: stores at 0xD0/0xC8 and no addiu). Next step: find a source shape where the addiu a0 is a real instruction after the sb, e.g. make the adjusted pointer escape (pass it through a volatile or a struct member copy), or check whether the original takes &arg0->sub (a struct field at +4) that IDO keeps as a live pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677367.453768,
+  "score_before": 490,
+  "score_after": 415,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Best 25 at revision 84ba22c02a2ab8cf80f7 (98.5%). Source: `f32 temp_f4; *(f32*)(arg0+0xC0)=0.0f; temp_f4=D_8034779C; *(s16*)(arg0+0xE8)=0; *(s8*)(arg0+0xEA)=1; arg0=(u8*)arg0+4; *(f32*)(arg0+0xCC)=0.0f; *(f32*)(arg0+0xC4)=temp_f4; math_mtx4Identity();`. Structure, stack frame and offsets now match. Only remaining diff: float register allocation. Target: zero in $f0, loaded D_8034779C in $f4; ours: zero in $f2, load in $f0. Tried (all 25 or worse): load before C0 store (565); extra unused f32 temp_f6 (25); extra f32 temp_f0 = 0.0f (25); extra 0xD0 store (125); do-while/temp pointer/zero-local-repair variants (25-750). Next step: find a way to make the float zero constant allocate to $f0 and the loaded value to $f4 (e.g. declare temp_f4 as a `f32` local initialised from D_8034779C at top with zero stores in a separate later block, or try compiler_experiments with a different float-literal staging).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796771983.863384,
+  "score_before": 415,
+  "score_after": 25,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best stays 25 (rev 84ba22c02a2ab8cf80f7). Only remaining diff is float register allocation: target keeps zero in $f0 and loads D_8034779C into $f4 before the stores. Next step: try declaring a zero f32 local (f32 z = 0.0f) and storing it at 0xC0 and 0xCC, so the zero and the loaded constant get distinct float registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774357.083821,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Not matched; best stays 25 (rev 84ba22c02a2ab8cf80f7). Only diff: float regs. Target zero in $f0 (mtc1 $zero,$f0), loaded D_8034779C in $f4 (lwc1 ft0 before sh/sb). Ours zeroes into $f2. Tried this session: f32 zero local declared before temp (25); moving temp load to top (565); shared zero local used for both stores (565); wrapping into Field_f32 struct views (25); temp_f4 inline assign (765); void* arg0_in copy (415); try_local_repairs 6 families (best 25). Next step: the target's first f32 is the zero; try declaring temp_f4 as the first local and zero second, or `f32 temp = 0.0f` used in the first store only, to coax IDO into giving the zero the f0 return-class reg.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775371.863369,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Best stays 25 (rev 84ba22c02a2ab8cf80f7). Only diff is FP register allocation: target zeroes into $f0 (mtc1 $zero,$f0) and loads D_8034779C into $f4 before the sh/sb; ours zeroes into $f2. Judged this session: zero as separate local assigned after declaration (25); temp load moved before the zero store (565); (f32)0 casts on both zero stores (135); extra f32 temp_f0 = 0.0f local (25). Next step: try a try_local_repairs run on scratch_role_reuse/parameter_carriers, or write the zero into a local declared after temp_f4 with the load in its own statement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798792.542113,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Still 25 (rev 84ba22c02a2ab8cf80f7). Only diff is FP register: target mtc1 $zero,$f0 (fv0) for the zeroed value stored at 0xC0 and 0xCC, lwc1 D_8034779C into $f4 (ft0) before the sh/sb; ours zero in $f2. This session: extra `f32 temp_f0 = 0.0f` local declared after temp_f4 (25, no change); temp load moved first (565); `0.0f + 0.0f` (135); arg0 cast form (25). Next step: try making the zeroed value come from a float-returning expression that IDO allocates to the return reg, e.g. a local `f32 zero` assigned from a call-free expression, or check whether reversing the two zero stores' source (store 0xCC first, then 0xC0) moves the zero into f0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799826.948838,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Still 25 at 84ba22c02a2ab8cf80f7; only diff is FP register: target `mtc1 $zero,$fv0` (f0) is the first instruction and that zero feeds both stores (0xC0, 0xCC); ours uses $f2. This session, all no better: `f32 temp_f0 = 0.0f` declared at top and used for the 0xC0 store (25); `temp_f0; temp_f0 = 0.0f;` before the store (25); the 0xCC store reusing temp_f0 failed to compile (out of scope in that variant). Next step: try a plain `f32 temp_f0 = 0.0f;` declared before `f32 temp_f4;` and used for BOTH stores in one candidate (compile_and_diff full source), since earlier variants did not change both stores at once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800771.278361,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 25 at rev 84ba22c02a2ab8cf80f7; only residual is FP register: target zeroes into $f0 (mtc1 $zero,$f0) and reuses it for both 0xC0 and 0xCC stores, while ours uses $f2. Several local variants judged no better (see prior notes). Next step: try a single f32 zero local declared as the first statement and used for both stores, or a call to math_mtx4Identity wrapped so the zero is live across it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796825634.0000582,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Best 25 (98.5%) at bed169eea69239e20dd4 (temp_fv0 = 0.0f used for both 0xC0 and 0xCC stores). Remaining diff is FP register only: target zero in $f0 and D_8034779C loaded into $f4; ours zero in $f2, load in $f0. Judged no better this session: temp_fv0 declared before temp_f4 (25); D load moved before zero (25); `temp_f4 = D + 0.0f` (25); `f32 temp_fv0 = 0.0f` at decl (25); inline `(temp_fv0 = 0.0f)` (25); zero-first order variants with D load before the zero (565, reorders instructions); single inline 0.0f stores (280+); struct-field rewrite (565+); local-repair families (stored_pair_slide, embedded_assign_first_use, stored_temp_reread, fence_store_before_call, float_literal_global, inferred_record_layout) all 25 or worse. Next step: try a volatile-free alternative such as declaring temp_f4 inside a nested block after the zero store, or check search_learnings for FP register-swap fixes (f0/f2 allocation).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831763.613961,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Saved best 25 (98.5%) at revision 84ba22c02a2ab8cf80f7, FP register-only: target mtc1 $zero,$f0 and reuses f0 for both 0xC0 and 0xCC stores; D_8034779C loaded to $f4. This session tried without gain: f32 temp_fv0=0.0f declared before temp_f4 (25), named zero local z (25), storing 0xCC from the 0xC0 field (280). Next step: try a version that stores 0.0f via a zero-returning helper-free expression declared after temp_f4, or try_local_repairs(families) on revision 84ba22c02a2ab8cf80f7.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832730.222097,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). Saved best 25 (rev 84ba22c02a2ab8cf80f7 / bed169eea69239e20dd4) is 98.5% and FP register-only: target does mtc1 $zero,$f0 and reuses $f0 for both 0xC0 and 0xCC stores, D_8034779C loaded into $f4; ours has zero in $f2. Several declaration-order variants gave 25 with no change. Next step: try a single f32 zero obtained from an integer move (e.g. a u32 0 cast to f32 via union) so IDO emits mtc1 $zero for it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074056.703004,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_8031C324",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Start from saved best 25 (rev 84ba22c02a2ab8cf80f7), not the m2c draft. Next step: compile the saved revision first, then try a version that stores 0.0f through a single zero local declared after temp_f4 so the mtc1 $zero,$f0 is reused for both the 0xC0 and 0xCC stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080617.915539,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Still 25 (98.5%), register-only FP diff: target does mtc1 $zero,$f0 and reuses $f0 for both 0xC0 and 0xCC stores; ours zero in $f2. Tried this session: separate `f32 zero = 0.0f` local shared by both stores (rev 617f1f19..., 25, no change); literal 0.0f at both stores (25 via local_repairs variants, no change); inlining D_8034779C into the 0xC4 store (750, worse); struct-cast load of D_8034779C (25). Next step: test whether the zero is materialized before the frame prologue by moving the 0xC0 store after the 0xE8/0xEA stores, or try declaring temp_f4 after the zero local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081559.547741,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Best 25 (register-only diff). Target: mtc1 $zero,$f0 is the single zero float, reused for both 0xC0 and 0xCC stores; D_8034779C loaded into $f4 and stored to 0xC4. Ours: zero in $f2, temp in $f0. Tried: swapping temp_f4/zero declaration order (25, no change); moving the D_ load after the 0xE8/0xEA stores with temp declared late (765, worse, the 0xCC store was also moved after arg0+=4). Next step: keep the 25 form (zero first, temp_f4 loaded before the sh/sb) and try try_local_repairs on it, or a second zero variable (f32 z2 = 0.0f) for the 0xCC store to see if it reuses $f0.",
+  "by": "claude-haiku-60",
+  "created_at": 1797178304.492075,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Still 25 (register-only). Tried: separate f32 zero local (25); temp loaded before zero (565, worse). Target allocates zero to $f0 and temp to $f4; ours gives zero $f2, temp $f0. Next step: try compiler_experiments on flag variants, or a source with the 0.0f stores via a shared union; do not repeat simple reorders.",
+  "by": "claude-haiku-61",
+  "created_at": 1797179440.54225,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
+ },
+ {
+  "function": "func_8031C324",
+  "text": "Best 25 (rev 9f6040cc5b8f9ab9c960): register-only. Target zero float is $f0 and D_8034779C is $f4; ours is zero $f2, temp $f0. Tried: zero as a local f32 (170 with a typo, then 25 once the offset was right: 0xCC from temp_a0 = arg0+4); temp_f4 loaded before zero (565, worse); try_local_repairs families 1-6 (420, 25, 25, 750, nothing better). Next step: a different declaration order that makes IDO pick $f0 for the zero literal, or a helper that returns the zero float.",
+  "by": "claude-haiku-60",
+  "created_at": 1797181812.197676,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
  }
 ]
