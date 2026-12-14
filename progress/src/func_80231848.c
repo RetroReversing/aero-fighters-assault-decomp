@@ -7,9 +7,9 @@ extern char gContReadData[];
 s32 func_80231848(void *arg0, s32 arg1)
 {
   s32 sp34;
+  s32 ret;
   f32 var_fv0;
   f32 var_fv1;
-  s32 temp_t8;
   s8 var_v0;
   s8 var_v1;
   void *temp_a0;
@@ -17,16 +17,16 @@ s32 func_80231848(void *arg0, s32 arg1)
   {
     return 0;
   }
-  if (osContStartReadData(gSiMesgQueue) & (~4))
+  ret = osContStartReadData(gSiMesgQueue);
+  if (ret & (~4))
   {
-    temp_t8 = (*((s32 *) (((char *) arg0) + 0x10))) & 0xFFFFFFFFFFFFFFFFu;
-    *((s32 *) (((char *) arg0) + 0x10)) = 0;
     *((f32 *) (((char *) arg0) + 4)) = 0.0f;
     *((f32 *) (((char *) arg0) + 8)) = 0.0f;
-    *((s32 *) (((char *) arg0) + 0x14)) = temp_t8;
+    *((s32 *) (((char *) arg0) + 0x14)) = *((s32 *) (((char *) arg0) + 0x10));
+    *((s32 *) (((char *) arg0) + 0x10)) = 0;
     return 0;
   }
-  osRecvMesg(gSiMesgQueue, &sp34, 1, arg0);
+  osRecvMesg(gSiMesgQueue, &sp34, 1);
   osContGetReadData(gContReadData);
   temp_a0 = (arg1 * 6) + gContReadData;
   if (0)
@@ -92,4 +92,3 @@ s32 func_80231848(void *arg0, s32 arg1)
   *((s32 *) (((char *) arg0) + 0x10)) = (s32) (*((u16 *) (((char *) temp_a0) + 0)));
   return 1;
 }
-
