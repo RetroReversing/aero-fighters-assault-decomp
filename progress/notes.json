@@ -2090,15 +2090,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
  },
  {
-  "function": "func_803048F0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 0; 8 differing rows (8 register; advisory).\nTarget: lui $v1, 0x8035\nCandidate: lui $v0, 0x8035\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: lui $v1, 0x8035 | C: lui $v0, 0x8035\n  = lui $a0, 0x8035\n  = addiu $a0, $a0, -0x76b8\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nStuck at score 40 (96.6%), candidate revision 9aa213c10b3cabddc4bb. The source is semantically exact; ALL 8 differing instructions are a pure v0/v1 swap: target has var_v1 pointer in $v1 and the constant 1 in $v0 (`lui $v1,%hi(D_803482A0)` ... `addiu $v0,$zero,1` ... `bne $v1,$a0`), candidate has pointer in $v0 and constant in $v1. Tried with NO effect: for-loop (much worse, 2470), u8/u32 pointer and extern types, s8/u8 store types, 1U/1L/TRUE literal, named `s32 one=1` declared before var_v1 and used in the store, register keyword, volatile pointer, array externs, `s32 *end` local, explicit casts, declaration order. IDO 5.3 gives 2365 (worse); IDO 4.1/5.2/6.0/mipspro all give the same 40; -O1/-O3/-g worse or equal. Next step: try a struct-typed pointer (record size 0x354 with fields at offsets 0/4/8, pointer at field 0xC) so IDO's allocator colors differently, or try `try_compiler` with sn-n64-272/gcc variants.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795354135.728065,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
- },
- {
   "function": "func_8030CEA8",
   "text": "Stuck at score 220 (12 insns both). Control flow and first 5 instructions match exactly (`andi $t6,$a0,0xff; blez; sw $a0,0($sp); slti; beqz`). Remaining diff: target uses $v1 (not $v0) for array base and 0x63 constant, and has `andi $v0,$v1,0xff` in the final jr delay slot where candidate has nop. That andi means the original fail path returns a NON-constant s32 value cast to u8, but IDO 7.1 folds every constant-return spelling I tried (0x63&0xFF, (u8)(u32)0x63, s8/s32 locals, result variables, one-line layout) into `addiu $v0,0x63; jr; nop`. Next step: find a source form where 0x63 arrives as a runtime s32 value (e.g. a compound expression IDO cannot fold) so the u8 cast emits `andi`.\n\nBest 220. First 5 instructions and both branch targets match. Target fail path returns a non-constant s32 cast to u8 (emits andi in jr delay slot) and uses $v1 for base/constant; IDO folds all constant forms.\nConstant-return spellings: 0x63&0xFF, (u8)(u32)/(s32)/(s8) casts, s32/s8/char locals, one-line source\nAll fold to addiu $v0,0x63; jr; nop; score stays 220. Target needs addiu $v1,0x63; jr; andi $v0,$v1,0xff",
   "by": "opencode-hy4-flash-free-1",
@@ -5960,14 +5951,6 @@
   "created_at": 1796473453.7168472,
   "score_before": 40,
   "score_after": 225
- },
- {
-  "function": "func_803048F0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1600 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2505 under its own settings (the saved C: 40); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473454.2066162,
-  "score_before": 40,
-  "score_after": 1600
  },
  {
   "function": "func_802D9EB8",
@@ -13873,15 +13856,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71008f620d7bd3c3d55a623f486bb7f8aedfc558dcbaffed57b7d29875a48942"
  },
  {
-  "function": "func_803048F0",
-  "text": "Best this session: score 55 (revision 46a7f7a1168955d4efda; saved best 40 from an earlier agent is still higher-scoring, so restore saved_best if needed). Target is a loop: lui v1 (ptr), lui a0 (end), addiu v0=1 before the loop, then in the loop addiu v1,0x354; sb zero,-8(v1); sw v0,-4(v1); bne v1,a0; sw zero,-0xC(v1). Our C gets the pointer in v0 and the flag in v1, and the end pointer is computed into a0 late. Tried: explicit goto loop (try_local_repairs variant 6, 2360->55), declaration swap (one before p) -> no change at 55. Plain do-while with s8* pointer compiled to a pointer-difference divide (score 2360), so avoid pointer subtraction in the loop condition. Next step: try a u32 integer loop variable (compare p to 0x80348948 as integers) or swap the `one` and `p` assignment order, aiming to make the pointer the earlier virtual register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796661155.683635,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
- },
- {
   "function": "func_8030CEA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released unchanged to end the session cleanly. Handoff from prior agent (score 220): control flow and first 5 instructions match. Remaining diff is register choice ($v1 vs $v0 for the array base and the 0x63 constant) and the final jr delay slot (target has andi $v0,$v1,0xff, we have nop). Next step: make the failure return value a non-constant s32 expression cast to u8 so the andi survives, and test register order with declaration_order.",
   "by": "api-claude-haiku-5-5-20",
@@ -16255,15 +16229,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71008f620d7bd3c3d55a623f486bb7f8aedfc558dcbaffed57b7d29875a48942"
  },
  {
-  "function": "func_803048F0",
-  "text": "Best this session: score 55 at revision e341acf2bf2364835283 (saved best 40 is from an earlier agent). Key finding: IDO emits a trip-count divu (subu/addiu 0xd50/divu/mfhi) for any pointer loop comparing p != &D_80348948 with a constant start, so use an explicit `if (p == end) break;` inside the loop body (while(1) form) to avoid it; the store of -0xC must come AFTER the compare to get the delay-slot sw zero. Remaining diff is pure regalloc: target uses v1 for the stepping pointer and v0 for constant 1 (and lui v1 for start first, addiu a0 before addiu v1); candidate uses v0 for pointer and v1 for 1. Tried: swapping p/end assignment order, declaring a separate s32 one=1 (no effect, 55), `*(p-4)=one` (compile error variant). Next step: try declaring the constant-1 local before p and using it for the sw, or try_local_repairs with declaration_order on e341acf2bf2364835283.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796673585.068059,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
- },
- {
   "function": "func_8030CEA8",
   "text": "Still 220 (kept saved C). Target: fail path is `addiu $v1,$zero,0x63; jr $ra; andi $v0,$v1,0xFF` (andi in delay slot); success path uses $v1 for lui/addu base. Tried this session (all 220 or worse): fail-path via s32 local then (u8) cast; u8 local; (u8)0x63; `k=0x63; return k&0xFF`; removing the `if (1){}` block; char *base local (235); temp_t6 = arg0 & 0xFF without the unsigned long long cast (220). IDO keeps folding the constant and puts the base in $v0. Next step: try a variable shared between the fail constant and the table base (e.g. a s32 `ret` assigned 0x63 on the fail path and reused as the index/base) to get $v1 for both, or accept as a near-match.",
   "by": "api-claude-haiku-5-5-20",
@@ -16728,15 +16693,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
-  "function": "func_803048F0",
-  "text": "Best 40 on revision 102897cb526a2fa0d77d: `u32 p, end; end=(u32)&D_80348948; p=(u32)&D_803482A0; do { p += 0x354; *(s8*)(p-8)=0; *(s32*)(p-4)=1; *(s32*)(p-0xC)=0; } while ((p ^ end) != 0);`. Key finding: `while (p != end)` (or p - end != 0) with constant start/end makes IDO emit a divu trip-count (subu/addiu 0xd50/divu/mfhi); `(p ^ end) != 0` avoids it. Remaining diff is register/order only: target computes p (v1) lui first, then end (a0) lui, addiu a0, addiu v1, then v0=1 for the sw. Ours computes end into v0 first. Swapping the two assignments gave 60 (worse). Local repairs (same_line_store_reverse, declaration_order, loop_ref_weight_fence etc.) no gain. Next step: try making the `1` constant a local (s32 one = 1) declared before the loop, or move the sw of value 1 so the register holding 1 is allocated first; also try `end` as s32 vs u32 declaration.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675471.468249,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
  },
  {
   "function": "func_8030A814",
@@ -17330,15 +17286,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
  },
  {
-  "function": "func_803048F0",
-  "text": "Not matched. Best 40 (revision 90f9599c0b7ae534fe96, or 87a407391c048b0da5c7 with a one=1 temp). Loop shape now matches (addiu v1 +0x354; sb zero,-8; sw v0,-4; bne; sw zero,-0xC in delay slot) with no divu. Remaining diff is only register/lui order: target gives p=v1, end=a0, const 1=v0; ours gives end=v0, p=v1, 1=a0. Tried: swapping p/end assignment order (60, worse); s8* p (60); one=1 temp (40); declaration_order/same_line/loop_ref/stored_address families (40 or worse). Next step: try declaring end before p as a separate statement after p using a duplicate of the lui-based expression, or use a while(1)+break form so the compare value is computed after the stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677288.69085,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
- },
- {
   "function": "func_8030A814",
   "text": "Not matched. Best 25 (revision ad39d97cd40863818f25): branch 1 is `return (D_80348BAC) & 0x10;` (no temp). Remaining diff: target loads branch-1 byte into t6 with base v0 (lui v0; lbu t6,lo(v0); andi v0,t6,0x10), ours loads into v0. Branch 2 target uses t8 for the load, ours v1 in the per-branch-local form. Tried: per-branch u8 temps (30); s32 temps (30); u8 temp with &0xFF (30); try_local_repairs families (25 best, pure_temp_inline). Also u8 t6 declared inside branch (30). Next step: allocate the byte into a fresh temp with an extra use that forces a non-v0 register, e.g. compute `t = D_80348BAC; r = t & 0x10;` with t declared as u8 at function top and r as s32 in branch 1 only, or try compiler_experiments with flags variants.",
   "by": "api-claude-haiku-5-5-20",
@@ -17738,15 +17685,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
  },
  {
-  "function": "func_803048F0",
-  "text": "Not matched. Best 40 on revision 102897cb526a2fa0d77d (u32 p,end; end=&D_80348948 first; p=&D_803482A0; do { p+=0x354; sb 0 at p-8; sw 1 at p-4; sw 0 at p-0xC } while ((p^end)!=0)). Loop body matches; remaining diff is only lui/addiu register and order: target loads p (lui v1 D_803482A0) first, end into a0, const 1 in v0. Tried: swapping p/end assignment order (60); declaration order swap (40); inline (u32)&D_80348948 in the xor (40); (end^p) (40); 1+0 (40); s32 p (55); D_80348948 as array (235); do{}while(0) wrapper (40). Next step: try a loop with p as s8* byte-offset pointer or end stored in a separate pointer-typed local so IDO allocates end to a0 after the const 1 is hoisted into v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796678864.770607,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
- },
- {
   "function": "func_8030A814",
   "text": "Not matched. Best 25 on revision 3a39465ca71af7611238: branch 1 `u8 t; t = D_80348BAC; return t & 0x10;`, branch 2 `return D_80348BAC & 0x20;`. Remaining diff is register only: target branch 1 is lui v0 / lbu t6,lo(v0) / andi v0,t6,0x10; ours uses v1 for both load and base. Branch 2 in target is lui v0 / lbu t8 / andi v0,t8,0x20. Tried: separate u8 u temp in branch 1 (30 and compile errors when declared after statements); both branches with direct return (30); per-branch temps 30. Next step: try two distinct u8 temps declared at top (t for branch 1, w for branch 2) with the direct-return form in branch 2, and check whether IDO assigns t6/t8 when the temps are declared in the order t then w.",
   "by": "api-claude-haiku-5-5-20",
@@ -18122,15 +18060,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
-  "function": "func_803048F0",
-  "text": "Not matched. Best 40 (saved_best 9aa213c10b3cabddc4bb, var_v1 += 213 loop with goto). My explicit straight-line 'p += 0x354/4' version scored 2455 (wrong: divu/mul by 0x354 with s32 pointer arithmetic). Target: lui v1 D_803482A0 first, lui a0 D_80348948 second, li v0=1, loop addiu v1 +0x354. Tried: one=1 temp (compile error in one variant, 40 in another), end=&D_80348948 declared first (40), (s32*) cast on compare (40). Register order still wrong: ours puts p in v0. Next step: try a do/while over an s8* base with end computed as separate pointer and 'one' declared before p, or a for loop form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796681027.8378198,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
  },
  {
   "function": "func_8030A814",
@@ -25324,14 +25253,6 @@
   "score_after": 355
  },
  {
-  "function": "func_803048F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best 40 (rev 102897cb526a2fa0d77d per handoff). Loop body matches; only lui/addiu register order differs (target loads D_803482A0 into v1 first, D_80348948 into a0, const 1 in v0). Next step: keep the loop as in the best and try `s32 one = 1;` declared before the pointers, with the stores of `one` in the body, to force v0 holding 1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796771809.3159611,
-  "score_before": 40,
-  "score_after": 40
- },
- {
   "function": "func_8030CEA8",
   "text": "Not matched. Best saved remains 220 (rev 7f0b6ef166775160d1ae). This session: removing the `if (1){}` block and using `temp_t6 = arg0 & 0xFF` (no cast) gives 235 with temp in $v1; the cast form `(unsigned long long)(arg0 & 0xFF)` plus `return D_8032AB23[temp_t6]` gives 220 (rev e7343944206db771d497) but base lands in $v0 instead of target's $v1 (lui/addu/lbu register mismatch only). Also `if (temp_t6 > 0 && temp_t6 < 7)` and `return 0x63;` variants scored 235. Target also has an `sw $a0,0($sp)` in the prologue-less block that our candidates never emit. try_local_repairs families (scratch_role_reuse, parameter_carriers, dead_copy_source) had no applicable repair. Next step: try a u8 pointer-typed base local declared after temp_t6 (e.g. `u8 *tbl = D_8032AB23;` used as tbl[temp_t6]) to swap the lui/addu register, while keeping the cast form that gives 220.",
   "by": "api-claude-haiku-5-5-20",
@@ -25824,15 +25745,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71008f620d7bd3c3d55a623f486bb7f8aedfc558dcbaffed57b7d29875a48942"
  },
  {
-  "function": "func_803048F0",
-  "text": "Not matched; best 40 (rev 9aa213c10b3cabddc4bb). Re-checked this session: the best variant still has lui $v0 for D_803482A0 where target uses lui $v1, and lui $a0 for the end pointer. Did not get a new variant to compile better. Next step: declare the end pointer (s32 *end = &D_80348948) before var_v1 and load var_v1 through a second temp so IDO assigns v1 to the first base; the earlier end-first attempt scored 40 without changing the lui order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774348.608267,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
- },
- {
   "function": "func_8030A814",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best stays 20 (rev d86cee70a80772b40327). Remaining diff is register only: the lbu target result goes to t6/t8 with base in v0; ours puts it into v0. Next step: try an explicit u8 temp declared after a separate base pointer local, so the lui base and the loaded byte get distinct virtual registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -26284,15 +26196,6 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71008f620d7bd3c3d55a623f486bb7f8aedfc558dcbaffed57b7d29875a48942"
- },
- {
-  "function": "func_803048F0",
-  "text": "Not matched. Saved best 40 (goto/__repair_rows form, rev 9aa213c10b3cabddc4bb). Target: lui v1,D_803482A0; lui a0,D_80348948; addiu a0; addiu v1; addiu v0,zero,1; loop: addiu v1,v1,0x354; sb zero,-8(v1); sw v0,-4(v1); bne v1,a0,loop; sw zero,-0xC(v1). Tried this session (all worse): do-while with separate end pointer declared first and `var_v1 = &D_803482A0; end = &D_80348948` with var_v1 += 213 -> 2455 (IDO turns the compare into pointer-difference math); do-while with `(s8*)var_v1 + 0x354` -> 2450; try_local_repairs on saved best: 1-cast, do-wrapper, array-decl, D_ as plain pointer, do-while rewrite -> 40/185/235/2360. Next step: keep the saved-best goto form and find a declaration order that makes the first lui go to v1 (e.g. declare var_v1 before any use of end, or assign var_v1 from &D_803482A0 via a temp that is only used once); the end compare must stay a plain pointer compare with a0 holding &D_80348948.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775332.990283,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
  },
  {
   "function": "func_8030A814",
@@ -33317,14 +33220,6 @@
   "score_after": 355
  },
  {
-  "function": "func_803048F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; ending session for capacity. Best 40 at revision 9aa213c10b3cabddc4bb (goto/__repair_rows form). Residual: lui register choice (ours lui $v0 for D_803482A0; target lui $v1 and lui $a0 for the end pointer). Prior do-while variants were much worse (2455). Next step: declare the end pointer before var_v1 and load var_v1 via a second temp so IDO assigns v1 to the first base, as the earlier note suggests.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798748.608814,
-  "score_before": 40,
-  "score_after": 40
- },
- {
   "function": "func_8030A814",
   "text": "Still score 20 at rev d86cee70a80772b40327. Remaining diff is register-only: target loads D_80348BAC into t6 (branch 1) / t8 (branch 2) while the lui base sits in v0; ours loads into v0. Judged this session: explicit s32/u8 temp assigned then returned (30 or 20), (u8) cast on the global (30), if/else-chain (20), parenthesised global (20). Next step: try a u8 temp declared before the first if with the lbu hoisted, or a try_local_repairs run on scratch_role_reuse/parameter_carriers.",
   "by": "api-claude-haiku-5-5-20",
@@ -33705,15 +33600,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71008f620d7bd3c3d55a623f486bb7f8aedfc558dcbaffed57b7d29875a48942"
  },
  {
-  "function": "func_803048F0",
-  "text": "Still 40 (rev 20929095b248bcef3f72 = saved best with `if (var_v1 != &D_80348948)`; equal score). Remaining diff is register-only: target lui v1 (var), addiu v0,zero,1 (the stored constant 1 lives in v0 across the loop), end ptr in a0; ours has var in v0 and the 1 in v1. Tried this session: a true do-while with separate `p`/`end` pointers and p+=0x354 (2450, subtraction/divide by 0xd50 introduced - avoid pointer difference); `s32 one=1` local (40, no change); `u8*` or `void*` for var_v1 (compile error/unavailable); `(s8*)var_v1 += 213` (185); `var_v1 = D_803482A0` (235); extern array decl (2360). try_local_repairs 6 families: no gain. Next step: make the stored constant 1 the variable that IDO allocates first, e.g. write the `= 1` store before `var_v1 += 213` in a separate block, or declare `s32 one` after var_v1 with `one = 1` inside the block so IDO creates its vreg later than the pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799782.780703,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
- },
- {
   "function": "func_8030A814",
   "text": "Still 20 (rev d86cee70a80772b40327). Target: addiu at,zero,0xA; bne a0,at; lui v0,%hi(D); lbu t6,%lo(D)(v0); jr; andi v0,t6,0x10; [else] addiu at,zero,0xB; bne a0,at; or v0,zero,zero (delay slot); lui v0; lbu t8,%lo(D)(v0); jr; andi v0,t8,0x20; jr ra; nop. Register-only: our lbu lands in v0 (the base) instead of t6/t8. Tried this session: s32 t6/t8 temps assigned then returned (25-30), u8 t6/t8 (30), mixed (25), `s32 ret=0` placed before first or between the ifs (20, no change). Next step: the `or v0,zero,zero` before the second branch means the function has a v0=0 value live into the 0xB path; try `s32 ret; ret = 0;` declared and only assigned on the 0xB path with `return ret & ...`, or a switch-free form using `if (arg0 == 0xA) {...} else if`.",
   "by": "api-claude-haiku-5-5-20",
@@ -33970,15 +33856,6 @@
   "score_before": 325,
   "score_after": 320,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1d6e7e64236d1dac6ad3c78a1f207d3061e052d1572e3d26f3919127691f0509"
- },
- {
-  "function": "func_803048F0",
-  "text": "Best 40 at revision 4aab38404f7209825f88 (goto form with `s32 *end; end = &D_80348948;` declared before var_v1; compare with `var_v1 != end`). Register-only residual: target lui/addiu for var in $v1, constant 1 in $v0, end in $a0; ours var in $v0, constant in $v1. Tried, all no better: end declared before var_v1 (40); a do-while with p/end and p+=0x354 (2450, divide introduced); separate `one` local (compile error, not declared); (s8*) var += 213 (185); array-decl extern (55/235). Next step: keep the 40 base and try declaring the constant as a separate s32 local initialized before the loop so it gets its own live range in $v0 (e.g. `s32 one = 1;` declared as the first local), or a plain for-loop with an explicit end pointer, watching the lui $v1 assignment.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800740.306606,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
  },
  {
   "function": "func_8030A814",
@@ -42634,14 +42511,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71008f620d7bd3c3d55a623f486bb7f8aedfc558dcbaffed57b7d29875a48942"
  },
  {
-  "function": "func_803048F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 40 (see prior notes: register-only residual, target var in $v1, constant 1 in $v0, end ptr in $a0). Next step: compile the saved 40 revision, then try a separate end-pointer local declared before var_v1 with the constant 1 held in a named s32 local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796825622.7225358,
-  "score_before": 40,
-  "score_after": 40
- },
- {
   "function": "func_8030CEA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 220 at rev 7f0b6ef166775160d1ae. Residual is register-only: target indexes with $t6 and keeps the table base in $v1; ours uses $v1 for the index and $v0 for the base. Next step: compile the 220 revision and try a table-base local declared before the index local.",
   "by": "api-claude-haiku-5-5-20",
@@ -44977,14 +44846,6 @@
   "score_after": 355
  },
  {
-  "function": "func_803048F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Start from saved best 40 (rev 4aab38404f7209825f88). Register-only residual: target var in $v1, constant 1 in $v0, end pointer in $a0. Untested: loop with the end pointer taken from D_80348948 via a local declared before var_v1 and the constant held as `s32 one = 1;` before the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796831616.487036,
-  "score_before": 40,
-  "score_after": 40
- },
- {
   "function": "func_8030CEA8",
   "text": "Still 220 (no match). Best revision 856263e334145471e0f6 (base pointer `char *base = D_8032AB23` declared before temp_t6, then `temp_t6 = 0x63; return temp_t6 & 0xFF;` for the default return; the andi now appears). Remaining diff is register-only: target uses $v1 for table base (lui/addu v1) and $t6-style index; ours uses $v0 for base. Tried this round: clean-form (temp=arg0&0xFF, if(temp>0&&temp<7)) 235; return-temp rewrite 220 (no change); try_local_repairs families assignment_at_use, parameter_mask, nested_if_and_chain, narrow_param_stack_knr all 220 or worse (u8->s32 param 335). Next step: try declaring temp before base, or a second local for the byte load (e.g. u8 *p = base + temp) so the allocator assigns v1 to the base.",
   "by": "api-claude-haiku-5-5-20",
@@ -45319,14 +45180,6 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71008f620d7bd3c3d55a623f486bb7f8aedfc558dcbaffed57b7d29875a48942"
- },
- {
-  "function": "func_803048F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Start from saved best 40 (rev 4aab38404f7209825f88), not the m2c draft shown. Next step: compile the saved 40 revision first, then try the separate end-pointer local declared before var_v1 with the constant 1 in a named s32 local, as the prior handoff suggested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832568.871731,
-  "score_before": 40,
-  "score_after": 40
  },
  {
   "function": "func_802CD738",
@@ -82649,15 +82502,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71008f620d7bd3c3d55a623f486bb7f8aedfc558dcbaffed57b7d29875a48942"
  },
  {
-  "function": "func_803048F0",
-  "text": "Saved best 40 (rev 4aab38404f7209825f88, var_v1 += 213 loop) is still the best. This session two rewrites were far worse (2900/2940): a do-while with stride 4 and a 0x354 byte-pointer loop both diverge. Target: lui v1,%hi(D_803482A0); lui a0,%hi(D_80348948); addiu a0,a0,%lo; addiu v1,v1,%lo; addiu v0,zero,1; loop: addiu v1,v1,0x354; sb zero,-8(v1); sw v0,-4(v1); bne v1,a0,loop; sw zero,-0xC(v1). So the loop body is store-then-advance with stride 0x354 and the end pointer is a0 and const 1 is in v0 (both computed before the loop). Next step: keep the saved-best loop shape and only try a local s32 one=1 declared before var_v1 and an end pointer local 'end = (s32*)&D_80348948' computed before var_v1, so IDO hoists both into a0/v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074037.665419,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
- },
- {
   "function": "func_8030CEA8",
   "text": "Saved best 200 (rev c2d984347320fa293b04) still best. This session: clean form (temp=arg0&0xFF; if(temp>0&&temp<7) return D_8032AB23[temp]; return 0x63) scores 235 with the right control flow but all registers differ (ours uses v1 for index, v0 for table base; target uses t6 for index, v1 for table base, v1 for 0x63 default then andi v0,v1,0xff). Adding a base pointer local plus 'andi' default (t=0x63; return t&0xFF) gave 235 with no change. Next step: use the saved-best 200 form and fix the default: target returns via addiu v1,zero,0x63 then andi v0,v1,0xff, so the default must be a separate s32 temp that is masked after the jump; try an 's32 r = 0x63; ... return r & 0xFF' inside the goto-done block.",
   "by": "api-claude-haiku-5-5-20",
@@ -87069,15 +86913,6 @@
   "score_after": 355
  },
  {
-  "function": "func_803048F0",
-  "text": "Still unmatched; saved best 40 (rev 9aa213c10b3cabddc4bb, goto/__repair_rows form) remains best. This session: do-while with pointer loop (`while (var_v1 != &D_80348948)`) with `s32 one = 1` local scored 2360-2455: IDO emits a subu/divu pointer-difference trip count (because end and start are two different extern symbols), so the loop shape is wrong. Passing `end` as a separate s32* local also gives the same divu. Target has no divide; it is a plain loop with v1 += 0x354 and bne against a0 = &D_80348948 (end computed as separate lui/addiu). Next step: keep the goto form of the saved best, and try to make the compare use an integer cast, e.g. `(u32)var_v1 != (u32)&D_80348948`, or declare `s32 *end` as a volatile-free char* so IDO does not fold the subtraction; compile saved 40 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080586.2834282,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
- },
- {
   "function": "func_8030CEA8",
   "text": "Not matched. Clean C (rev 1c055c5a26e0bb7b989e, score 235, correct control flow): temp_t6 = arg0 & 0xFF; if (temp_t6 > 0 && temp_t6 < 7) return D_8032AB23[temp_t6]; return 0x63; with extern u8 D_8032AB23[]. Only diff is register: target uses $t6 for the masked index and $v1 for table base (lui v1; addu v1,v1,t6; lbu v0,%lo(v1)); ours uses v1 for index. Tried this session: try_local_repairs 6 families (no improvement: assignment_at_use, masked_copy_inline, guard_tail_return_hoist etc.; 890/295 worse), extra unused s32 idx local (335), arg0 as s32 (235 no change), temp+0 index (235). Next step: force the index into a different allocation, e.g. declare the index temp after a dummy base pointer `u8 *base = D_8032AB23;` used only in the return, or swap the if-guard to `temp_t6 - 1 < 6` unsigned form, and check whether the andi destination changes to t6.",
   "by": "api-claude-haiku-5-5-20",
@@ -87607,14 +87442,6 @@
   "created_at": 1797081488.942797,
   "score_before": 790,
   "score_after": 790
- },
- {
-  "function": "func_803048F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Saved best 40 (rev 9aa213c10b3cabddc4bb) stands. Next step: the loop needs the stride-213 pointer increment and the sb/sw/sw store order from the target (lui v1/a0 both %hi, addiu v0,zero,1 hoisted before the loop). Avoid two distinct extern end/start pointers in a pointer-compare loop (IDO emits subu/divu); try an integer index loop over the 0x354-byte records.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081493.198198,
-  "score_before": 40,
-  "score_after": 40
  },
  {
   "function": "func_8030CEA8",
@@ -93707,15 +93534,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
-  "function": "func_803048F0",
-  "text": "Stalled at saved best 40 (206 prior attempts). This session: pointer-form do/while with end pointer (s32 *end = D_80348948; p += 213; p[-1]=1; p[-3]=0; while p!=end) scored 2455: IDO compiles `p != end` after pointer subtraction (divu by 0xd50), so the loop comparison must stay on the plain address. Keep the bne-on-v1 form of the best. Next step: try a version where the loop index is an integer (u32 i from D_803482A0 to D_80348948 stepping 0x354) and compare integers, not pointers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797178213.264314,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
  },
  {
   "function": "func_8030CEA8",
@@ -100019,5 +99837,204 @@
   "score_before": 105,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e7b71b41f2acaedcba0fba2f5a6e74219e9ea9ea6c176008a753de8f7d7779"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 0; 8 differing rows (8 register; advisory).\nTarget: lui $v1, 0x8035\nCandidate: lui $v0, 0x8035\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: lui $v1, 0x8035 | C: lui $v0, 0x8035\n  = lui $a0, 0x8035\n  = addiu $a0, $a0, -0x76b8\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nStuck at score 40 (96.6%), candidate revision 9aa213c10b3cabddc4bb. The source is semantically exact; ALL 8 differing instructions are a pure v0/v1 swap: target has var_v1 pointer in $v1 and the constant 1 in $v0 (`lui $v1,%hi(D_803482A0)` ... `addiu $v0,$zero,1` ... `bne $v1,$a0`), candidate has pointer in $v0 and constant in $v1. Tried with NO effect: for-loop (much worse, 2470), u8/u32 pointer and extern types, s8/u8 store types, 1U/1L/TRUE literal, named `s32 one=1` declared before var_v1 and used in the store, register keyword, volatile pointer, array externs, `s32 *end` local, explicit casts, declaration order. IDO 5.3 gives 2365 (worse); IDO 4.1/5.2/6.0/mipspro all give the same 40; -O1/-O3/-g worse or equal. Next step: try a struct-typed pointer (record size 0x354 with fields at offsets 0/4/8, pointer at field 0xC) so IDO's allocator colors differently, or try `try_compiler` with sn-n64-272/gcc variants.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795354135.728065,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1600 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2505 under its own settings (the saved C: 40); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473454.2066162,
+  "score_before": 40,
+  "score_after": 1600
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Best this session: score 55 (revision 46a7f7a1168955d4efda; saved best 40 from an earlier agent is still higher-scoring, so restore saved_best if needed). Target is a loop: lui v1 (ptr), lui a0 (end), addiu v0=1 before the loop, then in the loop addiu v1,0x354; sb zero,-8(v1); sw v0,-4(v1); bne v1,a0; sw zero,-0xC(v1). Our C gets the pointer in v0 and the flag in v1, and the end pointer is computed into a0 late. Tried: explicit goto loop (try_local_repairs variant 6, 2360->55), declaration swap (one before p) -> no change at 55. Plain do-while with s8* pointer compiled to a pointer-difference divide (score 2360), so avoid pointer subtraction in the loop condition. Next step: try a u32 integer loop variable (compare p to 0x80348948 as integers) or swap the `one` and `p` assignment order, aiming to make the pointer the earlier virtual register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796661155.683635,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Best this session: score 55 at revision e341acf2bf2364835283 (saved best 40 is from an earlier agent). Key finding: IDO emits a trip-count divu (subu/addiu 0xd50/divu/mfhi) for any pointer loop comparing p != &D_80348948 with a constant start, so use an explicit `if (p == end) break;` inside the loop body (while(1) form) to avoid it; the store of -0xC must come AFTER the compare to get the delay-slot sw zero. Remaining diff is pure regalloc: target uses v1 for the stepping pointer and v0 for constant 1 (and lui v1 for start first, addiu a0 before addiu v1); candidate uses v0 for pointer and v1 for 1. Tried: swapping p/end assignment order, declaring a separate s32 one=1 (no effect, 55), `*(p-4)=one` (compile error variant). Next step: try declaring the constant-1 local before p and using it for the sw, or try_local_repairs with declaration_order on e341acf2bf2364835283.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796673585.068059,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Best 40 on revision 102897cb526a2fa0d77d: `u32 p, end; end=(u32)&D_80348948; p=(u32)&D_803482A0; do { p += 0x354; *(s8*)(p-8)=0; *(s32*)(p-4)=1; *(s32*)(p-0xC)=0; } while ((p ^ end) != 0);`. Key finding: `while (p != end)` (or p - end != 0) with constant start/end makes IDO emit a divu trip-count (subu/addiu 0xd50/divu/mfhi); `(p ^ end) != 0` avoids it. Remaining diff is register/order only: target computes p (v1) lui first, then end (a0) lui, addiu a0, addiu v1, then v0=1 for the sw. Ours computes end into v0 first. Swapping the two assignments gave 60 (worse). Local repairs (same_line_store_reverse, declaration_order, loop_ref_weight_fence etc.) no gain. Next step: try making the `1` constant a local (s32 one = 1) declared before the loop, or move the sw of value 1 so the register holding 1 is allocated first; also try `end` as s32 vs u32 declaration.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675471.468249,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Not matched. Best 40 (revision 90f9599c0b7ae534fe96, or 87a407391c048b0da5c7 with a one=1 temp). Loop shape now matches (addiu v1 +0x354; sb zero,-8; sw v0,-4; bne; sw zero,-0xC in delay slot) with no divu. Remaining diff is only register/lui order: target gives p=v1, end=a0, const 1=v0; ours gives end=v0, p=v1, 1=a0. Tried: swapping p/end assignment order (60, worse); s8* p (60); one=1 temp (40); declaration_order/same_line/loop_ref/stored_address families (40 or worse). Next step: try declaring end before p as a separate statement after p using a duplicate of the lui-based expression, or use a while(1)+break form so the compare value is computed after the stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677288.69085,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Not matched. Best 40 on revision 102897cb526a2fa0d77d (u32 p,end; end=&D_80348948 first; p=&D_803482A0; do { p+=0x354; sb 0 at p-8; sw 1 at p-4; sw 0 at p-0xC } while ((p^end)!=0)). Loop body matches; remaining diff is only lui/addiu register and order: target loads p (lui v1 D_803482A0) first, end into a0, const 1 in v0. Tried: swapping p/end assignment order (60); declaration order swap (40); inline (u32)&D_80348948 in the xor (40); (end^p) (40); 1+0 (40); s32 p (55); D_80348948 as array (235); do{}while(0) wrapper (40). Next step: try a loop with p as s8* byte-offset pointer or end stored in a separate pointer-typed local so IDO allocates end to a0 after the const 1 is hoisted into v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678864.770607,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Not matched. Best 40 (saved_best 9aa213c10b3cabddc4bb, var_v1 += 213 loop with goto). My explicit straight-line 'p += 0x354/4' version scored 2455 (wrong: divu/mul by 0x354 with s32 pointer arithmetic). Target: lui v1 D_803482A0 first, lui a0 D_80348948 second, li v0=1, loop addiu v1 +0x354. Tried: one=1 temp (compile error in one variant, 40 in another), end=&D_80348948 declared first (40), (s32*) cast on compare (40). Register order still wrong: ours puts p in v0. Next step: try a do/while over an s8* base with end computed as separate pointer and 'one' declared before p, or a for loop form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681027.8378198,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best 40 (rev 102897cb526a2fa0d77d per handoff). Loop body matches; only lui/addiu register order differs (target loads D_803482A0 into v1 first, D_80348948 into a0, const 1 in v0). Next step: keep the loop as in the best and try `s32 one = 1;` declared before the pointers, with the stores of `one` in the body, to force v0 holding 1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796771809.3159611,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Not matched; best 40 (rev 9aa213c10b3cabddc4bb). Re-checked this session: the best variant still has lui $v0 for D_803482A0 where target uses lui $v1, and lui $a0 for the end pointer. Did not get a new variant to compile better. Next step: declare the end pointer (s32 *end = &D_80348948) before var_v1 and load var_v1 through a second temp so IDO assigns v1 to the first base; the earlier end-first attempt scored 40 without changing the lui order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774348.608267,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Not matched. Saved best 40 (goto/__repair_rows form, rev 9aa213c10b3cabddc4bb). Target: lui v1,D_803482A0; lui a0,D_80348948; addiu a0; addiu v1; addiu v0,zero,1; loop: addiu v1,v1,0x354; sb zero,-8(v1); sw v0,-4(v1); bne v1,a0,loop; sw zero,-0xC(v1). Tried this session (all worse): do-while with separate end pointer declared first and `var_v1 = &D_803482A0; end = &D_80348948` with var_v1 += 213 -> 2455 (IDO turns the compare into pointer-difference math); do-while with `(s8*)var_v1 + 0x354` -> 2450; try_local_repairs on saved best: 1-cast, do-wrapper, array-decl, D_ as plain pointer, do-while rewrite -> 40/185/235/2360. Next step: keep the saved-best goto form and find a declaration order that makes the first lui go to v1 (e.g. declare var_v1 before any use of end, or assign var_v1 from &D_803482A0 via a temp that is only used once); the end compare must stay a plain pointer compare with a0 holding &D_80348948.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775332.990283,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; ending session for capacity. Best 40 at revision 9aa213c10b3cabddc4bb (goto/__repair_rows form). Residual: lui register choice (ours lui $v0 for D_803482A0; target lui $v1 and lui $a0 for the end pointer). Prior do-while variants were much worse (2455). Next step: declare the end pointer before var_v1 and load var_v1 via a second temp so IDO assigns v1 to the first base, as the earlier note suggests.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798748.608814,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Still 40 (rev 20929095b248bcef3f72 = saved best with `if (var_v1 != &D_80348948)`; equal score). Remaining diff is register-only: target lui v1 (var), addiu v0,zero,1 (the stored constant 1 lives in v0 across the loop), end ptr in a0; ours has var in v0 and the 1 in v1. Tried this session: a true do-while with separate `p`/`end` pointers and p+=0x354 (2450, subtraction/divide by 0xd50 introduced - avoid pointer difference); `s32 one=1` local (40, no change); `u8*` or `void*` for var_v1 (compile error/unavailable); `(s8*)var_v1 += 213` (185); `var_v1 = D_803482A0` (235); extern array decl (2360). try_local_repairs 6 families: no gain. Next step: make the stored constant 1 the variable that IDO allocates first, e.g. write the `= 1` store before `var_v1 += 213` in a separate block, or declare `s32 one` after var_v1 with `one = 1` inside the block so IDO creates its vreg later than the pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799782.780703,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Best 40 at revision 4aab38404f7209825f88 (goto form with `s32 *end; end = &D_80348948;` declared before var_v1; compare with `var_v1 != end`). Register-only residual: target lui/addiu for var in $v1, constant 1 in $v0, end in $a0; ours var in $v0, constant in $v1. Tried, all no better: end declared before var_v1 (40); a do-while with p/end and p+=0x354 (2450, divide introduced); separate `one` local (compile error, not declared); (s8*) var += 213 (185); array-decl extern (55/235). Next step: keep the 40 base and try declaring the constant as a separate s32 local initialized before the loop so it gets its own live range in $v0 (e.g. `s32 one = 1;` declared as the first local), or a plain for-loop with an explicit end pointer, watching the lui $v1 assignment.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800740.306606,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 40 (see prior notes: register-only residual, target var in $v1, constant 1 in $v0, end ptr in $a0). Next step: compile the saved 40 revision, then try a separate end-pointer local declared before var_v1 with the constant 1 held in a named s32 local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796825622.7225358,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_803048F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Start from saved best 40 (rev 4aab38404f7209825f88). Register-only residual: target var in $v1, constant 1 in $v0, end pointer in $a0. Untested: loop with the end pointer taken from D_80348948 via a local declared before var_v1 and the constant held as `s32 one = 1;` before the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831616.487036,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_803048F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Start from saved best 40 (rev 4aab38404f7209825f88), not the m2c draft shown. Next step: compile the saved 40 revision first, then try the separate end-pointer local declared before var_v1 with the constant 1 in a named s32 local, as the prior handoff suggested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832568.871731,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Saved best 40 (rev 4aab38404f7209825f88, var_v1 += 213 loop) is still the best. This session two rewrites were far worse (2900/2940): a do-while with stride 4 and a 0x354 byte-pointer loop both diverge. Target: lui v1,%hi(D_803482A0); lui a0,%hi(D_80348948); addiu a0,a0,%lo; addiu v1,v1,%lo; addiu v0,zero,1; loop: addiu v1,v1,0x354; sb zero,-8(v1); sw v0,-4(v1); bne v1,a0,loop; sw zero,-0xC(v1). So the loop body is store-then-advance with stride 0x354 and the end pointer is a0 and const 1 is in v0 (both computed before the loop). Next step: keep the saved-best loop shape and only try a local s32 one=1 declared before var_v1 and an end pointer local 'end = (s32*)&D_80348948' computed before var_v1, so IDO hoists both into a0/v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074037.665419,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Still unmatched; saved best 40 (rev 9aa213c10b3cabddc4bb, goto/__repair_rows form) remains best. This session: do-while with pointer loop (`while (var_v1 != &D_80348948)`) with `s32 one = 1` local scored 2360-2455: IDO emits a subu/divu pointer-difference trip count (because end and start are two different extern symbols), so the loop shape is wrong. Passing `end` as a separate s32* local also gives the same divu. Target has no divide; it is a plain loop with v1 += 0x354 and bne against a0 = &D_80348948 (end computed as separate lui/addiu). Next step: keep the goto form of the saved best, and try to make the compare use an integer cast, e.g. `(u32)var_v1 != (u32)&D_80348948`, or declare `s32 *end` as a volatile-free char* so IDO does not fold the subtraction; compile saved 40 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080586.2834282,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Saved best 40 (rev 9aa213c10b3cabddc4bb) stands. Next step: the loop needs the stride-213 pointer increment and the sb/sw/sw store order from the target (lui v1/a0 both %hi, addiu v0,zero,1 hoisted before the loop). Avoid two distinct extern end/start pointers in a pointer-compare loop (IDO emits subu/divu); try an integer index loop over the 0x354-byte records.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081493.198198,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Stalled at saved best 40 (206 prior attempts). This session: pointer-form do/while with end pointer (s32 *end = D_80348948; p += 213; p[-1]=1; p[-3]=0; while p!=end) scored 2455: IDO compiles `p != end` after pointer subtraction (divu by 0xd50), so the loop comparison must stay on the plain address. Keep the bne-on-v1 form of the best. Next step: try a version where the loop index is an integer (u32 i from D_803482A0 to D_80348948 stepping 0x354) and compare integers, not pointers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797178213.264314,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Stalled. Saved best (score 40) is a goto loop over `s32 *var_v1 = &D_803482A0`, `var_v1 += 213` (0x354 bytes), with the stores at -8 (sb 0), -4 (sw 1), -0xC (sw 0) and `bne var_v1, &D_80348948`. Target: lui/addiu for both addresses up front, v0=1 hoisted, one addiu per iteration. Forms tried: do-while with s8* pointer (2360), s32* with p+=213 (2360), and a (u32) compare variant (2360). All three make IDO emit a divu by 0xd50 for the pointer difference, so it treats the loop bound as a pointer subtraction. Next step: keep the saved goto/var_v1 form and only change the loop bound to an address-constant compare (no pointer subtraction), or check whether the compiler folds &D_80348948 - &D_803482A0 in the test.",
+  "by": "claude-haiku-60",
+  "created_at": 1797179156.183717,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:766bc02705f92d021acb46c8c5d85f96fc43c928d0f1b90317f0725e49893f89"
+ },
+ {
+  "function": "func_803048F0",
+  "text": "Not worked this session. Saved best stays at 40 (goto/do-while over the 0x354 stride). Pointer compare against an end pointer scored 2455 (IDO emits divu for pointer subtraction), so keep the bne-on-v1 form. Next step: an integer loop index u32 i with p = base + i*213 words, so the loop test is on i and no pointer subtraction is emitted.",
+  "by": "claude-haiku-61",
+  "created_at": 1797182068.003325,
+  "score_before": 40,
+  "score_after": 40
  }
 ]
