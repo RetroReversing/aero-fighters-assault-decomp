@@ -10570,14 +10570,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
  },
  {
-  "function": "func_802A79A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: I ran out of effort budget after func_80290790. Only the m2c draft is available (scores ~2772 under the function's own profile, ~2757 under ido-5.3). The draft has three near-identical loops over arg0 fields (0x6EEC/0x6F94/0x7050 pointers, 0x1A0 vtable, call-through-function-pointer at 0x54/0x9C/0xAC, u8 index var_s4 with &0xFF wrap). Next step: write the loop body with one u8 index and a helper pointer per iteration, then compare the loop structure in get_assembly before tuning register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796654291.696848,
-  "score_before": 2772,
-  "score_after": 2772
- },
- {
   "function": "func_802A89E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. The m2c draft does not compile as is: D_80325F48 and D_80325F7C are used as char arrays but are undeclared in the draft's compile. Declare them (extern char D_80325F48[]; extern char D_80325F7C[];, already in the draft's header) and check that the first compile reaches the diff. Draft uses several func_* callees with unknown prototypes (func_80317D90, func_8029DDD8, func_8029E4CC, func_802F71A0, func_80302900/08, func_803029FC, func_80231A24). Next step: fix the draft's compile error, then compare the early-return branches against get_assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -28217,14 +28209,6 @@
   "score_after": 1058
  },
  {
-  "function": "func_802A79A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released to end the session within budget. Best saved 1450 under ido-7.1, 1435 under ido-5.3 (recorded). The draft is three near-identical loops over arg0 (0x6EEC/0x6F94/0x7050 pointer slots, vtable at 0x1A0, slots 0x54/0x9C/0xAC). Next step: write one helper-free loop per block with plain struct casts, drop the goto/loop_0 label, and compile under ido-7.1 once to read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796790333.6968808,
-  "score_before": 1450,
-  "score_after": 1450
- },
- {
   "function": "func_802A89E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released to end the session within budget. Saved best 3393 (draft). The draft does not compile as is: the do{...}while(0) wrapper, the `var_a1=temp_a1; temp_a1=0` line and the undeclared sp24 use are artifacts. D_80325F48/D_80325F7C are declared as extern char arrays in the header. Next step: rewrite the function from the assembly as plain if/else with the two func_80231A24 branches, then compile once to read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -36750,14 +36734,6 @@
   "score_before": 1058,
   "score_after": 1058,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
- },
- {
-  "function": "func_802A79A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released to keep session budget for handoff. Draft has three loops over arg0 blocks (0x6EEC/0x6F94/0x7050 pointer slots, vtable at 0x1A0, calls via 0x54/0x9C/0xAC with a s16 offset at 0x50/0x98/0xA8). Next step: write one loop per block using plain M2C_FIELD casts, keep the first loop's extra call-with-a3 arg and the goto form only if IDO needs it, and compile one block at a time to find the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796816742.522439,
-  "score_before": 1450,
-  "score_after": 1450
  },
  {
   "function": "func_802A89E0",
@@ -47094,15 +47070,6 @@
   "score_after": 1058
  },
  {
-  "function": "func_802A79A0",
-  "text": "Best candidate ead458263df86832b9cf scores 1270 (saved best, under ido-7.1). Shape is right: three do-while loops over u8 index i (s32 i/t, t=(i+1)&0xFF; i=t; while t<count reloaded from arg0+0x6EFC/0x6FB8/0x70F0), slot=(u8**)(arg0+i*4), func_80319E80(p) takes ONE arg, 0x54 call gets 4 args in loop1 (p as a3) and 3 in loops 2/3, 0xAC call uses a1=0, loop3 stores NULL to slot+0x7050. Remaining diff: loop1 first pointer lives in s1 but target puts it in a3 (lw a3,0x6EEC(s2); beql a3; move a0,a3 to func_80317D90). Inlining the first read (no p temp) made it worse (1465), and u8 i/t made it worse (1390 vs 1270). Target also has addu $s2,$s3,$t7 order (ours addu $s2,$t7,$s3). Next step: try declaring p only inside the if-block / using a separate local for the func_80317D90 argument so the first pointer is a caller-saved temp, or try_local_repairs families pointer_integer_phase_union / paired_integer_lifetimes on ead458.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796845803.232824,
-  "score_before": 1450,
-  "score_after": 1270,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfad4eb955cd0187d9930bf555159c88f373f9058f65313e1ba22194a0d2a10b"
- },
- {
   "function": "func_802A89E0",
   "text": "Clean rewrite (revision 914145de0da89833c5ee, score 1729; saved best 1709 is the m2c draft). Control flow now matches: early returns on 0x3343/0x35E0, block1 = (f(t,a1)==0 && (vfn@0xFC(p or q)==0)) with p=6FBC, q=6F00 (vtable 0x1A0, s16 off 0xF8), block2 = f(t,a1)==0 && a1 in {6,14,13} with D_80325F7C, then a1 not in {2,4,7} with float 0x32AC<=0x32A8 && 0x32AC<1000 and a1==9 branch calling 80302900/80302908(s,0x91,0.1f,1.0f)/803029FC. f(t,a1) takes a1 as 2nd arg (kept in reg). Remaining diff: frame size. Target frame 0x38 with a1 spilled at 0x30 and t (sp24, shared by arg0+0x365C / 0x3570 / 0x8F4) spilled at 0x24; ours is 0x40 with a1 at 0x20 (u8 a1). Using one shared variable for t/s made it worse (1742); s32 a1 not yet tried. Also the target's first check uses a1 loaded from D_8032AA80 with lui $a1 (ours uses $v0). Next step: find a local/struct layout that gives a 0x38 frame with spill slots 0x24 (t) and 0x30 (a1), e.g. an extra 4-byte local between them, or declare a1 as s32 and reorder the early-return checks.",
   "by": "api-claude-haiku-5-5-20",
@@ -51947,15 +51914,6 @@
   "score_after": 1058
  },
  {
-  "function": "func_802A79A0",
-  "text": "Best: revision bf6dc3a110b9f34e03a8, score 470 (from 1270). Fix that helped: loops 2 and 3 must use the same increment as loop 1: `i = i + 1; t = i & 0xFF; i = t;` (not `t = (i+1)&0xFF`). Remaining diff: loop 3 (0x70F0) has the addiu $s4 duplicated (once in the beql delay slot for p==NULL, once on the fallthrough path) and the loop-3 tail reloads lbu v0. Tried: (a) continue-form for p==NULL in loop 3 (`if (p==NULL){i++;t=i&0xFF;i=t;continue;}`), whole-function rewrite gave 1855 with the register allocation swapped (i in s3, arg0 in s4), so discard it. (b) try_local_repairs families pointer_integer_phase_union / paired_integer_lifetimes / split_integer_lifetime: no improvement. Loop 1 also still has p in $s1 where target uses $a3 (move $a0,$a3 sites). Next step: on bf6dc3a, try restructuring only loop 3 so that the p==NULL skip performs the increment in the delay slot, e.g. wrap the NULL-store path differently, while keeping arg0 in $s3 and i in $s4 (check the diff for `move $s3,$a0`).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796856910.6634429,
-  "score_before": 1270,
-  "score_after": 470,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfad4eb955cd0187d9930bf555159c88f373f9058f65313e1ba22194a0d2a10b"
- },
- {
   "function": "func_802A89E0",
   "text": "Not matched. Best recorded remains the m2c-style draft at revision cdd18ae7864b9c7a94ca (saved 1709). Two clean rewrites tried this claim, both worse: 40d5fc38 (hit-flag form, u8 a1) scored 7636; 383f9e53 (draft-like || form with typed u8 locals and 0.1f/1.0f literals) scored 4549 with frame 0x58 vs target 0x38. Facts from target: frame 0x38, saves ra at 0x1C and s0 at 0x18; a1 = D_8032AA80 loaded before the 0x3343 test and spilled as a WORD `sw a1,0x30(sp)` (so declare a1 as s32, not u8, or the spill becomes sb); temp=arg0+0x365C kept at 0x24(sp). Block 1 tests f(temp)==0 then 0x6FBC vtable 0xFC(0xF8 off + p), then 0x6F00 same; on failure f(temp) is called AGAIN with a0=temp, then a1 in {6,14,13} selects the D_80325F7C block. a1 != 2,4,7 then float 0x32AC<=0x32A8 and 0x32AC<1000.0f; a1==9 calls 80302900(arg0+0x8F4), 80302908(.., 0x91, 0x3D4CCCCD, 0x3F800000), 803029FC. Note the draft's M2C_FIELD(arg0,u8*,off) is a 4-byte pointer load: `*(u8 *)` loads differ, so keep the draft's exact expression forms when editing it. Next step: start from saved_best and fix only the stack layout (a1 as s32, sp24 reuse) with compile_patch, keeping the draft expressions that already scored.",
   "by": "api-claude-haiku-5-5-20",
@@ -55895,14 +55853,6 @@
   "score_after": 10
  },
  {
-  "function": "func_802A79A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, released before any compile on this claim. Saved best remains rev bf6dc3a110b9f34e03a8 (score 470). Next step: from that revision, fix loop 3 (0x70F0): the addiu $s4 is duplicated (once in the beql delay slot for the p==NULL path and once on fallthrough); try restructuring loop 3's NULL-check so the increment is shared, and check the loop-3 tail lbu reload.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872049.527961,
-  "score_before": 470,
-  "score_after": 470
- },
- {
   "function": "func_802A89E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session context budget nearly used, so I released before any compile. Best saved remains rev cdd18ae7864b9c7a94ca (m2c draft, 1709) or 914145de0da89833c5ee (1729, clean rewrite; control flow matches per prior notes). Next step: start from 914145de0da89833c5ee, check the frame (target 0x38, saves ra at 0x1C and s0 at 0x18) and the D_80325F48/D_80325F7C externs (declare them as char arrays or u8 data with the right types so the draft compiles).",
   "by": "api-claude-haiku-5-5-20",
@@ -56325,15 +56275,6 @@
   "score_before": 14638,
   "score_after": 14638,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:de73ab76a786c3407dc015adb24a177752cdc17c8a61f6efddf7de04dcdc00c4"
- },
- {
-  "function": "func_802A79A0",
-  "text": "Saved best rev bf6dc3a110b9f34e03a8 scores 470 (154 insns, same count). Remaining diff is mostly register allocation (52 'r' rows: addu $s2,$s3,$t7 order, lw into $a3 vs $s1, lbu into $t4 vs $t3, t vs v0) plus one real op: target has `addiu $s4,$s4,1` where ours has lbu $t2,0x70f0($s3) in loop 3. Tried this session: loop 3 with an explicit p==NULL early `continue` path (score 1855, worse); adding `i = i + 0` in the p!=NULL branch (no change). Next step: try_local_repairs on bf6dc3a110b9f34e03a8 with families pointer_integer_phase_union and paired_integer_lifetimes to fix the $a3/$s1 and $t4/$t3 register choice; then re-examine loop 3 increment placement (target puts addiu $s4 in a beql delay slot for the p==NULL path).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872977.346283,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfad4eb955cd0187d9930bf555159c88f373f9058f65313e1ba22194a0d2a10b"
  },
  {
   "function": "func_80289128",
@@ -59081,14 +59022,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
  },
  {
-  "function": "func_802A79A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, released unworked so the claim is not held. Start from saved best (score 1270, rev ead458263df86832b9cf) not the brief draft. Next step: compile the saved best once, then write one loop per block (0x6EEC/0x6F94/0x7050) with plain casts.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796897154.266624,
-  "score_before": 470,
-  "score_after": 470
- },
- {
   "function": "func_80289128",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. The brief's candidate has a stray duplicate `s0->f4C = arg4;` line, so do not start from it. Start from saved best (rev 7bfa1a6a70bf2ea65f01, or 4fec31d at 1035). Next step: compile the saved best once, then check the switch jump table (4 entries, sltiu after addiu -1).",
   "by": "api-claude-haiku-5-5-20",
@@ -59172,15 +59105,6 @@
   "score_before": 87,
   "score_after": 87,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
- },
- {
-  "function": "func_802A79A0",
-  "text": "Best 105 (99.3%) at rev 27f76861921f82374f95: compiles; remaining 21 diff rows are all register allocation. Target keeps the masked loop counter in $t3 (loop1) and the call-result mask in $t1, ours uses $v0 for the masked counter and $t2 for the mask, shifting later temps. Tried this session (all worse): i=i+1; i=i&0xFF; t=i; (500); `s32 r` instead of `u8 r` (225); `(u8)r` in the first if (205); local repairs scratch_role_reuse/parameter_carriers/dead_copy_source: none applicable. Next step: try declaring `t` as u8 or moving `s32 temp` into the block differently; or swap the order of the first two statements in the loop body (slot computation vs. p load) to shift the $t register numbering.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796898121.5097349,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfad4eb955cd0187d9930bf555159c88f373f9058f65313e1ba22194a0d2a10b"
  },
  {
   "function": "func_80289128",
@@ -59273,14 +59197,6 @@
   "created_at": 1796899009.788374,
   "score_before": 87,
   "score_after": 87
- },
- {
-  "function": "func_802A79A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Re-verified saved best 1c3a416cbb6243a36b98: score 105, 21 register-only diff rows. try_local_repairs (6 trials: loop_weight_scope, allocation_schedule_bridge, declaration moves of p/p_3) all scored 105 with no change. Remaining diff: target keeps the call-result mask in $t1 (andi $t1,$v0,0xff; bnel $t1), ours uses $t2, shifting later temps. Earlier judged worse: i=i+1;i=i&0xFF;t=i; (500), s32 r (225), (u8)r in first if (205). Next step: untested idea is to split the first loop's call-result into a separate u8 temp declared before p/vt (reorder declarations so r gets the lower virtual register), or try compile_variants with the mask written as `(r & 0xFF) != 0` inverted branch shape in loop 1 only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796899061.341975,
-  "score_before": 105,
-  "score_after": 105
  },
  {
   "function": "func_80289128",
@@ -59386,14 +59302,6 @@
   "score_before": 10652,
   "score_after": 10652,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6f9e7402ff85bff636a0364ac8489383baf6e2ed293bbd4b281920f986fb7527"
- },
- {
-  "function": "func_802A79A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 105 (21 register-only rows) at rev 1c3a416cbb6243a36b98. This session tried 4 patches, all no better: merging temp/slot into a block __product form (105, same), r as s32 (225), (u8)r in the first if (205), t=(i+1)&0xFF rewrite (505). Remaining diff: target masks call result into $t1 (andi $t1,$v0,0xff; bnel $t1), ours $t2, cascading into the loop counter ($t3 vs $v0). Next step: try a 3rd-loop-only variant (the p_2 loop's do{}while(0) wrapper with r declared as a local inside that block) to see if the r register lifetime changes in loop 1 only; or accept as non-matching.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796899990.5386739,
-  "score_before": 105,
-  "score_after": 105
  },
  {
   "function": "func_80203C18",
@@ -78703,14 +78611,6 @@
   "created_at": 1797078635.5623941,
   "score_before": 1058,
   "score_after": 1058
- },
- {
-  "function": "func_802A79A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget nearly used). Inherited best 105 (rev 1c3a416cbb6243a36b98), 21 register-only rows. Remaining: target keeps the call-result mask in $t1 (andi $t1,$v0,0xff; bnel $t1) while ours uses $t2, shifting later allocation. Next step: from saved best, try declaring the call result as its own u8 temp used only in the bnel test (no reuse of r), and check whether the loop counter t stays in a different register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078639.3202949,
-  "score_before": 105,
-  "score_after": 105
  },
  {
   "function": "func_802A89E0",
@@ -100753,5 +100653,114 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:115707778cc6bf2505a1c6feab248d3b8b31438ba7f7e24a27e77aa0204ffa0a"
+ },
+ {
+  "function": "func_802A79A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: I ran out of effort budget after func_80290790. Only the m2c draft is available (scores ~2772 under the function's own profile, ~2757 under ido-5.3). The draft has three near-identical loops over arg0 fields (0x6EEC/0x6F94/0x7050 pointers, 0x1A0 vtable, call-through-function-pointer at 0x54/0x9C/0xAC, u8 index var_s4 with &0xFF wrap). Next step: write the loop body with one u8 index and a helper pointer per iteration, then compare the loop structure in get_assembly before tuning register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796654291.696848,
+  "score_before": 2772,
+  "score_after": 2772
+ },
+ {
+  "function": "func_802A79A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released to end the session within budget. Best saved 1450 under ido-7.1, 1435 under ido-5.3 (recorded). The draft is three near-identical loops over arg0 (0x6EEC/0x6F94/0x7050 pointer slots, vtable at 0x1A0, slots 0x54/0x9C/0xAC). Next step: write one helper-free loop per block with plain struct casts, drop the goto/loop_0 label, and compile under ido-7.1 once to read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790333.6968808,
+  "score_before": 1450,
+  "score_after": 1450
+ },
+ {
+  "function": "func_802A79A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released to keep session budget for handoff. Draft has three loops over arg0 blocks (0x6EEC/0x6F94/0x7050 pointer slots, vtable at 0x1A0, calls via 0x54/0x9C/0xAC with a s16 offset at 0x50/0x98/0xA8). Next step: write one loop per block using plain M2C_FIELD casts, keep the first loop's extra call-with-a3 arg and the goto form only if IDO needs it, and compile one block at a time to find the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796816742.522439,
+  "score_before": 1450,
+  "score_after": 1450
+ },
+ {
+  "function": "func_802A79A0",
+  "text": "Best candidate ead458263df86832b9cf scores 1270 (saved best, under ido-7.1). Shape is right: three do-while loops over u8 index i (s32 i/t, t=(i+1)&0xFF; i=t; while t<count reloaded from arg0+0x6EFC/0x6FB8/0x70F0), slot=(u8**)(arg0+i*4), func_80319E80(p) takes ONE arg, 0x54 call gets 4 args in loop1 (p as a3) and 3 in loops 2/3, 0xAC call uses a1=0, loop3 stores NULL to slot+0x7050. Remaining diff: loop1 first pointer lives in s1 but target puts it in a3 (lw a3,0x6EEC(s2); beql a3; move a0,a3 to func_80317D90). Inlining the first read (no p temp) made it worse (1465), and u8 i/t made it worse (1390 vs 1270). Target also has addu $s2,$s3,$t7 order (ours addu $s2,$t7,$s3). Next step: try declaring p only inside the if-block / using a separate local for the func_80317D90 argument so the first pointer is a caller-saved temp, or try_local_repairs families pointer_integer_phase_union / paired_integer_lifetimes on ead458.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796845803.232824,
+  "score_before": 1450,
+  "score_after": 1270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfad4eb955cd0187d9930bf555159c88f373f9058f65313e1ba22194a0d2a10b"
+ },
+ {
+  "function": "func_802A79A0",
+  "text": "Best: revision bf6dc3a110b9f34e03a8, score 470 (from 1270). Fix that helped: loops 2 and 3 must use the same increment as loop 1: `i = i + 1; t = i & 0xFF; i = t;` (not `t = (i+1)&0xFF`). Remaining diff: loop 3 (0x70F0) has the addiu $s4 duplicated (once in the beql delay slot for p==NULL, once on the fallthrough path) and the loop-3 tail reloads lbu v0. Tried: (a) continue-form for p==NULL in loop 3 (`if (p==NULL){i++;t=i&0xFF;i=t;continue;}`), whole-function rewrite gave 1855 with the register allocation swapped (i in s3, arg0 in s4), so discard it. (b) try_local_repairs families pointer_integer_phase_union / paired_integer_lifetimes / split_integer_lifetime: no improvement. Loop 1 also still has p in $s1 where target uses $a3 (move $a0,$a3 sites). Next step: on bf6dc3a, try restructuring only loop 3 so that the p==NULL skip performs the increment in the delay slot, e.g. wrap the NULL-store path differently, while keeping arg0 in $s3 and i in $s4 (check the diff for `move $s3,$a0`).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796856910.6634429,
+  "score_before": 1270,
+  "score_after": 470,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfad4eb955cd0187d9930bf555159c88f373f9058f65313e1ba22194a0d2a10b"
+ },
+ {
+  "function": "func_802A79A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, released before any compile on this claim. Saved best remains rev bf6dc3a110b9f34e03a8 (score 470). Next step: from that revision, fix loop 3 (0x70F0): the addiu $s4 is duplicated (once in the beql delay slot for the p==NULL path and once on fallthrough); try restructuring loop 3's NULL-check so the increment is shared, and check the loop-3 tail lbu reload.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872049.527961,
+  "score_before": 470,
+  "score_after": 470
+ },
+ {
+  "function": "func_802A79A0",
+  "text": "Saved best rev bf6dc3a110b9f34e03a8 scores 470 (154 insns, same count). Remaining diff is mostly register allocation (52 'r' rows: addu $s2,$s3,$t7 order, lw into $a3 vs $s1, lbu into $t4 vs $t3, t vs v0) plus one real op: target has `addiu $s4,$s4,1` where ours has lbu $t2,0x70f0($s3) in loop 3. Tried this session: loop 3 with an explicit p==NULL early `continue` path (score 1855, worse); adding `i = i + 0` in the p!=NULL branch (no change). Next step: try_local_repairs on bf6dc3a110b9f34e03a8 with families pointer_integer_phase_union and paired_integer_lifetimes to fix the $a3/$s1 and $t4/$t3 register choice; then re-examine loop 3 increment placement (target puts addiu $s4 in a beql delay slot for the p==NULL path).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872977.346283,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfad4eb955cd0187d9930bf555159c88f373f9058f65313e1ba22194a0d2a10b"
+ },
+ {
+  "function": "func_802A79A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, released unworked so the claim is not held. Start from saved best (score 1270, rev ead458263df86832b9cf) not the brief draft. Next step: compile the saved best once, then write one loop per block (0x6EEC/0x6F94/0x7050) with plain casts.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796897154.266624,
+  "score_before": 470,
+  "score_after": 470
+ },
+ {
+  "function": "func_802A79A0",
+  "text": "Best 105 (99.3%) at rev 27f76861921f82374f95: compiles; remaining 21 diff rows are all register allocation. Target keeps the masked loop counter in $t3 (loop1) and the call-result mask in $t1, ours uses $v0 for the masked counter and $t2 for the mask, shifting later temps. Tried this session (all worse): i=i+1; i=i&0xFF; t=i; (500); `s32 r` instead of `u8 r` (225); `(u8)r` in the first if (205); local repairs scratch_role_reuse/parameter_carriers/dead_copy_source: none applicable. Next step: try declaring `t` as u8 or moving `s32 temp` into the block differently; or swap the order of the first two statements in the loop body (slot computation vs. p load) to shift the $t register numbering.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796898121.5097349,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfad4eb955cd0187d9930bf555159c88f373f9058f65313e1ba22194a0d2a10b"
+ },
+ {
+  "function": "func_802A79A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-verified saved best 1c3a416cbb6243a36b98: score 105, 21 register-only diff rows. try_local_repairs (6 trials: loop_weight_scope, allocation_schedule_bridge, declaration moves of p/p_3) all scored 105 with no change. Remaining diff: target keeps the call-result mask in $t1 (andi $t1,$v0,0xff; bnel $t1), ours uses $t2, shifting later temps. Earlier judged worse: i=i+1;i=i&0xFF;t=i; (500), s32 r (225), (u8)r in first if (205). Next step: untested idea is to split the first loop's call-result into a separate u8 temp declared before p/vt (reorder declarations so r gets the lower virtual register), or try compile_variants with the mask written as `(r & 0xFF) != 0` inverted branch shape in loop 1 only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796899061.341975,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_802A79A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 105 (21 register-only rows) at rev 1c3a416cbb6243a36b98. This session tried 4 patches, all no better: merging temp/slot into a block __product form (105, same), r as s32 (225), (u8)r in the first if (205), t=(i+1)&0xFF rewrite (505). Remaining diff: target masks call result into $t1 (andi $t1,$v0,0xff; bnel $t1), ours $t2, cascading into the loop counter ($t3 vs $v0). Next step: try a 3rd-loop-only variant (the p_2 loop's do{}while(0) wrapper with r declared as a local inside that block) to see if the r register lifetime changes in loop 1 only; or accept as non-matching.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796899990.5386739,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_802A79A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget nearly used). Inherited best 105 (rev 1c3a416cbb6243a36b98), 21 register-only rows. Remaining: target keeps the call-result mask in $t1 (andi $t1,$v0,0xff; bnel $t1) while ours uses $t2, shifting later allocation. Next step: from saved best, try declaring the call result as its own u8 temp used only in the bnel test (no reuse of r), and check whether the loop counter t stays in a different register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078639.3202949,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_802A79A0",
+  "text": "Saved best 105 (rev 1c3a416cbb6243a36b98), 21 register-only rows. Remaining diff: target keeps the masked call result in $t1 (andi $t1,$v0,0xff; bnel $t1); ours uses $t2, which shifts all later temp allocation. Tried this session, all no better than 105: 3 local-repair variants (loop-weight wrapper, moved p decl; all 105); `if (r == 0)` in first block (205); `if (((u8)r) == 0)` in first block (205, same as earlier handoff). Earlier sessions: __product block (105), s32 r (225), t=(i+1)&0xFF (505). Next step: from the 105 source, leave the first if as `(r & 0xFF)` and instead change the lifetime of the `slot` pointer (e.g. recompute slot inside the first if block) so the $t1 temp is allocated before the lh 0xa8 load; do not touch the first-if mask form.",
+  "by": "claude-haiku-61",
+  "created_at": 1797277788.0913868,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfad4eb955cd0187d9930bf555159c88f373f9058f65313e1ba22194a0d2a10b"
  }
 ]
