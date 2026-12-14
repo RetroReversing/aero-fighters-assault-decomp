@@ -8962,14 +8962,6 @@
   "score_after": 270
  },
  {
-  "function": "func_802F89A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and not worked. Draft has a cfe error (`M2C_FIELD(arg0,...,0x48) + var_s0` with s16 deref, line 60). Next step: write the 0x48 pointer as a typed local (`s16 *tbl = *(s16 **)(arg0 + 0x48)`) and loop with `var_s0 += 2` up to 0x18, calling func_80302908(temp_s2, temp_a1, temp_fs0, 1.0f).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796644459.683264,
-  "score_before": 1685,
-  "score_after": 1685
- },
- {
   "function": "func_802C22F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and not worked; no compile was run. Start from the draft: it has a 0x84 float local and a 0x44 char array (sp44[0x40]); verify the frame size against the target first, and the float constants 2.5f / -2.5f selection via the `% 2` branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -19201,14 +19193,6 @@
   "score_after": 270
  },
  {
-  "function": "func_802F89A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Handoff: the draft does not compile (line 60, `M2C_FIELD(arg0,...,0x48) + var_s0` on an s16 deref). Next step: take the 0x48 table pointer as a typed local (`s16 *tbl = *(s16 **)((s8 *)arg0 + 0x48);`), loop with `var_s0 += 2` up to 0x18, call func_80302908(temp_s2, temp_a1, temp_fs0, 1.0f) and compare the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691383.053278,
-  "score_before": 900,
-  "score_after": 900
- },
- {
   "function": "func_802C22F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Handoff: no compile run yet. Start from the draft (saved score 202): check the frame size against the target first (0x84 float local, 0x40 char array sp44), and check the 2.5f/-2.5f selection on the `% 2` branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -23475,14 +23459,6 @@
   "score_after": 270
  },
  {
-  "function": "func_802F89A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session; not worked (no compile). The machine draft fails to compile at the 0x48 table index (`M2C_FIELD(arg0,...,0x48) + var_s0` on an s16 deref). Next step: take the 0x48 pointer as a typed local (s16 *tbl = *(s16 **)((s8 *)arg0 + 0x48)), loop with var_s0 += 2 up to 0x18, call func_80302908(temp_s2, temp_a1, temp_fs0, 1.0f), then compile and read the diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767856.2141619,
-  "score_before": 900,
-  "score_after": 900
- },
- {
   "function": "func_802C22F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session; not worked (no compile). Start from the draft at rev 5c57bee8ae0bd6d0f6ac. Check the frame first: the 0x84 f32 local (sp84) and the 0x40 char array (sp44) against the target's stack offsets. Next step: compile the draft once, then verify the 2.5f/-2.5f selection on the (f0xF8 % 2) branch and the argument float constants 0xC1700000 / 0x44480000 / 0x40C00000 as f32 literals.",
   "by": "api-claude-haiku-5-5-20",
@@ -24329,15 +24305,6 @@
   "created_at": 1796770816.8145878,
   "score_before": 270,
   "score_after": 270
- },
- {
-  "function": "func_802F89A4",
-  "text": "Compiles at score 270 (96%, 70 insns both). Fixes made to the m2c draft: arg0 is s8*, the table at 0x48 is loaded as *(s8**) and indexed as a byte offset (s16 load: *(s16*)((s8*)tbl + s0)), 0x28/0x18 as f32 fields, diff kept in an f32 local, D_80344580 used for 0.05f. Remaining diff: target loads 1.0f into $at (lui 0x3f80, mtc1 into fs1) right after `jal func_80302900` and before `lwc1 fs0, D_80344580`. Candidate instead emits the lwc1 first, then the 1.0 load later. Tried: a f32 local temp_fs1 = 1.0f placed before the D_80344580 load (and passed as the 4th arg), and also placed before the func_80302900 call: both leave the score at 270 (the 1.0f literal gets scheduled after the lwc1 either way). Also the else-branch func_80231A24 call is declared unprototyped (M2C_UNK func_80231A24()); the if-branch passes (&D_80328BA4, (f64)diff, (f64)temp_fa0). Next step: try a 1.0f literal inline as the 4th arg with temp_fs0 assigned after the call (`func_80302908(temp_s2, a1, temp_fs0, 1.0f)` with fs0 loaded as `D_80344580` inside the loop, or make fs0 a float local declared after fs1), or try_local_repairs on the revision e55721d0adb5a8c3c8ee.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770883.552516,
-  "score_before": 1225,
-  "score_after": 270,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
  },
  {
   "function": "func_802C22F4",
@@ -27211,15 +27178,6 @@
   "score_before": 270,
   "score_after": 140,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2adfcf6953838606e78788ac0bb2a962a05ce8f94e38974018b99a3209f0b9d7"
- },
- {
-  "function": "func_802F89A4",
-  "text": "Not matched; saved best 60 (revision d3ab364af109e7a7502e). Only remaining difference: target places 'move $s0,$zero' after the lui/mtc1/lwc1 that load the 0.05f constant (into $f20/$f22); ours places it before. Tried: swapping 'temp_fs0 = 0.05f; var_s0 = 0;' (95, worse), replacing 0.05f with D_80344580 (270), wrapping single calls in do-while (60 or 90), typed s16 table local (830). Next step: keep the saved 60 C and try to get the float constant load ahead of 'var_s0 = 0' (e.g. assign temp_fs0 before func_80302900 call, or move the var_s0 init to right before the loop label with the float assignment directly above it).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782758.170135,
-  "score_before": 270,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
  },
  {
   "function": "func_802C22F4",
@@ -42863,15 +42821,6 @@
   "score_after": 140
  },
  {
-  "function": "func_802F89A4",
-  "text": "Best 60 at d3ab364af109e7a7502e (goto loop, temp_fs0 = 0.05f, var_s0 = 0). Remaining diff: target emits `move $s0,$zero` AFTER the lui/lwc1 that loads the 0.05f constant into $f20; ours emits it before. Tried this session: swapping `temp_fs0 = 0.05f; var_s0 = 0;` -> 60 (no change); do-while rewrite with temp_fs0 = D_80344580 -> 670 (wrong constant load order and bltzl branch shape). Next step: find a statement placement that makes the var_s0 init depend on something after the 0.05f load, or keep temp_fs0 as a float literal assigned through a separate local declared before temp_s2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830147.480381,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
- },
- {
   "function": "func_802C22F4",
   "text": "Best 2 at revision 0b20233998784421cfbb: plain s32 types instead of M2C_UNK (f32 sp84 declared first, char sp44[0x40]). Only remaining diff: sp84 spill slot: target swc1/lwc1 at 0x84($sp) with sp44 at 0x44; ours sp84 at 0x40 and sp44 at 0x44. Tried (judged): char sp44 first then f32 sp84 -> 5; f32 sp84[1] array with sp84[0] usage, sp44 second -> 304 (sp44 moved to 0x48, and IDO reloads the spill via lw); earlier sessions: extra pad s32 -> 11, sp44[0x44] -> 11, sp44[0x3C] -> 5. Scalar sp84 always lands at 0x40 regardless of declaration order. Next step: try a scalar placed above a 0x40 array via an extra intervening local that is live across the calls (e.g. s32 pad read later), or check whether the frame should be 0x88 with a 4-byte home at 0x40 unused.",
   "by": "api-claude-haiku-5-5-20",
@@ -45246,15 +45195,6 @@
   "score_after": 140
  },
  {
-  "function": "func_802F89A4",
-  "text": "Best stays 60 (revision d3ab364af109e7a7502e; 81e19f772df2607deaf8 same score). Remaining diff: target order is mtc1 1.0f->$fs1, lui/lwc1 0.05f->$fs0, then `move $s0,$zero`; ours emits move $s0 before the lui/lwc1 of 0.05f. Tried this session: swapping var_s0=0 before temp_fs0 (60, no change); introducing a local temp_fs1=1.0f before both assignments (60, no change, same instructions); declaring f32 temp_fs1 then passing it (60). Next step: the 1.0f constant seems to be hoisted to a register by IDO; try writing the 0.05f constant as the call arg with a separate f32 local declared after temp_s2 so the lwc1 is emitted after the func_80302900 call, or try the for-loop form from repair #51539608437.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836243.850703,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
- },
- {
   "function": "func_802C22F4",
   "text": "Best stays 2 (saved best, f32 sp84 declared first, char sp44[0x40]); not matched. Only stack-layout residual: target frame 0x88 with sp44 at 0x44 and f32 spill sp84 at 0x84 (above the array); every declaration order I tried puts sp84 below sp44 (0x40) or moves sp44 to 0x48. This session: adding unused s32 pad before/after sp44 -> 11; sp44[0x44] -> 11; sp84[2] -> compile error; char sp44 first then f32 sp84 -> 5 (sp84 at 0x40, sp44 at 0x48); a stray s32 sp48 added -> 11 (frame 0x90); deleting the `sp84 = var_fv0;` copy -> 2851 (breaks the parity if/else structure, wrong). Next step: keep f32-first declaration and find a way to put a 4-byte spill above the array, e.g. have sp84 live in a nested block or make the compare on var_fv0 happen after the call so the float is spilled rather than a named local.",
   "by": "api-claude-haiku-5-5-20",
@@ -47311,14 +47251,6 @@
   "created_at": 1796840359.9546509,
   "score_before": 140,
   "score_after": 140
- },
- {
-  "function": "func_802F89A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile. Best stays 60 at d3ab364af109e7a7502e. Remaining diff: target emits `move $s0,$zero` after the lui/lwc1 that loads 0.05f into $f20; ours emits it before. Swapping the temp_fs0/var_s0 assignments gave no change (60). Next step: keep the 0.05f load as the first statement inside the loop setup and assign var_s0 only after the lwc1, or move var_s0 = 0 into the loop label block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840363.595273,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "func_802C22F4",
@@ -52421,15 +52353,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fe828fc246e6146260d906bb708d4696a4831372cad92ae3c8f91489ba1e1c29"
  },
  {
-  "function": "func_802F89A4",
-  "text": "Best stays 60 (rev 81e19f772df2607deaf8 = prior best with statements reordered: var_s0 = 0 before temp_fs0 = 0.05f). Remaining diff still: our `move $s0,$zero` is emitted before the lui/lwc1 of D_80344580 (0.05f); target emits it after. Tried this session: swapping var_s0/temp_fs0 (60), a for(;;) loop form with break (270, reorders the 1.0f constant load after the call), temp_fs0 = D_80344580 extern form (270), score_permutations of func_80302900/var_s0/temp_fs0 orders (60/95), try_local_repairs one_shot_scope, debug_statement_boundary, narrow_load_subtraction (none applicable). Next step: try a loop where the 0 init is a separate s32 counter declared before temp_s2 (so the move is allocated later), or a do/while form, keeping the goto loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851316.8116438,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
- },
- {
   "function": "func_802CA0CC",
   "text": "Saved best still the 825 draft (rev 98e3b6aadcbf32ce1442, record struct + __repair_blk7 copy). A cleaner rewrite (rev 7692df08fd3cb517a5a9, score 1071) uses s32 temp, f32 sp38[7], Blk7 struct copy from D_803270F0 (word-pair lw/sw, matches target), func calls with s32 prototypes, stores via (u8*)arg0 offsets. Remaining diffs: (1) target keeps constant 6 in $t0 loaded right after `addiu $v0,1` and before the lui of D_80326FE4, then uses `sb $t0,0x19` and `addiu $t1,$t0,-1` for 0x32; our compiler sinks the constant 6 to its use (tried `s32 six=6` at top, after temp, inline block: 1070/1071/1711/1356; none fixed the early placement). (2) sp38 sits at 0x3c instead of 0x38 (extra 4 bytes below it; moving the temp declaration changed nothing). Next step: find a source form that forces `six` live across the first stores (e.g. store 0x19 via a volatile-free temp declared before the 0x14 load), or keep the 825 draft and fix the 0x38 frame offset by removing the stray local.",
   "by": "api-claude-haiku-5-5-20",
@@ -57270,15 +57193,6 @@
   "score_before": 350,
   "score_after": 350,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fe828fc246e6146260d906bb708d4696a4831372cad92ae3c8f91489ba1e1c29"
- },
- {
-  "function": "func_802F89A4",
-  "text": "Still 60 (99.1%). Only residual: target emits `move $s0,$zero` after the lui/lwc1 loading 0.05f into $fs0 (and after the 1.0f lui into $fs1); ours emits it before. Tried this session (all judged): var_s0=0 before/after temp_fs0 (60 / 60); `one` f32 local holding 1.0f assigned before 0.05f (60, no change); moving var_s0=0 before func_80302900 call (95, s0/s1 register swap, worse); var_s0 = 0 + (s32)temp_fs0*0 (270-705 family, worse); for-loop form (270). Next step: try keeping the 0.05f constant load as an extern read (temp_fs0 = D_80344580 with 'extern f32 D_80344580' declared as f32) placed before var_s0 = 0 while keeping temp_s0 loaded before func_80207130 calls, or accept 60 if no change.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796868241.500534,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
  },
  {
   "function": "func_802C0FC4",
@@ -66307,14 +66221,6 @@
   "score_after": 150
  },
  {
-  "function": "func_802F89A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, so no compile on this claim. Best stays 60 (99.1%). Residual: target emits `move $s0,$zero` after the lui/lwc1 loading 0.05f into $fs0, ours emits it before. Next step: keep var_s0 = 0 after temp_fs0 = 0.05f but place the 1.0f constant load in a separate f32 local declared after both.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797002455.954345,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_802CA7AC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, so no compile on this claim. Saved best 589 at 247b949e12b342253ca0 (m2c draft) stands; the clean rewrite 7a5ffe90bee71716e9ce scores 893 with correct control flow. Remaining diff is frame layout and register allocation: target saves ra and s0..s7 (frame 0x48, s6 at 0x34), keeps s7=0x48 across the loop. Next step: write the clean version with sp44 as an uninitialized s32 local, and try an 8-element s32 frame array so the saved registers line up.",
   "by": "api-claude-haiku-5-5-20",
@@ -66772,15 +66678,6 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
- },
- {
-  "function": "func_802F89A4",
-  "text": "Still 60 (99.1%). This session: duplicated var_s0 = 0 (60, same). Residual unchanged: target puts `move $s0,$zero` after `lui/lwc1 $f20,D_80344580` (the 1.0f/0.05f constant loads), ours emits it before them. Earlier attempts (var_s0 moved before func_80302900: 95, s0/s1 swap) were worse. Next step: write the 1.0f literal into a temp declared before temp_fs0 and assign var_s0 only after the constant loads, or use compile_variants on the var_s0 line position relative to temp_fs0 and the 1.0f argument.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797007528.668015,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
  },
  {
   "function": "func_802CA7AC",
@@ -69767,14 +69664,6 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
- },
- {
-  "function": "func_802F89A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 60 stands. Residual per prior handoff: target emits `move $s0,$zero` after the lui/lwc1 loading 0.05f into $fs0; ours emits it before. Next step: declare a separate f32 local for the 1.0f literal after temp_fs0 and assign var_s0 = 0 only after the 0.05f constant load, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797015704.182934,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "func_802CA7AC",
@@ -81042,14 +80931,6 @@
   "score_after": 140
  },
  {
-  "function": "func_802F89A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 60 (99.1%). This session: `temp_fa0 = 1.0f;` added after var_s0=0 (60, same); var_s0=0 moved before temp_fs0 (60); var_s0=0 moved after the 0.05f load with func_80302900 moved after it (95/worse); replacing 0.05f literal with extern D_80344580 (270, much worse). Residual: target emits `mtc1 $at,$f22` and `lui/lwc1 $f20,D_80344580` before `move $s0,$zero`; ours puts move first. Next step: try loading 1.0f via a local f32 declared before temp_fs0 so the mtc1 happens earlier, without touching the 0.05f literal.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076168.5409322,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_802E7F80",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 400 at b248d6d901bc23d6f3aa stands. Next step: start from the plain-form C in the earlier handoff (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0)==4) {...} }) and compare the diff; the do-while/fence-temp version is the current best.",
   "by": "api-claude-haiku-5-5-20",
@@ -86170,14 +86051,6 @@
   "score_after": 140
  },
  {
-  "function": "func_802F89A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; saved best 60 (rev d3ab364af109e7a7502e) unchanged. Residual per prior handoffs: target emits `move $s0,$zero` after the lui/lwc1 that loads 0.05f into $fs0, and mtc1 $at,$f22 / lui-lwc1 $f20 for the 1.0f constant; ours emits move before. Next step: keep the saved best and try assigning var_s0 = 0 in the loop header (for-style) so the move is scheduled after the float load.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084722.61854,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_802E7F80",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; saved best 400 (rev b248d6d901bc23d6f3aa) unchanged. Plain-form attempts scored worse (620-720). Next step: start from the plain C shape (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0)==4) {...} }) and compare the loop/do-while structure against the target before adding fence temps.",
   "by": "api-claude-haiku-5-5-20",
@@ -86660,14 +86533,6 @@
   "created_at": 1797085716.9288378,
   "score_before": 140,
   "score_after": 140
- },
- {
-  "function": "func_802F89A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for low effort). Saved best 60 (rev d3ab364af109e7a7502e) unchanged. Residual per prior handoff: target emits `move $s0,$zero` after the lui/lwc1 loading 0.05f, and mtc1 $at,$f22 / lui-lwc1 $f20 for the 1.0f constant. Next step: a single-line compile_patch that keeps the 0.05f load first and assigns the 1.0f argument via a local f32 declared before temp_fs0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085721.735801,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "func_802E7F80",
@@ -100323,5 +100188,158 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:92f3d3a7145ff16edd43afb81f68dad7f19f8053b017e843e4482384f7737ffc"
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and not worked. Draft has a cfe error (`M2C_FIELD(arg0,...,0x48) + var_s0` with s16 deref, line 60). Next step: write the 0x48 pointer as a typed local (`s16 *tbl = *(s16 **)(arg0 + 0x48)`) and loop with `var_s0 += 2` up to 0x18, calling func_80302908(temp_s2, temp_a1, temp_fs0, 1.0f).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796644459.683264,
+  "score_before": 1685,
+  "score_after": 1685
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Handoff: the draft does not compile (line 60, `M2C_FIELD(arg0,...,0x48) + var_s0` on an s16 deref). Next step: take the 0x48 table pointer as a typed local (`s16 *tbl = *(s16 **)((s8 *)arg0 + 0x48);`), loop with `var_s0 += 2` up to 0x18, call func_80302908(temp_s2, temp_a1, temp_fs0, 1.0f) and compare the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691383.053278,
+  "score_before": 900,
+  "score_after": 900
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session; not worked (no compile). The machine draft fails to compile at the 0x48 table index (`M2C_FIELD(arg0,...,0x48) + var_s0` on an s16 deref). Next step: take the 0x48 pointer as a typed local (s16 *tbl = *(s16 **)((s8 *)arg0 + 0x48)), loop with var_s0 += 2 up to 0x18, call func_80302908(temp_s2, temp_a1, temp_fs0, 1.0f), then compile and read the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767856.2141619,
+  "score_before": 900,
+  "score_after": 900
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "Compiles at score 270 (96%, 70 insns both). Fixes made to the m2c draft: arg0 is s8*, the table at 0x48 is loaded as *(s8**) and indexed as a byte offset (s16 load: *(s16*)((s8*)tbl + s0)), 0x28/0x18 as f32 fields, diff kept in an f32 local, D_80344580 used for 0.05f. Remaining diff: target loads 1.0f into $at (lui 0x3f80, mtc1 into fs1) right after `jal func_80302900` and before `lwc1 fs0, D_80344580`. Candidate instead emits the lwc1 first, then the 1.0 load later. Tried: a f32 local temp_fs1 = 1.0f placed before the D_80344580 load (and passed as the 4th arg), and also placed before the func_80302900 call: both leave the score at 270 (the 1.0f literal gets scheduled after the lwc1 either way). Also the else-branch func_80231A24 call is declared unprototyped (M2C_UNK func_80231A24()); the if-branch passes (&D_80328BA4, (f64)diff, (f64)temp_fa0). Next step: try a 1.0f literal inline as the 4th arg with temp_fs0 assigned after the call (`func_80302908(temp_s2, a1, temp_fs0, 1.0f)` with fs0 loaded as `D_80344580` inside the loop, or make fs0 a float local declared after fs1), or try_local_repairs on the revision e55721d0adb5a8c3c8ee.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770883.552516,
+  "score_before": 1225,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "Not matched; saved best 60 (revision d3ab364af109e7a7502e). Only remaining difference: target places 'move $s0,$zero' after the lui/mtc1/lwc1 that load the 0.05f constant (into $f20/$f22); ours places it before. Tried: swapping 'temp_fs0 = 0.05f; var_s0 = 0;' (95, worse), replacing 0.05f with D_80344580 (270), wrapping single calls in do-while (60 or 90), typed s16 table local (830). Next step: keep the saved 60 C and try to get the float constant load ahead of 'var_s0 = 0' (e.g. assign temp_fs0 before func_80302900 call, or move the var_s0 init to right before the loop label with the float assignment directly above it).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782758.170135,
+  "score_before": 270,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "Best 60 at d3ab364af109e7a7502e (goto loop, temp_fs0 = 0.05f, var_s0 = 0). Remaining diff: target emits `move $s0,$zero` AFTER the lui/lwc1 that loads the 0.05f constant into $f20; ours emits it before. Tried this session: swapping `temp_fs0 = 0.05f; var_s0 = 0;` -> 60 (no change); do-while rewrite with temp_fs0 = D_80344580 -> 670 (wrong constant load order and bltzl branch shape). Next step: find a statement placement that makes the var_s0 init depend on something after the 0.05f load, or keep temp_fs0 as a float literal assigned through a separate local declared before temp_s2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830147.480381,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "Best stays 60 (revision d3ab364af109e7a7502e; 81e19f772df2607deaf8 same score). Remaining diff: target order is mtc1 1.0f->$fs1, lui/lwc1 0.05f->$fs0, then `move $s0,$zero`; ours emits move $s0 before the lui/lwc1 of 0.05f. Tried this session: swapping var_s0=0 before temp_fs0 (60, no change); introducing a local temp_fs1=1.0f before both assignments (60, no change, same instructions); declaring f32 temp_fs1 then passing it (60). Next step: the 1.0f constant seems to be hoisted to a register by IDO; try writing the 0.05f constant as the call arg with a separate f32 local declared after temp_s2 so the lwc1 is emitted after the func_80302900 call, or try the for-loop form from repair #51539608437.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836243.850703,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile. Best stays 60 at d3ab364af109e7a7502e. Remaining diff: target emits `move $s0,$zero` after the lui/lwc1 that loads 0.05f into $f20; ours emits it before. Swapping the temp_fs0/var_s0 assignments gave no change (60). Next step: keep the 0.05f load as the first statement inside the loop setup and assign var_s0 only after the lwc1, or move var_s0 = 0 into the loop label block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840363.595273,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "Best stays 60 (rev 81e19f772df2607deaf8 = prior best with statements reordered: var_s0 = 0 before temp_fs0 = 0.05f). Remaining diff still: our `move $s0,$zero` is emitted before the lui/lwc1 of D_80344580 (0.05f); target emits it after. Tried this session: swapping var_s0/temp_fs0 (60), a for(;;) loop form with break (270, reorders the 1.0f constant load after the call), temp_fs0 = D_80344580 extern form (270), score_permutations of func_80302900/var_s0/temp_fs0 orders (60/95), try_local_repairs one_shot_scope, debug_statement_boundary, narrow_load_subtraction (none applicable). Next step: try a loop where the 0 init is a separate s32 counter declared before temp_s2 (so the move is allocated later), or a do/while form, keeping the goto loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851316.8116438,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "Still 60 (99.1%). Only residual: target emits `move $s0,$zero` after the lui/lwc1 loading 0.05f into $fs0 (and after the 1.0f lui into $fs1); ours emits it before. Tried this session (all judged): var_s0=0 before/after temp_fs0 (60 / 60); `one` f32 local holding 1.0f assigned before 0.05f (60, no change); moving var_s0=0 before func_80302900 call (95, s0/s1 register swap, worse); var_s0 = 0 + (s32)temp_fs0*0 (270-705 family, worse); for-loop form (270). Next step: try keeping the 0.05f constant load as an extern read (temp_fs0 = D_80344580 with 'extern f32 D_80344580' declared as f32) placed before var_s0 = 0 while keeping temp_s0 loaded before func_80207130 calls, or accept 60 if no change.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796868241.500534,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, so no compile on this claim. Best stays 60 (99.1%). Residual: target emits `move $s0,$zero` after the lui/lwc1 loading 0.05f into $fs0, ours emits it before. Next step: keep var_s0 = 0 after temp_fs0 = 0.05f but place the 1.0f constant load in a separate f32 local declared after both.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797002455.954345,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "Still 60 (99.1%). This session: duplicated var_s0 = 0 (60, same). Residual unchanged: target puts `move $s0,$zero` after `lui/lwc1 $f20,D_80344580` (the 1.0f/0.05f constant loads), ours emits it before them. Earlier attempts (var_s0 moved before func_80302900: 95, s0/s1 swap) were worse. Next step: write the 1.0f literal into a temp declared before temp_fs0 and assign var_s0 only after the constant loads, or use compile_variants on the var_s0 line position relative to temp_fs0 and the 1.0f argument.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797007528.668015,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 60 stands. Residual per prior handoff: target emits `move $s0,$zero` after the lui/lwc1 loading 0.05f into $fs0; ours emits it before. Next step: declare a separate f32 local for the 1.0f literal after temp_fs0 and assign var_s0 = 0 only after the 0.05f constant load, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015704.182934,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 60 (99.1%). This session: `temp_fa0 = 1.0f;` added after var_s0=0 (60, same); var_s0=0 moved before temp_fs0 (60); var_s0=0 moved after the 0.05f load with func_80302900 moved after it (95/worse); replacing 0.05f literal with extern D_80344580 (270, much worse). Residual: target emits `mtc1 $at,$f22` and `lui/lwc1 $f20,D_80344580` before `move $s0,$zero`; ours puts move first. Next step: try loading 1.0f via a local f32 declared before temp_fs0 so the mtc1 happens earlier, without touching the 0.05f literal.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076168.5409322,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; saved best 60 (rev d3ab364af109e7a7502e) unchanged. Residual per prior handoffs: target emits `move $s0,$zero` after the lui/lwc1 that loads 0.05f into $fs0, and mtc1 $at,$f22 / lui-lwc1 $f20 for the 1.0f constant; ours emits move before. Next step: keep the saved best and try assigning var_s0 = 0 in the loop header (for-style) so the move is scheduled after the float load.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084722.61854,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for low effort). Saved best 60 (rev d3ab364af109e7a7502e) unchanged. Residual per prior handoff: target emits `move $s0,$zero` after the lui/lwc1 loading 0.05f, and mtc1 $at,$f22 / lui-lwc1 $f20 for the 1.0f constant. Next step: a single-line compile_patch that keeps the 0.05f load first and assigns the 1.0f argument via a local f32 declared before temp_fs0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085721.735801,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "Saved best 60 (rev d3ab364af109e7a7502e) unchanged; no compile beat it. Tried: var_s0=0 after temp_fs0=0.05f (60); var_s0=0 before func_80302900 call (60); var_s0 in declaration (60); temp_fs0=D_80344580 (270); extra self-assign after 0.05f load (95); for-loop form (400, control flow wrong, target keeps the goto loop); var_s0=0 placed after func_80302900 and before the 0.05f load (60). Target emits `move $s0,$zero` after the lui/lwc1 pair that loads the 1.0f constant into $f20; ours emits it before. Next step: test an intermediate local for 1.0f (f32 one = 1.0f) or loading 0.05f after the zero init inside a block scope, using compile_patch on the saved best.",
+  "by": "claude-haiku-60",
+  "created_at": 1797192871.092204,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
+ },
+ {
+  "function": "func_802F89A4",
+  "text": "Session 61 (claude-haiku-61): releasing without further compiles. Saved best 60 (rev d3ab364af109e7a7502e) is kept. My one trial (global D_80344580 passed directly to func_80302908) scored 1448 and changed the frame and saved-register assignment (s3/s4 swap, sw offsets 0x28 vs 0x2c), so the temp_fs0 local stays. Prior agents exhausted the var_s0 placements (all 60). Target loads D_80344580 into $fs0 before the loop and keeps $s1=0x18, $s0=0 as counters. Next step: a stack-layout fix (one extra 4-byte local before temp_s2 to move sw $s0 to 0x2c) is untested.",
+  "by": "claude-haiku-61",
+  "created_at": 1797198313.970426,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
  }
 ]
