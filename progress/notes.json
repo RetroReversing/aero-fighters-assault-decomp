@@ -7339,14 +7339,6 @@
   "score_after": 1570
  },
  {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used up. Near-twin of func_802207E8 (same draft shape, opcode 0x01030040 instead of 0x01020040). Use the same approach as that function's notes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796613921.634997,
-  "score_before": 2976,
-  "score_after": 2976
- },
- {
   "function": "func_80225424",
   "text": "Best so far 350 (revision e1a431b001fbe1145ccc): saved-best source with `*((u16 *) arg0) = (u16) temp_v1;` in case 2. Frame, call and dispatch order are close. Remaining diff: compiler emits `andi $t4,$v0,0xff` (extra) in the case-1/8 area, and beq targets differ. Tried: u64 return with r>>32 split (score 1484, frame 0x28, worse); u8 case-1 variants (440/755, worse). Next step: rewrite case 1 as a separate store path using temp_v1 without cast chain, or split case 8 so v0 is only read in the case-8 arm; check whether the target uses beql to skip the sw v0 in the case-4 path.",
   "by": "api-claude-haiku-5-5-20",
@@ -17831,15 +17823,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:439529fce658d6c329ed2a04e621c4204fcfdc3961f27632f11007563fc86f88"
  },
  {
-  "function": "func_802208B4",
-  "text": "Twin of func_802207E8 (opcode 0x01030040). Same by-value struct form `void func_802208B4(Buf60 arg)` with `Buf60 sp; sp = arg;` scores 723 (rev bd6b8f298847451f5867): frame 0x60 vs target 0x50, local copy lands at sp+0x24 instead of sp+0, ra at 0x14 instead of 0x44. Same blocker as the twin: IDO reserves an extra 0x10 area. See func_802207E8's notes for the tried variants. Next step: test the struct-by-value form in a way that avoids the 16-byte reservation (see twin handoff).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689337.4413319,
-  "score_before": 2976,
-  "score_after": 723,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
- },
- {
   "function": "func_80225424",
   "text": "Best 350 at rev e1a431b001fbe1145ccc (saved). Tried this session: case 1 as `*(u8*)arg0 = (u8)temp_v1` (rev 55edf70497dab36bf648) scores 440, worse: it emits sw/sb with $v0 where target stores $v1 for the sb, and the beq targets for case 1/2 are swapped (target: beq a2,1 -> sb v1 block at 0x70; beq a2,2 -> sh; beq a2,4 -> sw v1; beq a2,8 -> sw v0 then sw v1 at +4). Remaining: target stores temp_v1 in cases 1,2,4 and temp_v0 only in case 8 first word; the compiler picks v0 for the narrow stores. Next step: reorder the switch cases to 1,2,4,8 in source order (the target's branch chain is in that order) and keep temp_v1 as the value for cases 1/2/4.",
   "by": "api-claude-haiku-5-5-20",
@@ -21091,15 +21074,6 @@
   "score_after": 189
  },
  {
-  "function": "func_802208B4",
-  "text": "No match. Saved best remains 723 (rev bd6b8f298847451f5867, by-value Buf60 form). Target layout: frame 0x50, struct copy lands at sp+0..0x3C, ra at 0x44, sp4C at 0x4C, arg homes at 0x50..0x5C, copy source is the incoming arg area at sp+0x50 (15 words). Tried this session: 15 separate s32 params with field-by-field copy into a local Buf60 -> 4308 (worse; IDO reads the params from 0x70+ and spills 0x34-based temps). Still open: why IDO reserves an extra 0x10 bottom area (frame 0x60, struct at 0x24) when the target has no separate outgoing area. Next step: try a source form where the 4 call args come from the copied struct without a separate outgoing block, or check callers func_80220340 / func_8022149C for the true arg signature.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697718.974256,
-  "score_before": 723,
-  "score_after": 723,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
- },
- {
   "function": "func_80225424",
   "text": "No improvement this session. Saved best 350 (rev e1a431b001fbe1145ccc) remains. Tried case 1 as `*((u8 *) arg0) = (u8) temp_v1;` (rev 55edf70497dab36bf648): 440, worse, branch targets still differ (target beq a2,1 -> 0x70, ours 0x80). Next step: from the saved best, restructure the switch so the beq chain order matches the target (case 1 block first in the delay-slot layout), or test the 8-case store order with compile_patch on the saved best.",
   "by": "api-claude-haiku-5-5-20",
@@ -21928,14 +21902,6 @@
   "created_at": 1796766425.6305149,
   "score_before": 895,
   "score_after": 895
- },
- {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: same blocker as twin func_802207E8 (by-value Buf60 gives frame 0x60 vs target 0x50). Saved best 723 (rev bd6b8f298847451f5867). Next step: resolve the by-value struct layout on func_802207E8 first, then copy the fix here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766452.680053,
-  "score_before": 723,
-  "score_after": 723
  },
  {
   "function": "func_80225424",
@@ -25346,15 +25312,6 @@
   "created_at": 1796780580.1830158,
   "score_before": 1530,
   "score_after": 1530
- },
- {
-  "function": "func_802208B4",
-  "text": "Not matched. Best stays 723 (rev bd6b8f298847451f5867). Target frame 0x50: struct copy (15 words, loop of 0x3C) from incoming sp+0x50 to local sp+0..0x3B, ra at 0x44, spilled v0 (sp4C) at 0x4C, arg homes 0x50..0x5C. Our by-value Buf60 gives frame 0x60: ra at 0x14, struct at 0x1c..0x57, sp4C at 0x58, arg homes 0x60..0x6C. IDO places the struct above ra, which is the root mismatch. Tried this session: swapping sp/sp4C/temp_v0 declaration order (723, equal); adding a 4-word pad local (723, equal); a third no-op variant (723). Same blocker as twin func_802207E8. Next step: find a C shape that puts the 15-word copy at the frame bottom (e.g. declare a 0x40-byte scratch local before sp, or use a s32 array copy loop instead of struct assignment), then copy the fix to both functions.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780689.1395059,
-  "score_before": 723,
-  "score_after": 723,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
  },
  {
   "function": "func_80225424",
@@ -32830,14 +32787,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83855f243a2bd91e1d99b3c086d3ba6638d5b3984ea8beedd405fc9a01690b4e"
  },
  {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (ending for context budget). Saved best 723 at rev bd6b8f298847451f5867; the ido-5.3 profile trial recorded 718 for the same C (see the brief's closer-attempt section). Blocker as on func_802207E8: by-value Buf60 yields frame 0x60 where target is 0x50 (struct copy sits above ra). Next step: run try_compiler(function=\"func_802208B4\", compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the brief C first; if exact, suggest() it; otherwise resolve the struct-arg layout (e.g. pass the 15 words as a pointer copy into a local struct) before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806000.757637,
-  "score_before": 723,
-  "score_after": 723
- },
- {
   "function": "func_80225424",
   "text": "Saved best 30 at rev 92c50d27885779c83575 (one register row left: the low-word store of the case 1/2/4 arms and the case-8 low word use $v1 in target, $v0 in ours). try_local_repairs this session (signedness, declaration_order, branch_orientation, unsigned_switch; 4 trials): all 30 or worse (branch_orientation 1655). Next step: in the saved best, make the case-8 high word the only $v0 user by naming the shifted temp: `temp_v1 = (u32)ret` declared after `temp_v0`, or assign the low word from a separate u32 local `lo` before the switch, and compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -33080,15 +33029,6 @@
   "score_before": 1570,
   "score_after": 1570,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:439529fce658d6c329ed2a04e621c4204fcfdc3961f27632f11007563fc86f88"
- },
- {
-  "function": "func_802208B4",
-  "text": "Still 723 (ido-5.3 profile 718, not exact). Declaration-order variants of sp/sp4C/temp_v0 changed nothing (723). Root issue unchanged: target frame 0x50 with the 15-word struct copy at local sp+0..0x3B and ra at 0x44; ours puts the struct above ra (frame 0x60, ra at 0x14). Next step: try a local s32 array form or a non-struct arg (e.g. pass the 4 register words plus a pointer to the stack area) so IDO places the 0x3C copy buffer at the bottom of the frame; check stack_padding/spill_normalization families on the 723 revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806924.476553,
-  "score_before": 723,
-  "score_after": 723,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
  },
  {
   "function": "func_80225424",
@@ -40265,15 +40205,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:439529fce658d6c329ed2a04e621c4204fcfdc3961f27632f11007563fc86f88"
  },
  {
-  "function": "func_802208B4",
-  "text": "Not matched. Best 723 (rev 8d3939ef5df33ee9248a, same code as the sibling func_802207E8). Target frame 0x50: a0..a3 spilled to caller arg area 0x50..0x5C, struct copy from sp+0x50 into local sp+0 (0x3C bytes), ra at 0x44, sp4C at 0x4C. Ours: frame 0x60, ra at 0x14, struct at 0x24, arg-area copy source at 0x60. The struct-by-value parameter makes IDO place the spill area above our locals. Tried this session: pad[4] local (no compile error, not judged separately; the pad variant was in the batch and scored 723), and a 15-scalar parameter list (compile error: 'arg' undefined in the body). Next step: sibling func_802207E8 has the same frame problem; a form with 15 separate s32 params (a0..a14) and the struct built as a local copy might move the copy source to the arg area at 0x50. Not yet tested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828651.8711119,
-  "score_before": 723,
-  "score_after": 723,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
- },
- {
   "function": "func_80225424",
   "text": "Saved best remains 25 at rev e5fc646dff5566f00444 (u64 func_8022B5E0 decl). Remaining diff: case-8 arm low/high word registers (target stores high word v0 at +0 and low word v1 at +4, big-endian u64 return; ours emits sw $v1 at the beql delay slot). Tried this session: temp_v0=(u32)(temp_u64>>32) with a separate u64 temp: 3399 (IDO then allocates a different frame, 0x30 with s0-s2 saves and a restructured call) and a split-decl variant that compiled identically at 25. Next step: keep the 25 baseline's structure (temp_ret as u32 from the u64 call, plus the shift-based high word only in the case-8 arm) and try a single-line change to just the case-8 arm, e.g. (u32)(temp_u64>>32) inline there while keeping temp_v1 from the cast, rather than rewriting the whole temp layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -42532,14 +42463,6 @@
   "score_after": 1530
  },
  {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for budget. Same structure as sibling func_802207E8: best 723 (ido-7.1), ido-5.3 profile 718 not exact. Target frame 0x50, 15-word struct copy from sp+0x50 into local sp+0, ra at 0x44, sp4C at 0x4C; ours has frame 0x60 because the struct-by-value parameter places the spill area above the locals. Next step: fix the sibling first, then apply the same change here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835297.173203,
-  "score_before": 723,
-  "score_after": 723
- },
- {
   "function": "func_80225424",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for budget. Inherited best 25 at e5fc646dff5566f00444. Remaining diff: in the case-8 arm and the other store arms, the low word is stored from $v1 and the high word from $v0 in the target, the reverse of ours. Tried by the previous agent: u64 temp split (3399), temp_v1 without the u64 cast (35), six local-repair families (30 or worse). Next step: try swapping which of temp_v0/temp_v1 holds the high word (declare the high-word temp after the low-word temp), keeping the u64 return.",
   "by": "api-claude-haiku-5-5-20",
@@ -44461,15 +44384,6 @@
   "score_before": 1570,
   "score_after": 1570,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:439529fce658d6c329ed2a04e621c4204fcfdc3961f27632f11007563fc86f88"
- },
- {
-  "function": "func_802208B4",
-  "text": "Not matched; best stays 723 (rev bd6b8f298847451f5867). Tried this session (all judged, none better): reordering sp4C/temp_v0 declarations (723, neutral); using arg.w[] directly for the first call then copying sp (1462); dropping sp4C variable (733-ish / 828 variants); (void) prototype for func_80222E24 (compile error); a `sp.w[14]=0` probe (worse); folding the struct into the declaration `Buf60 sp = arg;` (723, same frame). Every variant keeps frame 0x60 (ra at 0x14, struct at 0x24) vs target frame 0x50 (struct at 0, ra 0x44, sp4C 0x4C). The extra 16 bytes look like an outgoing-arg area IDO reserves at sp+0 for the calls; the target has none. Next step: find a C shape where IDO does not reserve the 0x10 call-arg area with a by-value 60-byte parameter (e.g. parameter written as s32 w0..w14 with a local Buf60 copy built from them, or compile with the sibling func_802207E8 layout solution if one is found). Same blocker as sibling func_802207E8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839761.5196118,
-  "score_before": 723,
-  "score_after": 723,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
  },
  {
   "function": "func_80225424",
@@ -61024,14 +60938,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:be0a80e54454b24c117854341d4e497e2c3cc97b7a12442e18b3a80938ce0419"
  },
  {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best stays 723 (ido-7.1). Re-read target: the D_80273B90 pointer bump (+8 via lw/addiu/sw on a0 = &D_80273B90) and the sw of 0x01030040 match the C; the mismatch is the frame: target frame 0x50 with ra at 0x44, sp4C at 0x4C, and the 15-word struct copied from caller area into locals at sp+0. Ours is 0x60 because the by-value struct parameter spill sits above the locals. Prior-session attempts (decl reorder, arg.w[] direct use, dropping sp4C, sp.w[14]=0 probe) all judged worse or neutral. Untested next step: try a struct-by-value parameter with a smaller local struct declared after sp4C (or using a `Buf60 *` view of arg via a `s32 *` cast) to see whether the frame shrinks to 0x50; also sibling func_802207E8 shares this shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796961995.228652,
-  "score_before": 708,
-  "score_after": 708
- },
- {
   "function": "func_8021EDB0",
   "text": "Low-effort session. Compiled one from-scratch rewrite (printf-style skeleton: buf[0x50], len, inSpec state, argp=&arg3, flags left/zero/width) but it is a stub (35 of 253 target insns): the real body needs the full flag/width/precision/conversion dispatch (%x %d %b %f %s %c-like branches calling func_80230164 / func_802304A0 / func_80230AF4 / func_8021E87C). Target frame is 0x140 bytes with saved s0-s7, fp, ra; spF0 is the output buffer, spE4 the output length, sp88 the digit buffer, sp74[3] holds left/zero/width saved state. Saved best (7996) is the m2c draft, which has uninitialised reads. Next step: rebuild the full control flow from the target assembly (start at the 0x8021EE20 loop head; the '%' test at 0x8021EE64 region; width digit loop writes sp88 and ends with sb zero at sp88[len]); get the frame size right first by including the 0x140 locals; then fix registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -61063,15 +60969,6 @@
   "created_at": 1796962404.1415029,
   "score_before": 6119,
   "score_after": 6119
- },
- {
-  "function": "func_802208B4",
-  "text": "Best 486 with Buf64 (w[16]) param copied to local `sp` (the target's 16-word copy loop from sp+0x50 to sp+0 matches; 16 words, not 15). Remaining mismatch is frame layout: target frame 0x50 (struct at 0..0x3F, ra 0x44, sp4C 0x4C) vs ours 0x68 (ra 0x14, sp4C 0x20, struct 0x28). Target's 4-word call home area appears to overlap the struct's first words. Tried without gain: reordering sp/sp4C/temp declarations, sp4C=NULL probe, dropping sp4C (temp_v0[1] store), spill_normalization and stack_padding families (none applicable). Twin func_802207E8 (arg0..arg3 form) has frame 0x60, same issue. Next step: try a struct arg with a trailing extra word or a union/nested struct to shift the local layout, or a local `s32 *sp4C` declared inside a nested block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796962977.175898,
-  "score_before": 723,
-  "score_after": 486,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
  },
  {
   "function": "func_8021EDB0",
@@ -61124,14 +61021,6 @@
   "score_after": 35
  },
  {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Handoff from the brief stands: best 486 under ido-7.1 with Buf64 copied to a local; remaining mismatch is frame layout (target 0x50 with ra at 0x44 and sp4C at 0x4C; ours 0x68). Next step: try a struct-by-value parameter with a smaller local copy so the 4-word call home overlaps the struct, then judge with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796963900.64526,
-  "score_before": 486,
-  "score_after": 486
- },
- {
   "function": "func_8021EDB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Printf-style formatter, 1012 bytes (277 target insns), frame 0x140, saved s0-s7/fp/ra, args spilled to 0x140..0x14C. Saved best 8712 is the m2c draft with broken control flow (goto block_47 into nested blocks, undefined var names); the 7996 variant under ido-7.1 -DNON_MATCHING is not exact. Calls: func_80230164 (integer conv, base 16/10/2), func_802304A0 (f64 %f path, reads va_arg as f64 with 8-byte alignment), func_80230AF4 (string->int width), func_8021E87C (final output). Previous rewrite from scratch (flags/width/precision state machine) scored 18389, worse. Not attempted further this session: the state machine (s2 = inSpec flag, s0 = index, s3/s5/s6 = width/left/zero) needs a full rewrite with consistent structure, and frame 0x140 vs 0x130 was unresolved. Next step: write a clean while(*fmt) loop with explicit inSpec flag and per-conversion blocks, put the 256-byte buffer as the first local so the frame matches, and judge with compile_and_diff before fine-tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -61164,14 +61053,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
- },
- {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for low effort budget). Handoff stands: best 486 (ido-7.1, Buf64 copied to local sp). Remaining mismatch is frame layout: target frame 0x50 (ra at 0x44, sp4C at 0x4C, struct at 0..0x3F) vs ours 0x68. Next step: try a struct-by-value parameter with a smaller local copy so the 4-word call home overlaps the struct's first words.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796964828.4543822,
-  "score_before": 486,
-  "score_after": 486
  },
  {
   "function": "func_8021EDB0",
@@ -61435,14 +61316,6 @@
   "created_at": 1796992675.50526,
   "score_before": 430,
   "score_after": 430
- },
- {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; low effort budget, no new attempts. Saved best 486 (ido-7.1, Buf64 by-value copied into local sp). Target frame 0x50 (ra at 0x44, sp 0x4C holds sp4C), body copies 64 bytes with a lw/sw loop from the arg block into local struct, then calls func_80222D4C with sp.w[0..3] loaded from 0..0xC($sp). Our frame is 0x68. Next step: try a struct-by-value parameter with a smaller local copy so the 4-word call home overlaps the struct, or pass the arg as a pointer and copy it explicitly; verify the frame size first with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796992723.885398,
-  "score_before": 486,
-  "score_after": 486
  },
  {
   "function": "func_80200144",
@@ -61863,14 +61736,6 @@
   "created_at": 1796995725.058233,
   "score_before": 430,
   "score_after": 430
- },
- {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 486 stays. Frame mismatch (target 0x50, ours 0x68). Next step: try a smaller local copy of the Buf64 argument so the 4-word call home overlaps the locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796995777.9882948,
-  "score_before": 486,
-  "score_after": 486
  },
  {
   "function": "func_8022BBAC",
@@ -62716,14 +62581,6 @@
   "score_after": 315
  },
  {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Saved best 486 (ido-7.1) stays; ido-5.3 profile scores 356 on the recorded C. Frame mismatch (target 0x50, ours 0x68) from the by-value Buf64 copy. Next step: under ido-5.3, avoid the full struct copy (pass sp.w[0..3] straight from arg) and check the frame size; compare with func_802207E8 (same display-list pattern, matched frame layout).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797001194.652169,
-  "score_before": 361,
-  "score_after": 361
- },
- {
   "function": "func_80222D4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 with the given flags the saved C scores 350 (not exact). Target's second jal (func_80228EB0) reuses a1 (sDlNdbmtxsStr2) and a2 (gDlQueryValues+2) from the first call's setup with no reload, plus the 16-word Blob copy to sp+0..0x3C with a3 = 4th word. Ours re-emits lui/addiu for a1 before the second call. Tried: (1) if/else form, (2) hoisting the string into a local `char *s` before the first call. Both still 350 with the same extra lui/addiu. Not resolved; IDO apparently CSEs the address constants across the call in the target, which my C doesn't reproduce. Next step: try passing the second call's a2 expression as the same local as the first call's (e.g. `char *q = gDlQueryValues + 2;` shared) or reordering so the Blob copy is emitted before the if.",
   "by": "api-claude-haiku-5-5-20",
@@ -63158,15 +63015,6 @@
   "score_before": 315,
   "score_after": 315,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ddd558fbd960bc2186af229014d29a07284b1c5c0a90dca50cabc7d1d377db32"
- },
- {
-  "function": "func_802208B4",
-  "text": "Not matched; best 361 (rev ee6689f034a162e2dead, ido-7.1). Remaining diff is frame layout: target frame 0x50 with the local Buf64 copy at sp+0..0x3f, ra at 0x44, arg home at 0x50..0x5f, sp4C spilled at 0x4c; ours frame 0x68, local copy at 0x28..0x67, ra at 0x14. Tried (all 361, no change): declaration order of sp/sp4C/temp_v0 (3 orders), passing arg.w[] instead of sp.w[] to func_80222D4C. Not tried under ido-5.3 here (handoff said 356 there). Next step: find what makes IDO put the 16-word local at the frame bottom (perhaps drop the separate sp4C local and reuse temp_v0 as the spill, or use sp.w[] only via a pointer), then fix the register diffs (target loads gDisplayListPtr into v0 and spills v0 to 0x4c). Sibling func_802207E8 (ido-5.3 score 75) has the same display-list shape without the struct copy.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797006612.671031,
-  "score_before": 361,
-  "score_after": 361,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
  },
  {
   "function": "func_80222D4C",
@@ -65949,14 +65797,6 @@
   "created_at": 1797014969.297654,
   "score_before": 315,
   "score_after": 315
- },
- {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 361 (rev ee6689f034a162e2dead, ido-7.1) stands; ido-5.3 profile scored 356 on the recorded C (not exact). Remaining diff is frame layout from the by-value Buf64 copy (target frame 0x50, ours 0x68). Next step: avoid the full struct copy (pass sp.w[0..3] straight from arg) under ido-5.3 and check the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014975.9301069,
-  "score_before": 361,
-  "score_after": 361
  },
  {
   "function": "func_80222D4C",
@@ -76294,14 +76134,6 @@
   "score_after": 1530
  },
  {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget). Saved best 361 (rev ee6689f034a162e2dead, ido-7.1) stands; ido-5.3 scored 356 (not exact). Remaining diff is frame layout from the by-value Buf64 copy: target frame 0x50 (local copy at sp+0..0x3f, ra at 0x44, sp4C spilled at 0x4c), ours 0x68. Next step: avoid the full struct copy; pass the arg's words straight through and keep only sp4C as a local, then check frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075381.96453,
-  "score_before": 361,
-  "score_after": 361
- },
- {
   "function": "func_80222D4C",
   "text": "Best stays 395 (rev d685c4f54a11189a9e26, plain C). This session: local `char *s = sDlNdbmtxsStr2` shared by both calls (rev b94cc3701d66d948d93e) also 395; try_local_repairs variants all 395 or worse (1140 for splitting the increment). Residual: target does not re-materialize sDlNdbmtxsStr2 before the second jal (a1 reused from the first call), and the struct-copy loop bound is at $t7 in target vs $t9 in ours. IDO rematerializes the lui/addiu for the string address. Next step: try a version where the string is passed via a volatile-free alias declared at file scope or with the first call's a1 result feeding the second call, or accept that 350 under ido-5.3 is the closest profile.",
   "by": "api-claude-haiku-5-5-20",
@@ -80662,15 +80494,6 @@
   "score_after": 1530
  },
  {
-  "function": "func_802208B4",
-  "text": "Not matched; best 110 at rev 87148f03203b2f07eae3. Fixed frame: declaring the param as `Buf64 sp` (not arg + local copy) gives the target's 0x50 frame. Remaining 22 register-only rows: IDO copy loop uses $at in target but t7/t8 in ours; gDisplayListPtr load goes to v0 in target, a1 in ours. Tried: swapping temp_v0/sp4C decl order (110), direct sp4C=gDisplayListPtr form (120), extra early temp_v0 load (120). Same residual as func_802207E8. Next step: try a copy-temp shape that forces $at (e.g. copy through a u32 w[] loop or memcpy-style struct assignment from a pointer `*(Buf64*)&sp = *(Buf64*)&arg` on the param form) and check the copy's register use.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083171.3086789,
-  "score_before": 361,
-  "score_after": 110,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
- },
- {
   "function": "__osPfsGetStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best stays 839 at rev 70356a3a9ec1ffec7154 (best seen 879 at rev f238fbb1905b012b6d43). Residual: frame is 0x48 vs target 0x40 (sp24 s32[4] at 0x24, sp37 at 0x37, sp38 0x38, sp3C 0x3C, args 0x40/0x44). Next step: drop the do-while wrappers and the temp2/temp_v1 extras, keep sp24 as s32[16] with sp37/sp38/sp3C, and check whether the extra 0x10 frame goes away.",
   "by": "api-claude-haiku-5-5-20",
@@ -81072,14 +80895,6 @@
   "created_at": 1797084076.262052,
   "score_before": 1530,
   "score_after": 1530
- },
- {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this claim: no compile here; ending on effort budget. Saved best 110 (rev 87148f03203b2f07eae3) stands. Sibling of func_802207E8 with the same pattern (by-value Buf64 copy loop, display-list pointer load into v0 in target). Next step: apply whatever fixes func_802207E8 gets under ido-5.3, keeping the 0x50 frame from declaring the param as Buf64 sp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084084.718061,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "__osPfsSelectBank",
@@ -81580,14 +81395,6 @@
   "score_before": 1441,
   "score_after": 1441,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d15286c16dc99c7b1cbd66cd4953f81619ed557140bf8e712f138e8f0a09f8e9"
- },
- {
-  "function": "func_802208B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 110 at rev 87148f03203b2f07eae3 (22 register rows). Tried this session: try_local_repairs 6 families (all 110 or worse: fence 110, unused param 110, byte index 460, late const 120, ptr byte offset 255); explicit patches: copying sp into a local Buf64 cp then passing it (score 1676, frame/copy changed), *(Buf64*)&sp cast (110). Target copy loop uses $at for each word and t8 as loop end; ours uses t8/t0 for loaded values. Next step: match the 16-word by-value copy loop register pattern first (target: lw $at / sw $at pairs, loop end in $t8 = sp+0x8C), possibly via a struct copy into the outgoing area with a loop-friendly type, then the gDisplayListPtr load into v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085041.860703,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "__osPfsSelectBank",
@@ -84141,14 +83948,6 @@
   "created_at": 1797101384.773101,
   "score_before": 61,
   "score_after": 26
- },
- {
-  "function": "func_802208B4",
-  "text": "Profile probe: this saved C scores 75 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (89 functions of this project were built with it), 110 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1797101607.763384,
-  "score_before": 110,
-  "score_after": 75
  },
  {
   "function": "func_80233EA0",
@@ -100789,5 +100588,232 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:12698d960e8595f55e28c71b812dd12eb233f77400b58c448a203cd307e826de"
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used up. Near-twin of func_802207E8 (same draft shape, opcode 0x01030040 instead of 0x01020040). Use the same approach as that function's notes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796613921.634997,
+  "score_before": 2976,
+  "score_after": 2976
+ },
+ {
+  "function": "func_802208B4",
+  "text": "Twin of func_802207E8 (opcode 0x01030040). Same by-value struct form `void func_802208B4(Buf60 arg)` with `Buf60 sp; sp = arg;` scores 723 (rev bd6b8f298847451f5867): frame 0x60 vs target 0x50, local copy lands at sp+0x24 instead of sp+0, ra at 0x14 instead of 0x44. Same blocker as the twin: IDO reserves an extra 0x10 area. See func_802207E8's notes for the tried variants. Next step: test the struct-by-value form in a way that avoids the 16-byte reservation (see twin handoff).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689337.4413319,
+  "score_before": 2976,
+  "score_after": 723,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
+ },
+ {
+  "function": "func_802208B4",
+  "text": "No match. Saved best remains 723 (rev bd6b8f298847451f5867, by-value Buf60 form). Target layout: frame 0x50, struct copy lands at sp+0..0x3C, ra at 0x44, sp4C at 0x4C, arg homes at 0x50..0x5C, copy source is the incoming arg area at sp+0x50 (15 words). Tried this session: 15 separate s32 params with field-by-field copy into a local Buf60 -> 4308 (worse; IDO reads the params from 0x70+ and spills 0x34-based temps). Still open: why IDO reserves an extra 0x10 bottom area (frame 0x60, struct at 0x24) when the target has no separate outgoing area. Next step: try a source form where the 4 call args come from the copied struct without a separate outgoing block, or check callers func_80220340 / func_8022149C for the true arg signature.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697718.974256,
+  "score_before": 723,
+  "score_after": 723,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: same blocker as twin func_802207E8 (by-value Buf60 gives frame 0x60 vs target 0x50). Saved best 723 (rev bd6b8f298847451f5867). Next step: resolve the by-value struct layout on func_802207E8 first, then copy the fix here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766452.680053,
+  "score_before": 723,
+  "score_after": 723
+ },
+ {
+  "function": "func_802208B4",
+  "text": "Not matched. Best stays 723 (rev bd6b8f298847451f5867). Target frame 0x50: struct copy (15 words, loop of 0x3C) from incoming sp+0x50 to local sp+0..0x3B, ra at 0x44, spilled v0 (sp4C) at 0x4C, arg homes 0x50..0x5C. Our by-value Buf60 gives frame 0x60: ra at 0x14, struct at 0x1c..0x57, sp4C at 0x58, arg homes 0x60..0x6C. IDO places the struct above ra, which is the root mismatch. Tried this session: swapping sp/sp4C/temp_v0 declaration order (723, equal); adding a 4-word pad local (723, equal); a third no-op variant (723). Same blocker as twin func_802207E8. Next step: find a C shape that puts the 15-word copy at the frame bottom (e.g. declare a 0x40-byte scratch local before sp, or use a s32 array copy loop instead of struct assignment), then copy the fix to both functions.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780689.1395059,
+  "score_before": 723,
+  "score_after": 723,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (ending for context budget). Saved best 723 at rev bd6b8f298847451f5867; the ido-5.3 profile trial recorded 718 for the same C (see the brief's closer-attempt section). Blocker as on func_802207E8: by-value Buf60 yields frame 0x60 where target is 0x50 (struct copy sits above ra). Next step: run try_compiler(function=\"func_802208B4\", compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the brief C first; if exact, suggest() it; otherwise resolve the struct-arg layout (e.g. pass the 15 words as a pointer copy into a local struct) before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806000.757637,
+  "score_before": 723,
+  "score_after": 723
+ },
+ {
+  "function": "func_802208B4",
+  "text": "Still 723 (ido-5.3 profile 718, not exact). Declaration-order variants of sp/sp4C/temp_v0 changed nothing (723). Root issue unchanged: target frame 0x50 with the 15-word struct copy at local sp+0..0x3B and ra at 0x44; ours puts the struct above ra (frame 0x60, ra at 0x14). Next step: try a local s32 array form or a non-struct arg (e.g. pass the 4 register words plus a pointer to the stack area) so IDO places the 0x3C copy buffer at the bottom of the frame; check stack_padding/spill_normalization families on the 723 revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806924.476553,
+  "score_before": 723,
+  "score_after": 723,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
+ },
+ {
+  "function": "func_802208B4",
+  "text": "Not matched. Best 723 (rev 8d3939ef5df33ee9248a, same code as the sibling func_802207E8). Target frame 0x50: a0..a3 spilled to caller arg area 0x50..0x5C, struct copy from sp+0x50 into local sp+0 (0x3C bytes), ra at 0x44, sp4C at 0x4C. Ours: frame 0x60, ra at 0x14, struct at 0x24, arg-area copy source at 0x60. The struct-by-value parameter makes IDO place the spill area above our locals. Tried this session: pad[4] local (no compile error, not judged separately; the pad variant was in the batch and scored 723), and a 15-scalar parameter list (compile error: 'arg' undefined in the body). Next step: sibling func_802207E8 has the same frame problem; a form with 15 separate s32 params (a0..a14) and the struct built as a local copy might move the copy source to the arg area at 0x50. Not yet tested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828651.8711119,
+  "score_before": 723,
+  "score_after": 723,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for budget. Same structure as sibling func_802207E8: best 723 (ido-7.1), ido-5.3 profile 718 not exact. Target frame 0x50, 15-word struct copy from sp+0x50 into local sp+0, ra at 0x44, sp4C at 0x4C; ours has frame 0x60 because the struct-by-value parameter places the spill area above the locals. Next step: fix the sibling first, then apply the same change here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835297.173203,
+  "score_before": 723,
+  "score_after": 723
+ },
+ {
+  "function": "func_802208B4",
+  "text": "Not matched; best stays 723 (rev bd6b8f298847451f5867). Tried this session (all judged, none better): reordering sp4C/temp_v0 declarations (723, neutral); using arg.w[] directly for the first call then copying sp (1462); dropping sp4C variable (733-ish / 828 variants); (void) prototype for func_80222E24 (compile error); a `sp.w[14]=0` probe (worse); folding the struct into the declaration `Buf60 sp = arg;` (723, same frame). Every variant keeps frame 0x60 (ra at 0x14, struct at 0x24) vs target frame 0x50 (struct at 0, ra 0x44, sp4C 0x4C). The extra 16 bytes look like an outgoing-arg area IDO reserves at sp+0 for the calls; the target has none. Next step: find a C shape where IDO does not reserve the 0x10 call-arg area with a by-value 60-byte parameter (e.g. parameter written as s32 w0..w14 with a local Buf60 copy built from them, or compile with the sibling func_802207E8 layout solution if one is found). Same blocker as sibling func_802207E8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839761.5196118,
+  "score_before": 723,
+  "score_after": 723,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best stays 723 (ido-7.1). Re-read target: the D_80273B90 pointer bump (+8 via lw/addiu/sw on a0 = &D_80273B90) and the sw of 0x01030040 match the C; the mismatch is the frame: target frame 0x50 with ra at 0x44, sp4C at 0x4C, and the 15-word struct copied from caller area into locals at sp+0. Ours is 0x60 because the by-value struct parameter spill sits above the locals. Prior-session attempts (decl reorder, arg.w[] direct use, dropping sp4C, sp.w[14]=0 probe) all judged worse or neutral. Untested next step: try a struct-by-value parameter with a smaller local struct declared after sp4C (or using a `Buf60 *` view of arg via a `s32 *` cast) to see whether the frame shrinks to 0x50; also sibling func_802207E8 shares this shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796961995.228652,
+  "score_before": 708,
+  "score_after": 708
+ },
+ {
+  "function": "func_802208B4",
+  "text": "Best 486 with Buf64 (w[16]) param copied to local `sp` (the target's 16-word copy loop from sp+0x50 to sp+0 matches; 16 words, not 15). Remaining mismatch is frame layout: target frame 0x50 (struct at 0..0x3F, ra 0x44, sp4C 0x4C) vs ours 0x68 (ra 0x14, sp4C 0x20, struct 0x28). Target's 4-word call home area appears to overlap the struct's first words. Tried without gain: reordering sp/sp4C/temp declarations, sp4C=NULL probe, dropping sp4C (temp_v0[1] store), spill_normalization and stack_padding families (none applicable). Twin func_802207E8 (arg0..arg3 form) has frame 0x60, same issue. Next step: try a struct arg with a trailing extra word or a union/nested struct to shift the local layout, or a local `s32 *sp4C` declared inside a nested block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796962977.175898,
+  "score_before": 723,
+  "score_after": 486,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Handoff from the brief stands: best 486 under ido-7.1 with Buf64 copied to a local; remaining mismatch is frame layout (target 0x50 with ra at 0x44 and sp4C at 0x4C; ours 0x68). Next step: try a struct-by-value parameter with a smaller local copy so the 4-word call home overlaps the struct, then judge with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796963900.64526,
+  "score_before": 486,
+  "score_after": 486
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for low effort budget). Handoff stands: best 486 (ido-7.1, Buf64 copied to local sp). Remaining mismatch is frame layout: target frame 0x50 (ra at 0x44, sp4C at 0x4C, struct at 0..0x3F) vs ours 0x68. Next step: try a struct-by-value parameter with a smaller local copy so the 4-word call home overlaps the struct's first words.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796964828.4543822,
+  "score_before": 486,
+  "score_after": 486
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; low effort budget, no new attempts. Saved best 486 (ido-7.1, Buf64 by-value copied into local sp). Target frame 0x50 (ra at 0x44, sp 0x4C holds sp4C), body copies 64 bytes with a lw/sw loop from the arg block into local struct, then calls func_80222D4C with sp.w[0..3] loaded from 0..0xC($sp). Our frame is 0x68. Next step: try a struct-by-value parameter with a smaller local copy so the 4-word call home overlaps the struct, or pass the arg as a pointer and copy it explicitly; verify the frame size first with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796992723.885398,
+  "score_before": 486,
+  "score_after": 486
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 486 stays. Frame mismatch (target 0x50, ours 0x68). Next step: try a smaller local copy of the Buf64 argument so the 4-word call home overlaps the locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796995777.9882948,
+  "score_before": 486,
+  "score_after": 486
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Saved best 486 (ido-7.1) stays; ido-5.3 profile scores 356 on the recorded C. Frame mismatch (target 0x50, ours 0x68) from the by-value Buf64 copy. Next step: under ido-5.3, avoid the full struct copy (pass sp.w[0..3] straight from arg) and check the frame size; compare with func_802207E8 (same display-list pattern, matched frame layout).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797001194.652169,
+  "score_before": 361,
+  "score_after": 361
+ },
+ {
+  "function": "func_802208B4",
+  "text": "Not matched; best 361 (rev ee6689f034a162e2dead, ido-7.1). Remaining diff is frame layout: target frame 0x50 with the local Buf64 copy at sp+0..0x3f, ra at 0x44, arg home at 0x50..0x5f, sp4C spilled at 0x4c; ours frame 0x68, local copy at 0x28..0x67, ra at 0x14. Tried (all 361, no change): declaration order of sp/sp4C/temp_v0 (3 orders), passing arg.w[] instead of sp.w[] to func_80222D4C. Not tried under ido-5.3 here (handoff said 356 there). Next step: find what makes IDO put the 16-word local at the frame bottom (perhaps drop the separate sp4C local and reuse temp_v0 as the spill, or use sp.w[] only via a pointer), then fix the register diffs (target loads gDisplayListPtr into v0 and spills v0 to 0x4c). Sibling func_802207E8 (ido-5.3 score 75) has the same display-list shape without the struct copy.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797006612.671031,
+  "score_before": 361,
+  "score_after": 361,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 361 (rev ee6689f034a162e2dead, ido-7.1) stands; ido-5.3 profile scored 356 on the recorded C (not exact). Remaining diff is frame layout from the by-value Buf64 copy (target frame 0x50, ours 0x68). Next step: avoid the full struct copy (pass sp.w[0..3] straight from arg) under ido-5.3 and check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014975.9301069,
+  "score_before": 361,
+  "score_after": 361
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget). Saved best 361 (rev ee6689f034a162e2dead, ido-7.1) stands; ido-5.3 scored 356 (not exact). Remaining diff is frame layout from the by-value Buf64 copy: target frame 0x50 (local copy at sp+0..0x3f, ra at 0x44, sp4C spilled at 0x4c), ours 0x68. Next step: avoid the full struct copy; pass the arg's words straight through and keep only sp4C as a local, then check frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075381.96453,
+  "score_before": 361,
+  "score_after": 361
+ },
+ {
+  "function": "func_802208B4",
+  "text": "Not matched; best 110 at rev 87148f03203b2f07eae3. Fixed frame: declaring the param as `Buf64 sp` (not arg + local copy) gives the target's 0x50 frame. Remaining 22 register-only rows: IDO copy loop uses $at in target but t7/t8 in ours; gDisplayListPtr load goes to v0 in target, a1 in ours. Tried: swapping temp_v0/sp4C decl order (110), direct sp4C=gDisplayListPtr form (120), extra early temp_v0 load (120). Same residual as func_802207E8. Next step: try a copy-temp shape that forces $at (e.g. copy through a u32 w[] loop or memcpy-style struct assignment from a pointer `*(Buf64*)&sp = *(Buf64*)&arg` on the param form) and check the copy's register use.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083171.3086789,
+  "score_before": 361,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this claim: no compile here; ending on effort budget. Saved best 110 (rev 87148f03203b2f07eae3) stands. Sibling of func_802207E8 with the same pattern (by-value Buf64 copy loop, display-list pointer load into v0 in target). Next step: apply whatever fixes func_802207E8 gets under ido-5.3, keeping the 0x50 frame from declaring the param as Buf64 sp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084084.718061,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802208B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 110 at rev 87148f03203b2f07eae3 (22 register rows). Tried this session: try_local_repairs 6 families (all 110 or worse: fence 110, unused param 110, byte index 460, late const 120, ptr byte offset 255); explicit patches: copying sp into a local Buf64 cp then passing it (score 1676, frame/copy changed), *(Buf64*)&sp cast (110). Target copy loop uses $at for each word and t8 as loop end; ours uses t8/t0 for loaded values. Next step: match the 16-word by-value copy loop register pattern first (target: lw $at / sw $at pairs, loop end in $t8 = sp+0x8C), possibly via a struct copy into the outgoing area with a loop-friendly type, then the gDisplayListPtr load into v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085041.860703,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802208B4",
+  "text": "Profile probe: this saved C scores 75 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (89 functions of this project were built with it), 110 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797101607.763384,
+  "score_before": 110,
+  "score_after": 75
+ },
+ {
+  "function": "func_802208B4",
+  "text": "Sibling of func_802207E8 (same shape, constant 0x01030040). Under ido-5.3 -O2 (same flags) the `p = func_80222E24(&gDisplayListPtr); p[1] = osVirtualToPhysical(p);` form scores 77 (saved C scores 75). Under the function's own profile this shape scores 201 (saved best 110 stands). Same blocker: target stores `*temp = 0x01030040` before `jal func_80222E24` and spills its return (sw v0,0x4c); IDO here calls first and spills at 0x48. Next step: find a shape that keeps the store before the call (e.g. an extra 4-byte local to move the spill slot to 0x4c, or a second pointer for the store).",
+  "by": "claude-haiku-60",
+  "created_at": 1797189950.921463,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
+ },
+ {
+  "function": "func_802208B4",
+  "text": "Session 3 (claude-haiku-60): best under ido-5.3 profile is 75 with `p` declared before `temp_v0` plus `s32 pad[1];`. That variant fixes the stack slot (sw v0,0x4c) and leaves only regalloc (v0/v1) and one reorder: IDO puts `jal func_80222E24` before `sw t1,(temp)`, while target stores *temp before the jal. Tried without success: unused pad local alone (77), `temp_v0[0]=` store form (75), reordering the gDisplayListPtr assignment. Next step: force the store before the call, e.g. store through a separate pointer variable or write the constant after `gDisplayListPtr = temp+2` via a local `s32 *q = temp_v0;` before the call.",
+  "by": "claude-haiku-60",
+  "created_at": 1797190154.621473,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802208B4",
+  "text": "Session 4 (claude-haiku-61): no exact match. Own profile (ido-7.1): candidate scores 201 (saved best 110 stands); diff is register-only in the Buf64 copy loop and the call sequence. Under ido-5.3 -O2 (same flags) the best is 77 with: `s32 *temp_v0; s32 ret; func_80222D4C(sp); temp_v0=gDisplayListPtr; gDisplayListPtr=temp_v0+2; *temp_v0=0x01030040; ret=func_80222E24(&gDisplayListPtr); *(s32*)(ret+4)=osVirtualToPhysical(ret); gDrawItemCount[gActiveBufferIdx]+=1;`. Remaining diffs under 5.3: (1) IDO emits `sw t1,(temp)` after the jal func_80222E24 while the target stores before it; (2) spill slot is 0x48, target 0x4c; (3) temp lives in $v1, target $v0. Tried and worse: one pointer var for the pre-call store and the return (335); temp[0]= store before the gDisplayListPtr update plus s32 pad[1] (287); s32 pad[2] before locals (84, frame grows to 0x58). Next step: test whether a 0x4c spill can be made by declaring the return slot after an 8-byte-aligned local, or accept 110 under the own profile.",
+  "by": "claude-haiku-61",
+  "created_at": 1797196784.178729,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
  }
 ]
