@@ -7432,15 +7432,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e100f0ab7eebef9ff939b7eda687cd4b27c8b4ee729c571af1cc5c1c8812926f"
  },
  {
-  "function": "func_8020802C",
-  "text": "Not matched. My simple float-loop rewrite (rev a21d9ce42a78) scored 7290: target is a loop of up to 5 iterations with index u16 (addiu v0,1; andi t7,v0,0xffff; slti at,t7,5), stride 12 via multu/mflo, and f32 params arriving in a1/a2/a3 (mtc1 $a1,$f12; mtc1 $a3,$f20; mtc1 $a2,$f14), so params are passed as ints and converted; sum = p0*a1 + p1*a2 + p2*a3 + a4 with return 0 if sum<0 (c.lt.s vs 0.0f), returns index on early exit (or $v0,$t7) and 1 at end. Next step: start from the m2c draft's structure (typedef record of 3 floats, u16 index, temp_t7 = (i+1)&0xFFFF, return var_v0 on negative) and fix param types so mtc1 order matches, then check register assignment.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796612736.4813492,
-  "score_before": 450,
-  "score_after": 450,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
- },
- {
   "function": "func_8022FB4C",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 215 at revision 81a87b60111d5d718a84. Control flow matches with t6=(arg0&0xFFF000)>>12 used as table index and as a1/a2 of the NULL-branch call func_80231A24(D_80254AAC,t6,t6); v1=*(v0+0x10)+(a1<<5); if(v1!=0) return v1; else func_80231A24(D_80254AD0,a1,t6); return 0. Remaining diff is register allocation only (target: t7 global, t8 table, a2 AND temp, t6 shift result; mine: t6/t7/a3 with a3 shared). Tried: split AND temp (230), t6=x&..;t6>>=12 (230), explicit t6<<2 (not better), signedness/declaration_order local families (215). Next: try the dual-deref ordering trick or a table-load temp declared first.",
   "by": "api-claude-haiku-5-5-20",
@@ -18910,15 +18901,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:717a2824e46eb77e4df58be1c31b74dc1485d0c212466ce0ad16e22c8f193c6d"
  },
  {
-  "function": "func_8020802C",
-  "text": "Not matched. Target: params arrive as ints in a1,a2,a3 and are moved with mtc1 (a1->f12, a2->f14, a3->f20 kept across loop, so sdc1 $f20 saves it); arg4 is read from 0x20(sp) via lwc1 (stack arg). Loop: i in v0, stride 12 via multu/mflo, addu with a0, sum = x*a1 + y*a2 + z*a3 + arg4 (f32 mul/add order x*a1 first), c.lt.s vs 0.0f, return 0 on negative; i=i+1 as u16 (andi 0xffff) and slti 5 at loop end; move v0,t7 in bnez delay slot. Best: rev f9c06621d00f83d7cc35 (historical 375, permuter-made, s32 arg0 and f32 args) -- its current score 375; my f32-param do/while rewrite scored 905 (rev d8f6c3a5ceb6b04a23de): mismatches are mtc1 order/regs and the missing f20 save. Next step: try the declared f32 args with the mtc1 ordering forced by sum statement order (sum = arg4 + ... ) and keep i as s32 with `u16` next only in the compare, or let try_local_repairs float_mul_scalar_indirect_factor run on d8f6 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796688351.094748,
-  "score_before": 450,
-  "score_after": 375,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
- },
- {
   "function": "func_8022FB4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under ido-7.1 (best 215, rev 81a87b60111d5d718a84). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the same source scores 40 (98.9%): only register allocation differs (t7/t8 vs lui for D_8024E710, t8 vs t9 for the 0x24 load, t7/t9 vs t8/t9 for the sll and addu, t1/t2 swaps for the 0x10 load and sll). Next step: under ido-5.3 try declaration order (declare v0 before t6 or a1 first) and statement order of the a1 computation vs the t6 table lookup via compile_patch on that profile; if exact, suggest(function, compiler=ido-5.3, flags above, source) for this function only.",
   "by": "api-claude-haiku-5-5-20",
@@ -27181,15 +27163,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:717a2824e46eb77e4df58be1c31b74dc1485d0c212466ce0ad16e22c8f193c6d"
- },
- {
-  "function": "func_8020802C",
-  "text": "Not matched. Best stays saved 375 (m2c-based rev f9c06621d00f83d7cc35). Clean C variants tried: rec=(f32*)(arg0+i*12) with i u16 (1070); i s32 with (i+1)&0xFFFF and t temp (645, rev 1a4d9d9d831f1a9161a0); Rec struct with goto loop (1265). Persistent issues: the target puts the args in f12/f20/f14 (mtc1 a1->f12, a3->f20 kept across the loop, a2->f14) and loads arg4 from 0x20(sp) into f2; our compile assigns arg1 to f14 and arg3 to f12. Also the target keeps i in v0 and the masked t in t7 (slti at,t7,5), and our temp goes into v1. Next step: try declaring arg3 as a saved temp (f32 a3copy = arg3 read before the loop) so it lives across the loop in f20, and make arg4 a local loaded after the first multiply.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796779874.129417,
-  "score_before": 375,
-  "score_after": 375,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
  },
  {
   "function": "func_8022BBAC",
@@ -43352,14 +43325,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:717a2824e46eb77e4df58be1c31b74dc1485d0c212466ce0ad16e22c8f193c6d"
  },
  {
-  "function": "func_8020802C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited handoff notes stand: best 375 at rev f9c06621d00f83d7cc35; target keeps a1/a2/a3 floats in f12/f14/f20 with f20 saved across the loop and arg4 read from 0x20(sp). Next step: start from the 375 revision and fix the float argument-register moves before touching the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828269.040776,
-  "score_before": 375,
-  "score_after": 375
- },
- {
   "function": "func_8022BBAC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 177 stands. Next step: stop IDO copying arg0 (store arg0 via a temp declared after the if), and fix the sw order to the 0x18/0x1c spill as the handoff describes.",
   "by": "api-claude-haiku-5-5-20",
@@ -46010,14 +45975,6 @@
   "score_after": 335
  },
  {
-  "function": "func_8020802C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited state stands: best 375 at rev f9c06621d00f83d7cc35. Next step: start from that revision and fix the float argument-register moves (a1->f12, a3->f20 kept across the loop, a2->f14, arg4 from 0x20(sp) into f2) before touching the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835042.018753,
-  "score_before": 375,
-  "score_after": 375
- },
- {
   "function": "func_8022BBAC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 177 stands; the claim's C has a compile error (undefined D_80275E74 in the draft's own context; the candidate declares it as extern). Next step: start from the saved 177 revision, stop IDO copying arg0 (store through a temp declared after the if), then fix the sw ra / 0x18,0x1c spill order.",
   "by": "api-claude-haiku-5-5-20",
@@ -48174,15 +48131,6 @@
   "created_at": 1796839399.62526,
   "score_before": 335,
   "score_after": 335
- },
- {
-  "function": "func_8020802C",
-  "text": "Best 100 (not matched) at rev f9e7cf2b08eeb3530421. Structure is now right: do-while over i with temp_t7=(i+1)&0xFFFF, sum with arg4 added last (temp=(f0*a1+f4*a2)+f8*a3; if(temp+arg4<0) return 0). Remaining diff is register/order only: target does mtc1 a1->f12 first, arg4 loaded from 0x20(sp) into f2 before the loop, and loop uses a1 for the 0xC constant; ours loads a2->f14 first and uses a2 for the constant. Tried without gain: swapping sum association/order, moving temp_t7 statement, unsigned short casts, arg-copy locals (worse), try_local_repairs families. Next step: try declaring the 0xC multiplier or pointer as a separate variable, or reorder parameter-to-local copies so arg1 is consumed before arg2 in the loop head.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839495.4728398,
-  "score_before": 375,
-  "score_after": 100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
  },
  {
   "function": "func_8022BBAC",
@@ -53861,14 +53809,6 @@
   "score_after": 280
  },
  {
-  "function": "func_8020802C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (low effort budget). Best 100 at f9e7cf2b08eeb3530421 stands. Target saves fs0 (ldc1 $fs0,0x8($sp) in epilogue) and keeps arg3 in $fs0 across the loop; the candidate never uses fs0, so the float-register allocation and frame (0x10) differ. Next step: force arg3 to live across the loop (e.g. declare a local f32 copied from arg3 before the do-loop) and check that the frame/fs0 save appears, then fix the a1->f12 move order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850951.3067892,
-  "score_before": 100,
-  "score_after": 100
- },
- {
   "function": "func_8023D6E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget). Inherited best 1336 stands at a8dbf751e08c7d6fd357; hoisted-pointer variant 1483 is worse. Next step: split the byte compare and the spC copy into separate statements, declare spC before the pointer variables, then try_local_repairs on the best revision.",
   "by": "api-claude-haiku-5-5-20",
@@ -54231,14 +54171,6 @@
   "created_at": 1796851851.2806451,
   "score_before": 12,
   "score_after": 12
- },
- {
-  "function": "func_8020802C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Best 100 at f9e7cf2b08eeb3530421 stands. Target keeps arg3 in $fs0 across the loop and saves fs0 (ldc1 $fs0,0x8($sp) in epilogue); the candidate never uses fs0, so register allocation and frame (0x10) differ. Next step: force arg3 to live across the loop (e.g. copy it into a local before the do-while) and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851854.473846,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "func_802E88D8",
@@ -82969,15 +82901,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:717a2824e46eb77e4df58be1c31b74dc1485d0c212466ce0ad16e22c8f193c6d"
  },
  {
-  "function": "func_8020802C",
-  "text": "Not matched. Saved best 100 (rev f9e7cf2b08eeb3530421) stands. Tried: local `f32 a3 = arg3;` copy before the loop -> 120 (worse; mtc1 order and fp regs shift: target uses f12 for arg1, f14 for arg2, f20 for arg3, and mtc1 order a1,a3,a2). Target also keeps arg3 in $fs0 across the loop with sdc1/ldc1 $fs0 save, so the frame is 0x10 with f20 saved. Next step: from saved 100, force the float-arg register assignment (arg3 kept in a callee-saved fp reg across the loop) by reordering the temp expression so arg3's product is computed last, or by declaring the sum as temp = (f*arg1 + f*arg2) before adding the arg3 term in a separate statement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075273.2289522,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
- },
- {
   "function": "func_80221B2C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Saved best 290 (rev 4093003b3210ea03edf3) stands; only stack layout differs: target frame 0xC8 with ra at 0x44 and the 16-word copy destination at sp+0; ours is 0xD8. Next step: make the sp48 -> dst copy a 16-word loop or a memcpy-like struct copy so the frame shrinks by 0x10.",
   "by": "api-claude-haiku-5-5-20",
@@ -87898,14 +87821,6 @@
   "score_after": 135
  },
  {
-  "function": "func_8020802C",
-  "text": "Still not matched; saved best 100 (rev f9e7cf2b08eeb3530421). This session: compiled a local `f32 keep3 = arg3;` copy used in the temp expression -> 100 (no gain; one variant had a compile error from a missing declaration). Earlier local copy variant gave 120. Target order of mtc1s: a1->f12, a3->f20 (copied to callee-saved fp reg, saved with sdc1 $f20 at 8($sp)), a2->f14; candidate loads a2->f14 first and never uses f20/fs0. Next step: make arg3 a float local declared before the param-derived temps so the compiler allocates it to a callee-saved fp reg (f20) and forces sdc1 $f20 in the prologue; check whether a 0x10 frame with one 8-byte save appears.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082953.468469,
-  "score_before": 100,
-  "score_after": 100
- },
- {
   "function": "func_80221B2C",
   "text": "Not matched; saved best 290 (rev 4093003b3210ea03edf3) stands. Tried this session: replacing the struct copy `dst = sp48;` with a 16-word s32 loop copy -> 1677 (much worse: frame 0xF0, extra lw/sw loop, args reloaded from 0xb0). Keep the struct-assign form. Remaining diff is stack layout (target frame 0xC8, ra at 0x44, copy destination at sp+0). Next step: from saved 290, try declaring sp48/sp88 before dst, or an unrolled 16-word copy via a struct assignment with dst declared last.",
   "by": "api-claude-haiku-5-5-20",
@@ -88383,14 +88298,6 @@
   "created_at": 1797083910.355459,
   "score_before": 135,
   "score_after": 135
- },
- {
-  "function": "func_8020802C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget nearly used). Best stays 100 (rev f9e7cf2b08eeb3530421). Next step (from prior handoff): force the float-arg registers (arg1->f12, arg2->f14, arg3 kept in callee-saved f20 via sdc1 save) with the mtc1 order a1,a3,a2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083914.845759,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "func_80221B2C",
@@ -100072,5 +99979,116 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:99b8ffcc2acee058666c432123909673654752d1c8f9fde74b3e886b1129ce1d"
+ },
+ {
+  "function": "func_8020802C",
+  "text": "Not matched. My simple float-loop rewrite (rev a21d9ce42a78) scored 7290: target is a loop of up to 5 iterations with index u16 (addiu v0,1; andi t7,v0,0xffff; slti at,t7,5), stride 12 via multu/mflo, and f32 params arriving in a1/a2/a3 (mtc1 $a1,$f12; mtc1 $a3,$f20; mtc1 $a2,$f14), so params are passed as ints and converted; sum = p0*a1 + p1*a2 + p2*a3 + a4 with return 0 if sum<0 (c.lt.s vs 0.0f), returns index on early exit (or $v0,$t7) and 1 at end. Next step: start from the m2c draft's structure (typedef record of 3 floats, u16 index, temp_t7 = (i+1)&0xFFFF, return var_v0 on negative) and fix param types so mtc1 order matches, then check register assignment.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796612736.4813492,
+  "score_before": 450,
+  "score_after": 450,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
+ },
+ {
+  "function": "func_8020802C",
+  "text": "Not matched. Target: params arrive as ints in a1,a2,a3 and are moved with mtc1 (a1->f12, a2->f14, a3->f20 kept across loop, so sdc1 $f20 saves it); arg4 is read from 0x20(sp) via lwc1 (stack arg). Loop: i in v0, stride 12 via multu/mflo, addu with a0, sum = x*a1 + y*a2 + z*a3 + arg4 (f32 mul/add order x*a1 first), c.lt.s vs 0.0f, return 0 on negative; i=i+1 as u16 (andi 0xffff) and slti 5 at loop end; move v0,t7 in bnez delay slot. Best: rev f9c06621d00f83d7cc35 (historical 375, permuter-made, s32 arg0 and f32 args) -- its current score 375; my f32-param do/while rewrite scored 905 (rev d8f6c3a5ceb6b04a23de): mismatches are mtc1 order/regs and the missing f20 save. Next step: try the declared f32 args with the mtc1 ordering forced by sum statement order (sum = arg4 + ... ) and keep i as s32 with `u16` next only in the compare, or let try_local_repairs float_mul_scalar_indirect_factor run on d8f6 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688351.094748,
+  "score_before": 450,
+  "score_after": 375,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
+ },
+ {
+  "function": "func_8020802C",
+  "text": "Not matched. Best stays saved 375 (m2c-based rev f9c06621d00f83d7cc35). Clean C variants tried: rec=(f32*)(arg0+i*12) with i u16 (1070); i s32 with (i+1)&0xFFFF and t temp (645, rev 1a4d9d9d831f1a9161a0); Rec struct with goto loop (1265). Persistent issues: the target puts the args in f12/f20/f14 (mtc1 a1->f12, a3->f20 kept across the loop, a2->f14) and loads arg4 from 0x20(sp) into f2; our compile assigns arg1 to f14 and arg3 to f12. Also the target keeps i in v0 and the masked t in t7 (slti at,t7,5), and our temp goes into v1. Next step: try declaring arg3 as a saved temp (f32 a3copy = arg3 read before the loop) so it lives across the loop in f20, and make arg4 a local loaded after the first multiply.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796779874.129417,
+  "score_before": 375,
+  "score_after": 375,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
+ },
+ {
+  "function": "func_8020802C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited handoff notes stand: best 375 at rev f9c06621d00f83d7cc35; target keeps a1/a2/a3 floats in f12/f14/f20 with f20 saved across the loop and arg4 read from 0x20(sp). Next step: start from the 375 revision and fix the float argument-register moves before touching the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828269.040776,
+  "score_before": 375,
+  "score_after": 375
+ },
+ {
+  "function": "func_8020802C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited state stands: best 375 at rev f9c06621d00f83d7cc35. Next step: start from that revision and fix the float argument-register moves (a1->f12, a3->f20 kept across the loop, a2->f14, arg4 from 0x20(sp) into f2) before touching the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835042.018753,
+  "score_before": 375,
+  "score_after": 375
+ },
+ {
+  "function": "func_8020802C",
+  "text": "Best 100 (not matched) at rev f9e7cf2b08eeb3530421. Structure is now right: do-while over i with temp_t7=(i+1)&0xFFFF, sum with arg4 added last (temp=(f0*a1+f4*a2)+f8*a3; if(temp+arg4<0) return 0). Remaining diff is register/order only: target does mtc1 a1->f12 first, arg4 loaded from 0x20(sp) into f2 before the loop, and loop uses a1 for the 0xC constant; ours loads a2->f14 first and uses a2 for the constant. Tried without gain: swapping sum association/order, moving temp_t7 statement, unsigned short casts, arg-copy locals (worse), try_local_repairs families. Next step: try declaring the 0xC multiplier or pointer as a separate variable, or reorder parameter-to-local copies so arg1 is consumed before arg2 in the loop head.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839495.4728398,
+  "score_before": 375,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
+ },
+ {
+  "function": "func_8020802C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (low effort budget). Best 100 at f9e7cf2b08eeb3530421 stands. Target saves fs0 (ldc1 $fs0,0x8($sp) in epilogue) and keeps arg3 in $fs0 across the loop; the candidate never uses fs0, so the float-register allocation and frame (0x10) differ. Next step: force arg3 to live across the loop (e.g. declare a local f32 copied from arg3 before the do-loop) and check that the frame/fs0 save appears, then fix the a1->f12 move order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850951.3067892,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8020802C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Best 100 at f9e7cf2b08eeb3530421 stands. Target keeps arg3 in $fs0 across the loop and saves fs0 (ldc1 $fs0,0x8($sp) in epilogue); the candidate never uses fs0, so register allocation and frame (0x10) differ. Next step: force arg3 to live across the loop (e.g. copy it into a local before the do-while) and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851854.473846,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8020802C",
+  "text": "Not matched. Saved best 100 (rev f9e7cf2b08eeb3530421) stands. Tried: local `f32 a3 = arg3;` copy before the loop -> 120 (worse; mtc1 order and fp regs shift: target uses f12 for arg1, f14 for arg2, f20 for arg3, and mtc1 order a1,a3,a2). Target also keeps arg3 in $fs0 across the loop with sdc1/ldc1 $fs0 save, so the frame is 0x10 with f20 saved. Next step: from saved 100, force the float-arg register assignment (arg3 kept in a callee-saved fp reg across the loop) by reordering the temp expression so arg3's product is computed last, or by declaring the sum as temp = (f*arg1 + f*arg2) before adding the arg3 term in a separate statement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075273.2289522,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
+ },
+ {
+  "function": "func_8020802C",
+  "text": "Still not matched; saved best 100 (rev f9e7cf2b08eeb3530421). This session: compiled a local `f32 keep3 = arg3;` copy used in the temp expression -> 100 (no gain; one variant had a compile error from a missing declaration). Earlier local copy variant gave 120. Target order of mtc1s: a1->f12, a3->f20 (copied to callee-saved fp reg, saved with sdc1 $f20 at 8($sp)), a2->f14; candidate loads a2->f14 first and never uses f20/fs0. Next step: make arg3 a float local declared before the param-derived temps so the compiler allocates it to a callee-saved fp reg (f20) and forces sdc1 $f20 in the prologue; check whether a 0x10 frame with one 8-byte save appears.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082953.468469,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8020802C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget nearly used). Best stays 100 (rev f9e7cf2b08eeb3530421). Next step (from prior handoff): force the float-arg registers (arg1->f12, arg2->f14, arg3 kept in callee-saved f20 via sdc1 save) with the mtc1 order a1,a3,a2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083914.845759,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8020802C",
+  "text": "Not matched; saved best 40 (register-only diff: target does mtc1 a1->f12 before a2->f14). Tried split temps (597), swapped product order (60). Next step: keep the saved C and try a single f32 temp for the product order; avoid extra f32 temporaries (they add an sdc1 save).",
+  "by": "claude-haiku-61",
+  "created_at": 1797189210.528414,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
+ },
+ {
+  "function": "func_8020802C",
+  "text": "Not matched after this session's compiles. Saved best 40 (rev 76bc271d749c5ec31d56). Tried: split product temp (90, worse), try_local_repairs on saved best (6 variants: 40, 40, 40, 100, 335, 60). Target saves f20 with sdc1 and has a 0x10 frame, so a callee-saved float is live across the loop. Next step: add a local f32 copy of arg3 before the loop to force the sdc1 $f20 save, then compile once.",
+  "by": "claude-haiku-60",
+  "created_at": 1797196288.274282,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9e08a02067d8dc12badd54d514f399e0803b6fa9e24d01704ce9e8ddc56eb78"
  }
 ]
