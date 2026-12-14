@@ -7309,15 +7309,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7edf14aaaf7af8fb68e33ff9e0f5a6f2d8d3b06391b96ca56b017a0b7c57d1d5"
  },
  {
-  "function": "func_8020372C",
-  "text": "Best score 40 (98%), revision e99bc887fede43b8c525: extern s8 D_80256DE4; s32 func(u8 arg0) { if (*(u8 *)((s8 *)(*(s32 *)&D_80256DE4 + ((arg0 & 0xFF) * 0xB4)) + 0xAC) == 0) return 0; return 1; }. Only remaining diff: register choice (target uses t6 for andi and t7 for the lui base; ours swaps t6/t7). Tried and worse: local s32 idx = arg0&0xFF (125), u8 idx (125), (s32) cast (not applied), %256 (990), returning swapped (360/240), s32 cast of load (240). try_local_repairs families found nothing beyond these. Next step: try a temp for the base pointer (s32 base = *(s32*)&D_80256DE4; then use base + ...) so the lui/lw is allocated to t7 and the andi to t6.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796611173.52245,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
- },
- {
   "function": "func_8022FF40",
   "text": "Best: score 15 on revision 45b378a6942a94ca1c1c (ido-7.1). Source: same as the m2c draft but `temp_t6 = arg1;` and the loop uses `*(arg0 + 1)` and `arg0 += 1` directly (no var_a0 copy), return arg0. Only remaining diff: target does `andi $t6,$a1,0xff` into a fresh reg (t6) while mine does `andi $a1,$a1,0xff` in place. Tried and worse: `temp_t6 = arg1 & 0xFF` (310), `(u8)arg1` (310), `u32 temp_t6` (215 / 345 variants), swapping declaration order (20/345), `c = arg1 & 0xFF` with `arr[0]` style (640). Under ido-5.3 the same family reached 93.5% with var_a0 kept (target uses a0 as pointer, v1 as c). Next step: try a version where the masked char is a separate u8/s32 local declared before temp_t6 and assigned `= arg1 & 0xFF` only, or `temp_t6 = (s32)arg1 & 0xFF` so the andi writes a new reg.",
   "by": "api-claude-haiku-5-5-20",
@@ -18843,14 +18834,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7edf14aaaf7af8fb68e33ff9e0f5a6f2d8d3b06391b96ca56b017a0b7c57d1d5"
  },
  {
-  "function": "func_8020372C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best revision 01b831ab449ded2badb9 scores 40: `if (*(u8 *)((s8 *)(*(s32 *)&D_80256DE4 + ((arg0 & 0xFF) * 0xB4)) + 0xAC) == 0) return 0; return 1;` Only diff: target puts andi in $t6 and lui base in $t7; ours swaps them (andi $t7, lui $t6). Tried (all worse or equal): hoisting base to s32 local (1550), (arg0*0xB4 & 0xFF) form (255), s32 idx (345), s8 *p pointer (50), != 1 compare (40 no change). Earlier: u8/s32 idx locals (125), %256 (990). Next step: try declaring the base pointer local `s32 base` with the andi index in a separate `s32 idx` declared after it, or use compile_patch on the lui expression ordering to swap the t6/t7 virtual register creation order (see proposal on reversing creation order via duplicate CSE).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796687974.281641,
-  "score_before": 40,
-  "score_after": 40
- },
- {
   "function": "func_80238AA0",
   "text": "Not matched. Best revision a6fdc485923a27bc6f55 scores 450 (was 1245 with the m2c draft): `typedef struct { s16 type; u8 pad[6]; u8 b1; u8 b0; u8 pad2; u8 b3; u8 b4; u8 b5; } Evt;` (offsets type 0x18, bytes 0x20,0x21,0x23,0x24,0x25 match the target). Locals: `Evt e; e.b5 = arg1;` first, then type=7, b0=0xFF, b1=0x51, b3=(arg1&0xFF0000)>>16, b4=(arg1&0xFF00)>>8; call alEvtqPostEvent(arg0+0x48,&e,0) with `void func_80238AA0(s32 arg0, s32 arg1)`. Frame 0x28 and sh at 0x18 match. Remaining: ours spills arg0 (sw $a0,0x28) which the target does not; target has `sw $ra` at 0x14 where ours matches but the extra a0 store shifts the rest; andi temp is t1 vs target t2; a few sb ordering differences. Tried: a0 as u32 (worse), arg1 as u8 (worse), a p=arg0+0x48 temp (459), call-first ordering (1715), casts on arg (worse). Next step: find why IDO spills a0 \u2014 try a version where arg0 is unused until the call (e.g. pass arg0 via a struct field or compute from a second parameter), or check whether target's arg1 is needed as s8 for the b-stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -22530,15 +22513,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7edf14aaaf7af8fb68e33ff9e0f5a6f2d8d3b06391b96ca56b017a0b7c57d1d5"
  },
  {
-  "function": "func_8020372C",
-  "text": "Not matched. Best stays 40 (revision a68f629b40b3e27c1b11). Only diff: register choice; target andi $t6 / sll,subu use t6 and lui base in t7, ours swaps them. Tried this session, all no better: explicit base local `s32 base = *(s32*)&D_80256DE4` (worse), `(arg0*0xB4)&0xFFFF` (255), `((arg0&0xFF)<<2)*0x2D` (410/455). Earlier notes list other failed variants. Next step: try a different index-type form such as a pointer-arithmetic on `(u8 *)&D_80256DE4` base with explicit `s32` index temp declared after the lui base, untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697477.538765,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
- },
- {
   "function": "func_802080BC",
   "text": "Not matched. Saved best 545 (machine draft). Tried a sequential-accumulate form t = (arg2-a0[0x30])*a1[0x30]; t += (arg3-a0[0x34])*a1[0x34]; t += a1[0x38]*(arg4-a0[0x38]); if (arg5 < t) return 0; return 1; -> 740 (worse). Target structure: arg4 (0x10($sp)) and arg5 (0x14($sp)) are stack-loaded f32s; arg2/arg3 in a2/a3 via mtc1; target loads a0+0x30, a0+0x34, a0+0x38 and a1+0x30/0x34/0x38 interleaved with sub.s/mul.s, and c.lt.s arg5 vs sum at the end. Compiler schedules the sum differently; needs term-order/temp-order work on the float expression. Next step: take the 680 flattened expression (revision c4fddbb72a55020593de) and try the order `(arg2 - a0->0x30) * a1->0x30` first then the arg4 term before the arg3 term.",
   "by": "api-claude-haiku-5-5-20",
@@ -23450,15 +23424,6 @@
   "score_before": 331,
   "score_after": 331,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:177cae559e0601f9fdcc33d9e54c039efedc99c48297a21d21836e5ce5289ae6"
- },
- {
-  "function": "func_8020372C",
-  "text": "Not matched; best still 40 (rev a68f629b40b3e27c1b11). Only the register choice differs: target uses andi $t6 for the index and lui/lw $t7 for the base; ours swaps them. Tried this session, no better: index in a separate s32 local `idx = arg0 & 0xFF` (same 40), cast `(s32)(arg0 & 0xFF)` (40), `* 180` instead of `* 0xB4` (40). Earlier notes: base hoisted to a local was worse. Next step: try writing the index as an unsigned local `u32 idx` or with the base load placed after the index in a separate statement, using try_local_repairs on the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765926.694817,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
  },
  {
   "function": "func_802080BC",
@@ -27162,15 +27127,6 @@
   "created_at": 1796779223.2140522,
   "score_before": 119,
   "score_after": 119
- },
- {
-  "function": "func_8020372C",
-  "text": "This session: 6 more judged variants on rev a68f629b40b3e27c1b11, none better than 40. Index-first and base-first locals (s32 or u32 idx, base = *(s32*)&D_80256DE4 declared before or after) give 255 or 40; `* 180` and `(arg0 & 0xFF) * 0xB4` reordering give 40. Target uses t6 for the index and t7 for the lui/lw base; ours swaps them. Next step: try a u8 index declared as `u8 idx = arg0;` and the base as a `s8 *` pointer local, or compile with an explicit `(s32)` cast on the whole product.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796779253.1979918,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
  },
  {
   "function": "func_80238AA0",
@@ -35368,15 +35324,6 @@
   "score_after": 119
  },
  {
-  "function": "func_8020372C",
-  "text": "Still 40 (rev a68f629b40b3e27c1b11), pure register swap: target andi t6 (index), lui/lw t7 (base). Judged this session, all 40 or worse: u8 idx=arg0 local (40); base hoisted to s32 local (255); u32 idx=arg0&0xFF (40); s32 idx = (arg0&0xFF)*0xB4 precomputed (40); (s32)(arg0&0xFF) cast (40). Next step: try an index-then-base order with the base read through a s8* pointer (e.g. s8 *p = (s8*)&D_80256DE4 declared after idx), or drop the (s32*) cast and read the global as a u32 scalar.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805285.8845491,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
- },
- {
   "function": "func_802021EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; inherited best 160 (rev c3548b955412ac55173f) is not re-verified. The saved C is a messy repair-rule rewrite with undefined symbols (D_80256DD0, D_80256DC0, D_80256DE0 declared but the machine draft errored on them). Next step: write a clean C from get_assembly: call func_802011D0(D_80252030) first, then a loop storing 0xFF bytes at a0+1..3 and v1-3..-1 with a0+=4, v1+=4, ending when a0 reaches D_80256DE0; compile_and_diff it.",
   "by": "api-claude-haiku-5-5-20",
@@ -35669,15 +35616,6 @@
   "created_at": 1796806185.96492,
   "score_before": 119,
   "score_after": 119
- },
- {
-  "function": "func_8020372C",
-  "text": "Still 40 at a68f629b40b3e27c1b11. This session's judged variants: s8* base pointer declared first with p + idx*0xB4 gave 555; u8 idx = arg0 local gave 125. Target keeps the index in t6 and the base in t7 (andi t6,a0,0xff; sll t8,t6,2; subu t8,t8,t6); ours puts the index in t7. Next step: a pure register-order attempt, e.g. compute the base lui/lw before the andi, via score_permutations on the two statements.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806196.8144782,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
  },
  {
   "function": "func_802021EC",
@@ -43402,14 +43340,6 @@
   "score_after": 119
  },
  {
-  "function": "func_8020372C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (stopping for capacity). Saved best 40 (index andi t6, base lui/lw t7 in target; ours puts index in t7). Next step: index-then-base order with the base read through an s8* pointer (for example a pointer declared from &D_80256DE4 before the index multiply).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828049.3121321,
-  "score_before": 40,
-  "score_after": 40
- },
- {
   "function": "func_80238AA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (stopping for capacity). Saved best 450 (rev a6fdc485923a27bc6f55); the ido-7.1 -O3 profile scores 335 on the same C. Persistent diffs: target copies arg1 into a temp (move $t4,$a1) and does the b5 store last; ours stores sb $a1 directly and spills arg0. Next step: copy arg1 into a local s32 first, then store b5 from that local after the other fields.",
   "by": "api-claude-haiku-5-5-20",
@@ -46077,14 +46007,6 @@
   "score_after": 119
  },
  {
-  "function": "func_8020372C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. Saved best 40 stands. Target keeps the index in t6 (andi t6,a0,0xff; sll t8,t6,2; subu t8,t8,t6) and the base in t7 from lui/lw; ours puts the index in t7. Next step: a pure register-order attempt, e.g. read the base (lui/lw of D_80256DE4) before the andi via score_permutations on the two statements.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834702.066317,
-  "score_before": 40,
-  "score_after": 40
- },
- {
   "function": "func_80238AA0",
   "text": "Not matched. Key finding: Evt struct field order was wrong in the saved C. Target stores 0xFF (b0) at struct offset 8 and 0x51 (b1) at offset 9, so the struct must be s16 type; u8 pad[6]; u8 b0; u8 b1; u8 pad2; u8 b3; u8 b4; u8 b5 (b1/b0 swapped vs saved C). With that fix, ido-7.1 -O2 scores 455 (saved best 450 is from the wrong struct). Under -O3 -mips2 -G 0 (same flags otherwise), the fixed struct scores 340 with the same frame size (0x28 target, ours 0x30 from the a0 spill, which -O3 does not produce). Remaining diff: target does `move $t4,$a1` then stores b5 last (after b3/b4 stores); ours stores b5 first from $a1. Tried at O2: arg1 copied into s32 t and b5 stored last (469, frame 0x30); u8 t5 copy (459); arg0 side-effect variants (no change). Under O3: s32 t copy with b5 last gives 344 (frame 0x30 still). Next step: under -O3, find a source shape that makes b5 store last without a0 spill (e.g. compute the arg0+0x48 pointer after the stores, or use arg1 & 0xFF as the b5 value).",
   "by": "api-claude-haiku-5-5-20",
@@ -48302,14 +48224,6 @@
   "score_before": 119,
   "score_after": 119,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:4963ef614f683ba4384602a76adf1575ef34a8f2546ddd847a84bdfe4ea32f86"
- },
- {
-  "function": "func_8020372C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session budget nearly used). Saved best 40 stands. Target indexes D_80256DE4 with (arg0&0xFF)*0xB4 and loads u8 at +0xAC. Next step: index-then-base order, reading the base through an s8* pointer declared from &D_80256DE4 before the index multiply; judge with compile_patch on the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839390.910453,
-  "score_before": 40,
-  "score_after": 40
  },
  {
   "function": "func_80200144",
@@ -66729,15 +66643,6 @@
   "score_after": 135
  },
  {
-  "function": "func_8020372C",
-  "text": "Tried one patch: base as `&D_80256DE4` pointer with index-first math (score 555, worse than saved best 40). Wrong base: the target loads the base POINTER from gEmitterPool (lui/lw %lo(gEmitterPool)), then indexes it, so the declared extern must be a pointer, not the array address. Saved best 40 (rev eaf9377a672696ad085a, uses gEmitterPool) stands. Remaining diff: index kept in t6 (andi t6,a0,0xff; sll t8,t6,2; subu t8,t8,t6; sll t8,t8,2; addu t8,t8,t6; sll t8,t8,2), base loaded into t7 from gEmitterPool, then lbu $t0,0xac($t9). Next step: from the saved best, keep gEmitterPool as the base and write the index multiply as ((arg0&0xFF)*0xB4) with the base load first in source order, so IDO puts the index in t6 and the base in t7.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796992543.3659341,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
- },
- {
   "function": "func_80222E98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session budget nearly used. Best remains 35 under the function's own profile (rev 5484b7c05c05ebe8a148 lineage). Control flow matches; the remaining diff is register-only: target keeps var_a2 in $a2, the gfx pointer &D_80273B90 in $a3 (lui/addiu), and spills arg1 to 0x24(sp); ours puts var in $a1 and the pointer in $a2 with an extra lw through $v1. Next step: under ido-5.3 (score 105 recorded, try_compiler with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), test whether the pointer alias declared after the var_a2 selection changes the $a2/$a3 assignment.",
   "by": "api-claude-haiku-5-5-20",
@@ -67107,15 +67012,6 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
- },
- {
-  "function": "func_8020372C",
-  "text": "Saved best 40 (rev 2690e68c25fcf7313d83 is the same score 40: `s32 idx = arg0 & 0xFF;` declared before the if). Only register differences remain: target puts the index in t6 and the pool base in t7 (lui $t7; lw $t7,0x6de4($t7)); ours is the reverse. Tried: (idx*45)<<2 form 55; gEmitterPool[] array extern 40 (no change); return 1 swap 240; K&R signature 40. Next step: swap the order of the two declarations/loads, e.g. load the pool base into a local `s32 base = *(s32 *)&gEmitterPool;` before computing idx, so the base gets created first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796993784.465246,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
  },
  {
   "function": "func_802E9BFC",
@@ -67668,14 +67564,6 @@
   "created_at": 1796997225.285739,
   "score_before": 377,
   "score_after": 82
- },
- {
-  "function": "func_8020372C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort budget; not compiled this session. Saved best 40 (rev eaf9377a672696ad085a) stands. Remaining diff is register only: target keeps the index in t6 and loads the pool base into t7 (lui $t7; lw $t7,0x6de4($t7)); ours is reversed. Next step: swap the order of the index and pool-base declarations relative to each other (the handoff's untested swap) and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796997234.346613,
-  "score_before": 40,
-  "score_after": 40
  },
  {
   "function": "func_80200144",
@@ -83165,15 +83053,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:4963ef614f683ba4384602a76adf1575ef34a8f2546ddd847a84bdfe4ea32f86"
  },
  {
-  "function": "func_8020372C",
-  "text": "Best remains score 40 at revision 2690e68c25fcf7313d83 (idx = arg0 & 0xFF declared first; pool base inline). Only register differences: target puts index in t6 and pool base in t7 (lui t7 / lw t7 after the mul chain); ours swaps them. Tried this session: base declared before idx (255, base load gets extra lui into v0), idx as u32 (40, no change), idx=(s32)arg0 with &0xFF inside (not reached), try_local_repairs six families (best 40; const_mul_shift 55, arr-decl 240, others worse). Next step: try declaring idx with type u8 or unsigned char local (`u8 idx = arg0;`) to change the lifetime of the masked index, or try `s32 idx` declared after a `s8 *pool` pointer local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075081.8990662,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
- },
- {
   "function": "func_80238AA0",
   "text": "Best stays saved 165 (rev b62a612b95a05e704b45). Target: frame 0x28, sw ra 0x14, no arg spill; struct Evt at sp+0x18 (type 0x18, b0 0x20, b1 0x21, b3 0x23, b4 0x24, b5 0x25 from a `move t4,a1`, stored last). Ours with 3-arg prototype alEvtqPostEvent(void*,s32) style and arg0+0x48 inline: 465 (spurious sw a0,0x28 spill, andi/sra register swaps). Re-ordering b5 first: 385; arg0 += 0x48 before call: 375 (worse). Not resolved. Next step: keep the saved 4-arg prototype path and test whether the extra 'sw a0' spill disappears if arg0 is declared s32 and the struct is filled via a u8 *p = (u8*)&e pointer, to break the aliasing that forces the home store.",
   "by": "api-claude-haiku-5-5-20",
@@ -88122,15 +88001,6 @@
   "score_after": 119
  },
  {
-  "function": "func_8020372C",
-  "text": "Session budget nearly used. Saved best stays 40 (rev 2690e68c25fcf7313d83). This session: try_local_repairs on eaf9377 (6 families: narrow param, scalar global array view, return swap, asm symbol, unsigned mask modulo, guard hoist): none better than 40 (best family 240 or 990). Declaring idx as u32 idx = arg0 & 0xFF first (rev 94b330c2fe65ea526f70): still 40, target still wants idx in t6 and base in t7 (lui t7; lw t7,0x6de4(t7)), ours uses t6 for the base. Next step: from the saved best 2690e68, try declaring base pointer as s32 base = *(s32*)&gEmitterPool after idx but with idx cast to s32, or split the mul so the base load is scheduled after the sll/subu chain.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082841.082835,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
- },
- {
   "function": "func_80238AA0",
   "text": "No match. Tried this session: clean 3-arg form alEvtqPostEvent(arg0+0x48,&e,0) with stores in target order (type, b0, b1, b3, b4, b5 last): 465, with a spurious sw a0,0x28 spill and no sw ra at 0x14 in the right place. Dropping the b5 store: 375 worse; adding an unused s32 temp: 385 variant; arg0+=0x48 before the call: 375. Saved best stays 165 (rev b62a612b95a05e704b45). Next step: the target's `move $t4,$a1` suggests arg1 is copied into a fresh register before the b5 store; try a local `s32 v = arg1;` that is used only for the b5 store (not an unused temp) while keeping arg0 untouched until the call.",
   "by": "api-claude-haiku-5-5-20",
@@ -88623,14 +88493,6 @@
   "created_at": 1797083788.1053061,
   "score_before": 119,
   "score_after": 119
- },
- {
-  "function": "func_8020372C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best stays 40 (rev 2690e68c25fcf7313d83). Rechecked this claim: declaring idx = arg0 & 0xFF as s32 gives 40 (no change); (s32)&gEmitterPool form gives 555. Remaining diff is pure register allocation: target uses t6 for andi idx and t7 for the pool base (lw t7 after the mul chain), ours uses t7 for idx. Next step: try declaring the pool base as a separate s32 local loaded after idx is computed, or swap the order of the subu/sll chain with a precomputed idx*0xB4 via (idx<<2)-idx.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083799.4827678,
-  "score_before": 40,
-  "score_after": 40
  },
  {
   "function": "func_80238AA0",
@@ -100036,5 +99898,161 @@
   "created_at": 1797182068.003325,
   "score_before": 40,
   "score_after": 40
+ },
+ {
+  "function": "func_8020372C",
+  "text": "Best score 40 (98%), revision e99bc887fede43b8c525: extern s8 D_80256DE4; s32 func(u8 arg0) { if (*(u8 *)((s8 *)(*(s32 *)&D_80256DE4 + ((arg0 & 0xFF) * 0xB4)) + 0xAC) == 0) return 0; return 1; }. Only remaining diff: register choice (target uses t6 for andi and t7 for the lui base; ours swaps t6/t7). Tried and worse: local s32 idx = arg0&0xFF (125), u8 idx (125), (s32) cast (not applied), %256 (990), returning swapped (360/240), s32 cast of load (240). try_local_repairs families found nothing beyond these. Next step: try a temp for the base pointer (s32 base = *(s32*)&D_80256DE4; then use base + ...) so the lui/lw is allocated to t7 and the andi to t6.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796611173.52245,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
+ },
+ {
+  "function": "func_8020372C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best revision 01b831ab449ded2badb9 scores 40: `if (*(u8 *)((s8 *)(*(s32 *)&D_80256DE4 + ((arg0 & 0xFF) * 0xB4)) + 0xAC) == 0) return 0; return 1;` Only diff: target puts andi in $t6 and lui base in $t7; ours swaps them (andi $t7, lui $t6). Tried (all worse or equal): hoisting base to s32 local (1550), (arg0*0xB4 & 0xFF) form (255), s32 idx (345), s8 *p pointer (50), != 1 compare (40 no change). Earlier: u8/s32 idx locals (125), %256 (990). Next step: try declaring the base pointer local `s32 base` with the andi index in a separate `s32 idx` declared after it, or use compile_patch on the lui expression ordering to swap the t6/t7 virtual register creation order (see proposal on reversing creation order via duplicate CSE).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796687974.281641,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_8020372C",
+  "text": "Not matched. Best stays 40 (revision a68f629b40b3e27c1b11). Only diff: register choice; target andi $t6 / sll,subu use t6 and lui base in t7, ours swaps them. Tried this session, all no better: explicit base local `s32 base = *(s32*)&D_80256DE4` (worse), `(arg0*0xB4)&0xFFFF` (255), `((arg0&0xFF)<<2)*0x2D` (410/455). Earlier notes list other failed variants. Next step: try a different index-type form such as a pointer-arithmetic on `(u8 *)&D_80256DE4` base with explicit `s32` index temp declared after the lui base, untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697477.538765,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
+ },
+ {
+  "function": "func_8020372C",
+  "text": "Not matched; best still 40 (rev a68f629b40b3e27c1b11). Only the register choice differs: target uses andi $t6 for the index and lui/lw $t7 for the base; ours swaps them. Tried this session, no better: index in a separate s32 local `idx = arg0 & 0xFF` (same 40), cast `(s32)(arg0 & 0xFF)` (40), `* 180` instead of `* 0xB4` (40). Earlier notes: base hoisted to a local was worse. Next step: try writing the index as an unsigned local `u32 idx` or with the base load placed after the index in a separate statement, using try_local_repairs on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765926.694817,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
+ },
+ {
+  "function": "func_8020372C",
+  "text": "This session: 6 more judged variants on rev a68f629b40b3e27c1b11, none better than 40. Index-first and base-first locals (s32 or u32 idx, base = *(s32*)&D_80256DE4 declared before or after) give 255 or 40; `* 180` and `(arg0 & 0xFF) * 0xB4` reordering give 40. Target uses t6 for the index and t7 for the lui/lw base; ours swaps them. Next step: try a u8 index declared as `u8 idx = arg0;` and the base as a `s8 *` pointer local, or compile with an explicit `(s32)` cast on the whole product.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796779253.1979918,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
+ },
+ {
+  "function": "func_8020372C",
+  "text": "Still 40 (rev a68f629b40b3e27c1b11), pure register swap: target andi t6 (index), lui/lw t7 (base). Judged this session, all 40 or worse: u8 idx=arg0 local (40); base hoisted to s32 local (255); u32 idx=arg0&0xFF (40); s32 idx = (arg0&0xFF)*0xB4 precomputed (40); (s32)(arg0&0xFF) cast (40). Next step: try an index-then-base order with the base read through a s8* pointer (e.g. s8 *p = (s8*)&D_80256DE4 declared after idx), or drop the (s32*) cast and read the global as a u32 scalar.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805285.8845491,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
+ },
+ {
+  "function": "func_8020372C",
+  "text": "Still 40 at a68f629b40b3e27c1b11. This session's judged variants: s8* base pointer declared first with p + idx*0xB4 gave 555; u8 idx = arg0 local gave 125. Target keeps the index in t6 and the base in t7 (andi t6,a0,0xff; sll t8,t6,2; subu t8,t8,t6); ours puts the index in t7. Next step: a pure register-order attempt, e.g. compute the base lui/lw before the andi, via score_permutations on the two statements.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806196.8144782,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
+ },
+ {
+  "function": "func_8020372C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (stopping for capacity). Saved best 40 (index andi t6, base lui/lw t7 in target; ours puts index in t7). Next step: index-then-base order with the base read through an s8* pointer (for example a pointer declared from &D_80256DE4 before the index multiply).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828049.3121321,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_8020372C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. Saved best 40 stands. Target keeps the index in t6 (andi t6,a0,0xff; sll t8,t6,2; subu t8,t8,t6) and the base in t7 from lui/lw; ours puts the index in t7. Next step: a pure register-order attempt, e.g. read the base (lui/lw of D_80256DE4) before the andi via score_permutations on the two statements.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834702.066317,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_8020372C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session budget nearly used). Saved best 40 stands. Target indexes D_80256DE4 with (arg0&0xFF)*0xB4 and loads u8 at +0xAC. Next step: index-then-base order, reading the base through an s8* pointer declared from &D_80256DE4 before the index multiply; judge with compile_patch on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839390.910453,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_8020372C",
+  "text": "Tried one patch: base as `&D_80256DE4` pointer with index-first math (score 555, worse than saved best 40). Wrong base: the target loads the base POINTER from gEmitterPool (lui/lw %lo(gEmitterPool)), then indexes it, so the declared extern must be a pointer, not the array address. Saved best 40 (rev eaf9377a672696ad085a, uses gEmitterPool) stands. Remaining diff: index kept in t6 (andi t6,a0,0xff; sll t8,t6,2; subu t8,t8,t6; sll t8,t8,2; addu t8,t8,t6; sll t8,t8,2), base loaded into t7 from gEmitterPool, then lbu $t0,0xac($t9). Next step: from the saved best, keep gEmitterPool as the base and write the index multiply as ((arg0&0xFF)*0xB4) with the base load first in source order, so IDO puts the index in t6 and the base in t7.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796992543.3659341,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
+ },
+ {
+  "function": "func_8020372C",
+  "text": "Saved best 40 (rev 2690e68c25fcf7313d83 is the same score 40: `s32 idx = arg0 & 0xFF;` declared before the if). Only register differences remain: target puts the index in t6 and the pool base in t7 (lui $t7; lw $t7,0x6de4($t7)); ours is the reverse. Tried: (idx*45)<<2 form 55; gEmitterPool[] array extern 40 (no change); return 1 swap 240; K&R signature 40. Next step: swap the order of the two declarations/loads, e.g. load the pool base into a local `s32 base = *(s32 *)&gEmitterPool;` before computing idx, so the base gets created first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796993784.465246,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
+ },
+ {
+  "function": "func_8020372C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort budget; not compiled this session. Saved best 40 (rev eaf9377a672696ad085a) stands. Remaining diff is register only: target keeps the index in t6 and loads the pool base into t7 (lui $t7; lw $t7,0x6de4($t7)); ours is reversed. Next step: swap the order of the index and pool-base declarations relative to each other (the handoff's untested swap) and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796997234.346613,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_8020372C",
+  "text": "Best remains score 40 at revision 2690e68c25fcf7313d83 (idx = arg0 & 0xFF declared first; pool base inline). Only register differences: target puts index in t6 and pool base in t7 (lui t7 / lw t7 after the mul chain); ours swaps them. Tried this session: base declared before idx (255, base load gets extra lui into v0), idx as u32 (40, no change), idx=(s32)arg0 with &0xFF inside (not reached), try_local_repairs six families (best 40; const_mul_shift 55, arr-decl 240, others worse). Next step: try declaring idx with type u8 or unsigned char local (`u8 idx = arg0;`) to change the lifetime of the masked index, or try `s32 idx` declared after a `s8 *pool` pointer local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075081.8990662,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
+ },
+ {
+  "function": "func_8020372C",
+  "text": "Session budget nearly used. Saved best stays 40 (rev 2690e68c25fcf7313d83). This session: try_local_repairs on eaf9377 (6 families: narrow param, scalar global array view, return swap, asm symbol, unsigned mask modulo, guard hoist): none better than 40 (best family 240 or 990). Declaring idx as u32 idx = arg0 & 0xFF first (rev 94b330c2fe65ea526f70): still 40, target still wants idx in t6 and base in t7 (lui t7; lw t7,0x6de4(t7)), ours uses t6 for the base. Next step: from the saved best 2690e68, try declaring base pointer as s32 base = *(s32*)&gEmitterPool after idx but with idx cast to s32, or split the mul so the base load is scheduled after the sll/subu chain.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082841.082835,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
+ },
+ {
+  "function": "func_8020372C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best stays 40 (rev 2690e68c25fcf7313d83). Rechecked this claim: declaring idx = arg0 & 0xFF as s32 gives 40 (no change); (s32)&gEmitterPool form gives 555. Remaining diff is pure register allocation: target uses t6 for andi idx and t7 for the pool base (lw t7 after the mul chain), ours uses t7 for idx. Next step: try declaring the pool base as a separate s32 local loaded after idx is computed, or swap the order of the subu/sll chain with a precomputed idx*0xB4 via (idx<<2)-idx.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083799.4827678,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_8020372C",
+  "text": "Tried `u8 *p = &arg0` (forces the arg0 stack spill that the target has at 0(sp)) with a direct cast load `*(u8 *)(*(s8 **)&gEmitterPool + (*p*0xB4) + 0xAC)`: score 45, all diffs register allocation (target: idx in t6, mul-chain temps in t8, pool base loaded into t7 mid-chain). Saved best 40 stands. Next step: pool base into a named local declared after the index, or try_local_repairs on scratch_role_reuse.",
+  "by": "claude-haiku-60",
+  "created_at": 1797188256.85389,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
+ },
+ {
+  "function": "func_8020372C",
+  "text": "Tried s32 arg0 with `u8 *p = (u8 *)&arg0 + 3` (score 410), and the same with `u32 idx = *p` (420). Both add sign-extension (sll/sra 24) and lose the andi. The target spills a0 to 0(sp) after the andi, and the saved best u8-arg form (40) never reproduces that spill. Multiply by 0xB4 uses the shift/subu chain (x*180 = ((4x-x)*4-x)*4+x)*4), which the best already has. Next step: try a u8 arg0 where the spill comes from a dead address-take of arg0 after the andi, or accept 40 and send to review.",
+  "by": "claude-haiku-61",
+  "created_at": 1797196013.961453,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:623189a0049efb8952ba21db52b7510c57f4254a3f7f5f71ae730aebe373d2d9"
  }
 ]
