@@ -9389,14 +9389,6 @@
   "score_after": 3859
  },
  {
-  "function": "func_802C9D00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session turn allowance nearly used. Draft needs the undefined data symbols declared (D_80327050, D_80327098, D_80348B98 as an s8 global) and the float constants as bit patterns where the callee is unprototyped (func_8022A0D0 takes int-bit floats, as in other functions here). Next step: compile the draft once, check the frame size, then fix the arg types.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796645893.554584,
-  "score_before": 406,
-  "score_after": 406
- },
- {
   "function": "func_802C57D8",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 785 (rev 3579526da95c624ba124): switch on func_80318784(arg1) with `s32 ret` set 0/1 and `return ret`; `t = *(arg2+0x18C)+1; if (t != 0)` form needed. Remaining: IDO puts ret in v1 (target v0), loaded value in v0 (target t8); target has move v0,0 at start of each case. Tried without gain: ret hoisted, ret=0 at multiple points, decl order, multi-return (2200-2675), && form, try_local_repairs. Next: try multi-return where else-paths return 0 directly, or compiler_experiments.",
   "by": "api-claude-haiku-5-5-20",
@@ -19762,14 +19754,6 @@
   "score_after": 3694
  },
  {
-  "function": "func_802C9D00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: releasing for session budget. Fix the compile errors first: declare D_80327050 and D_80327098 as extern (they are addresses taken as s32 pointers, so the type can stay u32/s32), and D_80348B98 as s8. The float constants in the draft (-30.0f, 400.0f) and the 2.0f divide need checking against the ROM. Next step: compile once after the declarations and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692290.375604,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_802C57D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: releasing for session budget. Best known is rev 3579526da95c624ba124 (score 785). Remaining: ret lives in v1 (target v0), loaded value in v0 (target t8); the target sets move v0,0 at the start of each case. Next step: try declaring ret as the first local, or write 'ret = 0' before the switch, and check the register order with try_local_repairs.",
   "by": "api-claude-haiku-5-5-20",
@@ -24052,15 +24036,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03f679d83bde8903c2b598a8f3e98a2d3e17e6289dfd2510df5f7741b68777de"
  },
  {
-  "function": "func_802C9D00",
-  "text": "Best 50 (rev a7fb44248a7f02ab410c). Fixes made: undefined data decls (extern s32 D_80327008/50/98, s8 D_80348B98); field accesses as *(s32*)((s8*)arg0+off); the divide must be written `/ (f32) 2.0` (plain `/2.0f` compiled to mul by 0.5; target is div.s by 2.0). Remaining: 10 register-only diffs: target's `addiu t1,v1,-1` (ours t0), and every later temp shifted by one (target has one more live temp, t0, at this point). Tried: declaration reorders of temp_a0/temp_v0/var_v1 (54, worse); local repairs (best stays 50). Next step: investigate what occupies $t0 in target across the 0x14 store (maybe a second copy of arg0 or a temp declared before var_v1), e.g. declare a `void *temp_t0` alias of arg0 used once for the 0x18..0x34 stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768563.018003,
-  "score_before": 400,
-  "score_after": 50,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
- },
- {
   "function": "func_802C57D8",
   "text": "Best 785 (rev eb307772e6bddc3de412, same as handed-in). Extra finding: the jump table D_80341CEC does not match ours (target entries 80 2c 58 b0/68/f8/20/5c/5c..., ours a8/64/ec/20/548/548), so the case-to-label mapping or case grouping differs; the dispatch is `addiu t6,v0,-1; sltiu at,t6,0xB` (cases 1..11, so the switch has 11 range entries; ours emits a different table). Tried: moving `ret = 0` before/after the call (no change), adding a dummy case 5 (985, worse). Also the target sets v0=0 in the lw/bne path before reloading; our IDO puts ret in v1. Next step: reorder case bodies (case 1/10 and case 2 blocks) to match the table entries, or write the `ret` variable as the return from each branch directly.",
   "by": "api-claude-haiku-5-5-20",
@@ -27906,14 +27881,6 @@
   "created_at": 1796783255.634061,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_802C9D00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this claim (session capacity). Best 50 (rev a7fb44248a7f02ab410c). Remaining: 10 register-only diffs; target uses addiu t1,v1,-1 where ours uses t0, and each later temp is shifted by one (target has one more live temp). Next step: try_local_repairs(declaration_order) on rev a7fb44248a7f02ab410c, or hoist the var_v1-1 computation into its own temp declared before temp_a0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783260.7839339,
-  "score_before": 50,
-  "score_after": 50
  },
  {
   "function": "func_802C57D8",
@@ -36560,15 +36527,6 @@
   "score_after": 100
  },
  {
-  "function": "func_802C9D00",
-  "text": "Score 50 (10 register-only diffs). Tried: splitting var_v1-1 into temp_v0 before the 0x32 store (kept, 54->50); declaration_order local repair (no change); moving the 0x30 store / adding an extra s8 local (no change, one variant syntax error). Target uses t1 for v1-1 and skips t0 entirely; ours uses t0 so every later temp shifts by one. Next step: find a source shape that makes IDO leave t0 unused (e.g. an extra dead/short-lived s32 local consumed before the v1-1 computation, or compute var_v1-1 from a separate variable set in the clamp branch).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809953.942379,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
- },
- {
   "function": "func_802CA7AC",
   "text": "Not matched. Best saved remains 589 (m2c draft, rev 247b949e12b342253ca0); my clean rewrite rev 7a5ffe90bee71716e9ce scores 893 (control flow matches: if(sp44==0) body inside do-while over var_s1 to 2; sp44 is an uninitialized local at 0x44($sp), loaded into s2). Target keeps ra+s0..s7 saved (frame 0x48, s6 at 0x34, s7 holds constant 0x48 across the loop, s4 holds loop bound 2, s5 = &D_80327250 hoisted). My version saves fewer regs so every stack slot differs. Tried: local c48 = 0x48 hoisted (no effect), reordering locals (no effect), a dummy if(0) block (858, a hack, not kept). Next step: make the 0x48 and 2 constants and &D_80327250 live across the loop (e.g. store them in s32/pointer locals used in both the call and the loop condition) so IDO allocates all eight s-regs; alternatively match the frame by declaring temp_s0 as a pointer to D_80327250 base.",
   "by": "api-claude-haiku-5-5-20",
@@ -36876,15 +36834,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03f679d83bde8903c2b598a8f3e98a2d3e17e6289dfd2510df5f7741b68777de"
- },
- {
-  "function": "func_802C9D00",
-  "text": "Best stays a7fb44248a7f02ab410c (score 50, register-only). Target uses t1 for (var_v1-1) and then t2 for the -1 store, t3/t4 for 0x10/0xE0; ours uses t0 for var_v1-1, so all later temps are one register high. Tried on a7fb: separate s8 temp (50, no change), `var_v1 + -1` (no change), temp_t1 s32 declared at top (b1517c1; fixes t1 but frame grows 0x78->0x80 so sp38 sits at 0x40 not 0x38, score 56), local repairs (no gain). Next step: find a declaration that gives the -1 temp t1 without adding a stack slot, e.g. reuse temp_v0 (declared last) for var_v1-1 before the 0x32 store, or declare temp_t1 as a register-only expression with no separate local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810945.668061,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
  },
  {
   "function": "func_802D515C",
@@ -43834,15 +43783,6 @@
   "score_after": 100
  },
  {
-  "function": "func_802C9D00",
-  "text": "Still score 50 (10 register rows). Target uses t1 for (var_v1-1) and never t0; ours puts it in t0, shifting all later temps. This session: try_local_repairs 6 families (no gain; one variant 355), compile_variants moving the 0x32 store earlier after temp_a0 load (worse 395/300 or equal 50), adding dummy 0x33 store (no gain). Next step: try a source shape where a dead/unused s32 temp takes t0 first (e.g. declare a discarded s32 local used only in a cast before the stores), or accept score 50.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830662.4185522,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
- },
- {
   "function": "func_802C57D8",
   "text": "Best 785 (rev 3579526da95c624ba124), reached 25 times already with this source. Diff is mostly register allocation plus control-flow order (target has 'move $v0,$zero' before each case's test and beqz on t9). Linker reports jump table D_80341CEC differs (target entries 80 2c 58 b0/68/f8/20/5c, ours a8/64/ec/20/548), so case-to-label grouping is likely wrong; fixing that first is the next step. Next step: check the jump table entries vs case bodies to determine real case grouping before any register tuning.",
   "by": "api-claude-haiku-5-5-20",
@@ -46298,14 +46238,6 @@
   "score_after": 100
  },
  {
-  "function": "func_802C9D00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still score 50 (10 register rows) on a7fb44248a7f. This session: reordering the 0x30/0x32 stores and moving the 0x32 store to before 0x1B (variants: 65, 410, 50). The diff is still t0 vs t1 for (var_v1-1); the target never uses t0 there, so something earlier must take t0 in the original. Next step: find a source shape where an unused-after-use s32 value takes t0 first, or check whether the D_ address loads (lui/addiu t7..t9) are scheduled before the -1 computation in the original.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836703.011095,
-  "score_before": 50,
-  "score_after": 50
- },
- {
   "function": "func_802C57D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing to avoid holding the claim while context is nearly used. Inherit the saved best (785). Per prior notes: fix jump-table case grouping first (target entries 80/2c/58/b0/68/f8/20/5c differ from ours), then register allocation (target keeps ret in v0 with move v0,0 at each case start; loaded 0x18C value in t8). Next step: compare jump-table case-to-label grouping against the target before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -48379,14 +48311,6 @@
   "created_at": 1796840654.112016,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_802C9D00",
-  "text": "Still score 50 (10 register rows, all from t0/t1 shift). Target puts var_v1-1 in t1 and never uses t0 there; candidate puts it in t0. Tried this session: moving the 0x32 store before/after 0x30, a `temp_v0 = var_v1 - 1` early assignment (50, no change), `temp_v0 = var_v1` after 0x19 store (50), `var_v1 + -1` spelling (50), a pad local `s32 pad_t0` (compile error, syntax; not retried). Earlier: moving 0x32 store earlier gave 65/410/395/300. Next step: find a source shape where some value occupies t0 before the 0x32 computation and dies right after it; e.g. a short-lived `s32 t = arg0 + 0x14` used in the temp_a0 load, or compiler_passes on a7fb44248a7f02ab410c to read the greg priorities.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840693.878779,
-  "score_before": 50,
-  "score_after": 50
  },
  {
   "function": "func_802C57D8",
@@ -67999,15 +67923,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03f679d83bde8903c2b598a8f3e98a2d3e17e6289dfd2510df5f7741b68777de"
  },
  {
-  "function": "func_802C9D00",
-  "text": "Recompiled inherited C (rev 914507164cf21f384b0f, score 50, unchanged). Remaining 10 rows are register-only: target uses t1 for (var_v1-1) and shifts the later temporaries down by one (t2..t5), ours uses t0 for var_v1-1. Already judged across two sessions (28+19 trials), no change. Next step: find an earlier live value (e.g. the func_8030A0C8 result or temp_a0) that occupies t0 in the original, e.g. by keeping temp_a0 live across a later call instead of before the stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797007865.088662,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
- },
- {
   "function": "func_802F3F2C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Start from saved best rev a151f99d95c49bb360d1 (score 70; u8 sp2C[0xC] gives the 0x38 frame), not the current candidate 637d32cc9fdb0ba0e814 (stray __repair_phase_t6 and reused t6). Remaining known diff is register-only. Next step: from the saved best, try a single temp for the (t6 + (t6<<=3)) value so the t6 register matches the target's allocation.",
   "by": "api-claude-haiku-5-5-20",
@@ -71119,14 +71034,6 @@
   "score_after": 100
  },
  {
-  "function": "func_802C9D00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used); no compile on this claim. Inherited best 50 at revision 914507164cf21f384b0f (10 register-only rows). Target uses t1 for (var_v1-1) and shifts later temporaries t2..t5 down by one; ours uses t0. Prior 28+19 trials did not change it. Next step: from the saved best, try declaring the (var_v1 - 1) value as a local computed after the 0x32 store with a different signedness (u8 cast) so IDO assigns it to t1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016255.763083,
-  "score_before": 50,
-  "score_after": 50
- },
- {
   "function": "func_802F3F2C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used); no compile on this claim. Start from the saved best at revision a151f99d95c49bb360d1 (score 70; u8 sp2C[0xC] gives the 0x38 frame), not the current candidate 637d32cc9fdb0ba0e814, which has a stray __repair_phase_t6 local and a reused t6. Remaining diff is register-only per earlier notes. Next step: from a151f99d, drop the repair local and try a single t6 temporary for the *(arg0+0xA0) update.",
   "by": "api-claude-haiku-5-5-20",
@@ -71546,14 +71453,6 @@
   "created_at": 1797017214.5676951,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_802C9D00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used); no compile on this claim. Saved best 50 at rev 914507164cf21f384b0f. Remaining 10 rows are register-only: target uses t1 for (var_v1-1) and shifts later temporaries down by one (t2..t5); ours uses t0. Prior trials did not change it. Next step: from the saved best, introduce an extra live temporary (e.g. hold func_8030A0C8's result in a separate s32 before the clamp) so the (var_v1-1) value lands in t1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797017221.4245172,
-  "score_before": 50,
-  "score_after": 50
  },
  {
   "function": "func_802F3F2C",
@@ -82613,14 +82512,6 @@
   "score_after": 100
  },
  {
-  "function": "func_802C9D00",
-  "text": "Session check this round: 6 more judged variants on saved best a7fb44248a7f (score 50). Tried: duplicate store of (var_v1-1) at 0x32 (no change, 50); var_v1 + -1 spelling (50); early store of (var_v1-1) after the 0x19 store (50); a 'var_t1' local declared at top and assigned after the v1 clamp gave 56 (worse). Remaining diff: target computes addiu $t1,$v1,-1 before the lui/addiu chain for D_80327050/98 and shifts t2..t5 down; ours keeps it in t0. Independent-variant compile errors came from a local declared mid-block (must be at top of the function). Next step: from saved best, try a temp declared at top that holds (var_v1-1) and is first used by the 0x32 store, with the D_80327050/98 pointer stores reordered before the 0x19 store; or accept as register-only and move on.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076343.576117,
-  "score_before": 50,
-  "score_after": 50
- },
- {
   "function": "func_802C57D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used; no compile on this claim. Inherits saved best 785 (rev 3579526da95c624ba124). Next step: check the jump-table case grouping first (target entries 80/2c/58/b0/68/f8/20/5c differ from ours a8/64/ec/20/548), then register allocation of ret/t.",
   "by": "api-claude-haiku-5-5-20",
@@ -88282,14 +88173,6 @@
   "score_after": 100
  },
  {
-  "function": "func_802C9D00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget). Saved best 50 at rev a7fb44248a7f02ab410c stands; register-only diff. Target computes (var_v1-1) into $t1 before the lui/addiu chain for D_80327050/98 and shifts later temps down by one; ours uses $t0. Prior trials (duplicate store, var_v1-1 spelling, early store, var_t1 local = 56) did not change it. Next step: declare the (var_v1 - 1) value as a named s32 local right after the var_v1 clamp and use it only in the 0x32 store, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085810.30213,
-  "score_before": 50,
-  "score_after": 50
- },
- {
   "function": "func_802C57D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget). Saved best 785 at rev 3579526da95c624ba124. Jump-table case grouping differs from target (target entries 80/2c/58/b0/68/f8/20/5c vs ours a8/64/ec/20/548), so the switch shape is the first thing to fix, then ret/t register allocation. Next step: rebuild the switch with cases 4/11, 2, 1/10, 3 in target order and check the jump table entries before touching the inner if-chains.",
   "by": "api-claude-haiku-5-5-20",
@@ -88757,15 +88640,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03f679d83bde8903c2b598a8f3e98a2d3e17e6289dfd2510df5f7741b68777de"
- },
- {
-  "function": "func_802C9D00",
-  "text": "Saved best 50 (rev a7fb44248a7f02ab410c, 99.5%). Only one register differs: target `addiu $t1,$v1,-1` (var_v1-1 for the sb at 0x32), ours `addiu $t0,$v1,-1`; everything else, including the lui/addiu chain for D_80327050/98 and the order, matches. Tried this session, all unchanged at 50 or worse: try_local_repairs 6 families (branch_local_reuse, staged_call_arguments, default_into_then, target_float_literals, dead_scratch_web_split, result_field_reread: 50/56/470/400/56); moving the 0x32 store before the 0x18 store or right after the 0x20 store (50, no change); earlier notes' var_t1 local (56). Next step: the allocator gives var_v1-1 the first free temp; target has t0 occupied by something else. Try a temp for the callee result of func_80233CE8 or func_8030A0C8 in a different declaration order (e.g., declare temp_v0 after var_v1), or move `*(s8*)(arg0+0x32)` to after the `func_80224CA8(0x4B)` group and check t0 usage.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086787.152603,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
  },
  {
   "function": "func_802C57D8",
@@ -100198,5 +100072,149 @@
   "score_before": 50,
   "score_after": 50,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session turn allowance nearly used. Draft needs the undefined data symbols declared (D_80327050, D_80327098, D_80348B98 as an s8 global) and the float constants as bit patterns where the callee is unprototyped (func_8022A0D0 takes int-bit floats, as in other functions here). Next step: compile the draft once, check the frame size, then fix the arg types.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796645893.554584,
+  "score_before": 406,
+  "score_after": 406
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: releasing for session budget. Fix the compile errors first: declare D_80327050 and D_80327098 as extern (they are addresses taken as s32 pointers, so the type can stay u32/s32), and D_80348B98 as s8. The float constants in the draft (-30.0f, 400.0f) and the 2.0f divide need checking against the ROM. Next step: compile once after the declarations and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692290.375604,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "Best 50 (rev a7fb44248a7f02ab410c). Fixes made: undefined data decls (extern s32 D_80327008/50/98, s8 D_80348B98); field accesses as *(s32*)((s8*)arg0+off); the divide must be written `/ (f32) 2.0` (plain `/2.0f` compiled to mul by 0.5; target is div.s by 2.0). Remaining: 10 register-only diffs: target's `addiu t1,v1,-1` (ours t0), and every later temp shifted by one (target has one more live temp, t0, at this point). Tried: declaration reorders of temp_a0/temp_v0/var_v1 (54, worse); local repairs (best stays 50). Next step: investigate what occupies $t0 in target across the 0x14 store (maybe a second copy of arg0 or a temp declared before var_v1), e.g. declare a `void *temp_t0` alias of arg0 used once for the 0x18..0x34 stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768563.018003,
+  "score_before": 400,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this claim (session capacity). Best 50 (rev a7fb44248a7f02ab410c). Remaining: 10 register-only diffs; target uses addiu t1,v1,-1 where ours uses t0, and each later temp is shifted by one (target has one more live temp). Next step: try_local_repairs(declaration_order) on rev a7fb44248a7f02ab410c, or hoist the var_v1-1 computation into its own temp declared before temp_a0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783260.7839339,
+  "score_before": 50,
+  "score_after": 50
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "Score 50 (10 register-only diffs). Tried: splitting var_v1-1 into temp_v0 before the 0x32 store (kept, 54->50); declaration_order local repair (no change); moving the 0x30 store / adding an extra s8 local (no change, one variant syntax error). Target uses t1 for v1-1 and skips t0 entirely; ours uses t0 so every later temp shifts by one. Next step: find a source shape that makes IDO leave t0 unused (e.g. an extra dead/short-lived s32 local consumed before the v1-1 computation, or compute var_v1-1 from a separate variable set in the clamp branch).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809953.942379,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "Best stays a7fb44248a7f02ab410c (score 50, register-only). Target uses t1 for (var_v1-1) and then t2 for the -1 store, t3/t4 for 0x10/0xE0; ours uses t0 for var_v1-1, so all later temps are one register high. Tried on a7fb: separate s8 temp (50, no change), `var_v1 + -1` (no change), temp_t1 s32 declared at top (b1517c1; fixes t1 but frame grows 0x78->0x80 so sp38 sits at 0x40 not 0x38, score 56), local repairs (no gain). Next step: find a declaration that gives the -1 temp t1 without adding a stack slot, e.g. reuse temp_v0 (declared last) for var_v1-1 before the 0x32 store, or declare temp_t1 as a register-only expression with no separate local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810945.668061,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "Still score 50 (10 register rows). Target uses t1 for (var_v1-1) and never t0; ours puts it in t0, shifting all later temps. This session: try_local_repairs 6 families (no gain; one variant 355), compile_variants moving the 0x32 store earlier after temp_a0 load (worse 395/300 or equal 50), adding dummy 0x33 store (no gain). Next step: try a source shape where a dead/unused s32 temp takes t0 first (e.g. declare a discarded s32 local used only in a cast before the stores), or accept score 50.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830662.4185522,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still score 50 (10 register rows) on a7fb44248a7f. This session: reordering the 0x30/0x32 stores and moving the 0x32 store to before 0x1B (variants: 65, 410, 50). The diff is still t0 vs t1 for (var_v1-1); the target never uses t0 there, so something earlier must take t0 in the original. Next step: find a source shape where an unused-after-use s32 value takes t0 first, or check whether the D_ address loads (lui/addiu t7..t9) are scheduled before the -1 computation in the original.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836703.011095,
+  "score_before": 50,
+  "score_after": 50
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "Still score 50 (10 register rows, all from t0/t1 shift). Target puts var_v1-1 in t1 and never uses t0 there; candidate puts it in t0. Tried this session: moving the 0x32 store before/after 0x30, a `temp_v0 = var_v1 - 1` early assignment (50, no change), `temp_v0 = var_v1` after 0x19 store (50), `var_v1 + -1` spelling (50), a pad local `s32 pad_t0` (compile error, syntax; not retried). Earlier: moving 0x32 store earlier gave 65/410/395/300. Next step: find a source shape where some value occupies t0 before the 0x32 computation and dies right after it; e.g. a short-lived `s32 t = arg0 + 0x14` used in the temp_a0 load, or compiler_passes on a7fb44248a7f02ab410c to read the greg priorities.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840693.878779,
+  "score_before": 50,
+  "score_after": 50
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "Recompiled inherited C (rev 914507164cf21f384b0f, score 50, unchanged). Remaining 10 rows are register-only: target uses t1 for (var_v1-1) and shifts the later temporaries down by one (t2..t5), ours uses t0 for var_v1-1. Already judged across two sessions (28+19 trials), no change. Next step: find an earlier live value (e.g. the func_8030A0C8 result or temp_a0) that occupies t0 in the original, e.g. by keeping temp_a0 live across a later call instead of before the stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797007865.088662,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used); no compile on this claim. Inherited best 50 at revision 914507164cf21f384b0f (10 register-only rows). Target uses t1 for (var_v1-1) and shifts later temporaries t2..t5 down by one; ours uses t0. Prior 28+19 trials did not change it. Next step: from the saved best, try declaring the (var_v1 - 1) value as a local computed after the 0x32 store with a different signedness (u8 cast) so IDO assigns it to t1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016255.763083,
+  "score_before": 50,
+  "score_after": 50
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used); no compile on this claim. Saved best 50 at rev 914507164cf21f384b0f. Remaining 10 rows are register-only: target uses t1 for (var_v1-1) and shifts later temporaries down by one (t2..t5); ours uses t0. Prior trials did not change it. Next step: from the saved best, introduce an extra live temporary (e.g. hold func_8030A0C8's result in a separate s32 before the clamp) so the (var_v1-1) value lands in t1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797017221.4245172,
+  "score_before": 50,
+  "score_after": 50
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "Session check this round: 6 more judged variants on saved best a7fb44248a7f (score 50). Tried: duplicate store of (var_v1-1) at 0x32 (no change, 50); var_v1 + -1 spelling (50); early store of (var_v1-1) after the 0x19 store (50); a 'var_t1' local declared at top and assigned after the v1 clamp gave 56 (worse). Remaining diff: target computes addiu $t1,$v1,-1 before the lui/addiu chain for D_80327050/98 and shifts t2..t5 down; ours keeps it in t0. Independent-variant compile errors came from a local declared mid-block (must be at top of the function). Next step: from saved best, try a temp declared at top that holds (var_v1-1) and is first used by the 0x32 store, with the D_80327050/98 pointer stores reordered before the 0x19 store; or accept as register-only and move on.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076343.576117,
+  "score_before": 50,
+  "score_after": 50
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget). Saved best 50 at rev a7fb44248a7f02ab410c stands; register-only diff. Target computes (var_v1-1) into $t1 before the lui/addiu chain for D_80327050/98 and shifts later temps down by one; ours uses $t0. Prior trials (duplicate store, var_v1-1 spelling, early store, var_t1 local = 56) did not change it. Next step: declare the (var_v1 - 1) value as a named s32 local right after the var_v1 clamp and use it only in the 0x32 store, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085810.30213,
+  "score_before": 50,
+  "score_after": 50
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "Saved best 50 (rev a7fb44248a7f02ab410c, 99.5%). Only one register differs: target `addiu $t1,$v1,-1` (var_v1-1 for the sb at 0x32), ours `addiu $t0,$v1,-1`; everything else, including the lui/addiu chain for D_80327050/98 and the order, matches. Tried this session, all unchanged at 50 or worse: try_local_repairs 6 families (branch_local_reuse, staged_call_arguments, default_into_then, target_float_literals, dead_scratch_web_split, result_field_reread: 50/56/470/400/56); moving the 0x32 store before the 0x18 store or right after the 0x20 store (50, no change); earlier notes' var_t1 local (56). Next step: the allocator gives var_v1-1 the first free temp; target has t0 occupied by something else. Try a temp for the callee result of func_80233CE8 or func_8030A0C8 in a different declaration order (e.g., declare temp_v0 after var_v1), or move `*(s8*)(arg0+0x32)` to after the `func_80224CA8(0x4B)` group and check t0 usage.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086787.152603,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "Releasing now, not at 20 compiles: this session's low effort budget is spent. The saved best of 50 (rev a7fb44248a7f02ab410c) is unchanged. The only differences are register assignments: the target puts var_v1-1 in $t1 where we use $t0, and the later temps shift down by one. The 26 recorded tries across three agents cover the obvious reorders, declarations and temporaries. The one new test (moving the temp_a0 load to just before its check) scored 460 and was reverted. Next step: a lifetime-focused pass with try_local_repairs(compare=true) on the register families scratch_role_reuse and parameter_carriers.",
+  "by": "claude-haiku-60",
+  "created_at": 1797193792.208621,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
+ },
+ {
+  "function": "func_802C9D00",
+  "text": "Not matched. Saved best 50 (revision a7fb44248a7f02ab410c, same as candidate 2036caa23ac8a8df31eb). Compiled once more this session with no change. The tool reports this diff was reached 22 times by 2 agents, so do not repeat plain reorderings. Remaining 10 diffs are all register allocation, starting at `addiu $t1,$v1,-1` (target) vs `$t0` (ours) for the sb at 0x32, then the later temps shift by one. Next step: a single-local experiment where var_v1-1 is stored to a named s32 before the `*(s8*)(arg0+0x18)` stores, so its lifetime starts earlier. Untested.",
+  "by": "claude-haiku-61",
+  "created_at": 1797199773.249158,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
  }
 ]
