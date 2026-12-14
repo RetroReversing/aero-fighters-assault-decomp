@@ -10809,15 +10809,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7946a6268dda7dc957f41287c91dc1816fadff3592dea8967cd857ed9e864f7"
  },
  {
-  "function": "func_802D9870",
-  "text": "Best source: revision 58c244e485b93303659b, score 534 (97%). Key facts: locals are sp90 = f32[16] (Mtx at 0x90..0xD0) and sp6C = 0x24-byte copy of D_80327B14 (at 0x6C..0x90), copied with an inline lw/sw loop (so a struct assign or `s32 sp6C[9]` with `*(Vec3Block*)sp6C = D_80327B14` both compile to that loop). Remaining mismatch: frame size. Target addiu $sp,-0xd0 and sw ra at 0x54; ours -0xf0 with identical save offsets, so the extra 0x20 is in the bottom part of the frame (between saves and sp6C). Tried without effect on frame: swapping declaration order of sp6C/sp90, adding s32 pad[2], Vec3Block with f32 v[9], struct vs s32[9] for sp6C. Also still unverified: some register allocation diffs (lw $s0 vs $v1 chains, addiu $s1 vs $s0 for temp_s1). Next step: find what occupies the extra 0x20 (try a temp for the struct copy source, or check whether the fs-register save count is 5 as in target), then fix the register order of the s0/s1 pointer chain with try_local_repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796653863.439494,
-  "score_before": 1663,
-  "score_after": 534,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72994a5ac6e6d17b438c8e63ad43371611808e9934d4e0a036a1b9d77743f031"
- },
- {
   "function": "func_802D8194",
   "text": "Structure now clean: two loops (8 iterations each; first stride 0x618 with s2 base arg0+0x2AC8, second stride 0x484 with s2 base arg0+0x5B88), calls via the 0x2C68 (first loop) / 0x5D28 (second loop) vtable-ish pointer with lh offsets 0x110/0xB0/0xB8 (first) and the same offsets. Constants: 45.0f inline (0x42340000), 22.5f inline (0x41B40000), D_8034356C/D_80343570 hoisted, D_80343574/78 and D_80343580/84 read inline. Second loop uses D_8034357C as scale. Current best 473c666257312345cd17 scores 7510 (59%), far from match: the prologue saves 6 fp regs (fs0-fs5, frame 0x60) but our build hoists extra constants (64.0f, 22.5f) into fs30/fs28 giving frame 0x70 and extra sdc1 of f28/f30. Next step: make the constant-loading inline (e.g. write func_803096D8 argument and the 0x41B40000 constant via local temps declared inside the loop), and check that the second-loop arg 0xC0000000 (-2.0f) and 0.0f args are passed as f32. Also the first-loop order: target computes a (call 1) before b (call 2), and loads p after b.",
   "by": "api-claude-haiku-5-5-20",
@@ -21507,14 +21498,6 @@
   "score_after": 2162
  },
  {
-  "function": "func_802D9870",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the handoff C (rev b41e37d6e3fe2f32ee5f) scores 10 (trial df1daff1c84d2975d04d). Remaining diff is only frame size: ours is -0xe8, target -0xd0 (so 0x18 extra stack), and the sp90 (Mtx f32[16]) / sp6C (Vec3Block) placement shifts by 0x18, plus one add.s operand-order regalloc swap. Dropping the unused var_s0 local also didn't change it (compile failed for dropping temp_v0_2). Next step: remove or retype locals (temp_s1, temp_fs2, temp_s0) so the frame shrinks by 0x18, then recheck under ido-5.3 and suggest() if exact.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696426.557305,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_802D8194",
   "text": "[Released without compiling it once; notes not checked by a compile.] Unstarted: session budget used up. The saved C is m2c output with __repair_* wrappers, goto-style loops and undefined D_80343570..D_80343584 floats. Saved C scores 2956 under ido-5.3 (not exact). Next step: try_compiler with ido-5.3 flags on the saved C first, then rewrite the two loops (8 iterations, strides 0x618 and 0x484) as plain for/do loops with the floats declared.",
   "by": "api-claude-haiku-5-5-20",
@@ -29471,15 +29454,6 @@
   "score_before": 3437,
   "score_after": 3437,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7946a6268dda7dc957f41287c91dc1816fadff3592dea8967cd857ed9e864f7"
- },
- {
-  "function": "func_802D9870",
-  "text": "Under ido-7.1 the candidate b41e37d6e3fe2f32ee5f scores 60 (99.6%). Only difference: frame is -0xe8 vs target -0xd0 (+0x18). ra save is at 0x54 in both, so the extra 0x18 sits between the saved-register area and the locals: sp6C lands at 0x84 (target 0x6C), sp90 Mtx at 0xA8 (target 0x90). Target saves only fs0,fs1,fs2 (sdc1 at 0x10/0x18/0x20); the extra 0x18 is probably 3 more callee-saved float regs (ours likely live float across the loop, e.g. temp_fs2 / the 3.0f+var_s2*3.0f term). Tried: swapping sp90/sp6C declaration order (60, no change); removing unused u8 *var_s0/temp decls (no change); inlining temp_fs2 as D_803439C0 (525, worse); spill_normalization/stack_padding local repairs (no untried applicable). Next step: inspect our prologue (last_diff or compiler_passes) to count sdc1 saves; try making the 3.0f+(f32)var_s2*3.0f term a per-iteration local or using (f32)var_s2 * 3.0f + 3.0f ordering so fewer fp values live across calls. Note the ido-5.3 profile hint in the earlier handoff scores 10 but the project compiler is ido-7.1, so do not switch profiles.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796790026.4154391,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72994a5ac6e6d17b438c8e63ad43371611808e9934d4e0a036a1b9d77743f031"
  },
  {
   "function": "func_802D8194",
@@ -38438,15 +38412,6 @@
   "created_at": 1796816271.023793,
   "score_before": 2162,
   "score_after": 2162
- },
- {
-  "function": "func_802D9870",
-  "text": "Not matched (best 60 under ido-7.1; ido-5.3 gives 10). Only mismatch is stack layout: target locals start at 0x58 but sp6C sits at 0x6c and sp90 at 0x90 (frame 0xd0). Ours puts sp6C at 0x84 (ido-7.1, frame 0xe8) or 0x7c (after moving sp5C/f64 decl, frame 0xe0): an extra 0x10-0x18 of stack before sp6C that the target doesn't have. Target prologue saves fs0-fs4 via sdc1 at 0x10..0x37 (these match), so the extra space is not the fp saves. Tried: f64/f32[5] dummy locals (no effect or worse), reordering sp90/sp6C declarations (no effect), moving temp_fs2 into the loop as D_803439C0 (score 525+, worse), dropping temp_fs2 local (worse). Next step: find what in the target occupies 0x58..0x6b (20 bytes), e.g. a 20-byte local or a struct copy temp, and declare it so sp6C lands at 0x6c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796816343.8312142,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72994a5ac6e6d17b438c8e63ad43371611808e9934d4e0a036a1b9d77743f031"
  },
  {
   "function": "func_802D8194",
@@ -49436,15 +49401,6 @@
   "score_after": 2149
  },
  {
-  "function": "func_802D9870",
-  "text": "Best under ido-7.1: 60 at revision 02b97da1cc9e4cf6af77 (Vec3Block sp6C declared before f32 sp90[16]; score unchanged at 60). Remaining: frame is 0xe8 vs target 0xd0, the extra 0x18 sits before sp6C (sp6C at 0xc4 vs 0x6c under this revision). try_compiler ido-5.3 on the best attempt gave 10 with the same frame gap, so it may have used the older source. Next step: try_compiler(ido-5.3) with the reordered source given explicitly, then look for a local that removes the extra 0x18 (e.g. a dummy array or the callee-saved float spill count).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796845493.267759,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72994a5ac6e6d17b438c8e63ad43371611808e9934d4e0a036a1b9d77743f031"
- },
- {
   "function": "func_802D8194",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. Draft has __repair_* wrappers and goto loop, plus undefined D_80343570..D_80343584 floats (declared extern in the draft, but the draft's loop structure is wrong). Next step: rewrite as two plain for-loops (8 iterations with stride 0x618 on arg0+0x2AC8 with the 0x14 store, then 8 iterations with stride 0x484 on arg0+0x5B88), then compile_and_diff under ido-7.1, then try_compiler ido-5.3 if close.",
   "by": "api-claude-haiku-5-5-20",
@@ -54555,14 +54511,6 @@
   "score_after": 2149
  },
  {
-  "function": "func_802D9870",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 10, not a match. The only stack difference is 0x18 bytes: the target frame is 0xD0 with sp6C at 0x6C and sp90 at 0x90, while ours is 0xE8 with sp6C at 0x84. Also one regalloc: target `add.s $f16,$f20,$f10`, ours `add.s $f16,$f10,$f20`. Tried under ido-5.3: sp6C declared before sp90 (10), a dummy s32 pad0 after sp90 (10), and an f32 sp6C_pad[6] (10). None changed the frame. Next step: find what occupies the extra 0x18 below sp6C. Try a struct copy written per field, or a local for the Vec3 element pointer, under ido-5.3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796856568.033799,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_802D8194",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: context budget nearly used. The saved C is m2c output with __repair_* wrappers and goto loops, and it uses undefined extern floats D_80343570 through D_80343584 that must be declared. Next step: rewrite as two plain for-loops. The first runs 8 iterations on arg0+0x2AC8 with stride 0x618 and the 0x14 store. The second runs 8 iterations on arg0+0x5B88 with stride 0x484. Compile after that.",
   "by": "api-claude-haiku-5-5-20",
@@ -58599,14 +58547,6 @@
   "created_at": 1796871598.54284,
   "score_before": 2149,
   "score_after": 2149
- },
- {
-  "function": "func_802D9870",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the current C scores 10: only the frame differs (ours 0xE8, target 0xD0; sp6C at 0x84 vs 0x6C, sp90 at 0xA8 vs 0x90) plus one regalloc (add.s $f16,$f10,$f20 vs target $f20,$f10). Tried under ido-5.3: declaring sp6C before sp90 (still 10); per-element copy of sp6C from D_80327B14 (3130, worse); Vec3f sp6C[3] (does not compile); an unused f32 pad (10); s32 sp_pad[6] after sp6C (10). The extra 0x18 bytes sit below sp6C, so it is not a padding issue in the locals; probably a 0x18 temp from the struct copy or a call-site temp. Next step: check what in the first half of the function needs 0x18 extra stack (try removing temp_s1/temp_v0_2 locals one at a time under ido-5.3), and fix the add.s operand order by writing the sum as (f32)(... + sp6C...) reversed.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871621.0700212,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "func_8030AABC",
@@ -64917,22 +64857,6 @@
   "score_after": 490
  },
  {
-  "function": "func_802D9870",
-  "text": "Compiler detection: func_802D9870's saved C scores 10 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 60 under its own settings. Evidence: the judge's scores alone. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "",
-  "created_at": 1796993226.004874,
-  "score_before": 60,
-  "score_after": 10
- },
- {
-  "function": "func_802D9870",
-  "text": "Profile probe: this saved C scores 10 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 60 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796993228.222373,
-  "score_before": 60,
-  "score_after": 10
- },
- {
   "function": "func_802AFC48",
   "text": "Stalled at saved best 472 (rev dcc83c9fba96b09eaa1f). Target frame 0x20: ra at 0x14, fa1 spill at 0x1c, a0 home at 0x20. Candidate frame 0x28: ra 0x1c, fa1 0x24, a0 0x28, so candidate has 8 extra bytes of locals. Tried this session, all no better: splitting temp_a1 assignment (472), padding int local (472), swapping if-body order (1087), void arg (571), D_803265FC = D_803265FC+1 (472), removing temp_a1 local (472/532/507), reordering f32/s32 local decls (472), try_local_repairs spill_normalization+stack_padding (no untried applicable). Next step: find a source form where the f32 temp_fa1 is the only spilled local (e.g. declare it inside a block or as a float-returning call result used once), since the 8 extra bytes are the blocker.",
   "by": "api-claude-haiku-5-5-20",
@@ -67956,14 +67880,6 @@
   "created_at": 1797010500.874515,
   "score_before": 2387,
   "score_after": 2387
- },
- {
-  "function": "func_802D9870",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 10 (99.9%), not exact. Remaining diff is stack layout: target frame 0xd0 with sp6C (Vec3Block) at 0x6c and sp90 (f32[16]) at 0x90; ours frame 0xe8 with sp6C at 0x84 and sp90 at 0xa8, i.e. 0x18 extra bytes above the locals. Also one regalloc: target add.s $f16,$f20,$f10 vs ours add.s $f16,$f10,$f20 (operand order). Next step: find what occupies the extra 0x18 bytes (likely a spill or an extra temp local, such as a copied Vec3f) and remove it; then try swapping the operands of the final add in the func_802C57CC/temp_fs2 expression to fix the add.s order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797010512.775112,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "func_802BCC34",
@@ -72107,14 +72023,6 @@
   "score_after": 2387
  },
  {
-  "function": "func_802D9870",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the closer C (brief) scores 10; remaining diff is only stack frame size: target addiu sp,-0xD0 (sp6C at 0x6c, sp90 at 0x90, FP saves fs0-fs4 at 0x10..0x30), ours 0xE8. Also one regalloc: target `add.s $f16,$f20,$f10`, ours `add.s $f16,$f10,$f20` (operand order in the final loop). Tried under ido-5.3 (diagnostic, not applied): swapping sp90/sp6C decl order (10); adding an unused f32 sp_pad[N] after temp_fs2: N=2 ->7 (frame 0xF0), N=4 ->7 (frame 0xF0 on the 0x100 side), N=6 ->7 (frame 0x100), N=3 ->10; pad after sp6C ->10; pad after sp90 ->8; replacing temp_fs2 with D_803439C0 directly in loop ->1165; sp6C-free rewrite not tried. Pads only change the frame size, never bring it to 0xD0, so the extra ~0x18 bytes are not a plain pad. Next step: under ido-5.3 check which FP values are live across calls (target saves 5 doubles fs0..fs4: maybe the 3.0f+var_s2*3.0f term or 10.0f is hoisted into an fs reg), and try removing one of the two FP temporaries so only 3 FP regs are saved (would shrink the frame by 0x18).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026132.290946,
-  "score_before": 57,
-  "score_after": 57
- },
- {
   "function": "func_802BCC34",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: stopping for session budget. Saved best 419 (rev 6e38938b3ed86a20faff) differs only in stack layout (frame 0x180 vs target 0x178; arrays 8 bytes high). Untested next step: give the spF8/spB8/sp78/sp38 arrays and sp30/sp34 locals their target offsets by declaring the 0x38 spF8 array before spB8 and moving sp34 to the same block as sp30, verifying with compile_patch on rev 6e38938b3ed86a20faff.",
   "by": "api-claude-haiku-5-5-20",
@@ -73023,14 +72931,6 @@
   "created_at": 1797028741.709269,
   "score_before": 2387,
   "score_after": 2387
- },
- {
-  "function": "func_802D9870",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the current C (no sp_pad) scores 7 (trial 59ea6340d213b515d1ec). Remaining diff: frame 0xe8 vs target 0xd0 (target saves only fs0,fs1,fs2 doubles at 0x10/0x18/0x20; sp6C at 0x6c, sp90 at 0x90; ours sp6C at 0x84, sp90 at 0xa8, so 0x18 extra low-stack/callee-saved bytes), plus add.s $f16 operand order. Tried: sp_pad[1..6] padding (no change or worse), removing temp_fs2 hoist (score 472), passing D_803439C0 directly (1165), reordering sp90/sp6C (no change), 3.0f+var*3.0f reorder (7, no change). Next step: inspect our prologue (ido-5.3 asm) to see which extra 3 doubles are saved; try hoisting/removing repeated constants 180.0f/75.0f which also appear inside the loop so IDO may CSE them into saved fp regs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028823.438524,
-  "score_before": 57,
-  "score_after": 57
  },
  {
   "function": "func_802BCC34",
@@ -77097,14 +76997,6 @@
   "score_before": 733,
   "score_after": 733,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d05e9d52c795ffb6b4666995dae49a375281cc6d504dd2cf9496ef86e7399f"
- },
- {
-  "function": "func_802D9870",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, the current candidate (63c0abbcddcc) scores 7 (100% insns, not a match). Remaining diffs: (1) frame: target addiu sp,-0xd0 (sp90 f32[16] at 0x90, Vec3Block sp6C at 0x6c fit exactly), ours -0xe8 \u2014 0x18 extra stack from spills/callee-saved FP regs; (2) regalloc: target `add.s $f16,$f20,$f10`, ours `add.s $f16,$f10,$f20`. Next step: under ido-5.3, try removing the temp_fs2 local (use D_803439C0 directly in the loop) or moving the sp6C copy after sp90 use to shrink the frame by 0x18; then fix the add.s operand order via swapping the operands of the 3.0f + var_s2*3.0f expression.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039689.358217,
-  "score_before": 57,
-  "score_after": 57
  },
  {
   "function": "func_80288208",
@@ -82787,14 +82679,6 @@
   "created_at": 1797078424.847682,
   "score_before": 2149,
   "score_after": 2149
- },
- {
-  "function": "func_802D9870",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Lead: under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the current C scores 7 (all instructions right, not exact). Remaining diff is the frame: target addiu sp,-0xd0 with sp90 f32[16] at 0x90 and Vec3Block sp6C at 0x6c; ours is -0xe8, with sp6C at 0x84 and sp90 at 0xa8. The target saves only fs0-fs2 doubles at 0x10/0x18/0x20, so about 0x18 of extra spill/callee-save space is being added. Next step: under ido-5.3 try dropping the unused sp_pad and the unused var_s0 declaration, then check whether the fs2 temp (temp_fs2) keeps the frame at 0xd0; if it does not, try loading D_803439C0 inline in the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078430.7892349,
-  "score_before": 57,
-  "score_after": 57
  },
  {
   "function": "func_802D8194",
@@ -89315,22 +89199,6 @@
   "created_at": 1797101332.849665,
   "score_before": 55,
   "score_after": 1530
- },
- {
-  "function": "func_802D9870",
-  "text": "Compiler detection: func_802D9870's saved C scores 7 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 57 under its own settings. Evidence: the judge's scores alone. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "",
-  "created_at": 1797101350.791261,
-  "score_before": 57,
-  "score_after": 7
- },
- {
-  "function": "func_802D9870",
-  "text": "Profile probe: this saved C scores 7 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (89 functions of this project were built with it), 57 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1797101354.772523,
-  "score_before": 57,
-  "score_after": 7
  },
  {
   "function": "func_802EB44C",
@@ -100305,5 +100173,137 @@
   "score_before": 56,
   "score_after": 56,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1ae5a65581d15d32f6bad181e34efccbf23f5947f9bb2dba909766e9af1bc5a"
+ },
+ {
+  "function": "func_802D9870",
+  "text": "Best source: revision 58c244e485b93303659b, score 534 (97%). Key facts: locals are sp90 = f32[16] (Mtx at 0x90..0xD0) and sp6C = 0x24-byte copy of D_80327B14 (at 0x6C..0x90), copied with an inline lw/sw loop (so a struct assign or `s32 sp6C[9]` with `*(Vec3Block*)sp6C = D_80327B14` both compile to that loop). Remaining mismatch: frame size. Target addiu $sp,-0xd0 and sw ra at 0x54; ours -0xf0 with identical save offsets, so the extra 0x20 is in the bottom part of the frame (between saves and sp6C). Tried without effect on frame: swapping declaration order of sp6C/sp90, adding s32 pad[2], Vec3Block with f32 v[9], struct vs s32[9] for sp6C. Also still unverified: some register allocation diffs (lw $s0 vs $v1 chains, addiu $s1 vs $s0 for temp_s1). Next step: find what occupies the extra 0x20 (try a temp for the struct copy source, or check whether the fs-register save count is 5 as in target), then fix the register order of the s0/s1 pointer chain with try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796653863.439494,
+  "score_before": 1663,
+  "score_after": 534,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72994a5ac6e6d17b438c8e63ad43371611808e9934d4e0a036a1b9d77743f031"
+ },
+ {
+  "function": "func_802D9870",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the handoff C (rev b41e37d6e3fe2f32ee5f) scores 10 (trial df1daff1c84d2975d04d). Remaining diff is only frame size: ours is -0xe8, target -0xd0 (so 0x18 extra stack), and the sp90 (Mtx f32[16]) / sp6C (Vec3Block) placement shifts by 0x18, plus one add.s operand-order regalloc swap. Dropping the unused var_s0 local also didn't change it (compile failed for dropping temp_v0_2). Next step: remove or retype locals (temp_s1, temp_fs2, temp_s0) so the frame shrinks by 0x18, then recheck under ido-5.3 and suggest() if exact.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696426.557305,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_802D9870",
+  "text": "Under ido-7.1 the candidate b41e37d6e3fe2f32ee5f scores 60 (99.6%). Only difference: frame is -0xe8 vs target -0xd0 (+0x18). ra save is at 0x54 in both, so the extra 0x18 sits between the saved-register area and the locals: sp6C lands at 0x84 (target 0x6C), sp90 Mtx at 0xA8 (target 0x90). Target saves only fs0,fs1,fs2 (sdc1 at 0x10/0x18/0x20); the extra 0x18 is probably 3 more callee-saved float regs (ours likely live float across the loop, e.g. temp_fs2 / the 3.0f+var_s2*3.0f term). Tried: swapping sp90/sp6C declaration order (60, no change); removing unused u8 *var_s0/temp decls (no change); inlining temp_fs2 as D_803439C0 (525, worse); spill_normalization/stack_padding local repairs (no untried applicable). Next step: inspect our prologue (last_diff or compiler_passes) to count sdc1 saves; try making the 3.0f+(f32)var_s2*3.0f term a per-iteration local or using (f32)var_s2 * 3.0f + 3.0f ordering so fewer fp values live across calls. Note the ido-5.3 profile hint in the earlier handoff scores 10 but the project compiler is ido-7.1, so do not switch profiles.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790026.4154391,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72994a5ac6e6d17b438c8e63ad43371611808e9934d4e0a036a1b9d77743f031"
+ },
+ {
+  "function": "func_802D9870",
+  "text": "Not matched (best 60 under ido-7.1; ido-5.3 gives 10). Only mismatch is stack layout: target locals start at 0x58 but sp6C sits at 0x6c and sp90 at 0x90 (frame 0xd0). Ours puts sp6C at 0x84 (ido-7.1, frame 0xe8) or 0x7c (after moving sp5C/f64 decl, frame 0xe0): an extra 0x10-0x18 of stack before sp6C that the target doesn't have. Target prologue saves fs0-fs4 via sdc1 at 0x10..0x37 (these match), so the extra space is not the fp saves. Tried: f64/f32[5] dummy locals (no effect or worse), reordering sp90/sp6C declarations (no effect), moving temp_fs2 into the loop as D_803439C0 (score 525+, worse), dropping temp_fs2 local (worse). Next step: find what in the target occupies 0x58..0x6b (20 bytes), e.g. a 20-byte local or a struct copy temp, and declare it so sp6C lands at 0x6c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796816343.8312142,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72994a5ac6e6d17b438c8e63ad43371611808e9934d4e0a036a1b9d77743f031"
+ },
+ {
+  "function": "func_802D9870",
+  "text": "Best under ido-7.1: 60 at revision 02b97da1cc9e4cf6af77 (Vec3Block sp6C declared before f32 sp90[16]; score unchanged at 60). Remaining: frame is 0xe8 vs target 0xd0, the extra 0x18 sits before sp6C (sp6C at 0xc4 vs 0x6c under this revision). try_compiler ido-5.3 on the best attempt gave 10 with the same frame gap, so it may have used the older source. Next step: try_compiler(ido-5.3) with the reordered source given explicitly, then look for a local that removes the extra 0x18 (e.g. a dummy array or the callee-saved float spill count).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796845493.267759,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72994a5ac6e6d17b438c8e63ad43371611808e9934d4e0a036a1b9d77743f031"
+ },
+ {
+  "function": "func_802D9870",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 10, not a match. The only stack difference is 0x18 bytes: the target frame is 0xD0 with sp6C at 0x6C and sp90 at 0x90, while ours is 0xE8 with sp6C at 0x84. Also one regalloc: target `add.s $f16,$f20,$f10`, ours `add.s $f16,$f10,$f20`. Tried under ido-5.3: sp6C declared before sp90 (10), a dummy s32 pad0 after sp90 (10), and an f32 sp6C_pad[6] (10). None changed the frame. Next step: find what occupies the extra 0x18 below sp6C. Try a struct copy written per field, or a local for the Vec3 element pointer, under ido-5.3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796856568.033799,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_802D9870",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the current C scores 10: only the frame differs (ours 0xE8, target 0xD0; sp6C at 0x84 vs 0x6C, sp90 at 0xA8 vs 0x90) plus one regalloc (add.s $f16,$f10,$f20 vs target $f20,$f10). Tried under ido-5.3: declaring sp6C before sp90 (still 10); per-element copy of sp6C from D_80327B14 (3130, worse); Vec3f sp6C[3] (does not compile); an unused f32 pad (10); s32 sp_pad[6] after sp6C (10). The extra 0x18 bytes sit below sp6C, so it is not a padding issue in the locals; probably a 0x18 temp from the struct copy or a call-site temp. Next step: check what in the first half of the function needs 0x18 extra stack (try removing temp_s1/temp_v0_2 locals one at a time under ido-5.3), and fix the add.s operand order by writing the sum as (f32)(... + sp6C...) reversed.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871621.0700212,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_802D9870",
+  "text": "Compiler detection: func_802D9870's saved C scores 10 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 60 under its own settings. Evidence: the judge's scores alone. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1796993226.004874,
+  "score_before": 60,
+  "score_after": 10
+ },
+ {
+  "function": "func_802D9870",
+  "text": "Profile probe: this saved C scores 10 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 60 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796993228.222373,
+  "score_before": 60,
+  "score_after": 10
+ },
+ {
+  "function": "func_802D9870",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 10 (99.9%), not exact. Remaining diff is stack layout: target frame 0xd0 with sp6C (Vec3Block) at 0x6c and sp90 (f32[16]) at 0x90; ours frame 0xe8 with sp6C at 0x84 and sp90 at 0xa8, i.e. 0x18 extra bytes above the locals. Also one regalloc: target add.s $f16,$f20,$f10 vs ours add.s $f16,$f10,$f20 (operand order). Next step: find what occupies the extra 0x18 bytes (likely a spill or an extra temp local, such as a copied Vec3f) and remove it; then try swapping the operands of the final add in the func_802C57CC/temp_fs2 expression to fix the add.s order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797010512.775112,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_802D9870",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the closer C (brief) scores 10; remaining diff is only stack frame size: target addiu sp,-0xD0 (sp6C at 0x6c, sp90 at 0x90, FP saves fs0-fs4 at 0x10..0x30), ours 0xE8. Also one regalloc: target `add.s $f16,$f20,$f10`, ours `add.s $f16,$f10,$f20` (operand order in the final loop). Tried under ido-5.3 (diagnostic, not applied): swapping sp90/sp6C decl order (10); adding an unused f32 sp_pad[N] after temp_fs2: N=2 ->7 (frame 0xF0), N=4 ->7 (frame 0xF0 on the 0x100 side), N=6 ->7 (frame 0x100), N=3 ->10; pad after sp6C ->10; pad after sp90 ->8; replacing temp_fs2 with D_803439C0 directly in loop ->1165; sp6C-free rewrite not tried. Pads only change the frame size, never bring it to 0xD0, so the extra ~0x18 bytes are not a plain pad. Next step: under ido-5.3 check which FP values are live across calls (target saves 5 doubles fs0..fs4: maybe the 3.0f+var_s2*3.0f term or 10.0f is hoisted into an fs reg), and try removing one of the two FP temporaries so only 3 FP regs are saved (would shrink the frame by 0x18).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026132.290946,
+  "score_before": 57,
+  "score_after": 57
+ },
+ {
+  "function": "func_802D9870",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the current C (no sp_pad) scores 7 (trial 59ea6340d213b515d1ec). Remaining diff: frame 0xe8 vs target 0xd0 (target saves only fs0,fs1,fs2 doubles at 0x10/0x18/0x20; sp6C at 0x6c, sp90 at 0x90; ours sp6C at 0x84, sp90 at 0xa8, so 0x18 extra low-stack/callee-saved bytes), plus add.s $f16 operand order. Tried: sp_pad[1..6] padding (no change or worse), removing temp_fs2 hoist (score 472), passing D_803439C0 directly (1165), reordering sp90/sp6C (no change), 3.0f+var*3.0f reorder (7, no change). Next step: inspect our prologue (ido-5.3 asm) to see which extra 3 doubles are saved; try hoisting/removing repeated constants 180.0f/75.0f which also appear inside the loop so IDO may CSE them into saved fp regs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028823.438524,
+  "score_before": 57,
+  "score_after": 57
+ },
+ {
+  "function": "func_802D9870",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, the current candidate (63c0abbcddcc) scores 7 (100% insns, not a match). Remaining diffs: (1) frame: target addiu sp,-0xd0 (sp90 f32[16] at 0x90, Vec3Block sp6C at 0x6c fit exactly), ours -0xe8 \u2014 0x18 extra stack from spills/callee-saved FP regs; (2) regalloc: target `add.s $f16,$f20,$f10`, ours `add.s $f16,$f10,$f20`. Next step: under ido-5.3, try removing the temp_fs2 local (use D_803439C0 directly in the loop) or moving the sp6C copy after sp90 use to shrink the frame by 0x18; then fix the add.s operand order via swapping the operands of the 3.0f + var_s2*3.0f expression.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039689.358217,
+  "score_before": 57,
+  "score_after": 57
+ },
+ {
+  "function": "func_802D9870",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Lead: under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the current C scores 7 (all instructions right, not exact). Remaining diff is the frame: target addiu sp,-0xd0 with sp90 f32[16] at 0x90 and Vec3Block sp6C at 0x6c; ours is -0xe8, with sp6C at 0x84 and sp90 at 0xa8. The target saves only fs0-fs2 doubles at 0x10/0x18/0x20, so about 0x18 of extra spill/callee-save space is being added. Next step: under ido-5.3 try dropping the unused sp_pad and the unused var_s0 declaration, then check whether the fs2 temp (temp_fs2) keeps the frame at 0xd0; if it does not, try loading D_803439C0 inline in the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078430.7892349,
+  "score_before": 57,
+  "score_after": 57
+ },
+ {
+  "function": "func_802D9870",
+  "text": "Compiler detection: func_802D9870's saved C scores 7 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 57 under its own settings. Evidence: the judge's scores alone. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1797101350.791261,
+  "score_before": 57,
+  "score_after": 7
+ },
+ {
+  "function": "func_802D9870",
+  "text": "Profile probe: this saved C scores 7 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (89 functions of this project were built with it), 57 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797101354.772523,
+  "score_before": 57,
+  "score_after": 7
  }
 ]
