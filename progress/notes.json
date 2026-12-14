@@ -8546,14 +8546,6 @@
   "score_after": 1394
  },
  {
-  "function": "func_802A0B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session ending). Same tail as func_80297B90: 6-word copy of D_80324820 into a local, then func_803036F8(... , (&sp34)[D_80348B9F]). Next step: use the func_80297B90 recipe (Blk typedef, `s32 pad[3];` declared before `Blk sp34;`, and `*(f32 *)((s8 *)&sp34 + D_80348B9F * 4)`), then compare the frame size with the target's addiu $sp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796643718.921074,
-  "score_before": 7273,
-  "score_after": 7273
- },
- {
   "function": "func_802B1F64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session ending). Draft has many float literal locals and s16 stores with (s16)(f32*255) conversions, plus a vtable call through 0x508/0x418 pointers. Next step: rewrite the draft without the register/temp declarations, using plain float literals and a single s16 cast per store, then compile once to see the shape.",
   "by": "api-claude-haiku-5-5-20",
@@ -19161,14 +19153,6 @@
   "score_after": 1179
  },
  {
-  "function": "func_802A0B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session allowance nearly used). Same tail as func_802B28E4/func_80297B90: the draft fails to compile on `(&sp34[0])[D_80348B9F]` (\"Unacceptable operand of '+'\"). Next step: write the index as `*(s32 *)((s8 *)sp34 + D_80348B9F * 4)` (or a plain typed local), and copy the six words from D_80324820 with a struct copy declared after a `s32 pad[...]` as in the sibling recipe; then compile once to check the 0x... frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694097.070123,
-  "score_before": 4663,
-  "score_after": 4663
- },
- {
   "function": "func_802B1F64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session allowance nearly used). Draft fails to compile: undefined D_8034111C/D_80341120/D_80341124 are declared extern at the top, but the rest is noisy (register/lit_ locals, redundant temp casts). Next step: rewrite as plain stores of float literals with one (s16) cast per store, use the struct-field offsets 0x3AC..0x3E4 and 0x4A8..0x4E2 directly, and compile once to see the vtable-call shape (0x508 and 0x418 pointers, s16 at +0x18).",
   "by": "api-claude-haiku-5-5-20",
@@ -26599,15 +26583,6 @@
   "score_before": 1184,
   "score_after": 1184,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f872b9f5fa57e779b2f16b3de075f5317d1155ee0c39d01778e38c9d79f3bec"
- },
- {
-  "function": "func_802A0B50",
-  "text": "Best: revision 05c9e84a808e44398d42, score 147 (from 4663 draft). Source is the func_80297B90 twin adapted: Blk sp34 (7 words) copied from D_80324820, func_80224CA8 with int args (0x4F,0x32,0x1C,0x15,0x13,0x11,0x3F,0x23), offsets 0x5AD4/0x5AD5/0x5ADC/0x5ACC/0x5AC8, 0x7168/0x716C/0x716D/0x7160 via *(u8**)(arg0+0x14), f from sp34 indexed by D_80348B9F, return 1. Remaining: (1) frame is 0x60 vs target 0x58; the `u8 *t` temp used for the 0x716C store adds 8 bytes, while the version with only the 0x7168 block kept 0x58 (score 155). (2) Register order differs in the 0x14 reloads and the D_80324820 copy. Tried: block-scoped temps on 0x7168/0x7160/0x716C, top-level t, t[0x716D] form (347, worse). Next step: keep the 0x7168 block form (score 155, frame 0x58) and find a non-temporary spelling of the 0x716C store that does not grow the frame, e.g. storing through *(u8 **)(arg0+0x14) with the same expression as the 0x7160 store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796785681.9564831,
-  "score_before": 7273,
-  "score_after": 147,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:106e83a98f5c02ece07ae204c2483136e0b6ebfc974024d0bfe347186219f341"
  },
  {
   "function": "func_802B1F64",
@@ -35169,14 +35144,6 @@
   "score_after": 5674
  },
  {
-  "function": "func_802A0B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile was run on this claim. Start from the saved best (score 147, revision 05c9e84a808e44398d42, the func_80297B90 twin adapted). The frame is 0x60 against the target's, so the local layout is the first mismatch. Next step: check the frame layout (sp34 block, f local, pad) against the target offsets, and the indexed load of D_80348B9F.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812729.678886,
-  "score_before": 147,
-  "score_after": 147
- },
- {
   "function": "func_802B1F64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile was run on this claim. Start from the saved best (score 2031, revision cceeea412bb8600e7fab). Its externs are declared in the candidate, so it compiles. Next step: compile it once and check the first mismatch against the target's float-literal stores and the (s16) cast order; the 0x3AC..0x3D4 block should use plain float literal stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -39151,14 +39118,6 @@
   "created_at": 1796824108.884228,
   "score_before": 5674,
   "score_after": 5674
- },
- {
-  "function": "func_802A0B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 147 at rev 05c9e84a808e44398d42 (twin of func_80297B90). Frame is 0x60 vs target's; local layout (sp34 block, f local, pad) is the first mismatch. Next step: compile the 147 revision, then adjust local declaration order/sizes to match the target stack offsets before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796824116.673764,
-  "score_before": 147,
-  "score_after": 147
  },
  {
   "function": "func_802B1F64",
@@ -43531,15 +43490,6 @@
   "score_after": 5674
  },
  {
-  "function": "func_802A0B50",
-  "text": "Best 110 at rev 4214a31dfc942fa4dfa7. Frame now matches (0x58; removing pad[1] and declaring Blk sp34 before f32 f fixed stack). Remaining diffs are all register allocation: target uses v0 for the 0x14 pointer reload at 0x716D/0x7160 stores, and v1 for sp34 address; ours uses t1/t2/t5. Tried: t-local stores (120->110 best), try_local_repairs families (no gain), moving 0x7160 store into t (worse 440/120), extra t reloads (worse). Next step: try reordering the sp34/f block vs the 0x7160 store, or make the 0x716C/0x716D stores use the same reload pattern as the 0x7168 block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796837657.058511,
-  "score_before": 142,
-  "score_after": 110,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:106e83a98f5c02ece07ae204c2483136e0b6ebfc974024d0bfe347186219f341"
- },
- {
   "function": "func_802B1F64",
   "text": "Best 2031 at rev d9afcf9e00f7c90bf1d6 (score is high; structure far off). Target: stores 4A8/4AC/4B0 then call via fn ptr with a1=`addiu $a1,$zero,0` (ours emits `move $a1,$zero`, both calls), then k255 (lui 437f, mtc1 $fv0) reloaded after call, then 70/100/60 stores to 49C/4A0/4A4, then 1.0/0.75/0.25/D_8034111C multiplies with trunc.w.s and sh to 4CE/4D0/4D2/4D4, then 4C4 store, etc. Tried: removing top k255 assignment (equal), (s32)0x0 arg cast (equal), void* arg prototype (equal), s16 temps (worse 2623), try_local_repairs (no gain). Next step: try declaring the call argument as an f32 0 or restructuring so k255 is computed after the first call; check the constant-zero argument materialization (addiu vs move).",
   "by": "api-claude-haiku-5-5-20",
@@ -45386,14 +45336,6 @@
   "created_at": 1796841625.4668329,
   "score_before": 5674,
   "score_after": 5674
- },
- {
-  "function": "func_802A0B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session budget nearly used, no compile by me. Saved best 110 at rev 4214a31dfc942fa4dfa7 stays (frame 0x58 now matches). Ido-5.3 variant recorded at 105. Remaining diffs are register allocation: target uses v0 for the 0x14 pointer reload at the 0x716D/0x7160 stores and v1 for the sp34 address; ours uses t1/t2/t5. Next step: from the 110 revision, try reusing one `t` local for the 0x7160 store and the 0x716D store only, and check ido-5.3 with try_compiler on the 105 source.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796841629.572215,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "func_802B1F64",
@@ -50195,14 +50137,6 @@
   "score_after": 5674
  },
  {
-  "function": "func_802A0B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the handoff; I am ending the session on budget. Saved best 110 (frame matches 0x58). Remaining diffs are register allocation only: target uses v0 for the 0x14 pointer reload at the 0x716D/0x7160 stores and v1 for the sp34 address. Next step: compile the saved C under ido-5.3 with try_compiler (score 105 there, not exact), then try declaring t after f so the 0x716D store reloads into v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796853048.481003,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "func_802B1F64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the handoff; ending the session on budget. The saved draft (2031) does not compile: externs D_80341120 and D_80341124 are undeclared (declare them as extern f32 next to D_8034111C). Structure is far off (calls via function pointers, the 0x4A8/0x4AC/0x4B0 stores before the first call, and the k255 reload after the call). Next step: fix the extern declarations, compile once, then match the call order using get_assembly(focus=\"body\") before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -54292,14 +54226,6 @@
   "created_at": 1796868865.9571772,
   "score_before": 5674,
   "score_after": 5674
- },
- {
-  "function": "func_802A0B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to hand off, stopping on session budget. Saved best 110 at rev 4214a31dfc942fa4dfa7 (frame 0x58 matches). Remaining diff is register allocation only (target uses v0 for the 0x14 pointer reload at the 0x716D/0x7160 stores and v1 for the sp34 address). Ido-5.3 profile recorded at 105. Next step: run try_compiler on the saved C with ido-5.3 and the function's flags, then try_local_repairs on the best result.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796868876.25981,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "func_802A99B8",
@@ -63235,15 +63161,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:48cb91b30a4bb53daf1eabb66653bd31203d45987e0fd8cf853ef5b0b0b3bc19"
  },
  {
-  "function": "func_802A0B50",
-  "text": "Not matched. Saved best 110 at rev 4214a31dfc942fa4dfa7 (frame 0x58 matches). Remaining diff is register allocation only: target loads the 0x14 pointer into $v0 for the 0x7160 store (ours uses $t1), D_80324820 base into $t1 (ours $t2), and final 0x14 reload into $a0 (ours $v0). Tried this session (all worse): ido-5.3 profile = 105 (regalloc only, same shape); moving the 0x7160 store through a separate `t` reload (140); moving the 0x7160 store after the sp34 copy with t reloaded (120/510); declaring an extra local `u8 *t2` for the 0x7160 store (any added local grows the frame 0x58 -> 0x60, score 113 to 302). Lesson: this function's frame is exact only with the current local set, so any new local breaks the stack match; use only existing locals (t, f, sp34, arg0). Next step: try reusing `t` for the 0x7160 store in a different statement position (e.g. before the 716C block), or try_local_repairs with families scratch_role_reuse and dead_copy_source on the saved 4214 revision; avoid adding locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797008426.690557,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:106e83a98f5c02ece07ae204c2483136e0b6ebfc974024d0bfe347186219f341"
- },
- {
   "function": "func_8028C7D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: I am stopping on session budget after two earlier claims. No compile was run on this claim. Saved best 20 at rev 990550e65516bec2b769 (4 register rows). Prior handoff: target does mfc1 $v0,$f10 then andi $a3,$v0,0xff; ours does mfc1 straight into $a3. Next step: try an s32 temp holding (s32)(f*255.0f) and then `& 0xFF` on the first update_rgba only, as in the handoff notes.",
   "by": "api-claude-haiku-5-5-20",
@@ -66159,14 +66076,6 @@
   "score_after": 1620
  },
  {
-  "function": "func_802A0B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked by me; ending the session and releasing unclaimed. Next step: from saved best rev 4214a31dfc942fa4dfa7 (110), with the ido-5.3 profile at 105, reorder the 0x14 pointer reloads so the 0x7160 store uses v0 and the D_80324820 base is loaded into t1 before the sp34 copy.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016508.214675,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "func_8028C7D4",
   "text": "Saved best stays 20 at rev 990550e6 (4 register rows). This session: one patch hoisting M2C_FIELD(arg0,f32*,0x12C) into temp_fv0 before the first update_rgba scored 255 (worse; target reloads lwc1 $f4,0x12c after mtc1 $at,$f6 and multiplies with $f4 as second operand). Not recovered in this handoff. Next step: from saved best, keep the first update_rgba float load inline and try a literal-order change of the 255.0f multiply operands, e.g. (s32)(255.0f * f) instead of (f * 255.0f).",
   "by": "api-claude-haiku-5-5-20",
@@ -66495,14 +66404,6 @@
   "created_at": 1797017843.050557,
   "score_before": 1620,
   "score_after": 1620
- },
- {
-  "function": "func_802A0B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); releasing unworked. Saved best 110 at revision 4214a31dfc942fa4dfa7 (ido-5.3 profile 105, regalloc only). Next step: from 4214a31d, reorder the 0x14 pointer reloads so the 0x7160 store uses $v0 and the D_80324820 base is loaded into $t1 before the sp34 copy.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797017850.747417,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "func_8028C7D4",
@@ -77023,15 +76924,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:48cb91b30a4bb53daf1eabb66653bd31203d45987e0fd8cf853ef5b0b0b3bc19"
  },
  {
-  "function": "func_802A0B50",
-  "text": "Saved best 110 at rev 4214a31dfc942fa4dfa7; all remaining diffs are register allocation (22 rows). Tried this session: compiling the saved C once (110, confirmed); try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source: no applicable repairs; moving the 0x7160 store's 0x14 reload into a separate `t =` statement before it: 140 (worse, sp34 copy regs shift). Target wants: lw $v0,0x14 used for the 0x7160 swc1; lui/addiu $t1 = &D_80324820 base; copy via $at/$t3 with $t1 base; lbu D_80348B9F in $t4. Next step: from 4214a31d, try declaring the Blk copy before the 0x7160 store, or a second pointer local for D_80324820 (`u32 *src = &D_80324820` style) so the copy base lands in $t1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077139.946909,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:106e83a98f5c02ece07ae204c2483136e0b6ebfc974024d0bfe347186219f341"
- },
- {
   "function": "func_802B1F64",
   "text": "Compiled once with D_80341120/D_80341124 declared as extern f32 (compiles now). Score 2031 (81.8%), unchanged from saved. Target has the first call's a1 as `addiu $a1,$zero,0` (we emit move), and the float constant loads are scheduled differently: target loads 0x437f-free sequence starting `lui $at,0x437f; mtc1 $f0` before the 0x49C store block; structure (two indirect calls via function pointers at +0x1C with arg from +0x18) is right but the constant-loading order/register allocation is off. Next step: restructure the float stores so the 120/80/72 block at 0x4A8 is emitted after the 0x437f (255.0f) constant load, possibly by using k255 as the first float use, then fix temp_ft5 register (target keeps it in a register across the second call).",
   "by": "api-claude-haiku-5-5-20",
@@ -82449,14 +82341,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:48cb91b30a4bb53daf1eabb66653bd31203d45987e0fd8cf853ef5b0b0b3bc19"
  },
  {
-  "function": "func_802A0B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session check: re-compiled saved C at 4214a31d (110, regalloc only, 22 rows). Under ido-5.3 profile the closer C scores 105 (21 regalloc rows). Tried 3 more patches this session: (1) inline `*(u8**)(arg0+0x14)+0x6B8` in the func_803036F8 call -> 120; (2) extra `t = arg0->0x14` reload after 0x716D store -> 110 (no change); (3) moving the `t = arg0->0x14` reload before the sp34 copy -> 970. Target wants the 0x7160 store base loaded fresh into $v0 (lw $v0,0x14($s0)) while the D_80324820 base is in $t1 and D_80348B9F hi in $t4; our code puts the 0x14 load into $t1 and the D_80324820 base into $t2. Next step: from 4214a31d, try declaring the D_80324820 base via a separate pointer local (`s8 *p = (s8*)&D_80324820;`) before the sp34 copy so its lui/addiu gets the t1 register, then the 0x7160 store's 0x14 reload lands in v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087457.1207192,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "func_802B1F64",
   "text": "Compiled the saved C (now with externs declared): 2031 (52 differing rows). Target loads the float constants 120/80/72 into FP regs up front, but the 255.0f load (lui 0x437f) comes AFTER the first indirect call; the first call passes a1 as `addiu $a1,$zero,0` where ours emits `move $a1,$zero`. Tried: (s32)0 casts on both call zero args -> 2031; moving k255=255.0f before the first call -> 2031. Target keeps arg0 in a spill slot 0x40($sp) and spills mid-results to 0x1C-0x28($sp) across the second call, which is the bulk of the diff. Next step: restructure so the second-call temps (ft2/ft5 truncs) are computed after the first call and stored to stack slots 0x1C..0x28 before the call; try k255 as a plain expression `255.0f` inline in each mul instead of a local.",
   "by": "api-claude-haiku-5-5-20",
@@ -82911,14 +82795,6 @@
   "created_at": 1797088364.924735,
   "score_before": 1410,
   "score_after": 1410
- },
- {
-  "function": "func_802A0B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached); no compile on this claim. Saved best 110 (rev 4214a31dfc942fa4dfa7), regalloc-only, 22 rows. Under ido-5.3 the closer C scores 105. Next step: fix the t/arg0 reload order around the 0x7160 store so the target's $v0 holds the 0x14 pointer for the final func_803036F8 call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088371.8548732,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "func_8021CD80",
@@ -100833,5 +100709,147 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:45c783b9ce9a8bae08b5998157407f1c728d6143d713988a9ef983d7d20f2f21"
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session ending). Same tail as func_80297B90: 6-word copy of D_80324820 into a local, then func_803036F8(... , (&sp34)[D_80348B9F]). Next step: use the func_80297B90 recipe (Blk typedef, `s32 pad[3];` declared before `Blk sp34;`, and `*(f32 *)((s8 *)&sp34 + D_80348B9F * 4)`), then compare the frame size with the target's addiu $sp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796643718.921074,
+  "score_before": 7273,
+  "score_after": 7273
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session allowance nearly used). Same tail as func_802B28E4/func_80297B90: the draft fails to compile on `(&sp34[0])[D_80348B9F]` (\"Unacceptable operand of '+'\"). Next step: write the index as `*(s32 *)((s8 *)sp34 + D_80348B9F * 4)` (or a plain typed local), and copy the six words from D_80324820 with a struct copy declared after a `s32 pad[...]` as in the sibling recipe; then compile once to check the 0x... frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694097.070123,
+  "score_before": 4663,
+  "score_after": 4663
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "Best: revision 05c9e84a808e44398d42, score 147 (from 4663 draft). Source is the func_80297B90 twin adapted: Blk sp34 (7 words) copied from D_80324820, func_80224CA8 with int args (0x4F,0x32,0x1C,0x15,0x13,0x11,0x3F,0x23), offsets 0x5AD4/0x5AD5/0x5ADC/0x5ACC/0x5AC8, 0x7168/0x716C/0x716D/0x7160 via *(u8**)(arg0+0x14), f from sp34 indexed by D_80348B9F, return 1. Remaining: (1) frame is 0x60 vs target 0x58; the `u8 *t` temp used for the 0x716C store adds 8 bytes, while the version with only the 0x7168 block kept 0x58 (score 155). (2) Register order differs in the 0x14 reloads and the D_80324820 copy. Tried: block-scoped temps on 0x7168/0x7160/0x716C, top-level t, t[0x716D] form (347, worse). Next step: keep the 0x7168 block form (score 155, frame 0x58) and find a non-temporary spelling of the 0x716C store that does not grow the frame, e.g. storing through *(u8 **)(arg0+0x14) with the same expression as the 0x7160 store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796785681.9564831,
+  "score_before": 7273,
+  "score_after": 147,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:106e83a98f5c02ece07ae204c2483136e0b6ebfc974024d0bfe347186219f341"
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile was run on this claim. Start from the saved best (score 147, revision 05c9e84a808e44398d42, the func_80297B90 twin adapted). The frame is 0x60 against the target's, so the local layout is the first mismatch. Next step: check the frame layout (sp34 block, f local, pad) against the target offsets, and the indexed load of D_80348B9F.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812729.678886,
+  "score_before": 147,
+  "score_after": 147
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 147 at rev 05c9e84a808e44398d42 (twin of func_80297B90). Frame is 0x60 vs target's; local layout (sp34 block, f local, pad) is the first mismatch. Next step: compile the 147 revision, then adjust local declaration order/sizes to match the target stack offsets before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796824116.673764,
+  "score_before": 147,
+  "score_after": 147
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "Best 110 at rev 4214a31dfc942fa4dfa7. Frame now matches (0x58; removing pad[1] and declaring Blk sp34 before f32 f fixed stack). Remaining diffs are all register allocation: target uses v0 for the 0x14 pointer reload at 0x716D/0x7160 stores, and v1 for sp34 address; ours uses t1/t2/t5. Tried: t-local stores (120->110 best), try_local_repairs families (no gain), moving 0x7160 store into t (worse 440/120), extra t reloads (worse). Next step: try reordering the sp34/f block vs the 0x7160 store, or make the 0x716C/0x716D stores use the same reload pattern as the 0x7168 block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837657.058511,
+  "score_before": 142,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:106e83a98f5c02ece07ae204c2483136e0b6ebfc974024d0bfe347186219f341"
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session budget nearly used, no compile by me. Saved best 110 at rev 4214a31dfc942fa4dfa7 stays (frame 0x58 now matches). Ido-5.3 variant recorded at 105. Remaining diffs are register allocation: target uses v0 for the 0x14 pointer reload at the 0x716D/0x7160 stores and v1 for the sp34 address; ours uses t1/t2/t5. Next step: from the 110 revision, try reusing one `t` local for the 0x7160 store and the 0x716D store only, and check ido-5.3 with try_compiler on the 105 source.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841629.572215,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the handoff; I am ending the session on budget. Saved best 110 (frame matches 0x58). Remaining diffs are register allocation only: target uses v0 for the 0x14 pointer reload at the 0x716D/0x7160 stores and v1 for the sp34 address. Next step: compile the saved C under ido-5.3 with try_compiler (score 105 there, not exact), then try declaring t after f so the 0x716D store reloads into v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796853048.481003,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to hand off, stopping on session budget. Saved best 110 at rev 4214a31dfc942fa4dfa7 (frame 0x58 matches). Remaining diff is register allocation only (target uses v0 for the 0x14 pointer reload at the 0x716D/0x7160 stores and v1 for the sp34 address). Ido-5.3 profile recorded at 105. Next step: run try_compiler on the saved C with ido-5.3 and the function's flags, then try_local_repairs on the best result.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796868876.25981,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "Not matched. Saved best 110 at rev 4214a31dfc942fa4dfa7 (frame 0x58 matches). Remaining diff is register allocation only: target loads the 0x14 pointer into $v0 for the 0x7160 store (ours uses $t1), D_80324820 base into $t1 (ours $t2), and final 0x14 reload into $a0 (ours $v0). Tried this session (all worse): ido-5.3 profile = 105 (regalloc only, same shape); moving the 0x7160 store through a separate `t` reload (140); moving the 0x7160 store after the sp34 copy with t reloaded (120/510); declaring an extra local `u8 *t2` for the 0x7160 store (any added local grows the frame 0x58 -> 0x60, score 113 to 302). Lesson: this function's frame is exact only with the current local set, so any new local breaks the stack match; use only existing locals (t, f, sp34, arg0). Next step: try reusing `t` for the 0x7160 store in a different statement position (e.g. before the 716C block), or try_local_repairs with families scratch_role_reuse and dead_copy_source on the saved 4214 revision; avoid adding locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797008426.690557,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:106e83a98f5c02ece07ae204c2483136e0b6ebfc974024d0bfe347186219f341"
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked by me; ending the session and releasing unclaimed. Next step: from saved best rev 4214a31dfc942fa4dfa7 (110), with the ido-5.3 profile at 105, reorder the 0x14 pointer reloads so the 0x7160 store uses v0 and the D_80324820 base is loaded into t1 before the sp34 copy.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016508.214675,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); releasing unworked. Saved best 110 at revision 4214a31dfc942fa4dfa7 (ido-5.3 profile 105, regalloc only). Next step: from 4214a31d, reorder the 0x14 pointer reloads so the 0x7160 store uses $v0 and the D_80324820 base is loaded into $t1 before the sp34 copy.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797017850.747417,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "Saved best 110 at rev 4214a31dfc942fa4dfa7; all remaining diffs are register allocation (22 rows). Tried this session: compiling the saved C once (110, confirmed); try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source: no applicable repairs; moving the 0x7160 store's 0x14 reload into a separate `t =` statement before it: 140 (worse, sp34 copy regs shift). Target wants: lw $v0,0x14 used for the 0x7160 swc1; lui/addiu $t1 = &D_80324820 base; copy via $at/$t3 with $t1 base; lbu D_80348B9F in $t4. Next step: from 4214a31d, try declaring the Blk copy before the 0x7160 store, or a second pointer local for D_80324820 (`u32 *src = &D_80324820` style) so the copy base lands in $t1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077139.946909,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:106e83a98f5c02ece07ae204c2483136e0b6ebfc974024d0bfe347186219f341"
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session check: re-compiled saved C at 4214a31d (110, regalloc only, 22 rows). Under ido-5.3 profile the closer C scores 105 (21 regalloc rows). Tried 3 more patches this session: (1) inline `*(u8**)(arg0+0x14)+0x6B8` in the func_803036F8 call -> 120; (2) extra `t = arg0->0x14` reload after 0x716D store -> 110 (no change); (3) moving the `t = arg0->0x14` reload before the sp34 copy -> 970. Target wants the 0x7160 store base loaded fresh into $v0 (lw $v0,0x14($s0)) while the D_80324820 base is in $t1 and D_80348B9F hi in $t4; our code puts the 0x14 load into $t1 and the D_80324820 base into $t2. Next step: from 4214a31d, try declaring the D_80324820 base via a separate pointer local (`s8 *p = (s8*)&D_80324820;`) before the sp34 copy so its lui/addiu gets the t1 register, then the 0x7160 store's 0x14 reload lands in v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087457.1207192,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached); no compile on this claim. Saved best 110 (rev 4214a31dfc942fa4dfa7), regalloc-only, 22 rows. Under ido-5.3 the closer C scores 105. Next step: fix the t/arg0 reload order around the 0x7160 store so the target's $v0 holds the 0x14 pointer for the final func_803036F8 call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088371.8548732,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "Session 2026-12-13: recompiled saved C (score 110, regalloc only, 22 rows, ido-7.1). Tried splitting the 0x7160 store into `t = *(u8 **)(arg0 + 0x14); *(f32 *)(t + 0x7160) = 9.0f;` -> 140 (worse; the target reuses $v0 for the 0x7160 store and the sp34 block loads from $t1). Reverted to the 110 base; revision 3f0dcf69c4bfb5da447f is the 110 base. Not tried: try_local_repairs compare (tool rejected the call due to a revision mismatch; re-run on the 110 base). Next step: run try_local_repairs(compare=true) on revision 3f0dcf69c4bfb5da447f, targeting the t/arg0 reload order before the D_80324820 block copy.",
+  "by": "claude-haiku-61",
+  "created_at": 1797205609.443829,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:106e83a98f5c02ece07ae204c2483136e0b6ebfc974024d0bfe347186219f341"
+ },
+ {
+  "function": "func_802A0B50",
+  "text": "Session 2026-12-14: recompiled saved candidate (rev 4214a31dfc942fa4dfa7). Score 110, unchanged (22 register-only rows, no stack or instruction-count diff). First mismatch: target loads `lw $v0,0x14($s0)` for the 0x7160 store where candidate uses $t1, and the D_80324820 block uses $t1 in the target vs $t2 in the candidate. Budget 3/3 without improvement. Not retried this session: ido-5.3 variant (105 historical, via try_compiler). Service was slow (compile_and_diff ran 90+ s).\nRecompile of saved candidate; earlier split of 0x7160 store into a temp (scored 140, worse)\nscore 110 unchanged; 22 register rows",
+  "by": "claude-haiku-60",
+  "created_at": 1797211001.461857,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:106e83a98f5c02ece07ae204c2483136e0b6ebfc974024d0bfe347186219f341"
  }
 ]
