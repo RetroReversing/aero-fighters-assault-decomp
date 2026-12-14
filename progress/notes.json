@@ -15463,15 +15463,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
  },
  {
-  "function": "func_802A3260",
-  "text": "Best 327 at revision c0889264492029a64c64 (same plateau as func_802A2D70/2EB0/3120; frame 0x40 matches). Remaining: sp2C slot at 0x28 vs target 0x2c; loop temp register (ours lbu t0/andi v0, target lbu t1/andi t0). Next step: fix the loop temp register via a u8-typed temp or a different expression for (u8)(i+1), then sp2C slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796672534.6683872,
-  "score_before": 431,
-  "score_after": 327,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3858f24bddfd6f132bc4317254262122a6ad9b25452b7231c559eabc74709a60"
- },
- {
   "function": "func_802A3870",
   "text": "Best candidate 75f1f286f076e81c85e9 scores 362 (was 438). Remaining diff: frame is 0x48 in candidate vs target 0x40 (target ra at 0x24, s2 at 0x20; arg spills at 0x40-0x4c, so target locals are smaller). Target's u8 at 0x4B is arg2's low byte (big-endian spill), so arg2 stays u8. Tried on that revision: sp36 as s32 (952, worse); removing temp_a1 and re-reading arg0+i*4 (compile error, temp_a1 still referenced); sp37 as s32 (753/557 worse); temp v as u8 (362, no change). Next step: reduce locals to reach 0x40 frame; e.g. drop sp38 local and return the loaded value directly (or use one fewer temp), then re-check register order (lbu t1 vs t0, andi t0 vs v0).",
   "by": "api-claude-haiku-5-5-20",
@@ -31514,15 +31505,6 @@
   "score_after": 639
  },
  {
-  "function": "func_802A3260",
-  "text": "Same plateau as func_802A2EB0/func_802A3120: best 311 (revision d781a4f3594756e5c00b, source unchanged). Tried: i=(u8)(i+1) forms (711/856), v=(u8)(i+1) (1211 on the variant with i/v swap), u8 i declaration (311, no gain). Residual: loop temps (target lbu t1 for *arg1, andi t0; ours lbu t0, andi v0) and sp2C slot 0x28 vs target 0x2c. Next step: try a do/while loop with the u8 truncation applied to a separate declared u8 temp, or accept 311 and move on.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798697.5939999,
-  "score_before": 311,
-  "score_after": 311,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3858f24bddfd6f132bc4317254262122a6ad9b25452b7231c559eabc74709a60"
- },
- {
   "function": "func_802A3870",
   "text": "Same plateau family: this source scores 311 (revision 29917e2d8a2ad349d07a); the 362 frame-0x48 note refers to an older revision. Residual: loop temps (target lbu t1 / andi t0; ours lbu t0 / andi v0) and sp2C slot. Next step: try the loop-temp fixes listed on func_802A2EB0's notes.",
   "by": "api-claude-haiku-5-5-20",
@@ -40152,15 +40134,6 @@
   "created_at": 1796823685.528051,
   "score_before": 639,
   "score_after": 639
- },
- {
-  "function": "func_802A3260",
-  "text": "Best remains 311 at d781a4f3594756e5c00b (goto-loop form). This session: for-loop with break rewrite scored 2018 (frame 0x38, wrong layout; worse). Variants on saved best: swapping compare to (s32)i<*arg1 ->706; i=(u8)(i+1) form ->856; sp36/sp38 init order ->371; direct *(arg0+i*4) load ->316. All worse. Residual: target keeps loop temp in t1 (lbu t1,(s2)) and andi t0 / slt with t1; ours uses t0/v0. Stack: sp38 slot 0x38 vs ours 0x28-0x2c. Next step: try declaring v as u8-free temp chain with sp37 as s32 local, or try_local_repairs(scratch_role_reuse) on the 311 candidate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796823750.6976068,
-  "score_before": 311,
-  "score_after": 311,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3858f24bddfd6f132bc4317254262122a6ad9b25452b7231c559eabc74709a60"
  },
  {
   "function": "func_802A3870",
@@ -50874,15 +50847,6 @@
   "score_after": 639
  },
  {
-  "function": "func_802A3260",
-  "text": "Fourth identical stall in the func_802A2880 loop family (best 311, revision d781a4f3594756e5c00b). Tried separate u8 bound local `n = *arg1;` at entry: 346 (worse, frame grows to 0x48). Residual unchanged: loop temps (target lbu t1 for *arg1, andi t0, slt t0,t1 vs ours t0/v0) and sp2C slot 0x28 vs 0x2c. Next step: the family needs a different register-allocation lever (e.g. compile_variants over declaration order of sp2C/sp36/sp37 with the bound local), not more loop-tail rewrites.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850547.337398,
-  "score_before": 311,
-  "score_after": 311,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3858f24bddfd6f132bc4317254262122a6ad9b25452b7231c559eabc74709a60"
- },
- {
   "function": "func_802A3870",
   "text": "[Released without compiling it once; notes not checked by a compile.] Same plateau family (best 311 at 29917e2d8a2ad349d07a, unchanged on this claim, no new compile). Residual: loop temp registers (target lbu t1 for *arg1 and andi t0 with slt t0,t1; ours t0 and v0) and sp2C slot 0x28 vs target 0x2c. Next step: a u8-typed loop temp or do/while form, as in func_802A2EB0 handoff. Loop-tail rewrites, goto done-exit (731), separate bound local (346), and sp37 as s32 (735) are already judged worse.",
   "by": "api-claude-haiku-5-5-20",
@@ -55765,14 +55729,6 @@
   "score_after": 639
  },
  {
-  "function": "func_802A3260",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Same loop family as func_802A2EB0 (saved 311). No new compile this claim. Per the family's history, the loop-tail rewrites (u8 cast forms, separate u8 temps, bound copies, for-loop) all score worse. Residual: target lbu t1,(s2) for *arg1 and andi t0 for increment; ours lbu t0 and andi v0; sp2C at 0x28 vs 0x2c. Next step: try reversing virtual-register creation order (declare the *arg1 bound temp before the increment temp, or use a duplicate-expression CSE trick) on func_802A2EB0 before porting.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796867580.494197,
-  "score_before": 311,
-  "score_after": 311
- },
- {
   "function": "func_802A3870",
   "text": "[Released without compiling it once; notes not checked by a compile.] Same plateau as func_802A33A0 (saved best 311 at 29917e2d8a2ad349d07a). Judged this claim: do/while form with break and i=(u8)(i+1) scored 706 (worse). Residual: loop temp registers (target lbu t1 for *arg1, andi t0 then slt at,t0,t1; ours lbu t0, andi v0) and sp2C slot 0x28 vs 0x2c. Next step: a u8-typed loop temp declared before v, or reverse virtual-register creation order (declare the *arg1 load first), checking frame stays 0x40.",
   "by": "api-claude-haiku-5-5-20",
@@ -60249,14 +60205,6 @@
   "created_at": 1796878555.2112389,
   "score_before": 639,
   "score_after": 639
- },
- {
-  "function": "func_802A3260",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim: same loop family as func_802A2880/func_802A2EB0 (saved 311, residual loop-tail register roles and sp2C slot 0x28 vs 0x2c). Previous siblings report loop-tail rewrites and a separate bound local all score worse (336, 346). Next step: try a register-allocation lever on this family, e.g. compile_variants over declaration order of i/v/sp37 with the bound read from *arg1 at each compare.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796878607.4543018,
-  "score_before": 311,
-  "score_after": 311
  },
  {
   "function": "func_80224010",
@@ -81909,15 +81857,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
  },
  {
-  "function": "func_802A3260",
-  "text": "Same loop-tail family. s32 arg2 + (s32)(u8)arg2 + do/while scores 502 (a6d0e873); saved best remains 311 (d781a4f3). Residual unchanged: loop-tail register roles and branch orientation (target bnez at + move s0,t0 delay; mine bnel at). Not solved by the tried rewrites. Next step: test the family with a for-loop over i with the increment in the update clause, or try_local_repairs(branch_orientation) on the 502 revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080499.398561,
-  "score_before": 311,
-  "score_after": 311,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3858f24bddfd6f132bc4317254262122a6ad9b25452b7231c559eabc74709a60"
- },
- {
   "function": "func_802A3870",
   "text": "Compiled once this claim. Tried `i = (u8)(i); v = i;` in the loop tail: 706 (worse than saved 311). Target loop tail is `andi $t0,$s0,0xff` then `slt $at,$t0,$t1` with `lbu $t1,($s2)` and `move $s0,$t0` in the bnez delay slot; ours uses `bnel` and `sll $t7` instead. Same plateau as siblings (func_802A33A0 family). Next step: on saved_best (311), try a for-loop form with the increment in the update clause, or try_local_repairs(branch_orientation, structured_backedge) on the 311 revision.\nu8 loop-tail rewrite i=(u8)(i); v=i;\nscore 706, worse than saved 311; bnel instead of bnez",
   "by": "api-claude-haiku-5-5-20",
@@ -100539,5 +100478,66 @@
   "created_at": 1797080504.361072,
   "score_before": 311,
   "score_after": 311
+ },
+ {
+  "function": "func_802A3260",
+  "text": "Best 327 at revision c0889264492029a64c64 (same plateau as func_802A2D70/2EB0/3120; frame 0x40 matches). Remaining: sp2C slot at 0x28 vs target 0x2c; loop temp register (ours lbu t0/andi v0, target lbu t1/andi t0). Next step: fix the loop temp register via a u8-typed temp or a different expression for (u8)(i+1), then sp2C slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796672534.6683872,
+  "score_before": 431,
+  "score_after": 327,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3858f24bddfd6f132bc4317254262122a6ad9b25452b7231c559eabc74709a60"
+ },
+ {
+  "function": "func_802A3260",
+  "text": "Same plateau as func_802A2EB0/func_802A3120: best 311 (revision d781a4f3594756e5c00b, source unchanged). Tried: i=(u8)(i+1) forms (711/856), v=(u8)(i+1) (1211 on the variant with i/v swap), u8 i declaration (311, no gain). Residual: loop temps (target lbu t1 for *arg1, andi t0; ours lbu t0, andi v0) and sp2C slot 0x28 vs target 0x2c. Next step: try a do/while loop with the u8 truncation applied to a separate declared u8 temp, or accept 311 and move on.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798697.5939999,
+  "score_before": 311,
+  "score_after": 311,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3858f24bddfd6f132bc4317254262122a6ad9b25452b7231c559eabc74709a60"
+ },
+ {
+  "function": "func_802A3260",
+  "text": "Best remains 311 at d781a4f3594756e5c00b (goto-loop form). This session: for-loop with break rewrite scored 2018 (frame 0x38, wrong layout; worse). Variants on saved best: swapping compare to (s32)i<*arg1 ->706; i=(u8)(i+1) form ->856; sp36/sp38 init order ->371; direct *(arg0+i*4) load ->316. All worse. Residual: target keeps loop temp in t1 (lbu t1,(s2)) and andi t0 / slt with t1; ours uses t0/v0. Stack: sp38 slot 0x38 vs ours 0x28-0x2c. Next step: try declaring v as u8-free temp chain with sp37 as s32 local, or try_local_repairs(scratch_role_reuse) on the 311 candidate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796823750.6976068,
+  "score_before": 311,
+  "score_after": 311,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3858f24bddfd6f132bc4317254262122a6ad9b25452b7231c559eabc74709a60"
+ },
+ {
+  "function": "func_802A3260",
+  "text": "Fourth identical stall in the func_802A2880 loop family (best 311, revision d781a4f3594756e5c00b). Tried separate u8 bound local `n = *arg1;` at entry: 346 (worse, frame grows to 0x48). Residual unchanged: loop temps (target lbu t1 for *arg1, andi t0, slt t0,t1 vs ours t0/v0) and sp2C slot 0x28 vs 0x2c. Next step: the family needs a different register-allocation lever (e.g. compile_variants over declaration order of sp2C/sp36/sp37 with the bound local), not more loop-tail rewrites.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850547.337398,
+  "score_before": 311,
+  "score_after": 311,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3858f24bddfd6f132bc4317254262122a6ad9b25452b7231c559eabc74709a60"
+ },
+ {
+  "function": "func_802A3260",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Same loop family as func_802A2EB0 (saved 311). No new compile this claim. Per the family's history, the loop-tail rewrites (u8 cast forms, separate u8 temps, bound copies, for-loop) all score worse. Residual: target lbu t1,(s2) for *arg1 and andi t0 for increment; ours lbu t0 and andi v0; sp2C at 0x28 vs 0x2c. Next step: try reversing virtual-register creation order (declare the *arg1 bound temp before the increment temp, or use a duplicate-expression CSE trick) on func_802A2EB0 before porting.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796867580.494197,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A3260",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim: same loop family as func_802A2880/func_802A2EB0 (saved 311, residual loop-tail register roles and sp2C slot 0x28 vs 0x2c). Previous siblings report loop-tail rewrites and a separate bound local all score worse (336, 346). Next step: try a register-allocation lever on this family, e.g. compile_variants over declaration order of i/v/sp37 with the bound read from *arg1 at each compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796878607.4543018,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A3260",
+  "text": "Same loop-tail family. s32 arg2 + (s32)(u8)arg2 + do/while scores 502 (a6d0e873); saved best remains 311 (d781a4f3). Residual unchanged: loop-tail register roles and branch orientation (target bnez at + move s0,t0 delay; mine bnel at). Not solved by the tried rewrites. Next step: test the family with a for-loop over i with the increment in the update clause, or try_local_repairs(branch_orientation) on the 502 revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080499.398561,
+  "score_before": 311,
+  "score_after": 311,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3858f24bddfd6f132bc4317254262122a6ad9b25452b7231c559eabc74709a60"
  }
 ]
