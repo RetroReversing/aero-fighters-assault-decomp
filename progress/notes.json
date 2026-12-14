@@ -9170,15 +9170,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c370de5e411ea089646407d76f3c6b95993d74e63d297fdc415aba484234a00f"
  },
  {
-  "function": "func_802DA1B0",
-  "text": "Not matched. Best candidate 3d8f240a (score 657). Control flow is close: a 6-entry jump table on arg0[0x24] (cases 1..5 plus case 0/default sharing the func_80231A24 block), then optional math_mtx4Identity/func_802D0154/func_8022A210 block guarded by 0x20 >= 0x5DC. Remaining diffs: (1) frame 0x50 vs target 0x38 (target ra at 0x1C, s0 at 0x18, sp20 at 0x20, floats at 0x24/0x28/0x2C); removing the sp20 local (inline arg0+0x2C) did not change the frame; (2) jump table data differs: target entries 8C,FC,14,34,44,64 vs ours 80,1F8,10,30,40,60, i.e. the default/case-0 block is 0xC bytes longer in target and case 1 sits after it, so the block order differs; (3) temp_t7 in t7 vs v0. try_local_repairs: none better than 657 (case-0 removal 827, != 0 compare 857, return instead of break 817). Next step: reduce locals so frame drops by 0x18 (try sp2C/sp28/sp24 as direct reloads from arg0 after the calls, and drop temp_t7 by switching on arg0[0x24] directly), then reorder the default block so case 0 is emitted before case 1 in the table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796645860.1050298,
-  "score_before": 393,
-  "score_after": 393,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
- },
- {
   "function": "func_802FFDC0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: releasing unworked because the session's turn allowance is nearly used. Start from the machine draft; it has the shape of a 0x6-call setup function with a call through a function pointer at 0x27C and 0x1A0 vtable slots. Next step: compile the draft once and check the frame size first.",
   "by": "api-claude-haiku-5-5-20",
@@ -13940,14 +13931,6 @@
   "score_after": 922
  },
  {
-  "function": "func_802DA1B0",
-  "text": "Profile probe: this saved C scores 93 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 393 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796663419.846292,
-  "score_before": 393,
-  "score_after": 93
- },
- {
   "function": "func_80233224",
   "text": "Profile probe: this saved C scores 67 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 717 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14706,14 +14689,6 @@
   "created_at": 1796663409.6661189,
   "score_before": 1117,
   "score_after": 922
- },
- {
-  "function": "func_802DA1B0",
-  "text": "Profile probe: this saved C scores 93 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 393 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796663419.846292,
-  "score_before": 393,
-  "score_after": 93
  },
  {
   "function": "func_80233224",
@@ -19272,15 +19247,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c370de5e411ea089646407d76f3c6b95993d74e63d297fdc415aba484234a00f"
  },
  {
-  "function": "func_802DA1B0",
-  "text": "Not matched. Best under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is 72 (saved best). Control flow and the 6-entry jump table match. The float-arg fix that helped: func_8022A210 prototyped as (void *, f32, f32, f32) and called with *(f32*)arg0 three times (no temp). Remaining: frame 0x40 vs target 0x38 (target: ra 0x1C, s0 0x18, sp20 at 0x20, floats at 0x24..0x2C); stack slots off by 4 around the sp20 store/reload, and register order lbu v0/v1 swapped (we use v1 for the first byte). The ROM jump table D_803439EC differs from what we link (entries are other function addresses), so the link diagnostic is expected while the callees are unmatched. Next step: try declaring sp24 as separate f32 locals (sp24_0..2) with sp20 declared after them, to shrink the frame to 0x38 and move the sw of sp20 to 0x20.\nido-7.1 -O3 compile with sp24[3]/sp20 locals and float arg passing via direct deref\nbest 72 (saved); frame 0x40 persisted in most variants; 0x38 only when temp_fv0 removed (score 93)",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692204.3907452,
-  "score_before": 72,
-  "score_after": 72,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
- },
- {
   "function": "func_802FFDC0",
   "text": "Not matched. Best source is the 135-score candidate (rev 7353cde5311e192ca48f; the work-section C). Remaining diffs: the 0x27C pointer is loaded into $v1 instead of $v0 (register order, first temp_v0_2 load), and the func_802D2890 float-looking argument (0x447A0000 = 1000.0f) is handled differently. Replacing it with 1000.0f gave 865 (worse: extra lui/mtc1/cvt.d.s sequence from the -200.0f args), so keep the integer form. Also the -200.0f/-270.0f args of func_802D4F90 seem to be loaded as float constants in the target, which the candidate may not match. Next step: try_local_repairs on rev 7353cde5311e192ca48f with the parameter_carriers and scratch_role_reuse families, and verify func_802D4F90's declared float params.",
   "by": "api-claude-haiku-5-5-20",
@@ -23428,14 +23394,6 @@
   "score_after": 889
  },
  {
-  "function": "func_802DA1B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Start from saved best 72 (ido-7.1 -O3 profile is 93 vs 393 under the function's own -O2 settings; try_compiler on the saved C first). Remaining: frame 0x40 vs target 0x38 (ra 0x1C, s0 0x18, sp20 at 0x20, floats at 0x24..0x2C), and a branch to .Le0 one instruction off. Next step: drop the sp24[3] array in favour of three f32 scalars so the frame shrinks by 8, then re-check the branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768289.04125,
-  "score_before": 72,
-  "score_after": 72
- },
- {
   "function": "func_802C5D68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best saved 2606 (draft style), far from matched. Known: the jump table at D_80341D70 in our build differs from the ROM entries (0x802C5E3C,0x802C5E84,0x802C5DB0,0x802C5DB0,0x802C5ECC,...), so the case-to-block mapping is off. Target keeps the constant 1 in $t0 and reuses it for the byte store and return path. Next step: rebuild the switch from the ROM jump table order first, then the shared return block.",
   "by": "api-claude-haiku-5-5-20",
@@ -24258,14 +24216,6 @@
   "created_at": 1796771438.754059,
   "score_before": 889,
   "score_after": 889
- },
- {
-  "function": "func_802DA1B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. Current revision is the raw m2c draft (scores far worse); use get_candidate(base=\"saved_best\") (saved best 72 under ido-7.1 -O3 profile, per prior handoff) before continuing. Prototype func_8022A210 as (void *, f32, f32, f32) and call with *(f32*)arg0 three times (no temp) helped. Remaining: frame 0x40 vs target 0x38 (target ra 0x1C, s0 0x18, sp20 at 0x20, floats at 0x24..0x2C), and a branch to .Le0 one instruction off (b .Le0 delay-slot placement). Next step: from saved best, shrink the frame by 8 by removing the sp24[3] array in favour of three f32 locals declared after sp20, then recheck the .Le0 branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796771449.336544,
-  "score_before": 72,
-  "score_after": 72
  },
  {
   "function": "func_802C5D68",
@@ -27112,14 +27062,6 @@
   "created_at": 1796783220.060143,
   "score_before": 889,
   "score_after": 889
- },
- {
-  "function": "func_802DA1B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session capacity). The current revision is the raw m2c draft; start from saved_best (score 72, ido-7.1 -O3-like profile; 393 under the function's own -O2). Remaining per prior handoffs: frame 0x40 vs target 0x38 (ra 0x1C, s0 0x18, sp20 at 0x20, floats 0x24..0x2C) and one branch to .Le0 off by an instruction. Next step: remove the extra saved slot by making the f32 sp24[3] array and sp20 pointer a single local struct, then compile saved_best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783226.062321,
-  "score_before": 72,
-  "score_after": 72
  },
  {
   "function": "func_802FFDC0",
@@ -35475,15 +35417,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:35f2d7795a3c9ce0812c676720e5e7af7a7f5e34b52e7da52b04b24a5d40fd11"
  },
  {
-  "function": "func_802DA1B0",
-  "text": "Not matched. Rewrote as clean C (no do-while, switch on arg0[0x24] with case 0/default -> func_80231A24, sp24 floats copied from 0x64/0x60/0x5C, sp20 = arg0+0x2C). Scores: clean version 96 (rev ae282cd2cd7ceeb9ec85); with sp24[2] (variant) 91 at rev 8a4e0eb1131f02f4379c. Still open: the frame is 0x40 vs target 0x38 (shrinking sp24 to 2 entries drops frame-size mismatch in part but the array must keep 3 floats), and the first load is in $v1 where the target uses $v0 (temp_v0 declaration order affects it). Jump-table data D_803439EC differs only because the target table points at its own labels (ignore). Saved best 72 (raw m2c draft at rev 6e6d622d283f6fdd26b2) is still the best score. Next step: at rev 8a4e0eb1131f02f4379c, try declaring temp_v0 as s32 or moving the temp read so it lands in $v0, and then reduce frame by 8 (check whether the switch needs a separate local).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809881.265888,
-  "score_before": 72,
-  "score_after": 72,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
- },
- {
   "function": "func_802F834C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context headroom; no compile run). Saved best 655 (rev 3e33e844018ca1fd9491) is kept. Previous agent's findings: clean straight-line versions score worse (2070-2465); target loads 10.0f into fv0 (lui 0x4120) and 6.0f into fv1 (lui 0x40C0) first, then mtc1 a1->fa0, a2->fa1. Next step: write a plain version of the five stores at 0x134..0x144 and check the fv0/fv1 constant load order.",
   "by": "api-claude-haiku-5-5-20",
@@ -42568,14 +42501,6 @@
   "score_after": 409
  },
  {
-  "function": "func_802DA1B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort stop, context budget nearly used). Nothing new measured. Best stays 72 (saved_best); the current revision is the raw m2c draft. Next step: start from saved_best, fix the frame 0x40 vs target 0x38 (ra 0x1C, s0 0x18, sp20 at 0x20, floats 0x24..0x2C), then the one branch to .Le0 that is off by an instruction.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830609.405246,
-  "score_before": 72,
-  "score_after": 72
- },
- {
   "function": "func_802FFDC0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort stop, context budget nearly used). Nothing new measured. Start from best attempt rev 7353cde5311e192ca48f (score 135), not the m2c draft. Next step: make the 0x27C pointer load land in $v0 not $v1 (reorder the first temp_v0_2 load relative to the temp_s1 setup), then handle the 0x447A0000 float argument to func_802D2890.",
   "by": "api-claude-haiku-5-5-20",
@@ -44892,15 +44817,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c370de5e411ea089646407d76f3c6b95993d74e63d297fdc415aba484234a00f"
  },
  {
-  "function": "func_802DA1B0",
-  "text": "Saved best 72 stays (saved_best). This session: the raw draft at 6e6d622d scores 510; the pad_unused variant (270281e5) scores 81 at 99.1%, still 9 worse than 72. Remaining: frame 0x50 vs target 0x38 (the sp24[3] array is too big for the target's layout; the target's float slots are at 0x28/0x2c/0x30 and sp20 at 0x20). Also linker diagnostic: data at D_803439EC differs from ROM, so the float array constants may be wrong. Next step: from saved_best 72, shrink the local float array and keep the 3 floats in separate locals to get frame 0x38.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836602.621828,
-  "score_before": 72,
-  "score_after": 72,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
- },
- {
   "function": "func_802C5D68",
   "text": "Not matched. Saved best 2606 stays; the m2c draft (rev 2f9cac73) is a poor start (uninitialised k_1, goto shape, data at D_80341D70 differs). Trying `k_1 = 1;` up front gave 6550 (worse). Target: switch on func_80318784(arg1) with cases 3/4, 10, 1, 2/11, default; each case stores a byte to arg0+0x185/0x186/0x188/0x187/0x174 and returns 0 or 1 by comparing arg2+4 and arg2+0x18C. Next step: write a clean switch (the case 3/4 and 2/11 arms share the same shape) and set the byte stores from the assembly order, not from the draft's goto structure.",
   "by": "api-claude-haiku-5-5-20",
@@ -46879,14 +46795,6 @@
   "created_at": 1796840607.6839821,
   "score_before": 409,
   "score_after": 409
- },
- {
-  "function": "func_802DA1B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 72 stays (saved_best). Next step: from saved_best, fix frame 0x40 vs target 0x38 (ra 0x1C, s0 0x18, sp20 at 0x20, floats 0x24..0x2C), then the one branch to .Le0 that is off by an instruction.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840611.0081558,
-  "score_before": 72,
-  "score_after": 72
  },
  {
   "function": "func_802C5D68",
@@ -80205,14 +80113,6 @@
   "score_after": 367
  },
  {
-  "function": "func_802DA1B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, no compile on this claim. Saved best 72 (saved_best) stands. Next step: from saved_best, get the frame to 0x38 (ra 0x1C, s0 0x18, sp20 at 0x20, floats 0x24..0x2C) by shrinking the sp24[3] array, then fix the one branch to .Le0 that is off by an instruction.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076311.281981,
-  "score_before": 72,
-  "score_after": 72
- },
- {
   "function": "func_802C5D68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used; no compile on this claim. Saved best 2606 (rev 2f9cac73b95f347320ae) stands; the m2c draft is a poor start (uninitialised k_1, goto shape). Target: switch on func_80318784(arg1) with cases 3/4, 10, 1, 2/11, default; each case stores a byte to arg0+0x185/0x186/0x188/0x187/0x174 and returns 0 or 1 by comparing arg2+4 and arg2+0x18C. Next step: rewrite the switch from the assembly (jump-table index = func80318784(arg1)-1, sltiu 0xB), not from the draft.",
   "by": "api-claude-haiku-5-5-20",
@@ -85513,14 +85413,6 @@
   "score_after": 6255
  },
  {
-  "function": "func_802DA1B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released unattempted because the session effort budget is nearly used. Start state: saved best 72 (saved_best). Next step: from saved_best, fix frame 0x40 vs target 0x38 (ra 0x1C, s0 0x18, sp20 at 0x20, floats 0x24..0x2C), by shrinking the sp24[3] array. Then fix the one branch to .Le0 that is off by an instruction.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085571.143411,
-  "score_before": 72,
-  "score_after": 72
- },
- {
   "function": "func_802C5D68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released unattempted because the session effort budget is nearly used. Start state: saved best 2606 (rev 2f9cac73b95f347320ae). The m2c draft is a poor start (uninitialised k_1, goto shape). Next step: rewrite the switch from the assembly, with the jump-table index = func_80318784(arg1)-1 and sltiu 0xB. Do not start from the m2c draft.",
   "by": "api-claude-haiku-5-5-20",
@@ -86004,15 +85896,6 @@
   "score_before": 516,
   "score_after": 516,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c972014a03ad3858fd94930c28f36b5d55bc98ec2161cfa28d0640ff020c5c1b"
- },
- {
-  "function": "func_802DA1B0",
-  "text": "Not matched. Saved best remains 72 (revision 6e6d622d283f6fdd26b2, from saved_best). Clean rewrite (revision 702b47f7e50a057c13c6, score 96) uses sp20 (void*) + f32 sp24[3] and matches the target structure, but the frame is 0x40 vs target 0x38 and it stays 0x40 with every variant tried (declaration reorder, pad local, u8* sp20, sp24[2]). Adding `s32 pad;` gave 93 (revision e3d05b0ec41f0a782854) by changing register allocation only; frame still 0x40. Other residual: the target hoists `lui $a0,%hi(D_80327B44)` before the switch (scheduled into prelude), so the jump table data differs by 0xC and the switch branch is 4 bytes off. Next step: from revision 702b47f7e50a057c13c6, find the source of the extra 8 bytes of frame (try removing var_v0 by storing arg0->0x20 directly, or hoisting the D_80327B44 address into a use before the switch), then re-tune the registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086538.552062,
-  "score_before": 72,
-  "score_after": 72,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
  },
  {
   "function": "func_802C3BA8",
@@ -100476,5 +100359,140 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "Not matched. Best candidate 3d8f240a (score 657). Control flow is close: a 6-entry jump table on arg0[0x24] (cases 1..5 plus case 0/default sharing the func_80231A24 block), then optional math_mtx4Identity/func_802D0154/func_8022A210 block guarded by 0x20 >= 0x5DC. Remaining diffs: (1) frame 0x50 vs target 0x38 (target ra at 0x1C, s0 at 0x18, sp20 at 0x20, floats at 0x24/0x28/0x2C); removing the sp20 local (inline arg0+0x2C) did not change the frame; (2) jump table data differs: target entries 8C,FC,14,34,44,64 vs ours 80,1F8,10,30,40,60, i.e. the default/case-0 block is 0xC bytes longer in target and case 1 sits after it, so the block order differs; (3) temp_t7 in t7 vs v0. try_local_repairs: none better than 657 (case-0 removal 827, != 0 compare 857, return instead of break 817). Next step: reduce locals so frame drops by 0x18 (try sp2C/sp28/sp24 as direct reloads from arg0 after the calls, and drop temp_t7 by switching on arg0[0x24] directly), then reorder the default block so case 0 is emitted before case 1 in the table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796645860.1050298,
+  "score_before": 393,
+  "score_after": 393,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "Profile probe: this saved C scores 93 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 393 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796663419.846292,
+  "score_before": 393,
+  "score_after": 93
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "Profile probe: this saved C scores 93 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 393 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796663419.846292,
+  "score_before": 393,
+  "score_after": 93
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "Not matched. Best under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is 72 (saved best). Control flow and the 6-entry jump table match. The float-arg fix that helped: func_8022A210 prototyped as (void *, f32, f32, f32) and called with *(f32*)arg0 three times (no temp). Remaining: frame 0x40 vs target 0x38 (target: ra 0x1C, s0 0x18, sp20 at 0x20, floats at 0x24..0x2C); stack slots off by 4 around the sp20 store/reload, and register order lbu v0/v1 swapped (we use v1 for the first byte). The ROM jump table D_803439EC differs from what we link (entries are other function addresses), so the link diagnostic is expected while the callees are unmatched. Next step: try declaring sp24 as separate f32 locals (sp24_0..2) with sp20 declared after them, to shrink the frame to 0x38 and move the sw of sp20 to 0x20.\nido-7.1 -O3 compile with sp24[3]/sp20 locals and float arg passing via direct deref\nbest 72 (saved); frame 0x40 persisted in most variants; 0x38 only when temp_fv0 removed (score 93)",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692204.3907452,
+  "score_before": 72,
+  "score_after": 72,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Start from saved best 72 (ido-7.1 -O3 profile is 93 vs 393 under the function's own -O2 settings; try_compiler on the saved C first). Remaining: frame 0x40 vs target 0x38 (ra 0x1C, s0 0x18, sp20 at 0x20, floats at 0x24..0x2C), and a branch to .Le0 one instruction off. Next step: drop the sp24[3] array in favour of three f32 scalars so the frame shrinks by 8, then re-check the branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768289.04125,
+  "score_before": 72,
+  "score_after": 72
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. Current revision is the raw m2c draft (scores far worse); use get_candidate(base=\"saved_best\") (saved best 72 under ido-7.1 -O3 profile, per prior handoff) before continuing. Prototype func_8022A210 as (void *, f32, f32, f32) and call with *(f32*)arg0 three times (no temp) helped. Remaining: frame 0x40 vs target 0x38 (target ra 0x1C, s0 0x18, sp20 at 0x20, floats at 0x24..0x2C), and a branch to .Le0 one instruction off (b .Le0 delay-slot placement). Next step: from saved best, shrink the frame by 8 by removing the sp24[3] array in favour of three f32 locals declared after sp20, then recheck the .Le0 branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796771449.336544,
+  "score_before": 72,
+  "score_after": 72
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session capacity). The current revision is the raw m2c draft; start from saved_best (score 72, ido-7.1 -O3-like profile; 393 under the function's own -O2). Remaining per prior handoffs: frame 0x40 vs target 0x38 (ra 0x1C, s0 0x18, sp20 at 0x20, floats 0x24..0x2C) and one branch to .Le0 off by an instruction. Next step: remove the extra saved slot by making the f32 sp24[3] array and sp20 pointer a single local struct, then compile saved_best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783226.062321,
+  "score_before": 72,
+  "score_after": 72
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "Not matched. Rewrote as clean C (no do-while, switch on arg0[0x24] with case 0/default -> func_80231A24, sp24 floats copied from 0x64/0x60/0x5C, sp20 = arg0+0x2C). Scores: clean version 96 (rev ae282cd2cd7ceeb9ec85); with sp24[2] (variant) 91 at rev 8a4e0eb1131f02f4379c. Still open: the frame is 0x40 vs target 0x38 (shrinking sp24 to 2 entries drops frame-size mismatch in part but the array must keep 3 floats), and the first load is in $v1 where the target uses $v0 (temp_v0 declaration order affects it). Jump-table data D_803439EC differs only because the target table points at its own labels (ignore). Saved best 72 (raw m2c draft at rev 6e6d622d283f6fdd26b2) is still the best score. Next step: at rev 8a4e0eb1131f02f4379c, try declaring temp_v0 as s32 or moving the temp read so it lands in $v0, and then reduce frame by 8 (check whether the switch needs a separate local).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809881.265888,
+  "score_before": 72,
+  "score_after": 72,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort stop, context budget nearly used). Nothing new measured. Best stays 72 (saved_best); the current revision is the raw m2c draft. Next step: start from saved_best, fix the frame 0x40 vs target 0x38 (ra 0x1C, s0 0x18, sp20 at 0x20, floats 0x24..0x2C), then the one branch to .Le0 that is off by an instruction.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830609.405246,
+  "score_before": 72,
+  "score_after": 72
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "Saved best 72 stays (saved_best). This session: the raw draft at 6e6d622d scores 510; the pad_unused variant (270281e5) scores 81 at 99.1%, still 9 worse than 72. Remaining: frame 0x50 vs target 0x38 (the sp24[3] array is too big for the target's layout; the target's float slots are at 0x28/0x2c/0x30 and sp20 at 0x20). Also linker diagnostic: data at D_803439EC differs from ROM, so the float array constants may be wrong. Next step: from saved_best 72, shrink the local float array and keep the 3 floats in separate locals to get frame 0x38.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836602.621828,
+  "score_before": 72,
+  "score_after": 72,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 72 stays (saved_best). Next step: from saved_best, fix frame 0x40 vs target 0x38 (ra 0x1C, s0 0x18, sp20 at 0x20, floats 0x24..0x2C), then the one branch to .Le0 that is off by an instruction.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840611.0081558,
+  "score_before": 72,
+  "score_after": 72
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, no compile on this claim. Saved best 72 (saved_best) stands. Next step: from saved_best, get the frame to 0x38 (ra 0x1C, s0 0x18, sp20 at 0x20, floats 0x24..0x2C) by shrinking the sp24[3] array, then fix the one branch to .Le0 that is off by an instruction.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076311.281981,
+  "score_before": 72,
+  "score_after": 72
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released unattempted because the session effort budget is nearly used. Start state: saved best 72 (saved_best). Next step: from saved_best, fix frame 0x40 vs target 0x38 (ra 0x1C, s0 0x18, sp20 at 0x20, floats 0x24..0x2C), by shrinking the sp24[3] array. Then fix the one branch to .Le0 that is off by an instruction.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085571.143411,
+  "score_before": 72,
+  "score_after": 72
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "Not matched. Saved best remains 72 (revision 6e6d622d283f6fdd26b2, from saved_best). Clean rewrite (revision 702b47f7e50a057c13c6, score 96) uses sp20 (void*) + f32 sp24[3] and matches the target structure, but the frame is 0x40 vs target 0x38 and it stays 0x40 with every variant tried (declaration reorder, pad local, u8* sp20, sp24[2]). Adding `s32 pad;` gave 93 (revision e3d05b0ec41f0a782854) by changing register allocation only; frame still 0x40. Other residual: the target hoists `lui $a0,%hi(D_80327B44)` before the switch (scheduled into prelude), so the jump table data differs by 0xC and the switch branch is 4 bytes off. Next step: from revision 702b47f7e50a057c13c6, find the source of the extra 8 bytes of frame (try removing var_v0 by storing arg0->0x20 directly, or hoisting the D_80327B44 address into a use before the switch), then re-tune the registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086538.552062,
+  "score_before": 72,
+  "score_after": 72,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "Not solved this session (low effort budget). Compiled the m2c-style rewrite (revision 50a938d1862e, score 311); it is worse than saved best 72. Findings: the switch case is mis-lowered (target uses `sltiu $at,$t7,6` with no `addiu -1`, so the index is the raw byte with 6 entries, meaning the cases start at 0 not 1, or the switch is on the (u8) value directly); the jump table D_803439EC in the ROM differs from the compiled one (ROM entries 0x802da18c, 0x802da1fc, 0x802da214, 0x802da234, 0x802da244, 0x802da268 region), so the case order/labels must be rechecked against the table. Frame: target 0x38, ours 0x40 (sp24 array position, 0x2c vs 0x38). Next step: from saved_best, derive the case order from the ROM jump table first, then fix the frame.",
+  "by": "claude-haiku-60",
+  "created_at": 1797193716.447532,
+  "score_before": 72,
+  "score_after": 72,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
+ },
+ {
+  "function": "func_802DA1B0",
+  "text": "Not matched. Saved best is still 72 (revision 6e6d622d283f6fdd26b2). Best clean C this session: revision 28523e3ebbc0ea3e393c, score 78. Key finding: the entry test must be signed, `c = arg0[0x6C]; arg0[0x6C] = c + 1; if (c > 0)` with `s32 c`. That took the score from 291 to 78. Removing the unused `s32 pad;` gave 81 (revision 934b1e7cddef01a7a527), so keep the pad. Remaining diff: the frame is 0x40 vs target 0x38. Target stores ra 0x1c, s0 0x18, mtx spill 0x20, floats 0x24/0x28/0x2c, while ours spills mtx at 0x24 and floats at 0x34/0x3c. Shrinking the frame by 8 is the only open item. The jump table D_803439EC mismatch is a consequence of code layout. Next step: try the frame shrink with `f32 sp24[3]` moved to the file scope, or make the mtx local a `void *` declared before the float array, and check whether the spill of mtx moves to 0x20.",
+  "by": "claude-haiku-61",
+  "created_at": 1797199739.773501,
+  "score_before": 72,
+  "score_after": 72,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86aad70031bac55ba1fab543bb7547a38e0004710ad6c7ee305020c071934542"
  }
 ]
