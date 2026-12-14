@@ -9343,15 +9343,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fe77539cefdf0f3425c2ad8002745846915cadf3596f50bc60e8a4e53e9c285f"
  },
  {
-  "function": "func_802CCB7C",
-  "text": "Best: score 205 (revision 54f8fe86cbb2b07b85e8). Structure now matches: a single u8 `var` replaces the m2c split sp1F/var_v1 (target keeps one stack byte at 0x1F and reloads it after calls); `return var & 0xFF;` and `var = func_802CD1F4(arg0, 8)` are correct. Remaining diff is only register allocation: target keeps `var` in $v1 (addiu $v1,$zero,1; sb/lbu $v1,0x1f($sp); move $v1,$zero) while mine uses $a2. Tried without gain (all 205 or worse): s32 var (1800-2000 score), register u8, extra temp `one`, moving var=1 after func_802CB998, (u8) casts on the compare/return/CD1F4 store, dummy pad local, try_local_repairs families (all retained 205). Next step: try a different source expression that changes the allocator's priority for the var temp, e.g. make the 0x1F var be a struct-free local declared after a dummy s32 local that consumes a2, or check whether the target's switch on *(u8*)(arg0+0x1B) lowers into a v1 temp if the switch is written via a local `u8 t = arg0->0x1B` declared before var.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796646584.981282,
-  "score_before": 1745,
-  "score_after": 205,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03ecd5b88a4f4f7ba08e7b4baf9e944ab751c42e6dcfc1dc03a1b6e381ab7f8d"
- },
- {
   "function": "func_802D89F8",
   "text": "Best score 1075 (revision fbda3b43efe5fe3358b6). Progress: sp28/sp44 are 7-word structs (typedef struct { s32 w[7]; } Tbl7) copied from D_80327978/D_80327994 (struct copies, lw/sw pairs), frame now 0x68 via `s32 pad[2];` at top; 0.0f for the func_80318D84 float arg. Remaining: pure register allocation in the struct copies: target uses $at and $t0 alternately for the pairs (lw $at,(t4); lw $at,(t8)/sw $at,(v1); lw $t0,4(t8)...), mine uses t0/t9. Tried without gain: struct with 7 named s32 fields (compile error with .w access), aligned attribute (syntax error), extra Tbl7b typedef (no change). Next step: try copying the whole struct via a single assignment into a temp Tbl7 pointer (e.g., *(Tbl7*)sp44 = *(Tbl7*)&D_80327978), or declare sp28 copy as in the else branch first; also the bnel delay slot in target holds `lw $at,0(t4)` (first word of else-copy hoisted), which hints the else copy is scheduled before the branch: check whether moving the else struct load into a local before the if helps.",
   "by": "api-claude-haiku-5-5-20",
@@ -19512,14 +19503,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fe77539cefdf0f3425c2ad8002745846915cadf3596f50bc60e8a4e53e9c285f"
  },
  {
-  "function": "func_802CCB7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-tested in this session (session context nearly used). Best 205 at 54f8fe86cbb2b07b85e8; structure matches; remaining diff is register allocation of the single u8 'var' (target keeps it in $v1: addiu $v1,$zero,1 / sb-lbu $v1,0x1f($sp) / move $v1,$zero). Prior agent tried 13 explicit patches and 6 local repairs without gain. Next step: try declaring var as s32 (or int) instead of u8 and returning 'var' directly, or swap the initial 'var = 1' to after the func_802CB998 call, and check whether var's register moves to $v1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692615.8584151,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "func_802D89F8",
   "text": "Best 405 at revision 263b5fa0cf689202aa70. Key fix: Tbl7 element type is f32 (typedef struct { f32 w[7]; } Tbl7) and func_803036F8 takes f32 as its 3rd arg: the target reads sp44.w[idx] with lwc1/mfc1, so the f32 element type matches. Remaining: register allocation for the struct copies (target uses $at for the lw/sw pairs, and lui $t4 for D_80327994 in the else-branch; ours uses $t5/$t6/$t0/$t9). Tried via try_local_repairs (6 families): none beat 405 (best neighbour 406, others 414-2535). Next step: keep f32 table, try reordering the else-branch copy (sp28 = D_80327994 before the if's sp44 copy) or declare sp28 before sp44 so the second struct gets $at.",
   "by": "api-claude-haiku-5-5-20",
@@ -23702,14 +23685,6 @@
   "score_after": 2610
  },
  {
-  "function": "func_802CCB7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session budget nearly used. Best is rev 54f8fe86cbb2b07b85e8 (score 205), structure matches, remaining diff is register allocation of the single u8 `var` (target keeps it in $v1 with addiu $v1,$zero,1 / sb/lbu $v1,0x1f($sp) / move $v1,$zero; ours uses another register). Prior agents tried 13 explicit patches and 6 local repairs without gain. Next step: try declaring `var` as s32 (or int) instead of u8 with `return var;` so the 0x1F byte spill is re-derived, or move `var = 1` to after the call to func_802CB998.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768767.222581,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "func_802FEBD4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Current draft has an undeclared D_80348B9F compile error; the fix needs a u8/u8-array declaration in the header. Key open issue from handoff: target keeps only s0=arg0 and recomputes arg0+0x7FFF per byte store (addiu $at,$a0,0x7fff; sb 0x1B29($at)). Next step: compile once after declaring D_80348B9F as u8 and check the frame before tuning the stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -27461,15 +27436,6 @@
   "created_at": 1796783850.6524532,
   "score_before": 2610,
   "score_after": 2610
- },
- {
-  "function": "func_802CCB7C",
-  "text": "Best stays rev 54f8fe86cbb2b07b85e8 (205). Remaining diff: target does addiu $v1,$zero,1 for var=1 and sb $v1,0x1f($sp) before the call func_802CB998(arg0,1); ours uses $a2 for the constant (the sb of var ends up as sb $a2). This session: u8->s32 var (1800), return var without &0xFF (no change in the function's 205 path though worse at 230/405 for other edits), moving var=1 after the call (205, unchanged), passing var as the call's second arg (230). Next step: try moving the var=1 init into the first statement with a separate store-to-stack form, or a temp declared after the call so IDO allocates v1 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783869.820241,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03ecd5b88a4f4f7ba08e7b4baf9e944ab751c42e6dcfc1dc03a1b6e381ab7f8d"
  },
  {
   "function": "func_802D89F8",
@@ -35924,14 +35890,6 @@
   "score_after": 2610
  },
  {
-  "function": "func_802CCB7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); released untouched. Best stays rev 54f8fe86cbb2b07b85e8 (205). Remaining diff is register allocation of the u8 var: target keeps it in $v1 (addiu $v1,$zero,1 before func_802CB998, sb/lbu $v1,0x1f($sp)); ours picks another register. Next step: try an s32 var with the return as var, or hoist var=1 into a separate temp before the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810044.517884,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "func_802D89F8",
   "text": "Best stays 263b5fa0cf689202aa70 (405). Tried this session: (a) f32 3rd param on func_803036F8 with sp44.w[idx] passed directly -> 1075 (target loads with lwc1+mfc1 but IDO emits lw); (b) f32 local fv = sp44.w[idx], passed as *(s32*)&fv -> 1216 (extra stack spill of fv, frame 0x70 vs 0x68); (c) f32 proto + fv local -> 1136 (cvt.s.w/mtc1 round-trip). Remaining 405 diffs: register allocation of the struct copies (target alternates $at and $t6/$t0 for the Tbl7 word copies; ours uses $t0/$t9) and the else-branch base lui $t4 vs $t5. Next step: the target's frame is 0x68 with pad[2] and fv-like value consumed directly as bit pattern, so try a union/ s32 typed Tbl7 copy with f32 read only at the call (e.g. const f32 *p = &sp44.w[idx]; pass *(s32*)p) and check frame size first.",
   "by": "api-claude-haiku-5-5-20",
@@ -36217,15 +36175,6 @@
   "created_at": 1796811037.36865,
   "score_before": 2610,
   "score_after": 2610
- },
- {
-  "function": "func_802CCB7C",
-  "text": "Best stays rev 54f8fe86cbb2b07b85e8 (205). Local repairs this session (6 trials): struct view of arg0 (205), comma-expression var=1 in the call (205), s8 var (1100), unsigned func_802CD1F4 return (205), u32 switch cast (205), volatile scratch (245). Remaining diff: target does addiu $v1,$zero,1 and sb $v1,0x1f($sp) for var=1 before func_802CB998, ours uses $a2. Next step: keep the sb/var store in a register that is not reused by the call's a2 setup, e.g. write var through a u8 pointer local or test declaring var after the call's argument setup.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811049.522154,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03ecd5b88a4f4f7ba08e7b4baf9e944ab751c42e6dcfc1dc03a1b6e381ab7f8d"
  },
  {
   "function": "func_802D89F8",
@@ -43082,15 +43031,6 @@
   "created_at": 1796830724.6387148,
   "score_before": 2610,
   "score_after": 2610
- },
- {
-  "function": "func_802CCB7C",
-  "text": "Best stays rev 54f8fe86cbb2b07b85e8 (score 205). Remaining diff is pure register allocation: target keeps var (u8, spilled at 0x1F($sp)) in $v1 with addiu $v1,$zero,1 before the func_802CB998 call and lbu/sb $v1 around each func_80223FC4 call; ours uses $a2. This session: s32 var (1800 with return var, 205 with var&0xFF kept), var passed as arg (205), var=1 after the call (2 regalloc variants, 205/230), u8 var = 1 initializer (205), (u8)1 cast (205). None improved. Next step: try reordering so that the first use of var is a store in the if-branch (e.g. split the initial assignment into a separate if), or try_local_repairs with scratch_role_reuse on the saved candidate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830755.4582012,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03ecd5b88a4f4f7ba08e7b4baf9e944ab751c42e6dcfc1dc03a1b6e381ab7f8d"
  },
  {
   "function": "func_802D89F8",
@@ -66698,14 +66638,6 @@
   "score_after": 50
  },
  {
-  "function": "func_802CCB7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Saved best rev 54f8fe86cbb2b07b85e8 (score 205). Remaining diff is register allocation of var (u8, spilled at 0x1F($sp)): target keeps it in $v1 (addiu $v1,$zero,1 before func_802CB998; lbu/sb $v1 around func_80223FC4 calls), ours uses $a2. Earlier variants judged (see previous handoff). Next step: keep the var=1 store in a single block-scoped temporary so the register is allocated before the func_802CB998 call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797007899.151098,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "func_802F5FF0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Start from saved best rev 51ac4014c2823f2d5b68 (saved score 355; the current candidate 4034b80c6909d2812777 is the draft). sp24 as s32[2] gives frame 0x30 like the target; volatile s32 externs D_80328870/D_80348234 helped. Remaining: sp24 sits at sp+0x28 vs target sp+0x24, and the D_80328870 store order differs. Next step: from saved best, swap the 0x1D0/0x1D4 reads so the D_80348234 path loads first, and check the sp24 offset.",
   "by": "api-claude-haiku-5-5-20",
@@ -69761,14 +69693,6 @@
   "score_after": 50
  },
  {
-  "function": "func_802CCB7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no new compile. Saved best rev 54f8fe86cbb2b07b85e8 scores 205. Remaining diff is pure register allocation: target keeps var (u8, spilled at 0x1F($sp)) in $v1 with addiu $v1,$zero,1 before func_802CB998 and lbu/sb $v1 around func_80223FC4 calls; ours uses $a2. Prior variants (s32 var, var passed as arg, var=1 after call) did not improve. Next step: try a local temp for the switch-case stores (e.g., declare var as s32 and reassign with a second u8 copy) to shift the allocation toward $v1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016292.93963,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "func_8023403C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile. Saved best 8b768405754822689ed1 scores 2606 and carries artifacts: (0 & 0xFFFFFFFFFFFFFFFFu) compare, if (1) branch, register-keyword var, and an odd temp_a0 pointer add. Next step: clean rewrite with a u16 loop counter and plain u8/u16 field checks, then match the frame first (target frame 0x28: ra at 0x24, s0..s2 saved at 0x18..0x20), then tune the loop body.",
   "by": "api-claude-haiku-5-5-20",
@@ -70165,14 +70089,6 @@
   "score_before": 50,
   "score_after": 50,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d13aeff0ea6cd755fcc34e51b7a04e662becadad47491a78767d5c8a2eb0c24"
- },
- {
-  "function": "func_802CCB7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 54f8fe86cbb2b07b85e8 (score 205) remains. Only remaining diff is register: target puts `var=1` in $v1 (addiu $v1,$zero,1 before func_802CB998, then sb $v1,0x1f($sp)); ours uses $a2. Tried this session, none better: typedef record view of the switch (205), (u32) cast on switch (205), u8 var=0 init (205), extra s32 pad local (205), s8 var (1100), volatile scratch (245), moving var=1 after the call (205), func_802CB998(arg0, var) (230), unsigned func_802CD1F4 return (205). Next step: force the var lifetime across the first call differently, e.g. store var to the frame via a separate u8 declared after the switch, or pass `var` through a helper expression so IDO allocates v1 for the constant.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797017334.835147,
-  "score_before": 205,
-  "score_after": 205
  },
  {
   "function": "func_802F5FF0",
@@ -81040,14 +80956,6 @@
   "score_after": 2610
  },
  {
-  "function": "func_802CCB7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session effort budget, no compile. Saved best 54f8fe86cbb2b07b85e8 (score 205) is the start. Remaining diff is pure register allocation: target keeps var (u8, spilled at 0x1F($sp)) in $v1 with addiu $v1,$zero,1 before func_802CB998 and lbu/sb $v1 around the func_80223FC4 calls; ours uses $a2. Next step: try declaring var as s32 in a block that is initialised after the func_802CB998 call, or move the var=1 store after the first call, then try_local_repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076466.658588,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "func_802D89F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: stopping for session effort budget. Checked the ido-5.3 profile with the saved C: score 330, not exact (26 regalloc rows, plus two extra trunc.w.s from the w[D_80348B9F] float-to-int path that ido-7.1 does not emit). Own profile saved best stays 405 at rev 263b5fa0cf689202aa70. Next step: from the saved best, keep the f32 read out of a named local (see prior note: an extra local grows the frame by 8) and try reading sp44.w[idx] through a pointer cast so the frame stays 0x68.",
   "by": "api-claude-haiku-5-5-20",
@@ -86556,14 +86464,6 @@
   "score_after": 2610
  },
  {
-  "function": "func_802CCB7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping at session budget, no compile on this claim. Saved best 54f8fe86cbb2b07b85e8 (score 205) is the start. Remaining diff is register allocation: target keeps var (u8, spilled at 0x1F($sp)) in $v1, with addiu $v1,$zero,1 before func_802CB998 and lbu/sb $v1 around the func_80223FC4 calls; ours uses $a2. Next step: declare var as s32 instead of u8 and return it directly, to change which virtual register is created first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085929.57022,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "func_802D89F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping at session budget, no compile on this claim. Saved best rev 263b5fa0cf689202aa70 (score 405, own profile). Under ido-5.3 the saved C scores 330, not exact (26 regalloc rows, plus two extra trunc.w.s from the w[D_80348B9F] float-to-int path that ido-7.1 does not emit). Next step: from the saved best, keep the table index as an integer local (s32 idx = D_80348B9F) before both sp44.w[idx] and sp28.w[idx] reads, to remove the extra trunc.w.s.",
   "by": "api-claude-haiku-5-5-20",
@@ -87009,14 +86909,6 @@
   "created_at": 1797086924.179787,
   "score_before": 2610,
   "score_after": 2610
- },
- {
-  "function": "func_802CCB7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget); no compile on this claim. Saved best 54f8fe86cbb2b07b85e8 (score 205) is unchanged. Remaining diff is register allocation only: target keeps var (u8, spilled at 0x1F($sp)) in $v1, with addiu $v1,$zero,1 before func_802CB998 and lbu/sb $v1 around the func_80223FC4 calls; ours uses $a2. Next step: from the saved best, declare var after the switch-state read or move the var=1 initialisation so it is live in $v1, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086929.454156,
-  "score_before": 205,
-  "score_after": 205
  },
  {
   "function": "func_802D89F8",
@@ -100341,5 +100233,131 @@
   "score_before": 91,
   "score_after": 91,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:87b1f319906c03f45d1586c10edf8c2360ba33544d36d2580c44d7e0f97bfb41"
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "Best: score 205 (revision 54f8fe86cbb2b07b85e8). Structure now matches: a single u8 `var` replaces the m2c split sp1F/var_v1 (target keeps one stack byte at 0x1F and reloads it after calls); `return var & 0xFF;` and `var = func_802CD1F4(arg0, 8)` are correct. Remaining diff is only register allocation: target keeps `var` in $v1 (addiu $v1,$zero,1; sb/lbu $v1,0x1f($sp); move $v1,$zero) while mine uses $a2. Tried without gain (all 205 or worse): s32 var (1800-2000 score), register u8, extra temp `one`, moving var=1 after func_802CB998, (u8) casts on the compare/return/CD1F4 store, dummy pad local, try_local_repairs families (all retained 205). Next step: try a different source expression that changes the allocator's priority for the var temp, e.g. make the 0x1F var be a struct-free local declared after a dummy s32 local that consumes a2, or check whether the target's switch on *(u8*)(arg0+0x1B) lowers into a v1 temp if the switch is written via a local `u8 t = arg0->0x1B` declared before var.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796646584.981282,
+  "score_before": 1745,
+  "score_after": 205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03ecd5b88a4f4f7ba08e7b4baf9e944ab751c42e6dcfc1dc03a1b6e381ab7f8d"
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-tested in this session (session context nearly used). Best 205 at 54f8fe86cbb2b07b85e8; structure matches; remaining diff is register allocation of the single u8 'var' (target keeps it in $v1: addiu $v1,$zero,1 / sb-lbu $v1,0x1f($sp) / move $v1,$zero). Prior agent tried 13 explicit patches and 6 local repairs without gain. Next step: try declaring var as s32 (or int) instead of u8 and returning 'var' directly, or swap the initial 'var = 1' to after the func_802CB998 call, and check whether var's register moves to $v1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692615.8584151,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session budget nearly used. Best is rev 54f8fe86cbb2b07b85e8 (score 205), structure matches, remaining diff is register allocation of the single u8 `var` (target keeps it in $v1 with addiu $v1,$zero,1 / sb/lbu $v1,0x1f($sp) / move $v1,$zero; ours uses another register). Prior agents tried 13 explicit patches and 6 local repairs without gain. Next step: try declaring `var` as s32 (or int) instead of u8 with `return var;` so the 0x1F byte spill is re-derived, or move `var = 1` to after the call to func_802CB998.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768767.222581,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "Best stays rev 54f8fe86cbb2b07b85e8 (205). Remaining diff: target does addiu $v1,$zero,1 for var=1 and sb $v1,0x1f($sp) before the call func_802CB998(arg0,1); ours uses $a2 for the constant (the sb of var ends up as sb $a2). This session: u8->s32 var (1800), return var without &0xFF (no change in the function's 205 path though worse at 230/405 for other edits), moving var=1 after the call (205, unchanged), passing var as the call's second arg (230). Next step: try moving the var=1 init into the first statement with a separate store-to-stack form, or a temp declared after the call so IDO allocates v1 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783869.820241,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03ecd5b88a4f4f7ba08e7b4baf9e944ab751c42e6dcfc1dc03a1b6e381ab7f8d"
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); released untouched. Best stays rev 54f8fe86cbb2b07b85e8 (205). Remaining diff is register allocation of the u8 var: target keeps it in $v1 (addiu $v1,$zero,1 before func_802CB998, sb/lbu $v1,0x1f($sp)); ours picks another register. Next step: try an s32 var with the return as var, or hoist var=1 into a separate temp before the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810044.517884,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "Best stays rev 54f8fe86cbb2b07b85e8 (205). Local repairs this session (6 trials): struct view of arg0 (205), comma-expression var=1 in the call (205), s8 var (1100), unsigned func_802CD1F4 return (205), u32 switch cast (205), volatile scratch (245). Remaining diff: target does addiu $v1,$zero,1 and sb $v1,0x1f($sp) for var=1 before func_802CB998, ours uses $a2. Next step: keep the sb/var store in a register that is not reused by the call's a2 setup, e.g. write var through a u8 pointer local or test declaring var after the call's argument setup.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811049.522154,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03ecd5b88a4f4f7ba08e7b4baf9e944ab751c42e6dcfc1dc03a1b6e381ab7f8d"
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "Best stays rev 54f8fe86cbb2b07b85e8 (score 205). Remaining diff is pure register allocation: target keeps var (u8, spilled at 0x1F($sp)) in $v1 with addiu $v1,$zero,1 before the func_802CB998 call and lbu/sb $v1 around each func_80223FC4 call; ours uses $a2. This session: s32 var (1800 with return var, 205 with var&0xFF kept), var passed as arg (205), var=1 after the call (2 regalloc variants, 205/230), u8 var = 1 initializer (205), (u8)1 cast (205). None improved. Next step: try reordering so that the first use of var is a store in the if-branch (e.g. split the initial assignment into a separate if), or try_local_repairs with scratch_role_reuse on the saved candidate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830755.4582012,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03ecd5b88a4f4f7ba08e7b4baf9e944ab751c42e6dcfc1dc03a1b6e381ab7f8d"
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Saved best rev 54f8fe86cbb2b07b85e8 (score 205). Remaining diff is register allocation of var (u8, spilled at 0x1F($sp)): target keeps it in $v1 (addiu $v1,$zero,1 before func_802CB998; lbu/sb $v1 around func_80223FC4 calls), ours uses $a2. Earlier variants judged (see previous handoff). Next step: keep the var=1 store in a single block-scoped temporary so the register is allocated before the func_802CB998 call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797007899.151098,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no new compile. Saved best rev 54f8fe86cbb2b07b85e8 scores 205. Remaining diff is pure register allocation: target keeps var (u8, spilled at 0x1F($sp)) in $v1 with addiu $v1,$zero,1 before func_802CB998 and lbu/sb $v1 around func_80223FC4 calls; ours uses $a2. Prior variants (s32 var, var passed as arg, var=1 after call) did not improve. Next step: try a local temp for the switch-case stores (e.g., declare var as s32 and reassign with a second u8 copy) to shift the allocation toward $v1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016292.93963,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 54f8fe86cbb2b07b85e8 (score 205) remains. Only remaining diff is register: target puts `var=1` in $v1 (addiu $v1,$zero,1 before func_802CB998, then sb $v1,0x1f($sp)); ours uses $a2. Tried this session, none better: typedef record view of the switch (205), (u32) cast on switch (205), u8 var=0 init (205), extra s32 pad local (205), s8 var (1100), volatile scratch (245), moving var=1 after the call (205), func_802CB998(arg0, var) (230), unsigned func_802CD1F4 return (205). Next step: force the var lifetime across the first call differently, e.g. store var to the frame via a separate u8 declared after the switch, or pass `var` through a helper expression so IDO allocates v1 for the constant.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797017334.835147,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session effort budget, no compile. Saved best 54f8fe86cbb2b07b85e8 (score 205) is the start. Remaining diff is pure register allocation: target keeps var (u8, spilled at 0x1F($sp)) in $v1 with addiu $v1,$zero,1 before func_802CB998 and lbu/sb $v1 around the func_80223FC4 calls; ours uses $a2. Next step: try declaring var as s32 in a block that is initialised after the func_802CB998 call, or move the var=1 store after the first call, then try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076466.658588,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping at session budget, no compile on this claim. Saved best 54f8fe86cbb2b07b85e8 (score 205) is the start. Remaining diff is register allocation: target keeps var (u8, spilled at 0x1F($sp)) in $v1, with addiu $v1,$zero,1 before func_802CB998 and lbu/sb $v1 around the func_80223FC4 calls; ours uses $a2. Next step: declare var as s32 instead of u8 and return it directly, to change which virtual register is created first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085929.57022,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget); no compile on this claim. Saved best 54f8fe86cbb2b07b85e8 (score 205) is unchanged. Remaining diff is register allocation only: target keeps var (u8, spilled at 0x1F($sp)) in $v1, with addiu $v1,$zero,1 before func_802CB998 and lbu/sb $v1 around the func_80223FC4 calls; ours uses $a2. Next step: from the saved best, declare var after the switch-state read or move the var=1 initialisation so it is live in $v1, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086929.454156,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "Best saved 205 (98.1%, revision 54f8fe86cbb2b07b85e8), register-only diff. Target keeps `var` (u8) in $v1 for the sb/lbu spills at 0x1F($sp) and `var = 0` moves; ours uses $a2. Tried: try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source (no applicable repairs); `s32 var` gives 1800 (worse). Keep u8 var. Next step: move the `var = 1` store after func_802CB998, or split the two func_80223FC4 tests into separate ifs, so the allocator prefers $v1. Note: get_candidate(base=\"saved_best\") restores the best; do not pass a revision hash as start_from (it fails to compile).",
+  "by": "claude-haiku-61",
+  "created_at": 1797194118.412611,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03ecd5b88a4f4f7ba08e7b4baf9e944ab751c42e6dcfc1dc03a1b6e381ab7f8d"
+ },
+ {
+  "function": "func_802CCB7C",
+  "text": "Saved best 205 (rev 54f8fe86cbb2b07b85e8) stands; register-only diff. This session: moving `var = 1` after func_802CB998 scored 230 (worse): the target emits addiu/sb of var before the call to func_802CB998 and a move $a0 is extra. Keep the original order. Next step: keep u8 var with the store before func_802CB998; the remaining diff is the $v1 vs $a2 carrier for var across the func_80223FC4 calls.",
+  "by": "claude-haiku-60",
+  "created_at": 1797199770.145282,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03ecd5b88a4f4f7ba08e7b4baf9e944ab751c42e6dcfc1dc03a1b6e381ab7f8d"
  }
 ]
