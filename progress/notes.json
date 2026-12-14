@@ -4879,15 +4879,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7d453cdaa30e813b42c27df7eab6160c5ccb2bb897e5e84b7beed5907d41262a"
  },
  {
-  "function": "func_8028DA14",
-  "text": "Best candidate 9a529058b63efe7932f6 scores 620 (90%). Shape is right: arg1 stored to arg0+0x14, if(arg1) branch with 0x230 check, func_80205AA0 calls, f32 1.0 stored to 0x12C, then non-zero path copies three words from temp_t2 (= arg0 + 0xC*arg0[0x1B4]) at 0x138/0x13C/0x140 into outgoing args. Remaining diff: target computes addu $t2,$s0,$t1 and loads through $t2 with lw $at,0x138($t2) spilled to 4($sp) and reloaded to a1, while mine computes addu $v0,$t1,$s0 and loads directly into a1/a2/a3. Tried: split temporaries t_a/t_b/t_c (no change, 620), local repairs signedness/declaration_order/call_arg_late_update/entry_copy_cse_barrier (all 620 or compile error). Note: prototypes must be s32, not M2C_UNK (M2C_UNK return types break the build). Next step: force the three words through the stack (store 0x138 value to a local that is reloaded after the others are read), or write temp_t2 as a u8* declared after arg0's offset use, to get addu with $t2 as destination.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796601369.885077,
-  "score_before": 620,
-  "score_after": 620,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
- },
- {
   "function": "func_8028DD58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Three near-identical blocks: if (arg1==K) { arg0[0x124/0x126/0x128] = arg2 (halfword); loop copying arg3[i] into arg0+0x6C/0xA8/0xE4 (+4 stride, count = same halfword) }. Under the function's own ido-7.1 profile the best attempt scores 505; under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the best attempt scores 295 (95.2%), and target shape is: lh count; or v0=0; or v1=a0; blez; or t0=a3; lw t2,0(t0); loop with addiu v0,v1 +4 and lw t2 after sw. Remaining diff is pure regalloc and placement of `move $a2,$t9` (the arg2 value kept in t9 and reused). My rewrite with plain `p`/`src` locals under ido-5.3 scored 880 (worse), so don't use it. Next step: start from the 295 ido-5.3 best attempt and try the register order: declare src (arg3) before p so t0 holds arg3 and the count load goes to t1 (target uses t1 for count, t2 for value).",
   "by": "api-claude-haiku-5-5-20",
@@ -18120,15 +18111,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c9a0734f41122a0366399fc6048597625fe09beeaf381ed59085bcb3c0a9eb5"
  },
  {
-  "function": "func_8028DA14",
-  "text": "Best stays 620 (revision 71170b9d1f769d3bfaa4). Tried a struct-copy variant (typedef V3 {s32 a,b,c}; tmp = *(V3*)(temp_t2+0x138); call with tmp.a,tmp.b,tmp.c): scores 973, worse. It does produce the right shape (lw/sw through temps then lw a1/a2/a3 for the call) but the struct local lands at 0x34 and the frame becomes 0x40 instead of target 0x28. Target: frame 0x28, arg1 spilled at 0x2c, and the three words copied via 4(sp),8(sp) temps with loads at 0x138/0x13c/0x140 off t2 = s0 + t1 (addu $t2,$s0,$t1 with t1 = 0xC*arg0[0x1B4]). Next step: keep the original 620 shape (scalar temps) and try making the struct copy a local of only 12 bytes declared with the same scope as arg1 spill, or reorder arg1 store so frame shrinks to 0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796685208.649701,
-  "score_before": 620,
-  "score_after": 620,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
- },
- {
   "function": "func_8028DD58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the draft-style C (var_t0 = (char*)arg3 assigned BEFORE var_v1 = arg0 in the first block; arrays of 3 do/while loops) scores 35 (99.4%): remaining diff is only register swap in the 3 loops (target: v1=arg0, t0=arg3 and loads via t0; ours: v1=arg3, t0=arg0). Swapping assignment order in ALL blocks (var_v1 = arg0 before var_t0 = arg3) gives 880, worse. Not exact yet. Next step: under ido-5.3, keep the 35 source and try swapping the order only in block 1 (the source I sent by mistake was the all-blocks swap), or declare var_t0 after var_v1 in each block; then suggest() the exact one. Under ido-7.1 the best is 340 and the candidate is far off.",
   "by": "api-claude-haiku-5-5-20",
@@ -21746,15 +21728,6 @@
   "score_after": 10
  },
  {
-  "function": "func_8028DA14",
-  "text": "Not matched. Saved best stays 620 (revision 9a529058b63efe7932f6). Tried this session on 099e2a... (base 71170b): (a) temp_t2 offset written as ((x<<2)-x)<<2 with x=arg0[0x1B4]: 645, register/order still wrong (target loads 0x1B4 into $t0 and uses t1 chain; ours uses v1). (b) splitting the three call args into s32 locals p1/p2/p3 before func_8028DBE8: no change (645). Remaining real diff: target spills the first loaded field to 4($sp) (sw $at,4($sp), lw $a2 from 0x13C, lw $a1,4($sp), sw $a2,8($sp), lw $a3 from 0x140, sw $a3,0xC($sp)), i.e. the stack-argument order is an evaluation/temp-lifetime issue. Next step: try a struct-copy-free form where p1 is loaded first and stored to a local that lives in the outgoing-arg area (e.g. declare the 3 values in reverse order p3,p2,p1 or pass through a V3 struct copy from temp_t2 and check whether IDO emits the sw $at,4($sp) spill).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697376.897254,
-  "score_before": 620,
-  "score_after": 620,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
- },
- {
   "function": "func_8028DD58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) best is 35 (99.4%), but the function's own profile (ido-7.1) saved best is 285. Under ido-5.3 the 35 version has 7 register-only diffs: in each of the three loops the target keeps the STORE pointer (arg0+4 stepping) in $v1 and the LOAD pointer (arg3, +4 stepping) in $t0; ours swaps them (store ptr $t0, load ptr $v1). Tried: reordering assignments/decls (v0 first, v1 first, t0 first) -> 35 or worse (940 when v1=arg0 assigned before t0 with different order; 105 when the store/load pointers were retyped as char* ). Next step: keep the 35 layout and find a way to make the load pointer get the lower-numbered register (e.g. load from arg3 via a separate `s32 *p = arg3` declared after the counter, or index form arg3[var_v0-1]); or test whether ido-7.1 with the same source reaches a closer score; suggest ido-5.3 for this function only if an exact match is found.",
   "by": "api-claude-haiku-5-5-20",
@@ -22655,14 +22628,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c9a0734f41122a0366399fc6048597625fe09beeaf381ed59085bcb3c0a9eb5"
- },
- {
-  "function": "func_8028DA14",
-  "text": "Saved best 620 (rev 71170b9d1f769d3bfaa4) stands; I did not improve it this session. My attempt at a plain-dereference rewrite failed to compile because the M2C_UNK typedefs were omitted from the source (not a real score). Next step: start from the saved best, and try the struct-copy shape only with the frame kept at 0x28 (arg1 spill at 0x2c), e.g. by passing the three words through s32 locals declared before the first branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765782.6944482,
-  "score_before": 620,
-  "score_after": 620
  },
  {
   "function": "func_8028DD58",
@@ -26190,14 +26155,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c9a0734f41122a0366399fc6048597625fe09beeaf381ed59085bcb3c0a9eb5"
- },
- {
-  "function": "func_8028DA14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end, not worked. Saved best 620 (rev 71170b9d1f769d3bfaa4) stands. Next step: start from the saved best and follow the previous handoff (struct-copy shape with frame 0x28).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796779130.542363,
-  "score_before": 620,
-  "score_after": 620
  },
  {
   "function": "func_8028DD58",
@@ -33785,15 +33742,6 @@
   "score_after": 10
  },
  {
-  "function": "func_8028DA14",
-  "text": "Best now 135 (rev c5dbe1ef552bfcfe2203): `s32 tmp[3]; ... tmp[0]=M2C_FIELD(temp_t2,s32*,0x138); tmp[1]=...0x13C; tmp[2]=...0x140; func_8028DBE8(arg0,tmp[0],tmp[1],tmp[2]);` This reproduces the target's struct-copy shape (lw/sw via sp+4..0xC) and the body matches except the frame: mine is 0x38 (tmp at sp+0x2c..), target is 0x28 with tmp at sp+4..0xF and arg1 spill at 0x2c. V3 struct local gave frame 0x40 (score 620-973); saved-best scalar version 620. Tried: declaration reorder of tmp vs temp_t2 (190/1075 worse), dropping temp var (135 equal), try_local_repairs stack_padding/spill_normalization/declaration_order (no gain). Next step: find a local shape that places the 12-byte temp at the bottom of the frame (sp+4) and shrinks frame to 0x28, e.g. a `s32 tmp[3]` declared in a nested block, or a union/char-buffer local, then reorder the a1 reload.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804136.6439118,
-  "score_before": 620,
-  "score_after": 135,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
- },
- {
   "function": "func_8028DD58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the m2c-style do-while C scores 35 (99.4%). The only diff is a register swap in each loop: target has v1=arg0 (store ptr, pre-incremented +4 then sw ...,0x6c(v1)) and t0=arg3 (load ptr); mine has v1=arg3 and t0=arg0. Tried under 5.3, all still 35 or worse: swapped decl order; s32* load pointer with `var_t0 += 1`; for-loop form for block 1 (changes which reg is the counter, still 35); counter as var_v0 in for-loop (35). Worse (880-900): moving `var_v1 = arg0` before the field store or before var_v0=0 (changes the arg2/arg3 spill and move $a2,$t9 scheduling). Not tried: ido-7.1 candidate with the same swaps (7.1 saved best still 285); try_local_repairs was not run under 5.3. Next step: under ido-5.3, try the duplicate-expression CSE trick from proposal #51539607571 (declare the load-pointer temp first with an inline nested expression) to reverse the v1/t0 allocation in block 1, then copy the pattern to blocks 2 and 3.",
   "by": "api-claude-haiku-5-5-20",
@@ -34073,15 +34021,6 @@
   "score_after": 10
  },
  {
-  "function": "func_8028DA14",
-  "text": "Stalled at 135 (rev c5dbe1ef552bfcfe2203). Only frame differs: mine 0x38 (arg1 spill at 0x3C), target 0x28 (spill at 0x2C); body/regs otherwise match. Judged this session: direct call args without tmp[] -> 620; tmp[2]/tmp[4] -> 135 (frame unchanged); reordering tmp/temp_t2/temp -> 135; removing u8 temp (if (arg1)) -> 135; extra pad locals -> 135 or 414. Frame never shrinks, so the extra 16 bytes is not from tmp size. Next step: check whether the 0x10 outgoing area is being double-counted; try a 'struct {s32 a,b,c;} tmp' local whose address is taken, or move the func_80205AA0 calls into a shared helper so the frame needs no extra temp slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805204.145689,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
- },
- {
   "function": "func_8028DD58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Checked the ido-5.3 profile source (score 35, 7 regalloc rows, not exact). Diff: target v1=arg0 (store ptr), t0=arg3 (load ptr); mine swapped. Under the project's ido-7.1 profile the best is 285. Did not find a source-level order that flips it in this session; the notes' declaration-order and s32* indexing trials were already tried. Also this ido-5.3 match would need a suggest() by the user since the project compiler is ido-7.1. Next step: under ido-5.3, try the duplicate-expression CSE trick (declare the store pointer via an inline nested expression of arg0 before the load pointer), or a while loop over arg3 with arg0 as the store base.",
   "by": "api-claude-haiku-5-5-20",
@@ -34331,15 +34270,6 @@
   "created_at": 1796806023.5038111,
   "score_before": 997,
   "score_after": 997
- },
- {
-  "function": "func_8028DA14",
-  "text": "Still 135 at rev c5dbe1ef552bfcfe2203 (frame 0x38 vs target 0x28, only frame/stack differs). try_local_repairs (6 trials) all worse: u8 temp removal 190, s32 arg1 254, arg1 &= 0xFF 168, field-read temp 705, raw store 445. Untested: a struct-typed tmp local (e.g. struct {s32 a,b,c;} t) in place of tmp[3] to change the frame layout; or move the arg1 spill by declaring arg1 copy after tmp. Next step: try the struct-local variant of tmp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806126.837792,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
  },
  {
   "function": "func_80222D4C",
@@ -41814,15 +41744,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c9a0734f41122a0366399fc6048597625fe09beeaf381ed59085bcb3c0a9eb5"
  },
  {
-  "function": "func_8028DA14",
-  "text": "Still 135 at c5dbe1ef552bfcfe2203; only frame differs (mine 0x38, target 0x28). Target: ra 0x24, s0 0x20, a1 homed at 0x2C, tmp words stored at 0x4/0x8/0xC then reloaded (a1 reloaded from 0x4 for the call), outgoing 5th arg at 0x10. This session: 4-variant batch (pad local, s32 arg1, temp=arg1 without mask, reordering tmp/temp_t2) -> 135/254/414 no gain. A struct tmp {a,b,c} attempt failed only on a missing typedef block (not judged); retry with the M2C_DEFINES block included. Next step: struct-tmp variant with full header block, then try moving temp_t2 into an inline expression to drop a 4-byte local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828029.327868,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
- },
- {
   "function": "func_8028DD58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (stopping for capacity). Known state: ido-5.3 profile scores 35 (only register swap v1/t0 in each loop); ido-7.1 best 285. Next step: try the ido-5.3 profile with the do-while loop form, then try swapping which pointer is the store base via a separate pointer declared first.",
   "by": "api-claude-haiku-5-5-20",
@@ -44310,14 +44231,6 @@
   "score_after": 10
  },
  {
-  "function": "func_8028DA14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. Saved best 135 (revision c5dbe1ef552bfcfe2203) stands; only the frame differs (mine 0x38, target 0x28: ra at 0x24, s0 at 0x20, a1 homed at 0x2C, outgoing 5th arg at 0x10). Next step: try a struct-typed temp (struct {s32 a,b,c;} t) in place of tmp[3], or declare the arg1 copy after tmp, then retry try_local_repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834666.04811,
-  "score_before": 135,
-  "score_after": 135
- },
- {
   "function": "func_8028DD58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. Saved best 285 under ido-7.1 stands. The ido-5.3 profile (try_compiler with flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) scored 35 earlier, with only a v1/t0 register swap in each loop (target v1=arg0 store pointer, t0=arg3 load pointer). Next step: run try_compiler(ido-5.3) on the saved-best C, then flip the store and load pointer declaration order to fix the swap.",
   "by": "api-claude-haiku-5-5-20",
@@ -46395,15 +46308,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c9a0734f41122a0366399fc6048597625fe09beeaf381ed59085bcb3c0a9eb5"
- },
- {
-  "function": "func_8028DA14",
-  "text": "Still best 135 at c5dbe1ef552bfcfe2203 (frame 0x38 vs target 0x28). Tried this session: (1) scalar tmp0/tmp1/tmp2 instead of tmp[3] as a compile_variants patch -> compile error (declarations not in same patch); full rewrite with scalars -> 620: compiler drops the tmp stack stores (target stores tmp0 via $at to 4($sp), tmp1 to 8($sp), tmp2 to 0xC($sp), then reloads a1 from 4($sp) for the call), and computes addu as $v0. So the tmp array (memory-resident) form is needed; the array form is the right shape. Next step: keep the tmp[3] array, try a struct {s32 a,b,c;} tmp temp, or try_local_repairs spill_normalization/stack_padding on c5dbe1ef552bfcfe2203 aiming at frame 0x28 (remove the extra 0x10 of stack).\nscalar tmp0..tmp2 locals instead of s32 tmp[3]\nscore 620; tmp stack stores disappeared and addu operand order changed",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839299.763533,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
  },
  {
   "function": "func_8028DD58",
@@ -64192,14 +64096,6 @@
   "score_after": 430
  },
  {
-  "function": "func_8028DA14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session budget nearly used. Saved best 135 (rev c5dbe1ef552bfcfe2203) stands; only the frame differs (ours 0x38, target 0x28). Next step: from the saved best, try a struct-typed temp (struct {s32 a,b,c;} t) in place of tmp[3], so the three copies become one block move and the stack slots shrink; scalar-temp rewrite was already tried and scored 620 because the compiler dropped the tmp stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796992529.834152,
-  "score_before": 135,
-  "score_after": 135
- },
- {
   "function": "func_80222E98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session budget nearly used. Best remains 35 under the function's own profile (rev 5484b7c05c05ebe8a148 lineage). Control flow matches; the remaining diff is register-only: target keeps var_a2 in $a2, the gfx pointer &D_80273B90 in $a3 (lui/addiu), and spills arg1 to 0x24(sp); ours puts var in $a1 and the pointer in $a2 with an extra lw through $v1. Next step: under ido-5.3 (score 105 recorded, try_compiler with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), test whether the pointer alias declared after the var_a2 selection changes the $a2/$a3 assignment.",
   "by": "api-claude-haiku-5-5-20",
@@ -64527,15 +64423,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4519ce4b291f8a7c1dbc6e32b13cfef150dbf2220217331e5436fb4e1c94ad4c"
- },
- {
-  "function": "func_8028DA14",
-  "text": "Saved best 135 (rev c5dbe1ef552bfcfe2203) stands. This session: a struct tmp {s32 a,b,c} with tmp.a/b/c assignments scores 620 (worse). The compiler drops the tmp stack stores: target stores tmp values via $at to 4($sp), 8($sp), 0xC($sp) and reloads a1 from 4($sp) before the call; ours passes them straight through registers. Frame 0x38 vs target 0x28 is still the main gap. Next step: keep the scalar-array tmp[3] form from the saved best and try to make the first stored value go through $at, e.g. by reading temp_t2 into a local before the three loads, or by moving the 0x1B4 index computation after the first store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796993724.480024,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
  },
  {
   "function": "func_802E9BFC",
@@ -65056,14 +64943,6 @@
   "created_at": 1796997153.6465201,
   "score_before": 360,
   "score_after": 360
- },
- {
-  "function": "func_8028DA14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort budget; not compiled or worked this session. Saved best 135 at rev c5dbe1ef552bfcfe2203 stands; only the frame differs (ours 0x38, target 0x28). Next step: from the saved best, try a struct-typed temp (struct {s32 a,b,c;} t) in place of tmp[3] so the three copies become one block move and the stack slots shrink.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796997198.6206138,
-  "score_before": 135,
-  "score_after": 135
  },
  {
   "function": "func_802A9B84",
@@ -79826,14 +79705,6 @@
   "score_after": 2404
  },
  {
-  "function": "func_8028DA14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, no compile this session. Saved best 135 (rev c5dbe1ef552bfcfe2203) stands; frame 0x38 vs target 0x28 is the gap. Next step: from the saved best, keep scalar temps and find which local the target spills at 4/8/0xC($sp) (see previous notes).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074972.647868,
-  "score_before": 135,
-  "score_after": 135
- },
- {
   "function": "func_8028DD58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked the closer attempt under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul): score 35, only register differences (7 rows: case 1 and 2 loop pointers swapped: target v1=arg0 copy, t0=arg3 copy, lw from t0). Swapping declaration/assignment order in case 1 with the same profile, and a trimmed source, made it worse (900) because I dropped the original macro text. Not matched. Next step: keep the closer attempt source verbatim under ido-5.3 and try assigning var_t0 before var_v1 only in case 2 and 3 (their target order is: move v1,a0 first, then move t0,a3 for case 1; t0 first for case 3), via compiler_experiments on a fresh try_compiler of the full source.",
   "by": "api-claude-haiku-5-5-20",
@@ -84503,15 +84374,6 @@
   "created_at": 1797082767.479715,
   "score_before": 2404,
   "score_after": 2404
- },
- {
-  "function": "func_8028DA14",
-  "text": "Saved best 135 (rev c5dbe1ef552bfcfe2203) still stands. Tried this session (low effort): (a) struct S3 tmp with field-wise copies tmp.a/b/c from temp_t2+0x138/13C/140: 620 (no $sp stack copies, frame mismatch persists); (b) whole-struct copy tmp = *(struct S3*)(temp_t2+0x138): 973, frame 0x40 vs target 0x28 and extra addiu for struct address. Target: frame 0x28, copies 0x138 word into 4($sp) via $at, loads a1 back from 4($sp), a2/a3 from 0x13C/0x140 with sw to 8/0xC($sp). Next step: from saved_best, keep tmp[3] array (score 135) and try reordering so the 3 stores to tmp happen in order a->4, b->8, c->0xC with a1 reloaded from tmp[0]; check frame size via stack_padding family.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082801.726534,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
  },
  {
   "function": "func_8028DD58",
@@ -100404,5 +100266,161 @@
   "score_before": 115,
   "score_after": 115,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7662959f7c85d6d99741738c92542baf4eb247cc02b52e2b8bfe0d1fd5c6e6ac"
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "Best candidate 9a529058b63efe7932f6 scores 620 (90%). Shape is right: arg1 stored to arg0+0x14, if(arg1) branch with 0x230 check, func_80205AA0 calls, f32 1.0 stored to 0x12C, then non-zero path copies three words from temp_t2 (= arg0 + 0xC*arg0[0x1B4]) at 0x138/0x13C/0x140 into outgoing args. Remaining diff: target computes addu $t2,$s0,$t1 and loads through $t2 with lw $at,0x138($t2) spilled to 4($sp) and reloaded to a1, while mine computes addu $v0,$t1,$s0 and loads directly into a1/a2/a3. Tried: split temporaries t_a/t_b/t_c (no change, 620), local repairs signedness/declaration_order/call_arg_late_update/entry_copy_cse_barrier (all 620 or compile error). Note: prototypes must be s32, not M2C_UNK (M2C_UNK return types break the build). Next step: force the three words through the stack (store 0x138 value to a local that is reloaded after the others are read), or write temp_t2 as a u8* declared after arg0's offset use, to get addu with $t2 as destination.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796601369.885077,
+  "score_before": 620,
+  "score_after": 620,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "Best stays 620 (revision 71170b9d1f769d3bfaa4). Tried a struct-copy variant (typedef V3 {s32 a,b,c}; tmp = *(V3*)(temp_t2+0x138); call with tmp.a,tmp.b,tmp.c): scores 973, worse. It does produce the right shape (lw/sw through temps then lw a1/a2/a3 for the call) but the struct local lands at 0x34 and the frame becomes 0x40 instead of target 0x28. Target: frame 0x28, arg1 spilled at 0x2c, and the three words copied via 4(sp),8(sp) temps with loads at 0x138/0x13c/0x140 off t2 = s0 + t1 (addu $t2,$s0,$t1 with t1 = 0xC*arg0[0x1B4]). Next step: keep the original 620 shape (scalar temps) and try making the struct copy a local of only 12 bytes declared with the same scope as arg1 spill, or reorder arg1 store so frame shrinks to 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796685208.649701,
+  "score_before": 620,
+  "score_after": 620,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "Not matched. Saved best stays 620 (revision 9a529058b63efe7932f6). Tried this session on 099e2a... (base 71170b): (a) temp_t2 offset written as ((x<<2)-x)<<2 with x=arg0[0x1B4]: 645, register/order still wrong (target loads 0x1B4 into $t0 and uses t1 chain; ours uses v1). (b) splitting the three call args into s32 locals p1/p2/p3 before func_8028DBE8: no change (645). Remaining real diff: target spills the first loaded field to 4($sp) (sw $at,4($sp), lw $a2 from 0x13C, lw $a1,4($sp), sw $a2,8($sp), lw $a3 from 0x140, sw $a3,0xC($sp)), i.e. the stack-argument order is an evaluation/temp-lifetime issue. Next step: try a struct-copy-free form where p1 is loaded first and stored to a local that lives in the outgoing-arg area (e.g. declare the 3 values in reverse order p3,p2,p1 or pass through a V3 struct copy from temp_t2 and check whether IDO emits the sw $at,4($sp) spill).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697376.897254,
+  "score_before": 620,
+  "score_after": 620,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "Saved best 620 (rev 71170b9d1f769d3bfaa4) stands; I did not improve it this session. My attempt at a plain-dereference rewrite failed to compile because the M2C_UNK typedefs were omitted from the source (not a real score). Next step: start from the saved best, and try the struct-copy shape only with the frame kept at 0x28 (arg1 spill at 0x2c), e.g. by passing the three words through s32 locals declared before the first branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765782.6944482,
+  "score_before": 620,
+  "score_after": 620
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end, not worked. Saved best 620 (rev 71170b9d1f769d3bfaa4) stands. Next step: start from the saved best and follow the previous handoff (struct-copy shape with frame 0x28).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796779130.542363,
+  "score_before": 620,
+  "score_after": 620
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "Best now 135 (rev c5dbe1ef552bfcfe2203): `s32 tmp[3]; ... tmp[0]=M2C_FIELD(temp_t2,s32*,0x138); tmp[1]=...0x13C; tmp[2]=...0x140; func_8028DBE8(arg0,tmp[0],tmp[1],tmp[2]);` This reproduces the target's struct-copy shape (lw/sw via sp+4..0xC) and the body matches except the frame: mine is 0x38 (tmp at sp+0x2c..), target is 0x28 with tmp at sp+4..0xF and arg1 spill at 0x2c. V3 struct local gave frame 0x40 (score 620-973); saved-best scalar version 620. Tried: declaration reorder of tmp vs temp_t2 (190/1075 worse), dropping temp var (135 equal), try_local_repairs stack_padding/spill_normalization/declaration_order (no gain). Next step: find a local shape that places the 12-byte temp at the bottom of the frame (sp+4) and shrinks frame to 0x28, e.g. a `s32 tmp[3]` declared in a nested block, or a union/char-buffer local, then reorder the a1 reload.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804136.6439118,
+  "score_before": 620,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "Stalled at 135 (rev c5dbe1ef552bfcfe2203). Only frame differs: mine 0x38 (arg1 spill at 0x3C), target 0x28 (spill at 0x2C); body/regs otherwise match. Judged this session: direct call args without tmp[] -> 620; tmp[2]/tmp[4] -> 135 (frame unchanged); reordering tmp/temp_t2/temp -> 135; removing u8 temp (if (arg1)) -> 135; extra pad locals -> 135 or 414. Frame never shrinks, so the extra 16 bytes is not from tmp size. Next step: check whether the 0x10 outgoing area is being double-counted; try a 'struct {s32 a,b,c;} tmp' local whose address is taken, or move the func_80205AA0 calls into a shared helper so the frame needs no extra temp slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805204.145689,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "Still 135 at rev c5dbe1ef552bfcfe2203 (frame 0x38 vs target 0x28, only frame/stack differs). try_local_repairs (6 trials) all worse: u8 temp removal 190, s32 arg1 254, arg1 &= 0xFF 168, field-read temp 705, raw store 445. Untested: a struct-typed tmp local (e.g. struct {s32 a,b,c;} t) in place of tmp[3] to change the frame layout; or move the arg1 spill by declaring arg1 copy after tmp. Next step: try the struct-local variant of tmp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806126.837792,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "Still 135 at c5dbe1ef552bfcfe2203; only frame differs (mine 0x38, target 0x28). Target: ra 0x24, s0 0x20, a1 homed at 0x2C, tmp words stored at 0x4/0x8/0xC then reloaded (a1 reloaded from 0x4 for the call), outgoing 5th arg at 0x10. This session: 4-variant batch (pad local, s32 arg1, temp=arg1 without mask, reordering tmp/temp_t2) -> 135/254/414 no gain. A struct tmp {a,b,c} attempt failed only on a missing typedef block (not judged); retry with the M2C_DEFINES block included. Next step: struct-tmp variant with full header block, then try moving temp_t2 into an inline expression to drop a 4-byte local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828029.327868,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. Saved best 135 (revision c5dbe1ef552bfcfe2203) stands; only the frame differs (mine 0x38, target 0x28: ra at 0x24, s0 at 0x20, a1 homed at 0x2C, outgoing 5th arg at 0x10). Next step: try a struct-typed temp (struct {s32 a,b,c;} t) in place of tmp[3], or declare the arg1 copy after tmp, then retry try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834666.04811,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "Still best 135 at c5dbe1ef552bfcfe2203 (frame 0x38 vs target 0x28). Tried this session: (1) scalar tmp0/tmp1/tmp2 instead of tmp[3] as a compile_variants patch -> compile error (declarations not in same patch); full rewrite with scalars -> 620: compiler drops the tmp stack stores (target stores tmp0 via $at to 4($sp), tmp1 to 8($sp), tmp2 to 0xC($sp), then reloads a1 from 4($sp) for the call), and computes addu as $v0. So the tmp array (memory-resident) form is needed; the array form is the right shape. Next step: keep the tmp[3] array, try a struct {s32 a,b,c;} tmp temp, or try_local_repairs spill_normalization/stack_padding on c5dbe1ef552bfcfe2203 aiming at frame 0x28 (remove the extra 0x10 of stack).\nscalar tmp0..tmp2 locals instead of s32 tmp[3]\nscore 620; tmp stack stores disappeared and addu operand order changed",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839299.763533,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session budget nearly used. Saved best 135 (rev c5dbe1ef552bfcfe2203) stands; only the frame differs (ours 0x38, target 0x28). Next step: from the saved best, try a struct-typed temp (struct {s32 a,b,c;} t) in place of tmp[3], so the three copies become one block move and the stack slots shrink; scalar-temp rewrite was already tried and scored 620 because the compiler dropped the tmp stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796992529.834152,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "Saved best 135 (rev c5dbe1ef552bfcfe2203) stands. This session: a struct tmp {s32 a,b,c} with tmp.a/b/c assignments scores 620 (worse). The compiler drops the tmp stack stores: target stores tmp values via $at to 4($sp), 8($sp), 0xC($sp) and reloads a1 from 4($sp) before the call; ours passes them straight through registers. Frame 0x38 vs target 0x28 is still the main gap. Next step: keep the scalar-array tmp[3] form from the saved best and try to make the first stored value go through $at, e.g. by reading temp_t2 into a local before the three loads, or by moving the 0x1B4 index computation after the first store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796993724.480024,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort budget; not compiled or worked this session. Saved best 135 at rev c5dbe1ef552bfcfe2203 stands; only the frame differs (ours 0x38, target 0x28). Next step: from the saved best, try a struct-typed temp (struct {s32 a,b,c;} t) in place of tmp[3] so the three copies become one block move and the stack slots shrink.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796997198.6206138,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, no compile this session. Saved best 135 (rev c5dbe1ef552bfcfe2203) stands; frame 0x38 vs target 0x28 is the gap. Next step: from the saved best, keep scalar temps and find which local the target spills at 4/8/0xC($sp) (see previous notes).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074972.647868,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "Saved best 135 (rev c5dbe1ef552bfcfe2203) still stands. Tried this session (low effort): (a) struct S3 tmp with field-wise copies tmp.a/b/c from temp_t2+0x138/13C/140: 620 (no $sp stack copies, frame mismatch persists); (b) whole-struct copy tmp = *(struct S3*)(temp_t2+0x138): 973, frame 0x40 vs target 0x28 and extra addiu for struct address. Target: frame 0x28, copies 0x138 word into 4($sp) via $at, loads a1 back from 4($sp), a2/a3 from 0x13C/0x140 with sw to 8/0xC($sp). Next step: from saved_best, keep tmp[3] array (score 135) and try reordering so the 3 stores to tmp happen in order a->4, b->8, c->0xC with a1 reloaded from tmp[0]; check frame size via stack_padding family.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082801.726534,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "Saved best 135 (rev c5dbe1ef552bfcfe2203) unchanged. Frame is 0x38 vs target 0x28 (target spills a1 at 0x2c, tmp words at 4/8/0xC, 5th outgoing arg at 0x10). Tried: removing the u8 temp local scored 190 (worse); field-wise tmp copies 620; whole-struct copy 973. Next step: find a local layout that yields frame 0x28 while keeping temp u8 and the 3-word tmp; the register order differences follow from the frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797188110.541055,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
+ },
+ {
+  "function": "func_8028DA14",
+  "text": "Not matched; saved best 135 stands (rev 3c86d8c2240cf32afeb9, same source). Compiled once this session: 135, unchanged. try_local_repairs (6 variants: u8 temp_t2, moved temp, do-while guard, s32 arg1, volatile u64 scratch, field-wise tmp) gave 135, 135, 135, 254, 4213; none changed the frame. Frame is 0x38 vs target 0x28; target saves ra at 0x24 and s0 at 0x20, which the candidate does not. Next step: model the local that lives across the calls as an s32 held in s0 instead of tmp[3], and aim for a 0x28 frame with ra+s0 only.",
+  "by": "claude-haiku-60",
+  "created_at": 1797195905.582953,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
  }
 ]
