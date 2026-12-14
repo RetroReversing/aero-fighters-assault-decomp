@@ -6747,14 +6747,6 @@
   "score_after": 2380
  },
  {
-  "function": "func_8022A848",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3846 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 4344 under its own settings (the saved C: 1372); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474019.1654038,
-  "score_before": 1372,
-  "score_after": 3846
- },
- {
   "function": "func_80232FE0",
   "text": "Profile probe: this saved C scores 1105 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 1390 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7867,15 +7859,6 @@
   "created_at": 1796614059.329283,
   "score_before": 215,
   "score_after": 150
- },
- {
-  "function": "func_8022A848",
-  "text": "Target passes arg1..arg3 in integer regs a1,a2,a3 (arg4 on stack at 0x28+frame); arg1 is spilled to 0x1c(sp) and reloaded with lwc1, arg2 goes straight mtc1 a2->f14. Tried: (1) f32 params (score 2655: f12/f14 assignment wrong, reg diffs); (2) s32 params with *(f32*)&argN punning (4078: forces all args to stack, frame 0x38). Best remains saved 1372 (f32 params, ortho-matrix body). Next step: keep arg1 as f32 param but make arg2..arg4 s32 with *(f32*)&argN punning only for arg2 (mtc1 path), to reproduce `sw a1,0x1c(sp)`/`lwc1` plus `mtc1 a2,f14` without spilling arg2..arg4. Also the call at the end is func_80229CD4(arg0, f32 const 0x3FC90FDA, 120) with a0 unchanged.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796614236.9548001,
-  "score_before": 4344,
-  "score_after": 2655,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
  },
  {
   "function": "func_8029FCDC",
@@ -19295,14 +19278,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
  },
  {
-  "function": "func_8022A848",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context nearly used). Handoff from previous agent stands: an ortho-matrix builder like func_8022A784 (twin). Arg1..arg3 arrive in a1..a3 as float bits; arg4 is on the stack. Next step: compile the saved-best f32-parameter version first and check the register used for arg2 (mtc1 a2 -> f14) before changing the store order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689359.417087,
-  "score_before": 1372,
-  "score_after": 1372
- },
- {
   "function": "func_80203654",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context nearly used). Best 830 at rev 3959a60845b7b8479241 per the previous agent's notes: `s32 arg0`, `u8 *p; p = &arg0;` for the 0x18 frame, `arg0 = temp_a2;` before the first call, and post-call reload through arg0. Remaining diff is register-only. Next step: run try_local_repairs on that revision (register families) before any source rewrite.",
   "by": "api-claude-haiku-5-5-20",
@@ -22880,14 +22855,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
  },
  {
-  "function": "func_8022A848",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session capacity. Saved best (1372, f32-parameter ortho-matrix form) unchanged. Next step: compile the saved best unchanged and check the arg2 register (mtc1 a2 -> f14) before changing the f32 parameter types; the candidate source above has leftover dummy do/while and goto lines that should be removed first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697735.561206,
-  "score_before": 1372,
-  "score_after": 1372
- },
- {
   "function": "func_80203654",
   "text": "Best 450 at rev 2f921ec86f39f6aa5228: `*p = temp_a2;` replaces `arg0 = temp_a2;` and post-call uses `*p` (sb to 0x1B / lbu 0x1B matches). Remaining diff: temp_a2 lives in v0 in ours, target puts `andi $a2,$a0,0xff` before the frame setup and uses a2 for the slti/beqz/or a1 and sb. Tried: u8/u32 temp_a2 (645-885), `func_802011D0(D_80252558,*p)` (885), `temp_a2 = *p & 0xFF` (worse), s32 vs u8 arg0 (685+), fault_assert/func_80234E90 signature tweaks (worse). Next step: try declaring temp_a2 after the `p = &arg0;` line or moving `p = &arg0` after the andi so the temp is allocated before the frame; or compile_variants with `temp_a2 = arg0 & 0xFF;` placed as first statement.",
   "by": "api-claude-haiku-5-5-20",
@@ -23800,14 +23767,6 @@
   "created_at": 1796766456.474588,
   "score_before": 350,
   "score_after": 350
- },
- {
-  "function": "func_8022A848",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session capacity. Saved best 1372 (f32-parameter ortho-matrix form). Next step: compile the saved best unchanged, check the register for arg2 (mtc1 a2 -> f14) before changing f32 parameter types, and drop the leftover dummy do/while and goto lines from the candidate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766460.101666,
-  "score_before": 1372,
-  "score_after": 1372
  },
  {
   "function": "__osPfsGetStatus",
@@ -27665,15 +27624,6 @@
   "score_before": 350,
   "score_after": 30,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
- },
- {
-  "function": "func_8022A848",
-  "text": "Best remains the saved 1372 (f32-parameter form). Target signature: arg1 is stored to frame (sw a1,0x1c(sp)) then reloaded lwc1; arg2 goes mtc1 a2->f14; arg3 sw a3,0x24(sp); arg4 is a stack arg (0x28(sp) in frame). Tried: plain f32 params -> 1552 (stack offsets 0x20 instead of 0x1c, arg regs swapped); s32 params with *(f32*)&argN punning -> 4504 (frame 0x30, wrong spills). Next step: keep f32 params, drop the leftover dummy do/while/goto lines from the saved source, and fix the frame to 0x18 by making the parameter-spill local for arg1 the only extra stack slot (try declaring the f32 temps after the stores, or a single 'f32 f = arg1' local).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780813.6818519,
-  "score_before": 2655,
-  "score_after": 1552,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
  },
  {
   "function": "func_80203654",
@@ -35913,15 +35863,6 @@
   "score_after": 997
  },
  {
-  "function": "func_8022A848",
-  "text": "Key finding: the target's final call is func_80229CD4(arg0, 0x3FC90FDA, 0x78) (a1=pi/2 bits, a2=120; a0 is still arg0, no move). The saved-best 1372 form calls func_80229CD4(temp_fa0, arg2, 0x3FC90FDA), which is wrong. Params as f32 (arg1..arg4 arriving in a1,a2,a3 and stack) matches the target's ABI best: f32 params + call fixed to func_80229CD4(arg0, 0x3FC90FDA, 0x78) with prototype s32(void*, s32, s32) gives 2655 (3cb4ab91b7f1170f7b8d). Remaining diff there: target spills arg1 to 0x1c(sp) (sw a1) and reloads lwc1; arg3 to 0x24(sp); arg2 goes mtc1 a2->f14 directly; frame is 0x18. Union/s32-param punning version gave 4278 (frame 0x48, wrong). Untested: f32 params with the 0x3FC90FDA call plus register-keyword and temp ordering variants (compile_variants on 3cb4 was blocked by a stale candidate revision 1eb3...). Next step: recover revision 3cb4ab91b7f1170f7b8d, compile the statement-order variants (temp_fv1 before temp_fa0) and try try_local_repairs on the spill_normalization family.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806103.810702,
-  "score_before": 1552,
-  "score_after": 1552,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
- },
- {
   "function": "func_8028DA14",
   "text": "Still 135 at rev c5dbe1ef552bfcfe2203 (frame 0x38 vs target 0x28, only frame/stack differs). try_local_repairs (6 trials) all worse: u8 temp removal 190, s32 arg1 254, arg1 &= 0xFF 168, field-read temp 705, raw store 445. Untested: a struct-typed tmp local (e.g. struct {s32 a,b,c;} t) in place of tmp[3] to change the frame layout; or move the arg1 spill by declaring arg1 copy after tmp. Next step: try the struct-local variant of tmp.",
   "by": "api-claude-haiku-5-5-20",
@@ -36264,15 +36205,6 @@
   "created_at": 1796806993.6713622,
   "score_before": 2606,
   "score_after": 2606
- },
- {
-  "function": "func_8022A848",
-  "text": "Best: score 910, revision 06748e62972dcd2717d8. Key finding: arg1 must be an s32 param read as float via *(f32*)&arg1 (gives the target's sw a1,0x1c(sp) spill + lwc1 reload). Call must be func_80229CD4(arg0, 0x3FC90FDA, 0x78) with prototype s32(void*, s32, s32). Remaining diff: arg2 lands in f12 but target uses f14 (mtc1 a2,f14), which shifts all float regs by one. Tried without gain: declaration order/register qualifiers of temps, swapping statement order, f32 t2=arg2 copy, split temp for arg1 (3rd tried gave 1565), try_local_repairs families (same_line_store_reverse, statement_slide, unused_parameter, scratch_role_reuse, parameter_carriers, dead_copy_source). Next step: find a way to make arg2 allocate f14 (e.g., compute arg2 - arg1 with arg2 in a later statement so f12 is taken by a temp first, or try 2.0f/temp ordering to get f12 used by the 2.0 constant first).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807065.901366,
-  "score_before": 1552,
-  "score_after": 910,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
  },
  {
   "function": "func_80222D4C",
@@ -43985,15 +43917,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
  },
  {
-  "function": "func_8022A848",
-  "text": "Saved best stays 910 at rev 06748e62972dcd2717d8. This session tried an extra early call func_80229CD4(arg0,0x3FC90FDA,0x78) at the top: 3405, worse (the final call must stay last). Remaining diff per the brief: the arg2 float is in f12 where target uses f14 (mtc1 a2,f14), shifting float regs. Next step: keep the 910 form, and test declaring arg2 as f32 read through a bit cast in the sub.s (arg2 - *(f32*)&arg1 vs *(f32*)&arg1 - arg2) to flip operand order and get the f14/f4 pair.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828707.8047092,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
- },
- {
   "function": "func_80203654",
   "text": "Saved best stays 450 at rev 2f921ec86f39f6aa5228. This session: replacing arg0 & 0xFF with (u8) arg0 scored 835 (worse; it spills arg0 to the stack and reloads with lbu, while target does andi $a2,$a0,0xff before the frame setup). Earlier attempts (per prior handoff) also all 450 or worse. Next step: keep the 450 form and try making the andi a standalone first statement that feeds both the compare and the call, e.g. declare temp_a2 before p and assign it first, so IDO keeps the value in a2 and avoids the stack spill of arg0.",
   "by": "api-claude-haiku-5-5-20",
@@ -46657,14 +46580,6 @@
   "score_after": 15
  },
  {
-  "function": "func_8022A848",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for budget. Inherited best 910 at 06748e62972dcd2717d8. Remaining diff: arg2 lands in f12 where the target uses f14 (mtc1 a2,f14), which shifts the float registers. An extra early call to func_80229CD4 scored 3405, so the final call must stay last. Next step: declare arg2 as an s32 read through a bit cast, the same way arg1 is handled, to see whether that changes the register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835304.315124,
-  "score_before": 910,
-  "score_after": 910
- },
- {
   "function": "func_80203654",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for budget. Inherited best 450 at 2f921ec86f39f6aa5228. Remaining diff: the target does andi $a2,$a0,0xff before the frame setup and keeps a2 live for the slti/beqz; ours puts it in v0. Replacing arg0 & 0xFF with (u8) arg0 scored 835 (spills arg0). Next step: make the andi a standalone first statement that feeds both the compare and the first call.",
   "by": "api-claude-haiku-5-5-20",
@@ -48857,15 +48772,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
- },
- {
-  "function": "func_8022A848",
-  "text": "Best stays 910 at rev 2598abd4a3ef94bd8d33 (82.5%). Target order: sub.s fv1 first, then 2/fv1 store at +0, then -1.0 store at +0x28, then the fa0 divide, then the 0x30 store, zeros, 1.0 at 0x3C, and the 0x34 store in the jal delay slot. Tried this session: rewriting in that order with plain (non-register) locals gave 1900 (worse; it reorders the lui/mtc1 constants and the lwc1 reloads). The main remaining diff is that arg2 lands in f12 where the target uses f14 (mtc1 a2,f14). Next step: keep the 910 source and try declaring the temps as register f32 in the target order, or add a local f32 copy of arg2 to shift which float register it lives in.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839816.384525,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
  },
  {
   "function": "func_80203654",
@@ -62362,14 +62268,6 @@
   "score_after": 9062
  },
  {
-  "function": "func_8022A848",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile was run (budget). Inherited best is 910 at revision 06748e62972dcd2717d8. Remaining diff: arg2 lands in f12 where the target uses f14 (mtc1 a2,f14), which shifts the float registers. Next step: declare arg2 as an s32 read via a bit-cast (or reorder the parameter use) so the mtc1 targets $f14, then re-check the final call to func_80229CD4 stays last.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874778.025834,
-  "score_before": 910,
-  "score_after": 910
- },
- {
   "function": "func_8022149C",
   "text": "Tried this session: (a) dropping the unused-looking `Blk64 sp` local and reading spC8.w[] directly gave 2893 (worse than saved 579). The target frame 0x108 has sp+0x48 (sp48), sp+0x88 (sp88), sp+0xC8 (spC8) as 0x40 blocks ending at 0x108, so the target has one more 0x40 block after spC8 or a block at 0x08 that the struct `sp` local must occupy. Our 0xd8 frame lacks that 0x40 slot; the `sp` local seems needed for the layout (it is what the saved 579 uses). Stack-layout only; calls are believed right. Next step: compile saved best a2bb842a1f370fcfce58 (579) and add a 0x40-byte Blk64 local after spC8 (or reorder so spC8 sits at 0xC8 with one extra block) to reach frame 0x108 with ra at 0x44.",
   "by": "api-claude-haiku-5-5-20",
@@ -62768,15 +62666,6 @@
   "score_before": 10652,
   "score_after": 10652,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6f9e7402ff85bff636a0364ac8489383baf6e2ed293bbd4b281920f986fb7527"
- },
- {
-  "function": "func_8022A848",
-  "text": "Still unmatched; best remains 910 (82.5%) at revision 36fcaad9bb862274539f / d74f9fa9810cf976f88b (equivalent). Tried: (a) reordering temp_fa0/temp_fv1 statements: no change; (b) extra register temp_fa1 = arg2: no change; (c) typing arg3 as s32 with *(f32*)&arg3 (target spills a3 to 0x24 and lwc1s it, like arg1 spill at 0x1C): this makes the frame 0x20 and the sw a3 spill lands in the prologue before mtc1 a2, scores 2210-2580, worse. Target order: addiu sp -0x18; sw a1,0x1c; mtc1 a2,f14; lwc1 f4,0x1c; ... sw ra; sw a3,0x24 (after the first sub.s). Remaining diff: arg2 in f12 vs target f14 (mtc1 a2 -> f14, and sub.s fv1 = f14 - f4). Next step: find the source form that makes IDO put arg2 in f14 (the target's temp_fa0 is f12 = arg4-arg3, so the arg2 value is the first FP temp created), e.g. the spill of arg3 typed as f32 after the fv1 computation; or accept 910 if no source form works.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875761.9321442,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
  },
  {
   "function": "func_8022149C",
@@ -64949,14 +64838,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7e3a282c84e08f22448b56ba8fdf1e4be02870884d7723d23915968a513226a4"
  },
  {
-  "function": "func_8022A848",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Inherited best 910 at rev 06748e62972dcd2717d8 unchanged. Next step: as the handoff says, declare arg2 so the mtc1 for it targets $f14 (e.g. pass the a2 bit pattern through an s32 and bit-cast), then check the float register shift.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796953726.526756,
-  "score_before": 910,
-  "score_after": 910
- },
- {
   "function": "func_8031E3DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Inherited best 2025 at rev d97964128e659967ba94 unchanged. Next step: per the handoff, move the float constant loads (255.0f, 12.0f, 0.5f) ahead of the stores so 255.0 lands in $fv1 and 12.0 in $fa0/$f2 as in the target, then match the store order (0x14/0xB4/0xE4/0xE6 before the float loads).",
   "by": "api-claude-haiku-5-5-20",
@@ -65233,15 +65114,6 @@
   "score_after": 177
  },
  {
-  "function": "func_8022A848",
-  "text": "Still 910 (23 differing rows) at rev bbb9d8feee9e4d59eaaa. This session tried: extra no-op lines (temp_fv1 = temp_fv1 etc.), swapping register-declaration order, a local f32 a2f = arg2 copy, dropping the no-op line: all judged 910, no change. Core mismatch: target puts arg2 in $f14 (mtc1 $a2,$f14) while candidate puts it in $f12; target also reloads spilled a1/a3 from 0x1C/0x24($sp) in a different order and reads 0x28 slot (arg4 spill), so the spill/regalloc structure, not the arithmetic, differs. Next step: try declaring arg2 as a float that is used first in the `2.0f / temp_fv1` store (statement order: compute the 0x30 store before the 0x0 store) to force $f14 for arg2, or pass arg3/arg4 through s32 with *(f32*)& like arg1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796954839.7163851,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
- },
- {
   "function": "func_8031E3DC",
   "text": "Not matched; best stays 2025 at rev d97964128e659967ba94. Tried: hoisting constants into locals one/c255/twelve/half declared in order 1.0,255,12,0.5 (rev 57440366664f24b9e720): worse-looking diff, still 2025, so the float-constant locals are not the lever alone. Target loads 0x3F800000->fv0, 0x437F0000->fv1, 0x41400000->fa0, 0x3F000000->fa1 right after the func_8031C3FC call, then mul.s fa1*fv1 (half*c255) before the first store; the candidate's lui order is swapped (0x4140 before 0x437F). Next step: write the constant assignments as separate statements in exactly that order (c255 first, then twelve, then half, then one) and make the first use of half*c255 the trunc of 0x76 store so the mul is scheduled up front; also the 0x74 sb must use the same register as the 1 in a1/t6 (target uses separate addiu t6,zero,1).",
   "by": "api-claude-haiku-5-5-20",
@@ -65371,14 +65243,6 @@
   "created_at": 1796955737.335668,
   "score_before": 177,
   "score_after": 177
- },
- {
-  "function": "func_8022A848",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near session end; not worked (no compile). Saved best 910 at rev 06748e62972dcd2717d8 stands. Core mismatch per the previous handoff: target passes arg2 in $f14 (mtc1 $a2,$f14) while the candidate uses $f12; the spilled a1/a3 reloads are also in a different order. Next step: pass the a2 bit pattern through an s32 and bit-cast to f32 so the mtc1 targets $f14, then re-check the float register shift.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796955798.779132,
-  "score_before": 910,
-  "score_after": 910
  },
  {
   "function": "func_80216BD8",
@@ -68816,14 +68680,6 @@
   "score_after": 361
  },
  {
-  "function": "func_8022A848",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Saved best 910 (rev 06748e62972dcd2717d8) stays. Core mismatch: target passes arg2 in $f14 (mtc1 $a2,$f14) while the candidate uses $f12; spilled a1/a3 reloads from 0x1C/0x24($sp) are also in a different order. Next step: pass the a2 bit pattern through an s32 and bit-cast to f32 inside the expression, so the float argument lands in $f14.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797001200.601174,
-  "score_before": 910,
-  "score_after": 910
- },
- {
   "function": "func_80203654",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Saved best 50 (rev f9e53e9f44ee020eba29) stays. Only residual is the andi temp register: target $a2, candidate $v0 (andi/slti/sb/or follow it). Next step: declare temp_a2 as u8 after p, with the andi computed in the beqz delay slot, or compile_variants on the sb/or order from the saved best.",
   "by": "api-claude-haiku-5-5-20",
@@ -69325,15 +69181,6 @@
   "score_before": 361,
   "score_after": 361,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
- },
- {
-  "function": "func_8022A848",
-  "text": "Not matched; best stays 910 (rev 06748e62972dcd2717d8). Target ABI: a0 ptr, a1 bits stored to 0x1c(sp) and reloaded as float (lwc1 f4,0x1c), a2 moved with `mtc1 $a2,$f14` (used as float, not reloaded), a3 stored to 0x24(sp), arg4 read from caller stack 0x28(sp) with lwc1; frame 0x18 with ra at 0x14. Tried this session: (a) all params s32 with `*(f32*)&argN` locals f1..f4 (4078: extra spills, frame 0x38); (b) all params s32, inline `*(f32*)&argN` casts with two register temps (2420: a2 spilled to 0x20 instead of mtc1, a3 spilled to 0x24). Neither approached 910. Next step: from rev 06748e (910), keep the f32 arg2 signature (it gives the mtc1-free shape) but make arg1 and arg3 read through s32 reinterpretation so IDO spills a1 and a3 to 0x1c/0x24 and reloads them with lwc1; target register is f14 for arg2 (ours f12): try reordering statements so the sub.s uses arg2 before arg1 is reloaded.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797006740.3508139,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
  },
  {
   "function": "func_80203654",
@@ -72382,14 +72229,6 @@
   "created_at": 1797014975.9301069,
   "score_before": 361,
   "score_after": 361
- },
- {
-  "function": "func_8022A848",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 910 (rev 06748e62972dcd2717d8) stands. Core mismatch: target passes arg2 in $f14 (mtc1 $a2,$f14) while the candidate uses $f12; spilled a1/a3 reloads from 0x1C/0x24($sp) are in a different order. Next step: pass the a2 bit pattern through an s32 and bit-cast to f32 so IDO places it in $f14.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014984.934575,
-  "score_before": 910,
-  "score_after": 910
  },
  {
   "function": "func_80203654",
@@ -84001,15 +83840,6 @@
   "score_after": 361
  },
  {
-  "function": "func_8022A848",
-  "text": "Not matched; saved best stays 910 (rev 06748e62972dcd2717d8). Tried this session: all-f32 signature (void*, f32 a1, f32 a2, f32 a3, f32 a4) scored 2655 (worse): the target keeps a1 as an s32 spilled to 0x1c(sp) and reloaded with lwc1, so a1 must be s32 with a bit-cast read. Target: mtc1 $a2,$f14 (a2 first float operand in f14, not f12), lwc1 f4 from 0x1c, a3 spilled to 0x24 and reloaded twice, arg4 from 0x28(sp). Candidate always allocates f12 for the first float temp. Next step: keep arg1 as s32 with `*(f32*)&arg1` (910 shape) and try reordering the sub.s operands / temp declaration order so the first float temp lands in f14; the register-only diff is the remaining gap.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075405.897314,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
- },
- {
   "function": "func_80203654",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried this session: 6 try_local_repairs variants (fence_edge_in, loop backedge, u32 temp, declaration order, u8 param, sum shape) and 6 compile_variants (split &=0xFF, initializer-in-declaration, reordered p/temp statements, 0xFFU, (s32) cast, +0). All score 50 or worse; target keeps the andi result in $a2 (andi $a2,$a0,0xff; slti $at,$a2,0x10; sb $a2,0x1B($sp); or $a1,$a2,$zero), ours in $v0. Next step: try declaring the masked value after the p assignment with p declared last, or find a formulation where the value is also the func_802011D0 second arg via a temp used before the if; the register choice is the only residual.",
   "by": "api-claude-haiku-5-5-20",
@@ -89007,15 +88837,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
  },
  {
-  "function": "func_8022A848",
-  "text": "Not matched; best 910 (rev 06748e62972dcd2717d8 / 2598abd4a3ef94bd8d33 same C). Ordering of the zero stores differs from target (target stores 0x18 with mtc1 $at,$f4 interleaved, offsets 0x20/0x2c/0x38 order differs), and register choice: target puts arg2 in $f14 (mtc1 $a2,$f14), ours $f12. Target reads arg1 via lwc1 from 0x1c($sp) after sw $a1; arg3 spilled to 0x24, arg4 from caller stack 0x28. Tried this session: all-f32 signature (2655, worse). Next step: rewrite the body so the two divisions and the 2.0f/neg stores come first in the target order (2/temp_fv1 -> 0x0, then 2/temp_fa0 -> 0x14, then -1.0f -> 0x28, then the 0x30 expression), and let the zero stores follow in target order; check register swap with try_local_repairs after the order matches.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083189.2252119,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
- },
- {
   "function": "func_80203654",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best stays 50 at rev d410d0fd5d44e6901a58. Residual per prior notes: target keeps the andi result in $a2 (andi $a2,$a0,0xff; slti $at,$a2,0x10; move $a1,$a2) while ours uses $v0. Keep the `arg0 & 0xFF` form ((u8)arg0 scored 435). Next step: from the saved best, bind the masked value to a separate s32 local declared after p, then compile once and check whether the andi lands in $a2.",
   "by": "api-claude-haiku-5-5-20",
@@ -89523,15 +89344,6 @@
   "score_before": 995,
   "score_after": 995,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
- },
- {
-  "function": "func_8022A848",
-  "text": "Saved best 910 (82.5%). Compiled the saved C once more this session (still 910). Remaining diff: target puts arg2 in $f14 (mtc1 $a2,$f14) and reads arg1 via lwc1 from 0x1c($sp) after sw $a1; ours uses $f12 and the same spill. Also zero-store order and arg3/arg4 spill slots differ. Next step: change the float-parameter order so arg2 maps to the second FP register (e.g. make arg1 the s32 bit-cast used only in the lwc1 path and test a version that computes arg2 - *(f32*)&arg1 with arg2 as the right operand).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084123.565981,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
  },
  {
   "function": "func_80203654",
@@ -99957,5 +99769,210 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3846 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 4344 under its own settings (the saved C: 1372); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474019.1654038,
+  "score_before": 1372,
+  "score_after": 3846
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Target passes arg1..arg3 in integer regs a1,a2,a3 (arg4 on stack at 0x28+frame); arg1 is spilled to 0x1c(sp) and reloaded with lwc1, arg2 goes straight mtc1 a2->f14. Tried: (1) f32 params (score 2655: f12/f14 assignment wrong, reg diffs); (2) s32 params with *(f32*)&argN punning (4078: forces all args to stack, frame 0x38). Best remains saved 1372 (f32 params, ortho-matrix body). Next step: keep arg1 as f32 param but make arg2..arg4 s32 with *(f32*)&argN punning only for arg2 (mtc1 path), to reproduce `sw a1,0x1c(sp)`/`lwc1` plus `mtc1 a2,f14` without spilling arg2..arg4. Also the call at the end is func_80229CD4(arg0, f32 const 0x3FC90FDA, 120) with a0 unchanged.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796614236.9548001,
+  "score_before": 4344,
+  "score_after": 2655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
+ },
+ {
+  "function": "func_8022A848",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context nearly used). Handoff from previous agent stands: an ortho-matrix builder like func_8022A784 (twin). Arg1..arg3 arrive in a1..a3 as float bits; arg4 is on the stack. Next step: compile the saved-best f32-parameter version first and check the register used for arg2 (mtc1 a2 -> f14) before changing the store order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689359.417087,
+  "score_before": 1372,
+  "score_after": 1372
+ },
+ {
+  "function": "func_8022A848",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session capacity. Saved best (1372, f32-parameter ortho-matrix form) unchanged. Next step: compile the saved best unchanged and check the arg2 register (mtc1 a2 -> f14) before changing the f32 parameter types; the candidate source above has leftover dummy do/while and goto lines that should be removed first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697735.561206,
+  "score_before": 1372,
+  "score_after": 1372
+ },
+ {
+  "function": "func_8022A848",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session capacity. Saved best 1372 (f32-parameter ortho-matrix form). Next step: compile the saved best unchanged, check the register for arg2 (mtc1 a2 -> f14) before changing f32 parameter types, and drop the leftover dummy do/while and goto lines from the candidate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766460.101666,
+  "score_before": 1372,
+  "score_after": 1372
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Best remains the saved 1372 (f32-parameter form). Target signature: arg1 is stored to frame (sw a1,0x1c(sp)) then reloaded lwc1; arg2 goes mtc1 a2->f14; arg3 sw a3,0x24(sp); arg4 is a stack arg (0x28(sp) in frame). Tried: plain f32 params -> 1552 (stack offsets 0x20 instead of 0x1c, arg regs swapped); s32 params with *(f32*)&argN punning -> 4504 (frame 0x30, wrong spills). Next step: keep f32 params, drop the leftover dummy do/while/goto lines from the saved source, and fix the frame to 0x18 by making the parameter-spill local for arg1 the only extra stack slot (try declaring the f32 temps after the stores, or a single 'f32 f = arg1' local).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780813.6818519,
+  "score_before": 2655,
+  "score_after": 1552,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Key finding: the target's final call is func_80229CD4(arg0, 0x3FC90FDA, 0x78) (a1=pi/2 bits, a2=120; a0 is still arg0, no move). The saved-best 1372 form calls func_80229CD4(temp_fa0, arg2, 0x3FC90FDA), which is wrong. Params as f32 (arg1..arg4 arriving in a1,a2,a3 and stack) matches the target's ABI best: f32 params + call fixed to func_80229CD4(arg0, 0x3FC90FDA, 0x78) with prototype s32(void*, s32, s32) gives 2655 (3cb4ab91b7f1170f7b8d). Remaining diff there: target spills arg1 to 0x1c(sp) (sw a1) and reloads lwc1; arg3 to 0x24(sp); arg2 goes mtc1 a2->f14 directly; frame is 0x18. Union/s32-param punning version gave 4278 (frame 0x48, wrong). Untested: f32 params with the 0x3FC90FDA call plus register-keyword and temp ordering variants (compile_variants on 3cb4 was blocked by a stale candidate revision 1eb3...). Next step: recover revision 3cb4ab91b7f1170f7b8d, compile the statement-order variants (temp_fv1 before temp_fa0) and try try_local_repairs on the spill_normalization family.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806103.810702,
+  "score_before": 1552,
+  "score_after": 1552,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Best: score 910, revision 06748e62972dcd2717d8. Key finding: arg1 must be an s32 param read as float via *(f32*)&arg1 (gives the target's sw a1,0x1c(sp) spill + lwc1 reload). Call must be func_80229CD4(arg0, 0x3FC90FDA, 0x78) with prototype s32(void*, s32, s32). Remaining diff: arg2 lands in f12 but target uses f14 (mtc1 a2,f14), which shifts all float regs by one. Tried without gain: declaration order/register qualifiers of temps, swapping statement order, f32 t2=arg2 copy, split temp for arg1 (3rd tried gave 1565), try_local_repairs families (same_line_store_reverse, statement_slide, unused_parameter, scratch_role_reuse, parameter_carriers, dead_copy_source). Next step: find a way to make arg2 allocate f14 (e.g., compute arg2 - arg1 with arg2 in a later statement so f12 is taken by a temp first, or try 2.0f/temp ordering to get f12 used by the 2.0 constant first).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807065.901366,
+  "score_before": 1552,
+  "score_after": 910,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Saved best stays 910 at rev 06748e62972dcd2717d8. This session tried an extra early call func_80229CD4(arg0,0x3FC90FDA,0x78) at the top: 3405, worse (the final call must stay last). Remaining diff per the brief: the arg2 float is in f12 where target uses f14 (mtc1 a2,f14), shifting float regs. Next step: keep the 910 form, and test declaring arg2 as f32 read through a bit cast in the sub.s (arg2 - *(f32*)&arg1 vs *(f32*)&arg1 - arg2) to flip operand order and get the f14/f4 pair.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828707.8047092,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
+ },
+ {
+  "function": "func_8022A848",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for budget. Inherited best 910 at 06748e62972dcd2717d8. Remaining diff: arg2 lands in f12 where the target uses f14 (mtc1 a2,f14), which shifts the float registers. An extra early call to func_80229CD4 scored 3405, so the final call must stay last. Next step: declare arg2 as an s32 read through a bit cast, the same way arg1 is handled, to see whether that changes the register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835304.315124,
+  "score_before": 910,
+  "score_after": 910
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Best stays 910 at rev 2598abd4a3ef94bd8d33 (82.5%). Target order: sub.s fv1 first, then 2/fv1 store at +0, then -1.0 store at +0x28, then the fa0 divide, then the 0x30 store, zeros, 1.0 at 0x3C, and the 0x34 store in the jal delay slot. Tried this session: rewriting in that order with plain (non-register) locals gave 1900 (worse; it reorders the lui/mtc1 constants and the lwc1 reloads). The main remaining diff is that arg2 lands in f12 where the target uses f14 (mtc1 a2,f14). Next step: keep the 910 source and try declaring the temps as register f32 in the target order, or add a local f32 copy of arg2 to shift which float register it lives in.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839816.384525,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
+ },
+ {
+  "function": "func_8022A848",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile was run (budget). Inherited best is 910 at revision 06748e62972dcd2717d8. Remaining diff: arg2 lands in f12 where the target uses f14 (mtc1 a2,f14), which shifts the float registers. Next step: declare arg2 as an s32 read via a bit-cast (or reorder the parameter use) so the mtc1 targets $f14, then re-check the final call to func_80229CD4 stays last.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874778.025834,
+  "score_before": 910,
+  "score_after": 910
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Still unmatched; best remains 910 (82.5%) at revision 36fcaad9bb862274539f / d74f9fa9810cf976f88b (equivalent). Tried: (a) reordering temp_fa0/temp_fv1 statements: no change; (b) extra register temp_fa1 = arg2: no change; (c) typing arg3 as s32 with *(f32*)&arg3 (target spills a3 to 0x24 and lwc1s it, like arg1 spill at 0x1C): this makes the frame 0x20 and the sw a3 spill lands in the prologue before mtc1 a2, scores 2210-2580, worse. Target order: addiu sp -0x18; sw a1,0x1c; mtc1 a2,f14; lwc1 f4,0x1c; ... sw ra; sw a3,0x24 (after the first sub.s). Remaining diff: arg2 in f12 vs target f14 (mtc1 a2 -> f14, and sub.s fv1 = f14 - f4). Next step: find the source form that makes IDO put arg2 in f14 (the target's temp_fa0 is f12 = arg4-arg3, so the arg2 value is the first FP temp created), e.g. the spill of arg3 typed as f32 after the fv1 computation; or accept 910 if no source form works.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875761.9321442,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
+ },
+ {
+  "function": "func_8022A848",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Inherited best 910 at rev 06748e62972dcd2717d8 unchanged. Next step: as the handoff says, declare arg2 so the mtc1 for it targets $f14 (e.g. pass the a2 bit pattern through an s32 and bit-cast), then check the float register shift.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796953726.526756,
+  "score_before": 910,
+  "score_after": 910
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Still 910 (23 differing rows) at rev bbb9d8feee9e4d59eaaa. This session tried: extra no-op lines (temp_fv1 = temp_fv1 etc.), swapping register-declaration order, a local f32 a2f = arg2 copy, dropping the no-op line: all judged 910, no change. Core mismatch: target puts arg2 in $f14 (mtc1 $a2,$f14) while candidate puts it in $f12; target also reloads spilled a1/a3 from 0x1C/0x24($sp) in a different order and reads 0x28 slot (arg4 spill), so the spill/regalloc structure, not the arithmetic, differs. Next step: try declaring arg2 as a float that is used first in the `2.0f / temp_fv1` store (statement order: compute the 0x30 store before the 0x0 store) to force $f14 for arg2, or pass arg3/arg4 through s32 with *(f32*)& like arg1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796954839.7163851,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
+ },
+ {
+  "function": "func_8022A848",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near session end; not worked (no compile). Saved best 910 at rev 06748e62972dcd2717d8 stands. Core mismatch per the previous handoff: target passes arg2 in $f14 (mtc1 $a2,$f14) while the candidate uses $f12; the spilled a1/a3 reloads are also in a different order. Next step: pass the a2 bit pattern through an s32 and bit-cast to f32 so the mtc1 targets $f14, then re-check the float register shift.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796955798.779132,
+  "score_before": 910,
+  "score_after": 910
+ },
+ {
+  "function": "func_8022A848",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Saved best 910 (rev 06748e62972dcd2717d8) stays. Core mismatch: target passes arg2 in $f14 (mtc1 $a2,$f14) while the candidate uses $f12; spilled a1/a3 reloads from 0x1C/0x24($sp) are also in a different order. Next step: pass the a2 bit pattern through an s32 and bit-cast to f32 inside the expression, so the float argument lands in $f14.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797001200.601174,
+  "score_before": 910,
+  "score_after": 910
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Not matched; best stays 910 (rev 06748e62972dcd2717d8). Target ABI: a0 ptr, a1 bits stored to 0x1c(sp) and reloaded as float (lwc1 f4,0x1c), a2 moved with `mtc1 $a2,$f14` (used as float, not reloaded), a3 stored to 0x24(sp), arg4 read from caller stack 0x28(sp) with lwc1; frame 0x18 with ra at 0x14. Tried this session: (a) all params s32 with `*(f32*)&argN` locals f1..f4 (4078: extra spills, frame 0x38); (b) all params s32, inline `*(f32*)&argN` casts with two register temps (2420: a2 spilled to 0x20 instead of mtc1, a3 spilled to 0x24). Neither approached 910. Next step: from rev 06748e (910), keep the f32 arg2 signature (it gives the mtc1-free shape) but make arg1 and arg3 read through s32 reinterpretation so IDO spills a1 and a3 to 0x1c/0x24 and reloads them with lwc1; target register is f14 for arg2 (ours f12): try reordering statements so the sub.s uses arg2 before arg1 is reloaded.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797006740.3508139,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
+ },
+ {
+  "function": "func_8022A848",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 910 (rev 06748e62972dcd2717d8) stands. Core mismatch: target passes arg2 in $f14 (mtc1 $a2,$f14) while the candidate uses $f12; spilled a1/a3 reloads from 0x1C/0x24($sp) are in a different order. Next step: pass the a2 bit pattern through an s32 and bit-cast to f32 so IDO places it in $f14.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014984.934575,
+  "score_before": 910,
+  "score_after": 910
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Not matched; saved best stays 910 (rev 06748e62972dcd2717d8). Tried this session: all-f32 signature (void*, f32 a1, f32 a2, f32 a3, f32 a4) scored 2655 (worse): the target keeps a1 as an s32 spilled to 0x1c(sp) and reloaded with lwc1, so a1 must be s32 with a bit-cast read. Target: mtc1 $a2,$f14 (a2 first float operand in f14, not f12), lwc1 f4 from 0x1c, a3 spilled to 0x24 and reloaded twice, arg4 from 0x28(sp). Candidate always allocates f12 for the first float temp. Next step: keep arg1 as s32 with `*(f32*)&arg1` (910 shape) and try reordering the sub.s operands / temp declaration order so the first float temp lands in f14; the register-only diff is the remaining gap.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075405.897314,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Not matched; best 910 (rev 06748e62972dcd2717d8 / 2598abd4a3ef94bd8d33 same C). Ordering of the zero stores differs from target (target stores 0x18 with mtc1 $at,$f4 interleaved, offsets 0x20/0x2c/0x38 order differs), and register choice: target puts arg2 in $f14 (mtc1 $a2,$f14), ours $f12. Target reads arg1 via lwc1 from 0x1c($sp) after sw $a1; arg3 spilled to 0x24, arg4 from caller stack 0x28. Tried this session: all-f32 signature (2655, worse). Next step: rewrite the body so the two divisions and the 2.0f/neg stores come first in the target order (2/temp_fv1 -> 0x0, then 2/temp_fa0 -> 0x14, then -1.0f -> 0x28, then the 0x30 expression), and let the zero stores follow in target order; check register swap with try_local_repairs after the order matches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083189.2252119,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Saved best 910 (82.5%). Compiled the saved C once more this session (still 910). Remaining diff: target puts arg2 in $f14 (mtc1 $a2,$f14) and reads arg1 via lwc1 from 0x1c($sp) after sw $a1; ours uses $f12 and the same spill. Also zero-store order and arg3/arg4 spill slots differ. Next step: change the float-parameter order so arg2 maps to the second FP register (e.g. make arg1 the s32 bit-cast used only in the lwc1 path and test a version that computes arg2 - *(f32*)&arg1 with arg2 as the right operand).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084123.565981,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
+ },
+ {
+  "function": "func_8022A848",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort; no new compile made. Saved best 910 (rev 06748e62972dcd2717d8) stands. Open items from prior agent: target moves a2 via mtc1 $a2,$f14 (ours uses $f12), reads a1 as s32 spilled to 0x1c(sp) then lwc1; a3 spilled to 0x24; arg4 from caller stack 0x28. All-f32 signature scored 2655 (worse). Next step: keep a1 as s32 with bit-cast reads, and try the zero-store ordering from the target (0x18 store interleaved with mtc1 $at,$f4; offsets 0x20/0x2c/0x38 order) before touching register choice.",
+  "by": "claude-haiku-61",
+  "created_at": 1797189970.353009,
+  "score_before": 65,
+  "score_after": 65
+ },
+ {
+  "function": "func_8022A848",
+  "text": "Not matched. Best stays 65 (98.7%, 7 diff rows). Compiled 3 variants this session: (a) saved C: add.s operand order (target add.s $f8,$f14,$f6) plus store order differ; (b) full ascending zero-store order with `*(f32*)&arg1 + arg2`: 1120, much worse (mtc1 $at/div interleave lost); (c) saved C with `*(f32 *) &arg1 + arg2` operand swap, store order unchanged: still 65, so the swap alone does not change the add register. Remaining diffs are store order: target does swc1 8, then 0x18, 0x1c, 0x20, 0x24, 0x2c; ours does 0x18, 8, 0x2c, 0x1c, 0x20, 0x24. Next step: move only the 0x8 zero store before the 0x18 one (and 0x2c store after 0x24) in the 65 C, leaving the rest untouched; do not reorder the whole block at once.",
+  "by": "claude-haiku-60",
+  "created_at": 1797196783.163881,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:029e3e000424cdb85102f533f1908ce2da4fe63ceeb5ee2109fdef7ef88d18de"
  }
 ]
