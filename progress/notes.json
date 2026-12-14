@@ -13495,15 +13495,6 @@
   "score_after": 1451
  },
  {
-  "function": "func_802C49A0",
-  "text": "Best candidate be5b55b99343dfb8e710 scores 302 (99.3%). Done so far: removed unused sp30/var_ft0 decls, replaced var_ft0 cases 0x30/0x32 with direct stores (removed block_31 goto/label); the 0x32 case now ends with return. Remaining diff: frame is 0x40 (target 0x38): sp34 at 0x3c vs target 0x34, so an extra 8 bytes in the locals/ra region; temp_t0 is in v0 instead of t0 (regalloc follows the frame). Also in case 0x32 the target stores 0x154 (1000.0f) before 0x160 (30.0f) and loads lui 0x447a before 0x41f0; move the `M2C_FIELD(arg0, f32 *, 0x160) = 30.0f;` line to the end of that case (untested on be5b55). Removing temp_t0 variable made it worse (607). try_local_repairs had nothing applicable. Next step: find which local causes the extra 8 bytes of frame (try removing temp_a0 variable by inlining arg0 + 0x48, or check jump-table default block 0x513C vs ours).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659238.761079,
-  "score_before": 887,
-  "score_after": 302,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2833b28ef7a0a03abfb87cfed3d434bcbe132c2161127dfc46e0135859f71e2"
- },
- {
   "function": "func_802D2ED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked, so no measurements. The machine draft has uninitialised 'unset_f0' and several float temps; it needs a fresh pass before any compile. Next step: compile the draft once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -33329,15 +33320,6 @@
   "score_after": 23795
  },
  {
-  "function": "func_802C49A0",
-  "text": "Best saved C (rev 3887c42b74f6cc72b065, score 22) is the m2c draft with M2C macros. Remaining diff: frame size 0x48 vs target 0x38 (first row), plus 7 stack rows. Target frame: out-args at 0x10..0x18 (7th arg slots for func_802CF148 = arg0+0x88, &sp34, &sp34), sp34 at 0x34, temp (arg0+0x48) at 0x30, s0 at 0x28, ra at 0x2C, incoming a1/a3 spilled at 0x3C/0x44. Tried: removing unused sp30/var_ft0 decls (score 22 -> 22 or 24), u32->s32 temp_t0 and call-arity/signedness local repairs (388 or worse). Next step: rewrite cleanly with `s32 temp_t0`-free form and check whether the 16-byte extra frame comes from the 'M2C_FIELD(arg0,...)' offset temporaries; also the 0x10 out-arg slot may require a 'void *sp10' local. Untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797181.2067451,
-  "score_before": 22,
-  "score_after": 22,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2833b28ef7a0a03abfb87cfed3d434bcbe132c2161127dfc46e0135859f71e2"
- },
- {
   "function": "func_802D2ED0",
   "text": "Draft rev 38bfb4281c231cd84a81 scores 25811 (465 differing rows). Frame is 0xF0 vs target 0x80; sp50[8]/sp74[3]/sp48/sp38 layout is wrong and the many temp_fvN float temporaries need collapsing into a few locals. unset_f0 is uninitialised (it is the divisor in the func_8022AA40 path; the target loads a value after the call, so the first real step is to find what func_8022AA40 returns, likely via mtc1 $zero,$f4 at the start). Untested Next step: rewrite from the target assembly rather than repairing the draft: start from the prologue (addiu sp,-0x80; sw ra 0x2c; mtc1 zero,f4), keep the 3 sp74-style float array slots, and drop the temp_fv1_N names.",
   "by": "api-claude-haiku-5-5-20",
@@ -42762,15 +42744,6 @@
   "score_before": 26742,
   "score_after": 25935,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4fa3d456f458a28f72e901712d92ba0ac4041d3c31871620228a6a770c4f269a"
- },
- {
-  "function": "func_802C49A0",
-  "text": "Best now rev 4e3984c22a75b5dfd4a3, score 21 (99.9%): removed unused sp30/var_ft0 decls, reordered locals to temp_a0, temp_t0, sp34. Remaining diff is only the frame: target 0x38, ours 0x40. In the target sp34 sits at 0x34 with a0 spill at 0x30, s0 at 0x28; ours puts sp34 at 0x3c (incoming a0/a1/a3 shifted +8), so there is 8 bytes of extra padding. Tried without luck: sp34 as s32/f32/s16[2]/s32[1]; adding a dummy s32 pad; a second s32 local; inlining temp_a0 (compile error or 24). spill_normalization and stack_padding families had no applicable trials. Next step: find what makes IDO allocate 8 extra bytes below sp34, e.g. try a local declared after temp_a0 as s32 for the sp34 slot only, or check whether the 0x10-0x1C out-arg area is 4 words not 7 (could be a 7-arg call with a prototype that differs in arg count).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822099.1535082,
-  "score_before": 22,
-  "score_after": 21,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2833b28ef7a0a03abfb87cfed3d434bcbe132c2161127dfc46e0135859f71e2"
  },
  {
   "function": "func_802D2ED0",
@@ -54628,14 +54601,6 @@
   "score_after": 23795
  },
  {
-  "function": "func_802C49A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with no new compile, because the session's effort budget is nearly used. Saved best is score 21 at revision 4e3984c22a75b5dfd4a3. The only remaining difference is the frame: target 0x38, ours 0x40. In the target, sp34 sits at 0x34, the a0 spill at 0x30, s0 at 0x28, and the out-args at 0x10..0x18. Ours puts sp34 at 0x3C, so incoming a0/a1/a3 are shifted by +8. Previous tries (sp34 as s32/f32/s16[2]/s32[1], and others) did not change this. Next step: test whether the frame shrinks by 8 when the temp_t0/temp_a0 declarations are removed or retyped, since 0x40 may come from an extra 8-byte spill slot for the struct-copy call (copy_matrix returns M2C_UNK). Do not repeat the sp34 type variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849527.336491,
-  "score_before": 21,
-  "score_after": 21
- },
- {
   "function": "func_802D2ED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked, with no new compile, because the session's effort budget is nearly used. Saved best is 25811 (rev 38bfb4281c231cd84a81). Frame is 0xF0 against the target's 0x80. The sp50[8]/sp74[3]/sp48/sp38 layout is wrong, and the many temp_fvN float temporaries should collapse into a few locals. `unset_f0` is read uninitialised as the divisor after func_8022AA40(). Its return value is unknown, so first check what func_8022AA40 returns (likely f32 in f0), then type it. Also, the `block_37:` label and the `break` placement in case 4 are malformed. Next step: fix unset_f0 via the func_8022AA40 return type, then the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -59864,14 +59829,6 @@
   "score_after": 23795
  },
  {
-  "function": "func_802C49A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still score 21 at rev 4e3984c22a75b5dfd4a3 (frame 0x40 vs target 0x38; only difference). This session tried, all worse: sp34 as s32[2] (24), sp34 plus an extra s32 sp2C local (24), moving temp_t0 after sp34 (22). Frame difference is the only mismatch. Next step: check whether the 7-arg call to func_802CF148 needs a 0x1C outgoing area (target out-args at 0x10..0x18) and whether an unused s32 local is being reserved; try declaring the sp34 slot as the last local instead of first, or dropping temp_t0 and reading arg0->0x4 inline.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796865980.045567,
-  "score_before": 21,
-  "score_after": 21
- },
- {
   "function": "func_802D2ED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: no compile run. The draft is still the m2c output (saved 25811 at 38bfb4281c231cd84a81; current revision 996be7bc17c053755a84). Problems to fix first: the frame is 0xF0 vs target 0x80; sp50[8]/sp74[3]/sp48/sp38 layout is wrong; unset_f0 is read uninitialised as the divisor after func_8022AA40() (it should be the value that call returns, or a global read); the many temp_fvN float temporaries should collapse to a few locals; the switch's case 4 has a stray break indentation; the block_37 label is unused. Next step: rewrite the function cleanly with one f32 local for the func_8022AA40 result, a 8-entry f32 sp50 array only where the target uses it, and compile once to read the frame lines.",
   "by": "api-claude-haiku-5-5-20",
@@ -64485,14 +64442,6 @@
   "created_at": 1796877126.383852,
   "score_before": 23795,
   "score_after": 23795
- },
- {
-  "function": "func_802C49A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (budget). Saved best score 21 at 4e3984c22a75b5dfd4a3; the only difference is the frame (target 0x38, ours 0x40; target sp34 at 0x34, a0 spill at 0x30, s0 at 0x28, out-args at 0x10..0x18). Earlier tries (sp34 as s32[2], extra s32 local, moving temp_t0) were all worse. Next step: check whether the 7-argument call to func_802CF148 needs a 0x1C outgoing area and reduce the frame by 8 by declaring sp34 as the last local so it lands at 0x34.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877133.7158961,
-  "score_before": 21,
-  "score_after": 21
  },
  {
   "function": "func_802D2ED0",
@@ -88576,14 +88525,6 @@
   "score_after": 23795
  },
  {
-  "function": "func_802C49A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score 21 at rev 4e3984c22a75b5dfd4a3; the only difference is the frame: target addiu sp,-0x38, ours -0x40. Target locals: sp34 at 0x34, a0 spill 0x30, s0 0x28, out-args 0x10..0x18 for the 7-arg func_802CF148 call. Tried this session via try_local_repairs (4 trials, all 21): changing the extern prototypes to s32, a struct-typed temp_a0 block, temp_t0 as s32, and a (char*) cast on temp_a0. Earlier tries (per prior notes) also failed: sp34 as s32[2], an extra s32 local, moving temp_t0. Next step: test whether the frame grows because of the switch's jump-table temp or a second spill slot, e.g. by moving the arg0 store block (M2C_FIELD writes at 0x0..0x14) after the func_802CF148 call, or by splitting the switch cases into a helper-free form with an explicit default before the case 0x31 block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080065.5780559,
-  "score_before": 21,
-  "score_after": 21
- },
- {
   "function": "func_802D2ED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim (low effort budget). Saved best 25811 at 38bfb4281c231cd84a81; current revision 996be7bc17c053755a84. Frame is 0xF0 versus the target's 0x80. Fix first: the sp50[8]/sp74[3]/sp48/sp38 layout (the target's float temporaries are few locals, not sp50 with 8 entries), and unset_f0 is read as the divisor after func_8022AA40() (a void call, so unset_f0 must be a real local or the divisor must come from an out value). Also remove M2C_FIELD and the 'break' indentation issue in case 4, and the block_37 label, before judging. Next step: compile a rewrite with plain struct-offset casts and collapse the temp_fvN temporaries.",
   "by": "api-claude-haiku-5-5-20",
@@ -99773,5 +99714,64 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
+ },
+ {
+  "function": "func_802C49A0",
+  "text": "Best candidate be5b55b99343dfb8e710 scores 302 (99.3%). Done so far: removed unused sp30/var_ft0 decls, replaced var_ft0 cases 0x30/0x32 with direct stores (removed block_31 goto/label); the 0x32 case now ends with return. Remaining diff: frame is 0x40 (target 0x38): sp34 at 0x3c vs target 0x34, so an extra 8 bytes in the locals/ra region; temp_t0 is in v0 instead of t0 (regalloc follows the frame). Also in case 0x32 the target stores 0x154 (1000.0f) before 0x160 (30.0f) and loads lui 0x447a before 0x41f0; move the `M2C_FIELD(arg0, f32 *, 0x160) = 30.0f;` line to the end of that case (untested on be5b55). Removing temp_t0 variable made it worse (607). try_local_repairs had nothing applicable. Next step: find which local causes the extra 8 bytes of frame (try removing temp_a0 variable by inlining arg0 + 0x48, or check jump-table default block 0x513C vs ours).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659238.761079,
+  "score_before": 887,
+  "score_after": 302,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2833b28ef7a0a03abfb87cfed3d434bcbe132c2161127dfc46e0135859f71e2"
+ },
+ {
+  "function": "func_802C49A0",
+  "text": "Best saved C (rev 3887c42b74f6cc72b065, score 22) is the m2c draft with M2C macros. Remaining diff: frame size 0x48 vs target 0x38 (first row), plus 7 stack rows. Target frame: out-args at 0x10..0x18 (7th arg slots for func_802CF148 = arg0+0x88, &sp34, &sp34), sp34 at 0x34, temp (arg0+0x48) at 0x30, s0 at 0x28, ra at 0x2C, incoming a1/a3 spilled at 0x3C/0x44. Tried: removing unused sp30/var_ft0 decls (score 22 -> 22 or 24), u32->s32 temp_t0 and call-arity/signedness local repairs (388 or worse). Next step: rewrite cleanly with `s32 temp_t0`-free form and check whether the 16-byte extra frame comes from the 'M2C_FIELD(arg0,...)' offset temporaries; also the 0x10 out-arg slot may require a 'void *sp10' local. Untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797181.2067451,
+  "score_before": 22,
+  "score_after": 22,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2833b28ef7a0a03abfb87cfed3d434bcbe132c2161127dfc46e0135859f71e2"
+ },
+ {
+  "function": "func_802C49A0",
+  "text": "Best now rev 4e3984c22a75b5dfd4a3, score 21 (99.9%): removed unused sp30/var_ft0 decls, reordered locals to temp_a0, temp_t0, sp34. Remaining diff is only the frame: target 0x38, ours 0x40. In the target sp34 sits at 0x34 with a0 spill at 0x30, s0 at 0x28; ours puts sp34 at 0x3c (incoming a0/a1/a3 shifted +8), so there is 8 bytes of extra padding. Tried without luck: sp34 as s32/f32/s16[2]/s32[1]; adding a dummy s32 pad; a second s32 local; inlining temp_a0 (compile error or 24). spill_normalization and stack_padding families had no applicable trials. Next step: find what makes IDO allocate 8 extra bytes below sp34, e.g. try a local declared after temp_a0 as s32 for the sp34 slot only, or check whether the 0x10-0x1C out-arg area is 4 words not 7 (could be a 7-arg call with a prototype that differs in arg count).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822099.1535082,
+  "score_before": 22,
+  "score_after": 21,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2833b28ef7a0a03abfb87cfed3d434bcbe132c2161127dfc46e0135859f71e2"
+ },
+ {
+  "function": "func_802C49A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with no new compile, because the session's effort budget is nearly used. Saved best is score 21 at revision 4e3984c22a75b5dfd4a3. The only remaining difference is the frame: target 0x38, ours 0x40. In the target, sp34 sits at 0x34, the a0 spill at 0x30, s0 at 0x28, and the out-args at 0x10..0x18. Ours puts sp34 at 0x3C, so incoming a0/a1/a3 are shifted by +8. Previous tries (sp34 as s32/f32/s16[2]/s32[1], and others) did not change this. Next step: test whether the frame shrinks by 8 when the temp_t0/temp_a0 declarations are removed or retyped, since 0x40 may come from an extra 8-byte spill slot for the struct-copy call (copy_matrix returns M2C_UNK). Do not repeat the sp34 type variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849527.336491,
+  "score_before": 21,
+  "score_after": 21
+ },
+ {
+  "function": "func_802C49A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still score 21 at rev 4e3984c22a75b5dfd4a3 (frame 0x40 vs target 0x38; only difference). This session tried, all worse: sp34 as s32[2] (24), sp34 plus an extra s32 sp2C local (24), moving temp_t0 after sp34 (22). Frame difference is the only mismatch. Next step: check whether the 7-arg call to func_802CF148 needs a 0x1C outgoing area (target out-args at 0x10..0x18) and whether an unused s32 local is being reserved; try declaring the sp34 slot as the last local instead of first, or dropping temp_t0 and reading arg0->0x4 inline.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796865980.045567,
+  "score_before": 21,
+  "score_after": 21
+ },
+ {
+  "function": "func_802C49A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (budget). Saved best score 21 at 4e3984c22a75b5dfd4a3; the only difference is the frame (target 0x38, ours 0x40; target sp34 at 0x34, a0 spill at 0x30, s0 at 0x28, out-args at 0x10..0x18). Earlier tries (sp34 as s32[2], extra s32 local, moving temp_t0) were all worse. Next step: check whether the 7-argument call to func_802CF148 needs a 0x1C outgoing area and reduce the frame by 8 by declaring sp34 as the last local so it lands at 0x34.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877133.7158961,
+  "score_before": 21,
+  "score_after": 21
+ },
+ {
+  "function": "func_802C49A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score 21 at rev 4e3984c22a75b5dfd4a3; the only difference is the frame: target addiu sp,-0x38, ours -0x40. Target locals: sp34 at 0x34, a0 spill 0x30, s0 0x28, out-args 0x10..0x18 for the 7-arg func_802CF148 call. Tried this session via try_local_repairs (4 trials, all 21): changing the extern prototypes to s32, a struct-typed temp_a0 block, temp_t0 as s32, and a (char*) cast on temp_a0. Earlier tries (per prior notes) also failed: sp34 as s32[2], an extra s32 local, moving temp_t0. Next step: test whether the frame grows because of the switch's jump-table temp or a second spill slot, e.g. by moving the arg0 store block (M2C_FIELD writes at 0x0..0x14) after the func_802CF148 call, or by splitting the switch cases into a helper-free form with an explicit default before the case 0x31 block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080065.5780559,
+  "score_before": 21,
+  "score_after": 21
  }
 ]
