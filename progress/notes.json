@@ -15639,15 +15639,6 @@
   "score_after": 12076
  },
  {
-  "function": "func_8028DE50",
-  "text": "Best remains 35 (revision 09d221a02192d4f595b3, void* version). Best-current 45 (revision 5b2baf73acac345ca41e: arg1&0xFF test, copy statements split, no temp_t9): now register-only. Target keeps `lw $at` for first and third copies and $t9 for middle copy; candidate gets t7/t8/t9. Tried: Vec3S struct copy (490, the struct copy emits 3 separate lw/sw into wrong regs); the loop-weight repair family (no change). Next step: try declaring the middle temp as a separate s32 read after the var_a1 advance, or the first copy via a single temp so IDO allocates $at-style scratch; untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796667590.976705,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
- },
- {
   "function": "func_80309F58",
   "text": "Profile probe: this saved C scores 750 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -18583,15 +18574,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e8cfde9a758ba7ddc840bde6012a3ec4229c27215920600c3494b358357b37da"
- },
- {
-  "function": "func_8028DE50",
-  "text": "Not matched; best 35 at rev 5ee38fe30059c9d5de10 (Vec3 struct, per-field copies, var_a1 += 1 before the last copy). Only diff: register choice. Target uses $at for the first and third word copies and $t9 for the middle one; ours uses t8/t9/t0 (or a2/a3 with temps). Also note the arg1 test must be ((arg1 & 0xFFFF) & 0xFF) > 0 to get the andi t7 form (45 vs 55). Tried: temp-based copies (45), shared tmp for a and c (45), local_repairs six families (no change). Next step: try a struct copy that forces $at, e.g. copying the third field through a temporary declared after the second, or a Vec3 whole-struct assignment for the first pair, and check whether IDO chooses $at for values with one-instruction live range.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796683147.608622,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
  },
  {
   "function": "func_8029583C",
@@ -22509,15 +22491,6 @@
   "score_after": 280
  },
  {
-  "function": "func_8028DE50",
-  "text": "Not matched. Saved best 35 (rev 09d221a02192d4f595b3) is still the best. Target keeps a loop-carried preload: `lw $at,0(a1)` before the loop and again in the bnel delay slot, and copies word0 via $at, word1 via $t9, word2 via $at (lw -4(a1) after a1+=0xC). Tried this session: C with a temp_at preload carried through the loop (score 1180: compiler assigns a3/a2/t8 and reorders loads, with the first iteration's copies emitted differently); a void*-based variant with the same preload (1180, same diff). Both tried paths break the register/order pattern worse than the 35 version. Next step: write the loop with the copies in the same statement order as the 35 version but keep the `lw` for word0 as a separate statement inside the body before v1 increment, or try compiler_experiments with the 35 revision plus flag variants on the loop-tail preload.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697009.0753,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
- },
- {
   "function": "func_8029583C",
   "text": "Not matched. Best judged 112 (rev 51c0d21dcec37bf62b82, void *arg2 with var_a2 copy); the saved historical 13 is from the machine draft. Clean C: `arg2 = arg0; if (*(s16*)(arg0+0x80)==1) { func_80287E54(*(s32*)(arg0+0xF0)); if (*(u8*)arg2 != 0) func_80287C54(*(s32*)(arg2+0xF0), 1); }` scores 120. Remaining mismatch is the stack layout: the target spills a0 at 0x18 and a2 at 0x20 (no a1 spill), but every variant spills a1 at 0x1c. Declaring arg1 as void* or s32 or adding (void)arg1 did not remove the a1 spill; a 4-argument prototype scores 230; an extra arg1=arg2 statement 312/700. Next step: find a prototype where the incoming a2 is the spilled parameter and a1 is not declared at all (for example a struct-pointer or differently-typed arg1), or check whether a2 is a real parameter used only as a dead copy target.",
   "by": "api-claude-haiku-5-5-20",
@@ -23478,15 +23451,6 @@
   "created_at": 1796765518.6363242,
   "score_before": 280,
   "score_after": 280
- },
- {
-  "function": "func_8028DE50",
-  "text": "Not matched. Best 35 at rev 09d221a02192d4f595b3; only 7 register differences remain (target: word0 and word2 via $at, word1 via $t9; ours t8/a2/etc). Tried this session: loop-carried preload variable w (score 1180: register binding of arg2 changes, extra loads reorder); declaration-order swaps (no change); preload temp_t9 before loop and at loop end (35, same registers); try_local_repairs scratch_role_reuse, parameter_carriers, dead_copy_source, declaration_order (no improvement). Next step: a source form that makes var_a1 use $a1 for the loop pointer while the first load is an $at-register temp, e.g. a single s32 temp_at declared first with the word0 load at loop tail.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765573.319254,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
  },
  {
   "function": "func_8029583C",
@@ -26978,15 +26942,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e8cfde9a758ba7ddc840bde6012a3ec4229c27215920600c3494b358357b37da"
- },
- {
-  "function": "func_8028DE50",
-  "text": "Best 35 (7 register-only diffs; structure matches). Target uses $at for word0 and word2 copies and $t9 for word1; ours uses t8/t9/a2 or t9/t8. Tried this session, no gain: declaration reorder of temp_t9/var_v0 and var_a1/var_v1 (35), dummy self-assign and pad decl (35), Vec3 struct copy `*(Vec3*)((s8*)var_v1-0xC)=*(Vec3*)var_a1` (35, same regs; a local `Vec3 tmp` copy 35; Vec3* var_a1 typed 1396). Next step: the $at use suggests IDO kept a value live across the loop back-edge; try putting the loads in the order word1, word0, word2 or making var_a1 an s32 with casts, judged with compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796777484.62977,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
  },
  {
   "function": "func_8029583C",
@@ -34804,14 +34759,6 @@
   "score_after": 120
  },
  {
-  "function": "func_8028DE50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping because the session allowance is nearly used. Saved best 35 (rev 09d221a02192d4f595b3). Only 7 register diffs remain: the target uses $at for the word0 and word2 copies and $t9 for word1. Next step: try a Vec3-style struct copy with the temp declared in a different scope, or force the word0 and word2 loads through a shared temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802395.63712,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_8029583C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping because the session allowance is nearly used. Best 120 stays (rev 2a1a86d2bdc97268f8d6). The target spills a0 at 0x18 and a2 at 0x20, with no a1 spill. The current C always spills a1 to 0x1c. Next step: give arg2 its own use before the first call, so IDO homes it at 0x20, e.g. `arg2 = arg0;` then reading arg2 before the jal.",
   "by": "api-claude-haiku-5-5-20",
@@ -35106,15 +35053,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e8cfde9a758ba7ddc840bde6012a3ec4229c27215920600c3494b358357b37da"
- },
- {
-  "function": "func_8028DE50",
-  "text": "Still 35 (rev 09d221a02192d4f595b3). try_local_repairs (6 trials: allocation_schedule_bridge / loop_weight_scope wrappers and var declaration reorders) all 35, no change. Remaining diff: word0 copy uses $at in target (ours t8), word1 uses $t9 in target (ours a2 with word2 in t9/t8 swapped). Looks like IDO scratch-register allocation for a struct-copy temp; the do-while wrappers don't affect it. Next step: try writing the loop as a for-loop over a struct pointer copy (Vec3 *src/dst with `dst[i] = src[i]`) or copy word0 via a separate `s32 w0 = *(s32*)var_a1; ` declared before the loop body, to change which temp is live across the store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803578.591393,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
  },
  {
   "function": "func_8029583C",
@@ -35493,15 +35431,6 @@
   "created_at": 1796804582.215363,
   "score_before": 280,
   "score_after": 280
- },
- {
-  "function": "func_8028DE50",
-  "text": "Still best 35 (rev 09d221a02192d4f595b3). Judged this session: splitting the word0/word1/word2 copies through a new s32 temp_t8 (in several placements/orders of the copies and declarations) gives 35 with the same register swaps: our word0 uses t8 (target $at), word1 uses a2 (target t9). Only 7 register rows differ; no structural diff. Next step: force the target's $at-for-word0/word2 pattern by making word0 and word2 share one temp (e.g. a single s32 reused for word0 and word2 with word1 in a separate temp declared first), so IDO assigns the scratch register; or try declaring temp_t9 before var_v0 with the word1 temp used alone.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804635.806775,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
  },
  {
   "function": "func_8029583C",
@@ -43584,14 +43513,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e8cfde9a758ba7ddc840bde6012a3ec4229c27215920600c3494b358357b37da"
  },
  {
-  "function": "func_8028DE50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; stopping at my context allowance. Saved best 35 (rev 09d221a02192d4f595b3). Residual is scratch-register choice in the 12-byte struct copy (word0 uses $at in the target, word1 uses $t9). Next step: try copying word0 through a temp declared after the loop counter, so IDO assigns it the $at scratch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827736.7531788,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_8029583C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (context allowance reached). Saved best 120 (rev fd271e5c30520dca0ecf, clean form: arg2 = arg0; if (*(s16*)(arg2+0x80)==1) {...}). Target spills a0 to 0x18 and a2 to 0x20 with no a1 spill, so arg1 is unused and arg2 is reassigned from arg0. Next step: declare the function with only arg0 and arg2 as parameters (dropping arg1 entirely) and check whether the a1 spill disappears.",
   "by": "api-claude-haiku-5-5-20",
@@ -46308,14 +46229,6 @@
   "score_after": 120
  },
  {
-  "function": "func_8028DE50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on; released unexamined to stop at session allowance. Previous handoff: best 35 (rev 09d221a02192d4f595b3), residual scratch-register choice in the 12-byte copy (word0 $at vs t8, word1 t9 vs a2).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834162.3408792,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_8029583C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session (context allowance). Best 120 at rev fd271e5c30520dca0ecf / 86439c369297be9a8907 (arg2 = arg0 form). Previous notes: target spills a0 to 0x18 and a2 to 0x20 with no a1 spill, so arg1 looks unused. Next step: declare the function with only arg0 and arg2 used, and check the spill placement.",
   "by": "api-claude-haiku-5-5-20",
@@ -48576,15 +48489,6 @@
   "created_at": 1796838990.954785,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_8028DE50",
-  "text": "Best 35 (rev da4ea394368c0e9cf2f5, with temp_t9 declared after var_v0). Residual is register-only: target copies word0 through $at, then word1 via t9 and word2 via $at again; ours uses t8/a2/t9. Tried this session: reordering the copy statements (one order 1070, one 35). Next step: declare separate temps for each of the three words (w0, w1, w2) before the loop, so IDO allocates them in the order $at/t9/$at, or try a struct-copy of 12 bytes via a local struct.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839004.7042072,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
  },
  {
   "function": "func_8029583C",
@@ -83742,14 +83646,6 @@
   "score_after": 120
  },
  {
-  "function": "func_8028DE50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session allowance nearly used). Best 35 at rev 09d221a02192d4f595b3, residual register-only in the 12-byte copy loop (word0 via $at vs t8, word1 t9 vs a2). Next step: declare separate temps w0,w1,w2 before the loop so IDO allocates $at/t9/$at in the target order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074798.102367,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_8028FA98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session allowance nearly used). Best 55 (register-only, 11 diffs) per prior notes; target computes index t7 = ((v1<<3)-v1)<<2 + v1 then <<1 in one temp and reuses it, candidate uses t8/t9. Next step: write the index expression into a single temp declared before a1 and reuse it for all four loads.",
   "by": "api-claude-haiku-5-5-20",
@@ -88775,15 +88671,6 @@
   "score_after": 120
  },
  {
-  "function": "func_8028DE50",
-  "text": "Tried the suggested separate-temps step (w0,w1,w2 declared before loop, each loaded then stored): score 45, worse than saved 35. Allocation moved to a2/a3/t0 instead of at/t9/at. Saved best 35 unchanged. Next step: keep the saved 35 source, and try w0 declared as the only extra temp with var_a1 advance placed before the w0 load, or try_local_repairs on the 35 revision for scratch_role_reuse.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082624.986903,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
- },
- {
   "function": "func_802AB0D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still 15 this session. Tried: moving the sb of temp_a1+4 before the 0xB8 load, a direct *(u8*) cast for var_v0, and swapping var_s1/var_s0 increments. All stayed at 15, with the only residual the lw 0xB8 landing in $v0 instead of $v1 (plus the dependent lh 0x48). Next step: try a loop rewritten as a while with the vtable pointer declared as a void** local before temp_a1.",
   "by": "api-claude-haiku-5-5-20",
@@ -89301,15 +89188,6 @@
   "created_at": 1797083596.098152,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_8028DE50",
-  "text": "Still 35 at best (rev 09d221a02192d4f595b3); the target is a register-only difference in the 12-byte copy loop. This session I tried: (a) single extra temp w0 reused for word0 and word2 with temp_t9 for word1 (rev d1c620e4f3d4c8d65595): score 45, IDO gives a2/a3/a2 instead of at/t9/at, so worse. (b) separate w0 and w2 temps via compile_variants: compile error since the declarations were in a separate patch. (c) try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source: declined or no applicable repairs. Next step: from rev 09d221a02192d4f595b3, write the loop with three separate temps (w0,w1,w2) all declared before the loop in one compile_and_diff, and check whether IDO assigns at/t9 to the first two; the earlier 45 result used only w0 and temp_t9, so the allocation is sensitive to how many temps there are.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083622.496866,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
  },
  {
   "function": "func_802AB0D4",
@@ -99939,5 +99817,145 @@
   "created_at": 1797195525.409118,
   "score_before": 35,
   "score_after": 35
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "Best remains 35 (revision 09d221a02192d4f595b3, void* version). Best-current 45 (revision 5b2baf73acac345ca41e: arg1&0xFF test, copy statements split, no temp_t9): now register-only. Target keeps `lw $at` for first and third copies and $t9 for middle copy; candidate gets t7/t8/t9. Tried: Vec3S struct copy (490, the struct copy emits 3 separate lw/sw into wrong regs); the loop-weight repair family (no change). Next step: try declaring the middle temp as a separate s32 read after the var_a1 advance, or the first copy via a single temp so IDO allocates $at-style scratch; untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796667590.976705,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "Not matched; best 35 at rev 5ee38fe30059c9d5de10 (Vec3 struct, per-field copies, var_a1 += 1 before the last copy). Only diff: register choice. Target uses $at for the first and third word copies and $t9 for the middle one; ours uses t8/t9/t0 (or a2/a3 with temps). Also note the arg1 test must be ((arg1 & 0xFFFF) & 0xFF) > 0 to get the andi t7 form (45 vs 55). Tried: temp-based copies (45), shared tmp for a and c (45), local_repairs six families (no change). Next step: try a struct copy that forces $at, e.g. copying the third field through a temporary declared after the second, or a Vec3 whole-struct assignment for the first pair, and check whether IDO chooses $at for values with one-instruction live range.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796683147.608622,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "Not matched. Saved best 35 (rev 09d221a02192d4f595b3) is still the best. Target keeps a loop-carried preload: `lw $at,0(a1)` before the loop and again in the bnel delay slot, and copies word0 via $at, word1 via $t9, word2 via $at (lw -4(a1) after a1+=0xC). Tried this session: C with a temp_at preload carried through the loop (score 1180: compiler assigns a3/a2/t8 and reorders loads, with the first iteration's copies emitted differently); a void*-based variant with the same preload (1180, same diff). Both tried paths break the register/order pattern worse than the 35 version. Next step: write the loop with the copies in the same statement order as the 35 version but keep the `lw` for word0 as a separate statement inside the body before v1 increment, or try compiler_experiments with the 35 revision plus flag variants on the loop-tail preload.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697009.0753,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "Not matched. Best 35 at rev 09d221a02192d4f595b3; only 7 register differences remain (target: word0 and word2 via $at, word1 via $t9; ours t8/a2/etc). Tried this session: loop-carried preload variable w (score 1180: register binding of arg2 changes, extra loads reorder); declaration-order swaps (no change); preload temp_t9 before loop and at loop end (35, same registers); try_local_repairs scratch_role_reuse, parameter_carriers, dead_copy_source, declaration_order (no improvement). Next step: a source form that makes var_a1 use $a1 for the loop pointer while the first load is an $at-register temp, e.g. a single s32 temp_at declared first with the word0 load at loop tail.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765573.319254,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "Best 35 (7 register-only diffs; structure matches). Target uses $at for word0 and word2 copies and $t9 for word1; ours uses t8/t9/a2 or t9/t8. Tried this session, no gain: declaration reorder of temp_t9/var_v0 and var_a1/var_v1 (35), dummy self-assign and pad decl (35), Vec3 struct copy `*(Vec3*)((s8*)var_v1-0xC)=*(Vec3*)var_a1` (35, same regs; a local `Vec3 tmp` copy 35; Vec3* var_a1 typed 1396). Next step: the $at use suggests IDO kept a value live across the loop back-edge; try putting the loads in the order word1, word0, word2 or making var_a1 an s32 with casts, judged with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796777484.62977,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping because the session allowance is nearly used. Saved best 35 (rev 09d221a02192d4f595b3). Only 7 register diffs remain: the target uses $at for the word0 and word2 copies and $t9 for word1. Next step: try a Vec3-style struct copy with the temp declared in a different scope, or force the word0 and word2 loads through a shared temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802395.63712,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "Still 35 (rev 09d221a02192d4f595b3). try_local_repairs (6 trials: allocation_schedule_bridge / loop_weight_scope wrappers and var declaration reorders) all 35, no change. Remaining diff: word0 copy uses $at in target (ours t8), word1 uses $t9 in target (ours a2 with word2 in t9/t8 swapped). Looks like IDO scratch-register allocation for a struct-copy temp; the do-while wrappers don't affect it. Next step: try writing the loop as a for-loop over a struct pointer copy (Vec3 *src/dst with `dst[i] = src[i]`) or copy word0 via a separate `s32 w0 = *(s32*)var_a1; ` declared before the loop body, to change which temp is live across the store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803578.591393,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "Still best 35 (rev 09d221a02192d4f595b3). Judged this session: splitting the word0/word1/word2 copies through a new s32 temp_t8 (in several placements/orders of the copies and declarations) gives 35 with the same register swaps: our word0 uses t8 (target $at), word1 uses a2 (target t9). Only 7 register rows differ; no structural diff. Next step: force the target's $at-for-word0/word2 pattern by making word0 and word2 share one temp (e.g. a single s32 reused for word0 and word2 with word1 in a separate temp declared first), so IDO assigns the scratch register; or try declaring temp_t9 before var_v0 with the word1 temp used alone.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804635.806775,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; stopping at my context allowance. Saved best 35 (rev 09d221a02192d4f595b3). Residual is scratch-register choice in the 12-byte struct copy (word0 uses $at in the target, word1 uses $t9). Next step: try copying word0 through a temp declared after the loop counter, so IDO assigns it the $at scratch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827736.7531788,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on; released unexamined to stop at session allowance. Previous handoff: best 35 (rev 09d221a02192d4f595b3), residual scratch-register choice in the 12-byte copy (word0 $at vs t8, word1 t9 vs a2).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834162.3408792,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "Best 35 (rev da4ea394368c0e9cf2f5, with temp_t9 declared after var_v0). Residual is register-only: target copies word0 through $at, then word1 via t9 and word2 via $at again; ours uses t8/a2/t9. Tried this session: reordering the copy statements (one order 1070, one 35). Next step: declare separate temps for each of the three words (w0, w1, w2) before the loop, so IDO allocates them in the order $at/t9/$at, or try a struct-copy of 12 bytes via a local struct.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839004.7042072,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session allowance nearly used). Best 35 at rev 09d221a02192d4f595b3, residual register-only in the 12-byte copy loop (word0 via $at vs t8, word1 t9 vs a2). Next step: declare separate temps w0,w1,w2 before the loop so IDO allocates $at/t9/$at in the target order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074798.102367,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "Tried the suggested separate-temps step (w0,w1,w2 declared before loop, each loaded then stored): score 45, worse than saved 35. Allocation moved to a2/a3/t0 instead of at/t9/at. Saved best 35 unchanged. Next step: keep the saved 35 source, and try w0 declared as the only extra temp with var_a1 advance placed before the w0 load, or try_local_repairs on the 35 revision for scratch_role_reuse.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082624.986903,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "Still 35 at best (rev 09d221a02192d4f595b3); the target is a register-only difference in the 12-byte copy loop. This session I tried: (a) single extra temp w0 reused for word0 and word2 with temp_t9 for word1 (rev d1c620e4f3d4c8d65595): score 45, IDO gives a2/a3/a2 instead of at/t9/at, so worse. (b) separate w0 and w2 temps via compile_variants: compile error since the declarations were in a separate patch. (c) try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source: declined or no applicable repairs. Next step: from rev 09d221a02192d4f595b3, write the loop with three separate temps (w0,w1,w2) all declared before the loop in one compile_and_diff, and check whether IDO assigns at/t9 to the first two; the earlier 45 result used only w0 and temp_t9, so the allocation is sensitive to how many temps there are.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083622.496866,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "Structural match found (score 55, revision 14af588e0a462991e68d): typedef struct {s32 a,b,c;} Vec3; the loop does `i++; d++; *(d-1) = *s; s++;` with d = (Vec3*)(arg0+0x138) and loop `while (i < arg0[0x1B5])`. Only register differences remain: target uses $at for the struct copy's first/last word and $t9 for the middle word, $t7 for andi (`andi $t7,$a1,0xff; blez $t7`), and lbu into $t0. Explicit per-field copy with s32 tmp gave 55 too. Saved best 35 (s32 locals) is still better. Next step: try_local_repairs(compare=true) on revision 14af588e0a462991e68d, or try declaring `s32 t` used for the andi (arg1 & 0xFF) so it lands in $t7.",
+  "by": "claude-haiku-60",
+  "created_at": 1797185577.518545,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
+ },
+ {
+  "function": "func_8028DE50",
+  "text": "Still best 35 (saved). This claim: 4 compiles. Index copy form 45; Vec3 struct copy 55; loop bound via temp n 55 (no effect). Residual is pure register allocation: target loads the copy words through $at/$t9 and the bound through $t0; ours uses $t7/$t8/$t9/$a2. Untested next step: try_local_repairs on candidate 534619f48a671d4d8a62 with the register rows, or declare the copy temps as one `s32 w` and two `s32` in a different order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797195700.622475,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
  }
 ]
