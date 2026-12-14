@@ -36,17 +36,9 @@ void func_80222818(s32 arg0_in)
   p80273B90 = gDisplayListPtr;
   temp_v1 = p80273B90;
   gDisplayListPtr = ((unsigned char *) temp_v1) + 8;
-  *((s32 *) (((char *) temp_v1) + 0)) = 0xB900031D;
   goto dummy_label_133526;
   dummy_label_133526:
-  ;
-
-  ;
-  ;
-  ;
-  ;
-  ;
-  *((s32 *) (((char *) temp_v1) + 4)) = 0x0C182048;
+  *((s32 *) (((char *) temp_v1) + 0)) = 0xB900031D; *((s32 *) (((char *) temp_v1) + 4)) = 0x0C182048;
   p80273B90 = gDisplayListPtr;
   temp_v1_4 = p80273B90;
   gDisplayListPtr = ((unsigned char *) temp_v1_4) + 8;

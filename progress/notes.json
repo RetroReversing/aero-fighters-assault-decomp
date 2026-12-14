@@ -4036,22 +4036,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4d0ba94784a4e756018cf7d92ad3408cd7cdf3f934d747b628a261655241c3a0"
  },
  {
-  "function": "func_80222818",
-  "text": "Small-model attempt at func_80222818: 12 tries.\n  best 80 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 80 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 80 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 500 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 6265 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 tries from the saved C (80). Clean rewrite from asm: 215. Every change to the saved C was worse: splitting/reordering the path B stores (110, 760), u8/s32 temp types (no change), swapping temp declarations (no change), dropping __base_D_8024E85C (80 -> 150 once flattened the if(1)), one-line path A stores (130), a shared temp (195). Remaining diff: register v0 vs v1 for the temp in both halves, and path B lui/ori constant order (target: lui t4=0xB900 first, ori t5 (0x2048) before ori t4).",
-  "by": "manual-dd1ecd44e4354996",
-  "created_at": 1796593141.2463481,
-  "score_before": 80,
-  "score_after": 80
- },
- {
-  "function": "func_80222818",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80222818: 12 tries.\n  best 80 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 80 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 80 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 500 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 6265 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 tries from the saved C (80). Clean rewrite from asm: 215. Every change to the saved C was worse: splitting/reordering the path B stores (110, 760), u8/s32 temp types (no change), swapping temp declarations (no change), dropping __base_D_8024E85C (80 -> 150 once flattened the if(1)), one-line path A stores (130), a shared temp (195). Remaining diff: register v0 vs v1 for the temp in both halves, and path B lui/ori constant order (target: lui t4=0xB900 first, ori t5 (0x2048) before ori t4).",
-  "by": "manual-dd1ecd44e4354996",
-  "created_at": 1796593141.265914,
-  "score_before": 80,
-  "score_after": 80
- },
- {
   "function": "func_80300320",
   "text": "Best candidate 41e6770dd48abcacea6a scores 90 (saved). Structure matches: loop of 16 calls to func_8022AA60(f32) storing to D_80348250[i] (s16 i, sll/sra truncation), f32 accumulator starting 0.0f, += D_80344E30, then 1.0f stored at D_80348250+0x40 (must write `(s8*)D_80348250 + 0x40`; `base[16]` folds to a different symbol D_80348290). Remaining diff: target does `lui $s1,%hi(D_80348250)` BEFORE `lui $at,%hi(D_80344E30)`; ours schedules lui $at first. Also sll/sra of i uses t8 in target but s0 in ours. Tried without gain: swapping base/var/temp assignment order, `i = i + 1`, `i++`, base initializer, moving var_fs0 += after i+=1 (all 90 or worse). Next step: try declaring `base` as a separate local assigned from D_80348250 with fs1 loaded after the loop-start (e.g. temp_fs1 declared after the do-loop start), or try an s32 loop index with explicit (s16) cast.",
   "by": "api-claude-haiku-5-5-20",
@@ -15919,15 +15903,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
  },
  {
-  "function": "func_80222818",
-  "text": "Display-list writer (Gfx words via D_80273B90 pointer bump, 0xB900031D/0x0C182078 etc). Best kept score 20 from earlier agent (saved_best). My rewrites: direct D_80273B90 form scores 215 (rev d93b9c1a4bc0e260942f / 30e19f5be2dab0de60bb). Target keeps &D_80273B90 in $a1 (lui a1 twice + addiu a1,%lo) and reloads lw v1,0(a1) for both blocks, with lui $t7/$t8 constants computed before the addiu t6 bump; using a void **pp pointer variable hoisted before the if gave 3010, inside-branch gave 215, locals w0/w1 gave 2880. Next step: try to make the address held in a register explicitly (e.g. `Gfx *volatile`-free form: `t = (s32*)&D_80273B90;` then `*(void**)t`), or put constants w0/w1 declared before the pointer load in the 215 version so lui t7/t8 precede the bump; the 20-score saved version is the one to start from.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796669394.0040681,
-  "score_before": 80,
-  "score_after": 80,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
- },
- {
   "function": "func_8023169C",
   "text": "Init function: osCreatePiManager/osCreateMesgQueue/osCreateThread/osStartThread/func_80230FF8/osCreateThread/osSetThreadPri then infinite loop, followed by an epilogue in the original. Body calls now match in order and args (osCreateMesgQueue has 3rd arg 1 = a2; osCreateThread(D_80280EB8,0,&func_80231584,0,D_8027AB60,0xFA) with stack args; second thread takes arg0 via 0x20(sp) as a3). Best candidate rev 7b6e91b34aa2f7ec10b4 scores 700 (saved best 140 from earlier agent). Remaining diff is only 7 extra nops after the loop's `b .Ldc` (target has b; nop; lw ra...). Variants tried without change: `while(1){}; return;`, `while(1){;}`, `do{}while(1)`, `loop_3: goto loop_3;`. Next step: check the tail \u2014 e.g. the unreachable epilogue may need a statement after the loop or the body rearranged so the loop is not an empty block; compare with the saved 140 variant (m2c goto form) which may have fewer nops.",
   "by": "api-claude-haiku-5-5-20",
@@ -19662,14 +19637,6 @@
   "score_after": 1135
  },
  {
-  "function": "func_80222818",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked (session context budget nearly used). Keep saved best (score 20). Next step: per the handoff, keep &D_80273B90 in a register across both display-list blocks (lw v1,0(a1) reloads) and compute the lui constants before the addiu bump; declare D_8024E85C as s8, D_80273B90 as void *, D_80274348 as s32 with real externs before judging.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689643.525604,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "__osBlockSum",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best saved 241 under its own profile; the handoff reports 181 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Next step: try_compiler with that compiler on the saved C first, then fix frame placement (sp38 at 0x38, spill at 0x58) and the andi/lhu register choice.",
   "by": "api-claude-haiku-5-5-20",
@@ -23315,14 +23282,6 @@
   "score_after": 1135
  },
  {
-  "function": "func_80222818",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity reached. Saved best is score 20 (the earlier agent's work); the draft fails to compile because D_80274348, D_80273B90 and D_8024E85C are undeclared. Next step: declare them as extern s32, extern void *, extern s8, then keep &D_80273B90 in a register across both display-list blocks as the handoff describes, computing the lui constants before the addiu bump.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697834.6417,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "__osBlockSum",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 180 (96.8%), up from 240 under its own profile. Remaining diff: the target puts `lw $v0,0x58($sp)` before the loop-exit branch and `bne $s0,$s5` offset differs (bytes 1615ffea vs ffeb); also the andi/move $a2 order. Next step: restructure the loop tail so the return value of func_802456A0 is reloaded from the stack before the branch, and check the move of $a2 to the andi result.",
   "by": "api-claude-haiku-5-5-20",
@@ -24278,14 +24237,6 @@
   "created_at": 1796766599.7605388,
   "score_before": 1135,
   "score_after": 1135
- },
- {
-  "function": "func_80222818",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited draft fails to compile: D_80274348 (s32), D_80273B90 (void *), D_8024E85C (s8) undeclared; the extern declarations are already at the top of the candidate. Next step: compile the candidate as-is with those externs, then keep &D_80273B90 in a register across both display-list blocks.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766604.097585,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "__osBlockSum",
@@ -28310,15 +28261,6 @@
   "score_before": 3125,
   "score_after": 860,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
- },
- {
-  "function": "func_80222818",
-  "text": "Display-list builder (writes two 8-byte gfx commands via D_80273B90 pointer bump, then sets D_8024E85C (s8) and D_80274348 bits). Plain C version of the structure in revision 3c782944e16ddd92401a scores 215 (dl=(s32*)D_80273B90; D_80273B90=dl+8; dl[0]=0xB900031D; dl[1]=0x0C182078; ... arg0 branch returns early; else branch with 0x0C182048 and 0xB6000000 / D_8024E85C=0 / D_80274348 &= 0xFFDFFFFF). Remaining diff: target computes &D_80273B90 once into a1 (lui+addiu) and reuses it for both lw and sw; IDO here puts the address in v1 and loads the pointer into v0. Tried: swapping the dl[0]/dl[1] store order (235, lui order flips); pointer-to-pointer `void **pdl=&D_80273B90` version (2880, if-structure broke). Next step: keep 3c78 structure, write the address once as `void **pp = &D_80273B90;` only inside each block (not hoisted to function top) and use *pp for both load and store, then judge; or try the constant lui order by swapping just the two constant assignments into local temps declared in the order t7 (0xB900031D) then t8 (0x0C182078).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796781151.5032692,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
  },
  {
   "function": "__osBlockSum",
@@ -36873,15 +36815,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
  },
  {
-  "function": "func_80222818",
-  "text": "Not matched. Target: beqz a0 with delay slot `lui a1,%hi(D_80273B90)` shared by both branches; the else path enters at `addiu a1,a1,%lo` (.L8022288C), the if path repeats lui/addiu, and every D_80273B90 access is `lw v1,(a1)` / `sw t?,(a1)` through that one register (IDO keeps &D_80273B90 in a1). Clean if/else C (structure: dl=*pdl; *pdl=dl+2; dl[0]=0xB900031D; dl[1]=0x0C182078/0C182048; second block dl[1]=1, dl[0]=0xB7000000 / 0xB6000000; D_8024E85C=1/0; D_80274348 |= 0x200000 / &= 0xFFDFFFFF) scores 235 at rev 37710e6e0a61813835e0: only regalloc/operand order left. Using `void **pdl = &D_80273B90` gives an address that IDO folds into lw %lo(D_80273B90)($v0) (score 3040), and a hoisted-pdl if/else restructure scores 5080. Saved best 20 (rev 79dc4a087e3a06f81f0e) is messy with dummy labels. Next step: keep the 37710 structure (early-return if branch) and force the common address via a pdl declared before the branch but used only through `*pdl` in both paths, perhaps with the else path as the fall-through of the if, to get lui a1 in the beqz delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806677.649853,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
- },
- {
   "function": "__osBlockSum",
   "text": "[Released without compiling it once; notes not checked by a compile.] Checked under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the saved C scores 180 (96.8%). Remaining diff is only in the error path of the loop: target does `sb $zero,0x65($s3); sw $v0,0x58($sp); jal func_802456A0; move $a0,$s3; lw $v0,0x58($sp); b .Lc4; lw $ra,0x2c($sp)` (a separate .Lc4 epilogue), ours branches to .Lbc, so the bne (bytes 1615ffea vs ffeb) is one word off. Tried: (a) separating the error break and doing the final clear/return after the loop (score 1459, stack frame grows to 0x68 and wrong layout); (b) ido-5.3 with statement variants of the error branch (score 230, regalloc swap of s2/s3). Next step: keep the 180 source and try a version that returns the stored temp via a separate tail, e.g. `return temp` in a different scope, to get the .Lc4 tail duplication.",
   "by": "api-claude-haiku-5-5-20",
@@ -37327,14 +37260,6 @@
   "created_at": 1796807582.938169,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_80222818",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); claimed and released with no change. Saved best 20 (rev 79dc4a087e3a06f81f0e) is the current state. Structure is a display-list builder; the earlier handoff notes that a plain C version scored 215. Next step: keep one shared &D_80273B90 base register (a1) across both branches, as the handoff describes, and write the else path to enter after the lui/addiu.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807588.066984,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_80315224",
@@ -44947,15 +44872,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
  },
  {
-  "function": "func_80222818",
-  "text": "Still unmatched at saved best 20 (rev 79dc4a087e3a06f81f0e). Only remaining diff: in the else path the target emits lui t4(0xB900031D), lui t5(0x0C182048), then ori t5 before ori t4 (addiu t3/sw t3 dl-advance in between); candidate emits ori t4 first. Tried this session: clean if/else C (score 215, worse: a1 register and ori order differ); try_local_repairs families (literal temp 1030, arg reparam 100, unused param 180, dummy-label expansion 740, deref member 20 no change); swapping the two else-path stores (695/810, worse). Next step: the else path needs the 0x0C182048 constant materialised before 0xB900031D's ori; try a version where the else-path's first store uses a local u32 holding 0x0C182048 declared before the dl advance, or try compile_patch on the store at line \"*((s32 *) (((char *) temp_v1_4) + 4)) = 1;\" region.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828835.068751,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
- },
- {
   "function": "__osBlockSum",
   "text": "Still 240 (rev 11af8c546dcb618dccae, ido-7.1). Target error path keeps temp in 0x58($sp) across func_802456A0 and jumps to a separate .Lc4 epilogue (b .Lc4; lw ra,0x2c); ours jumps to .Lb8 and reloads. Tried this session (no change, all 240): return temp+0 in error path; u16 cast on the *arg2 accumulate; final call stored in temp then returned. Next step: try restructuring the success-tail as its own 'return' via a shared temp so the epilogue split is generated, or try ido-5.3 (score 180 under that profile per prior notes) via try_compiler.",
   "by": "api-claude-haiku-5-5-20",
@@ -47721,14 +47637,6 @@
   "score_after": 855
  },
  {
-  "function": "func_80222818",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 20 at rev 79dc4a087e3a06f81f0e stands. Only remaining diff: in the else path the target builds lui t4 (0xB900031D) and lui t5 (0x0C182048) with ori t5 before ori t4, and the addiu/sw dl-advance sits between them; the candidate emits ori t4 first. Next step: from the saved revision, write the 0x0C182048 store and the 0xB900031D store as separate statements in the order the target uses, keeping one shared &D_80273B90 base.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835414.458878,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "__osBlockSum",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 240 at rev 11af8c546dcb618dccae (ido-7.1); the same C scores 180 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Next step: check that profile with try_compiler, then tune the error path so the temp stays in 0x58($sp) across func_802456A0 and the epilogue is a separate .Lc4 block.",
   "by": "api-claude-haiku-5-5-20",
@@ -49983,14 +49891,6 @@
   "created_at": 1796839930.487613,
   "score_before": 855,
   "score_after": 855
- },
- {
-  "function": "func_80222818",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); saved best 20 at rev 79dc4a087e3a06f81f0e stands. Only remaining diff per prior handoff: in the else path the target emits lui t4 (0xB900031D), lui t5 (0x0C182048), ori t5 before ori t4, with the addiu/sw dl-advance between them; candidate emits ori t4 first. Next step: from the saved revision, split the else-path stores into two separate statements so the 0x0C182048 store is emitted before the 0xB900031D ori, and try try_local_repairs(literal temp families).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839935.489065,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "__osBlockSum",
@@ -70124,15 +70024,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:050934b50d89e3a7ca5cdc4639bd6359666ca25f17a12b8c12c5f7accdad74fd"
  },
  {
-  "function": "func_80222818",
-  "text": "Clean rewrite (no dummy labels) scores 345 at rev 829e41f8589a52b87ab6: `u32 *dl; if (arg0 != 0) { dl = gDisplayListPtr; gDisplayListPtr = (u8*)dl+8; dl[0]=0xB900031D; dl[1]=0x0C182078; dl = gDisplayListPtr; gDisplayListPtr = (u8*)dl+8; dl[1]=1; dl[0]=0xB7000000; D_8024E85C=1; gDisplayStateFlags |= 0x200000; } else {...0x0C182048, dl[0]=0xB6000000, D_8024E85C=0, gDisplayStateFlags &= 0xFFDFFFFF}`. Remaining: target keeps &gDisplayListPtr in $a1 (lui/addiu a1, then lw v1,(a1); sw t6,(a1)); ours uses v1/v0. Using a `void **pp=&gDisplayListPtr` version scored 2605 (compiler hoisted differently). Swapping the dl[0]/dl[1] store order scored 440 (wrong lui order: target does lui t7=0xB900 first, t8=0xC18 second, so keep dl[0] stored first with t7 for B900031D but ori order must be t8 first). Next step: from 345 keep the original store order and try declaring `u32 *dl` after a `void **pp` only in the else branch, or test `dl[0]` as `*(u32*)` with an explicit `s32 *` cast.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797001782.595559,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
- },
- {
   "function": "__osPackReadData",
   "text": "Saved best stays 3036 (rev 37986937f6861e1be685 / original decl order). This session: -O1 try gives 5393 (confirmed). Stack layout findings at -O2: target has i at sp+0, pattern at sp+4..0xB, slot at sp+0xC, frame 0x10, temp in a register. Declaration order (i,pattern,slot) gives slot 8, pattern 0xC, i 0x14, frame 0x18. Order (slot,pattern,i) gives i 8, slot 0x14, pattern 0xC (3036, no change). Removing temp (i = i+1 in both loops) scores 5145 (worse). Next step: the target's first loop starts with `lui/addiu t6` then `sw t6,0xc(sp)` i.e. slot is stored to the stack before the zeroing loop; try making the slot a volatile local initialised once with its own declaration and make i a plain non-volatile counter with the pattern declared as a separate struct local after the loop, to get the 0x10 frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -70631,15 +70522,6 @@
   "score_before": 2036,
   "score_after": 2036,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b36f8fe32ac637f57611860f1bb2a86299d084b2888a7b9365f70f0eddbff87e"
- },
- {
-  "function": "func_80222818",
-  "text": "Clean if/else rewrite (dl = gDisplayListPtr; gDisplayListPtr = dl+8; dl[0]/dl[1] stores, both branches) scores 345 at 695f163432f6a6110323. Target keeps &gDisplayListPtr in a1 across both blocks (lui a1; addiu a1; lw v1,(a1); sw t6,(a1)) and the 0x0C182078 constant pair is loaded first (lui t8). Ours uses v0/v1 with a rematerialized lui each time. Tried: swapping dl[0]/dl[1] (365), a void **pp = &gDisplayListPtr pointer (2605, worse), try_local_repairs on 365 (no gain; the fence, literal spill and unused-parameter families were worse). Saved best remains 20 at 79dc4a087e3a06f81f0e. Next step: keep the address in a single pointer-to-global variable that IDO places in a1 (e.g. declare the address as a local before the if and use it in both branches), or reproduce the stored-constant order with separate 0xB900031D/0x0C182078 temporaries declared before the branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797006897.614214,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
  },
  {
   "function": "__osPackReadData",
@@ -73706,15 +73588,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b36f8fe32ac637f57611860f1bb2a86299d084b2888a7b9365f70f0eddbff87e"
  },
  {
-  "function": "func_80222818",
-  "text": "Tried clean if/else rewrite (dl = gDisplayListPtr; gDisplayListPtr = dl+8; dl[0]/dl[1] stores; D_8024E85C; gDisplayStateFlags) at rev b7cd7b9b5f26b314a61d: score 740. Residual: target keeps &gDisplayListPtr in $a1 (lui a1 / addiu a1 reused for load and store), the 0xB900031D/0x0C182078 constant pair is loaded with ori $t8 first, and the second block's 1 goes to $a2 not $t0. Saved best stays 20 (rev 80ede6739558b8100933). Next step: keep the pointer address in one local (e.g. u32 **pp = &gDisplayListPtr style) so both loads/stores share $a1, then fix constant load order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797015120.849005,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
- },
- {
   "function": "__osPackReadData",
   "text": "Compiled the saved -O2 best this session (rev fcded4312353023e221e): score 3036, unchanged. Frame/stack layout differs (target: frame 0x10, i at sp+0, pattern sp+4, slot sp+0xC; ours frame 0x18). Not worked further because of session effort. Next step: per the handoff, build a fresh draft at -O1 with try_compiler(compiler=\"ido-7.1\", flags=\"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\"); neighbours use -O1 and a plain -O1 try was previously 5393, so tune the C from there.",
   "by": "api-claude-haiku-5-5-20",
@@ -74016,14 +73889,6 @@
   "created_at": 1797016067.823861,
   "score_before": 2036,
   "score_after": 2036
- },
- {
-  "function": "func_80222818",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Inherited best 20 at 80ede6739558b8100933; the clean if/else rewrite scores 345 (695f163432f6a6110323), not better. Next step: keep &gGameDisplayListPtr in a1 across both blocks (lui a1 once, addiu a1, lw/sw through a1), load the 0x0C182078 constant pair first (lui t8), and make the second block's 1 come from $a2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016075.0554419,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_802CA0CC",
@@ -77459,14 +77324,6 @@
   "score_after": 2036
  },
  {
-  "function": "func_80222818",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, released without compiling. Saved best 20 (rev 80ede6739558b8100933) stands; the clean if/else rewrite scores 345-740. Residual per the previous handoff: keep &gDisplayListPtr in $a1 across both blocks (lui a1 once, reuse for load and store), load the 0xB900031D/0x0C182078 constant pair first, and get the second block's `1` into $a2 not $t0. Next step: from saved best, hoist `s32 *dl = (s32 *)gDisplayListPtr` shape so the address is computed once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797029592.269932,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "__osPackReadData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the suggested -O1 profile with the candidate C via try_compiler: score 5393 (worse than the saved -O2 best 3036). Target frame is 0x10 (i at sp+0, pattern/slot around sp+4..0xC); the -O1 build uses 0x18 with the pattern as a byte array at sp+0xC. Neither profile matches. Next step: at -O2 (saved best rev fcded4312353023e221e), make the pattern a local u32 pair (two u32 stores instead of byte stores) so the frame shrinks to 0x10 and the sb/sw sequence matches the target's, then check the stack offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -79983,15 +79840,6 @@
   "score_after": 2036
  },
  {
-  "function": "func_80222818",
-  "text": "Saved best stays 20 (rev 80ede6739558b8100933, weird dummy-label shape). Clean rewrites with s32 *dl and gDisplayListPtr assigned directly: 215 (dl[0] stored first, ac23c14039d05b7f5cf8), 255 (dl[1] stored first, 6b61d1b7f5723d87826f), 2880 with a void **pp alias (pp = &gDisplayListPtr; breaks the else-branch and CSE shape). Target loads the pointer once into a1 via a duplicated lui a1 + addiu a1, then lw/sw through a1 offset 0; compiler instead reloads through v1/v0. Constant order: target loads 0xB900031D into t7 first, but the stores go dl[0] then dl[1]; the source order that gives t7=0xB900031D first was not found. Next step: keep &gDisplayListPtr in $a1 across both blocks (lui a1 once, addiu a1, lw/sw via a1), and write the two 0x0C18xxxx/0xB900xxxx constants in the order that yields lui t7,0xB900 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035146.006667,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
- },
- {
   "function": "__osPackReadData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved -O2 best 3036 (rev fcded4312353023e221e) stands; -O1 try gave 5393 for the -O2 C. Neighbours suggest -O1 profile; next step: write a fresh C from the target at -O1 (try_compiler with -O1 flags), then judge frame size first (target frame 0x10, i at sp+0, pattern at sp+4, slot at sp+0xC).",
   "by": "api-claude-haiku-5-5-20",
@@ -80538,14 +80386,6 @@
   "created_at": 1797036302.946679,
   "score_before": 2036,
   "score_after": 2036
- },
- {
-  "function": "func_80222818",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Saved best 20 at rev 80ede6739558b8100933 stands; clean if/else rewrites score 215-2880. Next step: keep &gDisplayListPtr in one register across both blocks (lui once, reuse for load and store) and load the 0xB900031D/0x0C182078 constants in the target order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036310.183218,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "__osPackReadData",
@@ -85550,14 +85390,6 @@
   "created_at": 1797075547.177324,
   "score_before": 855,
   "score_after": 855
- },
- {
-  "function": "func_80222818",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget used. Saved best 20 (rev 80ede6739558b8100933) stands; clean rewrites score 215-2880. Next step: keep &gDisplayListPtr in one register across both blocks (single lui, reused for load and store) and place the 0xB900031D/0x0C182078 stores in the target order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075551.029126,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "__osBlockSum",
@@ -90654,14 +90486,6 @@
   "score_after": 855
  },
  {
-  "function": "func_80222818",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best stays 20 at rev 80ede6739558b8100933; clean if/else rewrites score 215-2880. Next step: keep &gDisplayListPtr in one register across both blocks (lui once, reuse for load and store) and load the 0xB900031D/0x0C182078 constants in the target order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083221.3998249,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "__osBlockSum",
   "text": "Not matched. Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul is 180 (the source in the claim brief, with `do { } while (0);` line and `func_802456A0(arg0); return temp;` in the error path). Its remaining diffs: (1) target computes `move $a2,$t7` AFTER the lw a0/a1 loads, ours before; (2) target loop bne is 2 words longer (bytes 1615ffea vs ours ffeb/ffec), i.e. one extra instruction in loop body; (3) early-exit path in target is `sw v0,0x58(sp); jal 802456A0; move a0,s3; lw v0,0x58(sp); b .Lc4; lw ra` (ours ends `b .Lbc`). Judged worse: dropping the do-while line (280 own profile / 310 ido-5.3); `return func_802456A0(arg0)` in error path (260); `(u16)((arg1*8)+i)` instead of `& 0xFFFF` (230, regalloc swaps s2/s3). Next step: keep the 180 source and try reshaping the error path so temp is spilled across the func_802456A0 call and reloaded, e.g. `temp = func_80245710(...); if (temp != 0) { ...; func_802456A0(arg0); return temp; }` with the andi result stored in a separate u16/s32 local before the call so the move a2,t7 is scheduled after the lw loads.",
   "by": "api-claude-haiku-5-5-20",
@@ -91220,15 +91044,6 @@
   "score_before": 855,
   "score_after": 710,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
- },
- {
-  "function": "func_80222818",
-  "text": "Saved best 20 at rev 80ede6739558b8100933 (restore with get_candidate saved_best). Only remaining diff: the two constant stores' values. Target computes lui $t5,0xc18 (for 0x0C182048) before the addiu/sw of gDisplayListPtr, then ori $t5 0x2048, then ori $t4 0x31d after the gDisplayListPtr store. Tried this session: local repairs (variant 6 -> 40, variant 1 -> 430, variants 2-4 -> 20, variant 5 -> 3275); moving the +4 store (0x0C182048) before the +0 store in the else branch -> 565 (worse). Next step: from saved best, make the else branch compute the 0x0C182048 value into a local (s32 c = 0x0C182048;) declared before the gDisplayListPtr update, so the lui is hoisted above the addiu.\nmoving the +4 0x0C182048 store before the +0 0xB900031D store in else branch\nscore 565 (worse); lui hoisting still wrong",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084184.984881,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
  },
  {
   "function": "__osBlockSum",
@@ -99755,5 +99570,208 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
+ },
+ {
+  "function": "func_80222818",
+  "text": "Small-model attempt at func_80222818: 12 tries.\n  best 80 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 80 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 80 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 500 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 6265 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 tries from the saved C (80). Clean rewrite from asm: 215. Every change to the saved C was worse: splitting/reordering the path B stores (110, 760), u8/s32 temp types (no change), swapping temp declarations (no change), dropping __base_D_8024E85C (80 -> 150 once flattened the if(1)), one-line path A stores (130), a shared temp (195). Remaining diff: register v0 vs v1 for the temp in both halves, and path B lui/ori constant order (target: lui t4=0xB900 first, ori t5 (0x2048) before ori t4).",
+  "by": "manual-dd1ecd44e4354996",
+  "created_at": 1796593141.2463481,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_80222818",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80222818: 12 tries.\n  best 80 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 80 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 80 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 500 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 6265 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 tries from the saved C (80). Clean rewrite from asm: 215. Every change to the saved C was worse: splitting/reordering the path B stores (110, 760), u8/s32 temp types (no change), swapping temp declarations (no change), dropping __base_D_8024E85C (80 -> 150 once flattened the if(1)), one-line path A stores (130), a shared temp (195). Remaining diff: register v0 vs v1 for the temp in both halves, and path B lui/ori constant order (target: lui t4=0xB900 first, ori t5 (0x2048) before ori t4).",
+  "by": "manual-dd1ecd44e4354996",
+  "created_at": 1796593141.265914,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_80222818",
+  "text": "Display-list writer (Gfx words via D_80273B90 pointer bump, 0xB900031D/0x0C182078 etc). Best kept score 20 from earlier agent (saved_best). My rewrites: direct D_80273B90 form scores 215 (rev d93b9c1a4bc0e260942f / 30e19f5be2dab0de60bb). Target keeps &D_80273B90 in $a1 (lui a1 twice + addiu a1,%lo) and reloads lw v1,0(a1) for both blocks, with lui $t7/$t8 constants computed before the addiu t6 bump; using a void **pp pointer variable hoisted before the if gave 3010, inside-branch gave 215, locals w0/w1 gave 2880. Next step: try to make the address held in a register explicitly (e.g. `Gfx *volatile`-free form: `t = (s32*)&D_80273B90;` then `*(void**)t`), or put constants w0/w1 declared before the pointer load in the 215 version so lui t7/t8 precede the bump; the 20-score saved version is the one to start from.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796669394.0040681,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
+ },
+ {
+  "function": "func_80222818",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked (session context budget nearly used). Keep saved best (score 20). Next step: per the handoff, keep &D_80273B90 in a register across both display-list blocks (lw v1,0(a1) reloads) and compute the lui constants before the addiu bump; declare D_8024E85C as s8, D_80273B90 as void *, D_80274348 as s32 with real externs before judging.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689643.525604,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80222818",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity reached. Saved best is score 20 (the earlier agent's work); the draft fails to compile because D_80274348, D_80273B90 and D_8024E85C are undeclared. Next step: declare them as extern s32, extern void *, extern s8, then keep &D_80273B90 in a register across both display-list blocks as the handoff describes, computing the lui constants before the addiu bump.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697834.6417,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80222818",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited draft fails to compile: D_80274348 (s32), D_80273B90 (void *), D_8024E85C (s8) undeclared; the extern declarations are already at the top of the candidate. Next step: compile the candidate as-is with those externs, then keep &D_80273B90 in a register across both display-list blocks.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766604.097585,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80222818",
+  "text": "Display-list builder (writes two 8-byte gfx commands via D_80273B90 pointer bump, then sets D_8024E85C (s8) and D_80274348 bits). Plain C version of the structure in revision 3c782944e16ddd92401a scores 215 (dl=(s32*)D_80273B90; D_80273B90=dl+8; dl[0]=0xB900031D; dl[1]=0x0C182078; ... arg0 branch returns early; else branch with 0x0C182048 and 0xB6000000 / D_8024E85C=0 / D_80274348 &= 0xFFDFFFFF). Remaining diff: target computes &D_80273B90 once into a1 (lui+addiu) and reuses it for both lw and sw; IDO here puts the address in v1 and loads the pointer into v0. Tried: swapping the dl[0]/dl[1] store order (235, lui order flips); pointer-to-pointer `void **pdl=&D_80273B90` version (2880, if-structure broke). Next step: keep 3c78 structure, write the address once as `void **pp = &D_80273B90;` only inside each block (not hoisted to function top) and use *pp for both load and store, then judge; or try the constant lui order by swapping just the two constant assignments into local temps declared in the order t7 (0xB900031D) then t8 (0x0C182078).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796781151.5032692,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
+ },
+ {
+  "function": "func_80222818",
+  "text": "Not matched. Target: beqz a0 with delay slot `lui a1,%hi(D_80273B90)` shared by both branches; the else path enters at `addiu a1,a1,%lo` (.L8022288C), the if path repeats lui/addiu, and every D_80273B90 access is `lw v1,(a1)` / `sw t?,(a1)` through that one register (IDO keeps &D_80273B90 in a1). Clean if/else C (structure: dl=*pdl; *pdl=dl+2; dl[0]=0xB900031D; dl[1]=0x0C182078/0C182048; second block dl[1]=1, dl[0]=0xB7000000 / 0xB6000000; D_8024E85C=1/0; D_80274348 |= 0x200000 / &= 0xFFDFFFFF) scores 235 at rev 37710e6e0a61813835e0: only regalloc/operand order left. Using `void **pdl = &D_80273B90` gives an address that IDO folds into lw %lo(D_80273B90)($v0) (score 3040), and a hoisted-pdl if/else restructure scores 5080. Saved best 20 (rev 79dc4a087e3a06f81f0e) is messy with dummy labels. Next step: keep the 37710 structure (early-return if branch) and force the common address via a pdl declared before the branch but used only through `*pdl` in both paths, perhaps with the else path as the fall-through of the if, to get lui a1 in the beqz delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806677.649853,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
+ },
+ {
+  "function": "func_80222818",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); claimed and released with no change. Saved best 20 (rev 79dc4a087e3a06f81f0e) is the current state. Structure is a display-list builder; the earlier handoff notes that a plain C version scored 215. Next step: keep one shared &D_80273B90 base register (a1) across both branches, as the handoff describes, and write the else path to enter after the lui/addiu.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807588.066984,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80222818",
+  "text": "Still unmatched at saved best 20 (rev 79dc4a087e3a06f81f0e). Only remaining diff: in the else path the target emits lui t4(0xB900031D), lui t5(0x0C182048), then ori t5 before ori t4 (addiu t3/sw t3 dl-advance in between); candidate emits ori t4 first. Tried this session: clean if/else C (score 215, worse: a1 register and ori order differ); try_local_repairs families (literal temp 1030, arg reparam 100, unused param 180, dummy-label expansion 740, deref member 20 no change); swapping the two else-path stores (695/810, worse). Next step: the else path needs the 0x0C182048 constant materialised before 0xB900031D's ori; try a version where the else-path's first store uses a local u32 holding 0x0C182048 declared before the dl advance, or try compile_patch on the store at line \"*((s32 *) (((char *) temp_v1_4) + 4)) = 1;\" region.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828835.068751,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
+ },
+ {
+  "function": "func_80222818",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 20 at rev 79dc4a087e3a06f81f0e stands. Only remaining diff: in the else path the target builds lui t4 (0xB900031D) and lui t5 (0x0C182048) with ori t5 before ori t4, and the addiu/sw dl-advance sits between them; the candidate emits ori t4 first. Next step: from the saved revision, write the 0x0C182048 store and the 0xB900031D store as separate statements in the order the target uses, keeping one shared &D_80273B90 base.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835414.458878,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80222818",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); saved best 20 at rev 79dc4a087e3a06f81f0e stands. Only remaining diff per prior handoff: in the else path the target emits lui t4 (0xB900031D), lui t5 (0x0C182048), ori t5 before ori t4, with the addiu/sw dl-advance between them; candidate emits ori t4 first. Next step: from the saved revision, split the else-path stores into two separate statements so the 0x0C182048 store is emitted before the 0xB900031D ori, and try try_local_repairs(literal temp families).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839935.489065,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80222818",
+  "text": "Clean rewrite (no dummy labels) scores 345 at rev 829e41f8589a52b87ab6: `u32 *dl; if (arg0 != 0) { dl = gDisplayListPtr; gDisplayListPtr = (u8*)dl+8; dl[0]=0xB900031D; dl[1]=0x0C182078; dl = gDisplayListPtr; gDisplayListPtr = (u8*)dl+8; dl[1]=1; dl[0]=0xB7000000; D_8024E85C=1; gDisplayStateFlags |= 0x200000; } else {...0x0C182048, dl[0]=0xB6000000, D_8024E85C=0, gDisplayStateFlags &= 0xFFDFFFFF}`. Remaining: target keeps &gDisplayListPtr in $a1 (lui/addiu a1, then lw v1,(a1); sw t6,(a1)); ours uses v1/v0. Using a `void **pp=&gDisplayListPtr` version scored 2605 (compiler hoisted differently). Swapping the dl[0]/dl[1] store order scored 440 (wrong lui order: target does lui t7=0xB900 first, t8=0xC18 second, so keep dl[0] stored first with t7 for B900031D but ori order must be t8 first). Next step: from 345 keep the original store order and try declaring `u32 *dl` after a `void **pp` only in the else branch, or test `dl[0]` as `*(u32*)` with an explicit `s32 *` cast.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797001782.595559,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
+ },
+ {
+  "function": "func_80222818",
+  "text": "Clean if/else rewrite (dl = gDisplayListPtr; gDisplayListPtr = dl+8; dl[0]/dl[1] stores, both branches) scores 345 at 695f163432f6a6110323. Target keeps &gDisplayListPtr in a1 across both blocks (lui a1; addiu a1; lw v1,(a1); sw t6,(a1)) and the 0x0C182078 constant pair is loaded first (lui t8). Ours uses v0/v1 with a rematerialized lui each time. Tried: swapping dl[0]/dl[1] (365), a void **pp = &gDisplayListPtr pointer (2605, worse), try_local_repairs on 365 (no gain; the fence, literal spill and unused-parameter families were worse). Saved best remains 20 at 79dc4a087e3a06f81f0e. Next step: keep the address in a single pointer-to-global variable that IDO places in a1 (e.g. declare the address as a local before the if and use it in both branches), or reproduce the stored-constant order with separate 0xB900031D/0x0C182078 temporaries declared before the branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797006897.614214,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
+ },
+ {
+  "function": "func_80222818",
+  "text": "Tried clean if/else rewrite (dl = gDisplayListPtr; gDisplayListPtr = dl+8; dl[0]/dl[1] stores; D_8024E85C; gDisplayStateFlags) at rev b7cd7b9b5f26b314a61d: score 740. Residual: target keeps &gDisplayListPtr in $a1 (lui a1 / addiu a1 reused for load and store), the 0xB900031D/0x0C182078 constant pair is loaded with ori $t8 first, and the second block's 1 goes to $a2 not $t0. Saved best stays 20 (rev 80ede6739558b8100933). Next step: keep the pointer address in one local (e.g. u32 **pp = &gDisplayListPtr style) so both loads/stores share $a1, then fix constant load order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015120.849005,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
+ },
+ {
+  "function": "func_80222818",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Inherited best 20 at 80ede6739558b8100933; the clean if/else rewrite scores 345 (695f163432f6a6110323), not better. Next step: keep &gGameDisplayListPtr in a1 across both blocks (lui a1 once, addiu a1, lw/sw through a1), load the 0x0C182078 constant pair first (lui t8), and make the second block's 1 come from $a2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016075.0554419,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80222818",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, released without compiling. Saved best 20 (rev 80ede6739558b8100933) stands; the clean if/else rewrite scores 345-740. Residual per the previous handoff: keep &gDisplayListPtr in $a1 across both blocks (lui a1 once, reuse for load and store), load the 0xB900031D/0x0C182078 constant pair first, and get the second block's `1` into $a2 not $t0. Next step: from saved best, hoist `s32 *dl = (s32 *)gDisplayListPtr` shape so the address is computed once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797029592.269932,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80222818",
+  "text": "Saved best stays 20 (rev 80ede6739558b8100933, weird dummy-label shape). Clean rewrites with s32 *dl and gDisplayListPtr assigned directly: 215 (dl[0] stored first, ac23c14039d05b7f5cf8), 255 (dl[1] stored first, 6b61d1b7f5723d87826f), 2880 with a void **pp alias (pp = &gDisplayListPtr; breaks the else-branch and CSE shape). Target loads the pointer once into a1 via a duplicated lui a1 + addiu a1, then lw/sw through a1 offset 0; compiler instead reloads through v1/v0. Constant order: target loads 0xB900031D into t7 first, but the stores go dl[0] then dl[1]; the source order that gives t7=0xB900031D first was not found. Next step: keep &gDisplayListPtr in $a1 across both blocks (lui a1 once, addiu a1, lw/sw via a1), and write the two 0x0C18xxxx/0xB900xxxx constants in the order that yields lui t7,0xB900 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035146.006667,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
+ },
+ {
+  "function": "func_80222818",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Saved best 20 at rev 80ede6739558b8100933 stands; clean if/else rewrites score 215-2880. Next step: keep &gDisplayListPtr in one register across both blocks (lui once, reuse for load and store) and load the 0xB900031D/0x0C182078 constants in the target order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036310.183218,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80222818",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget used. Saved best 20 (rev 80ede6739558b8100933) stands; clean rewrites score 215-2880. Next step: keep &gDisplayListPtr in one register across both blocks (single lui, reused for load and store) and place the 0xB900031D/0x0C182078 stores in the target order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075551.029126,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80222818",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best stays 20 at rev 80ede6739558b8100933; clean if/else rewrites score 215-2880. Next step: keep &gDisplayListPtr in one register across both blocks (lui once, reuse for load and store) and load the 0xB900031D/0x0C182078 constants in the target order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083221.3998249,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80222818",
+  "text": "Saved best 20 at rev 80ede6739558b8100933 (restore with get_candidate saved_best). Only remaining diff: the two constant stores' values. Target computes lui $t5,0xc18 (for 0x0C182048) before the addiu/sw of gDisplayListPtr, then ori $t5 0x2048, then ori $t4 0x31d after the gDisplayListPtr store. Tried this session: local repairs (variant 6 -> 40, variant 1 -> 430, variants 2-4 -> 20, variant 5 -> 3275); moving the +4 store (0x0C182048) before the +0 store in the else branch -> 565 (worse). Next step: from saved best, make the else branch compute the 0x0C182048 value into a local (s32 c = 0x0C182048;) declared before the gDisplayListPtr update, so the lui is hoisted above the addiu.\nmoving the +4 0x0C182048 store before the +0 0xB900031D store in else branch\nscore 565 (worse); lui hoisting still wrong",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084184.984881,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
+ },
+ {
+  "function": "func_80222818",
+  "text": "Best stays 20 at rev 80ede6739558b8100933 (saved_best; restore with get_candidate base=saved_best). Session results, all worse: (a) clean rewrite with one temp pointer and stores in target order: 215 (rev f1de061a210147368da5); (b) same with `void **pp = &gDisplayListPtr` used for every load/store: 2880 (rev 04d656eaf35dd83a513d), because the compiler re-materializes lui/addiu per access and reorders the 0xB900031D/0x0C182078 constants. Diff in the best: target loads &gDisplayListPtr once into $a1 (lui+addiu) and reuses it for both blocks; the remaining diff is the constant-store order and register choice. Next step: start from saved_best and try hoisting only the constant stores (write 0xB900031D before the pointer bump in both blocks) rather than rewriting the pointer handling; the pointer-alias form is a dead end.",
+  "by": "claude-haiku-60",
+  "created_at": 1797190733.063578,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
+ },
+ {
+  "function": "func_80222818",
+  "text": "Session 4 (claude-haiku-61): saved best stays 20 at rev 80ede6739558b8100933 (restored with get_candidate saved_best). Only diff there: the two `ori` materializations. Target does `lui $t5,0xc18; ori $t5,0x2048` before `ori $t4,0x31d`; ours does the reverse. Tried: moving the +4 store (0x0C182048) before the +0 store on the goto path (770, worse, but it also broke the if(arg0!=0) arm so it was not a clean test). Untested next step: keep the saved-best structure and reorder only the two constant stores on the goto path, changing nothing else.",
+  "by": "claude-haiku-61",
+  "created_at": 1797196911.301725,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
  }
 ]
