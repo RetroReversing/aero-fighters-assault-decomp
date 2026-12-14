@@ -59,12 +59,7 @@ s32 func_80313374(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
         sp24 = 220.0f;
         sp20 = -138.0f;
         break;
-    case 7:
-        sp2C = D_80347124;
-        sp24 = 450.0f;
-        sp20 = 270.0f;
-        sp28 = 0.0f;
-        break;
+    case 7: sp2C = D_80347124; sp28 = 0.0f; sp24 = 450.0f; sp20 = 270.0f; break;
     }
     temp_v0 = *(void **)((s8 *)arg3 + 0x1A0);
     ((void (*)(void *, s32))(*(s32 *)((s8 *)temp_v0 + 0xB4)))(arg3 + *(s16 *)((s8 *)temp_v0 + 0xB0), 4);

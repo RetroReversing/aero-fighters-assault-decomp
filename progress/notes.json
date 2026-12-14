@@ -10849,14 +10849,6 @@
   "score_after": 4304
  },
  {
-  "function": "func_80313374",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on (session context nearly used). The draft is m2c output with a 6-case switch (cases 1,2,3,4,6,7) on arg0+0x3F8 that loads float constants into sp2C..sp20 and a second switch; the switch likely needs the jump-table/case-order treatment (see the switch-layout notes). Start by checking the target jump table order, then write both switches with their case bodies in the target's block order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796652227.1303082,
-  "score_before": 8925,
-  "score_after": 8925
- },
- {
   "function": "func_8030A56C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on (session context nearly used). The draft uses __repair_home hacks and undefined D_ symbols (D_80348BAD, BAF, BB0, BB1, BB3, BB4 are u8 data read through func_8030A850(s32, u8)). Rewrite cleanly: arg0 and arg1 are u8 values masked with 0xFF; the branch on arg0 is a 1/4/3 chain; the float conversions of unsigned values use the (f32)(u32) + 2^32 pattern. Start from the draft with those fixes.",
   "by": "api-claude-haiku-5-5-20",
@@ -22016,15 +22008,6 @@
   "score_after": 2974
  },
  {
-  "function": "func_80313374",
-  "text": "Not matched. Two judged findings. (1) Saved best 8850 (rev 03bf83877992) loads the D_803470xx float constants as s32 (lw), but the target uses lwc1 into $f4..$f18, so the globals and sp2C..sp20 must be f32. Making them f32 (rev d3a55cff88e1, score 11137) fixed the load type, but the frame became 0x50 (target 0x30) and the literal floats 0x43A50000 etc. became rodata loads (.rodata+0x48 reference), whereas the target builds them with lui+mtc1 immediates. (2) The target's switch-1 writes sp20..sp2C at 0x20..0x2C, with a 0x30 frame and a1/a2 saved at 0x34/0x38. Next step: keep f32 globals and locals, but express the bit-pattern literals so IDO emits lui+mtc1 (not a rodata constant), and shrink the frame to 0x30 (remove extra temps). Check the jump-table order of switch 1 against the target next.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695878.540132,
-  "score_before": 8925,
-  "score_after": 8850,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5bc3072db55983d9b1607412043ee483847434b4c99b6f94307a0c92cbe6996"
- },
- {
   "function": "func_8030A56C",
   "text": "Not matched. Rewrote the draft cleanly (arg0/arg1 masked with 0xFF, switch on arg0&0xFF with cases 1/3/4, u32 unsigned-to-float fixups) at rev 184386d4801f: score 13290, worse than saved best 9053. Target saves s0 at 0x20($sp) and ra at 0x24, frame 0x28, and does `andi $s0,$a1,0xff` before the switch; my version moves a2 instead and uses a 3-way beq chain (target uses bne/beq ordering with 0xe8/0x194 branch targets). Also the target uses a mul.d (f64) path on the case-4 term (D_803465F0), which my draft lacks; the draft's 1/3/4 switch ordering is probably right but the case-4 f64 term and the unsigned fixup structure are unverified. Next step: restore saved_best (9053) and fix the arg-masking order first (andi s0 before the switch, saving s0 to 0x20), then add the f64 mul term in case 4.",
   "by": "api-claude-haiku-5-5-20",
@@ -30499,15 +30482,6 @@
   "score_before": 8511,
   "score_after": 7711,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:668a694de78b0d345e417fc1c142da1de50185feb37d3dea99a5ab977d388aa8"
- },
- {
-  "function": "func_80313374",
-  "text": "Best rev 90a2a2ae22bba03d39ba, score 5901 (from 8850). Changes: sp2C..sp20 are f32 locals; loads from D_803470F8..D_80347124 are f32 globals (lwc1); call args passed as *(s32*)&spXX. Remaining diffs: (1) frame 0x48 vs 0x30 because the int-bit constants go through a separate `u32 k` local whose address is taken (creates a stack slot at 0x34); target does lui $at + mtc1 straight into the float reg, so constant must be a bit-reinterpret without a stack slot. (2) Jump table D_803470DC data differs: target entries are 0x8031341C,0x80313450,0x803133B4,0x803133E8,default 0x803134E4,0x80313484,... (case order in code: 3,4,1,2,6,7; case 5 falls into default). Our table is shifted since our case blocks are larger. (3) The second switch on 0x3F8 (cases 1-4 / 6 / 7) and the (==7||==2||==4) check were written but not compared. Next step: remove the u32 k local (try a float-bit helper that avoids a stack slot), then fix block sizes so the table lines up.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789136.761101,
-  "score_before": 8850,
-  "score_after": 5901,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5bc3072db55983d9b1607412043ee483847434b4c99b6f94307a0c92cbe6996"
  },
  {
   "function": "func_8030A56C",
@@ -39938,14 +39912,6 @@
   "score_before": 7711,
   "score_after": 5216,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:668a694de78b0d345e417fc1c142da1de50185feb37d3dea99a5ab977d388aa8"
- },
- {
-  "function": "func_80313374",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the packet. Best rev 90a2a2ae22bba03d39ba (score 5901 per prior agent). Remaining: frame 0x48 vs target 0x30. Cause noted by prior agent: the integer-bit float constants (0x43A50000 etc.) go through a `u32 k` local whose address is taken, which forces a stack slot. Target loads them with lui $at + mtc1 directly into the float register and stores to 0x20..0x2C(sp) only. Next step: find a C form for those constants that avoids an addressed local (e.g. check whether they are float literals in .rodata are not used here; try a union-free route), then re-check the frame size. Also the switch uses a 6-case jump table (cases 1,2,3,4,6,7) that needs checking against the target jump table order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815635.963673,
-  "score_before": 5901,
-  "score_after": 5901
  },
  {
   "function": "func_8030A56C",
@@ -51614,14 +51580,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:668a694de78b0d345e417fc1c142da1de50185feb37d3dea99a5ab977d388aa8"
  },
  {
-  "function": "func_80313374",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the brief; released to keep the claim from going stale. Remaining per prior handoff: frame 0x48 vs target 0x30, caused by the int-bit float constants (0x43A50000 etc.) going through the address-taken `u32 k` local. Next step: load the constants as f32 directly, e.g. via lui $at + mtc1 into the float register, by writing each case's constants through a helper that does not take a local's address, then check whether the frame drops to 0x30.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844447.873665,
-  "score_before": 5901,
-  "score_after": 5901
- },
- {
   "function": "func_8030A56C",
   "text": "Worked briefly; no match. Saved best is 9053 (rev 83fd94e6579f937c018f). Tried this session: (a) rev d9a1f8eacbc0f64bf09a (arg0/arg1 as s32, temp_s0 = arg1 & 0xFF, no __repair_home hack, data symbols declared extern u8): score 9662. (b) same with params typed u8 (rev 64b82a5b3de1e3e9fcc8): 9912, worse. Remaining differences: target frame is 0x28 saving s0 at 0x20, ra at 0x24, sdc1 f20 at 0x18, a0 at 0x28, a1 at 0x2c; candidate spills a2/a1 at 0x30/0x2c and ra at 0x1c, so the callee-saved double (f20) and frame layout are off. Target uses cvt.s.w into $f20 (callee-saved) which suggests the float temps must live across calls; we have them in f6/f0. Next step: from the saved best, make temp_fs0 and var_ft3 etc. live across the first func_8030A850 call (e.g. declare them so the double f20 is saved), and check the (f32)(s32)(u8) conversion for temp_s0 (target does andi s0 then mtc1 s0 with a signed-int bgez fixup).",
   "by": "api-claude-haiku-5-5-20",
@@ -56909,14 +56867,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:668a694de78b0d345e417fc1c142da1de50185feb37d3dea99a5ab977d388aa8"
  },
  {
-  "function": "func_80313374",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unattempted to avoid a stale claim. Draft is m2c output with a 6-case switch on arg0+0x3F8 loading float constants via u32 k locals (frame 0x48 vs target 0x30 per prior handoff). Next step: load the constants as f32 directly and check the target jump-table order before tuning the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855943.234316,
-  "score_before": 5846,
-  "score_after": 5846
- },
- {
   "function": "func_8030A56C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unattempted for session capacity. The draft references undefined u8 data (D_80348BAD..BB4), so it does not compile as drafted. Next step: type those data symbols (get_data_unit) and compile the best candidate (rev 83fd94e6579f937c018f, score 9053) before tuning the frame (target 0x28, s0 at 0x20, ra at 0x24, sdc1 f20 at 0x18).",
   "by": "api-claude-haiku-5-5-20",
@@ -61059,15 +61009,6 @@
   "score_after": 1653
  },
  {
-  "function": "func_80313374",
-  "text": "Best 30 (99.8%), revision 3ac463de7b326682dba3. Key fix: the k-local integer bit patterns were replaced by float literals (330.0f, 75.0f, 150.0f, 1800.0f, 175.0f, 30.0f, 220.0f, -138.0f, 450.0f, 270.0f), which removed the 0x48 frame and matches the target 0x30 frame. Remaining 6 diffs are register allocation only in case 7: target gives 450.0f->$f16, 270.0f->$f18, 0.0f->$f10 and sp2C from D_80347124 via $f8; ours gives 450->$f10, 270->$f16, 0.0->$f18. Tried, all no better: moving the sp28=0.0f line first or reordering the case-7 lines (variants 30/40/60/466), and try_local_repairs families (unsigned switch, typed temp, record struct, pointer reuse; 325 or 30). Next step: check the case order in the switch against the jump table at D_80347128 (rodata entries differ), then retry the case-7 register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796870960.610841,
-  "score_before": 5901,
-  "score_after": 30,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5bc3072db55983d9b1607412043ee483847434b4c99b6f94307a0c92cbe6996"
- },
- {
   "function": "func_8030A56C",
   "text": "No match. Saved best is 9053 (rev 83fd94e6579f937c018f). I recompiled the draft with the data symbols declared extern u8 and no __repair_home hack: 9662 (rev c9918631d8bba90153ee), which is worse. Target is 170 insns with frame 0x28 (sw s0 at 0x20, ra at 0x24, sdc1 f20 at 0x18). Ours has frame 0x28 but different spill slots and the wrong register set (cvt.s.w into f6 vs target f20). Float-heavy code with three branches on temp_v0 (1, 4, 3). Next step: restore saved_best, then get the target's float-register allocation (f20 live across the first call) by holding the first converted float in a local declared before the call, and reconcile the arg1 & 0xFF sign-extension path (target uses andi $s0,$a1,0xff after the mtc1 $zero,$f2).",
   "by": "api-claude-haiku-5-5-20",
@@ -61478,14 +61419,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e9c06a44a4d20f417c1b25f4de29901f525064cdbb90488761dc3b0688ebddb0"
  },
  {
-  "function": "func_80313374",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best remains 30 (revision 3ac463de7b326682dba3), 6 register-only diffs in case 7. Target case 7 loads: lwc1 D_80347124 -> $f8; 450.0f -> $f16 (lui 0x43E1); 270.0f -> $f18 (lui 0x4387); 0.0f -> $f10 via mtc1 $zero, emitted last. Judged this session: 9 orderings of the four case-7 assignments (sp28 first, sp20/sp24 swapped, zero last, etc.) gave 30 (one), 40, 51, 60, 65, 446+ \u2014 none better. Untested next step: give the 0.0f a non-literal source (e.g. local f32 zero = 0.0f declared after the other locals) or try try_local_repairs(families=scratch_role_reuse) on the saved revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871890.290957,
-  "score_before": 30,
-  "score_after": 30
- },
- {
   "function": "func_8029409C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort/context budget nearly used). Saved best scores 788; draft has undeclared externs. Next step: declare D_8033FB00..0C as extern f32 and D_803481A0 as char[] (already in header draft), fix func_8022A0D0 to take (void *, f32, f32, f32), then compile and check the frame (spEC, spAC[0x30], sp6C[0x40], sp28[0x44]) against target stack offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -61892,15 +61825,6 @@
   "score_before": 5987,
   "score_after": 5987,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
- },
- {
-  "function": "func_80313374",
-  "text": "Still score 30 (6 register-only diffs in case 7). Judged this session: try_local_repairs 6 variants (unsigned switch, field-struct cast, temp reuse) all 30 or worse; compile_variants on case-7 orderings (sp28 first, sp20/sp24 swapped, 450 moved before sp2C) gave 40/60/446. Target wants 450.0f->$f16, 270.0f->$f18, 0.0f->$f10. Next step: try declaring case-7 floats as separate locals in a different declaration order (e.g. a float f450 = 450.0f; before the switch) so the constant lifetimes get different virtual register numbers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872814.8595011,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5bc3072db55983d9b1607412043ee483847434b4c99b6f94307a0c92cbe6996"
  },
  {
   "function": "func_80218EAC",
@@ -86509,14 +86433,6 @@
   "score_after": 1653
  },
  {
-  "function": "func_80313374",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). Starting point: revision 3ac463de7b326682dba3, score 30, six register-only diffs in case 7. Target case 7 loads: lwc1 D_80347124 -> $f8; 450.0f -> $f16 (lui 0x43E1); 270.0f -> $f18 (lui 0x4387); 0.0f -> $f10 via mtc1 $zero, emitted last. Next step: try declaring the case-7 constants as local f32 temporaries assigned in the target's order before storing to sp20/sp24/sp28, as the prior handoff suggested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078218.38254,
-  "score_before": 30,
-  "score_after": 30
- },
- {
   "function": "func_8030A56C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). No compile made. Starting point: saved best 9053 (rev 83fd94e6579f937c018f). Next step per prior handoff: type the undefined data symbols D_80348BAD, D_80348BB1 (u8) so the draft compiles, then try ido-7.1-ncc (saved 8128 with that profile) and tune the frame (target 0x28, s0 at 0x20, ra at 0x24, sdc1 f20 at 0x18).",
   "by": "api-claude-haiku-5-5-20",
@@ -99862,5 +99778,89 @@
   "score_before": 27,
   "score_after": 27,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:697792b686e0296f26f518dee404453e676163398e95470cf7274160c9459503"
+ },
+ {
+  "function": "func_80313374",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on (session context nearly used). The draft is m2c output with a 6-case switch (cases 1,2,3,4,6,7) on arg0+0x3F8 that loads float constants into sp2C..sp20 and a second switch; the switch likely needs the jump-table/case-order treatment (see the switch-layout notes). Start by checking the target jump table order, then write both switches with their case bodies in the target's block order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796652227.1303082,
+  "score_before": 8925,
+  "score_after": 8925
+ },
+ {
+  "function": "func_80313374",
+  "text": "Not matched. Two judged findings. (1) Saved best 8850 (rev 03bf83877992) loads the D_803470xx float constants as s32 (lw), but the target uses lwc1 into $f4..$f18, so the globals and sp2C..sp20 must be f32. Making them f32 (rev d3a55cff88e1, score 11137) fixed the load type, but the frame became 0x50 (target 0x30) and the literal floats 0x43A50000 etc. became rodata loads (.rodata+0x48 reference), whereas the target builds them with lui+mtc1 immediates. (2) The target's switch-1 writes sp20..sp2C at 0x20..0x2C, with a 0x30 frame and a1/a2 saved at 0x34/0x38. Next step: keep f32 globals and locals, but express the bit-pattern literals so IDO emits lui+mtc1 (not a rodata constant), and shrink the frame to 0x30 (remove extra temps). Check the jump-table order of switch 1 against the target next.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695878.540132,
+  "score_before": 8925,
+  "score_after": 8850,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5bc3072db55983d9b1607412043ee483847434b4c99b6f94307a0c92cbe6996"
+ },
+ {
+  "function": "func_80313374",
+  "text": "Best rev 90a2a2ae22bba03d39ba, score 5901 (from 8850). Changes: sp2C..sp20 are f32 locals; loads from D_803470F8..D_80347124 are f32 globals (lwc1); call args passed as *(s32*)&spXX. Remaining diffs: (1) frame 0x48 vs 0x30 because the int-bit constants go through a separate `u32 k` local whose address is taken (creates a stack slot at 0x34); target does lui $at + mtc1 straight into the float reg, so constant must be a bit-reinterpret without a stack slot. (2) Jump table D_803470DC data differs: target entries are 0x8031341C,0x80313450,0x803133B4,0x803133E8,default 0x803134E4,0x80313484,... (case order in code: 3,4,1,2,6,7; case 5 falls into default). Our table is shifted since our case blocks are larger. (3) The second switch on 0x3F8 (cases 1-4 / 6 / 7) and the (==7||==2||==4) check were written but not compared. Next step: remove the u32 k local (try a float-bit helper that avoids a stack slot), then fix block sizes so the table lines up.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789136.761101,
+  "score_before": 8850,
+  "score_after": 5901,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5bc3072db55983d9b1607412043ee483847434b4c99b6f94307a0c92cbe6996"
+ },
+ {
+  "function": "func_80313374",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the packet. Best rev 90a2a2ae22bba03d39ba (score 5901 per prior agent). Remaining: frame 0x48 vs target 0x30. Cause noted by prior agent: the integer-bit float constants (0x43A50000 etc.) go through a `u32 k` local whose address is taken, which forces a stack slot. Target loads them with lui $at + mtc1 directly into the float register and stores to 0x20..0x2C(sp) only. Next step: find a C form for those constants that avoids an addressed local (e.g. check whether they are float literals in .rodata are not used here; try a union-free route), then re-check the frame size. Also the switch uses a 6-case jump table (cases 1,2,3,4,6,7) that needs checking against the target jump table order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815635.963673,
+  "score_before": 5901,
+  "score_after": 5901
+ },
+ {
+  "function": "func_80313374",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the brief; released to keep the claim from going stale. Remaining per prior handoff: frame 0x48 vs target 0x30, caused by the int-bit float constants (0x43A50000 etc.) going through the address-taken `u32 k` local. Next step: load the constants as f32 directly, e.g. via lui $at + mtc1 into the float register, by writing each case's constants through a helper that does not take a local's address, then check whether the frame drops to 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844447.873665,
+  "score_before": 5901,
+  "score_after": 5901
+ },
+ {
+  "function": "func_80313374",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unattempted to avoid a stale claim. Draft is m2c output with a 6-case switch on arg0+0x3F8 loading float constants via u32 k locals (frame 0x48 vs target 0x30 per prior handoff). Next step: load the constants as f32 directly and check the target jump-table order before tuning the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855943.234316,
+  "score_before": 5846,
+  "score_after": 5846
+ },
+ {
+  "function": "func_80313374",
+  "text": "Best 30 (99.8%), revision 3ac463de7b326682dba3. Key fix: the k-local integer bit patterns were replaced by float literals (330.0f, 75.0f, 150.0f, 1800.0f, 175.0f, 30.0f, 220.0f, -138.0f, 450.0f, 270.0f), which removed the 0x48 frame and matches the target 0x30 frame. Remaining 6 diffs are register allocation only in case 7: target gives 450.0f->$f16, 270.0f->$f18, 0.0f->$f10 and sp2C from D_80347124 via $f8; ours gives 450->$f10, 270->$f16, 0.0->$f18. Tried, all no better: moving the sp28=0.0f line first or reordering the case-7 lines (variants 30/40/60/466), and try_local_repairs families (unsigned switch, typed temp, record struct, pointer reuse; 325 or 30). Next step: check the case order in the switch against the jump table at D_80347128 (rodata entries differ), then retry the case-7 register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796870960.610841,
+  "score_before": 5901,
+  "score_after": 30,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5bc3072db55983d9b1607412043ee483847434b4c99b6f94307a0c92cbe6996"
+ },
+ {
+  "function": "func_80313374",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best remains 30 (revision 3ac463de7b326682dba3), 6 register-only diffs in case 7. Target case 7 loads: lwc1 D_80347124 -> $f8; 450.0f -> $f16 (lui 0x43E1); 270.0f -> $f18 (lui 0x4387); 0.0f -> $f10 via mtc1 $zero, emitted last. Judged this session: 9 orderings of the four case-7 assignments (sp28 first, sp20/sp24 swapped, zero last, etc.) gave 30 (one), 40, 51, 60, 65, 446+ \u2014 none better. Untested next step: give the 0.0f a non-literal source (e.g. local f32 zero = 0.0f declared after the other locals) or try try_local_repairs(families=scratch_role_reuse) on the saved revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871890.290957,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "func_80313374",
+  "text": "Still score 30 (6 register-only diffs in case 7). Judged this session: try_local_repairs 6 variants (unsigned switch, field-struct cast, temp reuse) all 30 or worse; compile_variants on case-7 orderings (sp28 first, sp20/sp24 swapped, 450 moved before sp2C) gave 40/60/446. Target wants 450.0f->$f16, 270.0f->$f18, 0.0f->$f10. Next step: try declaring case-7 floats as separate locals in a different declaration order (e.g. a float f450 = 450.0f; before the switch) so the constant lifetimes get different virtual register numbers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872814.8595011,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5bc3072db55983d9b1607412043ee483847434b4c99b6f94307a0c92cbe6996"
+ },
+ {
+  "function": "func_80313374",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). Starting point: revision 3ac463de7b326682dba3, score 30, six register-only diffs in case 7. Target case 7 loads: lwc1 D_80347124 -> $f8; 450.0f -> $f16 (lui 0x43E1); 270.0f -> $f18 (lui 0x4387); 0.0f -> $f10 via mtc1 $zero, emitted last. Next step: try declaring the case-7 constants as local f32 temporaries assigned in the target's order before storing to sp20/sp24/sp28, as the prior handoff suggested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078218.38254,
+  "score_before": 30,
+  "score_after": 30
  }
 ]
