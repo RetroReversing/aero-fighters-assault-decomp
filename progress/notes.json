@@ -4656,15 +4656,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2363c72137a5212903a3518f2746b6d372b9926ef628075732e24e99f42c0a79"
  },
  {
-  "function": "func_802B27D4",
-  "text": "Best 1528 (revision e294ca0ce60cda30bf21). Target facts: frame 0x28, ra@0x24, s0@0x20 (s0=arg0, set before the if: `or s0,a0`), arg1 spilled @0x2C. First test: `addiu v0,a0,0x7FFF; lbu v0,0x6DB7(v0); bne v0,1` (ours folds to lbu 0x6DB6 off a0+0x8000). Using `u8 *p = arg0+0x7FFF; p[0x6DB7]` gets the addiu/lbu shape. Remaining: our frame is 0x38 (spills p to 0x28 across the call and a1 at 0x3C); target keeps only s0 live across the call and recomputes arg0+0x8000 (ori at,0x8000; addu v0,s0,at) after it. Variants tried with no gain: `p = var_s0+0x8000` reuse, extra `p=0` tail. Next step: avoid a second pointer variable live across the call (e.g. no `p` reuse; write the final store as `*(f32*)(var_s0 + 0x8000 + 0x6DB8)` with `p` declared only in the if block) and check the 0x28 frame; or try_local_repairs(spill_normalization, stack_padding) on e294ca0ce60cda30bf21.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796599278.841374,
-  "score_before": 1642,
-  "score_after": 1528,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3717137385af73226e9b8140e6fb6f13c5d5ec2b12159a13b6c7761ca77a7f9"
- },
- {
   "function": "func_8029FCDC",
   "text": "Not matched. Target: copy_matrix(arg0+0x80,arg1); v0=arg0; stores f32 arg2@0x300, arg3@0x54, arg4@0x50, arg5@0x58 (from 0x2C sp), s32 0@0x30C, 10.0f@0x304, 0.0f@0x5C, 5.0f@0x308, arg6@0x4C (loaded late from sp 0x30); then do-while (6 iters, v1 += 4, bne v1,0x18) storing zero at +0xC0,+0xC4,+0xC8,+0xCC and v0 += 0x10 in delay slot. Note the m2c draft omits the arg5 (0x58) store entirely. Results: ido-7.1 do-while rewrites 4420 (IDO makes an `addiu v0,v0,0x50` induction, wrong base); the saved permuter C (goto form) gives 200 under ido-5.3 (95%), register/order issues remain. Tried: var_v0 = arg0 after the initial stores (4420); ido-5.3 with the do-while (4420). Next step: write the loop with a fixed base arg0 and stride-indexed stores (e.g. `s32 *p = (s32 *)(arg0 + 0xC0)` pointer inside loop) so no pointer induction hits the early stores, or permute the early stores to match the target's 0x300/0x54/0x50/0x58/0x30C/0x304/0x5C/0x308/0x4C order.",
   "by": "api-claude-haiku-5-5-20",
@@ -18309,14 +18300,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8d4c8e294465049d9f55c3a2c3bdc4bf8fee36e21b1a7a33cbb87822cca851a2"
  },
  {
-  "function": "func_802B27D4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released for capacity). Saved best 1528 (revision e294ca0ce60cda30bf21). Target: frame 0x28, ra@0x24, s0@0x20 (s0=arg0), arg1 spilled @0x2C. Ours has frame 0x38 because it spills p across the call. The handoff idea `u8 *p = arg0 + 0x7FFF; p[0x6DB7]` to get addiu/lbu shape is still untested here. Next step: confirm the addiu v0,a0,0x7FFF + lbu 0x6DB7 shape first, then fix the frame size by removing the extra local that is live across the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796684271.100706,
-  "score_before": 55,
-  "score_after": 55
- },
- {
   "function": "func_8028EDBC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released to end the session cleanly). Saved best 400 is the current candidate. Next step: start from the saved best, check the three `!= 0xFFFF` guards against the target's branch sense, then the indirect calls through the 0x508 and 0x5F8 vtable-like pointers.",
   "by": "api-claude-haiku-5-5-20",
@@ -22072,15 +22055,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8d4c8e294465049d9f55c3a2c3bdc4bf8fee36e21b1a7a33cbb87822cca851a2"
- },
- {
-  "function": "func_802B27D4",
-  "text": "Not matched. Best 1528 (rev 9a4fc83f7347b90a1d4c, var_s0 form with if on var_s0[0x7FFF+0x6DB7] and tail *(f32*)(var_s0+0x8000+0x6DB8)). Target: arg0 kept in s0 (move before the if), if-block reads via a0 (addiu v0,a0,0x7fff; lbu 0x6db7), frame 0x28, a1 spilled 0x2c. Ours hoists var_s0+0x8000 (ori/addu) before the if and spills it (frame 0x38, extra sw/lw v0). Tried without gain: do-while form (1650), p=(s32) cast variant (syntax error), tail via arg0 directly (1650), (s32)var_s0 tail cast (1528, no change). Next step: write the tail address as a fresh expression after the call that the compiler cannot hoist, e.g. recompute from a separate pointer variable declared after the if, or make the if-block call use a0 directly without touching var_s0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697260.048003,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3717137385af73226e9b8140e6fb6f13c5d5ec2b12159a13b6c7761ca77a7f9"
  },
  {
   "function": "func_8028EDBC",
@@ -26414,14 +26388,6 @@
   "created_at": 1796777962.4095008,
   "score_before": 60,
   "score_after": 60
- },
- {
-  "function": "func_802B27D4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Saved best 1528 (rev 9a4fc83f7347b90a1d4c) stands; target frame 0x28 with s0=arg0 kept, if-block addressed via a0 (addiu v0,a0,0x7fff; lbu 0x6db7), a1 spilled at 0x2c. Ours spills var_s0+0x8000 and gets frame 0x38. Next step: use p = arg0 + 0x7FFF and index p[0x6DB7] directly (no var_s0 copy before the if), and only derive var_s0+0x8000 for the final f32 add.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796777985.927799,
-  "score_before": 55,
-  "score_after": 55
  },
  {
   "function": "func_8028EDBC",
@@ -34329,14 +34295,6 @@
   "score_after": 1732
  },
  {
-  "function": "func_802B27D4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Saved best 1528 (rev 9a4fc83f7347b90a1d4c) stands. Next step: use p = arg0 + 0x7FFF and index p[0x6DB7] directly, with no var_s0 hoist before the if, so the a1 spill and frame 0x28 match.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803921.006062,
-  "score_before": 55,
-  "score_after": 55
- },
- {
   "function": "func_8028EDBC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further (ending at context budget). Best structure is revision 5f2c8707a13d534036c6 (score 400; the saved_best view here returned the machine draft at 075fbcd0, so use the 5f2c revision explicitly). Only remaining diff: target does addiu $a1,$zero,0 before the first vtable-style call (ours move $a1,$zero), plus the arg order of that indirect call. Next step: on 5f2c8707, write the second argument as a literal 0 in the first pointer call and compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -34648,15 +34606,6 @@
   "score_before": 1732,
   "score_after": 1732,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
-  "function": "func_802B27D4",
-  "text": "Not matched. Saved best 55 (rev 9a4fc83f7347b90a1d4c) stands. Target: frame 0x28, s0=arg0 copy made before the bne (or s0 move before bne), first load is lbu 0x6DB7(v0) with v0=a0+0x7FFF, call uses a0 reload of 0x14 and a1=s0+0x70, tail uses ori at,0x8000; addu v0,s0,at; lwc1 0x6DB8(v0). Tried: (1) p=arg0+0x7FFF, p[0x6DB7] with var_s0 copy: frame 0x30, 1650. (2) arg0+0x7FFF+0x6DB7 direct, tail via var_s0+0x8000: 1650/1642. Problem: IDO folds the 0x8000 constant (ori at) to the front and spills v0 at 0x20/0x24 making the frame 0x30 with ra at 0x1c. Also temp_fv0 local causes extra spill. Next step: keep the tail's 0x8000 in a separate local declared after the if, e.g. `u8 *q; q = var_s0 + 0x8000;` placed after the call, and drop temp_fv0 (compute the float inline twice) so the frame drops to 0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804933.563701,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3717137385af73226e9b8140e6fb6f13c5d5ec2b12159a13b6c7761ca77a7f9"
  },
  {
   "function": "func_8028EDBC",
@@ -42503,14 +42452,6 @@
   "score_after": 645
  },
  {
-  "function": "func_802B27D4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 55 (rev 9a4fc83f7347b90a1d4c) stands. Next step: use p = arg0 + 0x7FFF and index p[0x6DB7] directly, with no var_s0 hoist before the if, so the a1 spill and frame 0x28 match; compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827846.556897,
-  "score_before": 55,
-  "score_after": 55
- },
- {
   "function": "func_8028EDBC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Best structure is rev 6dc06fde776ba255cfc4 (score 200): plain if-chain with direct *(s32*)(arg0+off) reloads, vtable calls via casted fn pointers. Only known diff: target uses `addiu $a1,$zero,0` before the vtable call's lh, ours `move $a1,$zero`. Use the 6dc0 revision explicitly, not the saved_best view. Next step: make the 0 argument a literal addiu (e.g. call through a typed pointer local), then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -45075,15 +45016,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f1909a1446b2e59cab92333a06b6cb455b1d6298888b7922fc8f338e00896510"
  },
  {
-  "function": "func_802B27D4",
-  "text": "Saved best stays 55 (rev 091ccf3c9084375fffb0). Clean rewrite (no do-while, p=arg0+0x7FFF; if (p[0x6DB7]==1) {...}; tail via var_s0+0x8000) scores 1528: frame is 0x38 not 0x28 (target frame 0x28 saves ra 0x24, s0 0x20, a1 spill 0x2C), and IDO folds p into `ori at,0x8000; addu` so the lbu becomes 0x6DB6. Target real shape: `addiu v0,a0,0x7FFF; lbu v0,0x6DB7(v0); li at,1; or s0,a0; bne v0,at,skip; lui at,1; addu at,at,a0; lwc1 -0x1248(at)` then call with a0=lw 0x14(a0), a1=s0+0x70, and tail `ori at,0x8000; addu v0,s0,at; lwc1 0x6DB8(v0)`. Variants of the lbu/tail expression (inline offsets) gave 1528 again. Next step: keep the 0x7FFF base as its own u8* local used ONLY for the lbu (no reuse with 0x8000 base), and make the tail a separate s0-based expression, so the frame drops to 0x28; try_local_repairs(spill_normalization, stack_padding) on the 1473089 rev.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834422.458806,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3717137385af73226e9b8140e6fb6f13c5d5ec2b12159a13b6c7761ca77a7f9"
- },
- {
   "function": "func_8029E530",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 245 at rev 064c5354bc5dbc258e04 stands. Next step: on that revision, try the float-arg order: write the mul chain with the arg2 product computed into a temp before arg1 is used (e.g. `temp = arg1 * (*(f32*)(arg0+0x2E8) * arg2)` vs swapped operands) so mtc1 a1 lands in $f12 first; compile once and check the mtc1 order.",
   "by": "api-claude-haiku-5-5-20",
@@ -47228,14 +47160,6 @@
   "score_before": 650,
   "score_after": 650,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f1909a1446b2e59cab92333a06b6cb455b1d6298888b7922fc8f338e00896510"
- },
- {
-  "function": "func_802B27D4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Saved best 55 (rev 091ccf3c9084375fffb0) stands; the clean rewrite scored 1528 with a 0x38 frame, against a target frame of 0x28 (ra at 0x24, s0 at 0x20, a1 spill at 0x2C). Next step: follow the prior handoff: p = arg0 + 0x7FFF, index p[0x6DB7] directly with no var_s0 hoist before the if, so the a1 spill and frame 0x28 match; compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839126.233957,
-  "score_before": 55,
-  "score_after": 55
  },
  {
   "function": "func_8029E530",
@@ -81363,14 +81287,6 @@
   "score_after": 645
  },
  {
-  "function": "func_802B27D4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Saved best 55 at rev 091ccf3c9084375fffb0 stands. Clean rewrites score 1528 because the frame is 0x38 vs target 0x28 (ra 0x24, s0 0x20, a1 spill 0x2C) and IDO folds p = arg0+0x7FFF into a lui/ori form. Next step: keep the saved 55 C, and try to get the 0x28 frame by reading p[0x6DB7] through a u8 local declared after var_s0 rather than a do-while wrapper.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074892.210037,
-  "score_before": 55,
-  "score_after": 55
- },
- {
   "function": "func_8029E530",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Saved best 245 at rev 064c5354bc5dbc258e04 stands. The machine draft scores 3054 under ido-7.1 -O3 and is not a match. Next step: on the saved revision, reorder the mul chain so arg2 is multiplied first and the product is multiplied by arg1 with the operands swapped (target order mtc1 a2->$f14 then a1->$f12), then fix the return tail.",
   "by": "api-claude-haiku-5-5-20",
@@ -86188,14 +86104,6 @@
   "score_after": 645
  },
  {
-  "function": "func_802B27D4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping to conserve context. Saved best 55 (rev 091ccf3c9084375fffb0) stands. Clean rewrites score 1528 because the frame is 0x38 vs the target's 0x28 (ra at 0x24, s0 at 0x20, a1 spill at 0x2C). Next step: keep the saved C and try to get the 0x28 frame by reading p[0x6DB7] directly, with no var_s0 hoist.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082698.9710631,
-  "score_before": 55,
-  "score_after": 55
- },
- {
   "function": "func_8029E530",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Saved best 245 at rev 064c5354bc5dbc258e04 stands. The machine draft scores 3054 under ido-7.1 -O3 and is not a match. Next step: on the saved revision, reorder the mul chain so arg2 is multiplied first, then the product by arg1 with the operands swapped.",
   "by": "api-claude-haiku-5-5-20",
@@ -86647,14 +86555,6 @@
   "created_at": 1797083643.221209,
   "score_before": 645,
   "score_after": 645
- },
- {
-  "function": "func_802B27D4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Best 55 at rev 091ccf3c9084375fffb0. Clean rewrites score 1528 because the frame is 0x38 vs the target's 0x28. Next step: keep the saved C and try to get the 0x28 frame by reading p[0x6DB7] directly, with no var_s0 hoist.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083651.424173,
-  "score_before": 55,
-  "score_after": 55
  },
  {
   "function": "func_8029E530",
@@ -100242,5 +100142,123 @@
   "created_at": 1797079384.435698,
   "score_before": 52,
   "score_after": 52
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "Best 1528 (revision e294ca0ce60cda30bf21). Target facts: frame 0x28, ra@0x24, s0@0x20 (s0=arg0, set before the if: `or s0,a0`), arg1 spilled @0x2C. First test: `addiu v0,a0,0x7FFF; lbu v0,0x6DB7(v0); bne v0,1` (ours folds to lbu 0x6DB6 off a0+0x8000). Using `u8 *p = arg0+0x7FFF; p[0x6DB7]` gets the addiu/lbu shape. Remaining: our frame is 0x38 (spills p to 0x28 across the call and a1 at 0x3C); target keeps only s0 live across the call and recomputes arg0+0x8000 (ori at,0x8000; addu v0,s0,at) after it. Variants tried with no gain: `p = var_s0+0x8000` reuse, extra `p=0` tail. Next step: avoid a second pointer variable live across the call (e.g. no `p` reuse; write the final store as `*(f32*)(var_s0 + 0x8000 + 0x6DB8)` with `p` declared only in the if block) and check the 0x28 frame; or try_local_repairs(spill_normalization, stack_padding) on e294ca0ce60cda30bf21.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796599278.841374,
+  "score_before": 1642,
+  "score_after": 1528,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3717137385af73226e9b8140e6fb6f13c5d5ec2b12159a13b6c7761ca77a7f9"
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released for capacity). Saved best 1528 (revision e294ca0ce60cda30bf21). Target: frame 0x28, ra@0x24, s0@0x20 (s0=arg0), arg1 spilled @0x2C. Ours has frame 0x38 because it spills p across the call. The handoff idea `u8 *p = arg0 + 0x7FFF; p[0x6DB7]` to get addiu/lbu shape is still untested here. Next step: confirm the addiu v0,a0,0x7FFF + lbu 0x6DB7 shape first, then fix the frame size by removing the extra local that is live across the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796684271.100706,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "Not matched. Best 1528 (rev 9a4fc83f7347b90a1d4c, var_s0 form with if on var_s0[0x7FFF+0x6DB7] and tail *(f32*)(var_s0+0x8000+0x6DB8)). Target: arg0 kept in s0 (move before the if), if-block reads via a0 (addiu v0,a0,0x7fff; lbu 0x6db7), frame 0x28, a1 spilled 0x2c. Ours hoists var_s0+0x8000 (ori/addu) before the if and spills it (frame 0x38, extra sw/lw v0). Tried without gain: do-while form (1650), p=(s32) cast variant (syntax error), tail via arg0 directly (1650), (s32)var_s0 tail cast (1528, no change). Next step: write the tail address as a fresh expression after the call that the compiler cannot hoist, e.g. recompute from a separate pointer variable declared after the if, or make the if-block call use a0 directly without touching var_s0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697260.048003,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3717137385af73226e9b8140e6fb6f13c5d5ec2b12159a13b6c7761ca77a7f9"
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Saved best 1528 (rev 9a4fc83f7347b90a1d4c) stands; target frame 0x28 with s0=arg0 kept, if-block addressed via a0 (addiu v0,a0,0x7fff; lbu 0x6db7), a1 spilled at 0x2c. Ours spills var_s0+0x8000 and gets frame 0x38. Next step: use p = arg0 + 0x7FFF and index p[0x6DB7] directly (no var_s0 copy before the if), and only derive var_s0+0x8000 for the final f32 add.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796777985.927799,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Saved best 1528 (rev 9a4fc83f7347b90a1d4c) stands. Next step: use p = arg0 + 0x7FFF and index p[0x6DB7] directly, with no var_s0 hoist before the if, so the a1 spill and frame 0x28 match.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803921.006062,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "Not matched. Saved best 55 (rev 9a4fc83f7347b90a1d4c) stands. Target: frame 0x28, s0=arg0 copy made before the bne (or s0 move before bne), first load is lbu 0x6DB7(v0) with v0=a0+0x7FFF, call uses a0 reload of 0x14 and a1=s0+0x70, tail uses ori at,0x8000; addu v0,s0,at; lwc1 0x6DB8(v0). Tried: (1) p=arg0+0x7FFF, p[0x6DB7] with var_s0 copy: frame 0x30, 1650. (2) arg0+0x7FFF+0x6DB7 direct, tail via var_s0+0x8000: 1650/1642. Problem: IDO folds the 0x8000 constant (ori at) to the front and spills v0 at 0x20/0x24 making the frame 0x30 with ra at 0x1c. Also temp_fv0 local causes extra spill. Next step: keep the tail's 0x8000 in a separate local declared after the if, e.g. `u8 *q; q = var_s0 + 0x8000;` placed after the call, and drop temp_fv0 (compute the float inline twice) so the frame drops to 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804933.563701,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3717137385af73226e9b8140e6fb6f13c5d5ec2b12159a13b6c7761ca77a7f9"
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 55 (rev 9a4fc83f7347b90a1d4c) stands. Next step: use p = arg0 + 0x7FFF and index p[0x6DB7] directly, with no var_s0 hoist before the if, so the a1 spill and frame 0x28 match; compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827846.556897,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "Saved best stays 55 (rev 091ccf3c9084375fffb0). Clean rewrite (no do-while, p=arg0+0x7FFF; if (p[0x6DB7]==1) {...}; tail via var_s0+0x8000) scores 1528: frame is 0x38 not 0x28 (target frame 0x28 saves ra 0x24, s0 0x20, a1 spill 0x2C), and IDO folds p into `ori at,0x8000; addu` so the lbu becomes 0x6DB6. Target real shape: `addiu v0,a0,0x7FFF; lbu v0,0x6DB7(v0); li at,1; or s0,a0; bne v0,at,skip; lui at,1; addu at,at,a0; lwc1 -0x1248(at)` then call with a0=lw 0x14(a0), a1=s0+0x70, and tail `ori at,0x8000; addu v0,s0,at; lwc1 0x6DB8(v0)`. Variants of the lbu/tail expression (inline offsets) gave 1528 again. Next step: keep the 0x7FFF base as its own u8* local used ONLY for the lbu (no reuse with 0x8000 base), and make the tail a separate s0-based expression, so the frame drops to 0x28; try_local_repairs(spill_normalization, stack_padding) on the 1473089 rev.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834422.458806,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3717137385af73226e9b8140e6fb6f13c5d5ec2b12159a13b6c7761ca77a7f9"
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Saved best 55 (rev 091ccf3c9084375fffb0) stands; the clean rewrite scored 1528 with a 0x38 frame, against a target frame of 0x28 (ra at 0x24, s0 at 0x20, a1 spill at 0x2C). Next step: follow the prior handoff: p = arg0 + 0x7FFF, index p[0x6DB7] directly with no var_s0 hoist before the if, so the a1 spill and frame 0x28 match; compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839126.233957,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Saved best 55 at rev 091ccf3c9084375fffb0 stands. Clean rewrites score 1528 because the frame is 0x38 vs target 0x28 (ra 0x24, s0 0x20, a1 spill 0x2C) and IDO folds p = arg0+0x7FFF into a lui/ori form. Next step: keep the saved 55 C, and try to get the 0x28 frame by reading p[0x6DB7] through a u8 local declared after var_s0 rather than a do-while wrapper.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074892.210037,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping to conserve context. Saved best 55 (rev 091ccf3c9084375fffb0) stands. Clean rewrites score 1528 because the frame is 0x38 vs the target's 0x28 (ra at 0x24, s0 at 0x20, a1 spill at 0x2C). Next step: keep the saved C and try to get the 0x28 frame by reading p[0x6DB7] directly, with no var_s0 hoist.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082698.9710631,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Best 55 at rev 091ccf3c9084375fffb0. Clean rewrites score 1528 because the frame is 0x38 vs the target's 0x28. Next step: keep the saved C and try to get the 0x28 frame by reading p[0x6DB7] directly, with no var_s0 hoist.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083651.424173,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "Best 55 (rev 27c0dac341e1e5d4f7b5): do { u8 temp; temp = p[0x6DB7]; if (temp==1) {...} } while(0) form with p = arg0+0x7FFF, var_s0 = arg0, temp_fv0 local, p = var_s0+0x8000 for the final f32 add. Frame, stack, branch and calls all match; only 11 register rows differ. Target loads D_8034121C (f10) before the constant 10.0 is materialised (mtc1 into f16), while the candidate loads D into f16 after. Tried: s32 temp (no change), inline f32 load for the *20 product (60), arg1 rewritten as pointer arithmetic (500). Next step: try a source order where D_8034121C is read into a local before temp_fv0*10 is computed (e.g. `f32 d = D_8034121C;` declared at top of the if block and passed as d - temp_fv0*10.0f), or swap the operand order of the 1000.0f/350 args.",
+  "by": "claude-haiku-61",
+  "created_at": 1797185466.331824,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3717137385af73226e9b8140e6fb6f13c5d5ec2b12159a13b6c7761ca77a7f9"
+ },
+ {
+  "function": "func_802B27D4",
+  "text": "Still 55 (register-only, 11 rows). Re-ran the saved best: try_local_repairs gave no gain (s32 temp: 55; inline fence: 55; reloading temp_fv0 in the 1000.0f term: 60). Untested: write the D_8034121C term first into its own local (f32 d = D_8034121C - temp_fv0*10.0f;) so the lwc1 of D is issued before the mtc1 of 10.0; check whether the target loads D before materialising 1000.0f or 20.0f.",
+  "by": "claude-haiku-60",
+  "created_at": 1797195551.911014,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3717137385af73226e9b8140e6fb6f13c5d5ec2b12159a13b6c7761ca77a7f9"
  }
 ]
