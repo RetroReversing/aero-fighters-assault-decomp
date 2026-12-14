@@ -9,7 +9,8 @@ void osViBlack(s32);
 void osViSetEvent(void *, s32, u8);
 void osViSetMode(void *);
 void osViSwapBuffer(s32);
-extern u8 gViModeTable[];
+typedef struct { u8 pad[0x50]; } OSViMode;
+extern OSViMode gViModeTable[];
 extern s32 gRspTaskPending;
 extern s32 gRspTaskPtrs;
 extern s8 gRspTaskSentFlag;
@@ -33,9 +34,7 @@ void func_8022C838(u8 *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4) {
     void *temp_s1;
     void *temp_s1_2;
 
-    *(s32 *)((s8 *)&gRspTaskPtrs + 4) = 0;
-    *(s32 *)((s8 *)&gRspTaskPtrs + 0) = 0;
-    gRspTaskPending = 0;
+    gRspTaskPending = *(s32 *)((s8 *)&gRspTaskPtrs + 0) = *(s32 *)((s8 *)&gRspTaskPtrs + 4) = 0;
     gRspTaskSentFlag = 0;
     gRspTaskStateChar = 0;
     gRspTaskPendingFlag = 0;
@@ -65,7 +64,7 @@ void func_8022C838(u8 *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4) {
     osCreateMesgQueue(temp_s1, arg0 + 0x58, 8);
     osCreateMesgQueue(arg0 + 0x78, arg0 + 0x90, 8);
     osCreateViManager(0xFE);
-    osViSetMode(((arg3 * 5) << 4) + gViModeTable);
+    osViSetMode(&gViModeTable[arg3]);
     osViSwapBuffer(0x80100000);
     osViBlack(1);
     osSetEventMesg(4, temp_s1, 0x29B);
