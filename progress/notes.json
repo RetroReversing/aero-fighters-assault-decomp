@@ -4937,15 +4937,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a8883cb4ee86d725d4fabb73e272f6a3f0a9a0707c41e2ca28b3844ad241ed2"
  },
  {
-  "function": "func_8029455C",
-  "text": "Best 240 (revision 63a0ca2aef5de84c3ace). Working shape: `typedef struct { s32 w[0x138/4]; } Blk; Blk sp2C; sp2C = D_80323E64;` (struct copy, 0x138 bytes) then `var_s0 = (u8*)&sp2C; end = (u8*)&sp2C + 0x138; do { func_803049E4(*(s32*)(arg0+0x124), var_s0); var_s0 += 0x18; } while (var_s0 != end);`. Remaining diffs: the local array lands at sp+0x30 in ours vs sp+0x2c in target (frame 0x170 vs 0x168, so the struct/pad layout is off by 8: target has sw s0 at 0x18, s1 0x1c, s2 0x20, ra 0x24, array at 0x2c..0x164, and s2 = sp+0x164 used as loop end). Copy uses lw $t9 / lw $t8 / lw $t9 instead of target's lw $at (regalloc). Tried: s32 pad placed before/after struct (241/243/240), declaring end before/after sp2C, array-of-s32 with 6-word stride (compile error or worse). Next step: fix frame to 0x168 first (e.g. shrink the struct by making sp2C a s32[0x134/4]... or move the pad so the array sits at 0x2c), then the `end` should be a s32 pointer equal to sp+0x164 (target keeps it in s2 and uses s2 as loop bound, not sp2C+0x138 computed in a temp).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796600690.7745368,
-  "score_before": 1863,
-  "score_after": 240,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b6aff0ed018628b38b62ebcd511a032c1086d02a6afc705115abcd9317849a25"
- },
- {
   "function": "func_802D4F90",
   "text": "Small-model attempt at func_802D4F90: 12 tries.\n  best 129 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 129 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 129 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 129 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 5606 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 judged tries, no match; best stays 129 (own, ido-7.1 -O2). Tried: removing copy-only locals (sp1C/sp18), dropping temp local, spill declaration order, void/s8/f32 pointer types, removing no-op f32 casts, a base copy temp_a3 (score 129, frame 0x38). Remaining: frame is 0x30-0x40 vs target 0x20 even with no call present (unexplained extra 0x10), t0/a2 spill slots off by 4, v1/v0 register choice for temp_v1, and the move $a3,$a0 is before the branch instead of in its delay slot.",
   "by": "manual-857c8acaa6664646",
@@ -8923,14 +8914,6 @@
   "created_at": 1796614617.1347861,
   "score_before": 239,
   "score_after": 181
- },
- {
-  "function": "func_8029455C",
-  "text": "Profile probe: this saved C scores 210 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (50 functions of this project were built with it), 240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796614727.174582,
-  "score_before": 240,
-  "score_after": 210
  },
  {
   "function": "func_8022AF68",
@@ -18843,14 +18826,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:003c9dd342b5ca10035c162fcef8d7cb99a761b604dfa2f7bc6d9fc0190e4436"
  },
  {
-  "function": "func_8029455C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 the saved C scores 5 (99.9%): only stack layout differs. Target: frame 0x168, sp2C array at sp+0x2c, s2=sp+0x164; ours: frame 0x170, array at sp+0x34, s2=sp+0x16c. So 8 extra bytes sit below the array in ours. Tried under 5.3 without change: swapping local declaration order (sp2C before/after end, var_s0), extra s32 pad locals, sp2C as s32[78] (score 5), u8[0x138] (doesn't compile: array assignment). Under the project's ido-7.1 the score is 240. Next step: find what makes IDO reserve 8 extra bytes below the array (try dropping the `end` local in favour of inline `(u8*)&sp2C + 0x138` in the loop condition, or a `Blk` field-wise copy), then check under 7.1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796684929.996171,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_802AFC48",
   "text": "Best stays 507 (revision 18b1d88384ed5e5c3667, 90.6%). Only the stack frame differs: target frame 0x20 (ra 0x14, fa1 spill 0x1c, a0 spill 0x20), ours 0x28 (ra 0x1c, fa1 0x20, a0 0x28). Register differences follow from the frame shift. Tried without gain: removing temp_a1 local or inlining it (507), reordering the two locals (507), void arg list (606), void* 3rd param of func_80231A24 (507), try_local_repairs spill_normalization/stack_padding (no untried repairs). Next step: find what adds the 8 bytes at the bottom of the frame, likely the 5-arg call's outgoing area; try splitting the call through a temp for D_803265FC or using a function-pointer-typed callee.",
   "by": "api-claude-haiku-5-5-20",
@@ -22726,14 +22701,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83855f243a2bd91e1d99b3c086d3ba6638d5b3984ea8beedd405fc9a01690b4e"
  },
  {
-  "function": "func_8029455C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the closer C (handoff source, end pointer + goto loop) scores 5: only the stack layout differs (frame 0x170 vs target 0x168; sp2C array at sp+0x34 vs target sp+0x2c; s2 at sp+0x16c vs 0x164). Eight bytes sit below the array in ours. Tried this session: a trial removing the `end` local (972, worse, but that was on the arg0_in-form revision and the patch hit a mismatched source, so it is not conclusive). Next step: under ido-5.3, keep the exact handoff C and try declaring `Blk sp2C;` before the parameter-copy or dropping the separate end pointer (compare `(u8*)&sp2C + 0x138` inline in the loop test) via compiler_experiments on the handoff revision, looking for frame 0x168.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697339.196703,
-  "score_before": 32,
-  "score_after": 32
- },
- {
   "function": "func_802AFC48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released to end the session with capacity left for the next agent). Saved best 507 (rev 18b1d88384ed5e5c3667): only the frame differs (target 0x20 with ra at 0x14, fa1 spill 0x1c, a0 spill 0x20; ours 0x28). Next step: drop the temp_a1 or temp_fa1 local to shrink the spill area, or try declaring the f32 local after the s32 one, then compile.",
   "by": "api-claude-haiku-5-5-20",
@@ -23693,14 +23660,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83855f243a2bd91e1d99b3c086d3ba6638d5b3984ea8beedd405fc9a01690b4e"
  },
  {
-  "function": "func_8029455C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked the ido-5.3 candidate (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul): score 5, not exact. Only the stack layout differs: target frame 0x168, array sp+0x2c, s2=sp+0x164; ours frame 0x170, array sp+0x34, s2=sp+0x16c, i.e. 8 extra bytes below the Blk array. Declaration-order swaps were already tried by earlier agents without change. Next step: under ido-5.3, try a non-struct array (s32 sp2C[0x4E]) or a char array with the copy done via a loop, to see if the 8 bytes disappear; keep the copy and end-pointer loop structure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765749.3548539,
-  "score_before": 32,
-  "score_after": 32
- },
- {
   "function": "func_802AFC48",
   "text": "Re-compiled saved best (507, rev 18b1d88384ed5e5c3667). Frame is the main gap: target 0x20 (ra at 0x14, a0 spill at 0x20, fa1 spill 0x1c), ours 0x28. Also register order differs from the global loads (target loads D_803481CC via v1 and D_80326600 via v0; ours swapped). Prior agents tried dropping temp_a1 and reordering locals with no gain. Next step: test whether the arg0 spill disappears if arg0 is unused (void arg list gave 606, so keep s32 arg0), or try `f32 temp_fa1` declared after `s32 temp_a1` with the second D_803481CC store written through a single pointer local.",
   "by": "api-claude-haiku-5-5-20",
@@ -24063,14 +24022,6 @@
   "score_before": 1361,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eda3b953dfb3dc4b50b8d8ce75ac0e0f429e955b22ec5e1e1fb9178f88a2d6d4"
- },
- {
-  "function": "func_8029455C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Handoff: the ido-5.3 variant (try_compiler with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) scores 5; remaining diff is stack layout only (frame 0x170 vs 0x168, sp2C array at sp+0x34 vs sp+0x2c). Next step: under ido-5.3, try a smaller local shape for the Blk copy (e.g. copy via w[] loop or declare end before sp2C) to drop 8 bytes below the array.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766718.7358878,
-  "score_before": 32,
-  "score_after": 32
  },
  {
   "function": "func_8023169C",
@@ -27509,14 +27460,6 @@
   "created_at": 1796779000.171363,
   "score_before": 1002,
   "score_after": 1002
- },
- {
-  "function": "func_8029455C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the saved C scores 2: only the frame differs (target -0x168, ours -0x170). Judged under ido-5.3 this session: adding `s32 __pad;` after sp2C -> 5 (frame still off); `end = (u8*)&sp2C + 0x138;` -> 772; dropping `end` -> 5; `s32 __pad[2];` -> 5; removing the `u8 *arg0` copy or initialising it inline -> doesn't compile. Next step: the 8 extra bytes are probably one extra 4-byte spill slot (saved reg or arg home) under ido-5.3; try a local s32 temp used across the func_803049E4 loop (e.g. hold *(s32*)(arg0+0x124) in a local) or a different loop form (for-loop with var_s0 < end), judged with compiler_experiments under ido-5.3 only. Not exact yet; saved best under ido-7.1 is 32.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796779024.367094,
-  "score_before": 32,
-  "score_after": 32
  },
  {
   "function": "func_802AFC48",
@@ -35526,14 +35469,6 @@
   "score_after": 1035
  },
  {
-  "function": "func_8029455C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for capacity). Under ido-5.3 the saved C scores 2: only the stack frame differs (target frame 0x168, sp2C array at sp+0x2c; ours 0x170, array at sp+0x34). Next step: under ido-5.3 only, try a smaller local shape for the Blk copy (e.g. copy via a u32 pointer loop, or declare sp2C after the scalar pointers) to shrink the frame by 8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804028.3711302,
-  "score_before": 32,
-  "score_after": 32
- },
- {
   "function": "func_802AFC48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for capacity). Saved best 507 is unchanged. Known gaps: frame (target 0x20 with ra at 0x14, fa1 spill 0x1c, a0 spill 0x20; ours 0x28) and global-load register order (target loads D_803481CC via v1 and D_80326600 via v0). Next step: test whether the arg0 spill disappears if arg0 is unused or cast away, then check the load order by declaring the D_80326600 increment before the D_803481CC store.",
   "by": "api-claude-haiku-5-5-20",
@@ -35874,14 +35809,6 @@
   "created_at": 1796805105.942301,
   "score_before": 997,
   "score_after": 997
- },
- {
-  "function": "func_8029455C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget; ending). Brief handoff: under ido-5.3 the saved C scores 2, frame-only difference (target frame 0x168 with sp2C at sp+0x2c; ours 0x170 with array at sp+0x34). Under the function's own profile the best is 32. Next step: under ido-5.3, try a u32 word-copy loop for the Blk copy or move the sp2C declaration relative to the scalar locals, and check the frame with compile_patch on the ido-5.3 profile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805114.762836,
-  "score_before": 32,
-  "score_after": 32
  },
  {
   "function": "func_802AFC48",
@@ -44009,14 +43936,6 @@
   "score_after": 997
  },
  {
-  "function": "func_8029455C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. Under the function's own profile best is 32. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the saved C scores 2, frame-only difference: target frame 0x168 with sp2C at sp+0x2c; ours 0x170 with array at sp+0x34. Next step: under ido-5.3 only, try a u32 word-copy loop for the Blk copy, or declare sp2C after the scalar locals, and check the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827942.050227,
-  "score_before": 32,
-  "score_after": 32
- },
- {
   "function": "func_802AFC48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. Saved best 472 (historical 507) stands. Known gaps: frame (target 0x20, ra at 0x14, fa1 spill at 0x1c, a0 spill at 0x20; ours 0x28) and global-load register order (target loads D_803481CC via v1 and D_80326600 via v0). Next step: test whether the arg0 spill disappears if arg0 is unused or cast away, then reorder the D_80326600 increment against the D_803481CC load.",
   "by": "api-claude-haiku-5-5-20",
@@ -46778,14 +46697,6 @@
   "score_after": 997
  },
  {
-  "function": "func_8029455C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) saved C scores 2: frame only (target 0x168 with sp2C at sp+0x2c; ours 0x170). Trials: `end = (u8*)&sp2C + 0x138;` inline -> 772 (worse); reordering var_s0/end declarations -> 2 (no change); adding s32 pad -> 5. Next step: the 8-byte difference is likely the `end` pointer or var_s0 locals taking stack slots; try removing `end` entirely (loop on a counter 0..0x138 step 0x18 or compare var_s0 with &sp2C + 0x138 without a local) under ido-5.3 only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834544.972647,
-  "score_before": 32,
-  "score_after": 32
- },
- {
   "function": "func_802AFC48",
   "text": "Saved best 472 (dcc83c9fba96b09eaa1f, arg0 s32 version) still stands. Tried this session, all no better: dropping arg0 (void) -> 571 with frame 0x28; removing temp_a1 local -> 472 (no change); adding `arg0 = 0` -> 472; dropping (f32) casts on func_80207130 returns -> 472; adding unused f64 local -> 507. The frame is always 0x28 (target 0x20: ra at 0x14, fa1 spill at 0x1c, a0 home at 0x20), so the 8 extra bytes come from something unidentified. Also the target call args are f12=D_803481CC, f14=temp_fa1, a0=&D_80326604, a1=new count, a2=D_803265FC, which our prototype already gives, so the remaining diffs are regalloc (v1/v0 global loads, $f16/$f18 swap). Next step: find which local causes the extra 8 bytes of frame (e.g. try splitting the call into a helper-free form or a f64 temp for the func_80207130 return), then fix register order with try_local_repairs.",
   "by": "api-claude-haiku-5-5-20",
@@ -49062,14 +48973,6 @@
   "created_at": 1796839177.653323,
   "score_before": 997,
   "score_after": 997
- },
- {
-  "function": "func_8029455C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the saved goto-loop C scores 2 (frame-only: target 0x168, ours 0x170). Tried this session: a plain do-while with end = (u8*)&sp2C + 0x138 under ido-5.3 -> 212 (worse; target instead keeps s2 = sp+0x164 as the end pointer and s0 = sp+0x2c, one extra addiu before the loop). Next step: keep the saved goto-loop form, and try to get the end pointer s2 = sp+0x164 computed before the loop (e.g. declare end as a separate u8* initialised after var_s0), aiming to drop the 8-byte frame excess.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839187.206016,
-  "score_before": 32,
-  "score_after": 32
  },
  {
   "function": "func_802AFC48",
@@ -67849,14 +67752,6 @@
   "score_after": 160
  },
  {
-  "function": "func_8029455C",
-  "text": "Profile probe: this saved C scores 2 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796993107.553486,
-  "score_before": 240,
-  "score_after": 2
- },
- {
   "function": "func_80302A04",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for capacity. No compile on this claim. Saved best 695 (rev 0fab3fe976964c091996) stands. Next step: from the saved best, keep arg0 out of s0 (spill to 0x18(sp), reload before each jal) so the frame is 0x18 with ra at 0x14, and check that lw of 0x2928 precedes the 0x2924 load.",
   "by": "api-claude-haiku-5-5-20",
@@ -84251,14 +84146,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:003c9dd342b5ca10035c162fcef8d7cb99a761b604dfa2f7bc6d9fc0190e4436"
  },
  {
-  "function": "func_8029455C",
-  "text": "Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 2: only frame differs (target addiu -0x168, ours -0x170; target locals = exactly 0x138 Blk + 0x30). Judged under ido-5.3 this session: word-loop copy instead of struct assign -> 2383 (own profile, worse); sp2C.w[0] single-word copy -> 772; end=(u8*)&sp2C+0x138 -> 2052 (ido-5.3 trial); extra `s32 pad` local -> 5 (ido-5.3, frame grows further). Did not get the frame to 0x168. Next step: find which 8-byte temp IDO adds (maybe the struct assign temp; try moving the copy into a callee-free helper pattern or using `*(Blk*)sp2C = D_80323E64` with a void* cast), or check whether arg0 copy `arg0 = arg0_in` costs a home slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074960.668174,
-  "score_before": 32,
-  "score_after": 32
- },
- {
   "function": "func_802AFC48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Inherited best 467 stands; the handoff's frame mismatch (target 0x20 vs ours 0x28) is unchanged. Next step: test whether the target's single 4-byte local is only temp_a1, by removing the separate float temp and using a direct f32 call-result.",
   "by": "api-claude-haiku-5-5-20",
@@ -89307,14 +89194,6 @@
   "score_after": 997
  },
  {
-  "function": "func_8029455C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed: saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 2; only the stack frame differs (target 0x168, ours 0x170). Judged under ido-5.3 this session: dropping the unused arg0 copy declaration doesn't compile (1); dropping arg0 = arg0_in gives 332; removing the end pointer and comparing against (u8*)&sp2C+0x138 gives 972 / 1127. Untested next step: keep the saved C, try an 8-byte pad under ido-5.3 that is not an s32 scalar (e.g. a s32 pad[2] local placed after sp2C) and check if the frame becomes 0x168 without changing the copy loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082758.9534268,
-  "score_before": 32,
-  "score_after": 32
- },
- {
   "function": "func_802AFC48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping to conserve effort). Handoff stands: best 467 at rev c5ccd159e7d9aca7643a; frame 0x28 vs target 0x20 (the temp_fa1 float spill and the extra s32 temp_a1 hold the frame). Next step: remove the separate f32 temp and use the call result directly, as the previous handoff suggested.",
   "by": "api-claude-haiku-5-5-20",
@@ -89851,14 +89730,6 @@
   "created_at": 1797083729.4881139,
   "score_before": 997,
   "score_after": 997
- },
- {
-  "function": "func_8029455C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked: saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 2 (100%): only the frame differs (target 0x168, ours 0x170). Judged under ido-5.3 this session via compiler_experiments: adding s32 pad[2] before/after sp2C gives 2 or 5 (frame still off by 8, wrong direction for a fix); s32 pad[2] after var_s0 gives 5; s32 pad gives 5. Saved best 32 under the function's own profile stands. Next step: remove 8 bytes of frame rather than adding: e.g. drop the separate arg0 copy (use arg0_in directly in the body) under ido-5.3 and check frame, or try the Blk typedef as s32 w[0x134/4] plus a 4-byte tail is wrong; try declaring end as s32 instead of u8 *.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083742.426406,
-  "score_before": 32,
-  "score_after": 32
  },
  {
   "function": "func_802AFC48",
@@ -93629,14 +93500,6 @@
   "score_after": 651
  },
  {
-  "function": "func_8029455C",
-  "text": "Profile probe: this saved C scores 2 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (89 functions of this project were built with it), 240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1797101265.716605,
-  "score_before": 240,
-  "score_after": 2
- },
- {
   "function": "func_8028E210",
   "text": "Profile probe: this saved C scores 45 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (89 functions of this project were built with it), 50 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -93931,14 +93794,6 @@
   "created_at": 1797102944.225973,
   "score_before": 480,
   "score_after": 360
- },
- {
-  "function": "func_8029455C",
-  "text": "Profile probe: this saved C scores 2 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 32 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797103888.1329129,
-  "score_before": 32,
-  "score_after": 2
  },
  {
   "function": "func_8031DD80",
@@ -99862,5 +99717,166 @@
   "created_at": 1797078218.38254,
   "score_before": 30,
   "score_after": 30
+ },
+ {
+  "function": "func_8029455C",
+  "text": "Best 240 (revision 63a0ca2aef5de84c3ace). Working shape: `typedef struct { s32 w[0x138/4]; } Blk; Blk sp2C; sp2C = D_80323E64;` (struct copy, 0x138 bytes) then `var_s0 = (u8*)&sp2C; end = (u8*)&sp2C + 0x138; do { func_803049E4(*(s32*)(arg0+0x124), var_s0); var_s0 += 0x18; } while (var_s0 != end);`. Remaining diffs: the local array lands at sp+0x30 in ours vs sp+0x2c in target (frame 0x170 vs 0x168, so the struct/pad layout is off by 8: target has sw s0 at 0x18, s1 0x1c, s2 0x20, ra 0x24, array at 0x2c..0x164, and s2 = sp+0x164 used as loop end). Copy uses lw $t9 / lw $t8 / lw $t9 instead of target's lw $at (regalloc). Tried: s32 pad placed before/after struct (241/243/240), declaring end before/after sp2C, array-of-s32 with 6-word stride (compile error or worse). Next step: fix frame to 0x168 first (e.g. shrink the struct by making sp2C a s32[0x134/4]... or move the pad so the array sits at 0x2c), then the `end` should be a s32 pointer equal to sp+0x164 (target keeps it in s2 and uses s2 as loop bound, not sp2C+0x138 computed in a temp).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796600690.7745368,
+  "score_before": 1863,
+  "score_after": 240,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b6aff0ed018628b38b62ebcd511a032c1086d02a6afc705115abcd9317849a25"
+ },
+ {
+  "function": "func_8029455C",
+  "text": "Profile probe: this saved C scores 210 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (50 functions of this project were built with it), 240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796614727.174582,
+  "score_before": 240,
+  "score_after": 210
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 the saved C scores 5 (99.9%): only stack layout differs. Target: frame 0x168, sp2C array at sp+0x2c, s2=sp+0x164; ours: frame 0x170, array at sp+0x34, s2=sp+0x16c. So 8 extra bytes sit below the array in ours. Tried under 5.3 without change: swapping local declaration order (sp2C before/after end, var_s0), extra s32 pad locals, sp2C as s32[78] (score 5), u8[0x138] (doesn't compile: array assignment). Under the project's ido-7.1 the score is 240. Next step: find what makes IDO reserve 8 extra bytes below the array (try dropping the `end` local in favour of inline `(u8*)&sp2C + 0x138` in the loop condition, or a `Blk` field-wise copy), then check under 7.1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796684929.996171,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the closer C (handoff source, end pointer + goto loop) scores 5: only the stack layout differs (frame 0x170 vs target 0x168; sp2C array at sp+0x34 vs target sp+0x2c; s2 at sp+0x16c vs 0x164). Eight bytes sit below the array in ours. Tried this session: a trial removing the `end` local (972, worse, but that was on the arg0_in-form revision and the patch hit a mismatched source, so it is not conclusive). Next step: under ido-5.3, keep the exact handoff C and try declaring `Blk sp2C;` before the parameter-copy or dropping the separate end pointer (compare `(u8*)&sp2C + 0x138` inline in the loop test) via compiler_experiments on the handoff revision, looking for frame 0x168.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697339.196703,
+  "score_before": 32,
+  "score_after": 32
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked the ido-5.3 candidate (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul): score 5, not exact. Only the stack layout differs: target frame 0x168, array sp+0x2c, s2=sp+0x164; ours frame 0x170, array sp+0x34, s2=sp+0x16c, i.e. 8 extra bytes below the Blk array. Declaration-order swaps were already tried by earlier agents without change. Next step: under ido-5.3, try a non-struct array (s32 sp2C[0x4E]) or a char array with the copy done via a loop, to see if the 8 bytes disappear; keep the copy and end-pointer loop structure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765749.3548539,
+  "score_before": 32,
+  "score_after": 32
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Handoff: the ido-5.3 variant (try_compiler with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) scores 5; remaining diff is stack layout only (frame 0x170 vs 0x168, sp2C array at sp+0x34 vs sp+0x2c). Next step: under ido-5.3, try a smaller local shape for the Blk copy (e.g. copy via w[] loop or declare end before sp2C) to drop 8 bytes below the array.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766718.7358878,
+  "score_before": 32,
+  "score_after": 32
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the saved C scores 2: only the frame differs (target -0x168, ours -0x170). Judged under ido-5.3 this session: adding `s32 __pad;` after sp2C -> 5 (frame still off); `end = (u8*)&sp2C + 0x138;` -> 772; dropping `end` -> 5; `s32 __pad[2];` -> 5; removing the `u8 *arg0` copy or initialising it inline -> doesn't compile. Next step: the 8 extra bytes are probably one extra 4-byte spill slot (saved reg or arg home) under ido-5.3; try a local s32 temp used across the func_803049E4 loop (e.g. hold *(s32*)(arg0+0x124) in a local) or a different loop form (for-loop with var_s0 < end), judged with compiler_experiments under ido-5.3 only. Not exact yet; saved best under ido-7.1 is 32.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796779024.367094,
+  "score_before": 32,
+  "score_after": 32
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for capacity). Under ido-5.3 the saved C scores 2: only the stack frame differs (target frame 0x168, sp2C array at sp+0x2c; ours 0x170, array at sp+0x34). Next step: under ido-5.3 only, try a smaller local shape for the Blk copy (e.g. copy via a u32 pointer loop, or declare sp2C after the scalar pointers) to shrink the frame by 8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804028.3711302,
+  "score_before": 32,
+  "score_after": 32
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget; ending). Brief handoff: under ido-5.3 the saved C scores 2, frame-only difference (target frame 0x168 with sp2C at sp+0x2c; ours 0x170 with array at sp+0x34). Under the function's own profile the best is 32. Next step: under ido-5.3, try a u32 word-copy loop for the Blk copy or move the sp2C declaration relative to the scalar locals, and check the frame with compile_patch on the ido-5.3 profile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805114.762836,
+  "score_before": 32,
+  "score_after": 32
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. Under the function's own profile best is 32. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the saved C scores 2, frame-only difference: target frame 0x168 with sp2C at sp+0x2c; ours 0x170 with array at sp+0x34. Next step: under ido-5.3 only, try a u32 word-copy loop for the Blk copy, or declare sp2C after the scalar locals, and check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827942.050227,
+  "score_before": 32,
+  "score_after": 32
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) saved C scores 2: frame only (target 0x168 with sp2C at sp+0x2c; ours 0x170). Trials: `end = (u8*)&sp2C + 0x138;` inline -> 772 (worse); reordering var_s0/end declarations -> 2 (no change); adding s32 pad -> 5. Next step: the 8-byte difference is likely the `end` pointer or var_s0 locals taking stack slots; try removing `end` entirely (loop on a counter 0..0x138 step 0x18 or compare var_s0 with &sp2C + 0x138 without a local) under ido-5.3 only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834544.972647,
+  "score_before": 32,
+  "score_after": 32
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the saved goto-loop C scores 2 (frame-only: target 0x168, ours 0x170). Tried this session: a plain do-while with end = (u8*)&sp2C + 0x138 under ido-5.3 -> 212 (worse; target instead keeps s2 = sp+0x164 as the end pointer and s0 = sp+0x2c, one extra addiu before the loop). Next step: keep the saved goto-loop form, and try to get the end pointer s2 = sp+0x164 computed before the loop (e.g. declare end as a separate u8* initialised after var_s0), aiming to drop the 8-byte frame excess.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839187.206016,
+  "score_before": 32,
+  "score_after": 32
+ },
+ {
+  "function": "func_8029455C",
+  "text": "Profile probe: this saved C scores 2 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796993107.553486,
+  "score_before": 240,
+  "score_after": 2
+ },
+ {
+  "function": "func_8029455C",
+  "text": "Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 2: only frame differs (target addiu -0x168, ours -0x170; target locals = exactly 0x138 Blk + 0x30). Judged under ido-5.3 this session: word-loop copy instead of struct assign -> 2383 (own profile, worse); sp2C.w[0] single-word copy -> 772; end=(u8*)&sp2C+0x138 -> 2052 (ido-5.3 trial); extra `s32 pad` local -> 5 (ido-5.3, frame grows further). Did not get the frame to 0x168. Next step: find which 8-byte temp IDO adds (maybe the struct assign temp; try moving the copy into a callee-free helper pattern or using `*(Blk*)sp2C = D_80323E64` with a void* cast), or check whether arg0 copy `arg0 = arg0_in` costs a home slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074960.668174,
+  "score_before": 32,
+  "score_after": 32
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed: saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 2; only the stack frame differs (target 0x168, ours 0x170). Judged under ido-5.3 this session: dropping the unused arg0 copy declaration doesn't compile (1); dropping arg0 = arg0_in gives 332; removing the end pointer and comparing against (u8*)&sp2C+0x138 gives 972 / 1127. Untested next step: keep the saved C, try an 8-byte pad under ido-5.3 that is not an s32 scalar (e.g. a s32 pad[2] local placed after sp2C) and check if the frame becomes 0x168 without changing the copy loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082758.9534268,
+  "score_before": 32,
+  "score_after": 32
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked: saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 2 (100%): only the frame differs (target 0x168, ours 0x170). Judged under ido-5.3 this session via compiler_experiments: adding s32 pad[2] before/after sp2C gives 2 or 5 (frame still off by 8, wrong direction for a fix); s32 pad[2] after var_s0 gives 5; s32 pad gives 5. Saved best 32 under the function's own profile stands. Next step: remove 8 bytes of frame rather than adding: e.g. drop the separate arg0 copy (use arg0_in directly in the body) under ido-5.3 and check frame, or try the Blk typedef as s32 w[0x134/4] plus a 4-byte tail is wrong; try declaring end as s32 instead of u8 *.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083742.426406,
+  "score_before": 32,
+  "score_after": 32
+ },
+ {
+  "function": "func_8029455C",
+  "text": "Profile probe: this saved C scores 2 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (89 functions of this project were built with it), 240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797101265.716605,
+  "score_before": 240,
+  "score_after": 2
+ },
+ {
+  "function": "func_8029455C",
+  "text": "Profile probe: this saved C scores 2 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 32 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797103888.1329129,
+  "score_before": 32,
+  "score_after": 2
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved goto-form C scores 2: the only residual is frame 0x170 (target 0x168). Target puts the Blk at sp+0x2c, end = sp+0x164 in s2, and saves s0/s1/s2/ra at 0x18..0x24. Tried: (a) dropping the goto and the arg0_in indirection, do-while with end variable: 211, array at sp+0x28 (too early) and frame 0x168; (b) the same plus an `s32 pad` local before the Blk: array at 0x2c correct but frame 0x170 (pad costs 8 bytes). Next step: find a 4-byte-aligned-only local (or split the copy) that moves the Blk to sp+0x2c without adding 8 to the frame. The `arg0_in` form is the one with frame 0x170.",
+  "by": "claude-haiku-61",
+  "created_at": 1797187690.886153,
+  "score_before": 32,
+  "score_after": 32
+ },
+ {
+  "function": "func_8029455C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved goto-form C re-verified at score 2; the only residual is frame 0x170 (target 0x168). Tried this session: index for-loop over Blk chunks (score 3): Blk lands at sp+0x30 and s2 at 0x168, both 4 bytes too high. Next step: find a local that costs 4 bytes below Blk (e.g. drop a temp, or copy the struct through a separate s32 word), so Blk sits at sp+0x2c and the frame shrinks to 0x168.",
+  "by": "claude-haiku-60",
+  "created_at": 1797195744.50599,
+  "score_before": 32,
+  "score_after": 32
  }
 ]
