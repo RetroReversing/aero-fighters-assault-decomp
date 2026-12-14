@@ -15463,15 +15463,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
  },
  {
-  "function": "func_802A2880",
-  "text": "Not matched. Best current candidate 995c0b48c9e77357566a scores 750 (saved_best historical 438 is a different m2c draft). Progress: stack layout now matches target (frame 0x40, ret at 0x38, found 0x36, slot 0x37, a2/a3 spills at 0x48/0x4c) after declaring `s32 *sp2C;` first, then `u8 slot;` before `u8 found`, then `s32 ret`. Remaining diff is the loop tail: target does `addiu s0,s0,1; andi t0,s0,0xff; slt at,t0,t1(n reloaded via s2); bnez; move s0,t0`, and the sp2C store is at 0x2c (candidate uses 0x28). Tried: `idx++; nxt=idx;` (945, worse), `nxt=(u8)(idx+1); idx=nxt;` (750, current). Next step: make the spilled sp2C live across the call so it lands at 0x2c, and try a `do { } while (nxt < *arg1)` loop shape to get the bnez-back-edge form.\nloop tail as nxt=(u8)(idx+1); idx=nxt; if (nxt>=*arg1) break;\nscore 750; remaining diff: andi/addiu registers v0/v1 instead of s0/t0 and sp2C at 0x28 not 0x2c",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796672355.0624661,
-  "score_before": 438,
-  "score_after": 438,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a28d6196531c7c221af366f91db9b9e1cd9e721c2c4ab109b07b0efab7d70d9"
- },
- {
   "function": "func_802A2D70",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 15; 20 differing rows (16 register, 2 stack, 1 operand, 1 deleted; advisory).\nTarget: addu $t8, $s1, $t7\nCandidate: addu $t8, $t7, $s1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $s0, $zero\n  = sll $t7, $s0, 2\nr T: addu $t8, $s1, $t7 | C: addu $t8, $t7, $s1\n  = lw $a0, ($t8)\n  = beql $a0, $zero, 0x6c\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 332 at revision d48ada1f6f28f36da139. Frame 0x40 now matches. Key wins: declare sp36 before sp37 (u8 sp37 first is wrong; order below matches target stack), loop as `i = i + 1; v = (u8) i; i = v; if (v < (s32)*arg1) goto loop_1;` (temp must be a separate var so andi goes to t0 and the move follows), and reuse one s32 temp `v` (an extra s32 temp grows frame to 0x48). Remaining diffs: sp2C sits at 0x28 instead of 0x2c; register choice (addu t8 order, lbu t0 vs t1, andi v0 vs t0). Declaration-order variants of sp2C/sp38/i/v scored 332-353 (no gain). try_local_repairs gave no gain. Next step: find a declaration order that puts sp2C at 0x2c (e.g. make sp2C a non-pointer s32 local or reuse v for the pointer and drop sp2C entirely).",
   "by": "api-claude-haiku-5-5-20",
@@ -31559,14 +31550,6 @@
   "score_after": 639
  },
  {
-  "function": "func_802A2880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort limit); no new compile. Previous handoff stands: stack layout matched with `s32 *sp2C;` first, then `u8 slot;` before `u8 found`, then `s32 ret` (frame 0x40, ret at 0x38, found 0x36, slot 0x37, a2/a3 spills 0x48/0x4c). Remaining diff is the loop tail (index advance via `v = (u8) i; i = v;` and the `i >= arg2` test). Next step: compile the saved best (311) and fix the loop tail only, leaving the frame layout as is.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798587.9164631,
-  "score_before": 311,
-  "score_after": 311
- },
- {
   "function": "func_802A2D70",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort limit); no new compile. Fifth sibling of the func_802A2880 family (loop over arg0 pointer array, u8 found/slot spills, func_802A53BC call). Saved best 311/332 is already a close draft; the open diff is the loop tail (`addu t8,t7,s1` operand order and the `v = (u8) i; i = v;` form) plus frame layout. Next step: fix frame layout with the func_802A2880 recipe, then reorder the index-add operands via try_local_repairs.",
   "by": "api-claude-haiku-5-5-20",
@@ -40239,14 +40222,6 @@
   "created_at": 1796823685.528051,
   "score_before": 639,
   "score_after": 639
- },
- {
-  "function": "func_802A2880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (effort limit); no compile here. Saved best is 311 (stack frame already matches per earlier handoff: frame 0x40, ret at 0x38, found 0x36, slot 0x37, a2/a3 spills at 0x48/0x4c, using s32 *sp2C declared first, then u8 slot, then u8 found, then s32 ret). Remaining diff is the loop tail: the index advance (v = (u8) i; i = v) and the i > loop bound comparison order. Next step: compile the saved best, then change only the loop tail to a single `i = (u8)(i + 1);` and compare the branch sense. It is the same loop shape as func_802A2290 (see its notes).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796823692.017306,
-  "score_before": 311,
-  "score_after": 311
  },
  {
   "function": "func_802A2D70",
@@ -51002,14 +50977,6 @@
   "score_after": 639
  },
  {
-  "function": "func_802A2880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Sibling of func_802A2290 (same loop/found/error-path shape, D_80324CD0/D_80324CF0 error strings). Previous handoffs: stack layout matched with `s32 *sp2C;` first, then `u8 slot;`, then `u8 found`, then `s32 ret` (frame 0x40, ret at 0x38, found 0x36, slot 0x37). Remaining diff is the loop tail (index advance via `v = (u8) i; i = v;`). Next step: compile the current C once with compile_patch on the loop tail only; try `i = (u8)(i + 1);` in place of the v-temp, and check the func_80231A24 calls' argument order against the target (the draft has arg0 first; the error call in the target passes D_80324CD0 as the first argument).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850494.811861,
-  "score_before": 311,
-  "score_after": 311
- },
- {
   "function": "func_802A2D70",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Sixth sibling of the func_802A2880 loop family. Best saved 311/332 (close draft). Open items: frame layout (target 0x40: ret 0x38, found 0x36, idx 0x37, a2/a3 spills 0x48/0x4c) and the loop tail (`addu t8,t7,s1` operand order; the `v = (u8) i; i = v;` form). Next step: compile the best saved revision once and read the stack diff first; the callee D_80320CE0 here is a function name in the draft, confirm via get_assembly before editing.",
   "by": "api-claude-haiku-5-5-20",
@@ -55935,14 +55902,6 @@
   "score_after": 639
  },
  {
-  "function": "func_802A2880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Compiled ffd5f06a once: score 311 (saved best). Frame/stack mostly matches with the previous agent's layout (s32 *sp2C first, then u8 slot, u8 found, s32 ret). Remaining: register roles in the loop tail. Target loads the limit into $t1 (lbu $t1,($s2)) and computes the index in $t0 (andi $t0,$s0,0xff; slt $at,$t0,$t1); ours loads the limit into $t0 and uses $v0 for the index. Local branch_orientation variant (swap if/else on v != 0) scored 1132, worse. Next step: declare the limit as a separate u8 local `u8 lim = *arg1;` used in both the loop test and the `if (s32) *arg1 > 0` guard, so IDO allocates it to $t1; keep the index as `u8 idx` to get $t0. Unverified.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796867470.1282618,
-  "score_before": 311,
-  "score_after": 311
- },
- {
   "function": "func_802A2D70",
   "text": "[Released without compiling it once; notes not checked by a compile.] Compiled 18953070 once: score 311 (same as func_802A2880 sibling; frame and register roles identical). Remaining: frame layout and loop-tail register roles. Target loads the limit into $t1 (lbu $t1,($s2)) and the index in $t0; ours loads limit into $t0 and index in $v0. Local branch_orientation (swap on v != 0) scored 1132, worse. Next step: the same as func_802A2880 notes: separate `u8 lim = *arg1;` local for the limit so it lands in $t1. Unverified. I stopped this claim for context budget.",
   "by": "api-claude-haiku-5-5-20",
@@ -60461,14 +60420,6 @@
   "created_at": 1796878555.2112389,
   "score_before": 639,
   "score_after": 639
- },
- {
-  "function": "func_802A2880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Best stays rev ffd5f06ab519956cbad4 (score 311). Frame layout already matches (s32 *sp2C first, then u8 slot, u8 found, s32 ret). Remaining diff is register roles in the loop tail: target loads the limit into $t1 (lbu $t1,($s2)) and computes the index in $t0 (andi $t0,$s0,0xff; slt $at,$t0,$t1); ours loads the limit into another register. Next step: declare the loop index as u8 temp and read the limit into a separate u8 local before the loop tail, then check the register roles with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796878561.102944,
-  "score_before": 311,
-  "score_after": 311
  },
  {
   "function": "func_802A2D70",
@@ -82154,15 +82105,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
  },
  {
-  "function": "func_802A2880",
-  "text": "Key fix found: arg2 must be declared s32 (target spills a2 at 0x48, reads its low byte via lbu 0x4B(sp)), using (s32)(u8)arg2 in the compare and the error-call. With that the C scores 502 (93.7%), better than the saved 311? No: saved best 311 remains the global best; 502 is revision 34e81687110ee4c0798c. Remaining diff: loop tail. Target: addiu s0,s0,1; andi t0,s0,0xff; lbu t1,0(s2); slt at,t0,t1; bnez at,loop; move s0,t0 (loop-carried i kept in s0, condition from t0). Mine uses bnel with sll at loop head. Changing to temp v=(u8)(i+1); i=v; while(v<*arg1) gave 507 (worse), so the tail shape is still wrong. Next step: try a do/while whose condition reads *arg1 via a fresh deref and an explicit u8 temp for the increment, or try_local_repairs(structured_backedge, branch_orientation) on revision 34e81687110ee4c0798c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080467.45929,
-  "score_before": 311,
-  "score_after": 311,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a28d6196531c7c221af366f91db9b9e1cd9e721c2c4ab109b07b0efab7d70d9"
- },
- {
   "function": "func_802A2D70",
   "text": "Applied sibling fix (arg2 as s32, (s32)(u8)arg2 compares/calls, do-while loop): score 502 at revision 6bd3508ba37c88b99ec1 (saved best remains 311 at 18953070). Remaining diff: loop tail (target: addiu s0,s0,1; andi t0,s0,0xff; lbu t1,0(s2); slt at,t0,t1; bnez at; move s0,t0 \u2014 mine: bnel with sll at loop head) and register roles t0/t1 swapped. Next step: try the goto-loop form from the saved 311 candidate but with arg2 as s32 and (s32)(u8)arg2 compare.",
   "by": "api-claude-haiku-5-5-20",
@@ -100539,5 +100481,63 @@
   "created_at": 1797042380.5716228,
   "score_before": 107,
   "score_after": 107
+ },
+ {
+  "function": "func_802A2880",
+  "text": "Not matched. Best current candidate 995c0b48c9e77357566a scores 750 (saved_best historical 438 is a different m2c draft). Progress: stack layout now matches target (frame 0x40, ret at 0x38, found 0x36, slot 0x37, a2/a3 spills at 0x48/0x4c) after declaring `s32 *sp2C;` first, then `u8 slot;` before `u8 found`, then `s32 ret`. Remaining diff is the loop tail: target does `addiu s0,s0,1; andi t0,s0,0xff; slt at,t0,t1(n reloaded via s2); bnez; move s0,t0`, and the sp2C store is at 0x2c (candidate uses 0x28). Tried: `idx++; nxt=idx;` (945, worse), `nxt=(u8)(idx+1); idx=nxt;` (750, current). Next step: make the spilled sp2C live across the call so it lands at 0x2c, and try a `do { } while (nxt < *arg1)` loop shape to get the bnez-back-edge form.\nloop tail as nxt=(u8)(idx+1); idx=nxt; if (nxt>=*arg1) break;\nscore 750; remaining diff: andi/addiu registers v0/v1 instead of s0/t0 and sp2C at 0x28 not 0x2c",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796672355.0624661,
+  "score_before": 438,
+  "score_after": 438,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a28d6196531c7c221af366f91db9b9e1cd9e721c2c4ab109b07b0efab7d70d9"
+ },
+ {
+  "function": "func_802A2880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort limit); no new compile. Previous handoff stands: stack layout matched with `s32 *sp2C;` first, then `u8 slot;` before `u8 found`, then `s32 ret` (frame 0x40, ret at 0x38, found 0x36, slot 0x37, a2/a3 spills 0x48/0x4c). Remaining diff is the loop tail (index advance via `v = (u8) i; i = v;` and the `i >= arg2` test). Next step: compile the saved best (311) and fix the loop tail only, leaving the frame layout as is.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798587.9164631,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A2880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (effort limit); no compile here. Saved best is 311 (stack frame already matches per earlier handoff: frame 0x40, ret at 0x38, found 0x36, slot 0x37, a2/a3 spills at 0x48/0x4c, using s32 *sp2C declared first, then u8 slot, then u8 found, then s32 ret). Remaining diff is the loop tail: the index advance (v = (u8) i; i = v) and the i > loop bound comparison order. Next step: compile the saved best, then change only the loop tail to a single `i = (u8)(i + 1);` and compare the branch sense. It is the same loop shape as func_802A2290 (see its notes).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796823692.017306,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A2880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Sibling of func_802A2290 (same loop/found/error-path shape, D_80324CD0/D_80324CF0 error strings). Previous handoffs: stack layout matched with `s32 *sp2C;` first, then `u8 slot;`, then `u8 found`, then `s32 ret` (frame 0x40, ret at 0x38, found 0x36, slot 0x37). Remaining diff is the loop tail (index advance via `v = (u8) i; i = v;`). Next step: compile the current C once with compile_patch on the loop tail only; try `i = (u8)(i + 1);` in place of the v-temp, and check the func_80231A24 calls' argument order against the target (the draft has arg0 first; the error call in the target passes D_80324CD0 as the first argument).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850494.811861,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A2880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Compiled ffd5f06a once: score 311 (saved best). Frame/stack mostly matches with the previous agent's layout (s32 *sp2C first, then u8 slot, u8 found, s32 ret). Remaining: register roles in the loop tail. Target loads the limit into $t1 (lbu $t1,($s2)) and computes the index in $t0 (andi $t0,$s0,0xff; slt $at,$t0,$t1); ours loads the limit into $t0 and uses $v0 for the index. Local branch_orientation variant (swap if/else on v != 0) scored 1132, worse. Next step: declare the limit as a separate u8 local `u8 lim = *arg1;` used in both the loop test and the `if (s32) *arg1 > 0` guard, so IDO allocates it to $t1; keep the index as `u8 idx` to get $t0. Unverified.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796867470.1282618,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A2880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Best stays rev ffd5f06ab519956cbad4 (score 311). Frame layout already matches (s32 *sp2C first, then u8 slot, u8 found, s32 ret). Remaining diff is register roles in the loop tail: target loads the limit into $t1 (lbu $t1,($s2)) and computes the index in $t0 (andi $t0,$s0,0xff; slt $at,$t0,$t1); ours loads the limit into another register. Next step: declare the loop index as u8 temp and read the limit into a separate u8 local before the loop tail, then check the register roles with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796878561.102944,
+  "score_before": 311,
+  "score_after": 311
+ },
+ {
+  "function": "func_802A2880",
+  "text": "Key fix found: arg2 must be declared s32 (target spills a2 at 0x48, reads its low byte via lbu 0x4B(sp)), using (s32)(u8)arg2 in the compare and the error-call. With that the C scores 502 (93.7%), better than the saved 311? No: saved best 311 remains the global best; 502 is revision 34e81687110ee4c0798c. Remaining diff: loop tail. Target: addiu s0,s0,1; andi t0,s0,0xff; lbu t1,0(s2); slt at,t0,t1; bnez at,loop; move s0,t0 (loop-carried i kept in s0, condition from t0). Mine uses bnel with sll at loop head. Changing to temp v=(u8)(i+1); i=v; while(v<*arg1) gave 507 (worse), so the tail shape is still wrong. Next step: try a do/while whose condition reads *arg1 via a fresh deref and an explicit u8 temp for the increment, or try_local_repairs(structured_backedge, branch_orientation) on revision 34e81687110ee4c0798c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080467.45929,
+  "score_before": 311,
+  "score_after": 311,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a28d6196531c7c221af366f91db9b9e1cd9e721c2c4ab109b07b0efab7d70d9"
  }
 ]
