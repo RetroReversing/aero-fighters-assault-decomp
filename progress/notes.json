@@ -5599,15 +5599,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3de97d291451ebe7179a6d13c9b9912be7e9aa8cd6086b432249d9ad53184216"
  },
  {
-  "function": "func_802DAA3C",
-  "text": "Best 243 (rev b44a0b8407b6ee23bfcf: sp3C as u8[0x34]; 244 with [0x30]). Good now: indirect call via `((void(*)(void*,void*))(*(s32*)((s8*)temp_v1+0x64)))(...)` gives lw t9 + jalr t9; func_8022ADA8 returns f32 and `if (!(1000.0f <= func_8022ADA8(...)))` matches the compare. Remaining: frame 0x78 vs target 0x80 (target sp3C at 0x3c, so sp3C..0x6c, sp6C 0x6c, sp70 0x70, ra 0x24, s0/s1/s2 0x18/0x1c/0x20). Candidate lacks 8 bytes of locals; also register order in the loop (target: lbu t7 / mflo t8 / addiu s0 directly on s0) differs. Tried: sp6C/sp70 declaration orders (245, worse). Next step: add an 8-byte local (e.g. a second f32 or s32 that is used) so frame becomes 0x80 and sp3C lands at 0x3c; then re-check loop register allocation (var_s0 should be s0 incremented directly; use `s0 = (s0+1)&0xFF` style).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796607725.5594938,
-  "score_before": 1132,
-  "score_after": 243,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
- },
- {
   "function": "func_802C65D8",
   "text": "Best 239 (saved_best rev f42af3efe4b2fe387161): control flow and loop body look right; the mismatch is the frame. Target frame 0x28: ra at 0x14, sp1C at 0x1c, arg0 spilled to 0x28 and arg1 to 0x2c (both in the caller home area, so they are live across func_802C64A0 and reloaded from there). Candidate frame 0x20 spills arg0 to 0x20 and arg1 to 0x24. Target also keeps the rounded size in a register (`and t6,a1,at` then sw t6 to 0x2c, reloaded after the call), and the loop is a single branch-likely `beql v0,0,...`. Tried: extra size local (2353 \u2014 broke the frame/loop), dummy pad locals (no change, still 239). Next step: make arg1 and arg0 both survive the call with the size stored to a local whose offset is 0x2c (e.g. a second u32 declared after the pointer locals), and keep arg0 as a parameter (not `arg0[0]` copy) so IDO spills it to 0x28.",
   "by": "api-claude-haiku-5-5-20",
@@ -18669,15 +18660,6 @@
   "score_after": 6
  },
  {
-  "function": "func_802DAA3C",
-  "text": "Not matched. Best stays 226 under ido-7.1 (rev 4311e974...) and 221 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (same C). Remaining diffs: (1) frame/stack: target sp6C at 0x6c, sp70 at 0x70, sp3C array 0x3c..0x6c, frame 0x80; ours sp6C at 0x7c, frame 0x78. Trying sp3C[0x30] with reordered/padded locals (4 variants) gave 228-230, worse. (2) loop: target has addiu s0,s0,1; andi t0,s0,0xff; slt at,t0,t1; bnez; move s0,t0 (extra move in delay slot); ours uses v1 temp and no move. Untested next step: write the loop as `temp_t0 = var_s0 + 1; var_s0 = temp_t0 & 0xFF;` style or a for-loop over var_s0 with an explicit u8 temp to force the move into the delay slot, and try the same with ido-5.3 profile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796681757.1090088,
-  "score_before": 226,
-  "score_after": 226,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
- },
- {
   "function": "func_802FA148",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best measured under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul is score 60 with source: `s16 var_a2 = -1; s32 i = 0; u8 *p = arg0; do {...same loop...} while (i != 2);` but with the final call written `*(s32 *)((s8 *)arg0 + var_a2 * 4)` (the (s8*) cast fixed the addu operand order). Remaining diff: target does `addiu $a0,$zero,2` then `move $v0,$zero` (i=0 materialised after the bound constant); ours emits `move $v0,$zero` before the a0 load. Tried with no change: swapping i/p declaration order, declaring `s32 i;` and `i = 0;` before the do, `var_a2 = i` without cast. Untested next step: try a while loop or for (i = 0; i != 2; i++) form, or move the `p = arg0` assignment after the loop start, to push the i=0 materialisation later. Own-profile (ido-7.1) score was 555; not compared with the 60 variant there.",
   "by": "api-claude-haiku-5-5-20",
@@ -27341,15 +27323,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efbd9a05197f56b3069ca45a08c2978278ed94e94b2d48511ef820073964b2f3"
  },
  {
-  "function": "func_802DAA3C",
-  "text": "Not matched. Best stays 226 at 4311e974b795d2c8d564 (ido-7.1); ido-5.3 profile gives 221 (see brief). Remaining diff is stack layout: target sp6C at 0x6c, sp70 at 0x70, frame 0x80; ours sp6C at 0x7c, frame 0x78. This session tried sp3C[0x3C] (229) and sp3C[0x30] padding variants (228); a redeclared unused-frame variable failed to compile. Next step: try declaring the sp6C/sp70 floats before sp3C in a separate block or with sp3C as u8[0x38] to push the floats to 0x6c/0x70 while keeping frame 0x80.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796776345.206651,
-  "score_before": 226,
-  "score_after": 226,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
- },
- {
   "function": "func_802C65D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). Saved C scores 225 under ido-7.1 and 175 under ido-5.3 per the brief. Remaining diff (ido-5.3): target does not forward the stored t1 into the *(v1+0x18) store; after beqz t1 it recomputes a0=v1+0x10, lw $t8,8($a0), sw $a0,0xc($t8). Next step: replace the `if (t1 != NULL)` body with a re-read of v1: `*(u8 **)(*(u8 **)(v1 + 0x18) + 0xC) = v1 + 0x10;` already present; try a separate local `u8 *p = v1 + 0x10;` used for both the store and the return value to force a reload of v1+0x10 into a0.",
   "by": "api-claude-haiku-5-5-20",
@@ -35302,14 +35275,6 @@
   "score_after": 1035
  },
  {
-  "function": "func_802DAA3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile. Saved best 226 (rev 4311e974b795d2c8d564, ido-7.1; 221 under ido-5.3 same C). Carry-over: frame is 0x80 in target (sp6C at 0x6c, sp70 at 0x70, sp3C array 0x3c..0x6c); ours frame 0x78 with sp6C at 0x7c. Padding variants of sp3C tried (228-230, worse). Next step: declare sp6C/sp70 before sp3C in a separate struct-like order, or size sp3C so that the two floats land at 0x6c/0x70, then check the loop's addiu s0,s0,1 / andi ordering.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802107.719845,
-  "score_before": 216,
-  "score_after": 216
- },
- {
   "function": "func_802C65D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile. Saved best 225 under ido-7.1 (rev ef7cec42a16e90d00682 family), 175 under ido-5.3 per the earlier profile trial. Carry-over: under ido-5.3 the target does not forward the stored t1 into the *(v1+0x18) store; after beqz t1 it recomputes a0=v1+0x10, lw t8,8(a0), sw a0,0xc(t8). Next step: rewrite the `if (t1 != NULL)` body to reload v1+0x18 and store through a fresh v1+0x10 pointer, then compare under both profiles.",
   "by": "api-claude-haiku-5-5-20",
@@ -35618,15 +35583,6 @@
   "created_at": 1796803106.2116601,
   "score_before": 1035,
   "score_after": 1035
- },
- {
-  "function": "func_802DAA3C",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 1; 13 differing rows (11 register, 2 operand; advisory).\nTarget: sw $s1, 0x1c($sp)\nCandidate: sw $s2, 0x20($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x80\ni T: sw $s1, 0x1c($sp) | C: sw $s2, 0x20($sp)\nr T: move $s1, $a0 | C: move $s2, $a0\n  = sw $ra, 0x24($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 20 at revision d5c4b1549cc39a107c85 (ido-7.1). Frame/stack now matches (sp3C[0x30] + s32 sp7C/sp78/sp74 declared first, then f32 sp70, sp6C; frame 0x80). Loop now: addiu s0 / andi / lbu order matches target. Remaining diff is register only: target lbu t1 / andi t0 / slt; ours lbu a0 / andi v1. Tried: swapping temp decl order, (u8) cast on load, extra temp_t2: no change or worse (25). try_local_repairs loop_weight_scope: worse (75). Next step: find a source form that makes IDO give t0/t1 (e.g. load via separate temp declared before temp_t0, or make the andi result the variable carrying s0 and reuse temp_t1 for the load).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803221.405976,
-  "score_before": 216,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
  },
  {
   "function": "func_802E8138",
@@ -36052,15 +36008,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8fe59011230191d3507e2e4a2931221fb549d265fde25daff657c6c3d9ca63d2"
  },
  {
-  "function": "func_802DAA3C",
-  "text": "Best 20 (rev 6c21c7d96a3c850c3163). Only register differences remain: target loads *arg0 into t1 (s1 base) and computes andi t0 from s0; mine uses a0/v1 for them. Tried this session: swapping temp_t0/temp_t1 declaration order (20, equal), moving the var_s0+1 increment before the load (215, worse), reordering the increment/load (20, equal). Next step: try declaring temp_t1 as u8/s16 or loading *arg0 into temp_t1 before the call (before func_802DA1B0) so its lifetime spans the call, or try_local_repairs with parameter_carriers / scratch_role_reuse.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804152.3406138,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
- },
- {
   "function": "func_8028DD58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the m2c-style do-while C scores 35 (99.4%). The only diff is a register swap in each loop: target has v1=arg0 (store ptr, pre-incremented +4 then sw ...,0x6c(v1)) and t0=arg3 (load ptr); mine has v1=arg3 and t0=arg0. Tried under 5.3, all still 35 or worse: swapped decl order; s32* load pointer with `var_t0 += 1`; for-loop form for block 1 (changes which reg is the counter, still 35); counter as var_v0 in for-loop (35). Worse (880-900): moving `var_v1 = arg0` before the field store or before var_v0=0 (changes the arg2/arg3 spill and move $a2,$t9 scheduling). Not tried: ido-7.1 candidate with the same swaps (7.1 saved best still 285); try_local_repairs was not run under 5.3. Next step: under ido-5.3, try the duplicate-expression CSE trick from proposal #51539607571 (declare the load-pointer temp first with an inline nested expression) to reverse the v1/t0 allocation in block 1, then copy the pattern to blocks 2 and 3.",
   "by": "api-claude-haiku-5-5-20",
@@ -36336,14 +36283,6 @@
   "score_before": 77,
   "score_after": 77,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1872ff21b1a4de2bf19ac5e4dd55d5153757cf156dbfa50d205967bc0a8c9a65"
- },
- {
-  "function": "func_802DAA3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best 20 at rev 6c21c7d96a3c850c3163 per prior notes: register-only differences (target loads *arg0 into t1 via s1 base and computes andi t0 from s0; ours uses a0/v1). Untested next step: on rev 6c21c7d96a3c850c3163, write the loop with temp_t0 as u8 (andi result) and temp_t1 as s32 loaded from arg0 after the increment, so IDO assigns t0/t1 to the target's registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805066.356043,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_80289710",
@@ -44281,15 +44220,6 @@
   "score_after": 1035
  },
  {
-  "function": "func_802DAA3C",
-  "text": "Saved best 20 (rev d5c4b1549cc39a107c85). Only register differences remain: target loads *arg0 into t1 (via s1) after the call, computes t0=(s0+1)&0xFF from s0 with s0 incremented in place, then move s0,t0. Ours puts the load in a0 and the increment in v1, andi in a1/v1. Tried this session: temp_t0/temp_t1 as u8 (score 220, worse: changes the slt to a1/a0 and adds a stray andi); swapping declaration order (20); moving the load after the increment/andi (20); using *(u8*)arg0 directly in the while condition (20). Next step: try a for-loop form `for (var_s0 = 0; var_s0 < (s32)*(u8*)arg0; var_s0++)` with the andi-based wrap, or declare temp_t1 as s16 to change its allocation priority.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827411.100308,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
- },
- {
   "function": "func_802C65D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked with try_compiler ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the p-variant source: score 75 (not a match). Remaining diff is only register allocation (15 rows): target puts the constants in t5/t6 (ours t4/t5), loads 8(v0) into t1 and reuses it for beqz and the sw at 0x18(v1), loads 4(v0) into t2, and uses t8/t9 for the store/next-pointer temps (ours t6/t7). Target's 'lw $a2,0x1C($sp)' before the loop suggests one extra live register in the prologue. Not tried this session: ido-5.3 with declaration reordering (p declared before t1, or t1 declared after v1), since budget was spent. Next step: under ido-5.3 try declaring `u8 *p;` before `u8 *t1;` and moving `t1 = NULL` after the loop-entry load, and check whether the constants 1 and 0x7373 are declared as locals to bump their register numbering.",
   "by": "api-claude-haiku-5-5-20",
@@ -46693,15 +46623,6 @@
   "score_after": 1035
  },
  {
-  "function": "func_802DAA3C",
-  "text": "Tried this session: temp_t0 as u8 with temp_t1 s32 on saved rev d5c4b1549cc39a107c85 -> score 220 (worse; andi lands in a1 and slt changes). Saved best stays 20 (register-only: target lbu t1 via s1 and andi t0 from s0; ours uses a0/v1). Effort budget nearly used, no further compiles. Next step: from saved best 20, try the t0-first declaration order with temp_t1 declared as the pointer-load temp, via try_local_repairs(float/temp families) on rev d5c4b1549cc39a107c85.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832801.427086,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
- },
- {
   "function": "func_803140D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used; no compile). Saved best 21 at rev 153d5a6621bc961b1eb8 (target frame 0x20; ours 0x30 because the 8-byte array plus the __repair_home locals add space). Next step: from that revision, drop the __repair_home locals and declare a local s32 copy of arg0 after the masked-copy local, to get frame 0x20.",
   "by": "api-claude-haiku-5-5-20",
@@ -47158,14 +47079,6 @@
   "score_before": 1035,
   "score_after": 1035,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efbd9a05197f56b3069ca45a08c2978278ed94e94b2d48511ef820073964b2f3"
- },
- {
-  "function": "func_802DAA3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; effort budget is nearly used, so releasing with the saved best (score 20, rev d5c4b1549cc39a107c85) untouched. Residual per the brief: target loads *arg0 into t1 via s1 after the call, computes t0=(s0+1)&0xFF with s0 incremented in place, then move s0,t0; the draft uses a0/v1 for those. Earlier u8 temp variants scored 220 (worse). Next step: from saved best 20, declare the loop counter as u8 only for the andi result while keeping temp_t1 as the s32 load declared before temp_t0, and check whether the slt operands land in s1/t0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833890.800519,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_802C65D8",
@@ -85078,14 +84991,6 @@
   "score_after": 1035
  },
  {
-  "function": "func_802DAA3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (context nearly used). Saved best 20 at rev d5c4b1549cc39a107c85. Next step: from saved best, try the t0-first declaration order with temp_t1 declared as the pointer-load temp, via compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074697.421262,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_802C65D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the 'p' variant (with u8 *p declared, p = v1 + 0x10, and *(p+8) reload) scores 75 (98.6%); 15 register-only rows remain (target: lw t1,8(v0) is the loaded t1 kept in t1 and used for sw t1,0x18(v1); constants 1/0x7373 land in t5/t6 in the target vs t4/t5 here; lw t2,4(v0) for the size). Under its own 7.1 profile best stays 225. Next step: under ido-5.3, declare t1 before v1 or split the 0x7373 constant into its own temp declared after p, then check the register rows with try_local_repairs.",
   "by": "api-claude-haiku-5-5-20",
@@ -89649,14 +89554,6 @@
   "score_after": 1035
  },
  {
-  "function": "func_802DAA3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Best remains rev d5c4b1549cc39a107c85 (score 20). Residual: target loads *arg0 into t1 via s1 after the call and computes t0=(s0+1)&0xFF with s0 incremented in place, then move s0,t0; the draft uses a0/v1 for those. Next step: from the saved best, try the t0-first declaration order with temp_t1 declared as the pointer-load temp, via compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081368.104825,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_802C65D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul is the 'p' variant (u8 *p = v1+0x10 declared, store via *(u8**)(*(u8**)(p+8)+0xC) = p, and *(v0+8)=p): score 75, 15 register-only rows. Confirmed: target reloads *(p+8) (lw t8,8(a0)), which the p variant reproduces. Remaining diff: target keeps constants 1/0x7373 in t5/t6 and loads t2=v0->4 into t2, while mine assigns t4/t5/t1; t1 (=v0->8) is kept in t1 in target. Tried: putting p before v1 in decl order (unverified under ido-5.3), replacing p-use with v1+0x18 (175, worse). Own-profile candidate (ef7cec42) scores 225; decl-order swap under own profile gives 241 (worse). Next step: under ido-5.3, try declaring the constants via temporaries or reordering t1/p declarations to move constants to later registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -90231,14 +90128,6 @@
   "created_at": 1797082435.716815,
   "score_before": 1035,
   "score_after": 1035
- },
- {
-  "function": "func_802DAA3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for turn allowance. Best remains rev d5c4b1549cc39a107c85 (score 20). Residual: target loads *arg0 into t1 via s1 after the call and computes t0=(s0+1)&0xFF with s0 incremented in place, then move s0,t0; the draft uses a0/v1 for those. Next step: from the saved best, try the t0-first declaration order with temp_t1 declared as the pointer-load temp, via compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082439.7368908,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_802C65D8",
@@ -99737,5 +99626,134 @@
   "created_at": 1797043564.286392,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "Best 243 (rev b44a0b8407b6ee23bfcf: sp3C as u8[0x34]; 244 with [0x30]). Good now: indirect call via `((void(*)(void*,void*))(*(s32*)((s8*)temp_v1+0x64)))(...)` gives lw t9 + jalr t9; func_8022ADA8 returns f32 and `if (!(1000.0f <= func_8022ADA8(...)))` matches the compare. Remaining: frame 0x78 vs target 0x80 (target sp3C at 0x3c, so sp3C..0x6c, sp6C 0x6c, sp70 0x70, ra 0x24, s0/s1/s2 0x18/0x1c/0x20). Candidate lacks 8 bytes of locals; also register order in the loop (target: lbu t7 / mflo t8 / addiu s0 directly on s0) differs. Tried: sp6C/sp70 declaration orders (245, worse). Next step: add an 8-byte local (e.g. a second f32 or s32 that is used) so frame becomes 0x80 and sp3C lands at 0x3c; then re-check loop register allocation (var_s0 should be s0 incremented directly; use `s0 = (s0+1)&0xFF` style).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796607725.5594938,
+  "score_before": 1132,
+  "score_after": 243,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "Not matched. Best stays 226 under ido-7.1 (rev 4311e974...) and 221 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (same C). Remaining diffs: (1) frame/stack: target sp6C at 0x6c, sp70 at 0x70, sp3C array 0x3c..0x6c, frame 0x80; ours sp6C at 0x7c, frame 0x78. Trying sp3C[0x30] with reordered/padded locals (4 variants) gave 228-230, worse. (2) loop: target has addiu s0,s0,1; andi t0,s0,0xff; slt at,t0,t1; bnez; move s0,t0 (extra move in delay slot); ours uses v1 temp and no move. Untested next step: write the loop as `temp_t0 = var_s0 + 1; var_s0 = temp_t0 & 0xFF;` style or a for-loop over var_s0 with an explicit u8 temp to force the move into the delay slot, and try the same with ido-5.3 profile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681757.1090088,
+  "score_before": 226,
+  "score_after": 226,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "Not matched. Best stays 226 at 4311e974b795d2c8d564 (ido-7.1); ido-5.3 profile gives 221 (see brief). Remaining diff is stack layout: target sp6C at 0x6c, sp70 at 0x70, frame 0x80; ours sp6C at 0x7c, frame 0x78. This session tried sp3C[0x3C] (229) and sp3C[0x30] padding variants (228); a redeclared unused-frame variable failed to compile. Next step: try declaring the sp6C/sp70 floats before sp3C in a separate block or with sp3C as u8[0x38] to push the floats to 0x6c/0x70 while keeping frame 0x80.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776345.206651,
+  "score_before": 226,
+  "score_after": 226,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile. Saved best 226 (rev 4311e974b795d2c8d564, ido-7.1; 221 under ido-5.3 same C). Carry-over: frame is 0x80 in target (sp6C at 0x6c, sp70 at 0x70, sp3C array 0x3c..0x6c); ours frame 0x78 with sp6C at 0x7c. Padding variants of sp3C tried (228-230, worse). Next step: declare sp6C/sp70 before sp3C in a separate struct-like order, or size sp3C so that the two floats land at 0x6c/0x70, then check the loop's addiu s0,s0,1 / andi ordering.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802107.719845,
+  "score_before": 216,
+  "score_after": 216
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 1; 13 differing rows (11 register, 2 operand; advisory).\nTarget: sw $s1, 0x1c($sp)\nCandidate: sw $s2, 0x20($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x80\ni T: sw $s1, 0x1c($sp) | C: sw $s2, 0x20($sp)\nr T: move $s1, $a0 | C: move $s2, $a0\n  = sw $ra, 0x24($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 20 at revision d5c4b1549cc39a107c85 (ido-7.1). Frame/stack now matches (sp3C[0x30] + s32 sp7C/sp78/sp74 declared first, then f32 sp70, sp6C; frame 0x80). Loop now: addiu s0 / andi / lbu order matches target. Remaining diff is register only: target lbu t1 / andi t0 / slt; ours lbu a0 / andi v1. Tried: swapping temp decl order, (u8) cast on load, extra temp_t2: no change or worse (25). try_local_repairs loop_weight_scope: worse (75). Next step: find a source form that makes IDO give t0/t1 (e.g. load via separate temp declared before temp_t0, or make the andi result the variable carrying s0 and reuse temp_t1 for the load).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803221.405976,
+  "score_before": 216,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "Best 20 (rev 6c21c7d96a3c850c3163). Only register differences remain: target loads *arg0 into t1 (s1 base) and computes andi t0 from s0; mine uses a0/v1 for them. Tried this session: swapping temp_t0/temp_t1 declaration order (20, equal), moving the var_s0+1 increment before the load (215, worse), reordering the increment/load (20, equal). Next step: try declaring temp_t1 as u8/s16 or loading *arg0 into temp_t1 before the call (before func_802DA1B0) so its lifetime spans the call, or try_local_repairs with parameter_carriers / scratch_role_reuse.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804152.3406138,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best 20 at rev 6c21c7d96a3c850c3163 per prior notes: register-only differences (target loads *arg0 into t1 via s1 base and computes andi t0 from s0; ours uses a0/v1). Untested next step: on rev 6c21c7d96a3c850c3163, write the loop with temp_t0 as u8 (andi result) and temp_t1 as s32 loaded from arg0 after the increment, so IDO assigns t0/t1 to the target's registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805066.356043,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "Saved best 20 (rev d5c4b1549cc39a107c85). Only register differences remain: target loads *arg0 into t1 (via s1) after the call, computes t0=(s0+1)&0xFF from s0 with s0 incremented in place, then move s0,t0. Ours puts the load in a0 and the increment in v1, andi in a1/v1. Tried this session: temp_t0/temp_t1 as u8 (score 220, worse: changes the slt to a1/a0 and adds a stray andi); swapping declaration order (20); moving the load after the increment/andi (20); using *(u8*)arg0 directly in the while condition (20). Next step: try a for-loop form `for (var_s0 = 0; var_s0 < (s32)*(u8*)arg0; var_s0++)` with the andi-based wrap, or declare temp_t1 as s16 to change its allocation priority.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827411.100308,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "Tried this session: temp_t0 as u8 with temp_t1 s32 on saved rev d5c4b1549cc39a107c85 -> score 220 (worse; andi lands in a1 and slt changes). Saved best stays 20 (register-only: target lbu t1 via s1 and andi t0 from s0; ours uses a0/v1). Effort budget nearly used, no further compiles. Next step: from saved best 20, try the t0-first declaration order with temp_t1 declared as the pointer-load temp, via try_local_repairs(float/temp families) on rev d5c4b1549cc39a107c85.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832801.427086,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; effort budget is nearly used, so releasing with the saved best (score 20, rev d5c4b1549cc39a107c85) untouched. Residual per the brief: target loads *arg0 into t1 via s1 after the call, computes t0=(s0+1)&0xFF with s0 incremented in place, then move s0,t0; the draft uses a0/v1 for those. Earlier u8 temp variants scored 220 (worse). Next step: from saved best 20, declare the loop counter as u8 only for the andi result while keeping temp_t1 as the s32 load declared before temp_t0, and check whether the slt operands land in s1/t0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833890.800519,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (context nearly used). Saved best 20 at rev d5c4b1549cc39a107c85. Next step: from saved best, try the t0-first declaration order with temp_t1 declared as the pointer-load temp, via compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074697.421262,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Best remains rev d5c4b1549cc39a107c85 (score 20). Residual: target loads *arg0 into t1 via s1 after the call and computes t0=(s0+1)&0xFF with s0 incremented in place, then move s0,t0; the draft uses a0/v1 for those. Next step: from the saved best, try the t0-first declaration order with temp_t1 declared as the pointer-load temp, via compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081368.104825,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for turn allowance. Best remains rev d5c4b1549cc39a107c85 (score 20). Residual: target loads *arg0 into t1 via s1 after the call and computes t0=(s0+1)&0xFF with s0 incremented in place, then move s0,t0; the draft uses a0/v1 for those. Next step: from the saved best, try the t0-first declaration order with temp_t1 declared as the pointer-load temp, via compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082439.7368908,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "Best stays 20 (99.6%, register-only diffs). Tried the named next step (`var_s0 += 1; temp_t0 = var_s0 & 0xFF;`, temp_t0/temp_t1 as s32 declared in order): still 20, same register choices ($a0 for the byte, $v1 for the increment). Other trials this session were 220 or 20. Nothing found that moves the loaded byte off $a0 or the masked value off $v1. Next step: the target keeps the masked value in $t0 and the byte in $t1, which suggests two extra live temps across the call setup. Try compile_variants with the loop rewritten as a for-loop, or try_local_repairs with families parameter_carriers and dead_copy_source.",
+  "by": "claude-haiku-60",
+  "created_at": 1797179333.676969,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
+ },
+ {
+  "function": "func_802DAA3C",
+  "text": "Best stays 20 at rev d5c4b1549cc39a107c85; all four remaining diffs are register-only (target loads the byte into $t1 and masks into $t0; candidate uses $a0 and $v1). Tried this session: (a) `temp_t0 = var_s0 + 1; var_s0 = temp_t0 & 0xFF; temp_t1 = *(u8*)arg0; while (var_s0 < temp_t1)` -> 215 (andi lands in $s0); (b) try_local_repairs on the saved best, 6 variants (temp_v1/temp_v0 declaration order, loop-weight wrappers) -> 20, 155, 110, no gain. Earlier notes: declaration-order and var_s0 mask forms also stayed at 20. Next step: the register choice likely needs the byte load to come after the mask in source, or a separate `s32 temp_t1` declared before temp_t0 with `temp_t1 = *(u8*)arg0` hoisted above the call; untested.",
+  "by": "claude-haiku-61",
+  "created_at": 1797185639.623354,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
  }
 ]
