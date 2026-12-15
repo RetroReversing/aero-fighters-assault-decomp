@@ -5344,15 +5344,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
  },
  {
-  "function": "func_80248994",
-  "text": "Tried clean C with extern volatile s32 D_A4600010 (score 6425), with s8 *volatile sp1C (7020) and with extern volatile s32 D_A4600010[] array form (6425). Target re-issues lui/lw %lo(D_A4600010) for every read and computes sp1C = D_802871E4+0x14 first, stores it to 0x1c(sp) and reloads it after the loops; IDO CSEs the D_A4600010 base into v0 in all my variants, and schedules the lui for D_A4600010 before the D_802871E4 load. Saved best (3285) is still the best. Next step: find a form where the volatile hardware read keeps its own lui/%lo symbol per access (e.g. a volatile local pointer per read, or an address-taken global via a volatile struct-typed symbol), and force sp1C to be a stack local live across the loops.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796610048.5258272,
-  "score_before": 6166,
-  "score_after": 6166,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
- },
- {
   "function": "func_80234AF0",
   "text": "Matched under per-function ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: store the LCG step into the global, read it back into a u32 local for (x>>16)&0x7FFF, return r / F. Same source is 10 under ido-7.1. Family stored_global_readback (decomp-repair #2742).",
   "by": "manual-f282f368feac4599",
@@ -6446,14 +6437,6 @@
   "created_at": 1796474329.490526,
   "score_before": 2330,
   "score_after": 4192
- },
- {
-  "function": "func_80248994",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1615 under ido-7.1 -g -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 3285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474331.817942,
-  "score_before": 3285,
-  "score_after": 1615
  },
  {
   "function": "func_8029E530",
@@ -17060,15 +17043,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
  },
  {
-  "function": "func_80248994",
-  "text": "Not matched. Target (58 insns, frame 0x20, ra at 0x14): sp1C = D_802871E4 + 0x14 computed FIRST and spilled to 0x1c(sp); then poll loop on D_A4600010 (&2) with the value spilled to 0x18(sp) each iteration (volatile-like); D_A5000510 = ((s32*)(sp1C))[4] | 0x10000000; poll again; D_A5000510 = ((s32*)sp1C)[4]; jal __osLeoResume; D_A4600010 = 2; D_8025168C |= 0x100401. Best tried: volatile sp18 + extern non-volatile D_A4600010 with sp1C void* (5101; the volatile version with extern volatile was 6447; saved best 3285 is a permuter artifact). Failure: IDO hoists the D_A4600010 lui/lw into v0 and spills sp1C to 0x1c, not 0x18; no ordering found that puts the lui for D_802871E4 first and the poll value at 0x18. Next step: write sp1C via a local whose address is taken (so it lives on the stack) computed before the first poll, and make sp18 a separate volatile declared after sp1C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796685513.348342,
-  "score_before": 6166,
-  "score_after": 5101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
- },
- {
   "function": "__osLeoResume",
   "text": "Not matched. Target (59 insns, frame 0x30, ra 0x1c, s0 0x18): base = &D_80284C10 (lui/addiu) ; sp2C = base+0x40 stored to 0x2c(sp); sp28 = *(base+0x40) stored to 0x28(sp) and reloaded from the stack for each use; if (sp28 && sp28->[8] < sp28->[0x10]) { idx = (sp28->[0xC] + sp28->[8]) % sp28->[0x10] (with div-by-zero trap checks); sp28->[0x14][idx] = *(sp2C+4); sp28->[8]++; if (*(sp28->[0]) != 0) { s0 = __osPopThread(sp28); func_80241EFC(&D_802516D8, s0); } }. Tried: draft-style casts (4103, saved best 1992), base pointer u8* variant (4103, no change). Both lose the 0x28/0x2c spills and reload the sp28 value from registers. Next step: make sp2C and sp28 volatile-like (stored locals, reloaded per use) and s0 hold __osPopThread's result; the div trap guards come from the % on s32.",
   "by": "api-claude-haiku-5-5-20",
@@ -20705,15 +20679,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
  },
  {
-  "function": "func_80248994",
-  "text": "Not matched. Tried clean C (volatile D_A4600010 polls, sp1C = (s8*)(D_802871E4+0x14) computed first, D_A5000510 writes, __osLeoResume, D_A4600010=2, D_8025168C|=0x100401): score 7087, worse than saved best 3285. Mismatch: target keeps sp1C in a stack slot 0x1c(sp) (frame 0x20) and spills the polled value to 0x18(sp); IDO here keeps sp1C in a register and frame is 0x18. Also target re-issues lui/lw %lo(D_A4600010) for each poll. Next step: write the sp1C spill explicitly with a volatile local (e.g. volatile s8 *sp1C_v = ...) so the frame grows to 0x20, and re-read D_A4600010 via a fresh volatile pointer per poll to avoid CSE of the base into v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796698145.657846,
-  "score_before": 5101,
-  "score_after": 5101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
- },
- {
   "function": "__osLeoResume",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session with little turn budget left; no compile made on this claim. Starting point: the saved best (3328 under the function's own profile) and the ido-7.1 -O1 variant (1366 recorded earlier) in the handoff. Next step: compile the saved-best C first to confirm its score, then try a spill-forcing change so the frame grows to 0x30 with ra at 0x1c and s0 at 0x18, as the handoff notes describe.",
   "by": "api-claude-haiku-5-5-20",
@@ -21465,15 +21430,6 @@
   "score_before": 3616,
   "score_after": 3616,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
- },
- {
-  "function": "func_80248994",
-  "text": "Not matched; best current C scores ~6130-6425, worse than saved_best 3285 (messy permuter source). Clean C tried: extern volatile s32 D_A4600010; volatile s32 sp18; sp1C = (s8*)D_802871E4 + 0x14 (D_802871E4 is a data POINTER, lw from it); poll loops as do/while; D_A5000510 |= 0x10000000 via sp1C+0x10; __osLeoResume(); D_A4600010 = 2; D_8025168C |= 0x100401. Mismatch: IDO hoists &D_A4600010 into a register (addiu $v0,%lo) and reuses it, while target does lui+lw %lo(D_A4600010) per access and computes sp1C first (lw from D_802871E4 then addiu 0x14 stored to 0x1c(sp)). Local repairs: volatile_global_loop_inc 6130 best, bit/const variants worse or compile errors. Next step: find a source form that stops address CSE of the volatile global (e.g. separate extern decls per poll site or a helper that reads the register) and force sp1C to a stack slot (volatile void *sp1C) before the first poll.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767040.312036,
-  "score_before": 5101,
-  "score_after": 5101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
  },
  {
   "function": "__osLeoResume",
@@ -24761,14 +24717,6 @@
   "score_before": 3616,
   "score_after": 3616,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
- },
- {
-  "function": "func_80248994",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for context budget. Claimed only; no compile run. Next step: start from the saved best (3285, messy permuter source) or the ido-7.1 -O1 profile suggestion in the brief (2430); write a plain C version with the two poll loops keyed on D_A4600010 & 2 and sp1C kept in a stack slot (0x1c(sp), frame 0x20) as the target does.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796781861.99612,
-  "score_before": 3285,
-  "score_after": 3285
  },
  {
   "function": "__osLeoResume",
@@ -32056,14 +32004,6 @@
   "score_after": 1959
  },
  {
-  "function": "func_80248994",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context budget). Saved best 3285 (messy permuter source) is the start; clean C variants score 5101-6425; the ido-7.1 -O1 profile scored 2430 on the m2c draft. Next step: write plain C with the two poll loops keyed on D_A4600010 & 2, sp1C kept in a stack slot (0x1c(sp), frame 0x20), and judge it at ido-7.1 -O1 via try_compiler.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807133.50816,
-  "score_before": 3285,
-  "score_after": 3285
- },
- {
   "function": "__osLeoResume",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context budget); no compile made on this claim. Saved best 1992 (3328 on a later run) is the start; the ido-7.1 -O1 profile scored 1366 on the saved C. Next step: compile the saved-best C to confirm its score, then force sp2C/sp28 into stack slots (volatile locals) to match the 0x30 frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -32448,14 +32388,6 @@
   "created_at": 1796808169.518053,
   "score_before": 1959,
   "score_after": 1959
- },
- {
-  "function": "func_80248994",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 3285 (messy source). Next step: write plain C with the two poll loops keyed on D_A4600010 & 2 and sp1C kept in a stack slot (frame 0x20), judged under ido-7.1 -O1 (brief's profile suggestion scored 2430).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808177.458545,
-  "score_before": 3285,
-  "score_after": 3285
  },
  {
   "function": "__osLeoResume",
@@ -39120,14 +39052,6 @@
   "score_after": 1959
  },
  {
-  "function": "func_80248994",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. The current C does not compile cleanly (undefined D_ symbols, repair-home hacks). Saved best 3285 (messy source); clean variants 5101-6425; ido-7.1 -O1 profile scored 2430 on the m2c draft. Next step: write plain C with the two poll loops on D_A4600010 & 2, keep sp1C in a stack slot (frame 0x20), declare D_A4600010 as volatile s32 in the header, and judge under ido-7.1 -O1 via try_compiler first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796829431.9642959,
-  "score_before": 3285,
-  "score_after": 3285
- },
- {
   "function": "__osLeoResume",
   "text": "Not matched. Saved best 1992 remains (ido-7.1 -O2); the -O1 profile closer attempt scored 1366. Two clean rewrites here scored 4103: `extern char D_80284C10[]` with `sp2C = base + 0x40` makes IDO fold the constant into the lui (lui a0,%hi(D_80284C10+0x40); lw a0,%lo(...)), while the target uses lui t6,%hi(D_80284C10); addiu t6,t6,%lo; addiu t7,t6,0x40 (sp2C kept in a stack slot 0x2c). Frame is 0x30 with ra at 0x1c, s0 at 0x18, sp2C at 0x2c, sp28 at 0x28, sp24 unused in the target's register set. Next step: declare D_80284C10 as a struct/char array so that the base is materialised once into t6 (use `char *base = (char *)&D_80284C10;` with base kept live across the call, or declare sp2C as a volatile stack slot to force the spill), and test under ido-7.1 -O2 first.",
   "by": "api-claude-haiku-5-5-20",
@@ -41221,15 +41145,6 @@
   "score_after": 1959
  },
  {
-  "function": "func_80248994",
-  "text": "Not matched. This session's plain-C attempt (revision c1265bd02e2077264c38: extern s32 D_802871E4, extern volatile s32 D_A4600010, volatile local sp18 with do-while poll loops, sp1C = D_802871E4 + 0x14 as a void*) scored 6425, worse than saved best 3285. Target facts: sp1C is spilled to 0x1C($sp) because it lives across __osLeoResume; sp18 is spilled to 0x18($sp) and reloaded after each D_A4600010 read; frame has ra at 0x14. Target first instruction is lui of D_802871E4 (sp1C computed first) and the candidate computes the D_A4600010 poll first, so the order is wrong. Next step: start from the saved best (3285) or the m2c draft, make sp1C a non-volatile local live across the jal (so it spills to 0x1C), and keep the D_802871E4 load first in the source order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835817.042593,
-  "score_before": 5101,
-  "score_after": 5101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
- },
- {
   "function": "__osLeoResume",
   "text": "Not matched. Two clean rewrites this session: plain `base = D_80284C10` version scored 4003 and a `volatile` sp2C/sp28/sp24 version scored 3873; both fold +0x40 into the lui (lui a0,%hi(D_80284C10+0x40)) and use a 0x18/0x28 frame, while target needs lui t6,%hi(D_80284C10); addiu t6,%lo; addiu t7,t6,0x40 (sp2C stored at 0x2c), 0x30 frame, sw s0 at 0x18, and sp28 reloaded from stack (0x28). Saved best 1992 still the best. Next step: keep base as a separate address value that is NOT folded (e.g. `char *base; base = (char*)&D_80284C10;` then load `*(void**)(base+0x40)` after a volatile/stack-spilled base), and make sp2C a volatile stack local so it is stored at 0x2c, then compare the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -43049,15 +42964,6 @@
   "created_at": 1796840055.335949,
   "score_before": 1959,
   "score_after": 1959
- },
- {
-  "function": "func_80248994",
-  "text": "Not matched. Tried plain-C variants under the function's -O2 profile: volatile sp18 only (6447), both sp18 and sp1C volatile (6896), sp1C volatile only (not better). Under ido-7.1 -O1 the closer version scored 2710 (53%): the target has sp1C stored to 0x1C($sp) BEFORE the D_A4600010 read, and sp18 stored/reloaded at 0x18 right after each D_A4600010 read; the -O1 output loads D_A4600010 first and spills it to 0x1c, the wrong order. Target also keeps $ra at 0x14 stored after the sp1C store. Next step: under -O1, keep the sp1C computation as the first statement with sp1C a plain s32 and try a volatile sp18 placed as the only volatile local; or write the first loop with an explicit 'sp1C spill' via a temporary declared before sp18. Saved best (3285) source is messy with undefined D_ symbols; do not reuse it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840093.3252952,
-  "score_before": 5101,
-  "score_after": 5101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
  },
  {
   "function": "__osLeoResume",
@@ -60599,14 +60505,6 @@
   "score_after": 2606
  },
  {
-  "function": "func_80248994",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 3285/5101 variants are messy (m2c artifacts, do-while(0)). Target facts: sp1C is spilled to 0x1C($sp) because it lives across __osLeoResume; sp18 is spilled to 0x18($sp) and reloaded after each D_A4600010 read. Next step: clean rewrite with extern volatile s32 D_A4600010 and plain while-poll loops, sp1C = (void*)(D_802871E4 + 0x14), compile under the function's -O2 profile before trying the -O1 variant (-O1 gave 2430/2710 in earlier records).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797002219.213855,
-  "score_before": 3285,
-  "score_after": 3285
- },
- {
   "function": "func_8031FF28",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best judged 847/487 at earlier revisions; the draft under ido-7.1 -O3 scores 2622 (not exact). Remaining known diffs: frame 0x40 vs target 0x28 (sw s0 at 0x18, ra at 0x1C, sp20 at 0x20), and the 255.0f constant folding. Next step: clean rewrite with the `||` guard form (rev 74cfa80c4ea01c6519a4 base, 1058 then 847), shrink locals to match the 0x28 frame before tuning constants.",
   "by": "api-claude-haiku-5-5-20",
@@ -60961,14 +60859,6 @@
   "created_at": 1797007183.70868,
   "score_before": 2606,
   "score_after": 2606
- },
- {
-  "function": "func_80248994",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Saved best 3285/5101 variants are messy m2c artifacts. Target facts: sp1C is stored to 0x1C($sp) before the D_A4600010 read; sp18 is spilled to 0x18($sp) and reloaded after each D_A4600010 read. Next step: clean rewrite with extern volatile s32 D_A4600010 and plain loops, then match spill order under the -O2 profile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797007190.872375,
-  "score_before": 3285,
-  "score_after": 3285
  },
  {
   "function": "__osLeoResume",
@@ -63628,14 +63518,6 @@
   "score_after": 2606
  },
  {
-  "function": "func_80248994",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released unattempted at session budget end. Saved best 3285 stays (the saved C is messy m2c output with do-while(0) and masked-and artifacts). A cleaner ido-7.1 -O1 profile scored 2430 per the earlier record. Target facts: sp1C is spilled to 0x1C($sp) because it lives across __osLeoResume; sp18 is spilled to 0x18($sp) and reloaded after each D_A4600010 read. Next step: clean rewrite with extern volatile s32 D_A4600010 and plain loops (no do-while(0)), then match the frame before tuning the stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797015404.896093,
-  "score_before": 3285,
-  "score_after": 3285
- },
- {
   "function": "__osLeoResume",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released unattempted at session budget end. Saved best 3328 (rev 5c9aae1a143e383d8b5b) stays. Under ido-7.1 -O1 -woff 649,838,712 the saved C scores 1803 (earlier sibling note of 1366 did not reproduce). Frame is 0x38 vs target 0x30: the extra andi $t7,$t6,0xffff on the base should go, and sp2C = base+0x40 should be a plain addiu t7,t6,0x40. Next step: drop the 0xFFFF mask on the base pointer, then re-measure the frame before fixing the reordered loads of sp28/sp24.",
   "by": "api-claude-haiku-5-5-20",
@@ -63850,14 +63732,6 @@
   "created_at": 1797016313.0131211,
   "score_before": 2606,
   "score_after": 2606
- },
- {
-  "function": "func_80248994",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile. Saved best b04c498116451cda233b scores 3285; the ido-7.1 -O1 profile recorded 2430. Target facts: sp1C is stored to 0x1C($sp) before the D_A4600010 read; sp18 is spilled to 0x18($sp) and reloaded after each D_A4600010 read. Next step: clean rewrite with extern volatile s32 D_A4600010 and plain do-while loops (no do-while(0) or masked-and artifacts), then match the frame before the loop body.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016320.156058,
-  "score_before": 3285,
-  "score_after": 3285
  },
  {
   "function": "__osLeoResume",
@@ -66555,15 +66429,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ac21b822a723e94e5c0f827d599378126470908b96d3c7ebc4bec3af0b28c1c"
  },
  {
-  "function": "func_80248994",
-  "text": "Clean rewrite with volatile D_A4600010 scored 7367 (far worse than saved best 3285, rev b04c498116451cda233b). The volatile plain-read form reloads D_A4600010 in the wrong places and drops the loop structure. Target needs: sp1C kept in a register and spilled to 0x1C($sp) across __osLeoResume; sp18 spilled to 0x18($sp) and reloaded after each D_A4600010 read; frame 0x20 (ours 0x18). Next step: start from the saved best (3285) and only change the frame: add a 0x8 dummy local or move sp1C after sp18 so the spill lands at 0x1C; then check the 'sw sp1C, 0x1C' ordering. The ido-7.1 -O1 profile (2430) is the best other-profile record.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797029757.986927,
-  "score_before": 5101,
-  "score_after": 5101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
- },
- {
   "function": "__osLeoResume",
   "text": "Clean rewrite (gOsEventStateTab+0x40 as sp28, no masks) scored 4003, worse than saved best 1992 (rev 66566b75fe37b9ccdb50). Target: lui/addiu t6 = &gOsEventStateTab then lw t8,0x40(t6) (the address is formed from the symbol base, not folded to gOsEventStateTab+0x40), frame 0x30 with ra at 0x1C, s0 at 0x18, sp28 and sp2C at 0x28/0x2C. Ours folds the +0x40 into the lui, which the target does not. Next step: from the saved best (1992), write sp28 = *(void **)((char *)gOsEventStateTab + 0x40) with gOsEventStateTab declared as a struct base (not char[]) so IDO keeps the lui/addiu pair, and keep one spill for sp2C.",
   "by": "api-claude-haiku-5-5-20",
@@ -68770,15 +68635,6 @@
   "score_after": 2606
  },
  {
-  "function": "func_80248994",
-  "text": "Not matched. Best remains saved_best b04c498116451cda233b (3285). Target facts: frame 0x20, ra at 0x14, sp1C at 0x1C, sp18 at 0x18. Target order: gDdStatePtr load, sp1C=+0x14 stored to 0x1C($sp) BEFORE the first D_A4600010 read; then read D_A4600010 -> sw 0x18($sp), reload, andi 2, beqz; wait loop reloads D_A4600010 into 0x18. Then lw sp1C from stack, D_A5000510 = lw 0x10(sp1C) | 0x10000000 (lui at 0x1000 + or), store; then read D_A4600010 again, spill/reload 0x18, wait loop; then D_A5000510 = lw 0x10(sp1C) (reloaded), jal __osLeoResume, D_A4600010=2, gDdStatusFlags |= 0x100401. My clean volatile-sp18 rewrite (rev 30f8d8ab) scores 5101: our compile schedules the D_A4600010 read BEFORE the gDdStatePtr load, and misses the 0x1C spill of sp1C. Making sp1C volatile changed nothing; 3 variants with dummy locals also no change. Next step: force sp1C to be spilled before the first D_A4600010 read (e.g. make sp1C a volatile void* assigned in its own statement with the read in a separate later statement, or use a second volatile local for the read) and check frame 0x20 (add a dummy 4-byte local if needed).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035248.07338,
-  "score_before": 5101,
-  "score_after": 5101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
- },
- {
   "function": "__osLeoResume",
   "text": "Not matched; best stays saved_best 1992 (rev 66566b75fe37b9ccdb50). Target: frame 0x30, ra 0x1C, s0 0x18, sp28 0x28, sp2C 0x2C, temp 0x24. Target loads sp28 = lw 0x40(t6) where t6 = &gOsEventStateTab (lui+addiu), and sp2C = t6+0x40 (addiu t7). My clean rewrites (rev 11485e4c, 38568b1f using a char *base local) fold the +0x40 into the lui/lw symbol (lui %hi(tab+0x40)) and get 4103/4308: wrong. Frame becomes 0x28/0x18. Next step: force the base to stay a separate register value, e.g. declare sp2C first as a stack-spilled pointer whose address is taken or use volatile base so IDO keeps &tab in t6 and emits addiu t7,t6,0x40 before the lw from 0x40(t6); also the second loads of sp28 fields should reload from the stack slot 0x28 (volatile sp28) to match target's repeated lw 0x28($sp).",
   "by": "api-claude-haiku-5-5-20",
@@ -69166,14 +69022,6 @@
   "created_at": 1797036396.940942,
   "score_before": 2606,
   "score_after": 2606
- },
- {
-  "function": "func_80248994",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget is nearly used, so I released without new compiles. Saved best 3285 (rev b04c498116451cda233b) stands; the -O1 profile scores 2430 but is recorded only, not applied. Clean volatile rewrite scored 7367. Target frame is 0x20 (ours 0x18), with sp1C kept in a register and spilled to 0x1C(sp) across __osLeoResume, and sp18 spilled to 0x18(sp) and reloaded after each D_A4600010 read. Next step: start from the -O1 C (2430), keep the frame at 0x20 by adding the two spill slots explicitly, and try_compiler it under -O1 flags before judging at -O2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036405.627106,
-  "score_before": 3285,
-  "score_after": 3285
  },
  {
   "function": "__osLeoResume",
@@ -73539,14 +73387,6 @@
   "created_at": 1797075870.188122,
   "score_before": 1959,
   "score_after": 1959
- },
- {
-  "function": "func_80248994",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget reached); no new compiles. Best known: saved 3285 (rev b04c498116451cda233b); the ido-7.1 -O1 profile recorded 2430 is unapplied. Next step: under -O1 flags, check whether the frame is 0x20 (target) with sp1C spilled to 0x1C(sp) before the first D_A4600010 read.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075873.7279592,
-  "score_before": 3285,
-  "score_after": 3285
  },
  {
   "function": "__osLeoResume",
@@ -77986,14 +77826,6 @@
   "score_after": 272
  },
  {
-  "function": "func_80248994",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used); releasing free. Saved best 3285 (rev b04c498116451cda233b). The ido-7.1 -O1 profile scores 2430 (recorded, not applied). Target frame is 0x20 (ours 0x18), with sp1C kept in a register and spilled to 0x1C(sp) before the first D_A4600010 read. Next step: under -O1, write a clean version with sp1C as a plain local and a single volatile read of D_A4600010 per poll loop, then check the frame size and spill slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084308.493064,
-  "score_before": 3285,
-  "score_after": 3285
- },
- {
   "function": "__osLeoResume",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used); releasing free. Saved best 1992 (rev 66566b75fe37b9ccdb50). The ido-7.1 -O1 profile scores 1366 (recorded, not applied). Target frame is 0x30; the clean rewrite with sp28/sp2C as locals shrinks the frame to 0x18 (4103), so keep the saved best's shape. Next step: under -O1, check the frame size before changing the final condition, and keep the odd `* 0` condition, which the earlier note says is needed.",
   "by": "api-claude-haiku-5-5-20",
@@ -78386,15 +78218,6 @@
   "score_before": 3616,
   "score_after": 3616,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
- },
- {
-  "function": "func_80248994",
-  "text": "Not matched; saved best 3285 (rev b04c498116451cda233b) stands. Tried a clean rewrite with `volatile s32 sp18` (stack-spilled poll value), `void *sp1C = (void*)(gDdStatePtr + 0x14)`, file-scope extern volatile D_A4600010, while-loops: score 6447. Target loads gDdStatePtr first, then addiu +0x14 and stores sp1C to 0x1C(sp) before the first poll; the candidate hoists the D_A4600010 address into v0 and reloads sp1C from the stack instead. Target frame 0x20: ra at 0x14, sp18 at 0x18, sp1C at 0x1C. Next step: under ido-7.1 -O1 (recorded 2430, unapplied) check whether the frame is 0x20 with sp1C spilled before the first D_A4600010 read; keep the target order: lui t6 gDdStatePtr -> lw -> addiu 0x14 -> sw 0x1C(sp) -> poll loop, and make sp18 a plain local (not volatile) with the reload pattern from the 3285 draft.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085230.481914,
-  "score_before": 5101,
-  "score_after": 5101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
  },
  {
   "function": "__osLeoResume",
@@ -101144,5 +100967,209 @@
   "score_before": 761,
   "score_after": 755,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6fddce1f7b8668782fe85ca5264aaa7649f0ac7d708dce00234c44ba539bed20"
+ },
+ {
+  "function": "func_80248994",
+  "text": "Tried clean C with extern volatile s32 D_A4600010 (score 6425), with s8 *volatile sp1C (7020) and with extern volatile s32 D_A4600010[] array form (6425). Target re-issues lui/lw %lo(D_A4600010) for every read and computes sp1C = D_802871E4+0x14 first, stores it to 0x1c(sp) and reloads it after the loops; IDO CSEs the D_A4600010 base into v0 in all my variants, and schedules the lui for D_A4600010 before the D_802871E4 load. Saved best (3285) is still the best. Next step: find a form where the volatile hardware read keeps its own lui/%lo symbol per access (e.g. a volatile local pointer per read, or an address-taken global via a volatile struct-typed symbol), and force sp1C to be a stack local live across the loops.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796610048.5258272,
+  "score_before": 6166,
+  "score_after": 6166,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
+ },
+ {
+  "function": "func_80248994",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1615 under ido-7.1 -g -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 3285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474331.817942,
+  "score_before": 3285,
+  "score_after": 1615
+ },
+ {
+  "function": "func_80248994",
+  "text": "Not matched. Target (58 insns, frame 0x20, ra at 0x14): sp1C = D_802871E4 + 0x14 computed FIRST and spilled to 0x1c(sp); then poll loop on D_A4600010 (&2) with the value spilled to 0x18(sp) each iteration (volatile-like); D_A5000510 = ((s32*)(sp1C))[4] | 0x10000000; poll again; D_A5000510 = ((s32*)sp1C)[4]; jal __osLeoResume; D_A4600010 = 2; D_8025168C |= 0x100401. Best tried: volatile sp18 + extern non-volatile D_A4600010 with sp1C void* (5101; the volatile version with extern volatile was 6447; saved best 3285 is a permuter artifact). Failure: IDO hoists the D_A4600010 lui/lw into v0 and spills sp1C to 0x1c, not 0x18; no ordering found that puts the lui for D_802871E4 first and the poll value at 0x18. Next step: write sp1C via a local whose address is taken (so it lives on the stack) computed before the first poll, and make sp18 a separate volatile declared after sp1C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796685513.348342,
+  "score_before": 6166,
+  "score_after": 5101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
+ },
+ {
+  "function": "func_80248994",
+  "text": "Not matched. Tried clean C (volatile D_A4600010 polls, sp1C = (s8*)(D_802871E4+0x14) computed first, D_A5000510 writes, __osLeoResume, D_A4600010=2, D_8025168C|=0x100401): score 7087, worse than saved best 3285. Mismatch: target keeps sp1C in a stack slot 0x1c(sp) (frame 0x20) and spills the polled value to 0x18(sp); IDO here keeps sp1C in a register and frame is 0x18. Also target re-issues lui/lw %lo(D_A4600010) for each poll. Next step: write the sp1C spill explicitly with a volatile local (e.g. volatile s8 *sp1C_v = ...) so the frame grows to 0x20, and re-read D_A4600010 via a fresh volatile pointer per poll to avoid CSE of the base into v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796698145.657846,
+  "score_before": 5101,
+  "score_after": 5101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
+ },
+ {
+  "function": "func_80248994",
+  "text": "Not matched; best current C scores ~6130-6425, worse than saved_best 3285 (messy permuter source). Clean C tried: extern volatile s32 D_A4600010; volatile s32 sp18; sp1C = (s8*)D_802871E4 + 0x14 (D_802871E4 is a data POINTER, lw from it); poll loops as do/while; D_A5000510 |= 0x10000000 via sp1C+0x10; __osLeoResume(); D_A4600010 = 2; D_8025168C |= 0x100401. Mismatch: IDO hoists &D_A4600010 into a register (addiu $v0,%lo) and reuses it, while target does lui+lw %lo(D_A4600010) per access and computes sp1C first (lw from D_802871E4 then addiu 0x14 stored to 0x1c(sp)). Local repairs: volatile_global_loop_inc 6130 best, bit/const variants worse or compile errors. Next step: find a source form that stops address CSE of the volatile global (e.g. separate extern decls per poll site or a helper that reads the register) and force sp1C to a stack slot (volatile void *sp1C) before the first poll.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767040.312036,
+  "score_before": 5101,
+  "score_after": 5101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
+ },
+ {
+  "function": "func_80248994",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for context budget. Claimed only; no compile run. Next step: start from the saved best (3285, messy permuter source) or the ido-7.1 -O1 profile suggestion in the brief (2430); write a plain C version with the two poll loops keyed on D_A4600010 & 2 and sp1C kept in a stack slot (0x1c(sp), frame 0x20) as the target does.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796781861.99612,
+  "score_before": 3285,
+  "score_after": 3285
+ },
+ {
+  "function": "func_80248994",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context budget). Saved best 3285 (messy permuter source) is the start; clean C variants score 5101-6425; the ido-7.1 -O1 profile scored 2430 on the m2c draft. Next step: write plain C with the two poll loops keyed on D_A4600010 & 2, sp1C kept in a stack slot (0x1c(sp), frame 0x20), and judge it at ido-7.1 -O1 via try_compiler.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807133.50816,
+  "score_before": 3285,
+  "score_after": 3285
+ },
+ {
+  "function": "func_80248994",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 3285 (messy source). Next step: write plain C with the two poll loops keyed on D_A4600010 & 2 and sp1C kept in a stack slot (frame 0x20), judged under ido-7.1 -O1 (brief's profile suggestion scored 2430).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808177.458545,
+  "score_before": 3285,
+  "score_after": 3285
+ },
+ {
+  "function": "func_80248994",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. The current C does not compile cleanly (undefined D_ symbols, repair-home hacks). Saved best 3285 (messy source); clean variants 5101-6425; ido-7.1 -O1 profile scored 2430 on the m2c draft. Next step: write plain C with the two poll loops on D_A4600010 & 2, keep sp1C in a stack slot (frame 0x20), declare D_A4600010 as volatile s32 in the header, and judge under ido-7.1 -O1 via try_compiler first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829431.9642959,
+  "score_before": 3285,
+  "score_after": 3285
+ },
+ {
+  "function": "func_80248994",
+  "text": "Not matched. This session's plain-C attempt (revision c1265bd02e2077264c38: extern s32 D_802871E4, extern volatile s32 D_A4600010, volatile local sp18 with do-while poll loops, sp1C = D_802871E4 + 0x14 as a void*) scored 6425, worse than saved best 3285. Target facts: sp1C is spilled to 0x1C($sp) because it lives across __osLeoResume; sp18 is spilled to 0x18($sp) and reloaded after each D_A4600010 read; frame has ra at 0x14. Target first instruction is lui of D_802871E4 (sp1C computed first) and the candidate computes the D_A4600010 poll first, so the order is wrong. Next step: start from the saved best (3285) or the m2c draft, make sp1C a non-volatile local live across the jal (so it spills to 0x1C), and keep the D_802871E4 load first in the source order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835817.042593,
+  "score_before": 5101,
+  "score_after": 5101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
+ },
+ {
+  "function": "func_80248994",
+  "text": "Not matched. Tried plain-C variants under the function's -O2 profile: volatile sp18 only (6447), both sp18 and sp1C volatile (6896), sp1C volatile only (not better). Under ido-7.1 -O1 the closer version scored 2710 (53%): the target has sp1C stored to 0x1C($sp) BEFORE the D_A4600010 read, and sp18 stored/reloaded at 0x18 right after each D_A4600010 read; the -O1 output loads D_A4600010 first and spills it to 0x1c, the wrong order. Target also keeps $ra at 0x14 stored after the sp1C store. Next step: under -O1, keep the sp1C computation as the first statement with sp1C a plain s32 and try a volatile sp18 placed as the only volatile local; or write the first loop with an explicit 'sp1C spill' via a temporary declared before sp18. Saved best (3285) source is messy with undefined D_ symbols; do not reuse it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840093.3252952,
+  "score_before": 5101,
+  "score_after": 5101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
+ },
+ {
+  "function": "func_80248994",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 3285/5101 variants are messy (m2c artifacts, do-while(0)). Target facts: sp1C is spilled to 0x1C($sp) because it lives across __osLeoResume; sp18 is spilled to 0x18($sp) and reloaded after each D_A4600010 read. Next step: clean rewrite with extern volatile s32 D_A4600010 and plain while-poll loops, sp1C = (void*)(D_802871E4 + 0x14), compile under the function's -O2 profile before trying the -O1 variant (-O1 gave 2430/2710 in earlier records).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797002219.213855,
+  "score_before": 3285,
+  "score_after": 3285
+ },
+ {
+  "function": "func_80248994",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Saved best 3285/5101 variants are messy m2c artifacts. Target facts: sp1C is stored to 0x1C($sp) before the D_A4600010 read; sp18 is spilled to 0x18($sp) and reloaded after each D_A4600010 read. Next step: clean rewrite with extern volatile s32 D_A4600010 and plain loops, then match spill order under the -O2 profile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797007190.872375,
+  "score_before": 3285,
+  "score_after": 3285
+ },
+ {
+  "function": "func_80248994",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released unattempted at session budget end. Saved best 3285 stays (the saved C is messy m2c output with do-while(0) and masked-and artifacts). A cleaner ido-7.1 -O1 profile scored 2430 per the earlier record. Target facts: sp1C is spilled to 0x1C($sp) because it lives across __osLeoResume; sp18 is spilled to 0x18($sp) and reloaded after each D_A4600010 read. Next step: clean rewrite with extern volatile s32 D_A4600010 and plain loops (no do-while(0)), then match the frame before tuning the stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015404.896093,
+  "score_before": 3285,
+  "score_after": 3285
+ },
+ {
+  "function": "func_80248994",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile. Saved best b04c498116451cda233b scores 3285; the ido-7.1 -O1 profile recorded 2430. Target facts: sp1C is stored to 0x1C($sp) before the D_A4600010 read; sp18 is spilled to 0x18($sp) and reloaded after each D_A4600010 read. Next step: clean rewrite with extern volatile s32 D_A4600010 and plain do-while loops (no do-while(0) or masked-and artifacts), then match the frame before the loop body.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016320.156058,
+  "score_before": 3285,
+  "score_after": 3285
+ },
+ {
+  "function": "func_80248994",
+  "text": "Clean rewrite with volatile D_A4600010 scored 7367 (far worse than saved best 3285, rev b04c498116451cda233b). The volatile plain-read form reloads D_A4600010 in the wrong places and drops the loop structure. Target needs: sp1C kept in a register and spilled to 0x1C($sp) across __osLeoResume; sp18 spilled to 0x18($sp) and reloaded after each D_A4600010 read; frame 0x20 (ours 0x18). Next step: start from the saved best (3285) and only change the frame: add a 0x8 dummy local or move sp1C after sp18 so the spill lands at 0x1C; then check the 'sw sp1C, 0x1C' ordering. The ido-7.1 -O1 profile (2430) is the best other-profile record.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797029757.986927,
+  "score_before": 5101,
+  "score_after": 5101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
+ },
+ {
+  "function": "func_80248994",
+  "text": "Not matched. Best remains saved_best b04c498116451cda233b (3285). Target facts: frame 0x20, ra at 0x14, sp1C at 0x1C, sp18 at 0x18. Target order: gDdStatePtr load, sp1C=+0x14 stored to 0x1C($sp) BEFORE the first D_A4600010 read; then read D_A4600010 -> sw 0x18($sp), reload, andi 2, beqz; wait loop reloads D_A4600010 into 0x18. Then lw sp1C from stack, D_A5000510 = lw 0x10(sp1C) | 0x10000000 (lui at 0x1000 + or), store; then read D_A4600010 again, spill/reload 0x18, wait loop; then D_A5000510 = lw 0x10(sp1C) (reloaded), jal __osLeoResume, D_A4600010=2, gDdStatusFlags |= 0x100401. My clean volatile-sp18 rewrite (rev 30f8d8ab) scores 5101: our compile schedules the D_A4600010 read BEFORE the gDdStatePtr load, and misses the 0x1C spill of sp1C. Making sp1C volatile changed nothing; 3 variants with dummy locals also no change. Next step: force sp1C to be spilled before the first D_A4600010 read (e.g. make sp1C a volatile void* assigned in its own statement with the read in a separate later statement, or use a second volatile local for the read) and check frame 0x20 (add a dummy 4-byte local if needed).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035248.07338,
+  "score_before": 5101,
+  "score_after": 5101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
+ },
+ {
+  "function": "func_80248994",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget is nearly used, so I released without new compiles. Saved best 3285 (rev b04c498116451cda233b) stands; the -O1 profile scores 2430 but is recorded only, not applied. Clean volatile rewrite scored 7367. Target frame is 0x20 (ours 0x18), with sp1C kept in a register and spilled to 0x1C(sp) across __osLeoResume, and sp18 spilled to 0x18(sp) and reloaded after each D_A4600010 read. Next step: start from the -O1 C (2430), keep the frame at 0x20 by adding the two spill slots explicitly, and try_compiler it under -O1 flags before judging at -O2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036405.627106,
+  "score_before": 3285,
+  "score_after": 3285
+ },
+ {
+  "function": "func_80248994",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget reached); no new compiles. Best known: saved 3285 (rev b04c498116451cda233b); the ido-7.1 -O1 profile recorded 2430 is unapplied. Next step: under -O1 flags, check whether the frame is 0x20 (target) with sp1C spilled to 0x1C(sp) before the first D_A4600010 read.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075873.7279592,
+  "score_before": 3285,
+  "score_after": 3285
+ },
+ {
+  "function": "func_80248994",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used); releasing free. Saved best 3285 (rev b04c498116451cda233b). The ido-7.1 -O1 profile scores 2430 (recorded, not applied). Target frame is 0x20 (ours 0x18), with sp1C kept in a register and spilled to 0x1C(sp) before the first D_A4600010 read. Next step: under -O1, write a clean version with sp1C as a plain local and a single volatile read of D_A4600010 per poll loop, then check the frame size and spill slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084308.493064,
+  "score_before": 3285,
+  "score_after": 3285
+ },
+ {
+  "function": "func_80248994",
+  "text": "Not matched; saved best 3285 (rev b04c498116451cda233b) stands. Tried a clean rewrite with `volatile s32 sp18` (stack-spilled poll value), `void *sp1C = (void*)(gDdStatePtr + 0x14)`, file-scope extern volatile D_A4600010, while-loops: score 6447. Target loads gDdStatePtr first, then addiu +0x14 and stores sp1C to 0x1C(sp) before the first poll; the candidate hoists the D_A4600010 address into v0 and reloads sp1C from the stack instead. Target frame 0x20: ra at 0x14, sp18 at 0x18, sp1C at 0x1C. Next step: under ido-7.1 -O1 (recorded 2430, unapplied) check whether the frame is 0x20 with sp1C spilled before the first D_A4600010 read; keep the target order: lui t6 gDdStatePtr -> lw -> addiu 0x14 -> sw 0x1C(sp) -> poll loop, and make sp18 a plain local (not volatile) with the reload pattern from the 3285 draft.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085230.481914,
+  "score_before": 5101,
+  "score_after": 5101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
+ },
+ {
+  "function": "func_80248994",
+  "text": "Not matched; saved best 3285 stands. Tried clean C with extern s32 D_A4600010 and D_A5000510 (7087), and raw-address volatile derefs 0xA4600010/0xA5000510 (6961). Target frame is 0x20 with sw ra at 0x14(sp) and the poll value spilled at 0x18(sp); it reads gDdStatePtr+0x14 into a register and spills it to 0x1c(sp) before the first poll. Next step: give the loop a 0x20 frame with sp1c stored to 0x1c before the first D_A4600010 read, using the extern-symbol form (lui %hi(D_A4600010)) which the target uses.",
+  "by": "claude-haiku-61",
+  "created_at": 1797191335.654613,
+  "score_before": 5101,
+  "score_after": 5101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
+ },
+ {
+  "function": "func_80248994",
+  "text": "Releasing now: the clean rewrite is far from the saved 3285 (7272), and the remaining diff is the stack-slot layout for sp18/sp1C plus volatile poll shape, which needs a different structure than a clean rewrite. Handoff as in the previous note: Next step: force sp18 and sp1C into 0x18/0x1c via address-taken or volatile locals before reshaping the poll loops.",
+  "by": "claude-haiku-60",
+  "created_at": 1797197341.975649,
+  "score_before": 5101,
+  "score_after": 5101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
+ },
+ {
+  "function": "func_80248994",
+  "text": "Not matched. Best this session 6425 (volatile s32 sp18 declared after void *sp1C); saved best 3285 stands. Target frame 0x20: sw ra@0x14, sp1C@0x1c (= gDdStatePtr+0x14, computed first from lui t6,%hi(gDdStatePtr) before any poll), sp18@0x18. Candidates hoist the D_A4600010 load ahead of sp1C and reuse one register for the poll address. Tried: void * volatile sp1C (7020); swapped local order (6425, same as clean). Next step: force sp1C to be stored at 0x1c before the first poll by making the poll read in a separate statement after `sp1C` is consumed, or try a single poll loop body that reads the global each iteration.",
+  "by": "claude-haiku-61",
+  "created_at": 1797345497.447777,
+  "score_before": 5101,
+  "score_after": 5101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
  }
 ]
