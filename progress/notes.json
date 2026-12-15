@@ -3980,15 +3980,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
  },
  {
-  "function": "func_8031C9C8",
-  "text": "Best this session: 762 (revision ae16e98d2fdce9c0dc48), using `if ((arg0 != NULL) || ((var_s0 = SystemHeap_Malloc(0x258)) != NULL)) {...} return var_s0;`. Control flow and most stores match; remaining: frame is 0x30 (target 0x28, spills s0 at 0x18, ra 0x1C, sp24 at 0x24), so the extra 8 bytes of stack are the issue, plus the target schedules lui/mtc1 float constants after the sp24 reload. Tried: separate temp_a0/temp_v0 locals (762 earlier, 0x38 frame); early-return form (1671); sp24 declared before/after and moved after the call (762, no change). Saved best 372 is a different earlier source. Next step: find which local causes the extra 8-byte frame slot (try dropping sp24 entirely and computing (s8*)var_s0+0xF0 inline in both the call and the 0xB4 store, or use a s32 sp24), and check the float constants (0.5f, 8.0f) are loaded via mtc1 from $at as in target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796594758.646867,
-  "score_before": 372,
-  "score_after": 372,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
- },
- {
   "function": "func_803012C4",
   "text": "Best 200 (revision c7956c231ed9838ec13c). Only remaining diff: target `addiu $a1,$zero,0` for the constant-0 second arg of the indirect call through temp_v0+0x54 (candidate emits `move $a1,$zero`). Tried: (s32)0, 0L, 0x0, (s16)0, (u8)0, extra s32 local (all 200 / no change). Fix of the call was: `(*(void (**)(void *, s32))((s8 *)temp_v0 + 0x54))(...)` (no extra deref). Next step: try making the constant come from a local assigned 0 after the first store, or a different call-arg order so IDO uses addiu rather than move for the zero; also check the sibling functions' zero-arg calls for a working form.",
   "by": "api-claude-haiku-5-5-20",
@@ -5863,14 +5854,6 @@
   "created_at": 1796473645.042644,
   "score_before": 360,
   "score_after": 7
- },
- {
-  "function": "func_8031C9C8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 927 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1402 under its own settings (the saved C: 372); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473649.1011908,
-  "score_before": 372,
-  "score_after": 927
  },
  {
   "function": "func_802D0154",
@@ -15132,15 +15115,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
  },
  {
-  "function": "func_8031C9C8",
-  "text": "Still not matched. Best 762 (revision 61362bdcc22f5a7e5369 or ae16e98d2fdce9c0dc48). Control flow, stores and call order match; the only blocker is the frame: target is addiu sp,-0x28 (s0 at 0x18, ra at 0x1C, sp24 spill at 0x24, 0x20 unused), mine is 0x30. Tried this session: removing temp_v0/temp_a0 locals and writing sp24 = (s8*)var_s0+0xF0 directly; scored the same 762 with 0x30 frame. Next step: find which local or extra slot adds 8 bytes (try a sp24 declared as s32/u8* or a single-pointer if-form without the || short-circuit temp); the register order (lui/mtc1 float constants after the sp24 reload) is secondary.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674526.3174999,
-  "score_before": 372,
-  "score_after": 372,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
- },
- {
   "function": "func_8031ABE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. Saved best 115 (autopilot form) is retained; the prior agent's 510 rewrite is not better. Next step: start from the saved best and fix the a1/a2 register roles for the D_80348BC2 load.",
   "by": "api-claude-haiku-5-5-20",
@@ -15498,14 +15472,6 @@
   "created_at": 1796676144.1721642,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_8031C9C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Best saved 762 (revision ae16e98d2fdce9c0dc48), using the || null-check with arg0 directly. Remaining: frame is 0x30 vs target 0x28 (s0 spill at 0x18, ra at 0x1C, sp24 at 0x24), and the target schedules the float constant lui/mtc1 after the sp24 reload. Same family as func_8031D650 / func_8031D2C4. Next step: copy the func_8031D650 frame fix and check the constant placement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676150.423062,
-  "score_before": 372,
-  "score_after": 372
  },
  {
   "function": "func_8031ABE4",
@@ -15951,14 +15917,6 @@
   "score_after": 200
  },
  {
-  "function": "func_8031C9C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Sibling of func_8031E028 (same frame problem: target 0x28 with sp24 spill at 0x24; C gives 0x30). Constants here are 0.5f/8.0f (D_8032CE40 data). Next step: read the 0x28 frame layout from func_8031E028's handoff notes and try the same frame experiments with compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677914.457943,
-  "score_before": 372,
-  "score_after": 372
- },
- {
   "function": "func_8031ABE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Keep saved best 115. Next step: start from the saved best and fix the a1/a2 register roles for the D_80348BC2 load, as the previous handoff suggests.",
   "by": "api-claude-haiku-5-5-20",
@@ -16285,15 +16243,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
- },
- {
-  "function": "func_8031C9C8",
-  "text": "Not matched. Target: 0x28 frame, s0 saved at 0x18, ra at 0x1C, sp24 (arg0+0xF0) at 0x24. Target order: move s0,a0 FIRST (before the null test), then bnez a0 skips SystemHeap_Malloc(0x258) (the delay of the bnez holds the malloc arg). A separate-block form with `if (arg0 != NULL) var_s0 = arg0;` and the || form both gave frame 0x30 (scores 1592 and saved 372/762). Next step: write `var_s0 = arg0;` as its own statement before the `if ((var_s0 != NULL) || ((var_s0 = SystemHeap_Malloc(0x258)) != NULL))` so s0 is assigned before the branch, and check frame drops to 0x28; then the float constants (lui/mtc1 after the sp24 reload) follow.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796679709.317203,
-  "score_before": 372,
-  "score_after": 372,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
  },
  {
   "function": "func_8031ABE4",
@@ -22930,14 +22879,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
  },
  {
-  "function": "func_8031C9C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: ending because the session turn allowance is nearly used. Sibling of func_8031E028 and func_8031D650 (same frame problem: target frame 0x28 with s0 at 0x18, ra at 0x1C, sp24 spill at 0x24; the C form gives 0x30). Constants here are 0.5f, 0.5f, 8.0f (D_8032CE40 data). Next step: read the frame notes in func_8031E028's handoff and try the single-f32-local form with `f32 f = 0.5f` placed after the RunBlockFunc8 call, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796773078.5166368,
-  "score_before": 372,
-  "score_after": 372
- },
- {
   "function": "func_8031ABE4",
   "text": "Best 115 (rev 7bbe883d3c9600ad60eb): arg1 is passed in a1 as bits (mtc1 $a1,$f12 later), the call passes f12=arg1, a0=&D_8032BE74, a1=count, a2=&D_80348BC2. The remaining diff is register roles: candidate puts &D_80348BC2 in a3 and count in a2, target has address in a2 and count in a1 (lh a1,(a2) right after lui/addiu a2, before mtc1). Tried: local `s16 *cnt = &D_80348BC2` with *cnt everywhere -> 2185 (worse, reloads count). Not tried yet: variants of the `if (D_80348BC2 > 0)` form (0 < x), (s16*) cast in the call. Next step: from rev 7bbe883d3c9600ad60eb compile_variants with those small patches.",
   "by": "api-claude-haiku-5-5-20",
@@ -23306,15 +23247,6 @@
   "created_at": 1796774433.540385,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_8031C9C8",
-  "text": "Not matched. Best now score 641 (revision 1b8b2eee77a4be91e151). Key finding: using arg0 directly (no var_s0 copy): `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x258)) != NULL)) { ... } return arg0;` fixes the frame to 0x28 (the 0x30 frame from var_s0 is gone). Remaining diff: sp24 spill is at 0x20($sp) but target has 0x24($sp); then the reordering of the constant stores (lui/mtc1 for 0.5f and 8.0f loaded before the sh stores; target reloads sp24 right after jal and stores 0xB4 last) and register assignment (t7 for 9). Tried: declaration order swap, sp24 as s32, dummy pad locals (s32 pad before/after sp24, s32 sp20): all no better (642). Next step: find a way to push the sp24 slot to 0x24 (e.g. a local living at 0x20 that is 8-byte aligned or a different spill type), then fix the store scheduling with the statement order of the constant stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774489.6785998,
-  "score_before": 372,
-  "score_after": 372,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
  },
  {
   "function": "func_80309F58",
@@ -24246,15 +24178,6 @@
   "score_before": 695,
   "score_after": 695,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc80514ae667332690150f0e319a2e7abc1262eadc420d87030967c7a5f66793"
- },
- {
-  "function": "func_8031C9C8",
-  "text": "Not matched. Same family as func_8031D650/func_8031D2C4/func_8031E028 (see func_8031D650 notes). Best saved 372 (older form). Arg0-direct `||` form with sp24 local (rev 8ac0c8d8b46683d7a0d6) scores 641: frame 0x28 correct, but sp24 spills at 0x20 (target 0x24), and the 0.5f/0.5f/8.0f constant loads are placed before the 0xB4 store, where target places them after the sp24 reload. Next step: find the 4-byte local that puts sp24 at 0x24 without growing the frame, then reorder the constant stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796778744.99105,
-  "score_before": 372,
-  "score_after": 372,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
  },
  {
   "function": "func_803120FC",
@@ -29989,14 +29912,6 @@
   "score_after": 200
  },
  {
-  "function": "func_8031C9C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Best saved 372 (older form); arg0-direct `||` form (rev 8ac0c8d8b46683d7a0d6) scores 641 per prior notes. Next step: fix the sp24 spill slot (0x20 vs target 0x24) and order of the 0.5f/8.0f constant stores relative to the 0xB4 store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799165.50932,
-  "score_before": 372,
-  "score_after": 372
- },
- {
   "function": "func_80309F58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Saved best 1575 (rev 2bc4882dd3f365ef5844, ido-7.1 -O2). Next step: match the 4-entry jump table and the lbu/andi order in the case bodies; ido-5.3 gives the right sltiu shape (score 750, via try_compiler).",
   "by": "api-claude-haiku-5-5-20",
@@ -30282,14 +30197,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:337fd65ad606873aeb3f518d4ab60ee6676d6cb0a508a07aea1509e22c4f53b9"
- },
- {
-  "function": "func_8031C9C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; same family as func_8031D2C4 (rev d96e99adb13190f8096b, 631), whose attempts there failed: the clean `||` form with arg0 reused and sp24 local keeps frame 0x28 but spills sp24 at 0x20 (target 0x24), and the float constant lui/mtc1 pairs are hoisted above the 0xBC/0xB8 stores (target loads them after the sp24 reload into t6). Dummy extra locals did not move the slot (632). Next step: compile the 0x258 variant of the D2C4 clean form and test the same two ideas: an extra 4-byte pointer local live across the call, and moving the float stores after the 0xB4 store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800255.51472,
-  "score_before": 372,
-  "score_after": 372
  },
  {
   "function": "func_80309F58",
@@ -38301,15 +38208,6 @@
   "created_at": 1796826179.620353,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_8031C9C8",
-  "text": "Working form: arg0-direct `||` (rev fecbc99a94413782afdd, score 641). Frame now 0x28 with ra/s0 correct. Remaining: target spills sp24 at 0x24 (ours 0x20), and target loads 0.5f/8.0f constants (lui/mtc1) after the jal, before the 0xBC/0xB8 stores, while ours hoists them. Tried (no gain): extra unused s32/f32 locals (642, 642), reordering the 0xD4/0x64 stores (641 equal), duplicate sp24 reassign (661), duplicate 0xB4 store (worse). Note the 0x20 vs 0x24 slot probably needs another 4-byte local/arg-area change. Next step: try an f32 local holding 0.5f declared after sp24 so the constants are reloaded post-call, or compile with the 0xE0 store before the 0xD4/0x64 stores.\nextra unused locals (s32/f32) before/after sp24; reordering float stores; duplicate sp24 reassign\nframe 0x28 matches; sp24 still at 0x20; constants hoisted; no score gain (641 best of this form)",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796826242.0728881,
-  "score_before": 372,
-  "score_after": 372,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
  },
  {
   "function": "func_80309F58",
@@ -48848,14 +48746,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
  },
  {
-  "function": "func_8031C9C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: same family as func_8031D650 / func_8031D2C4 / func_8031E028 (frame 0x28 vs spill slot 0x20 vs target 0x24; float constants loaded after the sp24 reload in target). Saved best 372/641 per earlier notes. Next step: from the arg0-direct || form (rev fecbc99a94413782afdd), try moving the 0.5f/8.0f constant assignments after the 0xB4 store, and try a declaration-order change of sp24 relative to var_s0 to shift the spill slot to 0x24.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796853196.344001,
-  "score_before": 372,
-  "score_after": 372
- },
- {
   "function": "func_8031D1F0",
   "text": "Not matched. Best 440 at rev 3e4274be210e3ac314ca (entry_parameter_clobber arg0_in copy kept, declaration order c255, c50, d0, c30, and the three sh stores reordered to D4/D8/DC). Remaining diff: float register allocation. Target: 50.0 in $f0, 255.0 in $f2, D_803477D0 in $f4, 30.0 in $f6, with lui/mtc1 pairs for 50.0 and 255.0 issued first. Ours puts 50.0 in $f2 and 255.0 in $f12. The entry_parameter_clobber copy (arg0 = arg0_in) is a candidate artifact that may be unnecessary; plain `void *arg0` scored 495. Tried this session: declaration order variants (c255 first, d0 before c30) on the 480 base: 480 and 440 (the 440 is the saved best). Next step: try the plain-parameter form with the three sh stores reordered to D4/D8/DC order and c50 declared last, to see whether the f0/f2 assignment flips.",
   "by": "api-claude-haiku-5-5-20",
@@ -52646,15 +52536,6 @@
   "score_after": 6010
  },
  {
-  "function": "func_8031C9C8",
-  "text": "No match. Best compiling form: rev d24dc5e4dc6e771f223a (score 641): `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x258)) != NULL))`, no temp locals, sp24 = (s8*)arg0+0xF0 spilled before the jal. Frame is now 0x28, matching the target. Remaining: sp24 spill at 0x20 (target 0x24), and the float constants (lui/mtc1 0.5f, 8.0f) are loaded after the sp24 reload in the target but hoisted before the 0xBC stores in ours. Tried: moving the D4/64 float stores ahead of the 0xBC/B8/E4/E6/B4 stores (rev 97e24a7bc40e, 786, worse). The earlier arg0 form with the sp24 spill and a separate var_s0 gave 0x30 or 0x38 frames (763). Same plateau as func_8031D2C4/func_8031E028. Next step: find a 4-byte local that IDO puts at 0x20 so sp24 moves to 0x24, while keeping frame 0x28; compile_patch from d24dc5e4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796867840.706269,
-  "score_before": 372,
-  "score_after": 372,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
- },
- {
   "function": "func_8031D1F0",
   "text": "Not matched. Best 440 at rev 3e4274be210e3ac314ca (unchanged). This session: try_local_repairs(6 families/trials) retained 440 with the first mismatch still float register allocation (T: 50.0 in $f0, C: $f2; 255.0 in T $f2, C $f12). compile_variants on four declaration orders of c50/c255/c30/d0 all scored 440 (no change, the declaration order does not move the float regs). Other tries: moving arg0_in=0 earlier fails to compile; grouping stores in a block (variant 6) and fusing store chains gave 440 or worse (450, 945). Next step: try forcing the float constants to be loaded via a different expression shape (e.g. compute c255 products as local temporaries in the order the target uses: 50.0 load first, then 255.0 mtc1 pair), or check whether the constant is a 0x42480000/0x437F0000 literal used directly in the mul.s rather than a named local.",
   "by": "api-claude-haiku-5-5-20",
@@ -52814,15 +52695,6 @@
   "created_at": 1796868491.154075,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "func_8031C9C8",
-  "text": "Not matched. Best: rev 780fa9466f383728fd19 (score 641): arg0-direct || form, `void *sp24` local, floats as literal 0.5f/8.0f in stores. Frame is 0x28 (matches), but the sp24 spill lands at 0x20 (target 0x24), and the t-register numbering is shifted by one with the lui of D_8032CE40 placed after the 0x3f00 lui. Tried without gain: unused f32 f or s32 pad declared before sp24 (641/642), temp_a0 added before sp24 (641), sp24 declared inside the if block (641). Same stack-slot pattern as func_8031E028: a 4-byte local is needed at 0x20 in the target. Next step: find what the target keeps at 0x20 (maybe a live float or pointer across the call), or try the order where the 0.5f stores come before sp24 is written.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796868815.365364,
-  "score_before": 372,
-  "score_after": 372,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
  },
  {
   "function": "func_8031D1F0",
@@ -57655,14 +57527,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
  },
  {
-  "function": "func_8031C9C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Same family plateau as func_8031D650/D2C4/E028. Current revision dcb366a2bd4bb7ce6a50 scores 372 with frame 0x38 (target 0x28). try_local_repairs on it (6 families: fence_edge_in, expanded_field_record_view, explicit_loop_backedge, m2c_field_record_view, sum_shape, call_arity): no gain (372 unchanged, call_arity 822). The better-scoring rev d24dc5e4dc6e771f223a (641, frame 0x28, arg0-direct || form, sp24 = (s8*)arg0+0xF0 spilled before the jal) is the base to continue from; its remaining diff is the sp24 spill at 0x20 vs 0x24 and the float-constant load order. Next step: from d24dc5e4dc6e, move the 0.5f/8.0f constant loads ahead of the sp24 reload, or try a declaration of sp24 after a second 4-byte local to push the spill to 0x24.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796953577.677136,
-  "score_before": 372,
-  "score_after": 372
- },
- {
   "function": "func_80300320",
   "text": "Not matched; saved best 15 at c978385ad6a169a11df1 stands. This session: tried moving the increment after var_fs0 update with i=(s16)(i+1) form: 780 (worse; frame grows to 0x38 with extra s2 spill). Remaining diff on best: target keeps the loop counter in s0 with in-place addiu, base pointer in s1, and frame 0x30; ours allocates base in s2 and adds a temp. Next step: on c978385, keep base as a local computed before the loop but declare i as the loop variable with the store index using base[i] in the same expression order as the original, or try an s16 counter declared before base to shift the register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -57852,14 +57716,6 @@
   "score_after": 3041
  },
  {
-  "function": "func_8031C9C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session budget nearly used). Same family plateau as func_8031D650 / D2C4 / E028: the frame is 0x38 vs target 0x28 for the sp24 do-while form; the best 641 form (arg0-direct || form, sp24 local) has the right frame but its sp24 spill at 0x20 (target 0x24). Next step: at rev 780fa9466f383728fd19, make the lui of D_8032CE40 come before the 0x3f00 lui so the t-register numbering matches, then compile once and check the spill offset.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796954624.409098,
-  "score_before": 372,
-  "score_after": 372
- },
- {
   "function": "func_80213BA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Released on low effort budget without a new compile. The saved C still has m2c hacks (__repair_addr, __repair_home0 = &arg0, do{}while(0) wrappers) and is a 1568-byte nested loop over a spB4 table with float math, calls to func_80218C74/80218D34/802164C8/802168C4/80234D30/8022AA40/80231C58 and globals D_8025C394..3A4, D_80280BD8. Next step: rewrite with s8* byte-offset arithmetic (char* + offset, not pointer+expression) and declare all temps (temp_fv1_3, temp_a1 were missing), remove the hacks and do-while wrappers, then compile and diff the prologue/first loop for register-allocation mismatches. The ido-5.3 variant (score 4090) is the best starting point.",
   "by": "api-claude-haiku-5-5-20",
@@ -58004,14 +57860,6 @@
   "created_at": 1796955535.3933592,
   "score_before": 552,
   "score_after": 552
- },
- {
-  "function": "func_8031C9C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not worked (no compile). Same plateau as func_8031E028: target frame 0x28 with sp24 spill at 0x24, while sp24-local forms get frame 0x38. Start from the saved draft and try the E028 idea: remove the sp24 local and recompute arg0+0xF0 for the RunBlockFunc8 call and the 0xB4 store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796955650.2877738,
-  "score_before": 372,
-  "score_after": 372
  },
  {
   "function": "func_80300320",
@@ -73090,15 +72938,6 @@
   "score_after": 505
  },
  {
-  "function": "func_8031C9C8",
-  "text": "Not matched. Best saved 372 (rev dcb366a2bd4bb7ce6a50 draft). Tried this session: plain-local form without sp24 (score 762, frame 0x30 vs target 0x28, spill at 0x24 missing); sp24 local with inline 0xF0 call (score 763, frame 0x30, spill lands at 0x20 not 0x24). Frame size is the blocker: a sp24 local pushes the frame to 0x30 while the target keeps the spill at 0x24 inside a 0x28 frame. Next step: try declaring sp24 as a 'void *' after var_s0 is reassigned, or restructure so only one 4-byte spill slot exists at 0x24 (same plateau as func_8031E028 / D650 / D2C4).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074226.9319549,
-  "score_before": 372,
-  "score_after": 372,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
- },
- {
   "function": "func_80309F58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending on turn budget. Best 1575 at rev 2bc4882dd3f365ef5844 (ido-7.1). Next step: remove the dummy case 5 and restructure so the switch emits 4 cases (sltiu 4); the ido-5.3 profile needs the D_80348BB2..4 externs declared (they are undefined in that build). The 750 ido-5.3 source in the record is the starting point for try_compiler.",
   "by": "api-claude-haiku-5-5-20",
@@ -76860,14 +76699,6 @@
   "score_after": 505
  },
  {
-  "function": "func_8031C9C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session turn budget nearly used). Same family as func_8031D2C4 / func_8031E028: the target frame is 0x28 with the sp24 spill at 0x24, but the sp24-local forms land the spill at 0x20 or the frame at 0x30. Saved best 372 at rev dcb366a2bd4bb7ce6a50. Next step: start from the arg0-reuse form (no var_s0, sp24 local) that gave frame 0x28 on func_8031D2C4 (rev d96e99adb13190f8096b), change the constants to 0x258/0x1E/0xCE40 names, and try a dummy s32 declared before sp24 to move the spill to 0x24.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080902.5343602,
-  "score_before": 372,
-  "score_after": 372
- },
- {
   "function": "func_80309F58",
   "text": "Not matched. Best stays 1575 (rev 2bc4882dd3f365ef5844, dummy case 5 + default). Target: arg1 loaded from stack (lbu 0x1F), addiu -1, sltiu $at,4, jump table with 5 ROM entries (9fd0,9fb8,9fa0,9fe8,a088 at jtbl_803465CC) with default path zeroing v1 at function start. Without a dummy case, IDO emits a beq chain (score 5265); removing case 5 but keeping default and switch(arg1) also gave 5265; switch(arg1) with default gave 1745 (jtbl data mismatch). Next step: find a switch shape where min case=1 and jump table has 5 entries (try case 0 label plus cases 1..4 with switch on arg1 as u8 and a default that does not write v1, or restructure with an explicit table-like form), then compare the jtbl diagnostic.",
   "by": "api-claude-haiku-5-5-20",
@@ -77290,14 +77121,6 @@
   "created_at": 1797081900.571546,
   "score_before": 505,
   "score_after": 505
- },
- {
-  "function": "func_8031C9C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of this session. Starting point: saved best 372 at rev dcb366a2bd4bb7ce6a50. Next step: as in the earlier handoff, keep the sp24 spill at 0x24 inside a 0x28 frame; the sp24 local pushes the frame to 0x30.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081905.513197,
-  "score_before": 372,
-  "score_after": 372
  },
  {
   "function": "func_80309F58",
@@ -81306,14 +81129,6 @@
   "created_at": 1797103890.280125,
   "score_before": 2,
   "score_after": 1530
- },
- {
-  "function": "func_8031C9C8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 927 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1402 under its own settings (the saved C: 160); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797103893.24962,
-  "score_before": 160,
-  "score_after": 927
  },
  {
   "function": "func_8032297C",
@@ -101099,5 +100914,217 @@
   "score_before": 129,
   "score_after": 129,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "Best this session: 762 (revision ae16e98d2fdce9c0dc48), using `if ((arg0 != NULL) || ((var_s0 = SystemHeap_Malloc(0x258)) != NULL)) {...} return var_s0;`. Control flow and most stores match; remaining: frame is 0x30 (target 0x28, spills s0 at 0x18, ra 0x1C, sp24 at 0x24), so the extra 8 bytes of stack are the issue, plus the target schedules lui/mtc1 float constants after the sp24 reload. Tried: separate temp_a0/temp_v0 locals (762 earlier, 0x38 frame); early-return form (1671); sp24 declared before/after and moved after the call (762, no change). Saved best 372 is a different earlier source. Next step: find which local causes the extra 8-byte frame slot (try dropping sp24 entirely and computing (s8*)var_s0+0xF0 inline in both the call and the 0xB4 store, or use a s32 sp24), and check the float constants (0.5f, 8.0f) are loaded via mtc1 from $at as in target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796594758.646867,
+  "score_before": 372,
+  "score_after": 372,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 927 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1402 under its own settings (the saved C: 372); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473649.1011908,
+  "score_before": 372,
+  "score_after": 927
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "Still not matched. Best 762 (revision 61362bdcc22f5a7e5369 or ae16e98d2fdce9c0dc48). Control flow, stores and call order match; the only blocker is the frame: target is addiu sp,-0x28 (s0 at 0x18, ra at 0x1C, sp24 spill at 0x24, 0x20 unused), mine is 0x30. Tried this session: removing temp_v0/temp_a0 locals and writing sp24 = (s8*)var_s0+0xF0 directly; scored the same 762 with 0x30 frame. Next step: find which local or extra slot adds 8 bytes (try a sp24 declared as s32/u8* or a single-pointer if-form without the || short-circuit temp); the register order (lui/mtc1 float constants after the sp24 reload) is secondary.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674526.3174999,
+  "score_before": 372,
+  "score_after": 372,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Best saved 762 (revision ae16e98d2fdce9c0dc48), using the || null-check with arg0 directly. Remaining: frame is 0x30 vs target 0x28 (s0 spill at 0x18, ra at 0x1C, sp24 at 0x24), and the target schedules the float constant lui/mtc1 after the sp24 reload. Same family as func_8031D650 / func_8031D2C4. Next step: copy the func_8031D650 frame fix and check the constant placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676150.423062,
+  "score_before": 372,
+  "score_after": 372
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Sibling of func_8031E028 (same frame problem: target 0x28 with sp24 spill at 0x24; C gives 0x30). Constants here are 0.5f/8.0f (D_8032CE40 data). Next step: read the 0x28 frame layout from func_8031E028's handoff notes and try the same frame experiments with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677914.457943,
+  "score_before": 372,
+  "score_after": 372
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "Not matched. Target: 0x28 frame, s0 saved at 0x18, ra at 0x1C, sp24 (arg0+0xF0) at 0x24. Target order: move s0,a0 FIRST (before the null test), then bnez a0 skips SystemHeap_Malloc(0x258) (the delay of the bnez holds the malloc arg). A separate-block form with `if (arg0 != NULL) var_s0 = arg0;` and the || form both gave frame 0x30 (scores 1592 and saved 372/762). Next step: write `var_s0 = arg0;` as its own statement before the `if ((var_s0 != NULL) || ((var_s0 = SystemHeap_Malloc(0x258)) != NULL))` so s0 is assigned before the branch, and check frame drops to 0x28; then the float constants (lui/mtc1 after the sp24 reload) follow.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796679709.317203,
+  "score_before": 372,
+  "score_after": 372,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: ending because the session turn allowance is nearly used. Sibling of func_8031E028 and func_8031D650 (same frame problem: target frame 0x28 with s0 at 0x18, ra at 0x1C, sp24 spill at 0x24; the C form gives 0x30). Constants here are 0.5f, 0.5f, 8.0f (D_8032CE40 data). Next step: read the frame notes in func_8031E028's handoff and try the single-f32-local form with `f32 f = 0.5f` placed after the RunBlockFunc8 call, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773078.5166368,
+  "score_before": 372,
+  "score_after": 372
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "Not matched. Best now score 641 (revision 1b8b2eee77a4be91e151). Key finding: using arg0 directly (no var_s0 copy): `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x258)) != NULL)) { ... } return arg0;` fixes the frame to 0x28 (the 0x30 frame from var_s0 is gone). Remaining diff: sp24 spill is at 0x20($sp) but target has 0x24($sp); then the reordering of the constant stores (lui/mtc1 for 0.5f and 8.0f loaded before the sh stores; target reloads sp24 right after jal and stores 0xB4 last) and register assignment (t7 for 9). Tried: declaration order swap, sp24 as s32, dummy pad locals (s32 pad before/after sp24, s32 sp20): all no better (642). Next step: find a way to push the sp24 slot to 0x24 (e.g. a local living at 0x20 that is 8-byte aligned or a different spill type), then fix the store scheduling with the statement order of the constant stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774489.6785998,
+  "score_before": 372,
+  "score_after": 372,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "Not matched. Same family as func_8031D650/func_8031D2C4/func_8031E028 (see func_8031D650 notes). Best saved 372 (older form). Arg0-direct `||` form with sp24 local (rev 8ac0c8d8b46683d7a0d6) scores 641: frame 0x28 correct, but sp24 spills at 0x20 (target 0x24), and the 0.5f/0.5f/8.0f constant loads are placed before the 0xB4 store, where target places them after the sp24 reload. Next step: find the 4-byte local that puts sp24 at 0x24 without growing the frame, then reorder the constant stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778744.99105,
+  "score_before": 372,
+  "score_after": 372,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Best saved 372 (older form); arg0-direct `||` form (rev 8ac0c8d8b46683d7a0d6) scores 641 per prior notes. Next step: fix the sp24 spill slot (0x20 vs target 0x24) and order of the 0.5f/8.0f constant stores relative to the 0xB4 store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799165.50932,
+  "score_before": 372,
+  "score_after": 372
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; same family as func_8031D2C4 (rev d96e99adb13190f8096b, 631), whose attempts there failed: the clean `||` form with arg0 reused and sp24 local keeps frame 0x28 but spills sp24 at 0x20 (target 0x24), and the float constant lui/mtc1 pairs are hoisted above the 0xBC/0xB8 stores (target loads them after the sp24 reload into t6). Dummy extra locals did not move the slot (632). Next step: compile the 0x258 variant of the D2C4 clean form and test the same two ideas: an extra 4-byte pointer local live across the call, and moving the float stores after the 0xB4 store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800255.51472,
+  "score_before": 372,
+  "score_after": 372
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "Working form: arg0-direct `||` (rev fecbc99a94413782afdd, score 641). Frame now 0x28 with ra/s0 correct. Remaining: target spills sp24 at 0x24 (ours 0x20), and target loads 0.5f/8.0f constants (lui/mtc1) after the jal, before the 0xBC/0xB8 stores, while ours hoists them. Tried (no gain): extra unused s32/f32 locals (642, 642), reordering the 0xD4/0x64 stores (641 equal), duplicate sp24 reassign (661), duplicate 0xB4 store (worse). Note the 0x20 vs 0x24 slot probably needs another 4-byte local/arg-area change. Next step: try an f32 local holding 0.5f declared after sp24 so the constants are reloaded post-call, or compile with the 0xE0 store before the 0xD4/0x64 stores.\nextra unused locals (s32/f32) before/after sp24; reordering float stores; duplicate sp24 reassign\nframe 0x28 matches; sp24 still at 0x20; constants hoisted; no score gain (641 best of this form)",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796826242.0728881,
+  "score_before": 372,
+  "score_after": 372,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: same family as func_8031D650 / func_8031D2C4 / func_8031E028 (frame 0x28 vs spill slot 0x20 vs target 0x24; float constants loaded after the sp24 reload in target). Saved best 372/641 per earlier notes. Next step: from the arg0-direct || form (rev fecbc99a94413782afdd), try moving the 0.5f/8.0f constant assignments after the 0xB4 store, and try a declaration-order change of sp24 relative to var_s0 to shift the spill slot to 0x24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796853196.344001,
+  "score_before": 372,
+  "score_after": 372
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "No match. Best compiling form: rev d24dc5e4dc6e771f223a (score 641): `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x258)) != NULL))`, no temp locals, sp24 = (s8*)arg0+0xF0 spilled before the jal. Frame is now 0x28, matching the target. Remaining: sp24 spill at 0x20 (target 0x24), and the float constants (lui/mtc1 0.5f, 8.0f) are loaded after the sp24 reload in the target but hoisted before the 0xBC stores in ours. Tried: moving the D4/64 float stores ahead of the 0xBC/B8/E4/E6/B4 stores (rev 97e24a7bc40e, 786, worse). The earlier arg0 form with the sp24 spill and a separate var_s0 gave 0x30 or 0x38 frames (763). Same plateau as func_8031D2C4/func_8031E028. Next step: find a 4-byte local that IDO puts at 0x20 so sp24 moves to 0x24, while keeping frame 0x28; compile_patch from d24dc5e4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796867840.706269,
+  "score_before": 372,
+  "score_after": 372,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "Not matched. Best: rev 780fa9466f383728fd19 (score 641): arg0-direct || form, `void *sp24` local, floats as literal 0.5f/8.0f in stores. Frame is 0x28 (matches), but the sp24 spill lands at 0x20 (target 0x24), and the t-register numbering is shifted by one with the lui of D_8032CE40 placed after the 0x3f00 lui. Tried without gain: unused f32 f or s32 pad declared before sp24 (641/642), temp_a0 added before sp24 (641), sp24 declared inside the if block (641). Same stack-slot pattern as func_8031E028: a 4-byte local is needed at 0x20 in the target. Next step: find what the target keeps at 0x20 (maybe a live float or pointer across the call), or try the order where the 0.5f stores come before sp24 is written.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796868815.365364,
+  "score_before": 372,
+  "score_after": 372,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Same family plateau as func_8031D650/D2C4/E028. Current revision dcb366a2bd4bb7ce6a50 scores 372 with frame 0x38 (target 0x28). try_local_repairs on it (6 families: fence_edge_in, expanded_field_record_view, explicit_loop_backedge, m2c_field_record_view, sum_shape, call_arity): no gain (372 unchanged, call_arity 822). The better-scoring rev d24dc5e4dc6e771f223a (641, frame 0x28, arg0-direct || form, sp24 = (s8*)arg0+0xF0 spilled before the jal) is the base to continue from; its remaining diff is the sp24 spill at 0x20 vs 0x24 and the float-constant load order. Next step: from d24dc5e4dc6e, move the 0.5f/8.0f constant loads ahead of the sp24 reload, or try a declaration of sp24 after a second 4-byte local to push the spill to 0x24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796953577.677136,
+  "score_before": 372,
+  "score_after": 372
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session budget nearly used). Same family plateau as func_8031D650 / D2C4 / E028: the frame is 0x38 vs target 0x28 for the sp24 do-while form; the best 641 form (arg0-direct || form, sp24 local) has the right frame but its sp24 spill at 0x20 (target 0x24). Next step: at rev 780fa9466f383728fd19, make the lui of D_8032CE40 come before the 0x3f00 lui so the t-register numbering matches, then compile once and check the spill offset.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796954624.409098,
+  "score_before": 372,
+  "score_after": 372
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not worked (no compile). Same plateau as func_8031E028: target frame 0x28 with sp24 spill at 0x24, while sp24-local forms get frame 0x38. Start from the saved draft and try the E028 idea: remove the sp24 local and recompute arg0+0xF0 for the RunBlockFunc8 call and the 0xB4 store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796955650.2877738,
+  "score_before": 372,
+  "score_after": 372
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "Not matched. Best saved 372 (rev dcb366a2bd4bb7ce6a50 draft). Tried this session: plain-local form without sp24 (score 762, frame 0x30 vs target 0x28, spill at 0x24 missing); sp24 local with inline 0xF0 call (score 763, frame 0x30, spill lands at 0x20 not 0x24). Frame size is the blocker: a sp24 local pushes the frame to 0x30 while the target keeps the spill at 0x24 inside a 0x28 frame. Next step: try declaring sp24 as a 'void *' after var_s0 is reassigned, or restructure so only one 4-byte spill slot exists at 0x24 (same plateau as func_8031E028 / D650 / D2C4).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074226.9319549,
+  "score_before": 372,
+  "score_after": 372,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session turn budget nearly used). Same family as func_8031D2C4 / func_8031E028: the target frame is 0x28 with the sp24 spill at 0x24, but the sp24-local forms land the spill at 0x20 or the frame at 0x30. Saved best 372 at rev dcb366a2bd4bb7ce6a50. Next step: start from the arg0-reuse form (no var_s0, sp24 local) that gave frame 0x28 on func_8031D2C4 (rev d96e99adb13190f8096b), change the constants to 0x258/0x1E/0xCE40 names, and try a dummy s32 declared before sp24 to move the spill to 0x24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080902.5343602,
+  "score_before": 372,
+  "score_after": 372
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of this session. Starting point: saved best 372 at rev dcb366a2bd4bb7ce6a50. Next step: as in the earlier handoff, keep the sp24 spill at 0x24 inside a 0x28 frame; the sp24 local pushes the frame to 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081905.513197,
+  "score_before": 372,
+  "score_after": 372
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 927 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1402 under its own settings (the saved C: 160); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797103893.24962,
+  "score_before": 160,
+  "score_after": 927
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "One compile, scored 787 (saved best 160 is from the earlier draft, not this one). Frame is 0x30 vs target 0x28, the same sp24-local stack issue as func_8031E028. Also the target loads 0.5f as lui 0x3f00 then 0x4100 (8.0f) for the mtc1 pair, and the target's first f32 is loaded before the t-register constants, so the f32 stores are reordered. Not explored further. Next step: fix the frame size first (see func_8031E028 notes: the sp24 local adds 8 bytes), then fix the f32 store order.",
+  "by": "claude-haiku-60",
+  "created_at": 1797178489.383381,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "Sibling of func_8031E028 (same shape: SystemHeap_RunBlockFunc8 with sp24 = arg0+0xF0, stored to 0xB4 after the call). Saved best 160 still the best. Compiles this session: no-temp version 641 (sp24 spilled at 0x20 instead of 0x24, frame 0x28 correct); `void *sp24; f32 temp;` with temp = 0.5f reused for 0xD4 and 0x64 scored 642: sp24 now at 0x24 (correct) but frame is 0x30 vs target 0x28. Both attempts miss the same two things (sp24 slot and frame size), and the variants I tried for the 8031E028 sibling hit the same wall, so further compiles here are the same experiment. Next step: solve the frame-size/sp24-slot layout on func_8031E028 first, then copy it here. Target constants: 0.5f for 0xD4/0x64, 8.0f for 0xE0.",
+  "by": "claude-haiku-61",
+  "created_at": 1797180229.737816,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
+ },
+ {
+  "function": "func_8031C9C8",
+  "text": "Best score 2: only the frame differs. sp24 local is spilled at 0x20 (target 0x24) with frame 0x28 correct. Adding any extra local (s32 pad, s32 pad[1]) gives frame 0x30. f32 temp variant also 0x30 per earlier notes. Next step: find a local arrangement that keeps frame 0x28 and puts sp24 at 0x24; sibling func_8031E028 has the same shape.",
+  "by": "claude-haiku-61",
+  "created_at": 1797328947.974439,
+  "score_before": 160,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
  }
 ]
