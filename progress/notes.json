@@ -7097,15 +7097,6 @@
   "score_after": 135
  },
  {
-  "function": "func_80201880",
-  "text": "Not matched. Same family as func_8020164C/func_802016EC (char local a3 = arg0 home at 0x20, sb in jal delay slot, int copy v1 spilled at 0x1c). Best here: 428 at 3c01dac2f9212ad1e6a1 (u8 a3 = arg0; s32 v1 = a3; if (a3 >= D_80280BFA) {sp1C=v1; arg0=a3; fault_assert(D_80251DC4, D_80251DDC, 0x184);} if (v1 >= D_80280BFA) return 0.0f; return *(f32*)((u8*)(*(s32*)D_80256DE4 + a3*0xB4)+0x70)). Saved best 385 is from another source. Remaining diff: frame 0x28 vs 0x20 (separate u8 local takes a slot), and the andi/move register order. Tried arg0-as-char direct reassignment: much worse (1340-1490 in siblings). Next step: find a source where the u8 local is not a separate stack slot (e.g. declare it as s32 and mask in the compare), or try_local_repairs(stack_padding, spill_normalization) on 3c01dac.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796613214.567182,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
- },
- {
   "function": "func_80238D94",
   "text": "Best 400 at acc8e17fcd802ce8881d (clean C: func_80245AD0(); sp24 = func_80238E34(arg0, arg2); func_80245B14(); if (sp24 != 0) return sp24; arg1 fields stored via s32 casts; *(u8*)(arg1+0x65)=0xFF; temp=func_802450E8(arg1); if temp return; temp=func_80245B40(arg1); arg1[0] |= 1). Remaining diff is pure scheduling: target calls func_80238E34 with `lw a1` before jal and a nop delay slot, ours fills the delay slot with lw a1 (jal before lw a1). Also target puts addiu t8,0xff before the func_802450E8 setup and our move a0,s0 is reordered. Tried: (u32) cast on arg2 in the call, prototype variants (3-arg, empty parens), u32 arg2 signature: all unchanged at 400. Next step: try statement-level reorder of the sb 0x65 store versus the arg1 field stores, or a volatile-free local copy 's32 a2 = arg2;' before the first call.",
   "by": "api-claude-haiku-5-5-20",
@@ -17297,15 +17288,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
  },
  {
-  "function": "func_80201880",
-  "text": "Best 194 at rev eb4db2dfc648c7ebeddb: u8 var_a3 = arg0; s32 temp_v1 = var_a3; if (var_a3 >= D_80280BFA) fault_assert(D_80251DC4, D_80251DDC, 0x184) [3-arg decl]; if (temp_v1 >= D_80280BFA) return 0.0f; return *(f32*)((u8*)(D_80256DE4 + var_a3*0xB4)+0x70). Remaining: registers (target loads D into v0 first, we use v1; move v1,a3 vs v0) and frame 0x28 vs target 0x20 (target arg home 0x20, char spill 0x23, int spill 0x1C). Tried: adding sp1C local/assign and pad local (204, worse). Next step: same frame problem as func_8020164C/func_802016EC; find a declaration shape giving frame 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796688637.5325198,
-  "score_before": 385,
-  "score_after": 194,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
- },
- {
   "function": "func_80238D94",
   "text": "Best 400 at rev 383182925ddee45723c1 (clean C: func_80245AD0(); sp24=func_80238E34(arg0,arg2); func_80245B14(); if(sp24!=0) return sp24; arg1 fields stored via s32/u8 casts; *(u8*)(arg1+0x65)=0xFF; temp=func_802450E8(arg1); if temp return; temp=func_80245B40(arg1); arg1[0]|=1). Remaining: pure scheduling. Target has a 'sw a2,0x30(sp); lw a0,0x28(sp); lw a1,0x30(sp); jal func_80238E34; nop' sequence where ours fills the delay slot differently. Tried: moving func_80245AD0 after the 80238E34 call (1160, worse), if-brace/void-cast variants (400, no change). Next step: test arg2 as a local copied before the first call (s32 a2 = arg2) so it is spilled and reloaded as the target does.",
   "by": "api-claude-haiku-5-5-20",
@@ -20516,14 +20498,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
  },
  {
-  "function": "func_80201880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not reworked this session; ending for session capacity. Saved best 194 at eb4db2dfc648c7ebeddb (u8 var_a3 = arg0; s32 temp_v1 = var_a3; bounds check with fault_assert). Remaining: register choice (target loads the D_80280BFA bound into v0 first, ours uses v1) and frame 0x28 vs target 0x20 with the arg home at 0x20. Next step: follow the func_8020164C/func_802016EC family (char a3 home, sb in jal delay slot) and try_local_repairs spill_normalization on eb4db2dfc648c7ebeddb.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697626.764452,
-  "score_before": 194,
-  "score_after": 194
- },
- {
   "function": "func_80238D94",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for session capacity. Saved best 400 at 9f8b74f9d834b80dd172 (clean C per handoff). Remaining diff is scheduling around the func_80238E34 call: target sets a1 with lw before jal and fills the delay slot with nop, ours moves the load into the delay slot. Next step: compile the saved best and try a variant that loads arg2 into a local before the call (sw a2,0x30(sp) / lw a1,0x30(sp) sequence) via compile_patch.",
   "by": "api-claude-haiku-5-5-20",
@@ -21292,15 +21266,6 @@
   "score_before": 290,
   "score_after": 290,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
- },
- {
-  "function": "func_80201880",
-  "text": "Best 160 at rev a4553ed09112ea7c630f (do-while wrapper trick from try_local_repairs param_copy_swap_guard). Target frame 0x20 (sw a0 at 0x20 = caller home, sb a3 at 0x23, temp s32 at 0x1C, ra 0x14); ours frame 0x28, spill of a3 at 0x18, byte at 0x2b. Tried: u8 param used directly, s32 arg0 signature (752-842), fault_assert char* prototype, declaration order swap; all 160 or worse. Next step: find a shape where the u8 param is spilled to its home slot (sb at +3) and only one s32 temp is spilled, which should drop the frame to 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766209.973711,
-  "score_before": 194,
-  "score_after": 160,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
  },
  {
   "function": "func_80238D94",
@@ -24544,15 +24509,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
- },
- {
-  "function": "func_80201880",
-  "text": "Third member of the func_8020164C/func_802016EC family (fault_assert bounds check then copy/return). Best stays 160 (saved, do-while trick). Clean version (rev 91e9f9af966e44f6453c, 169): var_a3=arg0; temp_v1=var_a3; if(temp_v1>=D_80280BFA) fault_assert(D_80251DC4,D_80251DDC,0x184); if(temp_v1>=D_80280BFA) return 0.0f; return *(f32*)((u8*)(*(s32*)D_80256DE4 + var_a3*0xB4)+0x70). Remaining: frame 0x28 vs target 0x20 (same as the family), D_80280BFA load into v0 at top in target. Note the target has no ra reload in the fault path, and the else-return path uses mtc1 $zero,$fv0. Next step: solve the family's frame issue once (on func_8020164C), then apply here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780158.819489,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
  },
  {
   "function": "func_80238D94",
@@ -31760,15 +31716,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
  },
  {
-  "function": "func_80201880",
-  "text": "Best this claim: ae410db9a7eadadc4cde (score 169; u8 var_a3=arg0; s32 temp_v1=var_a3; fault_assert if var_a3>=D; if temp_v1>=D return 0.0f; return lwc1 0x70). Same family as func_8020164C/func_802016EC: target frame 0x20 with the u8 spilled into arg0's own home (sb a3,0x23 in fault_assert delay slot, lbu reload), int temp in v1 spilled at 0x1c; ours uses an extra 8-byte local (frame 0x28). Tried, all worse: arg0-only (no var_a3, 635), var_a3 in both compares plus temp reassign after fault (863), 169 with extra temp reassignment. Remaining: stack frame and register choices for D_80280BFA bound (target v0, ours v1). Next step: try a volatile/do-while wrapper on var_a3 only inside the fault branch, or an explicit `(s32)arg0` cast in the first compare, to coax a 0x20 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805449.1355069,
-  "score_before": 129,
-  "score_after": 129,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
- },
- {
   "function": "func_80238D94",
   "text": "Best a18ed73d33a4769c0186 (score 400): clean C with s32 temps, `func_80245AD0(); sp24 = func_80238E34(arg0, arg2); func_80245B14(); if (sp24) return sp24; arg1 fields...; temp_v0_2 = func_802450E8(arg1); ...; temp_v0 = func_80245B40(arg1); arg1->0 |= 1; return temp_v0;`. Remaining: the target keeps `lw a0,0x28; lw a1,0x30; jal func_80238E34; nop` (delay slot not filled) while ours puts `lw a1` into the jal delay slot, and the addiu t8,0xFF goes into beqz delay slot in the target (ours hoists it). Tried: reordering the arg1 field stores (795, worse), arg2 cast (400), volatile (985). Next step: try making the E34 call's second argument a value that cannot be hoisted (e.g. reload arg2 through a separate s32 local declared after the AD0 call), or check whether func_80238E34 should be declared with a different prototype.",
   "by": "api-claude-haiku-5-5-20",
@@ -31968,15 +31915,6 @@
   "created_at": 1796806362.6475399,
   "score_before": 35,
   "score_after": 35
- },
- {
-  "function": "func_80201880",
-  "text": "Still best 129 at e2de4a6b252af10e2152 (frame 0x30 vs target 0x20; first mismatch is the prologue). Tried this session: (a) removing var_a3 and using arg0 directly with s32 temp_v1=arg0 -> 635/692 (char[] externs cause fault_assert pointer-type warnings and frame changes); (b) temp_v1 used for both compares -> 179; (c) try_local_repairs families narrow_widening, fenced_assignment_at_use, param_copy_local_elim, param_copy_swap_guard, narrow_param_stack_knr, asm_symbol_access_type: none beat 129 (two equal). Next step: declare fault_assert args with matching s32* types (D_80251DC4 as s32[] in externs) before testing frame-size variants, since the warnings may be what inflates the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806412.331244,
-  "score_before": 129,
-  "score_after": 129,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
  },
  {
   "function": "func_80238D94",
@@ -32316,14 +32254,6 @@
   "created_at": 1796807310.773268,
   "score_before": 2990,
   "score_after": 2990
- },
- {
-  "function": "func_80201880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile on this claim. Saved best (129, revision e2de4a6b252af10e2152) stays. Residual per handoff: frame 0x30 vs target 0x20 (target spills the u8 into arg0's own home at 0x23 and the int temp at 0x1c). Next step: test the handoff's best (ae410db9a7eadadc4cde, score 169) only after removing the extra 8-byte local, e.g. drop `volatile s32 scratch` and keep var_a3/temp_v1 only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807318.6403232,
-  "score_before": 129,
-  "score_after": 129
  },
  {
   "function": "func_8031E3DC",
@@ -39036,15 +38966,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80201880",
-  "text": "Same family as func_8020164C: rev 958b1a7f33a0084ac288 scores 169 (saved best 129 at e2de4a6b252af10e2152). Remaining: frame 0x28 vs target 0x20 (target sw a0 at 0x20, spills sw v1 0x1c and sb a3 0x23); register order (target loads bound into v0 first, we use v1). Tried: separate temp/var_a3 forms, dup compare; no gain. Next step: solve the 0x20-frame layout on func_8020164C first (shared pattern), then apply here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828349.301416,
-  "score_before": 129,
-  "score_after": 129,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
- },
- {
   "function": "func_80238D94",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim; inherited best 400 at rev 9f8b74f9d834b80dd172 stands. Open: target has lw a0,0x28 / lw a1,0x30 / jal func_80238E34 with unfilled nop delay slot; ours fills it with lw a1. Next step: try the call with arg2 reloaded via a separate statement that keeps a value live across func_80245B14 (e.g. store arg2 in a local used only at the call) to force the delay slot to stay empty.",
   "by": "api-claude-haiku-5-5-20",
@@ -41211,15 +41132,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80201880",
-  "text": "Not matched. Best remains saved 129 (e2de4a6b252af10e2152). Tried this session: (a) single-local form (temp_v1=arg0; compare arg0) -> 635 (wrong compare operand order, v0/v1 swap, no frame change); (b) e2de source with volatile scratch removed -> 135, frame 0x28 vs target 0x20, sw a0 at 0x28 vs 0x20, u8 spill at 0x2b vs 0x23; (c) variants dropping temp_v1=0 init, reordering decls -> 135/169, no gain. Target layout: frame 0x20, ra at 0x14, int temp spill at 0x1c, u8 spill into arg home at 0x23, arg0 home at 0x20. Next step: find a C shape that drops the frame to 0x20 (the extra 8 bytes come from the volatile/spill slots); the same frame issue occurs in func_8020164C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835140.530751,
-  "score_before": 129,
-  "score_after": 129,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
- },
- {
   "function": "func_80238D94",
   "text": "Still 400 (no match). Rewrote with typed s32 *arg1 and arg1[n] stores: score unchanged at 400. Tried: (u32)arg2 cast, arg2 self-assign, arg2+0, swapping func_80245AD0 and func_80238E34 order (1160, worse), one_shot_scope/debug_statement_boundary/narrow_load_subtraction local repairs (none applicable). Remaining: target fills nothing in the delay slot after jal func_80238E34 (unfilled nop), ours puts lw a1 there; ordering of arg reloads and the 0x24 spill of the return value across func_80245B14 also needs checking. Next step: try an explicit sp24 temp declared inside a nested block, or make arg2 a volatile-free reload by storing it to a local before func_80245AD0.",
   "by": "api-claude-haiku-5-5-20",
@@ -43049,14 +42961,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
- },
- {
-  "function": "func_80201880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 129 (rev e2de4a6b252af10e2152) stands; same family as func_802016EC and func_8020164C: frame 0x28 vs target 0x20, sw a0 at 0x20 in target, u8 spill at 0x23, register order of the bound load. Next step: solve the 0x20-frame layout on func_8020164C first (shared pattern), then apply it here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839603.4540858,
-  "score_before": 129,
-  "score_after": 129
  },
  {
   "function": "func_80238D94",
@@ -59673,15 +59577,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80201880",
-  "text": "Not matched. Saved best 129 (rev e2de4a6b252af10e2152) stays. Target frame 0x20: sw a0 at 0x20($sp) (arg home), u8 spill sb a3 at 0x23, s32 spill sw v1 at 0x1c, reload lw v1 0x1c and lbu a3 0x23 after fault_assert call. Tried this session: removing the do-while/temp init (rev a3971f51...) -> 179, frame 0x28 and v0/v1 register swap worse. Frame size is the core mismatch: candidate always gets 0x28. Next step: force a 0x20 frame by making the u8 arg a local that is spilled into the arg home (e.g. declare arg0 as s32 and cast on use), then fix register order with the v0/v1 swap trick.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796992632.863225,
-  "score_before": 129,
-  "score_after": 129,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
- },
- {
   "function": "func_80303894",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing to free the claim for the next worker. Saved best 420 (rev 8f32ff6fac6b1d0c99c0) stays. Earlier handoff: ido-5.3 dummy-case route scored 350 under ido-5.3 flags but try_compiler ido-5.3 on brief C gives 1443, so not the route. Target frame 0x20, ra at 0x1C, s0 at 0x18, a1 0x24, a2 0x28, a3 0x2C. Next step: fix the frame size first (0x20 vs candidate's), then the switch jump-table dispatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -60008,14 +59903,6 @@
   "created_at": 1796994812.426995,
   "score_before": 140,
   "score_after": 30
- },
- {
-  "function": "func_80201880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session context nearly used. Same frame family as func_8020164C/func_802016EC (target frame 0x20, sw a0 0x20 arg home, u8 spill sb a3 0x23, s32 spill 0x1c; ours 0x28). Inherited best 129 stands. Next step: solve the 0x20-frame layout on func_8020164C first, then apply to this one.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796995144.4247968,
-  "score_before": 129,
-  "score_after": 129
  },
  {
   "function": "func_80238D94",
@@ -60569,15 +60456,6 @@
   "score_after": 464
  },
  {
-  "function": "func_80201880",
-  "text": "Best stays 129 (saved). Clean rewrite (var_a3 = arg0; temp_v1 = var_a3; fault_assert; if (temp_v1 < n) return load; return 0.0f) scores 689: frame 0x28 vs 0x20, branch sense flipped (beqz vs bnez), gNumEmitters reg v1 vs v0. Same blocker as func_8020164C / func_802016EC: the target's sb of the u8 spill lands at 0x23 inside the arg0 word at 0x20, and the frame is 0x20. Next step: find a C form with the u8 param stored by sb into its own word (try arg0 as s32 with a (u8) cast on each use) and check the frame size first, before register tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796998925.354434,
-  "score_before": 129,
-  "score_after": 129,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
- },
- {
   "function": "func_80238D94",
   "text": "Best stays 400 (rev 9f8b74f9d834b80dd172). Target order: sw a0->+4 (arg0 reloaded from 0x28), sw zero->+0, sb 0xFF->+0x65 (addiu t8 computed in the beqz delay slot, before the sp24 test), then lw a2 from 0x30 and sw ->+8 in the jal delay slot of func_802450E8. Tried moving the +8 store after the +0x65 store: 795 (beql emitted, 0xFF computed before the if). Remaining diff: the jal func_80238E34 call block is reordered vs target (target does lw a0/lw a1 from stack then jal, nop in delay slot; ours fills the delay slot with lw a1). Next step: force arg2 reload before the call by declaring a separate local s32 a2_copy = arg2 after func_80245AD0() and pass it, keeping the 0xFF store as a statement before the sp24 test.",
   "by": "api-claude-haiku-5-5-20",
@@ -60807,14 +60685,6 @@
   "created_at": 1797001083.2490492,
   "score_before": 35,
   "score_after": 35
- },
- {
-  "function": "func_80201880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context budget nearly used. Same frame family as func_8020164C and func_802016EC (target frame 0x20, u8 spill at 0x23, ours 0x28). Saved best 129 stands. Next step: solve the 0x20-frame layout on func_8020164C first, then apply it here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797001106.492186,
-  "score_before": 129,
-  "score_after": 129
  },
  {
   "function": "func_80238D94",
@@ -61208,14 +61078,6 @@
   "created_at": 1797005052.863091,
   "score_before": 35,
   "score_after": 35
- },
- {
-  "function": "func_80201880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: session context budget nearly used after three twin functions (func_8020164C, func_802016EC) that stayed at best 131 with the same blocker. Same frame family: target frame 0x20 with u8 arg0 spilled to 0x23 inside the arg home word; ours 0x28. Next step: solve the 0x20-frame layout on func_8020164C first, then apply it here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797005701.3775349,
-  "score_before": 129,
-  "score_after": 129
  },
  {
   "function": "func_80231584",
@@ -63876,14 +63738,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80201880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used after the func_8020164C / func_802016EC twins. Same frame family (target 0x20 frame with u8 arg spilled to 0x23; ours 0x28). Saved best (129) stands. Next step: solve the 0x20-frame layout on func_8020164C first, then apply it here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014922.007797,
-  "score_before": 129,
-  "score_after": 129
- },
- {
   "function": "func_80231584",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 100 (rev 6217f41462e0471ceae1) stands; the only remaining diff is one extra nop in the trailing nop run after the loop's b. Next step: compile the saved best and try removing or adding one empty statement before the closing brace.",
   "by": "api-claude-haiku-5-5-20",
@@ -64133,14 +63987,6 @@
   "created_at": 1797015872.503305,
   "score_before": 335,
   "score_after": 335
- },
- {
-  "function": "func_80201880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort/context budget). Same family as func_8020164C (frame 0x20 vs 0x28, u8 arg spill). Saved best 129. Next step: solve the 0x20-frame layout on func_8020164C first, then apply it here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797015892.125112,
-  "score_before": 129,
-  "score_after": 129
  },
  {
   "function": "func_80231584",
@@ -66846,15 +66692,6 @@
   "score_after": 290
  },
  {
-  "function": "func_80201880",
-  "text": "Same blocker as func_8020164C/func_802016EC: target frame 0x20 with arg/spill slots at 0x20/0x23 (caller arg area); plain C gives frame 0x28 with slots at 0x28/0x2b and lui/lhu into v1 vs target v0. Best judged here: 169 (plain fault_assert, no do-while); saved best 129 kept. Next step: find a C form that makes IDO drop the frame to 0x20 (e.g. make the u8 spill live across the call via a separate s32 home), then fix gNumEmitters register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797029212.5134652,
-  "score_before": 129,
-  "score_after": 129,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
- },
- {
   "function": "func_80231584",
   "text": "Not progressed this session. My test source omitted the m2c typedef block (M2C_UNK undefined, compile error), so no judged result. Saved best 100 stands (only diff per history: one extra nop in the trailing run after the loop's b). Next step: restore the saved best with get_candidate(base=\"saved_best\") and add or remove one empty statement before the loop's closing brace, then compile.",
   "by": "api-claude-haiku-5-5-20",
@@ -69087,15 +68924,6 @@
   "score_after": 290
  },
  {
-  "function": "func_80201880",
-  "text": "Same frame blocker as func_802016EC/func_8020164C: target frame 0x20 (a0 home at 0x20, v1 spill 0x1C, a3 byte 0x23), we get 0x28. Judged: clean version (no do-while/volatile) 169; gEmitterPool as u8 with *(s32*) load 369; extra pad local 179; saved best 129 kept (from earlier session). Target loads gNumEmitters into v0 and reuses v0 for slt; ours picks v1. Next step: find a local layout that drops frame to 0x20 on the shared family, then apply to all three.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034970.89696,
-  "score_before": 129,
-  "score_after": 129,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
- },
- {
   "function": "func_80231584",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 100 rechecked. Target: after the loop's b and delay nop there are 7 nops, then the unreachable epilogue (lw ra; addiu sp; jr; nop). Ours emits 8 nops (one extra). Tried this session: adding 'return;' after goto (score 100, no change), adding an empty ';' statement (100), while(1) form (1120, worse). Next step: find a way to get one fewer trailing nop, e.g. an extra statement that the compiler folds, or a different unreachable tail; the blocker is only that nop count.",
   "by": "api-claude-haiku-5-5-20",
@@ -69490,14 +69318,6 @@
   "score_before": 290,
   "score_after": 290,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
- },
- {
-  "function": "func_80201880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Third twin of the same frame blocker (func_8020164C, func_802016EC, this one). Target frame 0x20: outgoing area 0..0xF, ra 0x14, v1 spill 0x1C, arg0 home 0x20 (caller area), a3 byte spill 0x23 (arg0 home byte 3), lw a1 0x24 (arg1 home). Ours always 0x28 with extra 8 bytes. Saved 129 kept; not retried here (compiled notes from prior sessions: plain fault_assert 169, do-while variants 131-135). Next step: a fresh idea is to make arg0 a s32 parameter and cast to u8 only where used so IDO reuses the arg home for the spill, or test compiler_experiments on flags; not verified.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036144.286015,
-  "score_before": 129,
-  "score_after": 129
  },
  {
   "function": "func_80231584",
@@ -73756,14 +73576,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80201880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Saved 129 stands. Same frame blocker as twins func_8020164C / func_802016EC (target frame 0x20, ours 0x28). Next step: test whether the byte spill sb a3,0x23(sp) can be forced with a u8 local whose address is taken after the fault_assert branch, to drop 8 bytes of frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075296.5319629,
-  "score_before": 129,
-  "score_after": 129
- },
- {
   "function": "func_80238D94",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 400 (rev 9f8b74f9d834b80dd172) stands. Next step: keep arg2 live across func_80245B14 via a separate statement; the target leaves the jal func_80238E34 delay slot as an unfilled nop while ours fills it with lw a1.",
   "by": "api-claude-haiku-5-5-20",
@@ -77948,14 +77760,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80201880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: third member of the same frame blocker (target frame 0x20, arg0 home 0x20, u8 spill at 0x23, ours 0x28). Saved best stands (129/135 per history). Untested next step: force the u8 spill into the arg0 home byte (sb a3,0x23(sp) before the fault call, lbu reload after) by declaring the u8 local after the fault branch, or drop the volatile scratch local which adds stack.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083014.9500952,
-  "score_before": 129,
-  "score_after": 129
- },
- {
   "function": "func_80238D94",
   "text": "Still 400 (rev fe7f6320ec848bbf91b8 == saved best). Tried this session, all 400 or worse: dropping the (u32) cast on arg2 in the func_80238E34 call (400); a redundant `arg2 = arg2;` before the call (400); `(u32)arg2 + 0` (400); an inline __asm__ barrier (compile error, not allowed). Mismatch: target spills arg0/arg2 to 0x28/0x30 before jal func_80245AD0, reloads a0/a1 after it, and leaves the delay slot of jal func_80238E34 as an unfilled nop; ours fills that slot with the lw of a1 and places the call earlier. Next step: make the arg2 value come from a separate local declared before the first call (e.g. `s32 a2 = arg2;` at top, call func_80245AD0, then func_80238E34(arg0, a2)) so IDO keeps a2 in a stack home and does not hoist the load into the delay slot.",
   "by": "api-claude-haiku-5-5-20",
@@ -78301,14 +78105,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
- },
- {
-  "function": "func_80201880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Third member of the same frame blocker (target frame 0x20 with arg0 home at 0x20 and u8 spill at 0x23; ours 0x28). Not compiled this session. Next step: same as func_8020164C: test a u8 local whose spill lands in the arg0 home, with a single s32 temp at 0x1C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084025.577455,
-  "score_before": 129,
-  "score_after": 129
  },
  {
   "function": "func_80238D94",
@@ -101082,5 +100878,226 @@
   "score_before": 131,
   "score_after": 131,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fa16e99a96269c15de5f5722018a9d8a3839aa0715364bfda72d2bf5ea5e0807"
+ },
+ {
+  "function": "func_80201880",
+  "text": "Not matched. Same family as func_8020164C/func_802016EC (char local a3 = arg0 home at 0x20, sb in jal delay slot, int copy v1 spilled at 0x1c). Best here: 428 at 3c01dac2f9212ad1e6a1 (u8 a3 = arg0; s32 v1 = a3; if (a3 >= D_80280BFA) {sp1C=v1; arg0=a3; fault_assert(D_80251DC4, D_80251DDC, 0x184);} if (v1 >= D_80280BFA) return 0.0f; return *(f32*)((u8*)(*(s32*)D_80256DE4 + a3*0xB4)+0x70)). Saved best 385 is from another source. Remaining diff: frame 0x28 vs 0x20 (separate u8 local takes a slot), and the andi/move register order. Tried arg0-as-char direct reassignment: much worse (1340-1490 in siblings). Next step: find a source where the u8 local is not a separate stack slot (e.g. declare it as s32 and mask in the compare), or try_local_repairs(stack_padding, spill_normalization) on 3c01dac.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796613214.567182,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
+ },
+ {
+  "function": "func_80201880",
+  "text": "Best 194 at rev eb4db2dfc648c7ebeddb: u8 var_a3 = arg0; s32 temp_v1 = var_a3; if (var_a3 >= D_80280BFA) fault_assert(D_80251DC4, D_80251DDC, 0x184) [3-arg decl]; if (temp_v1 >= D_80280BFA) return 0.0f; return *(f32*)((u8*)(D_80256DE4 + var_a3*0xB4)+0x70). Remaining: registers (target loads D into v0 first, we use v1; move v1,a3 vs v0) and frame 0x28 vs target 0x20 (target arg home 0x20, char spill 0x23, int spill 0x1C). Tried: adding sp1C local/assign and pad local (204, worse). Next step: same frame problem as func_8020164C/func_802016EC; find a declaration shape giving frame 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688637.5325198,
+  "score_before": 385,
+  "score_after": 194,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
+ },
+ {
+  "function": "func_80201880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not reworked this session; ending for session capacity. Saved best 194 at eb4db2dfc648c7ebeddb (u8 var_a3 = arg0; s32 temp_v1 = var_a3; bounds check with fault_assert). Remaining: register choice (target loads the D_80280BFA bound into v0 first, ours uses v1) and frame 0x28 vs target 0x20 with the arg home at 0x20. Next step: follow the func_8020164C/func_802016EC family (char a3 home, sb in jal delay slot) and try_local_repairs spill_normalization on eb4db2dfc648c7ebeddb.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697626.764452,
+  "score_before": 194,
+  "score_after": 194
+ },
+ {
+  "function": "func_80201880",
+  "text": "Best 160 at rev a4553ed09112ea7c630f (do-while wrapper trick from try_local_repairs param_copy_swap_guard). Target frame 0x20 (sw a0 at 0x20 = caller home, sb a3 at 0x23, temp s32 at 0x1C, ra 0x14); ours frame 0x28, spill of a3 at 0x18, byte at 0x2b. Tried: u8 param used directly, s32 arg0 signature (752-842), fault_assert char* prototype, declaration order swap; all 160 or worse. Next step: find a shape where the u8 param is spilled to its home slot (sb at +3) and only one s32 temp is spilled, which should drop the frame to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766209.973711,
+  "score_before": 194,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
+ },
+ {
+  "function": "func_80201880",
+  "text": "Third member of the func_8020164C/func_802016EC family (fault_assert bounds check then copy/return). Best stays 160 (saved, do-while trick). Clean version (rev 91e9f9af966e44f6453c, 169): var_a3=arg0; temp_v1=var_a3; if(temp_v1>=D_80280BFA) fault_assert(D_80251DC4,D_80251DDC,0x184); if(temp_v1>=D_80280BFA) return 0.0f; return *(f32*)((u8*)(*(s32*)D_80256DE4 + var_a3*0xB4)+0x70). Remaining: frame 0x28 vs target 0x20 (same as the family), D_80280BFA load into v0 at top in target. Note the target has no ra reload in the fault path, and the else-return path uses mtc1 $zero,$fv0. Next step: solve the family's frame issue once (on func_8020164C), then apply here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780158.819489,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
+ },
+ {
+  "function": "func_80201880",
+  "text": "Best this claim: ae410db9a7eadadc4cde (score 169; u8 var_a3=arg0; s32 temp_v1=var_a3; fault_assert if var_a3>=D; if temp_v1>=D return 0.0f; return lwc1 0x70). Same family as func_8020164C/func_802016EC: target frame 0x20 with the u8 spilled into arg0's own home (sb a3,0x23 in fault_assert delay slot, lbu reload), int temp in v1 spilled at 0x1c; ours uses an extra 8-byte local (frame 0x28). Tried, all worse: arg0-only (no var_a3, 635), var_a3 in both compares plus temp reassign after fault (863), 169 with extra temp reassignment. Remaining: stack frame and register choices for D_80280BFA bound (target v0, ours v1). Next step: try a volatile/do-while wrapper on var_a3 only inside the fault branch, or an explicit `(s32)arg0` cast in the first compare, to coax a 0x20 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805449.1355069,
+  "score_before": 129,
+  "score_after": 129,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
+ },
+ {
+  "function": "func_80201880",
+  "text": "Still best 129 at e2de4a6b252af10e2152 (frame 0x30 vs target 0x20; first mismatch is the prologue). Tried this session: (a) removing var_a3 and using arg0 directly with s32 temp_v1=arg0 -> 635/692 (char[] externs cause fault_assert pointer-type warnings and frame changes); (b) temp_v1 used for both compares -> 179; (c) try_local_repairs families narrow_widening, fenced_assignment_at_use, param_copy_local_elim, param_copy_swap_guard, narrow_param_stack_knr, asm_symbol_access_type: none beat 129 (two equal). Next step: declare fault_assert args with matching s32* types (D_80251DC4 as s32[] in externs) before testing frame-size variants, since the warnings may be what inflates the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806412.331244,
+  "score_before": 129,
+  "score_after": 129,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
+ },
+ {
+  "function": "func_80201880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile on this claim. Saved best (129, revision e2de4a6b252af10e2152) stays. Residual per handoff: frame 0x30 vs target 0x20 (target spills the u8 into arg0's own home at 0x23 and the int temp at 0x1c). Next step: test the handoff's best (ae410db9a7eadadc4cde, score 169) only after removing the extra 8-byte local, e.g. drop `volatile s32 scratch` and keep var_a3/temp_v1 only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807318.6403232,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_80201880",
+  "text": "Same family as func_8020164C: rev 958b1a7f33a0084ac288 scores 169 (saved best 129 at e2de4a6b252af10e2152). Remaining: frame 0x28 vs target 0x20 (target sw a0 at 0x20, spills sw v1 0x1c and sb a3 0x23); register order (target loads bound into v0 first, we use v1). Tried: separate temp/var_a3 forms, dup compare; no gain. Next step: solve the 0x20-frame layout on func_8020164C first (shared pattern), then apply here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828349.301416,
+  "score_before": 129,
+  "score_after": 129,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
+ },
+ {
+  "function": "func_80201880",
+  "text": "Not matched. Best remains saved 129 (e2de4a6b252af10e2152). Tried this session: (a) single-local form (temp_v1=arg0; compare arg0) -> 635 (wrong compare operand order, v0/v1 swap, no frame change); (b) e2de source with volatile scratch removed -> 135, frame 0x28 vs target 0x20, sw a0 at 0x28 vs 0x20, u8 spill at 0x2b vs 0x23; (c) variants dropping temp_v1=0 init, reordering decls -> 135/169, no gain. Target layout: frame 0x20, ra at 0x14, int temp spill at 0x1c, u8 spill into arg home at 0x23, arg0 home at 0x20. Next step: find a C shape that drops the frame to 0x20 (the extra 8 bytes come from the volatile/spill slots); the same frame issue occurs in func_8020164C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835140.530751,
+  "score_before": 129,
+  "score_after": 129,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
+ },
+ {
+  "function": "func_80201880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 129 (rev e2de4a6b252af10e2152) stands; same family as func_802016EC and func_8020164C: frame 0x28 vs target 0x20, sw a0 at 0x20 in target, u8 spill at 0x23, register order of the bound load. Next step: solve the 0x20-frame layout on func_8020164C first (shared pattern), then apply it here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839603.4540858,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_80201880",
+  "text": "Not matched. Saved best 129 (rev e2de4a6b252af10e2152) stays. Target frame 0x20: sw a0 at 0x20($sp) (arg home), u8 spill sb a3 at 0x23, s32 spill sw v1 at 0x1c, reload lw v1 0x1c and lbu a3 0x23 after fault_assert call. Tried this session: removing the do-while/temp init (rev a3971f51...) -> 179, frame 0x28 and v0/v1 register swap worse. Frame size is the core mismatch: candidate always gets 0x28. Next step: force a 0x20 frame by making the u8 arg a local that is spilled into the arg home (e.g. declare arg0 as s32 and cast on use), then fix register order with the v0/v1 swap trick.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796992632.863225,
+  "score_before": 129,
+  "score_after": 129,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
+ },
+ {
+  "function": "func_80201880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session context nearly used. Same frame family as func_8020164C/func_802016EC (target frame 0x20, sw a0 0x20 arg home, u8 spill sb a3 0x23, s32 spill 0x1c; ours 0x28). Inherited best 129 stands. Next step: solve the 0x20-frame layout on func_8020164C first, then apply to this one.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796995144.4247968,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_80201880",
+  "text": "Best stays 129 (saved). Clean rewrite (var_a3 = arg0; temp_v1 = var_a3; fault_assert; if (temp_v1 < n) return load; return 0.0f) scores 689: frame 0x28 vs 0x20, branch sense flipped (beqz vs bnez), gNumEmitters reg v1 vs v0. Same blocker as func_8020164C / func_802016EC: the target's sb of the u8 spill lands at 0x23 inside the arg0 word at 0x20, and the frame is 0x20. Next step: find a C form with the u8 param stored by sb into its own word (try arg0 as s32 with a (u8) cast on each use) and check the frame size first, before register tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796998925.354434,
+  "score_before": 129,
+  "score_after": 129,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
+ },
+ {
+  "function": "func_80201880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context budget nearly used. Same frame family as func_8020164C and func_802016EC (target frame 0x20, u8 spill at 0x23, ours 0x28). Saved best 129 stands. Next step: solve the 0x20-frame layout on func_8020164C first, then apply it here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797001106.492186,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_80201880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: session context budget nearly used after three twin functions (func_8020164C, func_802016EC) that stayed at best 131 with the same blocker. Same frame family: target frame 0x20 with u8 arg0 spilled to 0x23 inside the arg home word; ours 0x28. Next step: solve the 0x20-frame layout on func_8020164C first, then apply it here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797005701.3775349,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_80201880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used after the func_8020164C / func_802016EC twins. Same frame family (target 0x20 frame with u8 arg spilled to 0x23; ours 0x28). Saved best (129) stands. Next step: solve the 0x20-frame layout on func_8020164C first, then apply it here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014922.007797,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_80201880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort/context budget). Same family as func_8020164C (frame 0x20 vs 0x28, u8 arg spill). Saved best 129. Next step: solve the 0x20-frame layout on func_8020164C first, then apply it here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015892.125112,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_80201880",
+  "text": "Same blocker as func_8020164C/func_802016EC: target frame 0x20 with arg/spill slots at 0x20/0x23 (caller arg area); plain C gives frame 0x28 with slots at 0x28/0x2b and lui/lhu into v1 vs target v0. Best judged here: 169 (plain fault_assert, no do-while); saved best 129 kept. Next step: find a C form that makes IDO drop the frame to 0x20 (e.g. make the u8 spill live across the call via a separate s32 home), then fix gNumEmitters register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797029212.5134652,
+  "score_before": 129,
+  "score_after": 129,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
+ },
+ {
+  "function": "func_80201880",
+  "text": "Same frame blocker as func_802016EC/func_8020164C: target frame 0x20 (a0 home at 0x20, v1 spill 0x1C, a3 byte 0x23), we get 0x28. Judged: clean version (no do-while/volatile) 169; gEmitterPool as u8 with *(s32*) load 369; extra pad local 179; saved best 129 kept (from earlier session). Target loads gNumEmitters into v0 and reuses v0 for slt; ours picks v1. Next step: find a local layout that drops frame to 0x20 on the shared family, then apply to all three.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034970.89696,
+  "score_before": 129,
+  "score_after": 129,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
+ },
+ {
+  "function": "func_80201880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Third twin of the same frame blocker (func_8020164C, func_802016EC, this one). Target frame 0x20: outgoing area 0..0xF, ra 0x14, v1 spill 0x1C, arg0 home 0x20 (caller area), a3 byte spill 0x23 (arg0 home byte 3), lw a1 0x24 (arg1 home). Ours always 0x28 with extra 8 bytes. Saved 129 kept; not retried here (compiled notes from prior sessions: plain fault_assert 169, do-while variants 131-135). Next step: a fresh idea is to make arg0 a s32 parameter and cast to u8 only where used so IDO reuses the arg home for the spill, or test compiler_experiments on flags; not verified.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036144.286015,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_80201880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Saved 129 stands. Same frame blocker as twins func_8020164C / func_802016EC (target frame 0x20, ours 0x28). Next step: test whether the byte spill sb a3,0x23(sp) can be forced with a u8 local whose address is taken after the fault_assert branch, to drop 8 bytes of frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075296.5319629,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_80201880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: third member of the same frame blocker (target frame 0x20, arg0 home 0x20, u8 spill at 0x23, ours 0x28). Saved best stands (129/135 per history). Untested next step: force the u8 spill into the arg0 home byte (sb a3,0x23(sp) before the fault call, lbu reload after) by declaring the u8 local after the fault branch, or drop the volatile scratch local which adds stack.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083014.9500952,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_80201880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Third member of the same frame blocker (target frame 0x20 with arg0 home at 0x20 and u8 spill at 0x23; ours 0x28). Not compiled this session. Next step: same as func_8020164C: test a u8 local whose spill lands in the arg0 home, with a single s32 temp at 0x1C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084025.577455,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_80201880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: claimed in a batch and released unworked because the session stopped on effort budget. No compile was run.",
+  "by": "claude-haiku-60",
+  "created_at": 1797189204.551101,
+  "score_before": 129,
+  "score_after": 129
+ },
+ {
+  "function": "func_80201880",
+  "text": "Same family as func_8020164C/func_802016EC: `u8 var_a3 = arg0; temp = var_a3; if (!(temp < gNumEmitters)) fault_assert(sMsgAssertEmitIdLimitCopy5, sStrSourceFileAobjCopy7, 0x184); if (temp >= gNumEmitters) return 0.0f; return *(f32*)(gEmitterPool + var_a3*0xB4 + 0x70);` scores 194, control flow right. Saved best 129 is still best. Remaining: frame is 0x28 (target 0x20, s32 arg0 home at 0x20 and the byte spill `sb $a3,0x23($sp)` inside it), gNumEmitters loaded into $v1 instead of $v0. Note the target spills `sw $a0,0x20` and `sb $a3,0x23` (byte 3 of the same home), so the u8 var is the big-endian low byte of an s32 arg home. Next step: keep the 194 structure and try declaring arg as s32 with the byte read through `*((u8 *)&arg0 + 3)` only at the fault spill, to shrink the frame to 0x20.",
+  "by": "claude-haiku-61",
+  "created_at": 1797196290.978714,
+  "score_before": 129,
+  "score_after": 129,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
  }
 ]
