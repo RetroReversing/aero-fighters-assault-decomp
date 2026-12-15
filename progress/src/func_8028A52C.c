@@ -19,6 +19,8 @@ char func_8028A52C(s8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, f32 arg5)
   void *temp_v0;
   f32 k_255p0;
   f32 temp;
+  f32 t230;
+  f32 t234;
   sp20 = D_8032AA74;
   copy_matrix(arg0 + 0x1EC, arg2);
   func_802AAA80(sp20, arg1);
@@ -47,8 +49,10 @@ char func_8028A52C(s8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, f32 arg5)
   *((s8 *) (((char *) arg0) + 0xB0)) = 1;
   temp = (f32) (*((f32 *) (((char *) arg0) + 0x22C)));
   *((f32 *) (((char *) arg0) + 0x48)) = temp;
-  *((f32 *) (((char *) arg0) + 0x4C)) = (f32) (*((f32 *) (((char *) arg0) + 0x230)));
-  *((f32 *) (((char *) arg0) + 0x50)) = (f32) (*((f32 *) (((char *) arg0) + 0x234)));
+  t230 = *((f32 *) (((char *) arg0) + 0x230));
+  t234 = *((f32 *) (((char *) arg0) + 0x234));
+  *((f32 *) (((char *) arg0) + 0x4C)) = t230;
+  *((f32 *) (((char *) arg0) + 0x50)) = t234;
   if (((*((f32 *) (((char *) arg2) + 0x38))) > 24.0f) || (D_8032AA80 == 8))
   {
     *((s16 *) (((char *) arg0) + 0x7A)) = (s16) ((s32) (D_8033EB00 * 255.0f));
@@ -59,11 +63,11 @@ char func_8028A52C(s8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, f32 arg5)
     return;
   }
   k_255p0 = 255.0f;
-  temp_ft4 = (s32) (k_255p0 * 1.0f);
+  temp_ft4 = (s32) (1 * k_255p0);
   *((s16 *) (((char *) arg0) + 0x7A)) = (s16) temp_ft4;
   *((s16 *) (((char *) arg0) + 0x7C)) = (s16) temp_ft4;
   *((s16 *) (((char *) arg0) + 0x7E)) = (s16) temp_ft4;
   *((s16 *) (((char *) arg0) + 0x8E)) = 4;
- ;
+  ;
   *((f32 *) (((char *) arg0) + 0x90)) = (f32) D_8033EB0C;
 }

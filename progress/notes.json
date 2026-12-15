@@ -10296,14 +10296,6 @@
   "score_after": 1372
  },
  {
-  "function": "func_8028A52C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session (context nearly used). Existing best 2107 from 7 explicit-patch trials and 3 local repairs. Draft notes: D_8033EB08 and D_8033EB0C are undefined in the draft's extern list (declared as extern f32 later, but draft uses them before/without proper decl); the 0xBF800000 argument is a float -1.0f bit pattern passed to a function pointer at +0x1C of obj from *(arg0+0xB4); the 'return' inside the if block and the trailing empty statement should be cleaned. Next step: fix the float-as-int args (pass -1.0f with a f32 function-pointer type), then check the sp frame (none expected, function has only s32 sp20).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796654204.250498,
-  "score_before": 1575,
-  "score_after": 1575
- },
- {
   "function": "func_80290790",
   "text": "Not matched. Best candidate 7eb662d49e3d25d52e64 scores 1063 (frame 0x118 vs target 0x108). Structure is right: f32 spC8[16] (matrix passed to func_8021B6D4, translation at [12..14]), sp88[16], sp48[16], sp3C[3] (sp3C at 0x3C, arrays at 0x48/0x88/0xC8), var f64 and vx f32 locals; sp3C[0]=spC8[14], vx=spC8[13], sp3C[2] from spC8[12]; sp88[12..14] set from sp3C before the func_8021B4B0 call. Frame size is the main gap: declaration order changes move it between 0x108..0x118 without matching. Tried: declaration-order variants (6 total), stack_padding/spill_normalization families (no applicable repairs). Remaining diffs are register allocation in the float-compare chains. Next step: try placing `f64 var` after the matrix arrays, or splitting the two arr-dependent blocks (0xCC/0xD0 updates) into helper-free scoped locals, to get frame 0x108 first, then fix register order in the add.d/mul.d chain (target does add.d $f6,$f0,$f4 with (f64)spC8[12] in f0).",
   "by": "api-claude-haiku-5-5-20",
@@ -27169,14 +27161,6 @@
   "score_after": 836
  },
  {
-  "function": "func_8028A52C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the current C scores 205 (98.7%) with register-only differences: 33 regalloc, 4 operand. The main issues are the float-constant register assignment (target uses f12 for 20.0f and f14 for 1.0f; candidate has them swapped), the c.lt.s operand order, and the 0x22C/0x230/0x234 reload registers (target f0/f2/f12, candidate f8/f10/f16). The ido-7.1 profile scores worse (about 2107 best). The undefined D_8033EB08/D_8033EB0C in the draft should be declared as f32 externs (they are). Next step: under ido-5.3, try swapping the order of the two `(*(f32*)...)=... < 60.0f` clamp statements or the 1.0f constant use (arg3 * 1 / arg4 * 1) to change which constant lands in f12 vs f14; then use suggest with ido-5.3 if it reaches 0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796790309.349421,
-  "score_before": 830,
-  "score_after": 830
- },
- {
   "function": "func_80290790",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session; released to keep the claim from being left held. Best saved 1063 (frame 0x118 vs target 0x108). The previous handoff's layout still stands: spC8[16], sp88[16], sp48[16], sp3C[3] with a f64 var and f32 vx. Next step: shrink the frame by 0x10 (drop one 16-float array or share sp48 with sp88's region) and check the sp3C offset against the target's stack-offset rows first.",
   "by": "api-claude-haiku-5-5-20",
@@ -35386,15 +35370,6 @@
   "created_at": 1796816618.118518,
   "score_before": 836,
   "score_after": 836
- },
- {
-  "function": "func_8028A52C",
-  "text": "Not matched; best under ido-7.1 stays 830 (ab74ba065cd198db5806). Remaining diff is float-constant materialisation order: target loads 20.0f (0x41A00000) into f12 and 1.0f (0x3F800000) into f14 right after the second func_8023499C call, before the 0x240 store; candidate has 1.0 in f12 and 20.0 in f14, so mul by arg3/arg4 and c.lt.s use the wrong regs. Tried this session (all judged, none better): temp_ft4/sp20 swap (832), u32/short temp (830), declaration order (830), moving 20.0f clamp to a temp (1190), temp_fv1=20.0f early (830), arg3*1.0f (1050), !(x>=20) (1225), swapping arg3/arg4 store order (852), copy_matrix reorder (1520). Ido-5.3 variant (205) only shows the same constant-order issue, so the function's real compiler is likely 7.1 with a different statement order around the 0x240 store. Next step: try moving the `temp_fv1 = arg5 * D_8033EAFC` computation before the func_8023499C calls (or into a block before the 0x238 store) so the constants are created earlier; check with compile_patch on the 0x238 line.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796816688.862056,
-  "score_before": 830,
-  "score_after": 830,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4d29ace6cc0c0c60ad53659b9678f746cf1e9c626788b69edc205d4dc7b863ff"
  },
  {
   "function": "func_80290790",
@@ -45270,14 +45245,6 @@
   "score_after": 788
  },
  {
-  "function": "func_8028A52C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; turn budget nearly used. Saved best 2107 (draft 830 under ido-7.1, per the earlier handoff). Next step: the remaining diff is float constant materialisation order: the target loads 20.0f into f12 and 1.0f into f14 after the second func_8023499C call. Try the 20.0f comparison with the constant on the other side, and check D_8033EB08/EB0C are declared before use.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796845715.110198,
-  "score_before": 175,
-  "score_after": 175
- },
- {
   "function": "func_80290790",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; turn budget nearly used. Saved best 1058 (rev 6fddb190ab2c6096a6ef). Remaining diff is the frame: target 0x108, ours 0x118 (10 extra). Next step: shrink by 0x10, e.g. drop one 16-float array or share sp48 with sp88's region, then check the sw a1 at 0x10c and sp3C[0] at 0x3C.",
   "by": "api-claude-haiku-5-5-20",
@@ -50007,14 +49974,6 @@
   "score_after": 788
  },
  {
-  "function": "func_8028A52C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used; no compile on this claim. Next step: from the best saved C (ab74ba065cd198db5806, score 830), fix the float-constant materialisation order: target loads 20.0f into f12 and 1.0f into f14 right after the second func_8023499C call, before the 0x240 store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796856825.8783,
-  "score_before": 175,
-  "score_after": 175
- },
- {
   "function": "func_80290790",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used; no compile on this claim. Next step: from saved best rev 6fddb190ab2c6096a6ef (score 1058), shrink the frame by 0x10 (target 0x108, ours 0x118), e.g. share storage between sp48 and sp88 or drop one 16-float array; keep sw a1 at 0x10c and sp3C[0] at 0x3C.",
   "by": "api-claude-haiku-5-5-20",
@@ -53859,15 +53818,6 @@
   "created_at": 1796871914.8358881,
   "score_before": 6977,
   "score_after": 6977
- },
- {
-  "function": "func_8028A52C",
-  "text": "Best 175 (rev 7f3b834e9221669448bf, same structure as 33b7e31535c1). Target has 3 func_8023499C calls, each jal's delay slot holding the previous swc1 (0x238, 0x23C). Remaining diff is purely register/constant order: target loads 20.0f into $f12 (fa0) then 1.0f into $f14 (fa1) after the 3rd call; candidate loads 1.0f into $f12 first and 20.0f into $f14, so all mul/compare regs are swapped. Tried: target_constant local repair (no untried left); patches adding `k_255p0 = 20.0f` at top / after 0x240 store, `arg3 * 1.0f`, and a `temp = 1.0f` local: all score 175 or worse (535). Next step: make 20.0f the first float constant IDO sees, e.g. reorder source so the `temp_fv1 < 20.0f` compare comes before any `* 1` use (keeping the 0x22C/0x230 stores' semantics), or try a `f32 twenty = 20.0f;` declared before arg3/arg4 stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871989.7259111,
-  "score_before": 175,
-  "score_after": 175,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4d29ace6cc0c0c60ad53659b9678f746cf1e9c626788b69edc205d4dc7b863ff"
  },
  {
   "function": "func_80290790",
@@ -75375,14 +75325,6 @@
   "created_at": 1797078625.516691,
   "score_before": 788,
   "score_after": 788
- },
- {
-  "function": "func_8028A52C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); ending for capacity. Inherited best 175 (rev 7f3b834e9221669448bf) is the starting point, not the current draft. Remaining diff per handoff: float constant materialisation order after the 2nd/3rd func_8023499C call (target loads 20.0f into f12 then 1.0f into f14 right before the 0x240 store, candidate reverses them). Next step: from saved_best, compile once and move the 20.0f / 1.0f literal uses so 20.0f is loaded first; also the draft's D_8033EB08/EB0C externs are declared in the header but the build reported them undefined, so check the header.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078630.5671191,
-  "score_before": 175,
-  "score_after": 175
  },
  {
   "function": "func_80290790",
@@ -101126,5 +101068,72 @@
   "score_before": 160,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
+ },
+ {
+  "function": "func_8028A52C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session (context nearly used). Existing best 2107 from 7 explicit-patch trials and 3 local repairs. Draft notes: D_8033EB08 and D_8033EB0C are undefined in the draft's extern list (declared as extern f32 later, but draft uses them before/without proper decl); the 0xBF800000 argument is a float -1.0f bit pattern passed to a function pointer at +0x1C of obj from *(arg0+0xB4); the 'return' inside the if block and the trailing empty statement should be cleaned. Next step: fix the float-as-int args (pass -1.0f with a f32 function-pointer type), then check the sp frame (none expected, function has only s32 sp20).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796654204.250498,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_8028A52C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the current C scores 205 (98.7%) with register-only differences: 33 regalloc, 4 operand. The main issues are the float-constant register assignment (target uses f12 for 20.0f and f14 for 1.0f; candidate has them swapped), the c.lt.s operand order, and the 0x22C/0x230/0x234 reload registers (target f0/f2/f12, candidate f8/f10/f16). The ido-7.1 profile scores worse (about 2107 best). The undefined D_8033EB08/D_8033EB0C in the draft should be declared as f32 externs (they are). Next step: under ido-5.3, try swapping the order of the two `(*(f32*)...)=... < 60.0f` clamp statements or the 1.0f constant use (arg3 * 1 / arg4 * 1) to change which constant lands in f12 vs f14; then use suggest with ido-5.3 if it reaches 0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790309.349421,
+  "score_before": 830,
+  "score_after": 830
+ },
+ {
+  "function": "func_8028A52C",
+  "text": "Not matched; best under ido-7.1 stays 830 (ab74ba065cd198db5806). Remaining diff is float-constant materialisation order: target loads 20.0f (0x41A00000) into f12 and 1.0f (0x3F800000) into f14 right after the second func_8023499C call, before the 0x240 store; candidate has 1.0 in f12 and 20.0 in f14, so mul by arg3/arg4 and c.lt.s use the wrong regs. Tried this session (all judged, none better): temp_ft4/sp20 swap (832), u32/short temp (830), declaration order (830), moving 20.0f clamp to a temp (1190), temp_fv1=20.0f early (830), arg3*1.0f (1050), !(x>=20) (1225), swapping arg3/arg4 store order (852), copy_matrix reorder (1520). Ido-5.3 variant (205) only shows the same constant-order issue, so the function's real compiler is likely 7.1 with a different statement order around the 0x240 store. Next step: try moving the `temp_fv1 = arg5 * D_8033EAFC` computation before the func_8023499C calls (or into a block before the 0x238 store) so the constants are created earlier; check with compile_patch on the 0x238 line.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796816688.862056,
+  "score_before": 830,
+  "score_after": 830,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4d29ace6cc0c0c60ad53659b9678f746cf1e9c626788b69edc205d4dc7b863ff"
+ },
+ {
+  "function": "func_8028A52C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; turn budget nearly used. Saved best 2107 (draft 830 under ido-7.1, per the earlier handoff). Next step: the remaining diff is float constant materialisation order: the target loads 20.0f into f12 and 1.0f into f14 after the second func_8023499C call. Try the 20.0f comparison with the constant on the other side, and check D_8033EB08/EB0C are declared before use.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796845715.110198,
+  "score_before": 175,
+  "score_after": 175
+ },
+ {
+  "function": "func_8028A52C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used; no compile on this claim. Next step: from the best saved C (ab74ba065cd198db5806, score 830), fix the float-constant materialisation order: target loads 20.0f into f12 and 1.0f into f14 right after the second func_8023499C call, before the 0x240 store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796856825.8783,
+  "score_before": 175,
+  "score_after": 175
+ },
+ {
+  "function": "func_8028A52C",
+  "text": "Best 175 (rev 7f3b834e9221669448bf, same structure as 33b7e31535c1). Target has 3 func_8023499C calls, each jal's delay slot holding the previous swc1 (0x238, 0x23C). Remaining diff is purely register/constant order: target loads 20.0f into $f12 (fa0) then 1.0f into $f14 (fa1) after the 3rd call; candidate loads 1.0f into $f12 first and 20.0f into $f14, so all mul/compare regs are swapped. Tried: target_constant local repair (no untried left); patches adding `k_255p0 = 20.0f` at top / after 0x240 store, `arg3 * 1.0f`, and a `temp = 1.0f` local: all score 175 or worse (535). Next step: make 20.0f the first float constant IDO sees, e.g. reorder source so the `temp_fv1 < 20.0f` compare comes before any `* 1` use (keeping the 0x22C/0x230 stores' semantics), or try a `f32 twenty = 20.0f;` declared before arg3/arg4 stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871989.7259111,
+  "score_before": 175,
+  "score_after": 175,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4d29ace6cc0c0c60ad53659b9678f746cf1e9c626788b69edc205d4dc7b863ff"
+ },
+ {
+  "function": "func_8028A52C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); ending for capacity. Inherited best 175 (rev 7f3b834e9221669448bf) is the starting point, not the current draft. Remaining diff per handoff: float constant materialisation order after the 2nd/3rd func_8023499C call (target loads 20.0f into f12 then 1.0f into f14 right before the 0x240 store, candidate reverses them). Next step: from saved_best, compile once and move the 20.0f / 1.0f literal uses so 20.0f is loaded first; also the draft's D_8033EB08/EB0C externs are declared in the header but the build reported them undefined, so check the header.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078630.5671191,
+  "score_before": 175,
+  "score_after": 175
+ },
+ {
+  "function": "func_8028A52C",
+  "text": "Measured this session: candidate rev d8ced80a29719a054f6b scores 135 (99.1%); only register/order diffs remain. Target loads 0x230 into f2 and 0x234 into f12 together before the two 0x4C/0x50 stores (and its 0x48 store and addiu $t8 come after them). Tried and worse: local repairs (single_use_inline 145, chain_scope 135, statement_slide 1065); temp_fv1 holding 0x234 before the stores (155); separate temp locals for both loads (165). Next step: from d8ced80a..., hoist both loads of 0x230/0x234 to just after the clamp block (before copy_matrix(arg0+8,...)) so their lifetimes span the 0x48 store, and keep the 0x22C temp store after them.",
+  "by": "claude-haiku-61",
+  "created_at": 1797277725.502951,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4d29ace6cc0c0c60ad53659b9678f746cf1e9c626788b69edc205d4dc7b863ff"
  }
 ]
