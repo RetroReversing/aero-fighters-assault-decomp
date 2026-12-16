@@ -22,12 +22,11 @@ extern u8 D_80348B9F;
 
 typedef struct { s32 w[7]; } __repair_block7;
 s32 func_8032297C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
-    f32 sp64[7];
-    f32 sp80[7];
-    
     void *sp20;
     void *temp_a2;
     void *temp_v0;
+    f32 sp80[7];
+    f32 sp64[7];
     void *temp_v0_2;
     void *temp_v0_3;
     u8 *temp;
@@ -50,7 +49,7 @@ s32 func_8032297C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     func_80288974(temp_a2);
     func_802AA418(M2C_FIELD(arg0, s32 *, 0x14), 0, temp_a2);
     if (M2C_FIELD(arg0, u8 *, 0x28) == 0) {
-      M2C_UNK sp24[16];
+        M2C_UNK sp24[12];
         temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x210);
         M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_v0, s16 *, 0x60) + arg0 + 0x70, &sp24);
         func_80320E40(arg0);
