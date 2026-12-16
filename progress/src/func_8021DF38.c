@@ -4,25 +4,27 @@ extern s32 sSeqPropsCurFrmOutOfBoundsMsg;
 extern s32 sSeqPropsUnknownTypeMsg;
 extern s32 gRecordPool24;
 
-void func_8021DF38(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_8021DF38(u32 arg0, ...) {
     u8 *s3;
     u8 *s1;
     u32 s0;
-    u32 a1;
+    u32 a1v;
+    s32 a2v;
     u32 p;
+    u32 q;
 
-    s3 = ((arg0 * 3) << 3) + (u8 *)gRecordPool24;
+    s3 = (u8 *)(arg0 * 24 + gRecordPool24);
     s1 = s3 + 8;
     if (s3 == NULL || s1 == NULL) {
         func_80231A24(&sSeqPropsInvalidObjMsg, arg0);
         return;
     }
-    s0 = (u32)&arg1;
+    s0 = (u32)((u32 *)&arg0 + 1);
     for (;;) {
         s0 = (s0 + 3) & ~3;
-        a1 = *(u32 *)s0;
+        a1v = *(u32 *)s0;
         s0 += 4;
-        switch (a1) {
+        switch (a1v) {
         case 0:
             return;
         case 1:
@@ -32,12 +34,13 @@ void func_8021DF38(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             break;
         case 3:
             s0 = (s0 + 3) & ~3;
-            if (*(s32 *)s0 < *s1) {
-                s3[2] = *(s32 *)s0;
-            } else {
-                func_80231A24(&sSeqPropsCurFrmOutOfBoundsMsg, a1);
-            }
+            a2v = *(s32 *)s0;
             s0 += 4;
+            if (a2v >= *s1) {
+                func_80231A24(&sSeqPropsCurFrmOutOfBoundsMsg, a1v);
+            } else {
+                s3[2] = a2v;
+            }
             break;
         case 2:
             s0 = (s0 + 3) & ~3;
@@ -57,16 +60,17 @@ void func_8021DF38(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             } else {
                 if (s0 & 2) {
                     s0 += 0xA;
-                    p = s0 - 0x28;
+                    q = s0 - 0x28;
                 } else {
                     s0 = ((s0 + 7) & ~7) + 8;
-                    p = s0;
+                    q = s0;
                 }
+                p = q;
             }
             *(f32 *)(s1 + 0xC) = *(f64 *)(p - 8);
             break;
         default:
-            func_80231A24(&sSeqPropsUnknownTypeMsg, a1);
+            func_80231A24(&sSeqPropsUnknownTypeMsg, a1v);
             break;
         }
     }
