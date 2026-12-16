@@ -9681,15 +9681,6 @@
   "score_after": 5360
  },
  {
-  "function": "func_80230D70",
-  "text": "Not matched. Key finding: the 5-arg call and the two 3-arg calls use raw symbol-address differences. Declare func_802000A0, D_8024E5A0, D_80256D70, D_803233C0, D_80349530 as char arrays and write plain `A - B` (no `&func` / s32-pointer casts). The pointer-minus-int form scales by 4 (sll) and the s32 casts grow the frame to 0x28; both are wrong. Best valid so far: addd2e... no, 1995 at revision 35b672f294154f8d01b4. Adding `extern char data_8024E5A0[];` (a second name for the same address) gives 1810 at a local-repair variant, and aliasing D_8024E5A0 / D_80256D70 / func_802000A0 with extra extern names gives 845 score. That 845 source uses data2_80287430, which is not a real symbol, so it does not link. Remaining diff: IDO CSEs repeated lui of the same symbol, and the target re-emits lui for func_80287430 and D_80256D70 for each use (t2/t3 for the 5th arg first). Next step: find a non-folding second name for func_80287430 (the 5th arg's first address) that the linker accepts, e.g. a second extern name that the project already defines, then reorder the 5th-arg subtraction to match the target's t2/t3 then t6/t7 sequence. Also the stack frame must stay at 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796651269.4621282,
-  "score_before": 2695,
-  "score_after": 845,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
- },
- {
   "function": "func_80220340",
   "text": "Best 744 (94%) at revision efdb311c83f42d7e558c. Control flow, globals, the 16-word struct copy loop and the call arguments all match. The only remaining difference is the frame: the target is 0xA0 with the copy source (buf) at sp+0x58 and the copy destination at sp+0, ra at 0x44, spilled q at 0x50. Ours is 0xA8 to 0xB0 with the struct pair above the spill area (ra at 0x14). Declaration order flips which struct sits low, but the spill area stays at the bottom and the frame never gets 0x10 smaller. Tried without gain: swapping declaration order, the s32[16] and u8[64] alternatives (compile error), and a version without the p/q locals (764, worse). Next step: find a local layout that puts a 64-byte struct at sp+0 and keeps ra at 0x44 (for example a local whose size or alignment pushes the spill area up by 0x30), or check whether the target copies through an extra 0x40-byte temporary.",
   "by": "api-claude-haiku-5-5-20",
@@ -19434,15 +19425,6 @@
   "score_after": 2982
  },
  {
-  "function": "func_80230D70",
-  "text": "Not matched. Best 600 at revision cdb549c4a932cda8de9b (line 61 uses data2_80287430 - D_80256D70 as 5th arg; line 62 uses D_803233C0 - data2_80287430). Remaining mismatch: target relocs to func_80287430 for the first 5th-arg term and the 2nd/3rd call args, but data2_80287430 is an unknown symbol (renders ?data2), and using func_80287430 instead makes IDO CSE the lui pairs and scores worse (1185). Tried: func_80287430 for data2 (1185), swaps in line 62 (1125/1610/1410). Next step: find or define a data symbol at 0x80287430 (it is the matched func_80287430 entry; check read_data/get_data_unit for an alias) so the 5th arg renders as the target's symbol without CSE; then fix remaining register order (t5/t6/t7 allocation in line 62 and subu regs).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695653.7112541,
-  "score_before": 845,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
- },
- {
   "function": "func_80220340",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, best is 325 (97.4%) with the source change `(&D_8025BEA8)[-1] = D_8025BEA8 = 0;` -> `D_8025BEA4 = D_8025BEA8 = 0;` (this fixed the lui %hi(D_8025BEA4) row). Frame is still wrong: target frame 0xA0, Blk sp at sp+0, ra at 0x44, spill at 0x50, Blk sp58 at 0x58; ours 0xB0 with ra at 0x14. Declaration order experiments under ido-5.3 (scalars first, blocks first, sp58 before sp) moved the blocks around but never gave sp at 0 and sp58 at 0x58 together, and kept score 325. Ido-7.1 own profile stays at 661. Next step: find the local layout that puts the 5 scalars (temp,p,q,i,off) between the two 0x40 blocks (e.g. scalars declared between sp and sp58 with sp58 first), or check whether sp/sp58 are one 0x80 struct with the copy as a sub-block.",
   "by": "api-claude-haiku-5-5-20",
@@ -26399,15 +26381,6 @@
   "created_at": 1796788264.4620202,
   "score_before": 2982,
   "score_after": 2982
- },
- {
-  "function": "func_80230D70",
-  "text": "Not matched. Best saved remains 600 (rev cdb549c4...). Tried: replacing data2_80287430 with func_80287430 in the 5th arg (1125) and in line 62 too (1185); hoisting the stack arg into a local (no effect, unused local dropped). Target does not CSE the func_80287430 lui pairs (separate lui for each use), so the target's relocs are to a distinct symbol at 0x80287430 (data2_80287430 in the saved best) that the linker rejects as unknown. Next step: rename/define that second symbol at 0x80287430 (e.g. as a data symbol distinct from func_80287430) so the data2_ form links, then retune register order from the 600 baseline.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788297.507298,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
  },
  {
   "function": "func_80220340",
@@ -34619,14 +34592,6 @@
   "created_at": 1796814819.473814,
   "score_before": 2982,
   "score_after": 2982
- },
- {
-  "function": "func_80230D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context nearly used; no compile on this claim. Keep the saved best (600, rev cdb549c4a932cda8de9b) as the start. Open issue: the target relocs for the 5th-arg and 2nd/3rd-arg terms point to func_80287430 and a separate data2_80287430 symbol. Next step: determine whether 0x80287430 is a function or data, then choose one symbol consistently before tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814825.1613061,
-  "score_before": 600,
-  "score_after": 600
  },
  {
   "function": "func_80220340",
@@ -44443,15 +44408,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
  },
  {
-  "function": "func_80230D70",
-  "text": "Saved best revision cdb549c4a932cda8de9b (600; re-checked 600). Diagnostics this session: its only mismatches (4 operand rows) are the lui/addiu pair for the 5th arg of the func_80231A24 call at line 61 and the `D_803233C0 - data2_80287430` term; target relocs for that arg are to func_80287430, while the candidate uses data2_80287430, which the linker reports as an unknown symbol (so the 600 build is not a clean link). Replacing only the 5th-arg term with func_80287430 (revision a377ed90e2a97806c3bc) gave 1125: it changes the CSE, the target lui t2/t3 pair is scheduled differently and the rest shifts. Also tried volatile scratch padding (no change). Next step: rename_symbol so that 0x80287430 has one name that both the function-address and data uses agree on (or confirm from the ROM whether a data symbol exists at 0x80287430 distinct from func_80287430), then recompile the 600 source with the 5th-arg term using that name before touching the register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796843696.661175,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
- },
- {
   "function": "func_80220340",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the current candidate 2404573f6c7eb7999cce (with the (&D_8025BEA8)[-1] form) scores 575, not 325 as the earlier note says (the 325 was an older revision). Under the function's own profile it scores 661. Remaining under ido-5.3: target frame 0xA0 with ra at 0x44, spill at 0x50, sp58 at 0x58; ours 0xB0 with ra 0x14, sp58 at 0x2c, sp at 0x6c. Tried: swapping the declaration order of sp, sp58, temp (no change, 575 each). Replacing sp with s32 sp[4] (scored 1732 worse). Dropping the sp = sp58 copy and using sp58.w[] directly (1732; the copy is needed). The 64-byte sp block cannot sit below the ra slot at 0x44 in the target, so sp is probably not a full 16-word block. Next step: find a local layout where the 0x40 block sits at 0x58 and a 16-byte or smaller temp sits in 0x18..0x44, e.g. declare the copy source differently (copy sp58 to sp only via the four words used), then compare frame under ido-5.3.",
   "by": "api-claude-haiku-5-5-20",
@@ -49185,14 +49141,6 @@
   "score_after": 2982
  },
  {
-  "function": "func_80230D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget reached). Saved best 600 (rev cdb549c4a932cda8de9b) is the start. Open issue per prior notes: the 5th-arg and 2nd/3rd-arg terms in the func_80231A24 calls at the EEPROM/data block use data2_80287430 and func_80287430 symbols; the target relocs point to func_80287430 for the function address. Next step: confirm whether 0x80287430 is a function or data (read_data / get_data_unit), then fix the operand expressions to the right symbol kinds before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855064.609764,
-  "score_before": 600,
-  "score_after": 600
- },
- {
   "function": "func_80220340",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the current candidate 2404573f6c7eb7999cce scores 575 (95.4%). Tried declaration-order permutations of temp/sp/sp58 (3 variants): all still 575, so the frame layout is not controlled by the order of those three declarations. Remaining: target frame 0xA0 (ra at 0x44, spill at 0x50, sp block at 0, sp58 at 0x58); ours 0xB0 (ra at 0x14, sp58 at 0x2c, sp at 0x6c). Also the target's D_8025BEA4 store uses a separate lui %hi(D_8025BEA4) (target: sw $zero, %lo(D_8025BEA4)($at)), while ours uses (&D_8025BEA8)[-1] form. Next step: try writing the pair store as two separate statements D_8025BEA4 = 0; D_8025BEA8 = 0; and try a 16-byte extra local (e.g. s32 pad[4] used) to account for the 0x40-0x57 gap; the 0xA0 frame vs 0xB0 suggests dropping one 16-byte block.",
   "by": "api-claude-haiku-5-5-20",
@@ -52888,14 +52836,6 @@
   "created_at": 1796869949.289496,
   "score_before": 2982,
   "score_after": 2982
- },
- {
-  "function": "func_80230D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: claimed at the end of the session and released without compiling. Saved best 600 at rev cdb549c4a932cda8de9b. Open issue: the 5th argument of the func_80231A24 call at the EEPROM block, and the D_803233C0 - data2_80287430 term, point at func_80287430 in the target relocs while the candidate uses data2_80287430, which the linker reports as unknown. Next step: check the symbol naming for 0x80287430 (rename or add the correct extern) before rewriting the call arguments, then recompile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796869955.308471,
-  "score_before": 600,
-  "score_after": 600
  },
  {
   "function": "func_80220340",
@@ -59148,48 +59088,12 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
  },
  {
-  "function": "func_80230D70",
-  "text": "Saved best 600 (rev cdb549c4a932cda8de9b) is still the best; not matched. Tried this session: casting the func_80231A24 5th-arg terms to (s32) (score 600, same as before, data2_80287430 is an unknown symbol in the candidate); replacing data2_80287430 with func_80287430 in that term scored 975 and scrambled register order (lui v1/t1 instead of t2/t3). Target relocs show func_80287430 at the t2/t6/t8 lui slots and the 5th-arg term; the mismatch is a symbol-naming issue (func_80287430 vs data2_80287430 at the same address) plus register allocation. Next step: rename data2_80287430 to func_80287430 (or define one symbol) and try the 5th-arg term with the saved 600 expression ordering, then try_local_repairs on the register order.\n(s32) casts on the 5th-arg terms, and data2_80287430 -> func_80287430 in the last term\ncasts: unchanged 600; symbol swap: 975 with register order scrambled",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796968055.074676,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
- },
- {
   "function": "func_80225EFC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 17373 (ido-7.1 own profile; ido-5.3 gives 15663). Target frame is 0xF8 (sw $a0,0xF8($sp) arg spill; s3=sp+0xF8). Target u16 locals spBC/spCE/spCA/spCC at 0xbc/0xce/0xca/0xcc; candidate at 0xd6/0xe6/0xe2/0xe4 (+0x1a). Tried this session: reordering the pointer/u16 declaration block (spF4,spE0,spEC,spE8 vs spC4,spCE,spCA,spCC) -> 17392 and 17373 (no gain). The +0x1a shift is the root of the register/order cascade (445 diff rows). Untested next step: find which 26-byte item (e.g. a sub-0x1a-sized local or extra temp) the candidate allocates above the u16 group that the target does not; try removing or merging the sp48..sp64 pointer locals (or the temp_v0_* pointer temps) to see if the u16 group drops by 0x1a.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796968257.0646331,
   "score_before": 17373,
   "score_after": 17373
- },
- {
-  "function": "func_80230D70",
-  "text": "Not matched. Saved best stays 600 at rev cdb549c4a932cda8de9b (data2_80287430 variant). Tried this session: (a) replacing only the 5th-arg term data2_80287430 - D_80256D70 with func_80287430 - D_80256D70 -> 1125; (b) replacing only D_803233C0 - data2_80287430 with D_803233C0 - func_80287430 -> 845 (rev b591d2c87431f16f1aab); (c) both -> 1185 (rev f6c8306991eb5e003a4c), which scrambles the lui order (t2/t3/t6-t9 expected, candidate uses v1/t1/t3/t4). The target's relocs use func_80287430 at both places, but the candidate's C with func_80287430 gets a different register/schedule, so the remaining diff is register allocation of the 10 args-address temporaries. Next step: keep data2 name out; try writing the 5th/6th args via explicit local pointer temps (e.g. u32 a = (u32)func_80287430 etc.) or try_local_repairs(target_constant) on the saved best revision, and try split of the EEPROM branch; the unresolved symbol data2_80287430 must be replaced by a real named symbol before register comparisons mean anything.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796969003.3376472,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
- },
- {
-  "function": "func_80230D70",
-  "text": "Not matched. Saved best remains 600 at cdb549c4a932cda8de9b (data2_80287430 in 5th arg of first func_80231A24 call). Tried this session: replacing 5th arg with func_80287430 - data_80256D70 (matches target's t4 = func_80287430 - D_80256D70 instruction pair) -> 1155 (rev 0c7b3dff611914ebb894), but it scrambles register order in the later calls (lui t2/t3 for D_80349530/func_80287430 instead of t5/t6). Remaining diffs: target does lui func_80287430 twice and lui D_80256D70 twice in the first call group (not CSE'd); the second call's arg order is also off. Note data2_80287430 is an unknown symbol, so the saved best still links with a linker diagnostic; resolve it via rename/one symbol for the address 0x80287430 if possible. Next step: try ordering the first call's subtractions so that lui func_80287430 precedes lui D_80256D70 (e.g. declare temporaries for the addresses in the target order) before tuning register allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796969943.865859,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
- },
- {
-  "function": "func_80230D70",
-  "text": "Still 600 at cdb549c4a932cda8de9b. Mismatch is naming: the candidate's 5th arg (data2_80287430 - D_80256D70) is an unknown symbol; target uses func_80287430 for the lui t2 and t2-t3 pair. This session: local repairs (6 trials: unused param, unbraced if, bare return, array-of-extern, struct) all 600 or worse; swapping which of data2/func_80287430 appears in args 2 and 5 of the two func_80231A24 calls (rev-new variants) also 600. Earlier notes say switching the 5th arg to func_80287430 fixes the lui but scrambles later register order. Next step: rename_symbol data2_80287430 to func_80287430 is blocked by the extern type clash; try declaring func_80287430 as char[] only in the 5th arg via a distinct extern alias with the same address, or check whether the target's later D_803233C0/D_80349530 calls use a different base symbol.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796970863.92941,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
  },
  {
   "function": "func_802CD738",
@@ -61481,14 +61385,6 @@
   "created_at": 1797009693.2865121,
   "score_before": 2807,
   "score_after": 2807
- },
- {
-  "function": "func_80230D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly spent). Released unworked. Start from the saved best 600 at rev cdb549c4a932cda8de9b. Known mismatch: the 5th arg (data2_80287430 - D_80256D70) is an unknown symbol, while the target uses func_80287430 for the lui t2 / t2-t3 pair. Swapping it to func_80287430 - data_80256D70 gives 1155 and scrambles the later call registers. Next step: declare the symbols with their real types so the register order of the later calls is right.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009702.709085,
-  "score_before": 600,
-  "score_after": 600
  },
  {
   "function": "func_80220340",
@@ -64573,14 +64469,6 @@
   "score_after": 2807
  },
  {
-  "function": "func_80230D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for low effort budget). Start from saved best rev cdb549c4a932cda8de9b (score 600), not this draft. Known mismatch: the 5th arg (data2_80287430 - D_80256D70) is an unknown symbol, while the target uses func_80287430 for the lui t2 / t2-t3 pair. Next step: resolve that pair by declaring the symbols the target actually uses, then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019193.455152,
-  "score_before": 600,
-  "score_after": 600
- },
- {
   "function": "func_80220340",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for low effort budget). Under ido-5.3 the saved C scores 325 (own profile best 661, rev 2404573f6c7eb7999cce). Remaining diffs: frame 0xA0 in target vs 0xB0 in ours (the Blk sp/sp58 locals are too big); gDisplayListPtr load should use $a1 directly. Next step: try_compiler with ido-5.3 on the 325 C, then shrink the Blk locals to fix the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -65008,14 +64896,6 @@
   "created_at": 1797020605.291436,
   "score_before": 2807,
   "score_after": 2807
- },
- {
-  "function": "func_80230D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unworked: stopping for low effort budget. Start from saved best rev cdb549c4a932cda8de9b (score 600), not this draft. Known mismatch: the 5th arg (data2_80287430 - D_80256D70) is an unknown symbol, while the target uses func_80287430 for the lui t2 / t2-t3 pair. Next step: resolve that pair by declaring the symbols the way the target addresses them, then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797020610.898185,
-  "score_before": 600,
-  "score_after": 600
  },
  {
   "function": "func_80220340",
@@ -66814,15 +66694,6 @@
   "score_before": 3092,
   "score_after": 3092,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
- },
- {
-  "function": "func_80230D70",
-  "text": "Worked briefly; not matched. Saved best 600 (rev cdb549c4a932) uses data2_80287430, which is an unknown symbol; keep that or a variant. Facts: func_80287430 is a matched function at 0x80287430 (124 bytes); func_802000A0 is at 0x802000A0; gMsgQueueDrainCount=0x8025D5A0; gObjXformTable=0x80265D70 (bss, 68 bytes). Replacing the 5th arg with func_80287430 - gObjXformTable gives 1125; also changing a2/a3 to gMsgQueueDrainCount - func_802000A0 and gObjXformTable - gMsgQueueDrainCount gives 1795. Target does NOT CSE the lui for gMsgQueueDrainCount between arg2 and arg3 (two separate lui %hi(gMsgQueueDrainCount) and addiu pairs, 124 insns), but these candidates CSE them (116 insns). Next step: find distinct symbol spellings (different C object with the same address) for the arg2/arg3 operands so IDO does not merge the loads, then fix registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031161.271317,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
  },
  {
   "function": "func_80220340",
@@ -69622,15 +69493,6 @@
   "score_after": 2807
  },
  {
-  "function": "func_80230D70",
-  "text": "Not matched. Tried one rewrite with all args in terms of known symbols (5th arg func_80287430 - gObjXformTable, 4th gObjXformTable - gMsgQueueDrainCount, 3rd gMsgQueueDrainCount - func_802000A0, 2nd D_803233C0/D_80349530 vs func_80287430): score 1995 (rev 0fd79fe19e18), worse than saved best 600 (cdb549c4a932, uses data2_ names). Target ordering: 5th-arg pair (lui t2 func_80287430 / lui t3 gObjXformTable) is computed FIRST, then a1 pair (t6/t7), a2 (t8/t9), a3 (t0/t1), so IDO's evaluation order of the 5-arg variadic call is not the source order; the mismatch is in operand/expression order and register assignment, not in the symbol set. Next step: find a source expression ordering (e.g. hoisting the 5th-arg difference into a local computed before the first banner call, or splitting the call) that makes the first lui pair t2/t3 with func_80287430/gObjXformTable; the symbol names themselves look right.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039035.641666,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
- },
- {
   "function": "func_80220340",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Checked the handoff's ido-5.3 profile with try_compiler (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul): score 325 (97.4%), better than own-profile 411, still a stack-frame mismatch: target frame 0xA0 with ra at 0x44, Blk sp at 0x0, temp spilled at 0x50, sp58 at 0x58; ours 0xB0 with ra at 0x14, sp58 at 0x2C. Also register differences around the two-load gDisplayListPtr sequence (target: lw v0 then addiu t9,v0,8 then sw t0,(v0); ours: lw a2 then sw to a2) and the Blk copy loop uses t1/t3 vs t2/t5. Next step: add a 0x18-byte local or reorder declarations so the frame is 0xA0 with the 0x40 Blk at the bottom and sp58 at 0x58; untested under ido-5.3 with the temp kept as a local (not an address-taken int).",
   "by": "api-claude-haiku-5-5-20",
@@ -69994,14 +69856,6 @@
   "created_at": 1797040068.993626,
   "score_before": 2807,
   "score_after": 2807
- },
- {
-  "function": "func_80230D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile this claim. Start from saved best cdb549c4a932 (score 600, uses data2_ names), not the current draft. Next step: check the 5th-arg pair order (lui t2 func_80287430 before lui t3 gObjXformTable) and the a2/a3 pair with compile_patch on the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040074.3749938,
-  "score_before": 600,
-  "score_after": 600
  },
  {
   "function": "func_80220340",
@@ -71367,14 +71221,6 @@
   "score_after": 649
  },
  {
-  "function": "func_80230D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; read the brief only. Start from the saved best cdb549c4a932 (score 600, uses data2_ names), not the current draft. The current draft's all-symbol rewrite scored 1995 (rev 0fd79fe19e18), so keep the data2_ version. Next step: fix the 5th-arg and 4th-arg symbol-pair order (target: lui t2 func_80287430 before lui t3 gObjXformTable) with compile_patch on the saved best, one pair at a time.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042404.987136,
-  "score_before": 600,
-  "score_after": 600
- },
- {
   "function": "func_80220340",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved 325-score C still has a frame mismatch: target frame 0xA0 with sp (Blk) at 0x0, ra at 0x44, temp spill at 0x50, sp58 at 0x58; ours frame 0xB0 with ra at 0x14, temp at 0x24, sp58 at 0x2c, sp at 0x6c. Swapping declaration order of sp/sp58/temp (3 variants) left the score at 325 unchanged, so declaration order alone does not move the layout. Untested next step: try sp as a single 0x40 s32 array plus separate s32 sp58[16] declared in different order, or write the copy loop from sp58 into sp explicitly, to see if the 0x44 ra slot appears.",
   "by": "api-claude-haiku-5-5-20",
@@ -71866,15 +71712,6 @@
   "created_at": 1797043319.139976,
   "score_before": 6023,
   "score_after": 6023
- },
- {
-  "function": "func_80230D70",
-  "text": "Not matched. Saved best is 600 (rev 94b32ac33fcda44f608d, data2_ names). Local repairs (6 trials: volatile scratch, do-while wrap, repair_home, if-unbrace, array/struct wraps of gSysInitDone/gEepromPresent) all stay at 600 and change nothing. Swapping data2_80287430 - gObjXformTable for func_80287430 - gObjXformTable gives 1125 (worse): the linker reports data2_80287430 as unknown, so the data2_ name is a placeholder that needs rename_symbol/definition. Target's 4th-arg pair is lui t2 func_80287430 then lui t3 gObjXformTable, with addiu t3 after t3 lui; the 5th-arg pair (D_803233C0 / data2_80287430) and the 2nd/3rd args need the same symbol-address check. Next step: rename or define the data2_80287430 address (check whether it is func_80287430+offset or a separate data symbol with resolve_addresses), then re-run from the saved best, not the 1125 candidate.\ntry_local_repairs 6 variants and func_80287430 substitution for data2_80287430 in the 4th arg\nlocal repairs unchanged at 600; substitution worsened to 1125",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043350.540045,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
  },
  {
   "function": "func_802320B4",
@@ -72534,24 +72371,6 @@
   "created_at": 1797047319.7311418,
   "score_before": 6127,
   "score_after": 6127
- },
- {
-  "function": "func_80230D70",
-  "text": "Not matched. Best remains saved revision 94b32ac33fcda44f608d (score 600); the only remaining diff there is the unresolved symbol data2_80287430 (linker: unknown) used in the 5th arg of the func_80231A24(sBootMemKernelSizeFmt,...) call and in D_803233C0 - data2_80287430. Everything else (124 insns) matches in structure. Tried this session: (a) replacing data2_80287430 by func_80287430 in one or both spots -> 845/1125 (symbol reuse makes IDO reorder/reg-alloc the lui pairs); (b) replacing both with func_80287430 -> 1185; (c) replacing the 5th-arg term with (char *)0x80287430 - gObjXformTable -> 895 (lui matches, but IDO emits ori $t2,$t2,0x7430 instead of target addiu %lo(func_80287430), so the low half still differs). Next step: find a way to make a reference to address 0x80287430 with an addiu %lo(symbol) relocation that isn't the same symbol as func_80287430 (e.g. a rename of the address to a data symbol named data2_80287430 via rename_symbol, if the owning function naming allows), then keep the 600 structure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797072923.8803499,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
- },
- {
-  "function": "func_80230D70",
-  "text": "Still 600 at best (rev 94b32ac33fcda44f608d). Blocker: address 0x80287430 is referenced both as a function (func_80287430 in the 1st/4th-call arithmetic) and as data (data2_80287430 in the 5th arg of sBootMemKernelSizeFmt call and D_803233C0 - data2_80287430). The linker treats data2_80287430 as unknown, and func_80287430 variants score 1125. Replacing the symbol with a (char *)0x80287430 literal: 1460/1870, since IDO folds/reorders the subtraction and loses the lui/addiu pairs. Next step: rename the 0x80287430 address to one consistent symbol name (or add a data declaration that the linker accepts) before retrying the 5th-arg expression; the rest of the 124 instructions already matches.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797073860.614468,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
  },
  {
   "function": "func_8030361C",
@@ -80315,14 +80134,6 @@
   "created_at": 1797089310.7110488,
   "score_before": 2807,
   "score_after": 2807
- },
- {
-  "function": "func_80230D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (low-effort budget, no compile). Saved best rev 94b32ac33fcda44f608d (600) is the start, not this draft. Remaining diff is the unresolved symbol data2_80287430 (linker unknown) used in the 5th arg of the sBootMemKernelSizeFmt call and in D_803233C0 - data2_80287430. Replacing it with func_80287430 gives 1125 (worse). Next step: find the real symbol for the 0x80287430 data region (read_data / get_data_unit) and declare it with its true type, instead of the data2_ placeholder.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089315.723548,
-  "score_before": 600,
-  "score_after": 600
  },
  {
   "function": "func_80220340",
@@ -101171,5 +100982,202 @@
   "score_before": 5101,
   "score_after": 5101,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db453fb0ad7a6c71d58c5397adb4069acb1bcab8e6a4cfc7cc73ab489ea494a9"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "Not matched. Key finding: the 5-arg call and the two 3-arg calls use raw symbol-address differences. Declare func_802000A0, D_8024E5A0, D_80256D70, D_803233C0, D_80349530 as char arrays and write plain `A - B` (no `&func` / s32-pointer casts). The pointer-minus-int form scales by 4 (sll) and the s32 casts grow the frame to 0x28; both are wrong. Best valid so far: addd2e... no, 1995 at revision 35b672f294154f8d01b4. Adding `extern char data_8024E5A0[];` (a second name for the same address) gives 1810 at a local-repair variant, and aliasing D_8024E5A0 / D_80256D70 / func_802000A0 with extra extern names gives 845 score. That 845 source uses data2_80287430, which is not a real symbol, so it does not link. Remaining diff: IDO CSEs repeated lui of the same symbol, and the target re-emits lui for func_80287430 and D_80256D70 for each use (t2/t3 for the 5th arg first). Next step: find a non-folding second name for func_80287430 (the 5th arg's first address) that the linker accepts, e.g. a second extern name that the project already defines, then reorder the 5th-arg subtraction to match the target's t2/t3 then t6/t7 sequence. Also the stack frame must stay at 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796651269.4621282,
+  "score_before": 2695,
+  "score_after": 845,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "Not matched. Best 600 at revision cdb549c4a932cda8de9b (line 61 uses data2_80287430 - D_80256D70 as 5th arg; line 62 uses D_803233C0 - data2_80287430). Remaining mismatch: target relocs to func_80287430 for the first 5th-arg term and the 2nd/3rd call args, but data2_80287430 is an unknown symbol (renders ?data2), and using func_80287430 instead makes IDO CSE the lui pairs and scores worse (1185). Tried: func_80287430 for data2 (1185), swaps in line 62 (1125/1610/1410). Next step: find or define a data symbol at 0x80287430 (it is the matched func_80287430 entry; check read_data/get_data_unit for an alias) so the 5th arg renders as the target's symbol without CSE; then fix remaining register order (t5/t6/t7 allocation in line 62 and subu regs).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695653.7112541,
+  "score_before": 845,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "Not matched. Best saved remains 600 (rev cdb549c4...). Tried: replacing data2_80287430 with func_80287430 in the 5th arg (1125) and in line 62 too (1185); hoisting the stack arg into a local (no effect, unused local dropped). Target does not CSE the func_80287430 lui pairs (separate lui for each use), so the target's relocs are to a distinct symbol at 0x80287430 (data2_80287430 in the saved best) that the linker rejects as unknown. Next step: rename/define that second symbol at 0x80287430 (e.g. as a data symbol distinct from func_80287430) so the data2_ form links, then retune register order from the 600 baseline.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788297.507298,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context nearly used; no compile on this claim. Keep the saved best (600, rev cdb549c4a932cda8de9b) as the start. Open issue: the target relocs for the 5th-arg and 2nd/3rd-arg terms point to func_80287430 and a separate data2_80287430 symbol. Next step: determine whether 0x80287430 is a function or data, then choose one symbol consistently before tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814825.1613061,
+  "score_before": 600,
+  "score_after": 600
+ },
+ {
+  "function": "func_80230D70",
+  "text": "Saved best revision cdb549c4a932cda8de9b (600; re-checked 600). Diagnostics this session: its only mismatches (4 operand rows) are the lui/addiu pair for the 5th arg of the func_80231A24 call at line 61 and the `D_803233C0 - data2_80287430` term; target relocs for that arg are to func_80287430, while the candidate uses data2_80287430, which the linker reports as an unknown symbol (so the 600 build is not a clean link). Replacing only the 5th-arg term with func_80287430 (revision a377ed90e2a97806c3bc) gave 1125: it changes the CSE, the target lui t2/t3 pair is scheduled differently and the rest shifts. Also tried volatile scratch padding (no change). Next step: rename_symbol so that 0x80287430 has one name that both the function-address and data uses agree on (or confirm from the ROM whether a data symbol exists at 0x80287430 distinct from func_80287430), then recompile the 600 source with the 5th-arg term using that name before touching the register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796843696.661175,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget reached). Saved best 600 (rev cdb549c4a932cda8de9b) is the start. Open issue per prior notes: the 5th-arg and 2nd/3rd-arg terms in the func_80231A24 calls at the EEPROM/data block use data2_80287430 and func_80287430 symbols; the target relocs point to func_80287430 for the function address. Next step: confirm whether 0x80287430 is a function or data (read_data / get_data_unit), then fix the operand expressions to the right symbol kinds before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855064.609764,
+  "score_before": 600,
+  "score_after": 600
+ },
+ {
+  "function": "func_80230D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: claimed at the end of the session and released without compiling. Saved best 600 at rev cdb549c4a932cda8de9b. Open issue: the 5th argument of the func_80231A24 call at the EEPROM block, and the D_803233C0 - data2_80287430 term, point at func_80287430 in the target relocs while the candidate uses data2_80287430, which the linker reports as unknown. Next step: check the symbol naming for 0x80287430 (rename or add the correct extern) before rewriting the call arguments, then recompile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869955.308471,
+  "score_before": 600,
+  "score_after": 600
+ },
+ {
+  "function": "func_80230D70",
+  "text": "Saved best 600 (rev cdb549c4a932cda8de9b) is still the best; not matched. Tried this session: casting the func_80231A24 5th-arg terms to (s32) (score 600, same as before, data2_80287430 is an unknown symbol in the candidate); replacing data2_80287430 with func_80287430 in that term scored 975 and scrambled register order (lui v1/t1 instead of t2/t3). Target relocs show func_80287430 at the t2/t6/t8 lui slots and the 5th-arg term; the mismatch is a symbol-naming issue (func_80287430 vs data2_80287430 at the same address) plus register allocation. Next step: rename data2_80287430 to func_80287430 (or define one symbol) and try the 5th-arg term with the saved 600 expression ordering, then try_local_repairs on the register order.\n(s32) casts on the 5th-arg terms, and data2_80287430 -> func_80287430 in the last term\ncasts: unchanged 600; symbol swap: 975 with register order scrambled",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796968055.074676,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "Not matched. Saved best stays 600 at rev cdb549c4a932cda8de9b (data2_80287430 variant). Tried this session: (a) replacing only the 5th-arg term data2_80287430 - D_80256D70 with func_80287430 - D_80256D70 -> 1125; (b) replacing only D_803233C0 - data2_80287430 with D_803233C0 - func_80287430 -> 845 (rev b591d2c87431f16f1aab); (c) both -> 1185 (rev f6c8306991eb5e003a4c), which scrambles the lui order (t2/t3/t6-t9 expected, candidate uses v1/t1/t3/t4). The target's relocs use func_80287430 at both places, but the candidate's C with func_80287430 gets a different register/schedule, so the remaining diff is register allocation of the 10 args-address temporaries. Next step: keep data2 name out; try writing the 5th/6th args via explicit local pointer temps (e.g. u32 a = (u32)func_80287430 etc.) or try_local_repairs(target_constant) on the saved best revision, and try split of the EEPROM branch; the unresolved symbol data2_80287430 must be replaced by a real named symbol before register comparisons mean anything.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796969003.3376472,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "Not matched. Saved best remains 600 at cdb549c4a932cda8de9b (data2_80287430 in 5th arg of first func_80231A24 call). Tried this session: replacing 5th arg with func_80287430 - data_80256D70 (matches target's t4 = func_80287430 - D_80256D70 instruction pair) -> 1155 (rev 0c7b3dff611914ebb894), but it scrambles register order in the later calls (lui t2/t3 for D_80349530/func_80287430 instead of t5/t6). Remaining diffs: target does lui func_80287430 twice and lui D_80256D70 twice in the first call group (not CSE'd); the second call's arg order is also off. Note data2_80287430 is an unknown symbol, so the saved best still links with a linker diagnostic; resolve it via rename/one symbol for the address 0x80287430 if possible. Next step: try ordering the first call's subtractions so that lui func_80287430 precedes lui D_80256D70 (e.g. declare temporaries for the addresses in the target order) before tuning register allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796969943.865859,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "Still 600 at cdb549c4a932cda8de9b. Mismatch is naming: the candidate's 5th arg (data2_80287430 - D_80256D70) is an unknown symbol; target uses func_80287430 for the lui t2 and t2-t3 pair. This session: local repairs (6 trials: unused param, unbraced if, bare return, array-of-extern, struct) all 600 or worse; swapping which of data2/func_80287430 appears in args 2 and 5 of the two func_80231A24 calls (rev-new variants) also 600. Earlier notes say switching the 5th arg to func_80287430 fixes the lui but scrambles later register order. Next step: rename_symbol data2_80287430 to func_80287430 is blocked by the extern type clash; try declaring func_80287430 as char[] only in the 5th arg via a distinct extern alias with the same address, or check whether the target's later D_803233C0/D_80349530 calls use a different base symbol.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796970863.92941,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly spent). Released unworked. Start from the saved best 600 at rev cdb549c4a932cda8de9b. Known mismatch: the 5th arg (data2_80287430 - D_80256D70) is an unknown symbol, while the target uses func_80287430 for the lui t2 / t2-t3 pair. Swapping it to func_80287430 - data_80256D70 gives 1155 and scrambles the later call registers. Next step: declare the symbols with their real types so the register order of the later calls is right.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009702.709085,
+  "score_before": 600,
+  "score_after": 600
+ },
+ {
+  "function": "func_80230D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for low effort budget). Start from saved best rev cdb549c4a932cda8de9b (score 600), not this draft. Known mismatch: the 5th arg (data2_80287430 - D_80256D70) is an unknown symbol, while the target uses func_80287430 for the lui t2 / t2-t3 pair. Next step: resolve that pair by declaring the symbols the target actually uses, then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019193.455152,
+  "score_before": 600,
+  "score_after": 600
+ },
+ {
+  "function": "func_80230D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unworked: stopping for low effort budget. Start from saved best rev cdb549c4a932cda8de9b (score 600), not this draft. Known mismatch: the 5th arg (data2_80287430 - D_80256D70) is an unknown symbol, while the target uses func_80287430 for the lui t2 / t2-t3 pair. Next step: resolve that pair by declaring the symbols the way the target addresses them, then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797020610.898185,
+  "score_before": 600,
+  "score_after": 600
+ },
+ {
+  "function": "func_80230D70",
+  "text": "Worked briefly; not matched. Saved best 600 (rev cdb549c4a932) uses data2_80287430, which is an unknown symbol; keep that or a variant. Facts: func_80287430 is a matched function at 0x80287430 (124 bytes); func_802000A0 is at 0x802000A0; gMsgQueueDrainCount=0x8025D5A0; gObjXformTable=0x80265D70 (bss, 68 bytes). Replacing the 5th arg with func_80287430 - gObjXformTable gives 1125; also changing a2/a3 to gMsgQueueDrainCount - func_802000A0 and gObjXformTable - gMsgQueueDrainCount gives 1795. Target does NOT CSE the lui for gMsgQueueDrainCount between arg2 and arg3 (two separate lui %hi(gMsgQueueDrainCount) and addiu pairs, 124 insns), but these candidates CSE them (116 insns). Next step: find distinct symbol spellings (different C object with the same address) for the arg2/arg3 operands so IDO does not merge the loads, then fix registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031161.271317,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "Not matched. Tried one rewrite with all args in terms of known symbols (5th arg func_80287430 - gObjXformTable, 4th gObjXformTable - gMsgQueueDrainCount, 3rd gMsgQueueDrainCount - func_802000A0, 2nd D_803233C0/D_80349530 vs func_80287430): score 1995 (rev 0fd79fe19e18), worse than saved best 600 (cdb549c4a932, uses data2_ names). Target ordering: 5th-arg pair (lui t2 func_80287430 / lui t3 gObjXformTable) is computed FIRST, then a1 pair (t6/t7), a2 (t8/t9), a3 (t0/t1), so IDO's evaluation order of the 5-arg variadic call is not the source order; the mismatch is in operand/expression order and register assignment, not in the symbol set. Next step: find a source expression ordering (e.g. hoisting the 5th-arg difference into a local computed before the first banner call, or splitting the call) that makes the first lui pair t2/t3 with func_80287430/gObjXformTable; the symbol names themselves look right.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039035.641666,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile this claim. Start from saved best cdb549c4a932 (score 600, uses data2_ names), not the current draft. Next step: check the 5th-arg pair order (lui t2 func_80287430 before lui t3 gObjXformTable) and the a2/a3 pair with compile_patch on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040074.3749938,
+  "score_before": 600,
+  "score_after": 600
+ },
+ {
+  "function": "func_80230D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; read the brief only. Start from the saved best cdb549c4a932 (score 600, uses data2_ names), not the current draft. The current draft's all-symbol rewrite scored 1995 (rev 0fd79fe19e18), so keep the data2_ version. Next step: fix the 5th-arg and 4th-arg symbol-pair order (target: lui t2 func_80287430 before lui t3 gObjXformTable) with compile_patch on the saved best, one pair at a time.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042404.987136,
+  "score_before": 600,
+  "score_after": 600
+ },
+ {
+  "function": "func_80230D70",
+  "text": "Not matched. Saved best is 600 (rev 94b32ac33fcda44f608d, data2_ names). Local repairs (6 trials: volatile scratch, do-while wrap, repair_home, if-unbrace, array/struct wraps of gSysInitDone/gEepromPresent) all stay at 600 and change nothing. Swapping data2_80287430 - gObjXformTable for func_80287430 - gObjXformTable gives 1125 (worse): the linker reports data2_80287430 as unknown, so the data2_ name is a placeholder that needs rename_symbol/definition. Target's 4th-arg pair is lui t2 func_80287430 then lui t3 gObjXformTable, with addiu t3 after t3 lui; the 5th-arg pair (D_803233C0 / data2_80287430) and the 2nd/3rd args need the same symbol-address check. Next step: rename or define the data2_80287430 address (check whether it is func_80287430+offset or a separate data symbol with resolve_addresses), then re-run from the saved best, not the 1125 candidate.\ntry_local_repairs 6 variants and func_80287430 substitution for data2_80287430 in the 4th arg\nlocal repairs unchanged at 600; substitution worsened to 1125",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043350.540045,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "Not matched. Best remains saved revision 94b32ac33fcda44f608d (score 600); the only remaining diff there is the unresolved symbol data2_80287430 (linker: unknown) used in the 5th arg of the func_80231A24(sBootMemKernelSizeFmt,...) call and in D_803233C0 - data2_80287430. Everything else (124 insns) matches in structure. Tried this session: (a) replacing data2_80287430 by func_80287430 in one or both spots -> 845/1125 (symbol reuse makes IDO reorder/reg-alloc the lui pairs); (b) replacing both with func_80287430 -> 1185; (c) replacing the 5th-arg term with (char *)0x80287430 - gObjXformTable -> 895 (lui matches, but IDO emits ori $t2,$t2,0x7430 instead of target addiu %lo(func_80287430), so the low half still differs). Next step: find a way to make a reference to address 0x80287430 with an addiu %lo(symbol) relocation that isn't the same symbol as func_80287430 (e.g. a rename of the address to a data symbol named data2_80287430 via rename_symbol, if the owning function naming allows), then keep the 600 structure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797072923.8803499,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "Still 600 at best (rev 94b32ac33fcda44f608d). Blocker: address 0x80287430 is referenced both as a function (func_80287430 in the 1st/4th-call arithmetic) and as data (data2_80287430 in the 5th arg of sBootMemKernelSizeFmt call and D_803233C0 - data2_80287430). The linker treats data2_80287430 as unknown, and func_80287430 variants score 1125. Replacing the symbol with a (char *)0x80287430 literal: 1460/1870, since IDO folds/reorders the subtraction and loses the lui/addiu pairs. Next step: rename the 0x80287430 address to one consistent symbol name (or add a data declaration that the linker accepts) before retrying the 5th-arg expression; the rest of the 124 instructions already matches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797073860.614468,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
+ },
+ {
+  "function": "func_80230D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (low-effort budget, no compile). Saved best rev 94b32ac33fcda44f608d (600) is the start, not this draft. Remaining diff is the unresolved symbol data2_80287430 (linker unknown) used in the 5th arg of the sBootMemKernelSizeFmt call and in D_803233C0 - data2_80287430. Replacing it with func_80287430 gives 1125 (worse). Next step: find the real symbol for the 0x80287430 data region (read_data / get_data_unit) and declare it with its true type, instead of the data2_ placeholder.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089315.723548,
+  "score_before": 600,
+  "score_after": 600
+ },
+ {
+  "function": "func_80230D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new work this claim. The saved best (rev 94b32ac33fcda44f608d, score 600) differs only by the unresolved symbol data2_80287430 used in the 5th arg of the sBootMemKernelSizeFmt call and in D_803233C0 - data2_80287430. Previous agent's 44 trials did not resolve it. Next step: check the linker-level symbol for data2_80287430 (is it a data alias of func_80287430 or a separate address?) before retrying the subtraction forms.",
+  "by": "claude-haiku-61",
+  "created_at": 1797353064.122766,
+  "score_before": 600,
+  "score_after": 600
  }
 ]

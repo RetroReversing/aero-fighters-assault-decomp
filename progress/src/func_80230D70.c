@@ -58,8 +58,8 @@ s32 func_80230D70(s32 arg0)
   func_80231A24(sBootBannerRights);
   func_80231A24(sBootBannerKernelVersionFmt, 0x14);
   func_80231A24(sBootBannerSeparatorBottom);
-  func_80231A24(sBootMemKernelSizeFmt, func_80287430 - func_802000A0, data_8024E5A0 - data_802000A0, data_80256D70 - gMsgQueueDrainCount, data2_80287430 - gObjXformTable);
-  func_80231A24(sBootMemAppSizeFmt, D_80349530 - func_80287430, D_803233C0 - data2_80287430);
+  func_80231A24(sBootMemKernelSizeFmt, func_80287430 - func_802000A0, data_8024E5A0 - data_802000A0, data_80256D70 - gMsgQueueDrainCount, data_80287430 - gObjXformTable);
+  func_80231A24(sBootMemAppSizeFmt, D_80349530 - func_80287430, D_803233C0 - data_80287430);
   func_80231A24(sBootMemFilesysFmt, D_66C970 - D_119530, D_119530, D_66C970);
   osViSetSpecialFeatures(0x40);
   gControllerConnectedMask = 0;
