@@ -7207,14 +7207,6 @@
   "score_after": 2803
  },
  {
-  "function": "func_80208260",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget reached). The candidate is an m2c draft with undefined externs (D_8024E6F0, D_8024E700, D_8024E704, D_8025C320) and dummy-label clutter. Next step: rewrite by hand from the assembly, declaring the externs with real types (char arrays or s32), removing the `do {} while(0)` and dummy_label lines, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796614487.336403,
-  "score_before": 650,
-  "score_after": 650
- },
- {
   "function": "__osPfsGetStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget reached). Candidate is an m2c draft; needs `extern s32 D_80283970` declared as the real type used by __osSiRawStartDma (the error is that the symbol is undefined in the compile harness, so declare it as a char array or s32 in the source). Next step: check the twin with find_similar, then compile the draft with the extern fixed and the do/while(0) removed.",
   "by": "api-claude-haiku-5-5-20",
@@ -17249,15 +17241,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a86cb1cdbd36e33b8dabd41705207c698b4157e3114776e370ea2a0ee1df02e4"
  },
  {
-  "function": "func_80208260",
-  "text": "Clean C (no m2c clutter) gets 1633; best clean is 1617 (rev 84bda2d281199240f754 with an unused `u32 pad[8]` that shifts sp4C to 0x4C). Target frame is 0x50: s0 saved at 0x20, ra at 0x24, sp28 at 0x28, sp2C at 0x2C, sp4C at 0x4C, outgoing 0x10-0x17, args a1/a2 homed at 0x54/0x58. IDO instead keeps the pointer in $v1 with a spill and a 0x30 frame; the `s0 = arg3` move and s0 register never materialize. Tried: declaration reorder (same), `s32 *` pointer type (not run cleanly), pad array (frame grows). Next step: make the pointer live across calls in $s0 (e.g. use arg3 directly with `arg3 = &sp4C` in the NULL branch, and keep sp4C as a plain local declared last) and find the padding that puts the frame at 0x50.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689525.963347,
-  "score_before": 1638,
-  "score_after": 1617,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
- },
- {
   "function": "__osPfsGetStatus",
   "text": "Clean C reaches 884 (rev 4e16d85556af6588a95d): decls `s32 sp24[4]; s32 sp3C; s32 sp38; char sp37;` and `func_8023D6E4(&sp37, sp24)`; all control flow matches (v1=sp24+arg1*4, a0=v0&1, early returns 2/1/4/sp3C). Remaining diff is the frame: target frame 0x40 (ra at 0x14, arg homes 0x40/0x44, sp24 at 0x24, sp38 0x38, sp3C 0x3C, sp37 0x37), but IDO builds 0x50 with locals shifted up by 0x10. Declaring sp24 as [5] or reordering scalars made it worse (1026-1028). Next step: find why the frame is 0x50 (the 0x10 extra may be an outgoing-arg reservation from a 4-arg call or from the s32 sp24 array size); try `s32 sp24[5]` with `char sp37` folded in (sp37 = last byte of sp24[4]) or a single struct local for sp24/sp37/sp38/sp3C.",
   "by": "api-claude-haiku-5-5-20",
@@ -24344,14 +24327,6 @@
   "created_at": 1796780833.849834,
   "score_before": 395,
   "score_after": 395
- },
- {
-  "function": "func_80208260",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 1617 (rev 84bda2d281199240f754, uses an unused pad to shift sp4C to 0x4C) per the prior handoff. Next step: rewrite the saved best as clean C without the do/while and dummy_label clutter, keep the frame at 0x50, then compare the stack homes of sp4C/sp2C/sp28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780842.267571,
-  "score_before": 650,
-  "score_after": 650
  },
  {
   "function": "__osPfsGetStatus",
@@ -31570,14 +31545,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
  },
  {
-  "function": "func_80208260",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. No compile run on this claim. Saved best 1617 (rev 84bda2d281199240f754) stands per prior handoff. Next step: rewrite the saved best as clean C without do/while and dummy_label clutter, keep frame 0x50, then compare sp4C/sp2C/sp28 homes against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806511.247164,
-  "score_before": 650,
-  "score_after": 650
- },
- {
   "function": "__osPfsGetStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity nearly used. No compile run on this claim. Saved best 839 (rev e06e313afbc7dbc4a8e6); clean base 884 (rev 4e16d85556af6588a95d). Remaining diff is the frame: target 0x40, ours 0x50. Next step: from the clean base, declare sp24 as s32 sp24[4] (not [16]) and reorder locals so sp24 sits at 0x24.",
   "by": "api-claude-haiku-5-5-20",
@@ -31913,14 +31880,6 @@
   "created_at": 1796807400.4335098,
   "score_before": 882,
   "score_after": 882
- },
- {
-  "function": "func_80208260",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best 1617 (rev 84bda2d281199240f754) stands; the current candidate shown is messy (do/while and dummy_label clutter). Next step: from 84bda2d281199240f754, rewrite as clean C without do/while/dummy_label, keep frame 0x50, then compare sp4C/sp2C/sp28 stack homes against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807417.965075,
-  "score_before": 650,
-  "score_after": 650
  },
  {
   "function": "__osPfsGetStatus",
@@ -38541,14 +38500,6 @@
   "score_after": 395
  },
  {
-  "function": "func_80208260",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The candidate shown is messy (do/while(0), dummy_label, unused __repair_ locals) and its score is poor; saved best 1617 at rev 84bda2d281199240f754 per prior handoff is the better starting point. Next step: from 84bda2d281199240f754, rewrite as clean C without do/while/dummy_label, keep frame 0x50, then compare the sp4C/sp2C/sp28 stack homes against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828733.408797,
-  "score_before": 650,
-  "score_after": 650
- },
- {
   "function": "__osPfsGetStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Use saved best 839 at rev e06e313afbc7dbc4a8e6, or clean base 884 at rev 4e16d85556af6588a95d. Remaining diff is the frame size: target 0x40, ours 0x50. Next step: from rev 4e16d85556af6588a95d, declare sp24 as s32 sp24[4] (not [16]) and reorder locals so sp24 sits at 0x24.",
   "by": "api-claude-haiku-5-5-20",
@@ -40654,14 +40605,6 @@
   "score_after": 395
  },
  {
-  "function": "func_80208260",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for budget. Saved best 1617 at rev 84bda2d281199240f754 is the better start. The current candidate is messy (do/while(0), dummy_label, unused __repair_ locals). Next step: from 84bda2d281199240f754, rewrite as clean C without do/while/dummy_label, keep the 0x50 frame, then compare the sp4C/sp2C/sp28 stack homes against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835314.188797,
-  "score_before": 650,
-  "score_after": 650
- },
- {
   "function": "__osPfsGetStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for budget. Saved best 839 at rev e06e313afbc7dbc4a8e6; clean base 884 at rev 4e16d85556af6588a95d. Remaining diff is the frame: target 0x40, ours 0x50. Next step: from rev 4e16d85556af6588a95d, shrink sp24 to s32 sp24[4] (or otherwise reduce the array) so the frame becomes 0x40 with sp24 at 0x24.",
   "by": "api-claude-haiku-5-5-20",
@@ -42467,14 +42410,6 @@
   "score_before": 395,
   "score_after": 395,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a86cb1cdbd36e33b8dabd41705207c698b4157e3114776e370ea2a0ee1df02e4"
- },
- {
-  "function": "func_80208260",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The current candidate is messy (do/while(0), dummy_label, unused __repair_ locals) and scores poorly; saved best 1617 at rev 84bda2d281199240f754 is the better start. Next step: from 84bda2d281199240f754, rewrite as clean C without do/while/dummy_label, keep the 0x50 frame, then compare the sp4C/sp2C/sp28 stack slot offsets against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839861.9508202,
-  "score_before": 650,
-  "score_after": 650
  },
  {
   "function": "__osPfsGetStatus",
@@ -58764,15 +58699,6 @@
   "score_after": 395
  },
  {
-  "function": "func_80208260",
-  "text": "Not matched. Clean rewrite (no do/while, no dummy_label, no repair locals) at rev 851e34a93f937d0c4352 scored 1633 (saved best 650 stands). Mismatch: target frame is 0x50 with s0 saved at 0x20 and ra at 0x24, arg homes at 0x54/0x58, locals sp28/sp2C and sp4C (sp4C is the NULL-fallback slot, target stores 0 at 0x4c and does addiu s0,sp,0x4c). Ours uses frame 0x30 with ra at 0x1c and var_s0 kept in v1, so the frame/extra locals are wrong, not just registers. Next step: add a larger local (e.g. u32 pad[k] or a 0x20-byte local array before sp4C) so the frame becomes 0x50 and var_s0 lives in s0 across the calls; then reorder the NULL-check block so the sp4C store is at 0x4c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796992910.019111,
-  "score_before": 1617,
-  "score_after": 1617,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
- },
- {
   "function": "__osPfsGetStatus",
   "text": "Not matched; saved best 839 (rev e06e313afbc7dbc4a8e6) stands. Tried s32 sp24[4] instead of [16] at rev 58969c1678a64bf33e69: score 839 unchanged, frame still 0x50 (target 0x40), so the extra 0x10 comes from other stack locals (temp/temp2/temp_v0/temp_a0 or the do-while wrappers), not the array. Target: sp24 at 0x24, sp37 char, sp38/sp3C, ra at 0x14, arg0 home at 0x40, arg1 at 0x44. Next step: remove the do{}while(0) wrappers and the int temp/temp2 locals, keeping sp24 as s32[4], and check whether the frame drops to 0x40 with sw a0 at 0x40.",
   "by": "api-claude-haiku-5-5-20",
@@ -59850,15 +59776,6 @@
   "score_after": 395
  },
  {
-  "function": "func_80208260",
-  "text": "Clean rewrite (no do/while/dummy labels) scores 1750; saved best 650 is better. Target frame is 0x50: s0 saved at 0x20, ra at 0x24, arg homes at 0x54/0x58, locals sp28, sp2C, and sp4C (NULL fallback, set to 0 then s0 = sp+0x4c). Our compile uses a 0x30 frame with no s0 spill, so the 0x20 extra bytes suggest a larger local or array declared in the original that the C is missing, or the pointer var being kept in s0 across calls (needs a live-across-call pointer, which our version lacks). Next step: from saved best 650, add an extra local (e.g. a u32 array of 8 words declared before sp4C) only if it is unused-by-code yet stays in frame, or check whether var_s0 must survive the func_80239120/func_802392C0 calls so it lives in $s0; keep the saved-best structure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797001278.693064,
-  "score_before": 1617,
-  "score_after": 1617,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
- },
- {
   "function": "__osPfsGetStatus",
   "text": "Still unmatched. Tried this session: sp24[4] with a flat rewrite (no do-while wrappers, temp2 kept) -> 884 at rev 84e41935de69b1a30f74 (frame 0x50 vs target 0x40, arg homes at 0x40/0x44 in target). Variants sp24[2] and sp24[3] -> 1028 (worse); reordering sp37/sp3C/sp38 and dropping temp2 -> 879 (best this session, rev f238fbb1905b012b6d43). The 0x10 frame excess persists regardless of sp24 size, so it comes from other locals or the spill set. Saved best 839 (rev e06e313afbc7dbc4a8e6) still stands. Next step: from f238fbb1905b012b6d43, try removing temp_a0 and temp_v0 as separate locals (use single s32 temp for the and-result) to shrink the spill set toward a 0x40 frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -60226,14 +60143,6 @@
   "created_at": 1797006781.874323,
   "score_before": 395,
   "score_after": 395
- },
- {
-  "function": "func_80208260",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; claim released unchanged. Saved best 650 (historical) stays; the saved draft is cluttered with do/while(0) and dummy labels, so start from a clean rewrite. Target frame 0x50: s0 saved at 0x20, ra at 0x24, arg homes at 0x54/0x58, locals sp28, sp2C, sp4C (NULL-fallback slot: sw $zero,0x4c and addiu s0,sp,0x4c). Next step: write clean C with `u32 sp4C` used only as the NULL fallback target, keep s0 as the output pointer, and check the frame size against 0x50.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797006794.315804,
-  "score_before": 650,
-  "score_after": 650
  },
  {
   "function": "__osPfsGetStatus",
@@ -62841,14 +62750,6 @@
   "created_at": 1797015018.9595551,
   "score_before": 395,
   "score_after": 395
- },
- {
-  "function": "func_80208260",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Saved draft is cluttered with do/while(0) and dummy labels; the frame is 0x50 with s0 spilled at 0x20 and a NULL-fallback slot at sp+0x4c. Next step: rewrite cleanly, using a local array or struct for the 0x4c slot so s0 = sp+0x4c is taken only when arg3 is NULL, and check the frame size with one compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797015029.495509,
-  "score_before": 650,
-  "score_after": 650
  },
  {
   "function": "__osPfsGetStatus",
@@ -65719,15 +65620,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a86cb1cdbd36e33b8dabd41705207c698b4157e3114776e370ea2a0ee1df02e4"
  },
  {
-  "function": "func_80208260",
-  "text": "Not matched. Saved best 650 (historical) stays. A clean rewrite (no do/while/dummy labels, sp4C local, var_s0 = arg3 or &sp4C) scored 1633: frame is 0x30 not 0x50, and the sp4C/sp2C/sp28 locals and their spill slots are placed wrong. Target: frame 0x50, s0 saved at 0x20, ra at 0x24, arg homes 0x54/0x58, locals at 0x28/0x2C/0x4C. Next step: keep the saved 650 draft's large frame (it needs a 0x40+ local, e.g. a u8 pad[0x28] or the two-slot layout) and try declaring sp4C after a 0x20-byte array so it lands at 0x4c and s0 = &sp4C is only taken on the NULL path.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797029544.4737122,
-  "score_before": 1617,
-  "score_after": 1617,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
- },
- {
   "function": "func_80201C00",
   "text": "Not matched. Saved best 55 (rev 93a3c7a6c108f7d43b43) stands. This session: declaring `s32 n;` before `s32 idx;` with `n = gNumEmitters;` as a separate statement scored 58 (frame becomes 0x28 vs target 0x20, gNumEmitters register still v1 not v0). Keep the saved form. Next step: from the saved 55 source, keep the frame at 0x20 (remove one of the fault_assert string-pointer temporaries or fold the (s32*) casts) and then attack the v0/v1 swap for n and idx.",
   "by": "api-claude-haiku-5-5-20",
@@ -67923,14 +67815,6 @@
   "score_after": 395
  },
  {
-  "function": "func_80208260",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved draft (650) is cluttered with do/while(0) and dummy labels; saved best 1633 from the clean rewrite is worse. Target frame 0x50, s0 spilled at 0x20, ra at 0x24, arg homes 0x54/0x58, locals at 0x28/0x2C/0x4C. Next step: keep the big frame by adding a 0x40-byte local array (not a scalar) so IDO reserves the frame, then take s0 = (u32 *)(sp+0x4c) only when arg3 is NULL.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035079.171021,
-  "score_before": 650,
-  "score_after": 650
- },
- {
   "function": "func_80201C00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 55 (93a3c7a6c108f7d43b43) kept. Residual is register allocation: target holds gNumEmitters in v0 and idx in v1, ours in v1/a3. Next step: from the saved 55 source, declare idx before n and load gNumEmitters inline in the first comparison, so the compare register lands in v0.",
   "by": "api-claude-haiku-5-5-20",
@@ -68309,14 +68193,6 @@
   "created_at": 1797036280.085593,
   "score_before": 395,
   "score_after": 395
- },
- {
-  "function": "func_80208260",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Saved draft 650 is cluttered; clean rewrite 1633 has frame 0x30 instead of 0x50. Next step: keep the saved draft's large frame by adding a 0x40-byte local array, then place sp4C/sp2C/sp28 so spill slots match target (s0 at 0x20, ra at 0x24, locals at 0x28/0x2C/0x4C).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036288.63679,
-  "score_before": 650,
-  "score_after": 650
  },
  {
   "function": "func_80201C00",
@@ -72478,15 +72354,6 @@
   "score_before": 395,
   "score_after": 395,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a86cb1cdbd36e33b8dabd41705207c698b4157e3114776e370ea2a0ee1df02e4"
- },
- {
-  "function": "func_80208260",
-  "text": "Clean rewrite (rev 2e2abbd... score 1573) with var_s0 pointer + sp4C/sp2C/sp28 locals. Frame was 0x30; adding 4 unused s32 pads gives 0x40, 8 pads gives 0x50 (score 1557) but the layout is still wrong: target has s0 saved at 0x20, ra at 0x24, arg homes 0x54/0x58, locals sp28/sp2C/sp4C; ours keeps var_s0 in v1 spilled to 0x40($sp) instead of callee-saved $s0, and stores arg0 at 0x50. Saved best 650 (rev 9a6715abcee1a40a1aa3) is cluttered with do/while(0) and dummy labels. Target code: move $s0,$a3 happens BEFORE the bnez; then if null sw zero,0x4c; addiu s0,sp,0x4c. Next step: get the pointer into $s0 (callee-saved) by making var_s0 live across the func_80208230 call with the initial assignment before the NULL test; and find a padding that puts arg0 home unused (target does not store $a0) \u2014 maybe drop arg0 by making the first param unused via a different signature.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075496.309845,
-  "score_before": 1617,
-  "score_after": 1557,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
  },
  {
   "function": "__osPfsGetStatus",
@@ -101398,5 +101265,183 @@
   "created_at": 1797410876.512162,
   "score_before": 172,
   "score_after": 2
+ },
+ {
+  "function": "func_80208260",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget reached). The candidate is an m2c draft with undefined externs (D_8024E6F0, D_8024E700, D_8024E704, D_8025C320) and dummy-label clutter. Next step: rewrite by hand from the assembly, declaring the externs with real types (char arrays or s32), removing the `do {} while(0)` and dummy_label lines, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796614487.336403,
+  "score_before": 650,
+  "score_after": 650
+ },
+ {
+  "function": "func_80208260",
+  "text": "Clean C (no m2c clutter) gets 1633; best clean is 1617 (rev 84bda2d281199240f754 with an unused `u32 pad[8]` that shifts sp4C to 0x4C). Target frame is 0x50: s0 saved at 0x20, ra at 0x24, sp28 at 0x28, sp2C at 0x2C, sp4C at 0x4C, outgoing 0x10-0x17, args a1/a2 homed at 0x54/0x58. IDO instead keeps the pointer in $v1 with a spill and a 0x30 frame; the `s0 = arg3` move and s0 register never materialize. Tried: declaration reorder (same), `s32 *` pointer type (not run cleanly), pad array (frame grows). Next step: make the pointer live across calls in $s0 (e.g. use arg3 directly with `arg3 = &sp4C` in the NULL branch, and keep sp4C as a plain local declared last) and find the padding that puts the frame at 0x50.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689525.963347,
+  "score_before": 1638,
+  "score_after": 1617,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
+ },
+ {
+  "function": "func_80208260",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 1617 (rev 84bda2d281199240f754, uses an unused pad to shift sp4C to 0x4C) per the prior handoff. Next step: rewrite the saved best as clean C without the do/while and dummy_label clutter, keep the frame at 0x50, then compare the stack homes of sp4C/sp2C/sp28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780842.267571,
+  "score_before": 650,
+  "score_after": 650
+ },
+ {
+  "function": "func_80208260",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. No compile run on this claim. Saved best 1617 (rev 84bda2d281199240f754) stands per prior handoff. Next step: rewrite the saved best as clean C without do/while and dummy_label clutter, keep frame 0x50, then compare sp4C/sp2C/sp28 homes against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806511.247164,
+  "score_before": 650,
+  "score_after": 650
+ },
+ {
+  "function": "func_80208260",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best 1617 (rev 84bda2d281199240f754) stands; the current candidate shown is messy (do/while and dummy_label clutter). Next step: from 84bda2d281199240f754, rewrite as clean C without do/while/dummy_label, keep frame 0x50, then compare sp4C/sp2C/sp28 stack homes against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807417.965075,
+  "score_before": 650,
+  "score_after": 650
+ },
+ {
+  "function": "func_80208260",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The candidate shown is messy (do/while(0), dummy_label, unused __repair_ locals) and its score is poor; saved best 1617 at rev 84bda2d281199240f754 per prior handoff is the better starting point. Next step: from 84bda2d281199240f754, rewrite as clean C without do/while/dummy_label, keep frame 0x50, then compare the sp4C/sp2C/sp28 stack homes against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828733.408797,
+  "score_before": 650,
+  "score_after": 650
+ },
+ {
+  "function": "func_80208260",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for budget. Saved best 1617 at rev 84bda2d281199240f754 is the better start. The current candidate is messy (do/while(0), dummy_label, unused __repair_ locals). Next step: from 84bda2d281199240f754, rewrite as clean C without do/while/dummy_label, keep the 0x50 frame, then compare the sp4C/sp2C/sp28 stack homes against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835314.188797,
+  "score_before": 650,
+  "score_after": 650
+ },
+ {
+  "function": "func_80208260",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The current candidate is messy (do/while(0), dummy_label, unused __repair_ locals) and scores poorly; saved best 1617 at rev 84bda2d281199240f754 is the better start. Next step: from 84bda2d281199240f754, rewrite as clean C without do/while/dummy_label, keep the 0x50 frame, then compare the sp4C/sp2C/sp28 stack slot offsets against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839861.9508202,
+  "score_before": 650,
+  "score_after": 650
+ },
+ {
+  "function": "func_80208260",
+  "text": "Not matched. Clean rewrite (no do/while, no dummy_label, no repair locals) at rev 851e34a93f937d0c4352 scored 1633 (saved best 650 stands). Mismatch: target frame is 0x50 with s0 saved at 0x20 and ra at 0x24, arg homes at 0x54/0x58, locals sp28/sp2C and sp4C (sp4C is the NULL-fallback slot, target stores 0 at 0x4c and does addiu s0,sp,0x4c). Ours uses frame 0x30 with ra at 0x1c and var_s0 kept in v1, so the frame/extra locals are wrong, not just registers. Next step: add a larger local (e.g. u32 pad[k] or a 0x20-byte local array before sp4C) so the frame becomes 0x50 and var_s0 lives in s0 across the calls; then reorder the NULL-check block so the sp4C store is at 0x4c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796992910.019111,
+  "score_before": 1617,
+  "score_after": 1617,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
+ },
+ {
+  "function": "func_80208260",
+  "text": "Clean rewrite (no do/while/dummy labels) scores 1750; saved best 650 is better. Target frame is 0x50: s0 saved at 0x20, ra at 0x24, arg homes at 0x54/0x58, locals sp28, sp2C, and sp4C (NULL fallback, set to 0 then s0 = sp+0x4c). Our compile uses a 0x30 frame with no s0 spill, so the 0x20 extra bytes suggest a larger local or array declared in the original that the C is missing, or the pointer var being kept in s0 across calls (needs a live-across-call pointer, which our version lacks). Next step: from saved best 650, add an extra local (e.g. a u32 array of 8 words declared before sp4C) only if it is unused-by-code yet stays in frame, or check whether var_s0 must survive the func_80239120/func_802392C0 calls so it lives in $s0; keep the saved-best structure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797001278.693064,
+  "score_before": 1617,
+  "score_after": 1617,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
+ },
+ {
+  "function": "func_80208260",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; claim released unchanged. Saved best 650 (historical) stays; the saved draft is cluttered with do/while(0) and dummy labels, so start from a clean rewrite. Target frame 0x50: s0 saved at 0x20, ra at 0x24, arg homes at 0x54/0x58, locals sp28, sp2C, sp4C (NULL-fallback slot: sw $zero,0x4c and addiu s0,sp,0x4c). Next step: write clean C with `u32 sp4C` used only as the NULL fallback target, keep s0 as the output pointer, and check the frame size against 0x50.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797006794.315804,
+  "score_before": 650,
+  "score_after": 650
+ },
+ {
+  "function": "func_80208260",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Saved draft is cluttered with do/while(0) and dummy labels; the frame is 0x50 with s0 spilled at 0x20 and a NULL-fallback slot at sp+0x4c. Next step: rewrite cleanly, using a local array or struct for the 0x4c slot so s0 = sp+0x4c is taken only when arg3 is NULL, and check the frame size with one compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015029.495509,
+  "score_before": 650,
+  "score_after": 650
+ },
+ {
+  "function": "func_80208260",
+  "text": "Not matched. Saved best 650 (historical) stays. A clean rewrite (no do/while/dummy labels, sp4C local, var_s0 = arg3 or &sp4C) scored 1633: frame is 0x30 not 0x50, and the sp4C/sp2C/sp28 locals and their spill slots are placed wrong. Target: frame 0x50, s0 saved at 0x20, ra at 0x24, arg homes 0x54/0x58, locals at 0x28/0x2C/0x4C. Next step: keep the saved 650 draft's large frame (it needs a 0x40+ local, e.g. a u8 pad[0x28] or the two-slot layout) and try declaring sp4C after a 0x20-byte array so it lands at 0x4c and s0 = &sp4C is only taken on the NULL path.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797029544.4737122,
+  "score_before": 1617,
+  "score_after": 1617,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
+ },
+ {
+  "function": "func_80208260",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved draft (650) is cluttered with do/while(0) and dummy labels; saved best 1633 from the clean rewrite is worse. Target frame 0x50, s0 spilled at 0x20, ra at 0x24, arg homes 0x54/0x58, locals at 0x28/0x2C/0x4C. Next step: keep the big frame by adding a 0x40-byte local array (not a scalar) so IDO reserves the frame, then take s0 = (u32 *)(sp+0x4c) only when arg3 is NULL.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035079.171021,
+  "score_before": 650,
+  "score_after": 650
+ },
+ {
+  "function": "func_80208260",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Saved draft 650 is cluttered; clean rewrite 1633 has frame 0x30 instead of 0x50. Next step: keep the saved draft's large frame by adding a 0x40-byte local array, then place sp4C/sp2C/sp28 so spill slots match target (s0 at 0x20, ra at 0x24, locals at 0x28/0x2C/0x4C).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036288.63679,
+  "score_before": 650,
+  "score_after": 650
+ },
+ {
+  "function": "func_80208260",
+  "text": "Clean rewrite (rev 2e2abbd... score 1573) with var_s0 pointer + sp4C/sp2C/sp28 locals. Frame was 0x30; adding 4 unused s32 pads gives 0x40, 8 pads gives 0x50 (score 1557) but the layout is still wrong: target has s0 saved at 0x20, ra at 0x24, arg homes 0x54/0x58, locals sp28/sp2C/sp4C; ours keeps var_s0 in v1 spilled to 0x40($sp) instead of callee-saved $s0, and stores arg0 at 0x50. Saved best 650 (rev 9a6715abcee1a40a1aa3) is cluttered with do/while(0) and dummy labels. Target code: move $s0,$a3 happens BEFORE the bnez; then if null sw zero,0x4c; addiu s0,sp,0x4c. Next step: get the pointer into $s0 (callee-saved) by making var_s0 live across the func_80208230 call with the initial assignment before the NULL test; and find a padding that puts arg0 home unused (target does not store $a0) \u2014 maybe drop arg0 by making the first param unused via a different signature.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075496.309845,
+  "score_before": 1617,
+  "score_after": 1557,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
+ },
+ {
+  "function": "func_80208260",
+  "text": "Not matched; releasing after 4 non-improving compiles. Saved best stays 650. This session's variants scored 1842-1987 (all worse). Source semantics confirmed from asm: sp4C=0 is unconditional (sw in bnez delay slot); p = arg3 or &sp4C; if func_80208230()!=0 {*p=0; return;}; osPfsFindFile(gSiSaveBuf,0x1000,gSaveHeaderParams,gSaveFileIdTag,gSaveRecordIds,&sp28); osPfsFileState(gSiSaveBuf,sp28,&sp2C); *p=(arg2<sp2C)?arg2:sp2C; osPfsReadWriteFile(gSiSaveBuf,sp28,0,0,*p,arg1). Only the stack layout differs: target frame 0x50 with s0@0x20, ra@0x24, arg1/arg2 homes @0x54/0x58, sp28@0x28, sp2C@0x2c, sp4C@0x4c. Our compiles always put the saves at the top of the frame and the frame size moves with local size. Tried: s32 pad[8] before locals (frame 0x50 but saves still wrong); pad between sp2C and sp4C (locals reordered); one s32 blk[10] holding sp28/sp2C (frame 0x58). Next step: test whether the target layout needs sp4C declared after a 0x28-byte block, or use compiler_experiments on local ordering; avoid more pad-only tweaks.",
+  "by": "claude-haiku-61",
+  "created_at": 1797190300.518719,
+  "score_before": 1557,
+  "score_after": 1557,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
+ },
+ {
+  "function": "func_80208260",
+  "text": "Not matched. Best candidate rev ec15a6cb484871b3cf31 scores 1850 (saved best 650 from earlier attempts; use get_candidate(base=\"saved_best\") to restore). Confirmed from asm: sp4C=0 is stored unconditionally before the `arg3 != NULL` test (sw in bnez delay slot); p = arg3, or &sp4C if NULL; if func_80208230()!=0 then *p=0 and return; osPfsFindFile(gSiSaveBuf,0x1000,gSaveHeaderParams,gSaveFileIdTag,gSaveRecordIds,&sp28); osPfsFileState(gSiSaveBuf,sp28,&sp2C); *p = (arg2 <u sp2C) ? arg2 : sp2C; osPfsReadWriteFile(gSiSaveBuf,sp28,0,0,*p,arg1). Main mismatch is the frame: target is 0x50 with ra at 0x24, s0 at 0x20, arg1/arg2 homes at 0x54/0x58, and it keeps p in $s0. Candidates spill a0..a2 at the bottom of a 0x30 frame instead. Tried this session: clean rewrite with sp4C/sp28/sp2C locals and p pointer (1850), earlier pad variants (1557-1987). Next step: try declaring the arg0 slot so IDO does not spill it (or keep p as a real callee-saved local across the first call) and check that the frame becomes 0x50 before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797343004.977931,
+  "score_before": 1557,
+  "score_after": 1557,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
+ },
+ {
+  "function": "func_80208260",
+  "text": "Session 6 (claude-haiku-61): no match. Clean rewrite (sp4C=0 unconditional, p = arg3 or &sp4C, the func_80208230 early-out, osPfsFindFile/osPfsFileState/osPfsReadWriteFile) scores 1850, worse than saved best 650. Frame is 0x30 vs target 0x50: target saves $s0 and $ra at 0x20/0x24, stores a1..a3 into caller slots 0x54..0x5c, and keeps p in $s0 across calls; our p sits in a stack temp. Next step: make p live across the calls (e.g. make the pointer a separate u32 *var used after func_80208230) and add a local so the frame reaches 0x50 before tuning registers.\nclean rewrite with unconditional sp4C=0 and p = arg3 or &sp4C\nscore 1850 vs saved 650; frame 0x30 vs target 0x50",
+  "by": "claude-haiku-61",
+  "created_at": 1797368860.25948,
+  "score_before": 1557,
+  "score_after": 1557,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
+ },
+ {
+  "function": "func_80208260",
+  "text": "Near match: score 110 (98%). Saved C is revision dc4fba4bf3c7e3cedd0c (saved best 110). Key structure: `sp4C = 0; if (arg3 == NULL) arg3 = &sp4C;` (arg3 is the s0 register, no p temp), `u32 pad[7]` between the locals (gives the 0x50 frame and the target's addiu s0 / sp+0x28 / sp+0x2c offsets), sp2C and sp28 declared after pad.\n\nRemaining 2 rows: (a) we spill a0 at 0x50($sp) (`sw $a0,0x50`), which the target does not do. The target stores only a1 at 0x54 and a2 at 0x58. (b) As a result `sw $ra` lands one slot earlier than in the target.\n\nTried, none helped: `register u32 *p`; `arg0 = 0;` before sp4C; `void *arg0` as the first parameter (score stays 110); try_local_repairs families 1-6 (124 or worse). The `(void)arg0;` form only gave a compile error when placed after declarations.\n\nNext step: the a0 spill points to the prototype's first parameter. Check get_repair_examples for argument_home_slot on this profile, or try a 64-bit or pair first param, which would shift the home slots. Do not re-tune the locals; they are already correct.",
+  "by": "claude-haiku-61",
+  "created_at": 1797394896.847217,
+  "score_before": 1557,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
+ },
+ {
+  "function": "func_80208260",
+  "text": "Best 110 (98%, revision 68b462c92cd647c08605, unchanged). Only real difference: ours spills unused arg0 at 0x50($sp) (sw $a0,0x50) and places sw $ra,0x24 one slot earlier; target has no a0 spill at all, its prologue is: addiu sp,-0x50; sw s0,0x20; or s0,a3; sw ra,0x24; sw a1,0x54; sw a2,0x58; bnez a3; sw zero,0x4C; (addiu s0,sp,0x4c). Target spills only a1 and a2, so arg0 is not a real used home.\nTried this session: six try_local_repairs variants (950, 124, 124, 1461, 440, 124), all worse; resubmitting the same source did nothing.\nNext step: find a parameter list where the first home is not spilled (e.g. the first declared param is a pair or a void*/unused slot the compiler drops); try argument_home_slot family via get_repair_examples on this profile.",
+  "by": "claude-haiku-61",
+  "created_at": 1797415424.475036,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
  }
 ]
