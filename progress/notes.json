@@ -5124,15 +5124,6 @@
   "score_after": 830
  },
  {
-  "function": "func_802CCAD0",
-  "text": "Not matched. Best 1100 at revision e6786b47dc7cc1bf4d5b. Structure is right: switch(type){case 8: call vtable fn at obj+0xB8 (lh +8 offset added to temp_v1), if ret==0 call func_802CD2D8(arg0,arg0,1) and flag=0; case 9: if func_802FC914(arg0->0x10)==0 same}, flag starts 1, returns flag&0xFF. Remaining diff is register allocation: target copies arg0 into a1 at entry (move a1,a0) and keeps flag in a2; candidate keeps arg0 in a3 and flag in t0. Local-copy arg1 variant did not help; declaring u8 var_a2 = 1 and return var_a2 & 0xFF helped (1295->1100). Tried: s8 flag (1685), return without value (1947), do-while filler (no change). Next step: try a dead-copy form where the entry copy is the first use (e.g. the case-9 branch uses a1 only) or swap the order of the two case bodies.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796606393.9020212,
-  "score_before": 2360,
-  "score_after": 1100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e08cf41015efb5c423589aec6526f4f7c31e1690256859bb183b59c5e38a54e5"
- },
- {
   "function": "func_802C6AE0",
   "text": "Not matched. Best 122 at revision a7ec2a3dcb5b2a010799 (sp24 spilled to the stack, as target stores/reloads &func_80292C9C at 0x24, and the sp24 pointer used in the 2nd and 3rd RunBlockFunc8 call args). Remaining diff: frame size 0x30 vs target 0x28 (ours adds 8 bytes; ra/s0/spill slots otherwise line up). Tried without gain: an extra s32 pad local (124-662), reordering sp24/var_s0 declarations (517-662), sp24 as s32 (517), and the 3rd call with sp24 (same score). Using `s32 *sp24` with no spill gives 522 (no stack slot at all, frame 0x20). Next step: find a declaration that yields exactly one 4-byte spill slot with a 0x28 frame, e.g. remove the arg0 copy into var_s0 (use arg0 directly and assign var_s0 only in the malloc branch), or declare var_s0 as s32 and keep sp24 as a s32 local.",
   "by": "api-claude-haiku-5-5-20",
@@ -16566,15 +16557,6 @@
   "score_after": 700
  },
  {
-  "function": "func_802CCAD0",
-  "text": "Best 140 (96.7%) at revision 63bbd234e0a18adc8021 (duplicate `arg1 = arg0;` after `var_a2 = 1;` gave 1295->140). Remaining diff is pure register allocation: target keeps the flag in $a2 and reuses the same materialised `addiu $a2,$zero,1` as the vtable call's third argument (no second li); candidate puts flag in $a3 and materialises a separate `addiu $a2,1` for the call. Tried without gain: flag as s32 (920), return (u8)var_a2 (335), passing var_a2 as the call's third arg (140), removing the second var_a2=1 in case 9 (140), try_local_repairs families (no applicable). Next step: try writing the case-8 call with the flag declared as a separate local initialised from the literal and passed by value before the flag assignment, or test with compile_and_diff a version where case 8 sets var_a2 only after the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796681490.102593,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e08cf41015efb5c423589aec6526f4f7c31e1690256859bb183b59c5e38a54e5"
- },
- {
   "function": "func_802C78E0",
   "text": "Target: frame 0x18, `lw $v0,0x14(a0)`; `sw -1,0x7168($v0)`; then `addiu t7,a0,0x7FFF; lw t7,0x14CD(t7); beq t7,at,ret; addiu a0,a0,0x7FFF; lw a0,0x14D1(a0); jal func_8021BAE0; sw a1,0x18(sp)` (a1 = arg0 saved across call), reload a1; `addiu at,a1,0x7FFF; sw t8(0xFFFF),0x14D1(at)`. Attempts: (a) local base `s8 *b = arg0+0x7FFF` with b+0x14CD/b+0x14D1 -> 1077 but IDO emits lwl/lwr (alignment unknown) and 0x28 frame; (b) direct arg0+0x94CC/0x94D0 -> 1362, IDO folds to ori 0x8000 + addu. The 0x7FFF bias needs a struct/array-field view (the original probably indexes a large struct field at offset 0x7FFF). Next step: guess_struct on arg0 or a char array field of size 0x7FFF so that `arg0->big.field_14D1` gives addiu 0x7FFF then lw 0x14D1 with no alignment split.",
   "by": "api-claude-haiku-5-5-20",
@@ -23800,14 +23782,6 @@
   "score_after": 700
  },
  {
-  "function": "func_802CCAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Inherited best 140 (revision 63bbd234e0a18adc8021) is pure register allocation: target keeps flag in $a2 and reuses one `addiu $a2,$zero,1` for the vtable call's third argument; candidate uses $a3 and materialises a second li. Next step: from 63bbd234e0a18adc8021, try declaring the flag as u8 before arg1 or reversing the `var_a2 = 1` placement in case 8 so the flag and the call constant share one register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796776250.461809,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "func_802C6AE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Best 122 at revision a7ec2a3dcb5b2a010799; frame is 0x30 vs target 0x28, so one 0x8 spill slot is extra. Next step: declare sp24 as a function-pointer-typed local, or move the `sp24 = &func_80292C9C` store after the first SystemHeap_RunBlockFunc8 call, then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -30587,14 +30561,6 @@
   "score_after": 700
  },
  {
-  "function": "func_802CCAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for capacity. No compile made. Start from saved best (revision 63bbd234e0a18adc8021, score 140). Remaining diff is pure register allocation: target keeps the flag in $a2 and reuses one materialised `addiu $a2,$zero,1` as the vtable call's third argument; candidate uses $a3 and materialises a second li. Next step: from 63bbd234e0a18adc8021, try a flag declared as an s32 local initialised once and used in both the switch arm and the call, or try_local_repairs with temporaries family.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801874.2930748,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "func_802C6AE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for capacity. No compile made. Start from saved best (revision a7ec2a3dcb5b2a010799, score 122): frame 0x30 vs target 0x28, one 0x8 spill slot extra. Next step: move the `sp24 = &func_80292C9C` store after the first SystemHeap_RunBlockFunc8 call, or declare sp24 as a function-pointer-typed local, then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -30850,15 +30816,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6b9f0838ae83f28e7652296bc09b07e9e49740a23afa4cd34c952a086f1002ce"
  },
  {
-  "function": "func_802CCAD0",
-  "text": "Not matched; best stays 140. This session: var_a2 as s32 instead of u8 gives 920 (worse) on the current 94e63e revision. Remaining diff: target keeps the constant 1 for the vtable call's third argument in $a2 (addiu $a2,$zero,1 emitted once) while the candidate uses $a3 and materialises a second li. Next step: try passing a separate local flag (u8/s32) to the vtable call so the call's constant 1 is a distinct temporary, or reorder the switch cases (case 9 first) to change the register chosen for the constant.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802875.240336,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e08cf41015efb5c423589aec6526f4f7c31e1690256859bb183b59c5e38a54e5"
- },
- {
   "function": "func_802C6AE0",
   "text": "Best remains saved revision a7ec2a3dcb5b2a010799 (score 122): frame 0x30 vs target 0x28. Target: sp24 = &func_80292C9C computed before first call (lui/addiu into a3), `sw $a3,0x24($sp)`, reloaded `lw $a3,0x24($sp)` before the second call; only one stack local; s0 at 0x18, ra at 0x1c. Tried this session (all judged, none better): sp24 as void* (522/122 equal), sp24 as s32 with inline (void*) casts (517), inline assignment inside first call (522), spill/stack_padding local repairs (no untried repairs). Current candidate revision 20b88a27fddfb699eaba is worse (522) and should not be inherited. Next step: find where the extra 0x8 of frame comes from in the saved C (e.g. drop the `if` structure to a single early-return pattern, or make the func_80292C9C pointer a local declared after var_s0 and before the if); compile once on a7ec and inspect last_diff for the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -31074,14 +31031,6 @@
   "created_at": 1796803837.3694358,
   "score_before": 630,
   "score_after": 630
- },
- {
-  "function": "func_802CCAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity; no compile). Existing handoff stands: best 140 at rev 63bbd234e0a18adc8021. Next step: pass a separate u8/s32 flag local to the vtable call so the constant 1 is reused in $a2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803843.328943,
-  "score_before": 140,
-  "score_after": 140
  },
  {
   "function": "func_8028FB04",
@@ -38335,14 +38284,6 @@
   "score_after": 842
  },
  {
-  "function": "func_802CCAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for capacity, no compile. Existing handoff stands (best 140 at rev 63bbd234e0a18adc8021). Next step: pass a separate u8 flag local to the vtable call so the constant 1 is shared in $a2 (see prior handoff).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827366.2034402,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "func_802C6AE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for capacity, no compile. Existing handoff stands (best 122 at rev a7ec2a3dcb5b2a010799; frame 0x30 vs target 0x28). Next step: drop the sp24 local and pass &func_80292C9C directly in both calls, or declare sp24 as a function-pointer local.",
   "by": "api-claude-haiku-5-5-20",
@@ -40514,15 +40455,6 @@
   "score_before": 842,
   "score_after": 842,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c9d90bacb2d40a9473d5f6741370cdb1917d781bcb4f812dcc18281b352c341"
- },
- {
-  "function": "func_802CCAD0",
-  "text": "Best still rev 94e63e76ef0e96857e43 (score 140, 96.7%). Remaining diff is register-only: the target keeps var_a2 in $a2 throughout, mine uses $a3 (the vtable call's 3rd arg slot is what the allocator picks). Tried this session: removing the top `var_a2 = 1;` (score 2280), removing the case-8 or case-9 `var_a2 = 1;` (score 140, no change). Next step: keep the flag as a separate s32 local declared after temp_v0_2, or pass the literal 1 through a named constant local, to move the allocation from $a3 to $a2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833821.0893178,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e08cf41015efb5c423589aec6526f4f7c31e1690256859bb183b59c5e38a54e5"
  },
  {
   "function": "func_802C6AE0",
@@ -72701,14 +72633,6 @@
   "score_after": 752
  },
  {
-  "function": "func_802CCAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Best remains rev 94e63e76ef0e96857e43 (score 140). Next step: as the previous handoff says, pass a separate u8 flag local to the vtable call so the constant 1 stays in $a2 instead of $a3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074605.055469,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "func_802C6AE0",
   "text": "Still not matched; saved best 122 (rev a7ec2a3dcb5b2a010799) frame 0x30 vs target 0x28. Tried this session on that rev: sp24 as void* (122, same), s32 sp24 scalar (517), sp24 array s32[1] (compile error), sp24 declared before var_s0 (322-ish), dropping sp24 and passing &func_80292C9C (522, frame 0x20), try_local_repairs spill_normalization/stack_padding/declaration_order (no applicable repairs). Target: spill of a3 at 0x24(sp) between the 4th func_802C490C and the first RunBlockFunc8, reloaded before the second; ra at 0x1c, s0 at 0x18. Next step: find a local arrangement that gives exactly one 4-byte spill with a 0x28 frame (e.g. the function address held in a separate s32 local declared after var_s0, or a call through a function-pointer typed local), without the frame growing to 0x30.",
   "by": "api-claude-haiku-5-5-20",
@@ -76451,14 +76375,6 @@
   "score_after": 752
  },
  {
-  "function": "func_802CCAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Best remains rev 94e63e76ef0e96857e43 (score 140, register-only diff: target keeps var_a2 in $a2, mine uses $a3 for the vtable call's flag). Next step: make the flag a separate s32 local declared after temp, so the constant 1 stays in $a2 across the vtable call; judge with compile_patch on that revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081343.7674408,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "func_802C6AE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Best remains rev a7ec2a3dcb5b2a010799 (score 122; frame 0x30 vs target 0x28). Dropping sp24 (passing the address directly) gives frame 0x20 and score 522, so the target keeps an s32 spill at 0x24($sp) for the function address. Next step: keep sp24 but make it a function-address local declared differently (e.g. a typed s32 holding the address, declared before var_s0) to shrink the frame by 8.",
   "by": "api-claude-haiku-5-5-20",
@@ -76865,14 +76781,6 @@
   "score_before": 842,
   "score_after": 842,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c9d90bacb2d40a9473d5f6741370cdb1917d781bcb4f812dcc18281b352c341"
- },
- {
-  "function": "func_802CCAD0",
-  "text": "No match. Saved best 140 (rev 94e63e76) stands. This session: a separate u8 flag local (compile error, undeclared in that patch), reordering arg1 = arg0 vs var_a2 = 1 (920), and s32 var_a2 (140, no change). Remaining diff: target passes the constant 1 in $a2 (addiu a2,zero,1 before the switch-branch), ours puts it in $a3 for the vtable call. Target also spills a2 (sb a2,0x1F(sp)) and a1 (sw a1,0x20(sp)) around the calls. Next step: a flag local declared before arg1 with value 1 and passed as the third argument, so the first-arg-after-this order matches; or write the vtable call with the flag as the literal 1 and the var_a2 store kept, then check the a2/a3 register choice.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082395.716612,
-  "score_before": 140,
-  "score_after": 140
  },
  {
   "function": "func_802C6AE0",
@@ -101179,5 +101087,123 @@
   "created_at": 1797353064.122766,
   "score_before": 600,
   "score_after": 600
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "Not matched. Best 1100 at revision e6786b47dc7cc1bf4d5b. Structure is right: switch(type){case 8: call vtable fn at obj+0xB8 (lh +8 offset added to temp_v1), if ret==0 call func_802CD2D8(arg0,arg0,1) and flag=0; case 9: if func_802FC914(arg0->0x10)==0 same}, flag starts 1, returns flag&0xFF. Remaining diff is register allocation: target copies arg0 into a1 at entry (move a1,a0) and keeps flag in a2; candidate keeps arg0 in a3 and flag in t0. Local-copy arg1 variant did not help; declaring u8 var_a2 = 1 and return var_a2 & 0xFF helped (1295->1100). Tried: s8 flag (1685), return without value (1947), do-while filler (no change). Next step: try a dead-copy form where the entry copy is the first use (e.g. the case-9 branch uses a1 only) or swap the order of the two case bodies.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796606393.9020212,
+  "score_before": 2360,
+  "score_after": 1100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e08cf41015efb5c423589aec6526f4f7c31e1690256859bb183b59c5e38a54e5"
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "Best 140 (96.7%) at revision 63bbd234e0a18adc8021 (duplicate `arg1 = arg0;` after `var_a2 = 1;` gave 1295->140). Remaining diff is pure register allocation: target keeps the flag in $a2 and reuses the same materialised `addiu $a2,$zero,1` as the vtable call's third argument (no second li); candidate puts flag in $a3 and materialises a separate `addiu $a2,1` for the call. Tried without gain: flag as s32 (920), return (u8)var_a2 (335), passing var_a2 as the call's third arg (140), removing the second var_a2=1 in case 9 (140), try_local_repairs families (no applicable). Next step: try writing the case-8 call with the flag declared as a separate local initialised from the literal and passed by value before the flag assignment, or test with compile_and_diff a version where case 8 sets var_a2 only after the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681490.102593,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e08cf41015efb5c423589aec6526f4f7c31e1690256859bb183b59c5e38a54e5"
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Inherited best 140 (revision 63bbd234e0a18adc8021) is pure register allocation: target keeps flag in $a2 and reuses one `addiu $a2,$zero,1` for the vtable call's third argument; candidate uses $a3 and materialises a second li. Next step: from 63bbd234e0a18adc8021, try declaring the flag as u8 before arg1 or reversing the `var_a2 = 1` placement in case 8 so the flag and the call constant share one register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776250.461809,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for capacity. No compile made. Start from saved best (revision 63bbd234e0a18adc8021, score 140). Remaining diff is pure register allocation: target keeps the flag in $a2 and reuses one materialised `addiu $a2,$zero,1` as the vtable call's third argument; candidate uses $a3 and materialises a second li. Next step: from 63bbd234e0a18adc8021, try a flag declared as an s32 local initialised once and used in both the switch arm and the call, or try_local_repairs with temporaries family.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801874.2930748,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "Not matched; best stays 140. This session: var_a2 as s32 instead of u8 gives 920 (worse) on the current 94e63e revision. Remaining diff: target keeps the constant 1 for the vtable call's third argument in $a2 (addiu $a2,$zero,1 emitted once) while the candidate uses $a3 and materialises a second li. Next step: try passing a separate local flag (u8/s32) to the vtable call so the call's constant 1 is a distinct temporary, or reorder the switch cases (case 9 first) to change the register chosen for the constant.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802875.240336,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e08cf41015efb5c423589aec6526f4f7c31e1690256859bb183b59c5e38a54e5"
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity; no compile). Existing handoff stands: best 140 at rev 63bbd234e0a18adc8021. Next step: pass a separate u8/s32 flag local to the vtable call so the constant 1 is reused in $a2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803843.328943,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for capacity, no compile. Existing handoff stands (best 140 at rev 63bbd234e0a18adc8021). Next step: pass a separate u8 flag local to the vtable call so the constant 1 is shared in $a2 (see prior handoff).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827366.2034402,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "Best still rev 94e63e76ef0e96857e43 (score 140, 96.7%). Remaining diff is register-only: the target keeps var_a2 in $a2 throughout, mine uses $a3 (the vtable call's 3rd arg slot is what the allocator picks). Tried this session: removing the top `var_a2 = 1;` (score 2280), removing the case-8 or case-9 `var_a2 = 1;` (score 140, no change). Next step: keep the flag as a separate s32 local declared after temp_v0_2, or pass the literal 1 through a named constant local, to move the allocation from $a3 to $a2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833821.0893178,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e08cf41015efb5c423589aec6526f4f7c31e1690256859bb183b59c5e38a54e5"
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Best remains rev 94e63e76ef0e96857e43 (score 140). Next step: as the previous handoff says, pass a separate u8 flag local to the vtable call so the constant 1 stays in $a2 instead of $a3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074605.055469,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Best remains rev 94e63e76ef0e96857e43 (score 140, register-only diff: target keeps var_a2 in $a2, mine uses $a3 for the vtable call's flag). Next step: make the flag a separate s32 local declared after temp, so the constant 1 stays in $a2 across the vtable call; judge with compile_patch on that revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081343.7674408,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "No match. Saved best 140 (rev 94e63e76) stands. This session: a separate u8 flag local (compile error, undeclared in that patch), reordering arg1 = arg0 vs var_a2 = 1 (920), and s32 var_a2 (140, no change). Remaining diff: target passes the constant 1 in $a2 (addiu a2,zero,1 before the switch-branch), ours puts it in $a3 for the vtable call. Target also spills a2 (sb a2,0x1F(sp)) and a1 (sw a1,0x20(sp)) around the calls. Next step: a flag local declared before arg1 with value 1 and passed as the third argument, so the first-arg-after-this order matches; or write the vtable call with the flag as the literal 1 and the var_a2 store kept, then check the a2/a3 register choice.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082395.716612,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "Saved best stays rev 94e63e76ef0e96857e43 (140). This session: u8 var_a2 separate local with temp_v1/temp_v0_2 (no & 0xFF) = 380; same with return var_a2 & 0xFF = 185; passing var_a2 as the call's 3rd arg instead of literal 1 = 185 (no change). Remaining diff in all variants: target keeps the constant 1 in $a2 (addiu a2,zero,1 before the switch branch, also the vtable call's 3rd arg) and var_a2 lives in $a2; ours puts it in $a3. Frame: target 0x20 (ra at 0x14, spill u8 at 0x1F, arg1 spilled to caller slot 0x20); ours 0x28. Next step: try a version where the case-9 path and the case-8 path both start from var_a2 = 1 hoisted and the frame is shrunk by dropping temp_v1/temp_v0_2 locals (use a single void *temp reused), since the 0x28 frame is the main structural gap.",
+  "by": "claude-haiku-61",
+  "created_at": 1797179181.612485,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e08cf41015efb5c423589aec6526f4f7c31e1690256859bb183b59c5e38a54e5"
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "claude-haiku-61: Claimed and released without compiling. Saved best 140 stands. Next step: the target keeps constant 1 in $a2 before the switch branch and the vtable call's 3rd arg; try the constant as a separate s32 temp rather than a literal in the call.",
+  "by": "claude-haiku-61",
+  "created_at": 1797337573.093075,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "func_802CCAD0",
+  "text": "Not matched; best 140 (96.7%, rev 94e63e76ef0e96857e43). The only remaining diff is register allocation: target uses $a2 for var_a2 (the byte flag, stored at 0x1f($sp)), ours uses $a3, plus one extra addiu $a2,$zero,1 at the call site. Next step: try var_a2 declared as s32 or a plain int local so the flag sits in $a2, and check the extra addiu disappears.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368209.74453,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e08cf41015efb5c423589aec6526f4f7c31e1690256859bb183b59c5e38a54e5"
  }
 ]

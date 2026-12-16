@@ -16,7 +16,7 @@ s32 func_802CCAD0(void *arg0) {
         { void *__fence_temp; do { __fence_temp = temp; } while (0); temp_v1 = __fence_temp; }
         temp_v0_2 = *(void **)((s8 *)temp_v1 + 0xB8);
         var_a2 = 1;
-        if ((*(s32 (**)(void *, void *, s32))((s8 *)temp_v0_2 + 0xC))((s8 *)temp_v1 + *(s16 *)((s8 *)temp_v0_2 + 8), arg1, 1) == 0) {
+        if ((*(s32 (**)(void *))((s8 *)temp_v0_2 + 0xC))((s8 *)temp_v1 + *(s16 *)((s8 *)temp_v0_2 + 8)) == 0) {
             func_802CD2D8(arg1);
             var_a2 = 0;
         }
