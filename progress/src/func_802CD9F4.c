@@ -38,7 +38,7 @@ void func_802CD9F4(u8 *arg0) {
     ((void (*)(void *))(*(s32 *)((s8 *)*(void **)(arg0 + 0x27C) + 0x1C)))((s8 *)arg0 + *(s16 *)((s8 *)*(void **)(arg0 + 0x27C) + 0x18) + 0x1A4);
     ((void (*)(void *, s32))(*(s32 *)((s8 *)*(void **)(arg0 + 0x27C) + 0xA4)))((s8 *)arg0 + *(s16 *)((s8 *)*(void **)(arg0 + 0x27C) + 0xA0) + 0x1A4, *(s32 *)(arg0 + 4));
     ((void (*)(void *, f32 *))(*(s32 *)((s8 *)*(void **)(arg0 + 0x27C) + 0xAC)))((s8 *)arg0 + *(s16 *)((s8 *)*(void **)(arg0 + 0x27C) + 0xA8) + 0x1A4, sp70);
-    ((void (*)(void *, s32))(*(s32 *)((s8 *)*(void **)(arg0 + 0x27C) + 0x9C)))((s8 *)arg0 + *(s16 *)((s8 *)*(void **)(arg0 + 0x27C) + 0x98) + 0x1A4, 0);
+    ((void (*)(void *, f32))(*(s32 *)((s8 *)*(void **)(arg0 + 0x27C) + 0x9C)))((s8 *)arg0 + *(s16 *)((s8 *)*(void **)(arg0 + 0x27C) + 0x98) + 0x1A4, 0.0f);
     func_802D3D4C(arg0 + 0x1A4, 0x43870000);
     func_802D2774(arg0 + 0x1A4, 1);
     *(f32 *)(arg0 + 0x44) = 2.0f;

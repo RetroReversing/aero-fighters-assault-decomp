@@ -10035,15 +10035,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
  },
  {
-  "function": "func_802CD9F4",
-  "text": "Best 305 (revision b15ed70797e4fd87f17c). Progress: dropping the sp24 local and using arg0+0x1A4/0x294/0x428 directly fixed the 0xB8 frame (now 0xB0) and stack offsets. Remaining 3 rows: (1) target `addiu $a1,$zero,0` for the 0 arg of the call via *(arg0+0x27C)+0x9C, we emit `move $a1,$zero`; (2) `lui $at,0x447a` vs our `lui $a0` for func_803096D8's first arg, which is a float in the target (f12). Changing the prototype to f32 with 1000.0f scored 670 (worse), so the other call-sites need an f32 type too; untested. Local families (matched_integer_prototype, signedness, float_argument_bits, etc.) gave no improvement. Next step: try typing func_803096D8 as f32 with the constant bit pattern via a union or *(f32*)&bits, and try `(s32)(0)` / a volatile-free zero for the function-pointer 0 arg.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796653321.4858959,
-  "score_before": 326,
-  "score_after": 305,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
- },
- {
   "function": "func_802DBC90",
   "text": "Best 375 (revision 1b00503ccbb34d770f93, typed-C from m2c with s32 var_a1, direct pointers for temps). Remaining: frame 0x58 vs target 0x48 (16 extra bytes); the stack slots are shifted by 4 (target spill of a0 at 0x34, ours 0x38). Removing temp_a0_4/temp_a0_5 locals (direct arg0+0x728/0x1398) did not change the score. Untested: drop temp_a0 / temp_a0_2 / temp_a0_3 pointer locals in favour of direct arg0+offset expressions for the func_802FD* and math_mtx4Identity calls, and check whether the 0x1A0 callee pointer temp_v0 needs to be a direct expression. Next step: try those removals one by one and look for the frame to drop to 0x48.",
   "by": "api-claude-haiku-5-5-20",
@@ -19744,15 +19735,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
  },
  {
-  "function": "func_802CD9F4",
-  "text": "Best 200 (revision fe835241102caef56662), 1 differing row: target `addiu $a1,$zero,0` for the literal 0 arg of the call through *(arg0+0x27C)+0x9C, we emit `move $a1,$zero`. Tried (judged, all 200 or worse): literal 0U, (s32)0, (s16)0, (s8)0, (u8)0, 0*temp, temp&0, (s32)(s8)0x100, (s16)0x10000, 0x0000+0x0000 cast variants, and try_local_repairs families (matched_integer_prototype, constant_in_local_argument, store_run_move, entry_parameter_clobber) all worse or equal. Next step: try the call's 2nd argument as a non-zero-typed value, e.g. declare the function-pointer type with `void *` as 2nd arg (`(void (*)(void *, void *))`), or move the call to after the func_802D2774 call to change scheduling of the li.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696182.3143559,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
- },
- {
   "function": "func_802DBC90",
   "text": "Best 2 (revision 79c95799b1a51a9c8bdc; 6b4cce4e10d6ca59c9fc equivalent). Only remaining difference: prologue/epilogue frame size 0x50 vs target 0x48 (addiu sp,-0x50 vs -0x48); all instruction offsets, saves (s0 at 0x20, ra at 0x24), local spill slots (0x28..0x34) and calls already match. Key C ingredients: sp34 reused for arg0+0x498 (FD calls) then arg0+0x548; sp30=arg0+0x588; sp28=arg0+0x1398; direct arg0+0x728 call args; temp_v0 for 0x1A0 pointer; var_a1 if/else 0x74/0x6E. Tried, frame unchanged at 0x50: removing sp28 (direct), removing temp_v0 (compile error), ternary for var_a1, adding pad locals (no effect), removing sp2C (no effect). Dropping sp30 (direct arg0+0x588) worsens to 17 and shifts slots. Next step: the extra 8 bytes are not local slots; try making the 5-arg call func_80317114 with a different arg typing (e.g. 5th arg as (s32) cast or call it via a 4-arg prototype with explicit stack arg) or check whether a local 8-byte struct/double is being reserved (e.g. a `f64` or unused local) that IDO drops in the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -26840,15 +26822,6 @@
   "created_at": 1796789476.909703,
   "score_before": 255,
   "score_after": 255
- },
- {
-  "function": "func_802CD9F4",
-  "text": "Still 200 (one row: target `addiu $a1,$zero,0` vs ours `move $a1,$zero` for the literal 0 arg of the call through *(arg0+0x27C)+0x9C). This session tried: (void *)0 cast (compile error: constants must have arithmetic type), -0+0 and (s32)(arg0-arg0) (both 200, no change), try_local_repairs matched_integer_prototype (200), store_run_move (260), entry_parameter_clobber (221). Next step: the addiu-from-$zero form usually means the 0 is a non-folded constant expression across a basic block boundary; try moving the 0 into an earlier statement (e.g. compute a s32 zero = (arg0[0]-arg0[0]) placed before the lw of 0x27C) or swap the 0x9C call with the 0xAC call order only if the rest of the diff allows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789500.2951958,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
  },
  {
   "function": "func_802C1660",
@@ -35002,15 +34975,6 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
- },
- {
-  "function": "func_802CD9F4",
-  "text": "Still 200 at fe835241102caef56662; single row: target `addiu $a1,$zero,0` for literal 0 arg of the call through *(arg0+0x27C)+0x9C, we emit `move $a1,$zero`. This session also tried, all 200: (s32)0.0f, (s32)(s8)0|0, -(s32)0+0*(s32)arg0, (s32)(0x7FFFFFFF-0x7FFFFFFF), and a separate `s32 zero=0` local (compile error: declaration after statement; needs placement at top). Previous agents' casts also failed. Likely IDO emits addu-move for a zero-valued arg here; the remaining difference may need a different call form or a compiler-level check. Next step: try declaring `s32 zero;` at the top of the function and assigning `zero = 0;` before the call, or check whether a0/a1 setup order (computing the a0 expression before the literal) changes the instruction.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815994.224022,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
  },
  {
   "function": "func_802C1660",
@@ -44816,14 +44780,6 @@
   "score_after": 255
  },
  {
-  "function": "func_802CD9F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 200 at fe835241102caef56662; one-row diff (target addiu $a1,$zero,0 vs ours move $a1,$zero) for the literal 0 arg of the call through *(arg0+0x27C)+0x9C. This session: `(s32)(0 * sp70[0])` = 790; `(s32)(*(s32*)(arg0+0x280) * 0)` = 200 (no change). Previous agents' casts/locals also gave 200. Next step: the zero is probably CSE'd with the later `*(s32*)(arg0+0x280)=0` store (same zero register); try moving that store and the `*(s16*)(arg0+0x284)=0` store to after the 0x9C call, or write the call's 0 as a fresh `s32 z = 0;` declared at the top and used only in that call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844775.009745,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802C1660",
   "text": "Not matched. Best 3236 at rev 6a121c5ed5b0c57fab68 (compiles; clean C written from the draft: sp9C[3][4] rows, s32 spCC unused placeholder declared between sp9C and f32 spD0[16]; this brought frame 0x100->0x108). Target frame is 0x110: spD0 at 0xD0, sp9C at 0x9C (rows 0x9C/0xAC/0xBC), loop end &sp9C[2][4]=0xCC. Target saves 7 s-regs (s0..s6 at 0x60..0x78), ra at 0x7C, and 6 doubles fs0..fs5 at 0x30..0x58; ours saves only s0..s5 and f24..f30 (4 doubles). Target keeps 0.0f, 5.0f, 2.0f, 600.0f, 20.0f and D_80341AE0 in fs0..fs5 across the loop, and holds the spD0 address in s6 (we use s4). Tried: a local `f32 c5 = 5.0f` (no effect). Next step: make the spD0 address live across calls in a 7th s-reg (e.g. pass a pointer local `f32 *pD0 = spD0;` and use it everywhere) and hoist the float constants 0.0f/5.0f/2.0f/600.0f/20.0f into locals declared before the first call, to force the six fs saves and the 0x110 frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -49538,15 +49494,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
  },
  {
-  "function": "func_802CD9F4",
-  "text": "Still 200 at fe835241102caef56662; single row: target `addiu $a1,$zero,0` for the literal 0 arg of the call through *(arg0+0x27C)+0x9C; we emit `move $a1,$zero`. This session compile_variants (4 independent): arg as (void*)0 with void* signature, (s32)(u8)0, u8 param type, s16 param type: all identical 200. Previous agents also tried casts and a separate zero local. Next step: the move likely means IDO reuses a register already holding zero; try moving the call before the `*(s32*)(arg0+0x280)=0` / `*(s16*)(arg0+0x284)=0` stores or the `*(void**)(arg0+0xC)` store, so the zero is not CSE'd, via compile_patch on the fe83 revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796856215.474478,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
- },
- {
   "function": "func_802C1660",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Previous handoff says the best C is at rev 6a121c5ed5b0c57fab68 (score 3236). Known compile issues in the draft: D_80341AE0 must be declared extern f32 (the header used by the judge lacks it); var_s0 is assigned &sp9C[2] as s32* (type mismatch), and the loop end compares to &sp9C[2][4] which must be an s32* end pointer (not `!=` on a pointer to a s32 array row). Target frame is 0x110 with 7 s-regs and 6 doubles; current frame 0x108. Next step: fix the three compile errors above on rev 6a121c5ed5b0c57fab68, compile once, then fix the frame size first (add the missing 8 bytes of saved doubles/locals) before tuning register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -53286,14 +53233,6 @@
   "created_at": 1796871291.2589598,
   "score_before": 255,
   "score_after": 255
- },
- {
-  "function": "func_802CD9F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; read the saved best (200) and handoff only. Single remaining row: target `addiu $a1,$zero,0` for the literal 0 argument of the call through *(arg0+0x27C)+0x9C, ours `move $a1,$zero`. Already tried by earlier agents with no change: (void*)0 arg, (s32)(u8)0, u8/s16 param types, a separate zero local, `(s32)(0 * sp70[0])` (790), `(s32)(*(s32*)(arg0+0x280) * 0)` (200). Next step: test whether the call's arg is a non-constant-zero expression that IDO folds to 0 only after a register copy, e.g. a `s32 t = 0;` declared after the sp70/sp30 arrays and passed through a volatile-free temporary declared immediately before that call (not before the earlier calls).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871300.779954,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802C1660",
@@ -61563,14 +61502,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
  },
  {
-  "function": "func_802CD9F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the session budget for a handoff. Saved best 200 (fe835241102caef56662) with one remaining row: target addiu $a1,$zero,0 for the literal 0 argument of the call through *(arg0+0x27C)+0x9C, ours move $a1,$zero. Earlier agents tried (void*)0, (s32)(u8)0, u8/s16 params, a separate zero local, all unchanged. Next step: try declaring the call target as a separate typed function-pointer local (void (*fp)(void *, s32)) assigned before the call, so the constant is scheduled as an immediate rather than a register move.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797010447.1548858,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802C1660",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session budget nearly used, so releasing cleanly. Saved best draft (rev 6a121c5ed5b0c57fab68, score 3236) has compile errors in the judge header: D_80341AE0 undefined (declare extern f32 in the shared header), var_s0 = &sp9C[2] typed s32* vs sp9C being s32[3][4] (incompatible pointer warning), and the loop end compares var_s0 against &spCC (should compare against &sp9C[2][4] with the same element type). Next step: fix those three declarations first, compile once, then judge the 640-byte body structure (stack layout of sp9C/spCC/spD0 and the do-while loop).",
   "by": "api-claude-haiku-5-5-20",
@@ -65165,14 +65096,6 @@
   "score_after": 255
  },
  {
-  "function": "func_802CD9F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 200 at rev fe835241102caef56662 is unchanged; one row differs: target 'addiu $a1,$zero,0' for the literal 0 argument of the call through *(arg0+0x27C)+0x9C, ours 'move $a1,$zero'. This session: arg written as 0U -> 200 (same); as (s16)0 -> 200 (same). Earlier agents also tried (void*)0, (s32)(u8)0, u8/s16 params and a separate zero local. Next step: the constant is being folded into a register copy, so try an intervening volatile-like barrier, e.g. pass a zero produced by a separate function-pointer typed as taking u8 or s8, or move the call to just after the 0x9C-group store so the constant isn't live in $zero-copy form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025992.9529548,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802C1660",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Saved best rev 6a121c5ed5b0c57fab68 (score 3236) has judge errors to fix first: D_80341AE0 is undeclared in the judge header (declare extern f32 there with edit_context), 'var_s0 = &spBC' is an incompatible pointer assignment (sp9C[2] is s32*, so use var_s0 = sp9C[2]), and the loop condition 'var_s0 != &spCC' is invalid (use != &sp9C[2][4] or a s32 index). Next step: fix those three, compile once, then compare the loop/stack layout against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -66015,14 +65938,6 @@
   "created_at": 1797028698.144712,
   "score_before": 255,
   "score_after": 255
- },
- {
-  "function": "func_802CD9F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 200 at rev fe835241102caef56662; one row differs: target 'addiu $a1,$zero,0' for the literal 0 argument of the call through *(arg0+0x27C)+0x9C, ours 'move $a1,$zero'. Previously tried, all 200: 0U, (s16)0, (void*)0, (s32)(u8)0, u8/s16 params, separate zero local. Next step: try passing a non-constant zero that IDO folds as a nonzero-reg-free immediate, e.g. a s32 local set to 0 declared after sp70/sp30, or cast the call's function pointer to a prototype whose second parameter is s16.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028708.4746351,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802C1660",
@@ -74652,14 +74567,6 @@
   "created_at": 1797078328.015292,
   "score_before": 255,
   "score_after": 255
- },
- {
-  "function": "func_802CD9F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: session context budget is nearly used. Saved best rev fe835241102caef56662 scores 200; the only differing row is the literal 0 argument of the call through *(arg0+0x27C)+0x9C (target `addiu $a1,$zero,0`, ours `move $a1,$zero`). Already tried with no change: 0U, (s16)0, (void*)0, (s32)(u8)0, u8/s16 params, and a separate zero local. Next step: try the call with the zero passed through a volatile-free s32 temp declared before the call, or reorder the 0x9C call relative to the 0xA4 call, and check whether the addiu/move choice follows the register allocator.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078332.043926,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802DA744",
@@ -101205,5 +101112,116 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e08cf41015efb5c423589aec6526f4f7c31e1690256859bb183b59c5e38a54e5"
+ },
+ {
+  "function": "func_802CD9F4",
+  "text": "Best 305 (revision b15ed70797e4fd87f17c). Progress: dropping the sp24 local and using arg0+0x1A4/0x294/0x428 directly fixed the 0xB8 frame (now 0xB0) and stack offsets. Remaining 3 rows: (1) target `addiu $a1,$zero,0` for the 0 arg of the call via *(arg0+0x27C)+0x9C, we emit `move $a1,$zero`; (2) `lui $at,0x447a` vs our `lui $a0` for func_803096D8's first arg, which is a float in the target (f12). Changing the prototype to f32 with 1000.0f scored 670 (worse), so the other call-sites need an f32 type too; untested. Local families (matched_integer_prototype, signedness, float_argument_bits, etc.) gave no improvement. Next step: try typing func_803096D8 as f32 with the constant bit pattern via a union or *(f32*)&bits, and try `(s32)(0)` / a volatile-free zero for the function-pointer 0 arg.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796653321.4858959,
+  "score_before": 326,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
+ },
+ {
+  "function": "func_802CD9F4",
+  "text": "Best 200 (revision fe835241102caef56662), 1 differing row: target `addiu $a1,$zero,0` for the literal 0 arg of the call through *(arg0+0x27C)+0x9C, we emit `move $a1,$zero`. Tried (judged, all 200 or worse): literal 0U, (s32)0, (s16)0, (s8)0, (u8)0, 0*temp, temp&0, (s32)(s8)0x100, (s16)0x10000, 0x0000+0x0000 cast variants, and try_local_repairs families (matched_integer_prototype, constant_in_local_argument, store_run_move, entry_parameter_clobber) all worse or equal. Next step: try the call's 2nd argument as a non-zero-typed value, e.g. declare the function-pointer type with `void *` as 2nd arg (`(void (*)(void *, void *))`), or move the call to after the func_802D2774 call to change scheduling of the li.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696182.3143559,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
+ },
+ {
+  "function": "func_802CD9F4",
+  "text": "Still 200 (one row: target `addiu $a1,$zero,0` vs ours `move $a1,$zero` for the literal 0 arg of the call through *(arg0+0x27C)+0x9C). This session tried: (void *)0 cast (compile error: constants must have arithmetic type), -0+0 and (s32)(arg0-arg0) (both 200, no change), try_local_repairs matched_integer_prototype (200), store_run_move (260), entry_parameter_clobber (221). Next step: the addiu-from-$zero form usually means the 0 is a non-folded constant expression across a basic block boundary; try moving the 0 into an earlier statement (e.g. compute a s32 zero = (arg0[0]-arg0[0]) placed before the lw of 0x27C) or swap the 0x9C call with the 0xAC call order only if the rest of the diff allows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789500.2951958,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
+ },
+ {
+  "function": "func_802CD9F4",
+  "text": "Still 200 at fe835241102caef56662; single row: target `addiu $a1,$zero,0` for literal 0 arg of the call through *(arg0+0x27C)+0x9C, we emit `move $a1,$zero`. This session also tried, all 200: (s32)0.0f, (s32)(s8)0|0, -(s32)0+0*(s32)arg0, (s32)(0x7FFFFFFF-0x7FFFFFFF), and a separate `s32 zero=0` local (compile error: declaration after statement; needs placement at top). Previous agents' casts also failed. Likely IDO emits addu-move for a zero-valued arg here; the remaining difference may need a different call form or a compiler-level check. Next step: try declaring `s32 zero;` at the top of the function and assigning `zero = 0;` before the call, or check whether a0/a1 setup order (computing the a0 expression before the literal) changes the instruction.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815994.224022,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
+ },
+ {
+  "function": "func_802CD9F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 200 at fe835241102caef56662; one-row diff (target addiu $a1,$zero,0 vs ours move $a1,$zero) for the literal 0 arg of the call through *(arg0+0x27C)+0x9C. This session: `(s32)(0 * sp70[0])` = 790; `(s32)(*(s32*)(arg0+0x280) * 0)` = 200 (no change). Previous agents' casts/locals also gave 200. Next step: the zero is probably CSE'd with the later `*(s32*)(arg0+0x280)=0` store (same zero register); try moving that store and the `*(s16*)(arg0+0x284)=0` store to after the 0x9C call, or write the call's 0 as a fresh `s32 z = 0;` declared at the top and used only in that call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844775.009745,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD9F4",
+  "text": "Still 200 at fe835241102caef56662; single row: target `addiu $a1,$zero,0` for the literal 0 arg of the call through *(arg0+0x27C)+0x9C; we emit `move $a1,$zero`. This session compile_variants (4 independent): arg as (void*)0 with void* signature, (s32)(u8)0, u8 param type, s16 param type: all identical 200. Previous agents also tried casts and a separate zero local. Next step: the move likely means IDO reuses a register already holding zero; try moving the call before the `*(s32*)(arg0+0x280)=0` / `*(s16*)(arg0+0x284)=0` stores or the `*(void**)(arg0+0xC)` store, so the zero is not CSE'd, via compile_patch on the fe83 revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796856215.474478,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
+ },
+ {
+  "function": "func_802CD9F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; read the saved best (200) and handoff only. Single remaining row: target `addiu $a1,$zero,0` for the literal 0 argument of the call through *(arg0+0x27C)+0x9C, ours `move $a1,$zero`. Already tried by earlier agents with no change: (void*)0 arg, (s32)(u8)0, u8/s16 param types, a separate zero local, `(s32)(0 * sp70[0])` (790), `(s32)(*(s32*)(arg0+0x280) * 0)` (200). Next step: test whether the call's arg is a non-constant-zero expression that IDO folds to 0 only after a register copy, e.g. a `s32 t = 0;` declared after the sp70/sp30 arrays and passed through a volatile-free temporary declared immediately before that call (not before the earlier calls).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871300.779954,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD9F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the session budget for a handoff. Saved best 200 (fe835241102caef56662) with one remaining row: target addiu $a1,$zero,0 for the literal 0 argument of the call through *(arg0+0x27C)+0x9C, ours move $a1,$zero. Earlier agents tried (void*)0, (s32)(u8)0, u8/s16 params, a separate zero local, all unchanged. Next step: try declaring the call target as a separate typed function-pointer local (void (*fp)(void *, s32)) assigned before the call, so the constant is scheduled as an immediate rather than a register move.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797010447.1548858,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD9F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 200 at rev fe835241102caef56662 is unchanged; one row differs: target 'addiu $a1,$zero,0' for the literal 0 argument of the call through *(arg0+0x27C)+0x9C, ours 'move $a1,$zero'. This session: arg written as 0U -> 200 (same); as (s16)0 -> 200 (same). Earlier agents also tried (void*)0, (s32)(u8)0, u8/s16 params and a separate zero local. Next step: the constant is being folded into a register copy, so try an intervening volatile-like barrier, e.g. pass a zero produced by a separate function-pointer typed as taking u8 or s8, or move the call to just after the 0x9C-group store so the constant isn't live in $zero-copy form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025992.9529548,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD9F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 200 at rev fe835241102caef56662; one row differs: target 'addiu $a1,$zero,0' for the literal 0 argument of the call through *(arg0+0x27C)+0x9C, ours 'move $a1,$zero'. Previously tried, all 200: 0U, (s16)0, (void*)0, (s32)(u8)0, u8/s16 params, separate zero local. Next step: try passing a non-constant zero that IDO folds as a nonzero-reg-free immediate, e.g. a s32 local set to 0 declared after sp70/sp30, or cast the call's function pointer to a prototype whose second parameter is s16.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028708.4746351,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD9F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: session context budget is nearly used. Saved best rev fe835241102caef56662 scores 200; the only differing row is the literal 0 argument of the call through *(arg0+0x27C)+0x9C (target `addiu $a1,$zero,0`, ours `move $a1,$zero`). Already tried with no change: 0U, (s16)0, (void*)0, (s32)(u8)0, u8/s16 params, and a separate zero local. Next step: try the call with the zero passed through a volatile-free s32 temp declared before the call, or reorder the 0x9C call relative to the 0xA4 call, and check whether the addiu/move choice follows the register allocator.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078332.043926,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD9F4",
+  "text": "Still 200 after: local repair run_weight_scope (do{}while(0) wrap, no change) and (s32)(s8)0 for the literal arg (no change). The only differing row is target addiu $a1,$zero,0 vs ours move $a1,$zero at the call through *(arg0+0x27C)+0x9C. Prior notes add 0U, (s16)0, (void*)0, (s32)(u8)0, u8/s16 params, separate zero local, all 200. Next step: try changing the callee's function-pointer parameter type (e.g. a1 as u8 or f32) or a non-foldable zero like a read of a field known to be 0 at this point.",
+  "by": "claude-haiku-61",
+  "created_at": 1797278893.323151,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
+ },
+ {
+  "function": "func_802CD9F4",
+  "text": "Not matched. Recompiled saved best rev fe835241102caef56662: score 200, one differing row: target `addiu $a1,$zero,0` vs ours `move $a1,$zero` at the call through *(arg0+0x27C)+0x9C (the last-but-one indirect call before func_802D3D4C). Earlier notes already exhausted the literal-type casts (0U, (s16)0, (void*)0, (s32)(u8)0, u8/s16 params, separate zero local, do{}while(0)). Next step: the addiu form suggests the 0 is an immediate staged through a non-zero-register path, so try making the call's second argument a float-to-int or s16 conversion of a constant (e.g. (s32)0.0f) in a compile_patch, and compare the 153-insn diff again; if no change, the instruction likely comes from delay-slot scheduling and this is not reachable by source edits.",
+  "by": "claude-haiku-61",
+  "created_at": 1797360446.321496,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
  }
 ]
