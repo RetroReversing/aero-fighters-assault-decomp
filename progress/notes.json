@@ -6221,14 +6221,6 @@
   "score_after": 1105
  },
  {
-  "function": "func_802F926C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2045 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3529 under its own settings (the saved C: 1425); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474033.081665,
-  "score_before": 1425,
-  "score_after": 2045
- },
- {
   "function": "func_80220534",
   "text": "Profile probe: this saved C scores 1445 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 2095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9844,14 +9836,6 @@
   "created_at": 1796652526.9425259,
   "score_before": 620,
   "score_after": 620
- },
- {
-  "function": "func_802F926C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session capacity). Start point: the machine draft above (saved C scores 1425; the draft under ido-7.1 -O3 scores 2045 per handoff). Compile errors in the draft: D_8032AA74 is used as a pointer base (`D_8032AA74 + 0x78`), so declare it as u8 *D_8032AA74 (or use (s8 *)D_8032AA74 + off); func_80231A24 takes 4 args, not 1 (draft call is wrong: target passes a0=&D_80328C5C with a1..a3 set by the caller setup; check the asm first). The arg0 record struct layout (field_0 f32, field_8 u16, field_A s8, field_2D, field_34, field_54 ptr, field_58 s16) is a guess from the draft's typedef; verify against the asm before using it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796652530.9918778,
-  "score_before": 1425,
-  "score_after": 1425
  },
  {
   "function": "func_802C5974",
@@ -19469,14 +19453,6 @@
   "score_after": 532
  },
  {
-  "function": "func_802F926C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (effort budget reached). The machine draft does not compile: `D_8032AA74 + 0x78` is an unacceptable operand (D_8032AA74 is declared s32 but used as a base pointer; declare it as u8 *D_8032AA74 and use (s8 *)D_8032AA74 + off). The draft's do{}while(0) and goto structure is unreadable; rewrite it as a plain loop: while (cond) { ...; } over the field_54 table with 0x24-byte entries. Scores: saved C 1425; draft under ido-7.1 -O3 scores 2045 (profile probe). Next step: fix the D_8032AA74 type, rewrite the loop cleanly, then compile under the default ido-7.1 -O2 before trying -O3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695944.637829,
-  "score_before": 855,
-  "score_after": 855
- },
- {
   "function": "func_802C5974",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (effort budget reached). The machine draft is not compiled and is unreadable (goto into a labelled block, bogus `(0 & 0xFFFFFFFFFFFFFFFF)` and `if (1)`/`if (0)` artifacts). Structure to recover: switch on func_80318784(arg1) with cases 2 (field +4 == 0x21, flag at arg0+0x17D), 3/10/11 (field +4 == 0x1F, uses func_802C5348 == 4 / == 1, flag at 0x17B), 1 (field +4 == 0x20, flag at 0x17C), 4 (field +4 == 0x1E, field +0xE8 == 4, flag at 0x17A), default (flag at 0x179 = 0). Each path returns 1 or 0 based on (field +0x18C) + 1 != 0. Next step: rewrite as a plain if-chain with a single return, compile under ido-7.1 -O2, and check the case-order against the jump table before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -26460,15 +26436,6 @@
   "created_at": 1796789226.98559,
   "score_before": 532,
   "score_after": 532
- },
- {
-  "function": "func_802F926C",
-  "text": "Rewrote the m2c draft into compilable C (struct Rec with field_0/field_8/field_A/field_2D/field_34/field_54/field_58; vtable call via s8* casts; do-while for the field_8 loop). Compiles; score 330 (saved best 325 with an extra `s32 unused_pad` local, frame 0x60). All remaining diff is the stack frame: target frame 0x50 with sp34 at 0x34, sp40 at 0x40, a1 at 0x54; ours frame 0x58 (sp40 at 0x50, sp34 at 0x30, a1 at 0x5c). Adding/removing locals changes frame size; declaration reordering did not change it. Tried: spill_normalization/stack_padding (no applicable repairs), reordering sp34/sp40 and fs/a2 decls (330, no change), void* for sp34/sp40 (compile error for pointer arithmetic). Untested next step: keep sp40/sp34 as s32 but drop the v0/v1 locals in the else-branch (inline with explicit casts in a single block) to see if the frame shrinks to 0x50; or try compiler_passes(greg) to see which temp takes the extra 8 bytes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789296.010918,
-  "score_before": 855,
-  "score_after": 325,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
  },
  {
   "function": "func_802C5974",
@@ -34478,14 +34445,6 @@
   "created_at": 1796815700.323391,
   "score_before": 532,
   "score_after": 532
- },
- {
-  "function": "func_802F926C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further; stopping for session capacity. Best is score 325 (saved best, with an extra s32 unused_pad local, frame 0x60); the candidate here is 330. Only the stack frame differs: target frame 0x50 with sp34 at 0x34, sp40 at 0x40, a1 at 0x54; ours is 0x58 with sp40 at 0x50. Next step: remove unused_pad and try moving the sp40/sp34 declarations so sp40 lands at 0x40, then check whether the r/a2 pointer locals add 8 bytes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815707.938988,
-  "score_before": 325,
-  "score_after": 325
  },
  {
   "function": "func_802C5974",
@@ -44129,15 +44088,6 @@
   "score_after": 532
  },
  {
-  "function": "func_802F926C",
-  "text": "Saved best 324 at rev 43b11c5f7b6e255f77ea. Diff is only in stack layout: target frame 0x50 with the sp34 local at 0x34, a stack-resident copy of D_8032AA74 at 0x40 (the unused_pad local), a1 saved at 0x54. Ours is frame 0x58 with sp34 at 0x30, a1 at 0x5c. Register-only differences (lhu/lw/addiu around r->field_8) follow from the frame mismatch. Dropping unused_pad (using D_8032AA74 directly) makes the function much worse (3096) because the target keeps the value in a stack slot. Also note: the machine draft's D_8032AA74 pointer-base compile error does not apply to the saved best, which declares it s32 and uses it via the unused_pad local.\nRemoved the unused_pad local and compiled with 0x58 frame; added an extra s32 sp30 local (variant scored 325); moved unused_pad after v1 (variant 324, same); dropped unused_pad and used D_8032AA74 directly (3096, worse: the target keeps D_8032AA74 in a stack slot at 0x40).\nOnly the stack frame differs. Target frame 0x50 with sp34 at 0x34, unused_pad-like value at 0x40, a1 saved at 0x54. Ours 0x58 with sp34 at 0x30, a1 at 0x5c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844579.421887,
-  "score_before": 324,
-  "score_after": 324,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
- },
- {
   "function": "func_802C5974",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without a compile. Not attempted. Start point: the saved C, whose handoff notes say to reorder the switch source as case 2, case 3/10/11, case 1, case 4, default to fix jump-table layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -48794,14 +48744,6 @@
   "score_after": 532
  },
  {
-  "function": "func_802F926C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released for session capacity. Saved best 324 at rev 43b11c5f7b6e255f77ea. Remaining diff is stack layout: target frame 0x50 with sp34 at 0x34, the D_8032AA74 copy (unused_pad) at 0x40, a1 at 0x54; ours is 0x58 with sp34 at 0x30. Dropping unused_pad (use D_8032AA74 directly) was tried in the earlier session. Next step: declare D_8032AA74 as u8 * with (s8 *) offsets as the handoff suggests, then retest the layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855982.609399,
-  "score_before": 324,
-  "score_after": 324
- },
- {
   "function": "func_802C5974",
   "text": "Switch on func80318784(arg1)-1 (cases 1,2,3/10/11,4, default). Target ROM block order is case2 (0x59BC), case3/10/11 (0x5A04), case1 (0x5AC0), case4 (0x5B08), default (0x5B6C); source order case 2, 3/10/11, 1, 4, default fixes block order. Flag-set path in target: addiu t0,zero,1 hoisted BEFORE the beqz on (x+1), then sb t0, then b shared-ret with addiu v0,1 in delay slot. Using 'if (x+1)' truthy form instead of '!= 0' avoids beq -1 compares (ad14142 scores 1875, best this claim). Remaining: (a) the constant-1 store is not hoisted; a local 's32 one=1' did not change anything; (b) jump-table entries differ by 4 bytes (case 3 block one instruction short), so block sizes off by the missing addiu t0. Next step: find a form that materialises the 1 before the beqz (e.g. store the flag from a variable assigned before the if, or write the whole flag as 'flag = (x+1)!=0 ? 1 : 0' style), then check jump table D_80341D18 matches.\nSource order case2,3/10/11,1,4,default; truthy (x+1) test; local s32 one=1 for stored/returned constant.\nScore 5270 -> 3605 -> 1875; jump table still off by 4 bytes; constant 1 not hoisted before beqz; local one=1 no change.",
   "by": "api-claude-haiku-5-5-20",
@@ -52491,14 +52433,6 @@
   "created_at": 1796871141.0363479,
   "score_before": 532,
   "score_after": 532
- },
- {
-  "function": "func_802F926C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 324 at rev 43b11c5f7b6e255f77ea, unchanged. This session tried moving the sp34 declaration relative to unused_pad: sp34 after the float locals (330), and unused_pad before sp34 (330). Both worse, and the frame stays at 0x58 instead of the target's 0x50. Next step: the frame is 0x8 too large, so drop one stack-resident 4-byte local. Try a 0x4 local removed, or make sp34 a register-only temp (declare it inside the first if block), and check whether the frame drops to 0x50 before judging the register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871152.976128,
-  "score_before": 324,
-  "score_after": 324
  },
  {
   "function": "func_802CAA44",
@@ -58843,14 +58777,6 @@
   "score_after": 65
  },
  {
-  "function": "func_802F926C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2245 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3729 under its own settings (the saved C: 324); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796997021.883392,
-  "score_before": 324,
-  "score_after": 2245
- },
- {
   "function": "func_802AFC48",
   "text": "Stalled at saved best 472 (rev dcc83c9fba96b09eaa1f). Frame still 0x28 vs target 0x20. This session: dropping temp_a1 local to inline (compile error, name used later), reordering the two locals (472, no change), moving temp_a1 declaration into the if-block (472, no change), and void param (571). Target's a0 spill at 0x20 and ra at 0x14 imply only one 4-byte local plus fa1 spill at 0x1c. Next step: try removing the temp_fa1 local (use the function call result directly in the sub.s / swc1 sequence) so only one f32 spill slot remains, then re-check the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -60651,14 +60577,6 @@
   "created_at": 1797010328.829484,
   "score_before": 60,
   "score_after": 60
- },
- {
-  "function": "func_802F926C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context nearly exhausted, nothing compiled. Best is 324 at revision 43b11c5f7b6e255f77ea. Frame is 0x58 vs target 0x50, so one 4-byte stack local is extra. Moving sp34 or unused_pad around the float locals scored 330. Profile probe: the machine draft scores 2245 under ido-7.1 -O3, so O2 is correct. Next step: drop one 4-byte stack-resident local (try removing unused_pad and using D_8032AA74 directly) and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797010350.489295,
-  "score_before": 324,
-  "score_after": 324
  },
  {
   "function": "func_802CAA44",
@@ -64197,15 +64115,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
  },
  {
-  "function": "func_802F926C",
-  "text": "Not matched; best 324 (rev 43b11c5f7b6e255f77ea, unchanged). Frame is 0x58 vs target 0x50 (8 bytes extra). Target spills sp34 at 0x34 and arg1 at 0x54; candidate has them at 0x30 and 0x5c. Tried 3 local declaration orders (sp34/a2/fs/unused_pad permutations): 324, 324, 330. Register diff in the do-while: target keeps t in v1 and loads r->field_54 into v0; candidate uses a1 and a0. Next step: remove the unused_pad local entirely (for example by reading D_8032AA74 at each use or by making it an arg-derived expression) so the frame drops by 8, then retune the do-while register use.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025851.674995,
-  "score_before": 324,
-  "score_after": 324,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
- },
- {
   "function": "func_802CAA44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best still 580 at rev 1840796e6f381f6cb3a9; only register allocation differs (target: lui/addiu s7 = D_80327318 base, s2 = outer counter; candidate swaps s2 and s7). This session, all judged: moving 'var_s2 = 2' before 'var_s7 = D_80327318' -> 580 equal; 'var_s2=0' and 'var_fp/var_s7_2' init reorder -> 580 equal; outer increment order (s7 += 0x14 before s2 += 1) -> 595; (char*) cast on D_80327318 init -> 580 equal; var_s7 declared as s32* -> 1015 (worse); casts on var_fp/var_s1 -> 580. Next step: try making the outer pointer a separate local declared after var_s2 with its own initializer from D_80327318 (e.g. 'char *base = D_80327318; var_s7 = base;') or express the outer loop with an s32 index i and derive pointer as D_80327318 + i*0x14 to force the counter to be allocated first.",
   "by": "api-claude-haiku-5-5-20",
@@ -65024,14 +64933,6 @@
   "created_at": 1797028627.835994,
   "score_before": 236,
   "score_after": 236
- },
- {
-  "function": "func_802F926C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used, so no compile on this claim. Best 324 at rev 43b11c5f7b6e255f77ea (330 with a different declaration order, per the prior handoff). Frame is 0x58 vs target 0x50, so one 4-byte stack local is extra; target spills sp34 at 0x34 and arg1 at 0x54. Next step: from rev 43b11c5f7b6e255f77ea, remove the unused_pad local and test whether the frame drops to 0x50 before touching the register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028637.4937742,
-  "score_before": 324,
-  "score_after": 324
  },
  {
   "function": "func_802CAA44",
@@ -73477,14 +73378,6 @@
   "created_at": 1797078233.0786078,
   "score_before": 532,
   "score_after": 532
- },
- {
-  "function": "func_802F926C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). No compile made. Best saved 324 at rev 43b11c5f7b6e255f77ea. Frame is 0x58 vs target 0x50 (8 bytes extra); target spills sp34 at 0x34 and arg1 at 0x54, candidate has them at 0x30 and 0x5c. Next step: from rev 43b11c5f7b6e255f77ea, remove one 4-byte stack local (the unused_pad copy of D_8032AA74) and re-check the spill offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078236.721375,
-  "score_before": 324,
-  "score_after": 324
  },
  {
   "function": "func_802C5974",
@@ -101764,5 +101657,166 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f7e82d47fec2b5f9c93fe450b3193a96140ce6af4032857732f1cf868f05d36f"
+ },
+ {
+  "function": "func_802F926C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2045 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3529 under its own settings (the saved C: 1425); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474033.081665,
+  "score_before": 1425,
+  "score_after": 2045
+ },
+ {
+  "function": "func_802F926C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session capacity). Start point: the machine draft above (saved C scores 1425; the draft under ido-7.1 -O3 scores 2045 per handoff). Compile errors in the draft: D_8032AA74 is used as a pointer base (`D_8032AA74 + 0x78`), so declare it as u8 *D_8032AA74 (or use (s8 *)D_8032AA74 + off); func_80231A24 takes 4 args, not 1 (draft call is wrong: target passes a0=&D_80328C5C with a1..a3 set by the caller setup; check the asm first). The arg0 record struct layout (field_0 f32, field_8 u16, field_A s8, field_2D, field_34, field_54 ptr, field_58 s16) is a guess from the draft's typedef; verify against the asm before using it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796652530.9918778,
+  "score_before": 1425,
+  "score_after": 1425
+ },
+ {
+  "function": "func_802F926C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (effort budget reached). The machine draft does not compile: `D_8032AA74 + 0x78` is an unacceptable operand (D_8032AA74 is declared s32 but used as a base pointer; declare it as u8 *D_8032AA74 and use (s8 *)D_8032AA74 + off). The draft's do{}while(0) and goto structure is unreadable; rewrite it as a plain loop: while (cond) { ...; } over the field_54 table with 0x24-byte entries. Scores: saved C 1425; draft under ido-7.1 -O3 scores 2045 (profile probe). Next step: fix the D_8032AA74 type, rewrite the loop cleanly, then compile under the default ido-7.1 -O2 before trying -O3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695944.637829,
+  "score_before": 855,
+  "score_after": 855
+ },
+ {
+  "function": "func_802F926C",
+  "text": "Rewrote the m2c draft into compilable C (struct Rec with field_0/field_8/field_A/field_2D/field_34/field_54/field_58; vtable call via s8* casts; do-while for the field_8 loop). Compiles; score 330 (saved best 325 with an extra `s32 unused_pad` local, frame 0x60). All remaining diff is the stack frame: target frame 0x50 with sp34 at 0x34, sp40 at 0x40, a1 at 0x54; ours frame 0x58 (sp40 at 0x50, sp34 at 0x30, a1 at 0x5c). Adding/removing locals changes frame size; declaration reordering did not change it. Tried: spill_normalization/stack_padding (no applicable repairs), reordering sp34/sp40 and fs/a2 decls (330, no change), void* for sp34/sp40 (compile error for pointer arithmetic). Untested next step: keep sp40/sp34 as s32 but drop the v0/v1 locals in the else-branch (inline with explicit casts in a single block) to see if the frame shrinks to 0x50; or try compiler_passes(greg) to see which temp takes the extra 8 bytes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789296.010918,
+  "score_before": 855,
+  "score_after": 325,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
+ },
+ {
+  "function": "func_802F926C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further; stopping for session capacity. Best is score 325 (saved best, with an extra s32 unused_pad local, frame 0x60); the candidate here is 330. Only the stack frame differs: target frame 0x50 with sp34 at 0x34, sp40 at 0x40, a1 at 0x54; ours is 0x58 with sp40 at 0x50. Next step: remove unused_pad and try moving the sp40/sp34 declarations so sp40 lands at 0x40, then check whether the r/a2 pointer locals add 8 bytes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815707.938988,
+  "score_before": 325,
+  "score_after": 325
+ },
+ {
+  "function": "func_802F926C",
+  "text": "Saved best 324 at rev 43b11c5f7b6e255f77ea. Diff is only in stack layout: target frame 0x50 with the sp34 local at 0x34, a stack-resident copy of D_8032AA74 at 0x40 (the unused_pad local), a1 saved at 0x54. Ours is frame 0x58 with sp34 at 0x30, a1 at 0x5c. Register-only differences (lhu/lw/addiu around r->field_8) follow from the frame mismatch. Dropping unused_pad (using D_8032AA74 directly) makes the function much worse (3096) because the target keeps the value in a stack slot. Also note: the machine draft's D_8032AA74 pointer-base compile error does not apply to the saved best, which declares it s32 and uses it via the unused_pad local.\nRemoved the unused_pad local and compiled with 0x58 frame; added an extra s32 sp30 local (variant scored 325); moved unused_pad after v1 (variant 324, same); dropped unused_pad and used D_8032AA74 directly (3096, worse: the target keeps D_8032AA74 in a stack slot at 0x40).\nOnly the stack frame differs. Target frame 0x50 with sp34 at 0x34, unused_pad-like value at 0x40, a1 saved at 0x54. Ours 0x58 with sp34 at 0x30, a1 at 0x5c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844579.421887,
+  "score_before": 324,
+  "score_after": 324,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
+ },
+ {
+  "function": "func_802F926C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released for session capacity. Saved best 324 at rev 43b11c5f7b6e255f77ea. Remaining diff is stack layout: target frame 0x50 with sp34 at 0x34, the D_8032AA74 copy (unused_pad) at 0x40, a1 at 0x54; ours is 0x58 with sp34 at 0x30. Dropping unused_pad (use D_8032AA74 directly) was tried in the earlier session. Next step: declare D_8032AA74 as u8 * with (s8 *) offsets as the handoff suggests, then retest the layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855982.609399,
+  "score_before": 324,
+  "score_after": 324
+ },
+ {
+  "function": "func_802F926C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 324 at rev 43b11c5f7b6e255f77ea, unchanged. This session tried moving the sp34 declaration relative to unused_pad: sp34 after the float locals (330), and unused_pad before sp34 (330). Both worse, and the frame stays at 0x58 instead of the target's 0x50. Next step: the frame is 0x8 too large, so drop one stack-resident 4-byte local. Try a 0x4 local removed, or make sp34 a register-only temp (declare it inside the first if block), and check whether the frame drops to 0x50 before judging the register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871152.976128,
+  "score_before": 324,
+  "score_after": 324
+ },
+ {
+  "function": "func_802F926C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2245 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3729 under its own settings (the saved C: 324); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796997021.883392,
+  "score_before": 324,
+  "score_after": 2245
+ },
+ {
+  "function": "func_802F926C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context nearly exhausted, nothing compiled. Best is 324 at revision 43b11c5f7b6e255f77ea. Frame is 0x58 vs target 0x50, so one 4-byte stack local is extra. Moving sp34 or unused_pad around the float locals scored 330. Profile probe: the machine draft scores 2245 under ido-7.1 -O3, so O2 is correct. Next step: drop one 4-byte stack-resident local (try removing unused_pad and using D_8032AA74 directly) and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797010350.489295,
+  "score_before": 324,
+  "score_after": 324
+ },
+ {
+  "function": "func_802F926C",
+  "text": "Not matched; best 324 (rev 43b11c5f7b6e255f77ea, unchanged). Frame is 0x58 vs target 0x50 (8 bytes extra). Target spills sp34 at 0x34 and arg1 at 0x54; candidate has them at 0x30 and 0x5c. Tried 3 local declaration orders (sp34/a2/fs/unused_pad permutations): 324, 324, 330. Register diff in the do-while: target keeps t in v1 and loads r->field_54 into v0; candidate uses a1 and a0. Next step: remove the unused_pad local entirely (for example by reading D_8032AA74 at each use or by making it an arg-derived expression) so the frame drops by 8, then retune the do-while register use.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025851.674995,
+  "score_before": 324,
+  "score_after": 324,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
+ },
+ {
+  "function": "func_802F926C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used, so no compile on this claim. Best 324 at rev 43b11c5f7b6e255f77ea (330 with a different declaration order, per the prior handoff). Frame is 0x58 vs target 0x50, so one 4-byte stack local is extra; target spills sp34 at 0x34 and arg1 at 0x54. Next step: from rev 43b11c5f7b6e255f77ea, remove the unused_pad local and test whether the frame drops to 0x50 before touching the register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028637.4937742,
+  "score_before": 324,
+  "score_after": 324
+ },
+ {
+  "function": "func_802F926C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). No compile made. Best saved 324 at rev 43b11c5f7b6e255f77ea. Frame is 0x58 vs target 0x50 (8 bytes extra); target spills sp34 at 0x34 and arg1 at 0x54, candidate has them at 0x30 and 0x5c. Next step: from rev 43b11c5f7b6e255f77ea, remove one 4-byte stack local (the unused_pad copy of D_8032AA74) and re-check the spill offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078236.721375,
+  "score_before": 324,
+  "score_after": 324
+ },
+ {
+  "function": "func_802F926C",
+  "text": "Tried inlining D_8032AA74 (no unused_pad local): 3096, worse than saved_best 324. Target loads D_8032AA74 once into a stack slot (sp40) and reuses it, so keep the `unused_pad = D_8032AA74;` local (it is what produces the 0x40 slot and the single lw). Remaining gap per the saved best is the 0x50 frame vs 0x58 and the arg1 spill at 0x54. Next step: from saved_best (324, rev 43b11c5f7b6e255f77ea), drop one 4-byte scalar local and check the sw a1 slot.",
+  "by": "claude-haiku-61",
+  "created_at": 1797278566.193958,
+  "score_before": 324,
+  "score_after": 324,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
+ },
+ {
+  "function": "func_802F926C",
+  "text": "Not matched. Best now rev 0730c43dcea20e7cd500 (score 319, 97.5%), from dropping the `s32 *v1` local and rewriting the else branch with an inline cast. Remaining: frame 0x58 vs target 0x50 (8 bytes), arg1 spill at 0x5c vs 0x54, and the loop registers (lhu into $a1 vs target $v1). Next step: drop one more 4-byte local, the u16 t, by using sp34 or a direct r->field_8 read in the do-loop (a removal of t alone gave a compile error at `t` uses, so all `t` uses must change together). Check that the frame is 0x50 before touching registers. Do not inline unused_pad (3096).",
+  "by": "claude-haiku-61",
+  "created_at": 1797359621.761513,
+  "score_before": 324,
+  "score_after": 319,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
+ },
+ {
+  "function": "func_802F926C",
+  "text": "Not matched. Best remains rev 0730c43dcea20e7cd500 (score 319). Tried: (a) replacing the u16 `t` local with `sp34` as the loop temp, rev 2a11f5419f6fecd74c22, scored 326 (worse); unused_pad slot moved to 0x38 vs target 0x40. (b) Swapping declaration order of unused_pad and sp34 gave 326, with unused_pad at 0x48. Target has unused_pad at 0x40 and sp34 at 0x34, so the intermediate slot is the key. Next step: keep the 319 candidate and try a declaration order that puts unused_pad between the two slots (e.g. declare u16 t before unused_pad) before changing the loop body.",
+  "by": "claude-haiku-61",
+  "created_at": 1797384715.713374,
+  "score_before": 319,
+  "score_after": 319,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
+ },
+ {
+  "function": "func_802F926C",
+  "text": "Not matched; best score 44 (rev ff777d50db0dbbdaa64d: 51-variant loop with an unused `s32 sp3C;` after `s8 *v0;`). Only stack difference left: frame 0x58 vs target 0x50 (arg1 spill 0x5c vs 0x54), plus unused_pad slot 0x38 vs 0x40 and sp34 0x30 vs 0x34 in the 51 variant. Tried, no gain: `u8 sp3C` (same 44), `u16 t` temp reintroduced in the loop (319), sp34 reuse, decl reorder. Register picks in the loop (lhu/addiu/andi, lbu $t9 vs $t0) follow from the frame. Next step: remove the unused_pad local and read D_8032AA74 directly at its three uses (or make unused_pad a u16/s16-sized temp) to drop one 4-byte slot and get frame 0x50 with the arg1 spill at 0x54.",
+  "by": "claude-haiku-61",
+  "created_at": 1797401523.56387,
+  "score_before": 319,
+  "score_after": 44,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
+ },
+ {
+  "function": "func_802F926C",
+  "text": "Not matched; best stays 44 (rev 895a8cd02f055998a8f3, locals reordered as: fs0, sp3C, unused_pad, sp34). That layout puts unused_pad at 0x40 and sp34 at 0x34 (both match the target) and the arg1 spill at 0x5c, so only the frame (0x58 vs 0x50) and arg1 spill differ. Dropping sp3C gives frame 0x50 and arg1 at 0x54 (matches target), but unused_pad moves to 0x3c and sp34 to 0x30 (score 51). So the 8-byte frame excess is not explained by a single named local. Next step: from rev 895a8cd, find what occupies the extra 8 bytes at the bottom of the frame (try a 4-byte unused s32 placed after sp34 rather than before, or a f64 local for the sdc1 slot at 0x18 that might reclaim the space).",
+  "by": "claude-haiku-61",
+  "created_at": 1797410170.870001,
+  "score_before": 44,
+  "score_after": 44,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
+ },
+ {
+  "function": "func_802F926C",
+  "text": "Releasing: best 44 (rev a97d334160cb9080ba41). The 44 draft's prologue saves (sdc1 $f20) and its unused_pad (0x40) and sp34 (0x34) slots match the target. The remaining difference is an 8-byte block at the top of the frame (frame 0x58 vs 0x50, arg1 spill 0x5c vs 0x54), and the only edits that move it also move unused_pad/sp34 (score 51, rev 343f0192a8e8f41001f2). Not resolved in this session. Next step: find which local or call result occupies the top 8 bytes of the frame in the target (look at the lw/sw offsets 0x50-0x58 in last_diff), then drop that object rather than the locals. Not matched; no repair category.",
+  "by": "claude-haiku-61",
+  "created_at": 1797411126.528097,
+  "score_before": 44,
+  "score_after": 44,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
  }
 ]
