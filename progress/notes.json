@@ -4126,14 +4126,6 @@
   "score_after": 1678
  },
  {
-  "function": "func_8031D1F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session budget nearly used, released unworked. The saved C is a broken draft (do/while(0) wrappers, a `(0, D_803477DC)` comma expression, and an s16 store at 0x7A that needs checking). Next step: rewrite cleanly as a plain function with the stores in source order, the f32 constants D_803477D0/D4/D8/DC/E0 as externs, and the 255.0f colour scale as in the assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796595815.571721,
-  "score_before": 975,
-  "score_after": 975
- },
- {
   "function": "func_80308F78",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session budget nearly used, released unworked. Next step: compile the draft with the vtable-free calls (math_mtx4Identity on arg0+4, func_8021BA90 result stored at +0x64, the 0xFFFF branch calling func_80231A24, then the f32 stores at 0x48/0x44/0x4C/0x5C and func_8022A210 with the three D_80346590 values). The draft's D_8032AA74 and the `-4` field offset need checking against the assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -15029,15 +15021,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af4afc700d78b31349206e0edb7484e80816dda80de89209a207dd7b3cb34f14"
  },
  {
-  "function": "func_8031D1F0",
-  "text": "Best 985 (revision 94e44d5ed11de15e4c0f) with stores in the order 0xF,0xC(A6),... ; first-diff: IDO hoists `li 1` into v0 first and loads D_803477D0/0x41F00000 constants before the 0xF store in target order. Source-order reshuffles (ab06af..) regressed to 2635 because the lwc1 D0 load was then emitted in the wrong spot. Target stores in order: 0(0xF), A6(0xC), 9C(0x18D), A4(1), 98(0x20), 9A(0x20), 4C/48/44 (50.0f), 64(D0), A0(30.0f), 76(D4*255), 78(D8*255), 7A(DC*255), 8A(1), 8C(0.5f), 6C(E0). Target keeps the 0.5f and 30.0f constants in separate lui/mtc1 loads. Untested next step: use a local float per constant (f32 c50=50.0f etc.) or try_local_repairs on the 985 revision; also the 0x7A/0x8C block order differs from the source.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675080.546489,
-  "score_before": 2540,
-  "score_after": 985,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
- },
- {
   "function": "func_80308F78",
   "text": "Best 1111 (revision 1a719c30ff515fdfd5e1), body is right; remaining diffs: frame spill of a0 at 0x24 (we get 0x20; adding an s32 pad before/after temp_v0 gives 1115 or 1111, no change), and schedule: target does lwc1 D_80346590 into fv0 before the 0x44/0x48 stores and reuses fv0 via mfc1 for a1-a3 of func_8022A210; the 0x5C zero store comes after the 0x4C store. Untested next step: write func_8022A210 args as a single f32 local `f32 k = D_80346590;` and pass k three times, and move the `*(f32*)(arg0+0x5C)=0.0f` after the 0x4C store.",
   "by": "api-claude-haiku-5-5-20",
@@ -15402,14 +15385,6 @@
   "created_at": 1796676405.9900749,
   "score_before": 131,
   "score_after": 131
- },
- {
-  "function": "func_8031D1F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: turn budget nearly used. Best is score 985 at revision 94e44d5ed11de15e4c0f (stores in target order 0xF, 0xA6, ...). Saved C above has undefined-symbol and comma-expression problems; use the best revision rather than it. Next step: from 94e44d5, fix the li-1 hoist into v0 and the D_803477D0 load position (IDO emits them before the 0xF store), then judge.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676411.735886,
-  "score_before": 830,
-  "score_after": 830
  },
  {
   "function": "func_80308F78",
@@ -15839,15 +15814,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af4afc700d78b31349206e0edb7484e80816dda80de89209a207dd7b3cb34f14"
  },
  {
-  "function": "func_8031D1F0",
-  "text": "Best remains saved 830 (revision 6c3fb077479852198edf). Target order: loads 50.0 (0x42480000) and 255.0 constants into fv0/fv1 first, then sh 0xF @0, then lwc1 D_803477D0 and 30.0 mtc1, then li values (0x20,1,0x18D,0xC) and stores in order A6(0xC), 9C(0x18D), A4(1), 98(0x20), 9A(0x20), 4C/48/44 (50.0), 64 (D0), A0 (30.0), 76 (D4*255), 78 (D8*255), 8A(1), 8C(0.5), 7A (DC*255), 6C (E0). Tried a flat sequential rewrite in that order: 1835 (worse) because IDO hoisted the li constants and loaded D0 early in a different register order. Next step: keep the do/while(0) block structure of the 830 candidate and only move the sh 0xF and the D0 load ahead of the block, testing with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796678122.9476008,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
- },
- {
   "function": "func_80308F78",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session turn budget nearly used. Start from the saved best (revision 1a719c30ff515fdfd5e1, score 1111), not the m2c draft shown. Remaining diffs per prior handoffs: a0 frame spill at 0x24 vs ours 0x20, and the lwc1 D_80346590 load should come before the 0x44/0x48 stores, with fv0 reused via mfc1 for a1-a3 of func_8022A210. Next step: write func_8022A210 arguments as a single f32 value loaded once from D_80346590 and check the spill offset with compile_patch.",
   "by": "api-claude-haiku-5-5-20",
@@ -16145,15 +16111,6 @@
   "score_before": 290,
   "score_after": 290,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65040b17dcb5c11b339cd5c17f7fb00bd3b00d609ce1f26ab4d50ac9fe2d6ec8"
- },
- {
-  "function": "func_8031D1F0",
-  "text": "Target order (from asm): lui/mtc1 50.0 -> fv0, 255.0 -> fv1; li 0xF -> t6; sh t6,0(a0) FIRST; lwc1 D_803477D0 and 30.0 mtc1; li 0x20 (v0), 1 (v1), 0x18D (t7), 0xC (t8); then stores sh 0xC@A6, sh 0x18D@9C, sh 1@A4, sh 0x20@98, sh 0x20@9A; swc1 50.0 @4C,@48,@44; swc1 D0 @64; swc1 30.0 @A0; mul D4*255 -> trunc -> sh @76; mul D8*255 -> sh @78; sh 1 @8A; swc1 0.5 @8C; mul DC*255 -> sh @7A; swc1 E0 @6C. Judged this session: a straight sequential C in that order scored 1645 (li order wrong: 0x20 materialised last); putting the 0x98/0x9A stores first scored 2140 (sh 0xF no longer first). Saved best 830 (revision 6c3fb077479852198edf) still has the comma-expression hack and undefined extern names, so it is not a valid C baseline; the 0xF-first ordering plus statement-order permutations (score_permutations) is the next thing to try. Next step: from revision 39890e79164a93b3b009, keep sh 0xF first, then score_permutations over the 0x98/0x9A/0xA4/0x9C/0xA6 stores to get the li order v0=0x20, v1=1, t7=0x18D, t8=0xC.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796680368.268288,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
  },
  {
   "function": "func_80308F78",
@@ -22629,15 +22586,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af4afc700d78b31349206e0edb7484e80816dda80de89209a207dd7b3cb34f14"
  },
  {
-  "function": "func_8031D1F0",
-  "text": "Not matched. A flat sequence of the stores in the target order (sh 0xF@0 first, then 0xC@A6, 1@A4, 0x20@98, 0x18D@9C, D0 f32 @64, 50.0 @4C/48/44, 0x20@9A, 30.0@A0, D4/D8*255 @76/78, 1@8A, 0.5@8C, DC*255 @7A, E0 @6C) scores 2295, worse than saved 830. The compiler reorders the constant loads, so the flat version does not reproduce the target's register and instruction order. Next step: start from the saved 830 revision (6c3fb077479852198edf) and only fix the first store order and the lui/lwc1 constant loads for D_803477D0 (target loads the D0 constant before the 50.0 and 255.0 mtc1 setup).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796773620.934743,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
- },
- {
   "function": "func_80308F78",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). get_candidate(saved_best) returns the m2c draft, so start from the recorded best revision 014554770670ef4dfde9 (score 1111) or 1a719c30ff515fdfd5e1, not this draft. Next step: compile that revision, then fix the a0 frame spill at 0x24 (ours 0x20) and move the lwc1 of D_80346590 before the 0x44/0x48 stores so fv0 can feed the a1-a3 args of func_8022A210 via mfc1.",
   "by": "api-claude-haiku-5-5-20",
@@ -22984,14 +22932,6 @@
   "created_at": 1796774651.527182,
   "score_before": 5,
   "score_after": 5
- },
- {
-  "function": "func_8031D1F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used). Released unchanged. Prior notes: saved best 830/985 with the compiler reordering constant loads; a flat store sequence scored 2295 (worse). Target starts with sh 0xF@0, then lui/mtc1 for 50.0 and 255.0, then sh 0x20/0x18D/0xC/1 stores before the swc1 batch. Next step: start from the saved best C (not the flat rewrite) and move only the sh 0xF@0 store to the top.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774655.6296551,
-  "score_before": 830,
-  "score_after": 830
  },
  {
   "function": "func_80308F78",
@@ -23373,15 +23313,6 @@
   "score_before": 5,
   "score_after": 0,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af4afc700d78b31349206e0edb7484e80816dda80de89209a207dd7b3cb34f14"
- },
- {
-  "function": "func_8031D1F0",
-  "text": "Best score 830 (84.3%). Target keeps the constant-load and store ordering from the saved draft; the flat store sequence (score 2295) and dropping the (0, D_803477DC) cast gave no change. Remaining diff: target loads 0x20 into v0 first and 1 into v1, with the 0x18D store ordering reversed. Next step: try declaring the 0x98/0x9A/0x9C/0xA4/0xA6 halfword stores in target order using separate per-store temporaries, or try_local_repairs(families=declaration_order) on the saved draft.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775804.719986,
-  "score_before": 985,
-  "score_after": 830,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
  },
  {
   "function": "func_80308F78",
@@ -29503,15 +29434,6 @@
   "score_after": 290
  },
  {
-  "function": "func_8031D1F0",
-  "text": "Tried this session: flat store-sequence rewrite in target store order (declare 0xF, 0xA6, 0x9C, 0xA4, 0x98, 0x9A stores first, then float stores), revision 9962deb95dfec6731185: score 2635, worse than saved best 830. The compiler then hoists the 50.0/255.0 constant loads differently and reorders the 0x98/0x9A/0xA6 halfword stores. Target: lui 0x42480000 (50.0) and lui 0x437F0000 (255.0) mtc1 come before the first sh 0xF; then D_803477D0 load and 30.0 (0x41F00000) load; then sh 0xC@A6, sh 0x18D@9C, sh 1@A4, sh 0x20@98, sh 0x20@9A; then swc1 batch 4C/48/44/64/A0; then the 255-multiply truncations for 0x76, 0x78, 0x7A with D4, D8, DC. Next step: start from saved_best (830), keep the do-while wrappers, and try declaring the 50.0f and 255.0f constants as local f32 variables at the top so the compiler loads them first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799432.5560582,
-  "score_before": 830,
-  "score_after": 830,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
- },
- {
   "function": "func_80308F78",
   "text": "Near-match: score 2 (99.9%). Clean C: arg0 direct store, u8* offsets, extern prototypes. Only difference is stack layout: target spills a0 at 0x24($sp) before jal func_8021BA90 and reloads it at 0x24 for func_8022A210; ours spills at 0x20. Pad locals grow the frame (score 6). Next step: find a local that shifts the a0 slot to 0x24 while keeping the frame at 0x28.\nCleaned the m2c draft: direct *(s32*)(arg0) store, u8* offsets, no M2C macros, extern prototypes. Also tried added s32 pad locals (before/after temp_v0) and a void* a0copy local, plus inlining the func_8021BA90 result into the store.\nScore 2 (99.9%), the only remaining diff is the a0 spill slot: target sw $a0 at 0x24($sp), ours at 0x20. Pad locals raise the score to 6 (frame grows); inlining the call result was equal to baseline.",
   "by": "api-claude-haiku-5-5-20",
@@ -29760,15 +29682,6 @@
   "created_at": 1796800506.398904,
   "score_before": 290,
   "score_after": 290
- },
- {
-  "function": "func_8031D1F0",
-  "text": "Best 610 (revision 0212b4bccf50796fb7fd): pure store sequence with 50.0/255.0/30.0 as local f32 consts and D_803477D0 loaded into a local. Remaining diff: register allocation of the float constants (target mtc1 50.0 into $f0, 255.0 into $f2, 30.0 into $f6, D0 into $f4) and the int immediates (target: v0=0x20, v1=1, t7=0x18D, t8=0xC; candidate assigns different regs and an extra addiu 0x20 duplicate). Sharing k20/k1 locals (revision 6c1d236436606e540d93) gave no change. Original flat source (score 850) had target-like order only for the first few stores. Next step: try declaring the 0x18D and 0xC int locals before the float locals so the integer temps take t7/t8 and 0x20/1 take v0/v1; or try_local_repairs families scratch_role_reuse/parameter_carriers on revision 0212b4bccf50796fb7fd.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800589.956494,
-  "score_before": 830,
-  "score_after": 610,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
  },
  {
   "function": "func_80308F78",
@@ -30078,14 +29991,6 @@
   "score_after": 290
  },
  {
-  "function": "func_8031D1F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: turn/context allowance nearly used. Start from saved best 610 (rev 0212b4bccf50796fb7fd). Remaining diff: register allocation of float constants (target mtc1 50.0 into $f0, 255.0 into $f2, 30.0 into $f6, D_803477D0 into $f4) and int immediates (v0=0x20, v1=1, t7=0x18D, t8=0xC). Next step: try_local_repairs on the saved best, focusing on declaration order of c50/c255/c30/d0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801587.012309,
-  "score_before": 610,
-  "score_after": 610
- },
- {
   "function": "func_80308F78",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: turn/context allowance nearly used. The score-2 near-match is revision ddfe1532f9aa82ded315 (saved best; the current revision aea336 is the m2c draft, not the best). Only the stack layout differs: target spills arg0 at 0x24($sp) before jal func_8021BA90 and reloads it there for func_8022A210 (frame 0x28, s0 at 0x18, ra 0x1C); ours spills at 0x20. Pad locals grew the frame (score 6). Next step: on revision ddfe1532f9aa82ded315, try declaration orders of temp_v0 and a pointer local for arg0+4 (declared before/after temp_v0) with compile_patch to shift the spill slot to 0x24 while keeping frame 0x28.",
   "by": "api-claude-haiku-5-5-20",
@@ -30387,15 +30292,6 @@
   "score_before": 3,
   "score_after": 3,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5722cd04926fd7ede8f28f40aaf967819d7591ac0910d944367e778fe7d318ed"
- },
- {
-  "function": "func_8031D1F0",
-  "text": "Best 610 (rev 43f516ea43fc9e02aa3c, same as saved). Remaining diff is float-constant register allocation: target loads 50.0 into $fv0 (f0) and 255.0 into $fv1 (f2), D_803477D0 into $ft0 (f4), 30.0 into $ft1 (f6); ours puts 50.0 in f2 and 255 in f12. Also an extra addiu t9,0x20 (duplicate 0x20 int). Tried reordering the f32 local declarations (c255 first, d0 first, c50 first): all 610, no change. Next step: write the int stores in the target's order (0xF, then 0x20 into v0 used for 0x98/0x9A, then 1 into v1 for 0x8A/0xA4) and pass 50.0 as a literal store to 0x44/0x48/0x4C directly so that the single 50.0 constant is the first FP load; or try_local_repairs(scratch_role_reuse).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802542.6192892,
-  "score_before": 610,
-  "score_after": 610,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
  },
  {
   "function": "func_802E81D4",
@@ -37565,14 +37461,6 @@
   "score_after": 290
  },
  {
-  "function": "func_8031D1F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: turn/context allowance nearly used. Start from saved best 610 (rev 0212b4bccf50796fb7fd). Remaining diff: float-constant register allocation (target: 50.0 in $f0, 255.0 in $f2, D_803477D0 in $f4, 30.0 in $f6) plus an extra addiu t9,0x20 (duplicate of the 0x20 immediate). Declaration reordering of the f32 locals alone gave no change. Next step: try_local_repairs on the saved best for declaration_order and int-constant lifetime families, then check whether the 0x20 store uses a shared immediate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796826774.828959,
-  "score_before": 610,
-  "score_after": 610
- },
- {
   "function": "func_8030A850",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: turn/context allowance nearly used. Saved C (score 5651 under ido-7.1, 5976 under ido-5.3) is far off, and the m2c draft uses repair hacks; do not start from it. Next step: write a plain C version: the prologue copies 6 bytes from D_8032AAFC into a 0x28-frame local sp20 (lwl/lwr + lbu/sb), then a masked sum (arg & 0xFF) over those bytes, unrolled by 4, return sum & 0xFF.",
   "by": "api-claude-haiku-5-5-20",
@@ -39372,15 +39260,6 @@
   "created_at": 1796832307.970537,
   "score_before": 290,
   "score_after": 290
- },
- {
-  "function": "func_8031D1F0",
-  "text": "Still 610 (88.4%). Target shares constants: 0x20 is loaded once into $v0 and used for both sh to 0x98/0x9A; 1 is in $v1 and reused for 0xA4 and 0x8A. Tried: s32 k1=1 / k20=0x20 locals used at all 4 sites (rev 28ccfc6d09cee4b998bd): still 610, leftover addiu t9,0x20 (extra constant load). Separate-patch variants failed to compile (declarations missing in patch). Float side: target puts 50.0 in $f0, 255.0 in $f2, D_803477D0 in $f4, 30.0 in $f6; ours puts 50.0 in f2 and 255 in f12. Declaration reordering of c50/c255/d0 alone did nothing. Next step: try declaring the 0x20 and 1 shorts as s16 locals (k20 as s16 with sh of it) and move the float constants to be loaded inline (no separate c255/c50 locals, e.g. use 50.0f literal in each store) to change float register assignment.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832339.8163688,
-  "score_before": 610,
-  "score_after": 610,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
  },
  {
   "function": "func_8030A850",
@@ -47788,15 +47667,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
  },
  {
-  "function": "func_8031D1F0",
-  "text": "Not matched. Best 440 at rev 3e4274be210e3ac314ca (entry_parameter_clobber arg0_in copy kept, declaration order c255, c50, d0, c30, and the three sh stores reordered to D4/D8/DC). Remaining diff: float register allocation. Target: 50.0 in $f0, 255.0 in $f2, D_803477D0 in $f4, 30.0 in $f6, with lui/mtc1 pairs for 50.0 and 255.0 issued first. Ours puts 50.0 in $f2 and 255.0 in $f12. The entry_parameter_clobber copy (arg0 = arg0_in) is a candidate artifact that may be unnecessary; plain `void *arg0` scored 495. Tried this session: declaration order variants (c255 first, d0 before c30) on the 480 base: 480 and 440 (the 440 is the saved best). Next step: try the plain-parameter form with the three sh stores reordered to D4/D8/DC order and c50 declared last, to see whether the f0/f2 assignment flips.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796853309.893635,
-  "score_before": 495,
-  "score_after": 440,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
- },
- {
   "function": "func_8031E3DC",
   "text": "Not matched. Best 2025 at rev d97964128e659967ba94 (clean || form, temp-free, float locals c255/half, 0x14 store after call, E0/A0 stores late). Target order: the body starts with lui/mtc1 of 255.0 (0x437F0000 into $fv1=f2) and 12.0 (0x41400000 into $fa0=f12), and 0.5 (0x3F000000 into $fa1=f14) and mul.s fa1*fv1 -> trunc -> t0 for the 0x76 store; ours loads 12.0 into f2 and 255.0 into f12 (wrong register/order). Ours folds nothing else wrong, but the 0x76 store is computed in the wrong order. Tried this session: local repairs (float_literal_global, same_line_store_reverse, statement_slide, unused_parameter_insert, pure_temp_inline) and moving c255/half before the call (2430, worse), and E0/A0 stores moved after E6 (2025, no change). Next step: declare c255 as the first f32 local and half second, and write the 0x76 store as ((s16)(s32)(0.5f*c255)) right after the 0xA0 store, to flip the f2/f12 allocation.",
   "by": "api-claude-haiku-5-5-20",
@@ -51496,14 +51366,6 @@
   "score_after": 6010
  },
  {
-  "function": "func_8031D1F0",
-  "text": "Not matched. Best 440 at rev 3e4274be210e3ac314ca (unchanged). This session: try_local_repairs(6 families/trials) retained 440 with the first mismatch still float register allocation (T: 50.0 in $f0, C: $f2; 255.0 in T $f2, C $f12). compile_variants on four declaration orders of c50/c255/c30/d0 all scored 440 (no change, the declaration order does not move the float regs). Other tries: moving arg0_in=0 earlier fails to compile; grouping stores in a block (variant 6) and fusing store chains gave 440 or worse (450, 945). Next step: try forcing the float constants to be loaded via a different expression shape (e.g. compute c255 products as local temporaries in the order the target uses: 50.0 load first, then 255.0 mtc1 pair), or check whether the constant is a 0x42480000/0x437F0000 literal used directly in the mul.s rather than a named local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796867942.622355,
-  "score_before": 440,
-  "score_after": 440
- },
- {
   "function": "func_803040B0",
   "text": "Not matched. Saved best 290 (rev 98e08d2727af578a7416 family). Remaining: float arg register assignment (target arg1 in $f14, arg2 in $f12 via mtc1 a1->f14, a2->f12; ours swapped), and target computes arg0+0x6D0 into $a1 then swc1 0x170($a1), while ours folds to 0x840($v0). Tried: local u8 *p = temp_v0_2 + 0x6D0 then *(f32*)(p+0x170): score unchanged at 290, no offset change (the fold survives). Next step: try the 0x6D0 pointer as a separate pointer-typed local in a different declaration order, or swap arg1/arg2 param types into a struct view; avoid the earlier f32-as-s32 bitcast (scored 1229).",
   "by": "api-claude-haiku-5-5-20",
@@ -51646,14 +51508,6 @@
   "created_at": 1796868491.154075,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "func_8031D1F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to hand off cleanly. Best saved: rev 3e4274be210e3ac314ca (score 440). Remaining diff is float register allocation (target 50.0 in $f0, 255.0 in $f2, D_803477D0 in $f4, 30.0 in $f6 with lui/mtc1 pairs first; candidate puts 50.0 in $f2 and 255.0 in $f12). Next step: try loading the float constants after the sh stores instead of in declarations, or use compiler_passes on the 440 revision to see the regalloc priorities for the three float temporaries.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796868857.373451,
-  "score_before": 440,
-  "score_after": 440
  },
  {
   "function": "func_802B28E4",
@@ -58874,14 +58728,6 @@
   "score_after": 2622
  },
  {
-  "function": "func_8031D1F0",
-  "text": "Not matched; best stays 435-440 (rev 7e7fcefe979bb5ab6ab9). Target float regs: 50.0 in $f0 (lui 0x4248 first), 255.0 in $f2 (lui 0x437F second), 30.0 in $f1/ft1 loaded after D_803477D0 lwc1 into ft0. Candidate puts 50.0 in $f2 and 255.0 in $f12. This session: moved c255/c50 declaration order, moved d0/c30 after arg0 copy, reordered the 0x4C/0x64 stores, and inlined 0.5f earlier: all 435-1860 (no gain; one variant had a syntax error). Next step: try writing the 255.0 constant as an inline literal at its first use site (c255 only in the three sh multiplies) so the 50.0 local is the only early float, or try try_local_repairs on scratch_role_reuse/parameter_carriers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796997507.0837991,
-  "score_before": 435,
-  "score_after": 435
- },
- {
   "function": "func_80233224",
   "text": "Profile probe: this saved C scores 217 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -59134,14 +58980,6 @@
   "created_at": 1797000188.757416,
   "score_before": 505,
   "score_after": 505
- },
- {
-  "function": "func_8031D1F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for budget). Saved best 435 (rev 7e7fcefe979bb5ab6ab9) stands. Remaining diff is float register allocation: target has 50.0 in $f0 and 255.0 in $f2, ours has 50.0 in $f2 and 255.0 in $f12. Declaration reorders did not move it (440 across four orders). Next step: load 50.0 first as an immediate store before any 255.0 multiply, so it is allocated to $f0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797000242.339436,
-  "score_before": 435,
-  "score_after": 435
  },
  {
   "function": "func_80302C60",
@@ -59519,15 +59357,6 @@
   "score_before": 695,
   "score_after": 695,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc80514ae667332690150f0e319a2e7abc1262eadc420d87030967c7a5f66793"
- },
- {
-  "function": "func_8031D1F0",
-  "text": "Not matched; best 435 at rev 7e7fcefe979bb5ab6ab9. Remaining diff is float register allocation: target uses f0 for 50.0 (lui 0x4248 loaded first), f2 for 255.0 (lui 0x437F second), f4 for D_803477D0; ours gives 50.0 f2 and 255.0 f12. Tried this session without gain: reordering the c255/c30 declarations (435), inlining 255.0f into the three s16 muls (460, with 0x9A/0x98 and 0xA4/0xA6 store order differing), and the earlier declaration-order and store-order variants from the previous handoff. Next step: keep c255 as a single local declared first (before c50) and move the c50 stores before the d0 store, so the 50.0 load is the first FP constant materialised.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797002968.28722,
-  "score_before": 435,
-  "score_after": 435,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
  },
  {
   "function": "func_80302C60",
@@ -71323,14 +71152,6 @@
   "score_after": 290
  },
  {
-  "function": "func_8031D1F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best stays 435 (rev 7e7fcefe979bb5ab6ab9). Re-checked this session: four declaration orders of c50/c255/c30/d0 (plus an extra unused 0.5f local) all stay 435 with the same float regalloc (target: 50.0 in $f0, 255.0 in $f2, D_803477D0 in $f4, 30.0 in $f6; ours: 50.0 $f2, 255.0 $f12). Declaration order does not move the FP register assignment. Next step: try making 50.0 the first FP value consumed by a store that IDO schedules first (e.g. store c50 to 0x4C before the 0x9A/0x98 halfword stores), or inline the 255.0f multiply as a separate local per mul so the live range of 255 starts later.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074411.513381,
-  "score_before": 435,
-  "score_after": 435
- },
- {
   "function": "func_8030A850",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked (session budget nearly used; no compile). Saved C is a stub scoring 2870. Target copies 6 bytes of D_8032AAFC into a 0x28-frame local (lwl/lwr+swl/swr for the first 4 bytes, lbu/sb for bytes 4 and 5), then runs a 4x-unrolled byte-sum loop with a remainder prologue (andi t1,count,3), summing (mask & local[i]) over count = arg0 & 0xFF. Next step: rebuild the loop and control flow from get_assembly before tuning registers; the unaligned copy may need a memcpy-like struct copy of 6 bytes rather than word stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -74957,15 +74778,6 @@
   "score_after": 290
  },
  {
-  "function": "func_8031D1F0",
-  "text": "Not matched. Best 435 (rev 7e7fcefe979bb5ab6ab9, rechecked). Remaining is float register allocation: target uses f0 for 50.0 (lui 0x4248 first), f2 for 255.0 (lui 0x437F second), f4 for D_803477D0; ours gives 50.0 f2, 255.0 f12. Declaration reordering and inlining 255.0f into the three s16 muls did not change it (435/460). Next step: try loading 50.0f only after the 255.0f multiplies (declare c50 last) so IDO allocates f0 to the first-live constant.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081009.649277,
-  "score_before": 435,
-  "score_after": 435,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
- },
- {
   "function": "func_8030A850",
   "text": "Not matched. Findings: (1) Target copies 6 bytes of D_8032AAFC into a local at sp+0x20 via lwl/lwr through $at; the 'W4' struct copy (typedef struct{u8 b[4];}) reproduces the lwl/lwr pair, and u8 sp20[8] keeps frame -0x28, but the copy is scheduled differently (target: lwl,lwr,lbu t4 5(t9),swl,swr,lbu at 4(t9),sb,sb). (2) Target spills a0 to 0x28(sp) and a1 to 0x2c(sp) at entry (caller home slots); no C variant I tried produced this. Adding an address-taken local (pa=&arg0) made it worse (2096-2668) and changed the frame. The 'arg2' signature variant gives frame -0x30 and spills a2, wrong. (3) Scores: best saved 1517 (arg2 signature + Blk, frame wrong); W4 version 1985 is structurally closest in copy form. Next step: find a C shape that makes IDO spill two args to home slots at entry without adding stack (maybe args used after a struct copy or a sized-array parameter), then fix the lwl/lwr scheduling with statement order (copy byte 5 before the word store).",
   "by": "api-claude-haiku-5-5-20",
@@ -75366,14 +75178,6 @@
   "created_at": 1797081984.915354,
   "score_before": 290,
   "score_after": 290
- },
- {
-  "function": "func_8031D1F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Best 435 at rev 7e7fcefe979bb5ab6ab9. Residual is float register allocation: target has 50.0 in f0, 255.0 in f2, D_803477D0 in f4, 30.0 in f6; candidate has 50.0 in f2, 255.0 in f12. Declaration order did not move it. Next step: load 50.0f only after the 255.0f multiplies, or inline 255.0f into each s16 multiply.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081990.875964,
-  "score_before": 435,
-  "score_after": 435
  },
  {
   "function": "func_8030A850",
@@ -101818,5 +101622,253 @@
   "score_before": 44,
   "score_after": 44,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session budget nearly used, released unworked. The saved C is a broken draft (do/while(0) wrappers, a `(0, D_803477DC)` comma expression, and an s16 store at 0x7A that needs checking). Next step: rewrite cleanly as a plain function with the stores in source order, the f32 constants D_803477D0/D4/D8/DC/E0 as externs, and the 255.0f colour scale as in the assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796595815.571721,
+  "score_before": 975,
+  "score_after": 975
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Best 985 (revision 94e44d5ed11de15e4c0f) with stores in the order 0xF,0xC(A6),... ; first-diff: IDO hoists `li 1` into v0 first and loads D_803477D0/0x41F00000 constants before the 0xF store in target order. Source-order reshuffles (ab06af..) regressed to 2635 because the lwc1 D0 load was then emitted in the wrong spot. Target stores in order: 0(0xF), A6(0xC), 9C(0x18D), A4(1), 98(0x20), 9A(0x20), 4C/48/44 (50.0f), 64(D0), A0(30.0f), 76(D4*255), 78(D8*255), 7A(DC*255), 8A(1), 8C(0.5f), 6C(E0). Target keeps the 0.5f and 30.0f constants in separate lui/mtc1 loads. Untested next step: use a local float per constant (f32 c50=50.0f etc.) or try_local_repairs on the 985 revision; also the 0x7A/0x8C block order differs from the source.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675080.546489,
+  "score_before": 2540,
+  "score_after": 985,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: turn budget nearly used. Best is score 985 at revision 94e44d5ed11de15e4c0f (stores in target order 0xF, 0xA6, ...). Saved C above has undefined-symbol and comma-expression problems; use the best revision rather than it. Next step: from 94e44d5, fix the li-1 hoist into v0 and the D_803477D0 load position (IDO emits them before the 0xF store), then judge.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676411.735886,
+  "score_before": 830,
+  "score_after": 830
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Best remains saved 830 (revision 6c3fb077479852198edf). Target order: loads 50.0 (0x42480000) and 255.0 constants into fv0/fv1 first, then sh 0xF @0, then lwc1 D_803477D0 and 30.0 mtc1, then li values (0x20,1,0x18D,0xC) and stores in order A6(0xC), 9C(0x18D), A4(1), 98(0x20), 9A(0x20), 4C/48/44 (50.0), 64 (D0), A0 (30.0), 76 (D4*255), 78 (D8*255), 8A(1), 8C(0.5), 7A (DC*255), 6C (E0). Tried a flat sequential rewrite in that order: 1835 (worse) because IDO hoisted the li constants and loaded D0 early in a different register order. Next step: keep the do/while(0) block structure of the 830 candidate and only move the sh 0xF and the D0 load ahead of the block, testing with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678122.9476008,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Target order (from asm): lui/mtc1 50.0 -> fv0, 255.0 -> fv1; li 0xF -> t6; sh t6,0(a0) FIRST; lwc1 D_803477D0 and 30.0 mtc1; li 0x20 (v0), 1 (v1), 0x18D (t7), 0xC (t8); then stores sh 0xC@A6, sh 0x18D@9C, sh 1@A4, sh 0x20@98, sh 0x20@9A; swc1 50.0 @4C,@48,@44; swc1 D0 @64; swc1 30.0 @A0; mul D4*255 -> trunc -> sh @76; mul D8*255 -> sh @78; sh 1 @8A; swc1 0.5 @8C; mul DC*255 -> sh @7A; swc1 E0 @6C. Judged this session: a straight sequential C in that order scored 1645 (li order wrong: 0x20 materialised last); putting the 0x98/0x9A stores first scored 2140 (sh 0xF no longer first). Saved best 830 (revision 6c3fb077479852198edf) still has the comma-expression hack and undefined extern names, so it is not a valid C baseline; the 0xF-first ordering plus statement-order permutations (score_permutations) is the next thing to try. Next step: from revision 39890e79164a93b3b009, keep sh 0xF first, then score_permutations over the 0x98/0x9A/0xA4/0x9C/0xA6 stores to get the li order v0=0x20, v1=1, t7=0x18D, t8=0xC.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680368.268288,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Not matched. A flat sequence of the stores in the target order (sh 0xF@0 first, then 0xC@A6, 1@A4, 0x20@98, 0x18D@9C, D0 f32 @64, 50.0 @4C/48/44, 0x20@9A, 30.0@A0, D4/D8*255 @76/78, 1@8A, 0.5@8C, DC*255 @7A, E0 @6C) scores 2295, worse than saved 830. The compiler reorders the constant loads, so the flat version does not reproduce the target's register and instruction order. Next step: start from the saved 830 revision (6c3fb077479852198edf) and only fix the first store order and the lui/lwc1 constant loads for D_803477D0 (target loads the D0 constant before the 50.0 and 255.0 mtc1 setup).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773620.934743,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used). Released unchanged. Prior notes: saved best 830/985 with the compiler reordering constant loads; a flat store sequence scored 2295 (worse). Target starts with sh 0xF@0, then lui/mtc1 for 50.0 and 255.0, then sh 0x20/0x18D/0xC/1 stores before the swc1 batch. Next step: start from the saved best C (not the flat rewrite) and move only the sh 0xF@0 store to the top.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774655.6296551,
+  "score_before": 830,
+  "score_after": 830
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Best score 830 (84.3%). Target keeps the constant-load and store ordering from the saved draft; the flat store sequence (score 2295) and dropping the (0, D_803477DC) cast gave no change. Remaining diff: target loads 0x20 into v0 first and 1 into v1, with the 0x18D store ordering reversed. Next step: try declaring the 0x98/0x9A/0x9C/0xA4/0xA6 halfword stores in target order using separate per-store temporaries, or try_local_repairs(families=declaration_order) on the saved draft.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775804.719986,
+  "score_before": 985,
+  "score_after": 830,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Tried this session: flat store-sequence rewrite in target store order (declare 0xF, 0xA6, 0x9C, 0xA4, 0x98, 0x9A stores first, then float stores), revision 9962deb95dfec6731185: score 2635, worse than saved best 830. The compiler then hoists the 50.0/255.0 constant loads differently and reorders the 0x98/0x9A/0xA6 halfword stores. Target: lui 0x42480000 (50.0) and lui 0x437F0000 (255.0) mtc1 come before the first sh 0xF; then D_803477D0 load and 30.0 (0x41F00000) load; then sh 0xC@A6, sh 0x18D@9C, sh 1@A4, sh 0x20@98, sh 0x20@9A; then swc1 batch 4C/48/44/64/A0; then the 255-multiply truncations for 0x76, 0x78, 0x7A with D4, D8, DC. Next step: start from saved_best (830), keep the do-while wrappers, and try declaring the 50.0f and 255.0f constants as local f32 variables at the top so the compiler loads them first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799432.5560582,
+  "score_before": 830,
+  "score_after": 830,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Best 610 (revision 0212b4bccf50796fb7fd): pure store sequence with 50.0/255.0/30.0 as local f32 consts and D_803477D0 loaded into a local. Remaining diff: register allocation of the float constants (target mtc1 50.0 into $f0, 255.0 into $f2, 30.0 into $f6, D0 into $f4) and the int immediates (target: v0=0x20, v1=1, t7=0x18D, t8=0xC; candidate assigns different regs and an extra addiu 0x20 duplicate). Sharing k20/k1 locals (revision 6c1d236436606e540d93) gave no change. Original flat source (score 850) had target-like order only for the first few stores. Next step: try declaring the 0x18D and 0xC int locals before the float locals so the integer temps take t7/t8 and 0x20/1 take v0/v1; or try_local_repairs families scratch_role_reuse/parameter_carriers on revision 0212b4bccf50796fb7fd.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800589.956494,
+  "score_before": 830,
+  "score_after": 610,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: turn/context allowance nearly used. Start from saved best 610 (rev 0212b4bccf50796fb7fd). Remaining diff: register allocation of float constants (target mtc1 50.0 into $f0, 255.0 into $f2, 30.0 into $f6, D_803477D0 into $f4) and int immediates (v0=0x20, v1=1, t7=0x18D, t8=0xC). Next step: try_local_repairs on the saved best, focusing on declaration order of c50/c255/c30/d0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801587.012309,
+  "score_before": 610,
+  "score_after": 610
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Best 610 (rev 43f516ea43fc9e02aa3c, same as saved). Remaining diff is float-constant register allocation: target loads 50.0 into $fv0 (f0) and 255.0 into $fv1 (f2), D_803477D0 into $ft0 (f4), 30.0 into $ft1 (f6); ours puts 50.0 in f2 and 255 in f12. Also an extra addiu t9,0x20 (duplicate 0x20 int). Tried reordering the f32 local declarations (c255 first, d0 first, c50 first): all 610, no change. Next step: write the int stores in the target's order (0xF, then 0x20 into v0 used for 0x98/0x9A, then 1 into v1 for 0x8A/0xA4) and pass 50.0 as a literal store to 0x44/0x48/0x4C directly so that the single 50.0 constant is the first FP load; or try_local_repairs(scratch_role_reuse).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802542.6192892,
+  "score_before": 610,
+  "score_after": 610,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: turn/context allowance nearly used. Start from saved best 610 (rev 0212b4bccf50796fb7fd). Remaining diff: float-constant register allocation (target: 50.0 in $f0, 255.0 in $f2, D_803477D0 in $f4, 30.0 in $f6) plus an extra addiu t9,0x20 (duplicate of the 0x20 immediate). Declaration reordering of the f32 locals alone gave no change. Next step: try_local_repairs on the saved best for declaration_order and int-constant lifetime families, then check whether the 0x20 store uses a shared immediate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796826774.828959,
+  "score_before": 610,
+  "score_after": 610
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Still 610 (88.4%). Target shares constants: 0x20 is loaded once into $v0 and used for both sh to 0x98/0x9A; 1 is in $v1 and reused for 0xA4 and 0x8A. Tried: s32 k1=1 / k20=0x20 locals used at all 4 sites (rev 28ccfc6d09cee4b998bd): still 610, leftover addiu t9,0x20 (extra constant load). Separate-patch variants failed to compile (declarations missing in patch). Float side: target puts 50.0 in $f0, 255.0 in $f2, D_803477D0 in $f4, 30.0 in $f6; ours puts 50.0 in f2 and 255 in f12. Declaration reordering of c50/c255/d0 alone did nothing. Next step: try declaring the 0x20 and 1 shorts as s16 locals (k20 as s16 with sh of it) and move the float constants to be loaded inline (no separate c255/c50 locals, e.g. use 50.0f literal in each store) to change float register assignment.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832339.8163688,
+  "score_before": 610,
+  "score_after": 610,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Not matched. Best 440 at rev 3e4274be210e3ac314ca (entry_parameter_clobber arg0_in copy kept, declaration order c255, c50, d0, c30, and the three sh stores reordered to D4/D8/DC). Remaining diff: float register allocation. Target: 50.0 in $f0, 255.0 in $f2, D_803477D0 in $f4, 30.0 in $f6, with lui/mtc1 pairs for 50.0 and 255.0 issued first. Ours puts 50.0 in $f2 and 255.0 in $f12. The entry_parameter_clobber copy (arg0 = arg0_in) is a candidate artifact that may be unnecessary; plain `void *arg0` scored 495. Tried this session: declaration order variants (c255 first, d0 before c30) on the 480 base: 480 and 440 (the 440 is the saved best). Next step: try the plain-parameter form with the three sh stores reordered to D4/D8/DC order and c50 declared last, to see whether the f0/f2 assignment flips.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796853309.893635,
+  "score_before": 495,
+  "score_after": 440,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Not matched. Best 440 at rev 3e4274be210e3ac314ca (unchanged). This session: try_local_repairs(6 families/trials) retained 440 with the first mismatch still float register allocation (T: 50.0 in $f0, C: $f2; 255.0 in T $f2, C $f12). compile_variants on four declaration orders of c50/c255/c30/d0 all scored 440 (no change, the declaration order does not move the float regs). Other tries: moving arg0_in=0 earlier fails to compile; grouping stores in a block (variant 6) and fusing store chains gave 440 or worse (450, 945). Next step: try forcing the float constants to be loaded via a different expression shape (e.g. compute c255 products as local temporaries in the order the target uses: 50.0 load first, then 255.0 mtc1 pair), or check whether the constant is a 0x42480000/0x437F0000 literal used directly in the mul.s rather than a named local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796867942.622355,
+  "score_before": 440,
+  "score_after": 440
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to hand off cleanly. Best saved: rev 3e4274be210e3ac314ca (score 440). Remaining diff is float register allocation (target 50.0 in $f0, 255.0 in $f2, D_803477D0 in $f4, 30.0 in $f6 with lui/mtc1 pairs first; candidate puts 50.0 in $f2 and 255.0 in $f12). Next step: try loading the float constants after the sh stores instead of in declarations, or use compiler_passes on the 440 revision to see the regalloc priorities for the three float temporaries.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796868857.373451,
+  "score_before": 440,
+  "score_after": 440
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Not matched; best stays 435-440 (rev 7e7fcefe979bb5ab6ab9). Target float regs: 50.0 in $f0 (lui 0x4248 first), 255.0 in $f2 (lui 0x437F second), 30.0 in $f1/ft1 loaded after D_803477D0 lwc1 into ft0. Candidate puts 50.0 in $f2 and 255.0 in $f12. This session: moved c255/c50 declaration order, moved d0/c30 after arg0 copy, reordered the 0x4C/0x64 stores, and inlined 0.5f earlier: all 435-1860 (no gain; one variant had a syntax error). Next step: try writing the 255.0 constant as an inline literal at its first use site (c255 only in the three sh multiplies) so the 50.0 local is the only early float, or try try_local_repairs on scratch_role_reuse/parameter_carriers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796997507.0837991,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for budget). Saved best 435 (rev 7e7fcefe979bb5ab6ab9) stands. Remaining diff is float register allocation: target has 50.0 in $f0 and 255.0 in $f2, ours has 50.0 in $f2 and 255.0 in $f12. Declaration reorders did not move it (440 across four orders). Next step: load 50.0 first as an immediate store before any 255.0 multiply, so it is allocated to $f0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797000242.339436,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Not matched; best 435 at rev 7e7fcefe979bb5ab6ab9. Remaining diff is float register allocation: target uses f0 for 50.0 (lui 0x4248 loaded first), f2 for 255.0 (lui 0x437F second), f4 for D_803477D0; ours gives 50.0 f2 and 255.0 f12. Tried this session without gain: reordering the c255/c30 declarations (435), inlining 255.0f into the three s16 muls (460, with 0x9A/0x98 and 0xA4/0xA6 store order differing), and the earlier declaration-order and store-order variants from the previous handoff. Next step: keep c255 as a single local declared first (before c50) and move the c50 stores before the d0 store, so the 50.0 load is the first FP constant materialised.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797002968.28722,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best stays 435 (rev 7e7fcefe979bb5ab6ab9). Re-checked this session: four declaration orders of c50/c255/c30/d0 (plus an extra unused 0.5f local) all stay 435 with the same float regalloc (target: 50.0 in $f0, 255.0 in $f2, D_803477D0 in $f4, 30.0 in $f6; ours: 50.0 $f2, 255.0 $f12). Declaration order does not move the FP register assignment. Next step: try making 50.0 the first FP value consumed by a store that IDO schedules first (e.g. store c50 to 0x4C before the 0x9A/0x98 halfword stores), or inline the 255.0f multiply as a separate local per mul so the live range of 255 starts later.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074411.513381,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Not matched. Best 435 (rev 7e7fcefe979bb5ab6ab9, rechecked). Remaining is float register allocation: target uses f0 for 50.0 (lui 0x4248 first), f2 for 255.0 (lui 0x437F second), f4 for D_803477D0; ours gives 50.0 f2, 255.0 f12. Declaration reordering and inlining 255.0f into the three s16 muls did not change it (435/460). Next step: try loading 50.0f only after the 255.0f multiplies (declare c50 last) so IDO allocates f0 to the first-live constant.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081009.649277,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Best 435 at rev 7e7fcefe979bb5ab6ab9. Residual is float register allocation: target has 50.0 in f0, 255.0 in f2, D_803477D0 in f4, 30.0 in f6; candidate has 50.0 in f2, 255.0 in f12. Declaration order did not move it. Next step: load 50.0f only after the 255.0f multiplies, or inline 255.0f into each s16 multiply.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081990.875964,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Not matched this session. Saved best stays 435 (rev 7e7fcefe979bb5ab6ab9). Tried: (a) c50 declared last, multiplies first: 1830. (b) this source (rev cfd0f11489cd8cc760a9), c50 initialised first, 255.0f inlined, multiplies after the 0xA0 store: 465. In (b) the first mismatch is still register allocation: target puts 50.0 in f0, 255.0 in f2, D_803477D0 in f4; candidate puts 50.0 in f2 and 255.0 in f12. Also the s16 store order at the top differs (target: 0x9C, 0xA6, then 0xA4, 0xF last of the block). Next step: reorder the top s16 stores to match target, then re-check register assignment.\n(The best attempt is now C that does what the game does, score 465: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-60",
+  "created_at": 1797178744.419444,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Not matched. Best stays 465 (rev cfd0f11489cd8cc760a9 per saved best; earlier note said 435 at 7e7fcefe979b). This session: moving c50 load after the 255.0f multiplies and the 0x76/0x78/0x7A stores scored 1830 (worse). Target loads 50.0 (0x4248) first into f0 and 30.0 (0x41f0) late, and emits the 0xF/0x1/0x18D/0xC/0x20 stores in a fixed order that the candidate does not reproduce. Next step: keep the original declaration order, and fix only the store order of the s16 block (0x0, 0xA4, 0x9C, 0xA6, 0x9A/0x98) before touching float temporaries.",
+  "by": "claude-haiku-61",
+  "created_at": 1797286779.735586,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "Not matched; best 465 (91.2%), rev cfd0f11489cd8cc760a9. Tried declaration order c50, c255, d0, c30 (rev 0dbf482b519f496230a8): still 465, no change. Earlier: c50 declared last (1830), 255.0f inlined after the 0xA0 store (465). Remaining diff is register allocation: target loads 50.0 into $f0, 255.0 into $f2, D_803477D0 into $f4, 30.0 into $f6; candidate has 50.0 in $f2, 255.0 in $f12. Next step: try_local_repairs(scratch_role_reuse) on the f32 temporaries, or compile_variants over permutations of the four f32 declarations.",
+  "by": "claude-haiku-61",
+  "created_at": 1797331320.177707,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61: no match; best stays 465 (91.2%). This session: try_local_repairs on rev cfd0f11489cd8cc760a9 gave 930 (swap of the s16/u16 store chain at 0x98/0x9A), 475 (paired f32 store 0x48/0x4C) and 465 (narrow conversion, no change). Remaining diff is float constant register assignment: target loads 50.0 into $f0 and 255.0 into $f2 with D_803477D0 in $f4 and 30.0 in $f6; candidate uses $f2 and $f12. Next step: try one variant with the 255.0f constant held in a local declared before c50 (f32 c255 = 255.0f first) so IDO assigns it the lower even register, then compare; do not repeat the declaration-order variants already listed.",
+  "by": "claude-haiku-61",
+  "created_at": 1797367844.44829,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "claude-haiku-61: no match; best 65 (rev f743418e6c6a33a32852, saved). Tried the suggested next step (0x98/0x9A chain moved before the 0xF store): 700, worse, because the 0x20 constant then lands in $t7 and the 0xF store moves. Earlier: locals c50,c255 with d0/c30 declared early (100-455), store order A6,9C,A4,98 (90), reversed 98-first order (100). Remaining diff on best: 0x20 loaded into $t0 instead of $v0, 1 into $v0 instead of $v1; the mfc1 temps are one register off as a knock-on.\nstore-chain reordering around 0x98/0x9A and the 0xF store; declaration order of d0 and c30\n700 when the 0x98/0x9A chain is first; 65 is still best",
+  "by": "claude-haiku-61",
+  "created_at": 1797414157.492907,
+  "score_before": 435,
+  "score_after": 65,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e914ea2dc0dbe46535f0f6274f2bfd947c6db067fada79394706b6f57a1f2a1"
+ },
+ {
+  "function": "func_8031D1F0",
+  "text": "claude-haiku-61 this session: saved 45 candidate rechecked at 45. try_local_repairs (6 families, 6 variants) gave best 45 (no change); the rest scored 65-210. Remaining diff is register-only: target uses $v0 for the 0x20 constant and mfc1 temps $t0/$t2/$t4/$t6 where the candidate uses $t0/$t2/$t4/$t6 shifted by one. Next step: try declaring the 0x98/0x9A value as a separate u16 local before the 0xF store.",
+  "by": "claude-haiku-61",
+  "created_at": 1797417364.56401,
+  "score_before": 45,
+  "score_after": 45
  }
 ]
