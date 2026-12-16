@@ -8861,15 +8861,6 @@
   "score_after": 2602
  },
  {
-  "function": "func_802E88D8",
-  "text": "Not matched. Best saved score 1447 (historical); my best this claim 1697. Frame in target is 0xC0 with the 16-word matrix passed to math_mtx4Identity at sp+0x2C (0x2C..0x6C), &sp80 result at 0x80 (s32 sp80[12]), sp7F at 0x7F, float temps at 0x60/0x64/0x6C, spB0/B4/B8 floats at 0xB0..0xB8 (lwc1 0xb0 in target). Declaring sp2C[16] and sp80[12] gives frame 0xD0 (compiler puts sp7F and sp80 higher). Also target loads temp_v1 into $v1 first (lw v1,(a0)), then v0=0x1A0(v1); the candidate reverses these registers, see register-order trick in #51539607567 proposal. Next step: make the frame 0xC0 by dropping one spill-like local (e.g. the sp28 block-local or sp7F ordering), then fix the v1/v0 order with the two-level chase trick.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796647208.6172469,
-  "score_before": 1725,
-  "score_after": 1697,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
- },
- {
   "function": "func_802C5B84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not yet worked on this session; releasing unworked to end the session within context budget. Starting point: the machine draft in the brief scores 1150 under the function's own profile; a recorded ido-5.3 trial scored 1050 (try_compiler with ido-5.3 flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Next step: try the switch with its 'case 3: case 10:' fallthrough and nested if/return shapes against the target's compare order, starting from the ido-5.3 trial.",
   "by": "api-claude-haiku-5-5-20",
@@ -18156,14 +18147,6 @@
   "score_after": 2602
  },
  {
-  "function": "func_802E88D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping because the session context budget is nearly used. The draft references undefined D_8032AA74 (declared extern s32 here, so the error is from a stale header), and the sp2C[0x34] block inside the loop is wrong: the target keeps the 16-word matrix at sp+0x2C at function scope (see the previous handoff). Next step: move sp2C to function scope as f32 sp2C[16] and compile once, then fix the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692837.735929,
-  "score_before": 1069,
-  "score_after": 1069
- },
- {
   "function": "func_802C5B84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Re-checked with try_compiler ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 1050 (not exact). Mismatch: mostly register allocation (target uses t2..t9 for the loaded fields; ours uses a1, t2, t3...), plus the case-1 branch sense (target `bne $t9,$at,0x17c` vs ours `bne $t7,$at,0x178`) and the case-11 float compare (ours has mtc1 zero / cvt.s.w / c.eq.s; target has beqz on the int result, so the `!= ((float)0)` should be written as an integer `!= 0`). Next step: rewrite the case-11 condition as `(s32)(... + 1) != 0` and the case-1 condition as a plain int compare, then compile under ido-5.3.",
   "by": "api-claude-haiku-5-5-20",
@@ -21890,14 +21873,6 @@
   "score_after": 2602
  },
  {
-  "function": "func_802E88D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Best saved score 1069 (historical). Frame in target is 0xC0 with the 16-word matrix passed to math_mtx4Identity at sp+0x2C (0x2C..0x6C), sp80 result at 0x80, sp7F at 0x7F, float temps at 0x60/0x64/0x6C, spB0/B4/B8 at 0xB0..0xB8. Draft references undefined D_8032AA74 (declare as extern s32 in the header). Next step: restructure locals so the 16-word matrix is at function scope (sp2C[0x40]) and re-check frame size before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768786.236969,
-  "score_before": 1069,
-  "score_after": 1069
- },
- {
   "function": "func_802C5B84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Lead from the handoff: the ido-5.3 try_compiler trial scored 1050 vs 1150 under the function's profile. Next step: run try_compiler(ido-5.3, flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the current C, then fix the case-1 branch sense (target bne $t9,$at,0x17c vs ours bne $t7,$at,0x178) and register allocation of the loaded fields.",
   "by": "api-claude-haiku-5-5-20",
@@ -25271,14 +25246,6 @@
   "score_before": 6314,
   "score_after": 492,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1381de50f6c12797118b3af4a125babdfc8d7ff0ee14761ad06faaf871116cef"
- },
- {
-  "function": "func_802E88D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: releasing unworked to end the session cleanly. Handoff from previous: the 16-word matrix is at sp+0x2C (function scope, not inside the loop); frame 0xC0; sp80 result at 0x80; sp7F flag; float temps 0x60/0x64/0x6C; spB0/B4/B8. Draft references undefined D_8032AA74 (declare as extern s32). Next step: fix the declarations and the sp2C scope, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784130.030436,
-  "score_before": 1069,
-  "score_after": 1069
  },
  {
   "function": "func_802C5B84",
@@ -33006,15 +32973,6 @@
   "score_after": 1885
  },
  {
-  "function": "func_802E88D8",
-  "text": "Best 522 (95.5%), revision 2676b9d77f0ab2a67572. Source: sp80 f32[16] is the 0x40 matrix at 0x80 (passed to the vtable call at 0x64, copy_matrix, func_802AA268); sp2C f32[16] is a second matrix (math_mtx4Identity, then sp2C[12..14]=sp80[12..14]); sp6C f32; sp28 s32 = D_8032AA74; sp7F u8 flag; spill of temp via a block-scoped vt pointer (CSE trick) fixed the v1/v0 temp allocation (550->522). Remaining: (1) stack layout: target has sp28@0x28, matrix@0x2C, sp6C@0x6C, sp7F@0x7F, sp80@0x80; ours puts sp6C@0x78 and matrix@0x38, sp28@0x34. Declaration-order permutations tried (5+5 variants) did not reproduce it (best 522 still). (2) FP regalloc: c.le.s/mtc1 use $f0/$f10 vs target $f2/$f8 (the 0xF8 load is reused for both compares in the target). Next step: try an explicit local `f32 f8 = *(f32*)(arg0+0xF8);` used in the first if and in the 1.5f expression, and try a 0x10-byte gap (e.g. a dummy local) to shift sp6C to 0x6C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810506.927634,
-  "score_before": 1069,
-  "score_after": 522,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
- },
- {
   "function": "func_802C5B84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Checked the handoff lead: try_compiler ido-5.3 with the function flags on the current C scores 1050 (91.3%), not a match. Its diff is mostly register allocation (t-regs shifted, the case-1 bne at 0x17c vs 0x178 and the 0xEC/0x18C loads) plus 4 extra float compare instructions (mtc1 $zero, cvt.s.w, c.eq.s) from the (float)0 comparison in case 11 and the *0 comparison in case 1. Under the function's own profile the best is 1150. Next step: remove the float-compare expressions (`!= ((float)0)` in case 11 and `* 0` in case 1) by rewriting them as plain integer tests that the target's beqz/bne reflect, then re-check under ido-5.3.",
   "by": "api-claude-haiku-5-5-20",
@@ -33366,14 +33324,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cb8271fa70c4199e99ca2d3c14d60eb4af33ddbaa3d7a71712041ea678f9048"
  },
  {
-  "function": "func_802E88D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to conserve context. Inherited best 522 (rev 2676b9d77f0ab2a67572) is the starting point; the handoff notes on the claim describe the sp80/sp2C matrix layout and the block-scoped vtable CSE trick. Next step: fix the declarations (declare D_8032AA74 as extern s32, already present) and check the sp6C/sp28 stack offsets with a single compile_patch on the 522 revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811416.361442,
-  "score_before": 522,
-  "score_after": 522
- },
- {
   "function": "func_802A2B00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Checked try_compiler ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the saved C: score 536, not a match. Frame is 0x50 (target 0x38); a2/a3 homes at 0x58/0x5c instead of 0x40/0x44; sb of the found index at 0x47 instead of 0x2F; register order differs (t3/t0 swapped, lw into v1 vs v0). Same family as func_802A2620/func_802A2750 (target frame 0x38, found index at 0x2F, a2/a3 homes at 0x40/0x44). Next step: a for-loop rewrite where the found index is a separate u8 local declared after the loop variable, aiming to shrink the frame to 0x38, starting from the ido-5.3 profile.",
   "by": "api-claude-haiku-5-5-20",
@@ -33682,15 +33632,6 @@
   "score_before": 650,
   "score_after": 650,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:81058215c34969992ca6ff53f5e0ed8f99bd223e15d6b1967bf59b1dcea6df8e"
- },
- {
-  "function": "func_802E88D8",
-  "text": "Still 522 (95.5%) at rev 70dd10734ba400a0d1ab (own profile); recompiled, no change. Remaining: stack homes. Target passes sp+0x2c as the first matrix argument to math_mtx4Identity and the second matrix at sp+0x80 (ours at 0x38), and the register choice for the c.le.s operand differs (target f2 for the 0xF8 load, ours f0). Frame layout is the likely cause: swap the declaration order of sp2C/sp6C/sp28 or make sp2C a separate block-scoped array, then recheck the frame size. Next step: try declaring sp2C before sp80 so the matrix at the lower offset is the identity target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812336.746361,
-  "score_before": 522,
-  "score_after": 522,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
  },
  {
   "function": "func_802A1DD0",
@@ -41544,15 +41485,6 @@
   "score_after": 492
  },
  {
-  "function": "func_802E88D8",
-  "text": "Not matched; best 522 (rev 70dd10734ba400a0d1ab, recompiled this pass, no change). Stack homes are off: target sp28 at 0x28, sp2C[16] at 0x2c (so sp6C at 0x6c, sp80 above), ours sp28 at 0x34 and sp2C at 0x38. The f32 register rows (c.le.s $f2 vs $f0 on the 0xF8 load) follow from the stack/declaration order. Next step: declare sp28 before sp2C and sp6C (and sp7F last) so the 16-float array lands at 0x2c, then fix the c.le.s register with a f32 local for arg0+0xF8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836935.358059,
-  "score_before": 522,
-  "score_after": 522,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
- },
- {
   "function": "func_802C5B84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the saved C scores 1050 (91.3%): 26 register rows only (target uses t2/t4/t5/t9/t0/t1/t3/t6/t7/t8 across the case blocks, ours uses a1/t2/t3/t4/t5/t6/t7/t8/v0 ...), plus one `beqz` vs `mtc1/c.eq.s` float compare in the case-1 block (the (x+1)*0 expression is being compiled as a float compare; the target has beqz $t7). Under the default profile best is 1150. Next step: replace the `(x + 1) != ((x + 1) * 0)` expression in case 1 with a plain `(x + 1) != 0` and a separate float-free check, then test the register order with try_local_repairs under ido-5.3.",
   "by": "api-claude-haiku-5-5-20",
@@ -43328,14 +43260,6 @@
   "created_at": 1796840860.102821,
   "score_before": 492,
   "score_after": 492
- },
- {
-  "function": "func_802E88D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session effort budget nearly used. Best stays rev 70dd10734ba400a0d1ab (score 522, 95.5%). The current candidate C in this claim has an undeclared D_8032AA74 compile error (needs extern s32 D_8032AA74 in the header or source). Stack homes are off: target sp28 at 0x28, sp2C[16] at 0x2c, sp6C at 0x6c, sp80 above; ours is off by 8 on sp28/sp2C. Next step: declare sp28 before sp2C and sp6C (sp7F last), recompile from rev 70dd10734ba400a0d1ab, and check the 0x2c/0x80 homes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840867.9784782,
-  "score_before": 522,
-  "score_after": 522
  },
  {
   "function": "func_802C5B84",
@@ -47965,14 +47889,6 @@
   "score_after": 12
  },
  {
-  "function": "func_802E88D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Best 522 stays. Stack homes are off: target sp28 at 0x28, sp2C[16] at 0x2c (sp6C at 0x6c), ours sp28 at 0x34 and sp2C at 0x38. Next step: declare sp28 before sp2C and sp6C (sp7F last) so the 16-float array lands at 0x2c, then recheck the f32 compare register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851859.793809,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_8023D6E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Inherited best 1336 at a8dbf751e08c7d6fd357 stands; hoisted-pointer variant 1483 is worse. Next step: split the byte compare and the spC copy into separate statements, declare spC before the pointer variables, then try_local_repairs on the best revision.",
   "by": "api-claude-haiku-5-5-20",
@@ -52316,15 +52232,6 @@
   "score_after": 12
  },
  {
-  "function": "func_802E88D8",
-  "text": "Best 200 at rev 7b817f08a4859d5afd5b. Stack layout now matches (declaration order sp6C, sp2C[16], sp28 gives sp6C@0x6c, sp2C@0x2c, sp28@0x28). Only remaining diff: final call's constant 0 arg. Target `addiu $a1,$zero,0`, ours `move $a1,$zero`. Tried on 7b817: (s32)0, 0U, cast fn ptr to void*, arg1*0, NULL (compile error), local s32 z=0 (all still 200 or worse). try_local_repairs families narrow_widening, entry_parameter_clobber, sibling_block_local_split, array_store_pointer_fence all worse or equal. Next step: find a way to make IDO load the 0 as an immediate in the delay slot (e.g., call the pointer with the zero coming from a separate statement after the sb $zero,0x7f store, or move the sp7F=0 store after the call).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796868460.0611389,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
- },
- {
   "function": "func_802C8444",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Start from the saved best (rev 9650f05478a0bbccd660, score 4077) per the prior handoff. Blocker: IDO folds the s16 access at base (arg0+0x7FFF) into arg0+0x8000 offset form (ori/addu), whereas the target keeps addiu $v0,$a0,0x7fff then lh 0x15b7($v0). Next step: write the s16 accesses through a base pointer that IDO cannot fold (e.g., take the address of arg0 via a volatile-free intermediate pointer declared as s8 *) and check the lh offset against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -52526,14 +52433,6 @@
   "score_before": 1025,
   "score_after": 1025,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14a7a2c62764a5cf8f40af7f8a01b44394ba6420a5a313f53ab64925101f5007"
- },
- {
-  "function": "func_802E88D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 200 at rev 7b817f08a4859d5afd5b; only diff is the final call's constant arg: target `addiu $a1,$zero,0`, ours `move $a1,$zero`. This session tried casts on the constant ((s8)0,(s16)0,(u8)0,(u16)0,(u32)0,(s32)0.0f), fn-pointer type with s8 arg, `0*sp7F`, `(s32)(0x7F-0x7F)`: all 200 or worse. Earlier tried: (s32)0, 0U, NULL, local s32 z=0, arg1*0. Next step: check whether the target's constant is produced by a different expression (e.g. a struct field or a value stored to a local before the sb sp7F store), or try a different callee pointer type for the 4th slot (e.g. void(*)(void*,s32,...) with extra arg) and compare the sb/lw scheduling.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796869458.1880891,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_80287824",
@@ -73502,15 +73401,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ff334c708d204b442ca056c8252600f2c732d282ced616bb975c1413be080aad"
  },
  {
-  "function": "func_802E88D8",
-  "text": "Best 200 at rev 82d15393f5a4d42ad280 (only diff: target `addiu $a1,$zero,0` for the final call's 0 arg, ours `move $a1,$zero`). This session: trailing-whitespace no-op patch (still 200); try_local_repairs narrow_widening (600), entry_parameter_clobber (337), late_store_constant_local (compile error), array_element_scalar_split (213) all worse. Next step: find a C form for the constant that IDO emits as addiu (e.g. pass the constant through a s32 local assigned right before the call, or a constant expression with the callee arg typed s16/u16 via a local); the rest of the function matches.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076557.0894039,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
- },
- {
   "function": "func_802C5B84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used before any compile). Best remains rev ac01239ce3d0cfd09238 (1150 under own profile; 1050 under ido-5.3 per prior notes). Remaining per prior notes: jump-table entries differ (target first entry 0x802C5CA4, ours 0x802C5CA8), so case block sizes differ; 26 register rows; case-1 float compare beqz vs mtc1/c.eq.s. Next step: compile the saved C once and check the switch: add dummy case labels to force jump-table dispatch (see the IDO switch tip), then fix case-1 float compare form.",
   "by": "api-claude-haiku-5-5-20",
@@ -78321,14 +78211,6 @@
   "score_after": 3053
  },
  {
-  "function": "func_802E88D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 200 at rev 7b817f08a4859d5afd5b; only diff is the final call's arg: target `addiu $a1,$zero,0`, ours `move $a1,$zero`. This session tried: `(s32)(sp7F - sp7F)`, `0x0`, `0 * arg1` in place of the constant 0 (all 200, no change). Earlier attempts (casts, NULL, 0U, fn-pointer type variants, narrow_widening, entry_parameter_clobber, array_element_scalar_split) all no better. Next step: the constant is folded to a register copy by IDO when it is a value already in a register; try a local variable `s32 z = 0;` declared at function top and passed after the call sequence, or check whether the 0 arg should be a float-to-int-like expression.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086009.499873,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802C5B84",
   "text": "Session attempt, no match. Best stays rev ac01239ce3d0cfd09238 (1150 own profile). ido-5.3 variant (try_compiler on the 1050 C) gives 1050 with 26 register rows, the same structure, and a case-1 float compare (mtc1/c.eq.s) the target does not have. try_local_repairs on rev 84418bc7dd11b3508182 (6 families: entry_parameter_clobber, switch_offset_table, call_argument_temp_inline, case_guard_arm_swap, case_label_copies, switch_empty_case): none beat 1150; best variants 1150, others 1253-7715. Key structural issue: jump-table entry 0 is 0x802C5CA4 in ROM vs 0x802C5CA8 ours, so case-4 block is 4 bytes too long in ours (target has bne/beqz pattern without the extra instruction). Next step: restructure case 4 so it is one instruction shorter (e.g. drop the redundant `return 0` after the inner if, or merge the two `sb 0`/`return 0` tails) and check the jump table entries first, then registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -78707,14 +78589,6 @@
   "score_before": 3053,
   "score_after": 3053,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ff334c708d204b442ca056c8252600f2c732d282ced616bb975c1413be080aad"
- },
- {
-  "function": "func_802E88D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still score 200 at rev 7b817f08a4859d5afd5b; the only diff is the final indirect call's constant arg: target `addiu $a1,$zero,0x0` (delay slot after `lw $v0,0xB8($s0)`), ours `move $a1,$zero`. This session tried five more variants of the constant, all 200: (s16)0, (u8)0, (s32)sp7F - (s32)sp7F, (s32)(*(s16*)(temp+0x52))*0, (s32)(u8)(sp7F & 0). Earlier: (s32)(sp7F - sp7F), 0x0, 0 * arg1, casts, NULL, 0U, fn-pointer type variants, narrow_widening, entry_parameter_clobber, late_store_constant_local, array_element_scalar_split. Next step: the target builds the zero as a non-move addiu, which IDO usually does when the constant is an s16/s32 value that went through a separate local set before the branch (e.g. `s32 z = 0;` declared at top, or the call's second arg as a value of a volatile-like local); untested: declare `s32 zero = 0;` at function top and pass it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087019.056381,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802C8444",
@@ -101223,5 +101097,166 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "Not matched. Best saved score 1447 (historical); my best this claim 1697. Frame in target is 0xC0 with the 16-word matrix passed to math_mtx4Identity at sp+0x2C (0x2C..0x6C), &sp80 result at 0x80 (s32 sp80[12]), sp7F at 0x7F, float temps at 0x60/0x64/0x6C, spB0/B4/B8 floats at 0xB0..0xB8 (lwc1 0xb0 in target). Declaring sp2C[16] and sp80[12] gives frame 0xD0 (compiler puts sp7F and sp80 higher). Also target loads temp_v1 into $v1 first (lw v1,(a0)), then v0=0x1A0(v1); the candidate reverses these registers, see register-order trick in #51539607567 proposal. Next step: make the frame 0xC0 by dropping one spill-like local (e.g. the sp28 block-local or sp7F ordering), then fix the v1/v0 order with the two-level chase trick.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796647208.6172469,
+  "score_before": 1725,
+  "score_after": 1697,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping because the session context budget is nearly used. The draft references undefined D_8032AA74 (declared extern s32 here, so the error is from a stale header), and the sp2C[0x34] block inside the loop is wrong: the target keeps the 16-word matrix at sp+0x2C at function scope (see the previous handoff). Next step: move sp2C to function scope as f32 sp2C[16] and compile once, then fix the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692837.735929,
+  "score_before": 1069,
+  "score_after": 1069
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Best saved score 1069 (historical). Frame in target is 0xC0 with the 16-word matrix passed to math_mtx4Identity at sp+0x2C (0x2C..0x6C), sp80 result at 0x80, sp7F at 0x7F, float temps at 0x60/0x64/0x6C, spB0/B4/B8 at 0xB0..0xB8. Draft references undefined D_8032AA74 (declare as extern s32 in the header). Next step: restructure locals so the 16-word matrix is at function scope (sp2C[0x40]) and re-check frame size before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768786.236969,
+  "score_before": 1069,
+  "score_after": 1069
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: releasing unworked to end the session cleanly. Handoff from previous: the 16-word matrix is at sp+0x2C (function scope, not inside the loop); frame 0xC0; sp80 result at 0x80; sp7F flag; float temps 0x60/0x64/0x6C; spB0/B4/B8. Draft references undefined D_8032AA74 (declare as extern s32). Next step: fix the declarations and the sp2C scope, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784130.030436,
+  "score_before": 1069,
+  "score_after": 1069
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "Best 522 (95.5%), revision 2676b9d77f0ab2a67572. Source: sp80 f32[16] is the 0x40 matrix at 0x80 (passed to the vtable call at 0x64, copy_matrix, func_802AA268); sp2C f32[16] is a second matrix (math_mtx4Identity, then sp2C[12..14]=sp80[12..14]); sp6C f32; sp28 s32 = D_8032AA74; sp7F u8 flag; spill of temp via a block-scoped vt pointer (CSE trick) fixed the v1/v0 temp allocation (550->522). Remaining: (1) stack layout: target has sp28@0x28, matrix@0x2C, sp6C@0x6C, sp7F@0x7F, sp80@0x80; ours puts sp6C@0x78 and matrix@0x38, sp28@0x34. Declaration-order permutations tried (5+5 variants) did not reproduce it (best 522 still). (2) FP regalloc: c.le.s/mtc1 use $f0/$f10 vs target $f2/$f8 (the 0xF8 load is reused for both compares in the target). Next step: try an explicit local `f32 f8 = *(f32*)(arg0+0xF8);` used in the first if and in the 1.5f expression, and try a 0x10-byte gap (e.g. a dummy local) to shift sp6C to 0x6C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810506.927634,
+  "score_before": 1069,
+  "score_after": 522,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to conserve context. Inherited best 522 (rev 2676b9d77f0ab2a67572) is the starting point; the handoff notes on the claim describe the sp80/sp2C matrix layout and the block-scoped vtable CSE trick. Next step: fix the declarations (declare D_8032AA74 as extern s32, already present) and check the sp6C/sp28 stack offsets with a single compile_patch on the 522 revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811416.361442,
+  "score_before": 522,
+  "score_after": 522
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "Still 522 (95.5%) at rev 70dd10734ba400a0d1ab (own profile); recompiled, no change. Remaining: stack homes. Target passes sp+0x2c as the first matrix argument to math_mtx4Identity and the second matrix at sp+0x80 (ours at 0x38), and the register choice for the c.le.s operand differs (target f2 for the 0xF8 load, ours f0). Frame layout is the likely cause: swap the declaration order of sp2C/sp6C/sp28 or make sp2C a separate block-scoped array, then recheck the frame size. Next step: try declaring sp2C before sp80 so the matrix at the lower offset is the identity target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812336.746361,
+  "score_before": 522,
+  "score_after": 522,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "Not matched; best 522 (rev 70dd10734ba400a0d1ab, recompiled this pass, no change). Stack homes are off: target sp28 at 0x28, sp2C[16] at 0x2c (so sp6C at 0x6c, sp80 above), ours sp28 at 0x34 and sp2C at 0x38. The f32 register rows (c.le.s $f2 vs $f0 on the 0xF8 load) follow from the stack/declaration order. Next step: declare sp28 before sp2C and sp6C (and sp7F last) so the 16-float array lands at 0x2c, then fix the c.le.s register with a f32 local for arg0+0xF8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836935.358059,
+  "score_before": 522,
+  "score_after": 522,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session effort budget nearly used. Best stays rev 70dd10734ba400a0d1ab (score 522, 95.5%). The current candidate C in this claim has an undeclared D_8032AA74 compile error (needs extern s32 D_8032AA74 in the header or source). Stack homes are off: target sp28 at 0x28, sp2C[16] at 0x2c, sp6C at 0x6c, sp80 above; ours is off by 8 on sp28/sp2C. Next step: declare sp28 before sp2C and sp6C (sp7F last), recompile from rev 70dd10734ba400a0d1ab, and check the 0x2c/0x80 homes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840867.9784782,
+  "score_before": 522,
+  "score_after": 522
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Best 522 stays. Stack homes are off: target sp28 at 0x28, sp2C[16] at 0x2c (sp6C at 0x6c), ours sp28 at 0x34 and sp2C at 0x38. Next step: declare sp28 before sp2C and sp6C (sp7F last) so the 16-float array lands at 0x2c, then recheck the f32 compare register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851859.793809,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "Best 200 at rev 7b817f08a4859d5afd5b. Stack layout now matches (declaration order sp6C, sp2C[16], sp28 gives sp6C@0x6c, sp2C@0x2c, sp28@0x28). Only remaining diff: final call's constant 0 arg. Target `addiu $a1,$zero,0`, ours `move $a1,$zero`. Tried on 7b817: (s32)0, 0U, cast fn ptr to void*, arg1*0, NULL (compile error), local s32 z=0 (all still 200 or worse). try_local_repairs families narrow_widening, entry_parameter_clobber, sibling_block_local_split, array_store_pointer_fence all worse or equal. Next step: find a way to make IDO load the 0 as an immediate in the delay slot (e.g., call the pointer with the zero coming from a separate statement after the sb $zero,0x7f store, or move the sp7F=0 store after the call).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796868460.0611389,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 200 at rev 7b817f08a4859d5afd5b; only diff is the final call's constant arg: target `addiu $a1,$zero,0`, ours `move $a1,$zero`. This session tried casts on the constant ((s8)0,(s16)0,(u8)0,(u16)0,(u32)0,(s32)0.0f), fn-pointer type with s8 arg, `0*sp7F`, `(s32)(0x7F-0x7F)`: all 200 or worse. Earlier tried: (s32)0, 0U, NULL, local s32 z=0, arg1*0. Next step: check whether the target's constant is produced by a different expression (e.g. a struct field or a value stored to a local before the sb sp7F store), or try a different callee pointer type for the 4th slot (e.g. void(*)(void*,s32,...) with extra arg) and compare the sb/lw scheduling.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869458.1880891,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "Best 200 at rev 82d15393f5a4d42ad280 (only diff: target `addiu $a1,$zero,0` for the final call's 0 arg, ours `move $a1,$zero`). This session: trailing-whitespace no-op patch (still 200); try_local_repairs narrow_widening (600), entry_parameter_clobber (337), late_store_constant_local (compile error), array_element_scalar_split (213) all worse. Next step: find a C form for the constant that IDO emits as addiu (e.g. pass the constant through a s32 local assigned right before the call, or a constant expression with the callee arg typed s16/u16 via a local); the rest of the function matches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076557.0894039,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 200 at rev 7b817f08a4859d5afd5b; only diff is the final call's arg: target `addiu $a1,$zero,0`, ours `move $a1,$zero`. This session tried: `(s32)(sp7F - sp7F)`, `0x0`, `0 * arg1` in place of the constant 0 (all 200, no change). Earlier attempts (casts, NULL, 0U, fn-pointer type variants, narrow_widening, entry_parameter_clobber, array_element_scalar_split) all no better. Next step: the constant is folded to a register copy by IDO when it is a value already in a register; try a local variable `s32 z = 0;` declared at function top and passed after the call sequence, or check whether the 0 arg should be a float-to-int-like expression.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086009.499873,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still score 200 at rev 7b817f08a4859d5afd5b; the only diff is the final indirect call's constant arg: target `addiu $a1,$zero,0x0` (delay slot after `lw $v0,0xB8($s0)`), ours `move $a1,$zero`. This session tried five more variants of the constant, all 200: (s16)0, (u8)0, (s32)sp7F - (s32)sp7F, (s32)(*(s16*)(temp+0x52))*0, (s32)(u8)(sp7F & 0). Earlier: (s32)(sp7F - sp7F), 0x0, 0 * arg1, casts, NULL, 0U, fn-pointer type variants, narrow_widening, entry_parameter_clobber, late_store_constant_local, array_element_scalar_split. Next step: the target builds the zero as a non-move addiu, which IDO usually does when the constant is an s16/s32 value that went through a separate local set before the branch (e.g. `s32 z = 0;` declared at top, or the call's second arg as a value of a volatile-like local); untested: declare `s32 zero = 0;` at function top and pass it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087019.056381,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "Session 2 (haiku): no new match. Saved best (rev 7b817f08a4859d5afd5b, score 200) is still the only diff `addiu $a1,$zero,0` (target) vs `move $a1,$zero` (ours) on the final indirect call. Tried: removing the dead `do{r=0}while(0); if(r) goto join_0;` tail gives 455 (af0ea603deb8), so keep the tail for register allocation. try_local_repairs on 7b817f08: entry_parameter_clobber 337, late_store_constant_local compile error, array_element_scalar_split 213. Next step: the constant is materialised with addiu, not move, so try an arg whose value is a non-register constant (e.g. a u8/s8 local assigned 0 earlier and passed as its value, or moving the call after the sp7F store) rather than more literal casts.",
+  "by": "claude-haiku-60",
+  "created_at": 1797194393.683237,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session; saved best 200 (rev 7b817f08a4859d5afd5b) stands. Only diff is the final indirect call's constant arg (target addiu $a1,$zero,0 in delay slot, ours move $a1,$zero). Earlier variants (s16/u8 casts, expression forms) all 200, and removing the dead tail gives 455. Next step: check whether the final call is inside a block with a fallthrough that changes the register allocator, e.g. write the call with an explicit s32 zero local that is not reused.",
+  "by": "claude-haiku-61",
+  "created_at": 1797203971.90394,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "Session 2: saved best rev ffb2ebfa5572a78479ab / e1dea936df14114b7013 stays at 200 (98.2%); the only diff is the final indirect call's second arg: target `addiu $a1,$zero,0` in the delay slot, ours `move $a1,$zero`. Tried: (s32)0 cast (no effect); try_local_repairs 6 families (all 200 or compile errors); call through a local `fn` pointer (210, worse): the function pointer load lands in $v1 instead of the target's $t9 jalr register, so the callee-pointer temp is the wrong shape. Dead tail after return (`do{r=0}...goto join_0`) gives 455 if removed. Next step: keep the saved best and try the 0 argument as the first thing after the `sp7F = 0` store (so the store and the addiu are adjacent), or reorder the two `temp` reads so the function pointer is loaded before the arg-pointer arithmetic.",
+  "by": "claude-haiku-61",
+  "created_at": 1797350683.300277,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
+ },
+ {
+  "function": "func_802E88D8",
+  "text": "claude-haiku-61 session: saved best 200 (rev e1dea936df14114b7013) kept, 98.2%. Only remaining diff is the final indirect call's constant arg: target `addiu $a1,$zero,0` in the delay slot, ours `move $a1,$zero`. Tried: moving `sp7F = 0;` after the call (260, the sb must stay before the call); earlier sessions: (s32)0 cast, u8/s16 casts, local fn pointer (210), removing the dead tail after return (455, keep it). This can't get closer with source-level constant/expression forms tried so far. Next step: a different call shape for the constant, e.g. a file-scope or function-scope `s32 zero` variable set through a separate statement, or a second prototype for the function pointer with s32 second param.",
+  "by": "claude-haiku-61",
+  "created_at": 1797379197.278036,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
  }
 ]

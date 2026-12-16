@@ -45,7 +45,7 @@ join_0:
     if (*(f32 *)(arg0 + 0xF8) > 7.0f) {
         sp7F = 0;
         temp = *(s32 **)(arg0 + 0xB8);
-        (*(void (**)(void *, s32))((s8 *)temp + 0x54))((s8 *)arg0 + 8 + *(s16 *)((s8 *)temp + 0x50), 0);
+        (*(void (**)(void *, f32))((s8 *)temp + 0x54))((s8 *)arg0 + 8 + *(s16 *)((s8 *)temp + 0x50), 0.0f);
     }
     *(f32 *)(arg0 + 0xF8) = *(f32 *)(arg0 + 0xF8) + arg2;
     return sp7F;
