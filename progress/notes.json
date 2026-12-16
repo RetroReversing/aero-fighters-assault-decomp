@@ -9734,14 +9734,6 @@
   "score_after": 6145
  },
  {
-  "function": "func_80300FF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget). Shape: switch on s16 at arg0+0x78 with cases 1,2,3,4,5 (case 3 empty break) then a common tail that adds arg2 (float) to the f32 at +0x74. Machine draft uses `switch(((*(s16*)...)))` and `do{...}while(0)` wrappers that should be removed. Next step: compile the saved C once, check whether the switch became a jump table (the target probably has one with 5 cases) and whether the tail add is before or after the switch in the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796652026.245614,
-  "score_before": 717,
-  "score_after": 717
- },
- {
   "function": "func_80300D94",
   "text": "Best candidate 557e4905347607ba398a scores 500 (96.7%). Uses inline (s8*)*(s32*)(arg0+0x14)+0x8F4 per call (no p local; a local gives wrong regs), float args as s32 for func_802AFEF0 (a2,a3 are lw integer loads) and f32 for 5th, 0x3D4CCCCD/0x3F800000 as integer constants. Only remaining diff: first branch. Target is `beq $v0,0xA` jumping OUT-OF-LINE to the 0xA block (which follows the 0xB-check and its `b END`), while mine falls through into the 0xA block (bne). Tried and worse: `if(t!=0xA){B-check}else{A}` (2425), `if(t==0xA){A}else if(t==0xB){body}` (1310), `if(t!=0xA){if(t!=0xB){}else if..}else{A}` (2425), branch_orientation local repair on the 0xA if (720 or 2425). Next step: try a structure where the 0xA block is an else-branch containing an extra nested condition, or try the saved-best draft with the 0x78 check written as `if (temp_v0_2 == 0xA) { if (f>=2.5f) ... }` with the else containing both the 0xB-check and its body in a single `if (t == 0xB && f >= 11.0f)`.",
   "by": "api-claude-haiku-5-5-20",
@@ -19385,14 +19377,6 @@
   "score_after": 4789
  },
  {
-  "function": "func_80300FF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Shape: switch on s16 at arg0+0x78 with cases 1..5 (case 3 empty break), then common tail adding arg2 to f32 at +0x74. Draft's do{}while(0) and nested {} wrappers should be removed. Next step: compile the saved C once, remove wrappers, and check the switch jump table shape against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695827.265447,
-  "score_before": 223,
-  "score_after": 223
- },
- {
   "function": "func_80314FC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Prior notes: best scored 2047 at an earlier revision (superseded); the draft's frame and sp34 placement differ from the target and the switch on DB9 (cases 3/5/6/8) needs its D_8032B5B4 table typed (s16 array). Next step: fetch the saved best via get_candidate(base=\"saved_best\"), fix the D_8032B5B4/D_80347304/D_80347308 declarations (f32 and s16 tables), then work on the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -26377,14 +26361,6 @@
   "created_at": 1796788902.509961,
   "score_before": 4789,
   "score_after": 4789
- },
- {
-  "function": "func_80300FF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not worked. Shape: switch on s16 at arg0+0x78 (cases 1,2,4,5; case 3 empty) then a common tail adding arg2 to the f32 at +0x74. Draft has a stray `f32 temp;` declared inside the switch body and do{}while/nested {} wrappers; remove them, then compile the saved best (223) and compare the jump table with the target. Next step: that compile, then fix the case 1 float constants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788909.471956,
-  "score_before": 208,
-  "score_after": 208
  },
  {
   "function": "func_80314FC4",
@@ -34420,14 +34396,6 @@
   "created_at": 1796815512.2170649,
   "score_before": 4789,
   "score_after": 4789
- },
- {
-  "function": "func_80300FF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end. Shape: switch on s16 at arg0+0x78 (cases 1,2,4,5; case 3 empty), then a common tail adding arg2 to the f32 at +0x74. The draft has a stray `f32 temp;` declared inside the switch body and do{}while(0)/nested {} wrappers; remove them, compile the saved best once, and compare the jump table with the target. Next step: remove the wrappers and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815520.332095,
-  "score_before": 208,
-  "score_after": 208
  },
  {
   "function": "func_80314FC4",
@@ -44085,15 +44053,6 @@
   "created_at": 1796844353.679821,
   "score_before": 4789,
   "score_after": 4789
- },
- {
-  "function": "func_80300FF4",
-  "text": "Not matched. Cleaned the m2c draft (no do/while, no stray f32 in the switch, arg0 as u8*, field accesses as casts). Compiles. Best 218 at revision a996f0869c5e0ce10dc2 (sp38[16] instead of sp38[15]). Remaining diff: the target's sp38 array is at sp+0x38 and the frame is 0x88; ours puts sp38 at 0x48 with frame 0x88 after the sp38[16] change (0x80 with [15]). Declaration-order variants (array before/after sp34, extra spX[4]) gave 218-223, no gain. Also: target loads 0x134 into $v0 and mtx call uses addiu $a1,$zero,0, ours uses $v1 and move. Next step: find which local occupies sp+0x78..0x88 in the target (maybe a 16-byte local after sp38) and place the array as the lowest local; try loading *(arg0+0x134) into a variable named so IDO allocates $v0 (e.g. reuse temp_v0 for it).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844384.5546792,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b29223dc34f90e57b383a0ac1ab7ed32120620d089c17618087be38e6d5ea9b"
  },
  {
   "function": "func_80314FC4",
@@ -60719,14 +60678,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:990f9f6feb7dcf4352a281921e36d18d1f631ac75e39c96a9cb150b7e8d7c42b"
  },
  {
-  "function": "func_80300FF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly exhausted before this claim could be compiled. No new evidence. Handoff: start from the existing best (218 at a996f0869c5e0ce10dc2 per the earlier note), compile it once, and check the switch jump table versus the target's sltiu immediate; the draft's stray `f32 temp;` inside the switch and nested do/while wrappers should be removed first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797010222.948006,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "func_80312BA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly exhausted, nothing compiled. Handoff from the prior notes: start from saved_best (1244). Frame is 0x100 in target vs 0xE0 in the draft; the loop runs over arg1 with per-slot struct at arg0+0x550 (flag at 0x20, handle at 0x1C). A clean for-loop rewrite scored 4449 (worse). Next step: compile saved_best once, then grow the locals to reach frame 0x100 before touching the loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -64270,14 +64221,6 @@
   "score_after": 4789
  },
  {
-  "function": "func_80300FF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used); no compile on this claim. Saved best 205 (218 at a996f0869c5e0ce10dc2 with sp38[16]). Remaining: the target's sp38 array sits at sp+0x38 in an 0x88 frame; ours puts it at 0x48. Declaration-order variants were tried earlier. Next step: check the switch dispatch against the target's sltiu immediate (case count), and try the sp38 array as a struct member with a 0x38 offset to force its placement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025731.814976,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "func_80311B70",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used); no compile on this claim. The saved C does not compile: D_8032B20C is passed as a pointer arg with no declared type/extent, and several argument types are wrong. Target dispatch: prologue addiu t6,a1,-1; sltiu at,t6,4; beqz at,END; jump table D_80346FB0 over cases 1..4, case blocks ordered 3,4,1,2. Next step: declare the data arrays as proper extern arrays of the right element type, then switch to a dense 1..4 switch so the case order matches the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -65106,14 +65049,6 @@
   "created_at": 1797028601.783335,
   "score_before": 4789,
   "score_after": 4789
- },
- {
-  "function": "func_80300FF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used, so no compile on this claim. Saved best 218 (rev a996f0869c5e0ce10dc2, with sp38[16]) per earlier notes. Target sp38 array sits at sp+0x38 in an 0x88 frame; ours puts it at 0x48. Next step: compile from the saved best, check the switch dispatch against the target's jump-table sltiu immediate, and remove the stray `f32 temp;` declared inside the switch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028607.170775,
-  "score_before": 205,
-  "score_after": 205
  },
  {
   "function": "func_80311B70",
@@ -73533,15 +73468,6 @@
   "score_before": 5385,
   "score_after": 5385,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:990f9f6feb7dcf4352a281921e36d18d1f631ac75e39c96a9cb150b7e8d7c42b"
- },
- {
-  "function": "func_80300FF4",
-  "text": "Near-match: score 220 at rev 39ff6477d9e419cf6803 (saved best 205 is historical). Remaining diff is frame size: target 0x88, mine 0x98; sp38[16] gives 0x98 and sp38[15] scored 226 (worse). Target's arg0 saves are at 0x8c/0x90 (a1/a2 spills), mine at 0x9c/0xa0. Also target loads 0x134 into $v0 and mine into $v1 (register order), and target uses addiu $a1,$zero,0 where mine uses move. Tried: sp38[15] (226), an extra temp alias (220, no change). Next step: try a 0x10-smaller frame by moving sp38 declaration after the f32/pointer temps, or declare sp38 as f32[16] instead of s32[16] (same size, different slot placement).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078120.9939342,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b29223dc34f90e57b383a0ac1ab7ed32120620d089c17618087be38e6d5ea9b"
  },
  {
   "function": "func_80314FC4",
@@ -101638,5 +101564,133 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget). Shape: switch on s16 at arg0+0x78 with cases 1,2,3,4,5 (case 3 empty break) then a common tail that adds arg2 (float) to the f32 at +0x74. Machine draft uses `switch(((*(s16*)...)))` and `do{...}while(0)` wrappers that should be removed. Next step: compile the saved C once, check whether the switch became a jump table (the target probably has one with 5 cases) and whether the tail add is before or after the switch in the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796652026.245614,
+  "score_before": 717,
+  "score_after": 717
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Shape: switch on s16 at arg0+0x78 with cases 1..5 (case 3 empty break), then common tail adding arg2 to f32 at +0x74. Draft's do{}while(0) and nested {} wrappers should be removed. Next step: compile the saved C once, remove wrappers, and check the switch jump table shape against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695827.265447,
+  "score_before": 223,
+  "score_after": 223
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not worked. Shape: switch on s16 at arg0+0x78 (cases 1,2,4,5; case 3 empty) then a common tail adding arg2 to the f32 at +0x74. Draft has a stray `f32 temp;` declared inside the switch body and do{}while/nested {} wrappers; remove them, then compile the saved best (223) and compare the jump table with the target. Next step: that compile, then fix the case 1 float constants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788909.471956,
+  "score_before": 208,
+  "score_after": 208
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end. Shape: switch on s16 at arg0+0x78 (cases 1,2,4,5; case 3 empty), then a common tail adding arg2 to the f32 at +0x74. The draft has a stray `f32 temp;` declared inside the switch body and do{}while(0)/nested {} wrappers; remove them, compile the saved best once, and compare the jump table with the target. Next step: remove the wrappers and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815520.332095,
+  "score_before": 208,
+  "score_after": 208
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "Not matched. Cleaned the m2c draft (no do/while, no stray f32 in the switch, arg0 as u8*, field accesses as casts). Compiles. Best 218 at revision a996f0869c5e0ce10dc2 (sp38[16] instead of sp38[15]). Remaining diff: the target's sp38 array is at sp+0x38 and the frame is 0x88; ours puts sp38 at 0x48 with frame 0x88 after the sp38[16] change (0x80 with [15]). Declaration-order variants (array before/after sp34, extra spX[4]) gave 218-223, no gain. Also: target loads 0x134 into $v0 and mtx call uses addiu $a1,$zero,0, ours uses $v1 and move. Next step: find which local occupies sp+0x78..0x88 in the target (maybe a 16-byte local after sp38) and place the array as the lowest local; try loading *(arg0+0x134) into a variable named so IDO allocates $v0 (e.g. reuse temp_v0 for it).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844384.5546792,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b29223dc34f90e57b383a0ac1ab7ed32120620d089c17618087be38e6d5ea9b"
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly exhausted before this claim could be compiled. No new evidence. Handoff: start from the existing best (218 at a996f0869c5e0ce10dc2 per the earlier note), compile it once, and check the switch jump table versus the target's sltiu immediate; the draft's stray `f32 temp;` inside the switch and nested do/while wrappers should be removed first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797010222.948006,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used); no compile on this claim. Saved best 205 (218 at a996f0869c5e0ce10dc2 with sp38[16]). Remaining: the target's sp38 array sits at sp+0x38 in an 0x88 frame; ours puts it at 0x48. Declaration-order variants were tried earlier. Next step: check the switch dispatch against the target's sltiu immediate (case count), and try the sp38 array as a struct member with a 0x38 offset to force its placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025731.814976,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used, so no compile on this claim. Saved best 218 (rev a996f0869c5e0ce10dc2, with sp38[16]) per earlier notes. Target sp38 array sits at sp+0x38 in an 0x88 frame; ours puts it at 0x48. Next step: compile from the saved best, check the switch dispatch against the target's jump-table sltiu immediate, and remove the stray `f32 temp;` declared inside the switch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028607.170775,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "Near-match: score 220 at rev 39ff6477d9e419cf6803 (saved best 205 is historical). Remaining diff is frame size: target 0x88, mine 0x98; sp38[16] gives 0x98 and sp38[15] scored 226 (worse). Target's arg0 saves are at 0x8c/0x90 (a1/a2 spills), mine at 0x9c/0xa0. Also target loads 0x134 into $v0 and mine into $v1 (register order), and target uses addiu $a1,$zero,0 where mine uses move. Tried: sp38[15] (226), an extra temp alias (220, no change). Next step: try a 0x10-smaller frame by moving sp38 declaration after the f32/pointer temps, or declare sp38 as f32[16] instead of s32[16] (same size, different slot placement).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078120.9939342,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b29223dc34f90e57b383a0ac1ab7ed32120620d089c17618087be38e6d5ea9b"
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "Not matched. Saved best 205 (the m2c-based draft, frame 0x98 vs target 0x88) is kept. A cleaned rewrite (pointer arithmetic instead of the M2C_FIELD/record casts, no unused f32 temp, `s32 sp38[16]`, `void *sp34` declared before the array) reaches 326 (97.8%), with the same instructions as the target (151 vs 151). The remaining diff is stack layout only: target sp34 at 0x34 and sp38 at 0x38 (frame 0x88); ours sp34 at 0x30 and sp38 at 0x40 (16 declared) or 0x48 (declared after sp34) or 0x4c (sp38[15] declared before sp34). Changing the array length alone moves sp38 by 4 or more, and declaration order moves it too, so the sp38 offset depends on both. Next step: keep the cleaned body (revision 6ce3aaf90da0d69f4228), find an extra 4-byte local (or drop/keep the `temp_v0_3` declaration) that gives sp34 0x34 and sp38 0x38, then fix the mtc1/lwc1 register order (target loads 0x32AC into $f0 before the add).",
+  "by": "claude-haiku-61",
+  "created_at": 1797276944.81306,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b29223dc34f90e57b383a0ac1ab7ed32120620d089c17618087be38e6d5ea9b"
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "Not matched. Best saved 205 (historical, m2c-style draft). My clean rewrite (switch on s16 at +0x78, case 3 empty, final `+= arg2` on f32 at +0x74) compiles at 221 (rev f6ceeba3c077db2a39ce) with identical instruction count (151) and all control flow/calls matching. Remaining diff is stack layout only: target sp34 at 0x34 and sp38 (s32[N]) at 0x38 with frame 0x88; with sp38[14] our frame is 0x88 but sp38 lands at 0x50 and sp34 at 0x30. sp38[16] gives frame 0x90, sp38[15] gives 0x88 with sp38 at 0x4c. Declaration order (sp34 before/after sp38) only shifts sp34 by 0.\nNext step: the stack-slot problem is about what else occupies 0x30..0x50 in the target. Try adding a dummy 4-byte or 8-byte local (e.g. a `s32 pad` between sp34 and sp38, or a float temp used for the 120.0f add) so sp38 falls to 0x38 while keeping frame 0x88; compare with try_local_repairs(spill_normalization, stack_padding) on the 221 candidate.",
+  "by": "claude-haiku-61",
+  "created_at": 1797354622.837186,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b29223dc34f90e57b383a0ac1ab7ed32120620d089c17618087be38e6d5ea9b"
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "Not matched. Best rechecked candidate this claim: 126 (rev 78153c56d0af1f0c4329), a cleaned-up C rewrite of the m2c draft (switch on s16 at arg0+0x78, cases 1/2/4/5, final f32 add to +0x74). Remaining diffs: stack-slot operands are off. Target keeps sp34 at 0x34 and the sp38[15] array at 0x38 in an 0x88 frame; ours puts sp34 at 0x30 and the array at 0x48. Adding an s32 pad before sp34 gave 132 with a 0x90 frame, so padding alone does not work. try_local_repairs(spill_normalization, stack_padding) had no applicable repairs. Register diffs (mtc1/lwc1 order around the 120.0f add and the 29.0f compare) likely follow from the frame fix. Next step: find a local arrangement that puts the 15-word array at 0x38 and sp34 at 0x34 in an 0x88 frame, e.g. sp34 as s32 and the array as s32 sp38[16], then recheck.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389347.038643,
+  "score_before": 205,
+  "score_after": 126,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b29223dc34f90e57b383a0ac1ab7ed32120620d089c17618087be38e6d5ea9b"
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "Not matched, but close: best 5 (rev 85add68cf7bff182756f, 99.9% match). Only remaining difference is the frame: target addiu -0x88/0x88, mine -0xa0/0xa0. Everything else matches: sw ra 0x2c, sw s0 0x28, sp34 at 0x34, arg1 spill at frame+4, sp38 array. Two changes made it work: `f32 sp38[16]` instead of `s32 sp38[15]` (math_mtx4Identity writes 16 floats), and `s32 pad_sp;` declared before `void *sp34;`. Removing pad_sp gives frame 0x98 with sp34 at 0x30 (score 11). Removing the staged_value local had no effect. Next step (untested): the extra 0x18 bytes come from a local above the array (mine 0x78..0xa0). Try declaring sp38 at function scope before sp34, and test whether the switch-scope f32 temp takes a stack slot.",
+  "by": "claude-haiku-61",
+  "created_at": 1797400651.074456,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b29223dc34f90e57b383a0ac1ab7ed32120620d089c17618087be38e6d5ea9b"
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "Not matched. Saved best 5 (99.9%, rev 85add68cf7bff182756f) stays the start point; its only diff is the frame: target addiu -0x88 with sp34 at 0x34 and sp38 at 0x38, mine -0xa0 with sp34 at 0x30. Compile results this session: `s32 pad_sp` removed gives frame 0x98 (26); folding the switch-scope `f32 temp` into staged_value gives 0x98 and breaks the FP register order (125, worse). So the frame is sensitive to each 4-byte local and the 0x10 gap has no single-local fix I found. Next step (untested): find the 16-byte overhead by removing the switch-scope temp and the `pad_sp` together, then add one 4-byte local to move sp34 to 0x34.",
+  "by": "claude-haiku-61",
+  "created_at": 1797409923.301894,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b29223dc34f90e57b383a0ac1ab7ed32120620d089c17618087be38e6d5ea9b"
+ },
+ {
+  "function": "func_80300FF4",
+  "text": "claude-haiku-61, stopping for this session: it cannot get closer from here by my hand. Saved best 5 (rev 85add68cf7bff182756f) differs only in the frame: target addiu -0x88 with sp34 at 0x34, sp38 at 0x38, a1 spill at 0x8c; saved best is -0x98 with sp34 at 0x30. Attempts: sp38[16] (11), sp38[15]+pad_sp (8). Neither moved the frame to 0x88. Next step: test stack_padding/spill_normalization repairs on the saved best via try_local_repairs, or change sp34 to an s32 local, and check the prologue before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797432248.383631,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b29223dc34f90e57b383a0ac1ab7ed32120620d089c17618087be38e6d5ea9b"
  }
 ]
