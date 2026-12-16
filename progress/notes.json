@@ -8461,14 +8461,6 @@
   "score_after": 202
  },
  {
-  "function": "func_802E7F80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and not worked; no compile was run. Draft is a rough m2c guess with a dead var_a0 path and do-while fences; rewrite plainly. Float args 0x3DCCCCCD (0.1f) and 0x3F800000 (1.0f) are passed as s32 literals in the draft and should probably be f32 parameters of func_80303428.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796644478.529174,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_802C3344",
   "text": "Best score 560 (revision 80d0d97ceae02f5de647): switch(temp_v0) with cases 12 (first), 10, 11, and `case 13: break;`. Target compiles to beq chain in order 0xc,0xa,0xb then `b end` (3 compares, default path does addiu t6,v1,-1 in delay slot), but IDO sorts the switch cases (10,11,12,13) and emits an extra 0xd compare. Removing case 13 (default only) gives 1030; if-else chain gives 1425 (var_v1/temp_v0 register swap and bnel). Also target uses addiu $a2,$zero,0 where we emit move. Untested next steps: find a source shape that yields a 3-compare chain in order 12,10,11 with v1 holding E4 (e.g. load E4 into var_v1 after the branch on temp_v0, or put the 0xd-free switch inside a block that IDO handles like the if-chain); check whether the $v0/$v1 swap is from the early field_E4 load being declared before temp_v0.",
   "by": "api-claude-haiku-5-5-20",
@@ -17768,14 +17760,6 @@
   "score_after": 2
  },
  {
-  "function": "func_802E7F80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Handoff: no compile run yet. The draft has a dead var_a0 path and do-while fences; rewrite plainly. func_80303428 takes f32 args for 0x3DCCCCCD (0.1f) and 0x3F800000 (1.0f); declare them as f32 and pass 0.1f / 1.0f. Next step: write a plain version and compile it against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691390.875367,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_802C3344",
   "text": "No match. Best is the saved switch version (score 360, revision 4e7613c01e1c). Tried: removing case 13 or using default: (830, worse); if-else chain on ==12/==10/==11 with shared var_v1 (1225, register and reorder diffs). Target compares 12, then 10, then 11, then b to end, with the default path doing addiu t6,v1,-1 in the delay slot. IDO sorts switch cases, so the 12-first order needs the if-else form, but that form has register-allocation diffs. Next step: run try_local_repairs on revision 4e7613c01e1c1e956fbc (families target_constant, scratch_role_reuse, parameter_carriers, dead_copy_source); the saved revision must be restored first (get_candidate base=saved_best).",
   "by": "api-claude-haiku-5-5-20",
@@ -21571,14 +21555,6 @@
   "score_after": 2
  },
  {
-  "function": "func_802E7F80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed late in the session; not worked (no compile). Draft at rev b248d6d901bc23d6f3aa has a dead var_a0 path and do-while fences; rewrite plainly. func_80303428 takes f32 args for 0x3DCCCCCD (0.1f) and 0x3F800000 (1.0f): declare them as f32 and pass 0.1f / 1.0f. Next step: write the plain version (load u8 at arg0+0x968, branch on arg1, call func_80318784 and compare with 4 / 2), compile once, then read the diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767865.0768352,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_802C3344",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed late in the session; not worked beyond reading the handoff. Best is the saved switch version at rev 4e7613c01e1c1e956fbc (score 360). Target compares case 12 first, then 10, then 11, then branches to the end; IDO sorts switch cases so the order cannot be expressed as a plain switch. Next step: keep the 360 switch and try a fall-through/goto form that places the case-12 compare first, or try_local_repairs on the saved best.",
   "by": "api-claude-haiku-5-5-20",
@@ -22358,14 +22334,6 @@
   "created_at": 1796770913.961189,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_802E7F80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for effort budget); no compile run. The draft has a dead var_a0 path and do-while fences; rewrite it plainly. func_80303428 takes f32 args for 0x3DCCCCCD (0.1f) and 0x3F800000 (1.0f): declare them as f32 and pass 0.1f / 1.0f. Next step: write a plain version (load u8 at arg0+0x968, branch on nonzero, call func_8030347C/func_80318784/func_80303428/func_803034F8 with the target's order) and compile it against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770917.961748,
-  "score_before": 400,
-  "score_after": 400
  },
  {
   "function": "func_802C3344",
@@ -24869,15 +24837,6 @@
   "created_at": 1796782765.221018,
   "score_before": 2,
   "score_after": 2
- },
- {
-  "function": "func_802E7F80",
-  "text": "Not matched. Best measured this session: 720 (rev 05f48e56639a540ff23a); saved historical best 400 is rev b248d6d901bc23d6f3aa. Working C shape (no dead var_a0, no do-while fences): s0=arg0+0xC98; v=*(u8*)((s8*)arg0+0x968); if(v!=0){func_8030347C(s0); if(func_80318784(arg0)==4){ if(arg1) f(s0,0x44,0.1f,1.0f) else {f8030347C(s0); f(s0,0x44,..)} } else if(func_80318784(arg0)==2){ arg1?0x6B:0x6A }; func_803034F8(s0); v=reload;} a0=v!=0; if(a0!=0) a0=func_803034F8(arg0+0xC98)!=0; return a0&0xFF. Floats: func_80303428 takes f32 args 0.1f,1.0f. Remaining diff: target uses branch-likely beql on v1 with sltu a0,$zero,$v1 in its delay slot (a0 computed only on the v==0 path), and the final beql a0 + lw ra; ours emits beqz + nop + move. Tried and judged worse: (a) if(v==0){a0=0}else{block; a0=v!=0} -> 930; (b) splitting s0 reload with a0=v!=0 inside block -> 930 with extra lw s0 spill. Next step: try the if(v==0) early-return form via compile_patch with return 0 inside an else-less guard, or try_local_repairs(branch_orientation, guard_forward_jump) on rev 05f48e56639a540ff23a.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782851.9405289,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6b8515ace9e8d8dfbfd93f9f2cb372a4e4568307e594f4eb78dbba5d3f2a3b57"
  },
  {
   "function": "func_802C3344",
@@ -32400,15 +32359,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:05d6c0a4a8adf69f447d295c3bfb13cab9db18f3a5727a29b84ac3d10844cc14"
  },
  {
-  "function": "func_802E7F80",
-  "text": "Not matched. Saved best remains 400 (rev b248d6d901bc23d6f3aa, the do-while draft). Best plain form this session: rev 0b2baceeae92147a4a1b (score 620): s32 func(u8 *arg0,u8 arg1), u8 *s0=arg0+0xC98; ret=*(u8*)(arg0+0x968)!=0; if(ret!=0){func_8030347C(s0); if(func_80318784(arg0)==4){ if(arg1) f(s0,0x44,0.1f,1.0f) else {f8030347C(s0); f(s0,0x44,..)} } else if(func_80318784(arg0)==2){ arg1?0x6B:0x6A }; func_803034F8(s0);} ret=*(u8*)(arg0+0x968)!=0; if(ret!=0) ret=func_803034F8(arg0+0xC98)!=0; return ret&0xFF; (func_80303428 takes f32 0.1f/1.0f). Remaining diff: target branches with beql on v1 directly (first check uses v1 with sltu a0 in delay slot, a0 reused at the end, no andi on return path), i.e. the bool is held in a0 across the body; mine uses beqz on v1 with sltu into v1. Tried: 1200 (u8 ret), 1115 (s32 with andi), 730/710 (raw-byte if conditions). Next step: make the bool live in a0 (e.g. return-path variable declared as the first-call arg register), or keep 400 draft and fix the do-while fences.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808844.1926,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6b8515ace9e8d8dfbfd93f9f2cb372a4e4568307e594f4eb78dbba5d3f2a3b57"
- },
- {
   "function": "func_802C3344",
   "text": "Saved best 360 (rev 4e7613c01e1c1e956fbc, switch version). Target is an if-chain in source order 12,10,11 (beq 0xC, then 0xA, then 0xB; no case-13 test), not a sorted switch. Tried: removing case 13 from the switch -> 830; switch reordered 12,10,11 with case 13 kept -> 360 (no change, IDO still sorts); if/else-if chain 12/10/11 (rev 7fa59bdb2a9e39c46968) -> 1225: the compiler loads field_E4 into v0 and field_4 into v1 (target: v1=E4, v0=field_4), and emits bnel on v1; declaring field_4 load first -> 1700. Next step: keep the if-chain (order matches the target) and find a register-role fix so E4 lands in v1 and field_4 in v0, e.g. store field_4 in a temp declared after var_v1 and use it via a separate pointer variable, or try the if-chain with the blezl written as `if (var_v1 <= 0) ...` guard form.",
   "by": "api-claude-haiku-5-5-20",
@@ -39007,14 +38957,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:05d6c0a4a8adf69f447d295c3bfb13cab9db18f3a5727a29b84ac3d10844cc14"
  },
  {
-  "function": "func_802E7F80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session turn allowance nearly used). Saved best 400 at b248d6d901bc23d6f3aa is the do-while draft; the plain-form attempts recorded in earlier notes (620-720) are worse. Next step: start from the plain C shape in the earlier handoff (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0) == 4) {...} else if (func_80318784(arg0) == 2) {...} func_803034F8(s0); ...}) and check the return-value logic against the assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830183.335828,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_802C3344",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Saved best 360 at 4e7613c01e1c1e956fbc is the switch version. Next step: keep the switch and reverse the load order of field_E4 and field_4 (target loads field_E4 into v1 first), e.g. read var_v1 from field_E4 before reading the switch selector.",
   "by": "api-claude-haiku-5-5-20",
@@ -41017,14 +40959,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:05d6c0a4a8adf69f447d295c3bfb13cab9db18f3a5727a29b84ac3d10844cc14"
  },
  {
-  "function": "func_802E7F80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in depth this session. Saved best 400 at b248d6d901bc23d6f3aa (do-while draft with fence temp); the plain-form attempts (620-720) are worse. Next step: start from the plain-form C in the earlier handoff (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0)==4) {...} }) and check the call order and the second func_80318784 call against the target assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836290.416924,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_802C3344",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session allowance nearly used. Saved best 360 at 4e7613c01e1c1e956fbc (switch version) stays. Next step (from the earlier handoff): keep the switch and make the target load order match, i.e. read field_E4 into v1 before reading the switch selector field_4 (target: lw v1,0xe4(a0) first, then lw v0,4(a0)).",
   "by": "api-claude-haiku-5-5-20",
@@ -42809,14 +42743,6 @@
   "created_at": 1796840373.065212,
   "score_before": 2,
   "score_after": 2
- },
- {
-  "function": "func_802E7F80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile. Best stays 400 at b248d6d901bc23d6f3aa (do-while with fence temp). Plain-form attempts were worse (620-720). Next step: start from the plain C shape in the earlier handoff (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0)==4) {...} }) and check the branch order against the target with get_assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840376.655599,
-  "score_before": 400,
-  "score_after": 400
  },
  {
   "function": "func_802C3344",
@@ -72760,14 +72686,6 @@
   "score_after": 140
  },
  {
-  "function": "func_802E7F80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 400 at b248d6d901bc23d6f3aa stands. Next step: start from the plain-form C in the earlier handoff (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0)==4) {...} }) and compare the diff; the do-while/fence-temp version is the current best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076173.0782442,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_802C3344",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Best stays 360 at rev 4e7613c01e1c1e956fbc (also see rev 438d1d81d4056b740f97 with local f32 keep = arg1). Next step: compile the best and diff the switch arm order against the target's compare chain (12 first) before changing the default/case-13 shape.",
   "by": "api-claude-haiku-5-5-20",
@@ -77169,14 +77087,6 @@
   "score_after": 140
  },
  {
-  "function": "func_802E7F80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; saved best 400 (rev b248d6d901bc23d6f3aa) unchanged. Plain-form attempts scored worse (620-720). Next step: start from the plain C shape (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0)==4) {...} }) and compare the loop/do-while structure against the target before adding fence temps.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084728.5287309,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_802C3344",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; saved best 360 (rev 4e7613c01e1c1e956fbc) unchanged. Judged earlier: default: break 2102, dropping case 13 830, if/else in source order 1225. Next step: compile rev 4e7613c01e1c1e956fbc and diff the switch arm order against the target's compare chain (case 12 first) before changing the default/case-13 shape; also try the local `f32 keep = arg1` form at rev 438d1d81d4056b740f97.",
   "by": "api-claude-haiku-5-5-20",
@@ -77600,14 +77510,6 @@
   "created_at": 1797085716.9288378,
   "score_before": 140,
   "score_after": 140
- },
- {
-  "function": "func_802E7F80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for low effort). Saved best 400 (rev b248d6d901bc23d6f3aa) unchanged; the machine draft here scores worse. Next step: start from the plain-form C (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0)==4) {...} }) and compare the loop/do-while structure against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085726.070931,
-  "score_before": 400,
-  "score_after": 400
  },
  {
   "function": "func_802C3344",
@@ -101443,5 +101345,146 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f682b7d43dd79dc5d90d11c9b63bb536c671de24625bb3bde4a60361101e967e"
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and not worked; no compile was run. Draft is a rough m2c guess with a dead var_a0 path and do-while fences; rewrite plainly. Float args 0x3DCCCCCD (0.1f) and 0x3F800000 (1.0f) are passed as s32 literals in the draft and should probably be f32 parameters of func_80303428.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796644478.529174,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Handoff: no compile run yet. The draft has a dead var_a0 path and do-while fences; rewrite plainly. func_80303428 takes f32 args for 0x3DCCCCCD (0.1f) and 0x3F800000 (1.0f); declare them as f32 and pass 0.1f / 1.0f. Next step: write a plain version and compile it against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691390.875367,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed late in the session; not worked (no compile). Draft at rev b248d6d901bc23d6f3aa has a dead var_a0 path and do-while fences; rewrite plainly. func_80303428 takes f32 args for 0x3DCCCCCD (0.1f) and 0x3F800000 (1.0f): declare them as f32 and pass 0.1f / 1.0f. Next step: write the plain version (load u8 at arg0+0x968, branch on arg1, call func_80318784 and compare with 4 / 2), compile once, then read the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767865.0768352,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for effort budget); no compile run. The draft has a dead var_a0 path and do-while fences; rewrite it plainly. func_80303428 takes f32 args for 0x3DCCCCCD (0.1f) and 0x3F800000 (1.0f): declare them as f32 and pass 0.1f / 1.0f. Next step: write a plain version (load u8 at arg0+0x968, branch on nonzero, call func_8030347C/func_80318784/func_80303428/func_803034F8 with the target's order) and compile it against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770917.961748,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "Not matched. Best measured this session: 720 (rev 05f48e56639a540ff23a); saved historical best 400 is rev b248d6d901bc23d6f3aa. Working C shape (no dead var_a0, no do-while fences): s0=arg0+0xC98; v=*(u8*)((s8*)arg0+0x968); if(v!=0){func_8030347C(s0); if(func_80318784(arg0)==4){ if(arg1) f(s0,0x44,0.1f,1.0f) else {f8030347C(s0); f(s0,0x44,..)} } else if(func_80318784(arg0)==2){ arg1?0x6B:0x6A }; func_803034F8(s0); v=reload;} a0=v!=0; if(a0!=0) a0=func_803034F8(arg0+0xC98)!=0; return a0&0xFF. Floats: func_80303428 takes f32 args 0.1f,1.0f. Remaining diff: target uses branch-likely beql on v1 with sltu a0,$zero,$v1 in its delay slot (a0 computed only on the v==0 path), and the final beql a0 + lw ra; ours emits beqz + nop + move. Tried and judged worse: (a) if(v==0){a0=0}else{block; a0=v!=0} -> 930; (b) splitting s0 reload with a0=v!=0 inside block -> 930 with extra lw s0 spill. Next step: try the if(v==0) early-return form via compile_patch with return 0 inside an else-less guard, or try_local_repairs(branch_orientation, guard_forward_jump) on rev 05f48e56639a540ff23a.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782851.9405289,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6b8515ace9e8d8dfbfd93f9f2cb372a4e4568307e594f4eb78dbba5d3f2a3b57"
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "Not matched. Saved best remains 400 (rev b248d6d901bc23d6f3aa, the do-while draft). Best plain form this session: rev 0b2baceeae92147a4a1b (score 620): s32 func(u8 *arg0,u8 arg1), u8 *s0=arg0+0xC98; ret=*(u8*)(arg0+0x968)!=0; if(ret!=0){func_8030347C(s0); if(func_80318784(arg0)==4){ if(arg1) f(s0,0x44,0.1f,1.0f) else {f8030347C(s0); f(s0,0x44,..)} } else if(func_80318784(arg0)==2){ arg1?0x6B:0x6A }; func_803034F8(s0);} ret=*(u8*)(arg0+0x968)!=0; if(ret!=0) ret=func_803034F8(arg0+0xC98)!=0; return ret&0xFF; (func_80303428 takes f32 0.1f/1.0f). Remaining diff: target branches with beql on v1 directly (first check uses v1 with sltu a0 in delay slot, a0 reused at the end, no andi on return path), i.e. the bool is held in a0 across the body; mine uses beqz on v1 with sltu into v1. Tried: 1200 (u8 ret), 1115 (s32 with andi), 730/710 (raw-byte if conditions). Next step: make the bool live in a0 (e.g. return-path variable declared as the first-call arg register), or keep 400 draft and fix the do-while fences.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808844.1926,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6b8515ace9e8d8dfbfd93f9f2cb372a4e4568307e594f4eb78dbba5d3f2a3b57"
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session turn allowance nearly used). Saved best 400 at b248d6d901bc23d6f3aa is the do-while draft; the plain-form attempts recorded in earlier notes (620-720) are worse. Next step: start from the plain C shape in the earlier handoff (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0) == 4) {...} else if (func_80318784(arg0) == 2) {...} func_803034F8(s0); ...}) and check the return-value logic against the assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830183.335828,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in depth this session. Saved best 400 at b248d6d901bc23d6f3aa (do-while draft with fence temp); the plain-form attempts (620-720) are worse. Next step: start from the plain-form C in the earlier handoff (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0)==4) {...} }) and check the call order and the second func_80318784 call against the target assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836290.416924,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile. Best stays 400 at b248d6d901bc23d6f3aa (do-while with fence temp). Plain-form attempts were worse (620-720). Next step: start from the plain C shape in the earlier handoff (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0)==4) {...} }) and check the branch order against the target with get_assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840376.655599,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 400 at b248d6d901bc23d6f3aa stands. Next step: start from the plain-form C in the earlier handoff (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0)==4) {...} }) and compare the diff; the do-while/fence-temp version is the current best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076173.0782442,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; saved best 400 (rev b248d6d901bc23d6f3aa) unchanged. Plain-form attempts scored worse (620-720). Next step: start from the plain C shape (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0)==4) {...} }) and compare the loop/do-while structure against the target before adding fence temps.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084728.5287309,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for low effort). Saved best 400 (rev b248d6d901bc23d6f3aa) unchanged; the machine draft here scores worse. Next step: start from the plain-form C (s0 = arg0+0xC98; v = *(u8*)(arg0+0x968); if (v != 0) { func_8030347C(s0); if (func_80318784(arg0)==4) {...} }) and compare the loop/do-while structure against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085726.070931,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "Not matched. Saved best 400 (rev b248d6d901bc23d6f3aa) remains the best. Session rewrites were worse: flat rewrite 2690; flag-variable rewrite (rev c0b6ea6375beaa097292) 1936. Why I stopped: the target keeps arg0 spilled at 0x20($sp) and reloads it before each call, while my rewrites keep it in $s1, so the register and spill layout differ throughout; I could not find a rewrite that gets under 400 in the remaining budget. Control flow read from the assembly: if (arg0[0x968]) { f8030347C(s0); if (f80318784(arg0)==4) { if (arg1==0) f8030347C(s0); f80303428(s0,0x44,0x3DCCCCCD,0x3F800000); } else if (f80318784(arg0)==2) { f80303428(s0, arg1?0x6B:0x6A, 0x3DCCCCCD,0x3F800000); } f803034F8(s0); flag = arg0[0x968]!=0; } if (flag) return f803034F8(s0)!=0; return 0; (arg1 is read as lbu 0x27($sp)). Next step: start from the saved best (its call order is right) and try_local_repairs on the arg0 spill/reload pattern (e.g. keep arg0 as a parameter reused through the call arguments rather than a copy), not a new full rewrite.",
+  "by": "claude-haiku-61",
+  "created_at": 1797192866.5957792,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6b8515ace9e8d8dfbfd93f9f2cb372a4e4568307e594f4eb78dbba5d3f2a3b57"
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "Not matched this session; saved best 400 (rev b248d6d901bc23d6f3aa) still stands. Tried 6 hand-written variants: early-return with ret var (1287, 0x28 frame), early-return (2350), flag variable (1110, frame correct at 0x20), flag with s0 moved after flag (1110, no change), u8 v local with early return (2095). Common problem: the target spills a0 to 0x20 and a1 to 0x24 before the first lbu, and keeps the flag in $v1 across func_8030347C. Our rewrites put the lbu and the s0 computation first, so the spill order and the sltu/beql form differ. Next step: start from the 1110 flag-variable form and try try_local_repairs(compare=true) on the spill/reorder family; or keep the saved 400 and work on its sltu/beql block.",
+  "by": "claude-haiku-60",
+  "created_at": 1797198431.599721,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6b8515ace9e8d8dfbfd93f9f2cb372a4e4568307e594f4eb78dbba5d3f2a3b57"
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61 session 62: claimed and released without a compile; no new evidence. Saved best 400 (rev b248d6d901bc23d6f3aa) stands. Prior agents found the target spills arg0 to 0x20($sp) and reloads it before each call, and the flag-variable rewrites change the register/spill layout. Next step: start from the saved best and fix the 0x20/0x24 spill layout first (declare the two params so the spills land in the caller slots), registers last.",
+  "by": "claude-haiku-61",
+  "created_at": 1797349447.090945,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "Not matched. Saved best 400 (rev b248d6d901bc23d6f3aa) stands. This claim tried a clean rewrite (no var_v1/var_a0; ret variable; the 0x968 flag reloaded inline; 0x968 check repeated after func_803034F8) at rev ab23fa3027644d47e979: score 1287, worse. Target frame is 0x20 with arg0 at 0x20 and arg1 at 0x24; ours is 0x28 with arg1 at 0x2c, and the extra 8 bytes come from the extra spill of the func_80318784 result or the second call. Next step: keep the saved best's control flow and cut the extra 8 bytes (e.g. drop the ret variable, return var_a0 directly) before changing anything else.",
+  "by": "claude-haiku-61",
+  "created_at": 1797378489.188363,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6b8515ace9e8d8dfbfd93f9f2cb372a4e4568307e594f4eb78dbba5d3f2a3b57"
+ },
+ {
+  "function": "func_802E7F80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61 session 63: claimed, no compile this claim. Saved best 400 (rev b248d6d901bc23d6f3aa) stands. Prior notes say the target frame is 0x20 with arg0 spilled at 0x20($sp); the draft's frame is 0x28. Not attempted further this session; start from the saved best and fix the frame first.",
+  "by": "claude-haiku-61",
+  "created_at": 1797396874.402313,
+  "score_before": 400,
+  "score_after": 400
  }
 ]
