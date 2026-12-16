@@ -1370,15 +1370,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:51230aae40f74f58153a1e4d934ca705aec3076fb00c074cdee9758b8eb6d075"
  },
  {
-  "function": "func_802893CC",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 48 differing rows (4 opcode, 21 register, 23 stack; advisory).\nTarget: addiu $sp, $sp, -0xe0\nCandidate: addiu $sp, $sp, -0xf0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0xe0 | C: addiu $sp, $sp, -0xf0\ns T: sw $a2, 0xe8($sp) | C: sw $a2, 0xf8($sp)\n  = addiu $t6, $zero, 1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFindings from this session (score stayed 911-913; no match):\n1. `func_802C5150` is a 2-argument call (`void func_802C5150(s32, M2C_UNK)` per matched callee). The m2c draft's 4-arg call `func_802C5150(temp_fa0, sp4C, arg0->84, temp_s1)` is WRONG. Target assembly sets only a0=arg0->0x84 (`lw $a0, 0x84($s0)`) and a1=arg0+0x88 (`or $a1,$s1,$zero`) before `jal func_802C5150`. Fixing the prototype+call to 2 args compiled (score 928) but shifted other regalloc; combine with the frame fix.\n2. Target frame is `addiu $sp,$sp,-0xe0` (224); locals: sp44@0x44, sp48@0x48, sp4C@0x4c, sp58[16]@0x58, sp98[16]@0x98, spDC@0xdc; incoming args spilled a1@0xe4, a2@0xe8; saved s0@0x24,s1@0x28,ra@0x2c; outgoing call args @0x10/0x14/0x18.\n3. sp58 and sp98 must be 16-element arrays (64 bytes): callee func_80228DE0 writes +0x0..+0x3C through the passed pointer. Scalar declarations give frame 0x80 and score 911; arrays give frame 0xf0-0xf8 and score 913. Need to remove ~16-24 bytes of extra compiler-reserved temp slots to reach 0xe0.\n4. `func_8022A0D0` zero args need `addiu $aN,$zero,0` (4 opcode diffs) but current prototype `M2C_UNK,*` emits `move $aN,$zero`. Try changing its 2nd/4th parameter types (u32/s16/u16/s8) via compile_variants.\n5. Target reads sp4C@0x4c and sp48@0x48 from stack after `func_802C5150`; using sp4C/sp48 locals (not temp_fa1/temp_fv1) in the post-call `func_8022A210` calls is required.\n6. `lbu $v0,0x80($s0)` (target) vs `lbu $a0,...` (candidate): register allocation difference, likely from declaration order of temps.\nNext step: start from saved_best, apply the 2-arg func_802C5150 fix, then test func_8022A0D0 parameter-width variants to recover the 4 `addiu` opcode diffs and reduce the frame to 0xe0.",
-  "by": "opencode-big-pickle-2",
-  "created_at": 1795349855.4986932,
-  "score_before": 911,
-  "score_after": 911,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
- },
- {
   "function": "func_802A3F0C",
   "text": "func_802A3F0C best score 165/96% (target 42 insns, mine 43). Remaining diff: mostly register allocation of local `obj` between $a1/$a2, branch target operands (beqz 0x88 vs 0x8c), one extra move $a1,$a2, 5 rows omitted. Tried: baseline edits from retargeted draft; try_local_repairs (variants: call_arity/assignment_at_use/byte_table_signedness - none improved, best retained 165); full restructure of if/else condition (obj != NULL / else { obj = func_802C676C; if (obj != NULL) }) \u2192 collapsed to 1380, reverted. Next step: keep `if (obj != NULL && (obj != NULL || (obj = func_802C676C(0x2A8)) != NULL))` source; try writing the block as explicit if/else with duplicated call block, or nudge register allocation (e.g. single use of obj) to remove extra move and branch-target shift.\n\nfunc_802A3F0C cannot get closer from current source: remaining diff is dominated by register allocation of local obj ($a1 vs $a2) and branch-target/operand layout; local repair families and condition restructure both tested without improvement; saved best retained at f5433c8d53ce0973c021 (score 165). Next step for next agent: keep best source; try single-use local for obj to kill extra move, or accept and release.",
   "by": "opencode-flint-40b-free-3",
@@ -14669,14 +14660,6 @@
   "score_after": 2814
  },
  {
-  "function": "func_802893CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked to keep the session within budget. Target frame is 0xE0 (addiu $sp,-0xe0) while the m2c draft gives 0xF0; the stack layout (sp98/sp58/sp4C/sp48/sp44/spDC) needs sizing before register work. Next step: compile the saved best (911) once and fix the frame size first by removing or shrinking the sp98/sp58 matrix locals to match 0xE0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796670668.499475,
-  "score_before": 836,
-  "score_after": 836
- },
- {
   "function": "func_8028AD9C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used); released unworked. The saved C is a rough m2c-style draft with leftover do/while wrappers and a wrong loop-index shape. Score history: best 1583 under its own profile, 3152 for the latest tries. Next step: rewrite the loop cleanly (one loop index, the 0x1194/0x1248 struct arrays as var_s1/var_s3/var_s4 pointers, the 0x1A0 vtable calls with 0x50/0x68/0x60 offsets) and compare the register set (target uses s7 for D_80323490).",
   "by": "api-claude-haiku-5-5-20",
@@ -26920,14 +26903,6 @@
   "score_after": 959
  },
  {
-  "function": "func_802893CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: ending the session on effort budget. Target frame is 0xE0; the m2c draft gives 0xF0. Start from get_candidate(base=\"saved_best\") (score 836 per the earlier note), not the raw draft here. Next step: shrink the stack locals (sp98/sp58/sp4C/sp48/sp44/spDC) by 0x10 total to reach the 0xE0 frame, then tune registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796790562.2656581,
-  "score_before": 836,
-  "score_after": 836
- },
- {
   "function": "func_8029F6E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: ending the session on effort budget. Use get_candidate(base=\"saved_best\") (the earlier note reports 122; the raw draft here is worse). Target frame is 0xB8 with copy_matrix writing 16 words at sp+0x68. Declaring sp68 as f32[16] gave frame 0xC0 (worse). Next step: keep sp68 as an s32[16]-sized block, and shrink the scalars around it (spB7, spB0) to reach 0xB8.",
   "by": "api-claude-haiku-5-5-20",
@@ -34947,14 +34922,6 @@
   "created_at": 1796816959.754072,
   "score_before": 959,
   "score_after": 959
- },
- {
-  "function": "func_802893CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (ending on effort budget); no compile. Start from get_candidate(base=\"saved_best\") (score 836 per earlier notes; 911 in the latest local-repair history), not the raw m2c draft. Target frame is 0xE0 (addiu $sp,-0xe0); the draft gives 0xF0. Next step: compile the saved best once, then shrink the stack locals (sp98/sp58/sp4C/sp48/sp44/spDC) by 0x10 total to reach 0xE0 before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796816966.8585868,
-  "score_before": 836,
-  "score_after": 836
  },
  {
   "function": "func_8029F6E4",
@@ -44624,14 +44591,6 @@
   "score_after": 848
  },
  {
-  "function": "func_802893CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on effort budget. Start from get_candidate(base=\"saved_best\") (about 836-911 per earlier notes), not the raw m2c draft. Target frame is 0xE0 (addiu $sp,-0xe0); the draft gives 0xF0. Next step: compile the saved best once, then fix the frame size first by sizing the locals sp98 (0x44), sp58 (f64[8]) and spDC.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846130.1374028,
-  "score_before": 212,
-  "score_after": 212
- },
- {
   "function": "func_8029F6E4",
   "text": "No match. Best stays saved_best b903832fccc644ee8e21 (score 122, uses __repair_record_arg0 header struct). Tried this session: (1) rewriting the saved-best source fully without the header's typedef -> syntax error (must keep the header); (2) af3f3fe9c4e65f432573 (score 817, uses M2C_FIELD and a local sp38 alias for arg0+0xC, sp68 as a local array) with sp68 changed to s32[16]: frame is 0xC0 vs target 0xB8, score unchanged at 817. Target frame 0xB8 has copy_matrix target at sp+0x68 and locals at sp+0x64/0x60/0x5C/0x58, sp+0x38 holds the arg0+0xC pointer. Next step: start from saved_best, change only the locals declared before sp68 so the frame shrinks by 8 (e.g. drop the separate sp38/temp_a1 pair, which uses an extra 4-byte home), then recheck the stack offsets with compile_patch.",
   "by": "api-claude-haiku-5-5-20",
@@ -49301,15 +49260,6 @@
   "score_after": 848
  },
  {
-  "function": "func_802893CC",
-  "text": "Best remains 212 (98.8%, rev fb3730442c7ed7439f55 / e966a453ea9b17b217a8 is same C re-judged). Remaining diffs: func_802C5150 call in the else-branch. Target loads a0=lw 0x84(s0) and a1=s1 (or $s1 copy), i.e. the callee's first two args are s32 and ptr, not (f32,f32,s32,ptr) as m2c draft has. Target stores ft1/fv1/fa1 to 0x44/0x48/0x4C($sp) right before the jal, so sp44 should be a 3-float local block (sp44 at 0x44, then 0x48, 0x4C), which would also fix the frame (target 0xE0; ours stack slots 0x38). Passing (field84, temp_s1, temp_fa1, temp_fv1) with the m2c prototype fails to compile (type mismatch) so the prototype of func_802C5150 must be fixed first. Next step: declare func_802C5150 as (s32, M2C_UNK*, ...) with the float args taken from a local f32 vec[3] at sp44 and re-judge the stack offsets before register work.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796857610.327133,
-  "score_before": 212,
-  "score_after": 212,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
- },
- {
   "function": "func_8029F6E4",
   "text": "Not matched; saved best stays 122 (rev b903832fccc644ee8e21). Tried sp68[16] (rev cd8136ed058207b78d02): 136, frame becomes 0xC0 vs target 0xB8, so the array size alone is not the fix. Target layout: sp68 block at 0x68..0xA8, scalars sp54/sp58/sp5C/sp60/sp64 at 0x54..0x64 (below the block), 0xBC=ra, 0xC0 = a2 spill in caller area (sw $a2,0xc0($sp) before frame setup is not right; check whether it is the 'arg2' spill that the draft keeps as an extra local). Next step: keep the saved best, then try a frame-size-first pass: declare the five float scalars (sp54,sp58,sp5C,sp60,sp64) before sp68 in declaration order, and drop the extra spB0/spB7 locals if they cost a slot; judge the stack offsets before any register work.",
   "by": "api-claude-haiku-5-5-20",
@@ -53096,14 +53046,6 @@
   "created_at": 1796872318.121439,
   "score_before": 848,
   "score_after": 848
- },
- {
-  "function": "func_802893CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: effort budget nearly used. Start from get_candidate(base=\"saved_best\") (score 212 or better; the best local-repair result was 911), not the m2c draft on the claim. Target frame is 0xE0; the draft gives 0xF0. Next step: compile the saved best once, then fix the frame size by sizing sp98 (0x44), sp58 (f64[8]) and the sp44 float block, then check the func_802C5150 call arguments (a0 = lw 0x84(s0), a1 = s1).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872324.221733,
-  "score_before": 212,
-  "score_after": 212
  },
  {
   "function": "__osPackRamWriteData",
@@ -74005,14 +73947,6 @@
   "created_at": 1797078696.6366038,
   "score_before": 848,
   "score_after": 848
- },
- {
-  "function": "func_802893CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; no compile this session because the effort budget is nearly used. Start from get_candidate(base=\"saved_best\") (score 212; the best local-repair result was 911), not the m2c draft on the claim. Target frame is 0xE0; the draft gives 0xF0. Next step: compile the saved best once, then fix the frame size by sizing sp98 (0x44), sp58 (f64[8]) and sp44 against the target, and check that the func_802C5150 call in the else branch takes (s32, ptr) arguments, as the target loads a0 from 0x84(s0) and a1 from s1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078700.691432,
-  "score_before": 212,
-  "score_after": 212
  },
  {
   "function": "func_8028AD9C",
@@ -101575,5 +101509,134 @@
   "score_before": 1259,
   "score_after": 1025,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:486c2dd5c556016f8e03991cb2d24abfd7f4c98bc7a09db51966ef863f58d5a5"
+ },
+ {
+  "function": "func_802893CC",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 48 differing rows (4 opcode, 21 register, 23 stack; advisory).\nTarget: addiu $sp, $sp, -0xe0\nCandidate: addiu $sp, $sp, -0xf0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0xe0 | C: addiu $sp, $sp, -0xf0\ns T: sw $a2, 0xe8($sp) | C: sw $a2, 0xf8($sp)\n  = addiu $t6, $zero, 1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFindings from this session (score stayed 911-913; no match):\n1. `func_802C5150` is a 2-argument call (`void func_802C5150(s32, M2C_UNK)` per matched callee). The m2c draft's 4-arg call `func_802C5150(temp_fa0, sp4C, arg0->84, temp_s1)` is WRONG. Target assembly sets only a0=arg0->0x84 (`lw $a0, 0x84($s0)`) and a1=arg0+0x88 (`or $a1,$s1,$zero`) before `jal func_802C5150`. Fixing the prototype+call to 2 args compiled (score 928) but shifted other regalloc; combine with the frame fix.\n2. Target frame is `addiu $sp,$sp,-0xe0` (224); locals: sp44@0x44, sp48@0x48, sp4C@0x4c, sp58[16]@0x58, sp98[16]@0x98, spDC@0xdc; incoming args spilled a1@0xe4, a2@0xe8; saved s0@0x24,s1@0x28,ra@0x2c; outgoing call args @0x10/0x14/0x18.\n3. sp58 and sp98 must be 16-element arrays (64 bytes): callee func_80228DE0 writes +0x0..+0x3C through the passed pointer. Scalar declarations give frame 0x80 and score 911; arrays give frame 0xf0-0xf8 and score 913. Need to remove ~16-24 bytes of extra compiler-reserved temp slots to reach 0xe0.\n4. `func_8022A0D0` zero args need `addiu $aN,$zero,0` (4 opcode diffs) but current prototype `M2C_UNK,*` emits `move $aN,$zero`. Try changing its 2nd/4th parameter types (u32/s16/u16/s8) via compile_variants.\n5. Target reads sp4C@0x4c and sp48@0x48 from stack after `func_802C5150`; using sp4C/sp48 locals (not temp_fa1/temp_fv1) in the post-call `func_8022A210` calls is required.\n6. `lbu $v0,0x80($s0)` (target) vs `lbu $a0,...` (candidate): register allocation difference, likely from declaration order of temps.\nNext step: start from saved_best, apply the 2-arg func_802C5150 fix, then test func_8022A0D0 parameter-width variants to recover the 4 `addiu` opcode diffs and reduce the frame to 0xe0.",
+  "by": "opencode-big-pickle-2",
+  "created_at": 1795349855.4986932,
+  "score_before": 911,
+  "score_after": 911,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:c8e377fb691cb04e92ce1744edbb1ef4b7d00367f2012b634f1f3ed8e2fdec23:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
+ },
+ {
+  "function": "func_802893CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked to keep the session within budget. Target frame is 0xE0 (addiu $sp,-0xe0) while the m2c draft gives 0xF0; the stack layout (sp98/sp58/sp4C/sp48/sp44/spDC) needs sizing before register work. Next step: compile the saved best (911) once and fix the frame size first by removing or shrinking the sp98/sp58 matrix locals to match 0xE0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796670668.499475,
+  "score_before": 836,
+  "score_after": 836
+ },
+ {
+  "function": "func_802893CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: ending the session on effort budget. Target frame is 0xE0; the m2c draft gives 0xF0. Start from get_candidate(base=\"saved_best\") (score 836 per the earlier note), not the raw draft here. Next step: shrink the stack locals (sp98/sp58/sp4C/sp48/sp44/spDC) by 0x10 total to reach the 0xE0 frame, then tune registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790562.2656581,
+  "score_before": 836,
+  "score_after": 836
+ },
+ {
+  "function": "func_802893CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (ending on effort budget); no compile. Start from get_candidate(base=\"saved_best\") (score 836 per earlier notes; 911 in the latest local-repair history), not the raw m2c draft. Target frame is 0xE0 (addiu $sp,-0xe0); the draft gives 0xF0. Next step: compile the saved best once, then shrink the stack locals (sp98/sp58/sp4C/sp48/sp44/spDC) by 0x10 total to reach 0xE0 before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796816966.8585868,
+  "score_before": 836,
+  "score_after": 836
+ },
+ {
+  "function": "func_802893CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on effort budget. Start from get_candidate(base=\"saved_best\") (about 836-911 per earlier notes), not the raw m2c draft. Target frame is 0xE0 (addiu $sp,-0xe0); the draft gives 0xF0. Next step: compile the saved best once, then fix the frame size first by sizing the locals sp98 (0x44), sp58 (f64[8]) and spDC.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846130.1374028,
+  "score_before": 212,
+  "score_after": 212
+ },
+ {
+  "function": "func_802893CC",
+  "text": "Best remains 212 (98.8%, rev fb3730442c7ed7439f55 / e966a453ea9b17b217a8 is same C re-judged). Remaining diffs: func_802C5150 call in the else-branch. Target loads a0=lw 0x84(s0) and a1=s1 (or $s1 copy), i.e. the callee's first two args are s32 and ptr, not (f32,f32,s32,ptr) as m2c draft has. Target stores ft1/fv1/fa1 to 0x44/0x48/0x4C($sp) right before the jal, so sp44 should be a 3-float local block (sp44 at 0x44, then 0x48, 0x4C), which would also fix the frame (target 0xE0; ours stack slots 0x38). Passing (field84, temp_s1, temp_fa1, temp_fv1) with the m2c prototype fails to compile (type mismatch) so the prototype of func_802C5150 must be fixed first. Next step: declare func_802C5150 as (s32, M2C_UNK*, ...) with the float args taken from a local f32 vec[3] at sp44 and re-judge the stack offsets before register work.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796857610.327133,
+  "score_before": 212,
+  "score_after": 212,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
+ },
+ {
+  "function": "func_802893CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: effort budget nearly used. Start from get_candidate(base=\"saved_best\") (score 212 or better; the best local-repair result was 911), not the m2c draft on the claim. Target frame is 0xE0; the draft gives 0xF0. Next step: compile the saved best once, then fix the frame size by sizing sp98 (0x44), sp58 (f64[8]) and the sp44 float block, then check the func_802C5150 call arguments (a0 = lw 0x84(s0), a1 = s1).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872324.221733,
+  "score_before": 212,
+  "score_after": 212
+ },
+ {
+  "function": "func_802893CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; no compile this session because the effort budget is nearly used. Start from get_candidate(base=\"saved_best\") (score 212; the best local-repair result was 911), not the m2c draft on the claim. Target frame is 0xE0; the draft gives 0xF0. Next step: compile the saved best once, then fix the frame size by sizing sp98 (0x44), sp58 (f64[8]) and sp44 against the target, and check that the func_802C5150 call in the else branch takes (s32, ptr) arguments, as the target loads a0 from 0x84(s0) and a1 from s1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078700.691432,
+  "score_before": 212,
+  "score_after": 212
+ },
+ {
+  "function": "func_802893CC",
+  "text": "Best current: rev 6101cf592288f237dccc (score 232). Saved best 212 (historical) is still lower. Findings: (1) declaring `f32 sp44` inside the else block gives 232 (236 with top-level decl). (2) Reordering sp58/sp98 declarations (rev 97321e808fe31050c5fb) scored 243 (worse): sp98 and sp58 are then at 0x54/0x98 with mismatched addresses, so keep sp98 declared before sp58. (3) Remaining stack diff: sp44 at 0x3c vs target 0x44 (the spills at 0x48/0x4c also shift). (4) Register diffs: temp_v0 lbu lands in $a0 (target $v0); func_802C5150 int args land in a2/a3 (target a0/a1), so its prototype/argument slots differ. (5) try_local_repairs branch-orientation variants all worse (856, 1496, 2920). Next step: find a local declaration order that puts sp44 at 0x44 while sp98 stays at 0x98 and sp58 at 0x58 (try an 8-byte pad or an s32 local before sp44), then fix func_802C5150's signature so int args use a0/a1.\nsp44 inside else block; sp58 before sp98 reorder; branch-orientation local repairs\n232 best; reorder 243 (worse); branch repairs 856+; stack sp44 0x3c vs 0x44 remains",
+  "by": "claude-haiku-61",
+  "created_at": 1797278175.619501,
+  "score_before": 212,
+  "score_after": 212,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
+ },
+ {
+  "function": "func_802893CC",
+  "text": "Stopping now: effort budget is low and this function has been stalled across sessions. Saved best (historical 212) remains the best. My explicit-offset rewrite scored 8147 (frame 0xe8 vs 0xe0, spill offsets off by 8). Untested next step: restore saved_best, shrink char sp98[0x44] to fix the frame to 0xe0, then recompile once.",
+  "by": "claude-haiku-61",
+  "created_at": 1797358258.481562,
+  "score_before": 212,
+  "score_after": 212,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
+ },
+ {
+  "function": "func_802893CC",
+  "text": "Best remains score 12 (rev 006e4facbc4f35133bdf). Tried: 3 try_local_repairs variants (parameter_carriers, scratch_role_reuse, dead_copy_source): scores 16, 16, 276, all worse. Open problem: target loads the int arg (lw 0x84) into $a0 and the pointer (arg0+0x88) into $a1 before the func_802C5150 call; candidate uses $a2/$a3 because it declares (f32,f32,s32,void*). Next step: check the real prototype of func_802C5150 and its callers before editing the call. Frame: target sp44 at 0x44($sp), candidate 0x50.\ntry_local_repairs families parameter_carriers, scratch_role_reuse, dead_copy_source (3 variants)\nScore stays 12 (baseline retained); variants 16, 16, 276 all worse",
+  "by": "claude-haiku-61",
+  "created_at": 1797401387.8315022,
+  "score_before": 12,
+  "score_after": 12,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
+ },
+ {
+  "function": "func_802893CC",
+  "text": "Not matched; saved best 12 (rev 006e4facbc4f35133bdf) remains best. One compile this session: moving `f32 sp44` to the top of the locals gave 27 (rev 376cf4b968b85345704b), worse. Observed layout in target: sp44 at 0x44, the f64 sp58[8] at 0x58..0x98, char sp98[0x44] at 0x98..0xdc, spDC at 0xdc. Ours puts sp58 at 0x50 and sp98 at 0x94, so the 8-byte f64 alignment is off, and there is an unexplained 0x14 gap between sp44 and sp58 in the target that probably holds extra f32 temps. Next step: from the saved 12, add one f32 temp (e.g. temp_fa2 or a second sp44-style float) between sp44 and sp58 so sp58 lands at 0x58, then check that sp98 lands at 0x98 and spDC at 0xdc before touching registers. Also check the func_802C5150 prototype: the target puts the int arg (0x84) in $a0 and the pointer in $a1, which implies the first two f32 args are not both in f12/f14 as declared.",
+  "by": "claude-haiku-61",
+  "created_at": 1797410092.792341,
+  "score_before": 12,
+  "score_after": 12,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
+ },
+ {
+  "function": "func_802893CC",
+  "text": "Best score 2 (rev 1d02a5b68e889ca4eae0), down from 12, and it is the saved best. Key fix: func_802C5150 is (s32, void *). The caller passes lw(arg0+0x84) in $a0 and arg0+0x88 in $a1, and leaves fa0/fa1 in $f12/$f14 for later use. Remaining diff is stack layout only: target sp44 at 0x44, sp58 at 0x58, float spills f14 at 0x4c and f2 at 0x48; ours puts sp44 at 0x50. Tried after the prototype fix, all worse: sp44 after temp_fa1/temp_fv1 (6); sp44 before sp58[8] (10); sp44 first then temp_fa1 before temp_fa0 (4, rev ef3d81a54076bbdd6561). Budget used on this claim: 9 compiles without a new best. Next step: try temp_fv1 declared before temp_fa1, or move sp98 declaration after sp58 on the score-2 source, to see whether the float spill at 0x4c/0x48 reorders.",
+  "by": "claude-haiku-61",
+  "created_at": 1797411069.759307,
+  "score_before": 12,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
+ },
+ {
+  "function": "func_802893CC",
+  "text": "Not matched. Saved best is 2 (revision 1d02a5b68e889ca4eae0); restore with get_candidate(saved_best) before reuse. Tried this session: declaring the locals as f32 sp44; f64 sp58[8]; char sp98[0x44]; s32 spDC; (in that order) gives 17, worse. Target layout: sp44 0x44, sp58 0x58..0x98, sp98 0x98..0xdc, spDC 0xdc. That order moves spDC to 0x50 and the sp98 base to 0x54, so the declaration order is not the fix. Next step: keep the saved-best declaration order and try only moving the f32 sp44 slot (e.g. a block-scoped sp44 in the else branch) to see whether the 0x44 slot comes from its scope.",
+  "by": "claude-haiku-61",
+  "created_at": 1797411992.258235,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
+ },
+ {
+  "function": "func_802893CC",
+  "text": "claude-haiku-61: not matched. Saved best 2 (rev 1d02a5b68e889ca4eae0) is the baseline, and the only diff is stack layout: target sp44 at 0x44 with f32 spills f14 at 0x4c and f2 at 0x48; ours puts sp44 at 0x50 and the spills at 0x48/0x44. Tried this session: try_local_repairs (3 families) all worse (15, 6, 15 vs 2); adding an extra f32 sp4C after sp44 gives 6. Declaration-order shuffles were already tried by earlier agents. Why I stopped: the remaining gap needs a local-lifetime change that I could not reach in a few compiles, so more trials here are low yield. Note the current candidate is rev a9ffefad (score 6), not the saved best. Next step: restore saved best and try moving temp_fa1/temp_fv1 into the else block so their spills are allocated before sp44.",
+  "by": "claude-haiku-61",
+  "created_at": 1797412938.766323,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
  }
 ]
