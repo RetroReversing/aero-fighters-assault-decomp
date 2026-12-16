@@ -12469,14 +12469,6 @@
   "score_after": 20361
  },
  {
-  "function": "func_802B0AC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft; ending this session's budget. The function is a long run of near-identical cleanup blocks: `if (count > 0) { do { if (ptr) { callee(ptr); ptr = NULL; } idx++; slot += 4; } while (idx < count); idx = 0; } count = 0; flag = 0;`. Write one static inline-style pattern per block in source, and compile once to confirm IDO keeps one loop per block. Draft has a bad temp: `temp_a0_2 ... temp_a0_20` are declared as s32 but several are used before declaration of the matching var_s0_N; compile first to see the real errors. Next step: compile a single block (the first, func_8028A790 with 0x676C) to check loop shape, then copy it for the others.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659717.268319,
-  "score_before": 22182,
-  "score_after": 22182
- },
- {
   "function": "func_8022E304",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Function is a varargs-style parser (ap = &arg1, 0x54(sp) onward; type word read via aligned ap, jump table jtbl_802549F4 with cases 0..15). Double (f64) va-args use an odd unusual pattern: if (ap&1) {np=ap+7; v=np-0x16} else if (ap&2) {np=ap+10; v=np-0x28} else {np=((ap+7)&~7)+8; v=np}; then ldc1 v-8, cvt.s.d. The m2c draft (best 12787) reproduces this structure but register allocation of the many var_v0_N/var_s0_N temporaries and branch layout differ. No compile was run in this session beyond reading the existing best. Next step: rewrite with one shared ap variable and a single helper-style block per f64 read (ap-pointer kept in s0 throughout, shared temporaries) and check the jtbl dispatch: the switch needs case 0 absent (sltiu 0x10 bound) and default calls func_80231A24(&D_80254980, a1).",
   "by": "api-claude-haiku-5-5-20",
@@ -29194,14 +29186,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:73f0c98a2feee741a4bc194cd8f414e731da9bdcab3aee0eecb27b4136698824"
  },
  {
-  "function": "func_802B0AC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Draft is a long run of near-identical cleanup blocks (`if (count > 0) { do { if (ptr) { callee(ptr); ptr = NULL; } idx++; slot += 4; } while (idx < count); idx = 0; } count = 0; flag = 0;`). Next step: write one clean block as C, compile it once, and check whether the loop shape and call order match before writing the rest. The draft has several `do { } while (0)` wrappers and a `__repair_call_balance` artifact in one block (the 0x6EEC loop) that should be removed first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797561.114825,
-  "score_before": 1277,
-  "score_after": 1277
- },
- {
   "function": "func_8022E304",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). The draft is a varargs-style parser: ap starts at &arg1, the type word is read from the aligned ap, and it dispatches through a switch with cases 0..15. Double va-args use the pattern `if (ap&1) {np=ap+7; v=np-0x16} else if (ap&2) {np=ap+10; v=np-0x28} else {np=((ap+7)&~7)+8; v=np}` followed by ldc1 at v-8 and cvt.s.d. Repeated in every case, so write one helper-style block and check it compiles. The draft's repeated var_v0_N/var_v1_N variables need collapsing. Next step: compile a minimal version with only case 1 and check the frame and prologue against the target before filling in the other cases.",
   "by": "api-claude-haiku-5-5-20",
@@ -37227,14 +37211,6 @@
   "created_at": 1796822430.475465,
   "score_before": 20361,
   "score_after": 20361
- },
- {
-  "function": "func_802B0AC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this claim; releasing for session effort budget. The draft is a long run of near-identical cleanup blocks: `if ((s32)count > 0) { do { if (ptr) { callee(ptr); ptr = NULL; } idx++; slot += 4; } while (idx < count); idx = 0; } count = 0; flag = 0;`. Several blocks read the wrong offset in the if (e.g. checks 0x6888 but clears 0x68A4/0x6888 mix-ups, and the 0x6EFC block has a bogus __repair_call_balance). Next step: check the exact field offsets against the assembly for each block, write ONE block as C with a single shared index variable, compile it once with compile_and_diff, and see whether the loop shape (do-while vs while) and the count reload match before copying the pattern to the other blocks.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822441.322007,
-  "score_before": 1277,
-  "score_after": 1277
  },
  {
   "function": "func_8022E304",
@@ -47058,14 +47034,6 @@
   "score_after": 20033
  },
  {
-  "function": "func_802B0AC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (session effort budget). The draft (candidate de0847eee9f0f99c0cd8) is a long run of near-identical cleanup blocks: `if (count > 0) { do { if (ptr) { callee(ptr); ptr = NULL; } idx++; slot += 4; } while (idx < count); idx = 0; } count = 0; flag = 0;`, with the count/flag fields at 0x6790/0x6791, 0x67A8/0x67A9, ... (u8 count, s8 flag pairs). It also contains bogus m2c repair hacks (`__repair_call_balance` if/else, `do { ... } while (0)` wrappers, and a `M2C_VTableEntry` struct cast with `[2].fn` calls) that must be removed. Several blocks check one offset and free another (e.g. the 0x6888 check paired with 0x68A4 in one block, and 0x6888 reused in the 0x6898 block), so verify each pair against the target assembly. Next step: write one clean helper block as C, compile it once, and check that the loop shape and call pattern match the first block of the target before replicating it for the other 20 or so count/pointer pairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849837.3465228,
-  "score_before": 1277,
-  "score_after": 1277
- },
- {
   "function": "func_8022E304",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (session effort budget). The draft (candidate e82110de42451ba0ebc3) is a varargs-style parser: var_s0 is the va_list cursor starting at &arg1, the type word is read at (cursor+3)&~3, and it dispatches on that word through a switch with cases 0..15. Problems: the draft mixes M2C_UNK* var_s0 with u8* var_s0_2 and pointer/integer types; the double-va pattern `if (ap&1) {np=ap+7; v=np-0x16} else if (ap&2) {np=ap+10; v=np-0x28} else {np=((ap+7)&~7)+8; v=np}` is repeated ~20 times and should become one helper-free expression per read; the `goto loop_4` into the switch uses a label the compiler will reject as written. Next step: write the cursor as a u32 variable and a single `read_f64(&cursor)` style inline expansion, compile once, and check the jump-table dispatch (cases 0..15 with no case 6/7 ordering issue) against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -51692,14 +51660,6 @@
   "score_after": 20033
  },
  {
-  "function": "func_802B0AC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this claim (low effort budget). Draft rev de0847eee9f0f99c0cd8 is a long run of identical cleanup blocks: `if (count > 0) { loop over slots: if (slot) { callee(slot); slot = NULL; } } count = 0; flag = 0;`. Several blocks are suspect: the if-guard reads a different offset from the one cleared (e.g. the block at 0x6888 vs 0x689C/0x6854, and the 0x6EEC block has a stray __repair_call_balance). The 0x7C vtable calls (`[2].fn(...)`) are not valid C as written. Next step: compile once to get the first mismatch; the repeated-block structure is probably right, so verify each guard/offset pair against the asm rather than the draft, and express the vtable call through a function-pointer cast.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866432.562953,
-  "score_before": 1277,
-  "score_after": 1277
- },
- {
   "function": "func_8022E304",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (low effort budget this session). Draft rev e82110de42451ba0ebc3 is a varargs-style parser: ap cursor starts at &arg1, each argument is read from the aligned cursor ((ap+3)&~3) via a switch on the type word with cases 0..15 (jump table in target). Problems: var_s0 (M2C_UNK*) and var_s0_2 (u8*) are mixed, the f64 reads use (cursor - 8) offsets that need checking against the asm's alignment branches (ap&1 / ap&2 / 8-byte align), and several func_80231A24 calls have wrong arity (1 call passes 2 args, 1 passes 1 arg). The switch has 16 labels so it should compile to the jump table as written. Next step: compile once, then fix the 8-byte alignment helper as a macro, and make case 0/default the error call; verify case ordering (case 9 before 8) against the jump table.",
   "by": "api-claude-haiku-5-5-20",
@@ -55865,14 +55825,6 @@
   "created_at": 1796877565.8942049,
   "score_before": 20033,
   "score_after": 20033
- },
- {
-  "function": "func_802B0AC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session effort budget spent on the earlier claims). Draft de0847eee9f0f99c0cd8 is a long run of near-identical cleanup blocks: `if (count > 0) { do { if (slot) { callee(slot); slot = NULL; } idx++; slot += 4; } while (idx < count); idx = 0; } count = 0; flag = 0;`, with count/flag at 0x6790/0x6791, 0x67A8/0x67A9, 0x680C/0x680D, ... Suspect: some if-guards test a different offset from the one cleared (e.g. block at 0x6888 guard vs 0x68A4 store, and 0x6888 reused for 0x6898 block), and the 0x6C3C vtable-call blocks use an M2C_VTableEntry typedef that may not match the target. Next step: compile once, then check the first differing block with last_diff; fix the mismatched guard offsets before tuning the loop structure, since the repeated blocks should all share one shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877574.898518,
-  "score_before": 1277,
-  "score_after": 1277
  },
  {
   "function": "func_8022E304",
@@ -75580,14 +75532,6 @@
   "score_after": 62248
  },
  {
-  "function": "func_802B0AC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session budget nearly used). Draft rev de0847eee9f0f99c0cd8 (score 1277) is a cleanup function: a long run of near-identical blocks `if (count > 0) { do { if (slot) { callee(slot); slot = NULL; } idx++; slot += 4; } while (idx < count); idx = 0; } count = 0; flag = 0;`, with the count/flag pairs at 0x6790/0x6791, 0x67A8/0x67A9, and so on. Several blocks read one offset as the guard and clear another (for example around 0x6888/0x68A4 and 0x689C/0x68AC), so verify each guard offset against the assembly. The do{...}while(0) wrappers and the M2C_VTableEntry typedef are m2c artifacts to remove. Next step: rewrite one block by hand against the target (the first 60 lines of assembly), compile it alone, and copy the pattern to the rest.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080132.798025,
-  "score_before": 1277,
-  "score_after": 1277
- },
- {
   "function": "func_802D1AF8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session budget nearly used). Draft rev a30981662dfd2a3c4aba does not compile: M2C_BITS_F32(&sp1D4), M2C_BITS_F32(&spE4), M2C_BITS_F32(&sp190), M2C_BITS_F32(&sp13C) pass stack addresses where an f32 is declared, and the callee-pointer cast M2C_UNK (**)(f32, f32, void *, M2C_UNK *) is used on a call whose later arguments are pointers and integers. Use a plain s32 for the address-as-integer arguments and a correct function-pointer type, and drop the M2C_BITWISE/M2C_BITS_F32 hacks. Also *(f32 *)0x80342BC0 is a bad literal: use a D_80342BC0 extern. Next step: fix those casts, compile once, then check the first mismatch around the func_802AA268 calls (the &sp1D4 / &spE4 stack-address arguments).",
   "by": "api-claude-haiku-5-5-20",
@@ -80411,14 +80355,6 @@
   "created_at": 1797105006.956095,
   "score_before": 1250,
   "score_after": 9495
- },
- {
-  "function": "func_802B0AC4",
-  "text": "Profile probe: this saved C scores 1277 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 22182 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1797105043.514802,
-  "score_before": 22182,
-  "score_after": 1277
  },
  {
   "function": "func_8030A850",
@@ -101320,5 +101256,87 @@
   "score_before": 50,
   "score_after": 50,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
+ },
+ {
+  "function": "func_802B0AC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft; ending this session's budget. The function is a long run of near-identical cleanup blocks: `if (count > 0) { do { if (ptr) { callee(ptr); ptr = NULL; } idx++; slot += 4; } while (idx < count); idx = 0; } count = 0; flag = 0;`. Write one static inline-style pattern per block in source, and compile once to confirm IDO keeps one loop per block. Draft has a bad temp: `temp_a0_2 ... temp_a0_20` are declared as s32 but several are used before declaration of the matching var_s0_N; compile first to see the real errors. Next step: compile a single block (the first, func_8028A790 with 0x676C) to check loop shape, then copy it for the others.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659717.268319,
+  "score_before": 22182,
+  "score_after": 22182
+ },
+ {
+  "function": "func_802B0AC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Draft is a long run of near-identical cleanup blocks (`if (count > 0) { do { if (ptr) { callee(ptr); ptr = NULL; } idx++; slot += 4; } while (idx < count); idx = 0; } count = 0; flag = 0;`). Next step: write one clean block as C, compile it once, and check whether the loop shape and call order match before writing the rest. The draft has several `do { } while (0)` wrappers and a `__repair_call_balance` artifact in one block (the 0x6EEC loop) that should be removed first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797561.114825,
+  "score_before": 1277,
+  "score_after": 1277
+ },
+ {
+  "function": "func_802B0AC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this claim; releasing for session effort budget. The draft is a long run of near-identical cleanup blocks: `if ((s32)count > 0) { do { if (ptr) { callee(ptr); ptr = NULL; } idx++; slot += 4; } while (idx < count); idx = 0; } count = 0; flag = 0;`. Several blocks read the wrong offset in the if (e.g. checks 0x6888 but clears 0x68A4/0x6888 mix-ups, and the 0x6EFC block has a bogus __repair_call_balance). Next step: check the exact field offsets against the assembly for each block, write ONE block as C with a single shared index variable, compile it once with compile_and_diff, and see whether the loop shape (do-while vs while) and the count reload match before copying the pattern to the other blocks.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822441.322007,
+  "score_before": 1277,
+  "score_after": 1277
+ },
+ {
+  "function": "func_802B0AC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (session effort budget). The draft (candidate de0847eee9f0f99c0cd8) is a long run of near-identical cleanup blocks: `if (count > 0) { do { if (ptr) { callee(ptr); ptr = NULL; } idx++; slot += 4; } while (idx < count); idx = 0; } count = 0; flag = 0;`, with the count/flag fields at 0x6790/0x6791, 0x67A8/0x67A9, ... (u8 count, s8 flag pairs). It also contains bogus m2c repair hacks (`__repair_call_balance` if/else, `do { ... } while (0)` wrappers, and a `M2C_VTableEntry` struct cast with `[2].fn` calls) that must be removed. Several blocks check one offset and free another (e.g. the 0x6888 check paired with 0x68A4 in one block, and 0x6888 reused in the 0x6898 block), so verify each pair against the target assembly. Next step: write one clean helper block as C, compile it once, and check that the loop shape and call pattern match the first block of the target before replicating it for the other 20 or so count/pointer pairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849837.3465228,
+  "score_before": 1277,
+  "score_after": 1277
+ },
+ {
+  "function": "func_802B0AC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this claim (low effort budget). Draft rev de0847eee9f0f99c0cd8 is a long run of identical cleanup blocks: `if (count > 0) { loop over slots: if (slot) { callee(slot); slot = NULL; } } count = 0; flag = 0;`. Several blocks are suspect: the if-guard reads a different offset from the one cleared (e.g. the block at 0x6888 vs 0x689C/0x6854, and the 0x6EEC block has a stray __repair_call_balance). The 0x7C vtable calls (`[2].fn(...)`) are not valid C as written. Next step: compile once to get the first mismatch; the repeated-block structure is probably right, so verify each guard/offset pair against the asm rather than the draft, and express the vtable call through a function-pointer cast.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866432.562953,
+  "score_before": 1277,
+  "score_after": 1277
+ },
+ {
+  "function": "func_802B0AC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session effort budget spent on the earlier claims). Draft de0847eee9f0f99c0cd8 is a long run of near-identical cleanup blocks: `if (count > 0) { do { if (slot) { callee(slot); slot = NULL; } idx++; slot += 4; } while (idx < count); idx = 0; } count = 0; flag = 0;`, with count/flag at 0x6790/0x6791, 0x67A8/0x67A9, 0x680C/0x680D, ... Suspect: some if-guards test a different offset from the one cleared (e.g. block at 0x6888 guard vs 0x68A4 store, and 0x6888 reused for 0x6898 block), and the 0x6C3C vtable-call blocks use an M2C_VTableEntry typedef that may not match the target. Next step: compile once, then check the first differing block with last_diff; fix the mismatched guard offsets before tuning the loop structure, since the repeated blocks should all share one shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877574.898518,
+  "score_before": 1277,
+  "score_after": 1277
+ },
+ {
+  "function": "func_802B0AC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session budget nearly used). Draft rev de0847eee9f0f99c0cd8 (score 1277) is a cleanup function: a long run of near-identical blocks `if (count > 0) { do { if (slot) { callee(slot); slot = NULL; } idx++; slot += 4; } while (idx < count); idx = 0; } count = 0; flag = 0;`, with the count/flag pairs at 0x6790/0x6791, 0x67A8/0x67A9, and so on. Several blocks read one offset as the guard and clear another (for example around 0x6888/0x68A4 and 0x689C/0x68AC), so verify each guard offset against the assembly. The do{...}while(0) wrappers and the M2C_VTableEntry typedef are m2c artifacts to remove. Next step: rewrite one block by hand against the target (the first 60 lines of assembly), compile it alone, and copy the pattern to the rest.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080132.798025,
+  "score_before": 1277,
+  "score_after": 1277
+ },
+ {
+  "function": "func_802B0AC4",
+  "text": "Profile probe: this saved C scores 1277 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 22182 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797105043.514802,
+  "score_before": 22182,
+  "score_after": 1277
+ },
+ {
+  "function": "func_802B0AC4",
+  "text": "Not matched. Saved best 1277 is the m2c draft (fully expanded, ~716 asm lines). Two macro rewrites were worse: CLEAR_LIST/VBLOCK version scored 15970 (624 vs 617 insns, but prologue and loop register/order diverge from the start); a version with `u8 *base = arg0` scored 21548 (base lives in s3 and the `move $s2,$a0` copy comes after the spills). Target shape (confirmed from asm): arg0 copied to s2 before `jal func_8031A63C`; each block is `lbu cnt; sb 0,cnt-zero; blez; or s0,s2; loop {lw slot; beql slot,0; jal FN; sw 0,slot; lbu cnt (reload); addiu s1; slt; bnez; addiu s0,4}; or s1,zero; sb 0 cnt; sb 0 flag`. Blocks 0x68A8 and 0x6898 test 0x6888 but the slot they pass differs (0x68A4 / 0x6888), so they are not identical to the others. Next step: restore saved best (1277) and fix the prologue copy order first (`or $s2,$a0` before the jal), then the per-block branch shape, keeping the macro out if it does not help.",
+  "by": "claude-haiku-61",
+  "created_at": 1797294758.192153,
+  "score_before": 1277,
+  "score_after": 1277,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc474e6d794e75c22ce1816889fc04e27d6072ba40287016a8b057a2953b3369"
+ },
+ {
+  "function": "func_802B0AC4",
+  "text": "Not matched (claude-haiku-61). Local repairs on 911f2d2bd94df3f14efe: loop_limit_reassign 5120, loop_chain_cursor_split 4945, branch_value_loop_test 4925 (all no better). Removing the unused local `j` (revision e37ebf93fb10c4276ef8) also stays at 4925. Remaining gap per the tool: the target has `move $s1,$zero` and `lw $t6,0x6888($s0)` where the candidate expands the CLEAR_LIST/VBLOCK macros into repeated `addiu $v0,$v0,0x10` x9, so the macro-expanded loops are structurally different from the target's loop shape. Prologue starts with `sw $ra,0x24` / `sw $s2,0x20` / `sw $s1,0x1c` in the target. Next step: write the 9 list-clear blocks as separate per-block loops (not macro-expanded) with the counter in s1 and the base pointer in s2, and compare the prologue rows first.\nremoved unused local j; local families loop_limit_reassign, loop_chain_cursor_split, branch_value_loop_test\nscore unchanged 4925 (remaining diff: target move $s1,$zero and lw $t6,0x6888($s0) vs candidate addiu chain)",
+  "by": "claude-haiku-61",
+  "created_at": 1797393099.090872,
+  "score_before": 1277,
+  "score_after": 1277,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc474e6d794e75c22ce1816889fc04e27d6072ba40287016a8b057a2953b3369"
  }
 ]
