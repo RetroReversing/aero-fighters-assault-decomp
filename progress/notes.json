@@ -8781,15 +8781,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:96939312cb0052d05283a619f2ca18814355ad4f282728afd9f229b375e39be4"
  },
  {
-  "function": "func_802D9D18",
-  "text": "Best 1942 at revision 6960c5a5935b42dd797f. The first-call args are uninitialised stack locals in the original: `lw a1,0x68(sp)/lw a2,0x6c(sp)` feed func_802DA3D0 and func_802DA46C, so declare s32 sp68/sp6C without assignments; later calls read arg0 0x5C/0x60 directly. Remaining diff is stack layout: target sw a1 (arg0+0x2C) at 0x20, matrix sp38 at 0x38, sp68/sp6C at 0x68/0x6C, frame 0x78. Ours puts the matrix at 0x40 and sp68/sp6C at 0x74/0x70, +8 offset from the bottom. Local declaration reorders (3 variants) did not change it. Next step: find which 8 bytes are extra below the matrix (try removing the sp20 local and using arg0+0x2C directly, or a u8 pad[8] before sp38 declared at the bottom), then fix the float tail (lui 0x4000 2.0 / D_803439D4 load scheduling and the 0x8C neg.s register).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796646372.163826,
-  "score_before": 1942,
-  "score_after": 1942,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
- },
- {
   "function": "func_802FBC84",
   "text": "Best saved 3674 (historical, from another source); my rewrites scored 3880. Findings: the switch on sp44 is a 12-entry jump table at D_803448C0 with mapping 0->case0(sp34=0), 1->1, 2->2, 3->3, 4->4, 5->5, 6->6, 7->6, 8->4, 9->2, 10->5, 11->6 (targets 0x10C,0x114,0x120,0x12C,0x138,0x144,0x150 ...). The compiled table we emit has different entries, so the case grouping/ordering is wrong, plus the frame: target is 0x48 with sp44 stored at 0x44 right after the first call (sw v0,0x44) and sp34 at 0x34 (lw s3,0x34 reload before the loop), so both are stack locals kept across calls. Our versions get 0x38 frame and register-only sp44/sp34. The first calls are straight literal calls (arg0,0,0),(arg0,1,1),(arg0,2,2),(arg0,3,3), then guard call (4,4) if temp_s0, then (5,5) if temp_s3; after that var_s1=6 on the s3==0 path. Next step: force sp44 and sp34 to stack (e.g. store sp34 into a volatile-like path or read sp44 via a pointer), then make the switch have a jump table (case order 0..6 with dummy cases) and verify the table entries match D_803448C0 via the data diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -18059,15 +18050,6 @@
   "score_after": 3215
  },
  {
-  "function": "func_802D9D18",
-  "text": "Best candidate 89c7cae1243b3861da85 scores 1107 (not matched). Frame is 0x70 vs target 0x78; sp38[0x40] gives 0x80 (wrong), sp38[0x30] keeps 0x70. Target layout: s0 saved at 0x18, sp20 at 0x20, sp33 (bool, sb/lbu) at 0x33, matrix at 0x38..0x68, sp68/sp6C (uninitialised args to func_802DA3D0) at 0x68/0x6C, ra near 0x74. Tried: declaration reorders of sp68/sp6C/sp38/sp33/sp20 (no better), sp33 as s32 / sp20 as u8* (worse), extra padding locals (worse or no change). Target branch uses lbu $t7 (one register later than ours) so an extra live value is missing in the early part. Next step: find the 8-byte frame source (possibly a second 4-byte temp live across the func_802DA46C call) and try declaring the bool via a different expression, e.g. sp33 = ... with an explicit compare on a stored s32.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692373.159977,
-  "score_before": 1226,
-  "score_after": 1107,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
- },
- {
   "function": "func_802CAC54",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 50 at 8e497ed47f541e6d5d30; only diff is lui order (target lui s6=D_80348B50, s3=D_803273C8, s7=D_8032AA90; ours s3,s7,s6). Tried: swapping stmt order of base/var_s2 assignment, (char*)&D_803273C8 cast, (void)D_80348B50 reference, extra casts: all unchanged output. Next step: try declaring D_80348B50 pointer local at top of function (char *p = D_80348B50) and using p in the i==5 test, or reorder the i==5 condition's terms to change lui emission order.",
   "by": "api-claude-haiku-5-5-20",
@@ -25162,14 +25144,6 @@
   "score_before": 4155,
   "score_after": 4155,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:96939312cb0052d05283a619f2ca18814355ad4f282728afd9f229b375e39be4"
- },
- {
-  "function": "func_802D9D18",
-  "text": "Not matched under ido-7.1 (best 1107 at rev 89c7cae1243b3861da85). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, the variant with `two = 2.0f;` declared as a local and assigned after the first early-return block, and `(func_8023499C() - 0.5f) * two * D_803439D4` in the sp33/temp block, scores 314 (97.0%). Remaining under ido-5.3: frame 0x70 vs target 0x78 (target sp38 at 0x38, sp33 at 0x33 with lbu, sp20 at 0x20; ours sp38 at 0x34/0x40 depending on declaration order); ldc1/mul.s constant register order; lw a1/a2 0x68/0x6C uninitialised args to func_802DA3D0 (target loads them, ours does not). Tried under ido-5.3: sp70 placement, sp38 0x38 vs 0x30, sp33 before/after sp38 (all 314-1063). Next step: under ido-5.3, keep the 314 source, and make sp68/sp6C read-before-set as `s32 sp68; s32 sp6C;` declared *after* sp38 so the uninitialised reads load from 0x68/0x6C, then tune the frame to 0x78 with an extra 0x8-byte local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783677.336919,
-  "score_before": 1107,
-  "score_after": 1107
  },
  {
   "function": "func_802CAC54",
@@ -32831,15 +32805,6 @@
   "score_after": 3215
  },
  {
-  "function": "func_802D9D18",
-  "text": "Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, the brief's variant (two=2.0f local assigned after first early return; (func_8023499C()-0.5f)*two*D_803439D4) scores 314 (97.0%) and that is the best so far; under ido-7.1 the best stays 1107 (rev 89c7cae1243b3861da85). Remaining diff under 5.3: frame 0x70 vs target 0x78; sp68/sp6C are loaded from 0x68/0x6C in target (they are passed to func_802DA3D0 as uninitialised args), and sp33 is at 0x33 in target (ours 0x37 or 0x6F). Tried under 7.1: moving u8 sp33 before sp38 (1113, no better). Next step: under ido-5.3, reorder so sp33 sits at 0x33 directly below the matrix at 0x38 (e.g. declare u8 sp33 as the first local with sp38 after and keep sp68/sp6C as s32 at 0x68/0x6C), then add a 0x8-byte pad to reach 0x78.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810021.2703948,
-  "score_before": 1107,
-  "score_after": 1107,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
- },
- {
   "function": "func_802CAC54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (context budget nearly used). Best stays rev 8e497ed47f541e6d5d30 (score 50); the only remaining diff is the lui order for D_80348B50 / D_803273C8 / D_8032AA90 (target loads s6=D_80348B50 first, then s3, then s7). Next step: keep the D_80348B50 base pointer in its own local declared before var_s3 so IDO hoists it first, and avoid re-trying the cast/void-reference variants already recorded.",
   "by": "api-claude-haiku-5-5-20",
@@ -33088,15 +33053,6 @@
   "score_before": 4155,
   "score_after": 4155,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:96939312cb0052d05283a619f2ca18814355ad4f282728afd9f229b375e39be4"
- },
- {
-  "function": "func_802D9D18",
-  "text": "Not matched; ending session for context. Best under ido-7.1 is 1107 (rev ecd63ed7f7ff02e2dea2 here, from my ordering with sp70 local, frame 0x70 vs target 0x78). Remaining: target frame 0x78 (sp38 at 0x38 with 0x30 bytes; sp68/sp6C loaded from 0x68/0x6C in target and sp33 computed after the call); float constant D_803439D4 loaded as lui/mtc1 literal 0x4000 (2.0f) in target, meaning two=2.0f is a local constant (the ido-5.3 variant scores 314 under its own profile). Next step: under ido-7.1, make 2.0f a local `f32 two = 2.0f;` assigned after the first early return, and add 0x8 bytes of frame (e.g. a second s32 local next to sp70) to reach frame 0x78.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810973.80218,
-  "score_before": 1107,
-  "score_after": 1107,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
  },
  {
   "function": "func_802CAC54",
@@ -39383,14 +39339,6 @@
   "score_after": 3215
  },
  {
-  "function": "func_802D9D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Under the project's ido-7.1 the best is 1107 (rev 89c7cae1243b3861da85). The brief's ido-5.3 variant scores 314 (97%) but is not the project compiler, so it is only a hint. Remaining diffs: frame 0x78 in target vs 0x70 ours (sp68/sp6C loaded from 0x68/0x6C; sp33 computed after the call); 2.0f needs to be a local assigned after the first early return. Next step: try the 'two = 2.0f' local placement under ido-7.1 and adjust sp70/sp33 declaration order to reach frame 0x78.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830700.934391,
-  "score_before": 1107,
-  "score_after": 1107
- },
- {
   "function": "func_802CAC54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (session budget nearly used). Best stays rev 8e497ed47f541e6d5d30 (score 50). The only remaining diff is the lui order: target loads s6=D_80348B50 first, then s3=D_803273C8, then s7=D_8032AA90; ours loads s3, s7, s6. Tried earlier: a top-level `char *__p6 = D_80348B50;` local (no change). Next step: move the D_80348B50 use into the first statement (before var_s3 assignment) as a single patch, and judge with compile_variants.",
   "by": "api-claude-haiku-5-5-20",
@@ -41409,14 +41357,6 @@
   "score_after": 3215
  },
  {
-  "function": "func_802D9D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; context budget nearly used. Best under the project's ido-7.1 is 1107 (rev 89c7cae1243b3861da85). Remaining differences: target frame is 0x78 vs ours 0x70; sp68/sp6C should load from 0x68/0x6C, and sp33 is computed after the call. The float constant D_803439D4 is loaded as lui/mtc1 literal 0x4000 (2.0f), so two = 2.0f should be a local. The ido-5.3 variant scores 314 but is not the project compiler. Next step: match the 0x78 frame by making the sp38[0x30] array and the sp68/sp6C ordering match the target offsets, then test the 2.0f local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836724.7123048,
-  "score_before": 1107,
-  "score_after": 1107
- },
- {
   "function": "func_802CAC54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Near match, not finished (context budget nearly used). Saved best rev 8e497ed47f541e6d5d30 scores 50. The only remaining diff is lui order: target loads s6=D_80348B50 first, then s3=D_803273C8, then s7=D_8032AA90; ours loads s3, s7, s6. Tried: a top-level `char *__p6 = D_80348B50;` local (no change); a u16 local for the 0x52 field was a compile error when split into two variants. Next step: retry the u16 `*(D_80348B50+0x52)` local as ONE patch (not split), or reorder the first use of D_80348B50 so it is read before the D_803273C8 assignment.",
   "by": "api-claude-haiku-5-5-20",
@@ -43188,14 +43128,6 @@
   "created_at": 1796840748.796884,
   "score_before": 3215,
   "score_after": 3215
- },
- {
-  "function": "func_802D9D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort budget nearly used). Under the project's ido-7.1 the best is 1107 (rev 89c7cae1243b3861da85). Remaining diffs: target frame 0x78 vs ours 0x70 (sp68/sp6C should load from 0x68/0x6C); sp33 is computed after the call; the float constant D_803439D4 is loaded as lui/mtc1 literal 0x4000 (2.0f), so write `* 2.0f` directly rather than a separate two local. An ido-5.3 variant scores 314 but is not the project compiler, so it is only a hint. Next step: fix the frame layout (local decls for sp68/sp6C/sp70) and the 2.0f constant, then recheck.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840753.963893,
-  "score_before": 1107,
-  "score_after": 1107
  },
  {
   "function": "func_802CAC54",
@@ -57558,14 +57490,6 @@
   "score_after": 360
  },
  {
-  "function": "func_802D9D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-7.1 is 1107 (rev 89c7cae1243b3861da85, the original C). Target frame is 0x78 (ra at 0x74, s0 at 0x18, sp20 stored at 0x20, sp33 at 0x33, sp38[0x30] at 0x38..0x67, the two s32 args to func_802DA3D0 loaded from 0x68/0x6C). Ours is 0x70 with sp38 at 0x3c. Tried declaration reorders of the locals (sp20/temp_v0/sp33/sp38/sp68/sp6C in several orders, plus the s32 sp70 scaffold): all 1115, worse. Earlier 'two = 2.0f' local variant also 1115-range. Under ido-5.3 the score is 314 (closer), but its frame is still 0x70 and the stack offsets differ. Next step: find a declaration order that gives sp38 at 0x38 with sp33 at 0x33 AND sp68/sp6C directly above the array in a 0x78 frame, possibly by making sp20 or temp_v0 occupy the 0x20-0x2F gap (sp20 is stored at 0x20 in the target); try an extra 4-byte local at 0x24 and check the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796956737.128597,
-  "score_before": 1107,
-  "score_after": 1107
- },
- {
   "function": "func_80223B30",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Inherited best score 10 at rev 9bf4531b5e569a38d28f. Per the prior handoff, the only remaining diff is the slt temp register ($at in ours vs $v0 in the target) on `if (var_s0 < arg4)`. Next step: restructure so the compare result feeds the loop condition directly (e.g. a while-style loop on var_s0 < arg4) and judge with compile_patch on that revision.",
   "by": "api-claude-haiku-5-5-20",
@@ -57912,14 +57836,6 @@
   "score_after": 700
  },
  {
-  "function": "func_802D9D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session because the budget is nearly used. Best under ido-7.1 is 1107 (rev 89c7cae1243b3861da85). Remaining diffs from the handoff: the target frame is 0x78 and ours is 0x70, the sp68/sp6C args to func_802DA3D0 should load from 0x68/0x6C, and sp33 is computed after the call. The ido-5.3 profile recorded 314 (not re-judged). Next step: under ido-5.3 with try_compiler, confirm the 314 score, then fix the sp38[0x30] placement to reach the 0x78 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796958219.8854249,
-  "score_before": 1107,
-  "score_after": 1107
- },
- {
   "function": "func_8031366C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; nothing compiled this session because the budget is nearly used. Start from the saved best rev 4150482e (score 2473; 2284 at rev 32fa24a2). Splitting case 11 out of the switch into `if (temp_t6 == 11)` and using switch cases 0,1,2,4,3,6,5 gives the target's jump-table dispatch. The remaining problem is the frame: target 0x60 with sp5C at 0x5C, and the current candidate's locals are wrong. Next step: from rev 4150482e, fix the locals block to match the 0x60 frame before touching the case bodies.",
   "by": "api-claude-haiku-5-5-20",
@@ -58166,14 +58082,6 @@
   "score_after": 700
  },
  {
-  "function": "func_802D9D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget. Best under ido-7.1 is 1107 at rev 89c7cae1243b3861da85. Open issues from the handoff: frame 0x70 vs target 0x78, the sp68/sp6C args to func_802DA3D0 must be loaded from 0x68/0x6C, and sp33 is computed after the call. The ido-5.3 profile scored 314 on the recorded attempt. Next step: under ido-5.3, check the frame size and the sp38 offset (target sp38 at 0x38, ours at 0x3c).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796959138.9385018,
-  "score_before": 1107,
-  "score_after": 1107
- },
- {
   "function": "func_8021DF38",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no compile. The draft is a variadic-style command parser: args are read as aligned s32 from a u8 cursor (cursor += 4), u32 switch on cases 1,3,2,5,4 with default calling func_80231A24 with strings D_802535FC/D_80253620/D_80253644, and case 4 reads an f64 at an 8-aligned cursor. The draft has goto loop_4 and unset var_v0/var_v1 uses, so it does not compile yet. Next step: rewrite as a while(1) loop with one cursor variable, fix the case-4 alignment branches, then compile and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -58376,14 +58284,6 @@
   "score_before": 700,
   "score_after": 700,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65ce667c868286fb16306232905c5e0db043c5307ec4d0eaf9e7e0baaec8d7ec"
- },
- {
-  "function": "func_802D9D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no compile. Starting point: saved best 1107 at rev 89c7cae1243b3861da85 (ido-7.1). Open diffs from the handoff: target frame 0x78 vs ours 0x70; sp68/sp6C passed to func_802DA3D0 should be loaded from arg0+0x5C/0x60 style fields rather than uninitialised locals (check the candidate); sp33 is computed after the func_802DA46C call in the target. The ido-5.3 profile recorded 314 earlier, so try_compiler(ido-5.3) on the same source is the first check. Next step: compile from rev 89c7cae1 with the local sp33 computed after temp_v0 and the 0x78 frame checked via the extra 8-byte local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796960124.2865448,
-  "score_before": 1107,
-  "score_after": 1107
  },
  {
   "function": "func_8021DF38",
@@ -73336,14 +73236,6 @@
   "score_after": 3215
  },
  {
-  "function": "func_802D9D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 the 'two = 2.0f; (f-0.5f)*two*D_803439D4' source scores 314 (reproduced); ido-7.1 best stays 1107. Remaining diffs under 5.3: frame 0x70 vs target 0x78; target array sp38 at 0x38 and sp33 at 0x33, sp68/sp6C at 0x68/0x6C above the array; ours places sp68/sp6C at 0x38/0x3c or 0x70/0x74 depending on declaration order (tried orders: sp6C/sp68 before array, after array, extra s32 sp70 \u2014 316-318). Target also re-loads a1=0x68(sp), a2=0x6C(sp) before c.le.s (an extra call-arg reload we don't produce). Next step: figure out source that makes sp68/sp6C real locals loaded twice (maybe the sp33 expression is evaluated with func_802DA3D0 args reloaded), then tune the frame to 0x78.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076434.630935,
-  "score_before": 1107,
-  "score_after": 1107
- },
- {
   "function": "func_802CAC54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked at saved best 8e497ed47f541e6d5d30 (score 50). try_local_repairs (call_one_shot_scope wraps) all stay at 50. Remaining diff: only the lui/register order of the three %hi globals (target s6=D_80348B50, s3=D_803273C8, s7=D_8032AA90; ours s3, s7, s6). Next step: reorder the first-use of D_80348B50 (e.g. read *(u16*)(D_80348B50+0x52) before the first update_rgba) so IDO allocates s6 first; keep D_80348B50 as the base for the lhu 0x52.",
   "by": "api-claude-haiku-5-5-20",
@@ -78121,14 +78013,6 @@
   "score_after": 3215
  },
  {
-  "function": "func_802D9D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Under ido-5.3 (-O2 -mips2 -G 0 ...) the 'two = 2.0f' variant scores 314; declaration-order variants tried: (a) sp6C,sp68 before sp38 with sp70 kept: 318; (b) sp38 first, then sp68,sp6C: 318 (array moves to 0x40); (c) sp33 declared before sp38 is not tested; (d) sp70+sp74 extra s32s: 316 (array stays 0x38 but sp33 lands at 0x37, sp68/sp6C loads land at 0x70/0x74). Target facts: frame 0x78, ra 0x1C, s0 0x18, sp20 0x20, array sp38 at 0x38, sp33 at 0x33, sp68/sp6C at 0x68/0x6C; first func_802DA3D0 call loads a1/a2 from 0x68/0x6C and they are reloaded before the c.le.s, which ours does not do. Uninitialised sp68/sp6C loads suggest the original's values come from somewhere else, unresolved. Next step: under ido-5.3 try a variant where sp33 is declared before the array and sp68/sp6C are declared after it, checking whether the reload before c.le.s follows from a second use of the sp68/sp6C values.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085890.092948,
-  "score_before": 1107,
-  "score_after": 1107
- },
- {
   "function": "func_802E00D0",
   "text": "Session budget nearly used; not matched. Tried a clean rewrite (x = D_80343CC8*arg1 + D_80343CCC, clamp to D_80343CC4 / 2.0f, D_8032B734 as s32 extern with + 0x8F4, no address-bit test): score 3727, worse than saved best 1301 (rev edd1421ae3d2417f68b4 keeps the saved best). Target frame is 0x30 with sw $s0 at 0x20 and sw $ra at 0x24; target reloads the D_8032B734 global once per call (lui/lw a0,%lo(D_8032B734)(a0)), so D_8032B734 may be a pointer global read per use; check with a void*-typed extern plus a single read per call. Next step: from saved_best, test whether the clamp order (lower clamp first, then upper with 2.0f literal, comparing with c.lt.s $f0,$f12) and the D_8032B734 read-per-use matter.",
   "by": "api-claude-haiku-5-5-20",
@@ -78523,15 +78407,6 @@
   "created_at": 1797086873.6239202,
   "score_before": 3215,
   "score_after": 3215
- },
- {
-  "function": "func_802D9D18",
-  "text": "No match. Saved best stays 1107 (ido-7.1). Removing the unused `s32 sp70` local gives 1111 at revision dca320bffc8540903ccd, and the target frame is 0x78 vs ours 0x70, so the stack layout is still wrong. Target has an extra `lw $a1,0x68($sp)` / `lw $a2,0x6c($sp)` reload before the second func_802DA3D0 call and an sp38 array at 0x38 with sp33 at 0x33; ours puts sp33 at 0x37. Ido-5.3 variant scores 314 (not exact). Next step: reproduce the 0x78 frame by making sp68/sp6C arguments of a second call site, or by using the 5.3 profile with a 0x40-byte array plus sp33 declared before sp38.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086895.321492,
-  "score_before": 1107,
-  "score_after": 1107,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
  },
  {
   "function": "func_802CAC54",
@@ -80522,14 +80397,6 @@
   "score_after": 415
  },
  {
-  "function": "func_802D9D18",
-  "text": "Profile probe: this saved C scores 314 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1107 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1797104787.705276,
-  "score_before": 1107,
-  "score_after": 314
- },
- {
   "function": "func_802223E0",
   "text": "Profile probe: this saved C scores 788 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1218 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -80784,14 +80651,6 @@
   "created_at": 1797107906.226163,
   "score_before": 1126,
   "score_after": 918
- },
- {
-  "function": "func_802D9D18",
-  "text": "Profile probe: this saved C scores 314 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797107914.5754108,
-  "score_before": 1105,
-  "score_after": 314
  },
  {
   "function": "func_802C0FC4",
@@ -101258,5 +101117,208 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "Best 1942 at revision 6960c5a5935b42dd797f. The first-call args are uninitialised stack locals in the original: `lw a1,0x68(sp)/lw a2,0x6c(sp)` feed func_802DA3D0 and func_802DA46C, so declare s32 sp68/sp6C without assignments; later calls read arg0 0x5C/0x60 directly. Remaining diff is stack layout: target sw a1 (arg0+0x2C) at 0x20, matrix sp38 at 0x38, sp68/sp6C at 0x68/0x6C, frame 0x78. Ours puts the matrix at 0x40 and sp68/sp6C at 0x74/0x70, +8 offset from the bottom. Local declaration reorders (3 variants) did not change it. Next step: find which 8 bytes are extra below the matrix (try removing the sp20 local and using arg0+0x2C directly, or a u8 pad[8] before sp38 declared at the bottom), then fix the float tail (lui 0x4000 2.0 / D_803439D4 load scheduling and the 0x8C neg.s register).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796646372.163826,
+  "score_before": 1942,
+  "score_after": 1942,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "Best candidate 89c7cae1243b3861da85 scores 1107 (not matched). Frame is 0x70 vs target 0x78; sp38[0x40] gives 0x80 (wrong), sp38[0x30] keeps 0x70. Target layout: s0 saved at 0x18, sp20 at 0x20, sp33 (bool, sb/lbu) at 0x33, matrix at 0x38..0x68, sp68/sp6C (uninitialised args to func_802DA3D0) at 0x68/0x6C, ra near 0x74. Tried: declaration reorders of sp68/sp6C/sp38/sp33/sp20 (no better), sp33 as s32 / sp20 as u8* (worse), extra padding locals (worse or no change). Target branch uses lbu $t7 (one register later than ours) so an extra live value is missing in the early part. Next step: find the 8-byte frame source (possibly a second 4-byte temp live across the func_802DA46C call) and try declaring the bool via a different expression, e.g. sp33 = ... with an explicit compare on a stored s32.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692373.159977,
+  "score_before": 1226,
+  "score_after": 1107,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "Not matched under ido-7.1 (best 1107 at rev 89c7cae1243b3861da85). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, the variant with `two = 2.0f;` declared as a local and assigned after the first early-return block, and `(func_8023499C() - 0.5f) * two * D_803439D4` in the sp33/temp block, scores 314 (97.0%). Remaining under ido-5.3: frame 0x70 vs target 0x78 (target sp38 at 0x38, sp33 at 0x33 with lbu, sp20 at 0x20; ours sp38 at 0x34/0x40 depending on declaration order); ldc1/mul.s constant register order; lw a1/a2 0x68/0x6C uninitialised args to func_802DA3D0 (target loads them, ours does not). Tried under ido-5.3: sp70 placement, sp38 0x38 vs 0x30, sp33 before/after sp38 (all 314-1063). Next step: under ido-5.3, keep the 314 source, and make sp68/sp6C read-before-set as `s32 sp68; s32 sp6C;` declared *after* sp38 so the uninitialised reads load from 0x68/0x6C, then tune the frame to 0x78 with an extra 0x8-byte local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783677.336919,
+  "score_before": 1107,
+  "score_after": 1107
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, the brief's variant (two=2.0f local assigned after first early return; (func_8023499C()-0.5f)*two*D_803439D4) scores 314 (97.0%) and that is the best so far; under ido-7.1 the best stays 1107 (rev 89c7cae1243b3861da85). Remaining diff under 5.3: frame 0x70 vs target 0x78; sp68/sp6C are loaded from 0x68/0x6C in target (they are passed to func_802DA3D0 as uninitialised args), and sp33 is at 0x33 in target (ours 0x37 or 0x6F). Tried under 7.1: moving u8 sp33 before sp38 (1113, no better). Next step: under ido-5.3, reorder so sp33 sits at 0x33 directly below the matrix at 0x38 (e.g. declare u8 sp33 as the first local with sp38 after and keep sp68/sp6C as s32 at 0x68/0x6C), then add a 0x8-byte pad to reach 0x78.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810021.2703948,
+  "score_before": 1107,
+  "score_after": 1107,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "Not matched; ending session for context. Best under ido-7.1 is 1107 (rev ecd63ed7f7ff02e2dea2 here, from my ordering with sp70 local, frame 0x70 vs target 0x78). Remaining: target frame 0x78 (sp38 at 0x38 with 0x30 bytes; sp68/sp6C loaded from 0x68/0x6C in target and sp33 computed after the call); float constant D_803439D4 loaded as lui/mtc1 literal 0x4000 (2.0f) in target, meaning two=2.0f is a local constant (the ido-5.3 variant scores 314 under its own profile). Next step: under ido-7.1, make 2.0f a local `f32 two = 2.0f;` assigned after the first early return, and add 0x8 bytes of frame (e.g. a second s32 local next to sp70) to reach frame 0x78.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810973.80218,
+  "score_before": 1107,
+  "score_after": 1107,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Under the project's ido-7.1 the best is 1107 (rev 89c7cae1243b3861da85). The brief's ido-5.3 variant scores 314 (97%) but is not the project compiler, so it is only a hint. Remaining diffs: frame 0x78 in target vs 0x70 ours (sp68/sp6C loaded from 0x68/0x6C; sp33 computed after the call); 2.0f needs to be a local assigned after the first early return. Next step: try the 'two = 2.0f' local placement under ido-7.1 and adjust sp70/sp33 declaration order to reach frame 0x78.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830700.934391,
+  "score_before": 1107,
+  "score_after": 1107
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; context budget nearly used. Best under the project's ido-7.1 is 1107 (rev 89c7cae1243b3861da85). Remaining differences: target frame is 0x78 vs ours 0x70; sp68/sp6C should load from 0x68/0x6C, and sp33 is computed after the call. The float constant D_803439D4 is loaded as lui/mtc1 literal 0x4000 (2.0f), so two = 2.0f should be a local. The ido-5.3 variant scores 314 but is not the project compiler. Next step: match the 0x78 frame by making the sp38[0x30] array and the sp68/sp6C ordering match the target offsets, then test the 2.0f local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836724.7123048,
+  "score_before": 1107,
+  "score_after": 1107
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort budget nearly used). Under the project's ido-7.1 the best is 1107 (rev 89c7cae1243b3861da85). Remaining diffs: target frame 0x78 vs ours 0x70 (sp68/sp6C should load from 0x68/0x6C); sp33 is computed after the call; the float constant D_803439D4 is loaded as lui/mtc1 literal 0x4000 (2.0f), so write `* 2.0f` directly rather than a separate two local. An ido-5.3 variant scores 314 but is not the project compiler, so it is only a hint. Next step: fix the frame layout (local decls for sp68/sp6C/sp70) and the 2.0f constant, then recheck.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840753.963893,
+  "score_before": 1107,
+  "score_after": 1107
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-7.1 is 1107 (rev 89c7cae1243b3861da85, the original C). Target frame is 0x78 (ra at 0x74, s0 at 0x18, sp20 stored at 0x20, sp33 at 0x33, sp38[0x30] at 0x38..0x67, the two s32 args to func_802DA3D0 loaded from 0x68/0x6C). Ours is 0x70 with sp38 at 0x3c. Tried declaration reorders of the locals (sp20/temp_v0/sp33/sp38/sp68/sp6C in several orders, plus the s32 sp70 scaffold): all 1115, worse. Earlier 'two = 2.0f' local variant also 1115-range. Under ido-5.3 the score is 314 (closer), but its frame is still 0x70 and the stack offsets differ. Next step: find a declaration order that gives sp38 at 0x38 with sp33 at 0x33 AND sp68/sp6C directly above the array in a 0x78 frame, possibly by making sp20 or temp_v0 occupy the 0x20-0x2F gap (sp20 is stored at 0x20 in the target); try an extra 4-byte local at 0x24 and check the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796956737.128597,
+  "score_before": 1107,
+  "score_after": 1107
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session because the budget is nearly used. Best under ido-7.1 is 1107 (rev 89c7cae1243b3861da85). Remaining diffs from the handoff: the target frame is 0x78 and ours is 0x70, the sp68/sp6C args to func_802DA3D0 should load from 0x68/0x6C, and sp33 is computed after the call. The ido-5.3 profile recorded 314 (not re-judged). Next step: under ido-5.3 with try_compiler, confirm the 314 score, then fix the sp38[0x30] placement to reach the 0x78 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796958219.8854249,
+  "score_before": 1107,
+  "score_after": 1107
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget. Best under ido-7.1 is 1107 at rev 89c7cae1243b3861da85. Open issues from the handoff: frame 0x70 vs target 0x78, the sp68/sp6C args to func_802DA3D0 must be loaded from 0x68/0x6C, and sp33 is computed after the call. The ido-5.3 profile scored 314 on the recorded attempt. Next step: under ido-5.3, check the frame size and the sp38 offset (target sp38 at 0x38, ours at 0x3c).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796959138.9385018,
+  "score_before": 1107,
+  "score_after": 1107
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no compile. Starting point: saved best 1107 at rev 89c7cae1243b3861da85 (ido-7.1). Open diffs from the handoff: target frame 0x78 vs ours 0x70; sp68/sp6C passed to func_802DA3D0 should be loaded from arg0+0x5C/0x60 style fields rather than uninitialised locals (check the candidate); sp33 is computed after the func_802DA46C call in the target. The ido-5.3 profile recorded 314 earlier, so try_compiler(ido-5.3) on the same source is the first check. Next step: compile from rev 89c7cae1 with the local sp33 computed after temp_v0 and the 0x78 frame checked via the extra 8-byte local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796960124.2865448,
+  "score_before": 1107,
+  "score_after": 1107
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 the 'two = 2.0f; (f-0.5f)*two*D_803439D4' source scores 314 (reproduced); ido-7.1 best stays 1107. Remaining diffs under 5.3: frame 0x70 vs target 0x78; target array sp38 at 0x38 and sp33 at 0x33, sp68/sp6C at 0x68/0x6C above the array; ours places sp68/sp6C at 0x38/0x3c or 0x70/0x74 depending on declaration order (tried orders: sp6C/sp68 before array, after array, extra s32 sp70 \u2014 316-318). Target also re-loads a1=0x68(sp), a2=0x6C(sp) before c.le.s (an extra call-arg reload we don't produce). Next step: figure out source that makes sp68/sp6C real locals loaded twice (maybe the sp33 expression is evaluated with func_802DA3D0 args reloaded), then tune the frame to 0x78.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076434.630935,
+  "score_before": 1107,
+  "score_after": 1107
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Under ido-5.3 (-O2 -mips2 -G 0 ...) the 'two = 2.0f' variant scores 314; declaration-order variants tried: (a) sp6C,sp68 before sp38 with sp70 kept: 318; (b) sp38 first, then sp68,sp6C: 318 (array moves to 0x40); (c) sp33 declared before sp38 is not tested; (d) sp70+sp74 extra s32s: 316 (array stays 0x38 but sp33 lands at 0x37, sp68/sp6C loads land at 0x70/0x74). Target facts: frame 0x78, ra 0x1C, s0 0x18, sp20 0x20, array sp38 at 0x38, sp33 at 0x33, sp68/sp6C at 0x68/0x6C; first func_802DA3D0 call loads a1/a2 from 0x68/0x6C and they are reloaded before the c.le.s, which ours does not do. Uninitialised sp68/sp6C loads suggest the original's values come from somewhere else, unresolved. Next step: under ido-5.3 try a variant where sp33 is declared before the array and sp68/sp6C are declared after it, checking whether the reload before c.le.s follows from a second use of the sp68/sp6C values.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085890.092948,
+  "score_before": 1107,
+  "score_after": 1107
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "No match. Saved best stays 1107 (ido-7.1). Removing the unused `s32 sp70` local gives 1111 at revision dca320bffc8540903ccd, and the target frame is 0x78 vs ours 0x70, so the stack layout is still wrong. Target has an extra `lw $a1,0x68($sp)` / `lw $a2,0x6c($sp)` reload before the second func_802DA3D0 call and an sp38 array at 0x38 with sp33 at 0x33; ours puts sp33 at 0x37. Ido-5.3 variant scores 314 (not exact). Next step: reproduce the 0x78 frame by making sp68/sp6C arguments of a second call site, or by using the 5.3 profile with a 0x40-byte array plus sp33 declared before sp38.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086895.321492,
+  "score_before": 1107,
+  "score_after": 1107,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "Profile probe: this saved C scores 314 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1107 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797104787.705276,
+  "score_before": 1107,
+  "score_after": 314
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "Profile probe: this saved C scores 314 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797107914.5754108,
+  "score_before": 1105,
+  "score_after": 314
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 (the project's profile for this unit) the saved C scores 314, not exact. Remaining diff is stack layout: target frame 0x78 with sp33 at 0x33 and array sp38 at 0x38; ours is 0x70 with the array at 0x3c. Adding an unused s32 sp70 scores 318 and only shifts the array to 0x3c, so it does not fix the layout. Also target loads lw a1,0x68(sp) before the c.le.s, which ours does not. Next step: make the outgoing-arg region 8 bytes larger (e.g. a local s32 that is actually used before the func_802DA3D0 call) before touching registers.",
+  "by": "claude-haiku-60",
+  "created_at": 1797194016.915784,
+  "score_before": 1105,
+  "score_after": 1105
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "Best under the function's own profile is now 362 (revision 1c36190d23f8a4b2c3b3): saved C with s32 sp74/sp70/sp6C/sp68 locals ahead of u8 sp38[0x30] and u8 sp33, one-line sp33 expression unchanged. Under ido-5.3 the same source scores 312. Target: frame 0x78, sp33 at 0x33, array at 0x38, sp68/sp6C reloaded as a1/a2 for func_802DA3D0; the target also re-loads lw $a1,0x68($sp) before the c.le.s (no a2 reload); ours has a nop there, and the sp33 store lands at 0x37 (array at 0x3c, frame 0x70). Next step: find a declaration order that puts sp33 at 0x33 and the array at 0x38 while keeping the frame at 0x78, then re-check the 0x68 reload before c.le.s.",
+  "by": "claude-haiku-61",
+  "created_at": 1797199976.276944,
+  "score_before": 1107,
+  "score_after": 362,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "Best remains saved 360 (96.5%). Latest candidate 368 (3ab44a42dfa055fdf59b): split `temp_f = func_802DA3D0(arg0, sp68, sp6C);` before the sp33 line (adds f32 temp_f) fixes the lw a1/a2 order, and removing unused sp74/sp70 helps. Remaining diff is stack layout: target frame 0x78 with sp20 at 0x20, sp33 at 0x33, array sp38 at 0x38, sp68/sp6C at 0x68/0x6C; candidate places sp20 at 0x24, array at 0x40, sp68 at 0x70, so one extra 4-byte float local (temp_f or two) sits in the frame above sp20. Removing `two` (inlining 2.0f) scores 818: the 2.0f constant is a real local in the target. Next step: keep `two` and `temp_f`, and try dropping one of the s32 locals sp68/sp6C in favour of a temp so the array lands at 0x38; or try the ido-5.3 profile noted in the brief.",
+  "by": "claude-haiku-61",
+  "created_at": 1797350339.388859,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "Best candidate is score 50 (revision c7d6dbd01515ac6d5e17). Changes that helped: (1) func_802DA46C must be declared `s32 func_802DA46C(void *, s32, s32)` and called as func_802DA46C(arg0, sp68, sp6C) (360 -> 60; the target reloads a1/a2 from 0x68/0x6C before its jal). (2) Writing the float term as `*(f32 *)(arg0 + 0x8C) * -func_80234B48(*(f32 *)(arg0 + 0xC))` (60 -> 50), which fixes the $f4/$f18 swap. Tried and not helpful: removing `two` and inlining 2.0f (510; the target loads 2.0f via lui $at,0x4000 + mtc1, so `two` stays a float local); swapping the declaration order of `two` and `temp_v0` (no change); casting the byte load to (s32) (no change). Local-repair families scratch_role_reuse, parameter_carriers and dead_copy_source had nothing applicable. Remaining diff: 10 register-only rows. Starting at the lbu of 0x24 (line `if (sp33 && ...)`), the target uses $t7 where ours uses $t6, and the following temporaries shift one register higher. The first 4 target stores to 0x24 use t8/t9/t0 and the 0x24 byte pattern matches otherwise. Next step: find the extra live register in the target before the lbu, e.g. a value kept in a temp across the func_802DA46C call, by trying `temp_v0` reads moved into the if condition, or a local `s32 flag = sp33;` replacing the u8 sp33 reads.",
+  "by": "claude-haiku-61",
+  "created_at": 1797379003.465434,
+  "score_before": 360,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "Stopping: best candidate c7d6dbd01515ac6d5e17 (score 50, 104 insns). Only difference is one register offset: the target's temps ascend t7,t8,t9,t0 while the candidate's run t6..t9 from the first lbu 0x24 in the sp33 test. 8 non-improving probes this session: local repairs (double_literal_global, base_sum_local, compound_compare_constant_local), `sp33 != 0 &&`, paren-free `== 4`, extra temp_v0 reset, reordering f32 two/temp_v0 declarations, dropping sp74/sp70 locals (52), adding an unused u8 sp32 (50). Next step: try a block-scoped temporary for the 0x24 read inside the first if, or a named u8 *p = arg0 + 0x24 declared before sp33.",
+  "by": "claude-haiku-61",
+  "created_at": 1797397473.844566,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "Not matched. Best stays 50 (rev efbc8e1e6ff2ee76e5c3 / c7d6dbd01515ac6d5e17, 99.5%). Only 10 register rows differ: the target's temporaries ascend t7,t8,t9,t0 while ours run t6..t9 from the first lbu of 0x24 in the sp33 test. Tried this session: `(sp33 != 0) &&` (still 50); try_local_repairs families scratch_role_reuse, parameter_carriers, dead_copy_source (none applicable); moving the func_802DA46C call before the sp33 computation (1530, worse: the target calls func_802DA3D0 first, so the sp33 statement must stay first). Next step: keep the sp33 statement first and try storing it through an s32 temp (`s32 t = ...; sp33 = t;`) or a u8 local declared before temp_v0, then recheck the lbu 0x24 register.",
+  "by": "claude-haiku-61",
+  "created_at": 1797398421.921512,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
+ },
+ {
+  "function": "func_802D9D18",
+  "text": "Not matched; best stays 50 (rev c7d6dbd01515ac6d5e17, 104 insns). This session: rechecked saved best (50). Tried `s32 sp33` instead of `u8 sp33`: score 450, worse, and the target clearly stores sp33 as a byte (sb/lbu at 0x33), so keep u8. Remaining diff is register allocation only: the target's first temp for the 0x24 lbu is t7, ours t6, and the later temps ascend t8,t9,t0 vs ours t7,t8,t9. Something earlier in the target occupies t6 before that lbu.\nu8 -> s32 for sp33 (450, worse); earlier: (sp33 != 0) &&, paren-free == 4, extra temp_v0 reset, call reorder (all 50 or worse)\nno improvement; best remains 50",
+  "by": "claude-haiku-61",
+  "created_at": 1797398461.527939,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d725b11ac9e97861c0a99c9a4b495e3629e24606bd172d7c4c306ec468b9734"
  }
 ]
