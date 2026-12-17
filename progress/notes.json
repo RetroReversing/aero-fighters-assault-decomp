@@ -10405,14 +10405,6 @@
   "score_after": 2793
  },
  {
-  "function": "func_802088E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. This is a sibling of func_802086CC (same record walk: 0x2C-byte records via arg0+8 pointer, count u16 at +0xC, arg2 flag bits 0x200/0x400, arg3 bits 1/2/4 compare against arg4, func_802331E0 and func_80208650 calls). Next step: clone the clean rewrite from func_802086CC once it exists, with stride 0x2C and count at +0xC.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655031.5856278,
-  "score_before": 1476,
-  "score_after": 1476
- },
- {
   "function": "func_80215880",
   "text": "Frame size now matches: the target's 0x38 frame needs the locals fz (=0.0f, stored at 0x0 in target), sp14/spC/sp0 plus pad locals (pa,pb,pc). Best candidate 9c369e518357c06eb22a scores 1076 with addiu -0x38 and swc1 offsets matching. Remaining diff is register allocation only (~77 register rows, e.g. target loads arg1 into $f4 where candidate uses $f6; target's second block uses $f6 for arg9-arg6 style temporaries). Tried: reordering sp0/spC/sp14 assignments (no change), register-qualifying fz (no change), local repair families (entry_copy_cse_barrier, param_tail_copy_split, return_tail_else_chain, same_line_store_reverse, return_constant_swap, local_index_inline: all worse or equal). Earlier variant with many named f32 temps gave 0x78 frame (1309 score). Next step: try computing the second and third cross products with the temps declared as in the 2b3a revision (named temp_ft5_2 etc.) but with the pad locals added, to fix the register order of the second/third blocks.",
   "by": "api-claude-haiku-5-5-20",
@@ -26836,15 +26828,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
  },
  {
-  "function": "func_802088E4",
-  "text": "Not matched. Best saved is 1350 (start from saved_best, not my last). Tried clean forms: for-loop with off (2735: extra sll/subu for *44 computed inside loop), while with lim recomputed (8840: frame 0x58), do-while with cnt local and goto next (3244, frame still 0x58, extra arg-spill to 0x40/0x5c). Target facts: frame 0x40, saves ra/fp/s0-s7 (8 s-regs), arg1 stored at 0x44, loop uses s6=off, s5=entry ptr, s4=arg4 reloaded from 0x50(sp), fp=arg2&0x200, s3=arg3, s7=arg2, s1=arg0; cnt*44 is computed as sll/subu/sll/subu (x*44 = ((x*8... ) no mul). The frame size is the main mismatch: IDO spills arg slots because of the extra cnt/lim/key locals. Next step: write it as the same nested-if form as the saved best but with arg2 & 0x200 and arg2 & 0x400 hoisted into s-register locals (fp, s7) and cnt computed as x*11*4 via shifts (as the target does: sll 2, subu, sll 2, subu) to get the 0x40 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791039.274593,
-  "score_before": 1350,
-  "score_after": 1350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b816577995e080db9d19df0a5772f0ce9f59df0695f661f9823a734a86f9e75"
- },
- {
   "function": "func_80215880",
   "text": "Stalled at score 932 (candidate 873855009de0a205f8c0). Frame size and stack offsets match; remaining 61 diff rows are almost all float register allocation (target loads arg1 into $f4 where candidate uses $f6; second block register assignment differs). Tried this session via try_local_repairs: guard inversion, shared-return goto, relational mirror, float-zero local, guard-shape variants: all worse (1133-9369) except one equal at 932. Next step: try reordering the three cross-product sub-expressions (the first block's sp14/spC/sp0 products) with compile_variants so arg3/arg4/arg5 multiplies get spilled to different float regs; or try declaring the fz local after pa/pb/pc.",
   "by": "api-claude-haiku-5-5-20",
@@ -34769,14 +34752,6 @@
   "created_at": 1796817332.359213,
   "score_before": 1748,
   "score_after": 1748
- },
- {
-  "function": "func_802088E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Sibling of func_802086CC (same 0x2C-byte record walk, flag tests on arg2 0x200/0x400 and arg3 bits). Start from saved_best (1350), not the draft. Next step: reuse the func_802086CC clean-loop findings once they are settled.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817338.06416,
-  "score_before": 1350,
-  "score_after": 1350
  },
  {
   "function": "func_80215880",
@@ -44388,15 +44363,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
  },
  {
-  "function": "func_802088E4",
-  "text": "Not matched. Saved best 1350 (rev 811dcfd7) still the best; I did not change it. Findings: (1) Return value is only 0 or 1 (both reach the shared epilogue at 0x80208ADC with v0=1 or v0=0); the saved candidate's `return (var_v0*0xB)*(0&0xFFu)` is a mess, and `return 0;` in its place scored 1425 (worse). (2) Loop bound is off = cnt*44 computed as sll2/subu/sll2/subu/sll2 with cnt reloaded from 0xC(arg0) after each call; `var_s6 >= var_v0*0x2C` scored 1515 (worse). (3) Target keeps arg0 in s1, key (rec&0xFFF) in s0 across func_802331E0 (a0=key), arg4 loaded from 0x50($sp), arg1 spilled to 0x44($sp). (4) A clean do-while rewrite with goto next (arg0 as u8*, key/rec locals) scored 5265: its register roles are wrong (arg0 in s0, rec in v1), the key sits in a temp, not s0. Next step: start from saved_best; write the 0x200 block so key is a named s32 kept live across the call (it is used again at the 0x400 check) and arg0 is a non-reassigned pointer so IDO keeps it in s1; then fix the loop-bound expression to cnt*44 without extra temporaries.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846432.481421,
-  "score_before": 1350,
-  "score_after": 1350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b816577995e080db9d19df0a5772f0ce9f59df0695f661f9823a734a86f9e75"
- },
- {
   "function": "func_80215880",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best stays 932 (rev 873855009de0a205f8c0). This session's try_local_repairs (6 trials): guard forward jump 1252, shared return 1732, guard inversion 9369, float-zero local 1133, guard shape 1247, relational mirror 932 (tie). Remaining diff is float register allocation over 15 f32 args (target loads arg1 into $f4 where candidate uses $f6; 0x54/0x64 slots likewise shifted). Next step: try reordering the three sub-expression temporaries (sp14/sp0/spC) or computing the 'arg1 - arg7' and 'arg0 - arg6' differences as named f32 locals before the first guard, to change which float register is allocated first.",
   "by": "api-claude-haiku-5-5-20",
@@ -49001,14 +48967,6 @@
   "score_after": 3167
  },
  {
-  "function": "func_802088E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session budget nearly used. Start from saved_best (1350, rev 811dcfd757220b8215dc), not the draft. Sibling of func_802086CC (same record walk). Next step: once func_802086CC's loop shape is settled, reuse it; note the return is only 0 or 1 and the loop bound is cnt*44.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796858168.902196,
-  "score_before": 1350,
-  "score_after": 1350
- },
- {
   "function": "func_80215880",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session budget nearly used. Best known rev 873855009de0a205f8c0 (score 932; 1076 at 9c369e518357c06eb22a with frame 0x38 matching). Remaining diff is float register allocation over the 15 f32 args (target loads arg1 into $f4 where the candidate uses $f6). Next step: try reordering the subtractions inside the three sign tests (e.g. compute (arg1-arg7) and (arg0-arg6) as named f32 locals before the first test) on rev 873855009de0a205f8c0.",
   "by": "api-claude-haiku-5-5-20",
@@ -52771,14 +52729,6 @@
   "created_at": 1796872724.742082,
   "score_before": 3167,
   "score_after": 3167
- },
- {
-  "function": "func_802088E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, released without a compile. Start from saved best (1350, rev 811dcfd757220b8215dc), not the draft. Sibling of func_802086CC (same record walk, 0x2C stride here). The return value is only 0 or 1, so the `(var_v0*0xB)*(0&0xFFu)` return is a mess; a plain `return 0;` scored worse (1425). Next step: fix the loop bound (cnt*44) as a single expression and reuse the func_802086CC loop shape once that one is settled.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872730.898901,
-  "score_before": 1350,
-  "score_after": 1350
  },
  {
   "function": "func_80215880",
@@ -60528,14 +60478,6 @@
   "score_after": 1748
  },
  {
-  "function": "func_802088E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; not compiled. Start from saved best (1350, rev 811dcfd757220b8215dc), not the draft shown. Note the return value is only 0 or 1 and the loop bound is cnt*44 (0x2C stride). Next step: settle the loop shape using sibling func_802086CC, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797011460.1678028,
-  "score_before": 1350,
-  "score_after": 1350
- },
- {
   "function": "func_8022BE80",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; not compiled. Start from saved best rev ba6968aac26e14863ad5 (668), not the draft. Remaining: frame 0x68 vs target 0x60 (target spills s5 at 0x2c), and the jump-table case-to-block mapping differs from the ROM (ROM entries start 80 22 bf 88, 80 22 c0 2c, 80 22 c0 1c...). Next step: reorder the switch cases so the jtbl entries match, then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -64049,14 +63991,6 @@
   "score_after": 1748
  },
  {
-  "function": "func_802088E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: claimed near the end of a low-effort budget and released without a compile. Start from the saved best (score 1350, rev 811dcfd757220b8215dc), not the shown draft. The return value is only 0 or 1; the loop stride is 0x2C and the bound is cnt*44. A plain `return 0;` scored worse (1425). Next step: use sibling func_802086CC (same record walk) to settle the loop shape, then compile the saved best once before any edits.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026580.126902,
-  "score_before": 1350,
-  "score_after": 1350
- },
- {
   "function": "func_8022BE80",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed at the end of a low-effort session and released without a compile. Start from the saved best (score 668, rev ba6968aac26e14863ad5), not the shown draft. Remaining differences: frame 0x68 vs target 0x60 (target spills s5 at 0x2c), and the jump-table case-to-block mapping differs from the ROM (ROM entries start 80 22 bf 88, 80 22 c0 2c, 80 22 c0 1c). Next step: reorder the switch case bodies so the jtbl entries match the ROM, then check the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -65539,14 +65473,6 @@
   "score_before": 1748,
   "score_after": 1748,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
- },
- {
-  "function": "func_802088E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on this one because my session allowance is nearly used. Target is a loop (stride 0x2C, bound cnt*44 via sll/subu x*11 then *2) with s-regs s0-s7, fp, a jal func_802331E0 on the 0xFFF id check, and a func_80208650 call per entry. Start from saved best (rev 811dcfd757220b8215dc, score 1350), not the shown draft. Next step: compile the saved best once, then settle the loop/goto structure against the first 52 target lines (lhu 0xC(a0) count, blez to .L80208AD8, lw 0x8(s1) base, andi fp,a2,0x200 hoisted before the loop).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031911.479867,
-  "score_before": 1350,
-  "score_after": 1350
  },
  {
   "function": "func_8022BE80",
@@ -73473,14 +73399,6 @@
   "created_at": 1797078816.662453,
   "score_before": 1890,
   "score_after": 1890
- },
- {
-  "function": "func_802088E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on low effort budget. Start from saved best rev 811dcfd757220b8215dc (score 1350), not the shown draft. Loop stride 0x2C with bound cnt*44; per-entry func_80208650 call; func_802331E0 on the 0xFFF id check. A plain return 0 scored worse (1425). Next step: use the sibling func_802086CC's clean loop shape as the template for the outer/inner loops, then fix the return value.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078820.383606,
-  "score_before": 1350,
-  "score_after": 1350
  },
  {
   "function": "func_80215880",
@@ -101923,5 +101841,121 @@
   "score_before": 50,
   "score_after": 50,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1d6e7e64236d1dac6ad3c78a1f207d3061e052d1572e3d26f3919127691f0509"
+ },
+ {
+  "function": "func_802088E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. This is a sibling of func_802086CC (same record walk: 0x2C-byte records via arg0+8 pointer, count u16 at +0xC, arg2 flag bits 0x200/0x400, arg3 bits 1/2/4 compare against arg4, func_802331E0 and func_80208650 calls). Next step: clone the clean rewrite from func_802086CC once it exists, with stride 0x2C and count at +0xC.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655031.5856278,
+  "score_before": 1476,
+  "score_after": 1476
+ },
+ {
+  "function": "func_802088E4",
+  "text": "Not matched. Best saved is 1350 (start from saved_best, not my last). Tried clean forms: for-loop with off (2735: extra sll/subu for *44 computed inside loop), while with lim recomputed (8840: frame 0x58), do-while with cnt local and goto next (3244, frame still 0x58, extra arg-spill to 0x40/0x5c). Target facts: frame 0x40, saves ra/fp/s0-s7 (8 s-regs), arg1 stored at 0x44, loop uses s6=off, s5=entry ptr, s4=arg4 reloaded from 0x50(sp), fp=arg2&0x200, s3=arg3, s7=arg2, s1=arg0; cnt*44 is computed as sll/subu/sll/subu (x*44 = ((x*8... ) no mul). The frame size is the main mismatch: IDO spills arg slots because of the extra cnt/lim/key locals. Next step: write it as the same nested-if form as the saved best but with arg2 & 0x200 and arg2 & 0x400 hoisted into s-register locals (fp, s7) and cnt computed as x*11*4 via shifts (as the target does: sll 2, subu, sll 2, subu) to get the 0x40 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791039.274593,
+  "score_before": 1350,
+  "score_after": 1350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b816577995e080db9d19df0a5772f0ce9f59df0695f661f9823a734a86f9e75"
+ },
+ {
+  "function": "func_802088E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Sibling of func_802086CC (same 0x2C-byte record walk, flag tests on arg2 0x200/0x400 and arg3 bits). Start from saved_best (1350), not the draft. Next step: reuse the func_802086CC clean-loop findings once they are settled.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817338.06416,
+  "score_before": 1350,
+  "score_after": 1350
+ },
+ {
+  "function": "func_802088E4",
+  "text": "Not matched. Saved best 1350 (rev 811dcfd7) still the best; I did not change it. Findings: (1) Return value is only 0 or 1 (both reach the shared epilogue at 0x80208ADC with v0=1 or v0=0); the saved candidate's `return (var_v0*0xB)*(0&0xFFu)` is a mess, and `return 0;` in its place scored 1425 (worse). (2) Loop bound is off = cnt*44 computed as sll2/subu/sll2/subu/sll2 with cnt reloaded from 0xC(arg0) after each call; `var_s6 >= var_v0*0x2C` scored 1515 (worse). (3) Target keeps arg0 in s1, key (rec&0xFFF) in s0 across func_802331E0 (a0=key), arg4 loaded from 0x50($sp), arg1 spilled to 0x44($sp). (4) A clean do-while rewrite with goto next (arg0 as u8*, key/rec locals) scored 5265: its register roles are wrong (arg0 in s0, rec in v1), the key sits in a temp, not s0. Next step: start from saved_best; write the 0x200 block so key is a named s32 kept live across the call (it is used again at the 0x400 check) and arg0 is a non-reassigned pointer so IDO keeps it in s1; then fix the loop-bound expression to cnt*44 without extra temporaries.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846432.481421,
+  "score_before": 1350,
+  "score_after": 1350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b816577995e080db9d19df0a5772f0ce9f59df0695f661f9823a734a86f9e75"
+ },
+ {
+  "function": "func_802088E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session budget nearly used. Start from saved_best (1350, rev 811dcfd757220b8215dc), not the draft. Sibling of func_802086CC (same record walk). Next step: once func_802086CC's loop shape is settled, reuse it; note the return is only 0 or 1 and the loop bound is cnt*44.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796858168.902196,
+  "score_before": 1350,
+  "score_after": 1350
+ },
+ {
+  "function": "func_802088E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, released without a compile. Start from saved best (1350, rev 811dcfd757220b8215dc), not the draft. Sibling of func_802086CC (same record walk, 0x2C stride here). The return value is only 0 or 1, so the `(var_v0*0xB)*(0&0xFFu)` return is a mess; a plain `return 0;` scored worse (1425). Next step: fix the loop bound (cnt*44) as a single expression and reuse the func_802086CC loop shape once that one is settled.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872730.898901,
+  "score_before": 1350,
+  "score_after": 1350
+ },
+ {
+  "function": "func_802088E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; not compiled. Start from saved best (1350, rev 811dcfd757220b8215dc), not the draft shown. Note the return value is only 0 or 1 and the loop bound is cnt*44 (0x2C stride). Next step: settle the loop shape using sibling func_802086CC, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797011460.1678028,
+  "score_before": 1350,
+  "score_after": 1350
+ },
+ {
+  "function": "func_802088E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: claimed near the end of a low-effort budget and released without a compile. Start from the saved best (score 1350, rev 811dcfd757220b8215dc), not the shown draft. The return value is only 0 or 1; the loop stride is 0x2C and the bound is cnt*44. A plain `return 0;` scored worse (1425). Next step: use sibling func_802086CC (same record walk) to settle the loop shape, then compile the saved best once before any edits.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026580.126902,
+  "score_before": 1350,
+  "score_after": 1350
+ },
+ {
+  "function": "func_802088E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on this one because my session allowance is nearly used. Target is a loop (stride 0x2C, bound cnt*44 via sll/subu x*11 then *2) with s-regs s0-s7, fp, a jal func_802331E0 on the 0xFFF id check, and a func_80208650 call per entry. Start from saved best (rev 811dcfd757220b8215dc, score 1350), not the shown draft. Next step: compile the saved best once, then settle the loop/goto structure against the first 52 target lines (lhu 0xC(a0) count, blez to .L80208AD8, lw 0x8(s1) base, andi fp,a2,0x200 hoisted before the loop).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031911.479867,
+  "score_before": 1350,
+  "score_after": 1350
+ },
+ {
+  "function": "func_802088E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on low effort budget. Start from saved best rev 811dcfd757220b8215dc (score 1350), not the shown draft. Loop stride 0x2C with bound cnt*44; per-entry func_80208650 call; func_802331E0 on the 0xFFF id check. A plain return 0 scored worse (1425). Next step: use the sibling func_802086CC's clean loop shape as the template for the outer/inner loops, then fix the return value.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078820.383606,
+  "score_before": 1350,
+  "score_after": 1350
+ },
+ {
+  "function": "func_802088E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent; released unchanged to avoid holding the claim. Start from the saved best (rev 811dcfd757220b8215dc, score 1350), not the shown draft. Target: loop with stride 0x2C and bound cnt*44 (sll/subu x*11 then *2), s0-s7 and fp saved, func_802331E0 on the 0xFFF id check, func_80208650 per entry. Next step: compare with the sibling func_802086CC's loop structure.",
+  "by": "claude-haiku-61",
+  "created_at": 1797279714.854928,
+  "score_before": 1350,
+  "score_after": 1350
+ },
+ {
+  "function": "func_802088E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released unchanged to free the claim. Start from saved best revision 811dcfd757220b8215dc (score 1350), not the shown draft: its goto/var_v1 control flow is muddled. Target: loop with stride 0x2C and bound cnt*44, func_802331E0 on the 0xFFF id check, func_80208650 per entry. Next step: take the clean loop shape from sibling func_802086CC and compile once.",
+  "by": "claude-haiku-61",
+  "created_at": 1797386324.880119,
+  "score_before": 1350,
+  "score_after": 1350
+ },
+ {
+  "function": "func_802088E4",
+  "text": "Best 275 (rev 0c3c381d1d914ec7dfb4) is saved as the start: structure matches (if rec->field_C>0 wrapper, do/while with goto next, lim=cnt*0x2C refreshed at next, fp=a2&0x200 precomputed). Remaining diff is register allocation plus one block: target computes id into t7, then moves it to s0 in the fp-branch delay slot (`or s0,t7`), and keeps arg0 in s1, arg3 in s3, arg2 in s7. Tried and worse or equal: separate tmp variable for id (385/no change), rec/a2/a3/fp declared before loop (385), a2/a3 declared before rec (385), rec->field_C in loop (no change). Next step: test with the fp precompute removed and id assigned before the if(fp) block through a different expression, or try compile_variants on declaration orders from the 275 revision.\ndeclaration-order variants, tmp/id split, fp precompute on/off\nbest 275 kept; all variants 280-385",
+  "by": "claude-haiku-61",
+  "created_at": 1797402378.869907,
+  "score_before": 1350,
+  "score_after": 275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b816577995e080db9d19df0a5772f0ce9f59df0695f661f9823a734a86f9e75"
+ },
+ {
+  "function": "func_802088E4",
+  "text": "Released. Saved best 275 (rev 0c3c381d1d914ec7dfb4) stands. Four variants this session all measured 280 with the same instruction diff: no rec copy (78784449c1de7fb3ffc1), fp=arg2&0x200 precompute (1bf5e706ab2393e9f1be), arg2 as first-declared local (1c5859378c9a5494d517). The residual is only register assignment: target keeps arg0 in $s1, arg3 in $s3, the id in $s0 (moved from $t7 in the fp-branch delay slot); ours puts arg0 in $s0. Control flow and the 0x2C stride match. Untested next step: copy the id into its final s-register only inside the fp branch (id = ... assigned after the 0xFFF test), so IDO places the delay-slot move. Related: func_802086CC uses the same record walk with 0x10 stride (see its notes).",
+  "by": "claude-haiku-61",
+  "created_at": 1797411198.005841,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b816577995e080db9d19df0a5772f0ce9f59df0695f661f9823a734a86f9e75"
  }
 ]
