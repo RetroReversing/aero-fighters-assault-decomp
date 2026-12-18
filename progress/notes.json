@@ -9152,15 +9152,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:110419e66a58ef8c60dd678931f36e795ef7b242a27156899a004af64cbbea0d"
  },
  {
-  "function": "func_802D6698",
-  "text": "Best 930 (93%) at revision b57d6a62393a84a11866: the sp40[6] f32 array must be declared inside the second if block (nested), with `s32 sp6C` at function scope and calls passing &sp6C. The frame is 0x98 vs target 0xB8 (target spB4 at 0xB4, sp6C 0x6C, sp60/64/68 at 0x60/64/68, sp3C 0x3C, sp40[] around 0x40-0x58); ours puts the scalars above the array. Scalar declaration reorders and a u8 sp6C[0x20] variant (worse, 1503) did not fix it. Also target 0x2C0 branch/register rows: lw v1,0xDC first then v0 = 0x1A0 (ours reversed); the arg0->0xDC load should be done as in the 0xE02 fix: declare `temp_v0 = *(void**)(*(u8**)(arg0+0xDC)+0x1A0)` before `temp_v1 = *(u8**)(arg0+0xDC)`. Next step: apply that register-order trick first, then look at the frame (try sp40 at function scope with sp6C after it, or an extra 0x20 local).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796652745.18222,
-  "score_before": 930,
-  "score_after": 930,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7171de5744e55395797f8f7065cb8b16864286796aa662b6bda272a9c7ffc20"
- },
- {
   "function": "func_802C6C84",
   "text": "Best 5482 (59.9%) at revision e2b5e82be2707ded52a9 (equivalent 773e822e2c9c3f6f8950 with an unused p). Fixed so far: the `func_803036F8((s8 *)*(void **)(arg0+0x14)+0x6B8, ...)` cast, and writing `*(void **)(arg0+0x14)=D_8032AA74` before the 0xE store. Target uses sp30 as 7 s32 copies of D_80326B24 and a 0x58 frame with ra at 0x2C, s0 at 0x28, a1 at 0x5C. Remaining: the arg0[0x95B5]/0x94D0 stores are built as `addiu $at,$a0,0x7FFF` plus imm offsets 0x15B6/0x14D1 in the target; our C gives `ori $at,$zero,0x8000; addu $s1,$a0,$at`. Writing via a base pointer p=arg0+0x7FFF did not change the code (the compiler keeps it as separate). Also the `s32 sp30[7]` copy loop was written as 7 explicit assignments; the target's lw/sw pairs use $t1 base and $v0 for sp30. Next step: try a single `u8 *p = arg0 + 0x7FFF` declared and used for ALL 0x7FFF-based stores (0x95B5..0x95B6, 0x9519, 0x95AC, 0x95AD, 0x1124 via arg0+0x1124 unchanged) in the same statement order as the target, and reorder the initial 0xE/0x14/0x18/0x1C stores after the `func_80224CA8` calls if the frame still mismatches.",
   "by": "api-claude-haiku-5-5-20",
@@ -17769,15 +17760,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d33e6c53aab34f50ba07d907fefb4a5acb8a6e945212845d8de8f558ed1c836b"
  },
  {
-  "function": "func_802D6698",
-  "text": "Best 397 at revision 70fde13838d1d8753bd9: nested `f32 sp40[6]` inside the second if block, plus an unused `f32 sp70[8];` declared right after `f32 spB4;` (this pads the frame to 0xB8 and matches spB4 at 0xB4 and the addiu $sp -0xb8/+0xb8). Remaining diff: sp6C/sp68/sp64/sp60 sit at 0x90/0x8C/0x88/0x84 in ours vs 0x6C/0x68/0x64/0x60 in target (the target scalars sit right above the sp40 array at 0x40-0x57); register swap v0/v1 for dcxx loads (lw $v1,0xdc; lw $v0,0x1a0). Tried: sp70 size 12/16 (worse 405), sp70 position permutations (397 or 405), function-scope sp40 (548, scalars then at 0x78 but sp40 goes high), sp40 declared first/second at function scope (548-549). Next step: find a declaration order where the scalars sp60..sp6C land directly above a sp40 that is at 0x40 - e.g. keep sp40 nested and move sp6C/sp68/sp64/sp60 into the nested block with sp40 (declaring them inside the block).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696022.080849,
-  "score_before": 405,
-  "score_after": 397,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7171de5744e55395797f8f7065cb8b16864286796aa662b6bda272a9c7ffc20"
- },
- {
   "function": "func_802C6C84",
   "text": "Best 3228 at revision f274b09ed95349fc6f2d. Changes that helped: the 7-word copy of D_80326B24 into a local must be a struct copy (`typedef struct { s32 v[7]; } S7; S7 sp30; sp30 = D_80326B24;` with `extern S7 D_80326B24`), giving lw/sw pairs and the sp30 array use via `(s8*)&sp30 + D_80348B9F*4`; a for-loop copy (6047) and separate scalars (4622) are worse. `s32 pad[2];` after `S7 sp30;` gives frame 0x58 (matches addiu -0x58). Remaining diff: target addresses the 0x95B5/0x94D0 stores via `addiu $at,$a0,0x7fff` + offsets 0x15b6/0x14d1, ours uses `ori $at,$zero,0x8000; addu $s1,$a0,$at` and spills s1 (extra `sw $s1,0x28($sp)`). Writing (arg0+0x7FFF)[0x15B6] made it worse (3697). Also the target's sp30 is at 0x30 (ours 0x34) and a1 spill at 0x5C; the register order for D_80326B24 loads differs (target lw $at,($t1) / sw $at,($v0)). Next step: make the big-offset stores fold into arg0+0x7fff without extra s1 (e.g. declare `u8 *p = arg0 + 0x7FFF;` and store p[0x15B6], p[0x14D1]-style, or write the 0x94D0 store via an s32 pointer at arg0+0x7FFF+0x14D1), then re-check frame/s1 spill.",
   "by": "api-claude-haiku-5-5-20",
@@ -23799,14 +23781,6 @@
   "created_at": 1796789375.030904,
   "score_before": 580,
   "score_after": 580
- },
- {
-  "function": "func_802D6698",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session effort budget reached). Start from the saved best (score 397, revision 70fde13838d1d8753bd9 per prior handoff). Remaining diff: scalar spill slots sit at 0x90/0x8C/0x88/0x84 in ours vs 0x6C/0x68/0x64/0x60 in target; frame must be 0xB8. Next step: declare sp6C/sp68/sp64/sp60 after the nested sp40[6] array inside the second if block, and keep the unused sp70[8] pad.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789380.77497,
-  "score_before": 308,
-  "score_after": 308
  },
  {
   "function": "func_802C6C84",
@@ -31007,14 +30981,6 @@
   "score_before": 580,
   "score_after": 580,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d33e6c53aab34f50ba07d907fefb4a5acb8a6e945212845d8de8f558ed1c836b"
- },
- {
-  "function": "func_802D6698",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). Start from saved best (397, revision 70fde13838d1d8753bd9). Next step: per prior handoff, move sp6C/sp68/sp64/sp60 declarations so they sit at 0x6C..0x60 above the sp40 array.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815819.523081,
-  "score_before": 308,
-  "score_after": 308
  },
  {
   "function": "func_802C6C84",
@@ -39441,14 +39407,6 @@
   "score_after": 580
  },
  {
-  "function": "func_802D6698",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without a compile. Not attempted. Start from the saved best (397 at rev 70fde13838d1d8753bd9 per the earlier handoff, not the draft). Remaining diff: scalar spill slots sit at 0x90/0x8C/0x88/0x84 in ours vs target 0x6C/0x68/0x64/0x60; frame should be 0xB8. Next step: declare sp6C/sp68/sp64/sp60 after the nested sp40[6] array.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844594.294664,
-  "score_before": 308,
-  "score_after": 308
- },
- {
   "function": "func_802C6C84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; not worked on beyond reading the notes. Start from the saved best (3228 at rev f274b09ed95349fc6f2d, using the S7 struct copy of D_80326B24). Next step: run try_compiler(function, \"ido-5.3\", \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the saved-best source, then fix the sp30 struct-copy scheduling.",
   "by": "api-claude-haiku-5-5-20",
@@ -43689,15 +43647,6 @@
   "created_at": 1796856072.4693398,
   "score_before": 580,
   "score_after": 580
- },
- {
-  "function": "func_802D6698",
-  "text": "Clean C (no m2c macros) reaches 319 at rev 747fc58882b4a7cf9b3e (saved best 308 is a different, older rev). Fixed compile errors: temp_v0 must be u8* (not void*) for the +0x60 offset; sp70[8] must be declared (dropped it made frame 0x98 instead of 0xB8). Remaining diff is purely stack layout: target has sp40[6] at 0x40, sp3C ~0x3C, sp60/64/68/6C scalars at 0x60..0x6C, sp70 array, spB4 at 0xB4 (frame 0xB8); ours puts sp40 at 0x7C and sp6C at 0x78, spB4 at 0x94. Declaring sp40 first (rev 294b0bd) made it worse (320). Next step: try declaration orders that put the 4 scalars (sp60,sp64,sp68,sp6C) just above sp40 and spB4 last, e.g. sp40 after sp6C..sp60 but before sp70; or try_local_repairs(stack_padding, spill_normalization) on 747fc58. Register diffs (lw v1/v0 swap at 0xDC/0x1A0) remain after stack is fixed.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796856118.382813,
-  "score_before": 308,
-  "score_after": 308,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7171de5744e55395797f8f7065cb8b16864286796aa662b6bda272a9c7ffc20"
  },
  {
   "function": "func_802C6C84",
@@ -54325,14 +54274,6 @@
   "score_after": 580
  },
  {
-  "function": "func_802D6698",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context nearly exhausted, nothing compiled. Best known: clean C at 319 (rev 747fc58882b4a7cf9b3e, found by an earlier agent) and a 397 revision 70fde13838d1d8753bd9; the saved best is 308 at an older revision. Remaining diff is stack layout only: target scalar spills sit at 0x60..0x6C, sp40[6] at 0x40, and spB4 at 0xB4, with frame 0xB8; ours puts the scalars at 0x84..0x90. Next step: start from the 319 clean C and fix the frame by declaring sp70[8] before the scalars sp60/sp64/sp68/sp6C, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797010374.241667,
-  "score_before": 308,
-  "score_after": 308
- },
- {
   "function": "func_802C6C84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context nearly exhausted, nothing compiled. Best under the function's own profile is 3228 at revision f274b09ed95349fc6f2d (per the earlier handoff). The ido-5.3 profile gives 2633, which is not exact. Next step: from the saved best, fix the sp30 struct-copy scheduling (the S7 copy and the float load from it) and compile once under ido-7.1.",
   "by": "api-claude-haiku-5-5-20",
@@ -57450,14 +57391,6 @@
   "score_after": 580
  },
  {
-  "function": "func_802D6698",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; context budget is nearly used. Saved best rev 8ad1a033ea0ca93d6210 is the raw m2c draft (historical 308, not reverified). Prior agents' clean C reached 319 at rev 747fc58882b4a7cf9b3e, and that rev is the better starting point. Remaining diff is stack layout only: target has sp40[6] at 0x40, sp3C at 0x3C, scalars sp60/64/68/6C at 0x60..0x6C, sp70[8] array, spB4 at 0xB4 (frame 0xB8). Next step: start from rev 747fc58882b4a7cf9b3e, compile once, and adjust declaration order of sp40 relative to sp60..sp6C and sp70 to move the scalars to 0x60..0x6C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025944.006569,
-  "score_before": 308,
-  "score_after": 308
- },
- {
   "function": "func_802C6C84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Start from the saved best (3228 at rev f274b09ed95349fc6f2d under the function's own profile) rather than the held C. Remaining issue per earlier handoff: the sp30 struct-copy scheduling (the S7 copy and the float load from it). Next step: compile the saved best once, then move the sp30 copy and the D_80348B9F-indexed float load relative to the func_80224CA8 calls to match target order.",
   "by": "api-claude-haiku-5-5-20",
@@ -58170,14 +58103,6 @@
   "created_at": 1797028660.9755461,
   "score_before": 580,
   "score_after": 580
- },
- {
-  "function": "func_802D6698",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: I did not compile a variant. Current candidate 8ad1a033ea0ca93d6210 is the raw m2c draft (308). Previous notes say the clean C at rev 747fc58882b4a7cf9b3e scored 319 and 70fde13838d1d8753bd9 scored 397; remaining diff is stack layout only (sp40[6] at 0x40, sp3C at 0x3C, scalar spills at 0x60..0x6C). Next step: fetch rev 747fc58882b4a7cf9b3e via get_candidate(base=saved_best or last_compiling), then try declaration-order changes of sp40/sp3C vs scalar spill locals to move the stack offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028671.974263,
-  "score_before": 308,
-  "score_after": 308
  },
  {
   "function": "func_802C6C84",
@@ -61122,14 +61047,6 @@
   "score_after": 1244
  },
  {
-  "function": "func_802D6698",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget nearly used). Start from rev 747fc58882b4a7cf9b3e (historical 319), not the raw m2c draft at 8ad1a033ea0ca93d6210 (308). Remaining diff is stack layout only: target has sp40[6] at 0x40, sp3C at 0x3C, scalar spills at 0x60..0x6C. Next step: fix the frame layout first (declare sp40 as f32[6] before the scalar spills, check the sp3C slot), then compare.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039601.419529,
-  "score_before": 308,
-  "score_after": 308
- },
- {
   "function": "func_802C1660",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget nearly used). Saved best rev 6a121c5ed5b0c57fab68 (score 3236) has a judge error: `} while (var_s0 != &spCC);` is an unacceptable operand (the other copy uses &sp9C[2][4]; use that form in the loop condition). Also D_80341AE0 must be declared in the shared header. Next step: fix the loop condition, compile, then try the ido-5.3 profile noted on the claim (scored 3196 there).",
   "by": "api-claude-haiku-5-5-20",
@@ -61602,15 +61519,6 @@
   "score_before": 1244,
   "score_after": 1244,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3668fe811e3c778cbeb02149936d828557f9212903024f1169edaf97bde9b6ef"
- },
- {
-  "function": "func_802D6698",
-  "text": "Not matched. Best measured this session: 308 is still saved_best (raw m2c draft 8ad1a033ea0ca93d6210 and rev 747fc58882b4a7cf9b3e at 319). My clean rewrite (typed s32/void*, direct *(T*)(arg0+off) accesses, sp40[6] local, no sp70) scored 417 at rev 4e56f0247b2913e6d210. Adding the unused draft local `f32 sp70[8];` after spB4 (rev f6c8acf6b78df3e78fc0) scored 409. Moving sp40 to the top of the declarations (rev f8bcd92e5320c115d424) scored 410 and moved sp40 up to ~0xB0, so the frame layout is order-sensitive. Target frame is 0xB8: sp40[6] at 0x40 (sp40[4]=0x50, [3]=0x4c, [2]=0x48), sp3C at 0x3C, sp6C at 0x6C, spB4 at 0xB4, sp60-68 scalars at 0x60-0x68. Next step: keep the 4e56 structure and search declaration orders so sp40 lands at 0x40 (the lowest slot, probably declared last among the stack locals), with spB4 as the highest local at 0xB4 and the 0x20-byte sp70 region ending below 0xB4 or absent; try 0x20-byte placeholder arrays in other positions rather than sp70 after spB4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040607.502579,
-  "score_before": 308,
-  "score_after": 308,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7171de5744e55395797f8f7065cb8b16864286796aa662b6bda272a9c7ffc20"
  },
  {
   "function": "func_802C1660",
@@ -62640,14 +62548,6 @@
   "score_before": 1244,
   "score_after": 1244,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3668fe811e3c778cbeb02149936d828557f9212903024f1169edaf97bde9b6ef"
- },
- {
-  "function": "func_802D6698",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: the session's effort budget is nearly spent. Nothing was compiled on this claim. Start from the handoff: saved best 308 (rev 747fc58882b4a7cf9b3e, historical 319). The remaining diff is stack layout: the target has sp40[6] at 0x40 and sp3C at 0x3C, with scalar spills at 0x60..0x6C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042625.661623,
-  "score_before": 308,
-  "score_after": 308
  },
  {
   "function": "func_802C1660",
@@ -105152,5 +105052,140 @@
   "score_before": 290,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3ff95a63c8fd0be964791abbffdb5ab60dc4b1dc02a4dd151c96efdd4f52a4fc"
+ },
+ {
+  "function": "func_802D6698",
+  "text": "Best 930 (93%) at revision b57d6a62393a84a11866: the sp40[6] f32 array must be declared inside the second if block (nested), with `s32 sp6C` at function scope and calls passing &sp6C. The frame is 0x98 vs target 0xB8 (target spB4 at 0xB4, sp6C 0x6C, sp60/64/68 at 0x60/64/68, sp3C 0x3C, sp40[] around 0x40-0x58); ours puts the scalars above the array. Scalar declaration reorders and a u8 sp6C[0x20] variant (worse, 1503) did not fix it. Also target 0x2C0 branch/register rows: lw v1,0xDC first then v0 = 0x1A0 (ours reversed); the arg0->0xDC load should be done as in the 0xE02 fix: declare `temp_v0 = *(void**)(*(u8**)(arg0+0xDC)+0x1A0)` before `temp_v1 = *(u8**)(arg0+0xDC)`. Next step: apply that register-order trick first, then look at the frame (try sp40 at function scope with sp6C after it, or an extra 0x20 local).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796652745.18222,
+  "score_before": 930,
+  "score_after": 930,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7171de5744e55395797f8f7065cb8b16864286796aa662b6bda272a9c7ffc20"
+ },
+ {
+  "function": "func_802D6698",
+  "text": "Best 397 at revision 70fde13838d1d8753bd9: nested `f32 sp40[6]` inside the second if block, plus an unused `f32 sp70[8];` declared right after `f32 spB4;` (this pads the frame to 0xB8 and matches spB4 at 0xB4 and the addiu $sp -0xb8/+0xb8). Remaining diff: sp6C/sp68/sp64/sp60 sit at 0x90/0x8C/0x88/0x84 in ours vs 0x6C/0x68/0x64/0x60 in target (the target scalars sit right above the sp40 array at 0x40-0x57); register swap v0/v1 for dcxx loads (lw $v1,0xdc; lw $v0,0x1a0). Tried: sp70 size 12/16 (worse 405), sp70 position permutations (397 or 405), function-scope sp40 (548, scalars then at 0x78 but sp40 goes high), sp40 declared first/second at function scope (548-549). Next step: find a declaration order where the scalars sp60..sp6C land directly above a sp40 that is at 0x40 - e.g. keep sp40 nested and move sp6C/sp68/sp64/sp60 into the nested block with sp40 (declaring them inside the block).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696022.080849,
+  "score_before": 405,
+  "score_after": 397,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7171de5744e55395797f8f7065cb8b16864286796aa662b6bda272a9c7ffc20"
+ },
+ {
+  "function": "func_802D6698",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session effort budget reached). Start from the saved best (score 397, revision 70fde13838d1d8753bd9 per prior handoff). Remaining diff: scalar spill slots sit at 0x90/0x8C/0x88/0x84 in ours vs 0x6C/0x68/0x64/0x60 in target; frame must be 0xB8. Next step: declare sp6C/sp68/sp64/sp60 after the nested sp40[6] array inside the second if block, and keep the unused sp70[8] pad.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789380.77497,
+  "score_before": 308,
+  "score_after": 308
+ },
+ {
+  "function": "func_802D6698",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). Start from saved best (397, revision 70fde13838d1d8753bd9). Next step: per prior handoff, move sp6C/sp68/sp64/sp60 declarations so they sit at 0x6C..0x60 above the sp40 array.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815819.523081,
+  "score_before": 308,
+  "score_after": 308
+ },
+ {
+  "function": "func_802D6698",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without a compile. Not attempted. Start from the saved best (397 at rev 70fde13838d1d8753bd9 per the earlier handoff, not the draft). Remaining diff: scalar spill slots sit at 0x90/0x8C/0x88/0x84 in ours vs target 0x6C/0x68/0x64/0x60; frame should be 0xB8. Next step: declare sp6C/sp68/sp64/sp60 after the nested sp40[6] array.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844594.294664,
+  "score_before": 308,
+  "score_after": 308
+ },
+ {
+  "function": "func_802D6698",
+  "text": "Clean C (no m2c macros) reaches 319 at rev 747fc58882b4a7cf9b3e (saved best 308 is a different, older rev). Fixed compile errors: temp_v0 must be u8* (not void*) for the +0x60 offset; sp70[8] must be declared (dropped it made frame 0x98 instead of 0xB8). Remaining diff is purely stack layout: target has sp40[6] at 0x40, sp3C ~0x3C, sp60/64/68/6C scalars at 0x60..0x6C, sp70 array, spB4 at 0xB4 (frame 0xB8); ours puts sp40 at 0x7C and sp6C at 0x78, spB4 at 0x94. Declaring sp40 first (rev 294b0bd) made it worse (320). Next step: try declaration orders that put the 4 scalars (sp60,sp64,sp68,sp6C) just above sp40 and spB4 last, e.g. sp40 after sp6C..sp60 but before sp70; or try_local_repairs(stack_padding, spill_normalization) on 747fc58. Register diffs (lw v1/v0 swap at 0xDC/0x1A0) remain after stack is fixed.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796856118.382813,
+  "score_before": 308,
+  "score_after": 308,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7171de5744e55395797f8f7065cb8b16864286796aa662b6bda272a9c7ffc20"
+ },
+ {
+  "function": "func_802D6698",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context nearly exhausted, nothing compiled. Best known: clean C at 319 (rev 747fc58882b4a7cf9b3e, found by an earlier agent) and a 397 revision 70fde13838d1d8753bd9; the saved best is 308 at an older revision. Remaining diff is stack layout only: target scalar spills sit at 0x60..0x6C, sp40[6] at 0x40, and spB4 at 0xB4, with frame 0xB8; ours puts the scalars at 0x84..0x90. Next step: start from the 319 clean C and fix the frame by declaring sp70[8] before the scalars sp60/sp64/sp68/sp6C, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797010374.241667,
+  "score_before": 308,
+  "score_after": 308
+ },
+ {
+  "function": "func_802D6698",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; context budget is nearly used. Saved best rev 8ad1a033ea0ca93d6210 is the raw m2c draft (historical 308, not reverified). Prior agents' clean C reached 319 at rev 747fc58882b4a7cf9b3e, and that rev is the better starting point. Remaining diff is stack layout only: target has sp40[6] at 0x40, sp3C at 0x3C, scalars sp60/64/68/6C at 0x60..0x6C, sp70[8] array, spB4 at 0xB4 (frame 0xB8). Next step: start from rev 747fc58882b4a7cf9b3e, compile once, and adjust declaration order of sp40 relative to sp60..sp6C and sp70 to move the scalars to 0x60..0x6C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025944.006569,
+  "score_before": 308,
+  "score_after": 308
+ },
+ {
+  "function": "func_802D6698",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: I did not compile a variant. Current candidate 8ad1a033ea0ca93d6210 is the raw m2c draft (308). Previous notes say the clean C at rev 747fc58882b4a7cf9b3e scored 319 and 70fde13838d1d8753bd9 scored 397; remaining diff is stack layout only (sp40[6] at 0x40, sp3C at 0x3C, scalar spills at 0x60..0x6C). Next step: fetch rev 747fc58882b4a7cf9b3e via get_candidate(base=saved_best or last_compiling), then try declaration-order changes of sp40/sp3C vs scalar spill locals to move the stack offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028671.974263,
+  "score_before": 308,
+  "score_after": 308
+ },
+ {
+  "function": "func_802D6698",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget nearly used). Start from rev 747fc58882b4a7cf9b3e (historical 319), not the raw m2c draft at 8ad1a033ea0ca93d6210 (308). Remaining diff is stack layout only: target has sp40[6] at 0x40, sp3C at 0x3C, scalar spills at 0x60..0x6C. Next step: fix the frame layout first (declare sp40 as f32[6] before the scalar spills, check the sp3C slot), then compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039601.419529,
+  "score_before": 308,
+  "score_after": 308
+ },
+ {
+  "function": "func_802D6698",
+  "text": "Not matched. Best measured this session: 308 is still saved_best (raw m2c draft 8ad1a033ea0ca93d6210 and rev 747fc58882b4a7cf9b3e at 319). My clean rewrite (typed s32/void*, direct *(T*)(arg0+off) accesses, sp40[6] local, no sp70) scored 417 at rev 4e56f0247b2913e6d210. Adding the unused draft local `f32 sp70[8];` after spB4 (rev f6c8acf6b78df3e78fc0) scored 409. Moving sp40 to the top of the declarations (rev f8bcd92e5320c115d424) scored 410 and moved sp40 up to ~0xB0, so the frame layout is order-sensitive. Target frame is 0xB8: sp40[6] at 0x40 (sp40[4]=0x50, [3]=0x4c, [2]=0x48), sp3C at 0x3C, sp6C at 0x6C, spB4 at 0xB4, sp60-68 scalars at 0x60-0x68. Next step: keep the 4e56 structure and search declaration orders so sp40 lands at 0x40 (the lowest slot, probably declared last among the stack locals), with spB4 as the highest local at 0xB4 and the 0x20-byte sp70 region ending below 0xB4 or absent; try 0x20-byte placeholder arrays in other positions rather than sp70 after spB4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040607.502579,
+  "score_before": 308,
+  "score_after": 308,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7171de5744e55395797f8f7065cb8b16864286796aa662b6bda272a9c7ffc20"
+ },
+ {
+  "function": "func_802D6698",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: the session's effort budget is nearly spent. Nothing was compiled on this claim. Start from the handoff: saved best 308 (rev 747fc58882b4a7cf9b3e, historical 319). The remaining diff is stack layout: the target has sp40[6] at 0x40 and sp3C at 0x3C, with scalar spills at 0x60..0x6C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042625.661623,
+  "score_before": 308,
+  "score_after": 308
+ },
+ {
+  "function": "func_802D6698",
+  "text": "Releasing without further compiles: this session's effort budget is spent, and the remaining work is a stack-layout search (frame 0xb8 with sp40[6] at 0x40, sp6C temp at 0x6c, spills at 0xbc/0xc0) that I did not finish. Saved best 302 unchanged. Rev 76ff4b05333be637e6ea (score 1398) is the hand rewrite with frame 0xb0. Next step: start from saved best 302, add a 0xb8 frame by padding the locals, then fix spill offsets before touching arithmetic.",
+  "by": "claude-haiku-61",
+  "created_at": 1797278654.282952,
+  "score_before": 302,
+  "score_after": 302,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7171de5744e55395797f8f7065cb8b16864286796aa662b6bda272a9c7ffc20"
+ },
+ {
+  "function": "func_802D6698",
+  "text": "Not matched. Saved best stays 302 (rev 778878b21b2bb1f30043). This session: one rewrite with explicit *(type*)(arg0+off) accesses and a flat f32 sp40[6]/sp68/sp64/sp60 layout (rev a9fc7430223ebce6d5f8) failed to build: the indirect call through temp_v0+0x64 with `*(s16*)(temp_v0+0x60) + temp_v1` is an invalid pointer add (void* + s16 result); cast temp_v1 to u8* and index it, or use a typed function pointer table. Nothing about the match was tested. Next step: fix that call expression, compile, then work the stack layout (frame 0xB8, sp40[6] at 0x40, sp6C at 0x6c, spills at 0xbc/0xc0) before the float ops.\nflat-declared rewrite with explicit pointer offsets (failed to compile on the indirect call)\ncompile error; no score",
+  "by": "claude-haiku-61",
+  "created_at": 1797360111.863811,
+  "score_before": 302,
+  "score_after": 302
+ },
+ {
+  "function": "func_802D6698",
+  "text": "Not matched. Best now 317 (rev eca776e8d0cd26e82944), saved best still 302 (rev 778878b21b2bb1f30043). Adding `s32 pad20[8];` before sp6C moved the score 325 -> 317 and the frame toward 0xb8. Remaining diff: target has sp40 at 0x40 (sp40[4] stored at 0x50) and sp6C at 0x6c; candidate has sp40 near 0x68 and sp6C at 0x90. Next step: reorder locals so sp40[6] lands at 0x40 and sp6C at 0x6c (try declaring sp40 before the scalars, padding the front instead of the back).",
+  "by": "claude-haiku-61",
+  "created_at": 1797384758.840331,
+  "score_before": 302,
+  "score_after": 302,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7171de5744e55395797f8f7065cb8b16864286796aa662b6bda272a9c7ffc20"
+ },
+ {
+  "function": "func_802D6698",
+  "text": "Not matched. Saved best stays 302 (rev 778878b21b2bb1f30043). Clean rewrite from the target asm (rev 737159e52b926e15b6cc, score 470) gets the arithmetic, clamps, indirect call through *(*(arg0+0xDC)+0x1A0) and the final stores right; the diff is almost entirely stack layout. Frame is 0x90 vs target 0xb8, and the f32 block sp40 lands at 0x70 instead of 0x40. Attempts that did not help: `s32 pad70[8]` after spB4 (frame 0x90 -> 0xb0, sp40 unmoved, score 470); moving `f32 sp40[6]` to the top of the locals (rev 441349a496926a3d22d0) is a redeclaration error when the later declaration is left in place, and with the later one removed the layout is back to the same 470. Local declaration order alone does not move sp40 to 0x40. Next step: the target's layout looks like sp40[6] at 0x40..0x54 with sp3C at 0x3c, which suggests the local block is the low part of the frame; try a struct wrapping {void *sp3C; f32 sp40[6];} as one local, or a s32 pad at the bottom (declared before sp40) of 0x40 bytes so sp40 goes above it, then add 2 words to reach 0xb8.",
+  "by": "claude-haiku-61",
+  "created_at": 1797401604.522304,
+  "score_before": 302,
+  "score_after": 302,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7171de5744e55395797f8f7065cb8b16864286796aa662b6bda272a9c7ffc20"
  }
 ]
