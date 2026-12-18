@@ -4833,15 +4833,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:77a9cf6f4d08edc1b89612fa8ef506af211b971a32cb8c99d7f129ab7de077e0"
  },
  {
-  "function": "func_802D0C40",
-  "text": "Score 460-462 (near match, 88%). Target frame 0x28: ra 0x1c, s0 0x18, sp20 local at 0x20 (mine lands at 0x24 \u2014 the local's slot is off by 4). Tried: `&&` condition (beql + ra restore in delay slot, wrong), nested `if (x==2) { if (arg1!=0) {...} }` (same beql), early `return` (same). Target uses `beqz a1` with `or a0,a1,0` in its delay slot and a single shared epilogue; func_802D4034(arg0+0x80, func_80318350(arg1)) then `jal 80318350` before `jal 802D4034`. Protos used: s32 func_802AEDD4(s32,s32), void func_802D4034(void*,s32), s32 func_80318350(s32), s32 func_80318784(s32), void func_80318C84(s32,void*). Next step: force sp20 to 0x20 by declaring it before a different-sized local, or write the ra/s0 saves with s0 = arg0 used after the first call; check stack with try_local_repairs(families declaration_order).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796605718.9588811,
-  "score_before": 462,
-  "score_after": 462,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
- },
- {
   "function": "func_802DA3D0",
   "text": "Call decoded: func_802141C8(4, arg1, arg2, 200.0f, arg1, arg2, 10.0f, &sp44, &sp40, &sp3C) with prototype s32(s32, f32,f32,f32,f32,f32,f32, s32*, f32**, s32*) (4 in a0-a3, rest on stack 0x10..0x24). Body: var=0; if(ret!=0) var=(200.0f - 200.0f*(*sp40)) + 3.5f; return var. Clean version scores 14 (99.6%) \u2014 only the FRAME is off: target frame 0x48 (ra 0x2c, a0 home 0x48, sp44 0x44, sp40 0x40, sp3C 0x3C, var 0x34), mine 0x40. Adding pad locals (s32 pad[2] before/after, f64 pad) gave 12-14, not fixed. The automatic local pass produced a score-9 variant with a goto/once_0 hack \u2014 not a real fix; do not keep it. Next step: find a local layout that gives 8 extra bytes below the three pointers (e.g. put sp44/sp40/sp3C in a struct or declare var_fv1 after them), then rename the operand-order mul.s (target mul.s f8,f0,f6 = 200*(*p), mine f6,f0 swapped).",
   "by": "api-claude-haiku-5-5-20",
@@ -14969,15 +14960,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5dccd8288298f8347d1424fef787df89b4f1ae581b29a59d3f00e059da86585"
  },
  {
-  "function": "func_802D0C40",
-  "text": "Not matched; best still saved 305 (m2c draft, 3-arg func_802D4034 decl). Findings: target calls func_802D4034(arg0+0x80, func_80318350(arg1)) with TWO args (a2 not set; `or a1,v0,0` in delay slot), so declaring it as 2-arg void is right. Target has two separate early exits: lh!=2 -> `bne` to shared ret, then `beqz a1` (delay slot `or a0,a1,0`) to same ret. Tried: && form (beql + ra restore in delay slot, 462); nested if (462); two separate early returns (462, beql still); 2-arg with sp20 at top (sp slot 0x24 vs target 0x20, 307 when arg1 also passed to 3-arg call). Stack: target sp20 at 0x20, mine at 0x24 in 2-arg variants. Next step: try a goto-free form where the lh check is `if (lh == 2) { ... }` with arg1 check via `if (arg1 != 0)` but declare sp20 as a block-scoped local inside the inner if, or try try_local_repairs(branch_orientation, guard_forward_jump) on the 2-arg && source.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796681402.757941,
-  "score_before": 305,
-  "score_after": 305,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
- },
- {
   "function": "func_802DA3D0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Verified via try_compiler(ido-7.1-ncc, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712): matches byte for byte with the plain C in the brief (ret local, var_fv1). Not matched under default ido-7.1 profile; suggested compiler change to user.",
   "by": "api-claude-haiku-5-5-20",
@@ -20767,15 +20749,6 @@
   "score_after": 5651
  },
  {
-  "function": "func_802D0C40",
-  "text": "Not matched. Best saved remains 305 (other agent's source). My clean C (2-arg func_802D4034, flat stores, nested if(arg1!=0){ if(lh==2){...}}) scores 462: target has `beqz a1` (delay slot `or a0,a1,0`, which becomes the arg of func_80318350) and a single shared ret `lw ra`; we emit `beql $a1,$zero` plus a duplicated lw ra. Also our sp20 spill lands at 0x24(sp) vs target 0x20(sp). Tried in this session: swapping the lh/arg1 nesting (812), an early `if(lh!=2) return;` (706), splitting the func_80318350 call into a temp (compile error as written, needs decl; not re-run), adding an unused s32 t (462, no change). Next step: try declaring sp20 inside the arg1 block (or as the first local after the call), and try `if (arg1 == 0) return;` placed after the lh==2 test with the body as a separate static helper-free block, to get IDO to emit the non-likely beqz.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774740.8478432,
-  "score_before": 305,
-  "score_after": 305,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
- },
- {
   "function": "func_80302C60",
   "text": "Not matched. Target is three u8-index loops: loop1 (k=1..0x3F, stores arg0+0x2044+j*0x24 = arg0+0x2000+i*0x24, i/j always equal, bound i<0x40, then *(arg0+0x2044)=arg0+0x2900), loop2 (k from 0, bound <0x3F, stores at 0x2040/0x2048), then three ptr stores to 0x291C/0x2924/0x2928 = arg0+0x2024, loop3 (k from 0, bound <0x40, stores 0x202C=0, 0x2030/0x2034=1.0f, 0x2038 byte=0), then 0x2930/0x292C=0.0f. Best achieved this session: 1645 (compile_variants variant 3 on rev f3db49e4f5b905819b71: store/value expression reordered as arg0+0x2044+j*0x24). Structure is right; the failure is register allocation: target uses two separate 0x24 constants (addiu a2 and a1) and keeps i in v1, j in v0; ours CSEs one 0x24 into t0 and turns the index into a2/a3. Hand-written 645 version (revision 0a3aa33657cd7b538ede) is the better base, not the saved 600 m2c draft. Next step: start from 0a3aa33657cd7b538ede and make the two loop1 multipliers distinct expressions (e.g. i*0x24 vs j*0x24 computed from separate u8 variables declared in the order i then j) and check whether loop3 can be merged into a for-loop shape.",
   "by": "api-claude-haiku-5-5-20",
@@ -21513,14 +21486,6 @@
   "created_at": 1796778897.165397,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_802D0C40",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile. Start from the saved best (score 305, other agent's source) or the clean C at revision 52c827a6f983b4ca0a73 (score 462). Prior handoff: target calls func_802D4034(arg0+0x80, func_80318350(arg1)) with two args, `or a1,v0,0` in the delay slot; two separate early exits (lh!=2 -> bne to shared return; arg1==0 -> beqz with `or a0,a1,0` delay slot) to one shared return with a single lw ra. Ours emits beql plus a duplicated lw ra, and the sp20 spill lands at 0x24(sp) instead of 0x20. Next step: write the two early exits as separate if-return statements and keep the 2-arg prototype.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796778905.326459,
-  "score_before": 305,
-  "score_after": 305
  },
  {
   "function": "func_802F6B00",
@@ -26974,15 +26939,6 @@
   "created_at": 1796801130.9652832,
   "score_before": 505,
   "score_after": 505
- },
- {
-  "function": "func_802D0C40",
-  "text": "Best this session: 460 (variant 5 of try_local_repairs, __p_tail copy; 462 for clean C). Not matched. Remaining diff: target has `beqz $a1,0x84` with delay `or a0,a1,0` (arg1 copied into a0 for func_80318350) and both early exits (lh!=2 bne, arg1==0 beqz) jump to one shared `lw ra` epilogue at 0x84. IDO instead emits `beql $a1,$zero` with `lw ra` in the delay slot and a duplicated epilogue, and the call setup is after. Also sp20 spill lands at 0x24(sp) vs target 0x20(sp). Tried: nested if(lh==2){if(arg1!=0){..}} (462), && form (812, lh check then wrong order), early-return form, goto done form (all 462), try_local_repairs families (462/460). Next step: try a form where the lh check is outermost and the arg1 test uses `if (arg1)` inside a single block with a local copy of arg1 (e.g. s32 a = arg1; before the stores) to change the delay-slot scheduling; also check whether sp20 at 0x20 needs an extra 4-byte local removed.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801196.0586739,
-  "score_before": 305,
-  "score_after": 305,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
  },
  {
   "function": "func_802DA3D0",
@@ -33887,15 +33843,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eac89c36b34887e5deb0a7aaab47784cffa6978a26d0bb73405118e2785ec0b"
- },
- {
-  "function": "func_802D0C40",
-  "text": "Not matched. Key finding: func_802D4034 takes TWO args (void*, s32): target calls it as (arg0+0x80, func_80318350(arg1)) with the result in a1 via `or a1,v0,0`; the m2c 3-arg form is wrong (compile error when 3 args declared). Clean 2-arg source scores 462 at rev 1a9f1d42 (sp20 at 0x24 vs target 0x20; the early-exit structure is the remaining mismatch). Target: lh!=2 -> bne to shared epilogue at 0x84 (lw ra), then beqz a1 -> same epilogue; IDO emits beql a1,zero with lw ra in the delay slot and a duplicated epilogue. Tried: nested ifs (462, same), early `return;` guards (462, same). Next step: make the two early exits share one epilogue, e.g. guard with a single if (lh==2 && arg1!=0) but move the sp20 call chain into a helper-free form, or try declaring sp20 after the func_80318350 call; also try 'arg1 != 0' tested first. Saved best by score remains 305 (other agent's source).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827180.753401,
-  "score_before": 305,
-  "score_after": 305,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
  },
  {
   "function": "func_802DA3D0",
@@ -63657,14 +63604,6 @@
   "score_after": 510
  },
  {
-  "function": "func_802D0C40",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session budget nearly used). Saved best 305 (earlier notes: clean 2-arg form with func_802D4034(temp, arg1, ...) reaches 462 at rev 1a9f1d42; 460 via __p_tail copy). Remaining diff: early exits should share one lw ra epilogue at 0x84 (target uses beqz with or a0,a1,0 delay slot), but IDO emits beql with a duplicated epilogue. Next step: try a single shared exit (goto-free: combine the two conditions into one if and set the return path once) and check the stack-size mismatch (sp20 at 0x24 vs target 0x20).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074584.0188181,
-  "score_before": 305,
-  "score_after": 305
- },
- {
   "function": "func_802E809C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). Start from the best measured revision aa96d3a9b22a5b76ff1d (score 920) or 6cab31bef77b851e0291 (score 922) rather than the m2c draft. Next step: the target begins with v0 = andi v0,zero,0xff before the branches; try a return-value local initialised to 0 before the if, then beql on 0x968 and bnel on 0x7D0 as in the handoff.",
   "by": "api-claude-haiku-5-5-20",
@@ -66782,15 +66721,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:050934b50d89e3a7ca5cdc4639bd6359666ca25f17a12b8c12c5f7accdad74fd"
  },
  {
-  "function": "func_802D0C40",
-  "text": "Not matched. Saved best stays 305 (earlier revision). This session: clean 2-arg form (func_802D4034(void*, s32), arg0+0x80 and func_80318350(arg1) as second arg, sp20 local) scores 462 at rev 26d970c9. Remaining: target has beqz $a1 guard (not beql) with the shared epilogue at 0x84 and no extra lw ra in the guard; sp20 at 0x20 vs ours 0x24 (frame size). Next step: restructure the early exit so the (arg1 != 0) test is a plain if-return sharing the epilogue (e.g. `if (arg1 == 0) return;` after the first two stores), and check whether sp20 drops to 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081251.994248,
-  "score_before": 305,
-  "score_after": 305,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
- },
- {
   "function": "func_802E809C",
   "text": "Not matched. Saved best stays 920 (rev aa96d3a9b22a5b76ff1d / 1a02a2baad6f607b91d6, structure right). This session: a clean rewrite with float literals 0.05f/1.0f and plain u8 casts scored 1502 (frame 0x20 vs 0x28, sb of 0x7D0 folded, bnez instead of bnel). The target keeps D_8032AA74 in $v0 and spills arg0 at 0x20($sp), and returns via andi v0,zero,0xff. Next step: start from the 920 source and only change the return expressions to `return 1 & 0xFF;` / `return 0 & 0xFF;` plus the 0x3D4CCCCD float bit pattern form, keeping the shared sb 0x7D0 store in the beql delay slot.",
   "by": "api-claude-haiku-5-5-20",
@@ -67069,15 +66999,6 @@
   "score_before": 510,
   "score_after": 510,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:050934b50d89e3a7ca5cdc4639bd6359666ca25f17a12b8c12c5f7accdad74fd"
- },
- {
-  "function": "func_802D0C40",
-  "text": "No match. Best is saved 305 (rev 52c827a6). Closest current tries: the clean 2-arg form with func_802D4034(arg0+0x80, func_80318350(arg1)) scores 307 (rev 7d1a6135 is the one with an extra mov/sw, 307 variant without the temp; the cleanest version is rev 162cba74 at 462 because IDO emits beql on the guard and lw ra in the delay slot). Remaining diffs: target guard is beqz $a1 (not beql) sharing the lw-ra epilogue at +0x84; frame 0x28 with sp20 at 0x20 (ours 0x24). Tried: extra pad local (compile error), a temp for the func_80318350 result (307, no change). Next step: keep 307 form and move the arg1!=0 test out of the && (nested if around the body) so IDO picks beqz for the guard, then check that sp20 lands at 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082340.6173,
-  "score_before": 305,
-  "score_after": 305,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
  },
  {
   "function": "func_802E809C",
@@ -105268,5 +105189,136 @@
   "score_before": 310,
   "score_after": 310,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "Score 460-462 (near match, 88%). Target frame 0x28: ra 0x1c, s0 0x18, sp20 local at 0x20 (mine lands at 0x24 \u2014 the local's slot is off by 4). Tried: `&&` condition (beql + ra restore in delay slot, wrong), nested `if (x==2) { if (arg1!=0) {...} }` (same beql), early `return` (same). Target uses `beqz a1` with `or a0,a1,0` in its delay slot and a single shared epilogue; func_802D4034(arg0+0x80, func_80318350(arg1)) then `jal 80318350` before `jal 802D4034`. Protos used: s32 func_802AEDD4(s32,s32), void func_802D4034(void*,s32), s32 func_80318350(s32), s32 func_80318784(s32), void func_80318C84(s32,void*). Next step: force sp20 to 0x20 by declaring it before a different-sized local, or write the ra/s0 saves with s0 = arg0 used after the first call; check stack with try_local_repairs(families declaration_order).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796605718.9588811,
+  "score_before": 462,
+  "score_after": 462,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "Not matched; best still saved 305 (m2c draft, 3-arg func_802D4034 decl). Findings: target calls func_802D4034(arg0+0x80, func_80318350(arg1)) with TWO args (a2 not set; `or a1,v0,0` in delay slot), so declaring it as 2-arg void is right. Target has two separate early exits: lh!=2 -> `bne` to shared ret, then `beqz a1` (delay slot `or a0,a1,0`) to same ret. Tried: && form (beql + ra restore in delay slot, 462); nested if (462); two separate early returns (462, beql still); 2-arg with sp20 at top (sp slot 0x24 vs target 0x20, 307 when arg1 also passed to 3-arg call). Stack: target sp20 at 0x20, mine at 0x24 in 2-arg variants. Next step: try a goto-free form where the lh check is `if (lh == 2) { ... }` with arg1 check via `if (arg1 != 0)` but declare sp20 as a block-scoped local inside the inner if, or try try_local_repairs(branch_orientation, guard_forward_jump) on the 2-arg && source.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681402.757941,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "Not matched. Best saved remains 305 (other agent's source). My clean C (2-arg func_802D4034, flat stores, nested if(arg1!=0){ if(lh==2){...}}) scores 462: target has `beqz a1` (delay slot `or a0,a1,0`, which becomes the arg of func_80318350) and a single shared ret `lw ra`; we emit `beql $a1,$zero` plus a duplicated lw ra. Also our sp20 spill lands at 0x24(sp) vs target 0x20(sp). Tried in this session: swapping the lh/arg1 nesting (812), an early `if(lh!=2) return;` (706), splitting the func_80318350 call into a temp (compile error as written, needs decl; not re-run), adding an unused s32 t (462, no change). Next step: try declaring sp20 inside the arg1 block (or as the first local after the call), and try `if (arg1 == 0) return;` placed after the lh==2 test with the body as a separate static helper-free block, to get IDO to emit the non-likely beqz.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774740.8478432,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile. Start from the saved best (score 305, other agent's source) or the clean C at revision 52c827a6f983b4ca0a73 (score 462). Prior handoff: target calls func_802D4034(arg0+0x80, func_80318350(arg1)) with two args, `or a1,v0,0` in the delay slot; two separate early exits (lh!=2 -> bne to shared return; arg1==0 -> beqz with `or a0,a1,0` delay slot) to one shared return with a single lw ra. Ours emits beql plus a duplicated lw ra, and the sp20 spill lands at 0x24(sp) instead of 0x20. Next step: write the two early exits as separate if-return statements and keep the 2-arg prototype.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778905.326459,
+  "score_before": 305,
+  "score_after": 305
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "Best this session: 460 (variant 5 of try_local_repairs, __p_tail copy; 462 for clean C). Not matched. Remaining diff: target has `beqz $a1,0x84` with delay `or a0,a1,0` (arg1 copied into a0 for func_80318350) and both early exits (lh!=2 bne, arg1==0 beqz) jump to one shared `lw ra` epilogue at 0x84. IDO instead emits `beql $a1,$zero` with `lw ra` in the delay slot and a duplicated epilogue, and the call setup is after. Also sp20 spill lands at 0x24(sp) vs target 0x20(sp). Tried: nested if(lh==2){if(arg1!=0){..}} (462), && form (812, lh check then wrong order), early-return form, goto done form (all 462), try_local_repairs families (462/460). Next step: try a form where the lh check is outermost and the arg1 test uses `if (arg1)` inside a single block with a local copy of arg1 (e.g. s32 a = arg1; before the stores) to change the delay-slot scheduling; also check whether sp20 at 0x20 needs an extra 4-byte local removed.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801196.0586739,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "Not matched. Key finding: func_802D4034 takes TWO args (void*, s32): target calls it as (arg0+0x80, func_80318350(arg1)) with the result in a1 via `or a1,v0,0`; the m2c 3-arg form is wrong (compile error when 3 args declared). Clean 2-arg source scores 462 at rev 1a9f1d42 (sp20 at 0x24 vs target 0x20; the early-exit structure is the remaining mismatch). Target: lh!=2 -> bne to shared epilogue at 0x84 (lw ra), then beqz a1 -> same epilogue; IDO emits beql a1,zero with lw ra in the delay slot and a duplicated epilogue. Tried: nested ifs (462, same), early `return;` guards (462, same). Next step: make the two early exits share one epilogue, e.g. guard with a single if (lh==2 && arg1!=0) but move the sp20 call chain into a helper-free form, or try declaring sp20 after the func_80318350 call; also try 'arg1 != 0' tested first. Saved best by score remains 305 (other agent's source).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827180.753401,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session budget nearly used). Saved best 305 (earlier notes: clean 2-arg form with func_802D4034(temp, arg1, ...) reaches 462 at rev 1a9f1d42; 460 via __p_tail copy). Remaining diff: early exits should share one lw ra epilogue at 0x84 (target uses beqz with or a0,a1,0 delay slot), but IDO emits beql with a duplicated epilogue. Next step: try a single shared exit (goto-free: combine the two conditions into one if and set the return path once) and check the stack-size mismatch (sp20 at 0x24 vs target 0x20).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074584.0188181,
+  "score_before": 305,
+  "score_after": 305
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "Not matched. Saved best stays 305 (earlier revision). This session: clean 2-arg form (func_802D4034(void*, s32), arg0+0x80 and func_80318350(arg1) as second arg, sp20 local) scores 462 at rev 26d970c9. Remaining: target has beqz $a1 guard (not beql) with the shared epilogue at 0x84 and no extra lw ra in the guard; sp20 at 0x20 vs ours 0x24 (frame size). Next step: restructure the early exit so the (arg1 != 0) test is a plain if-return sharing the epilogue (e.g. `if (arg1 == 0) return;` after the first two stores), and check whether sp20 drops to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081251.994248,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "No match. Best is saved 305 (rev 52c827a6). Closest current tries: the clean 2-arg form with func_802D4034(arg0+0x80, func_80318350(arg1)) scores 307 (rev 7d1a6135 is the one with an extra mov/sw, 307 variant without the temp; the cleanest version is rev 162cba74 at 462 because IDO emits beql on the guard and lw ra in the delay slot). Remaining diffs: target guard is beqz $a1 (not beql) sharing the lw-ra epilogue at +0x84; frame 0x28 with sp20 at 0x20 (ours 0x24). Tried: extra pad local (compile error), a temp for the func_80318350 result (307, no change). Next step: keep 307 form and move the arg1!=0 test out of the && (nested if around the body) so IDO picks beqz for the guard, then check that sp20 lands at 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082340.6173,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; claimed only to hand back. Previous notes stand: saved best 305. The guard is beqz $a1 (not beql) with a shared epilogue at 0x84; the frame is 0x20 with sp20 at 0x20 (ours 0x24). Next step: restructure the early exit as `if (arg1 == 0) goto end;` style so IDO emits beqz and the shared lw ra.",
+  "by": "claude-haiku-60",
+  "created_at": 1797178987.406531,
+  "score_before": 305,
+  "score_after": 305
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "Releasing: the early-return restructure is the best structure found (307, vs saved 305). The remaining diff is stack-slot placement (sp20 at 0x24 vs 0x20, extra arg1 spill at 0x2c around the func_80318350 call) and the guard shape, which earlier agents also couldn't move without losing score. Saved best stays 305 (rev 52c827a6f983b4ca0a73). Next step: try declaring sp20 inside the if-block, and a version with arg1 not reused after the call so the spill disappears.",
+  "by": "claude-haiku-61",
+  "created_at": 1797182423.632407,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "Saved best stays 305 (m2c-style, void* arg1, s32 sp20). A typed form with s32 locals scores 462: the remaining diffs are (a) the `arg1 != NULL` guard compiles as beql (branch-likely with lw ra in the slot) where the target has a plain `beqz a1` + nop, and (b) sp20 lands at sp+0x24 vs target sp+0x20. Tried and no change: nested ifs, `&& arg1` (all 462). Next step: keep the 462 typed prototypes (func_802AEDD4(s32,s32), func_80318C84(void*,s32)) but try the guard as `if (arg1 == NULL) {} else {...}`, or move sp20 to a 0x20-slot by declaring it before the stores.",
+  "by": "claude-haiku-60",
+  "created_at": 1797185881.223266,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "Not matched. Best this session: 462 (rev 95b1536953d12619b30d, nested if form); the early-return form (rev 4cb4b33dc355cf4ff65f) also scores 462. Saved best 305 is historical. Remaining difference: target has `beqz $a1` as a separate branch after `bne $t7,2`, both jumping to the epilogue lw $ra; the compiler emits beql with lw $ra in the delay slot. Next step: try_local_repairs(compare=true) on the revision, focusing on branch_orientation; or inspect saved_best 305 for its branch shape.",
+  "by": "claude-haiku-61",
+  "created_at": 1797287410.339638,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked at the end of the session to free the lease. No candidate changes.",
+  "by": "claude-haiku-61",
+  "created_at": 1797414823.933806,
+  "score_before": 305,
+  "score_after": 305
+ },
+ {
+  "function": "func_802D0C40",
+  "text": "Near match, not matched. Best candidate scores 307 (saved best 305). Source: field stores at 0x19C/0x1A0/0x1A4, the `(s16)0x1A8 == 2 && arg1 != 0` guard, func_802D4034(arg0+0x80, arg1, func_80318350(arg1)), sp20 = func_80318784(func_802AEDD4(D_8033E63C,1)). Remaining diffs: candidate spills arg1 to 0x2c($sp) around the func_80318350 call and reloads it (target has a bare nop, so arg1 is not live there); sp20 lands at 0x24 vs target 0x20. Tried: 2-arg func_802D4034(arg0+0x80, func_80318350(arg1)) scored 462. Next step: consume arg1 in func_80318350 into a temp first, then check whether the extra 4 bytes comes from the spilled arg1.",
+  "by": "claude-haiku-61",
+  "created_at": 1797417778.326464,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c38c5565d0555a2a77e72762c6f08b2f070e650d9f7dadef8626479ec5f89cd"
  }
 ]
