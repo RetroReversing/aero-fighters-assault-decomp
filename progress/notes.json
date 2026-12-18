@@ -5816,14 +5816,6 @@
   "score_after": 8267
  },
  {
-  "function": "func_80201388",
-  "text": "Profile probe: this saved C scores 562 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 657 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473809.0644321,
-  "score_before": 657,
-  "score_after": 562
- },
- {
   "function": "func_802FA368",
   "text": "Profile probe: this saved C scores 450 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6800,15 +6792,6 @@
   "score_before": 1219,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba3ca9ab6ca3553b4931d09b010f3cdab107db49f622c9d5f8fc46d73ca0ba1e"
- },
- {
-  "function": "func_80201388",
-  "text": "Best 289 (revision 66284c33cd947562ae7e). Source: `u8 i; s32 pad;` locals, loop `do { if (*(u8*)((u8*)D_80256DE4 + i*0xB4 + 0xAC) == 0) { func_802011D0(D_80251CA8, i, i*0xB4); *(u8*)(...+0xAC)=1; return i; } i++; } while ((s32)i < (s32)D_80280BFA);` inside `if (D_80280BFA > 0)`, tail `func_80231C58(i, D_80251CC0, &D_80280BFA); return 0xFF;`. Remaining: frame is 0x30 vs target 0x28 (target spills i at 0x27 and off at 0x18; mine at 0x2f and 0x1c), so the locals region is 8 bytes too big; plus the target computes multu with v1,a1 (0xB4 in a1) and reuses t1 for andi. Tried without effect: separate `s32 count`/`s32 off` locals (worse, 351), `s32 i`, `(u8)i` cast in the call, prototypes `void func_802011D0(s32, ...)` and typed func_80231C58, extra `u8 *pad` local, try_local_repairs stack families. Next step: find which 4-byte local shrinks the frame by 8 (try removing `pad` entirely and declaring `i` after a `u8 *` temp holding `(u8*)D_80256DE4`), or let the target's emitter pointer load (lw a0 at top, before the loop) guide a `s32 *emit = D_80256DE4;` local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796613804.190211,
-  "score_before": 1452,
-  "score_after": 289,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
  },
  {
   "function": "func_80228758",
@@ -16299,15 +16282,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
  },
  {
-  "function": "func_80201388",
-  "text": "Best 189 (rev 29583c12f0614307877c, unchanged). Local repairs tried (6 trials): s8 i (396/689), s32 pad reorder (189 equal), explicit loop backedge goto form (589), s32 store width (589), temp hoist (396), dropping third arg to func_80231C58 (689). None improved. Remaining mismatch: target frame 0x28 with ra at 0x14, mine 0x30, so the local/spill layout is wrong (the extra 8 bytes come from the pad local and the call-arity/arg homes). Next step: try removing `s32 pad;` and keeping `u8 i` only, then check whether the a0 spill slot moves to 0x28; or compile with the tail call func_80231C58 arguments in the other order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796688996.674426,
-  "score_before": 189,
-  "score_after": 189,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
- },
- {
   "function": "func_80228758",
   "text": "Best 430 at rev e4195fe39cc3b74e5699: clean loop form `count = D_80280BFE; if ((s32)count > 0) do { rec = D_80275A44 + (i<<5); if (rec[1]==0) {...; func_80228894(i); D_80275A30++; return i;} i++; } while (i < (s32)count); func_80231C58(i, D_80253D60, &D_80280BFE); return 0xFFFF;`, with D_80275A44 declared as u8*. Remaining diff: the compiler CSEs the &D_80280BFE address with the first load (lui a2 + lhu (a2)), while target does lui v1 / lhu %lo(D_80280BFE)(v1) and rebuilds lui a2/addiu a2 only before the call. Loop compare is slt a0,v1 with v1 = count (good). Tried: (u16*) cast on the call arg (430), extra dummy statements (432 worse). Next step: find a source form where the call's address argument is not hoisted with the count load (e.g. pass a separately-declared pointer, or move the count load so the address is materialized after the loop).",
   "by": "api-claude-haiku-5-5-20",
@@ -19259,14 +19233,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
  },
  {
-  "function": "func_80201388",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of this session (low remaining effort budget). Carry-over: best 189 at rev 29583c12f0614307877c. Remaining mismatch is stack frame 0x30 vs target 0x28 (ra at 0x14); the spill layout is wrong. Next step: try removing the pad local and using a single u8 loop index with the func_80231C58 tail, then compare frame size in last_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697671.585721,
-  "score_before": 189,
-  "score_after": 189
- },
- {
   "function": "func_80225424",
   "text": "No improvement this session. Saved best 350 (rev e1a431b001fbe1145ccc) remains. Tried case 1 as `*((u8 *) arg0) = (u8) temp_v1;` (rev 55edf70497dab36bf648): 440, worse, branch targets still differ (target beq a2,1 -> 0x70, ours 0x80). Next step: from the saved best, restructure the switch so the beq chain order matches the target (case 1 block first in the delay-slot layout), or test the 8-case store order with compile_patch on the saved best.",
   "by": "api-claude-haiku-5-5-20",
@@ -19995,14 +19961,6 @@
   "created_at": 1796766345.719291,
   "score_before": 1336,
   "score_after": 1336
- },
- {
-  "function": "func_80201388",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for session capacity). Best 189 at rev 29583c12f0614307877c. Remaining mismatch: target frame 0x28 with ra at 0x14, ours 0x30. Previous local repairs (6 trials) and explicit patches gave no improvement. Next step: try a frame-size-only change by dropping the pad local, or moving the loop-index into the tail call's argument via a single u8 declared after the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766349.499548,
-  "score_before": 189,
-  "score_after": 189
  },
  {
   "function": "func_802CEF48",
@@ -22912,14 +22870,6 @@
   "created_at": 1796780519.012683,
   "score_before": 1336,
   "score_after": 1336
- },
- {
-  "function": "func_80201388",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used); no compile on this claim. Best 189 at rev 29583c12f0614307877c stands. Remaining mismatch per prior notes: frame 0x30 vs target 0x28 (ra at 0x14). Next step: remove the pad local and use a single u8 loop index, then compare frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780526.4395719,
-  "score_before": 189,
-  "score_after": 189
  },
  {
   "function": "func_80228758",
@@ -29616,15 +29566,6 @@
   "score_before": 1336,
   "score_after": 1336,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
- },
- {
-  "function": "func_80201388",
-  "text": "Saved best remains 189 (rev 29583c12f0614307877c). This session's clean form (u8 i; u16 cnt = D_80280BFA; if (cnt>0) do-while; func_80231C58 tail) scored 301 at fd919b7c09b7d6458c7b: frame 0x30 vs target 0x28 (ra at 0x14), target loads D_80280BFA via v0 directly and does multu with a1=0xB4 (ours uses a3 for 0xB4). Variants: adding s32 pad (301, same), dropping cnt local (585), pad+direct D_80280BFA bound (396). Next step: from the saved 189 revision, drop the pad local and keep the single u8 loop index so the frame becomes 0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805584.434331,
-  "score_before": 189,
-  "score_after": 189,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
  },
  {
   "function": "func_8028FA98",
@@ -36337,15 +36278,6 @@
   "score_before": 1336,
   "score_after": 1336,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
- },
- {
-  "function": "func_80201388",
-  "text": "Not matched. Saved best stays 189 (rev 29583c12f0614307877c, frame 0x30 vs 0x28). This session: clean form with no pad and no off local (rev be6d0dff7af9ff3fdb67) scores 291: it matches the loop body and the multu/lbu/sb sequence closely, but the frame is 0x30 vs 0x28 with spills at 0x1c (off) and 0x2f (i) where the target has 0x18 and 0x27. A hoisted off = i*0xB4 local (rev 7e3d1b06c33b9dff0c17) scores 351 and changes the loop to multu a1,a3 with a3=0xB4. Adding s32 pad (349), i as s32 (worse), u16 off (worse) did not move the frame. Next step: find the 8-byte extra in our frame (an extra slot in 0x20..0x2F), e.g. by removing the func_80231C58 tail to see whether its &D_80280BFA argument causes the extra slot, then reapply the no-off loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828487.0354571,
-  "score_before": 189,
-  "score_after": 189,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
  },
  {
   "function": "func_80228758",
@@ -55542,14 +55474,6 @@
   "score_after": 1336
  },
  {
-  "function": "func_80201388",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget). Saved best 189 (rev 29583c12f0614307877c, frame 0x30 vs target 0x28) stays. Clean form rev be6d0dff7af9ff3fdb67 scores 291: loop body close, frame 0x30 with spills at 0x1c (off) and 0x2f (i) vs target 0x18 and 0x27. Next step: remove the pad local from the clean form and try the 0x28 frame via declaration-order repairs on i and the off temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796992667.8853471,
-  "score_before": 189,
-  "score_after": 189
- },
- {
   "function": "func_80228758",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget). Saved best 430 (rev 3886bc57c2ade94c5e82) stays. Remaining diff: target loads count as lui v1 + lhu %lo(v1) with the address folded in, and keeps the loop compare as slt at,a0,v1 with bnel; candidate CSEs &D_80280BFE into a2. Next step: avoid the count local so the load is a direct global read in the loop bound, then try_local_repairs on the best.",
   "by": "api-claude-haiku-5-5-20",
@@ -55795,15 +55719,6 @@
   "created_at": 1796995365.8033469,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_80201388",
-  "text": "Not matched. Saved best 189 (rev a067ed83791c5b8ec02d-era source with pad local). This session: no-pad form (rev c414bfe0fb4d28101d87) scores 191; variants with extra off local, pad[2], pad-before-i, u8 pad[8], char pad[4] score 191/189 (no change in frame). Frame is always 0x30 vs target 0x28: target spills off at 0x18 and i at 0x27; ours spill off at 0x1c and i at 0x2f. Target also hoists the lw of gEmitterPool to before the loop label. Next step: find a form where the frame shrinks by 8 (e.g. make the gNumEmitters comparison s32 local hoisted, or drop the do{}while(0) wrapper that introduces an extra loop-carried value) and check whether the stack spill offsets then match 0x18/0x27.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796995596.9527948,
-  "score_before": 189,
-  "score_after": 189,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
  },
  {
   "function": "func_802E4544",
@@ -56425,14 +56340,6 @@
   "score_after": 1160
  },
  {
-  "function": "func_80201388",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Saved best 189 stays. Frame mismatch: target frame 0x28 with off spilled at 0x18 and i at 0x27; candidates give 0x30 with spills at 0x1c/0x2f. Next step: from the clean form (rev be6d0dff7af9ff3fdb67, 291), remove the pad local entirely and try the 0x28 frame with i declared as u8 after the call-site temporaries.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797001171.9080372,
-  "score_before": 189,
-  "score_after": 189
- },
- {
   "function": "func_80228758",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Saved best 430 (rev 3886bc57c2ade94c5e82) stays. Next step: from that best, remove the count local so the lhu is a direct global load (lui v1,%hi + lhu %lo(v1)), and check that the loop compare becomes slt at,a0,v1 with bnel; the candidate currently CSEs &D_80280BFE into a2.",
   "by": "api-claude-haiku-5-5-20",
@@ -56730,15 +56637,6 @@
   "created_at": 1797006129.76985,
   "score_before": 1320,
   "score_after": 1320
- },
- {
-  "function": "func_80201388",
-  "text": "Not matched; saved best stays 189. This session: removing the pad local (rev abe1f9c72066) scores 191, still frame 0x30 vs target 0x28 (target spills off at 0x18, i at 0x27; ours at 0x1c and 0x2f). Target also schedules the gEmitterPool lw before multu and uses t1 for the andi result, which our form does not. Next step: from saved best 189, try a u8 local for the loop index declared after a 0x18-byte-sized local block, or move the func_80231C58 call args into a separate helper-free form to shrink the frame to 0x28.\nremoved pad local from saved-best form\nscore 191; frame still 0x30 (target 0x28), spill offsets off by 8",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797006217.2398,
-  "score_before": 189,
-  "score_after": 189,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
  },
  {
   "function": "func_80228758",
@@ -59184,14 +59082,6 @@
   "score_after": 1320
  },
  {
-  "function": "func_80201388",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 189 stands. Frame mismatch: target frame 0x28 with off spilled at 0x18 and i at 0x27; candidates give 0x30 with spills at 0x1c/0x2f. Next step: from the saved best, remove the pad local and try declaring the loop index as u8 after a 0x18-byte struct-like local so the frame shrinks to 0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014950.9754088,
-  "score_before": 189,
-  "score_after": 189
- },
- {
   "function": "func_80228758",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Shown draft is not the best. Saved best 315 (rev 455588525faa19a773f3) stands. Remaining diff: target loads the count directly as lui v1,%hi(gRecordPoolCapacity) + lhu %lo(v1), but IDO CSEs the address with the count local. Next step: from the saved best, drop the count local so the lhu is a direct global load and check the loop compare becomes slt against v1.",
   "by": "api-claude-haiku-5-5-20",
@@ -59392,14 +59282,6 @@
   "created_at": 1797015897.489048,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_80201388",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 189 (191 without pad local at abe1f9c72066). Frame: target 0x28 with off at 0x18 and i at 0x27; ours 0x30 with spills at 0x1c/0x2f. Next step: from saved best, declare the u8 loop index after a 0x18-byte local so IDO places it at 0x27.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797015911.53657,
-  "score_before": 189,
-  "score_after": 189
  },
  {
   "function": "func_80228758",
@@ -61842,15 +61724,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f484d29e83390941495d73f3ee89267e5d82f2a6b3ae522ddc52e34ff52b6fe7"
  },
  {
-  "function": "func_80201388",
-  "text": "Not matched. Saved best 189 (dbdf89533af7d99559ea). Tried this session: pad as s32[2]/[4]/[6], s32 off[6], no pad, u8 pad[8]-style variants: all 191 (frame still 0x30 vs target 0x28). Introducing `s32 off = i*0xB4` and using it everywhere: 391, worse (frame 0x30, spill at 0x1c, extra move $a3,$zero, gEmitterPool load scheduled before blez). Target: ra at 0x14, off spill 0x18, i at 0x27, frame 0x28. Frame size is the blocker; the multu result is re-spilled across the call. Next step: try declaring the spilled offset as the first local after a 0x18-byte struct-like local so it lands at 0x18 with frame 0x28, or accept 189.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797029331.515305,
-  "score_before": 189,
-  "score_after": 189,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
- },
- {
   "function": "func_80228758",
   "text": "Not matched. Saved best 315 (rev 58ad151a8f7bd17b5cde, plain form with no count local: `i = 0; if (gRecordPoolCapacity > 0) { do {...; i++;} while (i < gRecordPoolCapacity); }`). Remaining diff: target loads the count once as `lui $v1,%hi(gRecordPoolCapacity); lhu $v1,%lo($v1)` (address folded into the load), but IDO CSEs &gRecordPoolCapacity with the final func_80231C58 argument, so ours emits `lui $a2; addiu $a2; lhu $v1,($a2)`. Tried, no better: (u16*) / (s32*) casts on the final &gRecordPoolCapacity arg (315); explicit `count` local declared at top (430, loop test becomes bnel a0,v1 instead of slt). Next step: find a way to keep the final call's address from CSE-ing with the first load (e.g., take the final address before the loop, or make the final call's pointer come from a separate lui by using a different typed extern for the call arg), from the saved 315 source.",
   "by": "api-claude-haiku-5-5-20",
@@ -63917,15 +63790,6 @@
   "score_after": 1160
  },
  {
-  "function": "func_80201388",
-  "text": "Not matched. Saved best 189 (dbdf89533af7d99559ea). This session: buf[6] s32 local -> frame 0x48 (191); u8 buf[0x18] before i -> frame 0x48 (191). Both keep the extra `move $a3,$zero` and the multu/`a3` register shift. The frame is the blocker (target 0x28, ours 0x48 or 0x30). Next step: try moving the call-argument spill (sw a2 at 0x18) by removing the i*0xB4 recomputation in the printf-style call, or try a plain `s32 off` only inside the returning branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035023.279985,
-  "score_before": 189,
-  "score_after": 189,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
- },
- {
   "function": "func_80228758",
   "text": "Best stays 315 (plain form, rev dcf840c9f8660ce4952a). Remaining diff: target loads gRecordPoolCapacity as lui $v1,%hi + lhu %lo($v1) (address folded), ours CSEs &gRecordPoolCapacity with the final func_80231C58 argument (lui $a2 + addiu + lhu ($a2)). Tried this session: casting the final argument via (s8 *) (315, same), goto-based exit label (compile error, label placement). Next step: avoid taking the address in the final call by passing a different pointer, e.g. move the func_80231C58 call into a separate static-like path or declare a local `u16 *cap = &gRecordPoolCapacity;` used only in that call, so IDO schedules the address after the loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -64262,15 +64126,6 @@
   "score_before": 1160,
   "score_after": 1160,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f484d29e83390941495d73f3ee89267e5d82f2a6b3ae522ddc52e34ff52b6fe7"
- },
- {
-  "function": "func_80201388",
-  "text": "Not matched. Best 189 (saved C with s32 pad, or variant 's32 pad; u8 i;' at rev dbc91029d6b68fbbe2f8, same 189). Only remaining diff: frame 0x30 vs target 0x28 (ra at 0x14, a2 spill at 0x18, i spill at 0x27). Removing pad gives 0x30 too; u8 pad[8] gives 0x30-ish/191. Body instructions otherwise match except extra `move $a3,$zero` and register shift from the multu index. Next step: find a local layout that yields 0x28 without the extra move, e.g. make i an s32 loop counter and truncate to u8 only at return/store, which changes the spill slot to 0x27 only if i is u8 \u2014 test both.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036253.3865442,
-  "score_before": 189,
-  "score_after": 189,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
  },
  {
   "function": "func_80228758",
@@ -68194,14 +68049,6 @@
   "score_after": 1320
  },
  {
-  "function": "func_80201388",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session allowance nearly used). Saved best 189 at rev dbdf89533af7d99559ea stands. Remaining blocker: frame 0x30 (or 0x48) vs target 0x28; ra at 0x14, a2 spill at 0x18, i spill at 0x27. Extra `move $a3,$zero` and multu register shift also differ. Next step: find a local layout that keeps the frame at 0x28, e.g. remove the i*0xB4 recomputation in the printf-style call so the a2 spill goes away.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075345.8734531,
-  "score_before": 189,
-  "score_after": 189
- },
- {
   "function": "func_80228758",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget). Saved best 315 (rev dcf840c9f8660ce4952a, plain form) stands. Remaining diff: target folds &gRecordPoolCapacity into lui $v1 + lhu %lo($v1); ours CSEs that address with the final func_80231C58 argument (lui $a2 + addiu + lhu). Next step: keep the final call's &gRecordPoolCapacity as a separate expression (not the same local) so the first load keeps its own lui/lhu pair.",
   "by": "api-claude-haiku-5-5-20",
@@ -71949,14 +71796,6 @@
   "score_after": 1320
  },
  {
-  "function": "func_80201388",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile on this claim. Saved best 189 (rev dbdf89533af7d99559ea) stands. Blocker: our frame is 0x30 (or 0x48 with some pads) against the target's 0x28 (ra at 0x14, a2 spill at 0x18, i spill at 0x27). Body also has an extra `move $a3,$zero` and a multu register shift. Next step: from rev dbdf89533af7d99559ea, drop the pad and declare the u8 i after the first call, then check whether the frame drops to 0x28 before touching the index arithmetic.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083073.117301,
-  "score_before": 189,
-  "score_after": 189
- },
- {
   "function": "func_80228758",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile on this claim. Saved best 315 (rev dcf840c9f8660ce4952a, or 58ad151a8f7bd17b5cde) stands. Remaining diff: the target loads gRecordPoolCapacity once as lui $v1,%hi + lhu %lo($v1), with the address folded. Ours CSEs that address with the final func_80231C58 argument (lui $a2 + addiu + lhu). Next step: pass &gRecordPoolCapacity to func_80231C58 through a separate local pointer declared after the loop, so the final call's address is not CSE'd with the loaded count.",
   "by": "api-claude-haiku-5-5-20",
@@ -72259,14 +72098,6 @@
   "created_at": 1797084046.1678,
   "score_before": 1320,
   "score_after": 1320
- },
- {
-  "function": "func_80201388",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Saved best 189 (rev dbdf89533af7d99559ea). Blocker: our frame 0x30 (or 0x48 with pads) vs target 0x28 (ra at 0x14, a2 spill at 0x18, i spill at 0x27). Extra move $a3,$zero and multu register shift also differ. Next step: find a local layout that keeps the frame at 0x28, with i as a u8 spilled at 0x27.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084050.1391392,
-  "score_before": 189,
-  "score_after": 189
  },
  {
   "function": "func_80228758",
@@ -103297,5 +103128,219 @@
   "score_before": 190,
   "score_after": 125,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d5c623accd14447903bd030bfb7e11eca46cc245b1651670c6e41c0bca14c250"
+ },
+ {
+  "function": "func_80201388",
+  "text": "Profile probe: this saved C scores 562 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 657 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473809.0644321,
+  "score_before": 657,
+  "score_after": 562
+ },
+ {
+  "function": "func_80201388",
+  "text": "Best 289 (revision 66284c33cd947562ae7e). Source: `u8 i; s32 pad;` locals, loop `do { if (*(u8*)((u8*)D_80256DE4 + i*0xB4 + 0xAC) == 0) { func_802011D0(D_80251CA8, i, i*0xB4); *(u8*)(...+0xAC)=1; return i; } i++; } while ((s32)i < (s32)D_80280BFA);` inside `if (D_80280BFA > 0)`, tail `func_80231C58(i, D_80251CC0, &D_80280BFA); return 0xFF;`. Remaining: frame is 0x30 vs target 0x28 (target spills i at 0x27 and off at 0x18; mine at 0x2f and 0x1c), so the locals region is 8 bytes too big; plus the target computes multu with v1,a1 (0xB4 in a1) and reuses t1 for andi. Tried without effect: separate `s32 count`/`s32 off` locals (worse, 351), `s32 i`, `(u8)i` cast in the call, prototypes `void func_802011D0(s32, ...)` and typed func_80231C58, extra `u8 *pad` local, try_local_repairs stack families. Next step: find which 4-byte local shrinks the frame by 8 (try removing `pad` entirely and declaring `i` after a `u8 *` temp holding `(u8*)D_80256DE4`), or let the target's emitter pointer load (lw a0 at top, before the loop) guide a `s32 *emit = D_80256DE4;` local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796613804.190211,
+  "score_before": 1452,
+  "score_after": 289,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_80201388",
+  "text": "Best 189 (rev 29583c12f0614307877c, unchanged). Local repairs tried (6 trials): s8 i (396/689), s32 pad reorder (189 equal), explicit loop backedge goto form (589), s32 store width (589), temp hoist (396), dropping third arg to func_80231C58 (689). None improved. Remaining mismatch: target frame 0x28 with ra at 0x14, mine 0x30, so the local/spill layout is wrong (the extra 8 bytes come from the pad local and the call-arity/arg homes). Next step: try removing `s32 pad;` and keeping `u8 i` only, then check whether the a0 spill slot moves to 0x28; or compile with the tail call func_80231C58 arguments in the other order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688996.674426,
+  "score_before": 189,
+  "score_after": 189,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_80201388",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of this session (low remaining effort budget). Carry-over: best 189 at rev 29583c12f0614307877c. Remaining mismatch is stack frame 0x30 vs target 0x28 (ra at 0x14); the spill layout is wrong. Next step: try removing the pad local and using a single u8 loop index with the func_80231C58 tail, then compare frame size in last_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697671.585721,
+  "score_before": 189,
+  "score_after": 189
+ },
+ {
+  "function": "func_80201388",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for session capacity). Best 189 at rev 29583c12f0614307877c. Remaining mismatch: target frame 0x28 with ra at 0x14, ours 0x30. Previous local repairs (6 trials) and explicit patches gave no improvement. Next step: try a frame-size-only change by dropping the pad local, or moving the loop-index into the tail call's argument via a single u8 declared after the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766349.499548,
+  "score_before": 189,
+  "score_after": 189
+ },
+ {
+  "function": "func_80201388",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used); no compile on this claim. Best 189 at rev 29583c12f0614307877c stands. Remaining mismatch per prior notes: frame 0x30 vs target 0x28 (ra at 0x14). Next step: remove the pad local and use a single u8 loop index, then compare frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780526.4395719,
+  "score_before": 189,
+  "score_after": 189
+ },
+ {
+  "function": "func_80201388",
+  "text": "Saved best remains 189 (rev 29583c12f0614307877c). This session's clean form (u8 i; u16 cnt = D_80280BFA; if (cnt>0) do-while; func_80231C58 tail) scored 301 at fd919b7c09b7d6458c7b: frame 0x30 vs target 0x28 (ra at 0x14), target loads D_80280BFA via v0 directly and does multu with a1=0xB4 (ours uses a3 for 0xB4). Variants: adding s32 pad (301, same), dropping cnt local (585), pad+direct D_80280BFA bound (396). Next step: from the saved 189 revision, drop the pad local and keep the single u8 loop index so the frame becomes 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805584.434331,
+  "score_before": 189,
+  "score_after": 189,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_80201388",
+  "text": "Not matched. Saved best stays 189 (rev 29583c12f0614307877c, frame 0x30 vs 0x28). This session: clean form with no pad and no off local (rev be6d0dff7af9ff3fdb67) scores 291: it matches the loop body and the multu/lbu/sb sequence closely, but the frame is 0x30 vs 0x28 with spills at 0x1c (off) and 0x2f (i) where the target has 0x18 and 0x27. A hoisted off = i*0xB4 local (rev 7e3d1b06c33b9dff0c17) scores 351 and changes the loop to multu a1,a3 with a3=0xB4. Adding s32 pad (349), i as s32 (worse), u16 off (worse) did not move the frame. Next step: find the 8-byte extra in our frame (an extra slot in 0x20..0x2F), e.g. by removing the func_80231C58 tail to see whether its &D_80280BFA argument causes the extra slot, then reapply the no-off loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828487.0354571,
+  "score_before": 189,
+  "score_after": 189,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_80201388",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget). Saved best 189 (rev 29583c12f0614307877c, frame 0x30 vs target 0x28) stays. Clean form rev be6d0dff7af9ff3fdb67 scores 291: loop body close, frame 0x30 with spills at 0x1c (off) and 0x2f (i) vs target 0x18 and 0x27. Next step: remove the pad local from the clean form and try the 0x28 frame via declaration-order repairs on i and the off temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796992667.8853471,
+  "score_before": 189,
+  "score_after": 189
+ },
+ {
+  "function": "func_80201388",
+  "text": "Not matched. Saved best 189 (rev a067ed83791c5b8ec02d-era source with pad local). This session: no-pad form (rev c414bfe0fb4d28101d87) scores 191; variants with extra off local, pad[2], pad-before-i, u8 pad[8], char pad[4] score 191/189 (no change in frame). Frame is always 0x30 vs target 0x28: target spills off at 0x18 and i at 0x27; ours spill off at 0x1c and i at 0x2f. Target also hoists the lw of gEmitterPool to before the loop label. Next step: find a form where the frame shrinks by 8 (e.g. make the gNumEmitters comparison s32 local hoisted, or drop the do{}while(0) wrapper that introduces an extra loop-carried value) and check whether the stack spill offsets then match 0x18/0x27.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796995596.9527948,
+  "score_before": 189,
+  "score_after": 189,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_80201388",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Saved best 189 stays. Frame mismatch: target frame 0x28 with off spilled at 0x18 and i at 0x27; candidates give 0x30 with spills at 0x1c/0x2f. Next step: from the clean form (rev be6d0dff7af9ff3fdb67, 291), remove the pad local entirely and try the 0x28 frame with i declared as u8 after the call-site temporaries.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797001171.9080372,
+  "score_before": 189,
+  "score_after": 189
+ },
+ {
+  "function": "func_80201388",
+  "text": "Not matched; saved best stays 189. This session: removing the pad local (rev abe1f9c72066) scores 191, still frame 0x30 vs target 0x28 (target spills off at 0x18, i at 0x27; ours at 0x1c and 0x2f). Target also schedules the gEmitterPool lw before multu and uses t1 for the andi result, which our form does not. Next step: from saved best 189, try a u8 local for the loop index declared after a 0x18-byte-sized local block, or move the func_80231C58 call args into a separate helper-free form to shrink the frame to 0x28.\nremoved pad local from saved-best form\nscore 191; frame still 0x30 (target 0x28), spill offsets off by 8",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797006217.2398,
+  "score_before": 189,
+  "score_after": 189,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_80201388",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 189 stands. Frame mismatch: target frame 0x28 with off spilled at 0x18 and i at 0x27; candidates give 0x30 with spills at 0x1c/0x2f. Next step: from the saved best, remove the pad local and try declaring the loop index as u8 after a 0x18-byte struct-like local so the frame shrinks to 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014950.9754088,
+  "score_before": 189,
+  "score_after": 189
+ },
+ {
+  "function": "func_80201388",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 189 (191 without pad local at abe1f9c72066). Frame: target 0x28 with off at 0x18 and i at 0x27; ours 0x30 with spills at 0x1c/0x2f. Next step: from saved best, declare the u8 loop index after a 0x18-byte local so IDO places it at 0x27.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015911.53657,
+  "score_before": 189,
+  "score_after": 189
+ },
+ {
+  "function": "func_80201388",
+  "text": "Not matched. Saved best 189 (dbdf89533af7d99559ea). Tried this session: pad as s32[2]/[4]/[6], s32 off[6], no pad, u8 pad[8]-style variants: all 191 (frame still 0x30 vs target 0x28). Introducing `s32 off = i*0xB4` and using it everywhere: 391, worse (frame 0x30, spill at 0x1c, extra move $a3,$zero, gEmitterPool load scheduled before blez). Target: ra at 0x14, off spill 0x18, i at 0x27, frame 0x28. Frame size is the blocker; the multu result is re-spilled across the call. Next step: try declaring the spilled offset as the first local after a 0x18-byte struct-like local so it lands at 0x18 with frame 0x28, or accept 189.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797029331.515305,
+  "score_before": 189,
+  "score_after": 189,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_80201388",
+  "text": "Not matched. Saved best 189 (dbdf89533af7d99559ea). This session: buf[6] s32 local -> frame 0x48 (191); u8 buf[0x18] before i -> frame 0x48 (191). Both keep the extra `move $a3,$zero` and the multu/`a3` register shift. The frame is the blocker (target 0x28, ours 0x48 or 0x30). Next step: try moving the call-argument spill (sw a2 at 0x18) by removing the i*0xB4 recomputation in the printf-style call, or try a plain `s32 off` only inside the returning branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035023.279985,
+  "score_before": 189,
+  "score_after": 189,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_80201388",
+  "text": "Not matched. Best 189 (saved C with s32 pad, or variant 's32 pad; u8 i;' at rev dbc91029d6b68fbbe2f8, same 189). Only remaining diff: frame 0x30 vs target 0x28 (ra at 0x14, a2 spill at 0x18, i spill at 0x27). Removing pad gives 0x30 too; u8 pad[8] gives 0x30-ish/191. Body instructions otherwise match except extra `move $a3,$zero` and register shift from the multu index. Next step: find a local layout that yields 0x28 without the extra move, e.g. make i an s32 loop counter and truncate to u8 only at return/store, which changes the spill slot to 0x27 only if i is u8 \u2014 test both.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036253.3865442,
+  "score_before": 189,
+  "score_after": 189,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_80201388",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session allowance nearly used). Saved best 189 at rev dbdf89533af7d99559ea stands. Remaining blocker: frame 0x30 (or 0x48) vs target 0x28; ra at 0x14, a2 spill at 0x18, i spill at 0x27. Extra `move $a3,$zero` and multu register shift also differ. Next step: find a local layout that keeps the frame at 0x28, e.g. remove the i*0xB4 recomputation in the printf-style call so the a2 spill goes away.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075345.8734531,
+  "score_before": 189,
+  "score_after": 189
+ },
+ {
+  "function": "func_80201388",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile on this claim. Saved best 189 (rev dbdf89533af7d99559ea) stands. Blocker: our frame is 0x30 (or 0x48 with some pads) against the target's 0x28 (ra at 0x14, a2 spill at 0x18, i spill at 0x27). Body also has an extra `move $a3,$zero` and a multu register shift. Next step: from rev dbdf89533af7d99559ea, drop the pad and declare the u8 i after the first call, then check whether the frame drops to 0x28 before touching the index arithmetic.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083073.117301,
+  "score_before": 189,
+  "score_after": 189
+ },
+ {
+  "function": "func_80201388",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Saved best 189 (rev dbdf89533af7d99559ea). Blocker: our frame 0x30 (or 0x48 with pads) vs target 0x28 (ra at 0x14, a2 spill at 0x18, i spill at 0x27). Extra move $a3,$zero and multu register shift also differ. Next step: find a local layout that keeps the frame at 0x28, with i as a u8 spilled at 0x27.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084050.1391392,
+  "score_before": 189,
+  "score_after": 189
+ },
+ {
+  "function": "func_80201388",
+  "text": "Saved best 189 (80 attempts) still stands. This session: do/while with i++ and off = i*0xB4 (u16 gNumEmitters, compared as (s32)i < (s32)gNumEmitters) gives 299, the best of the new forms; the stack frame is the main problem: target frame 0x28 (i spilled at 0x27, off at 0x18), ours 0x30 (i at 0x2f, off at 0x1c). Changing n to s32 gives 351; dropping n gives 351; a next/temp form with addiu+andi+or gives 1453. Next step: remove 8 bytes of frame from the 299 form (e.g. a pad with a different type, or drop the u8 i and use a s32 that is truncated on the call), then fix the target-only addiu/multu order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797189631.549872,
+  "score_before": 189,
+  "score_after": 189,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_80201388",
+  "text": "Tried two rewrites. (a) for-loop with u8 i and no pad: 291 (frame 0x30 vs target 0x28; a stack slot at 0x2f vs 0x27). (b) while-loop with s32 i: 1610, worse (loop counter kept in $a3 instead of $v1, pointer math reordered). Saved best 189 is still the starting point and was not beaten. Next step: start from the saved best (get_candidate base=saved_best) and only shrink the frame by 8 (the target's u8 return temp sits at sp+0x27, so drop one 8-byte local); keep i as u8 since the u8 version got closer.",
+  "by": "claude-haiku-61",
+  "created_at": 1797342060.420498,
+  "score_before": 189,
+  "score_after": 189,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_80201388",
+  "text": "Best kept: saved 189 (not reverified). This session's clean form scores 291 (revision 8b39a9e8e9eb82c6d3e6): `u8 i; func_802011D0(sMsgLookingForEmitter); i=0; if (gNumEmitters>0) do { if (*(u8*)(pool + i*0xB4 + 0xAC)==0) { func_802011D0(sMsgReturningEmitter, i, i*0xB4); *(u8*)(...)=1; return i; } i++; } while (i < gNumEmitters); func_80231C58(i, sStrAudNEmitters, &gNumEmitters); return 0xFF;`. Loop, branches and calls all match structurally. Remaining: frame is 0x30 here vs target 0x28 (target sb i at 0x27, spill a2 at 0x18; ours sb at 0x2f, sw at 0x1c), and the register for the pool base. Switching i to s32 scores 1610 (worse). Next step: remove the unneeded frame word, e.g. check whether the 0x10-byte outgoing area is shared with func_80231C58's 5th arg (it has none), or try the `(u8)` cast on the store index so i stays a byte in the target's slot.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368788.220199,
+  "score_before": 189,
+  "score_after": 189,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_80201388",
+  "text": "Not matched. Best 189 (historical, saved C with s32 pad and do/while). Clean form with `if (gNumEmitters > 0)` guard and no pad scores 291 (frame 0x30 vs target 0x28; i spill at 0x27 vs our 0x2f, a2 spill at 0x18 vs 0x1c). Target loads 0xB4 into a1 and multiplies v1*a1 (multu) with the loop counter in v1, and the func_802011D0 call sets a1=i. Next step: get the frame to 0x28 without changing the loop (e.g. drop the separate i++ and use i += 1 in the if-body, or move the func_80231C58 call so i stays in v0).",
+  "by": "claude-haiku-61",
+  "created_at": 1797415291.642834,
+  "score_before": 189,
+  "score_after": 189,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_80201388",
+  "text": "Not matched. Best saved 189 (revision dbdf89533af7d99559ea, do/while with s32 pad). Current diff: target frame 0x28 with u8 i spilled at 0x27 and a2 at 0x18; ours 0x30, spills at 0x2f and 0x1c. Pad-free while form (revision 5c0df2bd370ade9cf981) scored 801: extra blez/nop prologue checks, worse. Next step: keep the do/while shape and try removing only the outer `if (gNumEmitters > 0)` guard to get a single blez, then check frame size.\nPad-free while form with bounds folded into the loop condition.\nScored 801, worse than saved 189; frame still 0x30 and extra blez/nop checks.",
+  "by": "claude-haiku-61",
+  "created_at": 1797418274.3905962,
+  "score_before": 189,
+  "score_after": 189,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
  }
 ]
