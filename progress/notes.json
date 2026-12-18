@@ -8336,15 +8336,6 @@
   "score_after": 25
  },
  {
-  "function": "func_802F834C",
-  "text": "Best this claim: score 865 (revision fea3e2d5bc85fab36fe4): plain C with five stores at 0x134..0x144, each `(s32)((s32)((f64)(10.0f * ((A - argN) / B)) + 0.5) * 0x4E20)`, using (4 - arg)/4 int divisor for 0x13C/0x140 (4.0f divisor makes IDO emit mul by 0.25; int 4 fixes that). Target: fv0=10.0 (lui 0x4120 loaded first), fv1=6.0 in f2; our compile loads 6.0 into f0 first so every register is swapped (sub/div/mul operands). Reordering store statements (0x144 first) gave 1585; commuting mul or temp for 10.0 gave 1205/865. f32 temp-split repair gave 1005. Next step: find a source shape that makes IDO load 10.0 before 6.0 (e.g. declare 10.0 constant via a f32 local used in the 0x144 line first, or compile the 0x144 expression as (10.0f - arg5)/10.0f with the store of 0x144 last). Also 0x140 line in target uses lwc1 0x10($sp) (arg4) with ft5=4.0 sub: ours uses int 4 which may differ.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796644627.311517,
-  "score_before": 655,
-  "score_after": 655,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
- },
- {
   "function": "func_802C9E90",
   "text": "Best candidate: revision 1b3d75399c56eae4b1c5, score 2335 (saved_best historical 2215 uses a different source). Structure now matches well: byte store of the index (`*((s8*)*(s32**)(arg0+0x28) + v0) = t0`) in the inner loop, inner loop as do/while with break, and the table select if/else. Remaining diffs are register/order: target loads arg0->0x28 (t7) first, then uses v1=0x10 and a1=0xF as shared constant registers, and later computes v1-1 twice (0x32, 0x33). Tried and judged: (a) adding a temp_t7 local for arg0->0x28 at top: 2835 (worse); (b) try_local_repairs on 1b3d: all variants equal or worse (switch form 2730, u32 var_a1 equal, counter-decl variant 2515). Next step: try compile_patch that writes the 0x32/0x33 stores as `(s8)(0x10 - 1)`-style values or a shared local `s32 c = 0x10;` for 0x19/0x1A and `c-1` for 0x32/0x33; the target shows v1 reused across 0x19,0x1A and t9 = v1-1 for 0x32.",
   "by": "api-claude-haiku-5-5-20",
@@ -17303,15 +17294,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:35f2d7795a3c9ce0812c676720e5e7af7a7f5e34b52e7da52b04b24a5d40fd11"
  },
  {
-  "function": "func_802F834C",
-  "text": "No match. Clean rewrite (five stores at 0x134..0x144, each (s32)((s32)((f64)(10.0f*((K-argN)/K))+0.5)*0x4E20)) scores 2465 (revision 03c275b0e189150b450e), worse than the inherited 655. Target loads 10.0 into fv0 (lui 0x4120) and 6.0 into fv1 first, then 0.5 double into ft4:ft4f, then 4.0 into ft5. Our compile loads 6.0 into f0 first and swaps every register. A no-op extra store did nothing. Next step: start from the inherited 655 source (get_candidate base=saved_best) and fix the constant-load order so 10.0 is materialised before 6.0 (e.g. declare the 10.0f constant as a separate f32 local first).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691457.958775,
-  "score_before": 655,
-  "score_after": 655,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
- },
- {
   "function": "func_802C9E90",
   "text": "No match. Current revision 20d9c2e844d53a12ba1d scores 2610, worse than the saved 2100 (revision 1b3d75399c56 at 2335 under the other source). Problem: the inherited C sets `arg0 = 0;` after copying arg0_in, so every struct store goes to $zero; the target keeps the struct pointer in $a0 (lw $t7,0x28($a0) first). Remove that line and use arg0_in as the struct pointer. Also the `if (1) {}` placeholders and the `(s32 **)` casts on the D_ globals give incompatible-pointer warnings; declare them as the real types. Target loads 0x10 and 0xF constants into v1/a1 (a2/a3 here). Next step: drop `arg0 = 0;`, rebuild from the 2335 source, then fix the register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -21007,14 +20989,6 @@
   "score_after": 360
  },
  {
-  "function": "func_802F834C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed late in the session; not worked beyond reading the handoff. The inherited C is a messy draft; the clean-ish version at rev fea3e2d5bc85fab36fe4 (five stores at 0x134..0x144 of (s32)((s32)((f64)(10.0f*((K-argN)/K))+0.5)*0x4E20)) scored 865 and is not the saved best (655 is). Target loads 10.0 into fv0 (lui 0x4120) first and 6.0 into fv1 before the 0.5 double; our compile loads 6.0 into f0 first, so registers swap. Next step: start from saved best (655), reorder the float-constant loads by writing the 10.0f multiply before the 6.0f division for the first store only, and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767877.208894,
-  "score_before": 655,
-  "score_after": 655
- },
- {
   "function": "func_802C9E90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed late in the session; not worked beyond reading the handoff. Best is revision 1b3d75399c56eae4b1c5 (score 2335 under current source; saved historical 2100). The inherited C sets `arg0 = 0;` after copying arg0_in, so struct stores go to $zero; the target keeps the struct pointer in $a0 (lw t7,0x28(a0) first). Next step: delete the `arg0 = 0;` line, use arg0_in as the struct pointer, remove the `if (1) {}` placeholders, and compile once against the 1b3d75399c56 structure.",
   "by": "api-claude-haiku-5-5-20",
@@ -21770,15 +21744,6 @@
   "created_at": 1796770921.337464,
   "score_before": 360,
   "score_after": 360
- },
- {
-  "function": "func_802F834C",
-  "text": "Not matched. Tried clean straight-line rewrite (five stores at 0x134..0x144 of (s32)((s32)((f64)(10.0f*((K-argN)/K))+0.5)*0x4E20), with 4.0f/10.0f/6.0f constants): score 2465, worse than saved best 655. Target loads 10.0f (lui 0x4120) into fv0 and 6.0f into fv1 first, then 0.5 double, then 4.0f in ft5; the candidate loads constants in a different order and uses the wrong fv registers (sub.s uses f0 instead of f2 for arg2). Mismatch is mainly register allocation and constant load order. Next step: start from the saved best (655) rather than this rewrite, and try ordering the 6.0f/10.0f loads by declaring a 10.0f local before the first store so that fv0=10.0f and fv1=6.0f are live first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770943.023382,
-  "score_before": 655,
-  "score_after": 655,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
  },
  {
   "function": "func_802C9E90",
@@ -24131,14 +24096,6 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:35f2d7795a3c9ce0812c676720e5e7af7a7f5e34b52e7da52b04b24a5d40fd11"
- },
- {
-  "function": "func_802F834C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stop on context budget, no compile run. The inherited draft is a mess (empty if(1){} blocks, do/while(0)). Saved best 655 is kept. Next step: write a plain version of the five stores at 0x134..0x144 (each (s32)((s32)((f64)(10.0f*((K-argN)/K))+0.5)*0x4E20)) and check the fv0/fv1 constant load order against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782883.882657,
-  "score_before": 655,
-  "score_after": 655
  },
  {
   "function": "func_802C9E90",
@@ -31444,15 +31401,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:35f2d7795a3c9ce0812c676720e5e7af7a7f5e34b52e7da52b04b24a5d40fd11"
  },
  {
-  "function": "func_802F834C",
-  "text": "Not matched. Saved best stays 655 (rev 3e33e844018ca1fd9491, do-while draft). Clean straight-line versions score worse: 2465 (literal 10.0f*((6-arg1)/6) with 4.0f/10.0f denominators), 2070 (4.0f/10.0f arrangement and local f32 constants k10/k6/k4 -> same 2070), 2070 (factor as ((6-a)/6)*10). Target order: loads 10.0f into fv0 (lui 0x4120) and 6.0f into fv1 (lui 0x40C0) FIRST, then mtc1 a1->fa0, a2->fa1, then 0.5 double (0x3FE00000 in at, mtc1 to ft4f/ft4), then sub.s ft0=fv1-fa0, div.s ft1=ft0/fv1, mul.s by fv0 (10.0f), cvt.d.s, add.d 0.5, trunc.w.d, mfc1, multu by v0 (0x4E20), mflo, sw. Mine loads 10.0f late via a temp (mtc1 $at,$f0 extra) and uses f0 for the subtraction. Next step: force 10.0f and 6.0f to be the first two float constants loaded (e.g. declare float locals k10=10.0f; k6=6.0f before any arg use, and use k10 as the multiplicand, not 10.0f literal at 0x140/0x144 site), and check whether 0.5 is a double literal (yes, cvt.d.s/add.d).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808952.7498481,
-  "score_before": 655,
-  "score_after": 655,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
- },
- {
   "function": "func_802C9E90",
   "text": "Not matched. Saved best still 2100 (a322b5ff55f9). Rewrote C cleanly (no stray arg0=0, no if(1) blocks, D_803270BC taken as &D_803270BC not a load from D_803270A4+0x18, inner search as do/while with break, v0 increments once per outer iteration, not only on match). That scored 3315 (worse): prologue register allocation differs (target uses $t0=D_80327014 loaded first, $v1=0x10, $a1=0xF; ours uses $t1/$a3/$t0). Local repairs best 3120 (variant 5: inner loop indexing via &D_803270BC + t0*4). Target structure: arg0 is a live param used as base; wide_sum loads from old *(arg0+0x28) before it is overwritten with D_8032705C; the 0x10/0xF constants are reused as addiu $t9,$v1,-1 (0xF stored at 0x32/0x33). Next step: start from saved_best and fix the prologue register order with a temporary for the 0x10 constant (u8 k=0x10 used in both stores and in (k-1) stores) before touching the loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -31681,14 +31629,6 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:35f2d7795a3c9ce0812c676720e5e7af7a7f5e34b52e7da52b04b24a5d40fd11"
- },
- {
-  "function": "func_802F834C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context headroom; no compile run). Saved best 655 (rev 3e33e844018ca1fd9491) is kept. Previous agent's findings: clean straight-line versions score worse (2070-2465); target loads 10.0f into fv0 (lui 0x4120) and 6.0f into fv1 (lui 0x40C0) first, then mtc1 a1->fa0, a2->fa1. Next step: write a plain version of the five stores at 0x134..0x144 and check the fv0/fv1 constant load order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809886.281217,
-  "score_before": 655,
-  "score_after": 655
  },
  {
   "function": "func_802FFDC0",
@@ -37861,14 +37801,6 @@
   "score_after": 360
  },
  {
-  "function": "func_802F834C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for session allowance). Saved best 655 at 3e33e844018ca1fd9491 is an ugly do-while draft; clean straight-line forms score 2070-2465. Next step: write the five scaled stores as separate f32 locals computed in the target's order (10.0f and 6.0f constants loaded first into fv0/fv1, then arg1->fa0, arg2->fa1), then the 0.5 round and *0x4E20 as in the draft.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830192.283773,
-  "score_before": 655,
-  "score_after": 655
- },
- {
   "function": "func_802C9E90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context budget; no compile run). Saved best 2100 at a322b5ff55f9 is the messy draft (stray arg0 = 0, if(1) blocks). Clean rewrite scored 3315 (prologue register allocation differs: target loads D_80327014 into $t0 first, $v1=0x10, $a1=0xF). Next step: start from 7f040d94e632c5639614 (2130, stray arg0 = 0 removed) and fix register allocation in the prologue only.",
   "by": "api-claude-haiku-5-5-20",
@@ -39763,14 +39695,6 @@
   "score_after": 360
  },
  {
-  "function": "func_802F834C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for session allowance; no compile run). Saved best 655 at 3e33e844018ca1fd9491 (do-while draft) stays; clean straight-line forms score 2070-2465. Next step: write the five scaled stores as separate f32 locals in the target's constant-load order (10.0f into fv0 via lui 0x4120, 6.0f into fv1 via lui 0x40C0, then arg1->fa0, arg2->fa1), then the subtract/divide chain per store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836299.141712,
-  "score_before": 655,
-  "score_after": 655
- },
- {
   "function": "func_802C9E90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for session allowance; no compile run). Saved best 2100 at a322b5ff55f9 stays (messy draft with stray arg0=0 and if(1) blocks). Clean rewrite scored 3315: prologue register allocation differs (target loads D_80327014 into $t0 first, $v1=0x10, $a1=0xF). Next step: start from 7f040d94e632c5639614 (2130) and fix the prologue load order before touching the search loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -41498,14 +41422,6 @@
   "created_at": 1796840379.5538602,
   "score_before": 360,
   "score_after": 360
- },
- {
-  "function": "func_802F834C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile. Best stays 655 at 3e33e844018ca1fd9491 (do-while draft with stray if(1) blocks, ugly). Clean straight-line forms score 2070-2465. Next step: write the five scaled stores as separate f32 locals computed in the target's constant-load order (10.0f and 6.0f loaded first into fv0/fv1, then arg1, arg2, arg3, arg4, arg5 operands), and drop the stray if(1) blocks.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840382.5814028,
-  "score_before": 655,
-  "score_after": 655
  },
  {
   "function": "func_802C9E90",
@@ -70468,14 +70384,6 @@
   "score_after": 360
  },
  {
-  "function": "func_802F834C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Best stays 655 at 3e33e844018ca1fd9491 (do-while with stray if(1) blocks). Next step: write the five scaled stores as separate f32 locals in the target's constant-load order (10.0f via lui 0x4120, 6.0f next), keeping the 0x4E20 multiply and +0.5 rounding.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076180.661144,
-  "score_before": 655,
-  "score_after": 655
- },
- {
   "function": "func_802C9E90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Best stays 2100 at a322b5ff55f9 (messy draft). Clean rewrite scored 3315 with prologue register allocation differing (target loads D_80327014 into $t0 first, $v1=0x10, $a1=0xF). Next step: start from rev 7f040d94e632c5639614 (2130) and fix the prologue register order before touching the loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -74662,15 +74570,6 @@
   "score_after": 360
  },
  {
-  "function": "func_802F834C",
-  "text": "Target structure is clear: five stores of s32(trunc(f64(10.0f*((K-a)/K))+0.5)*0x4E20) at 0x134,0x138,0x13C,0x140,0x144 with K=6,6,4,4,10 (a1..a5; a3,a4,a5 spill to 0xC/0x10/0x14(sp)). Target loads 10.0f (lui 0x4120) first, then 6.0f, 0.5 double, 0x4E20, and 4.0f late (before 0x13C store); 10.0f stays in fv0 across all stores. Clean straight-line C (f32 constants inline) scores 2465; local f32 ten/six locals and swapped multiply order (a/K*10) give the same 2465 (CSE'd, no change). Saved best 655 uses a do-while with stray if(1){} blocks and is wrong-looking; not worth continuing. Remaining diff: constants reloaded per statement (lui 0x40c0/0x3e80 etc.) and div/mul register order. Next step: find a way to keep 10.0f live across statements (e.g., one block with all five stores and the 0.5 double computed before, or mul by a precomputed f32 scale variable declared before the first store) and check the load order is 0x4120 before 0x40C0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084777.28086,
-  "score_before": 655,
-  "score_after": 655,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
- },
- {
   "function": "func_802C9E90",
   "text": "Not matched. Best saved stays 2100 (old messy draft, rev a322b5ff55f9). Clean rewrite rev 9d9069d853b6 scores 2335 and is structurally right in its control flow but registers differ. Target semantics (decoded from asm): sets fields 0x18..0x1C (3,0x10,0x10,0xF,0xF), 0x20 and 0x24 = D_80327014; 0x89 = *(u8*)(OLD 0x28 ptr +5)+1 (old 0x28 read before it is overwritten); 0x2C=D_803270A4; 0x28=D_8032705C; 0x30=0,0x31=0,0x32=0xF,0x33=0xF,0x34=1,0x35=1. Outer loop 13 iterations: reload 0x89 each iteration, pick table by (0x89-1)&0xFF (0->D_8032AA94, 1->D_8032AAC8, else AA94), store to arg0+0x38+4i, linear search D_803270BC[0..12] for it; on hit store index byte to (0x28 ptr)[v0]; v0++ in both cases. Remaining diff: register allocation (target uses v1=0x10, a1=0xF, a2 = offset, a3 = arg0+4i pointer, and 0x32/0x33 are computed as v1-1 twice), plus the 0x89 load/add scheduled earlier. Next step: from 9d9069d853b6 try making the 0x10 constant a v1-live temp (declare it after the 0x89 store, e.g. `s32 c = 0x10;` used for 0x19/0x1A and `c - 1` for 0x32/0x33) and inspect with last_diff; or use try_local_repairs on scratch_role_reuse / parameter_carriers.",
   "by": "api-claude-haiku-5-5-20",
@@ -75077,14 +74976,6 @@
   "created_at": 1797085730.050897,
   "score_before": 360,
   "score_after": 360
- },
- {
-  "function": "func_802F834C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for low effort). Saved best 655 (rev 3e33e844018ca1fd9491) unchanged. Target: five scaled stores s32(trunc(f64(10.0f*((K-a)/K))+0.5)*0x4E20) at 0x134..0x144, K=6,6,4,4,10. Next step: write the five stores as separate f32 locals in the target's constant-load order (10.0f via lui 0x4120 first, then 6.0f), keeping the 0x4E20 multiply and +0.5 rounding.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085734.016772,
-  "score_before": 655,
-  "score_after": 655
  },
  {
   "function": "func_802C9E90",
@@ -102522,5 +102413,168 @@
   "score_before": 270,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:229c954728a3c3487ef534d5e3622cd233d889e62d940bcf716c8f8fe6b78ac3"
+ },
+ {
+  "function": "func_802F834C",
+  "text": "Best this claim: score 865 (revision fea3e2d5bc85fab36fe4): plain C with five stores at 0x134..0x144, each `(s32)((s32)((f64)(10.0f * ((A - argN) / B)) + 0.5) * 0x4E20)`, using (4 - arg)/4 int divisor for 0x13C/0x140 (4.0f divisor makes IDO emit mul by 0.25; int 4 fixes that). Target: fv0=10.0 (lui 0x4120 loaded first), fv1=6.0 in f2; our compile loads 6.0 into f0 first so every register is swapped (sub/div/mul operands). Reordering store statements (0x144 first) gave 1585; commuting mul or temp for 10.0 gave 1205/865. f32 temp-split repair gave 1005. Next step: find a source shape that makes IDO load 10.0 before 6.0 (e.g. declare 10.0 constant via a f32 local used in the 0x144 line first, or compile the 0x144 expression as (10.0f - arg5)/10.0f with the store of 0x144 last). Also 0x140 line in target uses lwc1 0x10($sp) (arg4) with ft5=4.0 sub: ours uses int 4 which may differ.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796644627.311517,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
+ },
+ {
+  "function": "func_802F834C",
+  "text": "No match. Clean rewrite (five stores at 0x134..0x144, each (s32)((s32)((f64)(10.0f*((K-argN)/K))+0.5)*0x4E20)) scores 2465 (revision 03c275b0e189150b450e), worse than the inherited 655. Target loads 10.0 into fv0 (lui 0x4120) and 6.0 into fv1 first, then 0.5 double into ft4:ft4f, then 4.0 into ft5. Our compile loads 6.0 into f0 first and swaps every register. A no-op extra store did nothing. Next step: start from the inherited 655 source (get_candidate base=saved_best) and fix the constant-load order so 10.0 is materialised before 6.0 (e.g. declare the 10.0f constant as a separate f32 local first).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691457.958775,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
+ },
+ {
+  "function": "func_802F834C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed late in the session; not worked beyond reading the handoff. The inherited C is a messy draft; the clean-ish version at rev fea3e2d5bc85fab36fe4 (five stores at 0x134..0x144 of (s32)((s32)((f64)(10.0f*((K-argN)/K))+0.5)*0x4E20)) scored 865 and is not the saved best (655 is). Target loads 10.0 into fv0 (lui 0x4120) first and 6.0 into fv1 before the 0.5 double; our compile loads 6.0 into f0 first, so registers swap. Next step: start from saved best (655), reorder the float-constant loads by writing the 10.0f multiply before the 6.0f division for the first store only, and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767877.208894,
+  "score_before": 655,
+  "score_after": 655
+ },
+ {
+  "function": "func_802F834C",
+  "text": "Not matched. Tried clean straight-line rewrite (five stores at 0x134..0x144 of (s32)((s32)((f64)(10.0f*((K-argN)/K))+0.5)*0x4E20), with 4.0f/10.0f/6.0f constants): score 2465, worse than saved best 655. Target loads 10.0f (lui 0x4120) into fv0 and 6.0f into fv1 first, then 0.5 double, then 4.0f in ft5; the candidate loads constants in a different order and uses the wrong fv registers (sub.s uses f0 instead of f2 for arg2). Mismatch is mainly register allocation and constant load order. Next step: start from the saved best (655) rather than this rewrite, and try ordering the 6.0f/10.0f loads by declaring a 10.0f local before the first store so that fv0=10.0f and fv1=6.0f are live first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770943.023382,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
+ },
+ {
+  "function": "func_802F834C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stop on context budget, no compile run. The inherited draft is a mess (empty if(1){} blocks, do/while(0)). Saved best 655 is kept. Next step: write a plain version of the five stores at 0x134..0x144 (each (s32)((s32)((f64)(10.0f*((K-argN)/K))+0.5)*0x4E20)) and check the fv0/fv1 constant load order against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782883.882657,
+  "score_before": 655,
+  "score_after": 655
+ },
+ {
+  "function": "func_802F834C",
+  "text": "Not matched. Saved best stays 655 (rev 3e33e844018ca1fd9491, do-while draft). Clean straight-line versions score worse: 2465 (literal 10.0f*((6-arg1)/6) with 4.0f/10.0f denominators), 2070 (4.0f/10.0f arrangement and local f32 constants k10/k6/k4 -> same 2070), 2070 (factor as ((6-a)/6)*10). Target order: loads 10.0f into fv0 (lui 0x4120) and 6.0f into fv1 (lui 0x40C0) FIRST, then mtc1 a1->fa0, a2->fa1, then 0.5 double (0x3FE00000 in at, mtc1 to ft4f/ft4), then sub.s ft0=fv1-fa0, div.s ft1=ft0/fv1, mul.s by fv0 (10.0f), cvt.d.s, add.d 0.5, trunc.w.d, mfc1, multu by v0 (0x4E20), mflo, sw. Mine loads 10.0f late via a temp (mtc1 $at,$f0 extra) and uses f0 for the subtraction. Next step: force 10.0f and 6.0f to be the first two float constants loaded (e.g. declare float locals k10=10.0f; k6=6.0f before any arg use, and use k10 as the multiplicand, not 10.0f literal at 0x140/0x144 site), and check whether 0.5 is a double literal (yes, cvt.d.s/add.d).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808952.7498481,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
+ },
+ {
+  "function": "func_802F834C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context headroom; no compile run). Saved best 655 (rev 3e33e844018ca1fd9491) is kept. Previous agent's findings: clean straight-line versions score worse (2070-2465); target loads 10.0f into fv0 (lui 0x4120) and 6.0f into fv1 (lui 0x40C0) first, then mtc1 a1->fa0, a2->fa1. Next step: write a plain version of the five stores at 0x134..0x144 and check the fv0/fv1 constant load order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809886.281217,
+  "score_before": 655,
+  "score_after": 655
+ },
+ {
+  "function": "func_802F834C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for session allowance). Saved best 655 at 3e33e844018ca1fd9491 is an ugly do-while draft; clean straight-line forms score 2070-2465. Next step: write the five scaled stores as separate f32 locals computed in the target's order (10.0f and 6.0f constants loaded first into fv0/fv1, then arg1->fa0, arg2->fa1), then the 0.5 round and *0x4E20 as in the draft.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830192.283773,
+  "score_before": 655,
+  "score_after": 655
+ },
+ {
+  "function": "func_802F834C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for session allowance; no compile run). Saved best 655 at 3e33e844018ca1fd9491 (do-while draft) stays; clean straight-line forms score 2070-2465. Next step: write the five scaled stores as separate f32 locals in the target's constant-load order (10.0f into fv0 via lui 0x4120, 6.0f into fv1 via lui 0x40C0, then arg1->fa0, arg2->fa1), then the subtract/divide chain per store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836299.141712,
+  "score_before": 655,
+  "score_after": 655
+ },
+ {
+  "function": "func_802F834C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile. Best stays 655 at 3e33e844018ca1fd9491 (do-while draft with stray if(1) blocks, ugly). Clean straight-line forms score 2070-2465. Next step: write the five scaled stores as separate f32 locals computed in the target's constant-load order (10.0f and 6.0f loaded first into fv0/fv1, then arg1, arg2, arg3, arg4, arg5 operands), and drop the stray if(1) blocks.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840382.5814028,
+  "score_before": 655,
+  "score_after": 655
+ },
+ {
+  "function": "func_802F834C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Best stays 655 at 3e33e844018ca1fd9491 (do-while with stray if(1) blocks). Next step: write the five scaled stores as separate f32 locals in the target's constant-load order (10.0f via lui 0x4120, 6.0f next), keeping the 0x4E20 multiply and +0.5 rounding.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076180.661144,
+  "score_before": 655,
+  "score_after": 655
+ },
+ {
+  "function": "func_802F834C",
+  "text": "Target structure is clear: five stores of s32(trunc(f64(10.0f*((K-a)/K))+0.5)*0x4E20) at 0x134,0x138,0x13C,0x140,0x144 with K=6,6,4,4,10 (a1..a5; a3,a4,a5 spill to 0xC/0x10/0x14(sp)). Target loads 10.0f (lui 0x4120) first, then 6.0f, 0.5 double, 0x4E20, and 4.0f late (before 0x13C store); 10.0f stays in fv0 across all stores. Clean straight-line C (f32 constants inline) scores 2465; local f32 ten/six locals and swapped multiply order (a/K*10) give the same 2465 (CSE'd, no change). Saved best 655 uses a do-while with stray if(1){} blocks and is wrong-looking; not worth continuing. Remaining diff: constants reloaded per statement (lui 0x40c0/0x3e80 etc.) and div/mul register order. Next step: find a way to keep 10.0f live across statements (e.g., one block with all five stores and the 0.5 double computed before, or mul by a precomputed f32 scale variable declared before the first store) and check the load order is 0x4120 before 0x40C0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084777.28086,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
+ },
+ {
+  "function": "func_802F834C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for low effort). Saved best 655 (rev 3e33e844018ca1fd9491) unchanged. Target: five scaled stores s32(trunc(f64(10.0f*((K-a)/K))+0.5)*0x4E20) at 0x134..0x144, K=6,6,4,4,10. Next step: write the five stores as separate f32 locals in the target's constant-load order (10.0f via lui 0x4120 first, then 6.0f), keeping the 0x4E20 multiply and +0.5 rounding.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085734.016772,
+  "score_before": 655,
+  "score_after": 655
+ },
+ {
+  "function": "func_802F834C",
+  "text": "Not matched. Saved best 655 (rev 3e33e844018ca1fd9491) remains best. This session: inline-constant rewrite (rev 26426f702f35f522df08) and local f32 ten/six/four rewrite (rev 1b0c8bbd6be53117ec63) both score 2465; the local-constant form had no effect. The target loads 10.0f once (lui 0x4120) and keeps it in a register across all five stores; the rewrites reload 0x40c0/0x4120/0x3fe0 per store. The target begins with mtc1 $a1,$f12 (args arrive in a1..a3 as int registers, spilled ones at 0xC/0x10/0x14($sp)), which the f32-parameter prototype does not reproduce. Why I stopped: I did not verify the int-register argument form in this session, and the remaining rewrites are unverified. Next step: keep the 655 candidate (closer arg mapping) and change only constant ordering: take args as s32 bit patterns and convert with `*(f32 *)&a1`, so mtc1 from a1 is emitted; then check whether 10.0f is loaded before 6.0f.",
+  "by": "claude-haiku-61",
+  "created_at": 1797192917.209169,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
+ },
+ {
+  "function": "func_802F834C",
+  "text": "Not matched this session. Saved best 655 (rev 3e33e844018ca1fd9491) still stands; my rewrite with separate f32 locals ten/six/four scored 2070 and is worse, so I did not start from it. The target loads 10.0f once (lui 0x4120, mtc1 into $f0) and keeps it live across the five stores; the rewrite reloads constants per store and its float args come in the wrong registers (mtc1 $a1,$f12 ordering). Low-effort session, so I stopped after one compile. Next step: start from the saved 655 candidate and make the five stores share one 10.0f load in the target's order (lui 0x4120 first, then 6.0f).",
+  "by": "claude-haiku-60",
+  "created_at": 1797198448.300064,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
+ },
+ {
+  "function": "func_802F834C",
+  "text": "Not matched, and I see no route closer in this session: the saved best 655 (rev 3e33e844018ca1fd9491) remains best. The clean rewrite (rev f3f31801c323123172fb) scored 2465 because the target keeps 10.0f and 0.5 live in $f0/$f4 across the five stores, and the rewrite reloads them per store. Next step: from the saved 655 source, hoist the shared 10.0f/6.0f constants into one local and check the first store's sub/div order against the target's div.s $f6,$f4,$f0.\nclean straight-line rewrite with inline literals per store (rev f3f31801c323123172fb)\nscore 2465, worse than saved 655 (constants reloaded per store)",
+  "by": "claude-haiku-61",
+  "created_at": 1797349533.579005,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
+ },
+ {
+  "function": "func_802F834C",
+  "text": "Not matched; saved best 655 (rev 3e33e844018ca1fd9491, junk m2c form with `if (1)` blocks) still stands. Clean rewrites: f32 params with 5 stores in order 134,138,13C,140,144 scored 2465 (target keeps 10.0f/0.5 live; rewrite reloads them per store). s32 params with `*(f32*)&argN` scored 4855 (stack round-trip). Target facts: a1,a2,a3 arrive as ints and are moved with mtc1 into FP regs (fa0,fa1); a3 is spilled to 0xC(sp) and reloaded with lwc1; arg4/arg5 are read from 0x10/0x14(sp); constants 10.0f (lui 0x4120) and 6.0f (lui 0x40C0) in $fv0/$fv1; double 0.5 kept in $ft4 across the stores; cvt.d.s/add.d/trunc.w.d/multu by 0x4E20. Next step: find the declared parameter type that makes IDO move a1-a3 with mtc1 (try f32 params for arg4/arg5 only, and s32 for a1-a3 with a single union), then hoist the constants.",
+  "by": "claude-haiku-61",
+  "created_at": 1797378552.60819,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
+ },
+ {
+  "function": "func_802F834C",
+  "text": "Not matched; saved best 655 (rev 3e33e844018ca1fd9491, m2c junk form with if(1) blocks) stands. This session: hoisting 10.0f, 6.0f into locals in a clean rewrite scored 2070, worse. The target loads 10.0f (0x41200000) first, then 6.0f, and it keeps the constants live across the stores. The clean rewrite also reorders the per-store operand loads (lwc1 from $sp slots), which the target does not. Prior notes: clean rewrites reloading constants per store scored 2465; stack round-trip via *(f32*)&argN scored 4855.\nclean rewrite with 10.0f and 6.0f hoisted into locals\nscored 2070, worse than saved 655",
+  "by": "claude-haiku-61",
+  "created_at": 1797396924.269286,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
+ },
+ {
+  "function": "func_802F834C",
+  "text": "Not matched. Saved best 655 (rev 3e33e844018ca1fd9491, junk m2c form) stays. Clean f32-param rewrites score 2465 (5 stores in order 134,138,13C,140,144; constants reloaded per store; mtc1 $at,$f0 chains where target keeps 10.0f in fv0 and 6.0f in fv1). Operand-swap of the multiply ((6-a1)/6)*10 had no effect. Next step: keep 10.0f/6.0f live across all stores by hand-hoisting only the constant loads into the first two stores, then the rest.",
+  "by": "claude-haiku-61",
+  "created_at": 1797420587.706987,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
  }
 ]
