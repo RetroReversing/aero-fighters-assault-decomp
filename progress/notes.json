@@ -10698,14 +10698,6 @@
   "score_after": 12477
  },
  {
-  "function": "func_802FA5F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Draft does not compile: the do/while loop condition `var_s1 != &D_80328F3C` is rejected (Unacceptable operand of ==); declare D_80328F3C as an array/pointer-compatible extern or compare via (s32)var_s1 != (s32)&D_80328F3C. Also the 16-element sp60 and sp88 arrays need checking against the frame size. Next step: fix that comparison and compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657549.2649238,
-  "score_before": 3619,
-  "score_after": 3619
- },
- {
   "function": "func_802F2CE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further: session context nearly used. Best-known C is the m2c draft (score 3914 under own profile; 3614 under the -DNON_MATCHING profile). Remaining issues to check first: the draft's temp_v0_2 is u8 but the case-3/4 branches write the field back (possible spill-only artifact), the s32 cast in the 0xA4 >= 9 check, and the redundant self-assignment `M2C_FIELD(arg0,s32*,0x1D0) = M2C_FIELD(arg0,s32*,0x1D0)` in case 3, which may need removal to match. Next step: compile the candidate with that self-assignment removed and compare the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -25430,15 +25422,6 @@
   "score_after": 10532
  },
  {
-  "function": "func_802FA5F0",
-  "text": "Best now 543 (rev aa8619f84246980cbc64: saved_best with sp60[10] instead of sp60[16]). Frame is 0xf0 vs target 0xc8 (extra 0x28); target sp60 sits at sp+0x60 (7-word copy from D_80328F54 at 0x60..0x78) and sp88 at 0x88..0xC8, but candidate puts sp60 at 0xC8 above sp88. sp60[8]/[9]/[7] gave 543/560/560; swapping decl order gave 560; replacing struct copy with 7 element assignments gave 3212. stack_padding/spill_normalization: no untried repairs. Next step: find what adds 0x28 bytes (maybe an extra saved fp reg or temp), e.g. try the 0x88/0xC8 layout by declaring sp88 before sp60 with sp60[8] under compile_and_diff, and check the callee-saved set (target saves fs0,fs1,fs2 at 0x20/0x28/0x30).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794979.284126,
-  "score_before": 543,
-  "score_after": 543,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d00834e7f4799d779b016cd15c43284965426a563a36e58930ddd4be08f19e58"
- },
- {
   "function": "func_802F2CE4",
   "text": "Best 2530 (91.7%) at revision 9ee80f4836d0292f2bc7 (saved draft with whitespace-only edit). Main mismatch: stack frame 0x58 vs target 0x40 (locals sp3C/sp30 and a 0x30-byte scratch in the target at sp+0x30 vs ours sp+0x50), and the case-1..4 register allocation of the m158/m15C stores (target loads mF0 into t5 before storing 0x3E8 into t6; ours reverses). The draft's temp_v0_2 is u8 and written back in the case branches; fixing the frame needs removing the stack-local temporaries (possibly no sp30 array in the original: target passes sp+0x30 to func_8023072C). Next step: try a single `M2C_UNK sp30` removal / move to a `s32 sp30[..]` with a 0x10-byte size, and declare the f64 call result via a temp so the mov.d ops disappear. Not yet tried: try_local_repairs(stack_padding, spill_normalization).",
   "by": "api-claude-haiku-5-5-20",
@@ -32597,14 +32580,6 @@
   "score_before": 12477,
   "score_after": 10562,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78f7ed39515679006ee94e43a86207d1a5473783986c7ad18cf741384bd8d5c3"
- },
- {
-  "function": "func_802FA5F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (context budget nearly used). Current C does not compile as-is: the do/while condition `var_s1 != &D_80328F3C` is rejected; the saved best (543) avoids this. Handoff: earlier agents found an ido-5.3 profile scoring 473 (try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on saved best C). Next step: take saved_best C, try ido-5.3 with that flag set, then fix the sp60/sp88 frame (target frame 0xC8, sp60 at 0x60..0x78 copied from D_80328F54 via 7-word struct, sp88 at 0x88..0xC8).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819885.7016199,
-  "score_before": 543,
-  "score_after": 543
  },
  {
   "function": "func_802F2CE4",
@@ -41148,14 +41123,6 @@
   "score_after": 10392
  },
  {
-  "function": "func_802FA5F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, ending here. Saved best 543 (rev aa8619f84246980cbc64). Next step: the ido-5.3 profile scored 473 earlier (try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the saved C), then fix the frame (target 0xC8, ours 0xF0): the sp60 copy from D_80328F54 must sit at 0x60..0x78 below sp88 at 0x88.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848293.276979,
-  "score_before": 543,
-  "score_after": 543
- },
- {
   "function": "func_802F2CE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, ending here. Saved best 2530 (91.7%) at rev 9ee80f4836d0292f2bc7. Next step: fix the frame (0x58 in ours vs 0x40 in the target: the target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30, while ours uses sp+0x50), then the case 1..4 store order of m158/m15C (the target loads mF0 into t5 before storing 0x3E8 into t6).",
   "by": "api-claude-haiku-5-5-20",
@@ -45363,14 +45330,6 @@
   "score_after": 10392
  },
  {
-  "function": "func_802FA5F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the saved C scores 473, and this session's trials scored: (a) same C with sp60 as f32[16] and f32 param: 2613 (worse, struct-copy lost); (b) struct copy `*(__repair_block7*)&sp60[0] = *(__repair_block7*)&D_80328F54;` kept, and the call arg `*(f32*)&sp60[D_80348B9F]` with `func_803036F8(s32, s32, f32)`: 490. Target frame 0xc8 with sp60 at 0x60 and sp88 at 0x88, so the sp60 array is smaller than 16 words in the target (the struct copy writes 7 words at 0x60..0x78). Ours (sp60[16] s32) puts sp88 at 0x80 and frame 0x100. Target has lwc1 $f0,($t4); mfc1 $a2,$f0 for the element load, i.e. the arg is an f32 passed by bit pattern. Next step: under ido-5.3 try `s32 sp60[7];` (or sp60 of 7 words) with the same struct copy and the f32-element call, check the frame is 0xc8 and sp88 lands at 0x88; then fix the stack offsets for the sp88 stores (target 0x90..0xc4).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796863585.517369,
-  "score_before": 543,
-  "score_after": 543
- },
- {
   "function": "func_802F2CE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget exhausted). Saved best 2530 at rev 9ee80f4836d0292f2bc7 (91.7%); ido-5.3 profile scored 2490 earlier. Known issues from the handoff: frame 0x58 vs target 0x40 (target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30, ours uses sp+0x50); case 1..4 store order of m158/m15C (target loads mF0 into t5 before the branch). Note: the current C uses `func_80207130(0)` where the draft used uvClkGetSec(0); both are the same call, so keep whichever matches the callee's extern. Next step: fix the frame layout first (declare the 0x30-byte scratch as a local before sp3C), then re-check the store order of the case 1..4 writes.",
   "by": "api-claude-haiku-5-5-20",
@@ -49072,14 +49031,6 @@
   "created_at": 1796875157.8262432,
   "score_before": 10392,
   "score_after": 10392
- },
- {
-  "function": "func_802FA5F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for low effort budget. Saved best 543 (rev aa8619f84246980cbc64); ido-5.3 profile scored 473 on the saved C per prior notes (verify with try_compiler). Remaining: frame size (target 0xC8, ours 0xF0) and the sp60 copy from D_80328F54. Next step: try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the saved C, then size the sp60/sp88 locals to hit the 0xC8 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875162.942444,
-  "score_before": 543,
-  "score_after": 543
  },
  {
   "function": "func_802F2CE4",
@@ -53336,14 +53287,6 @@
   "score_after": 217
  },
  {
-  "function": "func_802FA5F0",
-  "text": "Profile probe: this saved C scores 473 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 543 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796997593.466996,
-  "score_before": 543,
-  "score_after": 473
- },
- {
   "function": "func_80220534",
   "text": "Profile probe: this saved C scores 555 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -55417,14 +55360,6 @@
   "created_at": 1797012852.285707,
   "score_before": 6278,
   "score_after": 6278
- },
- {
-  "function": "func_802FA5F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; ending for capacity. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the saved C scores 473 (98.4%) versus 543 under ido-7.1, so ido-5.3 is the closer profile. Remaining under ido-5.3: frame 0x108 vs target 0xC8 (sp60 at 0xC8 in ours, 0x60 in target); `lw $a2,($t4)` vs target `lwc1 $f0,($t4)` + `mfc1 $a2,$f0` (f32 field loaded as a bit pattern, see proposal #51539607572); and the jal func_803036F8 is scheduled before the `addiu $a0,$a0,0x6b8`. Changing sp60 from [16] to [8] or [4] left the score at 473 (no change), so the extra 0x40 frame bytes come from elsewhere (likely sp88 or the struct copy). Next step: under ido-5.3, read the frame with compiler_experiments and try declaring the D_80328F54 copy as a 0x1C struct local placed after sp88, and try `f32 t = *(f32 *)(...)` for the sp60-read path.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012876.7139661,
-  "score_before": 543,
-  "score_after": 543
  },
  {
   "function": "func_802F2CE4",
@@ -59810,14 +59745,6 @@
   "score_after": 6278
  },
  {
-  "function": "func_802FA5F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul): saved C scores 473. Changing sp60 from s32[16] to f32[16] (so the 'sp60[D_80348B9F]' index is a float load, target has lwc1 $f0,($t4); mfc1 $a2,$f0) with func_803036F8 prototype (s32, M2C_UNK, f32) scores 490 under 5.3: the float element type is right, but the frame goes to 0x100 vs 0xC8 and sp60 lands above sp88 (target: sp60 at 0x60, sp88 at 0x88, frame 0xC8). Next step: sp60 as f32 sp60[7] (0x1C, the __repair_block7 size) so sp60 sits at 0x60..0x7C below sp88[16] at 0x88; check the frame is 0xC8, then the mfc1/lwc1 order and the 'addiu $s2,$sp,0x88' pointer. Test with try_compiler(ido-5.3) since the function's own profile (7.1) gives 543.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033033.568869,
-  "score_before": 543,
-  "score_after": 543
- },
- {
   "function": "func_802F2CE4",
   "text": "Still not matched; saved best stays 2530 (rev ca23732714160c4b411d / 9ee80f4836d0292f2bc7). Checked: try_compiler ido-5.3 on the best attempt gives 2490 (91.9%), same frame problem (ours 0x58 vs target 0x40; target's &sp30 buffer is at sp+0x30 with the saved value at 0x3C, ours at 0x50). Changing sp30 to s32 sp30[3] made the frame 0x60 (worse, 2530 unchanged in score). The rest is a register-only permutation of the arg0->m158/m15C stores (t5/t6, t7/t8, t1/t2 swapped). Next step: first find which local the 0x30 buffer really is (maybe the struct return sp30 is 0x10+ and sp3C is a separate s32 after it), then re-run local repairs for the store-order permutations.",
   "by": "api-claude-haiku-5-5-20",
@@ -62300,14 +62227,6 @@
   "created_at": 1797041105.437273,
   "score_before": 6278,
   "score_after": 6278
- },
- {
-  "function": "func_802FA5F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached). Best under ido-7.1 is 543 (rev 99f234982acf32575ee4); the ido-5.3 variant recorded at 473 is the closer profile. Next step: confirm the ido-5.3 score with try_compiler (flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), then fix the frame size (0x108 vs target 0xC8; sp60 at 0x60 in target) and the lwc1/mfc1 load for sp60[D_80348B9F] (target lwc1 $f0,($t4); mfc1 $a2,$f0).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041119.6616142,
-  "score_before": 543,
-  "score_after": 543
  },
  {
   "function": "func_802F2CE4",
@@ -70807,14 +70726,6 @@
   "created_at": 1797103912.8983948,
   "score_before": 520,
   "score_after": 217
- },
- {
-  "function": "func_802FA5F0",
-  "text": "Profile probe: this saved C scores 473 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 543 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1797103939.568932,
-  "score_before": 543,
-  "score_after": 473
  },
  {
   "function": "func_802A23C0",
@@ -104996,5 +104907,129 @@
   "score_before": 285,
   "score_after": 285,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ed402ebb8928ca0f3fadd483fcdfe87ca66b4bdc6accf188b400a83a95ec998"
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Draft does not compile: the do/while loop condition `var_s1 != &D_80328F3C` is rejected (Unacceptable operand of ==); declare D_80328F3C as an array/pointer-compatible extern or compare via (s32)var_s1 != (s32)&D_80328F3C. Also the 16-element sp60 and sp88 arrays need checking against the frame size. Next step: fix that comparison and compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657549.2649238,
+  "score_before": 3619,
+  "score_after": 3619
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "Best now 543 (rev aa8619f84246980cbc64: saved_best with sp60[10] instead of sp60[16]). Frame is 0xf0 vs target 0xc8 (extra 0x28); target sp60 sits at sp+0x60 (7-word copy from D_80328F54 at 0x60..0x78) and sp88 at 0x88..0xC8, but candidate puts sp60 at 0xC8 above sp88. sp60[8]/[9]/[7] gave 543/560/560; swapping decl order gave 560; replacing struct copy with 7 element assignments gave 3212. stack_padding/spill_normalization: no untried repairs. Next step: find what adds 0x28 bytes (maybe an extra saved fp reg or temp), e.g. try the 0x88/0xC8 layout by declaring sp88 before sp60 with sp60[8] under compile_and_diff, and check the callee-saved set (target saves fs0,fs1,fs2 at 0x20/0x28/0x30).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794979.284126,
+  "score_before": 543,
+  "score_after": 543,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d00834e7f4799d779b016cd15c43284965426a563a36e58930ddd4be08f19e58"
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (context budget nearly used). Current C does not compile as-is: the do/while condition `var_s1 != &D_80328F3C` is rejected; the saved best (543) avoids this. Handoff: earlier agents found an ido-5.3 profile scoring 473 (try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on saved best C). Next step: take saved_best C, try ido-5.3 with that flag set, then fix the sp60/sp88 frame (target frame 0xC8, sp60 at 0x60..0x78 copied from D_80328F54 via 7-word struct, sp88 at 0x88..0xC8).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819885.7016199,
+  "score_before": 543,
+  "score_after": 543
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, ending here. Saved best 543 (rev aa8619f84246980cbc64). Next step: the ido-5.3 profile scored 473 earlier (try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the saved C), then fix the frame (target 0xC8, ours 0xF0): the sp60 copy from D_80328F54 must sit at 0x60..0x78 below sp88 at 0x88.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848293.276979,
+  "score_before": 543,
+  "score_after": 543
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the saved C scores 473, and this session's trials scored: (a) same C with sp60 as f32[16] and f32 param: 2613 (worse, struct-copy lost); (b) struct copy `*(__repair_block7*)&sp60[0] = *(__repair_block7*)&D_80328F54;` kept, and the call arg `*(f32*)&sp60[D_80348B9F]` with `func_803036F8(s32, s32, f32)`: 490. Target frame 0xc8 with sp60 at 0x60 and sp88 at 0x88, so the sp60 array is smaller than 16 words in the target (the struct copy writes 7 words at 0x60..0x78). Ours (sp60[16] s32) puts sp88 at 0x80 and frame 0x100. Target has lwc1 $f0,($t4); mfc1 $a2,$f0 for the element load, i.e. the arg is an f32 passed by bit pattern. Next step: under ido-5.3 try `s32 sp60[7];` (or sp60 of 7 words) with the same struct copy and the f32-element call, check the frame is 0xc8 and sp88 lands at 0x88; then fix the stack offsets for the sp88 stores (target 0x90..0xc4).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863585.517369,
+  "score_before": 543,
+  "score_after": 543
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for low effort budget. Saved best 543 (rev aa8619f84246980cbc64); ido-5.3 profile scored 473 on the saved C per prior notes (verify with try_compiler). Remaining: frame size (target 0xC8, ours 0xF0) and the sp60 copy from D_80328F54. Next step: try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the saved C, then size the sp60/sp88 locals to hit the 0xC8 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875162.942444,
+  "score_before": 543,
+  "score_after": 543
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "Profile probe: this saved C scores 473 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 543 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796997593.466996,
+  "score_before": 543,
+  "score_after": 473
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; ending for capacity. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the saved C scores 473 (98.4%) versus 543 under ido-7.1, so ido-5.3 is the closer profile. Remaining under ido-5.3: frame 0x108 vs target 0xC8 (sp60 at 0xC8 in ours, 0x60 in target); `lw $a2,($t4)` vs target `lwc1 $f0,($t4)` + `mfc1 $a2,$f0` (f32 field loaded as a bit pattern, see proposal #51539607572); and the jal func_803036F8 is scheduled before the `addiu $a0,$a0,0x6b8`. Changing sp60 from [16] to [8] or [4] left the score at 473 (no change), so the extra 0x40 frame bytes come from elsewhere (likely sp88 or the struct copy). Next step: under ido-5.3, read the frame with compiler_experiments and try declaring the D_80328F54 copy as a 0x1C struct local placed after sp88, and try `f32 t = *(f32 *)(...)` for the sp60-read path.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012876.7139661,
+  "score_before": 543,
+  "score_after": 543
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul): saved C scores 473. Changing sp60 from s32[16] to f32[16] (so the 'sp60[D_80348B9F]' index is a float load, target has lwc1 $f0,($t4); mfc1 $a2,$f0) with func_803036F8 prototype (s32, M2C_UNK, f32) scores 490 under 5.3: the float element type is right, but the frame goes to 0x100 vs 0xC8 and sp60 lands above sp88 (target: sp60 at 0x60, sp88 at 0x88, frame 0xC8). Next step: sp60 as f32 sp60[7] (0x1C, the __repair_block7 size) so sp60 sits at 0x60..0x7C below sp88[16] at 0x88; check the frame is 0xC8, then the mfc1/lwc1 order and the 'addiu $s2,$sp,0x88' pointer. Test with try_compiler(ido-5.3) since the function's own profile (7.1) gives 543.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033033.568869,
+  "score_before": 543,
+  "score_after": 543
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached). Best under ido-7.1 is 543 (rev 99f234982acf32575ee4); the ido-5.3 variant recorded at 473 is the closer profile. Next step: confirm the ido-5.3 score with try_compiler (flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), then fix the frame size (0x108 vs target 0xC8; sp60 at 0x60 in target) and the lwc1/mfc1 load for sp60[D_80348B9F] (target lwc1 $f0,($t4); mfc1 $a2,$f0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041119.6616142,
+  "score_before": 543,
+  "score_after": 543
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "Profile probe: this saved C scores 473 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 543 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797103939.568932,
+  "score_before": 543,
+  "score_after": 473
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "Released by request: the three bounded edits from the 318 revision (prototype f32, bit-cast element, sp60[10] as s32) all scored 543, and the no-improvement budget is spent. Best is df55f98868de8a330505 (318, ido-7.1). Remaining diffs: frame 0xf0 vs target 0xc8 (target sp60 block sits at sp+0x60 directly below sp88 at 0x88..0xc8, so the array should be 0x28 bytes); the element arg should be lwc1 + mfc1 into $a2, which the f32 array gives only via trunc.w.s. Next step: test the f32 sp60[10] revision under try_compiler ido-5.3 (flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul); the s32 version scored 473 there versus 543 under ido-7.1.",
+  "by": "claude-haiku-61",
+  "created_at": 1797283982.1026292,
+  "score_before": 543,
+  "score_after": 318,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d00834e7f4799d779b016cd15c43284965426a563a36e58930ddd4be08f19e58"
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "Compiled the machine draft with the sp60[10] f32 and the arity fixes: score 316 (98.9%), worse than saved best 282. Remaining difference is the frame: mine is 0xe8, target 0xc8. sp88 sits at 0x80 in mine vs 0x88 in target, and sp60 at 0x58 vs 0x60, so there are about 0x28 bytes of extra locals or spill slots above sp88. The target's sp88 is at 0x88..0xc8, so nothing sits above it. Next step: find which of the locals (var_s1, temp, temp_v0_* used across calls) is spilled above sp88, and remove or narrow it. Then fix the lw/sw register choices in the sp60 block copy (target uses $at for the first word). Saved best 282 is still the start to use.",
+  "by": "claude-haiku-61",
+  "created_at": 1797390366.870471,
+  "score_before": 282,
+  "score_after": 282,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d00834e7f4799d779b016cd15c43284965426a563a36e58930ddd4be08f19e58"
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; the saved best (282, rev e4ce794b4a745eacc79e) was carried over from earlier attempts. Remaining difference is the stack frame: target 0xc8 (sp88 f32[16] at 0x88..0xc8, sp60 block directly below it), while the current C gives 0xe8-0xf0 with sp88 at 0x80 and sp60 at 0x58. The __repair_block7 struct copy into sp60 and the repair-call block are hacks that probably cost the extra 8-0x28 bytes. Next step: replace the __repair_block7 copy with direct assignments to sp60 (using the source words at D_80328F54) and see whether the frame drops to 0xc8.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405829.162112,
+  "score_before": 282,
+  "score_after": 282
+ },
+ {
+  "function": "func_802FA5F0",
+  "text": "Profile probe: this saved C scores 212 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 282 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553215.251137,
+  "score_before": 282,
+  "score_after": 212,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d00834e7f4799d779b016cd15c43284965426a563a36e58930ddd4be08f19e58"
  }
 ]
