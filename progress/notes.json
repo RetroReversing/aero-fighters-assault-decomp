@@ -9279,15 +9279,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9304270a547ff0d6479be7c460596c2f94cbceeb0f8ae2affdda03623efae8d2"
  },
  {
-  "function": "func_8030D354",
-  "text": "Not matched. Best clean C scores 962 (rev e68b64dccb1ac2340642, the clean C with sp2C[16] array). Main gap: frame is 0x98 vs target 0x78. Target array sp2C sits at 0x2c (scalars sp6C/sp70/sp74 above it at 0x6c-0x74, sp20/sp24 at 0x20/0x24 below). Candidate puts the array at 0x4c, so 0x20 bytes extra below it. Declaration-order variants (array first/middle/last) all stayed at 962; spill_normalization and stack_padding had no applicable repairs. Removing temp_v0_3/4 temporaries scored 977 (worse). Also the target's arg-branch layout differs (target: arg1==0x14 branch goes to the 0x2A path, candidate ordering of sp20/sp24 assignments swapped: target t0=sp24 uses 0x364 with lw/sw ordering). Next step: try declaring sp20/sp24 as void* locals after the array with an explicit arg1 local copy, or try spilling layout via a helper struct for the 16-float array.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796652356.9998138,
-  "score_before": 893,
-  "score_after": 893,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
- },
- {
   "function": "func_803007C8",
   "text": "Not matched (score 10483, 42%). Rev 9d2d87ab49a0ebfb0369 compiles. Frame 0x108. Layout worked out: three f32[12] tables: arr1 at sp 0x78..0xA4 (values 600,D58,D58,500,490,490,500,490,490,400,390,390; loop sentinel is &arr2[0]=0xA8), arr2 at 0xA8..0xD4 (0,-250,250,-500,D64,-250,500,250,D68,-250,250,0), arr3 at 0xD8..0x104 (D60,D54,D54,D5C,D50,D50,D5C,D50,D50,D6C,D70,D74). Loop: var_s1 over arr1 (u32*), var_s5 over arr2, var_s4 over arr3, each +4; var_s3 += 0x448, var_s2 += 0x448. Call-site classes: arr1 indices 1,4,7,10 -> func_8028C0CC(s2,1); 2,5,8,11 -> (s2,2). Constants used in calls: func_803096D8(64.0f,5,0), func_80318C08(s2,4.0f), func_80318C1C(s2,270.0f); the call args are lw from the tables (integer loads). Remaining diff: order of constant loads/stores (target hoists all lui/mtc1 constant loads to the top in first-use order: D50 first, then 490, -250, 250, 500, D54, D58, D5C, D60, 600, ...), and the stack save slots (fs0-fs2 via sdc1 at 0x18-0x28; s-regs 0x30-0x50). Frame also has 0x58-0x77 unused. Next step: try reordering the initializer statements to match the target's first-load sequence (D50 group first), and check whether the arrays should be declared in a different order to get 0x78/0xA8/0xD8 bases; the stack bases in the current compile differ (arr1 at 0xA4/0x84 etc.), so declaration order is the first thing to fix.",
   "by": "api-claude-haiku-5-5-20",
@@ -18146,14 +18137,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9304270a547ff0d6479be7c460596c2f94cbceeb0f8ae2affdda03623efae8d2"
  },
  {
-  "function": "func_8030D354",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; I did not compile in this session, so no new evidence. Best clean C is rev e68b64dccb1ac2340642 (score 962, per prior handoff). Main gap is frame 0x98 vs target 0x78: the sp2C[16] array sits at 0x4c instead of 0x2c, leaving 0x20 bytes extra below it. Declaration-order variants all stayed at 962. Next step: test whether the sp20/sp24 pointers and the sp6C/sp70/sp74 scalars are being spilled as separate stack slots; try declaring sp20 and sp24 as the last locals and sp74 as s32 before the array, and check the 0x78 frame against the target prologue.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695902.788956,
-  "score_before": 804,
-  "score_after": 804
- },
- {
   "function": "func_803007C8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. The machine draft has a compile error (cfe: \"Unacceptable operand of == or !=\" on comparisons of u32* with &arr1[k]/&sp... addresses, plus a broken __repair_call block), so it cannot be used as is. The table layout in the handoff (three f32[12] tables arr1/arr2/arr3, loop sentinel &arr2[0]) is the best lead. Next step: rewrite the loop cleanly with an integer index i (0..11) instead of pointer comparisons: `for (i = 0; i < 12; i++)` using arr1[i], arr2[i], arr3[i], and call func_8028C0CC(var_s2, 1) when i%3==1, 2 when i%3==2, then compare the frame size (target 0x108 per prior notes) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -24489,14 +24472,6 @@
   "score_before": 12,
   "score_after": 12,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9304270a547ff0d6479be7c460596c2f94cbceeb0f8ae2affdda03623efae8d2"
- },
- {
-  "function": "func_8030D354",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Start from best clean C rev e68b64dccb1ac2340642 (score 962), not the machine draft (which is the saved 804 draft with M2C macros and phantom_wide hack). Main gap per prior handoff: frame 0x98 vs target 0x78, sp2C[16] array sits at 0x4c vs target 0x2c. Next step: drop the phantom_wide line and the (*(&arg1)) uses (arg1 is a plain s32 in a0-based arg), then try declaring the scalars sp6C/sp70/sp74 above the array and sp20/sp24 below it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789185.535789,
-  "score_before": 804,
-  "score_after": 804
  },
  {
   "function": "func_803007C8",
@@ -31946,14 +31921,6 @@
   "score_before": 12,
   "score_after": 12,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9304270a547ff0d6479be7c460596c2f94cbceeb0f8ae2affdda03623efae8d2"
- },
- {
-  "function": "func_8030D354",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Start from best clean C rev e68b64dccb1ac2340642 (score 962), not the m2c draft at 804 (its phantom_wide and M2C macros are not valid). Main gap: frame 0x98 vs target 0x78; sp2C[16] lands at 0x4c vs target 0x2c, so ~0x20 bytes of extra locals sit below it. Next step: drop the extra temp_v0_* and temp_a0_* locals from the best clean C and check whether the frame shrinks to 0x78 before touching the call order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815672.230146,
-  "score_before": 804,
-  "score_after": 804
  },
  {
   "function": "func_803007C8",
@@ -40766,14 +40733,6 @@
   "score_after": 12
  },
  {
-  "function": "func_8030D354",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Start from the best clean C rev e68b64dccb1ac2340642 (score 962), not the m2c draft (it has invalid phantom_wide/M2C pieces). Main gap is the frame: 0x98 vs target 0x78; sp2C[16] lands at 0x4c vs target 0x2c. Next step: find the ~0x20 bytes of extra locals below the array (sp20/sp24 are likely the culprits at 0x20/0x24 in the target) and check the array-first declaration order against the target offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844513.664238,
-  "score_before": 741,
-  "score_after": 741
- },
- {
   "function": "func_803007C8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. The machine draft does not compile (pointer == comparisons against &arr1[k] in u32* and __repair_call hacks). Next step: rewrite as an index loop over i=0..11 with f32 arr1/arr2/arr3 tables, branch on i%3 (1 vs 2 mod 3 for func_8028C0CC args 1 and 2), and remove the __repair_call block. Check the arr2 loop sentinel against the original loop bound.",
   "by": "api-claude-haiku-5-5-20",
@@ -45113,14 +45072,6 @@
   "score_after": 12
  },
  {
-  "function": "func_8030D354",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released for session capacity. Start from the best clean C (rev e68b64dccb1ac2340642 per handoff, score 962 or lower; the handoff mentions 291 as current best), not this m2c draft, which has phantom_wide and M2C pieces that are invalid C. Main gap is the frame: target 0x78 with sp2C at 0x2c, candidate 0x98 with array at 0x4c. Next step: find the ~0x20 bytes of extra locals (likely sp20/sp24 pointers) and test a version without them.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855958.003016,
-  "score_before": 291,
-  "score_after": 291
- },
- {
   "function": "func_803007C8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released for session capacity. The machine draft does not compile: u32* pointers compared with &arr1[k], and a __repair_call hack. Best saved score is 9393. Next step: rewrite as an index loop over i=0..11 with three f32 tables arr1/arr2/arr3, branching on i%3 (1 vs 2) for the func_8028C0CC second argument, and drop the __repair_call block. Check the arr2 loop sentinel against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -48579,14 +48530,6 @@
   "score_after": 12
  },
  {
-  "function": "func_8030D354",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: I released it before compiling. The current candidate is the raw m2c draft, which contains invalid pieces (phantom_wide, m2c macros). Start from the best clean C (rev e68b64dccb1ac2340642, score 962, the sp2C[16] array version), not this draft. Main gap is the frame: target 0x78 with sp2C at 0x2c; candidate 0x98. Next step: compile the clean C first, then test moving the sp20/sp24 pointer locals and the sp6C/sp70/sp74 scalars so the array lands at 0x2c with 0x20 less below it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796870995.483285,
-  "score_before": 291,
-  "score_after": 291
- },
- {
   "function": "func_803007C8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end the session cleanly. The current draft does not compile (pointer == comparisons against &arr1[k] and __repair_call hacks). Next step: rewrite as an index loop i=0..11 over f32 arr1/arr2/arr3 with the 3-way branch on i%3 for the func_8028C0CC second argument (1 for i%3==1, 2 for i%3==2), with no __repair_call block. Then compile and check the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -48929,14 +48872,6 @@
   "created_at": 1796871900.111843,
   "score_before": 788,
   "score_after": 788
- },
- {
-  "function": "func_8030D354",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Start from the best clean C (rev e68b64dccb1ac2340642, sp2C[16] array version, score 962), not this m2c draft (contains phantom_wide and M2C pieces). Main gap: frame size, target 0x78 with sp2C at 0x2c. Next step: check locals layout against target stack offsets, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871907.394333,
-  "score_before": 291,
-  "score_after": 291
  },
  {
   "function": "func_803007C8",
@@ -56059,14 +55994,6 @@
   "score_after": 1244
  },
  {
-  "function": "func_8030D354",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly exhausted, nothing compiled. Handoff: start from the best clean C (revision e68b64dccb1ac2340642, sp2C[16] array version, score 962), not the m2c draft (it has phantom_wide and M2C pieces). Main gap is frame size: target 0x78 with sp2C at 0x2c; the candidate puts the array at 0x4c. Next step: check local layout against the target stack offsets (sp20/sp24 at 0x20/0x24 below the array, sp6C/sp70/sp74 above it).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797010313.369086,
-  "score_before": 236,
-  "score_after": 236
- },
- {
   "function": "func_8031172C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context nearly exhausted, nothing compiled. Best is 60 at revision cfbd44942b64a9000bae (saved_best). Remaining diff: two reordered rows. Target has `move $s0,$s4` right before `addiu $s2,$sp,0x3c` at the top of the first block, while ours emits the move later. Moving `var_s1 = arg5; var_s0 = arg0;` into the first block scored 970 (worse). Next step: from saved_best, move only `var_s0 = arg0;` (not var_s1) before the first if and compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -59306,15 +59233,6 @@
   "score_after": 1244
  },
  {
-  "function": "func_8030D354",
-  "text": "Not matched. Best saved score 236 (historical). Current best rechecked: 326 (rev 65e8edd97117c45f0fa3, f32 sp2C_arr[4] version), and with arr[16] (rev 4978112c5d610c2dc266) the frame becomes 0x98 instead of 0x78. Target layout: sp20/sp24 at 0x20/0x24, 4-byte gap at 0x28, 64-byte matrix array at 0x2c..0x6b (math_mtx4Identity writes 16 words), sp6C/sp70/sp74 at 0x6c/0x70/0x74, arg1 home at 0x7c. With arr[16] IDO places the array at the top (0x50) and scalars below it (0x44-0x48), the opposite of the target. Tried 3 declaration orders with arr[16] (array first; scalars first then array; array between pointers): all 326. Next step: find a declaration form that puts the 64-byte array below the three scalars and above sp20/sp24, e.g. a union or struct wrapping the scalars with the array, or declaring sp20/sp24 after the array with sp74 as the first local; untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025799.1106381,
-  "score_before": 236,
-  "score_after": 236,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
- },
- {
   "function": "func_802CAA44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best still 580 at rev 1840796e6f381f6cb3a9; only register allocation differs (target: lui/addiu s7 = D_80327318 base, s2 = outer counter; candidate swaps s2 and s7). This session, all judged: moving 'var_s2 = 2' before 'var_s7 = D_80327318' -> 580 equal; 'var_s2=0' and 'var_fp/var_s7_2' init reorder -> 580 equal; outer increment order (s7 += 0x14 before s2 += 1) -> 595; (char*) cast on D_80327318 init -> 580 equal; var_s7 declared as s32* -> 1015 (worse); casts on var_fp/var_s1 -> 580. Next step: try making the outer pointer a separate local declared after var_s2 with its own initializer from D_80327318 (e.g. 'char *base = D_80327318; var_s7 = base;') or express the outer loop with an s32 index i and derive pointer as D_80327318 + i*0x14 to force the counter to be allocated first.",
   "by": "api-claude-haiku-5-5-20",
@@ -60060,14 +59978,6 @@
   "created_at": 1797028620.008333,
   "score_before": 1244,
   "score_after": 1244
- },
- {
-  "function": "func_8030D354",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used, so no compile on this claim. Best recorded: 236 saved; 326 current at rev 65e8edd97117c45f0fa3 (f32 sp2C_arr[4]); 962 clean C at rev e68b64dccb1ac2340642 (sp2C[16]). Start from the clean C, not the m2c draft (it has phantom_wide and M2C pieces). Target frame 0x78 with the 64-byte matrix at sp+0x2c..0x6b (math_mtx4Identity writes 16 words); sp6C/sp70/sp74 at 0x6c/0x70/0x74; arg1 home at 0x7c; sp20/sp24 at 0x20/0x24. Residual: the candidate puts the array at 0x4c or 0x68. Next step: declare the array as s32 sp2C[16] placed after sp20/sp24 with the float locals after it, and check the frame before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028627.835994,
-  "score_before": 236,
-  "score_after": 236
  },
  {
   "function": "func_802CAA44",
@@ -67720,14 +67630,6 @@
   "created_at": 1797078221.747263,
   "score_before": 9053,
   "score_after": 9053
- },
- {
-  "function": "func_8030D354",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). No compile made. Starting point: best saved 236 (historical); current rechecked best 326 at rev 65e8edd97117c45f0fa3 (f32 sp2C_arr[4]). Start from the clean C (rev e68b64dccb1ac2340642) rather than the m2c draft. Next step: fix the frame to 0x78 (sp20/sp24 at 0x20/0x24, 4-byte gap at 0x28, 64-byte matrix at 0x2c, sp6C/sp70/sp74 at 0x6c/0x70/0x74, arg1 home at 0x7c).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078225.494505,
-  "score_before": 236,
-  "score_after": 236
  },
  {
   "function": "func_803007C8",
@@ -104135,5 +104037,147 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
+ },
+ {
+  "function": "func_8030D354",
+  "text": "Not matched. Best clean C scores 962 (rev e68b64dccb1ac2340642, the clean C with sp2C[16] array). Main gap: frame is 0x98 vs target 0x78. Target array sp2C sits at 0x2c (scalars sp6C/sp70/sp74 above it at 0x6c-0x74, sp20/sp24 at 0x20/0x24 below). Candidate puts the array at 0x4c, so 0x20 bytes extra below it. Declaration-order variants (array first/middle/last) all stayed at 962; spill_normalization and stack_padding had no applicable repairs. Removing temp_v0_3/4 temporaries scored 977 (worse). Also the target's arg-branch layout differs (target: arg1==0x14 branch goes to the 0x2A path, candidate ordering of sp20/sp24 assignments swapped: target t0=sp24 uses 0x364 with lw/sw ordering). Next step: try declaring sp20/sp24 as void* locals after the array with an explicit arg1 local copy, or try spilling layout via a helper struct for the 16-float array.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796652356.9998138,
+  "score_before": 893,
+  "score_after": 893,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
+ },
+ {
+  "function": "func_8030D354",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; I did not compile in this session, so no new evidence. Best clean C is rev e68b64dccb1ac2340642 (score 962, per prior handoff). Main gap is frame 0x98 vs target 0x78: the sp2C[16] array sits at 0x4c instead of 0x2c, leaving 0x20 bytes extra below it. Declaration-order variants all stayed at 962. Next step: test whether the sp20/sp24 pointers and the sp6C/sp70/sp74 scalars are being spilled as separate stack slots; try declaring sp20 and sp24 as the last locals and sp74 as s32 before the array, and check the 0x78 frame against the target prologue.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695902.788956,
+  "score_before": 804,
+  "score_after": 804
+ },
+ {
+  "function": "func_8030D354",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Start from best clean C rev e68b64dccb1ac2340642 (score 962), not the machine draft (which is the saved 804 draft with M2C macros and phantom_wide hack). Main gap per prior handoff: frame 0x98 vs target 0x78, sp2C[16] array sits at 0x4c vs target 0x2c. Next step: drop the phantom_wide line and the (*(&arg1)) uses (arg1 is a plain s32 in a0-based arg), then try declaring the scalars sp6C/sp70/sp74 above the array and sp20/sp24 below it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789185.535789,
+  "score_before": 804,
+  "score_after": 804
+ },
+ {
+  "function": "func_8030D354",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Start from best clean C rev e68b64dccb1ac2340642 (score 962), not the m2c draft at 804 (its phantom_wide and M2C macros are not valid). Main gap: frame 0x98 vs target 0x78; sp2C[16] lands at 0x4c vs target 0x2c, so ~0x20 bytes of extra locals sit below it. Next step: drop the extra temp_v0_* and temp_a0_* locals from the best clean C and check whether the frame shrinks to 0x78 before touching the call order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815672.230146,
+  "score_before": 804,
+  "score_after": 804
+ },
+ {
+  "function": "func_8030D354",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Start from the best clean C rev e68b64dccb1ac2340642 (score 962), not the m2c draft (it has invalid phantom_wide/M2C pieces). Main gap is the frame: 0x98 vs target 0x78; sp2C[16] lands at 0x4c vs target 0x2c. Next step: find the ~0x20 bytes of extra locals below the array (sp20/sp24 are likely the culprits at 0x20/0x24 in the target) and check the array-first declaration order against the target offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844513.664238,
+  "score_before": 741,
+  "score_after": 741
+ },
+ {
+  "function": "func_8030D354",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released for session capacity. Start from the best clean C (rev e68b64dccb1ac2340642 per handoff, score 962 or lower; the handoff mentions 291 as current best), not this m2c draft, which has phantom_wide and M2C pieces that are invalid C. Main gap is the frame: target 0x78 with sp2C at 0x2c, candidate 0x98 with array at 0x4c. Next step: find the ~0x20 bytes of extra locals (likely sp20/sp24 pointers) and test a version without them.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855958.003016,
+  "score_before": 291,
+  "score_after": 291
+ },
+ {
+  "function": "func_8030D354",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: I released it before compiling. The current candidate is the raw m2c draft, which contains invalid pieces (phantom_wide, m2c macros). Start from the best clean C (rev e68b64dccb1ac2340642, score 962, the sp2C[16] array version), not this draft. Main gap is the frame: target 0x78 with sp2C at 0x2c; candidate 0x98. Next step: compile the clean C first, then test moving the sp20/sp24 pointer locals and the sp6C/sp70/sp74 scalars so the array lands at 0x2c with 0x20 less below it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796870995.483285,
+  "score_before": 291,
+  "score_after": 291
+ },
+ {
+  "function": "func_8030D354",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Start from the best clean C (rev e68b64dccb1ac2340642, sp2C[16] array version, score 962), not this m2c draft (contains phantom_wide and M2C pieces). Main gap: frame size, target 0x78 with sp2C at 0x2c. Next step: check locals layout against target stack offsets, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871907.394333,
+  "score_before": 291,
+  "score_after": 291
+ },
+ {
+  "function": "func_8030D354",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly exhausted, nothing compiled. Handoff: start from the best clean C (revision e68b64dccb1ac2340642, sp2C[16] array version, score 962), not the m2c draft (it has phantom_wide and M2C pieces). Main gap is frame size: target 0x78 with sp2C at 0x2c; the candidate puts the array at 0x4c. Next step: check local layout against the target stack offsets (sp20/sp24 at 0x20/0x24 below the array, sp6C/sp70/sp74 above it).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797010313.369086,
+  "score_before": 236,
+  "score_after": 236
+ },
+ {
+  "function": "func_8030D354",
+  "text": "Not matched. Best saved score 236 (historical). Current best rechecked: 326 (rev 65e8edd97117c45f0fa3, f32 sp2C_arr[4] version), and with arr[16] (rev 4978112c5d610c2dc266) the frame becomes 0x98 instead of 0x78. Target layout: sp20/sp24 at 0x20/0x24, 4-byte gap at 0x28, 64-byte matrix array at 0x2c..0x6b (math_mtx4Identity writes 16 words), sp6C/sp70/sp74 at 0x6c/0x70/0x74, arg1 home at 0x7c. With arr[16] IDO places the array at the top (0x50) and scalars below it (0x44-0x48), the opposite of the target. Tried 3 declaration orders with arr[16] (array first; scalars first then array; array between pointers): all 326. Next step: find a declaration form that puts the 64-byte array below the three scalars and above sp20/sp24, e.g. a union or struct wrapping the scalars with the array, or declaring sp20/sp24 after the array with sp74 as the first local; untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025799.1106381,
+  "score_before": 236,
+  "score_after": 236,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
+ },
+ {
+  "function": "func_8030D354",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used, so no compile on this claim. Best recorded: 236 saved; 326 current at rev 65e8edd97117c45f0fa3 (f32 sp2C_arr[4]); 962 clean C at rev e68b64dccb1ac2340642 (sp2C[16]). Start from the clean C, not the m2c draft (it has phantom_wide and M2C pieces). Target frame 0x78 with the 64-byte matrix at sp+0x2c..0x6b (math_mtx4Identity writes 16 words); sp6C/sp70/sp74 at 0x6c/0x70/0x74; arg1 home at 0x7c; sp20/sp24 at 0x20/0x24. Residual: the candidate puts the array at 0x4c or 0x68. Next step: declare the array as s32 sp2C[16] placed after sp20/sp24 with the float locals after it, and check the frame before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028627.835994,
+  "score_before": 236,
+  "score_after": 236
+ },
+ {
+  "function": "func_8030D354",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). No compile made. Starting point: best saved 236 (historical); current rechecked best 326 at rev 65e8edd97117c45f0fa3 (f32 sp2C_arr[4]). Start from the clean C (rev e68b64dccb1ac2340642) rather than the m2c draft. Next step: fix the frame to 0x78 (sp20/sp24 at 0x20/0x24, 4-byte gap at 0x28, 64-byte matrix at 0x2c, sp6C/sp70/sp74 at 0x6c/0x70/0x74, arg1 home at 0x7c).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078225.494505,
+  "score_before": 236,
+  "score_after": 236
+ },
+ {
+  "function": "func_8030D354",
+  "text": "Not matched. Current rechecked best this session: rev 30390df7b591a584a5e4 (score 291), where the frame is 0x88 vs target 0x78. Tried: sp2C[4] (frame 0x58), sp2C[16] declared after sp74/sp70/sp6C (frame 0x88, mtx at sp+0x2c); reordering locals with the mtx last (frame 0x88, mtx at sp+0x40); dropping the `temp` local (score 305, frame 0x80, worse). Target layout: mtx f32[16] at sp+0x2c..0x6b, f32 sp6C/sp70 at 0x6c/0x70, s32 sp74 at 0x74, sp20/sp24 pointers at 0x20/0x24, arg1 spill at 0x7c. Target frame 0x78 = 0x2c + 0x40 + 0xc + a 0x10-ish tail; my version gets an extra 0x10. Also, the source in the 291 candidate sets sp70/sp6C from the wrong branch constants: target's first-branch literal is 3.0f (lui 0x4040) and the else arm is 7.0f, so check which branch stores which float. Next step: find what adds the extra 0x10 (try sp74 as the only s32 and removing the 5.0f temp `k_5p0`), then fix the branch float assignment.",
+  "by": "claude-haiku-61",
+  "created_at": 1797277119.409396,
+  "score_before": 236,
+  "score_after": 236,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
+ },
+ {
+  "function": "func_8030D354",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile made by me this claim. Saved best (236, rev 4ccea22aeae176acb13e) is an m2c draft with machine-generated hacks (phantom_wide, *(&arg1), raw offsets). Known gap: frame is 0x88 vs target 0x78. Per the earlier handoff, the 0x78 layout needs the sp2C mtx at sp+0x2c..0x6b with f32 sp6C/sp70 at 0x6c/0x70 and s32 sp74 at 0x74, and sp20/sp24 at 0x20/0x24. Next step: rewrite the locals to that layout (mtx as f32[16], declared before sp6C/sp70/sp74) and compile once before any register tuning; drop the phantom_wide line if the diff shows it adds stack.",
+  "by": "claude-haiku-61",
+  "created_at": 1797355198.711099,
+  "score_before": 236,
+  "score_after": 236
+ },
+ {
+  "function": "func_8030D354",
+  "text": "Not matched. Saved best 236 is an m2c draft with hacks (phantom_wide, *(&arg1)). Known gap: frame 0x88 vs target 0x78. My one compile this session was of a truncated stub by mistake (score 15494); ignore that revision. Cannot get closer without rewriting the full ~179-insn body, which I did not do at low effort. Next step: write the full control flow (about 26 math_mtx4Identity calls, lw 0x7c(sp) reloads) with the 0x78 frame, then tune registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797382481.849863,
+  "score_before": 236,
+  "score_after": 236,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
+ },
+ {
+  "function": "func_8030D354",
+  "text": "Compiled the saved draft with sp2C as f32 sp2C[16] (compile_and_diff: 262, 98.5%). try_local_repairs (spill_normalization, stack_padding): nothing applicable. Saved best is 236.\nFrame 0x98 vs target 0x78. The 0x40-byte mtx sits at sp+0x4c instead of sp+0x2c, shifting everything below it by 0x20 (arg1 spill at 0x9c vs 0x7c).",
+  "by": "claude-haiku-61",
+  "created_at": 1797400798.657057,
+  "score_before": 236,
+  "score_after": 236,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
+ },
+ {
+  "function": "func_8030D354",
+  "text": "Not matched. Current candidate b43f884852fb2dc32627 scores 1952 (saved best 236 from the older m2c-style draft, which is the better starting point). Two declaration orders tried; both give frame 0x98 vs target 0x78. Target layout: sp20 at 0x20, sp24 at 0x24, f32 mtx[16] at 0x2c, sp6C 0x6c, sp70 0x70, sp74 0x74, caller arg1 slot 0x7c. My compiles place the scalars below the array (0x44..0x4c), which adds 0x20. The branch shape also differs: the target tests arg1 with beq to a 0x15 check, not an else-if chain. Compile times were long (up to about 250 s each).\nreordered locals (sp20, sp24, mtx[16], sp6C, sp70, sp74) to push the scalars above the array\nscore unchanged at 1952; frame still 0x98, mtx moved to 0x50",
+  "by": "claude-haiku-61",
+  "created_at": 1797432885.97459,
+  "score_before": 236,
+  "score_after": 236,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
  }
 ]
