@@ -10312,15 +10312,6 @@
   "score_after": 3306
  },
  {
-  "function": "func_802096F4",
-  "text": "Clean rewrite reaches 95% (670; saved best 650 is an earlier revision). Logic verified against the target: the switch on i=(s32)(arg0*6) with f=h6-i, the 6 cases map r/g/b to v, p=(1-s)v, q=(1-s*f)v, t=(1-(1-f)*s)v as in the draft. Remaining diffs: register allocation of the 0.0f/1.0f/6.0f constants (target uses $f6 for 0, $f0 for 1.0f and $f8 for 6.0f, we use $f0/$f2/$f6) and the jump table jtbl_802530A4 (ROM entries are 0x802096A8-style offsets, ours differ by 0x1C...0x20 bytes, so the case blocks are laid out in a different order). Next step: reorder the switch cases (or make the case bodies return in a different order) so the jtbl offsets match, then try_local_repairs for the constant register roles.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655022.9921322,
-  "score_before": 650,
-  "score_after": 650,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b71815ff110480afd97334ed4c73d694227938bca2f1fdada4460df8d4f6115a"
- },
- {
   "function": "func_80203DA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used; the draft does not compile (comparison of s32 with pointer-typed M2C_FIELD, incompatible assignment to var_a1). Structure is a varargs-style loop (var_t1 advances by 4 with (x+3)&~3) that dispatches on a type code; code 0x24 ends the loop, codes >=0x24 call func_80231A24 with D_80252734, codes <5 use D_80257390 with 0x54-byte records (count at +0x50), codes 5..0x23 use D_80256EA0 with 0x24-byte records (count at +0x20). Each record matches (arg0,arg1) against 8-byte entries and removes one by shifting the rest down. Next step: write it with typed struct pointers and compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -26551,15 +26542,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3aaf9240efdb36526798440ce399fc404f726d6c902b0037e10fad139e1122b1"
  },
  {
-  "function": "func_802096F4",
-  "text": "Best 135 (revision 84e347013ef0fdb767ed): clean C with switch on i=(s32)h, h=arg0*6, f=h-(f32)i, `if (arg0 == 1.0f) arg0 = 0;` (integer 0, the 0.0f spelling gives 670). Control flow, stores and the jump table shape now match; the 27 remaining rows are pure FP register allocation: target has 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours 0.0 in $f0, 1.0 in $f2, 6.0 in $f6. Also a jtbl_802530A4 data diff follows from the code diff. Tried and judged: `arg0 + 1.0f`, `arg0 < 0`, `arg1 > D` negation, `6.0f * arg0`, int 1 compare, extra unused param, paired stores, if-unbrace, `f = h-(s32)h`, `if (i<6)` guard: all 135, 670, 750, 1070 or 335. Next step: try declaring `f32 h` before `i`, or moving `h = arg0*6.0f` into the else-branch of the 1.0 check, to shift the constant register order (target 6.0 in $f8).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796790909.5218291,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b71815ff110480afd97334ed4c73d694227938bca2f1fdada4460df8d4f6115a"
- },
- {
   "function": "func_80203DA0",
   "text": "Not matched (best of mine 10813; saved best 3167 is from an earlier attempt, use it as start). Structure: varargs walk over the stack args from &arg2 (ap = (ap+3)&~3, code = *ap, ap++; code 0x24 returns; >=0x24 calls func_80231A24(D_80252734) and returns; code<5 uses table D_80257390 stride 0x54, count at +0x50; 5..0x23 uses D_80256EA0 stride 0x24, count at +0x20; each table entry is 8 bytes {s32 key0, s32 key1}; matches (arg0,arg1) are removed by shifting later entries down, zeroing the slot after the last, count--). Target is a leaf-like frame: only ra saved, frame 0x20, arg0/arg1 reloaded from 0x20($sp)/0x24($sp) inside the loop (no s-register copies). My C with `void f(s32 arg0, s32 arg1, ...)` and ap=(s32*)&arg1+1 gets the frame right except the extra s0/s1 copies and frame 0x28 (score 10813). Typed-pointer `tbl` assignments give incompatible-pointer warnings: cast with (s8 *). Next step: keep the varargs signature, remove the s-register copies (e.g. read arg0/arg1 directly in the compare) and check whether the loop-variable 'i' should be compared against n-1 via a reloaded count, to reach the 0x20 frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -38569,14 +38551,6 @@
   "score_after": 13
  },
  {
-  "function": "func_802096F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (effort budget). Best known is 135 at revision 84e347013ef0fdb767ed (per handoff; clean switch on i=(s32)h with h=arg0*6, f=h-(f32)i, and arg1 == 1.0f -> integer 0). Remaining 27 rows are FP register allocation of the 0.0f/1.0f/6.0f constants (target: 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours 0.0 $f0, 1.0 $f2, 6.0 $f6). Current draft in this claim does not compile (D_802530A0 extern unresolved in the draft header; the 0.0001f compare and the odd 'temp_ft3 = 1.0f*1.0f' line should be removed). Next step: start from revision 84e347013ef0fdb767ed and try declaring the constants as locals in a different order (6.0f first) with try_local_repairs declaration_order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796831443.9461272,
-  "score_before": 135,
-  "score_after": 135
- },
- {
   "function": "func_802E2F58",
   "text": "Not matched. Best remains saved rev c271a56c52b08b539390 (score 705). Local repairs (6 trials: branch_orientation on the temp_fv0 sign test, unsigned value field, split var_fv1_2 lifetime, goto removal, float-zero local, argument home) all scored worse or equal (best variant 708). Remaining diff is in the tail branch around the 1.0f/-1.0f constant loads: target loads lwc1 0xAC and 0x5C8 before the constant lui/mtc1 sequence, candidate emits lui $at,0x3f80 earlier, plus stack slot differences (target sp24 at 0x24, ours 0x20). Next step: restructure the tail (m5CC/m5C8/m5D0 clamp block) so the 1000.0f/0.5f constant materialisation order matches; try moving the m9C=1.0f store after the m98 computation.",
   "by": "api-claude-haiku-5-5-20",
@@ -43938,14 +43912,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3aaf9240efdb36526798440ce399fc404f726d6c902b0037e10fad139e1122b1"
  },
  {
-  "function": "func_802096F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: session budget nearly used. Best known remains 135 at revision 84e347013ef0fdb767ed (per the previous handoff). The remaining 27 rows are FP register allocation of the constants 0.0f/1.0f/6.0f (target 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours 0.0 in $f0, 1.0 in $f2, 6.0 in $f6), plus a jtbl_802530A4 data diff. Previous explicit (8) and local-repair (6) trials gave no improvement. Next step: start from revision 84e347013ef0fdb767ed and try reordering the constant uses (e.g. write 6.0f*arg0 before the 1.0f comparison) to change which FP register is allocated first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846330.70861,
-  "score_before": 135,
-  "score_after": 135
- },
- {
   "function": "func_80203DA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). Best known is 3167 (ido-5.3 profile, from the earlier handoff); the current draft does not compile as-is (s32 compared to pointer-typed M2C_FIELD; var_a1 assignment from D_80256EA0 incompatible). Structure: varargs walk from &arg2 (ap=(ap+3)&~3, code=*ap, ap+=4); code 0x24 returns; code>=0x24 calls func_80231A24(D_80252734) and returns; code<5 uses table D_80257390 stride 0x54 with count at +0x50; 5..0x23 uses D_80256EA0 stride 0x24 with count at +0x20; entries are 8-byte {key0,key1} pairs with removal by shifting. Next step: write clean typed C (struct entry {s32 k0; s32 k1;}, table pointers as typed structs), keep the two loops as one helper-free form, and fix the compare-of-pointer error before judging.",
   "by": "api-claude-haiku-5-5-20",
@@ -48524,14 +48490,6 @@
   "created_at": 1796858127.621821,
   "score_before": 1902,
   "score_after": 1902
- },
- {
-  "function": "func_802096F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session budget nearly used. Handoff stands: best rev 84e347013ef0fdb767ed (score 135). Remaining 27 rows are FP register allocation of the 0.0f/1.0f/6.0f constants (target: 0.0 in $f6, 1.0 in $f0, 6.0 in $f8). Next step: reorder the constant uses (e.g. compare against 0.0f after the 6.0f multiply) and try try_local_repairs on that rev.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796858138.373812,
-  "score_before": 135,
-  "score_after": 135
  },
  {
   "function": "func_80203DA0",
@@ -59937,14 +59895,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3aaf9240efdb36526798440ce399fc404f726d6c902b0037e10fad139e1122b1"
  },
  {
-  "function": "func_802096F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (low effort budget). Best saved rev b6cee98745b0f798e734 / 84e347013ef0fdb767ed, score 135. Remaining diff is FP register allocation of the constants 0.0f/1.0f/6.0f (target: 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours: 0.0 in $f0, 1.0 in $f2, 6.0 in $f6) plus a jtbl data mismatch. Next step: reorder constant uses (e.g. compare arg1 against 0.0001f after the 6.0f multiply, or compare arg0 with 0.0f later) and run try_local_repairs on the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797011383.2815769,
-  "score_before": 135,
-  "score_after": 135
- },
- {
   "function": "func_80203DA0",
   "text": "Compiled the saved candidate b41f0b3e48f2e6489a93: score 1195, still the only mismatch class is register allocation (target i=a2 set before multu, base=a1, p=a3, copy t0=a1 for the bnel reload path; candidate gives i=a3, base=a2, p=t0). Tried this session: try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source (no applicable repairs); declaration reorder of i/j/base/p/q and moving ap before type (all 1195, no change). Earlier sessions also tried i=0 placement (1537, worse). Next step: try a different source shape for the base/p copy (e.g. base as a fresh pointer computed via gAudioEventCallbackLists + type*0x54 written inline into p, keeping base only for the field loads) so the copy that lands in a1/a3 is created first.",
   "by": "api-claude-haiku-5-5-20",
@@ -63408,14 +63358,6 @@
   "score_after": 1902
  },
  {
-  "function": "func_802096F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Reviewed the saved best (score 135) and the target assembly; no new compile this session, so the handoff stands. The remaining diff is FP register allocation of the 0.0f/1.0f/6.0f constants (target: 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours: 0.0 in $f0, 1.0 in $f2, 6.0 in $f6) plus a jump-table data mismatch. The saved C is not clean: it has a do{}while(0) wrapper, a `1.0f * 1.0f` int temp, and a `(0, arg1)` comma expression, so it is a loose shape rather than a faithful source. Next step: rewrite the function without the wrapper and constant-folding artifacts, keep the 6-case switch (sltiu 0x6, jtbl_802530A4), and compare the constant load order before touching the arithmetic.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026556.935667,
-  "score_before": 135,
-  "score_after": 135
- },
- {
   "function": "func_80203DA0",
   "text": "Compiled the saved candidate b41f0b3e48f2e6489a93 once: score 1195 (91%), unchanged from the saved best. Remaining diff is register allocation and order, plus the control-flow shape: target has the `i=0` move as `or a2,zero,zero` before multu, base in a1, p in a3, and a copy t0=a1 for the bnel reload path; ours has i in a3, base in a2, p in t0. Also one extra `lw $t8,0x50($a2)` in the reload path. Earlier sessions tried declaration reorders, moving i=0, and early q=base copies (1195 or worse, 1537). Next step: try a rewrite where the type<5 and else branches each reload the count from base into a fresh local, so IDO assigns base to a1 before the multu; check the t0 copy with compile_patch.",
   "by": "api-claude-haiku-5-5-20",
@@ -64864,14 +64806,6 @@
   "created_at": 1797031780.7142131,
   "score_before": 1902,
   "score_after": 1902
- },
- {
-  "function": "func_802096F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: session effort budget reached. Start from saved best rev b6cee98745b0f798e734 (score 135), not this draft (the draft's do/while wrapper and 1.0f*1.0f temp are not clean). Remaining diff: FP register allocation of the constants 0.0f/1.0f/6.0f (target 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours 0.0 in $f0, 1.0 in $f2, 6.0 in $f6) plus a jump-table data mismatch. Next step: reorder the constant uses (e.g. compare arg1 against 0.0001f before the 6.0f multiply) and judge with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031787.5832582,
-  "score_before": 135,
-  "score_after": 135
  },
  {
   "function": "func_80203DA0",
@@ -67504,14 +67438,6 @@
   "score_after": 1902
  },
  {
-  "function": "func_802096F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; effort budget nearly used. Start from saved best rev b6cee98745b0f798e734 (135), not the draft (its do/while wrapper and 1.0f*1.0f temp are not clean). Remaining diff: FP register allocation of 0.0f/1.0f/6.0f constants (target 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours 0.0 in $f0, 1.0 in $f2, 6.0 in $f6) plus a jump-table data mismatch. Next step: from the best rev, remove the do/while(0) wrapper and the temp_ft3 cast so the switch sits directly on the truncated index, then recheck constant register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039784.747527,
-  "score_before": 135,
-  "score_after": 135
- },
- {
   "function": "func_80203DA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; effort budget reached. Start from saved best rev b41f0b3e48f2e6489a93 (1195, 91%), not the m2c draft (its ==-on-struct and incompatible-pointer errors are not in the saved best). Remaining diff is register allocation and order: target sets i=a2 before multu with base in a1, p in a3, and copies t0=a1 for the bnel reload path; ours has i in a3, base in a2, p in t0. Also one extra lw $t8,0x50($a2) in the reload path. Next step: from the saved best, hoist base/p declarations so the loop index is created before base, then recheck the reload-path lw count.",
   "by": "api-claude-haiku-5-5-20",
@@ -68034,14 +67960,6 @@
   "score_before": 1902,
   "score_after": 1902,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3aaf9240efdb36526798440ce399fc404f726d6c902b0037e10fad139e1122b1"
- },
- {
-  "function": "func_802096F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session effort/context budget reached after two earlier claims). Start from saved best b6cee98745b0f798e734 (score 135), not the draft. Remaining diff per prior handoff: FP constant register allocation (target 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours 0.0 in $f0, 1.0 in $f2, 6.0 in $f6). Next step: try declaring the 0.0f/1.0f/6.0f constants as separate locals or reordering their first use so IDO allocates $f0 to 1.0 and $f8 to 6.0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040751.34236,
-  "score_before": 135,
-  "score_after": 135
  },
  {
   "function": "func_80203DA0",
@@ -102249,5 +102167,105 @@
   "created_at": 1797422342.625755,
   "score_before": 135,
   "score_after": 135
+ },
+ {
+  "function": "func_802096F4",
+  "text": "Clean rewrite reaches 95% (670; saved best 650 is an earlier revision). Logic verified against the target: the switch on i=(s32)(arg0*6) with f=h6-i, the 6 cases map r/g/b to v, p=(1-s)v, q=(1-s*f)v, t=(1-(1-f)*s)v as in the draft. Remaining diffs: register allocation of the 0.0f/1.0f/6.0f constants (target uses $f6 for 0, $f0 for 1.0f and $f8 for 6.0f, we use $f0/$f2/$f6) and the jump table jtbl_802530A4 (ROM entries are 0x802096A8-style offsets, ours differ by 0x1C...0x20 bytes, so the case blocks are laid out in a different order). Next step: reorder the switch cases (or make the case bodies return in a different order) so the jtbl offsets match, then try_local_repairs for the constant register roles.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655022.9921322,
+  "score_before": 650,
+  "score_after": 650,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b71815ff110480afd97334ed4c73d694227938bca2f1fdada4460df8d4f6115a"
+ },
+ {
+  "function": "func_802096F4",
+  "text": "Best 135 (revision 84e347013ef0fdb767ed): clean C with switch on i=(s32)h, h=arg0*6, f=h-(f32)i, `if (arg0 == 1.0f) arg0 = 0;` (integer 0, the 0.0f spelling gives 670). Control flow, stores and the jump table shape now match; the 27 remaining rows are pure FP register allocation: target has 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours 0.0 in $f0, 1.0 in $f2, 6.0 in $f6. Also a jtbl_802530A4 data diff follows from the code diff. Tried and judged: `arg0 + 1.0f`, `arg0 < 0`, `arg1 > D` negation, `6.0f * arg0`, int 1 compare, extra unused param, paired stores, if-unbrace, `f = h-(s32)h`, `if (i<6)` guard: all 135, 670, 750, 1070 or 335. Next step: try declaring `f32 h` before `i`, or moving `h = arg0*6.0f` into the else-branch of the 1.0 check, to shift the constant register order (target 6.0 in $f8).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790909.5218291,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b71815ff110480afd97334ed4c73d694227938bca2f1fdada4460df8d4f6115a"
+ },
+ {
+  "function": "func_802096F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (effort budget). Best known is 135 at revision 84e347013ef0fdb767ed (per handoff; clean switch on i=(s32)h with h=arg0*6, f=h-(f32)i, and arg1 == 1.0f -> integer 0). Remaining 27 rows are FP register allocation of the 0.0f/1.0f/6.0f constants (target: 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours 0.0 $f0, 1.0 $f2, 6.0 $f6). Current draft in this claim does not compile (D_802530A0 extern unresolved in the draft header; the 0.0001f compare and the odd 'temp_ft3 = 1.0f*1.0f' line should be removed). Next step: start from revision 84e347013ef0fdb767ed and try declaring the constants as locals in a different order (6.0f first) with try_local_repairs declaration_order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831443.9461272,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_802096F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: session budget nearly used. Best known remains 135 at revision 84e347013ef0fdb767ed (per the previous handoff). The remaining 27 rows are FP register allocation of the constants 0.0f/1.0f/6.0f (target 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours 0.0 in $f0, 1.0 in $f2, 6.0 in $f6), plus a jtbl_802530A4 data diff. Previous explicit (8) and local-repair (6) trials gave no improvement. Next step: start from revision 84e347013ef0fdb767ed and try reordering the constant uses (e.g. write 6.0f*arg0 before the 1.0f comparison) to change which FP register is allocated first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846330.70861,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_802096F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session budget nearly used. Handoff stands: best rev 84e347013ef0fdb767ed (score 135). Remaining 27 rows are FP register allocation of the 0.0f/1.0f/6.0f constants (target: 0.0 in $f6, 1.0 in $f0, 6.0 in $f8). Next step: reorder the constant uses (e.g. compare against 0.0f after the 6.0f multiply) and try try_local_repairs on that rev.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796858138.373812,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_802096F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (low effort budget). Best saved rev b6cee98745b0f798e734 / 84e347013ef0fdb767ed, score 135. Remaining diff is FP register allocation of the constants 0.0f/1.0f/6.0f (target: 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours: 0.0 in $f0, 1.0 in $f2, 6.0 in $f6) plus a jtbl data mismatch. Next step: reorder constant uses (e.g. compare arg1 against 0.0001f after the 6.0f multiply, or compare arg0 with 0.0f later) and run try_local_repairs on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797011383.2815769,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_802096F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reviewed the saved best (score 135) and the target assembly; no new compile this session, so the handoff stands. The remaining diff is FP register allocation of the 0.0f/1.0f/6.0f constants (target: 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours: 0.0 in $f0, 1.0 in $f2, 6.0 in $f6) plus a jump-table data mismatch. The saved C is not clean: it has a do{}while(0) wrapper, a `1.0f * 1.0f` int temp, and a `(0, arg1)` comma expression, so it is a loose shape rather than a faithful source. Next step: rewrite the function without the wrapper and constant-folding artifacts, keep the 6-case switch (sltiu 0x6, jtbl_802530A4), and compare the constant load order before touching the arithmetic.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026556.935667,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_802096F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: session effort budget reached. Start from saved best rev b6cee98745b0f798e734 (score 135), not this draft (the draft's do/while wrapper and 1.0f*1.0f temp are not clean). Remaining diff: FP register allocation of the constants 0.0f/1.0f/6.0f (target 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours 0.0 in $f0, 1.0 in $f2, 6.0 in $f6) plus a jump-table data mismatch. Next step: reorder the constant uses (e.g. compare arg1 against 0.0001f before the 6.0f multiply) and judge with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031787.5832582,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_802096F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; effort budget nearly used. Start from saved best rev b6cee98745b0f798e734 (135), not the draft (its do/while wrapper and 1.0f*1.0f temp are not clean). Remaining diff: FP register allocation of 0.0f/1.0f/6.0f constants (target 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours 0.0 in $f0, 1.0 in $f2, 6.0 in $f6) plus a jump-table data mismatch. Next step: from the best rev, remove the do/while(0) wrapper and the temp_ft3 cast so the switch sits directly on the truncated index, then recheck constant register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039784.747527,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_802096F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session effort/context budget reached after two earlier claims). Start from saved best b6cee98745b0f798e734 (score 135), not the draft. Remaining diff per prior handoff: FP constant register allocation (target 0.0 in $f6, 1.0 in $f0, 6.0 in $f8; ours 0.0 in $f0, 1.0 in $f2, 6.0 in $f6). Next step: try declaring the 0.0f/1.0f/6.0f constants as separate locals or reordering their first use so IDO allocates $f0 to 1.0 and $f8 to 6.0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040751.34236,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_802096F4",
+  "text": "Two clean rewrites tried this session (switch on (s32)(arg0*6.0f), frac = t-(f32)i, arg0 wrap at <0 and ==1, early-out on sBlendEpsilon, arg4/arg5 as stack args): both score 670, worse than saved best 135. Moving a 0.0f local to the top did not change the output. The jump table jtbl_802530A4 in our link differs from ROM by a constant 4 bytes (ours 0x802097a4.., ROM 0x802097a8..), so the target has one more instruction before the case labels (136 insns vs our 135). The missing instruction is most likely the extra `mtc1 $zero, $f6` (0.0f constant loaded early) plus the `mtc1 $zero, $f12` used for arg0 = 0 in place of mov.s. Next step: start from saved best 135 and add one redundant early 0.0f load that the target keeps live through the arg0 wrap, for example `if (arg0 == 1.0f) arg0 = 0.0f;` written as `arg0 = (arg0 == 1.0f) ? 0.0f : arg0;` to get a separate zero load; check the table offset after each try.",
+  "by": "claude-haiku-61",
+  "created_at": 1797279605.29124,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b71815ff110480afd97334ed4c73d694227938bca2f1fdada4460df8d4f6115a"
+ },
+ {
+  "function": "func_802096F4",
+  "text": "Best this session: revision a722f4f56fb4dc42cb54, score 150 (saved 135 draft still lower). `arg0 = 0;` (int) in the arg0==1.0f branch fixed the extra mtc1/nop; the 670 rewrite was worse. Remaining 30 diffs are FP register allocation only: target uses $f0 for the 1.0 constant in the arg0<0 add and the compare, ours uses $f2 and swaps $f0/$f2. Tried without gain: try_local_repairs (single_use_inline, unused parameter, switch upper guard -> 350, paired store, stack-param copy, const comma swap), and a separate `f32 one = 1.0f;` local (unchanged 150). Next step: try a different expression form for the arg0<0 block, e.g. `arg0 = arg0 + 1.0f` or `arg0 -= -1.0f`, so the constant is loaded before the sign test, then re-check the switch block's sub.s order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797386212.546099,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b71815ff110480afd97334ed4c73d694227938bca2f1fdada4460df8d4f6115a"
  }
 ]
