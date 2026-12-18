@@ -13,21 +13,20 @@ extern char gAudioSyncMesgQueue[];
 extern char gSysCtx[];
 
 typedef struct { short field_0; unsigned char pad_2[2]; int field_4; } __repair_record_sp54;
-void func_80204C90(s32 arg0, f32 unused_parameter) {
+void func_80204C90(void *arg0) {
     s32 var_s0;
     s32 pad_x;
     void *sp54;
     s32 sp48[3];
-    register 
     register s32 var_s1;
 
     var_s1 = 0;
     sp54 = NULL;
     var_s0 = 0;
-    osRecvMesg(arg0, gAudioSyncMesgQueue, &sp54, 1);
+    osRecvMesg(gAudioSyncMesgQueue, &sp54, 1);
     do { func_8022CA14(gSysCtx, &sp48, gAudioCmdMesgQueue); } while (0);
     do {
-        osRecvMesg(gAudioCmdMesgQueue, &sp54);
+        osRecvMesg(gAudioCmdMesgQueue, &sp54, 1);
         do { func_8022D560(0, 0x29); } while (0);
         switch ((((__repair_record_sp54*)sp54)->field_0)) {
         case 4:

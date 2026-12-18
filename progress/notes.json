@@ -9230,15 +9230,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af1d4ae1acccda3d92ea3fd5c4ae6c0ea39335cf6652b5721e2157fcea410cbe"
  },
  {
-  "function": "func_80204C90",
-  "text": "Not matched. Best 1895 (80%), rev 0a346cd2890c644cb250 (clean C: sp54 void*, sp48 s32[3], osRecvMesg/func_8022D560 prototypes, switch on s16 with cases 4/1/10, D_80257628+(D_8025B8C0%3U)*4+8). Target frame is 0x60 with sp54 at 0x54 and sp48 at 0x48 (sp48 must be an array-ish local of size >=0x0C), saves s0-s7+fp+ra; mine frame 0x58 with sp54 at 0x4c. Tried: sp48 as s32[3]/[4]/[2] (1895/1898), reordering sp54/sp48 decls (1898). Frame size is the main gap: the target keeps a separate 0x54 local and D_8025B8C0 is loaded once into s7 before the loop (lui $s7 at loop head, %hi(D_8025B8C0)), mine reuses fp. Next step: add a 4-byte pad local so the frame goes 0x58->0x60 and check whether sp54 moves to 0x54; also try reading D_8025B8C0 via a `u32 *` pointer local hoisted before the loop so IDO keeps its base in s7. Possibly a stack_padding try_local_repairs run on 0a346cd.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796649686.950308,
-  "score_before": 2579,
-  "score_after": 1895,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
- },
- {
   "function": "func_80233224",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler only, not recorded as a candidate): best score 67 (99.3%). Changes from the 557 C: the first call result is assigned straight to D_80283940 (no temp_v0), sp24 and temp_v0 removed, the store in the fill loop is `*(u16 *)(D_80283944 + var_v0) = 0xFF;` (target uses sh, not sw), and the *8 argument is `u16 n = M2C_FIELD(&D_80280BC0, u16 *, 0x16); D_8028394C = func_8022BA58(n * 8);`. Remaining diff: frame is 0x30 vs target 0x28 (target has only ra/s0/v1 saves plus 0x10 args); register allocation differs throughout the loop and the lhu of 0x16 is reloaded in the target (lhu t6 and lhu t4 both before jal). Tried and worse: using s32 n in the *8 block (67 again, frame unchanged); hoisting n for both blocks (3573); dropping the temp pointer in the loop (1977); no n (362). Under the function's own ido-7.1 profile the saved best is 717. Next step: under ido-5.3, find what makes the frame 8 bytes smaller (try removing the temp_v0_2 pointer declaration in favour of a computed s8 pointer, or the var_v1 reset after the first block), then score the 5.3 result before trying the 7.1 profile.",
   "by": "api-claude-haiku-5-5-20",
@@ -18711,15 +18702,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af1d4ae1acccda3d92ea3fd5c4ae6c0ea39335cf6652b5721e2157fcea410cbe"
  },
  {
-  "function": "func_80204C90",
-  "text": "Not matched. Best judged: revision fa1393c509e1f969d0f3, score 334 (from 478 baseline). Changes that helped: `s32 sp48[3];` instead of `s32 sp48;` (478\u2192475), and adding `s32 pad_x;` after `void *sp54;` (475\u2192334). Remaining diff: frame is 0x68 but target is 0x60 (sp54 at 0x54 now matches, and sw $a0 should be at 0x60). Also ra/s-reg spill order differs (target sw ra at 0x3c, s1 0x1c, s0 0x18, s2 0x20). Tried: sp48[4] (478), sp48[5] (worse), pad_x before sp48 (worse), pad_x[2] (no gain). Next step: find a 8-byte-smaller padding that keeps sp54 at 0x54, e.g. replace `s32 pad_x;` with a `s16`/`char` pad of 4 bytes, or declare sp48 as s32[2] plus one extra s32 so the frame lands at 0x60.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695136.631875,
-  "score_before": 478,
-  "score_after": 334,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
- },
- {
   "function": "func_80233224",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler only, nothing recorded), the handoff C with the M2C_FIELD macro defined (typedef s32 M2C_UNK; #define M2C_FIELD(expr,type_ptr,offset) (*(type_ptr)((s8*)(expr)+(offset)))) scores 67 (99.3%). Remaining diff: frame is -0x30 but target is -0x28 (sw s0 0x18, ra 0x1c, v1 0x24 so 0x28 is exact), and the register allocation of the loads (target lhu t6 / lhu t4, sll a0 from t4). Tried: dropping the `u16 n` local (ido-5.3 score 362, worse: sll/move reorder). Next step: find which local makes the frame 8 bytes too big under 5.3, e.g. try the 67 source with `u16 n` replaced by declaring the D_8028394C store as `n = ...` inside an inner block, or with temp_v0_2 declared as `s8 *`.",
   "by": "api-claude-haiku-5-5-20",
@@ -25413,14 +25395,6 @@
   "score_before": 2027,
   "score_after": 2027,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af1d4ae1acccda3d92ea3fd5c4ae6c0ea39335cf6652b5721e2157fcea410cbe"
- },
- {
-  "function": "func_80204C90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session; released to stop here for context budget. The brief's C does not compile as given: D_80257828, D_80257860 and D_80257628 need the extern declarations already present, but the call sites in the switch expression need a parenthesised cast fix (cfe error at the func_80204E0C line). Next step: fix the compile errors first, then work from the 0x60-frame layout notes already recorded (sp54 at 0x54, sp48 array at 0x48).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796787235.522173,
-  "score_before": 138,
-  "score_after": 138
  },
  {
   "function": "func_80233224",
@@ -33391,15 +33365,6 @@
   "score_after": 1852
  },
  {
-  "function": "func_80204C90",
-  "text": "Not matched. Control flow is understood: osRecvMesg(&D_8025B8F8,&sp54,1); func_8022CA14(D_80281218,sp48,&D_802577F0); loop { osRecvMesg(&D_802577F0,&sp54,1); func_8022D560(0,0x29); type=*(s16*)sp54; switch: case 1 -> if(func_80204E0C(*(s32*)(D_80257628+(D_8025B8C0%3)*4+8), s0)!=0){osRecvMesg(&D_80257828,&sp54,1); func_80205010(msg->+4); s0=msg->+4;} case 10 -> s1=1; } while(s1==0); alClose(&D_80257860). Arg0 is spilled (sw a0 at frame top) but unused. Main problem is the STACK LAYOUT: target frame 0x60 with sp48[3] at 0x48, void* sp54 at 0x54 (&sp54 passed to osRecvMesg). Tried: (sp48,sp54), (sp54,sp48), pads before/after: frame always grows to 0x68 or places sp54 at 0x5c/0x50. Using s32 sp54[2] with sp54[0]=0 gave sp54 at 0x60 (wrong). Register allocation is also swapped (target s1 = loop flag, s0 = var_s0; target loads D_8025B8C0 via s7, D_80257628 via s6). Next step: try a signature without the arg0 parameter (func_80204C90(void)) to see if the frame drops 8 bytes, then fix the local order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814112.394441,
-  "score_before": 138,
-  "score_after": 138,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
- },
- {
   "function": "func_80233224",
   "text": "Not matched. Best under ido-7.1 is 522 (revision 5d67e6532e718f852f7e), saved best 520. Key fix: the memset callee is func_8022B780 (not uvMemSet); the m2c draft's uvMemSet name gives a link error. Remaining diff: target frame is 0x28 (sw s0 0x18, sw ra 0x1C, args 0x10) but ours is 0x30; target computes x*28 as sll t6,a0,3; subu t6,t6,a0; sll a0,t6,2 (temp in t6), ours does move $at,a0 then writes into a0. Tried: dropping locals n/temp_v0_2 (no change, 522); local `s32 size = lhu*0x1C` passed to both calls (1111, worse). Next step: try the multiplication with a different source form such as (x*7)*4 or an unsigned u32 temp, and check whether the extra 8 bytes come from a second temp (the loop uses var_a0 and var_v0 both live across calls).",
   "by": "api-claude-haiku-5-5-20",
@@ -41133,15 +41098,6 @@
   "score_after": 1852
  },
  {
-  "function": "func_80204C90",
-  "text": "Not matched. Control flow and call args are understood: prologue spills arg0 to 0x60($sp) (so signature is func(s32 arg0) with arg0 unused); osRecvMesg(&D_8025B8F8,&sp54,1); func_8022CA14(D_80281218,&sp48,&D_802577F0) (third arg is the address, not a load); loop osRecvMesg(&D_802577F0,&sp54,1); func_8022D560(0,0x29); switch on *(s16*)sp54: 4->break, 1->if(func_80204E0C(*(s32*)(D_80257628[(D_8025B8C0%3)]+8), s0)) {osRecvMesg(&D_80257828,&sp54,1); func_80205010(msg->+4); s0=msg->+4}, 10->s1=1; while(s1==0); alClose(&D_80257860). Remaining mismatch is STACK LAYOUT: target frame 0x60 with sp48 at 0x48 (3 ints) and sp54 at 0x54; our best (rev c1e60a54da0428c0d794, score 2089) gets frame 0x68 with two pads, or frame 0x60 with sp54 at 0x4c and sp48 at 0x50 (one pad). Tried: pad placement before/after arrays, sp54 declared before sp48, sp48 as u8[12]/sp48[4]/sp54 as s32 (no help or compile error). Register allocation also differs (target uses s7=&D_8025B8C0, s6=&D_80257628, fp=3; ours swaps). Next step: find a declaration that places the 12-byte array below the pointer local with no extra padding (perhaps sp54 as a struct/union or a 0x58 slot via a single 8-byte local such as f64/s64 pad), keeping frame 0x60.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796838455.384528,
-  "score_before": 138,
-  "score_after": 138,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
- },
- {
   "function": "func_80233224",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the handoff C with ONE change scores 67 (99.3%): callee declared as `M2C_UNK func_8022B780(s32, M2C_UNK, s32, s32 *);` and called as func_8022B780(D_80283940, 0, ..., &D_80283940) (not uvMemSet). Remaining diff: target frame is 0x28 (ours 0x30) and register allocation of the lhu/sll/blez/addu chain (target loads 0x16 into t6 and t4, ours t4/v0). Tried: dropping the `u16 n` local -> score 362 (worse, extra sll/move). Under ido-7.1 the same functions scores ~522. Next step: under ido-5.3 try removing `temp_v0_2` (use `M2C_FIELD(var_a0 + D_80283940, ...)` directly) or reorder the two D_80283944/D_8028394C blocks to shrink the frame to 0x28 and fix t-register order. Note for user: suggest(function, compiler=ido-5.3, flags above) once an exact match is found.",
   "by": "api-claude-haiku-5-5-20",
@@ -42838,14 +42794,6 @@
   "created_at": 1796842752.8482828,
   "score_before": 1852,
   "score_after": 1852
- },
- {
-  "function": "func_80204C90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this claim (session capacity). Start from the saved draft (score 138). Residual per Deep Permuter: target frame is 0x60 (addiu sp,-0x60) and arg0 is spilled to 0x60($sp); ours uses -0x68 and spills a1 to 0x6c, so the signature/parameter should be the one stored at 0x60 (the first arg kept in a0 and unused parameter placed before the f32). Next step: drop the unused f32 parameter (unused_parameter) and keep s32 arg0 only, then recheck the frame size with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796842757.590934,
-  "score_before": 138,
-  "score_after": 138
  },
  {
   "function": "func_80233224",
@@ -47445,15 +47393,6 @@
   "score_before": 2027,
   "score_after": 1832,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af1d4ae1acccda3d92ea3fd5c4ae6c0ea39335cf6652b5721e2157fcea410cbe"
- },
- {
-  "function": "func_80204C90",
-  "text": "Not matched. Best now rev f7ed369fa3c00959a79a (score 2085 after moving `void *sp54;` before `s32 sp48[3];`; saved draft 138 was historical). Signature `func_80204C90(s32 arg0)` (single arg, spilled at 0x60) fixed the frame; osRecvMesg/func_8022CA14/func_8022D560 argument fixes applied (target passes &D_8025B8F8, &sp54 for first; func_8022CA14(D_80281218, sp48, D_802577F0) with the address). Remaining diff: compiler hoists the address of D_802577F0 into s3 (used in both the func_8022CA14 call and loop osRecvMesg), while target materializes it with lui/addiu per use; the first call's arg order also differs (target loads D_80281218 into a0 first). Also register assignment for s6/s7/fp (D_8025B8C0 and D_80257628) differs. Next step: try writing the loop's osRecvMesg first argument as a separate expression (e.g. (void *)D_802577F0 cast) or move the func_8022CA14 call after the osRecvMesg loop-head to change CSE of the address.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854445.982448,
-  "score_before": 138,
-  "score_after": 138,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
  },
  {
   "function": "func_80233224",
@@ -59370,14 +59309,6 @@
   "score_after": 1827
  },
  {
-  "function": "func_80204C90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run on this claim. Best measured is rev f7ed369fa3c00959a79a (score 2085, with `void *sp54;` moved before `s32 sp48[3];`), not the 138 draft, which had historical scores only. The signature func_80204C90(s32 arg0) with one spilled arg fixed the frame. Target frame is 0x60 with arg0 spilled at 0x60($sp); ours uses -0x68 and spills a1 to 0x6c. Next step: drop the unused f32 parameter, so the spill lands at 0x60, then recheck the frame before touching the osRecvMesg argument order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009070.505978,
-  "score_before": 138,
-  "score_after": 138
- },
- {
   "function": "func_80233224",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 67 (99.3%), not exact. Source: callee func_8022B780(s32, M2C_UNK, s32, s32*) called as func_8022B780(gPoolRecordArray, 0, n*0x1C, &gPoolRecordArray) (not uvMemSet; the call name is func_8022B780); loop with var_a0 and temp_v0_2 = var_a0 + gPoolRecordArray and 10 field stores (f32 0 fields); u16 n = M2C_FIELD(&gPoolConfig,u16*,0x16) before gPtrListArray = func_8022BA58(n*8). Remaining diffs: (1) frame is addiu sp,-0x30 vs target -0x28 (ours has 8 extra bytes; persisted with or without the n local, with or without temp_v0_2 pointer; removing temp_v0_2 and using var_a0+gPoolRecordArray inline gave score 1977, worse); (2) register allocation: target reloads gPoolConfig+0x16 fresh for each use (lhu t6, lhu t4, lhu t6, lhu t9) while ours shares one load. Tried: adding a spare local (not tested under ido-5.3, only under ido-7.1 which gave 520). Next step: find the source of the extra 8 stack bytes under ido-5.3 (try dropping the u16 n and using s32 n, or declaring var_v0 before var_a0), then fix the load-sharing via separate expressions per use.",
   "by": "api-claude-haiku-5-5-20",
@@ -62359,15 +62290,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af1d4ae1acccda3d92ea3fd5c4ae6c0ea39335cf6652b5721e2157fcea410cbe"
  },
  {
-  "function": "func_80204C90",
-  "text": "Not matched. Best measured now rev 8d8bd166fed33b98bb2e (score 2085): signature func_80204C90(s32 arg0); `void *sp54;` declared before `s32 sp48[3];`; `s32 pad_x;` added after var_s0. Target frame: sp48 at 0x48, sp54 at 0x54, arg0 spilled at 0x60; ours is 4 bytes off (sp54 at 0x58, array at 0x4c). Remaining diffs: compiler CSEs gAudioCmdMesgQueue address into s3 across the first osRecvMesg (target loads gSysCtx into a0 first, and loads gAudioCmdMesgQueue into a2 only for func_8022CA14 call); the loop uses D_8025B8C0 via s7 in target vs fp in ours. Target's switch on lh is comparisons 1/4/10 (beql chain), ours similar. Next step: try placing the gAudioCmdMesgQueue address inline in each call (no shared local) and try a sp48 array with declaration after sp54 plus pad_x before it to shift frame by 4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797018598.818151,
-  "score_before": 138,
-  "score_after": 138,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
- },
- {
   "function": "func_80233224",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the handoff C scores 67 (not exact); re-checked with try_compiler, both the M2C-style `temp_v0_2` version and the `u16 n;` version give 67. Remaining diffs: frame is 0x30 in ours vs 0x28 in target (8 bytes extra, likely from the extra local/4th arg setup), and regalloc: target loads gPoolConfig 0x16 into t6 and t4 separately (two lhu), ours reuses one reg; `addiu t0,zero,1` vs ours t8 and `addu` operand order. Next step: remove the `u16 n` local entirely and write `func_8022BA58(M2C_FIELD(...0x16) * 8)` inline, to match the 0x28 frame; then try swapping the two gPoolConfig 0x16 loads (the first lhu feeds sll, the second blez) to fix register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -62773,14 +62695,6 @@
   "created_at": 1797019720.773622,
   "score_before": 5,
   "score_after": 5
- },
- {
-  "function": "func_80204C90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on, no compile run. Session budget nearly used. Next step: start from the best (rev 8d8bd166fed33b98bb2e per the handoff, or f7ed369fa3c00959a79a) and compile once to check the frame offsets (sp54 vs sp48) against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019727.459003,
-  "score_before": 138,
-  "score_after": 138
  },
  {
   "function": "func_80233224",
@@ -64498,14 +64412,6 @@
   "created_at": 1797030439.118964,
   "score_before": 1827,
   "score_after": 1827
- },
- {
-  "function": "func_80204C90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; current candidate 91f5a353f21a4cbc4e54 is the messy draft with repair junk (__repair_record_sp54 struct, do{}while(0) wrappers), so use saved_best (rev 8d8bd166fed33b98bb2e, historically score 2085 / 138 in notes) as the starting point. Known issue from prior notes: frame offsets off by 4 (target sp48 at 0x48, sp54 at 0x54, arg0 spilled at 0x60; ours sp54 at 0x58, array at 0x4c); the compiler CSEs gAudioCmdMesgQueue address into s3 across the first osRecvMesg. Next step: from saved_best, remove the pad_x and try declaring sp54 after sp48 (or the reverse), then check the s3 CSE against the target load order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797030449.1696682,
-  "score_before": 138,
-  "score_after": 138
  },
  {
   "function": "func_80233224",
@@ -67068,14 +66974,6 @@
   "score_after": 1827
  },
  {
-  "function": "func_80204C90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn: session context nearly used. The current candidate 91f5a353f21a4cbc4e54 has repair junk (__repair_record_sp54 struct, do{}while(0) wrappers); start from saved_best rev 8d8bd166fed33b98bb2e (historical 138). Known issue: frame offsets off by 4 (target sp48 vs ours sp54). Next step: compile saved_best once and check the sp54/sp48 offsets against the target before any register work.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797037087.935688,
-  "score_before": 138,
-  "score_after": 138
- },
- {
   "function": "func_80233224",
   "text": "Not matched. Best stays saved 520 (ido-7.1). Tried this session: 3-arg call func_8022B780(p,0,size) (target passes only a0-a2) under ido-7.1 -> 522, frame still 0x30 vs target 0x28; same under ido-5.3 -> 362 (frame 0x30 too). Dropping the u16 n local (n-form) -> 2216 (frame 0x40, reloads wrong). Removing n local/ padding variants -> 522 or 1216. Multiply-by-0x1C variants (0x1C*n, (s32)n*28) -> no gain. Remaining: the target computes count*0x1C as lhu a0; sll t6,a0,3; subu t6,t6,a0; jal; sll a0,t6,2 (no copy to $at), while ours copies to $at and uses a 0x30 frame. Next step: find the local/temporary that costs the extra 8 bytes of frame (try a version with no var_v0/temp locals, or declare temp_v0_2 inside the loop), keep the 3-arg call.",
   "by": "api-claude-haiku-5-5-20",
@@ -67239,15 +67137,6 @@
   "created_at": 1797037858.523159,
   "score_before": 5945,
   "score_after": 5945
- },
- {
-  "function": "func_80204C90",
-  "text": "Best candidate ae76a7d655210d239105 (score 2085, 35 diff rows). Clean C: osRecvMesg(gAudioSyncMesgQueue,&sp54,1); func_8022CA14(gSysCtx,sp48,gAudioCmdMesgQueue); do-loop with osRecvMesg(gAudioCmdMesgQueue,&sp54,1), func_8022D560(0,0x29), switch on ((AudioMsg*)sp54)->type (s16 at 0; case 1/4/10), alClose(gAudioALGlobals). Stack layout fixed by declaring `void *sp54;` BEFORE `s32 sp48[3];` (sp54 at 0x54, sp48 at 0x48). Remaining diff: IDO CSEs &gAudioCmdMesgQueue into s3 before the first osRecvMesg, while target recomputes lui a0/lui a2 per use. Tried without effect: &gAudioCmdMesgQueue[0], (void*) casts, extern u8[]/s32 declarations, dropping the func_8022CA14 line. Next step: try moving the sync osRecvMesg after func_8022CA14, or restructuring so the loop address is not a CSE-able lui.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797038181.194838,
-  "score_before": 138,
-  "score_after": 138,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
  },
  {
   "function": "func_80233224",
@@ -72052,14 +71941,6 @@
   "created_at": 1797077581.233077,
   "score_before": 1827,
   "score_after": 1827
- },
- {
-  "function": "func_80204C90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). The current C has repair junk (__repair_record_sp54 struct, do{}while(0) wrappers). Start from the best candidate ae76a7d655210d239105 (score 2085) or saved_best 8d8bd166fed33b98bb2e (historical 138). Known issue: frame offsets off by 4 (target sp48 vs ours sp54). Next step: compile saved_best once, then fix the stack layout by declaring `void *sp54;` before `s32 sp48[3];` and clean the sp54 cast to a plain AudioMsg-style s16 read.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077584.5964632,
-  "score_before": 138,
-  "score_after": 138
  },
  {
   "function": "func_80233224",
@@ -77156,15 +77037,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:598b553ac2f3656935c02d4754dcd4f824dbcec0d521d4a6a53dfb889dc8bc1b"
  },
  {
-  "function": "func_80204C90",
-  "text": "No match. Best remains saved_best 138 (91f5a353f21a4cbc4e54, 2 params incl. f32 unused, frame 0x68). Findings: target frame is 0x60 with the single incoming a0 stored at 0x60($sp) (no a1 home), sp48 (3 words) at 0x48, sp54 at 0x54. Our layouts keep sp48 at 0x50 regardless of declaration order (declaring sp54 first -> 0x5c, after -> 0x4c); adding pad locals (pad_top[2]/pad_bot[2]) shifts things but scores 143. Using (s32 arg0, s32 unused) or (s32 arg0) signature moves the home to 0x64 or changes frame to 0x68. The clean version (no do-while wrappers, osRecvMesg(gAudioCmdMesgQueue,&sp54,1), AudioMsg struct) scores 2091 because the loop CSEs gAudioCmdMesgQueue into s3 whereas target re-materialises lui/addiu each time. Next step: find a signature/local set that gives frame 0x60 with sp54 at 0x54 and sp48 at 0x48 (e.g. pad as a 4-byte local between sp48 and the saved regs), then restore the clean loop form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088521.860411,
-  "score_before": 138,
-  "score_after": 138,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
- },
- {
   "function": "func_8029E704",
   "text": "No match; best stays saved 442 (rev 842be205 / d93b36a3e6f1 with the trailing blank line removed). Target frame is 0x30 (spills a1/a2/a3 at 0x34/0x38/0x3c, a0 not spilled); ours is 0x40 with args at 0x44-0x4c, so we carry 0x10 extra stack. Tried on d93b36a3: reusing tmp for the 0x2A4 pointer (score 592), replacing k=255.0f with inline (s32)(255.0f*1.0f) (1552), dropping tmp2 declaration (compile error since tmp2 still used). Target also has a stray mfc1 $a1,$f0 near row 57 that we lack. Next step: find which locals create the extra 0x10 (candidates: sp20, p1/p2 pointer temps, k); try removing sp20 by using arg0+0x1F4 directly in the calls and the sp20[0xAC] store as *(s8*)(arg0+0x1F4+0xAC).",
   "by": "api-claude-haiku-5-5-20",
@@ -77726,15 +77598,6 @@
   "score_before": 3335,
   "score_after": 3335,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
- },
- {
-  "function": "func_80204C90",
-  "text": "Not matched. Saved best remains 138 (91f5a353f21a4cbc4e54). Judged this session: a clean rewrite without the repair junk (single s32 arg0, no unused f32, s16 switch on *(s16*)sp54, direct field loads) scores 2344 (revision b77962afedc48e2424fc). Target stores a0 to its caller-side home at 0x60($sp) (so the incoming a0 spill is present), frame 0x60, sp48[3] at 0x48 and sp54 at 0x54. Ours puts sp48 at 0x50 and sp54 at 0x4c, so the local ordering is inverted: sp48 must sit below sp54 with the a0 home stored. Also the target uses gSysCtx in a0 and gAudioCmdMesgQueue in a2 for the func_8022CA14 call, and the loop keeps D_8025B8C0 in s7 and gAudioPoolBufs in s6. Next step: keep the 2-param signature (arg0 plus unused f32, which produced the a0 home in the 138 candidate) and try declaring sp48 before sp54 with an explicit pad local so sp54 lands at 0x54 and sp48 at 0x48; then fix the switch to use s16 temp loaded before the do-loop body so lh targets $v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089465.7356129,
-  "score_before": 138,
-  "score_after": 138,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
  },
  {
   "function": "__osPfsDeclearPage",
@@ -102205,5 +102068,186 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0cc78c0de89e7555836e386f521bbb9efd8ecea2e96c8170ca190401477c9419"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "Not matched. Best 1895 (80%), rev 0a346cd2890c644cb250 (clean C: sp54 void*, sp48 s32[3], osRecvMesg/func_8022D560 prototypes, switch on s16 with cases 4/1/10, D_80257628+(D_8025B8C0%3U)*4+8). Target frame is 0x60 with sp54 at 0x54 and sp48 at 0x48 (sp48 must be an array-ish local of size >=0x0C), saves s0-s7+fp+ra; mine frame 0x58 with sp54 at 0x4c. Tried: sp48 as s32[3]/[4]/[2] (1895/1898), reordering sp54/sp48 decls (1898). Frame size is the main gap: the target keeps a separate 0x54 local and D_8025B8C0 is loaded once into s7 before the loop (lui $s7 at loop head, %hi(D_8025B8C0)), mine reuses fp. Next step: add a 4-byte pad local so the frame goes 0x58->0x60 and check whether sp54 moves to 0x54; also try reading D_8025B8C0 via a `u32 *` pointer local hoisted before the loop so IDO keeps its base in s7. Possibly a stack_padding try_local_repairs run on 0a346cd.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796649686.950308,
+  "score_before": 2579,
+  "score_after": 1895,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "Not matched. Best judged: revision fa1393c509e1f969d0f3, score 334 (from 478 baseline). Changes that helped: `s32 sp48[3];` instead of `s32 sp48;` (478\u2192475), and adding `s32 pad_x;` after `void *sp54;` (475\u2192334). Remaining diff: frame is 0x68 but target is 0x60 (sp54 at 0x54 now matches, and sw $a0 should be at 0x60). Also ra/s-reg spill order differs (target sw ra at 0x3c, s1 0x1c, s0 0x18, s2 0x20). Tried: sp48[4] (478), sp48[5] (worse), pad_x before sp48 (worse), pad_x[2] (no gain). Next step: find a 8-byte-smaller padding that keeps sp54 at 0x54, e.g. replace `s32 pad_x;` with a `s16`/`char` pad of 4 bytes, or declare sp48 as s32[2] plus one extra s32 so the frame lands at 0x60.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695136.631875,
+  "score_before": 478,
+  "score_after": 334,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session; released to stop here for context budget. The brief's C does not compile as given: D_80257828, D_80257860 and D_80257628 need the extern declarations already present, but the call sites in the switch expression need a parenthesised cast fix (cfe error at the func_80204E0C line). Next step: fix the compile errors first, then work from the 0x60-frame layout notes already recorded (sp54 at 0x54, sp48 array at 0x48).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796787235.522173,
+  "score_before": 138,
+  "score_after": 138
+ },
+ {
+  "function": "func_80204C90",
+  "text": "Not matched. Control flow is understood: osRecvMesg(&D_8025B8F8,&sp54,1); func_8022CA14(D_80281218,sp48,&D_802577F0); loop { osRecvMesg(&D_802577F0,&sp54,1); func_8022D560(0,0x29); type=*(s16*)sp54; switch: case 1 -> if(func_80204E0C(*(s32*)(D_80257628+(D_8025B8C0%3)*4+8), s0)!=0){osRecvMesg(&D_80257828,&sp54,1); func_80205010(msg->+4); s0=msg->+4;} case 10 -> s1=1; } while(s1==0); alClose(&D_80257860). Arg0 is spilled (sw a0 at frame top) but unused. Main problem is the STACK LAYOUT: target frame 0x60 with sp48[3] at 0x48, void* sp54 at 0x54 (&sp54 passed to osRecvMesg). Tried: (sp48,sp54), (sp54,sp48), pads before/after: frame always grows to 0x68 or places sp54 at 0x5c/0x50. Using s32 sp54[2] with sp54[0]=0 gave sp54 at 0x60 (wrong). Register allocation is also swapped (target s1 = loop flag, s0 = var_s0; target loads D_8025B8C0 via s7, D_80257628 via s6). Next step: try a signature without the arg0 parameter (func_80204C90(void)) to see if the frame drops 8 bytes, then fix the local order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814112.394441,
+  "score_before": 138,
+  "score_after": 138,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "Not matched. Control flow and call args are understood: prologue spills arg0 to 0x60($sp) (so signature is func(s32 arg0) with arg0 unused); osRecvMesg(&D_8025B8F8,&sp54,1); func_8022CA14(D_80281218,&sp48,&D_802577F0) (third arg is the address, not a load); loop osRecvMesg(&D_802577F0,&sp54,1); func_8022D560(0,0x29); switch on *(s16*)sp54: 4->break, 1->if(func_80204E0C(*(s32*)(D_80257628[(D_8025B8C0%3)]+8), s0)) {osRecvMesg(&D_80257828,&sp54,1); func_80205010(msg->+4); s0=msg->+4}, 10->s1=1; while(s1==0); alClose(&D_80257860). Remaining mismatch is STACK LAYOUT: target frame 0x60 with sp48 at 0x48 (3 ints) and sp54 at 0x54; our best (rev c1e60a54da0428c0d794, score 2089) gets frame 0x68 with two pads, or frame 0x60 with sp54 at 0x4c and sp48 at 0x50 (one pad). Tried: pad placement before/after arrays, sp54 declared before sp48, sp48 as u8[12]/sp48[4]/sp54 as s32 (no help or compile error). Register allocation also differs (target uses s7=&D_8025B8C0, s6=&D_80257628, fp=3; ours swaps). Next step: find a declaration that places the 12-byte array below the pointer local with no extra padding (perhaps sp54 as a struct/union or a 0x58 slot via a single 8-byte local such as f64/s64 pad), keeping frame 0x60.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838455.384528,
+  "score_before": 138,
+  "score_after": 138,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this claim (session capacity). Start from the saved draft (score 138). Residual per Deep Permuter: target frame is 0x60 (addiu sp,-0x60) and arg0 is spilled to 0x60($sp); ours uses -0x68 and spills a1 to 0x6c, so the signature/parameter should be the one stored at 0x60 (the first arg kept in a0 and unused parameter placed before the f32). Next step: drop the unused f32 parameter (unused_parameter) and keep s32 arg0 only, then recheck the frame size with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842757.590934,
+  "score_before": 138,
+  "score_after": 138
+ },
+ {
+  "function": "func_80204C90",
+  "text": "Not matched. Best now rev f7ed369fa3c00959a79a (score 2085 after moving `void *sp54;` before `s32 sp48[3];`; saved draft 138 was historical). Signature `func_80204C90(s32 arg0)` (single arg, spilled at 0x60) fixed the frame; osRecvMesg/func_8022CA14/func_8022D560 argument fixes applied (target passes &D_8025B8F8, &sp54 for first; func_8022CA14(D_80281218, sp48, D_802577F0) with the address). Remaining diff: compiler hoists the address of D_802577F0 into s3 (used in both the func_8022CA14 call and loop osRecvMesg), while target materializes it with lui/addiu per use; the first call's arg order also differs (target loads D_80281218 into a0 first). Also register assignment for s6/s7/fp (D_8025B8C0 and D_80257628) differs. Next step: try writing the loop's osRecvMesg first argument as a separate expression (e.g. (void *)D_802577F0 cast) or move the func_8022CA14 call after the osRecvMesg loop-head to change CSE of the address.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854445.982448,
+  "score_before": 138,
+  "score_after": 138,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run on this claim. Best measured is rev f7ed369fa3c00959a79a (score 2085, with `void *sp54;` moved before `s32 sp48[3];`), not the 138 draft, which had historical scores only. The signature func_80204C90(s32 arg0) with one spilled arg fixed the frame. Target frame is 0x60 with arg0 spilled at 0x60($sp); ours uses -0x68 and spills a1 to 0x6c. Next step: drop the unused f32 parameter, so the spill lands at 0x60, then recheck the frame before touching the osRecvMesg argument order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009070.505978,
+  "score_before": 138,
+  "score_after": 138
+ },
+ {
+  "function": "func_80204C90",
+  "text": "Not matched. Best measured now rev 8d8bd166fed33b98bb2e (score 2085): signature func_80204C90(s32 arg0); `void *sp54;` declared before `s32 sp48[3];`; `s32 pad_x;` added after var_s0. Target frame: sp48 at 0x48, sp54 at 0x54, arg0 spilled at 0x60; ours is 4 bytes off (sp54 at 0x58, array at 0x4c). Remaining diffs: compiler CSEs gAudioCmdMesgQueue address into s3 across the first osRecvMesg (target loads gSysCtx into a0 first, and loads gAudioCmdMesgQueue into a2 only for func_8022CA14 call); the loop uses D_8025B8C0 via s7 in target vs fp in ours. Target's switch on lh is comparisons 1/4/10 (beql chain), ours similar. Next step: try placing the gAudioCmdMesgQueue address inline in each call (no shared local) and try a sp48 array with declaration after sp54 plus pad_x before it to shift frame by 4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018598.818151,
+  "score_before": 138,
+  "score_after": 138,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on, no compile run. Session budget nearly used. Next step: start from the best (rev 8d8bd166fed33b98bb2e per the handoff, or f7ed369fa3c00959a79a) and compile once to check the frame offsets (sp54 vs sp48) against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019727.459003,
+  "score_before": 138,
+  "score_after": 138
+ },
+ {
+  "function": "func_80204C90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; current candidate 91f5a353f21a4cbc4e54 is the messy draft with repair junk (__repair_record_sp54 struct, do{}while(0) wrappers), so use saved_best (rev 8d8bd166fed33b98bb2e, historically score 2085 / 138 in notes) as the starting point. Known issue from prior notes: frame offsets off by 4 (target sp48 at 0x48, sp54 at 0x54, arg0 spilled at 0x60; ours sp54 at 0x58, array at 0x4c); the compiler CSEs gAudioCmdMesgQueue address into s3 across the first osRecvMesg. Next step: from saved_best, remove the pad_x and try declaring sp54 after sp48 (or the reverse), then check the s3 CSE against the target load order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030449.1696682,
+  "score_before": 138,
+  "score_after": 138
+ },
+ {
+  "function": "func_80204C90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn: session context nearly used. The current candidate 91f5a353f21a4cbc4e54 has repair junk (__repair_record_sp54 struct, do{}while(0) wrappers); start from saved_best rev 8d8bd166fed33b98bb2e (historical 138). Known issue: frame offsets off by 4 (target sp48 vs ours sp54). Next step: compile saved_best once and check the sp54/sp48 offsets against the target before any register work.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797037087.935688,
+  "score_before": 138,
+  "score_after": 138
+ },
+ {
+  "function": "func_80204C90",
+  "text": "Best candidate ae76a7d655210d239105 (score 2085, 35 diff rows). Clean C: osRecvMesg(gAudioSyncMesgQueue,&sp54,1); func_8022CA14(gSysCtx,sp48,gAudioCmdMesgQueue); do-loop with osRecvMesg(gAudioCmdMesgQueue,&sp54,1), func_8022D560(0,0x29), switch on ((AudioMsg*)sp54)->type (s16 at 0; case 1/4/10), alClose(gAudioALGlobals). Stack layout fixed by declaring `void *sp54;` BEFORE `s32 sp48[3];` (sp54 at 0x54, sp48 at 0x48). Remaining diff: IDO CSEs &gAudioCmdMesgQueue into s3 before the first osRecvMesg, while target recomputes lui a0/lui a2 per use. Tried without effect: &gAudioCmdMesgQueue[0], (void*) casts, extern u8[]/s32 declarations, dropping the func_8022CA14 line. Next step: try moving the sync osRecvMesg after func_8022CA14, or restructuring so the loop address is not a CSE-able lui.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797038181.194838,
+  "score_before": 138,
+  "score_after": 138,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). The current C has repair junk (__repair_record_sp54 struct, do{}while(0) wrappers). Start from the best candidate ae76a7d655210d239105 (score 2085) or saved_best 8d8bd166fed33b98bb2e (historical 138). Known issue: frame offsets off by 4 (target sp48 vs ours sp54). Next step: compile saved_best once, then fix the stack layout by declaring `void *sp54;` before `s32 sp48[3];` and clean the sp54 cast to a plain AudioMsg-style s16 read.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077584.5964632,
+  "score_before": 138,
+  "score_after": 138
+ },
+ {
+  "function": "func_80204C90",
+  "text": "No match. Best remains saved_best 138 (91f5a353f21a4cbc4e54, 2 params incl. f32 unused, frame 0x68). Findings: target frame is 0x60 with the single incoming a0 stored at 0x60($sp) (no a1 home), sp48 (3 words) at 0x48, sp54 at 0x54. Our layouts keep sp48 at 0x50 regardless of declaration order (declaring sp54 first -> 0x5c, after -> 0x4c); adding pad locals (pad_top[2]/pad_bot[2]) shifts things but scores 143. Using (s32 arg0, s32 unused) or (s32 arg0) signature moves the home to 0x64 or changes frame to 0x68. The clean version (no do-while wrappers, osRecvMesg(gAudioCmdMesgQueue,&sp54,1), AudioMsg struct) scores 2091 because the loop CSEs gAudioCmdMesgQueue into s3 whereas target re-materialises lui/addiu each time. Next step: find a signature/local set that gives frame 0x60 with sp54 at 0x54 and sp48 at 0x48 (e.g. pad as a 4-byte local between sp48 and the saved regs), then restore the clean loop form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088521.860411,
+  "score_before": 138,
+  "score_after": 138,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "Not matched. Saved best remains 138 (91f5a353f21a4cbc4e54). Judged this session: a clean rewrite without the repair junk (single s32 arg0, no unused f32, s16 switch on *(s16*)sp54, direct field loads) scores 2344 (revision b77962afedc48e2424fc). Target stores a0 to its caller-side home at 0x60($sp) (so the incoming a0 spill is present), frame 0x60, sp48[3] at 0x48 and sp54 at 0x54. Ours puts sp48 at 0x50 and sp54 at 0x4c, so the local ordering is inverted: sp48 must sit below sp54 with the a0 home stored. Also the target uses gSysCtx in a0 and gAudioCmdMesgQueue in a2 for the func_8022CA14 call, and the loop keeps D_8025B8C0 in s7 and gAudioPoolBufs in s6. Next step: keep the 2-param signature (arg0 plus unused f32, which produced the a0 home in the 138 candidate) and try declaring sp48 before sp54 with an explicit pad local so sp54 lands at 0x54 and sp48 at 0x48; then fix the switch to use s16 temp loaded before the do-loop body so lh targets $v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089465.7356129,
+  "score_before": 138,
+  "score_after": 138,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "Compiled once this session: cleaned rewrite without the repair junk (single s32 arg0, no unused f32, no typedef; rev a4f2906546e6) scored 2126, worse than saved best 135. Target spills a0 at 0x60($sp) and puts sp54 at 0x54 and sp48 at 0x48 (frame 0x60); ours puts sp54 at 0x58 and s2 spill at 0x20. Target also loads gAudioSyncMesgQueue into $a0 and gSysCtx into $a0 for the first call, which our arg order doesn't give. Next step: restore saved best 135 (get_candidate base=saved_best) and fix the stack layout first (sp54 at 0x54 via declaring sp54 before sp48, and keep arg0 as a real parameter so it spills to 0x60), then registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797272088.788769,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "Not matched this session. Best stays the saved 135. Three layout tries on the 2091 rewrite (msg-first, sp48-first, struct {s32 sp48[3]; AudioMsg *msg;}) all put the msg slot at 0x5c and the array at 0x50; the target has array at 0x48 and msg at 0x54 in a 0x60 frame. Adding a 2-word pad local grew the frame to 0x68, so padding alone is not the fix. Register allocation also differs: target keeps 1 in s3, 4 in s4, 10 in s5, 3 in fp, and loads gAudioCmdMesgQueue before gSysCtx. Switch shape: beql v0,1 (case 1 body) / beq v0,4 (break) / beql v0,10 (s1=1).",
+  "by": "claude-haiku-61",
+  "created_at": 1797351698.309079,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "Clean rewrite (no repair scaffolding, arg0 as s32, unused f32 kept, sp48[3] and sp54 void*) scores 2020, far worse than saved best 135. Target spills a0 at 0x60($sp) (not the a1 0x64 spill we produce), loads gAudioSyncMesgQueue into $a0 as the first arg of osRecvMesg, and calls func_8022CA14 with gSysCtx in $a0 and gAudioCmdMesgQueue in $a2. Our version swaps those. Frame is 0x60 with sp54 at 0x54, sp48 at 0x48. Next step: start from the saved best (135), not this rewrite; fix the first-call argument order (gAudioSyncMesgQueue to osRecvMesg's second arg) and the sp54/sp48 slot order before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797379824.153665,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "Not matched; releasing because the stack layout blocks every variant I tried. Four rewrites this session all score 2296-2299, far worse than saved 135: plain locals; struct {s32 sp48[3]; void *sp54;}; the same with a 2-word tail; and scalar sp54 declared before sp48[3]. Every variant puts sp48 and sp54 about 8 bytes too high (sp54 at 0x5c instead of 0x54) or grows the frame to 0x68. The target has sp48 at 0x48, sp54 at 0x54, and the a0 spill at 0x60, which a plain s32 arg0 gives. Control flow and call order already match: case 1, then 4, then 10 (done=1), with D_8025B8C0 loaded once before the switch. Next step: start from saved best 135 and find what occupies the 8 bytes below sp48 (try an explicit 8-byte local before the array, then adjust the array length so the array lands at 0x48), rather than rewriting the whole body.",
+  "by": "claude-haiku-61",
+  "created_at": 1797398783.036607,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c2911d06a30a25e49a2bcdf980cf82ed65d54d5fc7d9d7e7536ee87073f46e5f"
+ },
+ {
+  "function": "func_80204C90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no change made this session (saved best 135 kept). Target saves s0-s7 and fp (sw $s5..$s3 at 0x2C..0x24, plus fp), sets $s6 = gAudioPoolBufs and $s7 = &D_8025B8C0 before the loop, and calls func_8022CA14(gSysCtx, sp+0x48, gAudioCmdMesgQueue). Loop body: osRecvMesg(gAudioCmdMesgQueue, ...), func_8022D560(0, 0x29), then switch on the message's s16 field (cases 1, 4, 10). Previous rewrites all broke the sp48/sp54 frame placement. Next step: start from the saved 135 candidate and fix only the callee-saved register set (s0-s7, fp) with a single compile_patch, not a full rewrite.",
+  "by": "claude-haiku-61",
+  "created_at": 1797422342.625755,
+  "score_before": 135,
+  "score_after": 135
  }
 ]
