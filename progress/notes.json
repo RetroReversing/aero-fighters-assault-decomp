@@ -6954,15 +6954,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83909ddc27efe2e20163a6797b5362fe7931f53e132fe8ab7db6335fde8e0171"
  },
  {
-  "function": "func_80201448",
-  "text": "Not matched. Clean C (revision 0adb20512ea03aeb6d25, score 1068) is worse than the saved best (554). Target facts: frame 0x20, a0 spilled at 0x20(sp), idx = a3 = arg0&0xFF kept in a3 across the fault_assert call and reloaded from sp+0x23 (`sb a3,0x23(sp)` before the jal, `lbu a3,0x23(sp)` after), so the assert branch is `if (idx >= D_80280BFA) { fault_assert(&D_80251CD0, &D_80251CE8, 0x115); reload idx }`. The second test `slt at,v1,v0` uses v1 = idx copied from a3 in the branch delay slot (`move v1,a3`). The element: off = idx*0xB4 via (((idx<<2)-idx)<<2 - idx)<<2 + idx)<<2, base = *(s32*)&D_80256DE4 (a2 = &D_80256DE4 loaded with lui/addiu), e = base+off, test e->0xA0 != 0x11 then func_80203654(e->0xAD) and stores of 0, 0x11 (0xAD) and 0 (0xB0), final func_802012BC(off + base). Next step: start from the saved best (554) rather than this C, and try to make the assert-reload shape: write the assert as `if (idx >= lim) { fault_assert(...); idx = arg0 & 0xFF; }` or keep `u8 sp23` read after the call, then fix the 0x20 frame before register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796615795.411184,
-  "score_before": 664,
-  "score_after": 664,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
- },
- {
   "function": "func_8020178C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released for context budget. Same shape as func_80201448 (idx = arg0 & 0xFF compared against D_80280BFA, with an assert call and an element at D_80256DE4 + idx*0xB4). The brief's machine draft has a cast error (`*(f32*)` on a non-integral expression) and the __repair_home hack; write it fresh: f32 arg1 stored at element +0x70 after two float range asserts (`!(arg1 >= 0.0f)` -> assert \"volume >= 0.0f\", `!(arg1 <= 1.0f)` -> \"volume <= 1.0f\", file \"_aobj.c\" lines 0x178/0x179). Next step: compile a clean C with a s32 idx and the element pointer, then check the assert-reload stack shape as in func_80201448's notes.",
   "by": "api-claude-haiku-5-5-20",
@@ -16305,14 +16296,6 @@
   "score_after": 230
  },
  {
-  "function": "func_80201448",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; returning the claim unchanged. Saved best 390/554 per the earlier handoff; the clean C (1068) was worse. Target notes from the handoff still apply: frame 0x20, a0 spilled to 0x20(sp), idx kept in a3 across the fault_assert call and reloaded from 0x23(sp). Next step: write the bounds check as `if (idx >= D_80280BFA) { fault_assert(...); }` with idx stored to a stack byte before the call, then compare the reload placement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689761.5444381,
-  "score_before": 390,
-  "score_after": 390
- },
- {
   "function": "func_8020178C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget); returning unchanged. Same shape as func_80201448: idx = arg0 & 0xFF compared with D_80280BFA (u16), an assert call with string args (\"emitId < AUD_NEMITTERS\", \"_aobj.c\", 0x176), then a store of the f32 arg1 at D_80256DE4 + idx*0xB4 + 0x70 under two range asserts (\"volume >= 0.0f\" line 0x178, \"volume <= 1.0f\" line 0x179). The machine draft's `__repair_home0` hack and the `*(f32*)` cast error should be dropped. Next step: write it with `f32 arg1` as a parameter, an s8/u8 idx local, and a struct with `f32 m70` at 0x70 inside a 0xB4-byte element, then compare the assert ordering.",
   "by": "api-claude-haiku-5-5-20",
@@ -19159,15 +19142,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83909ddc27efe2e20163a6797b5362fe7931f53e132fe8ab7db6335fde8e0171"
  },
  {
-  "function": "func_80201448",
-  "text": "Not matched. Clean C (revision e9a143e043cf25fccc52, score 2418) is far worse than saved best 390. Target: frame 0x20, idx kept in a3 (andi a3,a0,0xff), spilled `sb a3,0x23(sp)` before fault_assert jal and reloaded `lbu a3,0x23(sp)` after, a0 spilled at 0x20(sp). Second check (slt idx < count) follows the fault call, so the fault path falls through into the body check. Candidate's own split into two ifs gives wrong register/stack layout. Next step: write the first check as `if (idx >= D_80280BFA) fault_assert(...)` with idx declared as u8 (not s32) so IDO keeps it in a3 and emits the sb/lbu spill around the call; then fix the 0x28 frame to 0x20 by dropping the unused s32 temporaries.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697958.2632792,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
- },
- {
   "function": "func_8020178C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Same shape as func_80201448: idx = arg0 & 0xFF vs D_80280BFA (u16), assert call with string args, then f32 arg1 stored at D_80256DE4 + idx*0xB4 + 0x70 under range asserts. Next step: write it fresh with u8 idx and a typed struct pointer (no __repair_home hack), and check the frame size and idx spill against the target assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -19885,14 +19859,6 @@
   "created_at": 1796766623.2077749,
   "score_before": 814,
   "score_after": 814
- },
- {
-  "function": "func_80201448",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 390 is from earlier; the clean rewrite scores 2418, and the current draft has undeclared externs (D_80280BFA u16, D_80256DE4 s32). Target: frame 0x20, a0 spilled to 0x20(sp), idx kept in a3 (andi a3,a0,0xff) across the fault_assert call, spilled to 0x23(sp) and reloaded after. Next step: write the bounds check `if (idx >= D_80280BFA) fault_assert(...)` followed by `if (idx < D_80280BFA)`, keeping idx in a3 across the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766627.47458,
-  "score_before": 390,
-  "score_after": 390
  },
  {
   "function": "func_8020178C",
@@ -22785,14 +22751,6 @@
   "created_at": 1796781413.610284,
   "score_before": 230,
   "score_after": 230
- },
- {
-  "function": "func_80201448",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: context budget reached right after claiming; nothing compiled on this claim. Inherited notes stand: saved best 390, clean rewrite 2418 (rev e9a143e043cf25fccc52). Target keeps idx in a3 (andi a3,a0,0xff), spills it to 0x23(sp) before the fault_assert call and reloads it after; a0 spilled to 0x20(sp); the slt idx < count check follows the fault call. Next step: compile a clean version with idx as an s32 local and the fault call inside an if before the count check, and avoid the undeclared externs (D_80280BFA is u16, D_80256DE4 is s32).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796781421.628041,
-  "score_before": 390,
-  "score_after": 390
  },
  {
   "function": "func_80201B0C",
@@ -29522,14 +29480,6 @@
   "score_after": 230
  },
  {
-  "function": "func_80201448",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled on this claim. Saved best 390 is from earlier; the current draft has undeclared externs (D_80280BFA u16, D_80256DE4 s32) and its repair-phase temporaries are messy. Target: frame 0x20, a0 spilled to 0x20(sp), idx kept in a3 (andi a3,a0,0xff) across the fault_assert call, spilled to 0x23(sp) and reloaded after. Next step: write a clean version with idx as a u8/s32 local kept across the fault_assert call, declare both externs, and compile once to see the frame and register diffs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806793.984288,
-  "score_before": 390,
-  "score_after": 390
- },
- {
   "function": "func_80201B0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled on this claim. Inherited best 370 at rev 0089ff4ddcbf8d64f484 stands. Target frame 0x20 (a0 home at 0x20(sp), byte arg read from 0x23, a1 at 0x24, index spill at 0x1c across the first fault_assert, ra at 0x14); candidate frame is 0x18. Tried earlier (all no gain): extra unused s32 locals, s32 arrays, f32 locals, block-local idx. Next step: compile the 370 revision once and fix the frame size first (add a 0x8-byte block of locals before the home so the spill lands at 0x1c), then the register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -29918,14 +29868,6 @@
   "created_at": 1796807766.5380921,
   "score_before": 230,
   "score_after": 230
- },
- {
-  "function": "func_80201448",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached); no compile made on this claim. Inherited saved best 390 stands; clean rewrite scored 2418 (rev e9a143e043cf25fccc52). Next step: declare D_80280BFA as u16 and D_80256DE4 as s32 properly, keep idx in a3 (andi a3,a0,0xff) spilled to 0x23(sp) around the fault_assert call, then compile the clean rewrite once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807771.92255,
-  "score_before": 390,
-  "score_after": 390
  },
  {
   "function": "func_8023169C",
@@ -36014,15 +35956,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d53dfb4cda1d72386fe883930a85a8e39a66a2a96f92d06b267bdeb088a0c13b"
  },
  {
-  "function": "func_80201448",
-  "text": "Tried clean rewrites (ido-7.1): (1) s32 idx = arg0&0xFF, off=idx*0xB4, base=(s8*)D_80256DE4 with field accesses via base+off+offs -> 660 (rev 2ffb355c022f). Frame 0x30 vs target 0x20, andi lands in v1 not a3, arg0 spilled at 0x30 not 0x20. (2) u8 a3 local with idx spill -> 1083 (worse). Target: frame 0x20, sw a0 at 0x20(sp), andi a3,a0,0xff kept in a3 across the lhu compare, a3 spilled to 0x23(sp) and sp1C (s32 idx) at 0x1c(sp) around fault_assert, reloaded after. Saved best 390 (earlier history) is better than these. Next step: start from saved best and only fix the frame: make the spilled idx a s32 local declared before a u8 local so idx lands at 0x1c and the u8 at 0x23 (frame 0x20), then tune register of the andi.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796829083.85362,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
- },
- {
   "function": "func_8023169C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context/turn budget nearly used. Inherited best (score 140, rev beaab0d628866acb426f) was not recompiled here. Per the previous handoff the remaining diff is the tail: target has `loop: b loop; nop` then a dead epilogue (lw ra, addiu sp, jr ra, nop), while the candidate emits extra nops after the loop. Next step: compile the inherited best once, then try ending the function with a loop whose epilogue is not emitted (e.g. no goto label, `while (1) {}` as the last statement) and check the nop count against the 61-instruction target.",
   "by": "api-claude-haiku-5-5-20",
@@ -37906,15 +37839,6 @@
   "score_after": 3036
  },
  {
-  "function": "func_80201448",
-  "text": "Judged this session (none beat saved best 390 at rev 3dfdf1c089192363b1bf): (a) clean if/else with s32 idx (rev ee113a1f3f8cc492c6df) 2418: andi lands in v1 not a3, frame 0x28 vs 0x20; (b) u8 idx local (rev 3da6bb9e97d6fe808991) 1950: frame still 0x28, arg spill at 0x28/0x2b. Target structure: lhu D_80280BFA is loaded before andi a3,a0,0xff; slt/bnez branches over the fault call (fault is fall-through); arg0 home at 0x20, a3 spilled to 0x23 around fault_assert and reloaded with lbu; the body loads the base pointer via `lui a2,%hi(D_80256DE4); addiu a2,a2,%lo(D_80256DE4)` and then uses `lw v1,(a2)` (dereference of &D_80256DE4) repeatedly, not a plain global load. Next step: keep the saved 390 structure, and write the base as `s8 **base = (s8 **)&D_80256DE4;` with `*base` loads so the address is held in a2 and reloaded as lw v1,(a2); then fix the frame to 0x20 by making the spilled index a u8 local (as in the 1950 variant) declared before the fault call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835485.670275,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
- },
- {
   "function": "func_8023169C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used, so no compile. Saved best 140 at rev beaab0d628866acb426f stands. Remaining diff is the tail: the target has `loop: b loop; nop` followed by a dead epilogue (lw ra, addiu sp, jr ra, nop), while the candidate emits extra nops after the loop. Next step: compile the saved revision once and check whether the trailing `goto loop_3` loop is emitted as a single b plus delay-slot nop with no following nops.",
   "by": "api-claude-haiku-5-5-20",
@@ -39537,14 +39461,6 @@
   "created_at": 1796839948.845275,
   "score_before": 3036,
   "score_after": 3036
- },
- {
-  "function": "func_80201448",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (effort budget reached). Saved best 390 at rev 3dfdf1c089192363b1bf stands. Judged earlier this session: clean if/else with s32 idx 2418; u8 idx local 1950; s32 idx with base pointer 660. Target: frame 0x20, sw a0 at 0x20(sp), andi a3,a0,0xff kept in a3 across the lhu D_80280BFA compare. Next step: keep the saved C but move the lhu of D_80280BFA before the andi so a3 survives, and check that the arg spill lands at 0x20 rather than 0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839953.931503,
-  "score_before": 390,
-  "score_after": 390
  },
  {
   "function": "func_8023169C",
@@ -45210,15 +45126,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:790b8860aa0f48421917170f6808ba24d3ec3d476d44632c89a5ad2842ec9712"
  },
  {
-  "function": "func_80201448",
-  "text": "Best compiling: revision 3285386a21b62e2ced93, score 593 (90%). Structure now right: `s32 i; s32 off; i = arg0; if (i < D_80280BFA) {} else { fault_assert(D_80251CD0, D_80251CE8, 0x115); } if (i < D_80280BFA) { off = i * 0xB4; if (*(s32*)((char*)D_80256DE4+off+0xA0) != 0x11) { func_80203654(*(u8*)((char*)D_80256DE4+off+0xAD)); *(s32*)(...+0xA0)=0; *(s8*)(...+0xAD)=0x11; *(s8*)(...+0xB0)=0; } func_802012BC(D_80256DE4 + off); }` (the if-else with empty then-branch is what makes the target's branch shape). Remaining: frame 0x30 vs target 0x20 (target spills off at 0x18 and i at 0x1c; we use 0x20/0x24 and ra at 0x2c), and register order of i (target keeps i in v1, we use a3). Tried and judged: removing idx local (595, worse by 2), try_local_repairs families spill_normalization/stack_padding had nothing untried. Next step: make the fault-path copy of i a separate s32 (e.g. `s32 j = arg0;` used only in the first compare) to see if the frame shrinks to 0x20; or write `u8 arg0` param copy as `s32 i` declared after `off`.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854752.465749,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
- },
- {
   "function": "func_8021F1B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session: context budget nearly used. The draft has repair junk (__repair_constant, __repair_operand, do{}while(0), a dead var). Globals D_80271B68/6C/70/78 are reported undefined by the judge when used before declaration. Saved best under the function's profile 1825; the ido-5.3 trial scored 1520 (see prior notes). Next step: rewrite cleanly with plain loops (the two loops clear 16-byte entries: 0x0,0,0,0xFF,0,0 shorts plus byte fields), declare the globals, and use try_compiler with ido-5.3 for the 1520 path.",
   "by": "api-claude-haiku-5-5-20",
@@ -48413,15 +48320,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b36f8fe32ac637f57611860f1bb2a86299d084b2888a7b9365f70f0eddbff87e"
  },
  {
-  "function": "func_80201448",
-  "text": "Not matched. Best 219 (96.4%) at rev b39eb6ead4c23b58da0a. Remaining: frame is 0x40 vs target 0x20 (the extra andi t0 copy and sw a0 at 0x40(sp) spill), and register choices: target keeps the masked arg in a3 across the lhu D_80280BFA compare (lui/lhu into v0, slt a3,v0), ours puts the load in a2 and the mask in v1. Tried this session: the source as saved (219, already judged twice). Next step: drop the extra `andi t0` by using only var_a3 for the sb at 0x23 and the sll/subu, and load D_80280BFA into v0 with a plain local declared after var_a3, to get frame 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796868086.001101,
-  "score_before": 219,
-  "score_after": 219,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
- },
- {
   "function": "func_8031E3DC",
   "text": "Not matched. Best 2025 (72.6%) at rev d97964128e659967ba94, unchanged this session. Remaining: store order (target does the 0x14/0xB4/0xE4/0xE6 stores before the float constant loads), the 12.0f value going to 0xD4 and 0x64 in the target via a different constant chain (target loads 12.0 into f2 from lui 0x4140 after 255.0 lui 0x437f; ours has them swapped), and an extra addiu t6,zero,1 the target has before the 0x0 store. Tried: nothing new this session beyond the saved source. Next step: move the c255 and half assignments after the 0x14/0xB4/0xE4/0xE6 stores and set the 12.0f constant as a local declared before c255, then check the lui order.",
   "by": "api-claude-haiku-5-5-20",
@@ -48546,15 +48444,6 @@
   "score_before": 645,
   "score_after": 445,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44ec416160d592eb0461b46875ff313f9cb645f6f913647bdf372e67d4328c05"
- },
- {
-  "function": "func_80201448",
-  "text": "Not matched. Best stays 219 at rev b39eb6ead4c23b58da0a. Judged this session: clean rewrite (u8 idx, s32 n = idx before the check, s32 off = idx*0xB4, reload D_80256DE4 per access, fault_assert in if, func_802012BC(off + D_80256DE4)) -> 968/1072, frame 0x28-0x30 instead of 0x20 and wrong reg allocation (andi into v1 not a3). Target facts: frame 0x20 (ra 0x14, off spilled sp18, n sp1C, idx sp23, a0 param home sp20); idx kept in a3 across the compare; n=v1=a3 move happens in the delay slot of the first bnez; after fault_assert, both v1 (from sp1C) and a3 (from sp23) are reloaded. Next step: keep the saved 219 structure and only try a single `u8 idx` local with `s32 n` declared AFTER off, to shrink the frame to 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796869085.515999,
-  "score_before": 219,
-  "score_after": 219,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
  },
  {
   "function": "func_8031E3DC",
@@ -48839,15 +48728,6 @@
   "created_at": 1796869967.9436429,
   "score_before": 661,
   "score_after": 661
- },
- {
-  "function": "func_80201448",
-  "text": "Not matched; best stays 219 (rev b39eb6ead4c23b58da0a). This session: swapping the final addu operand order (func_802012BC(((s32)D_80256DE4)+off)) gave 219 again, no change. Remaining: frame 0x40 vs target 0x20 (extra andi t0 copy of arg0 and sw a0 spill at 0x40), and the draft's do{fault_assert}while(0) plus goto/dummy_label structure forces the spill. Next step: write a clean version with a single `if (arg0 >= D_80280BFA) fault_assert(...)` and no extra masked copy, keep the byte in a3 across the lhu compare, and keep arg0 as u8 without re-masking.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796870084.006638,
-  "score_before": 219,
-  "score_after": 219,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
  },
  {
   "function": "func_80223B30",
@@ -55795,15 +55675,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d53dfb4cda1d72386fe883930a85a8e39a66a2a96f92d06b267bdeb088a0c13b"
  },
  {
-  "function": "func_80201448",
-  "text": "Not matched. Best kept by saved_best stays 219 (old messy rev b39eb6ead4c23b58da0a). Clean version scored 500 (rev 365cf181a958e595bc0d): u8 idx=arg0; if(idx>=gNumEmitters) fault_assert(...); if(idx<gNumEmitters){ off=idx*0xB4; if(*(s32*)(gEmitterPool+off+0xA0)!=0x11){func_80203654(*(u8*)(gEmitterPool+off+0xAD)); *(s32*)(gEmitterPool+off+0xA0)=0; *(s8*)(...+0xAD)=0x11; *(s8*)(...+0xB0)=0;} func_802012BC(gEmitterPool+off);} . Reloading gEmitterPool per access is right (target reloads it). Remaining diff: frame 0x28 vs target 0x20 (target locals: off at sp18, s32 idx copy at sp1C, u8 idx at sp23, arg0 home at sp20), and register allocation (target computes off from a3 = u8 idx, we use v1 s32 copy). Variant with separate s32 n=idx (504) gave frame 0x30 - worse. Next step: find a declaration arrangement that drops one 4-byte local so frame is 0x20 and idx stays in a3 (e.g. drop the u8 idx and use arg0 directly with s32 n = arg0 & 0xFF for the assert path).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797002116.6649332,
-  "score_before": 219,
-  "score_after": 219,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
- },
- {
   "function": "func_8023169C",
   "text": "Checked the saved candidate (rev a1bdf054d6171b530624, score 700) with the 3-arg osCreateMesgQueue fix. Only the tail differs: compiler emits 7 extra nops after the infinite loop, target has loop `b; nop` then one epilogue. Tail variants (goto, while(1), for(;;), do-while) all gave 700 per previous notes. Not worked further this session due to context budget. Next step: try putting the infinite loop in a separate noinline-like helper or a return-less function tail with `while(1)` placed before the osSetThreadPri call, or compare the data/extent of the tail with report_boundary if the trailing words are padding.",
   "by": "api-claude-haiku-5-5-20",
@@ -56071,15 +55942,6 @@
   "created_at": 1797006933.372074,
   "score_before": 814,
   "score_after": 814
- },
- {
-  "function": "func_80201448",
-  "text": "Not matched. Target structure: frame 0x20, sw a0 at 0x20, andi a3=arg0&0xff used for first compare (lhu gNumEmitters, slt), fault_assert call on the >= path, then a spill of v1 (s32 copy of a3, set in bnez delay slot 'move v1,a3') to 0x1c and sb a3 to 0x23 in jal delay slot; after call reloads lbu a3 and lw v1; second compare slt v1 vs gNumEmitters; off = a3*0xB4 via shift/sub sequence; in the func_80203654 branch the return value is the new offset (stored at 0x18, used as offset for the 0xA0/0xAD/0xB0 stores). Tried: u8 idx=arg0 + s32 i=idx (2143, frame 0x28), s32 idx=arg0&0xFF (1213, frame 0x28, best current rev b4f6e4cda72b0d56ff30), extra s32 n copy variants (2143/2281/1223). Frame size 0x28 vs 0x20 is the main remaining structural gap; the spill of the u8 across fault_assert is the cause. Next step: try a version where the fault_assert branch is written as an explicit if/else with the second compare inside else, or get the 0x20 frame by making idx a u8 local declared after off.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797007013.563851,
-  "score_before": 219,
-  "score_after": 219,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
  },
  {
   "function": "func_8023169C",
@@ -61036,15 +60898,6 @@
   "score_after": 814
  },
  {
-  "function": "func_80201448",
-  "text": "Re-checked the clean version (u8 idx; if idx>=gNumEmitters fault_assert; if idx<gNumEmitters { off=idx*0xB4; ... func_802012BC(gEmitterPool+off) }): score 500 (91.8%). Saved best stays 219. Remaining: frame 0x28 vs target 0x20 (stack offsets on every sp access), the target keeps arg0 in a3 across the fault_assert call (spill at sp+0x23 in the jal delay slot, reload lbu a3), and register choice for the off*gEmitterPool loads (target uses a3/v1 for the index, ours uses v1). Next step: write the first compare on a local `s32 idx = arg0 & 0xff` declared before the branch and reuse it in the off computation, then try_local_repairs(spill_normalization, stack_padding) to get the 0x20 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797029652.233678,
-  "score_before": 219,
-  "score_after": 219,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
- },
- {
   "function": "func_8023169C",
   "text": "Checked this session: the 2-arg osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf) version scores 260 (95.7%): the only instruction-level diff is a missing 'addiu $a2,$zero,1' and the target's register/operand order for the first two args. Adding a third arg (\u2026, 1) gives 700 because the tail changes: 5-7 extra nops after the 'while(1){}' loop and the epilogue is lost. Saved best stays 140 (the earlier osCreateMesgQueue-3-arg form with a different tail). Next step: keep the 3-arg osCreateMesgQueue call, but restructure the tail so the function ends as 'L: b L; nop' followed directly by the epilogue (e.g. a for(;;) with a goto label, or a return after the loop), and check the nop count with compile_patch.",
   "by": "api-claude-haiku-5-5-20",
@@ -63084,14 +62937,6 @@
   "score_after": 814
  },
  {
-  "function": "func_80201448",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 219 stands; the clean rewrite scores 500. Remaining per prior handoff: frame 0x28 vs target 0x20, the target keeps arg0 in a3 across the fault_assert call (spill to sp+0x23 in jal delay slot, lbu reload), and the v1 spill to 0x1c. Next step: from the clean C, make the fault_assert call a separate if-block with arg0 kept as s32 so the frame shrinks to 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035179.447685,
-  "score_before": 219,
-  "score_after": 219
- },
- {
   "function": "func_8023169C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 140 stands; the 3-arg osCreateMesgQueue variant scores 700 because the tail changes (extra nops after the infinite loop, epilogue lost). Next step: keep the 2-arg osCreateMesgQueue (score 260) and find how to add the a2=1 argument without changing the tail, e.g. by a const-typed local for the third arg.",
   "by": "api-claude-haiku-5-5-20",
@@ -63412,14 +63257,6 @@
   "created_at": 1797036347.769731,
   "score_before": 814,
   "score_after": 814
- },
- {
-  "function": "func_80201448",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget is nearly used, so I released without new compiles. Saved best 219 (rev 51198060ff3a405375ca) stands; the clean version scores 500 (91.8%). Remaining per the handoff: frame 0x28 vs target 0x20, the target keeps arg0 in a3 across the fault_assert call (spill at sp+0x23 in the jal delay slot, lbu reload), and the register choice for v1 (spill at sp+0x1c). Next step: from the clean C (u8 idx; if idx>=gNumEmitters fault_assert; then if idx<gNumEmitters compute off=idx*0xB4 and call func_802012BC(gEmitterPool+off)), drop the extra s32 temporaries so the frame shrinks to 0x20, and keep the u8 parameter in a3 across the assert call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036358.703338,
-  "score_before": 219,
-  "score_after": 219
  },
  {
   "function": "func_8023169C",
@@ -67343,15 +67180,6 @@
   "score_after": 814
  },
  {
-  "function": "func_80201448",
-  "text": "Best 212 (96.5%, rev 519c8061c98804cba365), not matched. Remaining: frame 0x30 vs target 0x20 (spill offsets shifted by 0x10); target multiplies u8 idx (a3) and compares s32 copy (v1), ours multiplies the s32 copy. Tried char* e variant (1357-1835), off-local variants, try_local_repairs families (no gain). Next step: make the multiply use the u8 idx register and shrink the frame to 0x20, e.g. by dropping the off local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075695.0403168,
-  "score_before": 219,
-  "score_after": 212,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
- },
- {
   "function": "func_8023169C",
   "text": "func_8023169C: not matched. Best rechecked 260 (2-arg osCreateMesgQueue, rev 1034abef0e40ce630183). The 3-arg call osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1) fixes the calls (addiu a2,zero,1) but scores 700 because the tail differs: target has `b .L; nop` infinite loop followed by the full epilogue (lw ra; addiu sp,0x20; jr ra; nop), and our C emits 5 extra nops instead. Tried while(1){}, for(;;){}, do-while(1), and while(1){} return; tails: all 700. Next step: find C that makes IDO keep the epilogue after a self-loop (e.g. a reachable return path), with the 3-arg call.",
   "by": "api-claude-haiku-5-5-20",
@@ -70989,14 +70817,6 @@
   "score_after": 814
  },
  {
-  "function": "func_80201448",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; the session's turn budget is nearly used. Saved best 212 (rev 519c8061c98804cba365) stands. Remaining per the handoff: frame 0x30 vs target 0x20, spill offsets shifted by 0x10; target multiplies the u8 idx (a3) and compares the s32 copy, ours multiplies the s32 copy. Next step: multiply the u8 arg0 directly (idx * 180) and keep the s32 copy only for the compare, then shrink locals so the frame is 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083337.846061,
-  "score_before": 212,
-  "score_after": 212
- },
- {
   "function": "func_8023169C",
   "text": "Not matched. 3-arg osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1) fixes the call args but the tail still scores 700: target is `b .L; nop` self-loop followed by a full epilogue (lw ra,0x1C(sp); addiu sp,0x20; jr ra; nop), our C emits extra nops instead. Tried this session on 3-arg rev 940c0ef3450f: `do{}while(1)`, `loop: if(1) goto; return;`, `goto; return;`, `while(1){osSetThreadPri}` tails, trailing `}` \u2014 all 700 (or 710 for the while-with-call variant). Dead `return` after goto is removed by IDO. Next step: find a source construct that keeps an unreachable-looking epilogue (e.g. loop condition on a volatile/global read so it is not provably infinite, then falls through to return), and check the 2-arg-vs-3-arg call ordering (target loads a1 gPiDmaMesgBuf before a0 gPiDmaMesgQueue).",
   "by": "api-claude-haiku-5-5-20",
@@ -71333,15 +71153,6 @@
   "score_before": 814,
   "score_after": 814,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d53dfb4cda1d72386fe883930a85a8e39a66a2a96f92d06b267bdeb088a0c13b"
- },
- {
-  "function": "func_80201448",
-  "text": "Not matched; saved best stays 212 (rev 519c8061c98804cba365, 96.5%). Tried this session: dropping the u8 idx local and using the parameter directly (658, worse: frame 0x28 and register shifts). Target frame is 0x20 with a u8 spill at sp+0x23 (sb a3 / lbu a3 around the fault_assert call), so the stack u8 is a real temp. Next step: keep the saved-best C and try declaring a u8 temp for the idx copy only after the fault_assert branch (inside the if), so IDO spills it at 0x23 and the frame shrinks to 0x20; check the sb/lbu pair against the target's first 25 instructions with last_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084283.450547,
-  "score_before": 212,
-  "score_after": 212,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
  },
  {
   "function": "func_8023169C",
@@ -103787,5 +103598,248 @@
   "score_before": 209,
   "score_after": 209,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3179ff2279ba6716f34f18c35f6780a4e58cd60be8ad75f4c5f534297dbe4ea2"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Not matched. Clean C (revision 0adb20512ea03aeb6d25, score 1068) is worse than the saved best (554). Target facts: frame 0x20, a0 spilled at 0x20(sp), idx = a3 = arg0&0xFF kept in a3 across the fault_assert call and reloaded from sp+0x23 (`sb a3,0x23(sp)` before the jal, `lbu a3,0x23(sp)` after), so the assert branch is `if (idx >= D_80280BFA) { fault_assert(&D_80251CD0, &D_80251CE8, 0x115); reload idx }`. The second test `slt at,v1,v0` uses v1 = idx copied from a3 in the branch delay slot (`move v1,a3`). The element: off = idx*0xB4 via (((idx<<2)-idx)<<2 - idx)<<2 + idx)<<2, base = *(s32*)&D_80256DE4 (a2 = &D_80256DE4 loaded with lui/addiu), e = base+off, test e->0xA0 != 0x11 then func_80203654(e->0xAD) and stores of 0, 0x11 (0xAD) and 0 (0xB0), final func_802012BC(off + base). Next step: start from the saved best (554) rather than this C, and try to make the assert-reload shape: write the assert as `if (idx >= lim) { fault_assert(...); idx = arg0 & 0xFF; }` or keep `u8 sp23` read after the call, then fix the 0x20 frame before register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796615795.411184,
+  "score_before": 664,
+  "score_after": 664,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; returning the claim unchanged. Saved best 390/554 per the earlier handoff; the clean C (1068) was worse. Target notes from the handoff still apply: frame 0x20, a0 spilled to 0x20(sp), idx kept in a3 across the fault_assert call and reloaded from 0x23(sp). Next step: write the bounds check as `if (idx >= D_80280BFA) { fault_assert(...); }` with idx stored to a stack byte before the call, then compare the reload placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689761.5444381,
+  "score_before": 390,
+  "score_after": 390
+ },
+ {
+  "function": "func_80201448",
+  "text": "Not matched. Clean C (revision e9a143e043cf25fccc52, score 2418) is far worse than saved best 390. Target: frame 0x20, idx kept in a3 (andi a3,a0,0xff), spilled `sb a3,0x23(sp)` before fault_assert jal and reloaded `lbu a3,0x23(sp)` after, a0 spilled at 0x20(sp). Second check (slt idx < count) follows the fault call, so the fault path falls through into the body check. Candidate's own split into two ifs gives wrong register/stack layout. Next step: write the first check as `if (idx >= D_80280BFA) fault_assert(...)` with idx declared as u8 (not s32) so IDO keeps it in a3 and emits the sb/lbu spill around the call; then fix the 0x28 frame to 0x20 by dropping the unused s32 temporaries.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697958.2632792,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 390 is from earlier; the clean rewrite scores 2418, and the current draft has undeclared externs (D_80280BFA u16, D_80256DE4 s32). Target: frame 0x20, a0 spilled to 0x20(sp), idx kept in a3 (andi a3,a0,0xff) across the fault_assert call, spilled to 0x23(sp) and reloaded after. Next step: write the bounds check `if (idx >= D_80280BFA) fault_assert(...)` followed by `if (idx < D_80280BFA)`, keeping idx in a3 across the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766627.47458,
+  "score_before": 390,
+  "score_after": 390
+ },
+ {
+  "function": "func_80201448",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: context budget reached right after claiming; nothing compiled on this claim. Inherited notes stand: saved best 390, clean rewrite 2418 (rev e9a143e043cf25fccc52). Target keeps idx in a3 (andi a3,a0,0xff), spills it to 0x23(sp) before the fault_assert call and reloads it after; a0 spilled to 0x20(sp); the slt idx < count check follows the fault call. Next step: compile a clean version with idx as an s32 local and the fault call inside an if before the count check, and avoid the undeclared externs (D_80280BFA is u16, D_80256DE4 is s32).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796781421.628041,
+  "score_before": 390,
+  "score_after": 390
+ },
+ {
+  "function": "func_80201448",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled on this claim. Saved best 390 is from earlier; the current draft has undeclared externs (D_80280BFA u16, D_80256DE4 s32) and its repair-phase temporaries are messy. Target: frame 0x20, a0 spilled to 0x20(sp), idx kept in a3 (andi a3,a0,0xff) across the fault_assert call, spilled to 0x23(sp) and reloaded after. Next step: write a clean version with idx as a u8/s32 local kept across the fault_assert call, declare both externs, and compile once to see the frame and register diffs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806793.984288,
+  "score_before": 390,
+  "score_after": 390
+ },
+ {
+  "function": "func_80201448",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached); no compile made on this claim. Inherited saved best 390 stands; clean rewrite scored 2418 (rev e9a143e043cf25fccc52). Next step: declare D_80280BFA as u16 and D_80256DE4 as s32 properly, keep idx in a3 (andi a3,a0,0xff) spilled to 0x23(sp) around the fault_assert call, then compile the clean rewrite once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807771.92255,
+  "score_before": 390,
+  "score_after": 390
+ },
+ {
+  "function": "func_80201448",
+  "text": "Tried clean rewrites (ido-7.1): (1) s32 idx = arg0&0xFF, off=idx*0xB4, base=(s8*)D_80256DE4 with field accesses via base+off+offs -> 660 (rev 2ffb355c022f). Frame 0x30 vs target 0x20, andi lands in v1 not a3, arg0 spilled at 0x30 not 0x20. (2) u8 a3 local with idx spill -> 1083 (worse). Target: frame 0x20, sw a0 at 0x20(sp), andi a3,a0,0xff kept in a3 across the lhu compare, a3 spilled to 0x23(sp) and sp1C (s32 idx) at 0x1c(sp) around fault_assert, reloaded after. Saved best 390 (earlier history) is better than these. Next step: start from saved best and only fix the frame: make the spilled idx a s32 local declared before a u8 local so idx lands at 0x1c and the u8 at 0x23 (frame 0x20), then tune register of the andi.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829083.85362,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Judged this session (none beat saved best 390 at rev 3dfdf1c089192363b1bf): (a) clean if/else with s32 idx (rev ee113a1f3f8cc492c6df) 2418: andi lands in v1 not a3, frame 0x28 vs 0x20; (b) u8 idx local (rev 3da6bb9e97d6fe808991) 1950: frame still 0x28, arg spill at 0x28/0x2b. Target structure: lhu D_80280BFA is loaded before andi a3,a0,0xff; slt/bnez branches over the fault call (fault is fall-through); arg0 home at 0x20, a3 spilled to 0x23 around fault_assert and reloaded with lbu; the body loads the base pointer via `lui a2,%hi(D_80256DE4); addiu a2,a2,%lo(D_80256DE4)` and then uses `lw v1,(a2)` (dereference of &D_80256DE4) repeatedly, not a plain global load. Next step: keep the saved 390 structure, and write the base as `s8 **base = (s8 **)&D_80256DE4;` with `*base` loads so the address is held in a2 and reloaded as lw v1,(a2); then fix the frame to 0x20 by making the spilled index a u8 local (as in the 1950 variant) declared before the fault call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835485.670275,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (effort budget reached). Saved best 390 at rev 3dfdf1c089192363b1bf stands. Judged earlier this session: clean if/else with s32 idx 2418; u8 idx local 1950; s32 idx with base pointer 660. Target: frame 0x20, sw a0 at 0x20(sp), andi a3,a0,0xff kept in a3 across the lhu D_80280BFA compare. Next step: keep the saved C but move the lhu of D_80280BFA before the andi so a3 survives, and check that the arg spill lands at 0x20 rather than 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839953.931503,
+  "score_before": 390,
+  "score_after": 390
+ },
+ {
+  "function": "func_80201448",
+  "text": "Best compiling: revision 3285386a21b62e2ced93, score 593 (90%). Structure now right: `s32 i; s32 off; i = arg0; if (i < D_80280BFA) {} else { fault_assert(D_80251CD0, D_80251CE8, 0x115); } if (i < D_80280BFA) { off = i * 0xB4; if (*(s32*)((char*)D_80256DE4+off+0xA0) != 0x11) { func_80203654(*(u8*)((char*)D_80256DE4+off+0xAD)); *(s32*)(...+0xA0)=0; *(s8*)(...+0xAD)=0x11; *(s8*)(...+0xB0)=0; } func_802012BC(D_80256DE4 + off); }` (the if-else with empty then-branch is what makes the target's branch shape). Remaining: frame 0x30 vs target 0x20 (target spills off at 0x18 and i at 0x1c; we use 0x20/0x24 and ra at 0x2c), and register order of i (target keeps i in v1, we use a3). Tried and judged: removing idx local (595, worse by 2), try_local_repairs families spill_normalization/stack_padding had nothing untried. Next step: make the fault-path copy of i a separate s32 (e.g. `s32 j = arg0;` used only in the first compare) to see if the frame shrinks to 0x20; or write `u8 arg0` param copy as `s32 i` declared after `off`.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854752.465749,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Not matched. Best 219 (96.4%) at rev b39eb6ead4c23b58da0a. Remaining: frame is 0x40 vs target 0x20 (the extra andi t0 copy and sw a0 at 0x40(sp) spill), and register choices: target keeps the masked arg in a3 across the lhu D_80280BFA compare (lui/lhu into v0, slt a3,v0), ours puts the load in a2 and the mask in v1. Tried this session: the source as saved (219, already judged twice). Next step: drop the extra `andi t0` by using only var_a3 for the sb at 0x23 and the sll/subu, and load D_80280BFA into v0 with a plain local declared after var_a3, to get frame 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796868086.001101,
+  "score_before": 219,
+  "score_after": 219,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Not matched. Best stays 219 at rev b39eb6ead4c23b58da0a. Judged this session: clean rewrite (u8 idx, s32 n = idx before the check, s32 off = idx*0xB4, reload D_80256DE4 per access, fault_assert in if, func_802012BC(off + D_80256DE4)) -> 968/1072, frame 0x28-0x30 instead of 0x20 and wrong reg allocation (andi into v1 not a3). Target facts: frame 0x20 (ra 0x14, off spilled sp18, n sp1C, idx sp23, a0 param home sp20); idx kept in a3 across the compare; n=v1=a3 move happens in the delay slot of the first bnez; after fault_assert, both v1 (from sp1C) and a3 (from sp23) are reloaded. Next step: keep the saved 219 structure and only try a single `u8 idx` local with `s32 n` declared AFTER off, to shrink the frame to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869085.515999,
+  "score_before": 219,
+  "score_after": 219,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Not matched; best stays 219 (rev b39eb6ead4c23b58da0a). This session: swapping the final addu operand order (func_802012BC(((s32)D_80256DE4)+off)) gave 219 again, no change. Remaining: frame 0x40 vs target 0x20 (extra andi t0 copy of arg0 and sw a0 spill at 0x40), and the draft's do{fault_assert}while(0) plus goto/dummy_label structure forces the spill. Next step: write a clean version with a single `if (arg0 >= D_80280BFA) fault_assert(...)` and no extra masked copy, keep the byte in a3 across the lhu compare, and keep arg0 as u8 without re-masking.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796870084.006638,
+  "score_before": 219,
+  "score_after": 219,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Not matched. Best kept by saved_best stays 219 (old messy rev b39eb6ead4c23b58da0a). Clean version scored 500 (rev 365cf181a958e595bc0d): u8 idx=arg0; if(idx>=gNumEmitters) fault_assert(...); if(idx<gNumEmitters){ off=idx*0xB4; if(*(s32*)(gEmitterPool+off+0xA0)!=0x11){func_80203654(*(u8*)(gEmitterPool+off+0xAD)); *(s32*)(gEmitterPool+off+0xA0)=0; *(s8*)(...+0xAD)=0x11; *(s8*)(...+0xB0)=0;} func_802012BC(gEmitterPool+off);} . Reloading gEmitterPool per access is right (target reloads it). Remaining diff: frame 0x28 vs target 0x20 (target locals: off at sp18, s32 idx copy at sp1C, u8 idx at sp23, arg0 home at sp20), and register allocation (target computes off from a3 = u8 idx, we use v1 s32 copy). Variant with separate s32 n=idx (504) gave frame 0x30 - worse. Next step: find a declaration arrangement that drops one 4-byte local so frame is 0x20 and idx stays in a3 (e.g. drop the u8 idx and use arg0 directly with s32 n = arg0 & 0xFF for the assert path).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797002116.6649332,
+  "score_before": 219,
+  "score_after": 219,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Not matched. Target structure: frame 0x20, sw a0 at 0x20, andi a3=arg0&0xff used for first compare (lhu gNumEmitters, slt), fault_assert call on the >= path, then a spill of v1 (s32 copy of a3, set in bnez delay slot 'move v1,a3') to 0x1c and sb a3 to 0x23 in jal delay slot; after call reloads lbu a3 and lw v1; second compare slt v1 vs gNumEmitters; off = a3*0xB4 via shift/sub sequence; in the func_80203654 branch the return value is the new offset (stored at 0x18, used as offset for the 0xA0/0xAD/0xB0 stores). Tried: u8 idx=arg0 + s32 i=idx (2143, frame 0x28), s32 idx=arg0&0xFF (1213, frame 0x28, best current rev b4f6e4cda72b0d56ff30), extra s32 n copy variants (2143/2281/1223). Frame size 0x28 vs 0x20 is the main remaining structural gap; the spill of the u8 across fault_assert is the cause. Next step: try a version where the fault_assert branch is written as an explicit if/else with the second compare inside else, or get the 0x20 frame by making idx a u8 local declared after off.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797007013.563851,
+  "score_before": 219,
+  "score_after": 219,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Re-checked the clean version (u8 idx; if idx>=gNumEmitters fault_assert; if idx<gNumEmitters { off=idx*0xB4; ... func_802012BC(gEmitterPool+off) }): score 500 (91.8%). Saved best stays 219. Remaining: frame 0x28 vs target 0x20 (stack offsets on every sp access), the target keeps arg0 in a3 across the fault_assert call (spill at sp+0x23 in the jal delay slot, reload lbu a3), and register choice for the off*gEmitterPool loads (target uses a3/v1 for the index, ours uses v1). Next step: write the first compare on a local `s32 idx = arg0 & 0xff` declared before the branch and reuse it in the off computation, then try_local_repairs(spill_normalization, stack_padding) to get the 0x20 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797029652.233678,
+  "score_before": 219,
+  "score_after": 219,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 219 stands; the clean rewrite scores 500. Remaining per prior handoff: frame 0x28 vs target 0x20, the target keeps arg0 in a3 across the fault_assert call (spill to sp+0x23 in jal delay slot, lbu reload), and the v1 spill to 0x1c. Next step: from the clean C, make the fault_assert call a separate if-block with arg0 kept as s32 so the frame shrinks to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035179.447685,
+  "score_before": 219,
+  "score_after": 219
+ },
+ {
+  "function": "func_80201448",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget is nearly used, so I released without new compiles. Saved best 219 (rev 51198060ff3a405375ca) stands; the clean version scores 500 (91.8%). Remaining per the handoff: frame 0x28 vs target 0x20, the target keeps arg0 in a3 across the fault_assert call (spill at sp+0x23 in the jal delay slot, lbu reload), and the register choice for v1 (spill at sp+0x1c). Next step: from the clean C (u8 idx; if idx>=gNumEmitters fault_assert; then if idx<gNumEmitters compute off=idx*0xB4 and call func_802012BC(gEmitterPool+off)), drop the extra s32 temporaries so the frame shrinks to 0x20, and keep the u8 parameter in a3 across the assert call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036358.703338,
+  "score_before": 219,
+  "score_after": 219
+ },
+ {
+  "function": "func_80201448",
+  "text": "Best 212 (96.5%, rev 519c8061c98804cba365), not matched. Remaining: frame 0x30 vs target 0x20 (spill offsets shifted by 0x10); target multiplies u8 idx (a3) and compares s32 copy (v1), ours multiplies the s32 copy. Tried char* e variant (1357-1835), off-local variants, try_local_repairs families (no gain). Next step: make the multiply use the u8 idx register and shrink the frame to 0x20, e.g. by dropping the off local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075695.0403168,
+  "score_before": 219,
+  "score_after": 212,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; the session's turn budget is nearly used. Saved best 212 (rev 519c8061c98804cba365) stands. Remaining per the handoff: frame 0x30 vs target 0x20, spill offsets shifted by 0x10; target multiplies the u8 idx (a3) and compares the s32 copy, ours multiplies the s32 copy. Next step: multiply the u8 arg0 directly (idx * 180) and keep the s32 copy only for the compare, then shrink locals so the frame is 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083337.846061,
+  "score_before": 212,
+  "score_after": 212
+ },
+ {
+  "function": "func_80201448",
+  "text": "Not matched; saved best stays 212 (rev 519c8061c98804cba365, 96.5%). Tried this session: dropping the u8 idx local and using the parameter directly (658, worse: frame 0x28 and register shifts). Target frame is 0x20 with a u8 spill at sp+0x23 (sb a3 / lbu a3 around the fault_assert call), so the stack u8 is a real temp. Next step: keep the saved-best C and try declaring a u8 temp for the idx copy only after the fault_assert branch (inside the if), so IDO spills it at 0x23 and the frame shrinks to 0x20; check the sb/lbu pair against the target's first 25 instructions with last_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084283.450547,
+  "score_before": 212,
+  "score_after": 212,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Not matched; best remains 212 (rev 5ae39649bd7ebcce14be, the source with `u8 idx`, no `i`, no `off`, indexing `idx * 180` directly). Tried this session: `i`/`off` locals removed gave 212 with the frame at 0x28 vs target 0x20 (stack offsets shifted by 8: sw $a0 at 0x28, sb spill at 0x2b). Earlier: `off = arg0*180` 662; s32 arg0 with `&arg0+3` byte pointer 1730; `idx*180` with `i` kept 214. try_local_repairs(stack_padding, spill_normalization) found no untried repairs. Next step: the target's frame is 0x20 with a0 homed at 0x20 and the u8 spill at 0x23, so try dropping the remaining 8 bytes of frame by making the spilled value a byte temp inside the fault_assert branch (a block-scoped `u8 t = idx;` used only for the spill), and check whether the spill at 0x23 then lines up.",
+  "by": "claude-haiku-60",
+  "created_at": 1797191005.110776,
+  "score_before": 212,
+  "score_after": 212,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Session 4 (claude-haiku-61): not matched; saved best 212 (rev 519c8061c98804cba365) stands. Tried a `u8 tmp = arg0; idx = tmp;` copy: 214, frame grows to 0x38 (target 0x20) with the arg spill at 0x38 and u8 at 0x3b. Extra locals are the problem, not the copy. Next step: keep only idx (u8) and i, remove off, and write the idx*180 with a cast in place (`(s32)idx * 180`) so the frame drops to 0x20; the target's u8 spill is at sp+0x23 and the arg0 spill at sp+0x20, so a 0x20 frame needs the locals packed to 8 bytes.",
+  "by": "claude-haiku-61",
+  "created_at": 1797196944.19119,
+  "score_before": 212,
+  "score_after": 212,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Not matched; best is 212 (rev a50b5b739f69eb764116, u8 arg0 + u8 idx, i/off removed, *180 written inline; same score as the old best). Session 5 (claude-haiku-61) trials: (a) s32 arg0 with `u8 *p = (u8 *)&arg0 + 3`: 1090; (b) s32 arg0 with separate `u8 idx = arg0` plus i/off: 759 (frame 0x30); (c) u8 arg0 + idx, off removed, inline *180: 212, frame 0x28 vs target 0x20, sb spill at 0x2b vs 0x23, sw a0 at 0x28 vs 0x20. try_local_repairs(spill_normalization, stack_padding) found no applicable repair on rev a50b5b739f69eb764116. Target facts: frame 0x20, sw $a0,0x20 (a0 home), `andi $a3,$a0,0xff` for the first compare, s32 i at 0x1c, and `sb $a3,0x23` on the fault path only. Next step: the frame is 8 bytes too big in every candidate, so find a local set that IDO rounds to 0x20 (e.g. fold idx into the arg home slot via a s32 arg0 whose low byte is read at +3 without a separate u8 local), or accept 212 and move on.",
+  "by": "claude-haiku-61",
+  "created_at": 1797344467.220402,
+  "score_before": 212,
+  "score_after": 212,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Not matched. Saved best 212 (rev 519c8061c98804cba365) stands. Tried this session: (1) 214 candidate with u8 idx, i, off: frame 0x30 vs 0x20; (2) u8 arg0, s32 i, inline arg0*180: 660, compare/branch shape breaks (target: bnez to body, move $v1,$a3 in delay slot); (3) try_local_repairs stack_padding/spill_normalization: no untried applicable repairs; (4) s32 arg0 with u8 *p = (u8*)&arg0+3 and s32 i: 6290, reloads through lbu 0x23 everywhere, worse. Target facts: frame 0x20; arg0 word spilled to 0x20(sp) (caller home); i (v1) spilled to 0x1c before the fault_assert jal; idx spilled by sb $a3,0x23 in the jal delay slot, byte 3 of the caller arg home. Untested next step: keep idx in a register across the call (no pointer alias), and check whether the frame reaches 0x20 with only s32 i plus u8 idx.",
+  "by": "claude-haiku-61",
+  "created_at": 1797369060.103749,
+  "score_before": 212,
+  "score_after": 212,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Not matched. Saved best 212 (rev 519c8061c98804cba365, 96.5%) stands; re-compiled this session at 212. Tried this session: (a) s32 arg0 with `(u8 *)&arg0+3` and s32 i: 6290 earlier; (b) no `i`, direct arg0 with `s32 off`: 662; (c) saved form with `s32 off` only and `idx` used in compares (rev 04fbd5e5b490d4e28449): 214. The residual diff is the frame: the target's frame is 0x20 with sb arg0 at 0x23($sp) and sw a0 at 0x20; ours is 0x30 with sb at 0x33 (or 0x24 slots for `off`), so the locals must shrink by 16 bytes.\nNext step: from the saved 212 form, remove `s32 i` (keep `u8 idx; s32 off;`) and check whether IDO drops the frame to 0x20; if not, try shrinking `off` to an s16 local.",
+  "by": "claude-haiku-61",
+  "created_at": 1797395008.4542,
+  "score_before": 212,
+  "score_after": 212,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_80201448",
+  "text": "Not matched. Saved best stays 212 (rev 519c8061c98804cba365). Session results: `u8 idx = (u8)arg0` with s32 arg0 and `if (idx >= N) fault; if (idx < N) {body}` scored 761 (87.5%), frame 0x30 vs 0x20; the target's branch is `slt at,a3,v0; bnez at,body` with the fault call in the fall-through, and the arg home is at 0x20. Putting the body in the if-branch and fault in else scored 2104 (wrong order). Next step: from the 761 form only, make the fault call a separate statement before a body that re-tests idx < N, so the target's bnez-to-body shape appears; do not use if/else.",
+  "by": "claude-haiku-61",
+  "created_at": 1797415687.782404,
+  "score_before": 212,
+  "score_after": 212,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
  }
 ]
