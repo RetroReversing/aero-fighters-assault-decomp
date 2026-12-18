@@ -5145,15 +5145,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d2db12e4914a4ae03be497aadc49bf36b7a1e44509242ce1d2f9373c1bedbca"
  },
  {
-  "function": "__osPfsSelectBank",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 995 (revision 00ab29abe518964c1b2b): frame 0x58 fixed by `u8 buf[32]; u8 *p; s32 pad[2];` order (buf before p). Loop 4 stores per iteration from *(arg0+0x65), end compare p != buf+32. Remaining diff: compiler keeps buf address in a3 before the loop (addiu a3,sp,0x38 before loop; target rematerializes it in jal delay slot and uses constant sp+0x58 for loop end). Tried: buf/p order swap (1135), &buf/&buf[0]/&buf[32] forms (995, no change). Next step: make the call argument a fresh rematerialization, e.g. loop over an index i with p = buf + i*4 or end pointer computed as a separate local, so IDO does not CSE the buf address across the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796609502.8745978,
-  "score_before": 8306,
-  "score_after": 995,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
- },
- {
   "function": "func_8024023C",
   "text": "Target (-O2, 30 insns): lbu t6,8(a0); addiu at,0xFF; bne; lbu t7,9(a0); addiu at,0x51; addiu v0,a0,4; bne t7,at,ret; lbu t6,8(v0); lbu t8,7(v0); lw a2,0x18(a1); sll t7,t6,8; lbu t6,9(v0); sll t9,t8,16; or t8,t9,t7; or v1,t8,t6; mtc1 v1,f4; addiu t8,zero,0x1e8; beqz a2 -> store t8 at 0x24(a1); cvt.s.w; lwc1 f6,0x14(a2); mul.s; trunc.w.s; mfc1 t7; jr; sw t7,0x24(a1). Best 1060 (saved). Best attempt at revision 1c915abc596050452e00 scores 1170: p=arg0+4 declared in the && condition, v computed before a2 load. Remaining: IDO emits an extra 'move a2,a1' (the void* arg1 is copied to a2) and reorders the bytes. -O1 (neighbours use it) scored 2895 for a simple C, so -O2 is the profile to keep. Next step: avoid the arg1 copy, e.g. read a2 via a temp declared before v, or try the cvt/mul expression order `(f32)v * *(f32*)(a2+0x14)` with the int-to-float done after the branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -15849,15 +15840,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d2db12e4914a4ae03be497aadc49bf36b7a1e44509242ce1d2f9373c1bedbca"
  },
  {
-  "function": "__osPfsSelectBank",
-  "text": "Best stays 995 (revision 00ab29abe518964c1b2b). Target loop is unrolled-by-4 with the end-pointer compare against buf+32, which IDO computes as a separate addiu v1,sp,0x58 (the buf+32 end), and the buf base kept in v0 (addiu v0,sp,0x38) and reloaded with a3 for the call. Ours keeps buf in a3 before the loop (addiu a3,sp,0x38) and computes the end as a3+0x20, so the bne compares v0 with t0 instead of v1. Replacing the compare with (u8*)pad was a bad probe (4845). Next step: express the end as a distinct pointer computed from buf, e.g. `u8 *end = buf + 32;` declared after p, and loop `while (p != end)`, so IDO materialises the 0x58 address in its own register instead of a3+0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796685327.506112,
-  "score_before": 995,
-  "score_after": 995,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
- },
- {
   "function": "func_8024023C",
   "text": "Rewrite with the 0xFF/0x51 guards and a local f32 temp (revision f5557d529c4c998d252b) scores 1240 under ido-7.1 -O2; saved best 960 is better. The target's pointer test is `lw a2,0x18(a1)` read early and branch `beqz a2` at the end (not a nested if), with the 0x1E8 store in the delay-slot-adjacent block. Neighbours mostly use -O1 (handoff note): a -O1 try is the untested next step: try_compiler(func, ido-7.1, \"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\") with the saved best source, and if it gets close, suggest() the profile for this function.",
   "by": "api-claude-haiku-5-5-20",
@@ -19131,14 +19113,6 @@
   "score_after": 975
  },
  {
-  "function": "__osPfsSelectBank",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. Saved best 995 (revision 00ab29abe518964c1b2b). Remaining diff: the buf address is kept in a3 before the loop, while the target rematerialises buf+32 as a separate addiu for the loop end compare. Next step: write the loop end as a separate address expression (e.g. end = buf + 32 computed once into its own pointer) so the compare uses v1 and the call reloads buf into a3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796698053.409145,
-  "score_before": 995,
-  "score_after": 995
- },
- {
   "function": "func_8024023C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. Saved best 960 (-O2 profile). Neighbours mostly use -O1, and a -O1 draft scores 2365 with the current C. Next step: try_compiler(func, ido-7.1, \"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\") on a fresh C written for the target's pointer test (lw a2,0x18(a1) read early, beqz a2 at the end).",
   "by": "api-claude-haiku-5-5-20",
@@ -19833,14 +19807,6 @@
   "created_at": 1796766925.43915,
   "score_before": 975,
   "score_after": 975
- },
- {
-  "function": "__osPfsSelectBank",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. Saved best 995 (rev 00ab29abe518964c1b2b). The current draft's `p != buf + 32` compare fails to compile (unacceptable operand); use the saved 995 source. Next step: write the loop end as a separate address expression (end = buf + 32 computed before the loop), so IDO rematerialises it as its own addiu and keeps buf in v0 as the target does.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766931.4521658,
-  "score_before": 995,
-  "score_after": 995
  },
  {
   "function": "func_8024023C",
@@ -22716,14 +22682,6 @@
   "created_at": 1796781586.025036,
   "score_before": 975,
   "score_after": 975
- },
- {
-  "function": "__osPfsSelectBank",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 995 (rev 00ab29abe518964c1b2b). The current draft's `p != buf + 32` fails to compile (unacceptable operand). Next step: compute the loop end as a separate address (end = buf + 32 before the loop) so IDO rematerialises buf+32 as an addiu for the compare.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796781591.6743119,
-  "score_before": 995,
-  "score_after": 995
  },
  {
   "function": "func_8024023C",
@@ -29418,14 +29376,6 @@
   "score_after": 975
  },
  {
-  "function": "__osPfsSelectBank",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 995 at revision 00ab29abe518964c1b2b is the start; the current draft's `p != buf + 32` does not compile (unacceptable operand). Next step: compute the loop end as a separate pointer (end = buf + 32 before the loop) so the compare uses a register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807116.976851,
-  "score_before": 995,
-  "score_after": 995
- },
- {
   "function": "func_8024023C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 960 at revision a4b4b14979492d4d3f85 (ido-7.1 -O2). Neighbours mostly use -O1; a -O1 draft of the current C scores 2365. Next step: write a fresh C for the target's pointer test (lw a2,0x18(a1) read early, beqz a2 at the end) and judge it with try_compiler at ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712.",
   "by": "api-claude-haiku-5-5-20",
@@ -29769,15 +29719,6 @@
   "score_before": 975,
   "score_after": 685,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d2db12e4914a4ae03be497aadc49bf36b7a1e44509242ce1d2f9373c1bedbca"
- },
- {
-  "function": "__osPfsSelectBank",
-  "text": "Not matched. Best 995 at rev 066d496ea1485f175a37 (adds `u8 *end; end = buf + 32;` and `while (p != end)`, which fixes the unacceptable-operand compile error). Target keeps buf in v0 (addiu v0,sp,0x38) and end in v1 (addiu v1,sp,0x58) before the loop; candidate instead copies buf from a3 (move v0,a3) and computes p+0x20 in t0. Judged: loop with p[0..3] stores then p+=4 (4926, worse); p[-4..-1] with `!= end` (worse, 4926-range). Next step: find a way to keep buf in its own register (e.g. loop pointer declared as separate u8 *q = buf before the loop, or end computed as a separate variable declared before p) without changing the stores; the stores themselves match.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808157.6757271,
-  "score_before": 995,
-  "score_after": 995,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
  },
  {
   "function": "func_8024023C",
@@ -35827,15 +35768,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d2db12e4914a4ae03be497aadc49bf36b7a1e44509242ce1d2f9373c1bedbca"
  },
  {
-  "function": "__osPfsSelectBank",
-  "text": "Not matched. Best 995 at rev 00ab29abe518964c1b2b (pad[2], do-while with p != buf+32). Frame 0x58 matches with pad[2] and buf at sp+0x38, so the only remaining diff is the loop setup: target keeps buf in v0 (addiu v0,sp,0x38) and end in v1 (addiu v1,sp,0x58) before the loop; ours does move v0,a3 and addiu t0,a3,0x20. Tried: explicit end=buf+32 local (4785/4926: IDO rotates the loop with b .L58 and duplicates the body, frame changes to 0x60), pad[1]/pad[3]/pad[4] (1135/1276, frame changes), pad declared before buf (1276). Next step: try a pointer-to-end declared before p (end = buf + 32; p = buf;), or make buf a local whose address is taken only through p, to keep buf in a register separate from the argument copy.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796829326.497092,
-  "score_before": 995,
-  "score_after": 995,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
- },
- {
   "function": "func_8024023C",
   "text": "Not matched. Saved best 960 at a4b4b14979492d4d3f85 (-O2) remains best. Tried: clean -O2 rewrite (arg0[8]/arg0[9] tests, temp_v0=arg0+4, lw a2 read before the NULL test, shifts via temp_v0[8]/[7]/[9]) scores 1145 at 9be681016abe: wrong order (target loads a2 only after the two lbu's, and the 0x1E8 constant is materialised before beqz a2 and shared by both paths). -O1 via try_compiler of the same clean C: 2985 (wrong structure entirely), so -O2 stays. Next step: start from the 960 source and only reorder: make the NULL test on a2 happen after the mtc1 (value computed first, return store by a2 test), keeping 0x1E8 as a common temp t8.",
   "by": "api-claude-haiku-5-5-20",
@@ -37684,14 +37616,6 @@
   "score_after": 272
  },
  {
-  "function": "__osPfsSelectBank",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). Saved best 995 at rev 00ab29abe518964c1b2b matches the frame; only the loop setup differs: target keeps buf in v0 (addiu v0,sp,0x38) and end pointer in v1 (addiu v1,sp,0x58) before the loop, ours copies buf from a3 and computes p+0x20 into t0. Next step: a loop indexed by an s32 counter over buf (for i<8 step 4 with the same stores) so IDO keeps the base in v0 and the end in v1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835586.184793,
-  "score_before": 995,
-  "score_after": 995
- },
- {
   "function": "func_8024023C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best 960 at rev a4b4b14979492d4d3f85 (-O2). Next step: as the brief says, try a fresh -O1 draft with try_compiler first, then the pointer test ordering: lw a2,0x18(a1) read early with beqz a2 at the end.",
   "by": "api-claude-haiku-5-5-20",
@@ -39289,14 +39213,6 @@
   "created_at": 1796840032.718302,
   "score_before": 272,
   "score_after": 272
- },
- {
-  "function": "__osPfsSelectBank",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 995 (rev 00ab29abe518964c1b2b) matches the frame; only the loop setup differs: target keeps buf in v0 (addiu v0,sp,0x38) and the end pointer in v1 (addiu v1,sp,0x58) before the loop, ours copies buf from a3 and computes p+0x20 into t0. Next step: write the loop indexed by an s32 counter (0..7, stores at buf[i*4..]) so IDO keeps buf in v0 and the end pointer in v1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840040.0183191,
-  "score_before": 995,
-  "score_after": 995
  },
  {
   "function": "func_8024023C",
@@ -66753,14 +66669,6 @@
   "score_after": 685
  },
  {
-  "function": "__osPfsSelectBank",
-  "text": "[Released without compiling it once; notes not checked by a compile.] func_802456A0: not worked this session (context budget nearly used); saved best 995 (rev 00ab29abe518964c1b2b) stands. Next step: the target keeps buf in v0 (addiu v0,sp,0x38) and the end pointer in v1 (addiu v1,sp,0x58) before the loop; ours copies buf from a3 and computes p+0x20 into t0. Try a loop indexed by an s32 counter from 0 to 32 step 4 writing buf[i..i+3], which should drop the separate end-pointer temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075795.813812,
-  "score_before": 995,
-  "score_after": 995
- },
- {
   "function": "func_8024023C",
   "text": "Best now 470 at revision 46d16cd6bb0b74513f85 (-O2). Key change: declare temp_a2 read after the byte loads and move 0x1E8 into a temp_t8 before the null-check branch. Target order: lbu t6,8(v0); lbu t8,7(v0); lw a2,0x18(a1); sll t7,t6,8; lbu t6,9(v0); ... mtc1; addiu t8,0x1E8; beqz a2. Tried moving the a2 read between the two byte loads: worse (570). Remaining diffs: register allocation and a2 load order; the compiler still gives the a2 load to a1 and the 0x1E8 to t4. Next step: try -O1 via try_compiler as the neighbours suggest, or try statement order with the 0x1E8 store before the branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -70536,15 +70444,6 @@
   "score_after": 1530
  },
  {
-  "function": "__osPfsSelectBank",
-  "text": "Best remains 995 (saved, 64% match). Target: v0=buf(sp+0x38) and v1=buf+32(sp+0x58) are both computed before the loop; the loop then does addiu v0,4 before the 4 stores (stores at -4..-1). Our compiles always CSE buf into a3 and compute p+0x20 into t0 for the bne. Tried this session: explicit end variable (end=buf+32, still 995, compiler ignores the split); full-loop rewrite with for/index (4146 / worse); local repairs: arg0 copy, pad changes, for-loop, &buf forms all 995 or worse. Next step: try a loop where the compare target is a separately-declared pointer computed before p is set (e.g. `u8 *end = buf + 32; u8 *p = buf;` declared in that order, so v1 gets end first), or try a stack layout with a 16-byte pad declared before buf.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084115.738423,
-  "score_before": 995,
-  "score_after": 995,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
- },
- {
   "function": "__osPfsGetStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); releasing unworked. Saved best 839 (rev 70356a3a9ec1ffec7154) stands. Residual per earlier handoff: frame is 0x48 vs target 0x40 (sp24 s32[4] at 0x24, char sp37 at 0x37, sp38 at 0x38, sp3C at 0x3C). Next step: remove the do-while wrappers and temp2/temp_v1 extras, keep sp24 as s32[4] and make the frame 0x40 by dropping the extra local.",
   "by": "api-claude-haiku-5-5-20",
@@ -70950,14 +70849,6 @@
   "score_before": 1441,
   "score_after": 1441,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d15286c16dc99c7b1cbd66cd4953f81619ed557140bf8e712f138e8f0a09f8e9"
- },
- {
-  "function": "__osPfsSelectBank",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this claim: releasing to stop the session on context budget. Saved best 995 (rev 00ab29abe518964c1b2b) stands. Next step: the target keeps buf in v0 (addiu v0,sp,0x38) and end pointer in v1 (addiu v1,sp,0x58) before the loop; try a loop with an explicit end-pointer local computed before the loop, or a counter-indexed loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085050.077468,
-  "score_before": 995,
-  "score_after": 995
  },
  {
   "function": "func_802CA8E4",
@@ -104003,5 +103894,149 @@
   "score_before": 215,
   "score_after": 215,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae15c418bffc442286582ba8844aaebad250b2fca6ac21d269ed307db4bbd390"
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 995 (revision 00ab29abe518964c1b2b): frame 0x58 fixed by `u8 buf[32]; u8 *p; s32 pad[2];` order (buf before p). Loop 4 stores per iteration from *(arg0+0x65), end compare p != buf+32. Remaining diff: compiler keeps buf address in a3 before the loop (addiu a3,sp,0x38 before loop; target rematerializes it in jal delay slot and uses constant sp+0x58 for loop end). Tried: buf/p order swap (1135), &buf/&buf[0]/&buf[32] forms (995, no change). Next step: make the call argument a fresh rematerialization, e.g. loop over an index i with p = buf + i*4 or end pointer computed as a separate local, so IDO does not CSE the buf address across the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796609502.8745978,
+  "score_before": 8306,
+  "score_after": 995,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "Best stays 995 (revision 00ab29abe518964c1b2b). Target loop is unrolled-by-4 with the end-pointer compare against buf+32, which IDO computes as a separate addiu v1,sp,0x58 (the buf+32 end), and the buf base kept in v0 (addiu v0,sp,0x38) and reloaded with a3 for the call. Ours keeps buf in a3 before the loop (addiu a3,sp,0x38) and computes the end as a3+0x20, so the bne compares v0 with t0 instead of v1. Replacing the compare with (u8*)pad was a bad probe (4845). Next step: express the end as a distinct pointer computed from buf, e.g. `u8 *end = buf + 32;` declared after p, and loop `while (p != end)`, so IDO materialises the 0x58 address in its own register instead of a3+0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796685327.506112,
+  "score_before": 995,
+  "score_after": 995,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. Saved best 995 (revision 00ab29abe518964c1b2b). Remaining diff: the buf address is kept in a3 before the loop, while the target rematerialises buf+32 as a separate addiu for the loop end compare. Next step: write the loop end as a separate address expression (e.g. end = buf + 32 computed once into its own pointer) so the compare uses v1 and the call reloads buf into a3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796698053.409145,
+  "score_before": 995,
+  "score_after": 995
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. Saved best 995 (rev 00ab29abe518964c1b2b). The current draft's `p != buf + 32` compare fails to compile (unacceptable operand); use the saved 995 source. Next step: write the loop end as a separate address expression (end = buf + 32 computed before the loop), so IDO rematerialises it as its own addiu and keeps buf in v0 as the target does.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766931.4521658,
+  "score_before": 995,
+  "score_after": 995
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 995 (rev 00ab29abe518964c1b2b). The current draft's `p != buf + 32` fails to compile (unacceptable operand). Next step: compute the loop end as a separate address (end = buf + 32 before the loop) so IDO rematerialises buf+32 as an addiu for the compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796781591.6743119,
+  "score_before": 995,
+  "score_after": 995
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 995 at revision 00ab29abe518964c1b2b is the start; the current draft's `p != buf + 32` does not compile (unacceptable operand). Next step: compute the loop end as a separate pointer (end = buf + 32 before the loop) so the compare uses a register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807116.976851,
+  "score_before": 995,
+  "score_after": 995
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "Not matched. Best 995 at rev 066d496ea1485f175a37 (adds `u8 *end; end = buf + 32;` and `while (p != end)`, which fixes the unacceptable-operand compile error). Target keeps buf in v0 (addiu v0,sp,0x38) and end in v1 (addiu v1,sp,0x58) before the loop; candidate instead copies buf from a3 (move v0,a3) and computes p+0x20 in t0. Judged: loop with p[0..3] stores then p+=4 (4926, worse); p[-4..-1] with `!= end` (worse, 4926-range). Next step: find a way to keep buf in its own register (e.g. loop pointer declared as separate u8 *q = buf before the loop, or end computed as a separate variable declared before p) without changing the stores; the stores themselves match.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808157.6757271,
+  "score_before": 995,
+  "score_after": 995,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "Not matched. Best 995 at rev 00ab29abe518964c1b2b (pad[2], do-while with p != buf+32). Frame 0x58 matches with pad[2] and buf at sp+0x38, so the only remaining diff is the loop setup: target keeps buf in v0 (addiu v0,sp,0x38) and end in v1 (addiu v1,sp,0x58) before the loop; ours does move v0,a3 and addiu t0,a3,0x20. Tried: explicit end=buf+32 local (4785/4926: IDO rotates the loop with b .L58 and duplicates the body, frame changes to 0x60), pad[1]/pad[3]/pad[4] (1135/1276, frame changes), pad declared before buf (1276). Next step: try a pointer-to-end declared before p (end = buf + 32; p = buf;), or make buf a local whose address is taken only through p, to keep buf in a register separate from the argument copy.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829326.497092,
+  "score_before": 995,
+  "score_after": 995,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). Saved best 995 at rev 00ab29abe518964c1b2b matches the frame; only the loop setup differs: target keeps buf in v0 (addiu v0,sp,0x38) and end pointer in v1 (addiu v1,sp,0x58) before the loop, ours copies buf from a3 and computes p+0x20 into t0. Next step: a loop indexed by an s32 counter over buf (for i<8 step 4 with the same stores) so IDO keeps the base in v0 and the end in v1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835586.184793,
+  "score_before": 995,
+  "score_after": 995
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 995 (rev 00ab29abe518964c1b2b) matches the frame; only the loop setup differs: target keeps buf in v0 (addiu v0,sp,0x38) and the end pointer in v1 (addiu v1,sp,0x58) before the loop, ours copies buf from a3 and computes p+0x20 into t0. Next step: write the loop indexed by an s32 counter (0..7, stores at buf[i*4..]) so IDO keeps buf in v0 and the end pointer in v1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840040.0183191,
+  "score_before": 995,
+  "score_after": 995
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "[Released without compiling it once; notes not checked by a compile.] func_802456A0: not worked this session (context budget nearly used); saved best 995 (rev 00ab29abe518964c1b2b) stands. Next step: the target keeps buf in v0 (addiu v0,sp,0x38) and the end pointer in v1 (addiu v1,sp,0x58) before the loop; ours copies buf from a3 and computes p+0x20 into t0. Try a loop indexed by an s32 counter from 0 to 32 step 4 writing buf[i..i+3], which should drop the separate end-pointer temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075795.813812,
+  "score_before": 995,
+  "score_after": 995
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "Best remains 995 (saved, 64% match). Target: v0=buf(sp+0x38) and v1=buf+32(sp+0x58) are both computed before the loop; the loop then does addiu v0,4 before the 4 stores (stores at -4..-1). Our compiles always CSE buf into a3 and compute p+0x20 into t0 for the bne. Tried this session: explicit end variable (end=buf+32, still 995, compiler ignores the split); full-loop rewrite with for/index (4146 / worse); local repairs: arg0 copy, pad changes, for-loop, &buf forms all 995 or worse. Next step: try a loop where the compare target is a separately-declared pointer computed before p is set (e.g. `u8 *end = buf + 32; u8 *p = buf;` declared in that order, so v1 gets end first), or try a stack layout with a 16-byte pad declared before buf.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084115.738423,
+  "score_before": 995,
+  "score_after": 995,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this claim: releasing to stop the session on context budget. Saved best 995 (rev 00ab29abe518964c1b2b) stands. Next step: the target keeps buf in v0 (addiu v0,sp,0x38) and end pointer in v1 (addiu v1,sp,0x58) before the loop; try a loop with an explicit end-pointer local computed before the loop, or a counter-indexed loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085050.077468,
+  "score_before": 995,
+  "score_after": 995
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. No compile on this claim; start fresh.",
+  "by": "claude-haiku-60",
+  "created_at": 1797189724.439378,
+  "score_before": 995,
+  "score_after": 995
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "Frame layout: `u8 buf[32]; u8 *p; s32 pad[2];` (pad after buf) gives frame 0x58 with buf at sp+0x38, matching the target's frame and buf address; score 995 (same as saved best). Remaining diff: candidate loads buf base into $a3, copies to $v0 (`move $v0,$a3`) and recomputes `addiu $t0,$a3,0x20` for the loop end; target keeps `addiu $v0,$sp,0x38` and hoists `addiu $v1,$sp,0x58` before the loop. Tried: `(u8 *)buf + 32` in the loop condition, and a separate `u8 *end = buf + 32;` local: both no change. pad[2] before buf gives frame 0x58 but buf at 0x30 (1135); pad[4]/pad[6] give 0x60/0x68. Next step: try the end-pointer as a loop-carried variable compared against a pointer built from sp directly, or a while-loop form.",
+  "by": "claude-haiku-61",
+  "created_at": 1797196560.387633,
+  "score_before": 995,
+  "score_after": 995,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "Own C written from the target assembly (did not use the external same-name source lead in the handoff). Best current: `u8 buf[32]; s32 pad[2]; u8 *p; p = buf; do { p += 4; p[-4..-1] = arg0[0x65]; } while (p != buf + 32); return func_80246660(*(s32*)(arg0+4), *(s32*)(arg0+8), 0x400, buf, 0);` scored 995. Frame 0x58 now matches with pad[2] placed after buf. Remaining: target keeps buf address in $v0 and $v1 end (sp+0x58) and saves s0/ra; the candidate recomputes buf for the call and uses a3 as p, and precomputing `end` makes the compiler emit a bottom-tested loop with entry branch (4926). Next step: from the 995 C, make the call pass a separately written `buf` address and try a one-iteration-per-store form for the four stores so the loop body matches the target's 28 insns; the saved best 220 is the starting point to restore.",
+  "by": "claude-haiku-61",
+  "created_at": 1797345292.893199,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fca3b8b96ccce2f8063728cec9db934beb173180661afb8d33ea31fafbc44956:4233b7a678c5028b1134f55842a7182e551aec9a6ef128dd7f95b78545a1daaf"
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "Not matched. Own C from target assembly (did not use the external same-name lead in the earlier notes). Frame 0x58 and buf at sp+0x38 match with `s32 pad[2];` declared before `u8 buf[32];`. Best mine: 1135 (rev eb24c69f3620192d5e4e, pointer do/while with p+=4 and four stores of arg0[0x65]). Remaining diff: target re-materializes `addiu v0,sp,0x38` and `addiu v1,sp,0x58` for the loop and computes the call's buf address (a3) in the call delay slot; mine hoists `a3 = buf` before the loop and reuses it. Tried: index loop i+=4 (3088, worse), `&buf[32]` bound (1135, no change). Saved best 220 (rev in history) stands.\npointer do/while with s32 pad[2] before buf; index loop; &buf[32] bound\nframe and buf offset now match; loop address hoisting still differs (1135)",
+  "by": "claude-haiku-61",
+  "created_at": 1797416048.469874,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fca3b8b96ccce2f8063728cec9db934beb173180661afb8d33ea31fafbc44956:4233b7a678c5028b1134f55842a7182e551aec9a6ef128dd7f95b78545a1daaf"
  }
 ]
