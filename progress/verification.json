@@ -207829,6 +207829,98 @@
    "vram": 2149757064,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_80206D04": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "6742f67d7d2639072e186d240237be1c662cb25a"
+   },
+   "symbols_sha256": "13bde024c08f474dfdfbe1e0cbe7f5c0ed5d6c5534def19d5739afed862a3826",
+   "recorded_at": 1797571013.589897,
+   "attempt_id": 51539713500,
+   "source_sha256": "e234b3d55fe5693783b91c3b671222c7344e2c582a7f4106a56a876de9d57651",
+   "header_sha256": "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c",
+   "context_version": 278,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul",
+      "-woff",
+      "649,838,712"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "6742f67d7d2639072e186d240237be1c662cb25a",
+     "game_code": "NERE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_51539609877",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c"
+   },
+   "target_sha256": "14ea3a56b85eeaa58f65503ef1f252334abc52827384c5950a36880acb304fa1",
+   "relocations_sha256": "33273d724046fa23d30dbab3521b65ea0f657b0d9b236748292c66aba4ab3a2e",
+   "vram": 2149608708,
+   "unit": "local_source_51539609877",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -210103,7 +210195,8 @@
   "f05725c690097ccbb6af0af7ec1591edd7e0609ba7ac38fd584efb30e9554d05": "typedef struct {\n    s32 status;\n    void *queue;\n    s32 channel;\n    u8 id[32];\n    u8 label[32];\n    s32 version;\n    s32 dir_size;\n    s32 inode_table;\n    s32 minode_table;\n    s32 dir_table;\n    s32 inode_start_page;\n    u8 banks;\n    u8 activebank;\n} OSPfs;\n\ns32 __osSumcalc(u8 *ptr, s32 length);\ns32 __osPfsSelectBank(OSPfs *pfs);\ns32 func_80245710(void *mq, s32 channel, u16 address, u8 *buffer);\n\ns32 __osBlockSum(OSPfs *pfs, u8 page_no, u16 *sum, u8 bank) {\n    s32 i;\n    s32 ret = 0;\n    u8 data[32];\n\n    pfs->activebank = bank;\n    ret = __osPfsSelectBank(pfs);\n    if (ret != 0) {\n        return ret;\n    }\n    for (i = 0; i < 8; i++) {\n        ret = func_80245710(pfs->queue, pfs->channel, page_no * 8 + i, data);\n        if (ret != 0) {\n            pfs->activebank = 0;\n            __osPfsSelectBank(pfs);\n            return ret;\n        }\n        *sum = *sum + __osSumcalc(data, 32);\n    }\n    pfs->activebank = 0;\n    ret = __osPfsSelectBank(pfs);\n    return ret;\n}\n",
   "76b704ba068f1b1b2d87f5057c83c9c7987b5981711005a256e76a0e28199ed6": "s32 __osPfsGetStatus();\ns32 func_802450E8();\nvoid func_80245AD0();\nvoid func_80245B14();\ns32 osPfsChecker();\n\ns32 func_80238D94(s32 arg0, void *arg1, s32 arg2)\n{\n    s32 sp24;\n    s32 temp;\n\n    func_80245AD0();\n    sp24 = __osPfsGetStatus(arg0, arg2);\n    func_80245B14();\n    if (sp24 != 0) {\n        return sp24;\n    }\n    ((s32 *)arg1)[1] = arg0;\n    ((s32 *)arg1)[2] = arg2;\n    ((s32 *)arg1)[0] = 0;\n    *((u8 *)arg1 + 0x65) = 0xFF;\n    temp = func_802450E8(arg1);\n    if (temp != 0) {\n        return temp;\n    }\n    temp = osPfsChecker(arg1);\n    ((s32 *)arg1)[0] |= 1;\n    return temp;\n}",
   "7f907b54e17999f71566368c402fe2398cf66eacdbb4f820cfb4ce96a5df91f8": "extern s32 D_80327000;\nextern s32 D_80327048;\nextern s32 D_80327090;\n\ntypedef struct S_802CA05C {\n    u8 unk_00[0x18];\n    u8 f18;\n    u8 f19;\n    u8 f1A;\n    u8 f1B;\n    u8 f1C;\n    u8 pad_1D[3];\n    void *f20;\n    void *f24;\n    void *f28;\n    void *f2C;\n    u8 f30;\n    u8 f31;\n    u8 f32;\n    u8 f33;\n    u8 f34;\n    u8 f35;\n} S_802CA05C;\n\nvoid func_802CA05C(S_802CA05C *arg0) {\n    arg0->f18 = 4;\n    arg0->f1B = 0;\n    arg0->f1C = 2;\n    arg0->f19 = 5;\n    arg0->f1A = 5;\n    arg0->f20 = &D_80327000;\n    arg0->f24 = &D_80327000;\n    arg0->f28 = &D_80327048;\n    arg0->f2C = &D_80327090;\n    arg0->f30 = 0;\n    arg0->f32 = arg0->f19 - 1;\n    arg0->f31 = 2;\n    arg0->f33 = 3;\n    arg0->f34 = 1;\n    arg0->f35 = 1;\n}\n",
-  "3fb954e140d47c934f49c13f73aa87529b8a7906ce292320d909e413b8fc90b3": "s32 func_80204530();\nextern u32 gHeapResetMark;\nextern char D_80349530[];\nextern s32 func_802000A0;\nvoid func_8022B088(void)\n{\n  u32 var_a1;\n  u32 __repair_phase_var_a1;\n  void *temp_v0;\n  u32 *__base_D_80275F84;\n  __base_D_80275F84 = &gHeapResetMark;\n  var_a1 = (u32) (*__base_D_80275F84);\n  if (var_a1 < 0x800DA801U)\n  {\n    __base_D_80275F84 = &gHeapResetMark;\n    __repair_phase_var_a1 = var_a1;\n    if (var_a1 < 0x800DA800U)\n    {\n      do\n      {\n        __repair_phase_var_a1 += 4;\n        *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;\n      }\n      while (__repair_phase_var_a1 < 0x800DA800U);\n    }\n  }\n  else\n  {\n    __repair_phase_var_a1 = func_80204530() + 0x80000400;\n    if (__repair_phase_var_a1 < 0x800DA800U)\n    {\n      do\n      {\n        __repair_phase_var_a1 += 4;\n        *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;\n      }\n      while (__repair_phase_var_a1 < 0x800DA800U);\n    }\n  }\n  var_a1 = *__base_D_80275F84;\n  if ((var_a1 >= 0x80125801U) && (var_a1 < ((u32) (&func_802000A0))))\n  {\n    __base_D_80275F84 = &gHeapResetMark;\n    __repair_phase_var_a1 = var_a1;\n    if (var_a1 < ((u32) (&func_802000A0)))\n    {\n      __base_D_80275F84 = &gHeapResetMark;\n      do\n      {\n        __repair_phase_var_a1 += 4;\n        *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;\n      }\n      while (__repair_phase_var_a1 < ((u32) (&func_802000A0)));\n      var_a1 = *__base_D_80275F84;\n    }\n  }\n  else\n  {\n    if ((u32)(&func_802000A0) != ((__repair_phase_var_a1 = 0x80125800), 0U))\n    {\n      __base_D_80275F84 = &gHeapResetMark;\n      do\n      {\n        __repair_phase_var_a1 += 4;\n        *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;\n      }\n      while (__repair_phase_var_a1 < ((u32) (&func_802000A0)));\n      var_a1 = *__base_D_80275F84;\n    }\n  }\n  temp_v0 = D_80349530 + 1;\n  if (var_a1 >= ((u32) temp_v0))\n  {\n    __repair_phase_var_a1 = var_a1;\n    if (var_a1 < 0x803DA800U)\n    {\n      do\n      {\n        __repair_phase_var_a1 += 4;\n        *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;\n      }\n      while (__repair_phase_var_a1 < 0x803DA800U);\n    }\n  }\n  else\n  {\n    __repair_phase_var_a1 = (u32)D_80349530;\n    if (temp_v0 != NULL)\n    {\n      do\n      {\n        __repair_phase_var_a1 += 4;\n        *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;\n      }\n      while (__repair_phase_var_a1 < 0x803DA800U);\n    }\n  }\n}\n"
+  "3fb954e140d47c934f49c13f73aa87529b8a7906ce292320d909e413b8fc90b3": "s32 func_80204530();\nextern u32 gHeapResetMark;\nextern char D_80349530[];\nextern s32 func_802000A0;\nvoid func_8022B088(void)\n{\n  u32 var_a1;\n  u32 __repair_phase_var_a1;\n  void *temp_v0;\n  u32 *__base_D_80275F84;\n  __base_D_80275F84 = &gHeapResetMark;\n  var_a1 = (u32) (*__base_D_80275F84);\n  if (var_a1 < 0x800DA801U)\n  {\n    __base_D_80275F84 = &gHeapResetMark;\n    __repair_phase_var_a1 = var_a1;\n    if (var_a1 < 0x800DA800U)\n    {\n      do\n      {\n        __repair_phase_var_a1 += 4;\n        *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;\n      }\n      while (__repair_phase_var_a1 < 0x800DA800U);\n    }\n  }\n  else\n  {\n    __repair_phase_var_a1 = func_80204530() + 0x80000400;\n    if (__repair_phase_var_a1 < 0x800DA800U)\n    {\n      do\n      {\n        __repair_phase_var_a1 += 4;\n        *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;\n      }\n      while (__repair_phase_var_a1 < 0x800DA800U);\n    }\n  }\n  var_a1 = *__base_D_80275F84;\n  if ((var_a1 >= 0x80125801U) && (var_a1 < ((u32) (&func_802000A0))))\n  {\n    __base_D_80275F84 = &gHeapResetMark;\n    __repair_phase_var_a1 = var_a1;\n    if (var_a1 < ((u32) (&func_802000A0)))\n    {\n      __base_D_80275F84 = &gHeapResetMark;\n      do\n      {\n        __repair_phase_var_a1 += 4;\n        *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;\n      }\n      while (__repair_phase_var_a1 < ((u32) (&func_802000A0)));\n      var_a1 = *__base_D_80275F84;\n    }\n  }\n  else\n  {\n    if ((u32)(&func_802000A0) != ((__repair_phase_var_a1 = 0x80125800), 0U))\n    {\n      __base_D_80275F84 = &gHeapResetMark;\n      do\n      {\n        __repair_phase_var_a1 += 4;\n        *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;\n      }\n      while (__repair_phase_var_a1 < ((u32) (&func_802000A0)));\n      var_a1 = *__base_D_80275F84;\n    }\n  }\n  temp_v0 = D_80349530 + 1;\n  if (var_a1 >= ((u32) temp_v0))\n  {\n    __repair_phase_var_a1 = var_a1;\n    if (var_a1 < 0x803DA800U)\n    {\n      do\n      {\n        __repair_phase_var_a1 += 4;\n        *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;\n      }\n      while (__repair_phase_var_a1 < 0x803DA800U);\n    }\n  }\n  else\n  {\n    __repair_phase_var_a1 = (u32)D_80349530;\n    if (temp_v0 != NULL)\n    {\n      do\n      {\n        __repair_phase_var_a1 += 4;\n        *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;\n      }\n      while (__repair_phase_var_a1 < 0x803DA800U);\n    }\n  }\n}\n",
+  "e234b3d55fe5693783b91c3b671222c7344e2c582a7f4106a56a876de9d57651": "void func_802230E4(void);\nvoid func_8022331C(void);\ns32 func_8021C5AC(u16 *, s32, u8);\ns32 func_8021C9C0(u16 *, s32, u8, s32, f32);\ns32 func_80223108(s32);\ns32 func_8022337C();\ns32 func_802233EC(s32);\ns32 func_8022342C(s32);\ns32 func_8022D794(u16 *);\ns32 func_8022F490(u16 *, void *, u8, s32);\ns32 func_8022F7F4(u16 *, void *, u8, s32, f32, f32);\n\ntypedef struct {\n    u8 unk0;\n    u8 unk1;\n    u16 unk2;\n    f32 unk4;\n    s32 unk8;\n    f32 unkC;\n    f32 unk10;\n    u16 *unk14;\n    u16 unk18;\n    u16 unk1A;\n    s32 (*unk1C)(u16 *, s32);\n    s32 unk20;\n} PendingEntry;\n\ntypedef struct {\n    u8 pad[5];\n    u8 unk5;\n    u8 pad2[2];\n} SubEntry8;\n\ntypedef struct {\n    s32 unk0;\n    s32 unk4;\n    SubEntry8 *unk8;\n} TempS0;\n\nextern void *gChanState;\nextern s32 gChanRecords;\nextern s32 gPendingEntryCountA;\nextern s32 gPendingEntryCountB;\nextern u8 *gPendingSortOrder;\nextern PendingEntry *gPendingEntryListA;\nextern PendingEntry *gPendingEntryListB;\nextern u8 gPendingCellFlags[];\n\nstruct __table_0_s32 { s32 a[1]; };\nvoid func_80206D04(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {\n    f32 temp_fv0;\n    s32 sp48;\n    TempS0 *temp_s0;\n    s32 var_s2;\n    PendingEntry *var_s1;\n\n    if (arg1 != 0) {\n        sp48 = gPendingEntryCountA;\n    } else {\n        sp48 = gPendingEntryCountB;\n    }\n    for (var_s2 = 0; var_s2 < sp48; var_s2++) {\n        if (arg1 != 0) {\n            var_s1 = &gPendingEntryListA[gPendingSortOrder[var_s2]];\n        } else {\n            var_s1 = &gPendingEntryListB[var_s2];\n        }\n        if (var_s1->unk18 == 0xFFFF) {\n            if (!(var_s1->unk4 < arg2)) {\n                if (arg3 <= var_s1->unk4) {\n                } else {\n                    goto block_17;\n                }\n            }\n        } else if ((arg2 == -1.0f) || ((arg2 != 0.0f || gPendingCellFlags[var_s1->unk18] != 1) && (arg2 == 0.0f || gPendingCellFlags[var_s1->unk18] != 0))) {\nblock_17:\n            switch (var_s1->unk0) {\n            case 2: {\n                u16 *t = var_s1->unk14;\n                temp_s0 = (TempS0 *)((struct __table_0_s32 *)(*(s32 *)((s8 *)gChanState + 0x1C)))->a[*t];\n                func_8021C5AC(t, (s32)temp_s0, var_s1->unk1);\n                break;\n            }\n            case 3: {\n                u16 *t = var_s1->unk14;\n                temp_s0 = (TempS0 *)((struct __table_0_s32 *)(*(s32 *)((s8 *)gChanState + 0x1C)))->a[*t];\n                func_8021C9C0(t, (s32)temp_s0, var_s1->unk1, var_s1->unk8, var_s1->unkC);\n                break;\n            }\n            case 1: {\n                s32 (*temp_v0_2)(u16 *, s32);\n                func_8022331C();\n                func_802233EC(0xE20FFF);\n                func_8022342C(0x99140000);\n                temp_v0_2 = var_s1->unk1C;\n                if (temp_v0_2 != NULL) {\n                    temp_v0_2(var_s1->unk14, (arg0 - gChanRecords) / 728);\n                }\n                func_8022337C();\n                break;\n            }\n            case 5:\n                func_8022331C();\n                func_802233EC(0x04E20FFF);\n                func_8022342C(0x99140000);\n                func_8022D794(var_s1->unk14);\n                func_8022337C();\n                break;\n            case 4: {\n                u8 temp_a2;\n                temp_s0 = (TempS0 *)((s32 *)(*(s32 *)((s8 *)gChanState + 0x1C)))[*var_s1->unk14];\n                func_80223108(var_s1->unk20);\n                temp_a2 = var_s1->unk1;\n                if (temp_s0->unk8[temp_a2].unk5 != 0) {\n                    func_8022F7F4(var_s1->unk14, temp_s0, temp_a2, var_s1->unk8, var_s1->unkC, var_s1->unk10);\n                } else {\n                    func_8022F490(var_s1->unk14, temp_s0, temp_a2, var_s1->unk20);\n                }\n                func_802230E4();\n                break;\n            }\n            }\n        }\n    }\n}\n"
  },
  "headers": {
   "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c": "/* context.h for AERO FIGHTERS ASSAUL: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ns32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2);\n",
