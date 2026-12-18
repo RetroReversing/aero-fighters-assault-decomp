@@ -10535,15 +10535,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
  },
  {
-  "function": "func_802FBF74",
-  "text": "Best 412 (97.9%) is the cleaned source with `temp_v0 = 0 & 0xFF` (s16), sp30 kept as a local, temp_a0/temp_a0_2 as f32*; revision 917c239975d45e7e4110. Remaining diff is frame size: target `addiu sp,-0x38`, ours `-0x60` (saved ra at 0x2c, s0 at 0x28 in target; target spills the first mtx pointer at 0x30). Also target uses `addiu $a3,$zero,1` for the constant 1 (sh $a3 x3) and `andi $v0,$zero,0xff` for temp_v0 then `addiu v1,v0,-1` / `addiu a2,v0,1`, while ours uses v0/v1 constants. Tried: temp_v0 as u8 (426, worse, frame still 0x60), temp_a0 used directly instead of sp30 (426, same frame). Next step: reduce the frame by dropping the separate temp_a0_2 local (reuse one f32* temp) and/or give temp_v0 type u8 with `= 0 & 0xFF` kept, checking the 0x38 frame before touching register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655731.5839229,
-  "score_before": 412,
-  "score_after": 412,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
- },
- {
   "function": "func_802E2F58",
   "text": "Not matched. My cleaned source (revision 0bbbe6ec31a7795fd24c) scores 2085, worse than the saved best 1060, so keep the saved best. Target arithmetic: the first branch is `D_8032AA78 * 0.5f + cvt.s.w(value) * 0.25f`, but the target loads D_8032AA78 with lwc1 (not via a double) and builds 0.5f/0.25f constants with lui 0x3f00/0x3e80 AFTER the value conversion, so the operand order is (value*0.25) computed first with cvt.s.w, then mul by D; ours emits lui 0x3e80 first. Also func_80234AF0 is called with 0 and without args in different places, so check its prototype (the target shows `move $a0,$zero` before one call which ours folds). Next step: try the expression `(f32)value * 0.25f` written as a local f32 temp computed before the D_8032AA78 load, and write the func_80234AF0(0) call as a separate statement so IDO schedules the lui/mtc1 pair after the cvt.",
   "by": "api-claude-haiku-5-5-20",
@@ -26400,15 +26391,6 @@
   "score_after": 7382
  },
  {
-  "function": "func_802FBF74",
-  "text": "Best remains saved_best 167 (rev 40d73956eb643b9453eb, m2c-style with temp_v0/temp_v1/temp_a2 s16 locals and sp30/temp_a0 f32*). Remaining diff is the frame: target addiu sp,-0x38 (ra 0x2c, s0 0x28, mtx ptr spill 0x30), ours -0x60. Also target hoists constant 1 into $a3 (used by sh 4/6/0x160/0x162) and does andi v0,zero,0xff; ours uses v0 for 1. Tried: rewriting without temps (score 501, frame -0x40), removing do{}while(0) and temp_a0 variants (no change, 167), adding `s16 one=1` (no change, 501). Next step: write the function without the temp_v0_N call-result locals (direct stores like *(s32*)(arg0+0xC)=func_80233CE8()) and keep one s16 0-valued local; then try to get the stack frame to 0x38 before tuning register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796792410.55793,
-  "score_before": 167,
-  "score_after": 167,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
- },
- {
   "function": "func_802E2F58",
   "text": "Best now rev 87a2907d210786430824 (score 738; saved best 705 from older source is still better). Key fix: struct field offsets (value at 0x2C, m38 at 0x38, m3C 0x3C, m40 0x40 \u2014 don't add a stray f32 at 0x2C). Remaining: (1) stack: target spills sp24 at 0x24 (frame 0x28, ra 0x1C, s0 0x18), ours at 0x20; adding unused/extra locals (s32/f32 sp20, reordering decls) either gets dropped or changes nothing. (2) scheduling near m98 block: target has a nop after the m9C=1.0f store and loads m8C before DDC, ours differs (swc1 9C vs 98 order). try_local_repairs families gave no gain (branch flips worse). Next step: try declaring sp24 as the last local, or compute temp via a separate `f32 t = func_80234AF0();` before `m98` to reproduce the second call's ordering; check the saved best 705 source for a better declaration layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -34120,15 +34102,6 @@
   "created_at": 1796818310.041793,
   "score_before": 7382,
   "score_after": 7382
- },
- {
-  "function": "func_802FBF74",
-  "text": "Best clean C: revision ab96bd040e21c609e43a scores 187 (99.0%) with the MIPS table lookup fixed as *(s32*)(arg0+0x100+arg0[0xA4]*4) (the m2c D_80344930 lookup was wrong). Remaining diff: frame. Target frame 0x38 (ra 0x2c, s0 0x28, the f32* sp30 spilled at 0x30); ours 0x40 with the spill at 0x34. Dropping temp_a2 (inline temp_v0+1) gave 201 (worse, frame still 0x40). Saved best 167 (older m2c-style source, frame 0x60) stays the overall best. Next step: from ab96, make sp30 declared first (before temp_v0/temp_v1), or use an s32 local for the pointer, to move the spill to 0x30 and drop the frame to 0x38; check the andi $v0,$zero,0xff (temp_v0 as s16 vs u8) too.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796818358.6950998,
-  "score_before": 167,
-  "score_after": 167,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
  },
  {
   "function": "func_802E0438",
@@ -43358,15 +43331,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
  },
  {
-  "function": "func_802FBF74",
-  "text": "Not matched. Saved best stays 167 (rev 40d73956). Tried this session: (a) rewriting without the temp_v0_2..7 locals (inline calls, same statement order, temp_v0/temp_v1/temp_a2 kept): 177, frame 0x40 vs target 0x38, constant-1 register still in v0 not a3. (b) adding an f32 *sp30 local to (a): 191, frame 0x48 (worse; spill lands at 0x34). Target: frame 0x38, ra 0x2c, s0 0x28, one pointer spill at 0x30 (mtx ptr arg0+0x24/+0x64 kept across calls), and it hoists the constant 1 into $a3 (used by sh at +4/+6), andi v0,zero,0xff for temp_v0 with addiu v1,v0,-1 and a2,v0,1. Next step: from revision da098e83 (177), make the constant 1 a shared temp (e.g. `temp_a3 = 1` used for +4/+6/0x160/0x162) so it lives in $a3, and keep the mtx pointer in one local spilled across calls; then judge the frame again.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847177.977557,
-  "score_before": 167,
-  "score_after": 167,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
- },
- {
   "function": "func_802E2F58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly used). Start from the saved best (rev c271a56c, 705) or 87a2907d (738); the remaining diff is the stack layout (target spills sp24 at 0x24 with frame 0x28, ra 0x1C, s0 0x18; ours spills at 0x20) and the tail branch around the 1.0f/-1.0f constant loads. Next step: try declaring the f32 spill local so it lands at 0x24 (e.g. move sp24 after the other f32 temps) and check the constant-load order in the final if-block.",
   "by": "api-claude-haiku-5-5-20",
@@ -47863,14 +47827,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
  },
  {
-  "function": "func_802FBF74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session beyond reading the packet: session context is nearly used after func_802C53E8. Handoff: the previous agent's note says the best clean C (rev ab96bd040e21c609e43a, score 187) differs only in frame (target frame 0x38 with ra 0x2c, s0 0x28, f32* sp30 spill at 0x30; ours 0x40 with spill at 0x34). Next step: start from ab96bd040e21c609e43a, remove the do{...}while(0) wrapper, and try declaring sp30 before the temp_* locals or dropping temp_a2 as a separate local to shrink the frame by 8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796860291.0509372,
-  "score_before": 167,
-  "score_after": 167
- },
- {
   "function": "func_802E2F58",
   "text": "Not matched. Saved best rev c271a56c52b08b539390 (705). Tried this session: moving sp24 declaration after temp_fa0 (rev 59a08d215d742f95cf59) -> 708, no change in stack offset (still 0x20 vs target 0x24). Remaining diffs: (1) stack slot of sp24 (target 0x24, frame 0x28; ours 0x20); (2) tail branch around 1.0f/-1.0f constant loads: target loads lwc1 0xAC/0x5C8 before the constants, ours emits lui $at,0x3f80 / mtc1 earlier, and register swaps in the m98 expression (target f4 for D_80343DD8, f16 for mtc1 $at). Next step: find a local that occupies 0x20 in the target (e.g. an extra f32/s32 temp live across the func_803185F8 call) so sp24 lands at 0x24; or try writing the m98 expression with the constant pair reordered (D_80343DDC first) to fix register assignment.",
   "by": "api-claude-haiku-5-5-20",
@@ -51608,15 +51564,6 @@
   "created_at": 1796873637.583969,
   "score_before": 5115,
   "score_after": 5115
- },
- {
-  "function": "func_802FBF74",
-  "text": "Not matched. Best 167 (rev 40d73956); current 177 (rev c7912115). Target frame 0x38 (ra 0x2c, s0 0x28, one spill at 0x30); our C gets frame 0x58 (extra locals/spills). Tried this session: (a) `temp_v0 = (u8)arg1 & 0` and `(u8)0` to force the andi: still 177, no change; (b) an extra unused s32 local: 191, worse. Target's first ops are `andi $v0,$zero,0xff; addiu $v1,$v0,-1; addiu $a2,$v0,1`, so the temp derivation is folded in ours. Next step: from saved_best (40d73956), remove the temp_v0_2..7 locals and inline the calls (the 177 variant) and find which local causes the 0x58 frame; the spill should be only sp30. Also try declaring temp_v0 as u8 so the andi survives.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796873687.569497,
-  "score_before": 167,
-  "score_after": 167,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
  },
  {
   "function": "func_802E2F58",
@@ -58839,14 +58786,6 @@
   "score_after": 5115
  },
  {
-  "function": "func_802FBF74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Best 167 at rev 40d73956eb643b9453eb. Remaining issue: frame. Target frame is 0x38 (ra at 0x2c, s0 at 0x28, one f32* spill at 0x30); ours is 0x58 or 0x40 with the spill at 0x34. Target's first ops are `andi $v0,$zero,0xff; addiu $v1,$v0,-1; addiu $a2,$v0,1`, so the temp_v0/temp_v1/temp_a2 locals must be kept in registers. Earlier tries (andi via (u8)0 cast, extra unused local) did not help. Next step: drop the sp30 local and pass temp_a0 directly in both math_mtx4Identity blocks (one f32* temp shared), then compile once and check the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012149.931556,
-  "score_before": 167,
-  "score_after": 167
- },
- {
   "function": "func_802E2F58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Best 705 at rev c271a56c52b08b539390 (the candidate's rev 59a08d215d742f95cf59 scored 708). Remaining: (1) sp24 stack slot (target 0x24, frame 0x28; ours 0x20); (2) tail branch around the 1.0f/-1.0f constant loads: target loads lwc1 0xAC/0x5C8 before the constants, ours emits lui $at first. Next step: from the saved best, try declaring sp24 as a local after the m3C/m40 stores and compile once; if the frame still reads 0x20, try a dummy s32 local to grow the frame by 4.",
   "by": "api-claude-haiku-5-5-20",
@@ -62234,14 +62173,6 @@
   "score_after": 5115
  },
  {
-  "function": "func_802FBF74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (context nearly used). Saved best 167 at rev 40d73956eb643b9453eb (target frame 0x38; ours 0x58 with extra spills). Prior attempts: `(u8)0`/`0 & 0`-style temp to force andi: no change; extra unused local: worse (191). Next step: compile the saved best once, then reduce the locals (drop sp30 reuse, or split the two arg-setup blocks into separate temporaries) to get the 0x38 frame before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797027187.857355,
-  "score_before": 167,
-  "score_after": 167
- },
- {
   "function": "func_802E2F58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled. Start from saved best 705 at rev c271a56c52b08b539390. Remaining: sp24 stack slot (target 0x24, frame 0x28; ours 0x20) and the tail branch around the 1.0f/-1.0f constant loads (target loads lwc1 0xAC/0x5C8 before the constants). Next step: compile the saved best once, then move the sp24 declaration relative to temp_fa0 to fix the slot before the branch layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -63665,14 +63596,6 @@
   "created_at": 1797032406.744816,
   "score_before": 5115,
   "score_after": 5115
- },
- {
-  "function": "func_802FBF74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Saved best 167 at revision 40d73956eb643b9453eb. Remaining issue: frame. Target frame 0x38 (ra at 0x2c, s0 at 0x28, one f32* spill at 0x30); ours 0x58 or 0x40. Next step: compile the saved best once, then reduce the locals (drop the sp30 reuse or the temp_a0_2 alias) to get the 0x38 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032413.7038772,
-  "score_before": 167,
-  "score_after": 167
  },
  {
   "function": "func_802E2F58",
@@ -71267,15 +71190,6 @@
   "score_before": 1037,
   "score_after": 1037,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dcbaa94fae12792cdb82b86139f36422ce4b70d549255df8b256e19fccf7e31f"
- },
- {
-  "function": "func_802FBF74",
-  "text": "Best remains saved revision 40d73956eb643b9453eb (score 167, rechecked; frame 0x60 vs target 0x38). A flattened rewrite (no temp_a0 locals, direct *(T*)(arg0+off) stores, sp30 removed) at revision 9376ab7a89c3d333204e scores 191 (99%): frame 0x40 vs 0x38, spill at 0x34 vs 0x30. Remaining diffs there: target sets v1=-1 (addiu v1,v0,-1) and a2=+1 from a v0 that is a real zero register-value (andi $v0,$zero,0xff), while mine folds constants (addiu v1,$zero,1); target keeps the 1 in a3 and stores it to 0x4 and 0x6. Local-repair families and `(u8)0 & 0xFF` / `(u16)(temp_v0+1)` patches gave no change. Next step: from 9376ab7a89c3d333204e, keep temp_v0 as a non-folded value (e.g. read a volatile-free u8 zero from arg0 or a static) so IDO keeps v0 live, and try declaring the const-1 store temp (a3) explicitly; target frame 0x38 needs only ra/s0 plus one 4-byte spill at 0x30.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079205.3888671,
-  "score_before": 167,
-  "score_after": 167,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
  },
  {
   "function": "func_802E2F58",
@@ -102896,5 +102810,127 @@
   "score_before": 165,
   "score_after": 165,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "Best 412 (97.9%) is the cleaned source with `temp_v0 = 0 & 0xFF` (s16), sp30 kept as a local, temp_a0/temp_a0_2 as f32*; revision 917c239975d45e7e4110. Remaining diff is frame size: target `addiu sp,-0x38`, ours `-0x60` (saved ra at 0x2c, s0 at 0x28 in target; target spills the first mtx pointer at 0x30). Also target uses `addiu $a3,$zero,1` for the constant 1 (sh $a3 x3) and `andi $v0,$zero,0xff` for temp_v0 then `addiu v1,v0,-1` / `addiu a2,v0,1`, while ours uses v0/v1 constants. Tried: temp_v0 as u8 (426, worse, frame still 0x60), temp_a0 used directly instead of sp30 (426, same frame). Next step: reduce the frame by dropping the separate temp_a0_2 local (reuse one f32* temp) and/or give temp_v0 type u8 with `= 0 & 0xFF` kept, checking the 0x38 frame before touching register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655731.5839229,
+  "score_before": 412,
+  "score_after": 412,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "Best remains saved_best 167 (rev 40d73956eb643b9453eb, m2c-style with temp_v0/temp_v1/temp_a2 s16 locals and sp30/temp_a0 f32*). Remaining diff is the frame: target addiu sp,-0x38 (ra 0x2c, s0 0x28, mtx ptr spill 0x30), ours -0x60. Also target hoists constant 1 into $a3 (used by sh 4/6/0x160/0x162) and does andi v0,zero,0xff; ours uses v0 for 1. Tried: rewriting without temps (score 501, frame -0x40), removing do{}while(0) and temp_a0 variants (no change, 167), adding `s16 one=1` (no change, 501). Next step: write the function without the temp_v0_N call-result locals (direct stores like *(s32*)(arg0+0xC)=func_80233CE8()) and keep one s16 0-valued local; then try to get the stack frame to 0x38 before tuning register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796792410.55793,
+  "score_before": 167,
+  "score_after": 167,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "Best clean C: revision ab96bd040e21c609e43a scores 187 (99.0%) with the MIPS table lookup fixed as *(s32*)(arg0+0x100+arg0[0xA4]*4) (the m2c D_80344930 lookup was wrong). Remaining diff: frame. Target frame 0x38 (ra 0x2c, s0 0x28, the f32* sp30 spilled at 0x30); ours 0x40 with the spill at 0x34. Dropping temp_a2 (inline temp_v0+1) gave 201 (worse, frame still 0x40). Saved best 167 (older m2c-style source, frame 0x60) stays the overall best. Next step: from ab96, make sp30 declared first (before temp_v0/temp_v1), or use an s32 local for the pointer, to move the spill to 0x30 and drop the frame to 0x38; check the andi $v0,$zero,0xff (temp_v0 as s16 vs u8) too.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796818358.6950998,
+  "score_before": 167,
+  "score_after": 167,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "Not matched. Saved best stays 167 (rev 40d73956). Tried this session: (a) rewriting without the temp_v0_2..7 locals (inline calls, same statement order, temp_v0/temp_v1/temp_a2 kept): 177, frame 0x40 vs target 0x38, constant-1 register still in v0 not a3. (b) adding an f32 *sp30 local to (a): 191, frame 0x48 (worse; spill lands at 0x34). Target: frame 0x38, ra 0x2c, s0 0x28, one pointer spill at 0x30 (mtx ptr arg0+0x24/+0x64 kept across calls), and it hoists the constant 1 into $a3 (used by sh at +4/+6), andi v0,zero,0xff for temp_v0 with addiu v1,v0,-1 and a2,v0,1. Next step: from revision da098e83 (177), make the constant 1 a shared temp (e.g. `temp_a3 = 1` used for +4/+6/0x160/0x162) so it lives in $a3, and keep the mtx pointer in one local spilled across calls; then judge the frame again.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847177.977557,
+  "score_before": 167,
+  "score_after": 167,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session beyond reading the packet: session context is nearly used after func_802C53E8. Handoff: the previous agent's note says the best clean C (rev ab96bd040e21c609e43a, score 187) differs only in frame (target frame 0x38 with ra 0x2c, s0 0x28, f32* sp30 spill at 0x30; ours 0x40 with spill at 0x34). Next step: start from ab96bd040e21c609e43a, remove the do{...}while(0) wrapper, and try declaring sp30 before the temp_* locals or dropping temp_a2 as a separate local to shrink the frame by 8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796860291.0509372,
+  "score_before": 167,
+  "score_after": 167
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "Not matched. Best 167 (rev 40d73956); current 177 (rev c7912115). Target frame 0x38 (ra 0x2c, s0 0x28, one spill at 0x30); our C gets frame 0x58 (extra locals/spills). Tried this session: (a) `temp_v0 = (u8)arg1 & 0` and `(u8)0` to force the andi: still 177, no change; (b) an extra unused s32 local: 191, worse. Target's first ops are `andi $v0,$zero,0xff; addiu $v1,$v0,-1; addiu $a2,$v0,1`, so the temp derivation is folded in ours. Next step: from saved_best (40d73956), remove the temp_v0_2..7 locals and inline the calls (the 177 variant) and find which local causes the 0x58 frame; the spill should be only sp30. Also try declaring temp_v0 as u8 so the andi survives.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873687.569497,
+  "score_before": 167,
+  "score_after": 167,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Best 167 at rev 40d73956eb643b9453eb. Remaining issue: frame. Target frame is 0x38 (ra at 0x2c, s0 at 0x28, one f32* spill at 0x30); ours is 0x58 or 0x40 with the spill at 0x34. Target's first ops are `andi $v0,$zero,0xff; addiu $v1,$v0,-1; addiu $a2,$v0,1`, so the temp_v0/temp_v1/temp_a2 locals must be kept in registers. Earlier tries (andi via (u8)0 cast, extra unused local) did not help. Next step: drop the sp30 local and pass temp_a0 directly in both math_mtx4Identity blocks (one f32* temp shared), then compile once and check the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012149.931556,
+  "score_before": 167,
+  "score_after": 167
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (context nearly used). Saved best 167 at rev 40d73956eb643b9453eb (target frame 0x38; ours 0x58 with extra spills). Prior attempts: `(u8)0`/`0 & 0`-style temp to force andi: no change; extra unused local: worse (191). Next step: compile the saved best once, then reduce the locals (drop sp30 reuse, or split the two arg-setup blocks into separate temporaries) to get the 0x38 frame before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797027187.857355,
+  "score_before": 167,
+  "score_after": 167
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Saved best 167 at revision 40d73956eb643b9453eb. Remaining issue: frame. Target frame 0x38 (ra at 0x2c, s0 at 0x28, one f32* spill at 0x30); ours 0x58 or 0x40. Next step: compile the saved best once, then reduce the locals (drop the sp30 reuse or the temp_a0_2 alias) to get the 0x38 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032413.7038772,
+  "score_before": 167,
+  "score_after": 167
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "Best remains saved revision 40d73956eb643b9453eb (score 167, rechecked; frame 0x60 vs target 0x38). A flattened rewrite (no temp_a0 locals, direct *(T*)(arg0+off) stores, sp30 removed) at revision 9376ab7a89c3d333204e scores 191 (99%): frame 0x40 vs 0x38, spill at 0x34 vs 0x30. Remaining diffs there: target sets v1=-1 (addiu v1,v0,-1) and a2=+1 from a v0 that is a real zero register-value (andi $v0,$zero,0xff), while mine folds constants (addiu v1,$zero,1); target keeps the 1 in a3 and stores it to 0x4 and 0x6. Local-repair families and `(u8)0 & 0xFF` / `(u16)(temp_v0+1)` patches gave no change. Next step: from 9376ab7a89c3d333204e, keep temp_v0 as a non-folded value (e.g. read a volatile-free u8 zero from arg0 or a static) so IDO keeps v0 live, and try declaring the const-1 store temp (a3) explicitly; target frame 0x38 needs only ra/s0 plus one 4-byte spill at 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079205.3888671,
+  "score_before": 167,
+  "score_after": 167,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "Releasing on session budget (low effort). Not matched. Best remains saved revision 40d73956 (167). Rewrites tried this session: 6d9c0e2b (177, sp30 kept, frame 0x60) and 2093ce61 (191, single mtx pointer, frame 0x40, spills at 0x34 instead of 0x30). Target frame is 0x38: ra at 0x2c, s0 at 0x28, one f32* spill at 0x30, and a constant-0 u8 cast compiled as `andi $v0,$zero,0xff`. Next step: from 2093ce61, make the frame one 8-byte step smaller (drop the z local, use the u8 constant directly) and check whether the spill moves to 0x30.",
+  "by": "claude-haiku-61",
+  "created_at": 1797281612.343716,
+  "score_before": 167,
+  "score_after": 167,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "Not matched. Best saved revision 40d73956 (score 167, m2c draft with flattened temps); target frame 0x38 (ra 0x2c, s0 0x28, f32* spill 0x30), candidate 0x60 from the temp_a0/temp_a0_2 locals. A full plain-pointer rewrite (*(T*)(arg0+off), f32 *sp30 shared) scored 4109: IDO emitted sdc1 double spills and cvt.d.s, so avoid f32-to-double promotion there (keep the 5.0f/0.5f literals as in the draft). Next step: start from 40d73956 and reduce the stack to 0x38 by making sp30 the only pointer local, then re-measure before tuning registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797388209.735299,
+  "score_before": 167,
+  "score_after": 167,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "Not matched; saved best stays 167 (revision 40d73956). Why I stopped: both rewrites I tried this session (single f32 *sp30 with direct stores, scores 821; and the same with a u8 zero temp z driving m1/p1 and the halfword stores, scores 807) keep the frame at 0x40 against the target's 0x38, and both are far worse than the saved draft. The stack frame size is the blocker: the target has only one f32 spill (0x30) plus ra/s0, so the 0x40-0x60 frames come from the extra halfword/pointer temps the rewrites introduce. Next step: use the saved 167 draft and try only changing the frame by removing the sp30 local (write the two mtx calls through a single pointer expression) before touching the constants. Do not promote f32 literals to double (cvt.d.s and sdc1 spills, seen at 4109).",
+  "by": "claude-haiku-61",
+  "created_at": 1797403921.037064,
+  "score_before": 167,
+  "score_after": 167,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
+ },
+ {
+  "function": "func_802FBF74",
+  "text": "Not matched. Saved best stays 167 (revision 40d73956). Candidate revision 0fc6987260bf15f34317 scores 341 (rechecked, worse than saved). Its one real gain: the struct table index base was wrong. The target reads lw $a1,0x100(...), so ((s32*)arg0)[0x40 + arg0[0xA4]] fixed it (491 -> 341). Remaining residual is the frame: candidate addiu $sp,-0x48 vs target -0x38, plus register choices for the u16/s16 stores (target uses a3=1 and a2 constants). Next step: remove the sp30 local to get the 0x38 frame first, then fix register order with one compile. Start from saved best 40d73956 unless the index fix is reapplied.\nindex base 0x40 for the s32 table at arg0, plus literal constant stores for the s16 fields\nscore 491 -> 341; frame still 0x48 vs target 0x38",
+  "by": "claude-haiku-61",
+  "created_at": 1797412762.935134,
+  "score_before": 167,
+  "score_after": 167,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
  }
 ]
