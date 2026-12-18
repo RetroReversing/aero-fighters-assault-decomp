@@ -15,14 +15,5 @@ typedef s32 M2C_UNK32;
 extern M2C_UNK D_80348B50;
 
 void func_8030DC9C(u8 *arg0, s16 arg1) {
-    s16 temp_v0;
-
-    temp_v0 = M2C_FIELD(arg0, s16 *, 0xCE) + 1;
-    M2C_FIELD(arg0, s16 *, 0xCE) = temp_v0;
-    if (arg1 != M2C_FIELD((arg0 + (temp_v0 * 2)), s16 *, 0xC0)) {
-        M2C_FIELD(arg0, s16 *, 0xCE) = 0;
-    }
-    if (M2C_FIELD(arg0, s16 *, 0xCE) == 6) {
-        M2C_FIELD(&D_80348B50, u8 *, 0x5C) = (u8) (M2C_FIELD(&D_80348B50, u8 *, 0x5C) | 0x10);
-    }
+    s16 temp_v0; temp_v0 = M2C_FIELD(arg0, s16 *, 0xCE) + 1; M2C_FIELD(arg0, s16 *, 0xCE) = temp_v0; if (arg1 != M2C_FIELD(arg0, s16 *, (temp_v0 * 2) + 0xC0)) { M2C_FIELD(arg0, s16 *, 0xCE) = 0; } if (M2C_FIELD(arg0, s16 *, 0xCE) == 6) { M2C_FIELD(&D_80348B50, u8 *, 0x5C) = (u8) (M2C_FIELD(&D_80348B50, u8 *, 0x5C) | 0x10); }
 }
