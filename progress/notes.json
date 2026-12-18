@@ -5586,14 +5586,6 @@
   "score_after": 150
  },
  {
-  "function": "func_802021EC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4072 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 6410 under its own settings (the saved C: 160); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473547.051172,
-  "score_before": 160,
-  "score_after": 4072
- },
- {
   "function": "func_802306D0",
   "text": "Profile probe: this saved C scores 25 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6701,15 +6693,6 @@
   "created_at": 1796611449.861532,
   "score_before": 545,
   "score_after": 545
- },
- {
-  "function": "func_802021EC",
-  "text": "Not matched. Target: call func_802011D0(D_80252030); then a0=&D_80256DC0, v1=&D_80256DD0, a1=&D_80256DE0 (all three lui/addiu pairs before the loop), loop body v=0xFF stores: sb a0+1, v1-3 (after v1+=4), a0+2, v1-2, a0+3, v1-1, a0+=4, a0-4, v1-4; loop `bne v1,a1`; then sw zero to D_80256DE0. Tried (all worse than saved 160): do-while with u8* pointers and v1+=4 at top (5520); same with explicit end pointer (5610); while-loop with v1[1..4] stores (6115); s32/integer pointer version (5705). In every do-while variant IDO inserts a pointer-difference trick (subu (end-v1), andi 0xf, beqz, move) that the target does not have, so the loop shape is different from a plain pointer loop. Next step: try a loop whose induction variable is an integer index (i += 4 with a0/v1 computed as base+i) or a goto-based loop like the saved 160 candidate, and check that the target's 3 pre-loop address loads are emitted in order DC0, DD0, DE0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796612119.1067069,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
  },
  {
   "function": "func_8021B9AC",
@@ -16503,14 +16486,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:15289a37697d2da1e211911554847a5ae23e34fb4817d3552a841dbedb5a3a0e"
  },
  {
-  "function": "func_802021EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. No compile on this claim. Saved best (160) is the starting point. Next step: from the saved C, keep the loop shape described in the handoff (func_802011D0(D_80252030) call, then a0=&D_80256DC0, v1=&D_80256DD0, a1=&D_80256DE0 computed before the loop, four-byte store group per iteration, loop while v1 != a1, then sw zero to D_80256DE0) and judge only the loop-body store order with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796688112.258188,
-  "score_before": 160,
-  "score_after": 160
- },
- {
   "function": "func_80233CE8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. No compile on this claim. Best saved structure (score 315, revision dbffa4a658ddeba81402): i=0; if ((s32)D_80280BEC > 0) { p = D_80283950; do { if (p[1]==0) { p[1]=1; return i; } i++; p += 0x64; } while (i < (s32)D_80280BEC); } func_80231C58(i, D_80255214, &D_80280BEC); return -1. Remaining diff: target loads D_80280BEC with lui $v0 + lhu %lo($v0) with no addiu, and rematerializes the &D_80280BEC address for the final call. Next step: write the final call's pointer argument as &D_80280BEC directly after the loop (not a cached local) and compare the lhu base register.",
   "by": "api-claude-haiku-5-5-20",
@@ -19549,14 +19524,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:15289a37697d2da1e211911554847a5ae23e34fb4817d3552a841dbedb5a3a0e"
  },
  {
-  "function": "func_802021EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending at low effort to avoid leaving a held claim. Saved best 160 (candidate c3548b955412ac55173f). Target: call func_802011D0(D_80252030); then a0=&D_80256DC0, v1=&D_80256DD0, a1=&D_80256DE0 computed before the loop; loop stores 0xFF with sb/sb pairs at a0+1..3 and v1-3..-1, then a0+=4, v1+=4 with sb at a0-4 and v1-4; loop bne v1,a1; then sw zero to D_80256DE0. Next step: compile the saved C as-is and check the loop-induction order (v1 increment placement) with compile_patch; the current saved C has a 'repair' artifact block (if (0) {}) that should be removed first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697509.393457,
-  "score_before": 160,
-  "score_after": 160
- },
- {
   "function": "func_80233CE8",
   "text": "Not matched. Best now 315 at revision c7a0d9eb23b0e80ad070 (structure: i=0; if ((s32)D_80280BEC>0){p=D_80283950; do{ if(p[1]==0){p[1]=1; return i;} i++; p+=0x64;} while(i<(s32)D_80280BEC);} func_80231C58(i, D_80255214, &D_80280BEC); return -1;). Only diff: target does lui $v0 + lhu %lo(D_80280BEC)($v0) for the loop-bound load and rematerializes &D_80280BEC later as a separate lui/addiu pair before the call; ours computes the address once into $a2 and loads via ($a2). Tried, no change: `i=0` placed inside the if, `(u16*)&D_80280BEC` cast in call, split i declaration. Next step: make the call's address a separate expression that the compiler cannot CSE with the loop (e.g. pass &D_80280BEC only after the loop via a helper temp), untested.",
   "by": "api-claude-haiku-5-5-20",
@@ -20318,14 +20285,6 @@
   "created_at": 1796765932.201893,
   "score_before": 545,
   "score_after": 545
- },
- {
-  "function": "func_802021EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Inherited best 160 (rev c3548b955412ac55173f). Next step: rebuild from the target loop: call func_802011D0(D_80252030) first, then a loop storing 0xFF bytes at a0+1..3 and v1-3..-1 with a0+=4, v1+=4, ending when a0 reaches D_80256DE0; compare with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765936.3422139,
-  "score_before": 160,
-  "score_after": 160
  },
  {
   "function": "func_80208650",
@@ -23266,14 +23225,6 @@
   "score_before": 680,
   "score_after": 5,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:15289a37697d2da1e211911554847a5ae23e34fb4817d3552a841dbedb5a3a0e"
- },
- {
-  "function": "func_802021EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (ran out of working budget). Inherited best 160 on c3548b955412ac55173f was not re-verified. Next step: compile the target loop sketch from the previous handoff (func_802011D0(D_80252030) first, then the sb-pair loop) with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796779462.77119,
-  "score_before": 160,
-  "score_after": 160
  },
  {
   "function": "func_80233CE8",
@@ -30125,14 +30076,6 @@
   "score_after": 25
  },
  {
-  "function": "func_802021EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; inherited best 160 (rev c3548b955412ac55173f) is not re-verified. The saved C is a messy repair-rule rewrite with undefined symbols (D_80256DD0, D_80256DC0, D_80256DE0 declared but the machine draft errored on them). Next step: write a clean C from get_assembly: call func_802011D0(D_80252030) first, then a loop storing 0xFF bytes at a0+1..3 and v1-3..-1 with a0+=4, v1+=4, ending when a0 reaches D_80256DE0; compile_and_diff it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805291.530546,
-  "score_before": 160,
-  "score_after": 160
- },
- {
   "function": "func_80233CE8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 315 (rev c7a0d9eb23b0e80ad070) is the best shape. Remaining diff per prior notes: target loads the loop bound with lui $v0 + lhu %lo(D_80280BEC)($v0) and rematerializes &D_80280BEC as a separate lui/addiu pair before the func_80231C58 call. Next step: compile a version with a local u16 bound loaded once for the loop and &D_80280BEC taken fresh at the call.",
   "by": "api-claude-haiku-5-5-20",
@@ -30322,15 +30265,6 @@
   "created_at": 1796806178.662668,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "func_802021EC",
-  "text": "Clean rewrite judged at 5520 (worse than saved 160); saved best 160 stays. The rewrite (func_802011D0(D_80252030); a0=D_80256DC0 char*; v1=D_80256DD0 char*; do { v1+=4; a0[1]/v1[-3]/a0[2]/v1[-2]/a0[3]/v1[-1] = 0xFF; a0+=4; a0[-4]/v1[-4]=0xFF } while (v1 != D_80256DE0); *(s32*)D_80256DE0=0) made the compiler emit an extra loop-count computation (subu/andi/beqz) and reorder the lui pairs. Target: 28 insns, one loop of 8 sb with v0=0xFF, a1 = end address (lui/addiu of D_80256DE0), final sw zero to D_80256DE0. Next step: write the loop with an explicit end pointer 'char *end = D_80256DE0;' declared before the loop and compare v1 != end, to stop the compiler from folding the bound into a subtraction.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806218.604961,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
  },
  {
   "function": "func_80233CE8",
@@ -36949,14 +36883,6 @@
   "score_after": 450
  },
  {
-  "function": "func_802021EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (stopping for capacity). Saved best 160 (rev c3548b955412ac55173f) is a repair-rule rewrite with undefined symbols in its machine draft; treat it as unverified. Next step: write a clean C from get_assembly (call func_802011D0(D_80252030) first, then a loop storing 0xFF bytes to D_80256DC0/D_80256DD0 up to D_80256DE0, then zero the word at D_80256DE0).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828060.866248,
-  "score_before": 160,
-  "score_after": 160
- },
- {
   "function": "func_80233CE8",
   "text": "Best 315 at rev 6e88ac385f7cdeab2240: i=0; if ((s32)D_80280BEC>0){p=D_80283950; loop: if(p[1]==0){p[1]=1;return i;} i++; p+=0x64; if(i<(s32)D_80280BEC) goto loop;} func_80231C58(i,D_80255214,&D_80280BEC); return -1. Whole body matches except the first two insns: target is lui v0 + lhu %lo(D_80280BEC)(v0); ours computes &D_80280BEC into a2 (lui/addiu) first and loads through (a2), because IDO CSEs the address used at the call. Tried without gain: u16 local n, (u16*)&D_80280BEC casts, *(u16*)&D_80280BEC, pointer local at call, n!=0 test, s16 n, volatile n, and try_local_repairs (hold_global_addr_across_calls etc.). Next step: find a source form where the lhu uses the symbol directly (e.g. load the bound after the address is taken, or a separate helper) and the address is rematerialised at the call.",
   "by": "api-claude-haiku-5-5-20",
@@ -38964,15 +38890,6 @@
   "created_at": 1796834788.788447,
   "score_before": 1521,
   "score_after": 1521
- },
- {
-  "function": "func_802021EC",
-  "text": "Not matched. Target (112 bytes): jal func_802011D0(D_80252030); then a0=D_80256DC0, v1=D_80256DD0, a1=D_80256DE0 end (hoisted); v0=0xFF; do-while loop body: v1+=4; sb a0+1, v1-3, a0+2, v1-2, a0+3, v1-1; a0+=4; sb a0-4; bne v1,a1 loop; delay sb v1-4; then sw $zero to D_80256DE0. Clean C of this shape (char* a0/v1, do/while on v1 != D_80256DE0, and a variant with a hoisted char* end) always makes IDO unroll by 4: it emits subu/andi 0xf/beqz remainder logic and duplicates the loop, scores 5520-5615. Tried: end as hoisted local, extern char vs u8 declarations, reorder. None reduced the unroll. Saved best 160 (rev c3548b955412) is a repair-rule rewrite with undefined symbols, unverified. Next step: find a source shape that stops the unroll, e.g. make the loop counter an int index with pointers computed as base+i, or write the stores through a single u8 array index so IDO does not see a constant trip count; or check whether the loop is in a different optimisation context (IDO -O2 without unrolling for pointer-only bodies).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834845.117013,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
  },
  {
   "function": "func_802E8AB0",
@@ -56593,14 +56510,6 @@
   "score_after": 265
  },
  {
-  "function": "func_802021EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for capacity. No compile on this claim. Previous notes: the clean do/while form makes IDO unroll the 0xFF store loop, so the loop shape is the blocker. Next step: write the loop as one byte-store per iteration with a single char* pointer advancing by 4 and compare the unrolled output against target before adding the trailing sw $zero to D_80256DE0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796993101.711935,
-  "score_before": 160,
-  "score_after": 160
- },
- {
   "function": "func_80302A04",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for capacity. No compile on this claim. Saved best 695 (rev 0fab3fe976964c091996) stands. Next step: from the saved best, keep arg0 out of s0 (spill to 0x18(sp), reload before each jal) so the frame is 0x18 with ra at 0x14, and check that lw of 0x2928 precedes the 0x2924 load.",
   "by": "api-claude-haiku-5-5-20",
@@ -56764,14 +56673,6 @@
   "created_at": 1796994735.601103,
   "score_before": 472,
   "score_after": 472
- },
- {
-  "function": "func_802021EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (no compile on this claim; stopping for capacity). Saved best 160 stands. Next step: write the loop as one byte-store per iteration with a single char* pointer advancing by 4, and compare the unrolled output against the target's do/while with a hoisted end pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796994750.888631,
-  "score_before": 160,
-  "score_after": 160
  },
  {
   "function": "func_8022BBAC",
@@ -57194,15 +57095,6 @@
   "score_after": 496
  },
  {
-  "function": "func_802021EC",
-  "text": "Not matched. Saved best 160 is the reference (use get_candidate base=saved_best); the current revision b9c9c73421e595167f74 scores 300 and is worse. Its remaining diff is loop shape: IDO unrolls the 0xFF byte-store loop (extra addiu a0,0x10 and reordered lui/addiu of gActiveEmitterCount into a2 rather than a1). Target: lui a1 for gActiveEmitterCount, addiu v0=0xff, sb v0 at 1(a0), a0+=4 per iteration, bne v1,a1 back to loop head. Next step: a single store per iteration with one char* pointer advancing by 4 (not unrolled), with the end pointer hoisted into a local typed as the count array address, then compare against the 160 saved candidate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796997678.973342,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
- },
- {
   "function": "func_802A2FF0",
   "text": "Profile probe: this saved C scores 560 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 624 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -57473,14 +57365,6 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
- },
- {
-  "function": "func_802021EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No match; not worked further this session. Saved best 160 (use get_candidate base=saved_best); the current revision b9c9c73421e595167f74 is the messy repair-generated loop (scores 300 or worse). Next step: from saved_best, write the loop as a single char* pointer advancing by 4 with one 0xFF byte store per iteration, and judge the unrolled output against the target's do/while with a hoisted end pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797000868.73757,
-  "score_before": 160,
-  "score_after": 160
  },
  {
   "function": "func_80233CE8",
@@ -57822,14 +57706,6 @@
   "score_before": 170,
   "score_after": 165,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
- },
- {
-  "function": "func_802021EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released at low effort budget without a compile. Saved best 160 (use get_candidate base=saved_best); the current revision b9c9c73421e595167f74 is a messy repair-generated loop scoring 300+. Next step: start from saved_best, write the loop as a char* pointer advancing by 4 with one 0xFF byte store per iteration, then judge once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797004184.512047,
-  "score_before": 160,
-  "score_after": 160
  },
  {
   "function": "func_80233CE8",
@@ -63046,15 +62922,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6fdcce0760d4f5adaac87518d3b3edf9c9b41f411a40e116f1a20710153710cd"
  },
  {
-  "function": "func_802021EC",
-  "text": "Saved best remains 160 (use get_candidate base=saved_best; the current revision b9c9c73 is the messy repair loop). This session, clean pointer loops (char* a0/v1 with 9 byte stores per iteration, do-while on v1 != gActiveEmitterCount, then *(s32*)gActiveEmitterCount = 0) scored 5520 and 5610: IDO unrolls them with an andi $v0,0xf Duff-style prologue (subu/andi/beqz) that the target does not have. Target: after jal func_802011D0(sStrSoundBegin), lui a0/gActiveEmitterIds, lui v1/gVoiceSlotEmitterMap, lui a1/gActiveEmitterCount; the loop body is 10 instructions: addiu v1,4; sb 0xFF at a0+1, v1-3, a0+2, v1-2, a0+3, v1-1; addiu a0,4; sb a0-4; sb v1-4; bne v1,a1. Next step: write the loop so the compiler sees no unroll: e.g. use an s32 index i=0..N with the bytes computed as a0+i*4 and v1+i*4, or keep the saved 160 form and only fix the register order (target loads a0 with gActiveEmitterIds first, then v1, then a1).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028999.946211,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
- },
- {
   "function": "func_80233CE8",
   "text": "Rechecked the handoff C (rev 51232c712cc53d3fd3af, score 315): only diff is the address CSE at entry: ours emits lui a2,%hi(gSprtCount); addiu a2,a2,%lo; lhu v0,(a2), target emits lui v0,%hi; lhu v0,%lo(gSprtCount)(v0) and later reuses v0 as loop bound. Tried (all equal or worse): passing `(u16 *)((s8 *)&gSprtCount)` to the call (315), `(s32)gSprtCount != 0` (515), an extra `i = i;` (315), a local `u16 *cnt = &gSprtCount;` (315). Note the saved_best view shows another revision (a5b75934, m2c draft) with a different score; use rev 51232c712cc53d3fd3af. Next step: avoid the shared &gSprtCount expression entirely: make the call's address come from a separate extern declaration (e.g. `extern u16 gSprtCountAddr_unused;` is not allowed), or move the `&gSprtCount` call after an intervening call so IDO can't CSE the addiu into the entry lhu.",
   "by": "api-claude-haiku-5-5-20",
@@ -65165,14 +65032,6 @@
   "score_after": 290
  },
  {
-  "function": "func_802021EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending the session for budget. Saved best 160 (use get_candidate base=saved_best); the current revision is a messy repair-generated loop. Untested next step: from saved_best, write the 9-byte-per-iteration store loop as a plain char* pointer loop with one constant 0xFF byte store per iteration, and check whether IDO's unroll prologue (andi $v0,0xf, subu, beqz) appears; the earlier clean loops (scores 5520/5610) got that unroll prologue, which the target does not have.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034896.586438,
-  "score_before": 160,
-  "score_after": 160
- },
- {
   "function": "func_80233CE8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached); no compile on this claim. Saved best 315 (rev e16ccdccd55e1438dfb5) stands; the only known diff is IDO CSEing &gSprtCount into a2 at entry instead of the target's lui v0 / lhu %lo(gSprtCount)(v0) with v0 reused as the loop bound. Next step: from the saved best, try reading gSprtCount into a local u16 once at entry and using that local for both the test and the loop bound.",
   "by": "api-claude-haiku-5-5-20",
@@ -65521,15 +65380,6 @@
   "created_at": 1797035844.47299,
   "score_before": 290,
   "score_after": 290
- },
- {
-  "function": "func_802021EC",
-  "text": "Target loop body has 8 sb per iteration (not 9): a0 +1,+2,+3, a0+=4 then a0[-4]; v1 +=4 first then v1[-3],[-2],[-1],[-4]; bne v1,a1 with a1=&gActiveEmitterCount loaded fresh; no entry guard. Clean do-while pointer loops (char* a0/v1, v1 != (char*)gActiveEmitterCount, then *(s32*)gActiveEmitterCount=0) score 5520 every time: IDO adds a Duff/guard prologue (subu/beqz/addu computing trip count) that the target lacks. Variants tried: v1 = v1+4, cast on end, separate end local (undefined-name compile error), a0 = a0+4 form. All 5520. Next step: find a loop form that IDO does not unroll/guard (e.g., index-based u8 loop, or loop body written with a0 advanced before the stores), or accept as hard; saved_best 160 is a messy repair loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035949.0164428,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
  },
  {
   "function": "func_80233CE8",
@@ -69483,15 +69333,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
  },
  {
-  "function": "func_802021EC",
-  "text": "Not matched. Saved best 160 (rev b9c9c73421e595167f74) remains. Clean char* do-while (v1 += 4 first, a0[1..3], a0 += 4, a0[-4], v1[-4] stores; loop end compare with gActiveEmitterCount via pointer or (s32) cast) scores 5520-5770: IDO inserts a trip-count guard (subu/andi 0xf/beqz, addu) and reloads the arrays, which the target lacks. Target has no guard: lui/addiu of gActiveEmitterIds, gVoiceSlotEmitterMap, gActiveEmitterCount all in the prologue, loop directly after. Next step: the guard suggests IDO sees a pointer-difference loop; try writing the loop with an explicit index `s32 i` and a0/v1 derived as gActiveEmitterIds + i, or make the end pointer a local set before the stores (the target loads gActiveEmitterCount address into a1 before the loop, so a1 should be a `s8 *end = (s8 *)gActiveEmitterCount;` local declared before the a0/v1 assignments).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075172.169452,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
- },
- {
   "function": "func_80233CE8",
   "text": "Saved best 215/315 (not reverified here) stands; my attempt went to 615. Using a local n = gSprtCount for the bound gives the target's lhu into v0 and blez v0, but IDO then hoists &gSprtCount (lui a2 / addiu a2 / lhu (a2)) to entry, and the loop back-edge comes out as bne rather than the target's slt+bnez (tried `var_a0 < n` and `n > var_a0`: same). Next step: keep the saved 315 shape (its loop already matches) and only change how the final call's &gSprtCount is formed (e.g. pass (u16 *)((s8 *)&gSprtCount) or a separate extern pointer) so IDO does not CSE the lui a2 to entry; the target loads lui v0 and lhu %lo(gSprtCount)(v0) at entry.",
   "by": "api-claude-haiku-5-5-20",
@@ -73348,14 +73189,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
  },
  {
-  "function": "func_802021EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing to leave the claim clean. Saved best 160 (rev b9c9c73421e595167f74) stands. Next step: the handoff's clean do-while loops are rejected by IDO with a trip-count guard; try a loop whose exit compares a pointer loaded fresh from gActiveEmitterCount inside the body, or a single for-loop with index and explicit pointer arithmetic, and check that no guard is emitted.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082881.679734,
-  "score_before": 160,
-  "score_after": 160
- },
- {
   "function": "func_80208650",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best 485 at rev 374cc4c30576da7109c6 (the 500-scored structure at dcfd0057835c0d9d7606 is the better base). Six try_local_repairs families on 374cc4: all 485 or 500 (merge/declaration/split variants), no improvement. Mismatch is register allocation: target loads the first word into $v1 and keeps the 0xFF000000 mask in $t0 with 0xB8 in $t1; ours loads into $a2. Next step: start from dcfd0057835c0d9d7606 (score 500) and try declaring the loaded word first with a separate u32 for the arg1 advance, to pull the first load into $v1.",
   "by": "api-claude-haiku-5-5-20",
@@ -73684,14 +73517,6 @@
   "score_before": 1500,
   "score_after": 1500,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4dd44cfac6c610cf4944e08f35855b38873a2ce6ff82f368872cfa938eb84f4"
- },
- {
-  "function": "func_802021EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget nearly used). Saved best 160 stands. Next step: follow the prior handoff; avoid the clean do-while (IDO adds a trip-count guard and reloads arrays); try a single for-loop with a char* index and compare against gActiveEmitterCount fetched once before the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083891.7336771,
-  "score_before": 160,
-  "score_after": 160
  },
  {
   "function": "func_80208650",
@@ -102754,5 +102579,225 @@
   "score_before": 152,
   "score_after": 152,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
+ },
+ {
+  "function": "func_802021EC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4072 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 6410 under its own settings (the saved C: 160); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473547.051172,
+  "score_before": 160,
+  "score_after": 4072
+ },
+ {
+  "function": "func_802021EC",
+  "text": "Not matched. Target: call func_802011D0(D_80252030); then a0=&D_80256DC0, v1=&D_80256DD0, a1=&D_80256DE0 (all three lui/addiu pairs before the loop), loop body v=0xFF stores: sb a0+1, v1-3 (after v1+=4), a0+2, v1-2, a0+3, v1-1, a0+=4, a0-4, v1-4; loop `bne v1,a1`; then sw zero to D_80256DE0. Tried (all worse than saved 160): do-while with u8* pointers and v1+=4 at top (5520); same with explicit end pointer (5610); while-loop with v1[1..4] stores (6115); s32/integer pointer version (5705). In every do-while variant IDO inserts a pointer-difference trick (subu (end-v1), andi 0xf, beqz, move) that the target does not have, so the loop shape is different from a plain pointer loop. Next step: try a loop whose induction variable is an integer index (i += 4 with a0/v1 computed as base+i) or a goto-based loop like the saved 160 candidate, and check that the target's 3 pre-loop address loads are emitted in order DC0, DD0, DE0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796612119.1067069,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
+ },
+ {
+  "function": "func_802021EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. No compile on this claim. Saved best (160) is the starting point. Next step: from the saved C, keep the loop shape described in the handoff (func_802011D0(D_80252030) call, then a0=&D_80256DC0, v1=&D_80256DD0, a1=&D_80256DE0 computed before the loop, four-byte store group per iteration, loop while v1 != a1, then sw zero to D_80256DE0) and judge only the loop-body store order with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688112.258188,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_802021EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending at low effort to avoid leaving a held claim. Saved best 160 (candidate c3548b955412ac55173f). Target: call func_802011D0(D_80252030); then a0=&D_80256DC0, v1=&D_80256DD0, a1=&D_80256DE0 computed before the loop; loop stores 0xFF with sb/sb pairs at a0+1..3 and v1-3..-1, then a0+=4, v1+=4 with sb at a0-4 and v1-4; loop bne v1,a1; then sw zero to D_80256DE0. Next step: compile the saved C as-is and check the loop-induction order (v1 increment placement) with compile_patch; the current saved C has a 'repair' artifact block (if (0) {}) that should be removed first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697509.393457,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_802021EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Inherited best 160 (rev c3548b955412ac55173f). Next step: rebuild from the target loop: call func_802011D0(D_80252030) first, then a loop storing 0xFF bytes at a0+1..3 and v1-3..-1 with a0+=4, v1+=4, ending when a0 reaches D_80256DE0; compare with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765936.3422139,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_802021EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (ran out of working budget). Inherited best 160 on c3548b955412ac55173f was not re-verified. Next step: compile the target loop sketch from the previous handoff (func_802011D0(D_80252030) first, then the sb-pair loop) with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796779462.77119,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_802021EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; inherited best 160 (rev c3548b955412ac55173f) is not re-verified. The saved C is a messy repair-rule rewrite with undefined symbols (D_80256DD0, D_80256DC0, D_80256DE0 declared but the machine draft errored on them). Next step: write a clean C from get_assembly: call func_802011D0(D_80252030) first, then a loop storing 0xFF bytes at a0+1..3 and v1-3..-1 with a0+=4, v1+=4, ending when a0 reaches D_80256DE0; compile_and_diff it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805291.530546,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_802021EC",
+  "text": "Clean rewrite judged at 5520 (worse than saved 160); saved best 160 stays. The rewrite (func_802011D0(D_80252030); a0=D_80256DC0 char*; v1=D_80256DD0 char*; do { v1+=4; a0[1]/v1[-3]/a0[2]/v1[-2]/a0[3]/v1[-1] = 0xFF; a0+=4; a0[-4]/v1[-4]=0xFF } while (v1 != D_80256DE0); *(s32*)D_80256DE0=0) made the compiler emit an extra loop-count computation (subu/andi/beqz) and reorder the lui pairs. Target: 28 insns, one loop of 8 sb with v0=0xFF, a1 = end address (lui/addiu of D_80256DE0), final sw zero to D_80256DE0. Next step: write the loop with an explicit end pointer 'char *end = D_80256DE0;' declared before the loop and compare v1 != end, to stop the compiler from folding the bound into a subtraction.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806218.604961,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
+ },
+ {
+  "function": "func_802021EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (stopping for capacity). Saved best 160 (rev c3548b955412ac55173f) is a repair-rule rewrite with undefined symbols in its machine draft; treat it as unverified. Next step: write a clean C from get_assembly (call func_802011D0(D_80252030) first, then a loop storing 0xFF bytes to D_80256DC0/D_80256DD0 up to D_80256DE0, then zero the word at D_80256DE0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828060.866248,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_802021EC",
+  "text": "Not matched. Target (112 bytes): jal func_802011D0(D_80252030); then a0=D_80256DC0, v1=D_80256DD0, a1=D_80256DE0 end (hoisted); v0=0xFF; do-while loop body: v1+=4; sb a0+1, v1-3, a0+2, v1-2, a0+3, v1-1; a0+=4; sb a0-4; bne v1,a1 loop; delay sb v1-4; then sw $zero to D_80256DE0. Clean C of this shape (char* a0/v1, do/while on v1 != D_80256DE0, and a variant with a hoisted char* end) always makes IDO unroll by 4: it emits subu/andi 0xf/beqz remainder logic and duplicates the loop, scores 5520-5615. Tried: end as hoisted local, extern char vs u8 declarations, reorder. None reduced the unroll. Saved best 160 (rev c3548b955412) is a repair-rule rewrite with undefined symbols, unverified. Next step: find a source shape that stops the unroll, e.g. make the loop counter an int index with pointers computed as base+i, or write the stores through a single u8 array index so IDO does not see a constant trip count; or check whether the loop is in a different optimisation context (IDO -O2 without unrolling for pointer-only bodies).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834845.117013,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
+ },
+ {
+  "function": "func_802021EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for capacity. No compile on this claim. Previous notes: the clean do/while form makes IDO unroll the 0xFF store loop, so the loop shape is the blocker. Next step: write the loop as one byte-store per iteration with a single char* pointer advancing by 4 and compare the unrolled output against target before adding the trailing sw $zero to D_80256DE0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796993101.711935,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_802021EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (no compile on this claim; stopping for capacity). Saved best 160 stands. Next step: write the loop as one byte-store per iteration with a single char* pointer advancing by 4, and compare the unrolled output against the target's do/while with a hoisted end pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796994750.888631,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_802021EC",
+  "text": "Not matched. Saved best 160 is the reference (use get_candidate base=saved_best); the current revision b9c9c73421e595167f74 scores 300 and is worse. Its remaining diff is loop shape: IDO unrolls the 0xFF byte-store loop (extra addiu a0,0x10 and reordered lui/addiu of gActiveEmitterCount into a2 rather than a1). Target: lui a1 for gActiveEmitterCount, addiu v0=0xff, sb v0 at 1(a0), a0+=4 per iteration, bne v1,a1 back to loop head. Next step: a single store per iteration with one char* pointer advancing by 4 (not unrolled), with the end pointer hoisted into a local typed as the count array address, then compare against the 160 saved candidate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796997678.973342,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
+ },
+ {
+  "function": "func_802021EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match; not worked further this session. Saved best 160 (use get_candidate base=saved_best); the current revision b9c9c73421e595167f74 is the messy repair-generated loop (scores 300 or worse). Next step: from saved_best, write the loop as a single char* pointer advancing by 4 with one 0xFF byte store per iteration, and judge the unrolled output against the target's do/while with a hoisted end pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797000868.73757,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_802021EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released at low effort budget without a compile. Saved best 160 (use get_candidate base=saved_best); the current revision b9c9c73421e595167f74 is a messy repair-generated loop scoring 300+. Next step: start from saved_best, write the loop as a char* pointer advancing by 4 with one 0xFF byte store per iteration, then judge once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797004184.512047,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_802021EC",
+  "text": "Saved best remains 160 (use get_candidate base=saved_best; the current revision b9c9c73 is the messy repair loop). This session, clean pointer loops (char* a0/v1 with 9 byte stores per iteration, do-while on v1 != gActiveEmitterCount, then *(s32*)gActiveEmitterCount = 0) scored 5520 and 5610: IDO unrolls them with an andi $v0,0xf Duff-style prologue (subu/andi/beqz) that the target does not have. Target: after jal func_802011D0(sStrSoundBegin), lui a0/gActiveEmitterIds, lui v1/gVoiceSlotEmitterMap, lui a1/gActiveEmitterCount; the loop body is 10 instructions: addiu v1,4; sb 0xFF at a0+1, v1-3, a0+2, v1-2, a0+3, v1-1; addiu a0,4; sb a0-4; sb v1-4; bne v1,a1. Next step: write the loop so the compiler sees no unroll: e.g. use an s32 index i=0..N with the bytes computed as a0+i*4 and v1+i*4, or keep the saved 160 form and only fix the register order (target loads a0 with gActiveEmitterIds first, then v1, then a1).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028999.946211,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
+ },
+ {
+  "function": "func_802021EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending the session for budget. Saved best 160 (use get_candidate base=saved_best); the current revision is a messy repair-generated loop. Untested next step: from saved_best, write the 9-byte-per-iteration store loop as a plain char* pointer loop with one constant 0xFF byte store per iteration, and check whether IDO's unroll prologue (andi $v0,0xf, subu, beqz) appears; the earlier clean loops (scores 5520/5610) got that unroll prologue, which the target does not have.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034896.586438,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_802021EC",
+  "text": "Target loop body has 8 sb per iteration (not 9): a0 +1,+2,+3, a0+=4 then a0[-4]; v1 +=4 first then v1[-3],[-2],[-1],[-4]; bne v1,a1 with a1=&gActiveEmitterCount loaded fresh; no entry guard. Clean do-while pointer loops (char* a0/v1, v1 != (char*)gActiveEmitterCount, then *(s32*)gActiveEmitterCount=0) score 5520 every time: IDO adds a Duff/guard prologue (subu/beqz/addu computing trip count) that the target lacks. Variants tried: v1 = v1+4, cast on end, separate end local (undefined-name compile error), a0 = a0+4 form. All 5520. Next step: find a loop form that IDO does not unroll/guard (e.g., index-based u8 loop, or loop body written with a0 advanced before the stores), or accept as hard; saved_best 160 is a messy repair loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035949.0164428,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
+ },
+ {
+  "function": "func_802021EC",
+  "text": "Not matched. Saved best 160 (rev b9c9c73421e595167f74) remains. Clean char* do-while (v1 += 4 first, a0[1..3], a0 += 4, a0[-4], v1[-4] stores; loop end compare with gActiveEmitterCount via pointer or (s32) cast) scores 5520-5770: IDO inserts a trip-count guard (subu/andi 0xf/beqz, addu) and reloads the arrays, which the target lacks. Target has no guard: lui/addiu of gActiveEmitterIds, gVoiceSlotEmitterMap, gActiveEmitterCount all in the prologue, loop directly after. Next step: the guard suggests IDO sees a pointer-difference loop; try writing the loop with an explicit index `s32 i` and a0/v1 derived as gActiveEmitterIds + i, or make the end pointer a local set before the stores (the target loads gActiveEmitterCount address into a1 before the loop, so a1 should be a `s8 *end = (s8 *)gActiveEmitterCount;` local declared before the a0/v1 assignments).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075172.169452,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
+ },
+ {
+  "function": "func_802021EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing to leave the claim clean. Saved best 160 (rev b9c9c73421e595167f74) stands. Next step: the handoff's clean do-while loops are rejected by IDO with a trip-count guard; try a loop whose exit compares a pointer loaded fresh from gActiveEmitterCount inside the body, or a single for-loop with index and explicit pointer arithmetic, and check that no guard is emitted.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082881.679734,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_802021EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget nearly used). Saved best 160 stands. Next step: follow the prior handoff; avoid the clean do-while (IDO adds a trip-count guard and reloads arrays); try a single for-loop with a char* index and compare against gActiveEmitterCount fetched once before the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083891.7336771,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_802021EC",
+  "text": "No match; saved best stays 160. Tried pointer-walk form (a = gActiveEmitterIds, v = gVoiceSlotEmitterMap, v += 4 first, six sb then a += 4, do/while v != &gActiveEmitterCount, count = 0): 5520-5610. IDO rewrites the loop bound as (count_addr - map) & 0xf with extra lui/addiu, so the target's bne v1,a1 is lost. Target's loop body is exactly that unrolled-by-4 shape; the bound must be a direct &gActiveEmitterCount compare with no derived index. Next step: write it with an explicit s32 index of 0..15 stride 4 and compare against the symbol address, or use the saved best's shape (int __repair_constant=0xFF) and fix only the lui ordering.",
+  "by": "claude-haiku-60",
+  "created_at": 1797188746.909243,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
+ },
+ {
+  "function": "func_802021EC",
+  "text": "Two plain pointer-loop rewrites (u8 *a0/v1 with v1 += 4 and a do/while on v1 != &gActiveEmitterCount) scored 5520 and 5610. IDO computes subu/andi from the pointer difference and loads the three globals in a different order (target: lui a0=IDs, lui v1=Map, lui a1=count). The saved 160 draft is closer. Target shape: call func_802011D0(sStrSoundBegin), then a 4-iteration loop storing 0xFF to IDs[1..3,4] and Map[-3..0] with a0 += 4 and v1 += 4 before the stores, then gActiveEmitterCount = 0. Next step: write the loop as an explicit index with a1 = &gActiveEmitterCount hoisted before the call, or try a for loop with s32 i and the 0xFF stores in target order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797196044.805422,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
+ },
+ {
+  "function": "func_802021EC",
+  "text": "One clean do/while rewrite (u8 *a0/v1, v1 += 4 first, six stores, a0 += 4 then a0[-4], v1[-4] in the loop tail, bound v1 != gActiveEmitterCount, count=0 after) scored 5570. IDO turns the pointer comparison into subu/andi 0xf over the two globals and reorders all lui/addiu loads, so the target's bne v1,a1 disappears. Next step: the bound must compare against the address without a pointer difference; try an integer loop counter (s32 i) or comparing with an extern char pointer declared as a separate symbol, and keep the saved 160 revision as the base.",
+  "by": "claude-haiku-61",
+  "created_at": 1797339587.350512,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
+ },
+ {
+  "function": "func_802021EC",
+  "text": "Tried plain pointer loops this session, all far worse than saved 160 (5520 to 5620). Variants: u8* a0/v1 with v1+=4 first, stores v1[-3]/a0[1..3], a0+=4 then a0[-4], v1[-4] last, bound v1 != &gActiveEmitterCount (as u8* with cast, as s32 cast, or via a separate end pointer). All produce a 71-insn body where the compiler swaps a0/v1 roles in the stores (sb 1($v1) instead of sb 1($a0)) and adds a subu/andi 0xf pointer-difference computation; the target is a clean 28-insn loop with lui a0=IDs, lui v1=Map, lui a1=&count after the jal. Next step: the target's register roles look like IDs is a0 and Map is v1, so try declaring the loop as two separate typed pointer locals loaded only after the call (not before) and avoid any comparison between the two global base addresses; or search_repair_examples for pointer-difference suppression.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368535.32378,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
+ },
+ {
+  "function": "func_802021EC",
+  "text": "Three shapes tried, none better than 5520: (a) do/while with u8* a0/v1, bound `v1 != (u8*)&gActiveEmitterCount` -> 5520; (b) bound hoisted to local u8* a1 -> 5610; (c) bound as s32* end, compared as (s32*)v1 -> 5610, no change. IDO turns the pointer compare into subu/andi 0xf over the two globals and reorders the lui/addiu loads, so the target's pre-loop a1=&gActiveEmitterCount and `bne v1,a1` never appear. Saved best 160 (different source) remains. Next step: try an integer loop index (for i with ids[i*4+k], map[i*4+k] byte stores) so the bound is a plain int compare, or check whether a struct/array of 4-byte entries with byte fields explains the stride-4 stores.",
+  "by": "claude-haiku-61",
+  "created_at": 1797414961.774312,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ed8961bd13bd84dac3b8bece33cdf4b68531bd48969aad275aad14630b7c848d"
  }
 ]
