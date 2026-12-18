@@ -7879,15 +7879,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444d58c07f9d044bfc41e8e0ada0e00a6b862098727af7ef143f99571893af79"
  },
  {
-  "function": "func_8029DBB0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 26; 32 differing rows (26 register, 4 reordered, 2 inserted; advisory).\nTarget: mtc1 $zero, $f8\nCandidate: mtc1 $zero, $f16\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = bc1fl .L138\nr T: mtc1 $zero, $f8 | C: mtc1 $zero, $f16\n  = mtc1 $zero, $f6\n  = lui $at, 0x3f80\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 225 at revision 2cd8892b66f120fdf648. Fixed so far: frame 0x88 via `f32 sp40[12]` (matrix, 0x38 base), `f32 sp70[6]`->sp70[4] + `f32 padC[2]` declared before `f32 sp28`; call func_802D0154(&sp40, 0.0f, 0x7A) (unset_f0 was wrong). Remaining: (1) target's arg1 to func_802D0154 is the return value of func_8031823C (float in $fv0, `mfc1 $a1,$fv0` after the jal), so prototype should be `f32 func_8031823C(void*)` and pass that value; a combined patch attempt gave 550 (not yet isolated, indent-sensitive). (2) 1.0f constant lands in $f12 vs target $f14 (var_fa0 regalloc). Next step: isolate the func_8031823C return-value assignment with correct indentation (4 spaces in the body).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796643230.9427042,
-  "score_before": 738,
-  "score_after": 225,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
- },
- {
   "function": "func_802B1DE8",
   "text": "Rewrote with plain casts (m2c macros don't compile in this harness; externs/prototypes must be in source). Best 1057 at c2258e6b493c746ce0d4 (1059 without the pad). Remaining: (1) frame 0x38 vs target 0x30 \u2014 target sp24 at 0x24, ra 0x1C, s0 0x18; our sp24 at 0x20; adding a pad local moved frame to 0x40, so no simple local-size fix found. (2) IDO folds temp_a2+0xD8 into 0x27C($s0), so the first pointer load uses $v1 and not target's `lw $v0,0xD8($a2)`; casting the base did not change it. (3) `move $a1,$zero` vs target `addiu $a1,$zero,0` (opcode-only). Next step: try expressing the first call's pointer via a separate struct-pointer variable typed differently, or try the first-call-load CSE trick (declare second pointer first) in compile_patch.",
   "by": "api-claude-haiku-5-5-20",
@@ -17388,15 +17379,6 @@
   "score_after": 380
  },
  {
-  "function": "func_8029DBB0",
-  "text": "Not matched. Best valid candidate rev 9419a445470d623aa3f8 (score 1025): the whole stack frame now matches (frame 0x88, sp80 at 0x80, arrays sp70/sp40 at 0x70/0x40, sp3C/38/34 at 0x3C/38/34, sp28 at 0x28). Layout that worked: locals declared in this order: s32 pad0; void *sp80; f32 sp70[4]; f32 sp40[12]; f32 sp3C; f32 sp38; f32 sp34; s32 pad1[2]; f32 sp28; f32 padC[1]; f32 fv; f32 var; (declaration order = address order, top first). Remaining diffs: (1) register: target puts 1.0f constant in $f14 (mtc1 $at,$f14), ours $f12; the var/sp28 chain is then shifted accordingly. (2) The 0.0f arguments: target passes 0.0f to func_802D0154 and func_8022A0D0 via `mtc1 $zero,$fv0` then `mfc1 $a1,$fv0` (float zero in an f-reg, moved to integer arg reg), ours emits `addiu $a1,$zero,0`. Tried: replacing 0.0f arg with the sp28 variable (wrong semantics, diagnostic only). Next step: find a C form that makes IDO load 0.0f into an f-reg before mfc1 for the a1/a3 args of func_8022A0D0 (maybe callee prototypes as s32 with float bit-pattern args, since -15.0f is passed as lui 0xC1700000 integer, suggesting callees take s32 params for those slots).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693845.026015,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
- },
- {
   "function": "func_802B1DE8",
   "text": "Not matched. Current rev cb000d0b4ea2bee421fc (pad local removed) scores 354; saved best 352 (historical). Frame is the main issue: ours 0x48, target 0x30 (sp24 at 0x24 in target, 0x20 in ours; ra 0x1C, s0 0x18). Also register diffs: target uses v0 for the 0x1A0 pointer and 0x447A lui goes to $at (ours uses a0). Candidate C's casts produce warnings 709 (incompatible function-pointer types); fixing those to plain void(*)(s32,...) typed calls may change allocation. Next step: rewrite the five indirect calls with typed function pointers (e.g. (*(void (**)(s32,s32))(...)) variants) and reduce locals so the frame is 0x30; the frame jump from 0x30 to 0x48 likely comes from the extra t_N locals being spilled.",
   "by": "api-claude-haiku-5-5-20",
@@ -23887,14 +23869,6 @@
   "created_at": 1796785407.87227,
   "score_before": 380,
   "score_after": 380
- },
- {
-  "function": "func_8029DBB0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget low). Start from the saved best (score 200 per prior handoff, rev 9419a445470d623aa3f8 or later), whose frame layout already matches. Remaining known diff: float register allocation (mtc1 $zero goes to $f8 in target, $f16 in candidate) and instruction order. Next step: compile saved best, then try reordering the sp70[] and sp3C/sp38/sp34 stores and the zero-init of sp28 to fix the mtc1 register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796785462.7732968,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802B1DE8",
@@ -31301,14 +31275,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444d58c07f9d044bfc41e8e0ada0e00a6b862098727af7ef143f99571893af79"
  },
  {
-  "function": "func_8029DBB0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of low-effort session. Not compiled by me. Start from saved best (score 200-225; rev 9419a445470d623aa3f8 has the matching frame layout per prior handoff). Remaining known diff is float register allocation. Next step: from the saved best, compile once and address the float-register mismatch with compile_variants on the sp28/var_fa0 temporaries.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812029.934936,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802B1DE8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of low-effort session; no compile by me. Start from saved best (about 352-354, rev cb000d0b4ea2bee421fc). Known issues from prior handoffs: frame 0x48 vs target 0x30 (sp24 should be at 0x24, ra 0x1C, s0 0x18); the 0x447A0000 argument must be an integer bit move (lui $at + mtc1), not a float literal; func_803096D8 with a f32 first param scores worse. Next step: from the saved best, shrink the frame by removing the pad/t_N locals and retesting the arg layout before touching the float argument.",
   "by": "api-claude-haiku-5-5-20",
@@ -35282,14 +35248,6 @@
   "score_after": 380
  },
  {
-  "function": "func_8029DBB0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget ending). Best stays 200 (per prior notes; rev 9419a445470d623aa3f8 scored 1025 with the matching frame layout). Next step: from the saved best, compile once and address the float-register mismatch with compile_variants on the sp28/var_fa0 declarations.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796823947.827042,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802B1DE8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget ending). Start from saved best (about 352-354, rev cb000d0b4ea2bee421fc). Next step: fix frame 0x48 vs target 0x30 (sp24 at 0x24, ra 0x1C, s0 0x18); write 0x447A0000 as an integer bit move (lui $at + mtc1), not a float literal.",
   "by": "api-claude-haiku-5-5-20",
@@ -38954,15 +38912,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444d58c07f9d044bfc41e8e0ada0e00a6b862098727af7ef143f99571893af79"
  },
  {
-  "function": "func_8029DBB0",
-  "text": "Saved best 200 (rev fa428cc93e09bc23672e) still the best. Found: the target's 2nd arg to func_802D0154 is the bit pattern of temp_fv0 (f32 from func_802D2618, still in $fv0 after func_8031823C), passed in $a1 via mfc1, not 0.0f. Writing *(s32*)&temp_fv0 gives 400 but forces a store/reload (swc1 0x24(sp)/lw) and a nop mismatch. Variant with var_fa0 folded (1.0f - ...) scored 225. Next step: find a way to pass the f32 bits as an integer register without a stack round-trip (e.g. a prototype declaring the 2nd arg as s32 and passing temp_fv0 bit-cast via a union-free helper, or a local s32 defined after the call to func_8031823C), and check the 0.0f=func_802D0154 callee prototype.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796837579.459769,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
- },
- {
   "function": "func_802B1DE8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). No compile by me. Next step: from saved best (rev cb000d0b4ea2bee421fc, ~352), fix the frame 0x48 vs target 0x30 (sp24 at 0x24, ra 0x1C, s0 0x18), and write the 0x447A0000 argument as an integer bit move (lui $at + mtc1) rather than a float literal.",
   "by": "api-claude-haiku-5-5-20",
@@ -40570,14 +40519,6 @@
   "score_before": 380,
   "score_after": 380,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444d58c07f9d044bfc41e8e0ada0e00a6b862098727af7ef143f99571893af79"
- },
- {
-  "function": "func_8029DBB0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (low effort budget). Saved best 200 at rev fa428cc93e09bc23672e stays. Handoff from prior notes: target passes the bit pattern of temp_fv0 (f32 from func_802D2618) in $a1 via mfc1, not 0.0f; writing *(s32*)&temp_fv0 gives 400 but adds a store/reload. Next step: from the saved best, compile once and address the float-register mismatch with compile_variants on the sp28/var_fa0 declarations.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796841527.6080372,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802B1DE8",
@@ -44992,14 +44933,6 @@
   "created_at": 1796852934.412624,
   "score_before": 380,
   "score_after": 380
- },
- {
-  "function": "func_8029DBB0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached). Saved best 200 (rev fa428cc93e09bc23672e) stays the start. Next step: from the saved best, pass the bit pattern of temp_fv0 to func_802D0154 as its second argument (mfc1 path) without an extra store/reload; the variant writing *(s32*)&temp_fv0 gave 400 because it forces a stack round trip.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796852938.897387,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802B1DE8",
@@ -68514,14 +68447,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444d58c07f9d044bfc41e8e0ada0e00a6b862098727af7ef143f99571893af79"
  },
  {
-  "function": "func_8029DBB0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 200 (rev fa428cc93e09bc23672e) stays. No compile done this session (session budget reached). Target passes the bit pattern of temp_fv0 (f32 from func_802D2618) as the second arg of func_802D0154 via mfc1, not 0.0f. Writing *(s32*)&temp_fv0 gave 400 (extra store/reload). Next step: from saved best, pass the f32 temp directly as the second argument (or via the M2C_BITS-style reinterpret without a stack round trip) and compile once to see the register/stack diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077060.008887,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802B1DE8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget reached); no compile done. Saved best stays 200 (rev cb000d0b4ea2bee421fc), not the current draft (945d2819..., scored 1057 in trials). Carry-over from prior notes: the first mismatch is the frame size (candidate -0x48, target -0x30; ra at 0x1C, s0 at 0x18, sp24 at 0x24). Remove the nested do{}while(0) wrappers and the pad local from the draft, and load 0x447A0000 via lui/mtc1 as the handoff says. Next step: compile the saved best with those changes once.",
   "by": "api-claude-haiku-5-5-20",
@@ -73026,15 +72951,6 @@
   "score_after": 661
  },
  {
-  "function": "func_8029DBB0",
-  "text": "Not matched; saved best 200 (rev fa428cc93e09bc23672e) stays. Tried: (1) prototype `s32 func_802D0154(f32 *, f32, s32)`, same body: 1000. The 0.0f args became `addiu $a1,$zero,0` where target has `mfc1 $a1,$f0`; IDO folds float 0.0 to an integer zero when the param is f32 in an int slot. (2) Full rewrite without padC/unset_f0 locals: 1018, stack offsets shift by 4, worse. Target keeps 0.0f live in $f0 across the func_8031823C call (mtc1 $zero,$f0 near end; mfc1 $a1,$f0 at the calls to func_802D0154 and func_8022A0D0). Not reproduced. Next step: find a C form that keeps a float zero live in an FP register across func_8031823C while keeping the saved-best stack layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087286.064302,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
- },
- {
   "function": "func_802A1CA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; claimed at the end of the session budget, no compile. The inherited candidate (rev 281985adff15, score 650) is full of repair scaffolding (__repair_home2, __repair_phase_sp30, goto labels) and does not compile cleanly against the header; a sibling func_802A1A30 has the same loop shape. Next step: start from a clean rewrite of the loop (found/idx scan over arg0[] with byte test at +0x1891, else-branch call func_802A4D64(&arg0[i])), keep arg2/arg3/arg4 as plain params, and check the frame size (target 0x38, sw a2/a3 to the caller area) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -73479,14 +73395,6 @@
   "created_at": 1797088186.912205,
   "score_before": 1387,
   "score_after": 1387
- },
- {
-  "function": "func_8029DBB0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (no compile; effort kept low). Start from saved best fa428cc93e09bc23672e (score 200). Per earlier handoffs: a prototype with f32 in the int slot folds 0.0f to `addiu $a1,$zero,0` where target has `mfc1 $a1,$f0`, and passing *(s32*)&temp_fv0 gave 400. Next step: from the saved best, keep 0.0f live in $f0 by passing it through a local f32 declared before the call to func_802D0154, and compare the mfc1 row.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088191.845661,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_80203930",
@@ -103547,5 +103455,150 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 26; 32 differing rows (26 register, 4 reordered, 2 inserted; advisory).\nTarget: mtc1 $zero, $f8\nCandidate: mtc1 $zero, $f16\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = bc1fl .L138\nr T: mtc1 $zero, $f8 | C: mtc1 $zero, $f16\n  = mtc1 $zero, $f6\n  = lui $at, 0x3f80\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 225 at revision 2cd8892b66f120fdf648. Fixed so far: frame 0x88 via `f32 sp40[12]` (matrix, 0x38 base), `f32 sp70[6]`->sp70[4] + `f32 padC[2]` declared before `f32 sp28`; call func_802D0154(&sp40, 0.0f, 0x7A) (unset_f0 was wrong). Remaining: (1) target's arg1 to func_802D0154 is the return value of func_8031823C (float in $fv0, `mfc1 $a1,$fv0` after the jal), so prototype should be `f32 func_8031823C(void*)` and pass that value; a combined patch attempt gave 550 (not yet isolated, indent-sensitive). (2) 1.0f constant lands in $f12 vs target $f14 (var_fa0 regalloc). Next step: isolate the func_8031823C return-value assignment with correct indentation (4 spaces in the body).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796643230.9427042,
+  "score_before": 738,
+  "score_after": 225,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "Not matched. Best valid candidate rev 9419a445470d623aa3f8 (score 1025): the whole stack frame now matches (frame 0x88, sp80 at 0x80, arrays sp70/sp40 at 0x70/0x40, sp3C/38/34 at 0x3C/38/34, sp28 at 0x28). Layout that worked: locals declared in this order: s32 pad0; void *sp80; f32 sp70[4]; f32 sp40[12]; f32 sp3C; f32 sp38; f32 sp34; s32 pad1[2]; f32 sp28; f32 padC[1]; f32 fv; f32 var; (declaration order = address order, top first). Remaining diffs: (1) register: target puts 1.0f constant in $f14 (mtc1 $at,$f14), ours $f12; the var/sp28 chain is then shifted accordingly. (2) The 0.0f arguments: target passes 0.0f to func_802D0154 and func_8022A0D0 via `mtc1 $zero,$fv0` then `mfc1 $a1,$fv0` (float zero in an f-reg, moved to integer arg reg), ours emits `addiu $a1,$zero,0`. Tried: replacing 0.0f arg with the sp28 variable (wrong semantics, diagnostic only). Next step: find a C form that makes IDO load 0.0f into an f-reg before mfc1 for the a1/a3 args of func_8022A0D0 (maybe callee prototypes as s32 with float bit-pattern args, since -15.0f is passed as lui 0xC1700000 integer, suggesting callees take s32 params for those slots).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693845.026015,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget low). Start from the saved best (score 200 per prior handoff, rev 9419a445470d623aa3f8 or later), whose frame layout already matches. Remaining known diff: float register allocation (mtc1 $zero goes to $f8 in target, $f16 in candidate) and instruction order. Next step: compile saved best, then try reordering the sp70[] and sp3C/sp38/sp34 stores and the zero-init of sp28 to fix the mtc1 register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796785462.7732968,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of low-effort session. Not compiled by me. Start from saved best (score 200-225; rev 9419a445470d623aa3f8 has the matching frame layout per prior handoff). Remaining known diff is float register allocation. Next step: from the saved best, compile once and address the float-register mismatch with compile_variants on the sp28/var_fa0 temporaries.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812029.934936,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget ending). Best stays 200 (per prior notes; rev 9419a445470d623aa3f8 scored 1025 with the matching frame layout). Next step: from the saved best, compile once and address the float-register mismatch with compile_variants on the sp28/var_fa0 declarations.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796823947.827042,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "Saved best 200 (rev fa428cc93e09bc23672e) still the best. Found: the target's 2nd arg to func_802D0154 is the bit pattern of temp_fv0 (f32 from func_802D2618, still in $fv0 after func_8031823C), passed in $a1 via mfc1, not 0.0f. Writing *(s32*)&temp_fv0 gives 400 but forces a store/reload (swc1 0x24(sp)/lw) and a nop mismatch. Variant with var_fa0 folded (1.0f - ...) scored 225. Next step: find a way to pass the f32 bits as an integer register without a stack round-trip (e.g. a prototype declaring the 2nd arg as s32 and passing temp_fv0 bit-cast via a union-free helper, or a local s32 defined after the call to func_8031823C), and check the 0.0f=func_802D0154 callee prototype.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837579.459769,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (low effort budget). Saved best 200 at rev fa428cc93e09bc23672e stays. Handoff from prior notes: target passes the bit pattern of temp_fv0 (f32 from func_802D2618) in $a1 via mfc1, not 0.0f; writing *(s32*)&temp_fv0 gives 400 but adds a store/reload. Next step: from the saved best, compile once and address the float-register mismatch with compile_variants on the sp28/var_fa0 declarations.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841527.6080372,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached). Saved best 200 (rev fa428cc93e09bc23672e) stays the start. Next step: from the saved best, pass the bit pattern of temp_fv0 to func_802D0154 as its second argument (mfc1 path) without an extra store/reload; the variant writing *(s32*)&temp_fv0 gave 400 because it forces a stack round trip.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852938.897387,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 200 (rev fa428cc93e09bc23672e) stays. No compile done this session (session budget reached). Target passes the bit pattern of temp_fv0 (f32 from func_802D2618) as the second arg of func_802D0154 via mfc1, not 0.0f. Writing *(s32*)&temp_fv0 gave 400 (extra store/reload). Next step: from saved best, pass the f32 temp directly as the second argument (or via the M2C_BITS-style reinterpret without a stack round trip) and compile once to see the register/stack diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077060.008887,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "Not matched; saved best 200 (rev fa428cc93e09bc23672e) stays. Tried: (1) prototype `s32 func_802D0154(f32 *, f32, s32)`, same body: 1000. The 0.0f args became `addiu $a1,$zero,0` where target has `mfc1 $a1,$f0`; IDO folds float 0.0 to an integer zero when the param is f32 in an int slot. (2) Full rewrite without padC/unset_f0 locals: 1018, stack offsets shift by 4, worse. Target keeps 0.0f live in $f0 across the func_8031823C call (mtc1 $zero,$f0 near end; mfc1 $a1,$f0 at the calls to func_802D0154 and func_8022A0D0). Not reproduced. Next step: find a C form that keeps a float zero live in an FP register across func_8031823C while keeping the saved-best stack layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087286.064302,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (no compile; effort kept low). Start from saved best fa428cc93e09bc23672e (score 200). Per earlier handoffs: a prototype with f32 in the int slot folds 0.0f to `addiu $a1,$zero,0` where target has `mfc1 $a1,$f0`, and passing *(s32*)&temp_fv0 gave 400. Next step: from the saved best, keep 0.0f live in $f0 by passing it through a local f32 declared before the call to func_802D0154, and compare the mfc1 row.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088191.845661,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; claimed and released at low effort. Saved best 200 (rev fa428cc93e09bc23672e) untouched. Prior notes: a f32 prototype param for 0.0f folds to addiu $a1,$zero,0 where target has mfc1 $a1,$f0, so 0.0f must stay live in $f0. Next step: compile the saved best once, then fix the float-argument passing before touching the frame.",
+  "by": "claude-haiku-60",
+  "created_at": 1797204682.478455,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "Released with the claim still at 4/6 budget. Saved best 200 (rev fa428cc93e09bc23672e) is the best. The current draft (rev 387db6e7cd76) scores 257: frame 0x78 vs target 0x88, sp80 at 0x74 vs 0x80, arg0 spill 0x78 vs 0x88, and the 0.0f arg goes through a register that differs from the target's mfc1 $a1,$f0. Changing sp40 to a 16-float matrix with sp40[12..14] did not change the frame. Next step: start from the saved 200 source and find which local must sit at 0x80 (the target loads sp80 from 0x80 and gets the &sp3C/38/34 pointers at 0x3c/0x38/0x34). Keep 0.0f live in $f0 for the float arg. Compiles are slow here (one compile_and_diff took about 10 minutes), so batch the changes.",
+  "by": "claude-haiku-61",
+  "created_at": 1797216209.264638,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "Not matched. Saved best (rev fa428cc93e09bc23672e, score 200, 94 insns) is the start point. Its only mismatch is the 0.0f argument to func_802D0154(&sp40, 0.0f, 0x7A): the target has `mfc1 $a1,$f0` and the candidate has `move $a1,$zero`. Tried this session: a stripped source without the header (syntax errors, no information); and `*(M2C_UNK *)&unset_f0` in place of 0.0f (gives `lw $a1,0x84($sp)`, still 200). Next step: the float value must come from $f0, so try making the value a live f32 that is set by a prior float op (e.g. f32 local assigned from D_80340590 times 0.0f, or reuse sp28 from the branch) rather than a constant or an unset variable.",
+  "by": "claude-haiku-61",
+  "created_at": 1797348917.853511,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "claude-haiku-61: One experiment, not an improvement. Declared `f32 zero = 0.0f;` and passed `zero` in place of the 0.0f argument to func_802D0154 (rev 24c573c86f43): 1175, worse than the saved 200. The compiler put the zero in its own register (mtc1 $zero,$f16 / $f18) and reordered the sp70 copies, so the target's mfc1 $a1,$f0 pattern did not appear. Also, my source dropped the m2c header typedefs and the pointer types, which gave two Warning 709 lines (&sp40 passed as f32*). Keep the saved 200 draft (rev fa428cc93e09bc23672e) as the start point. Next step: check whether the target's $f0 holds 0.0f from the earlier float return (func_802D2618 returns in $f0). Try a variable that is only assigned from the call's return value and is 0 on the no-call path, rather than a literal 0.0f.",
+  "by": "claude-haiku-61",
+  "created_at": 1797378116.430071,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "Not matched. Saved best rev fa428cc93e09bc23672e (score 200) is the start point. Residual: target passes 0.0f args via `mfc1 $a1,$f0` (0.0 held in $f0 via mtc1 $zero,$f0); candidate uses `addiu $a1,$zero,0`. Tried: f32 prototype for func_802D0154 gives 1000 (prototype alone does not force an fp zero); f32 locals rewrite 1018; local repairs on rev ac3e7a all 1000 or worse. Why no closer: IDO folds the 0.0f constant to int zero in every int-register argument slot, and the target's fp-zero reuse is not reproduced by the variants I tried. Next step: find a source form that keeps 0.0 as a float value in an fp register across the three calls (e.g. a float variable initialised once and reused as the 0.0f argument).",
+  "by": "claude-haiku-61",
+  "created_at": 1797396486.444279,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
+ },
+ {
+  "function": "func_8029DBB0",
+  "text": "claude-haiku-61: not matched. Cleaned rewrite of the m2c draft (no M2C macros, direct arg0 offsets) scored 257 (rev 30e6d5068273757a7794), and adding `f32 padC[4];` scored 249 (rev 71434d247c6f3095669e). Both are worse than the saved best (200, rev fa428cc93e09bc23672e). The main gap is the frame: target is 0x88 with sp80 (the void* from func_802AEDD4) at 0x80 and sp3C/sp38/sp34 at 0x3c/0x38/0x34, while the rewrite gives 0x78 with the pointer at 0x64. The float spill rows are also off by 8. Next step: start from saved best rev fa428cc93e09bc23672e and enlarge the frame by adding padding before sp70 rather than after it, so sp80 lands at 0x80; leave the 0.0f-argument mfc1 pattern (noted in earlier handoff) for last.",
+  "by": "claude-haiku-61",
+  "created_at": 1797420224.475131,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
  }
 ]

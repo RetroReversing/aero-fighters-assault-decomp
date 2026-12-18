@@ -20,11 +20,11 @@ void copy_matrix(void *, void *); /* matched callee */
 void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 f32 func_802D2618(void *); /* matched callee */
 void func_80318194(void *); /* matched callee */
-void func_8031823C(void *); /* matched callee */
+f32 func_8031823C(void *); /* matched callee */
 void func_80318418(void *, s32, s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 void *func_802AEDD4(s32, M2C_UNK);                  /* extern */
-M2C_UNK func_802D0154(f32 *, M2C_UNK, M2C_UNK);     /* extern */
+M2C_UNK func_802D0154(f32 *, f32, M2C_UNK);         /* extern */
 extern s32 D_8032AA74;
 extern f32 D_80340590;
 extern f32 D_80340594;
@@ -57,8 +57,8 @@ s32 func_8029DBB0(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         }
         sp28 = var_fa0;
         math_mtx4Identity(&sp40);
-        func_8031823C(sp80);
-        func_802D0154(&sp40, 0.0f, 0x7A);
+        temp_fv0 = func_8031823C(sp80);
+        func_802D0154(&sp40, temp_fv0, 0x7A);
         sp70[0] = sp3C;
         sp70[1] = sp38;
         sp70[2] = sp34;
