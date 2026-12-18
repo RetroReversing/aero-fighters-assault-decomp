@@ -3998,15 +3998,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a5f182636650ad7dc9c1b13a2c49209823ef35801fbb33e3ed6f774581854e1"
  },
  {
-  "function": "func_80301D60",
-  "text": "Best 580 (saved_best 8a5fa36ec92841c1c645): for-loop with u8 i, `if (arg0[0x2020] != 0xFF) { for (i=0;i<0xFF;i++){ v=*(s32*)(arg0+(i<<5)+0x18); if (v>=0 && (f32)v<D_80345804){arg0[0x2020]=i;return;} } arg0[0x2020]=0xFF; }`. Remaining diff is register allocation: target keeps loop index in $v1 and loads D_80345804 via $at into $f0 before the loop (lui $at + lwc1 $f0 before the do body); candidate puts index in $v0 and loads the float inside the loop. Tried: do-while with u8 i (585), s32 i (880, worse, lui into $a0). Next step: try hoisting a local `f32 f = D_80345804;` before the loop, or compare the loop via try_local_repairs on saved_best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796595407.504808,
-  "score_before": 765,
-  "score_after": 580,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
- },
- {
   "function": "func_80307418",
   "text": "Best 120 (97.5%). Needed u8 cast for the three `sb $zero` stores (0x470, 0xE0C, 0x47C) and s32 types for the extern decls (M2C_UNK typedefs are not in this header for compile_and_diff). Remaining diff is prologue: target does `addiu sp; sw s0,0x18(sp); move s0,a0; bnez a0; ... sw ra,0x1c(sp)` but candidate emits `sw ra` and `bnez` before the s0 save. Tried `(var_s0 = SystemHeap_Malloc(0xE10)) != NULL` form: no change (120). Next step: try a version where the null-check uses arg0 directly with the s0 variable declared as the parameter (no separate var), or move the func_803172C4 call before the if to change which value is live across the call.\nu8* var_s0 with sb casts; logical-OR null check with var_s0 assignment inside\nscore 120 unchanged; only prologue order differs (sw ra/bnez before sw s0)",
   "by": "api-claude-haiku-5-5-20",
@@ -14905,14 +14896,6 @@
   "score_after": 60
  },
  {
-  "function": "func_80301D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. Saved best 580 under its own profile (saved_best 8a5fa36ec928); the ido-5.3 -O2 profile scored 120 on the candidate C but was not verified exact. Next step: try_compiler with ido-5.3 -O2 on the saved best, then fix the loop register allocation (target keeps the index in $v1 and loads D_80345804 into $f0 before the loop).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796674639.183378,
-  "score_before": 130,
-  "score_after": 130
- },
- {
   "function": "func_80307418",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. Saved best 120 (97.5%). Remaining diff is the prologue: target does addiu sp; sw s0,0x18(sp); move s0,a0; bnez a0 ... sw ra,0x1c(sp), while the candidate emits sw ra and bnez before the s0 save. Next step: try an early assignment var_s0 = arg0 with the null check written as a separate if around the malloc, judged with compile_patch on the saved best.",
   "by": "api-claude-haiku-5-5-20",
@@ -15253,14 +15236,6 @@
   "created_at": 1796676272.0630558,
   "score_before": 60,
   "score_after": 60
- },
- {
-  "function": "func_80301D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). Saved best 580 kept (saved_best 8a5fa36ec928). Next step: try_compiler with ido-5.3 -O2 on the saved best (score 120 there), then fix the loop register allocation: target keeps the loop index in $v1 and loads D_80345804 into $f0 before the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676276.611592,
-  "score_before": 130,
-  "score_after": 130
  },
  {
   "function": "func_80307418",
@@ -15674,14 +15649,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a5f182636650ad7dc9c1b13a2c49209823ef35801fbb33e3ed6f774581854e1"
  },
  {
-  "function": "func_80301D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] One try_compiler probe with ido-5.3 -O2 on a cleaned-up C (limit=D_80345804 loaded inside loop, int temp) scored 155, not exact; the loop index lands in $v0 instead of target's $v1 and the temp load is in the wrong register. Own-profile best (130) was not re-checked. Next step: keep loop index as u8 in a register that IDO assigns to $v1 (e.g. swap roles of i and the temp, or make the counter a s32 and cast to u8 at the store), and check the limit load position before the loop per the handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796678014.7014022,
-  "score_before": 130,
-  "score_after": 130
- },
- {
   "function": "func_80307418",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent: released at session end to avoid holding the claim. Saved best 120 (per previous handoffs). Remaining diff per handoff: prologue order (target does sw s0 at 0x18 right after addiu sp, move s0,a0 before bnez; candidate emits sw ra and bnez first). Next step: compile the var_s0 = arg0 first-statement variant with the || null-check form and check the prologue.",
   "by": "api-claude-haiku-5-5-20",
@@ -15967,14 +15934,6 @@
   "created_at": 1796679748.961632,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_80301D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance used). Saved best 130 kept. Next step: try_compiler ido-5.3 -O2 on the saved best (120 there), then fix loop register allocation: target keeps the loop index in $v1 and loads D_80345804 into $f0 before the loop; a sample ido-5.3 probe with a per-iteration int temp scored 155 (index landed in $v0).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796679757.0001512,
-  "score_before": 130,
-  "score_after": 130
  },
  {
   "function": "func_80311A44",
@@ -22411,14 +22370,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0291f08889736957edf48a1e2451d616d8af17aa3eeaa90badb31795abbe5bfc"
  },
  {
-  "function": "func_80301D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used); released so the claim is not held. Saved best 130 (own profile), 120 under ido-5.3 per earlier trial. Next step: try_compiler ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the saved best, then fix the loop index register (target keeps i in $v1, loads D_80345804 into $f0 before the loop).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796773291.1210399,
-  "score_before": 130,
-  "score_after": 130
- },
- {
   "function": "func_80311A44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used); released so the claim is not held. Saved best 482 at rev daeef9cfa9cac5433b94 (own profile); ido-5.3 gives 195 per earlier trial. Remaining: frame 0x20 vs target 0x18 and register roles (target: a2 = merged base pointer, a0 = loop counter, v1 = loop pointer, v0 = 0xFFFF). Next step: from the saved best, try the ido-5.3 profile, then reduce the frame by removing one local and reorder the loop counter to a0.",
   "by": "api-claude-haiku-5-5-20",
@@ -22742,14 +22693,6 @@
   "created_at": 1796774570.749121,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_80301D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end cleanly. Saved best 130 (own profile), 120 under ido-5.3. Next step: try_compiler ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the saved best, then fix the loop-index register (target keeps i in $v1 and loads D_80345804 into $f0 before the loop).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774574.2978299,
-  "score_before": 130,
-  "score_after": 130
  },
  {
   "function": "func_80311A44",
@@ -23122,14 +23065,6 @@
   "created_at": 1796775725.506387,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_80301D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Start from the saved best (130 own profile; 120 under ido-5.3). Next step: try_compiler ido-5.3 -O2 on the saved best, then fix the loop-index register (target keeps i in $v1 and loads D_80345804 into $f0 before the loop).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775730.3742,
-  "score_before": 130,
-  "score_after": 130
  },
  {
   "function": "func_80311A44",
@@ -29188,15 +29123,6 @@
   "created_at": 1796799209.848428,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_80301D60",
-  "text": "Best under own profile now 170 (revision 38b46651b6b205233305): declare `f32 limit; u8 i; s32 temp;`, set `limit = D_80345804;` inside the `if (arg0[0x2020] != 0xFF)` block before the for loop, loop `for (i=0;i<0xFF;i++)` with temp=*(s32*)(arg0+(i<<5)+0x18). Target keeps loop i in $v1 and hoists `i=0` (or $v1,$zero) before the `beq $t6,$at` guard; candidate instead inits i in $v0 and emits an extra `move $v1,$zero` after the guard, and temp/value land in $a0 instead of $v0. Tried without gain: declaration reorderings (170 each), `u8 i = 0` init (170), `i=0` before guard (170), try_local_repairs families (best 170), temp inside loop body (580), i*32 instead of i<<5 (not separately scored well), limit as global directly (580), while-form (1530). Next step: try ido-5.3 profile (120 per earlier note) on the 170 source, or write i-init before the guard via a separate u8 declared with initializer and a `temp` block-scoped inside the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799262.2957592,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
  },
  {
   "function": "func_80311A44",
@@ -37187,14 +37113,6 @@
   "score_after": 200
  },
  {
-  "function": "func_80301D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance used). Start from the saved best (170 under own profile, rev 38b46651b6b205233305, per the inherited handoff). Next step: try_compiler ido-5.3 -O2 on it, then fix the loop-index register so i stays in $v1 and D_80345804 is loaded before the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796826683.672105,
-  "score_before": 130,
-  "score_after": 130
- },
- {
   "function": "func_80311A44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance used). Start from the saved best 222 at ad363d0097e3238aa6ca. Next step: try_compiler ido-5.3 -O2 on it (195 there per the brief), then shrink the frame from 0x20 to 0x18 and fix the register roles.",
   "by": "api-claude-haiku-5-5-20",
@@ -38972,14 +38890,6 @@
   "score_after": 200
  },
  {
-  "function": "func_80301D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Start from best 170 at 38b46651b6b205233305 (per prior handoff), not the 130 form. Next step: compile that form once and read the first mismatch; the target keeps the loop index in $v1 and hoists the i=0 init before the guard branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832199.7954218,
-  "score_before": 130,
-  "score_after": 130
- },
- {
   "function": "func_80311A44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Start from best 222 at ad363d0097e3238aa6ca. Next step: shrink the frame from 0x20 to 0x18 (target spills a2 to 0x18(sp)) and fix register roles (target v1 = loop pointer, v0 = 0xFFFF store base); the ido-5.3 variant scored 195 per the brief.",
   "by": "api-claude-haiku-5-5-20",
@@ -39356,15 +39266,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0291f08889736957edf48a1e2451d616d8af17aa3eeaa90badb31795abbe5bfc"
- },
- {
-  "function": "func_80301D60",
-  "text": "Best this session: score 150, revision d7e33a3b18fd5086e888 (not matched). Source: limit=D_80345804 loaded before the for loop, i is u8, temp declared in loop, temp>=0 && (f32)*(s32*)(arg0+(i<<5)+0x18) < limit. Loop index now lives in $v1 as target. Remaining diff: an extra `move $a0,$zero` before the lui/lwc1 (i=0 init duplicated), which shifts the register allocation of the load (target uses v0 for the value, we use a1). Tried without gain: i=0 hoisted before the outer if (150), comma-init for loop (170), while/i++ form (170), for-increment cast (175), s32 i (11258, wrong frame, reverted). try_local_repairs families had no untried options. Next step: try a version where the loop body reads the field once via a pointer local (s32 *p = (s32 *)(arg0 + (i<<5) + 0x18)) so the extra zero init disappears.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833519.5674381,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
  },
  {
   "function": "func_80311A44",
@@ -70637,14 +70538,6 @@
   "score_after": 200
  },
  {
-  "function": "func_80301D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending on turn budget. Best 150 at rev d7e33a3b18fd5086e888 per the handoff (the 170 form at 38b46651b6b205233305 is the other start). Next step: compile the 170 form once and read the first mismatch; target keeps the loop index in $v1 and hoists the i=0 init before the guard branch; the extra move $a0,$zero duplicates the init.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074277.34757,
-  "score_before": 130,
-  "score_after": 130
- },
- {
   "function": "func_80311A44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending on turn budget. Best 182 at rev 0bfdd1c4b2b5a06ee24b. Remaining diff: frame 0x20 vs target 0x18 (ra at 0x14, no a2 spill slot), and register roles swapped: target keeps loop counter in a0 (move $a0,$zero; addiu $a0,$a0,1; slti $at,$a0,7) and the 0xFFFF constant in v0. Next step: remove the a2/var_a2 spill by using arg0 directly for the first store chain, and keep i in a0 via an s32 declared before p.",
   "by": "api-claude-haiku-5-5-20",
@@ -74227,15 +74120,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0291f08889736957edf48a1e2451d616d8af17aa3eeaa90badb31795abbe5bfc"
  },
  {
-  "function": "func_80301D60",
-  "text": "Not matched. Compiled this session: limit=D_80345804 hoisted before loop, temp declared outside loop: score 165 (rev fd747834461ad3c8ed52); saved best 130 (older form). Remaining diff: target keeps loop index i in $v1 and the first-entry init `move $v1,$zero` is the only init; candidate allocates i in $v0 and emits an extra `move $v1,$zero`, and the loaded value lands in $a0 instead of $v0. Next step: from the 130 saved form, try declaring i as s32 or swapping the order of the temp/limit declarations to move the loop index into $v1; then try_local_repairs on register families.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080966.2509801,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
- },
- {
   "function": "func_80311A44",
   "text": "Not matched. Best 182 (rev 0bfdd1c4b2b5a06ee24b), rechecked. Remaining: frame 0x20 vs target 0x18 (target spills a2 to 0x18(sp), ra at 0x14), and register roles swapped (target keeps loop counter in a0 with move $a0,$zero, addiu $a0,1, slti $at,$a0,7; 0xFFFF constant in v0; stores of v0 at 0x290/0x304/0x308/0x30C). Next step: drop the var_a2 spill by reusing arg0 as the base (single parameter-copy declared after the locals), and make the loop counter the unsigned-free s32 declared before p so IDO picks a0 for it.",
   "by": "api-claude-haiku-5-5-20",
@@ -74614,14 +74498,6 @@
   "created_at": 1797081959.33598,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_80301D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Inherited best 130 (older form), best 150/170 noted in prior handoffs. Next step: compile the 170 form once and read the first mismatch; target keeps loop index i in $v1 and hoists the i=0 init before the guard branch, while the candidate allocates i in $v0 and emits an extra move.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081963.270865,
-  "score_before": 130,
-  "score_after": 130
  },
  {
   "function": "func_80311A44",
@@ -102108,5 +101984,190 @@
   "score_before": 130,
   "score_after": 130,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d849e0bc3aa8e3537eb4437a87e1a71d0347a5913493fe0c4fa0ad622b1dc36a"
+ },
+ {
+  "function": "func_80301D60",
+  "text": "Best 580 (saved_best 8a5fa36ec92841c1c645): for-loop with u8 i, `if (arg0[0x2020] != 0xFF) { for (i=0;i<0xFF;i++){ v=*(s32*)(arg0+(i<<5)+0x18); if (v>=0 && (f32)v<D_80345804){arg0[0x2020]=i;return;} } arg0[0x2020]=0xFF; }`. Remaining diff is register allocation: target keeps loop index in $v1 and loads D_80345804 via $at into $f0 before the loop (lui $at + lwc1 $f0 before the do body); candidate puts index in $v0 and loads the float inside the loop. Tried: do-while with u8 i (585), s32 i (880, worse, lui into $a0). Next step: try hoisting a local `f32 f = D_80345804;` before the loop, or compare the loop via try_local_repairs on saved_best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796595407.504808,
+  "score_before": 765,
+  "score_after": 580,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
+ },
+ {
+  "function": "func_80301D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released because the session's turn budget is nearly used. Saved best 580 under its own profile (saved_best 8a5fa36ec928); the ido-5.3 -O2 profile scored 120 on the candidate C but was not verified exact. Next step: try_compiler with ido-5.3 -O2 on the saved best, then fix the loop register allocation (target keeps the index in $v1 and loads D_80345804 into $f0 before the loop).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796674639.183378,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_80301D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). Saved best 580 kept (saved_best 8a5fa36ec928). Next step: try_compiler with ido-5.3 -O2 on the saved best (score 120 there), then fix the loop register allocation: target keeps the loop index in $v1 and loads D_80345804 into $f0 before the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676276.611592,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_80301D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] One try_compiler probe with ido-5.3 -O2 on a cleaned-up C (limit=D_80345804 loaded inside loop, int temp) scored 155, not exact; the loop index lands in $v0 instead of target's $v1 and the temp load is in the wrong register. Own-profile best (130) was not re-checked. Next step: keep loop index as u8 in a register that IDO assigns to $v1 (e.g. swap roles of i and the temp, or make the counter a s32 and cast to u8 at the store), and check the limit load position before the loop per the handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678014.7014022,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_80301D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance used). Saved best 130 kept. Next step: try_compiler ido-5.3 -O2 on the saved best (120 there), then fix loop register allocation: target keeps the loop index in $v1 and loads D_80345804 into $f0 before the loop; a sample ido-5.3 probe with a per-iteration int temp scored 155 (index landed in $v0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796679757.0001512,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_80301D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn allowance nearly used); released so the claim is not held. Saved best 130 (own profile), 120 under ido-5.3 per earlier trial. Next step: try_compiler ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the saved best, then fix the loop index register (target keeps i in $v1, loads D_80345804 into $f0 before the loop).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773291.1210399,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_80301D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end cleanly. Saved best 130 (own profile), 120 under ido-5.3. Next step: try_compiler ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the saved best, then fix the loop-index register (target keeps i in $v1 and loads D_80345804 into $f0 before the loop).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774574.2978299,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_80301D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Start from the saved best (130 own profile; 120 under ido-5.3). Next step: try_compiler ido-5.3 -O2 on the saved best, then fix the loop-index register (target keeps i in $v1 and loads D_80345804 into $f0 before the loop).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775730.3742,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_80301D60",
+  "text": "Best under own profile now 170 (revision 38b46651b6b205233305): declare `f32 limit; u8 i; s32 temp;`, set `limit = D_80345804;` inside the `if (arg0[0x2020] != 0xFF)` block before the for loop, loop `for (i=0;i<0xFF;i++)` with temp=*(s32*)(arg0+(i<<5)+0x18). Target keeps loop i in $v1 and hoists `i=0` (or $v1,$zero) before the `beq $t6,$at` guard; candidate instead inits i in $v0 and emits an extra `move $v1,$zero` after the guard, and temp/value land in $a0 instead of $v0. Tried without gain: declaration reorderings (170 each), `u8 i = 0` init (170), `i=0` before guard (170), try_local_repairs families (best 170), temp inside loop body (580), i*32 instead of i<<5 (not separately scored well), limit as global directly (580), while-form (1530). Next step: try ido-5.3 profile (120 per earlier note) on the 170 source, or write i-init before the guard via a separate u8 declared with initializer and a `temp` block-scoped inside the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799262.2957592,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
+ },
+ {
+  "function": "func_80301D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance used). Start from the saved best (170 under own profile, rev 38b46651b6b205233305, per the inherited handoff). Next step: try_compiler ido-5.3 -O2 on it, then fix the loop-index register so i stays in $v1 and D_80345804 is loaded before the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796826683.672105,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_80301D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Start from best 170 at 38b46651b6b205233305 (per prior handoff), not the 130 form. Next step: compile that form once and read the first mismatch; the target keeps the loop index in $v1 and hoists the i=0 init before the guard branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832199.7954218,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_80301D60",
+  "text": "Best this session: score 150, revision d7e33a3b18fd5086e888 (not matched). Source: limit=D_80345804 loaded before the for loop, i is u8, temp declared in loop, temp>=0 && (f32)*(s32*)(arg0+(i<<5)+0x18) < limit. Loop index now lives in $v1 as target. Remaining diff: an extra `move $a0,$zero` before the lui/lwc1 (i=0 init duplicated), which shifts the register allocation of the load (target uses v0 for the value, we use a1). Tried without gain: i=0 hoisted before the outer if (150), comma-init for loop (170), while/i++ form (170), for-increment cast (175), s32 i (11258, wrong frame, reverted). try_local_repairs families had no untried options. Next step: try a version where the loop body reads the field once via a pointer local (s32 *p = (s32 *)(arg0 + (i<<5) + 0x18)) so the extra zero init disappears.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833519.5674381,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
+ },
+ {
+  "function": "func_80301D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending on turn budget. Best 150 at rev d7e33a3b18fd5086e888 per the handoff (the 170 form at 38b46651b6b205233305 is the other start). Next step: compile the 170 form once and read the first mismatch; target keeps the loop index in $v1 and hoists the i=0 init before the guard branch; the extra move $a0,$zero duplicates the init.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074277.34757,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_80301D60",
+  "text": "Not matched. Compiled this session: limit=D_80345804 hoisted before loop, temp declared outside loop: score 165 (rev fd747834461ad3c8ed52); saved best 130 (older form). Remaining diff: target keeps loop index i in $v1 and the first-entry init `move $v1,$zero` is the only init; candidate allocates i in $v0 and emits an extra `move $v1,$zero`, and the loaded value lands in $a0 instead of $v0. Next step: from the 130 saved form, try declaring i as s32 or swapping the order of the temp/limit declarations to move the loop index into $v1; then try_local_repairs on register families.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080966.2509801,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
+ },
+ {
+  "function": "func_80301D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Inherited best 130 (older form), best 150/170 noted in prior handoffs. Next step: compile the 170 form once and read the first mismatch; target keeps loop index i in $v1 and hoists the i=0 init before the guard branch, while the candidate allocates i in $v0 and emits an extra move.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081963.270865,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_80301D60",
+  "text": "Not matched this session. Tried hoisting D_80345804 into `limit` before the guard: score 806 (target has no f20 spill and a 0x20 frame; candidate got a 0x28 frame with sdc1). Clean loop form without the float local (load inside the compare): score 580 (candidate keeps i in $v0, target uses $v1 and loads the float after the bltzl). Best remains 130 with the do{do{limit=99999.0f;}while(0);}while(0) form. Next step: try the 130 form with `temp` declared inside the loop body and the float load written as a plain expression in the compare, to keep the 0x20 frame and drop the spill.",
+  "by": "claude-haiku-61",
+  "created_at": 1797178580.607209,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
+ },
+ {
+  "function": "func_80301D60",
+  "text": "No match. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the brief's C (u8 i loop) scores 120 (97.5%); under the function's own profile (ido-7.1) it scores 130 (rev 163d41705cf1bd8984f1). Remaining diff: one extra `move $a0,$zero` before the loop (the target sets $v1=0 directly, ours sets a0 then copies), plus register choice in the loop (target keeps the index in $v1, ours moves it through $a0/$t9). Changing the loop counter to `s32 i` scores 11648 (prologue shifts), so keep u8. Next step: compile_variants on the loop-variable temporary to remove the zeroing move; do not repeat the s32 change.",
+  "by": "claude-haiku-60",
+  "created_at": 1797180322.506308,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
+ },
+ {
+  "function": "func_80301D60",
+  "text": "Under the function's profile (ido-7.1): best saved is 130 (earlier agent; ido-5.3 closer attempt 120 per brief, not verified under ido-7.1). Tried this session: the for-loop version with `f32` compare against D_80345804 inline (580, frame and prologue right, differs in register use: target keeps i in $v1, loads the float constant (lwc1) before the loop, and uses addu $t8,$s0,$t7 order). Hoisting `limit` and using a while loop with int i gave 11258 (wrong frame/prologue; avoid). Next step: start from the 580 shape, put `f32 limit = D_80345804;` before the loop (not inside it), and use u8 i with index math arg0+(i<<5)+0x18 to get the lwc1 before the loop and move $v1,$zero.",
+  "by": "claude-haiku-61",
+  "created_at": 1797329022.922394,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
+ },
+ {
+  "function": "func_80301D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on beyond reading the brief; saved best 130 stands (ido-7.1). Known: D_80345804 is a float limit (99999.0f) used in a scan loop over 0xFF entries of 0x20 bytes. Next step: write the loop as a for over i with the float compare on (f32)*(s32*)(arg0+i*0x20+0x18) and check the func_80301C20 signature (s32,u8 vs void*,u8).",
+  "by": "claude-haiku-61",
+  "created_at": 1797331044.081565,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_80301D60",
+  "text": "Not matched (saved best 130 remains). Structure now matches: the early func_8020372C/func_80201FB8/func_80201448 guard, func_80301C20 call, the `arg0[0x2020] != 0xFF` gate, and a do-while over i in 0..0xFF with w=*(s32*)(arg0+(i<<5)+0x18), `w>=0 && (f32)w < D_80345804` returning i, else 0xFF. Best variant: u8 i, f32 limit=D_80345804 loaded before the loop, w declared inside the loop: 170 (96.4%). Remaining diff is register choice only: target keeps the loop index in $v1 and w in $v0, while the compiler puts i in $v0 and w in $a0 (bltzl $a0). `s32 i` with (u8)(i+1) scored 470; hoisting w to the top scored 170 again. Next step: try_local_repairs on the 170 variant with the branch_orientation / scratch_role_reuse families to swap the i and w registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797367702.501477,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
+ },
+ {
+  "function": "func_80301D60",
+  "text": "claude-haiku-61: no match. Saved best 130 still stands. Frame 0x20 with s0 and ra saved is right when D_80345804 is read directly in the loop condition (not via a local float, which spilled $f20 and gave frame 0x28). This C scores 580 (87.9%): remaining diffs are loop-variable register (target keeps i in $v1 and w in $v0; ours swap them) and the global load placement (target: lui at, %hi(D_80345804) then lwc1 f0, %lo(...)($at) directly; ours goes through an $a1 pointer with addiu). Next step: make the float load a direct `D_80345804` read before `w`, and try `s32 w` declared before the for-loop so w lands in $v0 and i in $v1.",
+  "by": "claude-haiku-61",
+  "created_at": 1797413978.918886,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:769ca79515413eb36da4399f8fa7012dee8136dcc6b588e8ba1f96e5a0af3e7f"
+ },
+ {
+  "function": "func_80301D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under the game's ido-7.1 profile stays 130 (9 compiles, duplicate diff fb6e2265). The 120 variant is only under ido-5.3 (try_compiler re-check: 120, not a match, the loop index register is $a0 vs target $v1 and the extra move $a0,$zero is in the loop head). Next step: under ido-7.1 keep the m2c loop shape (var_v1 u8 loop counter, `(var_v1 + 1) & 0xFF` increment, goto-style backedge) and fix only the index register; the 5.3 result suggests the index should be a u8 not an s32 temp.",
+  "by": "claude-haiku-61",
+  "created_at": 1797417252.982464,
+  "score_before": 130,
+  "score_after": 130
  }
 ]
