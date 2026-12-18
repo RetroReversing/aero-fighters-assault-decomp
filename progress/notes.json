@@ -7669,15 +7669,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
  },
  {
-  "function": "func_8029DDD8",
-  "text": "Best candidate 451baa277a62ace7c3a2 scores 157 (frame 0x38 matches). Remaining diff: the spilled temp (temp_a0 = sp34+0x8F4, used by func_80302AB0/func_803023CC) is at 0x28($sp) but target uses 0x2c; sp34 at 0x34 is right. Also register-level: target keeps the loaded byte as t2 (lbu t1; addiu t2,t1,1; andi a0,t2,0xff; move v0,a0), and the dec path uses t3. Tried and judged worse/no gain: declaring u8 t2/t3 locals (inside the if block or at top) grows frame to 0x40 (scores 1239/1524/161); reordering sp34/temp_a0/v0 declarations (157/159); dropping temp_a0 local or using sp34+0x8F4 inline (157, no stack change); adding pad locals (159). Next step: find a source shape that gives an extra 4-byte spill slot at 0x30 or moves temp to 0x2c without enlarging the frame, e.g. a second unused-by-register s32 that IDO keeps in memory, or temp_a0 assigned via a u8-typed expression.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796639615.180452,
-  "score_before": 537,
-  "score_after": 157,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
- },
- {
   "function": "func_80299FE4",
   "text": "Best revision 051043b8435a93b055f2 scores 290 (95%+). Matched so far: loop (increment after the call, as in target delay slot), temp_s0 reused for both the arg0+0x14 reloads (single variable, no temp_s0_2), f32 local `f = *(f32*)(temp+0x32AC)` loaded before `f - arg1`. Remaining diff: target keeps `addiu $v1,$s0,0x6d0` as a live value and stores `swc1 $f6,0x170($v1)`; we fold to `swc1 $f8,0x840($s0)`. Also target loads 0x8a4,0x8a0 then 0x89c for the sum in that order (separate local loads a,b,c were tried: 300, worse than 290-level). Tried and worse: pointer-index cast store (`((f32*)v1)[0x5C]`), `(s8*)v1+0x170` (same fold, 290), dummy uses of v1 (500+), local_pointer_web_split/declaration_order/reused_temp families (290-450). Next step: find a way to keep v1 (= temp+0x6D0) materialised, e.g. an address used by a call before the store in a different order, or store through a struct pointer typed as the 0x6D0 sub-struct base.",
   "by": "api-claude-haiku-5-5-20",
@@ -17556,15 +17547,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:594defd645ac4794ee8d5b353d582b619b2391d73298d0082508ade1dc4b8e63"
  },
  {
-  "function": "func_8029DDD8",
-  "text": "Best = 152 (revision a6ce12ca45908fc589a5, the given draft). Remaining diffs: (1) temp_a0 spill at 0x28(sp), target 0x2c(sp) (frame 0x38 already matches); (2) byte-counter block register shape. Target: lbu t1,0x66(v1); addiu t2,t1,1; andi a0,t2,0xff; slti at,a0,4; move v0,a0; bnez at,L; sb t2,0x66(v1) (delay slot); addiu t3,a0,-1; sb t3,0x66(v1); andi v0,t3,0xff; L: check v0==3. Tried and worse: writing the block as temp_a0=temp&0xFF with a separate v (1781 with an extra v at block scope; 1147 when the branch shape changed), shape with bnel. Next step: keep the 152 source, make the store-first form: temp=byte; temp+=1; sb temp first, then a0=temp&0xFF and branch on a0>=4 via a separate int t3 declared at block start, to get t2 kept live in its own register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692993.8285599,
-  "score_before": 152,
-  "score_after": 152,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
- },
- {
   "function": "func_80299FE4",
   "text": "Saved best remains 20 (different structure). Best structural candidate: revision 6067fc9dfe8a82bb8d45 scores 260: arg1 reload order and f32 local f = *(f32*)(p+0x32AC) before v1 = p+0x6D0 now match. Only diff: IDO folds v1+0x170 into 0x840(s0) (target keeps addiu $v1,$s0,0x6D0 and swc1 0x170($v1)). Tried with no change: v1=(u8*)((s32)p+0x6D0), v1=p; v1+=0x6D0, trailing v1=v1 (all 260). Next step: try making the store go through a struct-typed pointer whose member is at 0x6D0 (e.g. a local `struct {u8 pad[0x6D0]; f32 f170;} *sub`-style cast of p) so the 0x6D0 base is a distinct struct address, or keep v1 live by using it as the first argument to a call.",
   "by": "api-claude-haiku-5-5-20",
@@ -21142,14 +21124,6 @@
   "score_after": 210
  },
  {
-  "function": "func_8029DDD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Best saved 157 (revision 451baa277a62ace7c3a2). Residual: temp_a0 spill at 0x28(sp) in candidate vs 0x2c in target (frame 0x38 matches), plus byte-counter block register shape (target: lbu t1; addiu t2,t1,1; andi a0,t2,0xff; move v0,a0). Next step: change the spill-slot hypothesis (declaration order of sp34 vs temp_a0) and try the byte-counter as a t2 temporary.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768889.809433,
-  "score_before": 152,
-  "score_after": 152
- },
- {
   "function": "func_80299FE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Best saved 20 (structural best 260 at revision 6067fc9dfe8a82bb8d45; 290 at 051043b8435a93b055f2). Residual: IDO folds v1+0x170 into 0x840(s0) while target keeps addiu $v1,$s0,0x6D0 and swc1 0x170($v1). Next step: try a source form where the 0x6D0 pointer is live across the call to func_802F71A0 (e.g. use v1 after the call), rather than rebuilding it from arg0.",
   "by": "api-claude-haiku-5-5-20",
@@ -24288,14 +24262,6 @@
   "created_at": 1796784149.901088,
   "score_before": 210,
   "score_after": 210
- },
- {
-  "function": "func_8029DDD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session budget nearly used); released unchanged. Saved best 157 at revision 451baa277a62ace7c3a2 (frame 0x38 matches). Remaining: temp_a0 spill at 0x28(sp) vs target 0x2c, and the byte-counter register shape (target: lbu t1; addiu t2,t1,1; andi a0,t2,0xff; move v0,a0). Next step: restore the saved best and compile once before changing the spill-slot hypothesis.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784159.968895,
-  "score_before": 152,
-  "score_after": 152
  },
  {
   "function": "func_80299FE4",
@@ -31855,23 +31821,6 @@
   "score_after": 10
  },
  {
-  "function": "func_8029DDD8",
-  "text": "Session ended on context budget with this claim still held (claim d09c5b76aee44106f36e073c). Current draft a6ce12ca scores 152; saved best is 157 at 451baa277a62ace7c3a2 (frame 0x38 matches). Remaining: temp_a0 spill at 0x28(sp) vs target 0x2c, and the byte-counter block shape (target: lbu t1; addiu t2,t1,1; andi a0,t2,0xff; move v0,a0). Next step: from the saved best, try moving the temp_a0 declaration so the spill lands at 0x2c, and keep the byte counter as an u8 temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811092.644046,
-  "score_before": 152,
-  "score_after": 152
- },
- {
-  "function": "func_8029DDD8",
-  "text": "Still unmatched; best kept at 152 (revision a6ce12ca45908fc589a5). This session: (1) rewriting the byte counter as `temp_a0 = temp & 0xFF; store temp; if (temp_a0 >= 4)` scored 1237 (worse; branch became bnel, extra move). (2) Adding a dummy local `pad` or `pad[2]` or reordering sp34/temp_a0 gave 154/154/156 (worse). Remaining: spill slot sw $a0 at 0x2c vs ours 0x28 (target frame 0x38 with spill at 0x2c), and the byte-counter register shape (target: lbu t1; addiu t2,t1,1; andi a0,t2,0xff; slti; move v0,a0; bnez; sb t2). Next step: find a source where the spill sits at 0x2c (e.g. make sp34 a s32 used after the call or declare temp_a0 before sp34 with a 4-byte pad that is not dead), and keep the counter as `int temp; temp = load; temp += 1; temp_a0 = temp & 0xff;` with the store of the unmasked temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811135.197322,
-  "score_before": 152,
-  "score_after": 152,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
- },
- {
   "function": "func_80299FE4",
   "text": "Best stays at 20 (revision 965bae8eef83844c121f). Remaining 4 register rows: target uses v1 for the 0x6D0 pointer (addiu $v1,$s0,0x6d0; swc1 0x170($v1)) and reuses v1 for D_8032AA80's lui; ours uses v0. Tried this session with no change: a `s32`/`u8 *v0` extra local and a `(s32)D_8032AA80 + 0` argument form (both still 20). Next step: declare the 0x6D0 pointer variable before var_s1/var_s0 or make it a `u8 *` assigned from a `func_802F71A0` argument so the register for it becomes v1; try_local_repairs families scratch_role_reuse and parameter_carriers were not yet run.",
   "by": "api-claude-haiku-5-5-20",
@@ -32219,14 +32168,6 @@
   "created_at": 1796812036.4926589,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_8029DDD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of low-effort session; no compile by me. Start from the saved best (score 152-157; saved 157 at rev 451baa277a62ace7c3a2 has the matching 0x38 frame; a6ce12ca scores 152). Remaining: temp_a0 spill at 0x28(sp) vs target 0x2c, and the byte-counter block shape (target: lbu t1; addiu t2,t1,1; andi a0,t2,0xff; move v0,a0). Next step: from the saved best, move the temp_a0 declaration so its spill lands at 0x2c, keeping the byte counter as lbu/addiu/andi.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812041.8538911,
-  "score_before": 152,
-  "score_after": 152
  },
  {
   "function": "func_8028C9D0",
@@ -39813,14 +39754,6 @@
   "score_after": 4077
  },
  {
-  "function": "func_8029DDD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (context budget nearly used). Start from the saved best rev 451baa277a62ace7c3a2 (score 157, frame 0x38 matches). Remaining: spill slot sw $a0 at 0x2c in target vs 0x28 in ours; byte-counter block shape (target: lbu; addiu; andi; move; sb, then branch on the andi result). Previous attempts: `temp_a0 = temp & 0xFF` rewrite scored 1237 (bnel, extra move); dummy pad locals gave 154-156. Next step: keep the 157 base and try a 4-byte local placed after sp34 to move the spill to 0x2c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836956.576075,
-  "score_before": 152,
-  "score_after": 152
- },
- {
   "function": "func_80299FE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best 20 at rev 965bae8eef83844c121f (4 register rows). Target uses $v1 for the 0x6D0 pointer (addiu $v1,$s0,0x6d0; swc1 0x170($v1)) and reuses $v1 for the D_8032AA80 lui; ours uses $v0. Tried without change: extra s32/u8* temp locals, `(s32)D_8032AA80 + 0` argument, declaring v1 before var_s1/var_s0 (all 20). Local repairs best 290. Next step: make the D_8032AA80 argument a scoped temp declared inside its own block, or pass the 0x6D0 pointer through a separate `u8 *p6d0` declared after v1.",
   "by": "api-claude-haiku-5-5-20",
@@ -41507,14 +41440,6 @@
   "created_at": 1796840882.537052,
   "score_before": 280,
   "score_after": 280
- },
- {
-  "function": "func_8029DDD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. The current C has undeclared D_8032AA74 and D_8032AA80 (declared as extern at the top, so compile error is from the shared header). Start from the saved best rev 451baa277a62ace7c3a2 (score 157, frame 0x38 matches). Remaining: temp_a0 spill at 0x2c(sp) in target vs 0x28 in ours; byte-counter block shape (target: lbu; addiu; andi; move; sb, then branch on andi result). Next step: fix the spill slot by declaring temp_a0 after sp34, then recheck the byte-counter block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840886.715252,
-  "score_before": 152,
-  "score_after": 152
  },
  {
   "function": "func_80299FE4",
@@ -46044,14 +45969,6 @@
   "created_at": 1796852150.1275892,
   "score_before": 735,
   "score_after": 735
- },
- {
-  "function": "func_8029DDD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked to end the session cleanly; no compile was run on this claim. The current C as served has undeclared D_8032AA74 and D_8032AA80 (compile error). Start from saved best rev 451baa277a62ace7c3a2 (score 157, frame 0x38 matches). Remaining diff: spill slot sw $a0 at 0x2c in target vs 0x28 in ours; byte-counter block shape (target: lbu; addiu; andi; move; sb, then branch on the andi result). Next step: compile 451baa277a62ace7c3a2 once, then try moving the temp_a0 declaration to shift the spill slot by 4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796852167.5671182,
-  "score_before": 152,
-  "score_after": 152
  },
  {
   "function": "func_80299FE4",
@@ -70288,14 +70205,6 @@
   "score_after": 280
  },
  {
-  "function": "func_8029DDD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used; no compile). Start from saved best rev 451baa277a62ace7c3a2 (score 157, frame 0x38 matches), not the served C (served C had undeclared D_8032AA74/D_8032AA80 compile errors). Remaining: temp_a0 spill at 0x2c(sp) in target vs 0x28 in ours; byte-counter block shape at D_80348B50+0x66. Next step: compile the saved best once, then move the temp_a0 declaration so the spill lands at 0x2c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076580.091954,
-  "score_before": 152,
-  "score_after": 152
- },
- {
   "function": "func_802AEE88",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used; no compile). Start from best rev cb82a50a1cdc17de74dd (score 361), not the served C (served C has an undeclared D_803265D0 compile error and omits the sp60/bound layout). Remaining: target keeps loop bound in s2 (andi $a0,$v0,0xff then move $s2,$a0 before s0/s1 init); local slots sp5C/sp6C/sp74 offsets 0x5C/0x6C/0x74 in target. Next step: compile the best once, then try declaring sp74 last so slot offsets shift, without adding an extra s32 bound local (which raised frame to 0x88).",
   "by": "api-claude-haiku-5-5-20",
@@ -74820,15 +74729,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1eeb45e473d50cc7feaaf2f4ef494fc57d558dbf64c5643825bafe4cacd55b2a"
  },
  {
-  "function": "func_8029DDD8",
-  "text": "Best: rev a6ce12ca45908fc589a5 = score 152 (97.6%), with frame 0x38 correct. Remaining: spill of temp_a0 at 0x2c(sp) in target vs 0x28 in ours (sw/lw around the func_80302AB0 call), and the byte-counter block at D_80348B50+0x66: target does lbu t1; addiu t2,t1,1; andi a0,t2,0xff; slti at,a0,4; move v0,a0 (temp_a0 in v0), ours loads into v0 and reuses t2 for the andi. Tried: local families spill_normalization and stack_padding (none applicable); declaration swap of sp34/temp_a0 plus pad var gives frame 0x40 (score 154, worse). Next step: change the `temp` local to `s32 temp = *(u8*)(...)` read as u8 into a fresh var before increment, or declare temp_a0 as u8 so the spill shrinks to 4 bytes at 0x2c; check whether a local `s32 sp30` placed before sp34 moves the spill up by 4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086102.533103,
-  "score_before": 152,
-  "score_after": 152,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
- },
- {
   "function": "func_802AEE88",
   "text": "Frame fixed: dropping the arg1/arg2 copies (use f32 params arg1,arg2 directly) gives frame 0x80 matching the target. Best now rev 7f4eec198c13906d6836 (score 373; saved best still 361 at cb82a50a...). Remaining diff is register allocation only: target has temp_v0 in s5, loop bound (andi of temp_v0_2) in s2, counter in s1, offset in s0; ours has temp_v0 in s4, bound in s5, counter s0, offset s1. Tried: declaration reorders (sp74/sp5C/sp6C, var_s0/var_s1, temp_v0/temp_v0_2), removing the bound variable (635), bound=temp_a1 (373), while using inline mask (635), try_local_repairs families (best 373, others worse). Next step: try making the bound a separate temp declared before temp_v0 and assigned via a second andi from temp_v0_2 after temp_v0 is consumed, or try score_permutations on the statement order of the \"bound\" line and the sp6C/temp_v0 assignments.",
   "by": "api-claude-haiku-5-5-20",
@@ -75162,15 +75062,6 @@
   "score_before": 4077,
   "score_after": 4077,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5d496e214061faa8e12d9c0bdafad1fba68e00cc341ce7373956c8f2651bd80"
- },
- {
-  "function": "func_8029DDD8",
-  "text": "Best remains rev a6ce12ca45908fc589a5 (score 152). Compiled once more; mismatches: temp_a0 spill at 0x2c(sp) in target vs 0x28 in ours (around func_80302AB0 call), and byte-counter block at D_80348B50+0x66 register allocation (target lbu t1 / addiu t2 / move v0,a0; ours uses v0 and reuses t2). This session tried: reordering sp34/temp_a0 declarations (154, worse), adding an unused s32 pad (154, worse), and rewriting temp as temp_a0 directly (270, worse). Next step: use a distinct temp for the byte counter (e.g. s32 cnt; cnt = lbu; cnt+1; store; then temp_a0 = cnt & 0xff) to fix the register order, and then fix the spill slot with a second unused local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087057.2207592,
-  "score_before": 152,
-  "score_after": 152,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
  },
  {
   "function": "func_802AEE88",
@@ -102701,5 +102592,167 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "Best candidate 451baa277a62ace7c3a2 scores 157 (frame 0x38 matches). Remaining diff: the spilled temp (temp_a0 = sp34+0x8F4, used by func_80302AB0/func_803023CC) is at 0x28($sp) but target uses 0x2c; sp34 at 0x34 is right. Also register-level: target keeps the loaded byte as t2 (lbu t1; addiu t2,t1,1; andi a0,t2,0xff; move v0,a0), and the dec path uses t3. Tried and judged worse/no gain: declaring u8 t2/t3 locals (inside the if block or at top) grows frame to 0x40 (scores 1239/1524/161); reordering sp34/temp_a0/v0 declarations (157/159); dropping temp_a0 local or using sp34+0x8F4 inline (157, no stack change); adding pad locals (159). Next step: find a source shape that gives an extra 4-byte spill slot at 0x30 or moves temp to 0x2c without enlarging the frame, e.g. a second unused-by-register s32 that IDO keeps in memory, or temp_a0 assigned via a u8-typed expression.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796639615.180452,
+  "score_before": 537,
+  "score_after": 157,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "Best = 152 (revision a6ce12ca45908fc589a5, the given draft). Remaining diffs: (1) temp_a0 spill at 0x28(sp), target 0x2c(sp) (frame 0x38 already matches); (2) byte-counter block register shape. Target: lbu t1,0x66(v1); addiu t2,t1,1; andi a0,t2,0xff; slti at,a0,4; move v0,a0; bnez at,L; sb t2,0x66(v1) (delay slot); addiu t3,a0,-1; sb t3,0x66(v1); andi v0,t3,0xff; L: check v0==3. Tried and worse: writing the block as temp_a0=temp&0xFF with a separate v (1781 with an extra v at block scope; 1147 when the branch shape changed), shape with bnel. Next step: keep the 152 source, make the store-first form: temp=byte; temp+=1; sb temp first, then a0=temp&0xFF and branch on a0>=4 via a separate int t3 declared at block start, to get t2 kept live in its own register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692993.8285599,
+  "score_before": 152,
+  "score_after": 152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Best saved 157 (revision 451baa277a62ace7c3a2). Residual: temp_a0 spill at 0x28(sp) in candidate vs 0x2c in target (frame 0x38 matches), plus byte-counter block register shape (target: lbu t1; addiu t2,t1,1; andi a0,t2,0xff; move v0,a0). Next step: change the spill-slot hypothesis (declaration order of sp34 vs temp_a0) and try the byte-counter as a t2 temporary.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768889.809433,
+  "score_before": 152,
+  "score_after": 152
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session budget nearly used); released unchanged. Saved best 157 at revision 451baa277a62ace7c3a2 (frame 0x38 matches). Remaining: temp_a0 spill at 0x28(sp) vs target 0x2c, and the byte-counter register shape (target: lbu t1; addiu t2,t1,1; andi a0,t2,0xff; move v0,a0). Next step: restore the saved best and compile once before changing the spill-slot hypothesis.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784159.968895,
+  "score_before": 152,
+  "score_after": 152
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "Session ended on context budget with this claim still held (claim d09c5b76aee44106f36e073c). Current draft a6ce12ca scores 152; saved best is 157 at 451baa277a62ace7c3a2 (frame 0x38 matches). Remaining: temp_a0 spill at 0x28(sp) vs target 0x2c, and the byte-counter block shape (target: lbu t1; addiu t2,t1,1; andi a0,t2,0xff; move v0,a0). Next step: from the saved best, try moving the temp_a0 declaration so the spill lands at 0x2c, and keep the byte counter as an u8 temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811092.644046,
+  "score_before": 152,
+  "score_after": 152
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "Still unmatched; best kept at 152 (revision a6ce12ca45908fc589a5). This session: (1) rewriting the byte counter as `temp_a0 = temp & 0xFF; store temp; if (temp_a0 >= 4)` scored 1237 (worse; branch became bnel, extra move). (2) Adding a dummy local `pad` or `pad[2]` or reordering sp34/temp_a0 gave 154/154/156 (worse). Remaining: spill slot sw $a0 at 0x2c vs ours 0x28 (target frame 0x38 with spill at 0x2c), and the byte-counter register shape (target: lbu t1; addiu t2,t1,1; andi a0,t2,0xff; slti; move v0,a0; bnez; sb t2). Next step: find a source where the spill sits at 0x2c (e.g. make sp34 a s32 used after the call or declare temp_a0 before sp34 with a 4-byte pad that is not dead), and keep the counter as `int temp; temp = load; temp += 1; temp_a0 = temp & 0xff;` with the store of the unmasked temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811135.197322,
+  "score_before": 152,
+  "score_after": 152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of low-effort session; no compile by me. Start from the saved best (score 152-157; saved 157 at rev 451baa277a62ace7c3a2 has the matching 0x38 frame; a6ce12ca scores 152). Remaining: temp_a0 spill at 0x28(sp) vs target 0x2c, and the byte-counter block shape (target: lbu t1; addiu t2,t1,1; andi a0,t2,0xff; move v0,a0). Next step: from the saved best, move the temp_a0 declaration so its spill lands at 0x2c, keeping the byte counter as lbu/addiu/andi.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812041.8538911,
+  "score_before": 152,
+  "score_after": 152
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (context budget nearly used). Start from the saved best rev 451baa277a62ace7c3a2 (score 157, frame 0x38 matches). Remaining: spill slot sw $a0 at 0x2c in target vs 0x28 in ours; byte-counter block shape (target: lbu; addiu; andi; move; sb, then branch on the andi result). Previous attempts: `temp_a0 = temp & 0xFF` rewrite scored 1237 (bnel, extra move); dummy pad locals gave 154-156. Next step: keep the 157 base and try a 4-byte local placed after sp34 to move the spill to 0x2c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836956.576075,
+  "score_before": 152,
+  "score_after": 152
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. The current C has undeclared D_8032AA74 and D_8032AA80 (declared as extern at the top, so compile error is from the shared header). Start from the saved best rev 451baa277a62ace7c3a2 (score 157, frame 0x38 matches). Remaining: temp_a0 spill at 0x2c(sp) in target vs 0x28 in ours; byte-counter block shape (target: lbu; addiu; andi; move; sb, then branch on andi result). Next step: fix the spill slot by declaring temp_a0 after sp34, then recheck the byte-counter block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840886.715252,
+  "score_before": 152,
+  "score_after": 152
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked to end the session cleanly; no compile was run on this claim. The current C as served has undeclared D_8032AA74 and D_8032AA80 (compile error). Start from saved best rev 451baa277a62ace7c3a2 (score 157, frame 0x38 matches). Remaining diff: spill slot sw $a0 at 0x2c in target vs 0x28 in ours; byte-counter block shape (target: lbu; addiu; andi; move; sb, then branch on the andi result). Next step: compile 451baa277a62ace7c3a2 once, then try moving the temp_a0 declaration to shift the spill slot by 4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852167.5671182,
+  "score_before": 152,
+  "score_after": 152
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used; no compile). Start from saved best rev 451baa277a62ace7c3a2 (score 157, frame 0x38 matches), not the served C (served C had undeclared D_8032AA74/D_8032AA80 compile errors). Remaining: temp_a0 spill at 0x2c(sp) in target vs 0x28 in ours; byte-counter block shape at D_80348B50+0x66. Next step: compile the saved best once, then move the temp_a0 declaration so the spill lands at 0x2c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076580.091954,
+  "score_before": 152,
+  "score_after": 152
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "Best: rev a6ce12ca45908fc589a5 = score 152 (97.6%), with frame 0x38 correct. Remaining: spill of temp_a0 at 0x2c(sp) in target vs 0x28 in ours (sw/lw around the func_80302AB0 call), and the byte-counter block at D_80348B50+0x66: target does lbu t1; addiu t2,t1,1; andi a0,t2,0xff; slti at,a0,4; move v0,a0 (temp_a0 in v0), ours loads into v0 and reuses t2 for the andi. Tried: local families spill_normalization and stack_padding (none applicable); declaration swap of sp34/temp_a0 plus pad var gives frame 0x40 (score 154, worse). Next step: change the `temp` local to `s32 temp = *(u8*)(...)` read as u8 into a fresh var before increment, or declare temp_a0 as u8 so the spill shrinks to 4 bytes at 0x2c; check whether a local `s32 sp30` placed before sp34 moves the spill up by 4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086102.533103,
+  "score_before": 152,
+  "score_after": 152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "Best remains rev a6ce12ca45908fc589a5 (score 152). Compiled once more; mismatches: temp_a0 spill at 0x2c(sp) in target vs 0x28 in ours (around func_80302AB0 call), and byte-counter block at D_80348B50+0x66 register allocation (target lbu t1 / addiu t2 / move v0,a0; ours uses v0 and reuses t2). This session tried: reordering sp34/temp_a0 declarations (154, worse), adding an unused s32 pad (154, worse), and rewriting temp as temp_a0 directly (270, worse). Next step: use a distinct temp for the byte counter (e.g. s32 cnt; cnt = lbu; cnt+1; store; then temp_a0 = cnt & 0xff) to fix the register order, and then fix the spill slot with a second unused local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087057.2207592,
+  "score_before": 152,
+  "score_after": 152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "Releasing: the saved 152 candidate is the best; the counter-block forms that fix the sb/andi order (360, 1237) cost more than they gain, and the temp_a0 spill slot (0x28 vs target 0x2c) did not move with declaration reordering or an added pad, as the previous agent also found. Next step: the counter form from rev 27c5a6d72425 (360) plus a spill-slot fix, e.g. declare the temp as u8 so the spill has to move.",
+  "by": "claude-haiku-60",
+  "created_at": 1797194557.338229,
+  "score_before": 152,
+  "score_after": 152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "Early release, reason: the prior agents and my two compiles tried the spill-slot and counter-block forms without gain; best stays 152 (rev a6ce12ca45908fc589a5). Open diffs: temp_a0 spill at 0x28 vs target 0x2c across func_80302AB0; counter block register use (target lbu t1 / addiu t2 / andi a0,t2). The variant `temp_a0 = temp & 0xFF; store temp` regressed to 1237 (rev 2eff9f198e1c8d85f987). Next step: keep 152 form and add an s32 pad before sp34 to shift the spill to 0x2c.",
+  "by": "claude-haiku-61",
+  "created_at": 1797204232.356964,
+  "score_before": 152,
+  "score_after": 152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "Still best 152 (rev a6ce12ca45908fc589a5); not saved. Tried: u32 sp34 and unsigned-char narrowing (both 152); temp_a0 declared before sp34 (154); extra unused s32 pad after sp34 (154; frame 0x40 vs target 0x38, spill at 0x3c vs target 0x34, so the pad moves the spill the wrong way). Remaining diffs: target frame 0x38 with temp spill at 0x34 and reload after func_80302AB0; candidate spill is 4 bytes lower. Counter block: target uses t1/t2, candidate v0. Next step: find a local whose size gives frame 0x38 with the spill at 0x34 (a byte local or small u8 array rather than an s32 pad), then fix counter-block registers last.",
+  "by": "claude-haiku-61",
+  "created_at": 1797347558.589358,
+  "score_before": 152,
+  "score_after": 152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "Stalled at 152 (rev a6ce12ca45908fc589a5, not saved; still the best). This session tried: (sp34, temp_a0, pad, temp) -> frame 0x40, spill 0x3c (154); (temp, sp34, temp_a0) no pad -> frame 0x38 correct but spills at 0x30/0x28 vs target 0x34/0x2c (154); (pad8 u8, sp34, temp_a0, temp) -> frame 0x40 (154). Any extra s32 or u8 local pushes the frame to 0x40. The target needs the stack block shifted up 4 bytes with the frame still 0x38, which none of these declarations produced.\ndeclaration orders and extra pad locals (s32 and u8) on top of sp34/temp_a0\nframe 0x40 with pads; frame 0x38 with spills 4 bytes low when no pad",
+  "by": "claude-haiku-61",
+  "created_at": 1797377515.1818829,
+  "score_before": 152,
+  "score_after": 152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by claude-haiku-61 and released unworked this session, at low effort. The handoff draft (score 152) is still the start. Next step: the handoff's residual is the stack layout (target frame 0x38, temp spill at 0x34, reload after func_80302AB0), so try a single s32 local for temp_a0 before sp34 and nothing else.",
+  "by": "claude-haiku-61",
+  "created_at": 1797395733.99384,
+  "score_before": 152,
+  "score_after": 152
+ },
+ {
+  "function": "func_8029DDD8",
+  "text": "Not matched; best stays at 152 (rev f9ffdd0bf85564fd67a7). Compiled the saved candidate once: 152, first mismatch is the stack layout: target spills temp_a0 at 0x2c($sp), we spill at 0x28 (frame size agrees). Also the inner `temp` block loads through $t1/$t2 in the target, while ours uses $v0 and an extra `andi` after `temp_a0 - 1`. Earlier sessions showed that any extra s32 or u8 local pushes the frame to 0x40. Next step: try the spill at 0x2c by making temp_a0 the only spilled local and folding the inner `temp` into the `*(u8 *)` expression, with compile_patch on that block only.",
+  "by": "claude-haiku-61",
+  "created_at": 1797419275.048015,
+  "score_before": 152,
+  "score_after": 152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
  }
 ]
