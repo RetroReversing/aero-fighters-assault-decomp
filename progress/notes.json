@@ -10906,14 +10906,6 @@
   "score_after": 3619
  },
  {
-  "function": "func_802E2868",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Draft uses a typed struct Rec_func_802E2868_arg0 (offsets from m2c: m14 state, m2C, m38/m3C, mB0/mB4, mC, mD8, m10C..m118, m29C, m934, m938, m5CC). Draft has an uninitialised unset_f0 read (in the sp44 < 500 branch and the else branch) that must be a real float value from the original, so it is not yet valid. Next step: check the f0 source in the assembly around the func_80318194 calls and replace unset_f0 with the real value.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657553.3232262,
-  "score_before": 1363,
-  "score_after": 1363
- },
- {
   "function": "func_802F2CE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further: session context nearly used. Best-known C is the m2c draft (score 3914 under own profile; 3614 under the -DNON_MATCHING profile). Remaining issues to check first: the draft's temp_v0_2 is u8 but the case-3/4 branches write the field back (possible spill-only artifact), the s32 cast in the 0xA4 >= 9 check, and the redundant self-assignment `M2C_FIELD(arg0,s32*,0x1D0) = M2C_FIELD(arg0,s32*,0x1D0)` in case 3, which may need removal to match. Next step: compile the candidate with that self-assignment removed and compare the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -26181,15 +26173,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d00834e7f4799d779b016cd15c43284965426a563a36e58930ddd4be08f19e58"
  },
  {
-  "function": "func_802E2868",
-  "text": "Current best score 225 (99.2%) at revision 8d856dbee1dbf32dcdc3 (draft C with the duplicate-decl comment fixed). Remaining diffs: the sp24 use in the sp44<500 / else branches (target reads sp24 through a different register and the m38 expression is evaluated in a different operand order: target add.s $f4,$f0,$f10; ours add.s $f4,$f10,$f0), a spurious extra lwc1 $f0,0x38($sp) (the reload of sp24 / m38), and a move $a0 vs $a1 at the m9C store/func call site (register role). Also the draft has an uninitialised sp24 read in the sp44<500 branch; sp24 is assigned later, so its initial value is an original-game artifact. Next step: try operand-order swaps in the (1.0f - m38)*100 terms and see whether the sp24 spill/reload disappears; try_local_repairs families scratch_role_reuse, parameter_carriers, dead_copy_source not yet run.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794992.651881,
-  "score_before": 225,
-  "score_after": 225,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae15c418bffc442286582ba8844aaebad250b2fca6ac21d269ed307db4bbd390"
- },
- {
   "function": "func_802F2CE4",
   "text": "Best 2530 (91.7%) at revision 9ee80f4836d0292f2bc7 (saved draft with whitespace-only edit). Main mismatch: stack frame 0x58 vs target 0x40 (locals sp3C/sp30 and a 0x30-byte scratch in the target at sp+0x30 vs ours sp+0x50), and the case-1..4 register allocation of the m158/m15C stores (target loads mF0 into t5 before storing 0x3E8 into t6; ours reverses). The draft's temp_v0_2 is u8 and written back in the case branches; fixing the frame needs removing the stack-local temporaries (possibly no sp30 array in the original: target passes sp+0x30 to func_8023072C). Next step: try a single `M2C_UNK sp30` removal / move to a `s32 sp30[..]` with a 0x10-byte size, and declare the f64 call result via a temp so the mov.d ops disappear. Not yet tried: try_local_repairs(stack_padding, spill_normalization).",
   "by": "api-claude-haiku-5-5-20",
@@ -33610,15 +33593,6 @@
   "created_at": 1796819885.7016199,
   "score_before": 543,
   "score_after": 543
- },
- {
-  "function": "func_802E2868",
-  "text": "Saved best 225 (99.2%) rev 1a9bf1cb047657777549 kept. Only remaining diff: the arg0 copy for the call func_80317500(1.0f, arg0, mD8): target has `or $a0,$s0` (arg0 in a0, mD8 in a1, 1.0f in f12, copy scheduled before the neg.s/div for the clamp), ours puts arg0 in a1 (float first arg consumes the a0 slot under our prototype). Tried: local repairs (fence/loop/signedness/branch/split/read-before-assign: 225 best no gain), parameter_carriers, scratch_role_reuse, dead_copy_source, split_scalar_lifetime (all worse, 1292+). Prototype swap to (void*,void*,float) with the 1.0f last fails to compile (type mismatch) when only one of the two edits is applied; not retried as a combined edit. Next step: apply the prototype `f32 func_80317500(void *, void *, float);` and the matching call `func_80317500(arg0, mD8, 1.0f)` in one full compile_and_diff, and check whether the target then puts 1.0f in f14 (it does not, target uses f12, so probably the real callee takes the float first with pointers at a0/a1 \u2014 a different prototype spelling is needed, e.g. a wrapper or `f32 func_80317500(f32 , ...)` with the pointer params as s32 casts).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819968.906301,
-  "score_before": 225,
-  "score_after": 225,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae15c418bffc442286582ba8844aaebad250b2fca6ac21d269ed307db4bbd390"
  },
  {
   "function": "func_802F2CE4",
@@ -42546,14 +42520,6 @@
   "score_after": 543
  },
  {
-  "function": "func_802E2868",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted. Saved best 225 (99.2%) at rev 1a9bf1cb047657777549. Remaining diffs (from prior notes): arg0 copy for the call func_80317500(1.0f, arg0, mD8) (target puts arg0 in a0 with 1.0f in f12, ours in a1), and the sp24 operand order in the sp44<500 / else branches (target add.s $f4,$f0,$f10; ours $f4,$f10,$f0), plus a spurious lwc1 of sp24. Next step: from the saved best, try a single compile_patch swapping the operand order of (sp24 + D_80343DA4*sp44) and then check whether the extra lwc1 disappears.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848297.197584,
-  "score_before": 225,
-  "score_after": 225
- },
- {
   "function": "func_802F2CE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, ending here. Saved best 2530 (91.7%) at rev 9ee80f4836d0292f2bc7. Next step: fix the frame (0x58 in ours vs 0x40 in the target: the target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30, while ours uses sp+0x50), then the case 1..4 store order of m158/m15C (the target loads mF0 into t5 before storing 0x3E8 into t6).",
   "by": "api-claude-haiku-5-5-20",
@@ -46879,14 +46845,6 @@
   "score_after": 543
  },
  {
-  "function": "func_802E2868",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best 225 (99.2%) at rev 1a9bf1cb047657777549 is kept; the remaining diff is the arg0 copy for `func_80317500(1.0f, arg0, mD8)`: target has `or $a0,$s0` (arg0 in a0, 1.0f in f12) with the copy before the neg.s/div for the clamp; ours puts arg0 in a1. Next step: check the prototype of func_80317500 (float, void*, void*) against the callers with get_callers, and try hoisting `void *a0copy = arg0;` before the `sp34` computation so the copy is scheduled before the neg.s.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796863622.48978,
-  "score_before": 225,
-  "score_after": 225
- },
- {
   "function": "func_802F2CE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget exhausted). Saved best 2530 at rev 9ee80f4836d0292f2bc7 (91.7%); ido-5.3 profile scored 2490 earlier. Known issues from the handoff: frame 0x58 vs target 0x40 (target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30, ours uses sp+0x50); case 1..4 store order of m158/m15C (target loads mF0 into t5 before the branch). Note: the current C uses `func_80207130(0)` where the draft used uvClkGetSec(0); both are the same call, so keep whichever matches the callee's extern. Next step: fix the frame layout first (declare the 0x30-byte scratch as a local before sp3C), then re-check the store order of the case 1..4 writes.",
   "by": "api-claude-haiku-5-5-20",
@@ -50677,14 +50635,6 @@
   "created_at": 1796875162.942444,
   "score_before": 543,
   "score_after": 543
- },
- {
-  "function": "func_802E2868",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for low effort budget. Saved best 225 (99.2%) at rev 1a9bf1cb047657777549. Remaining diffs per prior notes: the arg0 copy into a0 for func_80317500(1.0f, arg0, mD8) (target sets a0=s0 before the call with 1.0f in f12, ours sets a1), and sp24 operand order (target add.s $f4,$f0,$f1 form) in the sp44<500 / else branches. Next step: from the saved best, try writing the func_80317500 call's arguments as separate statements (copy arg0 into a local first) and compile_variants on the two add.s operand orders.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875174.274266,
-  "score_before": 225,
-  "score_after": 225
  },
  {
   "function": "func_802F2CE4",
@@ -57187,14 +57137,6 @@
   "score_after": 543
  },
  {
-  "function": "func_802E2868",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 225 (99.2%) at rev 1a9bf1cb047657777549, unchanged. Remaining diff: the call func_80317500(1.0f, arg0, mD8) puts arg0 in $a1 (ours `move $a1,$s0`) where the target has `move $a0,$s0`, with mD8 loaded into $a1 after. Local repairs this session (fence_edge_in, explicit_loop_backedge, signedness on m14, branch_orientation on the temp_fv1_2 clamp) gave 225 (no change), 225, 225 and 825 (worse). Next step: check whether the call's argument evaluation order is the cause: evaluate mD8 into a temp before the call (or pass arg0 first), and confirm the 1.0f in f12 stays first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012890.614398,
-  "score_before": 225,
-  "score_after": 225
- },
- {
   "function": "func_802F2CE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; ending for low effort. Saved best 2530 (91.7%) at rev 9ee80f4836d0292f2bc7; the ido-5.3 profile scored 2490 earlier (verify with try_compiler). Remaining diffs (from the handoff): frame 0x58 (ours) vs 0x40 (target). Target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30, ours uses sp+0x50. Case 1..4 store order of m158/m15C also differs (target loads mF0 first). Next step: shrink the frame first by making the scratch a 0x30 local and dropping the extra temp_v0 locals, then fix the store order in the switch.",
   "by": "api-claude-haiku-5-5-20",
@@ -61752,14 +61694,6 @@
   "score_after": 543
  },
  {
-  "function": "func_802E2868",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Saved best 225 (99.2%) at rev 1a9bf1cb047657777549 stays. Remaining diffs per earlier notes: arg0 copied into $a0 before the func_80317500(1.0f, arg0, mD8) call (target: move $a0,$s0 with 1.0f in $f12; ours puts arg0 in $a1), and an sp24 add.s operand order. Next step: at rev 1a9bf1cb047657777549, try the call with arg0 as a separate local copy (void *t = arg0 used as the first pointer arg) and the sp24 add order swapped via compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033044.681519,
-  "score_before": 225,
-  "score_after": 225
- },
- {
   "function": "func_802F2CE4",
   "text": "Still not matched; saved best stays 2530 (rev ca23732714160c4b411d / 9ee80f4836d0292f2bc7). Checked: try_compiler ido-5.3 on the best attempt gives 2490 (91.9%), same frame problem (ours 0x58 vs target 0x40; target's &sp30 buffer is at sp+0x30 with the saved value at 0x3C, ours at 0x50). Changing sp30 to s32 sp30[3] made the frame 0x60 (worse, 2530 unchanged in score). The rest is a register-only permutation of the arg0->m158/m15C stores (t5/t6, t7/t8, t1/t2 swapped). Next step: first find which local the 0x30 buffer really is (maybe the struct return sp30 is 0x10+ and sp3C is a separate s32 after it), then re-run local repairs for the store-order permutations.",
   "by": "api-claude-haiku-5-5-20",
@@ -64348,14 +64282,6 @@
   "created_at": 1797041119.6616142,
   "score_before": 543,
   "score_after": 543
- },
- {
-  "function": "func_802E2868",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-compiled this session (session budget reached). Saved best 225 (99.2%) at rev 1a9bf1cb047657777549 is a near-match. Residual: the call func_80317500(1.0f, arg0, mD8) puts arg0 in $a1 (ours move $a1,$s0) where the target has move $a0,$s0 with 1.0f in $f12. Next step: pass the float constant through a local (f32 one = 1.0f;) or reorder the call so arg0 is in the first integer slot, then judge with compile_patch on the saved best. Eleven local repairs already tried with no gain.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041128.740659,
-  "score_before": 225,
-  "score_after": 225
  },
  {
   "function": "func_802F2CE4",
@@ -103976,5 +103902,106 @@
   "score_before": 215,
   "score_after": 5,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1d972444deb6c08d6c4f9695fa8f9668a9069fd21fd1dffb290efd6f5c5be802"
+ },
+ {
+  "function": "func_802E2868",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Draft uses a typed struct Rec_func_802E2868_arg0 (offsets from m2c: m14 state, m2C, m38/m3C, mB0/mB4, mC, mD8, m10C..m118, m29C, m934, m938, m5CC). Draft has an uninitialised unset_f0 read (in the sp44 < 500 branch and the else branch) that must be a real float value from the original, so it is not yet valid. Next step: check the f0 source in the assembly around the func_80318194 calls and replace unset_f0 with the real value.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657553.3232262,
+  "score_before": 1363,
+  "score_after": 1363
+ },
+ {
+  "function": "func_802E2868",
+  "text": "Current best score 225 (99.2%) at revision 8d856dbee1dbf32dcdc3 (draft C with the duplicate-decl comment fixed). Remaining diffs: the sp24 use in the sp44<500 / else branches (target reads sp24 through a different register and the m38 expression is evaluated in a different operand order: target add.s $f4,$f0,$f10; ours add.s $f4,$f10,$f0), a spurious extra lwc1 $f0,0x38($sp) (the reload of sp24 / m38), and a move $a0 vs $a1 at the m9C store/func call site (register role). Also the draft has an uninitialised sp24 read in the sp44<500 branch; sp24 is assigned later, so its initial value is an original-game artifact. Next step: try operand-order swaps in the (1.0f - m38)*100 terms and see whether the sp24 spill/reload disappears; try_local_repairs families scratch_role_reuse, parameter_carriers, dead_copy_source not yet run.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794992.651881,
+  "score_before": 225,
+  "score_after": 225,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae15c418bffc442286582ba8844aaebad250b2fca6ac21d269ed307db4bbd390"
+ },
+ {
+  "function": "func_802E2868",
+  "text": "Saved best 225 (99.2%) rev 1a9bf1cb047657777549 kept. Only remaining diff: the arg0 copy for the call func_80317500(1.0f, arg0, mD8): target has `or $a0,$s0` (arg0 in a0, mD8 in a1, 1.0f in f12, copy scheduled before the neg.s/div for the clamp), ours puts arg0 in a1 (float first arg consumes the a0 slot under our prototype). Tried: local repairs (fence/loop/signedness/branch/split/read-before-assign: 225 best no gain), parameter_carriers, scratch_role_reuse, dead_copy_source, split_scalar_lifetime (all worse, 1292+). Prototype swap to (void*,void*,float) with the 1.0f last fails to compile (type mismatch) when only one of the two edits is applied; not retried as a combined edit. Next step: apply the prototype `f32 func_80317500(void *, void *, float);` and the matching call `func_80317500(arg0, mD8, 1.0f)` in one full compile_and_diff, and check whether the target then puts 1.0f in f14 (it does not, target uses f12, so probably the real callee takes the float first with pointers at a0/a1 \u2014 a different prototype spelling is needed, e.g. a wrapper or `f32 func_80317500(f32 , ...)` with the pointer params as s32 casts).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819968.906301,
+  "score_before": 225,
+  "score_after": 225,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae15c418bffc442286582ba8844aaebad250b2fca6ac21d269ed307db4bbd390"
+ },
+ {
+  "function": "func_802E2868",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted. Saved best 225 (99.2%) at rev 1a9bf1cb047657777549. Remaining diffs (from prior notes): arg0 copy for the call func_80317500(1.0f, arg0, mD8) (target puts arg0 in a0 with 1.0f in f12, ours in a1), and the sp24 operand order in the sp44<500 / else branches (target add.s $f4,$f0,$f10; ours $f4,$f10,$f0), plus a spurious lwc1 of sp24. Next step: from the saved best, try a single compile_patch swapping the operand order of (sp24 + D_80343DA4*sp44) and then check whether the extra lwc1 disappears.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848297.197584,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "func_802E2868",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best 225 (99.2%) at rev 1a9bf1cb047657777549 is kept; the remaining diff is the arg0 copy for `func_80317500(1.0f, arg0, mD8)`: target has `or $a0,$s0` (arg0 in a0, 1.0f in f12) with the copy before the neg.s/div for the clamp; ours puts arg0 in a1. Next step: check the prototype of func_80317500 (float, void*, void*) against the callers with get_callers, and try hoisting `void *a0copy = arg0;` before the `sp34` computation so the copy is scheduled before the neg.s.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863622.48978,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "func_802E2868",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for low effort budget. Saved best 225 (99.2%) at rev 1a9bf1cb047657777549. Remaining diffs per prior notes: the arg0 copy into a0 for func_80317500(1.0f, arg0, mD8) (target sets a0=s0 before the call with 1.0f in f12, ours sets a1), and sp24 operand order (target add.s $f4,$f0,$f1 form) in the sp44<500 / else branches. Next step: from the saved best, try writing the func_80317500 call's arguments as separate statements (copy arg0 into a local first) and compile_variants on the two add.s operand orders.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875174.274266,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "func_802E2868",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 225 (99.2%) at rev 1a9bf1cb047657777549, unchanged. Remaining diff: the call func_80317500(1.0f, arg0, mD8) puts arg0 in $a1 (ours `move $a1,$s0`) where the target has `move $a0,$s0`, with mD8 loaded into $a1 after. Local repairs this session (fence_edge_in, explicit_loop_backedge, signedness on m14, branch_orientation on the temp_fv1_2 clamp) gave 225 (no change), 225, 225 and 825 (worse). Next step: check whether the call's argument evaluation order is the cause: evaluate mD8 into a temp before the call (or pass arg0 first), and confirm the 1.0f in f12 stays first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012890.614398,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "func_802E2868",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Saved best 225 (99.2%) at rev 1a9bf1cb047657777549 stays. Remaining diffs per earlier notes: arg0 copied into $a0 before the func_80317500(1.0f, arg0, mD8) call (target: move $a0,$s0 with 1.0f in $f12; ours puts arg0 in $a1), and an sp24 add.s operand order. Next step: at rev 1a9bf1cb047657777549, try the call with arg0 as a separate local copy (void *t = arg0 used as the first pointer arg) and the sp24 add order swapped via compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033044.681519,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "func_802E2868",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-compiled this session (session budget reached). Saved best 225 (99.2%) at rev 1a9bf1cb047657777549 is a near-match. Residual: the call func_80317500(1.0f, arg0, mD8) puts arg0 in $a1 (ours move $a1,$s0) where the target has move $a0,$s0 with 1.0f in $f12. Next step: pass the float constant through a local (f32 one = 1.0f;) or reorder the call so arg0 is in the first integer slot, then judge with compile_patch on the saved best. Eleven local repairs already tried with no gain.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041128.740659,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "func_802E2868",
+  "text": "Releasing now: session effort budget is spent, and the prototype variants so far do not move the score. Best 225 (99.2%), not matched. Residual: func_80317500(1.0f, arg0, mD8) puts arg0 in $a1 (target $a0) and mD8 in $a2 (target $a1), with 1.0f in $f12. Next step: find a call shape where the float argument does not take an integer slot (check callers of func_80317500 via get_callers), then the add.s operand order around sp24 (target add.s $f4,$f0,$f10).",
+  "by": "claude-haiku-61",
+  "created_at": 1797284003.5335732,
+  "score_before": 225,
+  "score_after": 225,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae15c418bffc442286582ba8844aaebad250b2fca6ac21d269ed307db4bbd390"
+ },
+ {
+  "function": "func_802E2868",
+  "text": "Best now 215 (99.2%) from the 2-arg call. Callers of func_80317500 (get_callers) show the target calls it as `func_80317500(arg0, mD8)` with no float argument, so the 1.0f in the draft was an m2c artifact. Dropping it and the float prototype gave 225 -> 215. Remaining diff: sp24 (the float local) is reloaded from 0x38($sp) twice in mine, and the target instead has the add.s operands in the order `add.s $f4,$f0,$f10` with no extra reload. Swapping the addends (`(1.0f - m38)*100 + sp24`) changed nothing. Next step: keep sp24 in a register by using it once, or read m8C into a local at the point it is first needed instead of the `sp24 = m8C` at line ~121, so the reload disappears. Check the instruction window at the `sub.s $f18,$f4,$f8` / `mul.s $f10,$f18,$f6` lines.",
+  "by": "claude-haiku-61",
+  "created_at": 1797390408.049991,
+  "score_before": 225,
+  "score_after": 215,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae15c418bffc442286582ba8844aaebad250b2fca6ac21d269ed307db4bbd390"
+ },
+ {
+  "function": "func_802E2868",
+  "text": "Best remains 215 (revision ccea28d3). Tried: (a) try_local_repairs, 6 families, none better; (b) swapping add.s operands at the m98 store, 215 unchanged; (c) moving `sp24 = m8C` to function top, 1130 (worse) \u2014 the target keeps the sp24 load late, so do not hoist it. Remaining diff: candidate has two `lwc1 $f0,0x38($sp)` reloads of sp24 where target does not, and register numbering differs downstream. Next step (untested): look at the target's sp24 reads (get_assembly around the m98 stores) to see whether the target reads the m8C field directly in the else-branch instead of via the stack local; if so, replace `sp24` in the two branch expressions with `((Rec_func_802E2868_arg0 *) arg0)->m8C`.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405864.883977,
+  "score_before": 215,
+  "score_after": 215,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae15c418bffc442286582ba8844aaebad250b2fca6ac21d269ed307db4bbd390"
  }
 ]
