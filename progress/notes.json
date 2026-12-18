@@ -6679,15 +6679,6 @@
   "score_after": 25
  },
  {
-  "function": "func_80238D94",
-  "text": "Best 400 at acc8e17fcd802ce8881d (clean C: func_80245AD0(); sp24 = func_80238E34(arg0, arg2); func_80245B14(); if (sp24 != 0) return sp24; arg1 fields stored via s32 casts; *(u8*)(arg1+0x65)=0xFF; temp=func_802450E8(arg1); if temp return; temp=func_80245B40(arg1); arg1[0] |= 1). Remaining diff is pure scheduling: target calls func_80238E34 with `lw a1` before jal and a nop delay slot, ours fills the delay slot with lw a1 (jal before lw a1). Also target puts addiu t8,0xff before the func_802450E8 setup and our move a0,s0 is reordered. Tried: (u32) cast on arg2 in the call, prototype variants (3-arg, empty parens), u32 arg2 signature: all unchanged at 400. Next step: try statement-level reorder of the sb 0x65 store versus the arg1 field stores, or a volatile-free local copy 's32 a2 = arg2;' before the first call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796613288.829603,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
- },
- {
   "function": "__osClearPage",
   "text": "Best 560 at 14993d1203f302dab2dc: void func(void *arg0, s32 arg1, s32 arg2, s32 arg3){ s32 i; s32 idx; *(u8*)((u8*)arg0+0x65)=arg3; if (func_802456A0(arg0)==0) { i=0; idx=arg1<<3; do { if (func_80246660(*(s32*)((u8*)arg0+4), *(s32*)((u8*)arg0+8), idx&0xFFFF, arg2, 0)!=0) break; idx++; i++; } while (i!=8); *(u8*)((u8*)arg0+0x65)=0; func_802456A0(arg0);} }. Target: i lives in s0 (compared to s3=8), idx in s1 (s1 = arg1<<3); loop has increments in bne/bnez delay slots. Early return path in target is `beqz v0,L568` (fallthrough return) with `b end; lw ra` separate epilogue copy; our merged epilogue leaves 3 instructions short (37 vs 40). Also the arg2 is s4 (saved), arg3 saved at 0x44. Local repairs gave nothing better. Next step: try writing the early-return as an explicit `return;` inside the if-negated form (`if (func()!=0) return;` gave 785 with the old loop shape, so combine it with the idx/i order that gave 560), or test a for loop with i as the counter in the back-branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -15916,15 +15907,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
  },
  {
-  "function": "func_80238D94",
-  "text": "Best 400 at rev 383182925ddee45723c1 (clean C: func_80245AD0(); sp24=func_80238E34(arg0,arg2); func_80245B14(); if(sp24!=0) return sp24; arg1 fields stored via s32/u8 casts; *(u8*)(arg1+0x65)=0xFF; temp=func_802450E8(arg1); if temp return; temp=func_80245B40(arg1); arg1[0]|=1). Remaining: pure scheduling. Target has a 'sw a2,0x30(sp); lw a0,0x28(sp); lw a1,0x30(sp); jal func_80238E34; nop' sequence where ours fills the delay slot differently. Tried: moving func_80245AD0 after the 80238E34 call (1160, worse), if-brace/void-cast variants (400, no change). Next step: test arg2 as a local copied before the first call (s32 a2 = arg2) so it is spilled and reloaded as the target does.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796688653.159492,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
- },
- {
   "function": "__osClearPage",
   "text": "Not attempted this session (context budget ended). Saved best 560 (rev 14993d1203f302dab2dc per handoff) is the loop shape: i in s0 compared to 8, idx=arg1<<3 with &0xFFFF. Next step: compile the saved best and check whether target keeps i and idx in separate saved regs (s0/s3 order) before any rewrite.",
   "by": "api-claude-haiku-5-5-20",
@@ -18804,14 +18786,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
  },
  {
-  "function": "func_80238D94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for session capacity. Saved best 400 at 9f8b74f9d834b80dd172 (clean C per handoff). Remaining diff is scheduling around the func_80238E34 call: target sets a1 with lw before jal and fills the delay slot with nop, ours moves the load into the delay slot. Next step: compile the saved best and try a variant that loads arg2 into a local before the call (sw a2,0x30(sp) / lw a1,0x30(sp) sequence) via compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697632.894444,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_8022FE90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for session capacity. Saved best 67 is the ido-5.3 profile score; under ido-7.1 the best clean C is rev 3d13043ccb7606893aac (101). Next step: compile that revision and try the arg1 spill across the func_8022FB4C call (arg1 kept in a local live across the call, per the handoff facts: frame 0x18, arg1 at 0x1c).",
   "by": "api-claude-haiku-5-5-20",
@@ -19496,15 +19470,6 @@
   "score_before": 290,
   "score_after": 290,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
- },
- {
-  "function": "func_80238D94",
-  "text": "Best 400 (rev 23649a7d20d7b96920e5, clean C with s32 temps). Remaining diff: target does 'lw a0,0x28; lw a1,0x30; jal func_80238E34; nop' (delay slot nop), ours fills the delay slot with lw a1 and moves addiu t8/move a0 around. Tried this session: volatile params (985, worse), (u32) cast on arg2 (400 no change), u32 prototype (400), local-order/unused-param/else-branch variants (400-1340). Next step: find why IDO refuses to fill the jal delay slot with lw a1 in target (perhaps the arg is not a plain load: try reading arg2 via a separate local copied before the AD0 call, or make the 0x30 slot a struct field).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766258.323583,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
  },
  {
   "function": "func_8022FE90",
@@ -22285,15 +22250,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
- },
- {
-  "function": "func_80238D94",
-  "text": "Best 400 (rev 9f8b74f9d834b80dd172, or d90a02a0604e6ad93c4c equal score). Structure matches; remaining diff is scheduling around `func_80238E34(arg0, arg2)`: target does jal func_80245AD0 (delay sw a2,0x30), reloads a0 from 0x28 and a1 from 0x30 after the call, then `jal func_80238E34; nop` (delay slot nop, not filled), then sp24 stored at 0x24 and reloaded; the block after (addiu t8 = 0xFF, move a0,s0) comes after the first branch. Ours fills the delay slot with lw a1 and reorders the 0xFF/move a0 block. Tried this session: pointer-style stores vs struct-style, `s32 temp` ordering, arg2 cast (400, no change). Next step: try writing the first call's args through a local copy (e.g. s32 a = arg0; s32 b = arg2; then call func_80238E34(a, b)) to force the reload-after-call ordering, and check the 0xFF store placement vs temp declarations.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780182.555414,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
  },
  {
   "function": "func_8021BAE0",
@@ -28807,15 +28763,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
  },
  {
-  "function": "func_80238D94",
-  "text": "Best a18ed73d33a4769c0186 (score 400): clean C with s32 temps, `func_80245AD0(); sp24 = func_80238E34(arg0, arg2); func_80245B14(); if (sp24) return sp24; arg1 fields...; temp_v0_2 = func_802450E8(arg1); ...; temp_v0 = func_80245B40(arg1); arg1->0 |= 1; return temp_v0;`. Remaining: the target keeps `lw a0,0x28; lw a1,0x30; jal func_80238E34; nop` (delay slot not filled) while ours puts `lw a1` into the jal delay slot, and the addiu t8,0xFF goes into beqz delay slot in the target (ours hoists it). Tried: reordering the arg1 field stores (795, worse), arg2 cast (400), volatile (985). Next step: try making the E34 call's second argument a value that cannot be hoisted (e.g. reload arg2 through a separate s32 local declared after the AD0 call), or check whether func_80238E34 should be declared with a different prototype.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805478.71181,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
- },
- {
   "function": "func_8022FE90",
   "text": "Best d1c220b50abbfc6e787a (score 101): `void func_8022FE90(s32 arg1_in){ s32 arg1 = arg1_in; ... }` with temp_a0 = *(s32**)((u8*)D_8024E710+0x1C), temp_v1 = temp_a0[arg1], NULL check -> func_80231A24(D_80254B4C,arg1), byte compare of temp_v1[2]->+4 vs temp_a0[*temp_v0][2]->+4 -> func_80231A24(D_80254B74,arg1), else *temp_v0 = arg1. Remaining: target spills a1 (sw a1,0x1c) with no a0 spill and frame 0x18 (ra 0x14); ours spills a0 to 0x18 (single-param form puts arg in a0). Two-param forms (s32 unused, s32 arg1) and (void *unused, s32 arg1) add sw a0,0x18 and score 200. Also temp_a0/temp_v1 register swap (ours v1 for the D_8024E710 load, target a0). Next step: find a way to get arg in a1 without an a0 home (e.g. a 2-param form where the first param is a struct pointer that is used after the call), or swap temp roles so the D_8024E710 table pointer goes to a0.",
   "by": "api-claude-haiku-5-5-20",
@@ -28979,15 +28926,6 @@
   "created_at": 1796806362.6475399,
   "score_before": 35,
   "score_after": 35
- },
- {
-  "function": "func_80238D94",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 400 (rev 20f55818e70b754ca0d7 / 9f8b74f9d834b80dd172). Target calls func_80238E34(arg0,arg2) with reloads a0/a1 from 0x28/0x30, then jal with an UNFILLED nop delay slot; ours fills the delay slot with lw a1. Tried: dropping (u32) cast, u32/s32 arg2 signature, arg1 as s32, (s32) cast, extra statement after call: all 400. Next step: find a construct that stops IDO filling the delay slot (e.g. a call-through ordering or a volatile temp for arg2).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806447.985908,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
  },
  {
   "function": "func_8022FE90",
@@ -35311,14 +35249,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80238D94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim; inherited best 400 at rev 9f8b74f9d834b80dd172 stands. Open: target has lw a0,0x28 / lw a1,0x30 / jal func_80238E34 with unfilled nop delay slot; ours fills it with lw a1. Next step: try the call with arg2 reloaded via a separate statement that keeps a value live across func_80245B14 (e.g. store arg2 in a local used only at the call) to force the delay slot to stay empty.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828353.046514,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_8022FE90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Inherited best 101 at d1c220b50abbfc6e787a. Next step: the open issue is the a1 spill (sw a1,0x1c before jal func_8022FB4C, reload after) and frame 0x18; try holding arg1 in a local declared before the call and used after it.",
   "by": "api-claude-haiku-5-5-20",
@@ -37204,15 +37134,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80238D94",
-  "text": "Still 400 (no match). Rewrote with typed s32 *arg1 and arg1[n] stores: score unchanged at 400. Tried: (u32)arg2 cast, arg2 self-assign, arg2+0, swapping func_80245AD0 and func_80238E34 order (1160, worse), one_shot_scope/debug_statement_boundary/narrow_load_subtraction local repairs (none applicable). Remaining: target fills nothing in the delay slot after jal func_80238E34 (unfilled nop), ours puts lw a1 there; ordering of arg reloads and the 0x24 spill of the return value across func_80245B14 also needs checking. Next step: try an explicit sp24 temp declared inside a nested block, or make arg2 a volatile-free reload by storing it to a local before func_80245AD0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835167.536638,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
- },
- {
   "function": "func_8022FE90",
   "text": "No match. Two-param forms: (s32 arg0, s32 arg1) -> 200, (f32 arg0, s32 arg1) -> 190; both spill the unused first param (sw a0/swc1 f12 at 0x18) which the target never does (target: frame 0x18, sw ra 0x14, sw a1 0x1c in jal delay slot, reload a1 after call). Also register order in the pointer chase differs (target: a0 = D_8024E710->0x1C first, v1 = a0[a1]). Next step: find a first-parameter type that IDO does not spill (or a signature where a1 is the only live param); otherwise try loading temp_a0 before func_8022FB4C.",
   "by": "api-claude-haiku-5-5-20",
@@ -38791,14 +38712,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
- },
- {
-  "function": "func_80238D94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 400 (rev 9f8b74f9d834b80dd172) stands. Open: the target leaves the delay slot after jal func_80238E34 as an unfilled nop, while ours fills it with lw a1. Next step: keep arg2 live across func_80245B14 via a separate statement, as the previous note suggests.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839607.9268658,
-  "score_before": 400,
-  "score_after": 400
  },
  {
   "function": "func_8022FE90",
@@ -54256,14 +54169,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80238D94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 400 stands (rev 9f8b74f9d834b80dd172). Open: target leaves the delay slot after jal func_80238E34 as an unfilled nop while ours fills it with lw a1. Next step: keep arg2 live across func_80245B14 via a separate statement, per prior note.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796995182.152031,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_80232004",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 1160 (rev 78997deeb8345a89a5d9) stays. Clean variants score 1635 (extra s3 holding &D_80283930). Next step: local repairs on loop-variable order (s0/s1 swap) from the saved 1160 source.",
   "by": "api-claude-haiku-5-5-20",
@@ -54641,15 +54546,6 @@
   "score_after": 464
  },
  {
-  "function": "func_80238D94",
-  "text": "Best stays 400 (rev 9f8b74f9d834b80dd172). Target order: sw a0->+4 (arg0 reloaded from 0x28), sw zero->+0, sb 0xFF->+0x65 (addiu t8 computed in the beqz delay slot, before the sp24 test), then lw a2 from 0x30 and sw ->+8 in the jal delay slot of func_802450E8. Tried moving the +8 store after the +0x65 store: 795 (beql emitted, 0xFF computed before the if). Remaining diff: the jal func_80238E34 call block is reordered vs target (target does lw a0/lw a1 from stack then jal, nop in delay slot; ours fills the delay slot with lw a1). Next step: force arg2 reload before the call by declaring a separate local s32 a2_copy = arg2 after func_80245AD0() and pass it, keeping the 0xFF store as a statement before the sp24 test.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796999120.906534,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
- },
- {
   "function": "func_80231584",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this claim. Saved best 100 (rev 6217f41462e0471ceae1) is still the best; the current candidate d5018 is the plain m2c-style draft. Target body: loop of three nop-delayed jals then `b` with delay nop, then SEVEN nops before the epilogue (lw ra / addiu sp / jr / nop); the listed size is 172 bytes (43 insns) but the listing has 46 instrs, so check the extent with get_boundary_evidence before tuning (that call returned 'project changed' twice). Next step: confirm the function end (whether the trailing nops are padding/next-function leftovers) via get_boundary_evidence, then report_boundary if so; otherwise try a loop that falls through to the epilogue.",
   "by": "api-claude-haiku-5-5-20",
@@ -54795,14 +54691,6 @@
   "created_at": 1797001083.2490492,
   "score_before": 35,
   "score_after": 35
- },
- {
-  "function": "func_80238D94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context budget nearly used. Saved best 400 (rev 9f8b74f9d834b80dd172) stands. Open: the target leaves the delay slot after jal func_80238E34 as an unfilled nop while ours fills it with lw a1. Next step: keep arg2 live across func_80245B14 via a separate statement, per the earlier handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797001113.1930828,
-  "score_before": 400,
-  "score_after": 400
  },
  {
   "function": "func_80231584",
@@ -66085,14 +65973,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80238D94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 400 (rev 9f8b74f9d834b80dd172) stands. Next step: keep arg2 live across func_80245B14 via a separate statement; the target leaves the jal func_80238E34 delay slot as an unfilled nop while ours fills it with lw a1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075300.162133,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_80231584",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 100 (rev 0661ce52dd1f6d8ffad8) stands. Only remaining diff is one extra nop after the loop's b (target has 7 nops before the epilogue, ours 8). Next step: find a source form that drops one delay-slot nop after the loop's goto.",
   "by": "api-claude-haiku-5-5-20",
@@ -69647,15 +69527,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80238D94",
-  "text": "Still 400 (rev fe7f6320ec848bbf91b8 == saved best). Tried this session, all 400 or worse: dropping the (u32) cast on arg2 in the func_80238E34 call (400); a redundant `arg2 = arg2;` before the call (400); `(u32)arg2 + 0` (400); an inline __asm__ barrier (compile error, not allowed). Mismatch: target spills arg0/arg2 to 0x28/0x30 before jal func_80245AD0, reloads a0/a1 after it, and leaves the delay slot of jal func_80238E34 as an unfilled nop; ours fills that slot with the lw of a1 and places the call earlier. Next step: make the arg2 value come from a separate local declared before the first call (e.g. `s32 a2 = arg2;` at top, call func_80245AD0, then func_80238E34(arg0, a2)) so IDO keeps a2 in a stack home and does not hoist the load into the delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083047.573452,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
- },
- {
   "function": "func_80231584",
   "text": "Saved best 100 (rev 0661ce52dd1f6d8ffad8) stands; not improved this session. My one attempt (rev 40247ecf87335272f3e8) dropped the m2c typedef/prelude block by mistake and failed to compile; that revision is not useful. Remaining diff per prior notes: one extra nop after the loop's goto (target has 7 nops before the epilogue, ours 8). Next step: on rev 0661ce52dd1f6d8ffad8, try a loop form that places the goto inside an if or uses a while(1) loop, and check whether one delay-slot nop disappears.",
   "by": "api-claude-haiku-5-5-20",
@@ -69933,14 +69804,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
- },
- {
-  "function": "func_80238D94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Saved best 400 stands (rev 9f8b74f9d834b80dd172). Next step: keep arg2 live across func_80245B14 via a separate statement; the target leaves the jal func_80238E34 delay slot as an unfilled nop while ours fills it with lw a1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084030.555431,
-  "score_before": 400,
-  "score_after": 400
  },
  {
   "function": "func_80231584",
@@ -104241,5 +104104,187 @@
   "score_before": 240,
   "score_after": 180,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:27c18cf63caadeb21f1f844a8d227ac0a118881c8b1a2ba18feefd0e12a707fe"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Best 400 at acc8e17fcd802ce8881d (clean C: func_80245AD0(); sp24 = func_80238E34(arg0, arg2); func_80245B14(); if (sp24 != 0) return sp24; arg1 fields stored via s32 casts; *(u8*)(arg1+0x65)=0xFF; temp=func_802450E8(arg1); if temp return; temp=func_80245B40(arg1); arg1[0] |= 1). Remaining diff is pure scheduling: target calls func_80238E34 with `lw a1` before jal and a nop delay slot, ours fills the delay slot with lw a1 (jal before lw a1). Also target puts addiu t8,0xff before the func_802450E8 setup and our move a0,s0 is reordered. Tried: (u32) cast on arg2 in the call, prototype variants (3-arg, empty parens), u32 arg2 signature: all unchanged at 400. Next step: try statement-level reorder of the sb 0x65 store versus the arg1 field stores, or a volatile-free local copy 's32 a2 = arg2;' before the first call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796613288.829603,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Best 400 at rev 383182925ddee45723c1 (clean C: func_80245AD0(); sp24=func_80238E34(arg0,arg2); func_80245B14(); if(sp24!=0) return sp24; arg1 fields stored via s32/u8 casts; *(u8*)(arg1+0x65)=0xFF; temp=func_802450E8(arg1); if temp return; temp=func_80245B40(arg1); arg1[0]|=1). Remaining: pure scheduling. Target has a 'sw a2,0x30(sp); lw a0,0x28(sp); lw a1,0x30(sp); jal func_80238E34; nop' sequence where ours fills the delay slot differently. Tried: moving func_80245AD0 after the 80238E34 call (1160, worse), if-brace/void-cast variants (400, no change). Next step: test arg2 as a local copied before the first call (s32 a2 = arg2) so it is spilled and reloaded as the target does.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688653.159492,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for session capacity. Saved best 400 at 9f8b74f9d834b80dd172 (clean C per handoff). Remaining diff is scheduling around the func_80238E34 call: target sets a1 with lw before jal and fills the delay slot with nop, ours moves the load into the delay slot. Next step: compile the saved best and try a variant that loads arg2 into a local before the call (sw a2,0x30(sp) / lw a1,0x30(sp) sequence) via compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697632.894444,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Best 400 (rev 23649a7d20d7b96920e5, clean C with s32 temps). Remaining diff: target does 'lw a0,0x28; lw a1,0x30; jal func_80238E34; nop' (delay slot nop), ours fills the delay slot with lw a1 and moves addiu t8/move a0 around. Tried this session: volatile params (985, worse), (u32) cast on arg2 (400 no change), u32 prototype (400), local-order/unused-param/else-branch variants (400-1340). Next step: find why IDO refuses to fill the jal delay slot with lw a1 in target (perhaps the arg is not a plain load: try reading arg2 via a separate local copied before the AD0 call, or make the 0x30 slot a struct field).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766258.323583,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Best 400 (rev 9f8b74f9d834b80dd172, or d90a02a0604e6ad93c4c equal score). Structure matches; remaining diff is scheduling around `func_80238E34(arg0, arg2)`: target does jal func_80245AD0 (delay sw a2,0x30), reloads a0 from 0x28 and a1 from 0x30 after the call, then `jal func_80238E34; nop` (delay slot nop, not filled), then sp24 stored at 0x24 and reloaded; the block after (addiu t8 = 0xFF, move a0,s0) comes after the first branch. Ours fills the delay slot with lw a1 and reorders the 0xFF/move a0 block. Tried this session: pointer-style stores vs struct-style, `s32 temp` ordering, arg2 cast (400, no change). Next step: try writing the first call's args through a local copy (e.g. s32 a = arg0; s32 b = arg2; then call func_80238E34(a, b)) to force the reload-after-call ordering, and check the 0xFF store placement vs temp declarations.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780182.555414,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Best a18ed73d33a4769c0186 (score 400): clean C with s32 temps, `func_80245AD0(); sp24 = func_80238E34(arg0, arg2); func_80245B14(); if (sp24) return sp24; arg1 fields...; temp_v0_2 = func_802450E8(arg1); ...; temp_v0 = func_80245B40(arg1); arg1->0 |= 1; return temp_v0;`. Remaining: the target keeps `lw a0,0x28; lw a1,0x30; jal func_80238E34; nop` (delay slot not filled) while ours puts `lw a1` into the jal delay slot, and the addiu t8,0xFF goes into beqz delay slot in the target (ours hoists it). Tried: reordering the arg1 field stores (795, worse), arg2 cast (400), volatile (985). Next step: try making the E34 call's second argument a value that cannot be hoisted (e.g. reload arg2 through a separate s32 local declared after the AD0 call), or check whether func_80238E34 should be declared with a different prototype.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805478.71181,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 400 (rev 20f55818e70b754ca0d7 / 9f8b74f9d834b80dd172). Target calls func_80238E34(arg0,arg2) with reloads a0/a1 from 0x28/0x30, then jal with an UNFILLED nop delay slot; ours fills the delay slot with lw a1. Tried: dropping (u32) cast, u32/s32 arg2 signature, arg1 as s32, (s32) cast, extra statement after call: all 400. Next step: find a construct that stops IDO filling the delay slot (e.g. a call-through ordering or a volatile temp for arg2).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806447.985908,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim; inherited best 400 at rev 9f8b74f9d834b80dd172 stands. Open: target has lw a0,0x28 / lw a1,0x30 / jal func_80238E34 with unfilled nop delay slot; ours fills it with lw a1. Next step: try the call with arg2 reloaded via a separate statement that keeps a value live across func_80245B14 (e.g. store arg2 in a local used only at the call) to force the delay slot to stay empty.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828353.046514,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Still 400 (no match). Rewrote with typed s32 *arg1 and arg1[n] stores: score unchanged at 400. Tried: (u32)arg2 cast, arg2 self-assign, arg2+0, swapping func_80245AD0 and func_80238E34 order (1160, worse), one_shot_scope/debug_statement_boundary/narrow_load_subtraction local repairs (none applicable). Remaining: target fills nothing in the delay slot after jal func_80238E34 (unfilled nop), ours puts lw a1 there; ordering of arg reloads and the 0x24 spill of the return value across func_80245B14 also needs checking. Next step: try an explicit sp24 temp declared inside a nested block, or make arg2 a volatile-free reload by storing it to a local before func_80245AD0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835167.536638,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 400 (rev 9f8b74f9d834b80dd172) stands. Open: the target leaves the delay slot after jal func_80238E34 as an unfilled nop, while ours fills it with lw a1. Next step: keep arg2 live across func_80245B14 via a separate statement, as the previous note suggests.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839607.9268658,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_80238D94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 400 stands (rev 9f8b74f9d834b80dd172). Open: target leaves the delay slot after jal func_80238E34 as an unfilled nop while ours fills it with lw a1. Next step: keep arg2 live across func_80245B14 via a separate statement, per prior note.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796995182.152031,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Best stays 400 (rev 9f8b74f9d834b80dd172). Target order: sw a0->+4 (arg0 reloaded from 0x28), sw zero->+0, sb 0xFF->+0x65 (addiu t8 computed in the beqz delay slot, before the sp24 test), then lw a2 from 0x30 and sw ->+8 in the jal delay slot of func_802450E8. Tried moving the +8 store after the +0x65 store: 795 (beql emitted, 0xFF computed before the if). Remaining diff: the jal func_80238E34 call block is reordered vs target (target does lw a0/lw a1 from stack then jal, nop in delay slot; ours fills the delay slot with lw a1). Next step: force arg2 reload before the call by declaring a separate local s32 a2_copy = arg2 after func_80245AD0() and pass it, keeping the 0xFF store as a statement before the sp24 test.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796999120.906534,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context budget nearly used. Saved best 400 (rev 9f8b74f9d834b80dd172) stands. Open: the target leaves the delay slot after jal func_80238E34 as an unfilled nop while ours fills it with lw a1. Next step: keep arg2 live across func_80245B14 via a separate statement, per the earlier handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797001113.1930828,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_80238D94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 400 (rev 9f8b74f9d834b80dd172) stands. Next step: keep arg2 live across func_80245B14 via a separate statement; the target leaves the jal func_80238E34 delay slot as an unfilled nop while ours fills it with lw a1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075300.162133,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Still 400 (rev fe7f6320ec848bbf91b8 == saved best). Tried this session, all 400 or worse: dropping the (u32) cast on arg2 in the func_80238E34 call (400); a redundant `arg2 = arg2;` before the call (400); `(u32)arg2 + 0` (400); an inline __asm__ barrier (compile error, not allowed). Mismatch: target spills arg0/arg2 to 0x28/0x30 before jal func_80245AD0, reloads a0/a1 after it, and leaves the delay slot of jal func_80238E34 as an unfilled nop; ours fills that slot with the lw of a1 and places the call earlier. Next step: make the arg2 value come from a separate local declared before the first call (e.g. `s32 a2 = arg2;` at top, call func_80245AD0, then func_80238E34(arg0, a2)) so IDO keeps a2 in a stack home and does not hoist the load into the delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083047.573452,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Saved best 400 stands (rev 9f8b74f9d834b80dd172). Next step: keep arg2 live across func_80245B14 via a separate statement; the target leaves the jal func_80238E34 delay slot as an unfilled nop while ours fills it with lw a1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084030.555431,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Not matched; best 400 (90%) with the m2c draft. Only ordering differs: target issues the status-check jal __osPfsGetStatus earlier (before the pre-call setup that the draft emits first), and its arg setup sits between the calls differently; the stores into arg1 (+4,+8,+0,+0x65) and the final |= 1 match. Next step: look at the start of the target (get_assembly lines 0-12) and check whether func_80245AD0 is called with args or whether the __osPfsGetStatus call precedes it; try one reorder of the first two statements.",
+  "by": "claude-haiku-61",
+  "created_at": 1797189132.923969,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Not matched. Compiled saved C (rev 6c96e78a57cd3e70eea0) once: score 400. The only real difference is call order: the target calls __osPfsGetStatus at the start, then has the 0xFF store and func_802450E8 after it in a different slot; the candidate schedules the call differently and the saved registers lo ad from the stack. The frame and field stores match. Next step: keep the call sequence, move the sp24 result check after the 0xFF store, and recompile once.",
+  "by": "claude-haiku-60",
+  "created_at": 1797196287.156437,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Best so far is score 400 (90%, revision 8bb3b450df5db80458ef), a direct translation of the m2c draft. Remaining diff: the target spills arg0 to 0x28 and arg2 to 0x30 before the first call to func_80245AD0, then reloads both into a0/a1 for __osPfsGetStatus. The candidate calls __osPfsGetStatus without that spill/reload, so the call order differs. Two compiles without gain (one was an unchanged resubmit by mistake). Next step: make arg0 and arg2 live across func_80245AD0 with a stack temp, e.g. `s32 a0s = arg0, a2s = arg2;` declared before the first call, and pass those to __osPfsGetStatus.",
+  "by": "claude-haiku-61",
+  "created_at": 1797341683.848704,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Best kept 400 (90%), revision 5455e8beec0cd2d43ab5 (early return on __osPfsGetStatus status; arg1[1]=arg0; arg1[2]=arg2; arg1[0]=0; *(u8*)(arg1+0x65)=0xFF; temp=func_802450E8(arg1); early return; temp=osPfsChecker(arg1); arg1[0]|=1; return temp). Remaining: target's epilogue/return layout and the 0xFF register (target loads it into $t8 before the func_802450E8 call). Tried and worse: single-exit nesting (1525), arg2 store moved after the u8 store (795), and a repeated identical source (400, no change). Next step: try `if (temp) { return temp; }` as a goto-like shape with `return temp` both paths, or split the early return into a separate static helper-free branch so the epilogue is shared.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368678.942507,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_80238D94",
+  "text": "Best stays 400. Tried this session: __osPfsGetStatus(s32,s32) prototype (400), merged sp24/temp (400), s32 *arg1 indexing (402). Remaining diff: target does lw a1 (arg2 home 0x30) before jal __osPfsGetStatus with nop delay slot; candidate puts lw a1 in the delay slot after the jal. Next step: change the arg2 live range (move the func_80245B14 call, or copy arg2 into a separate s32 before the first call).\n(The best attempt is now C that does what the game does, score 400: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-61",
+  "created_at": 1797415202.152365,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
  }
 ]
