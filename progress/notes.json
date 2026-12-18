@@ -2018,15 +2018,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
  },
  {
-  "function": "func_8030CEA8",
-  "text": "Stuck at score 220 (12 insns both). Control flow and first 5 instructions match exactly (`andi $t6,$a0,0xff; blez; sw $a0,0($sp); slti; beqz`). Remaining diff: target uses $v1 (not $v0) for array base and 0x63 constant, and has `andi $v0,$v1,0xff` in the final jr delay slot where candidate has nop. That andi means the original fail path returns a NON-constant s32 value cast to u8, but IDO 7.1 folds every constant-return spelling I tried (0x63&0xFF, (u8)(u32)0x63, s8/s32 locals, result variables, one-line layout) into `addiu $v0,0x63; jr; nop`. Next step: find a source form where 0x63 arrives as a runtime s32 value (e.g. a compound expression IDO cannot fold) so the u8 cast emits `andi`.\n\nBest 220. First 5 instructions and both branch targets match. Target fail path returns a non-constant s32 cast to u8 (emits andi in jr delay slot) and uses $v1 for base/constant; IDO folds all constant forms.\nConstant-return spellings: 0x63&0xFF, (u8)(u32)/(s32)/(s8) casts, s32/s8/char locals, one-line source\nAll fold to addiu $v0,0x63; jr; nop; score stays 220. Target needs addiu $v1,0x63; jr; andi $v0,$v1,0xff",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795354198.83703,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
- },
- {
   "function": "func_8028CB5C",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 11; 42 differing rows (2 opcode, 25 register, 6 branch target, 2 operand, 2 reordered, 5 deleted; advisory).\nTarget: sltiu $at, $t7, 4\nCandidate: sltiu $at, $t7, 5\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lh $t6, 8($s0)\n  = addiu $t7, $t6, -2\ni T: sltiu $at, $t7, 4 | C: sltiu $at, $t7, 5\n  = beqz $at, 0xd4\n  = sll $t7, $t7, 2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-big-pickle-2",
@@ -12245,14 +12236,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71008f620d7bd3c3d55a623f486bb7f8aedfc558dcbaffed57b7d29875a48942"
  },
  {
-  "function": "func_8030CEA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released unchanged to end the session cleanly. Handoff from prior agent (score 220): control flow and first 5 instructions match. Remaining diff is register choice ($v1 vs $v0 for the array base and the 0x63 constant) and the final jr delay slot (target has andi $v0,$v1,0xff, we have nop). Next step: make the failure return value a non-constant s32 expression cast to u8 so the andi survives, and test register order with declaration_order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796661290.504549,
-  "score_before": 220,
-  "score_after": 220
- },
- {
   "function": "func_8030A814",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released unchanged to end the session. Handoff: best is score 20. Target loads D_80348BAC into $t6 (then andi into $v0), while the plain C loads straight into $v0. Many forms were tried, per the prior notes. Next step: try a local u8 temporary that is declared to hold the loaded byte, so the register allocator keeps it in $t6.",
   "by": "api-claude-haiku-5-5-20",
@@ -14169,15 +14152,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71008f620d7bd3c3d55a623f486bb7f8aedfc558dcbaffed57b7d29875a48942"
  },
  {
-  "function": "func_8030CEA8",
-  "text": "Still 220 (kept saved C). Target: fail path is `addiu $v1,$zero,0x63; jr $ra; andi $v0,$v1,0xFF` (andi in delay slot); success path uses $v1 for lui/addu base. Tried this session (all 220 or worse): fail-path via s32 local then (u8) cast; u8 local; (u8)0x63; `k=0x63; return k&0xFF`; removing the `if (1){}` block; char *base local (235); temp_t6 = arg0 & 0xFF without the unsigned long long cast (220). IDO keeps folding the constant and puts the base in $v0. Next step: try a variable shared between the fail constant and the table base (e.g. a s32 `ret` assigned 0x63 on the fail path and reused as the index/base) to get $v1 for both, or accept as a near-match.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796673642.090338,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
- },
- {
   "function": "func_8030A814",
   "text": "Still best 20 (machine draft). Tried this session: shared s32 result r=0 with per-branch load t=D_80348BAC and r=t&mask in if/else-if: 1360 (worse; it reloads through a register and loses the branch structure). Target loads into $t6 for the 0x10 branch and $t8 for the 0x20 branch, then andi into $v0; candidate loads into $v0 in both. Next step: try per-branch locals with distinct types (u8 for one branch, s32 for the other) so the allocator uses different temps, or accept near-match.",
   "by": "api-claude-haiku-5-5-20",
@@ -14563,15 +14537,6 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71008f620d7bd3c3d55a623f486bb7f8aedfc558dcbaffed57b7d29875a48942"
- },
- {
-  "function": "func_8030CEA8",
-  "text": "Best stays 220 (saved C, revision 7f0b6ef166775160d1ae). Target control flow is simple: andi t6,a0,0xff; blez t6; slti at,t6,7; beqz; lui v1; addu v1,v1,t6; lbu v0 %lo(v1); fail path addiu v1,zero,0x63; jr; andi v0,v1,0xff. Clean C (temp = arg0 & 0xFF; if (temp > 0 && temp < 7) return table[temp]; return 0x63 & 0xFF) scores 235: index lands in $v1 instead of $t6, base in $v0 instead of $v1, and the andi in the jr delay slot is lost. Tried this session: idx copy (235), `s32 k = 0x63; return (u8)k` (430), `!= 0` instead of `> 0` (235). Next step: force the index into $t6 by making the table index a separate u8 arg expression, or accept 220.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675806.406781,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
  },
  {
   "function": "func_80309CC8",
@@ -21294,15 +21259,6 @@
   "score_after": 355
  },
  {
-  "function": "func_8030CEA8",
-  "text": "Not matched. Best saved remains 220 (rev 7f0b6ef166775160d1ae). This session: removing the `if (1){}` block and using `temp_t6 = arg0 & 0xFF` (no cast) gives 235 with temp in $v1; the cast form `(unsigned long long)(arg0 & 0xFF)` plus `return D_8032AB23[temp_t6]` gives 220 (rev e7343944206db771d497) but base lands in $v0 instead of target's $v1 (lui/addu/lbu register mismatch only). Also `if (temp_t6 > 0 && temp_t6 < 7)` and `return 0x63;` variants scored 235. Target also has an `sw $a0,0($sp)` in the prologue-less block that our candidates never emit. try_local_repairs families (scratch_role_reuse, parameter_carriers, dead_copy_source) had no applicable repair. Next step: try a u8 pointer-typed base local declared after temp_t6 (e.g. `u8 *tbl = D_8032AB23;` used as tbl[temp_t6]) to swap the lui/addu register, while keeping the cast form that gives 220.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796771849.290653,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
- },
- {
   "function": "func_8030A814",
   "text": "Not matched; best stays 20 (rev d86cee70a80772b40327, plain form). Target: branch1 `lui v0; lbu t6,lo(v0); andi v0,t6,0x10`, branch2 `or v0,zero,zero` in bne delay slot then `lui v0; lbu t8; andi v0,t8,0x20`. Our compiler always puts the lbu result in v0 (reusing lui base). Judged this session: `s32/u8 temp_t6 = D_80348BAC; return temp_t6 & 0x10` variants score 25 (or 20 for s32 temp in branch 1 only and u8 temp in branch 2 combos); two-temp top-level declarations (u8 or s32 temp_t6/temp_t8) score 25-30; `(u8)D_80348BAC & 0x10` 25; try_local_repairs families (entry_parameter_clobber, entry_copy_cse_barrier, unused_parameter_insert, if_body_unbrace) 20-1060. Next step: the t6/t8 choice suggests extra live temps in the original; try a non-plain form where the loaded byte lives across a dummy statement (e.g. store to a second local before the return) or a for/switch shape with 3+ branches so IDO allocates t6 and t8.",
   "by": "api-claude-haiku-5-5-20",
@@ -22526,15 +22482,6 @@
   "score_before": 122,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2169cf8c4133cfece6e7f18b11a73178fe956d31f6d641cd5096829a4250fcef"
- },
- {
-  "function": "func_8030CEA8",
-  "text": "Best stays 220 (saved rev 7f0b6ef166775160d1ae; or the e7343944 variant). Clean form (temp=arg0&0xFF; if (temp>0&&temp<7) return D_8032AB23[temp]; return 0x63&0xFF) scores 235: index in $v1 not $t6 (andi $v1 vs target $t6), table base in $v0 not $v1. Tried this round: return 0x63 (no &0xFF) 625; u32 temp 635; (temp-1)<6 295; (u8)arg0 form 430; temp!=0 variant 235. Next step: the target's regalloc puts the index in $t6 and the base in $v1, which suggests a temp declared with a lifetime that spans into the return only (e.g. index computed inside the if via a second local), or an unsigned char index local (u8 idx = arg0; if ((s32)idx...)).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796778341.995339,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
  },
  {
   "function": "func_803201F0",
@@ -35478,14 +35425,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71008f620d7bd3c3d55a623f486bb7f8aedfc558dcbaffed57b7d29875a48942"
  },
  {
-  "function": "func_8030CEA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 220 at rev 7f0b6ef166775160d1ae. Residual is register-only: target indexes with $t6 and keeps the table base in $v1; ours uses $v1 for the index and $v0 for the base. Next step: compile the 220 revision and try a table-base local declared before the index local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796825625.964661,
-  "score_before": 220,
-  "score_after": 220
- },
- {
   "function": "func_8030A814",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 20 at rev d86cee70a80772b40327 (register-only: target loads the byte into $t6/$t8 with the lui base in $v0; ours loads into $v0). Next step: a non-return form, e.g. u8 t = D_80348BAC assigned inside the first if, then return t & 0x10, judged against that revision.",
   "by": "api-claude-haiku-5-5-20",
@@ -37152,15 +37091,6 @@
   "created_at": 1796831612.3359401,
   "score_before": 355,
   "score_after": 355
- },
- {
-  "function": "func_8030CEA8",
-  "text": "Still 220 (no match). Best revision 856263e334145471e0f6 (base pointer `char *base = D_8032AB23` declared before temp_t6, then `temp_t6 = 0x63; return temp_t6 & 0xFF;` for the default return; the andi now appears). Remaining diff is register-only: target uses $v1 for table base (lui/addu v1) and $t6-style index; ours uses $v0 for base. Tried this round: clean-form (temp=arg0&0xFF, if(temp>0&&temp<7)) 235; return-temp rewrite 220 (no change); try_local_repairs families assignment_at_use, parameter_mask, nested_if_and_chain, narrow_param_stack_knr all 220 or worse (u8->s32 param 335). Next step: try declaring temp before base, or a second local for the byte load (e.g. u8 *p = base + temp) so the allocator assigns v1 to the base.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796831664.8741891,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
  },
  {
   "function": "func_8030A814",
@@ -55682,15 +55612,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7e3a282c84e08f22448b56ba8fdf1e4be02870884d7723d23915968a513226a4"
  },
  {
-  "function": "func_8030CEA8",
-  "text": "Not matched. Best clean C is rev e828fee0df8f82828ec4 (score 235, correct control flow): `temp_t6 = arg0 & 0xFF; if (temp_t6 > 0 && temp_t6 < 7) return D_8032AB23[temp_t6]; return 0x63;` (extern u8 D_8032AB23[]). Saved best 200 (older permuter source, rev c2d984347320fa293b04 via saved_best) is still better. Remaining diff is register-only: target keeps the index in $t6 and computes table base in $v1 (lui v1; addu v1,v1,t6; lbu v0,%lo(v1)); ours puts index in $v1 and base in $v0. Also target's default path is addiu v1,zero,0x63 then andi v0,v1,0xff (the andi on the return value). Tried: s32 temp for 0x63 return (no change), base pointer declared before (compile error, patch ordering), try_local_repairs families assignment_at_use, parameter_mask, narrow_param, andif nest, array_element_record: all 235 or worse. Next step: declare the table base local (u8 *base = D_8032AB23) BEFORE temp_t6 in a single compile, and make the default return via a u8 local so andi appears.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796996336.568079,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
- },
- {
   "function": "func_80301C74",
   "text": "No match. Saved best stays 490 (rev 9e5aa76427c809b32330). Tried a plain rewrite with u8 idx/t locals and p = arg0+(idx<<5), real prototypes: 997 at rev bf272f2f761898782ab9 (frame 0x38 vs target 0x28, args spilled at 0x3c/0x40/0x44 instead of 0x2c/0x30/0x34; compare on 0xFF is reordered and idx spill differs). The earlier clean variant scored 685. Next step: make the frame 0x28 by dropping the extra sp20 local and the `p` temp (use arg1-stored value directly), keep s0 holding idx across calls, and check bne order (target: v1=0xFF, bne v1,v0).",
   "by": "api-claude-haiku-5-5-20",
@@ -67427,15 +67348,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71008f620d7bd3c3d55a623f486bb7f8aedfc558dcbaffed57b7d29875a48942"
  },
  {
-  "function": "func_8030CEA8",
-  "text": "Saved best 200 (rev c2d984347320fa293b04) still best. This session: clean form (temp=arg0&0xFF; if(temp>0&&temp<7) return D_8032AB23[temp]; return 0x63) scores 235 with the right control flow but all registers differ (ours uses v1 for index, v0 for table base; target uses t6 for index, v1 for table base, v1 for 0x63 default then andi v0,v1,0xff). Adding a base pointer local plus 'andi' default (t=0x63; return t&0xFF) gave 235 with no change. Next step: use the saved-best 200 form and fix the default: target returns via addiu v1,zero,0x63 then andi v0,v1,0xff, so the default must be a separate s32 temp that is masked after the jump; try an 's32 r = 0x63; ... return r & 0xFF' inside the goto-done block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074048.6272168,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
- },
- {
   "function": "func_8030A814",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). Saved best 20 (rev b608cd961ff92148f0d5) is 98.6% and register-only: target loads the byte into $t6 for the arg0==0xA branch and $t8 for the 0xB branch, lui base in $v0, andi result in $v0; ours loads into $v0. Next step: keep the saved-best form and try declaring the byte load as a separate expression per branch with distinct u8 names, or a single s32 temp loaded before the branch compare.",
   "by": "api-claude-haiku-5-5-20",
@@ -70818,15 +70730,6 @@
   "score_after": 355
  },
  {
-  "function": "func_8030CEA8",
-  "text": "Not matched. Clean C (rev 1c055c5a26e0bb7b989e, score 235, correct control flow): temp_t6 = arg0 & 0xFF; if (temp_t6 > 0 && temp_t6 < 7) return D_8032AB23[temp_t6]; return 0x63; with extern u8 D_8032AB23[]. Only diff is register: target uses $t6 for the masked index and $v1 for table base (lui v1; addu v1,v1,t6; lbu v0,%lo(v1)); ours uses v1 for index. Tried this session: try_local_repairs 6 families (no improvement: assignment_at_use, masked_copy_inline, guard_tail_return_hoist etc.; 890/295 worse), extra unused s32 idx local (335), arg0 as s32 (235 no change), temp+0 index (235). Next step: force the index into a different allocation, e.g. declare the index temp after a dummy base pointer `u8 *base = D_8032AB23;` used only in the return, or swap the if-guard to `temp_t6 - 1 < 6` unsigned form, and check whether the andi destination changes to t6.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080599.801713,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
- },
- {
   "function": "func_8030A814",
   "text": "Not matched; saved best 20 (rev ae05008df4a0f2ad514d, plain `return D_80348BAC & 0x10/0x20` with arg0==0xA/0xB ifs) is 98.6%, register-only: target lbu into $t6 (branch A) and $t8 (branch B), andi result in $v0; ours loads into $v0 both times. Tried this session, no gain: `s32 t = D_80348BAC; return t & 0x10;` (25), `u8 t` local (25), `(s32)` cast (20), extra unused s32 t6 decl (25), `s32 z` return var (compile error). Next step: try a block-scope `u8 t` declared only in one branch and a separate `s32` for branch B, or try_local_repairs families (scratch_role_reuse, dead_copy_source) on the saved revision.",
   "by": "api-claude-haiku-5-5-20",
@@ -71163,15 +71066,6 @@
   "created_at": 1797081488.942797,
   "score_before": 790,
   "score_after": 790
- },
- {
-  "function": "func_8030CEA8",
-  "text": "Not matched. Control flow is right (andi idx; range check 0<idx<7; lbu from D_8032AB23+idx; default 0x63). Only diff is register allocation: target puts masked index in $t6 and table base in $v1 (lui v1; addu v1,v1,t6; lbu v0,%lo(v1)); ours puts index in $v1 and base in $v0. Tried this session (all score 235 or worse): explicit base pointer local (u8 *base) 685; u32 index with (idx-1)<6 test 685; extra temp variable declared before/after 235/335; s32 parameter 235; return 0x63&0xFF 235; extra locals with v1 default 235. Next step: try_local_repairs(scratch_role_reuse, parameter_carriers) on revision ce2055b97e0d5abd3134 or a temp declared to force a higher-numbered virtual register for the masked index.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081524.879283,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
  },
  {
   "function": "func_8030A814",
@@ -75597,15 +75491,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
-  "function": "func_8030CEA8",
-  "text": "Not matched. Best saved 200. Control flow correct; only regalloc differs. Target: andi $t6,$a0,0xff; table base in $v1 (lui v1; addu v1,v1,t6; lbu v0,%lo(v1)); 0x63 returned via addiu v1 + andi v0,v1,0xff in delay slot. Ours keeps index in v1. Tried this session: s32 t=0x63 / return (u8)t (no change); u8 t temp (235). Earlier: explicit base pointer, u32 index, ret-variable forms all 235-685. Next step: force temp_t6 to be the masked value in a register separate from a later base load, e.g. compute base only after the range check using a u8 *p local declared after temp_t6, or try compiler_experiments with a different -O level for this unit.",
-  "by": "claude-haiku-60",
-  "created_at": 1797178229.557142,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
  },
  {
   "function": "func_8030A814",
@@ -103449,5 +103334,156 @@
   "score_before": 195,
   "score_after": 195,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Stuck at score 220 (12 insns both). Control flow and first 5 instructions match exactly (`andi $t6,$a0,0xff; blez; sw $a0,0($sp); slti; beqz`). Remaining diff: target uses $v1 (not $v0) for array base and 0x63 constant, and has `andi $v0,$v1,0xff` in the final jr delay slot where candidate has nop. That andi means the original fail path returns a NON-constant s32 value cast to u8, but IDO 7.1 folds every constant-return spelling I tried (0x63&0xFF, (u8)(u32)0x63, s8/s32 locals, result variables, one-line layout) into `addiu $v0,0x63; jr; nop`. Next step: find a source form where 0x63 arrives as a runtime s32 value (e.g. a compound expression IDO cannot fold) so the u8 cast emits `andi`.\n\nBest 220. First 5 instructions and both branch targets match. Target fail path returns a non-constant s32 cast to u8 (emits andi in jr delay slot) and uses $v1 for base/constant; IDO folds all constant forms.\nConstant-return spellings: 0x63&0xFF, (u8)(u32)/(s32)/(s8) casts, s32/s8/char locals, one-line source\nAll fold to addiu $v0,0x63; jr; nop; score stays 220. Target needs addiu $v1,0x63; jr; andi $v0,$v1,0xff",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795354198.83703,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released unchanged to end the session cleanly. Handoff from prior agent (score 220): control flow and first 5 instructions match. Remaining diff is register choice ($v1 vs $v0 for the array base and the 0x63 constant) and the final jr delay slot (target has andi $v0,$v1,0xff, we have nop). Next step: make the failure return value a non-constant s32 expression cast to u8 so the andi survives, and test register order with declaration_order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796661290.504549,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Still 220 (kept saved C). Target: fail path is `addiu $v1,$zero,0x63; jr $ra; andi $v0,$v1,0xFF` (andi in delay slot); success path uses $v1 for lui/addu base. Tried this session (all 220 or worse): fail-path via s32 local then (u8) cast; u8 local; (u8)0x63; `k=0x63; return k&0xFF`; removing the `if (1){}` block; char *base local (235); temp_t6 = arg0 & 0xFF without the unsigned long long cast (220). IDO keeps folding the constant and puts the base in $v0. Next step: try a variable shared between the fail constant and the table base (e.g. a s32 `ret` assigned 0x63 on the fail path and reused as the index/base) to get $v1 for both, or accept as a near-match.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796673642.090338,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Best stays 220 (saved C, revision 7f0b6ef166775160d1ae). Target control flow is simple: andi t6,a0,0xff; blez t6; slti at,t6,7; beqz; lui v1; addu v1,v1,t6; lbu v0 %lo(v1); fail path addiu v1,zero,0x63; jr; andi v0,v1,0xff. Clean C (temp = arg0 & 0xFF; if (temp > 0 && temp < 7) return table[temp]; return 0x63 & 0xFF) scores 235: index lands in $v1 instead of $t6, base in $v0 instead of $v1, and the andi in the jr delay slot is lost. Tried this session: idx copy (235), `s32 k = 0x63; return (u8)k` (430), `!= 0` instead of `> 0` (235). Next step: force the index into $t6 by making the table index a separate u8 arg expression, or accept 220.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675806.406781,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Not matched. Best saved remains 220 (rev 7f0b6ef166775160d1ae). This session: removing the `if (1){}` block and using `temp_t6 = arg0 & 0xFF` (no cast) gives 235 with temp in $v1; the cast form `(unsigned long long)(arg0 & 0xFF)` plus `return D_8032AB23[temp_t6]` gives 220 (rev e7343944206db771d497) but base lands in $v0 instead of target's $v1 (lui/addu/lbu register mismatch only). Also `if (temp_t6 > 0 && temp_t6 < 7)` and `return 0x63;` variants scored 235. Target also has an `sw $a0,0($sp)` in the prologue-less block that our candidates never emit. try_local_repairs families (scratch_role_reuse, parameter_carriers, dead_copy_source) had no applicable repair. Next step: try a u8 pointer-typed base local declared after temp_t6 (e.g. `u8 *tbl = D_8032AB23;` used as tbl[temp_t6]) to swap the lui/addu register, while keeping the cast form that gives 220.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796771849.290653,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Best stays 220 (saved rev 7f0b6ef166775160d1ae; or the e7343944 variant). Clean form (temp=arg0&0xFF; if (temp>0&&temp<7) return D_8032AB23[temp]; return 0x63&0xFF) scores 235: index in $v1 not $t6 (andi $v1 vs target $t6), table base in $v0 not $v1. Tried this round: return 0x63 (no &0xFF) 625; u32 temp 635; (temp-1)<6 295; (u8)arg0 form 430; temp!=0 variant 235. Next step: the target's regalloc puts the index in $t6 and the base in $v1, which suggests a temp declared with a lifetime that spans into the return only (e.g. index computed inside the if via a second local), or an unsigned char index local (u8 idx = arg0; if ((s32)idx...)).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778341.995339,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 220 at rev 7f0b6ef166775160d1ae. Residual is register-only: target indexes with $t6 and keeps the table base in $v1; ours uses $v1 for the index and $v0 for the base. Next step: compile the 220 revision and try a table-base local declared before the index local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796825625.964661,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Still 220 (no match). Best revision 856263e334145471e0f6 (base pointer `char *base = D_8032AB23` declared before temp_t6, then `temp_t6 = 0x63; return temp_t6 & 0xFF;` for the default return; the andi now appears). Remaining diff is register-only: target uses $v1 for table base (lui/addu v1) and $t6-style index; ours uses $v0 for base. Tried this round: clean-form (temp=arg0&0xFF, if(temp>0&&temp<7)) 235; return-temp rewrite 220 (no change); try_local_repairs families assignment_at_use, parameter_mask, nested_if_and_chain, narrow_param_stack_knr all 220 or worse (u8->s32 param 335). Next step: try declaring temp before base, or a second local for the byte load (e.g. u8 *p = base + temp) so the allocator assigns v1 to the base.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831664.8741891,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Not matched. Best clean C is rev e828fee0df8f82828ec4 (score 235, correct control flow): `temp_t6 = arg0 & 0xFF; if (temp_t6 > 0 && temp_t6 < 7) return D_8032AB23[temp_t6]; return 0x63;` (extern u8 D_8032AB23[]). Saved best 200 (older permuter source, rev c2d984347320fa293b04 via saved_best) is still better. Remaining diff is register-only: target keeps the index in $t6 and computes table base in $v1 (lui v1; addu v1,v1,t6; lbu v0,%lo(v1)); ours puts index in $v1 and base in $v0. Also target's default path is addiu v1,zero,0x63 then andi v0,v1,0xff (the andi on the return value). Tried: s32 temp for 0x63 return (no change), base pointer declared before (compile error, patch ordering), try_local_repairs families assignment_at_use, parameter_mask, narrow_param, andif nest, array_element_record: all 235 or worse. Next step: declare the table base local (u8 *base = D_8032AB23) BEFORE temp_t6 in a single compile, and make the default return via a u8 local so andi appears.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796996336.568079,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Saved best 200 (rev c2d984347320fa293b04) still best. This session: clean form (temp=arg0&0xFF; if(temp>0&&temp<7) return D_8032AB23[temp]; return 0x63) scores 235 with the right control flow but all registers differ (ours uses v1 for index, v0 for table base; target uses t6 for index, v1 for table base, v1 for 0x63 default then andi v0,v1,0xff). Adding a base pointer local plus 'andi' default (t=0x63; return t&0xFF) gave 235 with no change. Next step: use the saved-best 200 form and fix the default: target returns via addiu v1,zero,0x63 then andi v0,v1,0xff, so the default must be a separate s32 temp that is masked after the jump; try an 's32 r = 0x63; ... return r & 0xFF' inside the goto-done block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074048.6272168,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Not matched. Clean C (rev 1c055c5a26e0bb7b989e, score 235, correct control flow): temp_t6 = arg0 & 0xFF; if (temp_t6 > 0 && temp_t6 < 7) return D_8032AB23[temp_t6]; return 0x63; with extern u8 D_8032AB23[]. Only diff is register: target uses $t6 for the masked index and $v1 for table base (lui v1; addu v1,v1,t6; lbu v0,%lo(v1)); ours uses v1 for index. Tried this session: try_local_repairs 6 families (no improvement: assignment_at_use, masked_copy_inline, guard_tail_return_hoist etc.; 890/295 worse), extra unused s32 idx local (335), arg0 as s32 (235 no change), temp+0 index (235). Next step: force the index into a different allocation, e.g. declare the index temp after a dummy base pointer `u8 *base = D_8032AB23;` used only in the return, or swap the if-guard to `temp_t6 - 1 < 6` unsigned form, and check whether the andi destination changes to t6.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080599.801713,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Not matched. Control flow is right (andi idx; range check 0<idx<7; lbu from D_8032AB23+idx; default 0x63). Only diff is register allocation: target puts masked index in $t6 and table base in $v1 (lui v1; addu v1,v1,t6; lbu v0,%lo(v1)); ours puts index in $v1 and base in $v0. Tried this session (all score 235 or worse): explicit base pointer local (u8 *base) 685; u32 index with (idx-1)<6 test 685; extra temp variable declared before/after 235/335; s32 parameter 235; return 0x63&0xFF 235; extra locals with v1 default 235. Next step: try_local_repairs(scratch_role_reuse, parameter_carriers) on revision ce2055b97e0d5abd3134 or a temp declared to force a higher-numbered virtual register for the masked index.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081524.879283,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Not matched. Best saved 200. Control flow correct; only regalloc differs. Target: andi $t6,$a0,0xff; table base in $v1 (lui v1; addu v1,v1,t6; lbu v0,%lo(v1)); 0x63 returned via addiu v1 + andi v0,v1,0xff in delay slot. Ours keeps index in v1. Tried this session: s32 t=0x63 / return (u8)t (no change); u8 t temp (235). Earlier: explicit base pointer, u32 index, ret-variable forms all 235-685. Next step: force temp_t6 to be the masked value in a register separate from a later base load, e.g. compute base only after the range check using a u8 *p local declared after temp_t6, or try compiler_experiments with a different -O level for this unit.",
+  "by": "claude-haiku-60",
+  "created_at": 1797178229.557142,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Structure now matches (score 235 with the repair-home form): `s32 arg0` with `int *__repair_home1 = &arg0;` reproduces the `sw $a0,0($sp)` spill, and `temp = arg0 & 0xFF; if (temp > 0 && temp < 7) return D_8032AB23[temp]; return 0x63;` gives the right blocks. Only register allocation differs: target uses $t6 for the masked index and $v1 for the table base and 0x63; ours uses $v1 for the index. Tried this session: `u8 ret = 0x63; return ret;` (235, no change). Saved best 200 is a different form. Next step: try the masked index as a `u8` temp declared before the s32 (or `(s32)(u8)arg0` assigned to temp), so the index lands in t6 and the base in v1.",
+  "by": "claude-haiku-61",
+  "created_at": 1797179358.567342,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Not matched. Target: andi t6,a0,0xff; blez t6 -> default; slti at,t6,7; beqz at -> default; lui v1 %hi(D_8032AB23); addu v1,v1,t6; lbu v0 %lo(...)(v1); jr ra. Default: addiu v1,zero,0x63; andi v0,v1,0xff; jr ra. Target has no frame and a sw a0,0(sp) at the start. Best saved is 200. Tried: if/return with s32 idx (295); s32 t + goto with u8 ret (220); s32 ret (320, extra lbu/andi on return). Next step: write the default as an int return path and test a `(u8)` cast on the ret only in the default branch, keeping the lbu path uncast.",
+  "by": "claude-haiku-61",
+  "created_at": 1797181551.3399959,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Not matched. Saved best 200 stands. Structure is close: `s32 *home=&arg0` gives the sw a0,(sp) spill; `s32 idx = arg0 & 0xFF` with `if (idx>0 && idx<7) return D_8032AB23[idx];` and default return gives 235. Target's default path is `addiu v1,zero,0x63; andi v0,v1,0xff`; u8 temp `ret=0x63`, `return 0x63 & 0xFF` and `extern char` vs `extern u8` all stayed at 235. Remaining diff is register choice (target uses t6 for idx, v1 for the lui base) plus the andi on the default return. Next step: try a switch on arg0 or a mask-then-index with the table base in a separate char* temp.",
+  "by": "claude-haiku-61",
+  "created_at": 1797287566.106984,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_8030CEA8",
+  "text": "Not matched (claude-haiku-61). Best saved 200 (historical). This session's best 220: `extern char D_8032AB23[]; u8 f(u8 arg0) { s32 t6 = arg0 & 0xFF; u8 ret; if (t6 > 0 && t6 < 7) ret = D_8032AB23[t6]; else ret = 0x63 & 0xFF; return ret; }`. Target structure is right: `andi t6,a0,0xff; blez t6; sw a0,(sp)` in the delay slot; `slti; lui v1; addu v1,v1,t6; lbu v0,lo(v1)`; else `addiu v1,zero,0x63; andi v0,v1,0xff`. Residual is register assignment: IDO gives the andi result to v1 (target t6) and the lui/addu to v0 (target v1). The `s32 *ap = &arg0` form gets the sw spill right but does not change the register. Tried 7 variants; move-on budget exhausted. Next step: keep `t6` as the first temp by making the index a separate statement from the flag (e.g. `if (t6 > 0)` nested with `if (t6 < 7)`), and check whether the spill needs `s32` param vs `u8` with ap.",
+  "by": "claude-haiku-61",
+  "created_at": 1797413687.229912,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
  }
 ]
