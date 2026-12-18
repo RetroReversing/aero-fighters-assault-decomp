@@ -4804,15 +4804,6 @@
   "score_after": 0
  },
  {
-  "function": "func_802E9BFC",
-  "text": "Not matched; best 213 (saved_best: m2c-style with s32 arg0, u8 arg1, f32 arg2, temp_t6 = arg1&0xFF, temp_v0 = arg0 + temp_t6*12, sp1C, arg1 = temp_t6 before func_8022C254(arg1)). Diffs: frame 0x28 vs target 0x20 (target: addiu sp,-0x20; sw a1,0x24(sp); sb t6,0x27(sp); sw v0,0x1C(sp); lbu a0,0x27(sp)); register allocation of the pointer (target: addu v0,a0,t7 with t7=idx*12 computed as sll/subu/sll; ours addu a2). Tried and worse: void* arg0 signature (613); dropping the arg1 = temp_t6 reassignment (972, frame 0x30). Next step: try a u8 temp_t6 that is not reassigned but whose address-free use is only in the final call, and try the typed u8 arg1 as the spilled local with func_8022C254 taking u8 (prototype s32 vs u8 changes arg handling).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796604999.607044,
-  "score_before": 213,
-  "score_after": 213,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
- },
- {
   "function": "func_802DA9C4",
   "text": "Not matched; best 760 in my attempts (saved best 225 belongs to earlier source). Target: prologue saves s0-s3 + ra (frame 0x28, sw s3 at 0x20, s2 at 0x1C, s1 at 0x18, s0 at 0x14, ra 0x24). Body: lbu t6,0(a0); s2=a0; s1=0 (i); blez t6 -> exit; loop: t7=((i<<3)+i)<<4 (sll/addu/sll, NOT multu); s0=s2+t7; a0=s0+0x14; jal func_802DA16C; sb zero,0x24(a0) (delay slot); lbu t9,0(s2); i=(i+1)&0xFF in s1; slt/bnez loop. Ours uses i in s0 and base copy in s3 (extra move s3,a0 and s0=0); the mapping of i->s1, base->s2 is what's wrong. Tried: separate base copy (760), reordering decls (no effect), i=0 hoisted (no effect), p/r temporaries (798/913). The s3 save is unexplained. Next step: find a source where the register holding the pointer after the call is the base (s2) and i is s1 \u2014 e.g. write the loop with the base loaded each iteration (arg0[0] read via base) and declare i before base, or try try_local_repairs on revision 250232052eba2f066272.",
   "by": "api-claude-haiku-5-5-20",
@@ -14782,14 +14773,6 @@
   "score_after": 480
  },
  {
-  "function": "func_802E9BFC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: this session's context budget is nearly used. No compiles were run on this claim. Next step: start from the saved_best candidate (score 213) and fix the frame size first (target 0x20 with sw a1,0x24 and sb t6,0x27 spills), then the pointer register allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677014.3547919,
-  "score_before": 213,
-  "score_after": 213
- },
- {
   "function": "func_802DA9C4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session context budget nearly used. No compiles on this claim. Next step: the target loop computes s0 = s2 + i*0x90 via sll/addu/sll (not multu), keeps s2=arg0 and s1=i, and stores 0 at 0x24 of the element. Build the C with an explicit (i<<3)+i then <<4 expression, and check the 0x28 frame with s0..s3 saves.",
   "by": "api-claude-haiku-5-5-20",
@@ -15317,15 +15300,6 @@
   "created_at": 1796680639.746836,
   "score_before": 480,
   "score_after": 480
- },
- {
-  "function": "func_802E9BFC",
-  "text": "Still 213 (saved best, revision 61011f562ce4198cb91f). Frame is the blocker: candidate uses addiu sp,-0x28, target -0x20. Target's sw a1,0x24(sp) is the arg home of a1 (caller area), and sb t6,0x27(sp) is the low byte of that same home slot, so temp_t6 lives in the arg home, not a separate local. Only sp1C (0x1c) is a real spill. Tried, all judged: removing sp1C (compile error or unchanged 213); removing arg1 = temp_t6 (213); removing func_8022C254(arg1) (2137); dropping temp_ft0 (213); no-mask temp (871); (u8) cast (213); extra s32 pad local (223, frame still 0x28); temp_v0 written as arg0 + temp_t6*12 (213). spill_normalization and stack_padding have no untried repairs. Next step: write the function so the only stack local is the v0 spill (no pad, no separate temp_ft0), and check whether IDO needs arg1 to be a u8 named local whose address is taken, or whether the 8-byte extra comes from the f64 call result conversion (cvt.s.d via temp_ft0). Try a version that returns the f64 result directly into the swc1 expression.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796680742.926951,
-  "score_before": 213,
-  "score_after": 213,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
  },
  {
   "function": "func_802DA9C4",
@@ -21382,15 +21356,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5415e9bbb5d5fb2b9f680846b19f041dad237a7fb5de22ece4844465d949cd7a"
  },
  {
-  "function": "func_802E9BFC",
-  "text": "Tried this session: (a) arg1 as s32 instead of u8 -> 382 (worse than saved 213); (b) on that revision, adding s32 pad / dropping arg1=temp_t6 / passing temp_t6 to func_8022C254 -> 382 / 1143 / 382, no gain. Frame is still 0x28 vs target 0x20 in all variants. Target spills a1 to 0x24(sp) and byte t6 to 0x27(sp) (same slot), plus temp_v0 to 0x1c. Next step: start from saved_best (61011f562ce4198cb91f, 213) and find C that keeps arg1 as a live word-sized value across the calls so the frame shrinks to 0x20 before any register tuning.\narg1 declared s32 (382) and pad/temp_t6 variants on that revision (382, 1143)\nframe stayed 0x28; no improvement over saved 213",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774099.565577,
-  "score_before": 213,
-  "score_after": 213,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
- },
- {
   "function": "func_802DA9C4",
   "text": "Not matched. Target: frame 0x28, saves ra,s0-s3; body: s2=arg0 (move at entry), s1=i, s0=elem=s2+((i<<3)+i)<<4 (sll/addu/sll/addu), jal func_802DA16C(s0+0x14), sb zero at 0x24($a0) in jal delay slot, loop reads lbu (s2) each iteration, andi 0xFF. Best clean C: void func_802DA9C4(u8*arg0){s32 i; u8*elem; i=0; if(arg0[0]>0){do{elem=arg0+(((i<<3)+i)<<4); func_802DA16C(elem+0x14); elem[0x38]=0; i=(i+1)&0xFF;}while(i<arg0[0]);}} scores 760-913 (registers wrong: compiler gives arg0->s1, i->s0, and a base copy adds an extra s3). The f32 unused_parameter variant gives the 0x28 frame but still wrong regs. Tried local repairs (unused_parameter, dead locals, u32 i, unsigned char cast): no gain. Next step: find a formulation that puts i in s1 and arg0 in s2 (e.g. loop counter as the byte read from arg0 via a separate pointer variable declared before i) while keeping a 5-save frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -22386,14 +22351,6 @@
   "created_at": 1796778874.1379142,
   "score_before": 510,
   "score_after": 510
- },
- {
-  "function": "func_802E9BFC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile. Start from saved best 61011f562ce4198cb91f (score 213). Prior handoff: frame is the blocker (candidate addiu sp,-0x28; target -0x20). Target sw a1,0x24(sp) is the a1 arg home and sb t6,0x27(sp) is the low byte of that same slot, so temp_t6 lives in the arg home; only 0x1c is a real spill. Next step: express the a1 home and temp_t6 as the same stack slot (e.g. use arg1 as the u8 byte of a single s32 home) and drop sp1C so the frame shrinks to 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796778882.617344,
-  "score_before": 213,
-  "score_after": 213
  },
  {
   "function": "func_802DA9C4",
@@ -28054,15 +28011,6 @@
   "created_at": 1796800926.2882738,
   "score_before": 395,
   "score_after": 395
- },
- {
-  "function": "func_802E9BFC",
-  "text": "Still score 213 (frame 0x28 vs target 0x20). Tried this session on 61011f56: dropping sp1C local (score 213, frame unchanged); temp_t6=arg1 without &0xFF (213 variant, unchanged frame); adding s32 pad (972/1883); removing temp_ft0 (compile error). Target: a1 home at 0x24, byte temp_t6 at 0x27, v0 spill at 0x1c, ra at 0x14, lbu a0,0x27(sp) reload after jal func_80207130. Frame 0x20 means no extra local beyond 0x14..0x1c. Next step: try writing arg1 as s32 param with u8 cast only at the call site and a plain u8 local declared after temp_v0, or try_local_repairs spill_normalization/stack_padding on 61011f56.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800957.697818,
-  "score_before": 213,
-  "score_after": 213,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
  },
  {
   "function": "func_80300320",
@@ -35356,15 +35304,6 @@
   "score_after": 245
  },
  {
-  "function": "func_802E9BFC",
-  "text": "Best remains 61011f562ce4198cb91f (score 213), frame 0x28 vs target 0x20. Target: a1 home sw at 0x24 (caller arg area), sb t6 at 0x27 (low byte of that slot, a u8 spilled and reloaded lbu a0,0x27 after jal func_80207130), v0 spill at 0x1c, ra at 0x14. Tried this session: moving 'arg1 = temp_t6' to before the if (453), removing it (213 same), inlining (arg1&0xFF)*0xC (383), dropping sp1C (213), f64 temp_ft0 (728), moving arg1 store after the float store (213). Frame never drops to 0x20 with these locals. Next step: find which local forces the extra 8 bytes (try a version with no temp_v0 local at all, e.g. recompute arg0+(arg1&0xFF)*12 at each use), or check whether the u8 param is stored as sb into the home slot via a different temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827036.8829498,
-  "score_before": 213,
-  "score_after": 213,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
- },
- {
   "function": "func_802DA9C4",
   "text": "Not matched. Target frame 0x28 saves ra(0x24), s3(0x20), s2(0x1c), s1(0x18), s0(0x14); s3 is never visibly used in the body. Body: s2=arg0, s1=i, s0=elem=arg0+i*0x90; a0=elem+0x14; sb zero,0x24(a0) in jal delay slot (so store happens BEFORE call: elem[0x38]=0; func_802DA16C(elem+0x14)); lbu t9,0(s2) reloaded each iteration; loop i=(i+1)&0xFF, slt signed. Clean forms: store-after-call 913 (rev 874963e3), store-before-call 1162 (rev 623c47f5), func before store 798 (cf2db244). Attempts to change frame layout (extra pad s32, i*0x90 form) did not add s3. Saved best 225 (volatile short permuter form, rev 391e3788) is still best. Next step: find what makes IDO keep a 5th callee-saved reg (try a second loop variable live across the call, e.g. a u8* cursor incremented each iteration in place of elem, or a s32 holding arg0[0] before the loop).",
   "by": "api-claude-haiku-5-5-20",
@@ -38265,15 +38204,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:070292c9cf663817acd1fc3d5a1c52b2feb9332b6d670a05d31239527e527965"
  },
  {
-  "function": "func_802E9BFC",
-  "text": "Saved best 213 (rev 61011f562ce4198cb91f) stands; frame 0x28 vs target 0x20 remains. This session: `temp_t6 = (u8) arg1;` instead of `arg1 & 0xFF` gave 871 (worse; it changes the andi and the frame). Target has no frame spill of v0/sp1C and no extra local: a1 home at 0x24, byte temp at 0x27, ra at 0x14. Next step: from saved best, make the u8 parameter copy the only local (drop temp_v0 and sp1C), declaring `temp_v0` after the byte copy, and test frame 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836565.441698,
-  "score_before": 213,
-  "score_after": 213,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
- },
- {
   "function": "func_802CA4E8",
   "text": "Best stays 409 (rev 1fb9d6676d97917d9e14; the pad_unused variant fe28fc01 has no effect). Remaining: target saves 10 regs (ra, fp, s0-s7) with frame 0x40 and keeps arg0 in s4 (ours in s3, frame 0x38, 9 regs). Also the target's ra is at 0x3c, fp at 0x38. Next step: from 1fb9d667, add a second live pointer that forces fp (e.g. a separate end2 pointer computed from var_s3 before the loop) so the frame grows to 0x40 with 10 saved regs; then check the s3/s4 swap for arg0.",
   "by": "api-claude-haiku-5-5-20",
@@ -39104,14 +39034,6 @@
   "created_at": 1796838812.545425,
   "score_before": 490,
   "score_after": 490
- },
- {
-  "function": "func_802E9BFC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (allowance nearly used). Start from saved best 213 at rev 61011f562ce4198cb91f. Open issue: frame 0x28 vs target 0x20. Target has the a1 home at 0x24, a byte temp at 0x27 that is reloaded with lbu after jal func_80207130, a v0 spill at 0x1c, and ra at 0x14. Earlier attempts (temp_t6 = (u8)arg1 gives 871; moving or removing the arg1 copy gives 453/213) did not fix it. Next step: from the saved best, make the u8 parameter copy the only local (drop temp_v0 and sp1C) and declare it before the f32 temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796838832.1255271,
-  "score_before": 213,
-  "score_after": 213
  },
  {
   "function": "func_802D17B8",
@@ -44024,15 +43946,6 @@
   "score_after": 175
  },
  {
-  "function": "func_802E9BFC",
-  "text": "Not matched. Saved best 213 (rev 61011f562ce4198cb91f) stands. This session: s32 arg1 with u8 temp_t6 = arg1 & 0xFF and the temp_v0 pointer (rev f0bef372dce9) scored 1214: the register allocation of the index moves to a2 and the frame is 0x28. Target facts: frame 0x20; arg1 home stored as a full word at 0x24 (sw a1,0x24); byte temp stored at 0x27 (sb t6,0x27) and reloaded with lbu a0 after jal func_80207130; v0 pointer spilled at 0x1C; ra at 0x14. Target index math: t*12 as sll t7,t6,2; subu t7,t7,t6; sll t7,t7,2. Next step: from saved best, keep the u8 arg1 and make the byte temp a separate local declared after the pointer so that the lbu from 0x27 is the arg for func_8022C254 (remove the sp1C local, which adds a spill).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850847.059027,
-  "score_before": 213,
-  "score_after": 213,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
- },
- {
   "function": "func_802D17B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under the project's ido-7.1 (saved best 265, rev 3fa7d9aec689). Re-checked the ido-5.3 variant with the __repair_home1 source: score 10, only 2 regalloc rows (target: andi t6,a1,0xff; move a1,t6; jal func_80320CFC; move s0,a0 in the delay slot; ours moves s0 before a1). Dropping the repair_home hack (u8 t = arg1 & 0xFF) under ido-5.3 gave 130 with a missing sw ra. Next step: under ido-5.3 try keeping the __repair_home1 form and reordering the s0 = arg0 copy so IDO emits it after the a1 move, or accept 10 if the user confirms ido-5.3 for this unit.",
   "by": "api-claude-haiku-5-5-20",
@@ -44252,14 +44165,6 @@
   "created_at": 1796851764.9176571,
   "score_before": 175,
   "score_after": 175
- },
- {
-  "function": "func_802E9BFC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Saved best 213 (rev 61011f562ce4198cb91f) stands. Open issue per earlier handoff: frame 0x28 vs target 0x20; target keeps arg1 home at 0x24 as a full word and a byte temp at 0x27 reloaded with lbu after jal func_80207130. Next step: try a u8 byte temp declared after the f32 temp and store arg1 to a s32 home before the call, checking the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851769.331635,
-  "score_before": 213,
-  "score_after": 213
  },
  {
   "function": "func_802D17B8",
@@ -54781,15 +54686,6 @@
   "score_after": 430
  },
  {
-  "function": "func_802E9BFC",
-  "text": "Not matched. Saved best 213 (rev 61011f562ce4198cb91f) still stands. This session: (a) s32 arg1 with u8 temp declared after the f32 temp, computing index as (u8)arg1*0xC, rev 259f38d311d4510507b5 scored 975 (frame 0x28, arg1 spilled at 0x2c); (b) s32 arg1, u8 temp_t6 = arg1&0xFF first, temp_t6 passed to func_8022C254 without the sp1C/arg1 reassign, rev f848d9579e91cc28990b scored 1212 (compiler moves a1 into a2 and frame 0x30). Target: frame 0x20, sw a1 at 0x24, u8 temp spilled sb t6,0x27 before jal func_80207130 and reloaded lbu a0,0x27 after; temp_v0 spilled at 0x1C; the flag test uses bnel with lw ra in its delay slot. Next step: keep saved_best 213 and try a u8 temp declared as a local AFTER temp_ft0 with the arg1 passed via a separate s32 local (u8 t = (u8)arg1 declared last), checking that the spill slot lands at 0x27 with frame 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796992864.767363,
-  "score_before": 213,
-  "score_after": 213,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
- },
- {
   "function": "func_80222D4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Saved best 395 (rev fcb7d67e9320680fa8ed) stands. Next step: try the ido-5.3 profile source from the handoff via try_compiler, then look for a C shape that reuses a1 = D_802538D0 across the two calls so the second call needs no lui/addiu.",
   "by": "api-claude-haiku-5-5-20",
@@ -54896,14 +54792,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4519ce4b291f8a7c1dbc6e32b13cfef150dbf2220217331e5436fb4e1c94ad4c"
- },
- {
-  "function": "func_802E9BFC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Saved best 213 at rev 61011f562ce4198cb91f stands. Per prior handoffs the open issue is frame 0x28 vs target 0x20: target keeps the arg1 home at 0x24 as a full word and a byte temp at 0x27 reloaded with lbu after jal func_80207130. Next step: declare a u8 temp after the f32 temp and compute the index from it, judged with compile_patch on the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796993804.34364,
-  "score_before": 213,
-  "score_after": 213
  },
  {
   "function": "func_80233CE8",
@@ -55119,15 +55007,6 @@
   "created_at": 1796996545.557451,
   "score_before": 245,
   "score_after": 3054
- },
- {
-  "function": "func_802E9BFC",
-  "text": "Not matched; saved best 213 stands (rev 61011f562ce4198cb91f; recompiled same C scores 213 at rev c5f29794571d5396b2e3). Remaining: frame 0x20 vs ours 0x28 (target keeps arg1 home at 0x24, byte temp at 0x27 reloaded after jal func_80207130); mtc1 $a2,$f12 is placed after the andi in target. Next step: a u8 temp declared after the f32 temp, with the 0xC index computed from the masked value, while keeping arg1 as s32 so the frame shrinks to 0x20. Prior attempt with s32 arg1 scored 975 (frame 0x28), so the frame is the key.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796996569.674054,
-  "score_before": 213,
-  "score_after": 213,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
  },
  {
   "function": "func_802D17B8",
@@ -55503,15 +55382,6 @@
   "created_at": 1797000639.5909739,
   "score_before": 420,
   "score_after": 420
- },
- {
-  "function": "func_802E9BFC",
-  "text": "No match. Saved best stays 213 (rev 61011f562ce4198cb91f, m2c-style with arg1 = temp_t6 before the call). Tried this session, all worse: (1) clean rewrite with p = arg0 + t*0xC: 467 (mul emitted as addiu/sll differently; frame 0x28 vs target 0x20); (2) index written as ((t<<2)-t)<<2 to match sll/subu/sll: 933 (arg2 moved through a1/a2 and the frame grows to 0x30); (3) saved best minus the `arg1 = temp_t6;` line: 972 (frame 0x30, extra lbu from 0x37). Target frame 0x20: sw ra 0x14, sw a1 at 0x24 (full word, arg1 home), sb t6 at 0x27 (byte temp, reloaded with lbu $a0 after jal func_80207130), v0 spilled at 0x1C, mtc1 a2->f12 placed after the andi. The byte temp must be a separate u8 that stays live across the call, and the arg1 home must be 4 bytes.\nNext step: keep the saved-best form and only add a separate u8 temp (e.g. `u8 t2 = temp_t6;` declared after temp_ft0) used as the argument to func_8022C254, leaving arg1 untouched, then check whether the frame drops to 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797000664.8425128,
-  "score_before": 213,
-  "score_after": 213,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
  },
  {
   "function": "func_802D17B8",
@@ -66770,14 +66640,6 @@
   "score_after": 245
  },
  {
-  "function": "func_802E9BFC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for budget). Saved best 213 (rev 61011f562ce4198cb91f) stands. Remaining: frame 0x20 vs ours 0x28; target keeps arg1 home at 0x24 with byte temp at 0x27 reloaded after jal func_80207130; mtc1 $a2,$f12 placed after the andi. Next step: declare a u8 temp after the f32 temp, index the 0xC offset from the masked value, leave arg1 untouched before the call, and check whether the frame drops to 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074498.6822772,
-  "score_before": 213,
-  "score_after": 213
- },
- {
   "function": "func_802DA9C4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for budget). Saved best 225 (permuter form) stands; clean forms 913 to 1162. Next step: keep the sb zero,0x24 store before the call with p = elem+0x14 as an explicit local pointer, and check whether the s3 spill (unused s3 in target frame 0x28) can be produced by an extra live loop-invariant variable.",
   "by": "api-claude-haiku-5-5-20",
@@ -70098,15 +69960,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
  },
  {
-  "function": "func_802E9BFC",
-  "text": "Not matched. Best stays 213 (rev c5f29794571d5396b2e3, the m2c-style form with arg1 = temp_t6 before the call). Remaining: frame 0x28 vs target 0x20 (target keeps arg1 home at 0x24, byte temp at 0x27 reloaded after jal func_80207130), and mtc1 $a2,$f12 is placed after andi in target. Next step: declare a separate u8 temp after temp_ft0 and pass it to func_8022C254 without reassigning arg1, to see whether the frame drops to 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081222.547723,
-  "score_before": 213,
-  "score_after": 213,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
- },
- {
   "function": "func_802DA9C4",
   "text": "Not matched. Saved best 225 (permuter form) stands. This session: clean loop with i*0x90 indexing scored 1050 (IDO uses multu/mflo for the stride, target uses sll 3 + addu + sll 4, i.e. stride as (i*9)<<4, and computes elem into s0 with the sb 0x24 store before the call). Next step: write elem = arg0 + ((i<<3)+i)<<4 explicitly as a pointer local, store 0x24 through elem+0x14 before the call, and keep i in s1 (declare i before the pointer).",
   "by": "api-claude-haiku-5-5-20",
@@ -70436,15 +70289,6 @@
   "score_before": 385,
   "score_after": 355,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
- },
- {
-  "function": "func_802E9BFC",
-  "text": "No match. Saved best 213 (rev 61011f56) stays. Target: frame 0x20, arg1 homed at 0x24 (sw a1,0x24(sp)), t6=a1&0xff used for sll/subu address calc (t7 = (t6*4 - t6)*4 = t6*12), byte temp at 0x27 spilled and reloaded as lbu a0 for func_8022C254 after the jal, p spilled at 0x1C. Tried this session: removing sp1C and arg1 reassignment and passing temp_t6 to func_8022C254 (213, same); clean rewrite without m2c vars (908: frame 0x30, mtc1 moved, arg2 copied to a2). Next step: keep the saved-best m2c form and add a separate u8 temp declared after temp_ft0 that is passed to func_8022C254 (so the byte is a distinct spill), or write the arg1 & 0xFF via a u8 local declared before temp_v0 so the byte lands at 0x27.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082252.570922,
-  "score_before": 213,
-  "score_after": 213,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
  },
  {
   "function": "func_802DA9C4",
@@ -103841,5 +103685,206 @@
   "score_before": 212,
   "score_after": 212,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:404a1dc1b595598416b8bd6aad1b4b18e43e458bae5d15827d46cebc37b53c74"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "Not matched; best 213 (saved_best: m2c-style with s32 arg0, u8 arg1, f32 arg2, temp_t6 = arg1&0xFF, temp_v0 = arg0 + temp_t6*12, sp1C, arg1 = temp_t6 before func_8022C254(arg1)). Diffs: frame 0x28 vs target 0x20 (target: addiu sp,-0x20; sw a1,0x24(sp); sb t6,0x27(sp); sw v0,0x1C(sp); lbu a0,0x27(sp)); register allocation of the pointer (target: addu v0,a0,t7 with t7=idx*12 computed as sll/subu/sll; ours addu a2). Tried and worse: void* arg0 signature (613); dropping the arg1 = temp_t6 reassignment (972, frame 0x30). Next step: try a u8 temp_t6 that is not reassigned but whose address-free use is only in the final call, and try the typed u8 arg1 as the spilled local with func_8022C254 taking u8 (prototype s32 vs u8 changes arg handling).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796604999.607044,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: this session's context budget is nearly used. No compiles were run on this claim. Next step: start from the saved_best candidate (score 213) and fix the frame size first (target 0x20 with sw a1,0x24 and sb t6,0x27 spills), then the pointer register allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677014.3547919,
+  "score_before": 213,
+  "score_after": 213
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "Still 213 (saved best, revision 61011f562ce4198cb91f). Frame is the blocker: candidate uses addiu sp,-0x28, target -0x20. Target's sw a1,0x24(sp) is the arg home of a1 (caller area), and sb t6,0x27(sp) is the low byte of that same home slot, so temp_t6 lives in the arg home, not a separate local. Only sp1C (0x1c) is a real spill. Tried, all judged: removing sp1C (compile error or unchanged 213); removing arg1 = temp_t6 (213); removing func_8022C254(arg1) (2137); dropping temp_ft0 (213); no-mask temp (871); (u8) cast (213); extra s32 pad local (223, frame still 0x28); temp_v0 written as arg0 + temp_t6*12 (213). spill_normalization and stack_padding have no untried repairs. Next step: write the function so the only stack local is the v0 spill (no pad, no separate temp_ft0), and check whether IDO needs arg1 to be a u8 named local whose address is taken, or whether the 8-byte extra comes from the f64 call result conversion (cvt.s.d via temp_ft0). Try a version that returns the f64 result directly into the swc1 expression.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680742.926951,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "Tried this session: (a) arg1 as s32 instead of u8 -> 382 (worse than saved 213); (b) on that revision, adding s32 pad / dropping arg1=temp_t6 / passing temp_t6 to func_8022C254 -> 382 / 1143 / 382, no gain. Frame is still 0x28 vs target 0x20 in all variants. Target spills a1 to 0x24(sp) and byte t6 to 0x27(sp) (same slot), plus temp_v0 to 0x1c. Next step: start from saved_best (61011f562ce4198cb91f, 213) and find C that keeps arg1 as a live word-sized value across the calls so the frame shrinks to 0x20 before any register tuning.\narg1 declared s32 (382) and pad/temp_t6 variants on that revision (382, 1143)\nframe stayed 0x28; no improvement over saved 213",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774099.565577,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile. Start from saved best 61011f562ce4198cb91f (score 213). Prior handoff: frame is the blocker (candidate addiu sp,-0x28; target -0x20). Target sw a1,0x24(sp) is the a1 arg home and sb t6,0x27(sp) is the low byte of that same slot, so temp_t6 lives in the arg home; only 0x1c is a real spill. Next step: express the a1 home and temp_t6 as the same stack slot (e.g. use arg1 as the u8 byte of a single s32 home) and drop sp1C so the frame shrinks to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778882.617344,
+  "score_before": 213,
+  "score_after": 213
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "Still score 213 (frame 0x28 vs target 0x20). Tried this session on 61011f56: dropping sp1C local (score 213, frame unchanged); temp_t6=arg1 without &0xFF (213 variant, unchanged frame); adding s32 pad (972/1883); removing temp_ft0 (compile error). Target: a1 home at 0x24, byte temp_t6 at 0x27, v0 spill at 0x1c, ra at 0x14, lbu a0,0x27(sp) reload after jal func_80207130. Frame 0x20 means no extra local beyond 0x14..0x1c. Next step: try writing arg1 as s32 param with u8 cast only at the call site and a plain u8 local declared after temp_v0, or try_local_repairs spill_normalization/stack_padding on 61011f56.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800957.697818,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "Best remains 61011f562ce4198cb91f (score 213), frame 0x28 vs target 0x20. Target: a1 home sw at 0x24 (caller arg area), sb t6 at 0x27 (low byte of that slot, a u8 spilled and reloaded lbu a0,0x27 after jal func_80207130), v0 spill at 0x1c, ra at 0x14. Tried this session: moving 'arg1 = temp_t6' to before the if (453), removing it (213 same), inlining (arg1&0xFF)*0xC (383), dropping sp1C (213), f64 temp_ft0 (728), moving arg1 store after the float store (213). Frame never drops to 0x20 with these locals. Next step: find which local forces the extra 8 bytes (try a version with no temp_v0 local at all, e.g. recompute arg0+(arg1&0xFF)*12 at each use), or check whether the u8 param is stored as sb into the home slot via a different temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827036.8829498,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "Saved best 213 (rev 61011f562ce4198cb91f) stands; frame 0x28 vs target 0x20 remains. This session: `temp_t6 = (u8) arg1;` instead of `arg1 & 0xFF` gave 871 (worse; it changes the andi and the frame). Target has no frame spill of v0/sp1C and no extra local: a1 home at 0x24, byte temp at 0x27, ra at 0x14. Next step: from saved best, make the u8 parameter copy the only local (drop temp_v0 and sp1C), declaring `temp_v0` after the byte copy, and test frame 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836565.441698,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (allowance nearly used). Start from saved best 213 at rev 61011f562ce4198cb91f. Open issue: frame 0x28 vs target 0x20. Target has the a1 home at 0x24, a byte temp at 0x27 that is reloaded with lbu after jal func_80207130, a v0 spill at 0x1c, and ra at 0x14. Earlier attempts (temp_t6 = (u8)arg1 gives 871; moving or removing the arg1 copy gives 453/213) did not fix it. Next step: from the saved best, make the u8 parameter copy the only local (drop temp_v0 and sp1C) and declare it before the f32 temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838832.1255271,
+  "score_before": 213,
+  "score_after": 213
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "Not matched. Saved best 213 (rev 61011f562ce4198cb91f) stands. This session: s32 arg1 with u8 temp_t6 = arg1 & 0xFF and the temp_v0 pointer (rev f0bef372dce9) scored 1214: the register allocation of the index moves to a2 and the frame is 0x28. Target facts: frame 0x20; arg1 home stored as a full word at 0x24 (sw a1,0x24); byte temp stored at 0x27 (sb t6,0x27) and reloaded with lbu a0 after jal func_80207130; v0 pointer spilled at 0x1C; ra at 0x14. Target index math: t*12 as sll t7,t6,2; subu t7,t7,t6; sll t7,t7,2. Next step: from saved best, keep the u8 arg1 and make the byte temp a separate local declared after the pointer so that the lbu from 0x27 is the arg for func_8022C254 (remove the sp1C local, which adds a spill).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850847.059027,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Saved best 213 (rev 61011f562ce4198cb91f) stands. Open issue per earlier handoff: frame 0x28 vs target 0x20; target keeps arg1 home at 0x24 as a full word and a byte temp at 0x27 reloaded with lbu after jal func_80207130. Next step: try a u8 byte temp declared after the f32 temp and store arg1 to a s32 home before the call, checking the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851769.331635,
+  "score_before": 213,
+  "score_after": 213
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "Not matched. Saved best 213 (rev 61011f562ce4198cb91f) still stands. This session: (a) s32 arg1 with u8 temp declared after the f32 temp, computing index as (u8)arg1*0xC, rev 259f38d311d4510507b5 scored 975 (frame 0x28, arg1 spilled at 0x2c); (b) s32 arg1, u8 temp_t6 = arg1&0xFF first, temp_t6 passed to func_8022C254 without the sp1C/arg1 reassign, rev f848d9579e91cc28990b scored 1212 (compiler moves a1 into a2 and frame 0x30). Target: frame 0x20, sw a1 at 0x24, u8 temp spilled sb t6,0x27 before jal func_80207130 and reloaded lbu a0,0x27 after; temp_v0 spilled at 0x1C; the flag test uses bnel with lw ra in its delay slot. Next step: keep saved_best 213 and try a u8 temp declared as a local AFTER temp_ft0 with the arg1 passed via a separate s32 local (u8 t = (u8)arg1 declared last), checking that the spill slot lands at 0x27 with frame 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796992864.767363,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Saved best 213 at rev 61011f562ce4198cb91f stands. Per prior handoffs the open issue is frame 0x28 vs target 0x20: target keeps the arg1 home at 0x24 as a full word and a byte temp at 0x27 reloaded with lbu after jal func_80207130. Next step: declare a u8 temp after the f32 temp and compute the index from it, judged with compile_patch on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796993804.34364,
+  "score_before": 213,
+  "score_after": 213
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "Not matched; saved best 213 stands (rev 61011f562ce4198cb91f; recompiled same C scores 213 at rev c5f29794571d5396b2e3). Remaining: frame 0x20 vs ours 0x28 (target keeps arg1 home at 0x24, byte temp at 0x27 reloaded after jal func_80207130); mtc1 $a2,$f12 is placed after the andi in target. Next step: a u8 temp declared after the f32 temp, with the 0xC index computed from the masked value, while keeping arg1 as s32 so the frame shrinks to 0x20. Prior attempt with s32 arg1 scored 975 (frame 0x28), so the frame is the key.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796996569.674054,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "No match. Saved best stays 213 (rev 61011f562ce4198cb91f, m2c-style with arg1 = temp_t6 before the call). Tried this session, all worse: (1) clean rewrite with p = arg0 + t*0xC: 467 (mul emitted as addiu/sll differently; frame 0x28 vs target 0x20); (2) index written as ((t<<2)-t)<<2 to match sll/subu/sll: 933 (arg2 moved through a1/a2 and the frame grows to 0x30); (3) saved best minus the `arg1 = temp_t6;` line: 972 (frame 0x30, extra lbu from 0x37). Target frame 0x20: sw ra 0x14, sw a1 at 0x24 (full word, arg1 home), sb t6 at 0x27 (byte temp, reloaded with lbu $a0 after jal func_80207130), v0 spilled at 0x1C, mtc1 a2->f12 placed after the andi. The byte temp must be a separate u8 that stays live across the call, and the arg1 home must be 4 bytes.\nNext step: keep the saved-best form and only add a separate u8 temp (e.g. `u8 t2 = temp_t6;` declared after temp_ft0) used as the argument to func_8022C254, leaving arg1 untouched, then check whether the frame drops to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797000664.8425128,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for budget). Saved best 213 (rev 61011f562ce4198cb91f) stands. Remaining: frame 0x20 vs ours 0x28; target keeps arg1 home at 0x24 with byte temp at 0x27 reloaded after jal func_80207130; mtc1 $a2,$f12 placed after the andi. Next step: declare a u8 temp after the f32 temp, index the 0xC offset from the masked value, leave arg1 untouched before the call, and check whether the frame drops to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074498.6822772,
+  "score_before": 213,
+  "score_after": 213
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "Not matched. Best stays 213 (rev c5f29794571d5396b2e3, the m2c-style form with arg1 = temp_t6 before the call). Remaining: frame 0x28 vs target 0x20 (target keeps arg1 home at 0x24, byte temp at 0x27 reloaded after jal func_80207130), and mtc1 $a2,$f12 is placed after andi in target. Next step: declare a separate u8 temp after temp_ft0 and pass it to func_8022C254 without reassigning arg1, to see whether the frame drops to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081222.547723,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "No match. Saved best 213 (rev 61011f56) stays. Target: frame 0x20, arg1 homed at 0x24 (sw a1,0x24(sp)), t6=a1&0xff used for sll/subu address calc (t7 = (t6*4 - t6)*4 = t6*12), byte temp at 0x27 spilled and reloaded as lbu a0 for func_8022C254 after the jal, p spilled at 0x1C. Tried this session: removing sp1C and arg1 reassignment and passing temp_t6 to func_8022C254 (213, same); clean rewrite without m2c vars (908: frame 0x30, mtc1 moved, arg2 copied to a2). Next step: keep the saved-best m2c form and add a separate u8 temp declared after temp_ft0 that is passed to func_8022C254 (so the byte is a distinct spill), or write the arg1 & 0xFF via a u8 local declared before temp_v0 so the byte lands at 0x27.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082252.570922,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "No match. Best this session: score 340 (rev 863133aadf2073240e69), below saved 213 but a different frame structure. Key finding: the 0x20 frame needs the byte store into arg1's home slot: `s32 arg1` param, `((u8 *)&arg1)[3] = temp;` before the call, and `func_8022C254(((u8 *)&arg1)[3]);` after. Declaring `u8 *pb = (u8*)&arg1+3` gave frame 0x28; the ((u8*)&arg1)[3] form gives 0x20. Order `u8 *e; s32 temp;` (e declared first) helped (350->340). Changing temp to u8 gave 710 (worse). Also `*(f32*)(e+4) = func_80207130(arg2,0)` (no ft local) removes an extra spill. Remaining diff: e lives in $v1 and temp in $v0; target has e in $v0 and t6 separate, spilled to 0x1c around the jal. Next step: try the 340 form with temp computed as `(arg1 & 0xFF)` inline in the address expression, or try_local_repairs on revision 863133aa for register-only fixes.",
+  "by": "claude-haiku-61",
+  "created_at": 1797178944.62605,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "No match. Saved best 213 (rev 61011f562ce4198cb91f) still best. This session: (1) s32 arg1 + ((u8*)&arg1)[3] byte store + reload in call: 1160 (worse; target uses andi t6 with no recompute, bnel t8 on lbu from (v0)). (2) saved-best with separate u8 t2 = temp_t6 for the call arg: 908 (worse; compiler adds andi/move and a 0x38 frame). Target frame is 0x20 with sb t6 at 0x27 (byte 3 of a1's home slot) and lbu a0,0x27 after the jal. Next step: try the sb to 0x27 as a store through a (u8*)&arg1 pointer that is computed once, with temp_t6 kept as the only andi result.",
+  "by": "claude-haiku-61",
+  "created_at": 1797334815.533157,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "No match after 4 variants this claim. Saved best 213 (rev 61011f562ce4198cb91f) remains best. Results: (1) s32 arg1 with p=(u8*)&arg1+3 and *p=t6 store: 973 (frame 0x28). (2) u8 arg1, explicit ((t6<<2)-t6)<<2 index, arg1=t6 before call: 745 (frame 0x20, but mtc1/ra ordering and an extra sb a1,0x1f). (3) same with temp_t6=arg1 at top: 526 (frame 0x20 but sw a1,0x24 ahead of the frame setup, andi reg wrong). Why stuck: the target keeps t6 in $t6 and computes index from it, while IDO allocates the byte store and call reload differently whenever a local is assigned from the u8 param. Next step: take saved best 213 and try compile_variants with the spill slot forced via a volatile-free u8 local declared AFTER temp_v0, rather than more index rewrites.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368258.975845,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "No match. Saved best 213 (rev 61011f562ce4198cb91f) remains best. This session: clean s32-arg1 form 1112 (frame 0x38, wrong regs); u8 arg1 with temp_t6 kept and reloaded for the call 742 (frame 0x20 but extra `sw a1,0x24` spill and `andi` hoisted before the branch). Target spills the byte to 0x27(sp) and reloads with lbu a0 for the call. Next step: from saved best, remove the extra arg1 spill by keeping arg1 unused until the call, and check whether a separate u8 local for the call argument gets the `sb ...,0x27(sp)`.",
+  "by": "claude-haiku-61",
+  "created_at": 1797414771.047671,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_802E9BFC",
+  "text": "claude-haiku-61 this session: not matched; saved best 213 remains. Clean rewrite (u8 idx = arg1; p = arg0 + idx*0xC; p[0]==0 branch; float temp from cvt of func_80207130; p[1]=0; p[0]=1; func_8022C254(idx)) scored 974 with a 0x28 frame, a stray `sw a1,0x2c` spill, and the byte reloaded from 0x2f instead of 0x27. Target has a single u8 stack slot at 0x27 (sb t6 before the jal, lbu a0 after it) and no arg1 spill. Next step: start from saved best 213 and only rename the u8 temp so the byte slot lands at 0x27; avoid declaring a separate u8 idx before the branch.",
+  "by": "claude-haiku-61",
+  "created_at": 1797417851.021514,
+  "score_before": 213,
+  "score_after": 213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
  }
 ]
