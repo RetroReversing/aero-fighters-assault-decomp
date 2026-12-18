@@ -10999,15 +10999,6 @@
   "score_after": 8196
  },
  {
-  "function": "func_802AD0C8",
-  "text": "Best 983 (96.2%) at rev bd93ca23049ecd9eecb4. Fixed call signature: func_8021CEF8 is (s32, s32, f64, s32) (a2:a3 double, 5th arg at 0x10 = 0); calls are func_8021CEF8(sp4C,3,0.0,0) and func_8021CEF8(sp4C,3,(f64)sp48,0). Remaining big diff: frame size. Target frame 0x50 (sp48 at 0x48, sp4C at 0x4c); ours 0xa8 with sp48/sp4C at 0xa0/0xa4 \u2014 extra ~88 bytes of frame with no spills visible; only stack rows are frame/sp offsets. Reordering sp4C/sp48 declarations and duplicating calls did not change frame (variants 983/1183/2373). Also the other diffs are register allocation (t2/t3, t7/s0). Tried: a minimal reduced source failed to compile (my header types missing), so bisecting the frame size is untested. Next step: find which block of the function inflates the frame (bisect by deleting the loop blocks, keeping the sp48/sp4C part), then fix register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657644.611493,
-  "score_before": 2758,
-  "score_after": 983,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f69eeb6995efb0921260fbf02f57844f5f5f176f1a20d5c1a66d5806abf893c"
- },
- {
   "function": "func_802B4848",
   "text": "Best 10650 (59%? measured 10650 at rev 8c4748a49b79799bb746: spA8 and spAC as s32 scalars). Progress made: removed var_fa0 (arg1 += D_80341670 directly, arg1 spilled to 0xEC); sp70[0]=sp78[1][1] instead of undeclared sp8C; spA8 as s32 scalars improved from 12654. Changing spA8/spAC to f32 scalars (4aea347) gives 10794, worse; spA8[2] as f32 array untested in isolation. Remaining: frame is 0xe0 vs target 0xe8 with target saving f20 via sdc1 at 0x28 (var_fs0 lives in $f20 across func_8022342C; ours never saves f20); target's arg0 is kept in $s0 (ours $s1) and the big branch uses beql to the epilogue. Untested: var_fs0 = 195.0f+5.0f folded to 200.0f (target does a runtime add.s); add f64 local to push frame by 8 bytes. Next step: start from 8c4748a49b79799bb746 and test whether the sdc1 f20 save appears when var_fs0 is declared as a fresh local after sp60, or when the 195+5 expression is kept unfolded.",
   "by": "api-claude-haiku-5-5-20",
@@ -26426,14 +26417,6 @@
   "score_after": 8196
  },
  {
-  "function": "func_802AD0C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context nearly used. Inherited best 242 (superseded 983 note); the current draft has a `__repair_frame` struct junk local and a frame that is too large (target frame 0x50, sp48 f32 at 0x48 and sp4C s32 at 0x4C). Next step: remove the repair struct, declare `f32 sp48; s32 sp4C;` as separate locals, and check the frame size with one compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795158.781342,
-  "score_before": 242,
-  "score_after": 242
- },
- {
   "function": "func_802B4848",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context nearly used. Inherited best 7167 (superseded 10650 note). Draft has undefined D_80341678 (declare as f32 extern in the header, it is already declared in this C but the judge reports it undefined; check the header) and a `k_8p0` local name. Next step: compile the best candidate once, fix undefined symbols, then compare the sp70/spA8 handling.",
   "by": "api-claude-haiku-5-5-20",
@@ -33931,14 +33914,6 @@
   "score_before": 16486,
   "score_after": 9043,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:79ea7baaf1f9f7195eeb418160b661a365c0487b10f62e30df9e63a011fec048"
- },
- {
-  "function": "func_802AD0C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this claimant (session context nearly used). Draft still has __repair_frame struct junk, which makes the frame too large. Next step: remove the __repair_frame struct, declare `f32 sp48; s32 sp4C;` as separate locals, pass &sp48 / sp4C as the handoff notes describe, then compile once and check the frame (target 0x50, sp48 at 0x48, sp4C at 0x4C). Call signatures per earlier notes: func_8021CEF8(s32, s32, f64, s32), func_8021D228(s32, s32, f32 *, s32).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820267.9427578,
-  "score_before": 242,
-  "score_after": 242
  },
  {
   "function": "func_802B4848",
@@ -42948,14 +42923,6 @@
   "score_after": 5315
  },
  {
-  "function": "func_802AD0C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Draft has the __repair_frame struct junk (frame too large). Plan: drop the struct, use separate locals f32 sp48 and s32 sp4C (passed as &sp48 to func_8021D228), so the frame becomes the target 0x50. The five repeated loops (over 0x6D44/0x6DA8/0x6E3C/0x6EE8/0x6674 counts with 4-byte stride) should be checked against target. Next step: compile this cleaned version once and read the stack-offset rows first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848353.697784,
-  "score_before": 242,
-  "score_after": 242
- },
- {
   "function": "func_802B4848",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Draft is a rough m2c shape with naming issues (k_8p0, spA8/spAC, var_v0_c). The judge reports D_80341678 undefined even though it is declared extern f32 in the source: the shared header probably needs the declaration. Next step: add extern f32 D_80341678 to the shared header via edit_context, then compile once and read the stack-offset and register rows; the inherited best 10650 (local repairs) is the starting point.",
   "by": "api-claude-haiku-5-5-20",
@@ -47324,14 +47291,6 @@
   "score_after": 8196
  },
  {
-  "function": "func_802AD0C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Saved best 242 with the __repair_frame struct junk, which inflates the frame. Next step: remove the __repair_frame struct, declare separate locals f32 sp48 and s32 sp4C, pass &sp48 to func_8021D228 and sp4C to func_8021CEF8, then compile once and check the frame size against the target 0x50.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796863898.205131,
-  "score_before": 242,
-  "score_after": 242
- },
- {
   "function": "func_802B4848",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Saved best 7167 (inherited best 10650 used spA8/spAC as s32 scalars). Draft is rough m2c shape with unsettled names (k_8p0, spA8/spAC, var_v0_c, temp). Undefined-symbol report for D_80341678 appeared even though the C declares it extern f32; check the shared header/declarations. Next step: compile a cleaned version with spA8/spAC as s32 locals, declare D_80341678 in the shared header, and check the frame size against the target before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -51172,14 +51131,6 @@
   "score_before": 9043,
   "score_after": 9043,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:79ea7baaf1f9f7195eeb418160b661a365c0487b10f62e30df9e63a011fec048"
- },
- {
-  "function": "func_802AD0C8",
-  "text": "Not matched; saved best 242 (draft with __repair_frame struct). Attempted removing the struct with one compile_patch (replaced the declaration with f32 sp48; s32 sp4C) on rev 2c86d8ca54c8d462b807: compile fails because the struct's member uses (__repair_frame.f4C, __repair_frame.f48 at ~4 sites) remain. Next step: on the saved best, rename all `__repair_frame.f4C` to `sp4C` and `__repair_frame.f48` to `sp48` and `&__repair_frame` to `&sp48`, then compile once and check frame size (target 0x50) before touching the five repeated do-while loops.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875253.4971478,
-  "score_before": 242,
-  "score_after": 242
  },
  {
   "function": "func_802B4848",
@@ -69800,14 +69751,6 @@
   "created_at": 1797079569.006816,
   "score_before": 1915,
   "score_after": 1915
- },
- {
-  "function": "func_802AD0C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Saved best is 242 (rev with the __repair_frame struct, which inflates the frame). Next step: from the saved best, drop the __repair_frame struct, use separate locals f32 sp48 and s32 sp4C (sp4C for func_8021D228/func_8021CEF8's first arg, &sp48 as the third arg), rename the __repair_frame.f4C/f48 uses to sp4C/sp48, then compile once and check the frame size against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079572.935253,
-  "score_before": 242,
-  "score_after": 242
  },
  {
   "function": "func_8029FDA4",
@@ -103715,5 +103658,89 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
+ },
+ {
+  "function": "func_802AD0C8",
+  "text": "Best 983 (96.2%) at rev bd93ca23049ecd9eecb4. Fixed call signature: func_8021CEF8 is (s32, s32, f64, s32) (a2:a3 double, 5th arg at 0x10 = 0); calls are func_8021CEF8(sp4C,3,0.0,0) and func_8021CEF8(sp4C,3,(f64)sp48,0). Remaining big diff: frame size. Target frame 0x50 (sp48 at 0x48, sp4C at 0x4c); ours 0xa8 with sp48/sp4C at 0xa0/0xa4 \u2014 extra ~88 bytes of frame with no spills visible; only stack rows are frame/sp offsets. Reordering sp4C/sp48 declarations and duplicating calls did not change frame (variants 983/1183/2373). Also the other diffs are register allocation (t2/t3, t7/s0). Tried: a minimal reduced source failed to compile (my header types missing), so bisecting the frame size is untested. Next step: find which block of the function inflates the frame (bisect by deleting the loop blocks, keeping the sp48/sp4C part), then fix register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657644.611493,
+  "score_before": 2758,
+  "score_after": 983,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f69eeb6995efb0921260fbf02f57844f5f5f176f1a20d5c1a66d5806abf893c"
+ },
+ {
+  "function": "func_802AD0C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context nearly used. Inherited best 242 (superseded 983 note); the current draft has a `__repair_frame` struct junk local and a frame that is too large (target frame 0x50, sp48 f32 at 0x48 and sp4C s32 at 0x4C). Next step: remove the repair struct, declare `f32 sp48; s32 sp4C;` as separate locals, and check the frame size with one compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795158.781342,
+  "score_before": 242,
+  "score_after": 242
+ },
+ {
+  "function": "func_802AD0C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this claimant (session context nearly used). Draft still has __repair_frame struct junk, which makes the frame too large. Next step: remove the __repair_frame struct, declare `f32 sp48; s32 sp4C;` as separate locals, pass &sp48 / sp4C as the handoff notes describe, then compile once and check the frame (target 0x50, sp48 at 0x48, sp4C at 0x4C). Call signatures per earlier notes: func_8021CEF8(s32, s32, f64, s32), func_8021D228(s32, s32, f32 *, s32).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820267.9427578,
+  "score_before": 242,
+  "score_after": 242
+ },
+ {
+  "function": "func_802AD0C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Draft has the __repair_frame struct junk (frame too large). Plan: drop the struct, use separate locals f32 sp48 and s32 sp4C (passed as &sp48 to func_8021D228), so the frame becomes the target 0x50. The five repeated loops (over 0x6D44/0x6DA8/0x6E3C/0x6EE8/0x6674 counts with 4-byte stride) should be checked against target. Next step: compile this cleaned version once and read the stack-offset rows first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848353.697784,
+  "score_before": 242,
+  "score_after": 242
+ },
+ {
+  "function": "func_802AD0C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Saved best 242 with the __repair_frame struct junk, which inflates the frame. Next step: remove the __repair_frame struct, declare separate locals f32 sp48 and s32 sp4C, pass &sp48 to func_8021D228 and sp4C to func_8021CEF8, then compile once and check the frame size against the target 0x50.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863898.205131,
+  "score_before": 242,
+  "score_after": 242
+ },
+ {
+  "function": "func_802AD0C8",
+  "text": "Not matched; saved best 242 (draft with __repair_frame struct). Attempted removing the struct with one compile_patch (replaced the declaration with f32 sp48; s32 sp4C) on rev 2c86d8ca54c8d462b807: compile fails because the struct's member uses (__repair_frame.f4C, __repair_frame.f48 at ~4 sites) remain. Next step: on the saved best, rename all `__repair_frame.f4C` to `sp4C` and `__repair_frame.f48` to `sp48` and `&__repair_frame` to `&sp48`, then compile once and check frame size (target 0x50) before touching the five repeated do-while loops.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875253.4971478,
+  "score_before": 242,
+  "score_after": 242
+ },
+ {
+  "function": "func_802AD0C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Saved best is 242 (rev with the __repair_frame struct, which inflates the frame). Next step: from the saved best, drop the __repair_frame struct, use separate locals f32 sp48 and s32 sp4C (sp4C for func_8021D228/func_8021CEF8's first arg, &sp48 as the third arg), rename the __repair_frame.f4C/f48 uses to sp4C/sp48, then compile once and check the frame size against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079572.935253,
+  "score_before": 242,
+  "score_after": 242
+ },
+ {
+  "function": "func_802AD0C8",
+  "text": "Not matched. Best 202 at rev 62ce37aa0ceb91658526 (declare s32 sp4C before f32 sp48, no __repair_frame struct). Blocker: frame 0xa8 vs target 0x50. try_local_repairs gave no gain. Next step: drop per-loop temp_a1_N/temp_v0_N locals (one shared void *temp per loop body) to shrink the frame, then fix a1 vs a0.",
+  "by": "claude-haiku-61",
+  "created_at": 1797283356.283089,
+  "score_before": 242,
+  "score_after": 202,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f69eeb6995efb0921260fbf02f57844f5f5f176f1a20d5c1a66d5806abf893c"
+ },
+ {
+  "function": "func_802AD0C8",
+  "text": "claude-haiku-61: released without a match. My compile of a stripped stub (rev fc35358eadce3165d055) scored 18120 (103 of 264 instructions) and is discarded; the saved best 202 remains the starting point (get_candidate base=saved_best). Target: 264 insns with four loops over arg0 offsets 0x6CE0/0x6D48/0x6E28/0x6EE0 (each guarded by func_80320CE0 and a virtual call at vtable 0x1C), plus a loop over 0x664C calling func_802D7314, and frame 0x50 with s0..s2 saved. Frame 0xa8 in the saved best is the main blocker. Next step: rebuild the four identical loop bodies from the target, sharing one `void *temp` per loop, and keep the first-branch shape (0x32A4 != 1 and != 2/5/6/4/8/7 chain) before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389631.69891,
+  "score_before": 202,
+  "score_after": 202,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f69eeb6995efb0921260fbf02f57844f5f5f176f1a20d5c1a66d5806abf893c"
+ },
+ {
+  "function": "func_802AD0C8",
+  "text": "claude-haiku-61: not matched; releasing early, no further progress from this session's effort. Tried: (a) one shared `void *temp` per loop body with `var_s0` reused across the four loops (rev d02573ee8a3f746fce6d): 2208, frame 0x60 vs target 0x50; (b) removing the var_v0 bool locals (rev 4be17740f66d56eaed5f): 2728, worse. The target keeps the boolean test (beql on $v0), so the bool locals stay. Local repairs (matched_integer_prototype, pointer_local_reuse, ido_sp_declaration_order) gave no gain. Saved best 202 (rev 62ce37aa0ceb91658526) remains the start point. Next step: restart from saved_best; the frame is 0x60 vs 0x50 because sp4C/sp48 land at 0x3c/0x38, so try declaring sp48 as the first local (before sp4C) to move the spill pair up 0x10.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405408.732116,
+  "score_before": 202,
+  "score_after": 202,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f69eeb6995efb0921260fbf02f57844f5f5f176f1a20d5c1a66d5806abf893c"
  }
 ]
