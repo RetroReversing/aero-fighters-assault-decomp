@@ -7549,15 +7549,6 @@
   "score_after": 15
  },
  {
-  "function": "func_802AEE88",
-  "text": "Best 385 at revision d426781d768ed9ec7869 (frame 0x80 now matches). Source: sp5C scalar, extra `s32 sp60[2];` declared after sp5C (this makes the frame 0x80 and prologue match). Remaining: sp6C lands at sp+0x78 (target 0x6C) so the &sp6C arg is wrong; sp74 is right. Tried: sp5C[4] (387, frame 0x88), sp60[3]/[1] after sp5C (385/387), sp60 before sp5C (385 same); reordering declarations did not fix sp6C. Also loop: target uses s1 as counter (s1++, bne s1,s2) and s0 as byte offset (addu t7,t6,s0; s0+=4); candidate has the reverse, and target does `andi a0,v0,0xff; move s2,a0` (count copied) while candidate emits andi directly into s2. Next step: try declaring sp6C after sp74 or making sp60 a 12-byte array declared before sp6C, and swap var names for counter/offset (var_s1 = byte offset, var_s0 = counter) with count held in a separate s32 temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796640185.2376242,
-  "score_before": 497,
-  "score_after": 385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
- },
- {
   "function": "func_802B26B0",
   "text": "Not matched; saved best stays 2808 (ad60a43938c4 with pad). Findings: target frame 0x38 (ra@0x24, s0@0x20, temp_a1 spilled @0x2C, arg1 spilled @0x3C). Target computes the byte at arg0+0xEDB6 via addiu at,s0,0x7FFF + sb 0x6DB7(at), but the float at arg0+0xEDB8 via lui at,1; addu at,at,s0; lwc1 -0x1248(at) (so float address is NOT s+0x6DB8 in the source; use arg0+0xEDB8 for floats). Dropping `s` and using arg0[0xEDB6] directly gave 3257; keeping s for bytes and arg0+0xEDB8 for floats gave 3032; removing `s32 pad` gave 2811 (frame still 0x40 vs 0x38). Next step: keep the s-pointer for the byte accesses but make the float go through a separate `u8 *f = arg0 + 0x10000 - 0x1248`-style local or `*(f32*)(arg0 + 0xEDB8)` with s declared AFTER temp_a1; try to get frame to 0x38 by removing the pad and reordering locals.",
   "by": "api-claude-haiku-5-5-20",
@@ -17199,15 +17190,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0247e0a1b2330df651374b91e52e16397b63f34d464847a28460c759fd4de4e1"
  },
  {
-  "function": "func_802AEE88",
-  "text": "Still unmatched (best rechecked ~361-365). Frame is 0x88 in candidates vs target 0x80 (stack offset diffs: target sp6C at 0x6C, sp74 at 0x74, &sp5C at 0x5C; target calls func_802129F4 with 0x14(sp)=&sp5C, 0x10(sp)=&sp74). Tried this session: hoisting the loop bound into `s32 cnt = temp_v0_2 & 0xFF` (365, no gain, matches target's andi/blez shape though); adding s32 sp60[2] / sp60[3] / sp6C[2] in various declaration orders on that revision: all 365 or worse (1049). Next step: try the saved-best 6edf revision with sp5C scalar + sp60[2] declared after sp5C, and check whether the 0x80 frame needs the saved-register set changed (target saves s0-s5 and fs0-fs2) rather than local layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693166.8394501,
-  "score_before": 361,
-  "score_after": 361,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
- },
- {
   "function": "func_802B26B0",
   "text": "Not matched. Plain-offset rewrite (arg0[0xEDB6], *(f32*)(arg0+0xEDB8), no 0x7FFF adjust) scored 3041, worse than saved best 2232. Target keeps s0=arg0 and computes byte address as addiu at,s0,0x7FFF + sb 0x6DB7(at) and float address via lui at,0x1; addu at,at,s0; lwc1 -0x1248(at); so the source likely uses a 0x7FFF-biased pointer for the byte store (e.g. a local `u8 *p = arg0 + 0x7FFF` used only for byte accesses) while floats use arg0 directly. Target frame 0x38 with ra@0x24, s0@0x20, arg1 spilled @0x3C, temp_a1 @0x2C. Next step: start from saved_best (2232) and only change the byte-store pointer to a separate 0x7FFF-biased local; keep the float accesses on arg0+0xEDB8.",
   "by": "api-claude-haiku-5-5-20",
@@ -23762,15 +23744,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0247e0a1b2330df651374b91e52e16397b63f34d464847a28460c759fd4de4e1"
- },
- {
-  "function": "func_802AEE88",
-  "text": "Best 361 at revision b6639745f3bc7e04e595 (frame 0x80 matches; sp60[2] removal is what fixed the frame). Adding a separate s32 var_s2 for the bound raised the frame back to 0x88 (365-367). Local slots: target sp5C@0x5C, sp6C@0x6C, sp74@0x74; ours at 0x74..0x80 (declaration order sp74,sp6C,sp5C gives 0x7C/0x78/0x74). Remaining: andi bound scheduling and 8-byte slot offset. Tried: decl orders (365-367), bound via temp_a1 (630), &&-forms. Next step as in next_experiment.\nRemoved sp60[2] (frame becomes 0x80 and matches) and arg1/arg2 copies (frame still 0x80)\nscore 361 (best); remaining diffs: andi $a0,$v0,0xff for the do-while bound is scheduled before move $s0,$zero (target keeps a separate andi for bound, s2 = bound) and the local stack slots sit at 0x74..0x80 while target has sp5C 0x5C, sp6C 0x6C, sp74 0x74",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784421.901153,
-  "score_before": 361,
-  "score_after": 361,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
  },
  {
   "function": "func_802B26B0",
@@ -37079,15 +37052,6 @@
   "score_before": 630,
   "score_after": 280,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1eeb45e473d50cc7feaaf2f4ef494fc57d558dbf64c5643825bafe4cacd55b2a"
- },
- {
-  "function": "func_802AEE88",
-  "text": "Best stays 361 at rev cb82a50a1cdc17de74dd. Judged this session: (a) sp5C/sp6C as arrays s32 sp5C[4]/sp6C[2] -> 1104-1106 (worse); (b) `while (var_s1 != temp_a1)` -> 630; (c) moving `var_s1 = var_s0 = 0` inside the if -> 611; (d) extra `s32 bound` local is a syntax error as written (declaration mid-block). Target keeps bound in s2 (andi $a0,$v0,0xff then move $s2,$a0 before s0/s1 init), while ours uses andi into s2 after the init. Target frame 0x80 with sp5C@0x5C, sp6C@0x6C, sp74@0x74; ours 0x88. Next step: declare a separate `s32 bound` at the top of the function (not mid-block) set as `bound = temp_v0_2 & 0xFF` right after the call, and loop on `var_s1 != bound`, keeping s0/s1 init after the bound.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796831121.076397,
-  "score_before": 361,
-  "score_after": 361,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
  },
  {
   "function": "func_802B1A00",
@@ -68672,14 +68636,6 @@
   "score_after": 280
  },
  {
-  "function": "func_802AEE88",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used; no compile). Start from best rev cb82a50a1cdc17de74dd (score 361), not the served C (served C has an undeclared D_803265D0 compile error and omits the sp60/bound layout). Remaining: target keeps loop bound in s2 (andi $a0,$v0,0xff then move $s2,$a0 before s0/s1 init); local slots sp5C/sp6C/sp74 offsets 0x5C/0x6C/0x74 in target. Next step: compile the best once, then try declaring sp74 last so slot offsets shift, without adding an extra s32 bound local (which raised frame to 0x88).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076584.702452,
-  "score_before": 361,
-  "score_after": 361
- },
- {
   "function": "func_802B26B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used; no compile). Start from saved best rev a6c2e3898c23e08e050b (score 2232), not the served C (served C has an undeclared D_8032AA80 and a stage local). Prior findings: arg1 is f32 passed in $a1 (declare s32 arg1 and read *(f32*)&arg1 to get spill/reload shape); target's first statement is addiu $v0,$a0,0x7FFF; lbu $v0,0x6DB7($v0) before $s0 setup. Unshifted-arg0 form with +0x6DB7 offsets scored 4846 (worse). Next step: keep the arg0_in += 0x7FFF base and place the lbu test first.",
   "by": "api-claude-haiku-5-5-20",
@@ -73053,15 +73009,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1eeb45e473d50cc7feaaf2f4ef494fc57d558dbf64c5643825bafe4cacd55b2a"
  },
  {
-  "function": "func_802AEE88",
-  "text": "Frame fixed: dropping the arg1/arg2 copies (use f32 params arg1,arg2 directly) gives frame 0x80 matching the target. Best now rev 7f4eec198c13906d6836 (score 373; saved best still 361 at cb82a50a...). Remaining diff is register allocation only: target has temp_v0 in s5, loop bound (andi of temp_v0_2) in s2, counter in s1, offset in s0; ours has temp_v0 in s4, bound in s5, counter s0, offset s1. Tried: declaration reorders (sp74/sp5C/sp6C, var_s0/var_s1, temp_v0/temp_v0_2), removing the bound variable (635), bound=temp_a1 (373), while using inline mask (635), try_local_repairs families (best 373, others worse). Next step: try making the bound a separate temp declared before temp_v0 and assigned via a second andi from temp_v0_2 after temp_v0 is consumed, or try score_permutations on the statement order of the \"bound\" line and the sp6C/temp_v0 assignments.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086153.333657,
-  "score_before": 361,
-  "score_after": 361,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
- },
- {
   "function": "func_802B26B0",
   "text": "Not matched. Saved best stays 2232 (rev a6c2e3898c23e08e050b). Facts from target asm: arg0 stays in s0 (unshifted); byte test is `addiu v0,a0,0x7fff; lbu v0,0x6db7(v0)` (so the compiler keeps the +0x7FFF as a separate temp, not folded); s = arg0+0x70 is computed in the beq delay slot into a1; the 0xA branch calls func_802B1F64(s, s) with two args; a1 (=s) is spilled to 0x2C and reloaded for func_802AFEF0(*(arg0+0x14), s, 0xC3A28000, 0x44160000, 500.0f); the float field is at arg0+0xEDB8 (lui 1; addu; lwc1 -0x1248). Tried this pass: `self = arg0 + 0x7FFF` pointer (2732, 3121), and direct `(arg0 + 0x7FFF)[0x6DB7]` with `(arg0+0xEDB8)` float (3121). Compiler folds the 0x7FFF into 0x8000 and offsets the byte to 0x6DB6 when the shifted pointer is written inline. Next step: keep `u8 *t = arg0 + 0x7FFF;` as a local only for the byte load/store while the float uses arg0 directly, and check whether the call's a2 stays unset (two-arg prototype).",
   "by": "api-claude-haiku-5-5-20",
@@ -73386,14 +73333,6 @@
   "score_before": 4077,
   "score_after": 4077,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5d496e214061faa8e12d9c0bdafad1fba68e00cc341ce7373956c8f2651bd80"
- },
- {
-  "function": "func_802AEE88",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session budget nearly used, no compile. Start from best rev cb82a50a1cdc17de74dd (score 361) or rev 7f4eec198c13906d6836 (373, from local repairs), not the served C, which has an undeclared D_803265D0 error. Remaining: register allocation only (target temp_v0 in s5, loop bound in s2, counter s1, offset s0). Next step: try declaring the loop bound local before the counter so it gets s2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087062.353875,
-  "score_before": 361,
-  "score_after": 361
  },
  {
   "function": "func_8029F24C",
@@ -103342,5 +103281,138 @@
   "score_before": 189,
   "score_after": 189,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "Best 385 at revision d426781d768ed9ec7869 (frame 0x80 now matches). Source: sp5C scalar, extra `s32 sp60[2];` declared after sp5C (this makes the frame 0x80 and prologue match). Remaining: sp6C lands at sp+0x78 (target 0x6C) so the &sp6C arg is wrong; sp74 is right. Tried: sp5C[4] (387, frame 0x88), sp60[3]/[1] after sp5C (385/387), sp60 before sp5C (385 same); reordering declarations did not fix sp6C. Also loop: target uses s1 as counter (s1++, bne s1,s2) and s0 as byte offset (addu t7,t6,s0; s0+=4); candidate has the reverse, and target does `andi a0,v0,0xff; move s2,a0` (count copied) while candidate emits andi directly into s2. Next step: try declaring sp6C after sp74 or making sp60 a 12-byte array declared before sp6C, and swap var names for counter/offset (var_s1 = byte offset, var_s0 = counter) with count held in a separate s32 temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796640185.2376242,
+  "score_before": 497,
+  "score_after": 385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "Still unmatched (best rechecked ~361-365). Frame is 0x88 in candidates vs target 0x80 (stack offset diffs: target sp6C at 0x6C, sp74 at 0x74, &sp5C at 0x5C; target calls func_802129F4 with 0x14(sp)=&sp5C, 0x10(sp)=&sp74). Tried this session: hoisting the loop bound into `s32 cnt = temp_v0_2 & 0xFF` (365, no gain, matches target's andi/blez shape though); adding s32 sp60[2] / sp60[3] / sp6C[2] in various declaration orders on that revision: all 365 or worse (1049). Next step: try the saved-best 6edf revision with sp5C scalar + sp60[2] declared after sp5C, and check whether the 0x80 frame needs the saved-register set changed (target saves s0-s5 and fs0-fs2) rather than local layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693166.8394501,
+  "score_before": 361,
+  "score_after": 361,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "Best 361 at revision b6639745f3bc7e04e595 (frame 0x80 matches; sp60[2] removal is what fixed the frame). Adding a separate s32 var_s2 for the bound raised the frame back to 0x88 (365-367). Local slots: target sp5C@0x5C, sp6C@0x6C, sp74@0x74; ours at 0x74..0x80 (declaration order sp74,sp6C,sp5C gives 0x7C/0x78/0x74). Remaining: andi bound scheduling and 8-byte slot offset. Tried: decl orders (365-367), bound via temp_a1 (630), &&-forms. Next step as in next_experiment.\nRemoved sp60[2] (frame becomes 0x80 and matches) and arg1/arg2 copies (frame still 0x80)\nscore 361 (best); remaining diffs: andi $a0,$v0,0xff for the do-while bound is scheduled before move $s0,$zero (target keeps a separate andi for bound, s2 = bound) and the local stack slots sit at 0x74..0x80 while target has sp5C 0x5C, sp6C 0x6C, sp74 0x74",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784421.901153,
+  "score_before": 361,
+  "score_after": 361,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "Best stays 361 at rev cb82a50a1cdc17de74dd. Judged this session: (a) sp5C/sp6C as arrays s32 sp5C[4]/sp6C[2] -> 1104-1106 (worse); (b) `while (var_s1 != temp_a1)` -> 630; (c) moving `var_s1 = var_s0 = 0` inside the if -> 611; (d) extra `s32 bound` local is a syntax error as written (declaration mid-block). Target keeps bound in s2 (andi $a0,$v0,0xff then move $s2,$a0 before s0/s1 init), while ours uses andi into s2 after the init. Target frame 0x80 with sp5C@0x5C, sp6C@0x6C, sp74@0x74; ours 0x88. Next step: declare a separate `s32 bound` at the top of the function (not mid-block) set as `bound = temp_v0_2 & 0xFF` right after the call, and loop on `var_s1 != bound`, keeping s0/s1 init after the bound.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831121.076397,
+  "score_before": 361,
+  "score_after": 361,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used; no compile). Start from best rev cb82a50a1cdc17de74dd (score 361), not the served C (served C has an undeclared D_803265D0 compile error and omits the sp60/bound layout). Remaining: target keeps loop bound in s2 (andi $a0,$v0,0xff then move $s2,$a0 before s0/s1 init); local slots sp5C/sp6C/sp74 offsets 0x5C/0x6C/0x74 in target. Next step: compile the best once, then try declaring sp74 last so slot offsets shift, without adding an extra s32 bound local (which raised frame to 0x88).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076584.702452,
+  "score_before": 361,
+  "score_after": 361
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "Frame fixed: dropping the arg1/arg2 copies (use f32 params arg1,arg2 directly) gives frame 0x80 matching the target. Best now rev 7f4eec198c13906d6836 (score 373; saved best still 361 at cb82a50a...). Remaining diff is register allocation only: target has temp_v0 in s5, loop bound (andi of temp_v0_2) in s2, counter in s1, offset in s0; ours has temp_v0 in s4, bound in s5, counter s0, offset s1. Tried: declaration reorders (sp74/sp5C/sp6C, var_s0/var_s1, temp_v0/temp_v0_2), removing the bound variable (635), bound=temp_a1 (373), while using inline mask (635), try_local_repairs families (best 373, others worse). Next step: try making the bound a separate temp declared before temp_v0 and assigned via a second andi from temp_v0_2 after temp_v0 is consumed, or try score_permutations on the statement order of the \"bound\" line and the sp6C/temp_v0 assignments.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086153.333657,
+  "score_before": 361,
+  "score_after": 361,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session budget nearly used, no compile. Start from best rev cb82a50a1cdc17de74dd (score 361) or rev 7f4eec198c13906d6836 (373, from local repairs), not the served C, which has an undeclared D_803265D0 error. Remaining: register allocation only (target temp_v0 in s5, loop bound in s2, counter s1, offset s0). Next step: try declaring the loop bound local before the counter so it gets s2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087062.353875,
+  "score_before": 361,
+  "score_after": 361
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "Not matched. Best rev b6639745f3bc7e04e595, score 361: source keeps `f32 arg1; f32 arg2;` copies of arg1_in/arg2_in (frame 0x80, matches target). Served C (rev 6edf18...) has a D_803265D0 compile error; use the 361 source. Remaining: stack slot layout. Target has sp5C at 0x5c, sp6C at 0x6c, sp74 (f32) at 0x74; ours puts sp5C at 0x70. Tried: reordering the sp74/sp5C/sp6C declarations (363, 365; none better). Register order also differs: target does `andi $a0,$v0,0xff` then `move $s2,$a0` before the loop; ours does `move $s0,$zero` first. Next step: find a declaration that places the locals at 0x5c/0x6c/0x74 (e.g. a pad s32), then fix the loop-bound register (temp_v0_2 & 0xFF held in s2).",
+  "by": "claude-haiku-61",
+  "created_at": 1797194646.353453,
+  "score_before": 361,
+  "score_after": 361,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "Not matched. Best 361 (rev b6639745f3bc7e04e595; the served rev 6edf18... also scores 361 when pasted as-is). Remaining diff: stack layout + regalloc. Target frame 0x80 with sp5C at 0x5c, sp6C at 0x6c, sp74 at 0x74; ours puts sp5C at 0x70. Tried this session: (a) `s32 cnt = temp_v0_2 & 0xFF` separate from var_s0/var_s1 zeroing: 365, frame 0x88. (b) `if ((cnt = temp_v0_2 & 0xFF) != 0)` on the 361 declarations: 365, frame 0x88. Reordering sp74/sp5C/sp6C declarations earlier gave 363/365. Next step: start from rev b6639745f3bc7e04e595, not the cnt variants; try a pair of locals (s32 sp5C; s32 pad) to pull sp5C to 0x5c, or change the sp74 type to the variable declared after sp6C.",
+  "by": "claude-haiku-60",
+  "created_at": 1797199911.652351,
+  "score_before": 361,
+  "score_after": 361,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "Not matched. Saved best remains 361 (rev b6639745f3bc7e04e595). Stalled on stack slot layout after 178+ prior trials. This session tried, all no better: (a) cnt local `if ((cnt = temp_v0_2 & 0xFF) != 0)` -> 365 (frame 0x88); (b) declaring sp5C/sp6C/sp74 before arg1/arg2 -> 363 (sp6C at 0x78, target 0x6c). Target: frame 0x80, sp6C=0x6c, sp5C=0x5c, sp74=0x74. Next step: start from the 361 source and get frame 0x80 with sp6C at 0x6c before touching registers.\ndeclaration reorder of sp5C/sp6C/sp74; cnt local for the byte count\n365 and 363, both worse than 361",
+  "by": "claude-haiku-61",
+  "created_at": 1797347640.9421482,
+  "score_before": 361,
+  "score_after": 361,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "Still best 361 (rev b6639745f3bc7e04e595; the served 6edf18 rev is equivalent). Tried this session: hoisting `cnt = temp_v0_2 & 0xFF` above `if (temp_a1 > 0)` with a separate s32 cnt local, bound `var_s1 != cnt` -> 480 (frame 0x88 vs 0x80, s-register permutation). The residual the target shows is the masked count held in s2 and zeroing of s0 after it, which an extra local shifts the frame for. Next step: keep the 361 source, and try the count as a 'temp_v0_2 & 0xFF' compared inside the loop with `var_s1` declared before `var_s0`, rather than a new local.",
+  "by": "claude-haiku-61",
+  "created_at": 1797377535.218181,
+  "score_before": 361,
+  "score_after": 361,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "Not matched. Best now 313 (rev c248524bc38d4ca137ee), down from saved 361. Gains came from a separate masked count local (cnt = temp_v0_2 & 0xFF used as loop bound), dropping the arg1/arg2 copies (use the f32 params directly), and declaring s32 sp5C; s32 sp6C; f32 sp74 in that order. Frame is now 0x80 as in the target. Remaining diff: stack slots only. sp6C sits at 0x78 (target 0x6c), sp5C at 0x7c (target 0x5c), so the do-loop addresses and the lw of sp6C are off. Also the mask andi $a0 and s2 copy order differ.",
+  "by": "claude-haiku-61",
+  "created_at": 1797395767.3258991,
+  "score_before": 361,
+  "score_after": 313,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "Not matched; saved best 313 (rev c248524bc38d4ca137ee) stays and is the one to build on. Tried this session: (1) declaration order sp74, sp6C, sp5C -> 315; (2) computing `cnt = temp_v0_2 & 0xFF` before the `!= 0` test and using cnt for both tests -> 357 (worse; the target keeps the andi feeding s2 and the `!= 0` test on the masked value, and the extra reuse shifts all the s-register assignments). Why it stalls: every variant that fixes one stack offset moves another, so the 0x6c/0x74/0x5c spacing is not produced by local declaration order alone. Next step: derive the frame from the target by inserting one dummy 4-byte s32 local between sp6C and sp74 in the saved 313 source, then re-check the sp6C offset (target 0x6c) before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797396728.229109,
+  "score_before": 313,
+  "score_after": 313,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "Not matched. Saved best 313 (rev 920611fa0f9ca1bfab6a, same score as c248524bc38d4ca137ee) stays the starting point. Tried this session: `s32 pad[4]` first local gives 315 with frame 0x90 (target 0x80); moving a trailing `s32 pad` after var_fs0 gives 313 with no change. The only real diff is stack layout: target puts sp5C at 0x5c, sp6C at 0x6c, sp74 at 0x74; candidate puts sp6C at 0x78 and sp5C at 0x7c. Declaration order and simple padding have not moved these offsets. Next step: find a local arrangement where sp6C lands at 0x6c (e.g. make sp5C a 3-element s32 array so its offset is 0x5c and sp6C follows it), keeping the 0x80 frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797397668.478385,
+  "score_before": 313,
+  "score_after": 313,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
+ },
+ {
+  "function": "func_802AEE88",
+  "text": "Not matched; saved best stays 190 (rev ec9b1256ccbb66e33cc9). Tried this session, all worse: cnt = temp_v0_2 & 0xFF with `if (cnt != 0)` / `if (cnt > 0)` structure: 373 (frame 0x78, sp6C at 0x60); with s32 pad[2]: 375 (frame 0x88); with pad[3]: 380 (frame 0x88). Padding moves the frame but not the sp6C@0x6c / sp74@0x74 / sp5C@0x5c slots; the target's frame is 0x80. Next step: the target's sp6C sits at 0x6c, above sp5C at 0x5c, so declare sp5C before sp6C with the 0x74 f32 last and check whether an extra s32 local after var_fs0 (rather than padding before) gets the 0x80 frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797419310.618499,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
  }
 ]
