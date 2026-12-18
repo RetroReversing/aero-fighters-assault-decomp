@@ -9526,15 +9526,6 @@
   "score_after": 655
  },
  {
-  "function": "func_802CC65C",
-  "text": "Not matched. Saved best 275 (get_candidate saved_best). Structure: switch on arg0[0x1B] with 6 cases; case 5 is the hard block (reads D_80348BA2 via lhu, tests bits 0x400, 0x40, 0x200, and D_8032AA90). Target loads lhu into $v1 and reuses $v1 for andi 0x40 / sltu, then `andi $t9..0x200; sltu; sltiu $v1,$t9,1; bnez $v1` \u2014 the 0x200 test is inverted (goes to the func_80231A24 path when bit 0x200 is set). Best attempts: 740 at revision 6749a874e8433dcada05 (nested-if form with t8 local, `t8 = 0;` before the if). Register swap $v0 vs $v1 for the lhu remains. Next step: try declaring the lhu value as its own u16 local so IDO allocates it to $v1, or write the 0x200 condition as `(D_80348BA2 & 0x200) == 0` on the else branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796653246.5297432,
-  "score_before": 275,
-  "score_after": 275,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
- },
- {
   "function": "func_802DBC90",
   "text": "Best 375 (revision 1b00503ccbb34d770f93, typed-C from m2c with s32 var_a1, direct pointers for temps). Remaining: frame 0x58 vs target 0x48 (16 extra bytes); the stack slots are shifted by 4 (target spill of a0 at 0x34, ours 0x38). Removing temp_a0_4/temp_a0_5 locals (direct arg0+0x728/0x1398) did not change the score. Untested: drop temp_a0 / temp_a0_2 / temp_a0_3 pointer locals in favour of direct arg0+offset expressions for the func_802FD* and math_mtx4Identity calls, and check whether the 0x1A0 callee pointer temp_v0 needs to be a direct expression. Next step: try those removals one by one and look for the frame to drop to 0x48.",
   "by": "api-claude-haiku-5-5-20",
@@ -18573,15 +18564,6 @@
   "score_after": 233
  },
  {
-  "function": "func_802CC65C",
-  "text": "Not matched. Best saved remains 255 (historical source; get_candidate saved_best). Findings: case 5 logic decodes to success = (bits!=0) && !(bits&0x400) && (AA90==0) && !((bits&0x40) && (bits&0x200)), else func_80231A24(D_803276E0). Success path: D_8032AA80=func_8030A2A8(); arg0->0x18=0; arg0->0x88=1; sp1F=0. Target keeps the lhu value in $v0 (move $v0,$v1 after the 0x400 test) and computes t8=(v1&0x40)!=0 then v1=t8 in a delay slot, then (v0&0x200) via sltu/sltiu; my variants (local u16 bits, nested ifs, combined || form) compile to 545..1160 and never reproduce the 'move' placement. Also the case-5 switch with a non-matching block breaks the jump table data (D_80342804 mismatch) so keep 6 cases intact. Next step: try writing case 5 as a flat if-chain with `bits` loaded once and the 0x200 test as `s32 t = bits & 0x200; ... (t == 0)` so IDO keeps the value in v0 across the andi 0x40; or try_local_repairs(scratch_role_reuse, parameter_carriers) on the a7e6d101 revision (score 1040, closest structure).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696153.159977,
-  "score_before": 255,
-  "score_after": 255,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
- },
- {
   "function": "func_802DBC90",
   "text": "Best 2 (revision 79c95799b1a51a9c8bdc; 6b4cce4e10d6ca59c9fc equivalent). Only remaining difference: prologue/epilogue frame size 0x50 vs target 0x48 (addiu sp,-0x50 vs -0x48); all instruction offsets, saves (s0 at 0x20, ra at 0x24), local spill slots (0x28..0x34) and calls already match. Key C ingredients: sp34 reused for arg0+0x498 (FD calls) then arg0+0x548; sp30=arg0+0x588; sp28=arg0+0x1398; direct arg0+0x728 call args; temp_v0 for 0x1A0 pointer; var_a1 if/else 0x74/0x6E. Tried, frame unchanged at 0x50: removing sp28 (direct), removing temp_v0 (compile error), ternary for var_a1, adding pad locals (no effect), removing sp2C (no effect). Dropping sp30 (direct arg0+0x588) worsens to 17 and shifts slots. Next step: the extra 8 bytes are not local slots; try making the 5-arg call func_80317114 with a different arg typing (e.g. 5th arg as (s32) cast or call it via a 4-arg prototype with explicit stack arg) or check whether a local 8-byte struct/double is being reserved (e.g. a `f64` or unused local) that IDO drops in the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -25114,14 +25096,6 @@
   "created_at": 1796789418.0231628,
   "score_before": 233,
   "score_after": 233
- },
- {
-  "function": "func_802CC65C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile a new attempt this session: the inherited best (255 under own profile, 250 under ido-5.3 per brief) is a 34-attempt function with a 6-case jump-table switch; case 5 (lhu D_80348BA2, bit tests 0x400/0x40/0x200, D_8032AA90) is the hard block and the target keeps the lhu value in $v0 (move $v0,$v1 after the 0x400 test). Draft C is m2c-messy (temp_t8_2/var_v1/sp18 reuse is wrong for case 5: sp18 is reassigned there, which the target never does). Next step: rewrite case 5 cleanly as a single if on the logical condition with the lhu value held in a local u16 read once, then compare with try_compiler under ido-5.3 for the 250 variant.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789476.909703,
-  "score_before": 255,
-  "score_after": 255
  },
  {
   "function": "func_802C1660",
@@ -32758,15 +32732,6 @@
   "created_at": 1796815872.499224,
   "score_before": 233,
   "score_after": 233
- },
- {
-  "function": "func_802CC65C",
-  "text": "Clean rewrite (rev 9a6d7d87053e9b5fd70a) scores 740, worse than saved best 255. Decoded case 5 from asm: lhu BA2 loaded once into v1; fail if v1==0 or v1&0x400 or AA90!=0; t8=(v1&0x40)!=0; if t8==0 success; else success iff (v1&0x200)!=0 (fail = 0x40 && !0x200). Success: AA80=func_8030A2A8(); arg0->0x18=0; arg0->0x88=1; sp1F=0. Target keeps the lhu value in $v0 and copies it to $v1 (move $v0,$v1 after 0x400 test, then andi $v1,$v1,0x40 / sltu $t8,$zero,$v1 / move $v1,$t8 / andi $v1,$v0,0x200 / sltu $t9 / sltiu $v1,$t9,1). Logically equivalent && / || rewrites give identical code (740). Splitting into a separate v1 temp (score 1445) is worse; the compiler puts the value in $v1 and I could not get it into $v0 with the move. Next step: restore 9a6d7d87053e9b5fd70a and try to force the lhu temp to be read through a u16 that's copied to a second s32 (e.g. `s32 v0 = bits; s32 v1 = bits;` with bits declared as u16) to get the move $v0,$v1 pattern, then judge the case-5 structure only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815959.4577448,
-  "score_before": 255,
-  "score_after": 255,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
  },
  {
   "function": "func_802C1660",
@@ -41824,14 +41789,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78f3d4d6c623cead2bc7e78a00a5de6306fb02332abe4fb4234fc33a2a7d566c"
  },
  {
-  "function": "func_802CC65C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a new compile: the inherited best (255 own profile; 250 under ido-5.3) is a 34-attempt function, and the handoff already covers the case-5 lhu/bit-test block. Reviewed the draft: it still has undefined D_803276E0 usage in a draft variant and a `goto block_27` that needs replacing with a plain if/else. Next step: take the saved best, keep the case-5 block as a single `lhu` into a local (u16), then compare the $v0/$v1 move after the 0x400 test (try ido-5.3 via try_compiler on the saved best first).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844762.0905468,
-  "score_before": 255,
-  "score_after": 255
- },
- {
   "function": "func_802C1660",
   "text": "Not matched. Best 3236 at rev 6a121c5ed5b0c57fab68 (compiles; clean C written from the draft: sp9C[3][4] rows, s32 spCC unused placeholder declared between sp9C and f32 spD0[16]; this brought frame 0x100->0x108). Target frame is 0x110: spD0 at 0xD0, sp9C at 0x9C (rows 0x9C/0xAC/0xBC), loop end &sp9C[2][4]=0xCC. Target saves 7 s-regs (s0..s6 at 0x60..0x78), ra at 0x7C, and 6 doubles fs0..fs5 at 0x30..0x58; ours saves only s0..s5 and f24..f30 (4 doubles). Target keeps 0.0f, 5.0f, 2.0f, 600.0f, 20.0f and D_80341AE0 in fs0..fs5 across the loop, and holds the spD0 address in s6 (we use s4). Tried: a local `f32 c5 = 5.0f` (no effect). Next step: make the spD0 address live across calls in a 7th s-reg (e.g. pass a pointer local `f32 *pD0 = spD0;` and use it everywhere) and hoist the float constants 0.0f/5.0f/2.0f/600.0f/20.0f into locals declared before the first call, to force the six fs saves and the 0x110 frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -46295,15 +46252,6 @@
   "score_after": 534
  },
  {
-  "function": "func_802CC65C",
-  "text": "Not matched. Saved best stays 255 (ido-7.1). Under ido-5.3 the 250 variant still differs by the case-5 register pattern. Tried this session: (a) full clean rewrite with a single || fail-condition for case 5 (score 955); (b) nested-if case 5 with s32 t8 temp (1255, worse); (c) variant !t8 || (BA2&0x200) (no change). Target case 5 order: lhu BA2 into v1, lui a0 hoisted before branches, AA90 checked before the 0x40 test, then move v0,v1 and sltu/andi chain; the C variants all get v0 for the lhu and produce lui/lhu ordering differences. Next step: try the case-5 block with the lhu copied into a local u16 declared before the switch (e.g. u16 t = D_80348BA2; then the && chain on t) and check with try_local_repairs on the 255 revision for the register swap (v0/v1).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796856191.2762492,
-  "score_before": 255,
-  "score_after": 255,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
- },
- {
   "function": "func_802C1660",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Previous handoff says the best C is at rev 6a121c5ed5b0c57fab68 (score 3236). Known compile issues in the draft: D_80341AE0 must be declared extern f32 (the header used by the judge lacks it); var_s0 is assigned &sp9C[2] as s32* (type mismatch), and the loop end compares to &sp9C[2][4] which must be an s32* end pointer (not `!=` on a pointer to a s32 array row). Target frame is 0x110 with 7 s-regs and 6 doubles; current frame 0x108. Next step: fix the three compile errors above on rev 6a121c5ed5b0c57fab68, compile once, then fix the frame size first (add the missing 8 bytes of saved doubles/locals) before tuning register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -49845,14 +49793,6 @@
   "score_before": 534,
   "score_after": 534,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78f3d4d6c623cead2bc7e78a00a5de6306fb02332abe4fb4234fc33a2a7d566c"
- },
- {
-  "function": "func_802CC65C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: read the saved best and handoff only, no compile. Saved best 255 under ido-7.1 (250 under ido-5.3, not exact). Residual per the Deep Permuter handoff: `bnez $t6,0x22c` vs ours `0x224` and an extra `move $v0,$v1` in the case-5 block. The case-5 block (lhu BA2 into v1, lui a0 hoisted above the branches, AA90 checked before the bit test) is the unresolved part; the m2c-style draft also has undefined D_803276E0 use in a variant and a `goto block_27` that must become plain if/else before compiling. Next step: keep the saved 255 draft, replace the goto with a flag-free else branch, and try reordering only the `D_80348BA2 & 0x40` / `& 0x200` test so the `move $v0,$v1` disappears.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871291.2589598,
-  "score_before": 255,
-  "score_after": 255
  },
  {
   "function": "func_802C1660",
@@ -57478,15 +57418,6 @@
   "score_after": 2638
  },
  {
-  "function": "func_802CC65C",
-  "text": "Not matched. Saved best 255 (ido-7.1, m2c-style with temp_t8_2/var_v1 in case 5) stays. Tried clean rewrite without M2C macros (score 1435): the case-5 condition as a single && chain with (BA2&0x40)==0 || (BA2&0x200)==0 loses the target's boolean materialization (target has move $v0,$v1; andi $v1,$v1,0x40; sltu $t8,$zero,$v1 twice, sltiu $v1,$t9,1) and the case-5 branch order differs (lhu BA2 into v1, branches to 0x22c). Also note: M2C_FIELD macro must be defined in the source or compile fails; use *(u8 *)((s8 *)arg0 + off) instead. Next step: write case 5 with explicit s32 temps mirroring the target: t = BA2 & 0x40; u = (t != 0); then compare u and (BA2&0x200) with sltu-style booleans, keeping the 255 structure for other cases.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797010439.809268,
-  "score_before": 255,
-  "score_after": 255,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
- },
- {
   "function": "func_802C1660",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session budget nearly used, so releasing cleanly. Saved best draft (rev 6a121c5ed5b0c57fab68, score 3236) has compile errors in the judge header: D_80341AE0 undefined (declare extern f32 in the shared header), var_s0 = &sp9C[2] typed s32* vs sp9C being s32[3][4] (incompatible pointer warning), and the loop end compares var_s0 against &spCC (should compare against &sp9C[2][4] with the same element type). Next step: fix those three declarations first, compile once, then judge the 640-byte body structure (stack layout of sp9C/spCC/spD0 and the do-while loop).",
   "by": "api-claude-haiku-5-5-20",
@@ -60825,14 +60756,6 @@
   "score_after": 2638
  },
  {
-  "function": "func_802CC65C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Saved best is 255 under ido-7.1 (250 under ido-5.3, not exact). Residual: target 'bnez $t6,0x22c' vs ours 0x224, plus an extra 'move $v0,$v1' in the case-5 block. Earlier notes say the clean && rewrite of case 5 (score 1435) loses the target's double boolean materialization (andi/sltu twice, sltiu v1,t9,1). Next step: keep the saved best's case-5 block, and try splitting the case-5 test into nested ifs so the 'D_8032AA90 == 0' test is evaluated after the 0x40 boolean is stored into a temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025975.065467,
-  "score_before": 255,
-  "score_after": 255
- },
- {
   "function": "func_802C1660",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Saved best rev 6a121c5ed5b0c57fab68 (score 3236) has judge errors to fix first: D_80341AE0 is undeclared in the judge header (declare extern f32 there with edit_context), 'var_s0 = &spBC' is an incompatible pointer assignment (sp9C[2] is s32*, so use var_s0 = sp9C[2]), and the loop condition 'var_s0 != &spCC' is invalid (use != &sp9C[2][4] or a s32 index). Next step: fix those three, compile once, then compare the loop/stack layout against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -61594,14 +61517,6 @@
   "created_at": 1797028681.2513971,
   "score_before": 2638,
   "score_after": 2638
- },
- {
-  "function": "func_802CC65C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Saved best 255 under ido-7.1 (250 under ido-5.3, not exact). Residual: target 'bnez $t6,0x22c' vs ours 0x224, plus an extra 'move $v0,$v1' in the case-5 block. The && rewrite of case 5 (score 1435) loses the target's double boolean materialization. Next step: from the saved best, keep the m2c temp_t8_2/var_v1 structure in case 5 and try writing sp18 reassignment as a separate statement so the 'move $v0,$v1' is dropped, judging each with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028698.144712,
-  "score_before": 255,
-  "score_after": 255
  },
  {
   "function": "func_802C1660",
@@ -69570,14 +69485,6 @@
   "created_at": 1797078319.773839,
   "score_before": 534,
   "score_after": 534
- },
- {
-  "function": "func_802CC65C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session context budget is nearly used. Saved best rev 76ae4ba6e287325eb91c-era best scores 255 under ido-7.1 (250 under ido-5.3, not exact). Residual: target `bnez $t6,0x22c` vs ours 0x224, plus an extra `move $v0,$v1` in the case-5 block. The && rewrite of case 5 (score 1435) loses the target's double boolean materialization. Next step: from the saved best, keep the case-5 structure and try moving the `sp18 = ...` assignment out of the inner if so the bnez target shifts to 0x22c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078328.015292,
-  "score_before": 255,
-  "score_after": 255
  },
  {
   "function": "func_802DA744",
@@ -103414,5 +103321,133 @@
   "score_before": 190,
   "score_after": 190,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "Not matched. Saved best 275 (get_candidate saved_best). Structure: switch on arg0[0x1B] with 6 cases; case 5 is the hard block (reads D_80348BA2 via lhu, tests bits 0x400, 0x40, 0x200, and D_8032AA90). Target loads lhu into $v1 and reuses $v1 for andi 0x40 / sltu, then `andi $t9..0x200; sltu; sltiu $v1,$t9,1; bnez $v1` \u2014 the 0x200 test is inverted (goes to the func_80231A24 path when bit 0x200 is set). Best attempts: 740 at revision 6749a874e8433dcada05 (nested-if form with t8 local, `t8 = 0;` before the if). Register swap $v0 vs $v1 for the lhu remains. Next step: try declaring the lhu value as its own u16 local so IDO allocates it to $v1, or write the 0x200 condition as `(D_80348BA2 & 0x200) == 0` on the else branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796653246.5297432,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "Not matched. Best saved remains 255 (historical source; get_candidate saved_best). Findings: case 5 logic decodes to success = (bits!=0) && !(bits&0x400) && (AA90==0) && !((bits&0x40) && (bits&0x200)), else func_80231A24(D_803276E0). Success path: D_8032AA80=func_8030A2A8(); arg0->0x18=0; arg0->0x88=1; sp1F=0. Target keeps the lhu value in $v0 (move $v0,$v1 after the 0x400 test) and computes t8=(v1&0x40)!=0 then v1=t8 in a delay slot, then (v0&0x200) via sltu/sltiu; my variants (local u16 bits, nested ifs, combined || form) compile to 545..1160 and never reproduce the 'move' placement. Also the case-5 switch with a non-matching block breaks the jump table data (D_80342804 mismatch) so keep 6 cases intact. Next step: try writing case 5 as a flat if-chain with `bits` loaded once and the 0x200 test as `s32 t = bits & 0x200; ... (t == 0)` so IDO keeps the value in v0 across the andi 0x40; or try_local_repairs(scratch_role_reuse, parameter_carriers) on the a7e6d101 revision (score 1040, closest structure).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696153.159977,
+  "score_before": 255,
+  "score_after": 255,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile a new attempt this session: the inherited best (255 under own profile, 250 under ido-5.3 per brief) is a 34-attempt function with a 6-case jump-table switch; case 5 (lhu D_80348BA2, bit tests 0x400/0x40/0x200, D_8032AA90) is the hard block and the target keeps the lhu value in $v0 (move $v0,$v1 after the 0x400 test). Draft C is m2c-messy (temp_t8_2/var_v1/sp18 reuse is wrong for case 5: sp18 is reassigned there, which the target never does). Next step: rewrite case 5 cleanly as a single if on the logical condition with the lhu value held in a local u16 read once, then compare with try_compiler under ido-5.3 for the 250 variant.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789476.909703,
+  "score_before": 255,
+  "score_after": 255
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "Clean rewrite (rev 9a6d7d87053e9b5fd70a) scores 740, worse than saved best 255. Decoded case 5 from asm: lhu BA2 loaded once into v1; fail if v1==0 or v1&0x400 or AA90!=0; t8=(v1&0x40)!=0; if t8==0 success; else success iff (v1&0x200)!=0 (fail = 0x40 && !0x200). Success: AA80=func_8030A2A8(); arg0->0x18=0; arg0->0x88=1; sp1F=0. Target keeps the lhu value in $v0 and copies it to $v1 (move $v0,$v1 after 0x400 test, then andi $v1,$v1,0x40 / sltu $t8,$zero,$v1 / move $v1,$t8 / andi $v1,$v0,0x200 / sltu $t9 / sltiu $v1,$t9,1). Logically equivalent && / || rewrites give identical code (740). Splitting into a separate v1 temp (score 1445) is worse; the compiler puts the value in $v1 and I could not get it into $v0 with the move. Next step: restore 9a6d7d87053e9b5fd70a and try to force the lhu temp to be read through a u16 that's copied to a second s32 (e.g. `s32 v0 = bits; s32 v1 = bits;` with bits declared as u16) to get the move $v0,$v1 pattern, then judge the case-5 structure only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815959.4577448,
+  "score_before": 255,
+  "score_after": 255,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a new compile: the inherited best (255 own profile; 250 under ido-5.3) is a 34-attempt function, and the handoff already covers the case-5 lhu/bit-test block. Reviewed the draft: it still has undefined D_803276E0 usage in a draft variant and a `goto block_27` that needs replacing with a plain if/else. Next step: take the saved best, keep the case-5 block as a single `lhu` into a local (u16), then compare the $v0/$v1 move after the 0x400 test (try ido-5.3 via try_compiler on the saved best first).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844762.0905468,
+  "score_before": 255,
+  "score_after": 255
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "Not matched. Saved best stays 255 (ido-7.1). Under ido-5.3 the 250 variant still differs by the case-5 register pattern. Tried this session: (a) full clean rewrite with a single || fail-condition for case 5 (score 955); (b) nested-if case 5 with s32 t8 temp (1255, worse); (c) variant !t8 || (BA2&0x200) (no change). Target case 5 order: lhu BA2 into v1, lui a0 hoisted before branches, AA90 checked before the 0x40 test, then move v0,v1 and sltu/andi chain; the C variants all get v0 for the lhu and produce lui/lhu ordering differences. Next step: try the case-5 block with the lhu copied into a local u16 declared before the switch (e.g. u16 t = D_80348BA2; then the && chain on t) and check with try_local_repairs on the 255 revision for the register swap (v0/v1).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796856191.2762492,
+  "score_before": 255,
+  "score_after": 255,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: read the saved best and handoff only, no compile. Saved best 255 under ido-7.1 (250 under ido-5.3, not exact). Residual per the Deep Permuter handoff: `bnez $t6,0x22c` vs ours `0x224` and an extra `move $v0,$v1` in the case-5 block. The case-5 block (lhu BA2 into v1, lui a0 hoisted above the branches, AA90 checked before the bit test) is the unresolved part; the m2c-style draft also has undefined D_803276E0 use in a variant and a `goto block_27` that must become plain if/else before compiling. Next step: keep the saved 255 draft, replace the goto with a flag-free else branch, and try reordering only the `D_80348BA2 & 0x40` / `& 0x200` test so the `move $v0,$v1` disappears.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871291.2589598,
+  "score_before": 255,
+  "score_after": 255
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "Not matched. Saved best 255 (ido-7.1, m2c-style with temp_t8_2/var_v1 in case 5) stays. Tried clean rewrite without M2C macros (score 1435): the case-5 condition as a single && chain with (BA2&0x40)==0 || (BA2&0x200)==0 loses the target's boolean materialization (target has move $v0,$v1; andi $v1,$v1,0x40; sltu $t8,$zero,$v1 twice, sltiu $v1,$t9,1) and the case-5 branch order differs (lhu BA2 into v1, branches to 0x22c). Also note: M2C_FIELD macro must be defined in the source or compile fails; use *(u8 *)((s8 *)arg0 + off) instead. Next step: write case 5 with explicit s32 temps mirroring the target: t = BA2 & 0x40; u = (t != 0); then compare u and (BA2&0x200) with sltu-style booleans, keeping the 255 structure for other cases.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797010439.809268,
+  "score_before": 255,
+  "score_after": 255,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Saved best is 255 under ido-7.1 (250 under ido-5.3, not exact). Residual: target 'bnez $t6,0x22c' vs ours 0x224, plus an extra 'move $v0,$v1' in the case-5 block. Earlier notes say the clean && rewrite of case 5 (score 1435) loses the target's double boolean materialization (andi/sltu twice, sltiu v1,t9,1). Next step: keep the saved best's case-5 block, and try splitting the case-5 test into nested ifs so the 'D_8032AA90 == 0' test is evaluated after the 0x40 boolean is stored into a temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025975.065467,
+  "score_before": 255,
+  "score_after": 255
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Saved best 255 under ido-7.1 (250 under ido-5.3, not exact). Residual: target 'bnez $t6,0x22c' vs ours 0x224, plus an extra 'move $v0,$v1' in the case-5 block. The && rewrite of case 5 (score 1435) loses the target's double boolean materialization. Next step: from the saved best, keep the m2c temp_t8_2/var_v1 structure in case 5 and try writing sp18 reassignment as a separate statement so the 'move $v0,$v1' is dropped, judging each with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028698.144712,
+  "score_before": 255,
+  "score_after": 255
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session context budget is nearly used. Saved best rev 76ae4ba6e287325eb91c-era best scores 255 under ido-7.1 (250 under ido-5.3, not exact). Residual: target `bnez $t6,0x22c` vs ours 0x224, plus an extra `move $v0,$v1` in the case-5 block. The && rewrite of case 5 (score 1435) loses the target's double boolean materialization. Next step: from the saved best, keep the case-5 structure and try moving the `sp18 = ...` assignment out of the inner if so the bnez target shifts to 0x22c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078328.015292,
+  "score_before": 255,
+  "score_after": 255
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "Releasing: after one compile the best I could reach this session is the saved 195 source; my flattened rewrite scored 600 and is worse. The case-5 `var_v1`/`temp_t8_2` register flow and the shared func_80231A24 tail need a structural change I did not get to at this effort level. Next step: start from the saved 195 source (revision caa16f65258e58378081), not my rewrite. Restructure only the case-5 var_v1 path to match `sltu $t8,$zero,$v1` / `move $v1,$t8`, then hoist the shared `func_80231A24(D_803276E0)` tail.",
+  "by": "claude-haiku-61",
+  "created_at": 1797278848.719699,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "Releasing early with reason: every local branch-orientation probe (3 variants: 415, 795, 635) is worse than the saved 195 baseline, so the remaining diff needs a structural rewrite of case 5 rather than another local tweak. Saved best rev 7d9ccfffd9294fc2192c (195) is the starting point. Target hoists `lui $a0,%hi(D_803276E0)` before the case-5 branches (row 111); ours materializes it in the block_27 tail. Next step: restructure case 5 so the func_80231A24(D_803276E0) call is one shared tail reached by a forward branch, keeping `sp18 = (D_80348BA2 & 0x200) != 0; var_v1 = sp18 == 0;` in that order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797360408.22985,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No change this claim. Saved best 195 (rev caa16f65258e58378081) rechecked at 195. Local repairs (3 variants: 415, 795, 635) all worse. Remaining diff: target hoists lui $a0,%hi(D_803276E0) before the case-5 branches; ours materializes it in the block_27 tail. Needs a structural rewrite of case 5 (var_v1/temp_t8_2 register flow, shared func_80231A24 tail).",
+  "by": "claude-haiku-61",
+  "created_at": 1797385366.513983,
+  "score_before": 195,
+  "score_after": 195
+ },
+ {
+  "function": "func_802CC65C",
+  "text": "Stopping with reason: after the flattening attempt (rev 4d16c176451100353dc1, score 895) the candidate is no longer the saved best. Saved best is 195 at rev caa16f65258e58378081; recheck 312957b6ab098154f239 also 195. To continue, restore the saved best with get_candidate(base=\"saved_best\") before any patch. Untested next step: from the 195 base, split only the && chain so temp_t8_2 is assigned in its own statement before the if (the 'temp_t8_2 = ...' form currently makes sltu target $t8 in the target but $v1 in ours), keeping the goto block_27 form that hoists lui $a0,%hi(D_803276E0). Local branch-orientation repairs (415, 795, 635) and the flattened case 5 (895) were all worse.",
+  "by": "claude-haiku-61",
+  "created_at": 1797401754.882169,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
  }
 ]
