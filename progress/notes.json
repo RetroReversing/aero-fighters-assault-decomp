@@ -6562,15 +6562,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e75e7d7a82fd988830e566d11d695c633e2951f5cb12afbf968a1852562f12"
  },
  {
-  "function": "func_80233CE8",
-  "text": "Not matched. Good structure found (score 315, revision dbffa4a658ddeba81402): i=0; if ((s32)D_80280BEC > 0) { p = D_80283950 (extern u8 *); do { if (p[1]==0) { p[1]=1; return i; } i++; p += 0x64; } while (i < (s32)D_80280BEC); } func_80231C58(i, D_80255214, &D_80280BEC); return -1. Only remaining diff: the target loads D_80280BEC with lui $v0 + lhu %lo(...)($v0) (no addiu), and rematerializes &D_80280BEC (lui a2 / addiu a2) only for the final call; mine CSEs the address into one lui/addiu pair and uses lhu ($a2). Tried: a local n = D_80280BEC for the loop bound (score 4485: IDO unrolls the loop, bad). Next step: find an expression for the loop bound that keeps the loop unchanged but makes the lhu use the %lo form, e.g. keep the compare as (s32)D_80280BEC in the loop and pass the call address via a form IDO does not CSE, or check the 0x64 stride and p[1] access order against the target's bnez delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796612273.900077,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
- },
- {
   "function": "func_80208650",
   "text": "Not matched. Right control flow found (revision 32d41ee5e0bb3afb8f4a, score 500): w=*arg1; t=(w&0xFF000000)>>24; if (t!=0xB8) do { a3=arg1[1]; arg1+=2; if (t==4) { v=arg0&0x7FFFFFFF; if (v>=a3 && v < a3+(w&0xFFFF)) return 1; } w=*arg1; t=...; } while (t!=0xB8); return 0. Target keeps the pointer in a1 itself (arg1 += 2, no copy) and the word in v1 (lw v1,(a1)); mine uses v0 for the word and a3 for the 0xB8 constant. Remaining diff is register allocation only (lui t0 mask, t1=0xB8, t2=4, t3=0x7FFFFFFF in target; lw a3,4(a1) for the field). Tried: pointer copy p=arg1 (590, extra move and reg swaps); the current form (500). Next step: try the mask/constant declaration order (declare the 0xB8 and 4 constants as locals before the mask), or try_local_repairs on revision 32d41ee5e0bb3afb8f4a; note the saved best (485) uses a different, wrong-structured form.",
   "by": "api-claude-haiku-5-5-20",
@@ -15996,14 +15987,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:15289a37697d2da1e211911554847a5ae23e34fb4817d3552a841dbedb5a3a0e"
  },
  {
-  "function": "func_80233CE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. No compile on this claim. Best saved structure (score 315, revision dbffa4a658ddeba81402): i=0; if ((s32)D_80280BEC > 0) { p = D_80283950; do { if (p[1]==0) { p[1]=1; return i; } i++; p += 0x64; } while (i < (s32)D_80280BEC); } func_80231C58(i, D_80255214, &D_80280BEC); return -1. Remaining diff: target loads D_80280BEC with lui $v0 + lhu %lo($v0) with no addiu, and rematerializes the &D_80280BEC address for the final call. Next step: write the final call's pointer argument as &D_80280BEC directly after the loop (not a cached local) and compare the lhu base register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796688122.1652632,
-  "score_before": 215,
-  "score_after": 215
- },
- {
   "function": "func_80208650",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. No compile on this claim. Best saved structure (score 500, revision 32d41ee5e0bb3afb8f4a): w=*arg1; t=(w&0xFF000000)>>24; if (t!=0xB8) do { a3=arg1[1]; arg1+=2; if (t==4) { v=arg0&0x7FFFFFFF; if (v>=a3 && v<a3+(w&0xFFFF)) return 1; } w=*arg1; t=(w>>24); } while (t!=0xB8); return 0. Remaining diff: target keeps the pointer in $a1 (arg1 += 2 in place) and the word in $v1; ours copies to v0 and a3. Next step: declare the pointer as the parameter itself (no char *var_a1 copy) and the word as s32 v1, so the lw lands in v1 and the loop-carried pointer stays in a1.",
   "by": "api-claude-haiku-5-5-20",
@@ -18920,15 +18903,6 @@
   "score_before": 680,
   "score_after": 680,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:15289a37697d2da1e211911554847a5ae23e34fb4817d3552a841dbedb5a3a0e"
- },
- {
-  "function": "func_80233CE8",
-  "text": "Not matched. Best now 315 at revision c7a0d9eb23b0e80ad070 (structure: i=0; if ((s32)D_80280BEC>0){p=D_80283950; do{ if(p[1]==0){p[1]=1; return i;} i++; p+=0x64;} while(i<(s32)D_80280BEC);} func_80231C58(i, D_80255214, &D_80280BEC); return -1;). Only diff: target does lui $v0 + lhu %lo(D_80280BEC)($v0) for the loop-bound load and rematerializes &D_80280BEC later as a separate lui/addiu pair before the call; ours computes the address once into $a2 and loads via ($a2). Tried, no change: `i=0` placed inside the if, `(u16*)&D_80280BEC` cast in call, split i declaration. Next step: make the call's address a separate expression that the compiler cannot CSE with the loop (e.g. pass &D_80280BEC only after the loop via a helper temp), untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697531.723438,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
  },
  {
   "function": "func_80208650",
@@ -22460,14 +22434,6 @@
   "score_before": 680,
   "score_after": 5,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:15289a37697d2da1e211911554847a5ae23e34fb4817d3552a841dbedb5a3a0e"
- },
- {
-  "function": "func_80233CE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context nearly used. Saved best 315 (revision c7a0d9eb23b0e80ad070). Next step: the only diff is the loop-bound load: target does lui $v0 + lhu %lo(D_80280BEC)($v0) and rematerializes &D_80280BEC as a separate lui/addiu pair before the func_80231C58 call; try declaring a local u16 bound loaded once and a separate &D_80280BEC for the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796779479.3606799,
-  "score_before": 215,
-  "score_after": 215
  },
  {
   "function": "func_80208650",
@@ -29103,14 +29069,6 @@
   "score_after": 25
  },
  {
-  "function": "func_80233CE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 315 (rev c7a0d9eb23b0e80ad070) is the best shape. Remaining diff per prior notes: target loads the loop bound with lui $v0 + lhu %lo(D_80280BEC)($v0) and rematerializes &D_80280BEC as a separate lui/addiu pair before the func_80231C58 call. Next step: compile a version with a local u16 bound loaded once for the loop and &D_80280BEC taken fresh at the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805302.8485818,
-  "score_before": 215,
-  "score_after": 215
- },
- {
   "function": "func_80221B2C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (context budget nearly used). Saved best 290 (rev 481ba45ad998f55adebe) stands; mismatch is frame-only (ours 0xD8, target 0xC8). Next step: try a struct-copy into a single Blk local whose address is passed to func_802208B4 via a0-a3 reloads, with no separate 16-byte outgoing area; check that the 0x40-byte copy goes to sp+0 as in the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -29283,15 +29241,6 @@
   "created_at": 1796806178.662668,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "func_80233CE8",
-  "text": "Best this session: 615 (78%) at rev 1e34e333ffe185409766 (u16 local n = D_80280BEC; loop with goto loop_2 and `if (var_a0 >= (s32)n) goto done;` then func_80231C58(var_a0, D_80255214, &D_80280BEC); return -1). Remaining diff: target does lui $v0 + lhu %lo(D_80280BEC)($v0) for the bound and uses slt+bnez for the loop back-edge; our build CSEs &D_80280BEC into a2 at function top (lui a2/addiu a2 before lhu). Tried, all 615 or worse: (&) cast on call arg; s32 n; compare with D_80280BEC directly; reordered var_a0 increment; do-while form (unrolls with andi/beqz, 4590); local-repair families (narrow_widening, u16_local_widen_u32, label_assignment_sink, hold_global_addr_across_calls) no gain; goto_exit_tail_copy worse (1325). Next step: keep the global address out of the top block, e.g. load the bound through a separate pointer read or move the n load after the loop-entry test so IDO does not hoist the lui/addiu pair.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806300.644647,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
  },
  {
   "function": "func_80221B2C",
@@ -35682,15 +35631,6 @@
   "created_at": 1796828041.525045,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "func_80233CE8",
-  "text": "Best 315 at rev 6e88ac385f7cdeab2240: i=0; if ((s32)D_80280BEC>0){p=D_80283950; loop: if(p[1]==0){p[1]=1;return i;} i++; p+=0x64; if(i<(s32)D_80280BEC) goto loop;} func_80231C58(i,D_80255214,&D_80280BEC); return -1. Whole body matches except the first two insns: target is lui v0 + lhu %lo(D_80280BEC)(v0); ours computes &D_80280BEC into a2 (lui/addiu) first and loads through (a2), because IDO CSEs the address used at the call. Tried without gain: u16 local n, (u16*)&D_80280BEC casts, *(u16*)&D_80280BEC, pointer local at call, n!=0 test, s16 n, volatile n, and try_local_repairs (hold_global_addr_across_calls etc.). Next step: find a source form where the lhu uses the symbol directly (e.g. load the bound after the address is taken, or a separate helper) and the address is rematerialised at the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828169.45222,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
  },
  {
   "function": "func_80208650",
@@ -54794,14 +54734,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4519ce4b291f8a7c1dbc6e32b13cfef150dbf2220217331e5436fb4e1c94ad4c"
  },
  {
-  "function": "func_80233CE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping on budget). Saved best 315 at rev 6e88ac385f7cdeab2240 stands. Residual per prior notes: target loads the bound as lui $v0 + lhu %lo(D_80280BEC)($v0) and uses slt+bnez for the back-edge, while ours CSEs &D_80280BEC into a2 at function top. Next step: from the saved best, read the bound inside the loop condition (not as a hoisted local) so the lhu is emitted from the same base register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796993886.055323,
-  "score_before": 215,
-  "score_after": 215
- },
- {
   "function": "func_8021E104",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping on budget). Saved best 335 at rev 961be5843c912b7ec872 stands. Next step: the target reads D_80280BF6 via lui $v0 + lhu %lo directly and rematerialises &D_80280BF6 only at the call site; try a form where the address is not CSE'd with the load (e.g. read the count through a separate expression at the bound check).",
   "by": "api-claude-haiku-5-5-20",
@@ -55244,14 +55176,6 @@
   "score_after": 400
  },
  {
-  "function": "func_80233CE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopping on context budget. Saved best 315 (rev 6e88ac385f7cdeab2240) stands. Next step: from that C, make the bound load a direct lhu D_80280BEC in the loop condition (lui v0 + lhu %lo) so IDO does not CSE &D_80280BEC into a2 at function entry.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796998227.743288,
-  "score_before": 215,
-  "score_after": 215
- },
- {
   "function": "func_8021E104",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopping on context budget. Saved best 335 (rev 961be5843c912b7ec872) stands. Next step: read the count D_80280BF6 through its own lhu %lo(v0) load in the loop condition, so IDO does not CSE the address with the load (as in the func_80233CE8 handoff).",
   "by": "api-claude-haiku-5-5-20",
@@ -55415,15 +55339,6 @@
   "score_before": 472,
   "score_after": 467,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa44924f3714543c09ffe56c783c9554f4044a6d277a75d07687655745191c4"
- },
- {
-  "function": "func_80233CE8",
-  "text": "Best 315 (rev 492cbe6a10135a044f5f): do-while over p with i counter, `if ((s32)gSprtCount > 0)`, p[1]==0 check, return i; then func_80231C58(i, D_80255214, &gSprtCount); return -1. Target loads gSprtCount once into v0 via lui/lhu %lo, uses v0 as loop bound (slt a0,v0), and only later does lui/addiu for &gSprtCount. Ours CSEs the address into a2 at entry (lui a2 + addiu + lhu (a2)). Tried: hoisting n = gSprtCount into a local (4485, unrolled/mangled loop); the 315 version remains best. Next step: find a way to make the bound load use %lo directly (e.g. read gSprtCount in the loop condition only, or declare the call's address after the loop) so the &gSprtCount lui/addiu is not CSE'd to the top.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797001011.0780458,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
  },
  {
   "function": "func_8021E104",
@@ -55712,15 +55627,6 @@
   "score_before": 467,
   "score_after": 467,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa44924f3714543c09ffe56c783c9554f4044a6d277a75d07687655745191c4"
- },
- {
-  "function": "func_80233CE8",
-  "text": "Best this session: 315 (rev e16ccdccd55e1438dfb5): `s32 i=0; u8 *p; if ((s32)gSprtCount>0){ p=gSpritePool; do { if(p[1]==0){p[1]=1; return i;} i++; p+=0x64; } while(i<(s32)gSprtCount);} func_80231C58(i, sSprtNsprtsLabel, &gSprtCount); return -1;`. Only remaining diff: IDO CSEs &gSprtCount into a2 at entry (lui a2/addiu a2 then lhu (a2)) instead of target's direct lui v0 + lhu %lo(gSprtCount)(v0), with the address lui/addiu moved after the loop. Tried, all 315 or worse: local n=gSprtCount copy (compile error variant aside, 4485 when loop unrolled), (u16*)&gSprtCount cast at call, counter_companion/relational mirror/increment splits/do_while pre-increment/inline gSpritePool+i*0x64 (all 315). Next step: find a source form where the load of gSprtCount is not paired with the call's address (e.g. a separate non-CSE-able expression for the bound such as a u16 read through a pointer computed from gSpritePool-relative offset), or accept 315.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797004466.8632681,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
  },
  {
   "function": "func_8021E104",
@@ -60674,15 +60580,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6fdcce0760d4f5adaac87518d3b3edf9c9b41f411a40e116f1a20710153710cd"
  },
  {
-  "function": "func_80233CE8",
-  "text": "Rechecked the handoff C (rev 51232c712cc53d3fd3af, score 315): only diff is the address CSE at entry: ours emits lui a2,%hi(gSprtCount); addiu a2,a2,%lo; lhu v0,(a2), target emits lui v0,%hi; lhu v0,%lo(gSprtCount)(v0) and later reuses v0 as loop bound. Tried (all equal or worse): passing `(u16 *)((s8 *)&gSprtCount)` to the call (315), `(s32)gSprtCount != 0` (515), an extra `i = i;` (315), a local `u16 *cnt = &gSprtCount;` (315). Note the saved_best view shows another revision (a5b75934, m2c draft) with a different score; use rev 51232c712cc53d3fd3af. Next step: avoid the shared &gSprtCount expression entirely: make the call's address come from a separate extern declaration (e.g. `extern u16 gSprtCountAddr_unused;` is not allowed), or move the `&gSprtCount` call after an intervening call so IDO can't CSE the addiu into the entry lhu.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797029078.269363,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
- },
- {
   "function": "func_8021E104",
   "text": "Not matched. Saved best 335 is rev 2a90a952af96e29a68bf (goto-loop form; use get_candidate base=saved_best, not the m2c draft shown here). This session: a clean do-while with a separate byte offset `off` and gRecordPool24[off]=1 scored 1120 (worse): the extra pointer copies make IDO load gRecordPool24 into a3 and keep the address CSE'd (lui a3 + addiu a3 + lw (a3)), and it drops the target's `lw %lo(gRecordPool24)` direct form. Same entry CSE issue as func_80233CE8 (lui a2,%hi(gSeqObjCapacity)+addiu vs target lui v0 + lhu %lo). Next step: from the saved 335 goto form, keep the bound read as a direct `(s32)gSeqObjCapacity` in the loop condition and load gRecordPool24 directly inside the branch (`lw %lo(gRecordPool24)`) rather than through a copied pointer.",
   "by": "api-claude-haiku-5-5-20",
@@ -62718,14 +62615,6 @@
   "score_after": 290
  },
  {
-  "function": "func_80233CE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached); no compile on this claim. Saved best 315 (rev e16ccdccd55e1438dfb5) stands; the only known diff is IDO CSEing &gSprtCount into a2 at entry instead of the target's lui v0 / lhu %lo(gSprtCount)(v0) with v0 reused as the loop bound. Next step: from the saved best, try reading gSprtCount into a local u16 once at entry and using that local for both the test and the loop bound.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034908.8577,
-  "score_before": 215,
-  "score_after": 215
- },
- {
   "function": "func_8021E104",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached); no compile on this claim. Saved best 335 (rev 2a90a952af96e29a68bf, goto-loop form; use get_candidate base=saved_best, not the m2c draft). Next step: from the saved 335 C, make the loop bound read gSeqObjCapacity directly in the loop condition so IDO does not CSE the address into a2 at entry; keep the goto-loop form (do-while variant scored 1325).",
   "by": "api-claude-haiku-5-5-20",
@@ -63033,15 +62922,6 @@
   "created_at": 1797035844.47299,
   "score_before": 290,
   "score_after": 290
- },
- {
-  "function": "func_80233CE8",
-  "text": "Best this session: rev 49c931adc6e4e96c7bb9 score 315 (clean goto-loop with `i = 0; if (gSprtCount > 0) { p = gSpritePool; loop: if (p[1]==0) {p[1]=1; return i;} i++; p += 0x64; if (i < gSprtCount) goto loop; } func_80231C58(i, sSprtNsprtsLabel, &gSprtCount); return -1;`). Only diff: IDO hoists &gSprtCount to entry (lui a2 / addiu a2 / lhu v0,(a2)) and reuses it for the final call, while target does lui v0 / lhu v0,%lo(v0) at entry and recomputes lui a2/addiu a2 before the call. Tried, all 315 (no change): (u16*)((s8*)&gSprtCount+0), &gSprtCount+0, (void*)&gSprtCount, (s32) casts on both comparisons, reordering i/p decls. Rewriting as do-while with n=gSprtCount local gave 4485 (unrolled-looking/extra address). Next step: try forcing a fresh address for the call, e.g. load gSprtCount through a separate u16 pointer local, or move the call into a separate static helper-free branch so the lui/addiu for a2 is in a different basic block than the entry load.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035996.7287638,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
  },
  {
   "function": "func_8021E104",
@@ -66867,15 +66747,6 @@
   "created_at": 1797075003.013632,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "func_80233CE8",
-  "text": "Saved best 215/315 (not reverified here) stands; my attempt went to 615. Using a local n = gSprtCount for the bound gives the target's lhu into v0 and blez v0, but IDO then hoists &gSprtCount (lui a2 / addiu a2 / lhu (a2)) to entry, and the loop back-edge comes out as bne rather than the target's slt+bnez (tried `var_a0 < n` and `n > var_a0`: same). Next step: keep the saved 315 shape (its loop already matches) and only change how the final call's &gSprtCount is formed (e.g. pass (u16 *)((s8 *)&gSprtCount) or a separate extern pointer) so IDO does not CSE the lui a2 to entry; the target loads lui v0 and lhu %lo(gSprtCount)(v0) at entry.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075216.9219892,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
  },
  {
   "function": "func_80208650",
@@ -103886,5 +103757,179 @@
   "score_before": 213,
   "score_after": 213,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae1a97ee49e570d6fecf405d716520c6b7d9bd9d69f4b9867f73a962e867f419"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "Not matched. Good structure found (score 315, revision dbffa4a658ddeba81402): i=0; if ((s32)D_80280BEC > 0) { p = D_80283950 (extern u8 *); do { if (p[1]==0) { p[1]=1; return i; } i++; p += 0x64; } while (i < (s32)D_80280BEC); } func_80231C58(i, D_80255214, &D_80280BEC); return -1. Only remaining diff: the target loads D_80280BEC with lui $v0 + lhu %lo(...)($v0) (no addiu), and rematerializes &D_80280BEC (lui a2 / addiu a2) only for the final call; mine CSEs the address into one lui/addiu pair and uses lhu ($a2). Tried: a local n = D_80280BEC for the loop bound (score 4485: IDO unrolls the loop, bad). Next step: find an expression for the loop bound that keeps the loop unchanged but makes the lhu use the %lo form, e.g. keep the compare as (s32)D_80280BEC in the loop and pass the call address via a form IDO does not CSE, or check the 0x64 stride and p[1] access order against the target's bnez delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796612273.900077,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. No compile on this claim. Best saved structure (score 315, revision dbffa4a658ddeba81402): i=0; if ((s32)D_80280BEC > 0) { p = D_80283950; do { if (p[1]==0) { p[1]=1; return i; } i++; p += 0x64; } while (i < (s32)D_80280BEC); } func_80231C58(i, D_80255214, &D_80280BEC); return -1. Remaining diff: target loads D_80280BEC with lui $v0 + lhu %lo($v0) with no addiu, and rematerializes the &D_80280BEC address for the final call. Next step: write the final call's pointer argument as &D_80280BEC directly after the loop (not a cached local) and compare the lhu base register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688122.1652632,
+  "score_before": 215,
+  "score_after": 215
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "Not matched. Best now 315 at revision c7a0d9eb23b0e80ad070 (structure: i=0; if ((s32)D_80280BEC>0){p=D_80283950; do{ if(p[1]==0){p[1]=1; return i;} i++; p+=0x64;} while(i<(s32)D_80280BEC);} func_80231C58(i, D_80255214, &D_80280BEC); return -1;). Only diff: target does lui $v0 + lhu %lo(D_80280BEC)($v0) for the loop-bound load and rematerializes &D_80280BEC later as a separate lui/addiu pair before the call; ours computes the address once into $a2 and loads via ($a2). Tried, no change: `i=0` placed inside the if, `(u16*)&D_80280BEC` cast in call, split i declaration. Next step: make the call's address a separate expression that the compiler cannot CSE with the loop (e.g. pass &D_80280BEC only after the loop via a helper temp), untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697531.723438,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context nearly used. Saved best 315 (revision c7a0d9eb23b0e80ad070). Next step: the only diff is the loop-bound load: target does lui $v0 + lhu %lo(D_80280BEC)($v0) and rematerializes &D_80280BEC as a separate lui/addiu pair before the func_80231C58 call; try declaring a local u16 bound loaded once and a separate &D_80280BEC for the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796779479.3606799,
+  "score_before": 215,
+  "score_after": 215
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 315 (rev c7a0d9eb23b0e80ad070) is the best shape. Remaining diff per prior notes: target loads the loop bound with lui $v0 + lhu %lo(D_80280BEC)($v0) and rematerializes &D_80280BEC as a separate lui/addiu pair before the func_80231C58 call. Next step: compile a version with a local u16 bound loaded once for the loop and &D_80280BEC taken fresh at the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805302.8485818,
+  "score_before": 215,
+  "score_after": 215
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "Best this session: 615 (78%) at rev 1e34e333ffe185409766 (u16 local n = D_80280BEC; loop with goto loop_2 and `if (var_a0 >= (s32)n) goto done;` then func_80231C58(var_a0, D_80255214, &D_80280BEC); return -1). Remaining diff: target does lui $v0 + lhu %lo(D_80280BEC)($v0) for the bound and uses slt+bnez for the loop back-edge; our build CSEs &D_80280BEC into a2 at function top (lui a2/addiu a2 before lhu). Tried, all 615 or worse: (&) cast on call arg; s32 n; compare with D_80280BEC directly; reordered var_a0 increment; do-while form (unrolls with andi/beqz, 4590); local-repair families (narrow_widening, u16_local_widen_u32, label_assignment_sink, hold_global_addr_across_calls) no gain; goto_exit_tail_copy worse (1325). Next step: keep the global address out of the top block, e.g. load the bound through a separate pointer read or move the n load after the loop-entry test so IDO does not hoist the lui/addiu pair.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806300.644647,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "Best 315 at rev 6e88ac385f7cdeab2240: i=0; if ((s32)D_80280BEC>0){p=D_80283950; loop: if(p[1]==0){p[1]=1;return i;} i++; p+=0x64; if(i<(s32)D_80280BEC) goto loop;} func_80231C58(i,D_80255214,&D_80280BEC); return -1. Whole body matches except the first two insns: target is lui v0 + lhu %lo(D_80280BEC)(v0); ours computes &D_80280BEC into a2 (lui/addiu) first and loads through (a2), because IDO CSEs the address used at the call. Tried without gain: u16 local n, (u16*)&D_80280BEC casts, *(u16*)&D_80280BEC, pointer local at call, n!=0 test, s16 n, volatile n, and try_local_repairs (hold_global_addr_across_calls etc.). Next step: find a source form where the lhu uses the symbol directly (e.g. load the bound after the address is taken, or a separate helper) and the address is rematerialised at the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828169.45222,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping on budget). Saved best 315 at rev 6e88ac385f7cdeab2240 stands. Residual per prior notes: target loads the bound as lui $v0 + lhu %lo(D_80280BEC)($v0) and uses slt+bnez for the back-edge, while ours CSEs &D_80280BEC into a2 at function top. Next step: from the saved best, read the bound inside the loop condition (not as a hoisted local) so the lhu is emitted from the same base register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796993886.055323,
+  "score_before": 215,
+  "score_after": 215
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopping on context budget. Saved best 315 (rev 6e88ac385f7cdeab2240) stands. Next step: from that C, make the bound load a direct lhu D_80280BEC in the loop condition (lui v0 + lhu %lo) so IDO does not CSE &D_80280BEC into a2 at function entry.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796998227.743288,
+  "score_before": 215,
+  "score_after": 215
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "Best 315 (rev 492cbe6a10135a044f5f): do-while over p with i counter, `if ((s32)gSprtCount > 0)`, p[1]==0 check, return i; then func_80231C58(i, D_80255214, &gSprtCount); return -1. Target loads gSprtCount once into v0 via lui/lhu %lo, uses v0 as loop bound (slt a0,v0), and only later does lui/addiu for &gSprtCount. Ours CSEs the address into a2 at entry (lui a2 + addiu + lhu (a2)). Tried: hoisting n = gSprtCount into a local (4485, unrolled/mangled loop); the 315 version remains best. Next step: find a way to make the bound load use %lo directly (e.g. read gSprtCount in the loop condition only, or declare the call's address after the loop) so the &gSprtCount lui/addiu is not CSE'd to the top.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797001011.0780458,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "Best this session: 315 (rev e16ccdccd55e1438dfb5): `s32 i=0; u8 *p; if ((s32)gSprtCount>0){ p=gSpritePool; do { if(p[1]==0){p[1]=1; return i;} i++; p+=0x64; } while(i<(s32)gSprtCount);} func_80231C58(i, sSprtNsprtsLabel, &gSprtCount); return -1;`. Only remaining diff: IDO CSEs &gSprtCount into a2 at entry (lui a2/addiu a2 then lhu (a2)) instead of target's direct lui v0 + lhu %lo(gSprtCount)(v0), with the address lui/addiu moved after the loop. Tried, all 315 or worse: local n=gSprtCount copy (compile error variant aside, 4485 when loop unrolled), (u16*)&gSprtCount cast at call, counter_companion/relational mirror/increment splits/do_while pre-increment/inline gSpritePool+i*0x64 (all 315). Next step: find a source form where the load of gSprtCount is not paired with the call's address (e.g. a separate non-CSE-able expression for the bound such as a u16 read through a pointer computed from gSpritePool-relative offset), or accept 315.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797004466.8632681,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "Rechecked the handoff C (rev 51232c712cc53d3fd3af, score 315): only diff is the address CSE at entry: ours emits lui a2,%hi(gSprtCount); addiu a2,a2,%lo; lhu v0,(a2), target emits lui v0,%hi; lhu v0,%lo(gSprtCount)(v0) and later reuses v0 as loop bound. Tried (all equal or worse): passing `(u16 *)((s8 *)&gSprtCount)` to the call (315), `(s32)gSprtCount != 0` (515), an extra `i = i;` (315), a local `u16 *cnt = &gSprtCount;` (315). Note the saved_best view shows another revision (a5b75934, m2c draft) with a different score; use rev 51232c712cc53d3fd3af. Next step: avoid the shared &gSprtCount expression entirely: make the call's address come from a separate extern declaration (e.g. `extern u16 gSprtCountAddr_unused;` is not allowed), or move the `&gSprtCount` call after an intervening call so IDO can't CSE the addiu into the entry lhu.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797029078.269363,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached); no compile on this claim. Saved best 315 (rev e16ccdccd55e1438dfb5) stands; the only known diff is IDO CSEing &gSprtCount into a2 at entry instead of the target's lui v0 / lhu %lo(gSprtCount)(v0) with v0 reused as the loop bound. Next step: from the saved best, try reading gSprtCount into a local u16 once at entry and using that local for both the test and the loop bound.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034908.8577,
+  "score_before": 215,
+  "score_after": 215
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "Best this session: rev 49c931adc6e4e96c7bb9 score 315 (clean goto-loop with `i = 0; if (gSprtCount > 0) { p = gSpritePool; loop: if (p[1]==0) {p[1]=1; return i;} i++; p += 0x64; if (i < gSprtCount) goto loop; } func_80231C58(i, sSprtNsprtsLabel, &gSprtCount); return -1;`). Only diff: IDO hoists &gSprtCount to entry (lui a2 / addiu a2 / lhu v0,(a2)) and reuses it for the final call, while target does lui v0 / lhu v0,%lo(v0) at entry and recomputes lui a2/addiu a2 before the call. Tried, all 315 (no change): (u16*)((s8*)&gSprtCount+0), &gSprtCount+0, (void*)&gSprtCount, (s32) casts on both comparisons, reordering i/p decls. Rewriting as do-while with n=gSprtCount local gave 4485 (unrolled-looking/extra address). Next step: try forcing a fresh address for the call, e.g. load gSprtCount through a separate u16 pointer local, or move the call into a separate static helper-free branch so the lui/addiu for a2 is in a different basic block than the entry load.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035996.7287638,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "Saved best 215/315 (not reverified here) stands; my attempt went to 615. Using a local n = gSprtCount for the bound gives the target's lhu into v0 and blez v0, but IDO then hoists &gSprtCount (lui a2 / addiu a2 / lhu (a2)) to entry, and the loop back-edge comes out as bne rather than the target's slt+bnez (tried `var_a0 < n` and `n > var_a0`: same). Next step: keep the saved 315 shape (its loop already matches) and only change how the final call's &gSprtCount is formed (e.g. pass (u16 *)((s8 *)&gSprtCount) or a separate extern pointer) so IDO does not CSE the lui a2 to entry; the target loads lui v0 and lhu %lo(gSprtCount)(v0) at entry.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075216.9219892,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "Tried the handoff's goto-loop (u8 *p, i counter, `if (gSprtCount > 0)`, `goto loop`) once: scored 315, worse than saved 215. Only remaining diff: IDO hoists &gSprtCount into a2 at entry (lui a2 / addiu a2 / lhu v0,(a2)); target does lui v0 / lhu v0,%lo(gSprtCount)(v0) at entry and reuses v0 as loop bound, then re-materialises lui a2/addiu a2 for the final call. Next step: find a spelling where the entry load uses the %lo form and the final call re-takes &gSprtCount (e.g. read gSprtCount into a local u16 n for the compare and loop bound, then pass &gSprtCount at the end).",
+  "by": "claude-haiku-61",
+  "created_at": 1797188489.57294,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "Not matched (draft scored 1810; saved best 215). Target: if (gSprtCount > 0) loop over sprites with `lbu t6,1(v1); bnez` check before the store of 1 at byte 1 (so it is not an unconditional store), stride 0x64, then the label call with &gSprtCount and return -1; the draft lost the conditional. Next step: make the store conditional on p[1] == 0 and move the gSprtCount load into v0 before the blez.",
+  "by": "claude-haiku-60",
+  "created_at": 1797191340.3651562,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "Not matched; saved best 215 stands. Best rewrite (score 315): extern u16 gSprtCount; loop over gSpritePool with u8 *p (p[1]==0 test, p[1]=1, return i, p+=0x64, do-while i<(s32)gSprtCount), call func_80231C58(i, sSprtNsprtsLabel, &gSprtCount), return -1. Only diff left: target loads gSprtCount directly with lhu %lo(gSprtCount)(v0) and reloads the address (lui/addiu) for the call at the end; our CSE hoists the address to the top (lhu (a2)). Caching count in a local (s32 count = gSprtCount) made it worse (4485) and changed the loop shape. Next step: try a form that keeps the direct %lo read and makes the call's &gSprtCount a separate address computation (e.g. call through a helper variable set after the loop), or try ido-5.3 for the same source.",
+  "by": "claude-haiku-61",
+  "created_at": 1797197361.243284,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "This session: do/while and for-loop rewrites with a local s32 n = gSprtCount (guarded by if (n > 0)) scored 4485 and 4645. IDO unrolls the loop by 4 (andi a?,n,3 plus a remainder loop) and reloads the count with a separate lui/addiu. The target is a plain single-step loop: lhu gSprtCount into v0, blez v0, lbu/bnez on p[1], then addiu a0 / slt at,a0,v0 / bnez with addiu v1,0x64 in the delay slot, and it reloads &gSprtCount only at the call. Next step: the saved 215/315 revision is closer. Keep the bound as the loaded u16 directly (no s32 local) and avoid any form that gives IDO a bound it can strength-reduce; try loop counter as the pointer compare or a while(1) with an explicit break.",
+  "by": "claude-haiku-61",
+  "created_at": 1797339653.706748,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
+ },
+ {
+  "function": "func_80233CE8",
+  "text": "Best 315 (88.7%, revision 7de3e224be3f5a19e64a): `s32 i; u8 *p; if (gSprtCount > 0) { p = gSpritePool; do { if (p[1]==0) { p[1]=1; return i; } i++; p += 0x64; } while (i < gSprtCount); } func_80231C58(i, sSprtNsprtsLabel, &gSprtCount); return -1;`. Only remaining diff: IDO hoists &gSprtCount (lui a2 / addiu a2) above the lhu, so it emits `lhu $v0,($a2)`; target emits `lui v0,%hi; lhu v0,%lo(v0)` with the address used only at the call. Tried: local u16 n = gSprtCount (4590, IDO unrolls the loop with andi 3), `if ((n = gSprtCount) > 0)` (4590). Next step: keep the 315 shape and find a way to stop the address CSE (e.g. take &gSprtCount only in the call through a separate statement after a no-op, or a while loop form `while (gSprtCount > i)`).",
+  "by": "claude-haiku-61",
+  "created_at": 1797414987.498142,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
  }
 ]
