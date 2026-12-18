@@ -7016,15 +7016,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
  },
  {
-  "function": "func_803207A4",
-  "text": "Best revision e04d420556f817b2828d scores 295 (not matched, ~97% of instructions). Source: sp40=0.0f; if (*(s32*)(arg0+0x60)==0xC) sp47=0xF else {sp47=func_80320640(arg0,1); sp40=func_80320670(arg0,1);} func_803206A8(arg0,1); sp38=func_8032072C(arg0,func_803206F4(arg0,1)); if ((sp47!=0xFF) && (arg1!=0)) {sp2C=sp47; temp_v0=func_80305E10(func_80305E70(*(s32*)(arg0+0x4C)),0x320,0); sp28=arg0+0x64; if(func_803021B8(D_8033E63C+0x8F4,sp28,sp2C,temp_v0,8)!=0){func_803025AC(...,sp28,sp40); func_803025E4(...,sp28,sp38);}} if(arg1==0) func_80302394(...). Remaining: (1) frame is 0x50 vs target 0x48: locals sit 8 bytes too high (target sp28 0x28, sp2C 0x2C, sp38 0x38, sp40 0x40, sp47 0x47, arg1 0x4C); (2) target tests arg1 (lbu 0x4f) BEFORE sp47 in the first if, which scores worse here (509 vs 300 measured, so the sp47-first order scores better) - the two orders differ in branch layout. Tried: local declaration reorders, sp28/sp2C type tweaks, dummy locals (no effect on frame), spill/stack-padding local repairs (none applicable). Next step: find why an extra 8 bytes of frame appear (possibly from the 0x10 outgoing area for the 5-arg call plus an extra temp), e.g. by splitting the func_803021B8 call args into locals to shrink the spill area. Do not reuse dummy pad locals in final output.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796638073.575073,
-  "score_before": 512,
-  "score_after": 295,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
- },
- {
   "function": "func_80302074",
   "text": "Best scored here 1860 (revision 285a0ed15bd4cb1340c5; not matched; a saved best of 1390 exists from another attempt, so recover saved_best if continuing). Structure: func_80231A24(D_8032A1E8); s0=0; s2=0; do { s1 = D_8032A20C (or func_80302D90(arg0, *(s16*)(arg0+s0*32+0x1C)) when *(f32*)(arg0+s0*32) >= 0); a3 = D_8032A228; if (func_8020372C(s0)!=0){ v=func_802037B4(s0); a3 = (v==0xFF)? D_8032A214 : func_80302D90(arg0, v&0xFF);} func_80231A24(D_8032A230,s2,s1,a3); s2=(s0+1)&0xFF; s0=s2; } while (s2<0xFF); func_80231A24(D_8032A260). Target frame 0x48 with s0..s7, fp, ra and f20 (fs0 = 0.0f, saved via sdc1) live; the four data pointers are hoisted into s5/s6/s7/fp. Ours spills fewer callee-saved regs and puts arg0 in s4 rather than s3 (target: sw s3 first, move s3,a0). Tried: hoisting D_ addresses into pointer locals (no change), zero as f32 local (no change), reordering s0/s2 (the 1860 version). Next step: force arg0 into a later-declared register by making the loop's first-use variable order match (e.g. keep 'arg0' as the only s-register local first), and get the extra s1 (move s1,zero) to disappear by removing the unused s1 initial assignment.",
   "by": "api-claude-haiku-5-5-20",
@@ -16061,15 +16052,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
  },
  {
-  "function": "func_803207A4",
-  "text": "Not matched. Saved best 287 (~96%) stays: frame 0x50 vs target 0x48, and the target's stack slots sit 8 bytes lower (sp47 at 0x47, sp2C at 0x2C, sp28 at 0x28, arg1 copy at 0x4C vs our 0x54). Removing `s32 pad_unused` (292) and reordering the locals (300) did not shrink the frame. Next step: drop one 8-byte local, or make the f32 locals sp38/sp40 share a slot, to get 0x48 while keeping sp28/sp2C; tried local-order permutations only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796690543.32776,
-  "score_before": 287,
-  "score_after": 287,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
- },
- {
   "function": "func_80302074",
   "text": "Not matched. Clean rewrite (58d7b5e2dc646a87bb25, 1905) is worse than saved best 1227. Target frame 0x48 saves fp, s0-s7, ra; the loop's s-register allocation differs (target: s3=arg0 copy, fp=&D_8032A20C, s7=&D_8032A228, s2=loop index). The `if (func_8020372C(s0) != 0)` check becomes beqz at a different offset. Next step: keep the m2c-style `var_s0/var_s2` split with register vars and an explicit `s32 arg0_copy` declared first so IDO saves s3 for arg0, and make the 0xFF test use the D_8032A214 pointer as a loop-invariant local (fp/s7 holders).",
   "by": "api-claude-haiku-5-5-20",
@@ -22235,14 +22217,6 @@
   "score_before": 680,
   "score_after": 680,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
- },
- {
-  "function": "func_803207A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Saved best 287 (rev e04d420556f8 per earlier handoff) stands. Open gap: frame 0x50 vs target 0x48, with target's stack slots 8 bytes lower (sp47 at 0x47, sp2C at 0x2C, sp28 at 0x28, arg1 copy at 0x4C). Next step: start from the saved best, not the m2c draft; drop one 8-byte local or let the f32 locals sp38/sp40 share a slot, keeping sp28/sp2C positions.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782140.391169,
-  "score_before": 287,
-  "score_after": 287
  },
  {
   "function": "func_80302074",
@@ -28717,15 +28691,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
  },
  {
-  "function": "func_803207A4",
-  "text": "Still 287 (frame 0x50 vs target 0x48). This session: removing pad_unused (292) and swapping sp38/sp40 declaration order (292) both worse; keeping saved best. Target stack: sp47 at 0x47, sp2C 0x2C, sp28 0x28, sp40 f32 at 0x40, sp38 at 0x38, arg1 copy at 0x4C, saved ra at 0x24. Next step: the frame shrink needs one 8-byte local dropped; try making sp28 a direct expression (arg0 + 0x64 inline in calls) so only one 4-byte pointer local remains, then check the 0x48 frame with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807389.4750001,
-  "score_before": 287,
-  "score_after": 287,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
- },
- {
   "function": "func_80302074",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (end of low-effort budget). Saved best 1390 (rev 3f4234be301b, frame 0x48 matches) stays; do not restart from the m2c draft. Next step: follow the previous handoff (hoisted s-register globals order fp=&D_8032A20C, s7=&D_8032A228, s5=&D_8032A214, s6=&D_8032A230) on the 3f4234be301b candidate.",
   "by": "api-claude-haiku-5-5-20",
@@ -29034,14 +28999,6 @@
   "created_at": 1796808374.279456,
   "score_before": 680,
   "score_after": 680
- },
- {
-  "function": "func_803207A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Start from saved best (287, rev e04d420556f8 per earlier handoff), not the m2c draft. Open gap: frame 0x50 vs target 0x48, target stack slots 8 bytes lower (sp47 at 0x47, sp2C at 0x2C, sp28 at 0x28, arg1 copy at 0x4C, ra at 0x24). Removing pad_unused and swapping sp38/sp40 declarations were both worse (292). Next step: drop one 8-byte local (e.g. inline the arg0+0x64 pointer into the calls) and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808380.532062,
-  "score_before": 287,
-  "score_after": 287
  },
  {
   "function": "func_80302074",
@@ -34972,15 +34929,6 @@
   "score_after": 680
  },
  {
-  "function": "func_803207A4",
-  "text": "Not matched. Best is saved 287 (frame 0x50 vs target 0x48). This session: removing pad_unused and sp28 (inline arg0+0x64) gives 290 at rev fbfc37d3e753cf148787 (only the sp28 inline was kept). Reordering the condition to (arg1 != 0) && (sp47 != 0xFF) to match the target's lbu-of-arg1-first branch made it much worse (517), so that is a dead end. Target stack: arg1 copy at 0x4C, sp47 at 0x47, sp40 f32 at 0x40, sp38 at 0x38, sp2C at 0x2C, ra at 0x24, frame 0x48. Next step: start from saved_best, and find which single local removal shrinks the frame by 8 bytes (try dropping sp2C in favour of an inline sp47 cast, keeping the sp40/sp38 offsets).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796829830.901115,
-  "score_before": 287,
-  "score_after": 287,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
- },
- {
   "function": "func_80302074",
   "text": "Not matched. Saved best remains 1227 (rev 0d232c03fb8c5ed9a6f1). Clean rewrite (a91ca205db73a56a224a, plain s32 i loop, D_ globals inline) scored 2165, much worse: the target keeps 8 saved regs (s0-s7, fp), hoists the four lui/addiu global addresses (fp=&D_8032A20C, s7=&D_8032A228, s5=&D_8032A214, s6=&D_8032A230) before the loop, keeps 0.0f in $fs0 (mtc1 $zero,$fs0 and sdc1 $fs0 at 0x18 in the prologue), and frame is 0x48. Next step: start from the saved 1227 line and pin the hoisted-global order and the fs0 zero constant (a local f32 zero used across the loop) before tuning the loop body.",
   "by": "api-claude-haiku-5-5-20",
@@ -36691,14 +36639,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc6af73bd7f4244d7ac93f86d074f4d703cdc0ca945ed1ee5422be4b1319178c"
  },
  {
-  "function": "func_803207A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used, so no compile on this claim. Start from saved best (287, frame 0x50 vs target 0x48). Target stack slots: sp47 at 0x47, sp2C at 0x2C, sp38/sp40 floats at 0x38/0x40, arg1 copy at 0x4C, ra at 0x24. Target begins with lbu of 0x4F($sp) (the sp4F byte) before lbu of 0x47, so the frame has an extra u8 local at 0x4F. Next step: add a u8 local at 0x4F that is read first in the condition, and recheck the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835973.430392,
-  "score_before": 287,
-  "score_after": 287
- },
- {
   "function": "func_80302074",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used, so no compile on this claim. Start from saved best (1227, rev 0d232c03fb8c5ed9a6f1). Target keeps 8 saved regs (s0-s7, fp) and hoists the four global addresses before the loop. Next step: hoist the lui/addiu globals into locals before the loop and check the saved-register set.",
   "by": "api-claude-haiku-5-5-20",
@@ -38204,14 +38144,6 @@
   "created_at": 1796840133.907527,
   "score_before": 680,
   "score_after": 680
- },
- {
-  "function": "func_803207A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used); released unchanged. Saved best 287 (frame 0x50 vs target 0x48). Target stack: arg1 copy at 0x4C, sp47 at 0x47, sp40 float at 0x40, sp38 float at 0x38, sp2C at 0x2C, ra at 0x24. Target begins with lbu of 0x4F($sp) before the lbu of 0x47. Dead end: reordering the condition to (arg1 != 0) && (sp47 != 0xFF) scored 517. Next step: shrink the frame by 8 by removing pad_unused and keeping sp28 inline, then fix the arg1 copy position.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840137.776562,
-  "score_before": 287,
-  "score_after": 287
  },
  {
   "function": "func_80302074",
@@ -57811,14 +57743,6 @@
   "score_after": 290
  },
  {
-  "function": "func_803207A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; not worked, no compile on this claim. Saved best 287 (rev 8cf15354b0ee7d3c78af) stands; frame 0x50 vs target 0x48. Target stack: sp47 at 0x47, sp2C at 0x2C, sp38/sp40 floats at 0x38/0x40, arg1 copy at 0x4C, ra at 0x24; target starts with lbu of 0x4F($sp) before lbu of 0x47. Next step: shrink the frame by reordering local declarations (sp47 and the float locals) before adding the arg1 copy, then check the 0x4C slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025422.593261,
-  "score_before": 287,
-  "score_after": 287
- },
- {
   "function": "func_80316198",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; not worked, no compile on this claim. Saved best 5816 (ido-7.1 -O2) stands; the ido-7.1 -O3 trial scored 5600 earlier. Far from matched: the draft passes integer bit patterns (0x40400000 etc.) as f32 call arguments, while the target loads these constants through FP registers. Next step: write the float constants as f32 literals (e.g. 3.0f, 5.0f, 7.0f, 1.0f, 28.0f, 9.0f as the bit patterns imply) in each func_80316B10 call, and rebuild the switch/goto structure before judging registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -58618,15 +58542,6 @@
   "created_at": 1797028272.173676,
   "score_before": 290,
   "score_after": 290
- },
- {
-  "function": "func_803207A4",
-  "text": "Tried this session: (a) adding u8 sp4F local (unused copy) -> 292; (b) signature arg1 as s32 -> 875 (worse, arg1 then read as lw at 0x54). Saved best 287 (rev 8cf15354b0ee7d3c78af, u8 arg1) still stands. Remaining mismatch: frame 0x50 vs target 0x48; target stores arg1 word at 0x4C and reads its byte at 0x4F; sp47 at 0x47 (ours at 0x4E/0x4F). Next step: shrink frame by 8 without changing arg1 type, e.g. drop pad_unused and check whether sp2C/sp28 are spilled; try compile_and_diff with a u8 sp47 declared after sp40/sp38 floats to move it to 0x47.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028373.111239,
-  "score_before": 287,
-  "score_after": 287,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
  },
  {
   "function": "func_80316198",
@@ -60835,14 +60750,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22e8f5fde40705136b2113a41a6aa24e6f5a9a36dbdac69ec6f505186acab14b"
  },
  {
-  "function": "func_803207A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget used up); no compile on this claim. Saved best 8cf15354b0ee7d3c78af (score 287) stands. Remaining mismatch per handoff: frame 0x50 vs target 0x48; arg1 copy at 0x4C, sp47 at 0x47. Next step: shrink the frame by 8 without changing arg1 type (try dropping the pad_unused local and the sp2C/sp28 declaration order).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035273.551209,
-  "score_before": 287,
-  "score_after": 287
- },
- {
   "function": "func_80316198",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; no compile on this claim, ending session for effort budget. Saved best 5816 (rev f1ea593f8157e449a6e2) stands. Target passes f32 constants through FP registers (lwc1/mfc1 style), while the draft passes integer bit patterns (0x40400000 etc.) as f32 args; the switch on temp_v0 needs a jump table (sltiu/jr) for the inner switch. Next step: rewrite the float constants as real f32 literals (e.g. 3.0f, 5.0f, 7.0f, 28.0f, 9.0f, 1.0f) and compile to see whether the FP-register loads appear.",
   "by": "api-claude-haiku-5-5-20",
@@ -61124,15 +61031,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22e8f5fde40705136b2113a41a6aa24e6f5a9a36dbdac69ec6f505186acab14b"
  },
  {
-  "function": "func_803207A4",
-  "text": "Still unmatched. Best source is the saved best 8cf15354b0ee (score 287); removing pad_unused gives 4a7eea155c7b (score 292, same frame 0x50 vs target 0x48). Tried this session on 4a7eea155c7b: s32 arg1 signature -> 880 (worse); (u8)arg1 casts in the two arg1 comparisons -> 292 (no change); adding an unused s32 sp4C local -> 292. Target stores arg1 as a word at 0x4C and reads byte 0x4F; sp47 at 0x47; frame 0x48. Our frame is 0x50 with sp47 at 0x4F. Next step: find a local arrangement that drops the frame by 8 (for example, move sp40/sp38 f32 declarations or sp28 pointer out of locals) while keeping arg1 a u8 parameter.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036471.482641,
-  "score_before": 287,
-  "score_after": 287,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
- },
- {
   "function": "func_80316198",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: no compile on this claim, ending for effort budget. Saved best f1ea593f8157 (score 5816) stands; the ido-7.1 -O3 profile recorded 5600 but is not exact. Next step: compile the m2c draft under its own profile, then fix the float-constant arguments (pass real f32 constants via FP registers, not integer bit patterns) and the inner switch on arg3 (needs a jump table, sltiu/jr).",
   "by": "api-claude-haiku-5-5-20",
@@ -61320,14 +61218,6 @@
   "score_before": 2540,
   "score_after": 2540,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
- },
- {
-  "function": "func_803207A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget reached); no compile run on this claim. Saved best 8cf15354b0ee (score 287). Next step: start from the saved best, which carries the frame mismatch 0x50 vs target 0x48; try shrinking by 8 bytes without changing the arg1 type, e.g. dropping pad_unused and one of the sp2C/sp28 locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797037393.862203,
-  "score_before": 287,
-  "score_after": 287
  },
  {
   "function": "func_80316198",
@@ -65025,14 +64915,6 @@
   "score_after": 1148
  },
  {
-  "function": "func_803207A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget); no compile on this claim. Start from saved best 8cf15354b0ee (score 287); frame is 0x50 vs target 0x48. Next step: drop one more 8-byte local (sp28 or sp2C) to shrink the frame, keeping the arg1 type as u8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075949.4884758,
-  "score_before": 287,
-  "score_after": 287
- },
- {
   "function": "func_80302074",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget); no compile on this claim. Start from saved best 0d232c03fb8c5ed9a6f1 (score 1227), not the draft or the plain-loop rewrite (2165). Target keeps 8 saved regs (s0-s7, fp) and hoists the four global addresses (fp=&D_8032A20C, s7=&D_8032A228, s5=&D_8032A214, s6=&D_8032A230) before the loop. Next step: compile the saved best once, then hoist those four addresses into locals declared before the loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -68689,15 +68571,6 @@
   "score_after": 1148
  },
  {
-  "function": "func_803207A4",
-  "text": "Still 0x50 frame vs target 0x48; best 287 (no match). Removing pad_unused gives 292 (same frame). Adding unused s32 sp30 gives 287 at revision 7ac4a944c271427ed4dd. Removing temp_v0 fails to compile (it is used). stack_padding/spill_normalization local repairs had nothing untried. Target layout: arg1 home at 0x4C (sw a1,0x4C), sp47 at 0x47, sp40/sp38 floats at 0x40/0x38, sp2C at 0x2C, sp28 at 0x28, temp_v0 in v0 (no spill). Candidate puts arg1 home at 0x54 and sp47 at 0x4F, so the extra 8 bytes sit below the arg home. Next step: find which local is the extra 8-byte slot (try making sp47 a s32 temp inside the branch or moving sp40 assignment after the calls).\nAdded unused s32 sp30 and removed temp_v0 declaration variants; removed pad_unused.\nScore 287 at best, frame still 0x50 vs 0x48; arg1 home at 0x54 vs 0x4C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084410.3602822,
-  "score_before": 287,
-  "score_after": 287,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
- },
- {
   "function": "func_80249238",
   "text": "Best this session: revision d4d2d8e51984915e7c43 (score 20, saved best still 15). Source: c = *(*(u8**)(arg0+8)) declared first (inline nested deref), then p = plain load of arg0+8, then store p+1 back, v = c; if (c&0x80) { v = c&0x7F; do { p = load; c = *p; store p+1; v = (v<<7)+(c&0x7F);} while (c&0x80); } return v. The first block now matches; the remaining 4 diffs are loop temps: target andi t6 (c&0x7F) and andi t7 (c&0x80), ours t0/t1. Tried: swapping p/c declaration order (no change, 65), try_local_repairs families pointer_integer_phase_union, paired_integer_lifetimes, split_integer_lifetime (nothing applicable), moving store before/after v update (35), while((c&0x80)!=0) (no change). Next step: try a temp-lifetime change inside the loop only, e.g. compute the andi 0x80 flag into a separate u8 before the v update, or use u8 for v's shift term, to make t6/t7 be reused.\nLoop-body reorderings (store before/after v update), while((c&0x80)!=0), declaration swap of p and c.\nStore-after-v gave 35 (worse); others unchanged at 20.",
   "by": "api-claude-haiku-5-5-20",
@@ -69023,14 +68896,6 @@
   "created_at": 1797085311.935318,
   "score_before": 1148,
   "score_after": 1148
- },
- {
-  "function": "func_803207A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, so no compile on this claim. Start from saved best 8cf15354b0ee (score 287); frame is 0x50 vs target 0x48. Next step: drop one more 8-byte local (sp28 or sp2C) to shrink the frame, keeping the arg1 type as u8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085317.3544588,
-  "score_before": 287,
-  "score_after": 287
  },
  {
   "function": "func_802C8FA0",
@@ -104888,5 +104753,194 @@
   "score_before": 280,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:302a3202b0d104775ffd7e55aec0efe30ce63c2cc61c916bf8d41590ba28a2ba"
+ },
+ {
+  "function": "func_803207A4",
+  "text": "Best revision e04d420556f817b2828d scores 295 (not matched, ~97% of instructions). Source: sp40=0.0f; if (*(s32*)(arg0+0x60)==0xC) sp47=0xF else {sp47=func_80320640(arg0,1); sp40=func_80320670(arg0,1);} func_803206A8(arg0,1); sp38=func_8032072C(arg0,func_803206F4(arg0,1)); if ((sp47!=0xFF) && (arg1!=0)) {sp2C=sp47; temp_v0=func_80305E10(func_80305E70(*(s32*)(arg0+0x4C)),0x320,0); sp28=arg0+0x64; if(func_803021B8(D_8033E63C+0x8F4,sp28,sp2C,temp_v0,8)!=0){func_803025AC(...,sp28,sp40); func_803025E4(...,sp28,sp38);}} if(arg1==0) func_80302394(...). Remaining: (1) frame is 0x50 vs target 0x48: locals sit 8 bytes too high (target sp28 0x28, sp2C 0x2C, sp38 0x38, sp40 0x40, sp47 0x47, arg1 0x4C); (2) target tests arg1 (lbu 0x4f) BEFORE sp47 in the first if, which scores worse here (509 vs 300 measured, so the sp47-first order scores better) - the two orders differ in branch layout. Tried: local declaration reorders, sp28/sp2C type tweaks, dummy locals (no effect on frame), spill/stack-padding local repairs (none applicable). Next step: find why an extra 8 bytes of frame appear (possibly from the 0x10 outgoing area for the 5-arg call plus an extra temp), e.g. by splitting the func_803021B8 call args into locals to shrink the spill area. Do not reuse dummy pad locals in final output.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796638073.575073,
+  "score_before": 512,
+  "score_after": 295,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
+ },
+ {
+  "function": "func_803207A4",
+  "text": "Not matched. Saved best 287 (~96%) stays: frame 0x50 vs target 0x48, and the target's stack slots sit 8 bytes lower (sp47 at 0x47, sp2C at 0x2C, sp28 at 0x28, arg1 copy at 0x4C vs our 0x54). Removing `s32 pad_unused` (292) and reordering the locals (300) did not shrink the frame. Next step: drop one 8-byte local, or make the f32 locals sp38/sp40 share a slot, to get 0x48 while keeping sp28/sp2C; tried local-order permutations only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690543.32776,
+  "score_before": 287,
+  "score_after": 287,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
+ },
+ {
+  "function": "func_803207A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Saved best 287 (rev e04d420556f8 per earlier handoff) stands. Open gap: frame 0x50 vs target 0x48, with target's stack slots 8 bytes lower (sp47 at 0x47, sp2C at 0x2C, sp28 at 0x28, arg1 copy at 0x4C). Next step: start from the saved best, not the m2c draft; drop one 8-byte local or let the f32 locals sp38/sp40 share a slot, keeping sp28/sp2C positions.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782140.391169,
+  "score_before": 287,
+  "score_after": 287
+ },
+ {
+  "function": "func_803207A4",
+  "text": "Still 287 (frame 0x50 vs target 0x48). This session: removing pad_unused (292) and swapping sp38/sp40 declaration order (292) both worse; keeping saved best. Target stack: sp47 at 0x47, sp2C 0x2C, sp28 0x28, sp40 f32 at 0x40, sp38 at 0x38, arg1 copy at 0x4C, saved ra at 0x24. Next step: the frame shrink needs one 8-byte local dropped; try making sp28 a direct expression (arg0 + 0x64 inline in calls) so only one 4-byte pointer local remains, then check the 0x48 frame with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807389.4750001,
+  "score_before": 287,
+  "score_after": 287,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
+ },
+ {
+  "function": "func_803207A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Start from saved best (287, rev e04d420556f8 per earlier handoff), not the m2c draft. Open gap: frame 0x50 vs target 0x48, target stack slots 8 bytes lower (sp47 at 0x47, sp2C at 0x2C, sp28 at 0x28, arg1 copy at 0x4C, ra at 0x24). Removing pad_unused and swapping sp38/sp40 declarations were both worse (292). Next step: drop one 8-byte local (e.g. inline the arg0+0x64 pointer into the calls) and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808380.532062,
+  "score_before": 287,
+  "score_after": 287
+ },
+ {
+  "function": "func_803207A4",
+  "text": "Not matched. Best is saved 287 (frame 0x50 vs target 0x48). This session: removing pad_unused and sp28 (inline arg0+0x64) gives 290 at rev fbfc37d3e753cf148787 (only the sp28 inline was kept). Reordering the condition to (arg1 != 0) && (sp47 != 0xFF) to match the target's lbu-of-arg1-first branch made it much worse (517), so that is a dead end. Target stack: arg1 copy at 0x4C, sp47 at 0x47, sp40 f32 at 0x40, sp38 at 0x38, sp2C at 0x2C, ra at 0x24, frame 0x48. Next step: start from saved_best, and find which single local removal shrinks the frame by 8 bytes (try dropping sp2C in favour of an inline sp47 cast, keeping the sp40/sp38 offsets).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829830.901115,
+  "score_before": 287,
+  "score_after": 287,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
+ },
+ {
+  "function": "func_803207A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used, so no compile on this claim. Start from saved best (287, frame 0x50 vs target 0x48). Target stack slots: sp47 at 0x47, sp2C at 0x2C, sp38/sp40 floats at 0x38/0x40, arg1 copy at 0x4C, ra at 0x24. Target begins with lbu of 0x4F($sp) (the sp4F byte) before lbu of 0x47, so the frame has an extra u8 local at 0x4F. Next step: add a u8 local at 0x4F that is read first in the condition, and recheck the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835973.430392,
+  "score_before": 287,
+  "score_after": 287
+ },
+ {
+  "function": "func_803207A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used); released unchanged. Saved best 287 (frame 0x50 vs target 0x48). Target stack: arg1 copy at 0x4C, sp47 at 0x47, sp40 float at 0x40, sp38 float at 0x38, sp2C at 0x2C, ra at 0x24. Target begins with lbu of 0x4F($sp) before the lbu of 0x47. Dead end: reordering the condition to (arg1 != 0) && (sp47 != 0xFF) scored 517. Next step: shrink the frame by 8 by removing pad_unused and keeping sp28 inline, then fix the arg1 copy position.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840137.776562,
+  "score_before": 287,
+  "score_after": 287
+ },
+ {
+  "function": "func_803207A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; not worked, no compile on this claim. Saved best 287 (rev 8cf15354b0ee7d3c78af) stands; frame 0x50 vs target 0x48. Target stack: sp47 at 0x47, sp2C at 0x2C, sp38/sp40 floats at 0x38/0x40, arg1 copy at 0x4C, ra at 0x24; target starts with lbu of 0x4F($sp) before lbu of 0x47. Next step: shrink the frame by reordering local declarations (sp47 and the float locals) before adding the arg1 copy, then check the 0x4C slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025422.593261,
+  "score_before": 287,
+  "score_after": 287
+ },
+ {
+  "function": "func_803207A4",
+  "text": "Tried this session: (a) adding u8 sp4F local (unused copy) -> 292; (b) signature arg1 as s32 -> 875 (worse, arg1 then read as lw at 0x54). Saved best 287 (rev 8cf15354b0ee7d3c78af, u8 arg1) still stands. Remaining mismatch: frame 0x50 vs target 0x48; target stores arg1 word at 0x4C and reads its byte at 0x4F; sp47 at 0x47 (ours at 0x4E/0x4F). Next step: shrink frame by 8 without changing arg1 type, e.g. drop pad_unused and check whether sp2C/sp28 are spilled; try compile_and_diff with a u8 sp47 declared after sp40/sp38 floats to move it to 0x47.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028373.111239,
+  "score_before": 287,
+  "score_after": 287,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
+ },
+ {
+  "function": "func_803207A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget used up); no compile on this claim. Saved best 8cf15354b0ee7d3c78af (score 287) stands. Remaining mismatch per handoff: frame 0x50 vs target 0x48; arg1 copy at 0x4C, sp47 at 0x47. Next step: shrink the frame by 8 without changing arg1 type (try dropping the pad_unused local and the sp2C/sp28 declaration order).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035273.551209,
+  "score_before": 287,
+  "score_after": 287
+ },
+ {
+  "function": "func_803207A4",
+  "text": "Still unmatched. Best source is the saved best 8cf15354b0ee (score 287); removing pad_unused gives 4a7eea155c7b (score 292, same frame 0x50 vs target 0x48). Tried this session on 4a7eea155c7b: s32 arg1 signature -> 880 (worse); (u8)arg1 casts in the two arg1 comparisons -> 292 (no change); adding an unused s32 sp4C local -> 292. Target stores arg1 as a word at 0x4C and reads byte 0x4F; sp47 at 0x47; frame 0x48. Our frame is 0x50 with sp47 at 0x4F. Next step: find a local arrangement that drops the frame by 8 (for example, move sp40/sp38 f32 declarations or sp28 pointer out of locals) while keeping arg1 a u8 parameter.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036471.482641,
+  "score_before": 287,
+  "score_after": 287,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
+ },
+ {
+  "function": "func_803207A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget reached); no compile run on this claim. Saved best 8cf15354b0ee (score 287). Next step: start from the saved best, which carries the frame mismatch 0x50 vs target 0x48; try shrinking by 8 bytes without changing the arg1 type, e.g. dropping pad_unused and one of the sp2C/sp28 locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797037393.862203,
+  "score_before": 287,
+  "score_after": 287
+ },
+ {
+  "function": "func_803207A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget); no compile on this claim. Start from saved best 8cf15354b0ee (score 287); frame is 0x50 vs target 0x48. Next step: drop one more 8-byte local (sp28 or sp2C) to shrink the frame, keeping the arg1 type as u8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075949.4884758,
+  "score_before": 287,
+  "score_after": 287
+ },
+ {
+  "function": "func_803207A4",
+  "text": "Still 0x50 frame vs target 0x48; best 287 (no match). Removing pad_unused gives 292 (same frame). Adding unused s32 sp30 gives 287 at revision 7ac4a944c271427ed4dd. Removing temp_v0 fails to compile (it is used). stack_padding/spill_normalization local repairs had nothing untried. Target layout: arg1 home at 0x4C (sw a1,0x4C), sp47 at 0x47, sp40/sp38 floats at 0x40/0x38, sp2C at 0x2C, sp28 at 0x28, temp_v0 in v0 (no spill). Candidate puts arg1 home at 0x54 and sp47 at 0x4F, so the extra 8 bytes sit below the arg home. Next step: find which local is the extra 8-byte slot (try making sp47 a s32 temp inside the branch or moving sp40 assignment after the calls).\nAdded unused s32 sp30 and removed temp_v0 declaration variants; removed pad_unused.\nScore 287 at best, frame still 0x50 vs 0x48; arg1 home at 0x54 vs 0x4C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084410.3602822,
+  "score_before": 287,
+  "score_after": 287,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
+ },
+ {
+  "function": "func_803207A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, so no compile on this claim. Start from saved best 8cf15354b0ee (score 287); frame is 0x50 vs target 0x48. Next step: drop one more 8-byte local (sp28 or sp2C) to shrink the frame, keeping the arg1 type as u8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085317.3544588,
+  "score_before": 287,
+  "score_after": 287
+ },
+ {
+  "function": "func_803207A4",
+  "text": "Best stays 287 (rev 8cf15354b0ee). Best structural result is 292 (rev 15b879c8e546), which drops the temp and sp28 locals and uses arg0+0x64 inline. Its frame now matches the target's 0x48, and the remaining diff is stack and register: target's sp38 at 0x38 vs ours at 0x3c, and the sp47 test. Target does `lbu $t8,0x4f($sp); beqz $t8` for the first compare, which a plain `(sp47 != 0xFF)` does not reproduce. Next step: from rev 15b879c8e546, change the condition so the first test on sp47 is a truthiness test, e.g. `if (sp47 != 0xFF && arg1)` with the arg1 check ordered first, then re-check whether sp38 moves to 0x38.",
+  "by": "claude-haiku-60",
+  "created_at": 1797191805.30782,
+  "score_before": 287,
+  "score_after": 287,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
+ },
+ {
+  "function": "func_803207A4",
+  "text": "Best stays 287 (rev 8cf15354b0ee, 96.4% match). Frame is 0x50 vs target 0x48; the diff is stack only plus the sp47 test. Tried: removing `s32 pad_unused;` (rev 4a7eea155c7b, scores 292, frame still 0x50, worse). Next step: shrink the frame by 8 bytes by removing the sp28 void* local (use arg0 + 0x64 inline, as the 292 structural variant does) and keep the sp47 test order. Keep arg1 as u8.",
+  "by": "claude-haiku-61",
+  "created_at": 1797197687.887256,
+  "score_before": 287,
+  "score_after": 287,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
+ },
+ {
+  "function": "func_803207A4",
+  "text": "Not matched. Saved best 287 (rev 8cf15354b0ee) stays. Dropping the sp28 and temp locals and using arg0+0x64 inline gives frame 0x48 and score 288 (rev 570cbaebce4babbdd796): the diff is sp40 at 0x40 (ours 0x3c) and the sp47 test. Swapping to `(arg1 != 0) && (sp47 != 0xFF)` scored 517 (rev 3c399a5a3f6371ec859e) and grew the frame to 0x50, so do not repeat it. Next step: keep the 288 form, add a local so sp40 lands at 0x40 (e.g. move sp40 declaration above sp47), and leave the test order as is.",
+  "by": "claude-haiku-61",
+  "created_at": 1797346405.946237,
+  "score_before": 287,
+  "score_after": 287,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
+ },
+ {
+  "function": "func_803207A4",
+  "text": "Not matched. Saved best stays 287 (rev 8cf15354b0ee). Best this session: rev fbfc37d3e753 (score 290, frame 0x48 correct, sp40 at 0x3c vs target 0x40, sp47 at 0x47 correct, first mismatch is the `beqz $t8` vs `beq $v0,$at` branch form). Failed: arg1 as s32 (880, target needs u8 arg1 with lbu from 0x4f); adding s32 pad before sp40 (292, frame 0x50); reordering locals to f32 sp40, f32 sp38, u8 sp47, s32 sp2C, s32 temp (292, sp40 moved to 0x44); adding trailing s32 pad_b (300, frame 0x50). Frame-size padding always grows the frame to 0x50 and is the wrong direction. Next step: on rev fbfc37d3 try a 4-byte-smaller temp: remove pad_unused and make sp38 a local declared before sp40, keeping the frame at 0x48; or try `if (sp47 != 0xFF && arg1)` ordering to match the branch form first.",
+  "by": "claude-haiku-61",
+  "created_at": 1797376879.543364,
+  "score_before": 287,
+  "score_after": 287,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
+ },
+ {
+  "function": "func_803207A4",
+  "text": "Not matched. New saved best 285 (rev 36248a2b1ddf): the frame is now 0x48 and matches. The shape is `u8 sp47; f32 sp40; s32 pad; f32 sp38;` with arg0+0x64 inline, sp40 = 0.0f first, and `if ((sp47 != 0xFF) && (arg1 != 0))`. Remaining diff: the target loads sp47 from 0x4f via `lbu $t8` + `beqz $t8` (the `beq $v0,$at,0xff` form ours emits is different), and has `lbu $v0,0x47`. Failed: swapping the condition to `(arg1 != 0) && (sp47 != 0xFF)` gave 517 (frame 0x50). Pad before sp40 (290), f32 order swapped without pad (295), pad between the f32s (285 = best). Next step: try a union {s32 w; u8 b[4];} for the sp47 slot, or a `(s32)sp47` compare, to get the lbu from 0x4f and the beqz form.",
+  "by": "claude-haiku-61",
+  "created_at": 1797416628.632433,
+  "score_before": 287,
+  "score_after": 285,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
+ },
+ {
+  "function": "func_803207A4",
+  "text": "Not matched. Best stays 285 (rev 36248a2b1ddff24503ac, frame 0x48 correct; the C in the claim). Tried and worse: (1) swapping the test to `(arg1 != 0) && (sp47 != 0xFF)`: 517, frame becomes 0x50. (2) declaring arg1 as s32: 875, the target's `lbu` on the a1 spill slot 0x4f is lost, so u8 arg1 is right. Target reads the arg1 flag via `lbu $t8,0x4f($sp)` and sp47 via `lbu $v0,0x47($sp)`, so the target tests arg1 first, which the 0x48 layout does not reproduce yet. Next step: keep u8 arg1 and the 285 structure, and try a nested if for the sp47 test, checking the frame stays 0x48 before comparing registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797418785.057962,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
  }
 ]

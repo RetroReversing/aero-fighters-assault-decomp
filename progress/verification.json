@@ -208645,6 +208645,98 @@
    "vram": 2150161752,
    "unit": "local_source_51539607673",
    "mode": "rom"
+  },
+  "func_803207A4": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "6742f67d7d2639072e186d240237be1c662cb25a"
+   },
+   "symbols_sha256": "13bde024c08f474dfdfbe1e0cbe7f5c0ed5d6c5534def19d5739afed862a3826",
+   "recorded_at": 1797574974.85005,
+   "attempt_id": 51539713511,
+   "source_sha256": "a03670fcf4837125df9b66768d636113f8db60633a3d8a089eb6839b096d6305",
+   "header_sha256": "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c",
+   "context_version": 57,
+   "compiler": {
+    "toolchain": "ido-7.1",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-7.1",
+    "registry_sha256": "5a60e1eb279ec57feac85f3959911971052c5a513751be2ab46ad6401e41da15",
+    "install_sha256": "a89e916fb5a463b9f6862f83fe4f534e7bdb08442efb62e910e45801908e2552",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-7.1",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul",
+      "-woff",
+      "649,838,712"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "6742f67d7d2639072e186d240237be1c662cb25a",
+     "game_code": "NERE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-7.1/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c"
+   },
+   "target_sha256": "bd5124b997e2d341633a5a98474135f25bbbad9341ba926b3bbbd5093e1a01a8",
+   "relocations_sha256": "7269b1826e304d47e69253fb346285b351a19eded2f8fa2bee8b67ba3209b3c0",
+   "vram": 2150762404,
+   "unit": "code_802EB090",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -210928,7 +211020,8 @@
   "fc4080c77774bc72b4e66d3a280a4271763db1662ddf1199cf729730ccb85306": "typedef struct Blk {\n    s16 magic;\n    s16 used;\n    u32 size;\n    struct Blk *next;\n    struct Blk *prev;\n} Blk;\n\nvoid func_802C66AC(Blk **arg0, void *arg1) {\n    Blk *b;\n\n    b = (Blk *)arg1 - 1;\n    if (b->magic == 0x7373 && b->used == 0) {\n        b->used = 1;\n        if (b->next != NULL && b->next->used != 0) {\n            b->size += b->next->size + sizeof(Blk);\n            b->next = b->next->next;\n            if (b->next != NULL) {\n                b->next->prev = b;\n            }\n        }\n        if (b->prev != NULL && b->prev->used != 0) {\n            u32 *ps = &b->prev->size;\n            *ps += b->size + sizeof(Blk);\n            b->prev->next = b->next;\n            if (b->next != NULL) {\n                b->next->prev = b->prev;\n            }\n        }\n    }\n}\n",
   "f6ca296bc4b88bd58fe12b8b24c911798e2c2383c0f2fc20c3c8ca389e060f2e": "void copy_matrix(void *, void *);\nextern f32 D_80344090;\nextern f32 D_80344094;\nextern f32 D_80344098;\nextern f32 D_8034409C;\nextern f32 D_803440A0;\n\nvoid func_802E988C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {\n    f32 one;\n    void *temp_v0;\n\n    one = 1.0f;\n    *(s32 *)arg0 = arg1;\n    if (arg3 == 1) {\n        *(s16 *)(arg0 + 0x7A) = (s16) (one * 255.0f);\n        *(s16 *)(arg0 + 0x7C) = (s16) (D_80344090 * 255.0f);\n        *(s16 *)(arg0 + 0x7E) = (s16) (D_80344094 * 255.0f);\n        *(s16 *)(arg0 + 0x8E) = 1;\n        *(f32 *)(arg0 + 0x90) = 0.5f;\n    } else if (arg3 == 2) {\n        *(s16 *)(arg0 + 0x7A) = (s16) (D_80344098 * 255.0f);\n        *(s16 *)(arg0 + 0x7C) = (s16) (D_8034409C * 255.0f);\n        *(s16 *)(arg0 + 0x7E) = (s16) (one * 255.0f);\n        *(s16 *)(arg0 + 0x8E) = 1;\n        *(f32 *)(arg0 + 0x90) = 0.5f;\n    } else if (arg3 == 5) {\n        *(s16 *)(arg0 + 0x7A) = (s16) (one * 255.0f);\n        *(s16 *)(arg0 + 0x7C) = (s16) (D_803440A0 * 255.0f);\n        *(s16 *)(arg0 + 0x7E) = (s16) (one * 255.0f);\n        *(s16 *)(arg0 + 0x8E) = 1;\n        *(f32 *)(arg0 + 0x90) = 0.5f;\n    }\n    temp_v0 = *(void **)(arg0 + 0xB4);\n    ((void (*)(void *, f32))(*(s32 *)((s8 *)temp_v0 + 0x1C)))((s8 *)arg0 + *(s16 *)((s8 *)temp_v0 + 0x18) + 4, 0.0f);\n    copy_matrix(arg0 + 8, (void *)arg2);\n    *(u8 *)(arg0 + 0xB0) = 1;\n}\n",
   "0202ab46f9a395d9ebc46cfacf62006cd82dde31fa27b097fa0ca40907c2e4d3": "typedef char *va_list;\n#define va_start(ap, parmN) ((ap) = (char *)(&(parmN) + 1))\n#define va_arg(ap, mode) ((mode *)((ap) = (char *)((((int)(ap) + 3) & ~3) + sizeof(mode))))[-1]\n#define va_end(ap) ((void)0)\n\ntypedef struct {\n    u8 pad[0x1C];\n    s32 flags;\n} Sobj;\n\nSobj *func_8022FB4C(s32);\nvoid func_80231A24(char *, ...);\nextern char sUvSobjPropsInvalidIdFmt[];\nextern char sUvSobjPropsUnknownPropFmt[];\n\nvoid func_8022FBDC(s32 arg0, ...) {\n    Sobj *sobj;\n    va_list ap;\n    s32 prop;\n\n    sobj = func_8022FB4C(arg0);\n    if (sobj == NULL) {\n        func_80231A24(sUvSobjPropsInvalidIdFmt, arg0);\n        return;\n    }\n\n    va_start(ap, arg0);\n    while (1) {\n        ap = (char *)(((int)ap + 3) & ~3);\n        prop = *(s32 *)ap;\n        ap += 4;\n        switch (prop) {\n        case 0:\n            va_end(ap);\n            return;\n        case 1:\n            ap = (char *)(((int)ap + 3) & ~3);\n            sobj->flags = *(s32 *)ap;\n            ap += 4;\n            break;\n        case 2:\n            ap = (char *)(((int)ap + 3) & ~3);\n            sobj->flags &= ~(1 << *(s32 *)ap);\n            ap += 4;\n            break;\n        case 3:\n            ap = (char *)(((int)ap + 3) & ~3);\n            sobj->flags |= 1 << *(s32 *)ap;\n            ap += 4;\n            break;\n        default:\n            func_80231A24(sUvSobjPropsUnknownPropFmt, prop);\n            va_end(ap);\n            return;\n        }\n    }\n}\n",
-  "7ebf5ba9c9ec6e115e7cc1072a5e0945f19eb5744dd99f6e9879a6734e6744f4": "typedef struct {\n    u8 pad[0x70];\n    s32 arr1[15];\n    s32 arr2[15];\n    s32 arr3[15];\n    s16 count1;\n    s16 count2;\n    s16 count3;\n} Obj_8028DD58;\n\nvoid func_8028DD58(Obj_8028DD58 *arg0, s16 arg1, s16 arg2, s32 *arg3) {\n    s32 i;\n\n    if (arg1 == 1) {\n        arg0->count1 = arg2;\n        for (i = 0; i < arg0->count1; i++) {\n            arg0->arr1[i] = arg3[i];\n        }\n    }\n    if (arg1 == 2) {\n        arg0->count2 = arg2;\n        for (i = 0; i < arg0->count2; i++) {\n            arg0->arr2[i] = arg3[i];\n        }\n    }\n    if (arg1 == 3) {\n        arg0->count3 = arg2;\n        for (i = 0; i < arg0->count3; i++) {\n            arg0->arr3[i] = arg3[i];\n        }\n    }\n}\n"
+  "7ebf5ba9c9ec6e115e7cc1072a5e0945f19eb5744dd99f6e9879a6734e6744f4": "typedef struct {\n    u8 pad[0x70];\n    s32 arr1[15];\n    s32 arr2[15];\n    s32 arr3[15];\n    s16 count1;\n    s16 count2;\n    s16 count3;\n} Obj_8028DD58;\n\nvoid func_8028DD58(Obj_8028DD58 *arg0, s16 arg1, s16 arg2, s32 *arg3) {\n    s32 i;\n\n    if (arg1 == 1) {\n        arg0->count1 = arg2;\n        for (i = 0; i < arg0->count1; i++) {\n            arg0->arr1[i] = arg3[i];\n        }\n    }\n    if (arg1 == 2) {\n        arg0->count2 = arg2;\n        for (i = 0; i < arg0->count2; i++) {\n            arg0->arr2[i] = arg3[i];\n        }\n    }\n    if (arg1 == 3) {\n        arg0->count3 = arg2;\n        for (i = 0; i < arg0->count3; i++) {\n            arg0->arr3[i] = arg3[i];\n        }\n    }\n}\n",
+  "a03670fcf4837125df9b66768d636113f8db60633a3d8a089eb6839b096d6305": "s32 func_803021B8(s32, void *, s32, s32, s32);\ns32 func_80302394(s32, void *);\ns32 func_803025AC(s32, void *, f32);\ns32 func_803025E4(s32, void *, f32);\ns32 func_80305E10(s32, s32, s32);\ns32 func_80305E70(s32);\nu8 func_80320640(void *, s32);\nf32 func_80320670(void *, s32);\ns32 func_803206A8(void *, s32);\ns32 func_803206F4(void *, s32);\nf32 func_8032072C(void *, s32);\nextern s32 D_8033E63C;\n\nvoid func_803207A4(u8 *arg0, u8 arg1)\n{\n    u8 sp47;\n    f32 sp40;\n    s32 pad;\n    f32 sp38;\n\n    sp40 = 0.0f;\n    if (*(s32 *)(arg0 + 0x60) == 0xC) {\n        sp47 = 0xF;\n    } else {\n        sp47 = func_80320640(arg0, 1);\n        sp40 = func_80320670(arg0, 1);\n    }\n    func_803206A8(arg0, 1);\n    sp38 = func_8032072C(arg0, func_803206F4(arg0, 1));\n    if (arg1 && (sp47 != 0xFF)) {\n        if (func_803021B8(D_8033E63C + 0x8F4, arg0 + 0x64, sp47, func_80305E10(func_80305E70(*(s32 *)(arg0 + 0x4C)), 0x320, 0), 8) != 0) {\n            func_803025AC(D_8033E63C + 0x8F4, arg0 + 0x64, sp40);\n            func_803025E4(D_8033E63C + 0x8F4, arg0 + 0x64, sp38);\n        }\n    }\n    if (arg1 == 0) {\n        func_80302394(D_8033E63C + 0x8F4, arg0 + 0x64);\n    }\n}\n"
  },
  "headers": {
   "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c": "/* context.h for AERO FIGHTERS ASSAUL: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ns32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2);\n",
