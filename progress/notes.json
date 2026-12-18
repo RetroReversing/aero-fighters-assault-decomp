@@ -7562,14 +7562,6 @@
   "score_after": 1315
  },
  {
-  "function": "func_8029F24C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. Machine draft: math_mtx4Identity on a local f32 matrix, then a 10-iteration loop over 0x1DC-stride entries that updates f32 fields at 0x1310/0x1314/0x1318 from 0x1298/0x129C/0x12A0, builds a 3-float vector sp88 and calls copy_matrix(var_s0+4, &sp58). Returns 0 or 1 from the field at 0x68. Next step: check the draft's float expressions against the asm; verify the callee prototypes (math_mtx4Identity, copy_matrix) and the stack layout first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796641415.8408089,
-  "score_before": 1760,
-  "score_after": 1760
- },
- {
   "function": "func_802BBCB4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. Saved C scores 1290 under ido-5.3 (1640 under its own profile); not exact. The draft walks a circular list via offset 0x4C from the pointer at 0x220, tests arg1 against f32 fields 0 and 4, calls func_802CF148 with 6 output floats, then divides two dot products. Next step: try the saved C under ido-5.3 with try_compiler as the handoff says, then check the loop shape against the asm.",
   "by": "api-claude-haiku-5-5-20",
@@ -16666,14 +16658,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14f885cef3b5d3edb8ea9094a44d11ac9fe384da7d9c3a99a25e9a0afa4f97c5"
  },
  {
-  "function": "func_8029F24C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session context budget reached). Machine draft (saved score 1760) uses math_mtx4Identity(&sp58) on a local f32 matrix, a 10-iteration loop (s16 limit 0xA, var_s1 counter, var_s0 += 0x1DC) that is gated on s16 at +0x68 >= 0, updates f32 fields at 0x1310/0x1314/0x1318 from 0x1298/0x129C/0x12A0, builds sp88[3] and calls copy_matrix(var_s0+4, &sp58), sets +0xAC = 1; afterwards returns 0 if arg0->0x68 < 0 else 1. Next step: compile a clean version with the same loop shape (the draft's *(2.0f * ...) term needs checking against the asm), then judge the register use of arg0 (likely fp/s-regs) before tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693551.006743,
-  "score_before": 1559,
-  "score_after": 1559
- },
- {
   "function": "func_802BBCB4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session context budget reached). Best known: saved 1146 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler with the saved C). Structure from the draft: circular list walk from arg0->0x220 via next pointer at +0x4C, test arg1 against f32 fields at 0 and 4 of the node, call func_802CF148 with 6 f32 out-pointers (sp48..sp34), then two dot products divided by the last one. Next step: try the saved C under ido-5.3 with the dot-product sums written in the target's order (check the asm for the order of the three multiply-adds), then compare register use of the list pointer.",
   "by": "api-claude-haiku-5-5-20",
@@ -19856,15 +19840,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14f885cef3b5d3edb8ea9094a44d11ac9fe384da7d9c3a99a25e9a0afa4f97c5"
  },
  {
-  "function": "func_8029F24C",
-  "text": "Not matched. Target frame 0x98: sp58 is a 12-float (0x30) block at sp+0x58 (math_mtx4Identity and copy_matrix get sp+0x58), sp88[3] at 0x88..0x93, sdc1 $f20 at 0x18, arg2 kept in $f20 across calls (mtc1 $a2,$f20 twice). Best C attempts (sp58[12] with sp88[3]) give frame 0x88, sp58 at 0x4C, and arg2 spilled to stack (lwc1 0x90($sp)) instead of kept in $f20: scores 2052-2055. Swapping decl order or adding pad[6] did not help (2053-2055). Saved best (1559) is a different m2c-style draft with a single f32 sp58 and &sp58, not better structurally. Next step: make arg2 live in a callee-saved float (e.g. copy into a local f32 declared before the loop, or use arg2 in the first expression so IDO allocates $f20), and find a local layout that puts the 0x30 block at 0x58 (maybe an extra 0x18-byte local is present in the target frame).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796769886.083455,
-  "score_before": 1560,
-  "score_after": 1560,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
- },
- {
   "function": "func_802BBCB4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 with a clean C (list walk via *(u8**)(arg0+0x220), next via +0x4C, sp48..sp34 passed to func_802CF148, matrix terms on arg2 at 0/4,0xC/0x10/0x1C/0x14 etc.), score 1290. Remaining diff: target frame is 0x60 (ours 0x58); target locals sp48/44/40/3C/38/34 at 0x48..0x34 (ours 0x54..0x40), i.e. 8 bytes of extra space below the locals and the a3 home at 0x6C vs 0x64. Also arg2 field offsets in temp_fv0 expression order differ (target loads arg2+0 first for the sp48 term). Next step: add an extra 8-byte local (e.g. an unused f32 pair or a pointer temp) or reorder declarations to push locals down 8 bytes, and fix the temp_fv0 expression order to match the target's first load at arg2+0x0. Under ido-7.1 the best was 1214 (not explored further).",
   "by": "api-claude-haiku-5-5-20",
@@ -22651,14 +22626,6 @@
   "created_at": 1796784770.229752,
   "score_before": 1095,
   "score_after": 1095
- },
- {
-  "function": "func_8029F24C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Inherited notes: target frame 0x98 with sp58 a 12-float block (math_mtx4Identity and copy_matrix take sp+0x58) and sp88[3]; arg2 kept in $f20 across calls (sdc1 $f20 at 0x18). Best C attempts scored 2052-2055 with frame 0x88 and arg2 spilled. Next step: declare the 12-float matrix as f32 sp58[12] (not a scalar) and the 3-float sp88 after it, keep arg2 as a f32 parameter used after both calls so it lives in $f20; check frame size first before register details.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784784.8881202,
-  "score_before": 1559,
-  "score_after": 1559
  },
  {
   "function": "func_802BBCB4",
@@ -29622,15 +29589,6 @@
   "score_after": 1095
  },
  {
-  "function": "func_8029F24C",
-  "text": "Best 1558 (rev 65877df40bf59478225e). Key finding: declaring sp58 as f32 sp58[16] (math_mtx4Identity(sp58), copy_matrix(var_s0+4, sp58), sp58[12..14] for the sp88 values) plus an unused pad local f32 a2f makes the frame 0x98 like the target. Still missing: arg2 is spilled to its home slot (lwc1 0xa0($sp)) instead of living in $f20 (target: mtc1 $a2,$f20 at entry, sdc1 $f20,0x18($sp)). Tried without effect: a2f=arg2 before the math call; 2.0f reordering; f32 two local (compile error, variants are independent). Next step: find a source form where arg2 is consumed before the jal math_mtx4Identity (or make the 2.0f constant share f20), so IDO keeps arg2 in a callee-saved FP reg and the 8-byte fs0 save appears.\nMoved a2f = arg2 before math_mtx4Identity and used a2f in the add; also reordered 2.0f multiply.\nNo change: arg2 still spilled to the home slot, no sdc1 $f20 save, sp58 at 0x54 instead of 0x58.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811696.8554912,
-  "score_before": 1560,
-  "score_after": 1558,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
- },
- {
   "function": "func_802BBCB4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the draft scores 1149-1151 (try_compiler only, not saved). Declaration order of sp34..sp48 controls the stack layout: declaring sp48 first gives sp48 at 0x5c and sp34 at 0x48 (target: sp48 0x48, sp44 0x44, ..., sp34 0x34, i.e. sp48 first at the highest of the block but whole block 0x14 lower). Locals in target sit at 0x34..0x4b; ours at 0x48..0x5f, so the frame/locals offset is off by about 0x14, not just 8 bytes. Next step: under ido-5.3, check whether a pad local or moving the arg3/arg4 stores changes the locals' base; or try the sp34-first ordering with a 0x14-byte pad after the arrays.",
   "by": "api-claude-haiku-5-5-20",
@@ -29936,14 +29894,6 @@
   "score_before": 1100,
   "score_after": 1100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14f885cef3b5d3edb8ea9094a44d11ac9fe384da7d9c3a99a25e9a0afa4f97c5"
- },
- {
-  "function": "func_8029F24C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: ending for budget, no compiles run by me. Inherited best 1558 (rev 65877df40bf59478225e) per prior notes. Next step: keep the sp58 f32[16] block and the pad local, then make arg2 live in $f20 across the calls (declare a copy `f32 keep = arg2;` before math_mtx4Identity and use it in the temp computation), and check the frame becomes 0x98.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812637.065428,
-  "score_before": 1558,
-  "score_after": 1558
  },
  {
   "function": "func_802BBCB4",
@@ -33484,15 +33434,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca5d45c0e9e2cf7b439e01fff82d461b82ce096c6e6b2aa321abf90455635f26"
  },
  {
-  "function": "func_8029F24C",
-  "text": "Best stays 1558 (rev 65877df40bf59478225e). Tried this session: adding `f32 keep; keep = arg2;` before math_mtx4Identity -> still 1558, no change; diff still shows arg2 spilled (lwc1 0xa0($sp)) instead of living in $f20 (target mtc1 $a2,$f20 twice, sdc1 $f20,0x18($sp)), and stack slots 0x30/0x20 vs target 0x38/0x28, addiu $s6 at 0x54 vs 0x58. Next step: the frame is 0x98 but the saved-register slots are 8 bytes lower than target, suggesting one extra 8-byte-aligned local (e.g. a f64 or extra pad before sp58) should sit above sp58; try declaring a double/f32 pad after sp58 and check whether $f20 saves appear.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796823870.046839,
-  "score_before": 1558,
-  "score_after": 1558,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
- },
- {
   "function": "func_802975F0",
   "text": "Best stays 9 (rev 58122673eba480ed7c31); only difference is frame 0x58 vs target 0x50 (locals shifted up 8). This session: adding an unused s32 pad -> 14; changing temp_v0 to s32 -> 9 (no change). Next step: the extra 8 bytes is likely a double-aligned or 8-byte local; try replacing one f32 (e.g. temp_fv0) with a local whose declaration sits after sp4C, or check whether the sp44/48/4C block needs to be a single f32 sp44[3] array.",
   "by": "api-claude-haiku-5-5-20",
@@ -36797,14 +36738,6 @@
   "score_after": 1095
  },
  {
-  "function": "func_8029F24C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Inherited best (1558, rev 65877df40bf59478225e) is the state to start from. Known remaining diff per prior notes: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of living in $f20 across calls (target: mtc1 $a2,$f20 twice, sdc1 $f20,0x18($sp)); stack slots 0x30/0x20 vs target 0x38/0x28; addiu $s6 at 0x54 vs 0x58. Next step: keep the f32 sp58[16] block and pad local, add `f32 keep = arg2;` before math_mtx4Identity and use keep in the temp computation, then reorder the saved-register/stack slot declarations to get 0x38/0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796837447.881012,
-  "score_before": 1558,
-  "score_after": 1558
- },
- {
   "function": "func_802BBCB4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Start from the ido-5.3 profile note (1146 for the draft). Next step: under try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), add one 8-byte pad local to reach frame 0x60 (target sp48 at 0x48, sp34 at 0x34) and declare sp48 first so it sits highest; then fix the operand order of the final two divisions.",
   "by": "api-claude-haiku-5-5-20",
@@ -38260,14 +38193,6 @@
   "created_at": 1796841337.587713,
   "score_before": 1095,
   "score_after": 1095
- },
- {
-  "function": "func_8029F24C",
-  "text": "Not worked this session. Compiled the m2c draft as shown, but it failed to build: the M2C_FIELD macros were not in my submitted source (I dropped the header block). Inherited best 1558 is at rev 65877df40bf59478225e; start from that. Known diff: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of kept in $f20 across calls (target: mtc1 $a2,$f20 twice, sdc1 $f20,0x18($sp)); stack slots 0x30/0x20 vs target 0x38/0x28; addiu $s6 at 0x54 vs 0x58. Next step: from 65877df4, try keeping arg2 in a callee-saved f20 via an early copy into a local f32 declared before math_mtx4Identity, and recheck slot offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796841398.9657578,
-  "score_before": 1558,
-  "score_after": 1558
  },
  {
   "function": "func_802BBCB4",
@@ -42471,14 +42396,6 @@
   "score_before": 1100,
   "score_after": 1100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14f885cef3b5d3edb8ea9094a44d11ac9fe384da7d9c3a99a25e9a0afa4f97c5"
- },
- {
-  "function": "func_8029F24C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for budget). Start from the inherited best 1558 (rev 65877df40bf59478225e), not the m2c draft shown here. Known residual per earlier notes: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of living in $f20 across calls (target: mtc1 $a2,$f20 twice, sdc1 $f20,0x18($sp)); stack slots 0x30/0x20 vs target 0x38/0x28. Next step: make arg2 a live f32 local copied before the first call (f32 f = arg2;) so IDO keeps it in an fs register, then fix the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796852758.096742,
-  "score_before": 1558,
-  "score_after": 1558
  },
  {
   "function": "func_802BBCB4",
@@ -64443,14 +64360,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14f885cef3b5d3edb8ea9094a44d11ac9fe384da7d9c3a99a25e9a0afa4f97c5"
  },
  {
-  "function": "func_8029F24C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Start from inherited best 1558 (revision 65877df40bf59478225e), not the m2c draft shown (the draft needs its M2C macros included). Known residual: arg2 (f32) is spilled (lwc1 0xa0($sp)) rather than kept in $f20 across calls; target does mtc1 $a2,$f20 twice and sdc1 $f20,0x18($sp); stack slots 0x30/0x20 differ. Next step: write arg2 into a local f32 copy before the first call so IDO keeps it in a callee-saved FP register, then check the stack offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076988.673331,
-  "score_before": 1558,
-  "score_after": 1558
- },
- {
   "function": "func_802BBCB4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Start from saved best 1214 (own profile) or the ido-5.3 profile candidate (1149 via try_compiler). Remaining diff: stack slot layout for the func_802CF148 out-params (sp34..sp48 should sit at 0x34..0x48 with frame 0x60; ours land at 0x4C-0x5C). Next step: reorder the sp declarations so the out-params are allocated at the bottom of the frame, then re-check the float expression grouping.",
   "by": "api-claude-haiku-5-5-20",
@@ -68512,14 +68421,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5d496e214061faa8e12d9c0bdafad1fba68e00cc341ce7373956c8f2651bd80"
  },
  {
-  "function": "func_8029F24C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: budget nearly used, no compile. Start from inherited best rev 65877df40bf59478225e (score 1558), not the m2c draft (it needs the M2C macros). Known residual: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of living in $f20 across calls; target does mtc1 $a2,$f20 twice and sdc1 $f20,0x18($sp); stack slots differ. Next step: keep arg2 in a local f32 copied before the first call, so IDO allocates it to $f20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087070.8858922,
-  "score_before": 1558,
-  "score_after": 1558
- },
- {
   "function": "func_802BBCB4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: budget nearly used, no compile. Start from saved best 1214 (own profile), or try the ido-5.3 profile candidate (1146 via try_compiler) with flags \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\". Remaining diff: stack slot layout for the func_802CF148 out-params (sp34..sp48 should sit at 0x34..0x48 with frame 0x60; ours land at 0x4C-0x5C). Next step: reorder the sp declarations so the out-params are placed at the bottom of the frame, then fix the float expression order.",
   "by": "api-claude-haiku-5-5-20",
@@ -68903,14 +68804,6 @@
   "score_before": 3635,
   "score_after": 2501,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
- },
- {
-  "function": "func_8029F24C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (low effort budget); no compile was run on this claim. Start from inherited best rev 65877df40bf59478225e (score 1558), not the m2c draft (needs M2C macros). Known residual from the prior handoff: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of kept in $f20 across calls; target does mtc1 $a2,$f20 twice and sdc1 $f20,0x18($sp). Next step: keep arg2 in a local f32 copy declared before the loop so it lives in a callee-saved FPR across math_mtx4Identity/copy_matrix calls.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087992.9614,
-  "score_before": 1558,
-  "score_after": 1558
  },
  {
   "function": "func_802BBCB4",
@@ -105372,5 +105265,193 @@
   "score_before": 405,
   "score_after": 315,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44ec416160d592eb0461b46875ff313f9cb645f6f913647bdf372e67d4328c05"
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. Machine draft: math_mtx4Identity on a local f32 matrix, then a 10-iteration loop over 0x1DC-stride entries that updates f32 fields at 0x1310/0x1314/0x1318 from 0x1298/0x129C/0x12A0, builds a 3-float vector sp88 and calls copy_matrix(var_s0+4, &sp58). Returns 0 or 1 from the field at 0x68. Next step: check the draft's float expressions against the asm; verify the callee prototypes (math_mtx4Identity, copy_matrix) and the stack layout first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796641415.8408089,
+  "score_before": 1760,
+  "score_after": 1760
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session context budget reached). Machine draft (saved score 1760) uses math_mtx4Identity(&sp58) on a local f32 matrix, a 10-iteration loop (s16 limit 0xA, var_s1 counter, var_s0 += 0x1DC) that is gated on s16 at +0x68 >= 0, updates f32 fields at 0x1310/0x1314/0x1318 from 0x1298/0x129C/0x12A0, builds sp88[3] and calls copy_matrix(var_s0+4, &sp58), sets +0xAC = 1; afterwards returns 0 if arg0->0x68 < 0 else 1. Next step: compile a clean version with the same loop shape (the draft's *(2.0f * ...) term needs checking against the asm), then judge the register use of arg0 (likely fp/s-regs) before tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693551.006743,
+  "score_before": 1559,
+  "score_after": 1559
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "Not matched. Target frame 0x98: sp58 is a 12-float (0x30) block at sp+0x58 (math_mtx4Identity and copy_matrix get sp+0x58), sp88[3] at 0x88..0x93, sdc1 $f20 at 0x18, arg2 kept in $f20 across calls (mtc1 $a2,$f20 twice). Best C attempts (sp58[12] with sp88[3]) give frame 0x88, sp58 at 0x4C, and arg2 spilled to stack (lwc1 0x90($sp)) instead of kept in $f20: scores 2052-2055. Swapping decl order or adding pad[6] did not help (2053-2055). Saved best (1559) is a different m2c-style draft with a single f32 sp58 and &sp58, not better structurally. Next step: make arg2 live in a callee-saved float (e.g. copy into a local f32 declared before the loop, or use arg2 in the first expression so IDO allocates $f20), and find a local layout that puts the 0x30 block at 0x58 (maybe an extra 0x18-byte local is present in the target frame).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796769886.083455,
+  "score_before": 1560,
+  "score_after": 1560,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Inherited notes: target frame 0x98 with sp58 a 12-float block (math_mtx4Identity and copy_matrix take sp+0x58) and sp88[3]; arg2 kept in $f20 across calls (sdc1 $f20 at 0x18). Best C attempts scored 2052-2055 with frame 0x88 and arg2 spilled. Next step: declare the 12-float matrix as f32 sp58[12] (not a scalar) and the 3-float sp88 after it, keep arg2 as a f32 parameter used after both calls so it lives in $f20; check frame size first before register details.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784784.8881202,
+  "score_before": 1559,
+  "score_after": 1559
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "Best 1558 (rev 65877df40bf59478225e). Key finding: declaring sp58 as f32 sp58[16] (math_mtx4Identity(sp58), copy_matrix(var_s0+4, sp58), sp58[12..14] for the sp88 values) plus an unused pad local f32 a2f makes the frame 0x98 like the target. Still missing: arg2 is spilled to its home slot (lwc1 0xa0($sp)) instead of living in $f20 (target: mtc1 $a2,$f20 at entry, sdc1 $f20,0x18($sp)). Tried without effect: a2f=arg2 before the math call; 2.0f reordering; f32 two local (compile error, variants are independent). Next step: find a source form where arg2 is consumed before the jal math_mtx4Identity (or make the 2.0f constant share f20), so IDO keeps arg2 in a callee-saved FP reg and the 8-byte fs0 save appears.\nMoved a2f = arg2 before math_mtx4Identity and used a2f in the add; also reordered 2.0f multiply.\nNo change: arg2 still spilled to the home slot, no sdc1 $f20 save, sp58 at 0x54 instead of 0x58.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811696.8554912,
+  "score_before": 1560,
+  "score_after": 1558,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: ending for budget, no compiles run by me. Inherited best 1558 (rev 65877df40bf59478225e) per prior notes. Next step: keep the sp58 f32[16] block and the pad local, then make arg2 live in $f20 across the calls (declare a copy `f32 keep = arg2;` before math_mtx4Identity and use it in the temp computation), and check the frame becomes 0x98.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812637.065428,
+  "score_before": 1558,
+  "score_after": 1558
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "Best stays 1558 (rev 65877df40bf59478225e). Tried this session: adding `f32 keep; keep = arg2;` before math_mtx4Identity -> still 1558, no change; diff still shows arg2 spilled (lwc1 0xa0($sp)) instead of living in $f20 (target mtc1 $a2,$f20 twice, sdc1 $f20,0x18($sp)), and stack slots 0x30/0x20 vs target 0x38/0x28, addiu $s6 at 0x54 vs 0x58. Next step: the frame is 0x98 but the saved-register slots are 8 bytes lower than target, suggesting one extra 8-byte-aligned local (e.g. a f64 or extra pad before sp58) should sit above sp58; try declaring a double/f32 pad after sp58 and check whether $f20 saves appear.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796823870.046839,
+  "score_before": 1558,
+  "score_after": 1558,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Inherited best (1558, rev 65877df40bf59478225e) is the state to start from. Known remaining diff per prior notes: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of living in $f20 across calls (target: mtc1 $a2,$f20 twice, sdc1 $f20,0x18($sp)); stack slots 0x30/0x20 vs target 0x38/0x28; addiu $s6 at 0x54 vs 0x58. Next step: keep the f32 sp58[16] block and pad local, add `f32 keep = arg2;` before math_mtx4Identity and use keep in the temp computation, then reorder the saved-register/stack slot declarations to get 0x38/0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837447.881012,
+  "score_before": 1558,
+  "score_after": 1558
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "Not worked this session. Compiled the m2c draft as shown, but it failed to build: the M2C_FIELD macros were not in my submitted source (I dropped the header block). Inherited best 1558 is at rev 65877df40bf59478225e; start from that. Known diff: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of kept in $f20 across calls (target: mtc1 $a2,$f20 twice, sdc1 $f20,0x18($sp)); stack slots 0x30/0x20 vs target 0x38/0x28; addiu $s6 at 0x54 vs 0x58. Next step: from 65877df4, try keeping arg2 in a callee-saved f20 via an early copy into a local f32 declared before math_mtx4Identity, and recheck slot offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841398.9657578,
+  "score_before": 1558,
+  "score_after": 1558
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for budget). Start from the inherited best 1558 (rev 65877df40bf59478225e), not the m2c draft shown here. Known residual per earlier notes: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of living in $f20 across calls (target: mtc1 $a2,$f20 twice, sdc1 $f20,0x18($sp)); stack slots 0x30/0x20 vs target 0x38/0x28. Next step: make arg2 a live f32 local copied before the first call (f32 f = arg2;) so IDO keeps it in an fs register, then fix the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852758.096742,
+  "score_before": 1558,
+  "score_after": 1558
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Start from inherited best 1558 (revision 65877df40bf59478225e), not the m2c draft shown (the draft needs its M2C macros included). Known residual: arg2 (f32) is spilled (lwc1 0xa0($sp)) rather than kept in $f20 across calls; target does mtc1 $a2,$f20 twice and sdc1 $f20,0x18($sp); stack slots 0x30/0x20 differ. Next step: write arg2 into a local f32 copy before the first call so IDO keeps it in a callee-saved FP register, then check the stack offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076988.673331,
+  "score_before": 1558,
+  "score_after": 1558
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: budget nearly used, no compile. Start from inherited best rev 65877df40bf59478225e (score 1558), not the m2c draft (it needs the M2C macros). Known residual: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of living in $f20 across calls; target does mtc1 $a2,$f20 twice and sdc1 $f20,0x18($sp); stack slots differ. Next step: keep arg2 in a local f32 copied before the first call, so IDO allocates it to $f20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087070.8858922,
+  "score_before": 1558,
+  "score_after": 1558
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (low effort budget); no compile was run on this claim. Start from inherited best rev 65877df40bf59478225e (score 1558), not the m2c draft (needs M2C macros). Known residual from the prior handoff: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of kept in $f20 across calls; target does mtc1 $a2,$f20 twice and sdc1 $f20,0x18($sp). Next step: keep arg2 in a local f32 copy declared before the loop so it lives in a callee-saved FPR across math_mtx4Identity/copy_matrix calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087992.9614,
+  "score_before": 1558,
+  "score_after": 1558
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "Not matched after 5 compiles this claim; best stays 1316 (rev 65877df40bf59478225e). Tried: arg2 read before math_mtx4Identity (1696), arg2 as s32 bitcast (1859), arg2 copied into a local `keep` before the call (1316, same as best). Every variant keeps arg2 in a stack slot 0xa0 (lwc1 reload) instead of the target's callee-saved $f20. Target: entry `sdc1 $f20,0x18($sp)` then `mtc1 $a2,$f20`; $f20 is later reused for constant 2.0f (`lui $at,0x4000; mtc1 $at,$f20`) after the first add.s, so arg2 is dead by then; frame 0x98 with sp58 at 0x58. Next step: find the source construct that makes IDO keep a float param in a callee-saved FP register across the jal (likely an FP use of arg2 before the call, not a copy); the 16-byte frame gap is the sdc1 slot plus unused locals.\narg2 pre-call read; arg2 s32 bitcast; arg2 copied into local before call\n1696, 1859, and 1316 (unchanged from best)",
+  "by": "claude-haiku-61",
+  "created_at": 1797195429.613253,
+  "score_before": 1558,
+  "score_after": 1316,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "Not matched. Start from the inherited best 1316 (rev 65877df40bf59478225e). Tried this session: `keep = arg2` as first statement, `i` loop index, and `arg0 + i*0xC` for temp_v0 (rev e3caddb1bd38eb17f9d9) scored 1696, worse. Its frame is 0x90 vs target 0x98. The 8-byte gap matches the target's `sdc1 $f20,0x18($sp)` (a callee-saved double save), so the target keeps arg2 in $f20 and we spill it to 0x98. Also the target loads the 2.0f constant (lui $at,0x4000; mtc1 $at,$f20) into $f20 inside the loop, so $f20 is reused for two values. Next step: make the 2.0f multiply a separate local f32 that is assigned in the loop, so the frame grows to 0x98 and $f20 is saved, then fix offsets.",
+  "by": "claude-haiku-60",
+  "created_at": 1797204136.121275,
+  "score_before": 1316,
+  "score_after": 1316,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "claude-haiku-61: not matched; best stays 1316 (rev cb117ac2af23829ee98f). This session: `keep = arg2` after math_mtx4Identity gave 1316 again (rev b7bd4f82ac83da8ba03a), no change. Target keeps arg2 in callee-saved $f20 (sdc1 $f20,0x18($sp) at entry, mtc1 $a2,$f20 twice, mul.s $f10,$f20,$f8 in the sp58[14] expression), so the candidate's 0x90 frame and lwc1 0xa0($sp) reload differ. Next step: write the sp58[14] term so arg2 appears as a multiplicand (e.g. 2.0f * arg2 * ...) rather than only in the m1388 update, to see whether IDO then keeps it in $f20.",
+  "by": "claude-haiku-61",
+  "created_at": 1797348633.716281,
+  "score_before": 1316,
+  "score_after": 1316,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "Not matched. Saved best 1316 stands; my candidate was 1326 (rev b1f534296488dca407d5, the s32 arg1 change), so it is not the start. Target keeps arg2 in callee-saved $f20 (sdc1 $f20,0x18($sp) at entry; mtc1 $a2,$f20 twice), giving a 0x98 frame; our versions use 0x90 with arg2 reloaded from 0x98($sp). Both previous handoff notes already tried `keep = arg2`, which didn't fix it. Next step: make arg2 live across math_mtx4Identity by using it only after that call (or through a local f32 copy kept in a register), so IDO spills $f20 and the frame becomes 0x98 before touching the spill offsets.",
+  "by": "claude-haiku-61",
+  "created_at": 1797377991.762435,
+  "score_before": 1316,
+  "score_after": 1316,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "claude-haiku-61: not matched. Best = 420 (94.8%), revision 10a2d414a10589956077: the saved source with `a2f = arg2;` at top, `(a2f * m138C * temp_fv0 * temp_fv0)` in sp58[14], and `temp` folded into a direct store to m1388. Using `a2f` (not 2.0f) was the key change (1316 -> 563). Tried and rejected: separate `f32 two = 2.0f` local (526); `arg1 = arg1 + 0` after loop_literal (no effect, 420). Remaining diffs at 420: target frame 0x98 (ours 0x78-equivalent 0xa0 in other revisions; 420 variant is 0x98-match on frame? see last_diff); target has `sw $a1,0x9c($sp)` (arg1 spilled to its home before jal) which we do not produce; target has `lui $at,0x4000; mtc1 $at,$f20` after add.s (2.0f constant held in callee-saved $f20), and `addiu $s4,$zero,0xc` is reordered. Next step: find a source form that makes arg1 live after the jal so IDO spills it at 0x9c, then retry hoisting the 2.0f constant into a loop-carried float.",
+  "by": "claude-haiku-61",
+  "created_at": 1797396299.50502,
+  "score_before": 1316,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "Not matched, and I can't get closer from here this session: the saved best is 420 (rev e30b44a0406b5cc6634e). The remaining diff is structural, not a constant. The target spills a1 at entry (sw $a1,0x9c($sp)) and materialises 2.0f (lui $at,0x4000; mtc1 into callee-saved $f20), which my source does not reproduce. try_local_repairs (3 compiles this session): the argument_home_slot variant (`int *__repair_home1 = &arg1;`) scored 327 with frame 0xa0 vs target 0x98, but that is a compiler-forcing hack, not a recovered expression, so it is not a match path. Other variants were worse (425, 630, 1065). Next step: recover the source form that keeps 2.0f in a callee-saved register across the loop (e.g. a 2.0f constant multiplied into the a2f term, with the a1 use placed after the matrix call), rather than re-spilling arg1.",
+  "by": "claude-haiku-61",
+  "created_at": 1797397248.847262,
+  "score_before": 420,
+  "score_after": 327,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "Best stays 327 (rev 2a106c8af736a6beef54). Not matched. Finding from the asm: the expression after the loop's `sp58[14]` uses the constant 2.0f (lui $at,0x4000; mtc1 into $fs0 after the add.s that consumes arg2), not a2f. So `(a2f * m138C * temp*temp)` should be `(2.0f * m138C * temp * temp)`. But that edit alone scored 1552 (rev d89a28320a318525da05), because arg2 is no longer kept in callee-saved $f20: the target does `mtc1 $a2,$f20` at entry, `sdc1 $f20,0x18($sp)`, and the frame is 0x98 with sp58 at 0x58 and s-regs from 0x20. Ours reloads arg2 from 0xa0($sp) and has frame 0xa0. Next step: combine the 2.0f constant with a version where arg2 is held in $f20 across math_mtx4Identity (e.g. a2f assigned before the call, consumed only after it), then fix the frame. Not tried: combining 2.0f with the 327 argument_home_slot variant.",
+  "by": "claude-haiku-61",
+  "created_at": 1797398207.575543,
+  "score_before": 327,
+  "score_after": 327,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "Not matched; saved best 327 (rev 2a106c8af736a6beef54). Cannot get closer from here this session: the two variants tried (2.0f with plain f32 arg2 = 1400, rev 8b02ede0ade7155495c5; plus int *__repair_home1 hack = 1554, rev 151ce4949702d6bd55a5) both regress, because the target keeps arg2 in callee-saved $f20 via two mtc1 $a2,$f20 and uses a 0x98 frame with the a1 home at 0x9c, which neither shape reproduces. Next step: start from the saved 327 source and change only the frame size (add or shrink a 4-byte local so the frame is 0x98 and the a1 home is at 0x9c), leaving the 2.0f constant alone.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399164.653638,
+  "score_before": 327,
+  "score_after": 327,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
+ },
+ {
+  "function": "func_8029F24C",
+  "text": "Not matched. Four compiles this session, none better than the saved best (320, rev 2a106c8af736a6beef54). Results: (1) 2.0f constant for a2f in sp58[14]: 1400 (frame 0x90 vs target 0x98, no sdc1 $f20 save). (2) arg2 as s32 with a2f = *(f32*)&arg2: 1892. (3) that variant with a2f = arg2 restored: 2080 (the compiler inserts cvt.s.w and an extra loop register). Every variant gets the frame wrong (0x90 vs 0x98) and misses the target's `sdc1 $f20,0x18($sp)` plus `mtc1 $a2,$f20` x2, so the arg2 float is not kept in callee-saved $f20. Not yet tried: forcing an 8-byte local (f64 pad, or a union with f64) to get the 0x98 frame; the first patch attempt was blocked by a stale revision. Next step: from rev 2a106c8af736a6beef54, add one unused-or-used f64 local and check whether the frame becomes 0x98 and the $f20 save appears; then fix the a2 spill order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797420117.062854,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
  }
 ]
