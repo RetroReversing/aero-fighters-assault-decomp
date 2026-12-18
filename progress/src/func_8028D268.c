@@ -16,47 +16,81 @@ void func_803036F8(void *, s32, f32);
 void func_8030888C(s32, s32, s32, s32, s32, s32, f32, s32);
 void func_80309B08(s32, s32, s32);
 typedef struct { f32 f[7]; } UnkF32;
+typedef struct {
+    s8 pad0[0x78];
+    s32 f78;
+    s8 pad7C[0x6B8 - 0x7C];
+    s32 f6B8;
+    s8 pad6BC[0x7168 - 0x6BC];
+    s32 f7168;
+} SubObj;
+typedef struct {
+    SubObj *f0;
+    s32 f4;
+    s16 f8;
+    f32 fC;
+    s32 f10;
+    s8 pad14[0x58 - 0x14];
+    s32 f58;
+    s32 f5C;
+    s32 f60;
+    s32 f64;
+    s32 f68;
+    s32 f6C;
+    s8 pad70[0x12A - 0x70];
+    s16 f12A;
+    f32 f12C;
+    u8 f130;
+    s8 pad131[0x1B0 - 0x131];
+    s32 f1B0;
+    u8 f1B4;
+    u8 f1B5;
+    s8 pad1B6[0x224 - 0x1B6];
+    f32 f224;
+    u8 f228;
+    s8 pad229[0x22C - 0x229];
+    s32 f22C;
+    u8 f230;
+    s8 pad231[0x234 - 0x231];
+    s32 f234;
+} MainObj;
 extern UnkF32 D_803235A8;
-extern s32 D_8032AA74;
+extern SubObj *D_8032AA74;
 extern u8 D_8032AA80;
 extern f32 D_8033EDFC;
 extern u8 D_80348B9F;
 
-void func_8028D268(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    void *t6;
-    
-
-    t6 = (void *)D_8032AA74;
-    *(s32 *)(arg0 + 4) = arg3;
-    *(s16 *)(arg0 + 8) = 1;
-    *(u8 *)(arg0 + 0x130) = 0;
-    *(void **)arg0 = t6;
-    *(f32 *)(arg0 + 0xC) = 0.0f;
-    *(s32 *)(arg0 + 0x10) = arg4;
-    *(s32 *)(arg0 + 0x58) = *(s32 *)((s8 *)t6 + 0x7168);
+void func_8028D268(MainObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    arg0->f0 = D_8032AA74;
+    arg0->f4 = arg3;
+    arg0->f8 = 1;
+    arg0->f130 = 0;
+    arg0->fC = 0.0f;
+    arg0->f10 = arg4;
+    { SubObj *s = arg0->f0; arg0->f58 = s->f7168; }
     func_80205AA0(0, 9);
     func_80224CA8(0x4E);
     func_80224CA8(0xB);
     {
-        s8 *p = *(s8 **)arg0;
-        func_8028E1D0((s32 *)(p + 0x78), (s32)p);
+        SubObj *p = arg0->f0;
+        func_8028E1D0(&p->f78, (s32)p);
     }
-    func_8028E18C(*(s8 **)arg0 + 0x78, 1);
+    func_8028E18C(&arg0->f0->f78, 1);
     { UnkF32 sp34; sp34 = D_803235A8;
     {
         f32 fv = sp34.f[D_80348B9F];
-        func_803036F8(*(s8 **)arg0 + 0x6B8, arg5, fv);
+        func_803036F8(&arg0->f0->f6B8, arg5, fv);
     }
     if (D_8032AA80 == 0x10) {
-        *(u8 *)(arg0 + 0x230) = 1;
+        arg0->f230 = 1;
         func_80224CA8(0xE);
         arg3 = func_80233CE8();
-        *(s32 *)(arg0 + 0x234) = arg3;
+        arg0->f234 = arg3;
         func_802344F4(arg3, 9, 0x22, 2, 0xE5, 0xBB, 0);
     } else {
-        *(u8 *)(arg0 + 0x230) = 0;
+        arg0->f230 = 0;
     }
-    if (*(u8 *)(arg0 + 0x230) == 0) {
+    if (arg0->f230 == 0) {
         func_80205EBC(1, arg1);
         func_80205E0C(1, arg2);
         func_80205AA0(1, 0xA);
@@ -64,31 +98,32 @@ void func_8028D268(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         func_80205D70(1, 0xE5, 0x125, 0x7D, 0xB9);
         func_80205AA0(1, 0);
     }
-    *(s16 *)(arg0 + 0x12A) = 0;
-    *(f32 *)(arg0 + 0x12C) = 0.0f;
+    arg0->f12A = 0;
+    arg0->f12C = 0.0f;
     arg3 = func_8021BA90();
-    *(s32 *)(arg0 + 0x1B0) = arg3;
+    arg0->f1B0 = arg3;
     func_8021ACB0(arg3, 0xFFFF);
-    func_8021B838(*(s32 *)(arg0 + 0x1B0), 0);
-    *(u8 *)(arg0 + 0x1B4) = 0;
-    *(u8 *)(arg0 + 0x228) = *(u8 *)(arg0 + 0x1B5) = 0;
-    *(s32 *)(arg0 + 0x22C) = 0xFFFF;
-    *(f32 *)(arg0 + 0x224) = 0.0f;
-    func_8030888C(*(s32 *)(arg0 + 4), 0, 0, 0, 0xFF, 0, -7.0f, 0);
+    func_8021B838(arg0->f1B0, 0);
+    arg0->f1B4 = 0;
+    arg0->f1B5 = 0;
+    arg0->f228 = 0;
+    arg0->f22C = 0xFFFF;
+    arg0->f224 = 0.0f;
+    func_8030888C(arg0->f4, 0, 0, 0, 0xFF, 0, -7.0f, 0);
     arg3 = func_80233CE8();
-    *(s32 *)(arg0 + 0x68) = arg3;
+    arg0->f68 = arg3;
     func_802344F4(arg3, 9, 0x20, 2, 0xE5, 0xC0, 0);
     arg3 = func_80233CE8();
-    *(s32 *)(arg0 + 0x5C) = arg3;
+    arg0->f5C = arg3;
     func_802344F4(arg3, 9, 0x1D, 2, 0xCC, 0xC0, 0);
     arg3 = func_80233CE8();
-    *(s32 *)(arg0 + 0x64) = arg3;
+    arg0->f64 = arg3;
     func_802344F4(arg3, 9, 0x1E, 2, 0xE5, 0x7D, 0);
     arg3 = func_80233CE8();
-    *(s32 *)(arg0 + 0x60) = arg3;
+    arg0->f60 = arg3;
     func_802344F4(arg3, 9, 0x1F, 2, 0x125, 0xC0, 0);
     arg3 = func_80233CE8();
-    *(s32 *)(arg0 + 0x6C) = arg3;
+    arg0->f6C = arg3;
     func_802344F4(arg3, 9, 0x1C, 2, 0xE5, 0x1B, 0);
     func_80309B08(0, 0, 0);
     func_802CFE58(3, 0, 1, 0, 0);

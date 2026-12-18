@@ -10446,15 +10446,6 @@
   "score_after": 12707
  },
  {
-  "function": "func_8028D268",
-  "text": "Not matched. Best saved score 333 (use get_candidate base=saved_best). Findings: (1) Global D_8032AA74 must be loaded once into a local `void *t6 = (void *)D_8032AA74;` placed at the very top of the function (before the first store) to match target's `lui t6; lw t6,lo` and reuse of t6 for `sw t6,(a0)` and `lw 0x7168(t6)`; this took 1906 -> 1081. (2) The call `func_8028E1D0(*arg0+0x78, *arg0)` matches with `s8 *p = *(s8**)arg0; func_8028E1D0((s32*)(p+0x78),(s32)p);` (775 step). (3) The sp34 copy works as `f32 sp34[7]; *(UnkF32 *)sp34 = D_803235A8;` and the call arg `sp34[D_80348B9F]` gives the lwc1/mfc1 pattern in principle. (4) Remaining issue: any f32 local (`f32 fv;` for the float arg) grows the frame to 0x60 (target 0x58) and the 333 candidate has that; the 775 version has frame 0x58 but emits `lw` integer load instead of target `lwc1 $f0,($t5)` + `mfc1 $a2,$f0`. Also target uses t6 for the 1 store-temp and the global; candidate uses v0 for the global (regalloc). Next step: try `f32 sp34[7]` form with a float local declared without growing the frame (e.g. pass via `f32 fv` declared before `t6`, or split so fv is a 4-byte reuse), or try the `sp34` array index through `((f32*)sp34)[idx]`.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796656402.837733,
-  "score_before": 1791,
-  "score_after": 333,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32fe8c7207f42b82ecf10ce3dbe507592b73b2412625cf396e793dd5263b7526"
- },
- {
   "function": "func_802A9B84",
   "text": "Not attempted in depth; my first hand-rewrite (typed pointer style, no M2C macros) failed to compile only because the globals D_8032AA80, D_80348B50, D_80348B9B and D_80326030 were not declared in my source (the m2c header's extern lines must be kept). Next step: keep the draft's extern block, rewrite the body with *(T *)(arg0 + off) forms, and check the sp28/sp24/sp20 pointer temporaries and the switch-like `temp_v0_4` chain (which has an empty `if (temp_v0_4 != 2)` arm) against the assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -25676,15 +25667,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ceb9d241c9c1532610cf25ded8025074590e8c908def491d187f3cfcf94a1123"
  },
  {
-  "function": "func_8028D268",
-  "text": "Session nearly out of context. Best 231 at revision afccd18eba2be405b765 (saved). Remaining: stack layout (target sp34 local at 0x34, ours 0x38, so the UnkF32 sp34 local sits 4 bytes too high) plus register allocation (target uses t6 for the D_8032AA74 pointer throughout and t0/t3 for the D_803235A8 copy and D_80348B9F load). Next step: try declaring sp34 before t6 or shrinking the frame by 4 (e.g. remove the arg5 spill or move the UnkF32 declaration above t6) to get addiu $v0,$sp,0x34.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796793403.637971,
-  "score_before": 231,
-  "score_after": 231,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32fe8c7207f42b82ecf10ce3dbe507592b73b2412625cf396e793dd5263b7526"
- },
- {
   "function": "func_802A9B84",
   "text": "Session nearly out of context; not finished. Score 1730 at revision 25cbc02a02d69af8ed5b (draft-based, m2c macros). Biggest gap: frame 0x78 vs target 0x38 (the M2C_FIELD / temp locals spill too much); the draft uses sp24/sp28/sp20 void* temporaries that IDO spills. Next step: rewrite with plain *(T*)(arg0+off) forms, keep the draft's extern block (D_8032AA80, D_80348B50, D_80348B9B, D_80326030 must stay declared), and reduce the locals to sp24, sp20, and a single sp28 to get 0x38.",
   "by": "api-claude-haiku-5-5-20",
@@ -33095,15 +33077,6 @@
   "score_before": 8441,
   "score_after": 7271,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ceb9d241c9c1532610cf25ded8025074590e8c908def491d187f3cfcf94a1123"
- },
- {
-  "function": "func_8028D268",
-  "text": "Best stays 231 (rev afccd18eba2be405b765). Remaining diff: 46 register rows: target loads D_8032AA74 into t6 first (lui t6; lw t6) and reuses t6 for sw/lw 0x7168; ours uses v0 for that pointer. Tried this session: reordering declarations (sp34 before t6), folding t6 init into a declaration; all still 231. Repair-family probes: matched_integer_prototype, verified_caller_prototype, call_arity, float_zero_local, branch_orientation, callee_parameter_width all equal or worse (best 231 unchanged). Next step: try a dummy first-use of t6 before the stores that forces the allocator to pick t6 (e.g. make t6 the variable used by the first store and declare sp34 as a block-scoped local after the stack-array copy), or a duplicate-expression CSE trick to reverse creation order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796818718.6342368,
-  "score_before": 231,
-  "score_after": 231,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32fe8c7207f42b82ecf10ce3dbe507592b73b2412625cf396e793dd5263b7526"
  },
  {
   "function": "func_802A9B84",
@@ -41967,14 +41940,6 @@
   "score_after": 7271
  },
  {
-  "function": "func_8028D268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (ending on low effort). Best stays 231 at revision afccd18eba2be405b765. Remaining: frame/stack (sp34 local at 0x34 in target, 0x38 here) and register allocation (target uses t6 for the D_8032AA74 pointer throughout, t0/t3 for the D_803235A8 copy and D_80348B9F load). Next step: try shrinking the frame by 4 by making sp34 a plain f32 array (f32 sp34[7]) declared after t6, then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847410.625089,
-  "score_before": 231,
-  "score_after": 231
- },
- {
   "function": "func_802A9B84",
   "text": "Best 424 (98.3%) at e036df25d071f7a98d4f. Only stack-frame/spill differences remain: frame 0x50 vs target 0x38; spill slots 0x2c/0x28/0x24 vs target 0x24/0x20/0x28; target has `move $v1,$v0` after func_802A8C48 and move $a1,$v0 for u8-return results. Prototypes that worked: func_802E4E24(void*,s32,s32), func_802FB134/func_802FC87C return s32, func_8030A438() no-arg. Budget of non-improving compiles exhausted for this session.\nRewrote as typed *(T*)(arg0+off) C with prototypes for all callees (s32 for func_802FB134/func_802FC87C returns, s32 2nd arg of func_802E4E24, func_8030A438() no-arg). Removed temp r and six. Score 424 (98.3%).\nRemaining diff is stack frame only: candidate 0x50 vs target 0x38, and spill slots at 0x24/0x28/0x2c vs target 0x20/0x24/0x28. Local-repair families spill_normalization/stack_padding had nothing applicable. Dropping sp20/sp24 locals was not tried as a single patch yet.",
   "by": "api-claude-haiku-5-5-20",
@@ -46297,15 +46262,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ceb9d241c9c1532610cf25ded8025074590e8c908def491d187f3cfcf94a1123"
  },
  {
-  "function": "func_8028D268",
-  "text": "Best stays 231 (99%, rev afccd18eba2be405b765). Remaining: stack local sp34 at 0x38 instead of 0x34, and t6 vs v0 register choice for D_8032AA74 (target lui/lw into t6 first, then reused for 0x7168 load). Tried this session: moving `t6` declaration after `UnkF32 sp34;` (231, no change); adding an unused s32 pad (243, worse); `t6 = t6;` no-op (231). Next step: try making sp34 a plain `f32 sp34[7];` local with the copy done element-wise, or move the `sp34` copy into a block so the frame layout drops 4 bytes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796861528.43092,
-  "score_before": 231,
-  "score_after": 231,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32fe8c7207f42b82ecf10ce3dbe507592b73b2412625cf396e793dd5263b7526"
- },
- {
   "function": "func_802A9B84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (ending on low effort). Notes from prior agents still apply: the m2c draft's first indirect call uses a placeholder, and the frame is 0x68 vs target 0x38; sp24/sp20 spill slots differ. Next step: keep the draft's extern block, fix the first indirect call argument to (s8*)t + *(s16*)(vtable+0x20), and check the sp24/sp20 pointer temporaries and the switch on r.",
   "by": "api-claude-haiku-5-5-20",
@@ -49941,14 +49897,6 @@
   "created_at": 1796874096.6063108,
   "score_before": 7271,
   "score_after": 7271
- },
- {
-  "function": "func_8028D268",
-  "text": "Best stays 231 (rev afccd18eba2be405b765). Tried this session: sp34 as plain `f32 sp34[7];` does not compile (struct copy `sp34 = D_803235A8` and `sp34.f[...]` both break), so keep UnkF32. Remaining: stack local at 0x38 vs target 0x34 and t6 vs v0 register choice. Next step: keep the UnkF32 struct, and try an s32-typed frame pad or moving the sp34 copy into a block to shift the frame by 4 bytes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874105.6189592,
-  "score_before": 231,
-  "score_after": 231
  },
  {
   "function": "func_802A9B84",
@@ -56731,14 +56679,6 @@
   "score_after": 7271
  },
  {
-  "function": "func_8028D268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (budget nearly used). Best 231 (99%, rev afccd18eba2be405b765). Remaining: the stack local sp34 sits at 0x38 vs the target's 0x34, and t6 vs v0 for D_8032AA74 (the target loads into t6 first, then reuses it for the 0x7168 load). Tried by the previous agent: moving the t6 declaration (231, no change), an unused s32 pad (243, worse), `t6 = t6;` (231). A plain `f32 sp34[7];` does not compile with the struct copy. Next step: try an s32 pad declared after sp34 or move the sp34 copy into a block to shift the frame by 4 bytes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012278.622915,
-  "score_before": 231,
-  "score_after": 231
- },
- {
   "function": "func_802A9B84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 82 (99.7%), against 377 under the function's own profile. Still differs: frame 0x58 vs the target's 0x38; the local-slot offsets (sw/lw 0x44($sp) vs target 0x30) and a register swap on D_80348B9B (target lui/lbu into v0, ours into a1). Tried under ido-5.3: swapping the sp30/r declaration order, an explicit `return;` at the end, and reordering sp24/sp20/t declarations; all stayed at 82. Next step: shrink the frame by 0x20 under ido-5.3, for example by moving the switch(r) block (sp30) or the `t` declaration into an inner block, then check the stack offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -59951,14 +59891,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ceb9d241c9c1532610cf25ded8025074590e8c908def491d187f3cfcf94a1123"
  },
  {
-  "function": "func_8028D268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 231 (rev afccd18e, 99%) kept. This session: 3 declaration-order variants (UnkF32 sp34 before t6, and pad_sp before/after sp34) gave 231/243/243; try_local_repairs 6 families gave no gain (best 231, the rest 251-681). Remaining: target uses t6 for D_8032AA74 (lui t6 / lw t6) where mine uses v0, and the sp34 slot sits at 0x38 vs 0x34. Next step: keep the 231 source, try moving the `t6 = (void*)D_8032AA74;` read to after the `*(s32*)(arg0+4)=arg3` store line, or make the first use of t6 the `*(void**)arg0 = t6` store, so the register allocator gives t6 the first virtual register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797027789.5788832,
-  "score_before": 231,
-  "score_after": 231
- },
- {
   "function": "func_802A9B84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 82 (not exact; re-verified this session). Remaining under ido-5.3: frame 0x58 vs target 0x38 (so ~0x20 of locals/args are extra in the C), stack slot for sp30 at 0x44 vs target 0x30 (sp30 must be the lowest local), plus a register swap on D_80348B9B (target lui/lbu into v0, mine into a1) and `move $v1,$v0` ordering after the sw to 0x65FC. Next step: under ido-5.3 drop or shrink the unused locals (sp24/sp20 are pointers that may need to be non-stack; `six` and `f` may be spilled extras), then check sp30 lands at 0x30; then fix the D_80348B9B load order by reading it into a local before the func_802FB134 call.",
   "by": "api-claude-haiku-5-5-20",
@@ -61296,14 +61228,6 @@
   "created_at": 1797032515.5974772,
   "score_before": 7271,
   "score_after": 7271
- },
- {
-  "function": "func_8028D268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 231 (99%) at afccd18eba2be405b765 stands. This session: 3 more variants (swap sp34/t6 declaration order: 231; (u8) cast on D_80348B9F index: 231; using D_8032AA74 directly in the 0x58 load: 591). Remaining: target loads D_8032AA74 into t6 (lui t6/lw t6) where candidate uses v0; sp34 slot at 0x38 vs target 0x34. Next step: try a local that makes the D_8032AA74 pointer a long-lived value used again for the 0x7168 store and the func_80224CA8 chain, e.g. declare t6 after sp34 and use a separate void* for the 0x58 load, then try_local_repairs on scratch_role_reuse.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032523.9918442,
-  "score_before": 231,
-  "score_after": 231
  },
  {
   "function": "func_802A9B84",
@@ -68659,14 +68583,6 @@
   "created_at": 1797079389.2471292,
   "score_before": 7271,
   "score_after": 7271
- },
- {
-  "function": "func_8028D268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (budget nearly used). Saved best 231 (rev afccd18eba2be405b765, ~99%) stays. Remaining: the target loads D_8032AA74 into t6 (lui t6 / lw t6) where the candidate uses v0, and the sp34 slot sits at 0x38 vs the target's 0x34. Declaration-order variants gave 231/243/243; local repairs gave no gain. Next step: try computing t6 from D_8032AA74 only once, before the first store, with its use in the 0x58 load kept as a t6 read.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079394.199339,
-  "score_before": 231,
-  "score_after": 231
  },
  {
   "function": "func_802168C4",
@@ -104064,5 +103980,124 @@
   "created_at": 1797405748.392826,
   "score_before": 220,
   "score_after": 220
+ },
+ {
+  "function": "func_8028D268",
+  "text": "Not matched. Best saved score 333 (use get_candidate base=saved_best). Findings: (1) Global D_8032AA74 must be loaded once into a local `void *t6 = (void *)D_8032AA74;` placed at the very top of the function (before the first store) to match target's `lui t6; lw t6,lo` and reuse of t6 for `sw t6,(a0)` and `lw 0x7168(t6)`; this took 1906 -> 1081. (2) The call `func_8028E1D0(*arg0+0x78, *arg0)` matches with `s8 *p = *(s8**)arg0; func_8028E1D0((s32*)(p+0x78),(s32)p);` (775 step). (3) The sp34 copy works as `f32 sp34[7]; *(UnkF32 *)sp34 = D_803235A8;` and the call arg `sp34[D_80348B9F]` gives the lwc1/mfc1 pattern in principle. (4) Remaining issue: any f32 local (`f32 fv;` for the float arg) grows the frame to 0x60 (target 0x58) and the 333 candidate has that; the 775 version has frame 0x58 but emits `lw` integer load instead of target `lwc1 $f0,($t5)` + `mfc1 $a2,$f0`. Also target uses t6 for the 1 store-temp and the global; candidate uses v0 for the global (regalloc). Next step: try `f32 sp34[7]` form with a float local declared without growing the frame (e.g. pass via `f32 fv` declared before `t6`, or split so fv is a 4-byte reuse), or try the `sp34` array index through `((f32*)sp34)[idx]`.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796656402.837733,
+  "score_before": 1791,
+  "score_after": 333,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32fe8c7207f42b82ecf10ce3dbe507592b73b2412625cf396e793dd5263b7526"
+ },
+ {
+  "function": "func_8028D268",
+  "text": "Session nearly out of context. Best 231 at revision afccd18eba2be405b765 (saved). Remaining: stack layout (target sp34 local at 0x34, ours 0x38, so the UnkF32 sp34 local sits 4 bytes too high) plus register allocation (target uses t6 for the D_8032AA74 pointer throughout and t0/t3 for the D_803235A8 copy and D_80348B9F load). Next step: try declaring sp34 before t6 or shrinking the frame by 4 (e.g. remove the arg5 spill or move the UnkF32 declaration above t6) to get addiu $v0,$sp,0x34.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796793403.637971,
+  "score_before": 231,
+  "score_after": 231,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32fe8c7207f42b82ecf10ce3dbe507592b73b2412625cf396e793dd5263b7526"
+ },
+ {
+  "function": "func_8028D268",
+  "text": "Best stays 231 (rev afccd18eba2be405b765). Remaining diff: 46 register rows: target loads D_8032AA74 into t6 first (lui t6; lw t6) and reuses t6 for sw/lw 0x7168; ours uses v0 for that pointer. Tried this session: reordering declarations (sp34 before t6), folding t6 init into a declaration; all still 231. Repair-family probes: matched_integer_prototype, verified_caller_prototype, call_arity, float_zero_local, branch_orientation, callee_parameter_width all equal or worse (best 231 unchanged). Next step: try a dummy first-use of t6 before the stores that forces the allocator to pick t6 (e.g. make t6 the variable used by the first store and declare sp34 as a block-scoped local after the stack-array copy), or a duplicate-expression CSE trick to reverse creation order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796818718.6342368,
+  "score_before": 231,
+  "score_after": 231,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32fe8c7207f42b82ecf10ce3dbe507592b73b2412625cf396e793dd5263b7526"
+ },
+ {
+  "function": "func_8028D268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (ending on low effort). Best stays 231 at revision afccd18eba2be405b765. Remaining: frame/stack (sp34 local at 0x34 in target, 0x38 here) and register allocation (target uses t6 for the D_8032AA74 pointer throughout, t0/t3 for the D_803235A8 copy and D_80348B9F load). Next step: try shrinking the frame by 4 by making sp34 a plain f32 array (f32 sp34[7]) declared after t6, then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847410.625089,
+  "score_before": 231,
+  "score_after": 231
+ },
+ {
+  "function": "func_8028D268",
+  "text": "Best stays 231 (99%, rev afccd18eba2be405b765). Remaining: stack local sp34 at 0x38 instead of 0x34, and t6 vs v0 register choice for D_8032AA74 (target lui/lw into t6 first, then reused for 0x7168 load). Tried this session: moving `t6` declaration after `UnkF32 sp34;` (231, no change); adding an unused s32 pad (243, worse); `t6 = t6;` no-op (231). Next step: try making sp34 a plain `f32 sp34[7];` local with the copy done element-wise, or move the `sp34` copy into a block so the frame layout drops 4 bytes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796861528.43092,
+  "score_before": 231,
+  "score_after": 231,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32fe8c7207f42b82ecf10ce3dbe507592b73b2412625cf396e793dd5263b7526"
+ },
+ {
+  "function": "func_8028D268",
+  "text": "Best stays 231 (rev afccd18eba2be405b765). Tried this session: sp34 as plain `f32 sp34[7];` does not compile (struct copy `sp34 = D_803235A8` and `sp34.f[...]` both break), so keep UnkF32. Remaining: stack local at 0x38 vs target 0x34 and t6 vs v0 register choice. Next step: keep the UnkF32 struct, and try an s32-typed frame pad or moving the sp34 copy into a block to shift the frame by 4 bytes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874105.6189592,
+  "score_before": 231,
+  "score_after": 231
+ },
+ {
+  "function": "func_8028D268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (budget nearly used). Best 231 (99%, rev afccd18eba2be405b765). Remaining: the stack local sp34 sits at 0x38 vs the target's 0x34, and t6 vs v0 for D_8032AA74 (the target loads into t6 first, then reuses it for the 0x7168 load). Tried by the previous agent: moving the t6 declaration (231, no change), an unused s32 pad (243, worse), `t6 = t6;` (231). A plain `f32 sp34[7];` does not compile with the struct copy. Next step: try an s32 pad declared after sp34 or move the sp34 copy into a block to shift the frame by 4 bytes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012278.622915,
+  "score_before": 231,
+  "score_after": 231
+ },
+ {
+  "function": "func_8028D268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 231 (rev afccd18e, 99%) kept. This session: 3 declaration-order variants (UnkF32 sp34 before t6, and pad_sp before/after sp34) gave 231/243/243; try_local_repairs 6 families gave no gain (best 231, the rest 251-681). Remaining: target uses t6 for D_8032AA74 (lui t6 / lw t6) where mine uses v0, and the sp34 slot sits at 0x38 vs 0x34. Next step: keep the 231 source, try moving the `t6 = (void*)D_8032AA74;` read to after the `*(s32*)(arg0+4)=arg3` store line, or make the first use of t6 the `*(void**)arg0 = t6` store, so the register allocator gives t6 the first virtual register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797027789.5788832,
+  "score_before": 231,
+  "score_after": 231
+ },
+ {
+  "function": "func_8028D268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 231 (99%) at afccd18eba2be405b765 stands. This session: 3 more variants (swap sp34/t6 declaration order: 231; (u8) cast on D_80348B9F index: 231; using D_8032AA74 directly in the 0x58 load: 591). Remaining: target loads D_8032AA74 into t6 (lui t6/lw t6) where candidate uses v0; sp34 slot at 0x38 vs target 0x34. Next step: try a local that makes the D_8032AA74 pointer a long-lived value used again for the 0x7168 store and the func_80224CA8 chain, e.g. declare t6 after sp34 and use a separate void* for the 0x58 load, then try_local_repairs on scratch_role_reuse.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032523.9918442,
+  "score_before": 231,
+  "score_after": 231
+ },
+ {
+  "function": "func_8028D268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (budget nearly used). Saved best 231 (rev afccd18eba2be405b765, ~99%) stays. Remaining: the target loads D_8032AA74 into t6 (lui t6 / lw t6) where the candidate uses v0, and the sp34 slot sits at 0x38 vs the target's 0x34. Declaration-order variants gave 231/243/243; local repairs gave no gain. Next step: try computing t6 from D_8032AA74 only once, before the first store, with its use in the 0x58 load kept as a t6 read.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079394.199339,
+  "score_before": 231,
+  "score_after": 231
+ },
+ {
+  "function": "func_8028D268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session and released without a new compile. Saved best 230/231 (near match, about 99%) stays at revision cabd9c3efec5bc7aa4ac; no new variant was tried. Remaining difference from the prior handoff: target loads D_8032AA74 into t6 (lui/lw) where the candidate uses v0, and the sp34 slot sits at 0x38 vs the target's 0x34. Next step: try the t6 address-of-global form with the sp34 declaration moved after the first func_80205AA0 call, and check whether the 0x34 slot comes from declaring sp34 before the fv temporary.",
+  "by": "claude-haiku-61",
+  "created_at": 1797281347.986477,
+  "score_before": 230,
+  "score_after": 230
+ },
+ {
+  "function": "func_8028D268",
+  "text": "claude-haiku-61, low-effort session: measured candidate b39c43c128a0c21d9252 at 230 (99%, same as saved best). Remaining 46 diffs are all register allocation. First mismatch: target loads D_8032AA74 into $t6 (lui $t6 / lw $t6,%lo($t6)), candidate uses $v0; every later temp shifts by one. Tried this session: local repairs compare (families matched_integer_prototype, single_use_inline, unused_parameter_insert): no gain; the unused f32 parameter gives 230 too; changing line 29 to (void *)(s32)D_8032AA74 gave no change (rev 26677bf2c211e22f59a6). The func_802CFE58 prototype variant with unsigned short/char args did not hold at 230 (not measured as better). Next step: the target reserves $v0 for something before $t6 is picked, so try moving a call result or the sp34 copy ahead of the D_8032AA74 load (e.g., load the struct copy first), or make t6 a `s8 *` declared after the D_803235A8 block. Do not change the struct field offsets; they match.",
+  "by": "claude-haiku-61",
+  "created_at": 1797387998.176773,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32fe8c7207f42b82ecf10ce3dbe507592b73b2412625cf396e793dd5263b7526"
+ },
+ {
+  "function": "func_8028D268",
+  "text": "Near match, not matched: saved best 230 (99%), revision cabd9c3efec5bc7aa4ac. Remaining diffs are register allocation, first at the D_8032AA74 load: target uses lui/lw $t6 and then reads 0x7168 from $t6; candidate uses $v0. Frame 0x58 and stack layout already match. Tried this session (no gain): `s8 *t6` instead of `void *t6` (230); local repairs compare: overload of func_802CFE58 arg types (230), dropped arg on func_8028E1D0 (240), branch inversion on D_8032AA80 (880); removing t6 and loading D_8032AA74 directly into *(arg0) (1155, worse: target computes `*(s32*)(arg0+4)` and `arg0+8` store before the global load, and the candidate reorders them). Next step: keep the t6 temp, but try keeping the t6 load first and moving only `*(void **)arg0 = t6;` after the `arg0+0x10` store, so the first temp allocated is $t6 and the store order matches.",
+  "by": "claude-haiku-61",
+  "created_at": 1797403721.290946,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32fe8c7207f42b82ecf10ce3dbe507592b73b2412625cf396e793dd5263b7526"
+ },
+ {
+  "function": "func_8028D268",
+  "text": "Nested-scope declaration `{ void *t6 = (void *)D_8032AA74; ... }` covering the first 8 statements (score 230, no change). Moving the t6 load after `*(s32 *)(arg0 + 4) = arg3;` gave 680 (worse, since the target loads D_8032AA74 first). Earlier: s8 *t6 (230), arg-type overloads (230).\nStill 230 (99%). 46 register-only diffs; the first is the D_8032AA74 load landing in $v0 instead of $t6, which shifts every later temp.",
+  "by": "claude-haiku-61",
+  "created_at": 1797412451.5093582,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32fe8c7207f42b82ecf10ce3dbe507592b73b2412625cf396e793dd5263b7526"
  }
 ]
