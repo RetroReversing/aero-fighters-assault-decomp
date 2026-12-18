@@ -10830,15 +10830,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
  },
  {
-  "function": "func_802C8628",
-  "text": "Pure straight-line init of float fields (arg0+off = D_80341Fxx or literal). Best 720 (97.2%) at revision 1df4f1ba34aea57f9efd, not matched. Using the write form `(*(f32 *)((char *)(arg0) + OFF)) = VALUE;` with D_80341Fxx as plain f32 (no casts) works. Target order: sw $zero,0x1120 first; lwc1 D_80341F00; swc1 FA4; lwc1 D_80341F04; mtc1 $zero,$fv0 (0.0); ... swc1 fv0 -> 0x1088 comes after the FA4/F04 pieces, and 0x10D8 (0.0) comes after the FB0 store. Tried: moving 0x1120 first (same 720); moving 0x10D8 after FB0 (worse, 800). Remaining diff: the 0.0 store placement and some late-field order (0xFF0/0xFF4/0x10EC/0x1000/0x10FC/0x1018 operand order). Next step: keep 1df4f1ba base; reorder the stores around the 0xFF0..0x1000 block to match target order (target: FF0 store before FF4, then 10EC, then 1000), using compile_patch on one pair at a time.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657383.10077,
-  "score_before": 720,
-  "score_after": 720,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:111cc43ebb28eae10315906cc7876235178756837028ea12a69cb5d25249ca86"
- },
- {
   "function": "func_802CE3B4",
   "text": "Best 8 (99.9%) at revision 8cb5e3a15f49db3de9c8. Structure is right: 13 s32 args, plain arg0..arg12 (no __repair_home hack), single local `s32 sp34;` holding arg3-arg12, frame 0x38 matches. Only mismatch: the spill of sp34 is at 0x30($sp) but target uses 0x34($sp) (the target never touches 0x30). Tried: adding `s32 spX;` before or after sp34 (102), `s32 spX[2]` before sp34 (102), `s16 spX` before sp34 (110). try_local_repairs stack_padding/spill_normalization: no applicable repairs. Next step: find a declaration that puts the one sp34 slot at 0x34 while keeping frame 0x38 (e.g. a 4-byte pad/alias that is pushed to the 0x30 slot, or make the temp a `u32`/pointer-typed local), and verify arg lines 15/21/24/29/34 still reload from 0x34.",
   "by": "api-claude-haiku-5-5-20",
@@ -26073,15 +26064,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
  },
  {
-  "function": "func_802C8628",
-  "text": "Best 220 (99.1%) at revision b258f3c9f1521ba1a307 (or equal 0c27af674d1ab21bbd6e). Pure straight-line init of float fields; the compiler schedules the stores. Improvements found: moving `0x1000 = -172.0f` after `0xFFC = D_80341F34` (430->220 path), and reordering 0x10A0/0x10EC so that order is FF4,10A0,10EC,FF8,FFC,1000 . Remaining: the store of 0x10FC (0.0f, from fv0) is scheduled early (before 0x101C) whereas the target stores it after 0x1020 and before 0x10B0. Tried moving the 0x10FC line after 0x1020 (same 220), removing it (270), moving after 0x10B0 / after 0x1024 (270/295 worse). Next step: try moving 0x10FC after 0x1024 line only (not tried in isolation), or give 0x10FC's zero a different expression (e.g. `0.0f` replaced by a local `f32 z = 0.0f`) to change the scheduling.\nmoved 0x10FC store after 0x1020 line; and variants removing it / placing after 0x10B0 / after 0x1024\nbest stays 220 with the 0x10FC store early (row 147); other placements worse (270-295)",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794874.023735,
-  "score_before": 430,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:111cc43ebb28eae10315906cc7876235178756837028ea12a69cb5d25249ca86"
- },
- {
   "function": "func_802F1444",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Draft is messy: 256-byte local array u8 sp[256] and M2C_MEMCPY_ALIGNED of 0x30 bytes into sp30 are likely wrong; long if-chains on D_80348B6D/B7F/B87/B8F/B97 bytes should become a switch-like mapping to the D_80329044 offsets 0,4,8,0xC,0x10,0x14. Next step: compile a corrected frame first (remove sp[256] unless the frame needs it), then match the chain.",
   "by": "api-claude-haiku-5-5-20",
@@ -33476,15 +33458,6 @@
   "created_at": 1796819646.288855,
   "score_before": 2954,
   "score_after": 2954
- },
- {
-  "function": "func_802C8628",
-  "text": "Best 220 at b258f3c9f1521ba1a307 (not matched). Remaining 4 rows: the 0x10FC = 0.0f store (fv0 zero) is scheduled before the 0x1018 store; target has 0x1018 store, then 0x10AC, with 0x10F8/0x10FC later. Tried: local repairs (6, no gain: float_zero_local gives 665, const/addr variants unchanged), moving the 0x10FC line after 0x10F8 (270) or after 0x10AC (295). Next step: try moving the 0x10FC line to after the 0x1018 store, or after the 0x1100/0x1104 lines, and check whether the zero for 0x10F8 is reloaded.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819679.268998,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:111cc43ebb28eae10315906cc7876235178756837028ea12a69cb5d25249ca86"
  },
  {
   "function": "func_802F1444",
@@ -42377,14 +42350,6 @@
   "score_after": 2954
  },
  {
-  "function": "func_802C8628",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 220 at rev b258f3c9f1521ba1a307 (4 rows off). This session: removing the 0x10FC=0.0f line (variant 1: 270) and placing it after 0x10F8 (variant 2: 295) were both worse. Remaining: the 0.0f store to 0x10FC/0x10F8 (same zero register) and the 0x1018/0x10AC order. Next step: try placing the `0x10F8 = 0.0f` line immediately before `0x10EC = 0.0f` (keep 0x10FC right after 0x10F8), since the target seems to reuse $f0 for the first zero store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848071.351288,
-  "score_before": 220,
-  "score_after": 220
- },
- {
   "function": "func_802F1444",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near end of session; no compile by me. Draft (rev 02ab85eacd88aa55b63f, saved 19621) is wrong in structure: the local u8 sp[256] and the M2C_MEMCPY_ALIGNED of 0x30 bytes into sp30 are not real, and the sp2C-based var_s0 is read uninitialised. Repeated if-chains on D_80348B6D/B7F/B87/B8F/B97 map byte values 1,2,4,8,0x10,0x20 to D_80329044 offsets 0,8,4,0xC,0x10,0x14 (the draft's offsets are not in the right order: the 4 case uses 4 and 2 uses 8). Next step: check the frame size and the first D_80329044 loads in get_assembly, write one helper macro for the byte->offset mapping, and compile a smaller version before adding the func_8021E87C calls.",
   "by": "api-claude-haiku-5-5-20",
@@ -46712,15 +46677,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
  },
  {
-  "function": "func_802C8628",
-  "text": "Best remains 220 at b258f3c9f1521ba1a307 (or equivalent 9ec8faf7f74cae2b296f, which adds a harmless newline; also 220). Target 0x10FC store (swc1 $f0) sits after `lui $at,%hi(D_80341F54)` and before `swc1 $f2,0x10b0`; the 0x10F8 store is correctly placed. This session I tried moving the 0x10FC=0.0f line: removed (270); after 0x10B0 line, after 0x1024 line, after 0x101C line, after 0x102C line, after 0x10F8 line (all 295). Conclusion: the placement of the single 0x10FC store is not the fix alone; the 0x1018/0x10AC order also needs to match (target: 0x1018 then 0x10AC then lwc1 F4C). Next step: try placing the 0x10FC store together with a reorder of the 0x1018 and 0x10AC lines in one patch set, or check whether the target's 0x10FC value is a separate zero register copy (a temp `f32 zero = 0.0f;` declared before the stores) to see if it changes the register allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796863326.559249,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:111cc43ebb28eae10315906cc7876235178756837028ea12a69cb5d25249ca86"
- },
- {
   "function": "func_802F1444",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Draft (rev 02ab85eacd88aa55b63f) is structurally wrong (u8 sp[256] and M2C_MEMCPY_ALIGNED are not real; var_s0 = sp2C is read uninitialised). The repeated if-chains on D_80348B6D/B7F/B87/B8F/B97 map byte values 1,2,4,8,0x10,0x20 to offsets 0,8,4,0xC,0x10,0x14 of D_80329044 (value 4 -> 4). Next step: write a clean C with one helper-style block for the value->offset switch (check whether IDO emits a jump table or a compare chain), drop the memcpy/sp array, and compile to read the frame size first.",
   "by": "api-claude-haiku-5-5-20",
@@ -50486,14 +50442,6 @@
   "created_at": 1796875075.4473732,
   "score_before": 2954,
   "score_after": 2954
- },
- {
-  "function": "func_802C8628",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: this session is ending for capacity. Best saved rev b258f3c9f1521ba1a307 (score 220, 4 rows off). Already judged worse: removing the 0x10FC=0.0f line (270), placing it after the 0x10F8 line (295). Remaining: the 0.0f stores to 0x10FC/0x10F8 share a zero register, and the 0x1018/0x10AC order. Next step: on the saved best, try placing the `0x10F8 = 0.0f` line immediately before the `0x1018` assignment, not after the 0x10AC line.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875081.91375,
-  "score_before": 220,
-  "score_after": 220
  },
  {
   "function": "func_802F1444",
@@ -68855,14 +68803,6 @@
   "created_at": 1797079546.628567,
   "score_before": 2954,
   "score_after": 2954
- },
- {
-  "function": "func_802C8628",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 220 (4 rows off) at b258f3c9f1521ba1a307. This session: try_local_repairs on the best (6 trials): families expanded_field_record_view, float_zero_local, field_struct_view_printed, target_store_sequence, scalar_extern_run_array, global_struct_wrap all equal or worse (665 to 32985); none beat 220. Remaining diff is store order near the 0x1018/0x10AC/0x10FC stores: the target has the swc1 $f8,0x1018 store right after the lui of D_80341F4C and before swc1 $f10,0x10AC, while ours emits the 0x10FC zero store earlier. Next step: move the `(*(f32*)(arg0+0x10FC)) = 0.0f;` line to sit between the 0x1018 and 0x10AC lines (not tried in this exact spot; earlier tries were after 0x10B0/0x1024/0x101C/0x102C).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079556.605839,
-  "score_before": 220,
-  "score_after": 220
  },
  {
   "function": "func_802D697C",
@@ -104038,5 +103978,91 @@
   "score_before": 220,
   "score_after": 220,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fca3b8b96ccce2f8063728cec9db934beb173180661afb8d33ea31fafbc44956:4233b7a678c5028b1134f55842a7182e551aec9a6ef128dd7f95b78545a1daaf"
+ },
+ {
+  "function": "func_802C8628",
+  "text": "Pure straight-line init of float fields (arg0+off = D_80341Fxx or literal). Best 720 (97.2%) at revision 1df4f1ba34aea57f9efd, not matched. Using the write form `(*(f32 *)((char *)(arg0) + OFF)) = VALUE;` with D_80341Fxx as plain f32 (no casts) works. Target order: sw $zero,0x1120 first; lwc1 D_80341F00; swc1 FA4; lwc1 D_80341F04; mtc1 $zero,$fv0 (0.0); ... swc1 fv0 -> 0x1088 comes after the FA4/F04 pieces, and 0x10D8 (0.0) comes after the FB0 store. Tried: moving 0x1120 first (same 720); moving 0x10D8 after FB0 (worse, 800). Remaining diff: the 0.0 store placement and some late-field order (0xFF0/0xFF4/0x10EC/0x1000/0x10FC/0x1018 operand order). Next step: keep 1df4f1ba base; reorder the stores around the 0xFF0..0x1000 block to match target order (target: FF0 store before FF4, then 10EC, then 1000), using compile_patch on one pair at a time.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657383.10077,
+  "score_before": 720,
+  "score_after": 720,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:111cc43ebb28eae10315906cc7876235178756837028ea12a69cb5d25249ca86"
+ },
+ {
+  "function": "func_802C8628",
+  "text": "Best 220 (99.1%) at revision b258f3c9f1521ba1a307 (or equal 0c27af674d1ab21bbd6e). Pure straight-line init of float fields; the compiler schedules the stores. Improvements found: moving `0x1000 = -172.0f` after `0xFFC = D_80341F34` (430->220 path), and reordering 0x10A0/0x10EC so that order is FF4,10A0,10EC,FF8,FFC,1000 . Remaining: the store of 0x10FC (0.0f, from fv0) is scheduled early (before 0x101C) whereas the target stores it after 0x1020 and before 0x10B0. Tried moving the 0x10FC line after 0x1020 (same 220), removing it (270), moving after 0x10B0 / after 0x1024 (270/295 worse). Next step: try moving 0x10FC after 0x1024 line only (not tried in isolation), or give 0x10FC's zero a different expression (e.g. `0.0f` replaced by a local `f32 z = 0.0f`) to change the scheduling.\nmoved 0x10FC store after 0x1020 line; and variants removing it / placing after 0x10B0 / after 0x1024\nbest stays 220 with the 0x10FC store early (row 147); other placements worse (270-295)",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794874.023735,
+  "score_before": 430,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:111cc43ebb28eae10315906cc7876235178756837028ea12a69cb5d25249ca86"
+ },
+ {
+  "function": "func_802C8628",
+  "text": "Best 220 at b258f3c9f1521ba1a307 (not matched). Remaining 4 rows: the 0x10FC = 0.0f store (fv0 zero) is scheduled before the 0x1018 store; target has 0x1018 store, then 0x10AC, with 0x10F8/0x10FC later. Tried: local repairs (6, no gain: float_zero_local gives 665, const/addr variants unchanged), moving the 0x10FC line after 0x10F8 (270) or after 0x10AC (295). Next step: try moving the 0x10FC line to after the 0x1018 store, or after the 0x1100/0x1104 lines, and check whether the zero for 0x10F8 is reloaded.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819679.268998,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:111cc43ebb28eae10315906cc7876235178756837028ea12a69cb5d25249ca86"
+ },
+ {
+  "function": "func_802C8628",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 220 at rev b258f3c9f1521ba1a307 (4 rows off). This session: removing the 0x10FC=0.0f line (variant 1: 270) and placing it after 0x10F8 (variant 2: 295) were both worse. Remaining: the 0.0f store to 0x10FC/0x10F8 (same zero register) and the 0x1018/0x10AC order. Next step: try placing the `0x10F8 = 0.0f` line immediately before `0x10EC = 0.0f` (keep 0x10FC right after 0x10F8), since the target seems to reuse $f0 for the first zero store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848071.351288,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_802C8628",
+  "text": "Best remains 220 at b258f3c9f1521ba1a307 (or equivalent 9ec8faf7f74cae2b296f, which adds a harmless newline; also 220). Target 0x10FC store (swc1 $f0) sits after `lui $at,%hi(D_80341F54)` and before `swc1 $f2,0x10b0`; the 0x10F8 store is correctly placed. This session I tried moving the 0x10FC=0.0f line: removed (270); after 0x10B0 line, after 0x1024 line, after 0x101C line, after 0x102C line, after 0x10F8 line (all 295). Conclusion: the placement of the single 0x10FC store is not the fix alone; the 0x1018/0x10AC order also needs to match (target: 0x1018 then 0x10AC then lwc1 F4C). Next step: try placing the 0x10FC store together with a reorder of the 0x1018 and 0x10AC lines in one patch set, or check whether the target's 0x10FC value is a separate zero register copy (a temp `f32 zero = 0.0f;` declared before the stores) to see if it changes the register allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863326.559249,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:111cc43ebb28eae10315906cc7876235178756837028ea12a69cb5d25249ca86"
+ },
+ {
+  "function": "func_802C8628",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: this session is ending for capacity. Best saved rev b258f3c9f1521ba1a307 (score 220, 4 rows off). Already judged worse: removing the 0x10FC=0.0f line (270), placing it after the 0x10F8 line (295). Remaining: the 0.0f stores to 0x10FC/0x10F8 share a zero register, and the 0x1018/0x10AC order. Next step: on the saved best, try placing the `0x10F8 = 0.0f` line immediately before the `0x1018` assignment, not after the 0x10AC line.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875081.91375,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_802C8628",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 220 (4 rows off) at b258f3c9f1521ba1a307. This session: try_local_repairs on the best (6 trials): families expanded_field_record_view, float_zero_local, field_struct_view_printed, target_store_sequence, scalar_extern_run_array, global_struct_wrap all equal or worse (665 to 32985); none beat 220. Remaining diff is store order near the 0x1018/0x10AC/0x10FC stores: the target has the swc1 $f8,0x1018 store right after the lui of D_80341F4C and before swc1 $f10,0x10AC, while ours emits the 0x10FC zero store earlier. Next step: move the `(*(f32*)(arg0+0x10FC)) = 0.0f;` line to sit between the 0x1018 and 0x10AC lines (not tried in this exact spot; earlier tries were after 0x10B0/0x1024/0x101C/0x102C).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079556.605839,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_802C8628",
+  "text": "Not matched. Best stays at revision b258f3c9f1521ba1a307 (score 220, 4 rows off); start from that, not the current revision 832bd446719256a87357 (420). Trials this session, all worse: moving the 0x10FC store to after 0x10F8 removal (270); moving 0x10FC before 0x10B0 and swapping the 0x1024/0x10B0 lines (420). Target order near the end: 0x101C, 0x1020, then 0x10FC, 0x10B0, 0x1024, 0x1028 (so the 0x10FC store is late, not in the 0x10F8 group). Next step: from b258, move only the 0x10FC line to just before the 0x10B0 line while keeping 0x1024 before 0x10B0 (one line per compile), and check the 0x101C/0x1020 pair order. Tried only three edits; the session effort was low, so this is not exhaustive.",
+  "by": "claude-haiku-61",
+  "created_at": 1797283808.222415,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:111cc43ebb28eae10315906cc7876235178756837028ea12a69cb5d25249ca86"
+ },
+ {
+  "function": "func_802C8628",
+  "text": "Still best 220 (rev b258f3c9f1521ba1a307, 4 rows off). Target store order (from asm): 0x1014, 0x10F8=0 (fv0, after the lui for D_80341F4C), 0x1018 (D48), 0x10AC (-140), 0x101C, 0x1020, 0x10FC=0, 0x10B0 (-76), 0x1024, 0x1028. Trials this session: (a) order 0x10F8,0x1018,0x10AC,0x101C,0x1020,0x10FC,0x10B0,0x1024 after 0x1014 (rev 2f91656a2290): 1170, IDO hoists the 0x10F8 zero store right after 0x1014; (b) same order with 0x10F8 after 0x10AC (rev 228b558da0db): 420, extra stores at 0x101C/0x1020 and 0x10FC/0x10B0 out of place. Next step: from saved best, keep 0x10F8 after 0x10AC and change only the 0x10FC/0x10B0 pair so they sit between 0x1020 and 0x1024 (target: 0x1020, 0x10FC, 0x10B0, 0x1024). Note that the 0x1014 store is also before the D48 lwc1, so do not move it.",
+  "by": "claude-haiku-61",
+  "created_at": 1797390052.354931,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:111cc43ebb28eae10315906cc7876235178756837028ea12a69cb5d25249ca86"
+ },
+ {
+  "function": "func_802C8628",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Saved best 220 (rev b258f3c9f1521ba1a307) is the start. Residual per the inherited notes: the zero stores to 0x10F8 and 0x10FC sit at different points in the target's store sequence (0x10F8 right after the 0x1014 store, 0x10FC between 0x1020 and 0x10B0). The inherited trials that moved them all scored worse (1170, 270, 420), so the fix is probably not a statement reorder. Next step: test whether the zero is a live float variable (f32 zero = 0.0f) that IDO materialises once, rather than a literal per store, which would explain the fv0 reuse in the target.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405748.392826,
+  "score_before": 220,
+  "score_after": 220
  }
 ]
