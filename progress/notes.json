@@ -7118,15 +7118,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
  },
  {
-  "function": "func_8030D9DC",
-  "text": "Best 600 at revision 2e0ecaaa3aa713b4f063 (hand-written C; old draft 430 was worse-structured per prior notes but this C is cleaner). Facts established: args arg1/arg2 are f32 (target spills them to 0x7C/0x80 and uses lwc1); func_8022A0D0 is called with (sp34, s32 0, f32, f32) -- the 0 is an integer (addiu a1,zero,0), so declared s32; math_mtx4Identity(sp34) and copy_matrix(...) take pointers; sp34 is f32[16] at 0x34 (with temp_fv0 declared BEFORE sp34 the frame is right: 0x78). Remaining 22 diff rows: register allocation for the B4/B8 update: target loads arg2 (0x80($sp)) into f6 and B4 into f4 after B8 into f0; mine puts arg2 in f4. Also the -1.0f constant is loaded to fv1 (lui 0xBF80) before compare in target. Variant `-1.0f == temp` and `1.0f < B4` did not help. Next step: try reordering the first statement as `temp = B8; B4 = B4 + temp * arg2;` or move `temp_fv0` read after the B4 store, and check try_local_repairs on the 600 revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796639165.938244,
-  "score_before": 430,
-  "score_after": 430,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
- },
- {
   "function": "func_80316B10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context nearly used). Starting point: the m2c draft is a 19-case switch on (s32)(arg2-arg1) returning a table of float globals D_803474DC..D_80347510 times arg3, clamped to 1.0 when <= 0. The draft's float-literal cases (1.0f, 0.875f, 0.75f, 0.25f, 0.0f) and the missing D_ extern-type fixes are the first things to check against the assembly. Next step: read the jump table and the .rodata/data at the switch, confirm the case values, then compile a switch with the same case order and a jump table (the case count should give the target's sltiu bound).",
   "by": "api-claude-haiku-5-5-20",
@@ -15974,15 +15965,6 @@
   "score_after": 1770
  },
  {
-  "function": "func_8030D9DC",
-  "text": "Best 326 at rev f0fe2e0e8385f4a82804 (sp34 as unsigned int; frame 0x40 vs target 0x78). Changing `unsigned int sp34;` to `s32 sp34[16];` (16-word matrix) gives 327 (rev 8faa9aa8bbf552c6e864): frame now places sp34 at sp+0x30 instead of target's 0x34, and arg1/arg2 are not spilled to 0x7C/0x80 (target spills both: sw $a1,0x7c($sp); sw $a2,0x80($sp), then lwc1 reloads). Next step: make the frame 0x78 by keeping arg1/arg2 live across the calls (they're used after math_mtx4Identity via lwc1 $f2/$f6 reloads) and put sp34 at 0x34 (e.g. a dummy 4-byte local or reorder so the 16-word array sits at 0x34..0x74). Also callee math_mtx4Identity/func_8022A0D0/copy_matrix pointer types cause warning 709; using s32 sp34[16] with pointer arg types s32* may clear it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796690810.436939,
-  "score_before": 326,
-  "score_after": 326,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
- },
- {
   "function": "func_80316B10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the draft C with `arg3_entry`, `arg2_entry`, `arg1_entry`, `arg0_entry` + `__repair_home0` scores 5 (only the frame differs: ours addiu sp,-0x18 with spills at 0x18/0x1c; target addiu sp,-8 with `sw a1,0xc(sp)` and `sw a0,8(sp)`). Dropping the arg2/arg3 entry copies (arg2 and arg3 used directly, keep arg1_entry and the arg0 home) gives 897 with a regalloc mismatch, so those copies are needed in some form. Not exact; no suggest made. Next step: keep the 4-local version scoring 5 and find a spelling that leaves only the arg1 copy and arg0 home on the stack (target frame 8): e.g. put arg2_entry/arg3_entry declarations after the switch-temp or drop only arg2_entry, and compile under ido-5.3 with try_compiler. Also the switch cases use float globals loaded with lwc1 directly into sp0; target stores sp0 via swc1 to ($sp) in each arm (sp0 lives in a stack slot).",
   "by": "api-claude-haiku-5-5-20",
@@ -19285,15 +19267,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8781db63736add396ef00e9e16af9c1c14d349f6144a85ca6130973e3e4436c4"
  },
  {
-  "function": "func_8030D9DC",
-  "text": "Not matched. Best 326 (rev f0fe2e0e8385f4a82804, sp34 unsigned int, frame 0x40). Best structural result: rev 0a922051f19566ab085e (score 327): `s32 sp34[16];` gives frame 0x78 and arg spills at 0x7C/0x80 correct, but matrix sits at sp+0x30 instead of target 0x34. Adding a padding local before sp34 (s32 or s16 pad) moves the matrix to 0x34 but grows frame to 0x80 (spills to 0x84/0x88); putting pad after sp34 gives 0x80 too (score 333). Remaining differences: frame/matrix offset only, plus mfc1/addiu register order in the func_8022A0D0 call. Next step: find a local declaration shape that puts the 64-byte matrix at 0x34 while keeping frame 0x78 (e.g. matrix as f32/s32 array of different element type, or a 4-byte local declared after sp34 that is used so IDO keeps it, or sp34 as struct of 16 s32).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767701.932103,
-  "score_before": 326,
-  "score_after": 326,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
- },
- {
   "function": "func_80316B10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session context nearly used. Handoff from earlier notes: the ido-5.3 profile probe of the draft scored 5 (frame only differs: ours addiu sp,-0x18 vs target addiu sp,-8). Next step: compile this C with try_compiler under ido-5.3 flags, then fix the frame by removing the arg entry copies.",
   "by": "api-claude-haiku-5-5-20",
@@ -19963,14 +19936,6 @@
   "created_at": 1796770529.450017,
   "score_before": 1770,
   "score_after": 1770
- },
- {
-  "function": "func_8030D9DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used; releasing without a compile. Handoff from the claim still applies: best 327 (rev 8faa9aa8bbf552c6e864, s32 sp34[16]); the target frame is 0x78 with the matrix at sp+0x34 and arg1/arg2 spilled at 0x7C/0x80. Next step: make the frame 0x78 by adding padding before sp34 without growing it past 0x78.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770534.525675,
-  "score_before": 326,
-  "score_after": 326
  },
  {
   "function": "func_80316B10",
@@ -22003,14 +21968,6 @@
   "created_at": 1796782328.814332,
   "score_before": 1770,
   "score_after": 1770
- },
- {
-  "function": "func_8030D9DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for budget). Best per handoffs: revision 0a922051f19566ab085e (score 327) or 8faa9aa8bbf552c6e864. Frame target 0x78, matrix at sp+0x34, arg1/arg2 spills at 0x7C/0x80. `s32 sp34[16]` gives the right frame but matrix lands at 0x30; a padding local before sp34 moves the matrix to 0x34 but grows frame to 0x80. Next step: keep sp34 as the matrix and place the padding after it (or use a 0x4-byte pad with a different type) so that frame stays 0x78 and the spills sit at 0x7C/0x80.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782338.495497,
-  "score_before": 326,
-  "score_after": 326
  },
  {
   "function": "func_80316B10",
@@ -28386,14 +28343,6 @@
   "score_after": 1770
  },
  {
-  "function": "func_8030D9DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no change. Saved best 327 (rev 8faa9aa8bbf552c6e864, s32 sp34[16]; or 0a922051f19566ab085e). Target frame 0x78 with the matrix at sp+0x34 and arg1/arg2 spilled at 0x7C/0x80. s32 sp34[16] gives the right frame but the matrix lands at 0x30; a padding local before sp34 moves it to 0x34 but grows the frame. Next step: add padding after the matrix (not before) so the matrix sits at 0x34 with frame 0x78.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807607.329979,
-  "score_before": 326,
-  "score_after": 326
- },
- {
   "function": "func_80316B10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no change. Project compiler (ido-7.1) best stays 664 (saved draft with arg*_entry copies). The earlier ido-5.3 profile (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) scored 5; the only remaining difference is the frame (target addiu sp,-8 with sw a1,0xc(sp)/sw a0,8(sp); ours -0x18). Next step: verify that ido-5.3 C with try_compiler, then suggest it to the user if it stays at 5 with the frame fixed, since the project compiler does not match it.",
   "by": "api-claude-haiku-5-5-20",
@@ -28661,14 +28610,6 @@
   "score_before": 2020,
   "score_after": 1770,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8781db63736add396ef00e9e16af9c1c14d349f6144a85ca6130973e3e4436c4"
- },
- {
-  "function": "func_8030D9DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for low effort budget. Carried-over handoff: best revision 0a922051f19566ab085e (score ~327) or 8faa9aa8bbf552c6e864. Target frame 0x78, matrix at sp+0x34, arg1/arg2 spilled at 0x7C/0x80. s32 sp34[16] gives the frame but matrix at 0x30; a padding local before sp34 moves matrix to 0x34 but grows frame. Next step: compile 0a922051f19566ab085e once and try placing the padding as a 4-byte s32 that is used (not a dead local) so the frame stays 0x78.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808542.672183,
-  "score_before": 326,
-  "score_after": 326
  },
  {
   "function": "func_80316B10",
@@ -34499,14 +34440,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8781db63736add396ef00e9e16af9c1c14d349f6144a85ca6130973e3e4436c4"
  },
  {
-  "function": "func_8030D9DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used); no compile made. Carry-over: best revision 8faa9aa8bbf552c6e864 (s32 sp34[16], score ~327) or 0a922051f19566ab085e. Target frame 0x78, matrix at sp+0x34, arg1/arg2 spilled at 0x7C/0x80. s32 sp34[16] gives the frame but matrix at 0x30; a padding local before sp34 moves matrix to 0x34 but grows the frame. Next step: compile 8faa9aa8bbf552c6e864 once, then try declaring the padding as a float local placed after sp34 so frame stays 0x78 and matrix lands at 0x34.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796829926.867501,
-  "score_before": 326,
-  "score_after": 326
- },
- {
   "function": "func_80316B10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Closest so far: the m2c draft WITH the arg0_entry/arg1_entry/arg2_entry/arg3_entry copies AND `int *__repair_home0 = &arg0_entry;` under try_compiler ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) scores 5: only the frame differs (target addiu sp,-8 with sw a0,8(sp)/sw a1,0xc(sp) reloads; ours -0x18). Judged variants under ido-5.3: dropping __repair_home0 -> 205; dropping all entry copies -> 1130; keeping only arg1_entry + arg0_entry -> 992. Keep __repair_home0. Target's sp0 sits at 0(sp) (swc1 $f,($sp)) and ours at 4(sp), so the frame needs one less 4-byte slot. Next step: under ido-5.3 try removing arg3_entry and arg2_entry copies while keeping arg1_entry, arg0_entry and __repair_home0, or move sp0 declaration before the entry copies, aiming for frame 8 with sp0 at offset 0.",
   "by": "api-claude-haiku-5-5-20",
@@ -36166,14 +36099,6 @@
   "score_after": 345
  },
  {
-  "function": "func_8030D9DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Carried-over handoff from prior agents: best saved revision is 0a922051f19566ab085e (score ~327) or 8faa9aa8bbf552c6e864. Target frame 0x78, matrix at sp+0x34, arg1/arg2 spilled at 0x7C/0x80. A plain s32 sp34[16] gives the frame but puts the matrix at 0x30; a padding local before sp34 moves the matrix to 0x34 but grows the frame. Next step: from the best revision, make sp34 a 4x4 f32/s32 array declared after a 0x10-byte pad array so the matrix lands at 0x34 with the frame kept at 0x78, then check the arg1/arg2 spill slots.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836060.95661,
-  "score_before": 326,
-  "score_after": 326
- },
- {
   "function": "func_80316B10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the candidate 69ae57be02f23144434a scores 5: only the stack frame differs (target addiu sp,-8 with sw a1,0xc / sw a0,8 spills; ours -0x18 with spills at 0x1c/0x18). Trials under ido-5.3 this session: removing __repair_home0 -> 205 (worse); dropping arg2_entry/arg3_entry copies -> still 5; adding an unused f32 local -> 5; __repair_home0 = (int*)&arg0 -> 5. Not matched. Next step: keep ido-5.3 profile, find the source of the extra 0x10 of frame (likely a local or the switch table reserve); try removing the arg1_entry copy and taking &arg1 for a float home, or declare sp0 inside the switch-free compare path.",
   "by": "api-claude-haiku-5-5-20",
@@ -37630,14 +37555,6 @@
   "created_at": 1796840213.0686898,
   "score_before": 345,
   "score_after": 345
- },
- {
-  "function": "func_8030D9DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; stopping because session context is nearly used. Start from saved best 326 (rev 8faa9aa8bbf552c6e864 or 0a922051f19566ab085e). Target frame 0x78, matrix at sp+0x34, arg1/arg2 spilled at 0x7C/0x80. A plain s32 sp34[16] gives the frame size but puts the matrix at 0x30; a padding local before sp34 moves the matrix to the right offset but breaks the frame. Next step: from 8faa9aa8bbf552c6e864, keep sp34[16] and add the padding as a 4-byte local declared after the matrix array, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840228.51327,
-  "score_before": 326,
-  "score_after": 326
  },
  {
   "function": "func_80316B10",
@@ -53022,14 +52939,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9744de08c6a9eb12ec3e7aa662289b39145e463dedb0fb030c573a7ba920a80"
  },
  {
-  "function": "func_8030D9DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, so no compile on this claim. Start from saved best 326 (rev 0a922051f19566ab085e or 8faa9aa8bbf552c6e864). Target frame 0x78, matrix at sp+0x34, arg1/arg2 spilled at 0x7C/0x80. Next step: keep the matrix in a 16-element s32 array and try a padding local placed before it to move the matrix from 0x30 to 0x34.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797002345.19966,
-  "score_before": 326,
-  "score_after": 326
- },
- {
   "function": "func_803021B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, so no compile on this claim. Saved best 30 (rev 4cd700809726769a73ef) differs only in 6 addu operand-order rows (target addu $v0,$s2,$t3 with arg0 first). Next step: rewrite each (arg1[4] << 5) as ((s32)arg1[4] << 5) with one compile_patch, to test whether the index operand order changes.",
   "by": "api-claude-haiku-5-5-20",
@@ -53262,15 +53171,6 @@
   "created_at": 1797007269.937401,
   "score_before": 101,
   "score_after": 101
- },
- {
-  "function": "func_8030D9DC",
-  "text": "Unmatched. Best kept: rev 5e59a42d4c262038a33f scores 326 (ties saved best), frame 0x80 vs target 0x78. Tried this session: plain s32 sp34[16] (rev d1ec9ee85fb6) scores 327 with matrix at sp+0x30 vs target 0x34; adding a pad local before sp34 (rev 5e59a42d4c26) moves matrix to 0x34 but frame grows to 0x80, args spill at 0x84/0x88 not 0x7C/0x80. Target frame 0x78 with args at 0x7C/0x80 implies locals total <=0x74 with the matrix at 0x34 (16 words ends at 0x74), so the sp34 array may need to be a 4x4 f32/s32 with the pad absorbed elsewhere, or the matrix is declared as a struct of 0x40 at offset 0x34. Also target uses mfc1 $a2,$f2 and addiu $a0,$sp,0x34 in call to func_8022A0D0 (a1=matrix in candidate differs). Next step: try sp34 as a 16-element array declared after the float temps (reorder declarations) and check whether the frame drops to 0x78; or try a union/struct with 0x40 bytes at offset 0x34 via a 2-word pad of 0x34 bytes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797007344.396471,
-  "score_before": 326,
-  "score_after": 326,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
  },
  {
   "function": "func_803021B8",
@@ -55577,15 +55477,6 @@
   "created_at": 1797015539.724597,
   "score_before": 55,
   "score_after": 55
- },
- {
-  "function": "func_8030D9DC",
-  "text": "Unmatched, no new progress this session. Measured: rev 40183efa5371 (plain s32 sp34[16]) scores 327, frame 0x78 correct but matrix at sp+0x30 (target 0x34), args at 0x7C/0x80 correct. Adding `s32 pad_x;` after temp_fv0 (rev 501bc1c8d858, score 326) moves matrix to 0x34 but frame becomes 0x80, args at 0x84/0x88. Adding pad after sp34 scored 333. Target layout implies the 64-byte matrix occupies 0x34..0x74 exactly, so the frame's extra 4 bytes below must come from a local not otherwise present (e.g., a 4-byte temp below the matrix in the lower area), not from an extra top-level pad. Next step: try making `temp` a 4-byte local declared before the matrix as an int-sized temp removed (fold 1.0f-arg1 inline, as in the untested 'temp_fv0_2 = func_8022AA40(1.0f - arg1)' form) combined with a pad declared AFTER sp34 so the frame shrinks back to 0x78.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797015616.181371,
-  "score_before": 326,
-  "score_after": 326,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
  },
  {
   "function": "func_803021B8",
@@ -63907,14 +63798,6 @@
   "score_after": 1770
  },
  {
-  "function": "func_8030D9DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 326 (rev a93e4a208548fe6f99e6, saved best). This session: replacing sp34 with s32 sp34[16], adding pad locals before/after sp34, and reordering f32 locals gave 326-327, no improvement. Frame is 0x40 in the best candidate vs target 0x78 (s0 saved at 0x18, args spilled at 0x7C/0x80, matrix target at 0x34). The frame needs roughly 0x38 more bytes of stack, which a few scalar pads did not produce. Next step: try a 16-element s32 array declared after a 0x34-byte pad block (e.g. a struct or u8 pad_x[0x34]) to force the matrix to 0x34 and the frame to 0x78 together, and check whether the 4 func_80223FC4 calls need a separate temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076074.832917,
-  "score_before": 326,
-  "score_after": 326
- },
- {
   "function": "func_80316B10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked the m2c draft under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul): score 5, the only difference is the stack frame. Target is addiu sp,-8 with sw $a1,0xc($sp) and sw $a0,8($sp); ours is -0x18 with spills at 0x1c/0x18, caused by the __repair_home0 address-taken copies. Tried removing the arg copies and the __repair_home hack (plain f32/s32 params, same switch): score 1130, worse, because the switch's case results are now spilled through a different slot and the register allocation changes. Next step: keep the m2c draft (with the arg copies) under ido-5.3 and only reduce the frame, e.g. drop the arg3_entry copy and keep arg1/arg2 copies, then recheck the score-5 form.",
   "by": "api-claude-haiku-5-5-20",
@@ -67497,15 +67380,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8781db63736add396ef00e9e16af9c1c14d349f6144a85ca6130973e3e4436c4"
  },
  {
-  "function": "func_8030D9DC",
-  "text": "No match; best 326 at rev f0fe2e0e8385f4a82804 (same as saved). Remaining diff is almost entirely the frame: target 0x78 vs candidate 0x40 (ra/s0 saves, sp34 matrix at sp+0x34 with callee writing +0x0..+0x3C, args at 0x7C/0x80). Tried this pass: s32 pad_a[8] before/after sp34 and pad_a[16] after sp34: 326/333/333, no gain. Next step: model the 64-byte matrix plus the extra 0x38 bytes as a single struct/array local (e.g. a Mtx-like union) placed so the matrix lands at sp+0x34, and check whether the caller-side arg spill slots (0x7C/0x80) need the frame enlarged by declaring f32 arg copies after the matrix.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084626.085502,
-  "score_before": 326,
-  "score_after": 326,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
- },
- {
   "function": "func_80316B10",
   "text": "Unmatched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the m2c-style C with the __repair_home0 copies removed (arg0_entry etc. dropped, plain switch with no default) scores 205 (98.1%). Remaining diff there: target frame is 8 bytes (sw a0 at 8($sp), sw a1 at 0xc($sp), sp0 float temp at 0($sp), leaf, no ra save); candidate frame 0x18 with spills at 0x18/0x1c and sp0 at 4($sp). Under the default ido-7.1 profile, replacing the __repair_home0 line with `int *__repair_home0 = &arg0; int *__repair_home1 = &arg1;` gives 864 (frame 0x20, arg1 spill at 0x24). Next step: under ido-5.3, keep only the two address-taken homes (no arg*_entry copies) and try removing the switch's default-less fallthrough; goal is an 8-byte frame with sp0 at offset 0 and the a0/a1 homes at 8 and 0xc.",
   "by": "api-claude-haiku-5-5-20",
@@ -67854,14 +67728,6 @@
   "created_at": 1797085536.346688,
   "score_before": 1770,
   "score_after": 1770
- },
- {
-  "function": "func_8030D9DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released unattempted because the session effort budget is nearly used. Start state: best 326 at rev a93e4a208548fe6f99e6. Frame is the core mismatch (target 0x78, candidate 0x40; ra/s0 saves, sp34 matrix at sp+0x34, args spilled at 0x7C/0x80). Next step: model the 64-byte matrix plus the extra spill space as one struct local, per the prior handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085546.365696,
-  "score_before": 326,
-  "score_after": 326
  },
  {
   "function": "func_80316B10",
@@ -105453,5 +105319,192 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "Best 600 at revision 2e0ecaaa3aa713b4f063 (hand-written C; old draft 430 was worse-structured per prior notes but this C is cleaner). Facts established: args arg1/arg2 are f32 (target spills them to 0x7C/0x80 and uses lwc1); func_8022A0D0 is called with (sp34, s32 0, f32, f32) -- the 0 is an integer (addiu a1,zero,0), so declared s32; math_mtx4Identity(sp34) and copy_matrix(...) take pointers; sp34 is f32[16] at 0x34 (with temp_fv0 declared BEFORE sp34 the frame is right: 0x78). Remaining 22 diff rows: register allocation for the B4/B8 update: target loads arg2 (0x80($sp)) into f6 and B4 into f4 after B8 into f0; mine puts arg2 in f4. Also the -1.0f constant is loaded to fv1 (lui 0xBF80) before compare in target. Variant `-1.0f == temp` and `1.0f < B4` did not help. Next step: try reordering the first statement as `temp = B8; B4 = B4 + temp * arg2;` or move `temp_fv0` read after the B4 store, and check try_local_repairs on the 600 revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796639165.938244,
+  "score_before": 430,
+  "score_after": 430,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "Best 326 at rev f0fe2e0e8385f4a82804 (sp34 as unsigned int; frame 0x40 vs target 0x78). Changing `unsigned int sp34;` to `s32 sp34[16];` (16-word matrix) gives 327 (rev 8faa9aa8bbf552c6e864): frame now places sp34 at sp+0x30 instead of target's 0x34, and arg1/arg2 are not spilled to 0x7C/0x80 (target spills both: sw $a1,0x7c($sp); sw $a2,0x80($sp), then lwc1 reloads). Next step: make the frame 0x78 by keeping arg1/arg2 live across the calls (they're used after math_mtx4Identity via lwc1 $f2/$f6 reloads) and put sp34 at 0x34 (e.g. a dummy 4-byte local or reorder so the 16-word array sits at 0x34..0x74). Also callee math_mtx4Identity/func_8022A0D0/copy_matrix pointer types cause warning 709; using s32 sp34[16] with pointer arg types s32* may clear it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690810.436939,
+  "score_before": 326,
+  "score_after": 326,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "Not matched. Best 326 (rev f0fe2e0e8385f4a82804, sp34 unsigned int, frame 0x40). Best structural result: rev 0a922051f19566ab085e (score 327): `s32 sp34[16];` gives frame 0x78 and arg spills at 0x7C/0x80 correct, but matrix sits at sp+0x30 instead of target 0x34. Adding a padding local before sp34 (s32 or s16 pad) moves the matrix to 0x34 but grows frame to 0x80 (spills to 0x84/0x88); putting pad after sp34 gives 0x80 too (score 333). Remaining differences: frame/matrix offset only, plus mfc1/addiu register order in the func_8022A0D0 call. Next step: find a local declaration shape that puts the 64-byte matrix at 0x34 while keeping frame 0x78 (e.g. matrix as f32/s32 array of different element type, or a 4-byte local declared after sp34 that is used so IDO keeps it, or sp34 as struct of 16 s32).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767701.932103,
+  "score_before": 326,
+  "score_after": 326,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used; releasing without a compile. Handoff from the claim still applies: best 327 (rev 8faa9aa8bbf552c6e864, s32 sp34[16]); the target frame is 0x78 with the matrix at sp+0x34 and arg1/arg2 spilled at 0x7C/0x80. Next step: make the frame 0x78 by adding padding before sp34 without growing it past 0x78.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770534.525675,
+  "score_before": 326,
+  "score_after": 326
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for budget). Best per handoffs: revision 0a922051f19566ab085e (score 327) or 8faa9aa8bbf552c6e864. Frame target 0x78, matrix at sp+0x34, arg1/arg2 spills at 0x7C/0x80. `s32 sp34[16]` gives the right frame but matrix lands at 0x30; a padding local before sp34 moves the matrix to 0x34 but grows frame to 0x80. Next step: keep sp34 as the matrix and place the padding after it (or use a 0x4-byte pad with a different type) so that frame stays 0x78 and the spills sit at 0x7C/0x80.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782338.495497,
+  "score_before": 326,
+  "score_after": 326
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no change. Saved best 327 (rev 8faa9aa8bbf552c6e864, s32 sp34[16]; or 0a922051f19566ab085e). Target frame 0x78 with the matrix at sp+0x34 and arg1/arg2 spilled at 0x7C/0x80. s32 sp34[16] gives the right frame but the matrix lands at 0x30; a padding local before sp34 moves it to 0x34 but grows the frame. Next step: add padding after the matrix (not before) so the matrix sits at 0x34 with frame 0x78.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807607.329979,
+  "score_before": 326,
+  "score_after": 326
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for low effort budget. Carried-over handoff: best revision 0a922051f19566ab085e (score ~327) or 8faa9aa8bbf552c6e864. Target frame 0x78, matrix at sp+0x34, arg1/arg2 spilled at 0x7C/0x80. s32 sp34[16] gives the frame but matrix at 0x30; a padding local before sp34 moves matrix to 0x34 but grows frame. Next step: compile 0a922051f19566ab085e once and try placing the padding as a 4-byte s32 that is used (not a dead local) so the frame stays 0x78.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808542.672183,
+  "score_before": 326,
+  "score_after": 326
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used); no compile made. Carry-over: best revision 8faa9aa8bbf552c6e864 (s32 sp34[16], score ~327) or 0a922051f19566ab085e. Target frame 0x78, matrix at sp+0x34, arg1/arg2 spilled at 0x7C/0x80. s32 sp34[16] gives the frame but matrix at 0x30; a padding local before sp34 moves matrix to 0x34 but grows the frame. Next step: compile 8faa9aa8bbf552c6e864 once, then try declaring the padding as a float local placed after sp34 so frame stays 0x78 and matrix lands at 0x34.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829926.867501,
+  "score_before": 326,
+  "score_after": 326
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Carried-over handoff from prior agents: best saved revision is 0a922051f19566ab085e (score ~327) or 8faa9aa8bbf552c6e864. Target frame 0x78, matrix at sp+0x34, arg1/arg2 spilled at 0x7C/0x80. A plain s32 sp34[16] gives the frame but puts the matrix at 0x30; a padding local before sp34 moves the matrix to 0x34 but grows the frame. Next step: from the best revision, make sp34 a 4x4 f32/s32 array declared after a 0x10-byte pad array so the matrix lands at 0x34 with the frame kept at 0x78, then check the arg1/arg2 spill slots.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836060.95661,
+  "score_before": 326,
+  "score_after": 326
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; stopping because session context is nearly used. Start from saved best 326 (rev 8faa9aa8bbf552c6e864 or 0a922051f19566ab085e). Target frame 0x78, matrix at sp+0x34, arg1/arg2 spilled at 0x7C/0x80. A plain s32 sp34[16] gives the frame size but puts the matrix at 0x30; a padding local before sp34 moves the matrix to the right offset but breaks the frame. Next step: from 8faa9aa8bbf552c6e864, keep sp34[16] and add the padding as a 4-byte local declared after the matrix array, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840228.51327,
+  "score_before": 326,
+  "score_after": 326
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, so no compile on this claim. Start from saved best 326 (rev 0a922051f19566ab085e or 8faa9aa8bbf552c6e864). Target frame 0x78, matrix at sp+0x34, arg1/arg2 spilled at 0x7C/0x80. Next step: keep the matrix in a 16-element s32 array and try a padding local placed before it to move the matrix from 0x30 to 0x34.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797002345.19966,
+  "score_before": 326,
+  "score_after": 326
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "Unmatched. Best kept: rev 5e59a42d4c262038a33f scores 326 (ties saved best), frame 0x80 vs target 0x78. Tried this session: plain s32 sp34[16] (rev d1ec9ee85fb6) scores 327 with matrix at sp+0x30 vs target 0x34; adding a pad local before sp34 (rev 5e59a42d4c26) moves matrix to 0x34 but frame grows to 0x80, args spill at 0x84/0x88 not 0x7C/0x80. Target frame 0x78 with args at 0x7C/0x80 implies locals total <=0x74 with the matrix at 0x34 (16 words ends at 0x74), so the sp34 array may need to be a 4x4 f32/s32 with the pad absorbed elsewhere, or the matrix is declared as a struct of 0x40 at offset 0x34. Also target uses mfc1 $a2,$f2 and addiu $a0,$sp,0x34 in call to func_8022A0D0 (a1=matrix in candidate differs). Next step: try sp34 as a 16-element array declared after the float temps (reorder declarations) and check whether the frame drops to 0x78; or try a union/struct with 0x40 bytes at offset 0x34 via a 2-word pad of 0x34 bytes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797007344.396471,
+  "score_before": 326,
+  "score_after": 326,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "Unmatched, no new progress this session. Measured: rev 40183efa5371 (plain s32 sp34[16]) scores 327, frame 0x78 correct but matrix at sp+0x30 (target 0x34), args at 0x7C/0x80 correct. Adding `s32 pad_x;` after temp_fv0 (rev 501bc1c8d858, score 326) moves matrix to 0x34 but frame becomes 0x80, args at 0x84/0x88. Adding pad after sp34 scored 333. Target layout implies the 64-byte matrix occupies 0x34..0x74 exactly, so the frame's extra 4 bytes below must come from a local not otherwise present (e.g., a 4-byte temp below the matrix in the lower area), not from an extra top-level pad. Next step: try making `temp` a 4-byte local declared before the matrix as an int-sized temp removed (fold 1.0f-arg1 inline, as in the untested 'temp_fv0_2 = func_8022AA40(1.0f - arg1)' form) combined with a pad declared AFTER sp34 so the frame shrinks back to 0x78.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015616.181371,
+  "score_before": 326,
+  "score_after": 326,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 326 (rev a93e4a208548fe6f99e6, saved best). This session: replacing sp34 with s32 sp34[16], adding pad locals before/after sp34, and reordering f32 locals gave 326-327, no improvement. Frame is 0x40 in the best candidate vs target 0x78 (s0 saved at 0x18, args spilled at 0x7C/0x80, matrix target at 0x34). The frame needs roughly 0x38 more bytes of stack, which a few scalar pads did not produce. Next step: try a 16-element s32 array declared after a 0x34-byte pad block (e.g. a struct or u8 pad_x[0x34]) to force the matrix to 0x34 and the frame to 0x78 together, and check whether the 4 func_80223FC4 calls need a separate temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076074.832917,
+  "score_before": 326,
+  "score_after": 326
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "No match; best 326 at rev f0fe2e0e8385f4a82804 (same as saved). Remaining diff is almost entirely the frame: target 0x78 vs candidate 0x40 (ra/s0 saves, sp34 matrix at sp+0x34 with callee writing +0x0..+0x3C, args at 0x7C/0x80). Tried this pass: s32 pad_a[8] before/after sp34 and pad_a[16] after sp34: 326/333/333, no gain. Next step: model the 64-byte matrix plus the extra 0x38 bytes as a single struct/array local (e.g. a Mtx-like union) placed so the matrix lands at sp+0x34, and check whether the caller-side arg spill slots (0x7C/0x80) need the frame enlarged by declaring f32 arg copies after the matrix.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084626.085502,
+  "score_before": 326,
+  "score_after": 326,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released unattempted because the session effort budget is nearly used. Start state: best 326 at rev a93e4a208548fe6f99e6. Frame is the core mismatch (target 0x78, candidate 0x40; ra/s0 saves, sp34 matrix at sp+0x34, args spilled at 0x7C/0x80). Next step: model the 64-byte matrix plus the extra spill space as one struct local, per the prior handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085546.365696,
+  "score_before": 326,
+  "score_after": 326
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "Stopping: session effort is spent. Best 326 at rev 3e7462221bbee2ba81d3 (s32 pad_top; then f32 temp_fv0, var_fv1, f32 mtx[16], var_fa0, temp_fv0_2, float temp). Remaining diff is frame 0x80 vs target 0x78 (pad_top rounds to 8; without it mtx lands at 0x2c). Moving var_fv1 before mtx and moving temp first both gave no gain (327). Also the a2/a3 argument order for func_8022A0D0 is still swapped. Next step: find a 4-byte scalar placement that keeps mtx at sp+0x34 with a 0x78 frame, then fix a2/a3 last.",
+  "by": "claude-haiku-60",
+  "created_at": 1797192302.250014,
+  "score_before": 326,
+  "score_after": 326,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "Stalled at 326, no match. Best saved is 326 at rev a93e4a208548. Finding: `s32 sp34[16];` with no pad_top gives frame 0x78 (target's frame) at score 327 (rev cbc8b6a4d426), but the matrix sits at sp+0x30, not 0x34, and the arg spills at 0x7c/0x80 are still wrong. Adding a 4-byte local before sp34 gives sp34 at 0x34 but grows the frame to 0x80 (326). Adding an s16 after sp34 gives 333. Stopping here: no local placement I tried moved both the frame and the array offset. Next step: find a local layout that keeps frame 0x78 and puts sp34 at 0x34, for example by moving the scalar temps (temp, var_fa0) above the array, or by splitting the matrix into a struct. Not tried: try_local_repairs.",
+  "by": "claude-haiku-61",
+  "created_at": 1797198019.801679,
+  "score_before": 326,
+  "score_after": 326,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "Stuck at 326 (saved best rev a93e4a208548). Frame: target is 0x78 with a1/a2 homes at 0x7c/0x80 and sp34 (Mtx) at 0x34. Tried this session: (1) `s32 pad_lo; s32 sp34[16];` -> sp34 at 0x2c, frame 0x78, score 327. (2) `s32 pad_lo[3]` before sp34 -> frame 0x80, score 333. (3) `s32 sp34[16]; s32 pad_lo;` -> sp34 at 0x30, score 327. Also dropping the `float temp` local did not change the score. The remaining difference is that sp34 sits 4 bytes too low.\ns32 sp34[16] with 4-byte pad placed before or after it\nsp34 lands at 0x2c or 0x30 with frame 0x78 (score 327), or frame 0x80 (333). Target needs sp34 at 0x34 with frame 0x78.",
+  "by": "claude-haiku-61",
+  "created_at": 1797346855.430615,
+  "score_before": 326,
+  "score_after": 326,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61: not attempted this session; released unworked. Prior-agent notes: best 326 (rev a93e4a208548); target frame 0x78 with sp34 (Mtx) at sp+0x34. A 4-byte pad before sp34 gives frame 0x80; sp34 with no pad sits at 0x30. Next step: start from the saved best and try an s32 pad after sp34 with a different count, or check the a1/a2 spill slots at 0x7c/0x80.",
+  "by": "claude-haiku-61",
+  "created_at": 1797377149.424217,
+  "score_before": 326,
+  "score_after": 326
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "claude-haiku-61: Stalled. Root cause: the saved-best source declares `unsigned int sp34;` (4 bytes), but math_mtx4Identity and func_8022A0D0 write a 64-byte Mtx, so the local must be `s32 sp34[16]`. Frame/offset results with the array: `s32 pad_lo[2]; s32 sp34[16];` -> frame 0x80, sp34 at 0x30, score 333. `s32 sp34[16]; s32 pad_lo[2];` -> frame 0x80, sp34 at 0x38, score 333. Earlier notes: `s32 pad_lo; s32 sp34[16];` -> sp34 at 0x2c, frame 0x78, score 327. The target has sp34 at 0x34 with frame 0x78, so the bytes below sp34 must be 0x34-ish and the frame must stay 0x78; pad sizes move sp34 and the frame together, so no pad hit both. Next step: try a union `union { s32 w[16]; } sp34` with explicit spacer, or a local with a different type (e.g. f32 sp34[16]) to change ordering, or check whether the a1/a2 f32 args should be spilled to caller homes 0x7c/0x80 (target does sw $a1,0x7c; sw $a2,0x80). Start from saved best rev a93e4a208548 (326).",
+  "by": "claude-haiku-61",
+  "created_at": 1797395481.323087,
+  "score_before": 326,
+  "score_after": 326,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
+ },
+ {
+  "function": "func_8030D9DC",
+  "text": "claude-haiku-61: Stalled at 326 (saved best). Frame and offsets are the only remaining difference. Target: frame 0x78, sp34 (Mtx, s32[16]) at sp+0x34, a1/a2 spilled at 0x7c/0x80. Tried: no pad (sp34 at 0x30, 327); `s32 pad_lo; s32 sp34[16]` (frame 0x80, spills 0x84/0x88, 326); dropping `float temp` (327, sp34 still 0x30); `f32 pad_lo` unused (compiler drops it, sp34 moves to 0x2c, 327). Next step: a pad that the compiler keeps but that does not grow the frame, e.g. a live local used in the second branch, or reorder which temps are declared before sp34 so the array lands at 0x34 with frame 0x78.",
+  "by": "claude-haiku-61",
+  "created_at": 1797419050.589643,
+  "score_before": 326,
+  "score_after": 326,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26731bdb6ce425927f99f648fe7258e330bd6e1b4c8af00bbb6c009f9f381b8a"
  }
 ]
