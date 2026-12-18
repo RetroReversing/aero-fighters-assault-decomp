@@ -7448,15 +7448,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:90faefbcbeb3516ef7bd12bd0baf23d3a0b020895a22310a8582af28e42440d9"
  },
  {
-  "function": "func_8031F81C",
-  "text": "Best 1077 at revision a0dcf0b2605fbf34062e (hand-written, the `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x1DC)) != NULL))` idiom works; float consts are k=255.0f and one=1.0f locals with (s16)(c*k) stores; final call passes `one` as f32 through a function-pointer type `(void*, f32, s32, s32)`). Remaining diff: frame is 0x40 instead of 0x28 (target has only a 4-byte sp20 spill at 0x20 = arg0+0xEC, reloaded before the 0xDC store). Adding `void *sp20` and using it for RunBlockFunc8 gives 0x48 frame (worse, 1078). Moving k/one assignments after the calls made it much worse (2807, wrong constant-load order: target loads 0x3F80 into fv1 before 0x3E00). Also the 0x3C-based offsets: target computes the s16 stores in order 0x76, 0x78/0x7A, 0x8A, 0x7C/0xE6, 0xE0, 0xE2/0xE4, 0x7E..0x84. Next step: find which of the s32 locals (s16b/s16c/s16d) or float locals makes the frame 0x40 (try dropping all s32 temps and inlining the trunc casts), keeping the sp20 spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796639117.896647,
-  "score_before": 5177,
-  "score_after": 1077,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
- },
- {
   "function": "func_8028D0DC",
   "text": "Blocker (compiler, not source): target is switch (D_8032AA80) { case 16..19 } with a 4-entry jump table (addiu -0x10; sltiu 4). The pinned IDO 7.1 (cc and NCC/edgcpfe alike, -O1/-O2/-O3, any selector type, default or not) only emits a table from 5 cases; 4 cases always become a beq chain (1940). Adding a 5th case gives sltiu 5 (185); the saved best (idx = D-0x11, cases -1..4) maps the cases wrongly and gets 10 only because table data is not scored. 25 functions in this game have sltiu 4 tables and none is matched; likely the game s IDO build has a lower table threshold. Correct mapping: case 16 func_80307D64, 17 func_8029C4F4(x,0x28), 18 func_80305904, 19 func_80288DE4, arg = *(s32*)(arg0+0x1B0).",
   "by": "manual-05e111d2469c41a0",
@@ -16964,15 +16955,6 @@
   "score_after": 1770
  },
  {
-  "function": "func_8031F81C",
-  "text": "Not matched. Best saved remains 692 (rev 6cab5ad9fc0e2472bbd2). Best body now rev a26b03bf5372271a9c58 (1822, frame still 0x40): moved `k = 255.0f; one = 1.0f;` to AFTER the second function-pointer call (target loads 0x437F0000/0x3F800000 with lui/mtc1 after the 0x5C call, so k/one must not be live across calls) and use p = arg0 + 0xEC as the 0x20 spill (matches target's lw t7,0x20($sp)). Remaining: frame 0x40 vs 0x28 (target only saves s0 at 0x18 and ra at 0x1C, plus the 0x20 spill); constant-folding literals like (0.125f*255.0f) is WRONG (target does runtime mul.s). Also the first-instruction order differs (target stores 0x1D to 0(s0) right after RunBlockFunc8 and before the 0xB4..0x9C stores). Next step: find which local still forces 0x40 frame; try dropping s16b/s16c/s16d locals in favour of inline casts in the final call args (target's a2/a3 are set after the 0x5C call), and check the 0x6C call's float arg is passed as f32 in $a1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796690792.700282,
-  "score_before": 692,
-  "score_after": 692,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
- },
- {
   "function": "func_8030D9DC",
   "text": "Best 326 at rev f0fe2e0e8385f4a82804 (sp34 as unsigned int; frame 0x40 vs target 0x78). Changing `unsigned int sp34;` to `s32 sp34[16];` (16-word matrix) gives 327 (rev 8faa9aa8bbf552c6e864): frame now places sp34 at sp+0x30 instead of target's 0x34, and arg1/arg2 are not spilled to 0x7C/0x80 (target spills both: sw $a1,0x7c($sp); sw $a2,0x80($sp), then lwc1 reloads). Next step: make the frame 0x78 by keeping arg1/arg2 live across the calls (they're used after math_mtx4Identity via lwc1 $f2/$f6 reloads) and put sp34 at 0x34 (e.g. a dummy 4-byte local or reorder so the 16-word array sits at 0x34..0x74). Also callee math_mtx4Identity/func_8022A0D0/copy_matrix pointer types cause warning 709; using s32 sp34[16] with pointer arg types s32* may clear it.",
   "by": "api-claude-haiku-5-5-20",
@@ -20645,15 +20627,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8781db63736add396ef00e9e16af9c1c14d349f6144a85ca6130973e3e4436c4"
  },
  {
-  "function": "func_8031F81C",
-  "text": "Not matched. Best saved 692 (rev 6cab5ad9fc0e2472bbd2); best recheck 1822 (rev fdafa0253cd0f43130e7). Frame is 0x40 vs target 0x28 in every full-body variant. Findings: a minimal prefix (func_8031F520, SystemHeap_RunBlockFunc8 with p=arg0+0xEC, first 0x54 call) compiles to frame 0x20 and no spill; target needs the 0x20 spill of p (sw a0,0x20(sp) before the call, lw t7 after) => frame 0x28, so p=arg0+0xEC must be a named local live across the first call. Full body with all float constants literal (255.0f folded): frame 0x38, so the remaining extra stack comes from the s16b/s16c/s16d s32 temporaries or the k/one floats. Moving k/one and s16 temps into an inner block did not change the 0x40 frame. Inlining s16d (duplicate mul) regressed to 3412. try_local_repairs spill_normalization/stack_padding: no applicable repairs. Next step: find which local forces the extra 0x18 of stack, e.g. test full body with only s16b/s16c removed (pass 0.0625f*k inline in the calls), or restructure so the last call's args are computed in the arg registers directly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767659.137332,
-  "score_before": 692,
-  "score_after": 692,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
- },
- {
   "function": "func_8030D9DC",
   "text": "Not matched. Best 326 (rev f0fe2e0e8385f4a82804, sp34 unsigned int, frame 0x40). Best structural result: rev 0a922051f19566ab085e (score 327): `s32 sp34[16];` gives frame 0x78 and arg spills at 0x7C/0x80 correct, but matrix sits at sp+0x30 instead of target 0x34. Adding a padding local before sp34 (s32 or s16 pad) moves the matrix to 0x34 but grows frame to 0x80 (spills to 0x84/0x88); putting pad after sp34 gives 0x80 too (score 333). Remaining differences: frame/matrix offset only, plus mfc1/addiu register order in the func_8022A0D0 call. Next step: find a local declaration shape that puts the 64-byte matrix at 0x34 while keeping frame 0x78 (e.g. matrix as f32/s32 array of different element type, or a 4-byte local declared after sp34 that is used so IDO keeps it, or sp34 as struct of 16 s32).",
   "by": "api-claude-haiku-5-5-20",
@@ -23685,14 +23658,6 @@
   "created_at": 1796782328.814332,
   "score_before": 1770,
   "score_after": 1770
- },
- {
-  "function": "func_8031F81C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Previous handoffs: best body at revision a26b03bf5372271a9c58 (1822 recheck), frame 0x40 vs target 0x28. Target spills p = arg0+0xEC at 0x20(sp) before the first call and reloads it into t7 later; k/one should be set after the second function-pointer call (target loads 0x437F0000/0x3F800000 with lui/mtc1 after the 0x5C call). Next step: compile revision a26b03bf5372271a9c58 and check that the frame shrinks to 0x28 once p is a separate local assigned from arg0+0xEC and k/one are removed from the early section.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782333.842127,
-  "score_before": 692,
-  "score_after": 692
  },
  {
   "function": "func_8030D9DC",
@@ -30612,14 +30577,6 @@
   "score_after": 1770
  },
  {
-  "function": "func_8031F81C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no change. Saved best 692 (rev 6cab5ad9fc0e2472bbd2); best recheck 1822 (rev fdafa0253cd0f43130e7). Frame is 0x40 vs target 0x28. Target spills p = arg0+0xEC at 0x20(sp) before the first call and reloads it later; a minimal prefix without the spill compiles to frame 0x20. Next step: keep p as a named local (arg0+0xEC) so it is spilled, and set k/one after the second function-pointer call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807601.416925,
-  "score_before": 692,
-  "score_after": 692
- },
- {
   "function": "func_8030D9DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no change. Saved best 327 (rev 8faa9aa8bbf552c6e864, s32 sp34[16]; or 0a922051f19566ab085e). Target frame 0x78 with the matrix at sp+0x34 and arg1/arg2 spilled at 0x7C/0x80. s32 sp34[16] gives the right frame but the matrix lands at 0x30; a padding local before sp34 moves it to 0x34 but grows the frame. Next step: add padding after the matrix (not before) so the matrix sits at 0x34 with frame 0x78.",
   "by": "api-claude-haiku-5-5-20",
@@ -30936,15 +30893,6 @@
   "score_before": 2020,
   "score_after": 1770,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8781db63736add396ef00e9e16af9c1c14d349f6144a85ca6130973e3e4436c4"
- },
- {
-  "function": "func_8031F81C",
-  "text": "Low effort session. Candidate 6cab5ad9fc0e2472bbd2 compiles at score 692 (93% match, 105 insns). Only stack/order diffs remain: frame is 0x40 vs target 0x28, and the target spills p=arg0+0xEC at 0x20(sp) before the first call (reloaded for the sw to 0xDC). Also register/order differences around the sh/sw block (target does sh $a2,0xB4 earlier, lw $v1,0xB0 after mtc1 $zero). Unused local s16a should be dropped. Next step: remove the s16a/s16b/s16c/s16d locals in favour of inline casts, and set `s32 p = (s32)(arg0+0xEC)` style spill before the first function-pointer call so the frame becomes 0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808535.56075,
-  "score_before": 692,
-  "score_after": 692,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
  },
  {
   "function": "func_8030D9DC",
@@ -37232,15 +37180,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8781db63736add396ef00e9e16af9c1c14d349f6144a85ca6130973e3e4436c4"
  },
  {
-  "function": "func_8031F81C",
-  "text": "Not matched. Best stays 6cab5ad9fc0e2472bbd2 (692). Removing unused s16a gives 693 (a8a6767bcc7f4695545d), 1 worse. Local repairs: signedness/declaration variants no change; call-arity drop 1142. Remaining: frame 0x40 vs target 0x28; target spills arg0+0xEC at 0x20(sp) before the first call and reloads it for sw to 0xDC; target's sh $a2,0xB4 happens before the 0x9C store. Next step: restructure so only one spilled pointer local (p = arg0+0xEC, used for SystemHeap_RunBlockFunc8 and the 0xDC store) and drop the extra s16 locals to reach frame 0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796829922.220553,
-  "score_before": 692,
-  "score_after": 692,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
- },
- {
   "function": "func_8030D9DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used); no compile made. Carry-over: best revision 8faa9aa8bbf552c6e864 (s32 sp34[16], score ~327) or 0a922051f19566ab085e. Target frame 0x78, matrix at sp+0x34, arg1/arg2 spilled at 0x7C/0x80. s32 sp34[16] gives the frame but matrix at 0x30; a padding local before sp34 moves matrix to 0x34 but grows the frame. Next step: compile 8faa9aa8bbf552c6e864 once, then try declaring the padding as a float local placed after sp34 so frame stays 0x78 and matrix lands at 0x34.",
   "by": "api-claude-haiku-5-5-20",
@@ -39092,15 +39031,6 @@
   "score_after": 345
  },
  {
-  "function": "func_8031F81C",
-  "text": "Best remains saved 692 (rev 6cab5ad9fc0e2472bbd2). This session: rewriting p=arg0+0xEC as a local before the RunBlockFunc8 call scored 702 (frame 0x40 vs target 0x28; target keeps arg0+0xEC spilled at 0x20(sp) and the store order differs), so worse. Target frame is 0x28 with only sw $s0 at 0x18, meaning the original has fewer live locals than the candidate's k/one/s16b/s16c/s16d set; the f32 locals likely should be folded into expressions. Next step: from saved best, remove the one/k locals (use literal constants 255.0f and 1.0f inline) to shrink the frame toward 0x28 before any reordering.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836055.0591612,
-  "score_before": 692,
-  "score_after": 692,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
- },
- {
   "function": "func_8030D9DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Carried-over handoff from prior agents: best saved revision is 0a922051f19566ab085e (score ~327) or 8faa9aa8bbf552c6e864. Target frame 0x78, matrix at sp+0x34, arg1/arg2 spilled at 0x7C/0x80. A plain s32 sp34[16] gives the frame but puts the matrix at 0x30; a padding local before sp34 moves the matrix to 0x34 but grows the frame. Next step: from the best revision, make sp34 a 4x4 f32/s32 array declared after a 0x10-byte pad array so the matrix lands at 0x34 with the frame kept at 0x78, then check the arg1/arg2 spill slots.",
   "by": "api-claude-haiku-5-5-20",
@@ -40785,14 +40715,6 @@
   "created_at": 1796840213.0686898,
   "score_before": 345,
   "score_after": 345
- },
- {
-  "function": "func_8031F81C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; stopping because session context is nearly used. Start from saved best 692 (rev 6cab5ad9fc0e2472bbd2). Target frame is 0x28 with only sw $s0 at 0x18, so the candidate's locals (k, one, s16a-d, f32 temps) are too many; target spills arg0+0xEC at 0x20(sp) before the first call and reloads it for the sw to 0xDC. Earlier: a local for p=arg0+0xEC scored 702 (worse); dropping unused s16a scored 693. Next step: from 6cab5ad9fc0e2472bbd2, reduce the locals to what the target keeps live (one s32 spill for arg0+0xEC), compile once, then look at the sh $a2,0xB4 vs the 0x9C store order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840223.6108649,
-  "score_before": 692,
-  "score_after": 692
  },
  {
   "function": "func_8030D9DC",
@@ -69371,14 +69293,6 @@
   "score_after": 1770
  },
  {
-  "function": "func_8031F81C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 692 at rev 6cab5ad9fc0e2472bbd2. Local repairs this pass: pad struct view, u32/short locals, shared product local, call arity drops: equal or worse (1142, 907, 1438). Frame mismatch (target 0x28, candidate 0x40) is the core problem: the candidate keeps too many live locals (k, one, s16a-d, v1). Next step: drop the k/one float locals and write the 0.25f/0.125f/0.0625f products as literals so only sp18 survives; then compare the callee-argument float constants (0x40E00000, 0x40800000) with the target's lui/mtc1 loads.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076056.7093298,
-  "score_before": 692,
-  "score_after": 692
- },
- {
   "function": "func_8030D9DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still 326 (rev a93e4a208548fe6f99e6, saved best). This session: replacing sp34 with s32 sp34[16], adding pad locals before/after sp34, and reordering f32 locals gave 326-327, no improvement. Frame is 0x40 in the best candidate vs target 0x78 (s0 saved at 0x18, args spilled at 0x7C/0x80, matrix target at 0x34). The frame needs roughly 0x38 more bytes of stack, which a few scalar pads did not produce. Next step: try a 16-element s32 array declared after a 0x34-byte pad block (e.g. a struct or u8 pad_x[0x34]) to force the matrix to 0x34 and the frame to 0x78 together, and check whether the 4 func_80223FC4 calls need a separate temp.",
   "by": "api-claude-haiku-5-5-20",
@@ -73468,15 +73382,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8781db63736add396ef00e9e16af9c1c14d349f6144a85ca6130973e3e4436c4"
  },
  {
-  "function": "func_8031F81C",
-  "text": "No match. Best this session 1833 at rev 25c244ed892725420de3 (saved best still 692 at 6cab5ad9fc0e). Findings: target loads 255.0f (0x437F0000) and 1.0f only AFTER the two vtable calls, so k/one must be assigned after those calls (not before; putting them first gave 4413). Writing 255.0f*0.125f etc. as folded literals also fails (IDO folds them). Moving k/one into an inner block made no difference. Remaining mismatch: frame 0x40 vs target 0x28 (only ra, s0, one spill at 0x20 in target; candidate spills arg0+0xEC at 0x24 and has 0x18 extra bytes; not from k/one scope or s16 temps as far as tried). Local repairs spill_normalization/stack_padding: no applicable trials. Store order: target order is 0x00,0xD6,0xA6,0xB4,0x98,0x9A,0x9C,0xDC,0xA0 \u2014 reordering stores to 0xB4-first or 0x9C-first made it worse (1878). Next step: find what occupies the extra 0x18 bytes (try removing the Malloc branch or the func_8031F520 call in a diagnostic compile) before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084612.662435,
-  "score_before": 692,
-  "score_after": 692,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
- },
- {
   "function": "func_8030D9DC",
   "text": "No match; best 326 at rev f0fe2e0e8385f4a82804 (same as saved). Remaining diff is almost entirely the frame: target 0x78 vs candidate 0x40 (ra/s0 saves, sp34 matrix at sp+0x34 with callee writing +0x0..+0x3C, args at 0x7C/0x80). Tried this pass: s32 pad_a[8] before/after sp34 and pad_a[16] after sp34: 326/333/333, no gain. Next step: model the 64-byte matrix plus the extra 0x38 bytes as a single struct/array local (e.g. a Mtx-like union) placed so the matrix lands at sp+0x34, and check whether the caller-side arg spill slots (0x7C/0x80) need the frame enlarged by declaring f32 arg copies after the matrix.",
   "by": "api-claude-haiku-5-5-20",
@@ -73850,14 +73755,6 @@
   "created_at": 1797085536.346688,
   "score_before": 1770,
   "score_after": 1770
- },
- {
-  "function": "func_8031F81C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released unattempted because the session effort budget is nearly used. Start state: best 692 at rev 6cab5ad9fc0e2472bbd2; target frame 0x28 vs candidate 0x40 from too many live locals (k, one, s16a-d, v1). Next step: drop the k/one float locals and fold the literals into the stores, as the prior handoff suggests.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085541.6013608,
-  "score_before": 692,
-  "score_after": 692
  },
  {
   "function": "func_8030D9DC",
@@ -102932,5 +102829,179 @@
   "score_before": 167,
   "score_after": 167,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5598b909c722e2640a7e86d85a8dd8e06f9501665b8f14d2d7b69b1c4b145df3"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "Best 1077 at revision a0dcf0b2605fbf34062e (hand-written, the `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x1DC)) != NULL))` idiom works; float consts are k=255.0f and one=1.0f locals with (s16)(c*k) stores; final call passes `one` as f32 through a function-pointer type `(void*, f32, s32, s32)`). Remaining diff: frame is 0x40 instead of 0x28 (target has only a 4-byte sp20 spill at 0x20 = arg0+0xEC, reloaded before the 0xDC store). Adding `void *sp20` and using it for RunBlockFunc8 gives 0x48 frame (worse, 1078). Moving k/one assignments after the calls made it much worse (2807, wrong constant-load order: target loads 0x3F80 into fv1 before 0x3E00). Also the 0x3C-based offsets: target computes the s16 stores in order 0x76, 0x78/0x7A, 0x8A, 0x7C/0xE6, 0xE0, 0xE2/0xE4, 0x7E..0x84. Next step: find which of the s32 locals (s16b/s16c/s16d) or float locals makes the frame 0x40 (try dropping all s32 temps and inlining the trunc casts), keeping the sp20 spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796639117.896647,
+  "score_before": 5177,
+  "score_after": 1077,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "Not matched. Best saved remains 692 (rev 6cab5ad9fc0e2472bbd2). Best body now rev a26b03bf5372271a9c58 (1822, frame still 0x40): moved `k = 255.0f; one = 1.0f;` to AFTER the second function-pointer call (target loads 0x437F0000/0x3F800000 with lui/mtc1 after the 0x5C call, so k/one must not be live across calls) and use p = arg0 + 0xEC as the 0x20 spill (matches target's lw t7,0x20($sp)). Remaining: frame 0x40 vs 0x28 (target only saves s0 at 0x18 and ra at 0x1C, plus the 0x20 spill); constant-folding literals like (0.125f*255.0f) is WRONG (target does runtime mul.s). Also the first-instruction order differs (target stores 0x1D to 0(s0) right after RunBlockFunc8 and before the 0xB4..0x9C stores). Next step: find which local still forces 0x40 frame; try dropping s16b/s16c/s16d locals in favour of inline casts in the final call args (target's a2/a3 are set after the 0x5C call), and check the 0x6C call's float arg is passed as f32 in $a1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690792.700282,
+  "score_before": 692,
+  "score_after": 692,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "Not matched. Best saved 692 (rev 6cab5ad9fc0e2472bbd2); best recheck 1822 (rev fdafa0253cd0f43130e7). Frame is 0x40 vs target 0x28 in every full-body variant. Findings: a minimal prefix (func_8031F520, SystemHeap_RunBlockFunc8 with p=arg0+0xEC, first 0x54 call) compiles to frame 0x20 and no spill; target needs the 0x20 spill of p (sw a0,0x20(sp) before the call, lw t7 after) => frame 0x28, so p=arg0+0xEC must be a named local live across the first call. Full body with all float constants literal (255.0f folded): frame 0x38, so the remaining extra stack comes from the s16b/s16c/s16d s32 temporaries or the k/one floats. Moving k/one and s16 temps into an inner block did not change the 0x40 frame. Inlining s16d (duplicate mul) regressed to 3412. try_local_repairs spill_normalization/stack_padding: no applicable repairs. Next step: find which local forces the extra 0x18 of stack, e.g. test full body with only s16b/s16c removed (pass 0.0625f*k inline in the calls), or restructure so the last call's args are computed in the arg registers directly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767659.137332,
+  "score_before": 692,
+  "score_after": 692,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Previous handoffs: best body at revision a26b03bf5372271a9c58 (1822 recheck), frame 0x40 vs target 0x28. Target spills p = arg0+0xEC at 0x20(sp) before the first call and reloads it into t7 later; k/one should be set after the second function-pointer call (target loads 0x437F0000/0x3F800000 with lui/mtc1 after the 0x5C call). Next step: compile revision a26b03bf5372271a9c58 and check that the frame shrinks to 0x28 once p is a separate local assigned from arg0+0xEC and k/one are removed from the early section.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782333.842127,
+  "score_before": 692,
+  "score_after": 692
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no change. Saved best 692 (rev 6cab5ad9fc0e2472bbd2); best recheck 1822 (rev fdafa0253cd0f43130e7). Frame is 0x40 vs target 0x28. Target spills p = arg0+0xEC at 0x20(sp) before the first call and reloads it later; a minimal prefix without the spill compiles to frame 0x20. Next step: keep p as a named local (arg0+0xEC) so it is spilled, and set k/one after the second function-pointer call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807601.416925,
+  "score_before": 692,
+  "score_after": 692
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "Low effort session. Candidate 6cab5ad9fc0e2472bbd2 compiles at score 692 (93% match, 105 insns). Only stack/order diffs remain: frame is 0x40 vs target 0x28, and the target spills p=arg0+0xEC at 0x20(sp) before the first call (reloaded for the sw to 0xDC). Also register/order differences around the sh/sw block (target does sh $a2,0xB4 earlier, lw $v1,0xB0 after mtc1 $zero). Unused local s16a should be dropped. Next step: remove the s16a/s16b/s16c/s16d locals in favour of inline casts, and set `s32 p = (s32)(arg0+0xEC)` style spill before the first function-pointer call so the frame becomes 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808535.56075,
+  "score_before": 692,
+  "score_after": 692,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "Not matched. Best stays 6cab5ad9fc0e2472bbd2 (692). Removing unused s16a gives 693 (a8a6767bcc7f4695545d), 1 worse. Local repairs: signedness/declaration variants no change; call-arity drop 1142. Remaining: frame 0x40 vs target 0x28; target spills arg0+0xEC at 0x20(sp) before the first call and reloads it for sw to 0xDC; target's sh $a2,0xB4 happens before the 0x9C store. Next step: restructure so only one spilled pointer local (p = arg0+0xEC, used for SystemHeap_RunBlockFunc8 and the 0xDC store) and drop the extra s16 locals to reach frame 0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829922.220553,
+  "score_before": 692,
+  "score_after": 692,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "Best remains saved 692 (rev 6cab5ad9fc0e2472bbd2). This session: rewriting p=arg0+0xEC as a local before the RunBlockFunc8 call scored 702 (frame 0x40 vs target 0x28; target keeps arg0+0xEC spilled at 0x20(sp) and the store order differs), so worse. Target frame is 0x28 with only sw $s0 at 0x18, meaning the original has fewer live locals than the candidate's k/one/s16b/s16c/s16d set; the f32 locals likely should be folded into expressions. Next step: from saved best, remove the one/k locals (use literal constants 255.0f and 1.0f inline) to shrink the frame toward 0x28 before any reordering.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836055.0591612,
+  "score_before": 692,
+  "score_after": 692,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; stopping because session context is nearly used. Start from saved best 692 (rev 6cab5ad9fc0e2472bbd2). Target frame is 0x28 with only sw $s0 at 0x18, so the candidate's locals (k, one, s16a-d, f32 temps) are too many; target spills arg0+0xEC at 0x20(sp) before the first call and reloads it for the sw to 0xDC. Earlier: a local for p=arg0+0xEC scored 702 (worse); dropping unused s16a scored 693. Next step: from 6cab5ad9fc0e2472bbd2, reduce the locals to what the target keeps live (one s32 spill for arg0+0xEC), compile once, then look at the sh $a2,0xB4 vs the 0x9C store order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840223.6108649,
+  "score_before": 692,
+  "score_after": 692
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 692 at rev 6cab5ad9fc0e2472bbd2. Local repairs this pass: pad struct view, u32/short locals, shared product local, call arity drops: equal or worse (1142, 907, 1438). Frame mismatch (target 0x28, candidate 0x40) is the core problem: the candidate keeps too many live locals (k, one, s16a-d, v1). Next step: drop the k/one float locals and write the 0.25f/0.125f/0.0625f products as literals so only sp18 survives; then compare the callee-argument float constants (0x40E00000, 0x40800000) with the target's lui/mtc1 loads.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076056.7093298,
+  "score_before": 692,
+  "score_after": 692
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "No match. Best this session 1833 at rev 25c244ed892725420de3 (saved best still 692 at 6cab5ad9fc0e). Findings: target loads 255.0f (0x437F0000) and 1.0f only AFTER the two vtable calls, so k/one must be assigned after those calls (not before; putting them first gave 4413). Writing 255.0f*0.125f etc. as folded literals also fails (IDO folds them). Moving k/one into an inner block made no difference. Remaining mismatch: frame 0x40 vs target 0x28 (only ra, s0, one spill at 0x20 in target; candidate spills arg0+0xEC at 0x24 and has 0x18 extra bytes; not from k/one scope or s16 temps as far as tried). Local repairs spill_normalization/stack_padding: no applicable trials. Store order: target order is 0x00,0xD6,0xA6,0xB4,0x98,0x9A,0x9C,0xDC,0xA0 \u2014 reordering stores to 0xB4-first or 0x9C-first made it worse (1878). Next step: find what occupies the extra 0x18 bytes (try removing the Malloc branch or the func_8031F520 call in a diagnostic compile) before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084612.662435,
+  "score_before": 692,
+  "score_after": 692,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released unattempted because the session effort budget is nearly used. Start state: best 692 at rev 6cab5ad9fc0e2472bbd2; target frame 0x28 vs candidate 0x40 from too many live locals (k, one, s16a-d, v1). Next step: drop the k/one float locals and fold the literals into the stores, as the prior handoff suggests.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085541.6013608,
+  "score_before": 692,
+  "score_after": 692
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "Best stays 692 (rev 6cab5ad9fc0e2472bbd2). Next step (p = arg0+0xEC local, s16b/c/d kept) compiled: 1832 at rev 745e138bfbd75f0f273f, frame still 0x40 vs target 0x28. Dropping k/one to after the vtable calls: 5238 (rev d72b317730dcb43ec053), worse. The target needs only $s0 saved and one spill at 0x20(sp) (the p pointer). Next step: remove the s16b/c/d temps (inline `(s16)(D_80347908*k)` per store) and check whether the 0x40 frame drops to 0x28.",
+  "by": "claude-haiku-61",
+  "created_at": 1797192261.3366091,
+  "score_before": 692,
+  "score_after": 692,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "Session 2026-12-13 (haiku-5-5). Saved best still 692 (rev 6cab5ad9fc0e2472bbd2); nothing beat it this session. Best this session: 748 at rev 204c4f1c4a9c7ed9e232 (first store block reordered to target order, k/one/s16b-d temps kept). Frame 0x40 vs target 0x28 remains the main blocker. Tried and worse: inlining all float temps as constants (7330 and 5283 variants, the compiler hoists the 255.0/1.0 loads and the target's lui/mtc1 constant order differs). Reason for release: the inlined-constant direction is a dead end on this function. Next step for a fresh agent: start from rev 204c4f1c4a9c7ed9e232 and try to get the frame to 0x28 by dropping the s16b/s16c/s16d temps only, keeping k and one (the target keeps only $s0 saved and a single 0x20(sp) spill for arg0+0xEC).",
+  "by": "claude-haiku-60",
+  "created_at": 1797197913.868812,
+  "score_before": 692,
+  "score_after": 692,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "Tried this session: fully inlining s16b/s16c/s16d (each (s16)(0.0625f*k), (s16)(D_80347908*k), (s16)(D_8034790C*k) written at its store) scored 3912 at rev 39192220ecf29104dcba, worse than saved best 692 (rev 6cab5ad9fc0e2472bbd2). Its diff: target uses lwc1 %lo(D_80347908) twice and frame 0x28 vs candidate 0x30; candidate reloads globals via ($t0) five times and has extra trunc.w.s/mfc1 chains. So the temps help; the handoff suggestion to inline them does not. Saved best still stands. Untested next step: keep the s16b/c/d temps but reduce the frame by removing the k/one locals (use constants 255.0f and 1.0f inline) and check whether the spill slot at 0x20(sp) becomes the only stack word.",
+  "by": "claude-haiku-61",
+  "created_at": 1797346753.980304,
+  "score_before": 692,
+  "score_after": 692,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "claude-haiku-61: best 184 (this source, the 692 version with the store block rewritten: k/one/s16b-d kept, stores 0xDC, 0xD6, 0xA6, 0xB4, 0x98, 0x9A, 0x9C, A0, A4 in that order). Remaining diffs: frame 0x40 vs target 0x28 and the spill slot at sp+0x24 vs target 0x20; store order differs from target (target: 0x1D, 0xB4, 0xD6, 0xA6, 0x9C, 0x98, 0x9A, A4, DC, A0). Tried and worse: store order matched to target with v1 loaded early (748); all float temps and s16 locals inlined (3402, reloads D_80347908 five times). Next step: drop only the s16b/c/d locals (keep k and one) and move the 0xDC store after the A4 store to match the target order.\n(The best attempt is now C that does what the game does, score 184: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-61",
+  "created_at": 1797377141.959276,
+  "score_before": 692,
+  "score_after": 184,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "claude-haiku-61 session 3: releasing now, not at the compile limit. The one compile (rev 304a02a2f92e9495141f) folded k/one into constants and dropped the s16b/c/d temps; it scored 5794 against saved best 152. This session's effort budget is nearly used, so I am not continuing the search. Saved best 152 is the baseline; do not restore the folded candidate. Next step: from saved_best, keep k and one as float locals, change only the spill slot and frame size (target frame 0x28, spill at 0x20, mine 0x30 with spill at 0x24), and compile before any other change.",
+  "by": "claude-haiku-61",
+  "created_at": 1797395441.868221,
+  "score_before": 152,
+  "score_after": 152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "Compiled the next step: inlining the s16b/c/d temps as per-store constant folds (rev 6631fac997c0) scored 5790; the saved best 152 is still the baseline, so do not use this candidate. The mismatch is in the argument order of the SystemHeap_RunBlockFunc8 call and the field stores (the target stores 0x14 and 0x20 through a2/a3 in a different order), and the target loads the float constants via lui/mtc1 rather than from D_80347908 in a loop. Next step: from saved_best (152), keep the original temps and only fix the call-argument order; the target frame is 0x28 with $s0 saved and the p spill at 0x20(sp).",
+  "by": "claude-haiku-61",
+  "created_at": 1797396397.373704,
+  "score_before": 152,
+  "score_after": 152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; claimed and released to hand back. Saved best is 152 from the prior agent. Do not restore the folded candidate (rev 304a02a2f92e9495141f, scored 5794). Next step: from saved_best, keep k and one as float locals and check the argument order of the SystemHeap_RunBlockFunc8 call and the field stores against the target.",
+  "by": "claude-haiku-61",
+  "created_at": 1797397307.637879,
+  "score_before": 152,
+  "score_after": 152
+ },
+ {
+  "function": "func_8031F81C",
+  "text": "claude-haiku-61 session 4: one compile, no match. Rewrote the draft flat (no __repair_ temps, constants folded inline): 4657, frame 0x30 vs target 0x28. Saved best 152 is still the baseline. Target stores 0x14 and 0x20 in the order a2/a3 swapped from the draft's SystemHeap_RunBlockFunc8 call args and the sh sequence. Next step: start from saved_best 152 and fix the argument order of the SystemHeap_RunBlockFunc8 call and the field store order before touching temporaries.",
+  "by": "claude-haiku-61",
+  "created_at": 1797418993.838175,
+  "score_before": 152,
+  "score_after": 152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326132dcbd0cee6c3321b96d4fb83ad4f56b024c7dcaf2f4d86e53d2793165ba"
  }
 ]
