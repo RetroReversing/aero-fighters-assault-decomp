@@ -13,13 +13,14 @@ s32 func_80214CE0(f32 arg0, f32 arg1, f32 arg2) {
     u8 *s2;
     u8 *v0;
     s32 t;
+    s32 inv = 0xFFFF;
 
     s1 = 0;
     if (gEntityCount > 0) {
         do {
             s0 = gEntityTable + s1 * 0x24;
             t = *(u16 *)s0;
-            do { do { if (t != 0xFFFF && (s0[8] & 1)) {
+            do { do { if (inv != t && (s0[8] & 1)) {
                 v0 = gResourceDataBase + ((*(u16 *)*(u8 **)(s0 + 4)) << 6);
                 s2 = *(u8 **)(*(u8 **)((u8 *)gChanState + 0x1C) + t * 4);
                 do { if (func_80216464(arg0, arg1, arg2, *(s32 *)(v0 + 0x30), *(f32 *)(v0 + 0x34), *(f32 *)(v0 + 0x38), *(f32 *)(s0 + 0xC)) != 0) {
