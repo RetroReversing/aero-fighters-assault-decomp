@@ -4979,15 +4979,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
  },
  {
-  "function": "func_802C66AC",
-  "text": "Best this session 510 (89%), register-only + one missing insn. Target shape: prologue `sw a0,0(sp)`; first block loads temp=v0->8 into a0 BEFORE sh of v0+2=1; second block keeps a1=v0->0xC as the null/flag test and uses `addiu v1,a1,4` as field ptr for lw/sw (lw t6,(v1); sw t9,(v1)). My C puts first pointer in v1 and has no separate v1=a1+4 pointer (47 vs 48 insns). Tried: s8* rewrite, reordering load before sh, separate s32 *temp_v1 = temp_a1+4 (all still 510). Next step: write second block so the pointer v1 = (s32*)(temp_a1+4) is the only one used for lw/sw (and check the lh uses a1 not v1), and try a scalar temp for v0->8 declared after the sh to shift register allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796607481.846763,
-  "score_before": 270,
-  "score_after": 270,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
- },
- {
   "function": "func_802CF544",
   "text": "Best 1035 (revision 578d6289d63c92733b2f): first ~38 insns match; mismatch is the final select block. Target has NO cvt at all: final else is `arg1 + ((arg2*temp_fv1)*arg3)` with arg2 used directly as f32 (the draft's (s32)(double)arg2 cast is wrong, but removing it alone gives 1710 because the earlier structure changes). Target final block: c.lt.s f16(var_ft4_2), f2(var_fv1); bc1f -> else (mul.s ft3=arg2*fv0, mul by arg3, add.s to arg1); then-branch mov.s fa1,fa0 (arg0). Tried: swapping if/else order with cast (1490), dropping cast (1710). Next step: keep the 1035 first part, replace only the final `arg1 + ...` with a float-only expression and try the `if (var_ft4_2 < var_fv1)` with the else computed as `arg1 + arg2 * temp_fv1 * arg3` (no cast) on the 1035 revision via compile_patch, not a full rewrite.",
   "by": "api-claude-haiku-5-5-20",
@@ -15273,14 +15264,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
  },
  {
-  "function": "func_802C66AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). No new compiles. Start from the saved best (510, register-only plus one missing insn). Next step: follow the earlier handoff: keep the first pointer load into a0 before the sh of v0+2=1, and create a separate `v1 = a1 + 4` field pointer for the lw/sw in the second block so the instruction count matches (48 insns).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796681712.150969,
-  "score_before": 270,
-  "score_after": 270
- },
- {
   "function": "func_802CF544",
   "text": "Removing the (s32)(double) cast from the final else (arg2 used directly) gave 1710, worse than the saved 1035 at revision 578d6289d63c92733b2f; the target's first block computes sub.s f2 before the branch and the final select reloads arg2 via lwc1 8($sp), which the current C does not reproduce. Session budget nearly used; no further compiles. Next step: start from saved best 578d6289d63c92733b2f (not the 1710 variant) and restructure only the final select so var_fv1 is computed as |arg2*temp_fv1*arg3| before the compare, matching the target's mul.s with f8 from the 8($sp) spill.",
   "by": "api-claude-haiku-5-5-20",
@@ -18330,14 +18313,6 @@
   "score_after": 1740
  },
  {
-  "function": "func_802C66AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for turn budget). Next step: start from the best saved C (510) and create a separate `v1 = a1 + 4` field pointer for the second block's lw/sw, keeping the first pointer load into a0 before the sh of v0+2=1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696866.538947,
-  "score_before": 270,
-  "score_after": 270
- },
- {
   "function": "func_802CF544",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for turn budget). Next step: start from saved best revision 578d6289d63c92733b2f (score 1035), drop the (s32)(double) cast in the final else (arg2 used directly as f32), and keep the first-block sub.s before the branch; the final select must reload arg2 via lwc1 8($sp).",
   "by": "api-claude-haiku-5-5-20",
@@ -19058,15 +19033,6 @@
   "score_before": 1919,
   "score_after": 1740,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
-  "function": "func_802C66AC",
-  "text": "Not matched. Best in this session: 520 (revision 7858a12271e9e7ccf871 or 463c3796fd3ccb69e43d; source = s8 *v0 = arg1-0x10, void *a0/a1/t4 locals, if (a0 != NULL && ...) blocks). Remaining diff: IDO puts the first pointer (v0+8) into v1 instead of a0, so everything shifts (lw v1,8(v0) vs target lw a0,8(v0); second pointer goes into a0 instead of a1). Target also computes addiu at,0x7373 before addiu v0,a1,-0x10. Tried: a1/a0 declaration order (no change), v0 declared last (no change), arg0 as void* reassigned (715, worse), `if (x)` vs `x != NULL` (no change), v1 = a1+4 field pointer (no change). Next step: try declaring the first-stage pointer as the nested-deref CSE trick (second pointer `*(void**)(*(void**)(v0+0xC)+8)` declared first, then a0 = *(void**)(v0+8)), or make arg1 the carrier for the second pointer (arg1 = v0->0xC) so the a1 register is used, to push the first pointer into a0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765144.105425,
-  "score_before": 270,
-  "score_after": 270,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
  },
  {
   "function": "func_802CF544",
@@ -21601,14 +21567,6 @@
   "created_at": 1796776283.9060218,
   "score_before": 1740,
   "score_after": 1740
- },
- {
-  "function": "func_802C66AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Best 520 at revision 7858a12271e9e7ccf871 (or 463c3796fd3ccb69e43d). Remaining diff: IDO loads first pointer (v0+8) into v1 instead of a0, shifting registers. Next step: from the 520 source, create a separate `v1 = a1 + 4` field pointer for the second block's lw/sw and keep the first pointer load into a0 before the sh of v0+2=1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796776292.706401,
-  "score_before": 270,
-  "score_after": 270
  },
  {
   "function": "func_802CF544",
@@ -27669,15 +27627,6 @@
   "score_before": 1740,
   "score_after": 1733,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
-  "function": "func_802C66AC",
-  "text": "Not matched. Best 510 at revision 06951531e4f70cfd9d2a (m2c-style temp_v0/temp_a0/temp_a1 with *(T*)((s8*)p+off) accesses; saved_best 270 is from an earlier session, not reverified). Remaining diff: IDO allocates first pointer (v0+8) to v1 where target uses a0, and second pointer lw a1,0xC(v0) where target uses a1 and v1 is the field address addiu v1,a1,4 (used for lw/sw at offset 0). Tried, all no gain: declaration reorder of temp_a0/temp_a1 (3 variants, 510); (s32)-cast of the first load (510); s8 *fp = temp_a1+4 block for the second field update (worse, 855); early-load repairs (870/1025/540). Next step: write the second block's field access through an explicit pointer `void *f = (s8*)temp_a1 + 4;` at the top of the block, and/or keep v0+8 in a named local declared after temp_a1 use, so that the first load gets a0; or try compiler_experiments with the 510 source.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801999.259207,
-  "score_before": 270,
-  "score_after": 270,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
  },
  {
   "function": "func_802E54E4",
@@ -34586,14 +34535,6 @@
   "score_after": 1732
  },
  {
-  "function": "func_802C66AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for context budget, no compile. Best 510 at rev 06951531e4f70cfd9d2a (saved_best 270 from an earlier session). Next step: from the 520 source (rev 7858a12271e9e7ccf871), create a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827382.4032488,
-  "score_before": 270,
-  "score_after": 270
- },
- {
   "function": "func_802CF544",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for capacity, no compile. Saved best ~1035 (cast form). Next step: compile the saved C once and try the recompute-in-final-branch shape: write the last term as (arg2 * temp_fv1) * arg3 inline in the var_fa1 else-branch so IDO does not CSE temp_ft5, keeping the (s32)(double) cast. Also D_80342A34 is undefined in the current header (declare as f32).",
   "by": "api-claude-haiku-5-5-20",
@@ -36138,14 +36079,6 @@
   "score_after": 1521
  },
  {
-  "function": "func_802C66AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used; no compile). Best 510 at rev 06951531e4f70cfd9d2a (saved best 270 from an earlier session). Next step: from the 520 source (rev 7858a12271e9e7ccf871), make a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832791.5684931,
-  "score_before": 270,
-  "score_after": 270
- },
- {
   "function": "func_802CF544",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used; no compile). Saved best about 1035 (cast form). The displayed candidate fails to compile on undefined D_80342A34; declare it as f32 in the header first. Next step: compile the saved C and try the recompute-in-final-branch shape: write the last term as (arg2 * temp_fv1) * arg3 inline in the var_fa1 else-branch so IDO does not CSE temp_ft5, keeping the (s32)(double) cast.",
   "by": "api-claude-haiku-5-5-20",
@@ -36447,15 +36380,6 @@
   "score_before": 1732,
   "score_after": 1521,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
-  "function": "func_802C66AC",
-  "text": "Not matched. Best measured is saved_best 270 (the m2c draft itself, rev 663a2773a9a6967d6d02). The hand-written version with explicit *(s8*) derefs and a v1 pointer (rev 35fae23f14f0530ff152, also bb13a2109abc08669847) scores 510: row-9 regalloc puts the first loaded pointer (temp_a0, lw 8($v0)) into v1 instead of a0, and the 'a1+4' second block differs. Tried: v1 = a1+4 pointer for second block (no change, still 510). Next step: from the 270 draft, keep temp_a0 as the first variable to hold the 8($v0) load and use a separate s32 *v1 = (s8*)temp_a1+4 only in the second block; try declaring temp_a1 before temp_a0 to swap virtual-register creation order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833878.1709812,
-  "score_before": 270,
-  "score_after": 270,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
  },
  {
   "function": "func_802CF544",
@@ -65016,14 +64940,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
  },
  {
-  "function": "func_802C66AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used). Saved best 270 at rev 663a2773a9a6967d6d02 (m2c draft); best hand-written 510. Next step: from the 520 source (rev 7858a12271e9e7ccf871), make a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0, per the prior handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074690.978687,
-  "score_before": 270,
-  "score_after": 270
- },
- {
   "function": "func_802CF544",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used). Saved best about 1035 (cast form; declare D_80342A34 as extern f32 in the source first). Next step: compile the saved C and try the recompute-in-final-branch shape for the last term, per the prior handoff.",
   "by": "api-claude-haiku-5-5-20",
@@ -68216,14 +68132,6 @@
   "score_after": 1521
  },
  {
-  "function": "func_802C66AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Best measured is saved_best 270 (m2c draft, rev 663a2773a9a6967d6d02); hand-written best 510 (rev 35fae23f14f0530ff152). Row-9 regalloc puts the first loaded pointer into v1 instead of a0. Next step: from rev 7858a12271e9e7ccf871 (score 520), make a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081361.6574469,
-  "score_before": 270,
-  "score_after": 270
- },
- {
   "function": "func_802CF544",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Saved best about 1035 (cast form, with D_80342A34 declared as extern f32). Mismatch: target's final compare uses bc1f to a shared return with no inline double conversion; candidate inlines cvt.d.s/trunc.w.d/cvt.s.w in the else branch and reorders mov.s/add.s. Next step: recompute the last term in the else branch with a shared return, per the prior handoff.",
   "by": "api-claude-haiku-5-5-20",
@@ -68511,14 +68419,6 @@
   "created_at": 1797082428.818295,
   "score_before": 1521,
   "score_after": 1521
- },
- {
-  "function": "func_802C66AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopping for turn allowance. Best measured saved_best 270 (m2c draft, rev 663a2773a9a6967d6d02); hand-written best 510 (rev 35fae23f14f0530ff152). Next step: from rev 7858a12271e9e7ccf871 (score 520), make a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082432.464287,
-  "score_before": 270,
-  "score_after": 270
  },
  {
   "function": "func_802CF544",
@@ -104632,5 +104532,165 @@
   "score_before": 267,
   "score_after": 267,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:39ee5585a3022a628a31a6847145f2e6c76e041221d65ceaa47c81d7e33e551d"
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "Best this session 510 (89%), register-only + one missing insn. Target shape: prologue `sw a0,0(sp)`; first block loads temp=v0->8 into a0 BEFORE sh of v0+2=1; second block keeps a1=v0->0xC as the null/flag test and uses `addiu v1,a1,4` as field ptr for lw/sw (lw t6,(v1); sw t9,(v1)). My C puts first pointer in v1 and has no separate v1=a1+4 pointer (47 vs 48 insns). Tried: s8* rewrite, reordering load before sh, separate s32 *temp_v1 = temp_a1+4 (all still 510). Next step: write second block so the pointer v1 = (s32*)(temp_a1+4) is the only one used for lw/sw (and check the lh uses a1 not v1), and try a scalar temp for v0->8 declared after the sh to shift register allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796607481.846763,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). No new compiles. Start from the saved best (510, register-only plus one missing insn). Next step: follow the earlier handoff: keep the first pointer load into a0 before the sh of v0+2=1, and create a separate `v1 = a1 + 4` field pointer for the lw/sw in the second block so the instruction count matches (48 insns).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681712.150969,
+  "score_before": 270,
+  "score_after": 270
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for turn budget). Next step: start from the best saved C (510) and create a separate `v1 = a1 + 4` field pointer for the second block's lw/sw, keeping the first pointer load into a0 before the sh of v0+2=1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696866.538947,
+  "score_before": 270,
+  "score_after": 270
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "Not matched. Best in this session: 520 (revision 7858a12271e9e7ccf871 or 463c3796fd3ccb69e43d; source = s8 *v0 = arg1-0x10, void *a0/a1/t4 locals, if (a0 != NULL && ...) blocks). Remaining diff: IDO puts the first pointer (v0+8) into v1 instead of a0, so everything shifts (lw v1,8(v0) vs target lw a0,8(v0); second pointer goes into a0 instead of a1). Target also computes addiu at,0x7373 before addiu v0,a1,-0x10. Tried: a1/a0 declaration order (no change), v0 declared last (no change), arg0 as void* reassigned (715, worse), `if (x)` vs `x != NULL` (no change), v1 = a1+4 field pointer (no change). Next step: try declaring the first-stage pointer as the nested-deref CSE trick (second pointer `*(void**)(*(void**)(v0+0xC)+8)` declared first, then a0 = *(void**)(v0+8)), or make arg1 the carrier for the second pointer (arg1 = v0->0xC) so the a1 register is used, to push the first pointer into a0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765144.105425,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Best 520 at revision 7858a12271e9e7ccf871 (or 463c3796fd3ccb69e43d). Remaining diff: IDO loads first pointer (v0+8) into v1 instead of a0, shifting registers. Next step: from the 520 source, create a separate `v1 = a1 + 4` field pointer for the second block's lw/sw and keep the first pointer load into a0 before the sh of v0+2=1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776292.706401,
+  "score_before": 270,
+  "score_after": 270
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "Not matched. Best 510 at revision 06951531e4f70cfd9d2a (m2c-style temp_v0/temp_a0/temp_a1 with *(T*)((s8*)p+off) accesses; saved_best 270 is from an earlier session, not reverified). Remaining diff: IDO allocates first pointer (v0+8) to v1 where target uses a0, and second pointer lw a1,0xC(v0) where target uses a1 and v1 is the field address addiu v1,a1,4 (used for lw/sw at offset 0). Tried, all no gain: declaration reorder of temp_a0/temp_a1 (3 variants, 510); (s32)-cast of the first load (510); s8 *fp = temp_a1+4 block for the second field update (worse, 855); early-load repairs (870/1025/540). Next step: write the second block's field access through an explicit pointer `void *f = (s8*)temp_a1 + 4;` at the top of the block, and/or keep v0+8 in a named local declared after temp_a1 use, so that the first load gets a0; or try compiler_experiments with the 510 source.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801999.259207,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for context budget, no compile. Best 510 at rev 06951531e4f70cfd9d2a (saved_best 270 from an earlier session). Next step: from the 520 source (rev 7858a12271e9e7ccf871), create a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827382.4032488,
+  "score_before": 270,
+  "score_after": 270
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used; no compile). Best 510 at rev 06951531e4f70cfd9d2a (saved best 270 from an earlier session). Next step: from the 520 source (rev 7858a12271e9e7ccf871), make a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832791.5684931,
+  "score_before": 270,
+  "score_after": 270
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "Not matched. Best measured is saved_best 270 (the m2c draft itself, rev 663a2773a9a6967d6d02). The hand-written version with explicit *(s8*) derefs and a v1 pointer (rev 35fae23f14f0530ff152, also bb13a2109abc08669847) scores 510: row-9 regalloc puts the first loaded pointer (temp_a0, lw 8($v0)) into v1 instead of a0, and the 'a1+4' second block differs. Tried: v1 = a1+4 pointer for second block (no change, still 510). Next step: from the 270 draft, keep temp_a0 as the first variable to hold the 8($v0) load and use a separate s32 *v1 = (s8*)temp_a1+4 only in the second block; try declaring temp_a1 before temp_a0 to swap virtual-register creation order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833878.1709812,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used). Saved best 270 at rev 663a2773a9a6967d6d02 (m2c draft); best hand-written 510. Next step: from the 520 source (rev 7858a12271e9e7ccf871), make a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0, per the prior handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074690.978687,
+  "score_before": 270,
+  "score_after": 270
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Best measured is saved_best 270 (m2c draft, rev 663a2773a9a6967d6d02); hand-written best 510 (rev 35fae23f14f0530ff152). Row-9 regalloc puts the first loaded pointer into v1 instead of a0. Next step: from rev 7858a12271e9e7ccf871 (score 520), make a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081361.6574469,
+  "score_before": 270,
+  "score_after": 270
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopping for turn allowance. Best measured saved_best 270 (m2c draft, rev 663a2773a9a6967d6d02); hand-written best 510 (rev 35fae23f14f0530ff152). Next step: from rev 7858a12271e9e7ccf871 (score 520), make a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082432.464287,
+  "score_before": 270,
+  "score_after": 270
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session turn allowance nearly used). No compile was run, so no result. Next agent: start from find_similar and the brief's saved best.",
+  "by": "claude-haiku-61",
+  "created_at": 1797179130.065918,
+  "score_before": 270,
+  "score_after": 270
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "Best this session: 700 (saved best 270 remains). Block-header free-list unlink: header = arg1-0x10 (magic 0x7373 s16 @0, used s16 @2, size s32 @4, next @8, prev @0xC). The working structure is the Blk struct with n = b->next, nn = n->next stored via a temp (fixes the reload of n->next). Remaining diff: second block. Target keeps p in a1, uses v1 = a1+4 as the address of p->size (lw t6,(v1); sw t9,(v1)), and loads b->size after. Our compile uses offset 4 off p (v1) instead. Tried: `s32 *ps = &p->size`, `p->size = p->size + (b->size+0x10)`: both 700. Next step: try a u8* or s32* local pointing at p+4 written before the used check, or load b->size into a temp before p->size update.",
+  "by": "claude-haiku-61",
+  "created_at": 1797182783.423009,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "claude-haiku-61: Not matched. Best stays saved 270. Fixing the first check to b->magic (target reads -0x10(a1)) helped the struct version (700 -> 510). Remaining differences are register choice and order in the second block. Next agent: see next_experiment.\nBlk struct (magic/used/size/next/prev) with b = arg1-0x10, magic check on b->magic (not arg1->magic), n/nn/p temps; plus local_repairs families on the 510 candidate\n660 -> 510 after fixing magic to b->magic; local repairs: 1,3,4,5 = 510 (no change), 2 = 855, 6 = 705. Remaining diff: register allocation - target keeps n in a0 and p in a1, the candidate uses v1 for all. Saved best (rev 663a2773a9a6967d6d02, 270) still beats this.",
+  "by": "claude-haiku-61",
+  "created_at": 1797338267.504713,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "Not matched; the machine-draft candidate scores 510 (89.3%), saved best 270 (historical). Remaining diffs are register-only in the list walk: target loads the neighbour into $a0 and keeps $a1 for the back-link, ours reuses $v1. Also the branch targets differ by one instruction (bnez $t7 vs beqz). Next step: restructure the two `if` blocks to match the target's block order, then fix registers last.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368210.984699,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "Not matched. Saved best 270 stays (the machine-draft-based version). This claim: a clean typed struct version (Blk { s16 magic; s16 used; s32 size; Blk *next; Blk *prev; }, b = arg1 - 0x10, magic check on b, used check on b) scores 1065. Adding an nn temp for n->next scores 1100. Structure is right: the target does b->used=1, n=b->next, merge n into b when n->used != 0 (size += n->size+0x10, b->next = n->next, n->next->prev = b), then p=b->prev reloaded (in the beql delay slot and again after the first block), merge b into p when p->used != 0. Remaining diffs are register roles only: the target keeps n in $a0 and p in $a1 with the size loads through $a0/$a1 and $v1 as the size pointer (addiu v1,a1,4); ours puts n and p both in $v1. Next step: start from the saved 270 C, not these clean forms, and add only the nn temp if the 270 form lacks it. Machine-draft form was the one that matched the first branch shape.",
+  "by": "claude-haiku-61",
+  "created_at": 1797394581.605753,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked at the end of the session to free the lease. No candidate changes.",
+  "by": "claude-haiku-61",
+  "created_at": 1797414824.858349,
+  "score_before": 270,
+  "score_after": 270
+ },
+ {
+  "function": "func_802C66AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at session start to keep the lease from expiring; not yet attempted by claude-haiku-61.",
+  "by": "claude-haiku-61",
+  "created_at": 1797417837.363479,
+  "score_before": 270,
+  "score_after": 270
  }
 ]
