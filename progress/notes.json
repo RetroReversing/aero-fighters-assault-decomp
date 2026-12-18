@@ -8697,15 +8697,6 @@
   "score_after": 1286
  },
  {
-  "function": "func_80233BA0",
-  "text": "Not matched. Best measured here: 1790 (rev f553b8f012c3bf40d305), the saved 1470 source is an unrelated messy variant with a do/while(0)/dummy-label structure. Clean rewrite using a Rec* view at arg0+0x18 gets the stores right: target stores via v0=a0+0x18 with offsets 4,6,0x2C,0x30,0x31,0x14,0x2E, then branches on arg1+0x22 (1,2) and arg1+0xE (4,8). Remaining diffs: (1) target loads arg1+0xC three separate times (IDO CSEs mine into one load), (2) target computes 0x201 as ori t5=t3|1 before the 0x30/0x31 stores and reloads lbu 0x22 after the conditional sh, mine folds 0x201 into a constant addiu. Tried: t|1 with s32 t=0x200 (no change), extra temporaries (no change). Next step: try to force separate loads of arg1+0xC (e.g. read through a volatile-free intervening store to field_2E-adjacent memory or a separate helper pointer), and keep the 0x200 value in a non-constant local so ori is emitted.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796649209.8601,
-  "score_before": 5640,
-  "score_after": 1790,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
- },
- {
   "function": "func_8023499C",
   "text": "Not matched. Best measured: rev 6ddbd1ad73f3d0efe961 (score 1646): s32 ldiv(s32*,s32,s32,s32*) with extern s32 D_80250904/D_80250908 (both full words: target uses sw/lw, not short), t0/t6/v0 structure matches. Remaining: frame is 0x30 (target 0x28); the s32 sp[2] out-array lands at sp+0x1c (target sp+0x20, quotient at 0x20, remainder at 0x24). Growing the array (sp[4]) only grows the frame. A union{u8 bytes[40]} variant gave frame 0x50, wrong. Next step: find a local arrangement that puts the 8-byte out-array at the top of a 0x28 frame, e.g. an extra 8-byte dummy local declared before sp, or a struct {s32 pad[2]; s32 q; s32 r;} out param; also the target's second block reloads D_80250908 into v1 and uses lui v1 (address-reg reuse), so the lui/addiu of D_80250908 should be shared with the sw store.",
   "by": "api-claude-haiku-5-5-20",
@@ -17534,15 +17525,6 @@
   "score_after": 1286
  },
  {
-  "function": "func_80233BA0",
-  "text": "Not matched. Best measured this session: 1790 (rev c5da01eff1ef0af69c7b), a plain-void version using p=(u8*)arg0+0x18 shared base for all stores (struct-cast r->field form folds to $a0 offsets and scores 5760, so avoid it). Structure is right: if(arg1){ 4,6,0x2C stores of arg1+0xA/0xC minus 1; 0x30=0; 0x31=2; 0x14=0x200; 0x2E=arg1+0xC; if(arg1+0x22!=1) 0x14=0x201; 0x30 from 0x22 (1->4, 2->3, else 0); 0x31 from arg1+0xE (4->0, 8->1, else 2); f8=fC=1.0f } then common init (0x10,0x12,0x16=0x1234,0x18-0x1B=0xFF,... 0x34=*(arg0+0x14), 0x40,0x42=0). Remaining diffs: target keeps 0x200 in t3 and reuses it via ori t5,t3,1 for the 0x201 value; target store order (0x30/0x31 before 0x14, 0x2C after 0x2E area) and register choice differ; compiler loads arg1+0xC once for 0x2E and reuses. Next step: try writing 0x201 as (0x200|1) expression assigned to a temp, and reorder the first-block stores so 0x14 store comes after 0x30/0x31 stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694734.428478,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
- },
- {
   "function": "func_8023499C",
   "text": "Not matched. Target frame is 0x28 (ra at 0x14, ldiv out-array at sp+0x20: quotient 0x20, remainder 0x24). A plain `s32 sp20[2]` local (with D_80250904/D_80250908 as extern s32) compiles to frame 0x38 with the array at sp+0x2c/0x30, scoring 1611 (worse than saved 381). Swapping declaration order (temp_t0 before sp20) changed nothing. Stack-size mismatch is the main blocker; the 0x20 offset needs a different local layout (e.g. extra 4-8 byte local below the array, or no separate outgoing area). Next step: try a struct/union local whose bytes start at 0x18 (e.g. s32 pad[2]; used-only-in-arith) to make the array land at 0x20 with frame 0x28.",
   "by": "api-claude-haiku-5-5-20",
@@ -23628,14 +23610,6 @@
   "created_at": 1796786886.778253,
   "score_before": 1286,
   "score_after": 1286
- },
- {
-  "function": "func_80233BA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Saved draft is messy (dummy labels, do/while(0) wrappers, a 1.0f stored through a u16 cast). Previous agents measured a best of 1790 with a clean Rec* view at arg0+0x18. Next step: start from the clean version (rev f553b8f012c3bf40d305), fix the remaining loads of arg1+0xC and the 0x14 branch, and compare the store order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796786895.808279,
-  "score_before": 1470,
-  "score_after": 1470
  },
  {
   "function": "func_8023499C",
@@ -31059,15 +31033,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
  },
  {
-  "function": "func_80233BA0",
-  "text": "Not matched. Two clean rewrites this session: (a) u8 *p = arg0+0x18 with arg0 u8*, scored 5770; (b) same with void* args and p=(u8*)arg0+0x18 re-assigned before the common block, also 5770. Both fold p+N into $a0 offsets (e.g. sb to 0x48($a0)) instead of keeping a v0 base, and hoist the 1.0f lui/mtc1 to the top. Target keeps v0=a0+0x18 as base in both blocks, with the if-block's 0x200 store first and the 0x201 ori computed early. Structure (verified against asm): if(arg1){v0=a0+0x18; sh (u16[0xA]-1)->+4; sh (u16[0xC]-1)->+6; sh->+0x2C; sb 0->+0x30; sb 2->+0x31; sh 0x200->+0x14; sh u16[0xC]->+0x2E; if(u8[0x22]!=1) sh 0x201->+0x14; switch u8[0x22]: 1->4,2->3,else 0 into +0x30; u8[0xE]: 4->0, 8->1, else 2 into +0x31; swc1 1.0 to +8,+0xC} then common (v0=a0+0x18 again): zeroes, 0x1234, 0xFF bytes, etc., and sw a0+0x14 -> +0x34. Next step: try to force a v0 base by declaring temp p as a struct pointer at arg0+0x18 with 'volatile' on the base pointer only, or accept the old saved best (1470) and leave; the earlier agent's dummy-label draft is the only one that reached 1470-1790.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796813866.310271,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
- },
- {
   "function": "func_8023499C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the target. Target is a ldiv-based computation (two ldiv calls with out-array at sp+0x20: quotient sp+0x20, remainder sp+0x24), with multiply-by-constant chains (0x9C4E, 0x2FB3, 0x9EF4, 0xECF) and stores to D_80250904 (halfword) / D_80250908 (word). Saved draft has an invalid m2c union view and undefined externs; the handoff notes already show the frame-size blocker (target 0x28, rewrites give 0x38). Next step: first fix the declarations (extern s16 D_80250904, extern s32 D_80250908, extern f32 D_802553B0, ldiv prototype) so the draft compiles, then compare the frame with a single s32 sp20[2] local declared before the other temporaries.",
   "by": "api-claude-haiku-5-5-20",
@@ -38186,14 +38151,6 @@
   "score_after": 1286
  },
  {
-  "function": "func_80233BA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (budget nearly used). Saved C is a messy do/while(0)/dummy-label draft with a 1.0f stored through a u16 cast; best measured 1790 (clean rev f553b8f012c3bf40d305 per prior notes). Next step: start from the clean Rec* view at arg0+0x18, keep v0 = arg0+0x18 as the base in both blocks (the if-block's 0x200 store first), and fix the remaining loads of arg1+0xC and the 0x14 branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796838313.2363808,
-  "score_before": 1470,
-  "score_after": 1470
- },
- {
   "function": "func_8023499C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (budget nearly used). Saved C has an m2c union frame view and undefined externs; D_80250904 is a s16 global and D_80250908 an s32. Best measured 381 (rev 6ddbd1ad73f3d0efe961 with s32 externs). Target frame 0x28 with the ldiv out-array at sp+0x20 (quotient) and sp+0x24 (remainder). Next step: use a plain s32 out[2] local instead of the union, pass &out[0] to ldiv, compile once and check the frame offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -39734,14 +39691,6 @@
   "score_before": 3635,
   "score_after": 3635,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
- },
- {
-  "function": "func_80233BA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Saved draft is messy do/while(0) with dummy labels and a 1.0f stored through u16. Prior notes: clean rewrites score 5770 because they fold p+N into $a0 offsets; target keeps v0=arg0+0x18 as base in both blocks, with the if-block's 0x200 store first. Next step: start from rev f553b8f012c3bf40d305 (best 1790) and keep one explicit base pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796842459.06303,
-  "score_before": 1470,
-  "score_after": 1470
  },
  {
   "function": "func_8023499C",
@@ -44059,14 +44008,6 @@
   "created_at": 1796854069.337976,
   "score_before": 1286,
   "score_after": 1286
- },
- {
-  "function": "func_80233BA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn budget nearly used); no compile run. Start from the best measured revision (f553b8f012c3bf40d305, score 1790, per prior notes) rather than the messy saved draft (1470). Structure: the 0x200 store to field_14 happens first in the if-block; target keeps v0 = arg0+0x18 as the base in both blocks; clean rewrites that fold p+N into $a0 offsets scored ~5770. The saved draft also stores 1.0f through a u16 cast at +0xC, which is probably wrong (should be an s16/u16 store of a different value). Next step: from f553b8f012c3bf40d305, replace the dummy do/while(0) and goto labels with straight-line stores and check the store order at +0x8/+0xC against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854079.641398,
-  "score_before": 1470,
-  "score_after": 1470
  },
  {
   "function": "func_8023499C",
@@ -66702,15 +66643,6 @@
   "score_after": 1286
  },
  {
-  "function": "func_80233BA0",
-  "text": "Clean rewrite (rev 84a3520e6c3a8f2fc455, score 1790, 78% match) using `Rec *v0 = (Rec*)(arg0+0x18)` in both blocks (keeps v0 as base, as the target does; without it the compiler folds offsets into $a0 and scores 5760). Remaining diffs: (1) target reloads arg1+0xC separately for field_2C and field_2E (lhu t0 / lhu t2) while we CSE into one load; (2) 0x200 constant register (target t3, ours t2) and 0x201 precomputed early (ori t5,t3,1) in target; (3) branch-chain register use of arg1[0x22] (target keeps it in v1 and compares with at=2). Local repairs (6 variants) : best none below 1790; the 'store_value' and 'pair_const_float_field_swap' families equal 1790 and the field_8 move worsened it. Next step: try writing the two arg1+0xC reads as separate statements with an intervening store to v0->field_2C, or reorder so 0x201 is computed before the field_4 store (target: lui/ori 0x201 at position 13 before addiu t6,4).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077460.92061,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
- },
- {
   "function": "func_8023499C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed at the end of a session with limited budget; no compile run this claim. Start from the saved best (rev 6ddbd1ad73f3, score 381) per the earlier handoff, not the m2c draft (union m2c_initial_frame, bogus casts). Facts from handoff: ldiv takes 3 args here (out ptr sp+0x20, num, den); target frame 0x28 with ra at 0x14. Next step: write out as `s32 out[2]` local and call ldiv(out, num, den) then use out[0]/out[1], keeping only that local to get the 0x28 frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -71169,15 +71101,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
  },
  {
-  "function": "func_80233BA0",
-  "text": "Not matched; session budget nearly used. Best measured revision is f553b8f012c3bf40d305 (score 1790, per prior notes); the clean rewrite 84a3520e6c3a8f2fc455 was the earlier best. My compile of 1f5bb350338e5e5487a1 with the 0x26 store changed to plain 1 gave 2225 (worse, rev 60ff35d59ec7f8924970). Remaining diffs: the target keeps arg0+0x18 as the base (v0) in both blocks, and the field_2C/field_2E loads are separate lhu from arg1+0xC; our version folds the offsets into $a0 and CSEs the load. Next step: start from f553b8f012c3bf40d305, make the first block use v0=arg0+0x18 for all field stores (no $a0-based stores), then split the lhu of arg1+0xC into two loads for field_2C and field_2E.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087970.1151218,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
- },
- {
   "function": "func_8029F24C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (low effort budget); no compile was run on this claim. Start from inherited best rev 65877df40bf59478225e (score 1558), not the m2c draft (needs M2C macros). Known residual from the prior handoff: arg2 (f32) is spilled (lwc1 0xa0($sp)) instead of kept in $f20 across calls; target does mtc1 $a2,$f20 twice and sdc1 $f20,0x18($sp). Next step: keep arg2 in a local f32 copy declared before the loop so it lives in a callee-saved FPR across math_mtx4Identity/copy_matrix calls.",
   "by": "api-claude-haiku-5-5-20",
@@ -71456,14 +71379,6 @@
   "created_at": 1797088897.249161,
   "score_before": 1286,
   "score_after": 1286
- },
- {
-  "function": "func_80233BA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. Start from the saved best rev f553b8f012c3bf40d305 (score 1790) or the clean rewrite rev 84a3520e6c3a8f2fc455 (score 1790). The served C is malformed (u16 store of a float, stray dummy label). Next step: reload arg1+0xC separately for field_2C and field_2E (target uses two lhu), and keep v0 = arg0+0x18 as the base in both blocks.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088904.5992699,
-  "score_before": 1470,
-  "score_after": 1470
  },
  {
   "function": "func_80233224",
@@ -104402,5 +104317,153 @@
   "score_before": 225,
   "score_after": 225,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ffb870781baca2e0cba9fd265a23951774d4d3e2e196c02f29cc99d108b9358f"
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "Not matched. Best measured here: 1790 (rev f553b8f012c3bf40d305), the saved 1470 source is an unrelated messy variant with a do/while(0)/dummy-label structure. Clean rewrite using a Rec* view at arg0+0x18 gets the stores right: target stores via v0=a0+0x18 with offsets 4,6,0x2C,0x30,0x31,0x14,0x2E, then branches on arg1+0x22 (1,2) and arg1+0xE (4,8). Remaining diffs: (1) target loads arg1+0xC three separate times (IDO CSEs mine into one load), (2) target computes 0x201 as ori t5=t3|1 before the 0x30/0x31 stores and reloads lbu 0x22 after the conditional sh, mine folds 0x201 into a constant addiu. Tried: t|1 with s32 t=0x200 (no change), extra temporaries (no change). Next step: try to force separate loads of arg1+0xC (e.g. read through a volatile-free intervening store to field_2E-adjacent memory or a separate helper pointer), and keep the 0x200 value in a non-constant local so ori is emitted.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796649209.8601,
+  "score_before": 5640,
+  "score_after": 1790,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "Not matched. Best measured this session: 1790 (rev c5da01eff1ef0af69c7b), a plain-void version using p=(u8*)arg0+0x18 shared base for all stores (struct-cast r->field form folds to $a0 offsets and scores 5760, so avoid it). Structure is right: if(arg1){ 4,6,0x2C stores of arg1+0xA/0xC minus 1; 0x30=0; 0x31=2; 0x14=0x200; 0x2E=arg1+0xC; if(arg1+0x22!=1) 0x14=0x201; 0x30 from 0x22 (1->4, 2->3, else 0); 0x31 from arg1+0xE (4->0, 8->1, else 2); f8=fC=1.0f } then common init (0x10,0x12,0x16=0x1234,0x18-0x1B=0xFF,... 0x34=*(arg0+0x14), 0x40,0x42=0). Remaining diffs: target keeps 0x200 in t3 and reuses it via ori t5,t3,1 for the 0x201 value; target store order (0x30/0x31 before 0x14, 0x2C after 0x2E area) and register choice differ; compiler loads arg1+0xC once for 0x2E and reuses. Next step: try writing 0x201 as (0x200|1) expression assigned to a temp, and reorder the first-block stores so 0x14 store comes after 0x30/0x31 stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694734.428478,
+  "score_before": 1790,
+  "score_after": 1790,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Saved draft is messy (dummy labels, do/while(0) wrappers, a 1.0f stored through a u16 cast). Previous agents measured a best of 1790 with a clean Rec* view at arg0+0x18. Next step: start from the clean version (rev f553b8f012c3bf40d305), fix the remaining loads of arg1+0xC and the 0x14 branch, and compare the store order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796786895.808279,
+  "score_before": 1470,
+  "score_after": 1470
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "Not matched. Two clean rewrites this session: (a) u8 *p = arg0+0x18 with arg0 u8*, scored 5770; (b) same with void* args and p=(u8*)arg0+0x18 re-assigned before the common block, also 5770. Both fold p+N into $a0 offsets (e.g. sb to 0x48($a0)) instead of keeping a v0 base, and hoist the 1.0f lui/mtc1 to the top. Target keeps v0=a0+0x18 as base in both blocks, with the if-block's 0x200 store first and the 0x201 ori computed early. Structure (verified against asm): if(arg1){v0=a0+0x18; sh (u16[0xA]-1)->+4; sh (u16[0xC]-1)->+6; sh->+0x2C; sb 0->+0x30; sb 2->+0x31; sh 0x200->+0x14; sh u16[0xC]->+0x2E; if(u8[0x22]!=1) sh 0x201->+0x14; switch u8[0x22]: 1->4,2->3,else 0 into +0x30; u8[0xE]: 4->0, 8->1, else 2 into +0x31; swc1 1.0 to +8,+0xC} then common (v0=a0+0x18 again): zeroes, 0x1234, 0xFF bytes, etc., and sw a0+0x14 -> +0x34. Next step: try to force a v0 base by declaring temp p as a struct pointer at arg0+0x18 with 'volatile' on the base pointer only, or accept the old saved best (1470) and leave; the earlier agent's dummy-label draft is the only one that reached 1470-1790.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796813866.310271,
+  "score_before": 1790,
+  "score_after": 1790,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (budget nearly used). Saved C is a messy do/while(0)/dummy-label draft with a 1.0f stored through a u16 cast; best measured 1790 (clean rev f553b8f012c3bf40d305 per prior notes). Next step: start from the clean Rec* view at arg0+0x18, keep v0 = arg0+0x18 as the base in both blocks (the if-block's 0x200 store first), and fix the remaining loads of arg1+0xC and the 0x14 branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838313.2363808,
+  "score_before": 1470,
+  "score_after": 1470
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Saved draft is messy do/while(0) with dummy labels and a 1.0f stored through u16. Prior notes: clean rewrites score 5770 because they fold p+N into $a0 offsets; target keeps v0=arg0+0x18 as base in both blocks, with the if-block's 0x200 store first. Next step: start from rev f553b8f012c3bf40d305 (best 1790) and keep one explicit base pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842459.06303,
+  "score_before": 1470,
+  "score_after": 1470
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn budget nearly used); no compile run. Start from the best measured revision (f553b8f012c3bf40d305, score 1790, per prior notes) rather than the messy saved draft (1470). Structure: the 0x200 store to field_14 happens first in the if-block; target keeps v0 = arg0+0x18 as the base in both blocks; clean rewrites that fold p+N into $a0 offsets scored ~5770. The saved draft also stores 1.0f through a u16 cast at +0xC, which is probably wrong (should be an s16/u16 store of a different value). Next step: from f553b8f012c3bf40d305, replace the dummy do/while(0) and goto labels with straight-line stores and check the store order at +0x8/+0xC against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854079.641398,
+  "score_before": 1470,
+  "score_after": 1470
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "Clean rewrite (rev 84a3520e6c3a8f2fc455, score 1790, 78% match) using `Rec *v0 = (Rec*)(arg0+0x18)` in both blocks (keeps v0 as base, as the target does; without it the compiler folds offsets into $a0 and scores 5760). Remaining diffs: (1) target reloads arg1+0xC separately for field_2C and field_2E (lhu t0 / lhu t2) while we CSE into one load; (2) 0x200 constant register (target t3, ours t2) and 0x201 precomputed early (ori t5,t3,1) in target; (3) branch-chain register use of arg1[0x22] (target keeps it in v1 and compares with at=2). Local repairs (6 variants) : best none below 1790; the 'store_value' and 'pair_const_float_field_swap' families equal 1790 and the field_8 move worsened it. Next step: try writing the two arg1+0xC reads as separate statements with an intervening store to v0->field_2C, or reorder so 0x201 is computed before the field_4 store (target: lui/ori 0x201 at position 13 before addiu t6,4).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077460.92061,
+  "score_before": 1790,
+  "score_after": 1790,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "Not matched; session budget nearly used. Best measured revision is f553b8f012c3bf40d305 (score 1790, per prior notes); the clean rewrite 84a3520e6c3a8f2fc455 was the earlier best. My compile of 1f5bb350338e5e5487a1 with the 0x26 store changed to plain 1 gave 2225 (worse, rev 60ff35d59ec7f8924970). Remaining diffs: the target keeps arg0+0x18 as the base (v0) in both blocks, and the field_2C/field_2E loads are separate lhu from arg1+0xC; our version folds the offsets into $a0 and CSEs the load. Next step: start from f553b8f012c3bf40d305, make the first block use v0=arg0+0x18 for all field stores (no $a0-based stores), then split the lhu of arg1+0xC into two loads for field_2C and field_2E.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087970.1151218,
+  "score_before": 1790,
+  "score_after": 1790,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. Start from the saved best rev f553b8f012c3bf40d305 (score 1790) or the clean rewrite rev 84a3520e6c3a8f2fc455 (score 1790). The served C is malformed (u16 store of a float, stray dummy label). Next step: reload arg1+0xC separately for field_2C and field_2E (target uses two lhu), and keep v0 = arg0+0x18 as the base in both blocks.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088904.5992699,
+  "score_before": 1470,
+  "score_after": 1470
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "Stopping for session budget. Best this session: score 1400, rev cf1e7969b87b4e87e426 (earlier saved best 655 not re-verified). Remaining diff is register allocation of the 0x200 constant: the target keeps it in t3 and reuses it for `ori t5,t3,1` in the arg1[0x22]!=1 branch; the candidate materialises 0x200 and 0x201 separately. Neither a named local (flags = 0x200 at top or in the block) nor try_local_repairs (6 variants) changed the code. Target store order in the arg1 block: [0x04], [0x06], [0x2C], sb 0 @0x30, sb 2 @0x31, sh 0x200 @0x14, sh arg1[0xC] @0x2E; then the lbu 0x22 chain and the lbu 0xE chain. Every arg1+0xC load is reloaded per use. Next step: try compiler_experiments on register allocation, or a version where the 0x201 value is written through a u16 temp that the if-body reads (so the compiler keeps the constant live).\nstore reorder to asm order; flags local at top and in block; try_local_repairs 6 variants\n1560 -> 1400; no further change",
+  "by": "claude-haiku-61",
+  "created_at": 1797270903.285681,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "Not matched. Saved best 655 (candidate 460105b72bb7b92bce89, re-verified). Tried this session, all no better than 655 except the worse ones: (a) s16 `flags = 0x200` local with `flags | 1` in the branch: folded to literal 0x201, 655. (b) `t = 0x200` as s32 local with `t | 1`: folded, 655. (c) `*(s16*)(v0+0x14) |= 1` in the branch: 925, worse (adds lh reload). Why it can't get closer by these edits: IDO constant-folds any 0x200-or-1 expression written in C, but the target keeps 0x200 live in t3 and reuses it via `ori $t5,$t3,1`, which needs the value to come from a non-foldable source. Also the constant 1 is hoisted into a3 across the first block and shared by the 0x26/0x28 stores, and 0x1234 is loaded into t9 before the 0x26 store, which the current statement order does not produce. Next step: test a source where the 0x200 comes from a field or argument (not a literal) so the compiler cannot fold it, and try reordering the 0x26/0x28 and 0x16 stores so the constant-1 register is live across the first block.",
+  "by": "claude-haiku-61",
+  "created_at": 1797351384.961867,
+  "score_before": 655,
+  "score_after": 655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "Not matched. Best this session: rev f2baaf3a79115b9777ef, score 385 (was 655). Change that helped: constants live in locals (`s32 k = 0x200; s32 one = 1;`), with `*(s16*)(v0+0x14) = k` then `k | one` in the branch, and the 0x26/0x28 stores use `one`. This keeps 1 in a3 and matches the target's beq a3 compare. Remaining diff: IDO folds `k | one` (and any k+1 variant) to the literal 0x201 (addiu t4,zero,0x201), where the target keeps 0x200 in t3 and does `ori t5,t3,1`. Local repairs (6 variants) found nothing below 385; variant 5 (moving the final *(s32*)(v0+0x34) store) helped one region but scored 475. Cannot stop the folding with plain locals, so further compiles at this effort are unlikely to close it. Next step: test whether a volatile-free way to keep 0x200 live exists (e.g. read it back from a 16-bit global that holds 0x200 in the ROM's data, or a `register s32 k` form), then re-check the 0x40/0x42 zero stores, which the target places last.",
+  "by": "claude-haiku-61",
+  "created_at": 1797379642.862718,
+  "score_before": 655,
+  "score_after": 385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "Not matched. Best measured here is 265 (rev 1e7733fc2142338e7db1, 96.7%): the clean v0 = arg0+0x18 draft with k = 0x200 and one = 1 at the top. Saved historical best is 245. Remaining diff is 14 rows. The target keeps k in a register for `ori $t5,$t3,1` (k | 1 computed at runtime), but ours constant-folds it to `addiu $t4,$zero,0x201`. Writing `k | (s32)arg1[0x22]*0 + 1` did not change it. The other rows are register renames that follow from that. Further attempts this session only re-folded the constant, so the next agent should find a form in which k is not a known constant at the `|` (the target's $t3 stays live from the first sh of k). Next step: try moving `k = 0x200` into the if block after the first `sh` store, or use a u16/s16 typed k, then recheck the 0xFF byte stores and the register order of v0[0x30]/v0[0x31].",
+  "by": "claude-haiku-61",
+  "created_at": 1797398401.344471,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "Best measured 245 (97.0%), revision 6617367bcd4598105fb4 (saved_best). Remaining diff is one root cause: target keeps k|1 in a register (`ori $t5,$t3,1`), ours folds to `addiu $t4,$zero,0x201`. Tried: volatile s32 k (1310, worse); moving v0 = arg0+0x18 inside the arg1 != NULL branch (2565, worse, the compiler then reloads arg0 for v0 in every store). Target's first insn is `beql $a1,$zero,0xdc` with `addiu $v0,$a0,0x18` in the delay slot, so v0 is set in both paths in a way not yet reproduced. Next step: try the k|one folding via a shared s32 temp computed before the if, or compiler_experiments on the scheduling of the delay-slot v0 assignment.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399335.159496,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "claude-haiku-61 (low effort): still 245 (97.0%), saved best rev 26a4d456fc6cf4a639b7 (same score). Residual: target does `ori $t5,$t3,1` (k|1 in a live register), ours folds to `addiu $t4,$zero,0x201`. Tried this session: `(s16)(k | 1)` in place of `k | one` (no change). Earlier notes already rule out volatile k, a bitwise-or with a *0 term, and moving v0. Next step: find why the target keeps k in a register, e.g. store the 0x200 value to the s16 slot first and reuse that register for the `| 1`, or make k a value loaded from a non-constant source that is still 0x200 at runtime.",
+  "by": "claude-haiku-61",
+  "created_at": 1797409623.018756,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
+ },
+ {
+  "function": "func_80233BA0",
+  "text": "claude-haiku-61 (session 2): still 245 (97.0%), no compile improved. Tried: (a) `s16 t = k | one` inside the arg1 branch; (b) `s32 t = k | one` hoisted above the if with s16 or s32 k; (c) a dummy `if (arg1 == NULL) k = 0x200;` before the hoist. All fold to `addiu $t4,$zero,0x201`; the target keeps k in $t3 and emits `ori $t5,$t3,1` before the branch chain. Earlier notes already rule out volatile k (1310) and moving v0 (2565). Next step: find a source form where k|1 is not a compile-time constant, e.g. read k from a value that survives the arg1 test, or consider that the target was written as `(0x200 | 1)` via a u16 temp used by both sh stores.",
+  "by": "claude-haiku-61",
+  "created_at": 1797422090.614801,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
  }
 ]
