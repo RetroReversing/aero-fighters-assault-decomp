@@ -204411,6 +204411,92 @@
    "vram": 2150285140,
    "unit": "code_80287430",
    "mode": "rom"
+  },
+  "func_8022F378": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "6742f67d7d2639072e186d240237be1c662cb25a"
+   },
+   "symbols_sha256": "13bde024c08f474dfdfbe1e0cbe7f5c0ed5d6c5534def19d5739afed862a3826",
+   "recorded_at": 1797553763.92747,
+   "attempt_id": 51539713440,
+   "source_sha256": "ffe94635ad21caf7b5535a2ef95ec5559aad78368b7e2cef9e9ca819216704af",
+   "header_sha256": "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c",
+   "context_version": 57,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "6742f67d7d2639072e186d240237be1c662cb25a",
+     "game_code": "NERE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c"
+   },
+   "target_sha256": "9c80e1a5f1add2c3ca94dc11c681887fad794b5ba9966f21df7881cb71494470",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2149774200,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -206647,7 +206733,8 @@
   "34fd9c993ccb70d77062ad5d6b60c13c7aaa8bc997125a687c4ff9ecf3fd94e4": "typedef struct {\n    u16 unk0;\n    u16 unk2;\n    f32 unk4;\n} Entry;\n\ntypedef struct {\n    u8 unk0;\n    u8 unk1;\n    u8 unk2;\n    u8 unk3;\n    Entry *unk4;\n    u8 unk8;\n    u8 unk9;\n    u8 unkA;\n    u8 unkB;\n    f32 unkC;\n} Sub;\n\ntypedef struct {\n    u8 unk0;\n    u8 unk1;\n    u8 unk2;\n    u8 unk3;\n    f32 unk4;\n    Sub sub;\n} Rec;\n\nextern Rec *gRecordPool24;\nf32 func_80222E50(void);\n\nvoid func_8021E1BC(s32 arg0)\n{\n    Rec *rec = &gRecordPool24[arg0];\n    Sub *sub = &rec->sub;\n    rec->unk4 -= sub->unkC * func_80222E50();\n    if (rec->unk4 > 0.0f) {\n        return;\n    }\n    while (rec->unk4 <= 0.0f) {\n        switch (sub->unk8) {\n        case 0:\n            if (sub->unk9 == 0) {\n                rec->unk2 = (rec->unk2 + 1) % sub->unk0;\n            } else {\n                rec->unk2 = (rec->unk2 + sub->unk0 - 1) % sub->unk0;\n            }\n            break;\n        case 1:\n            if (sub->unk9 == 0) {\n                rec->unk2++;\n                if (rec->unk2 == sub->unk0) {\n                    rec->unk0 = 0;\n                    return;\n                }\n            } else {\n                if (rec->unk2 == 0) {\n                    rec->unk0 = 0;\n                    return;\n                }\n                rec->unk2--;\n            }\n            break;\n        case 2:\n            if (sub->unk9 == 0) {\n                rec->unk2++;\n                if (rec->unk2 + 1 == sub->unk0) {\n                    sub->unk9 = 1;\n                }\n            } else {\n                rec->unk2--;\n                if (rec->unk2 == 0) {\n                    sub->unk9 = 0;\n                }\n            }\n            break;\n        }\n        rec->unk4 += sub->unk4[rec->unk2].unk4;\n    }\n}\n",
   "5f0e639bd613eb0f3cc0dfba6602725cfd2b890d6de4c56eb84c8c749625f0c3": "/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern M2C_UNK D_80348B50;\n\nvoid func_8030DC9C(u8 *arg0, s16 arg1) {\n    s16 temp_v0; temp_v0 = M2C_FIELD(arg0, s16 *, 0xCE) + 1; M2C_FIELD(arg0, s16 *, 0xCE) = temp_v0; if (arg1 != M2C_FIELD(arg0, s16 *, (temp_v0 * 2) + 0xC0)) { M2C_FIELD(arg0, s16 *, 0xCE) = 0; } if (M2C_FIELD(arg0, s16 *, 0xCE) == 6) { M2C_FIELD(&D_80348B50, u8 *, 0x5C) = (u8) (M2C_FIELD(&D_80348B50, u8 *, 0x5C) | 0x10); }\n}\n",
   "ac6285b814975d0f68acbb6e9258148ba1a058c02c3e7d5adf70ac5634cddf1a": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_802F834C(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {\n    M2C_FIELD(arg0, s32 *, 0x134) = (s32) ((s32) ((f64) (10.0f * ((6.0f - arg1) / 6.0f)) + 0.5) * 0x4E20);\n    M2C_FIELD(arg0, s32 *, 0x138) = (s32) ((s32) ((f64) (10.0f * ((6.0f - arg2) / 6.0f)) + 0.5) * 0x4E20);\n    M2C_FIELD(arg0, s32 *, 0x13C) = (s32) ((s32) ((f64) (10.0f * ((4.0f - arg3) / 4.0f)) + 0.5) * 0x4E20);\n    M2C_FIELD(arg0, s32 *, 0x140) = (s32) ((s32) ((f64) (10.0f * ((4.0f - arg4) / 4.0f)) + 0.5) * 0x4E20);\n    M2C_FIELD(arg0, s32 *, 0x144) = (s32) ((s32) ((f64) (10.0f * ((10.0f - arg5) / 10.0f)) + 0.5) * 0x4E20);\n}",
-  "d4f5fa7c92478bf7d0ac8d2324cbf349180daae2be8d906bb0407ca702a80082": "/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8021E66C(s32); /* matched callee */\ns16 func_8021F35C(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */\nvoid func_8021F4E4(void); /* matched callee */\nvoid func_8022331C(void); /* matched callee */\ns32 func_802CE2E0(s32, s32, s32); /* matched callee */\nvoid func_802CEB1C(s32, u8, u8, u8, u8); /* matched callee */\nvoid func_802CEC3C(s32, u8, u8, u8, u8); /* matched callee */\nvoid func_802CED5C(void); /* matched callee */\nvoid math_mtx4Identity(float *); /* matched callee */\nvoid update_rgba(u8, u8, u8, u8); /* matched callee */\nM2C_UNK func_8021E87C(s32, M2C_UNK, M2C_UNK *);     /* extern */\nM2C_UNK func_8021EC9C();                            /* extern */\nM2C_UNK func_8021FCD0();                            /* extern */\nM2C_UNK func_8022149C(f32 *);                       /* extern */\nM2C_UNK func_80221B2C(M2C_UNK *);                   /* extern */\nM2C_UNK func_8022337C();                            /* extern */\nM2C_UNK func_802233EC(M2C_UNK);                     /* extern */\nM2C_UNK func_8022A848(M2C_UNK *, f32, f32, f32, f32); /* extern */\nextern M2C_UNK D_803263F4;\nextern M2C_UNK D_80326404;\nextern M2C_UNK D_80326418;\nextern M2C_UNK D_8032642C;\nextern M2C_UNK D_80326440;\nextern M2C_UNK D_80326454;\nextern M2C_UNK D_80326460;\nextern M2C_UNK D_8032646C;\nextern M2C_UNK D_8032647C;\nextern M2C_UNK D_8032648C;\nextern M2C_UNK D_80326494;\nextern M2C_UNK D_803264A8;\nextern M2C_UNK D_803264BC;\nextern M2C_UNK D_803264CC;\nextern M2C_UNK D_803264DC;\n\ntypedef struct {\n    char pad0[0x8DD];\n    u8 m8DD;\n    u8 m8DE;\n} Rec_func_802ABF54_arg0;\n\nvoid func_802ABF54(void *arg0, u8 arg1) {\n    s32 spB8[2];\n    s32 temp_a0;\n    s32 y;\n    s32 sp70[16];\n    s32 sp30[16];\n\n    func_8022331C();\n    func_8022A848(sp70, 16.0f, 304.0f, 16.0f, 224.0f);\n    func_80221B2C(sp70);\n    math_mtx4Identity(sp30);\n    func_8022149C(sp30);\n    func_802233EC(0x04C20000);\n    func_8021E66C(0);\n    if ((((Rec_func_802ABF54_arg0 *) arg0)->m8DD) == 0) {\n        spB8[1] = 0xFF;\n        spB8[0] = 0x80;\n    } else {\n        spB8[1] = 0x80;\n        spB8[0] = 0xFF;\n    }\n    if (arg1) {\n        if (arg1 == 1) {\n            func_8021F4E4();\n            func_8021F35C(0x19, 0xA0, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021F35C(0x126, 0xA0, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021F35C(0x126, 0xC5, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021F35C(0x19, 0xC5, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021FCD0();\n            func_8021F4E4();\n            func_8021F35C(0x19, 0, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021F35C(0x126, 0, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021F35C(0x126, 0x85, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021F35C(0x19, 0x85, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021FCD0();\n            update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);\n            temp_a0 = func_802CE2E0((s32) &D_803263F4, 0, 0x140);\n            if ((((Rec_func_802ABF54_arg0 *) arg0)->m8DE) != 0) {\n                func_8021E87C(temp_a0, 0xC4, &D_80326404);\n            } else {\n                func_8021E87C(temp_a0, 0xC4, &D_80326418);\n            }\n            update_rgba(0U, (u8) spB8[1], 0U, 0xFFU);\n            temp_a0 = func_802CE2E0((s32) &D_8032642C, 0, 0x140);\n            func_8021E87C(temp_a0, 0x79, &D_80326440);\n        } else {\n            func_8021F4E4();\n            func_8021F35C(0x19, 0x2B, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021F35C(0x126, 0x2B, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021F35C(0x126, 0x50, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021F35C(0x19, 0x50, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021FCD0();\n            func_8021F4E4();\n            func_8021F35C(0x19, 0x6B, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021F35C(0x126, 0x6B, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021F35C(0x126, 0xF0, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021F35C(0x19, 0xF0, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021FCD0();\n            update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);\n            temp_a0 = func_802CE2E0((s32) &D_80326454, 0, 0x140);\n            func_8021E87C(temp_a0, 0x22, &D_80326460);\n            update_rgba(0U, (u8) spB8[0], 0U, 0xFFU);\n            temp_a0 = func_802CE2E0((s32) &D_8032646C, 0, 0x140);\n            func_8021E87C(temp_a0, 0x6C, &D_8032647C);\n        }\n    } else {\n        func_802CEC3C((s32) &D_8032648C, 0xFFU, 0xFFU, 0xFFU, 0xFFU);\n        func_802CED5C();\n        update_rgba(0U, (u8) spB8[1], 0U, 0xFFU);\n        y = 0x7D;\n        temp_a0 = func_802CE2E0((s32) &D_80326494, 0, 0x140);\n        func_8021E87C(temp_a0, y, &D_803264A8);\n        update_rgba(0U, (u8) spB8[0], 0U, 0xFFU);\n        temp_a0 = func_802CE2E0((s32) &D_803264BC, 0, 0x140);\n        y -= 0xD;\n        func_8021E87C(temp_a0, y, &D_803264CC);\n        func_802CEB1C((s32) &D_803264DC, 0U, 0xFFU, 0U, 0xFFU);\n    }\n    func_8021EC9C();\n    func_8022337C();\n}\n"
+  "d4f5fa7c92478bf7d0ac8d2324cbf349180daae2be8d906bb0407ca702a80082": "/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8021E66C(s32); /* matched callee */\ns16 func_8021F35C(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */\nvoid func_8021F4E4(void); /* matched callee */\nvoid func_8022331C(void); /* matched callee */\ns32 func_802CE2E0(s32, s32, s32); /* matched callee */\nvoid func_802CEB1C(s32, u8, u8, u8, u8); /* matched callee */\nvoid func_802CEC3C(s32, u8, u8, u8, u8); /* matched callee */\nvoid func_802CED5C(void); /* matched callee */\nvoid math_mtx4Identity(float *); /* matched callee */\nvoid update_rgba(u8, u8, u8, u8); /* matched callee */\nM2C_UNK func_8021E87C(s32, M2C_UNK, M2C_UNK *);     /* extern */\nM2C_UNK func_8021EC9C();                            /* extern */\nM2C_UNK func_8021FCD0();                            /* extern */\nM2C_UNK func_8022149C(f32 *);                       /* extern */\nM2C_UNK func_80221B2C(M2C_UNK *);                   /* extern */\nM2C_UNK func_8022337C();                            /* extern */\nM2C_UNK func_802233EC(M2C_UNK);                     /* extern */\nM2C_UNK func_8022A848(M2C_UNK *, f32, f32, f32, f32); /* extern */\nextern M2C_UNK D_803263F4;\nextern M2C_UNK D_80326404;\nextern M2C_UNK D_80326418;\nextern M2C_UNK D_8032642C;\nextern M2C_UNK D_80326440;\nextern M2C_UNK D_80326454;\nextern M2C_UNK D_80326460;\nextern M2C_UNK D_8032646C;\nextern M2C_UNK D_8032647C;\nextern M2C_UNK D_8032648C;\nextern M2C_UNK D_80326494;\nextern M2C_UNK D_803264A8;\nextern M2C_UNK D_803264BC;\nextern M2C_UNK D_803264CC;\nextern M2C_UNK D_803264DC;\n\ntypedef struct {\n    char pad0[0x8DD];\n    u8 m8DD;\n    u8 m8DE;\n} Rec_func_802ABF54_arg0;\n\nvoid func_802ABF54(void *arg0, u8 arg1) {\n    s32 spB8[2];\n    s32 temp_a0;\n    s32 y;\n    s32 sp70[16];\n    s32 sp30[16];\n\n    func_8022331C();\n    func_8022A848(sp70, 16.0f, 304.0f, 16.0f, 224.0f);\n    func_80221B2C(sp70);\n    math_mtx4Identity(sp30);\n    func_8022149C(sp30);\n    func_802233EC(0x04C20000);\n    func_8021E66C(0);\n    if ((((Rec_func_802ABF54_arg0 *) arg0)->m8DD) == 0) {\n        spB8[1] = 0xFF;\n        spB8[0] = 0x80;\n    } else {\n        spB8[1] = 0x80;\n        spB8[0] = 0xFF;\n    }\n    if (arg1) {\n        if (arg1 == 1) {\n            func_8021F4E4();\n            func_8021F35C(0x19, 0xA0, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021F35C(0x126, 0xA0, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021F35C(0x126, 0xC5, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021F35C(0x19, 0xC5, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021FCD0();\n            func_8021F4E4();\n            func_8021F35C(0x19, 0, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021F35C(0x126, 0, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021F35C(0x126, 0x85, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021F35C(0x19, 0x85, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021FCD0();\n            update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);\n            temp_a0 = func_802CE2E0((s32) &D_803263F4, 0, 0x140);\n            if ((((Rec_func_802ABF54_arg0 *) arg0)->m8DE) != 0) {\n                func_8021E87C(temp_a0, 0xC4, &D_80326404);\n            } else {\n                func_8021E87C(temp_a0, 0xC4, &D_80326418);\n            }\n            update_rgba(0U, (u8) spB8[1], 0U, 0xFFU);\n            temp_a0 = func_802CE2E0((s32) &D_8032642C, 0, 0x140);\n            func_8021E87C(temp_a0, 0x79, &D_80326440);\n        } else {\n            func_8021F4E4();\n            func_8021F35C(0x19, 0x2B, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021F35C(0x126, 0x2B, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021F35C(0x126, 0x50, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021F35C(0x19, 0x50, 0, 0, 0, 0, 0, 0, 0xFF);\n            func_8021FCD0();\n            func_8021F4E4();\n            func_8021F35C(0x19, 0x6B, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021F35C(0x126, 0x6B, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021F35C(0x126, 0xF0, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021F35C(0x19, 0xF0, 0, 0, 0, 0, 0, 0, 0xCC);\n            func_8021FCD0();\n            update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);\n            temp_a0 = func_802CE2E0((s32) &D_80326454, 0, 0x140);\n            func_8021E87C(temp_a0, 0x22, &D_80326460);\n            update_rgba(0U, (u8) spB8[0], 0U, 0xFFU);\n            temp_a0 = func_802CE2E0((s32) &D_8032646C, 0, 0x140);\n            func_8021E87C(temp_a0, 0x6C, &D_8032647C);\n        }\n    } else {\n        func_802CEC3C((s32) &D_8032648C, 0xFFU, 0xFFU, 0xFFU, 0xFFU);\n        func_802CED5C();\n        update_rgba(0U, (u8) spB8[1], 0U, 0xFFU);\n        y = 0x7D;\n        temp_a0 = func_802CE2E0((s32) &D_80326494, 0, 0x140);\n        func_8021E87C(temp_a0, y, &D_803264A8);\n        update_rgba(0U, (u8) spB8[0], 0U, 0xFFU);\n        temp_a0 = func_802CE2E0((s32) &D_803264BC, 0, 0x140);\n        y -= 0xD;\n        func_8021E87C(temp_a0, y, &D_803264CC);\n        func_802CEB1C((s32) &D_803264DC, 0U, 0xFFU, 0U, 0xFFU);\n    }\n    func_8021EC9C();\n    func_8022337C();\n}\n",
+  "ffe94635ad21caf7b5535a2ef95ec5559aad78368b7e2cef9e9ca819216704af": "s32 func_8022F378(void *arg0, f32 arg1)\n{\n  s32 i;\n  s32 n;\n  f32 *arr;\n\n  arr = *((f32 **)((char *)arg0 + 0xC));\n  n = *((u8 *)arg0 + 0x10);\n  if (arr[n - 1] <= arg1) {\n    return 0xFF;\n  }\n  for (i = n; i > 0; i--) {\n    if (arr[i - 1] < arg1) {\n      return i & 0xFF;\n    }\n  }\n  return 0;\n}"
  },
  "headers": {
   "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c": "/* context.h for AERO FIGHTERS ASSAUL: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ns32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2);\n",
