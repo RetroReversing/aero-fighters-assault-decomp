@@ -8769,14 +8769,6 @@
   "score_after": 1286
  },
  {
-  "function": "func_802206A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session; released unanalysed. Display-list setup: conditional on D_8024E870 > 0 it emits a G-command pair (0xB7000000 with 0x12205 or 0x2205), then 0x06000000 with &D_8024E7A0, 0xFE000000 with D_80274388 and a virtual-to-physical word, then stores 0x520FFF / -1 words into D_80274350 +0x24..0x2C, and globals D_8027434C, D_8024E848, D_8024E84C, D_8024E8A4, then func_80220534(D_8024E870). The candidate is m2c output with a garbled block; rewrite with a Gfx-style helper and the if/else first. Next step: compile a clean version.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796649147.506801,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_80233BA0",
   "text": "Not matched. Best measured here: 1790 (rev f553b8f012c3bf40d305), the saved 1470 source is an unrelated messy variant with a do/while(0)/dummy-label structure. Clean rewrite using a Rec* view at arg0+0x18 gets the stores right: target stores via v0=a0+0x18 with offsets 4,6,0x2C,0x30,0x31,0x14,0x2E, then branches on arg1+0x22 (1,2) and arg1+0xE (4,8). Remaining diffs: (1) target loads arg1+0xC three separate times (IDO CSEs mine into one load), (2) target computes 0x201 as ori t5=t3|1 before the 0x30/0x31 stores and reloads lbu 0x22 after the conditional sh, mine folds 0x201 into a constant addiu. Tried: t|1 with s32 t=0x200 (no change), extra temporaries (no change). Next step: try to force separate loads of arg1+0xC (e.g. read through a volatile-free intervening store to field_2E-adjacent memory or a separate helper pointer), and keep the 0x200 value in a non-constant local so ori is emitted.",
   "by": "api-claude-haiku-5-5-20",
@@ -17809,14 +17801,6 @@
   "score_after": 1286
  },
  {
-  "function": "func_802206A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on low effort setting. Saved C is a broken m2c draft (undeclared globals, a temp_v0_3 used before assignment, and a garbled brace block). Next step: rewrite from asm as a plain display-list setup: if (D_8024E870 > 0) emit 0xB7000000 pair (0x12205 or 0x2205), then 0x06000000 with &D_8024E7A0, 0xFE000000 with D_80274388 and its virtual address, then the constant stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694700.319351,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_80233BA0",
   "text": "Not matched. Best measured this session: 1790 (rev c5da01eff1ef0af69c7b), a plain-void version using p=(u8*)arg0+0x18 shared base for all stores (struct-cast r->field form folds to $a0 offsets and scores 5760, so avoid it). Structure is right: if(arg1){ 4,6,0x2C stores of arg1+0xA/0xC minus 1; 0x30=0; 0x31=2; 0x14=0x200; 0x2E=arg1+0xC; if(arg1+0x22!=1) 0x14=0x201; 0x30 from 0x22 (1->4, 2->3, else 0); 0x31 from arg1+0xE (4->0, 8->1, else 2); f8=fC=1.0f } then common init (0x10,0x12,0x16=0x1234,0x18-0x1B=0xFF,... 0x34=*(arg0+0x14), 0x40,0x42=0). Remaining diffs: target keeps 0x200 in t3 and reuses it via ori t5,t3,1 for the 0x201 value; target store order (0x30/0x31 before 0x14, 0x2C after 0x2E area) and register choice differ; compiler loads arg1+0xC once for 0x2E and reuses. Next step: try writing 0x201 as (0x200|1) expression assigned to a temp, and reorder the first-block stores so 0x14 store comes after 0x30/0x31 stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -24120,14 +24104,6 @@
   "created_at": 1796786886.778253,
   "score_before": 1286,
   "score_after": 1286
- },
- {
-  "function": "func_802206A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Saved draft has undeclared globals (D_8027434C, D_8024E848, D_8024E84C, D_8024E8A4) and a garbled brace block with temp_v0_3 used before assignment. Next step: declare the globals with their types, rewrite as plain display-list emits (if D_8024E870 > 0 emit 0xB7000000 with 0x12205, else with 0x2205; then 0x06000000 with &D_8024E7A0; 0xFE000000 with D_80274388 and its virtual address), then compare the stores to D_80274350.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796786890.9132538,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_80233BA0",
@@ -31770,15 +31746,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
  },
  {
-  "function": "func_802206A0",
-  "text": "Display-list emitter: 5 DL words pairs via D_80273B90 (s32* DL head, +2 words each push), branch on D_8024E870>0 choosing 0x12205 vs 0x2205, then 0x06000000/&D_8024E7A0, 0xFE000000/D_80274388, 0xFE000000/osVirtualToPhysical(D_80274388) stored into sp1C[1], then global stores. Best candidate 4a7b2dbd9d62767f2079 scores 997 (1082 before swapping the 0x12205 store first). Remaining: target frame is 0x30 (mine 0x20) and needs a 16-byte extra frame that is actually used; pad locals (s32 pad[3]/pad[4]) did not change the frame. Also register order differs (target lui t0=0xFE000000 hoisted early, t2/t3 order). Next step: find a local whose use makes frame 0x30 (e.g. keep sp1C and a second spilled temp live across the jal, or declare the pointers per-block), then reorder register-allocation with the 0xFE000000 constant.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796813805.5802162,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
- },
- {
   "function": "func_80233BA0",
   "text": "Not matched. Two clean rewrites this session: (a) u8 *p = arg0+0x18 with arg0 u8*, scored 5770; (b) same with void* args and p=(u8*)arg0+0x18 re-assigned before the common block, also 5770. Both fold p+N into $a0 offsets (e.g. sb to 0x48($a0)) instead of keeping a v0 base, and hoist the 1.0f lui/mtc1 to the top. Target keeps v0=a0+0x18 as base in both blocks, with the if-block's 0x200 store first and the 0x201 ori computed early. Structure (verified against asm): if(arg1){v0=a0+0x18; sh (u16[0xA]-1)->+4; sh (u16[0xC]-1)->+6; sh->+0x2C; sb 0->+0x30; sb 2->+0x31; sh 0x200->+0x14; sh u16[0xC]->+0x2E; if(u8[0x22]!=1) sh 0x201->+0x14; switch u8[0x22]: 1->4,2->3,else 0 into +0x30; u8[0xE]: 4->0, 8->1, else 2 into +0x31; swc1 1.0 to +8,+0xC} then common (v0=a0+0x18 again): zeroes, 0x1234, 0xFF bytes, etc., and sw a0+0x14 -> +0x34. Next step: try to force a v0 base by declaring temp p as a struct pointer at arg0+0x18 with 'volatile' on the base pointer only, or accept the old saved best (1470) and leave; the earlier agent's dummy-label draft is the only one that reached 1470-1790.",
   "by": "api-claude-haiku-5-5-20",
@@ -39112,14 +39079,6 @@
   "score_after": 1286
  },
  {
-  "function": "func_802206A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (budget nearly used). Saved best 997 (rev 4a7b2dbd9d62767f2079) is the display-list emitter with a messy brace block; the saved draft here has undeclared globals (D_8027434C, D_8024E848, D_8024E84C, D_8024E8A4 need types: s32, s32, u32, s8). Target frame 0x30. Next step: recover saved_best, declare the globals with the types above, rewrite the DL emits as plain statements in target order (D_8024E870 > 0 picks 0x12205 vs 0x2205 stored first), then compile once and read the stack offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796838309.242759,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_80233BA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (budget nearly used). Saved C is a messy do/while(0)/dummy-label draft with a 1.0f stored through a u16 cast; best measured 1790 (clean rev f553b8f012c3bf40d305 per prior notes). Next step: start from the clean Rec* view at arg0+0x18, keep v0 = arg0+0x18 as the base in both blocks (the if-block's 0x200 store first), and fix the remaining loads of arg1+0xC and the 0x14 branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -40716,15 +40675,6 @@
   "score_before": 3635,
   "score_after": 3635,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
- },
- {
-  "function": "func_802206A0",
-  "text": "Best this session: rev 2facf96802cb6d554c06 scores 357 (saved best 200 is elsewhere). Source uses explicit t = D_80273B90 pointer pattern with t[0]/t[1] stores; the declarations in the saved draft were undefined (fixed in my candidate). Remaining: target frame is 0x30 (we get 0x20); the target stores t[0]=0xB7000000 before t[1] in the first branch. Adding an unused s32 pad[4] local did not change the frame (no effect). Next step: try the saved_best 200 revision for register order, or reconstruct the 0x30 frame by moving the osVirtualToPhysical result into a local that lives across the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796842453.81189,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
  },
  {
   "function": "func_80233BA0",
@@ -45139,14 +45089,6 @@
   "created_at": 1796854069.337976,
   "score_before": 1286,
   "score_after": 1286
- },
- {
-  "function": "func_802206A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn budget nearly used). Start from the best saved revision (2facf96802cb6d554c06, score 357; saved 997 at 4a7b2dbd9d62767f2079 is a messy brace block). Current draft has undeclared globals D_8027434C, D_8024E848, D_8024E84C, D_8024E8A4 (need s32/s32/u32/s8 declarations). Target frame is 0x30 vs our 0x20; the first branch's store order and temp register assignment (lui t2 vs t1, addiu t3 vs t2) are the residual. Next step: recover the 357 revision, declare the globals, then try the store-order swap in the D_80273B90 branches and check whether an extra live temp is needed to get frame 0x30.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854075.24349,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_80233BA0",
@@ -56553,14 +56495,6 @@
   "score_after": 1286
  },
  {
-  "function": "func_802206A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Start from the saved best (rev 2facf96802cb, score 357) rather than the current machine draft: that draft has `register`-qualified temps and a malformed brace block with a misplaced temp_v0_3 assignment. Target frame is 0x30 (ours 0x20). Untested next step: write a clean sequence of gDisplayListPtr writes (word pairs at +0/+4) with explicit s32 pointer locals per packet, then fix the frame size with one extra 4-word local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797008934.4490979,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_8023499C",
   "text": "Not worked (session effort budget nearly used). Start from the saved best (rev 6ddbd1ad73f3, score 381, s32 externs), not the current m2c union draft. Target: two ldiv calls with out-array at sp+0x20 (quotient) and sp+0x24 (remainder), frame 0x28; multiply chains (0x9C4E, 0x2FB3, 0x9EF4, 0xECF); stores to D_80250904 (s16) and D_80250908 (s32). Next step: write a clean two-ldiv version with a local s32 out[2] array and compare the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -59068,14 +59002,6 @@
   "score_after": 1286
  },
  {
-  "function": "func_802206A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Start from the saved best rev 2facf96802cb6d554c06 (score 357), not the current draft (register temps, malformed brace block, undeclared D_ globals). Target frame is 0x30 vs ours 0x20. Untested next step: rewrite as a clean sequence of gDisplayListPtr appends, with the two-branch G_ opcode pair (0xB7000000 / 0x12205 vs 0x2205) first, then 0x06000000 store, then the fixed 0xFE000000 pair.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016972.5358028,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802CA0CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Start from saved best rev 98e3b6aadcbf32ce1442 (825); cleaner rewrite 7692df08fd3cb517a5a9 scores 1071. Untested next step: from the 825 draft, load constant 6 into $t0 right after addiu v0,1, and check the Blk7 struct copy from D_803270F0 against the target's word-pair lw/sw.",
   "by": "api-claude-haiku-5-5-20",
@@ -59357,14 +59283,6 @@
   "score_before": 3053,
   "score_after": 3053,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ff334c708d204b442ca056c8252600f2c732d282ced616bb975c1413be080aad"
- },
- {
-  "function": "func_802206A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used; no compile). Start from the saved best (rev 2facf96802cb6d554c06, score 357 historical) rather than the machine draft (register temps, malformed brace block, undeclared D_ globals). Target frame is 0x30 vs ours 0x20. Next step: rewrite as a clean sequence of gDisplayListPtr appends (each: temp=gDisplayListPtr; gDisplayListPtr=temp+8; store two words), with the two-branch G_ fade block as an if/else before the 0x06000000 append.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797018378.150505,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_8023499C",
@@ -61399,14 +61317,6 @@
   "created_at": 1797030229.653441,
   "score_before": 1286,
   "score_after": 1286
- },
- {
-  "function": "func_802206A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Start from the saved best (rev 2facf96802cb6d554c06, score 357 historical), not the machine draft (register temps, malformed brace block, undeclared D_ globals). Target frame 0x30 vs ours 0x20. Untested next step: rewrite as a clean sequence of gDisplayListPtr appends with the two-branch fade-blend (gFadeBlendAmount > 0) setup, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797030239.014956,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_8023499C",
@@ -63491,14 +63401,6 @@
   "score_after": 1286
  },
  {
-  "function": "func_802206A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used; no compile). Start from the saved best (rev 2facf96802cb6d554c06, historical score 200-357), not the machine draft above (malformed brace block, register temps, undeclared D_ globals). Target frame is 0x30 vs ours 0x20. Next step: rewrite as a clean sequence of gDisplayListPtr appends (each: p = gDisplayListPtr; gDisplayListPtr = p + 2 words; store two words), with the gFadeBlendAmount branch selecting the word order of the first pair, and check whether the extra 0x10 of frame comes from a local kept across the osVirtualToPhysical call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035531.308311,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_8023499C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (no compile; context budget). Start from the saved best (rev 6ddbd1ad73f3, score 381, s32 externs) or structural candidate 4070542ef483 (score 2575), not the machine draft above (union m2c_initial_frame, bogus casts). Facts: ldiv takes 3 args here (out ptr sp+0x20, num, den); target frame 0x28 with ra at 0x14 and quotient at 0x20; extra pointer locals grow the frame to 0x30, so avoid them. Next step: one s32 quotient/remainder pair at sp+0x20/sp+0x24 via a local array s32 q[2] passed as &q[0], then compile and check the frame size first.",
   "by": "api-claude-haiku-5-5-20",
@@ -63836,14 +63738,6 @@
   "created_at": 1797036858.171693,
   "score_before": 1286,
   "score_after": 1286
- },
- {
-  "function": "func_802206A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; session budget nearly used. Start from saved best rev 2facf96802cb6d554c06 (score 200), not the machine draft (malformed brace block, register temps, undeclared D_ globals). Target frame 0x30 vs ours 0x20. Next step: rewrite as a clean sequence of gDisplayListPtr appends, with the two-branch first append kept in one block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036866.7877371,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_8023499C",
@@ -68534,15 +68428,6 @@
   "score_after": 1286
  },
  {
-  "function": "func_802206A0",
-  "text": "Worked this claim. Clean rewrite (rev c41f1d948e3d5b191925, score 417): sequential gDisplayListPtr appends with p=gDisplayListPtr; gDisplayListPtr=p+2; p[0]/p[1] stores, if/else for first append, sp1C=p spilled across osVirtualToPhysical call. Structure matches (81 vs 82 insns), but frame is 0x20 vs target 0x30 (stack-offset mismatch dominates the diff; the rest is register allocation: target uses $v1 as &gDisplayListPtr, loads v0 from it). Adding unused s32 pad[4] does not change frame (IDO drops unused locals). Next step: find a USED local of ~0x10 bytes (target has ra at 0x14, spill at 0x1C, locals region 0x18-0x2C), e.g. a second spill of p across the call, then check the register pattern. Saved best 200 (rev 6e3d33b2293a60167044) is the older form with temp_v0_N names and malformed braces; start from the clean rewrite instead.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077416.265656,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
- },
- {
   "function": "func_80233BA0",
   "text": "Clean rewrite (rev 84a3520e6c3a8f2fc455, score 1790, 78% match) using `Rec *v0 = (Rec*)(arg0+0x18)` in both blocks (keeps v0 as base, as the target does; without it the compiler folds offsets into $a0 and scores 5760). Remaining diffs: (1) target reloads arg1+0xC separately for field_2C and field_2E (lhu t0 / lhu t2) while we CSE into one load; (2) 0x200 constant register (target t3, ours t2) and 0x201 precomputed early (ori t5,t3,1) in target; (3) branch-chain register use of arg1[0x22] (target keeps it in v1 and compares with at=2). Local repairs (6 variants) : best none below 1790; the 'store_value' and 'pair_const_float_field_swap' families equal 1790 and the field_8 move worsened it. Next step: try writing the two arg1+0xC reads as separate statements with an intervening store to v0->field_2C, or reorder so 0x201 is computed before the field_4 store (target: lui/ori 0x201 at position 13 before addiu t6,4).",
   "by": "api-claude-haiku-5-5-20",
@@ -73188,15 +73073,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
  },
  {
-  "function": "func_802206A0",
-  "text": "Not matched; session budget nearly used. Current rev 43a10c117f81e19bb592 scores 367 (saved best rev 2facf96802cb6d554c06 scores 200 and was not reverified). Remaining: frame is 0x20 vs target 0x30 (the target has extra stack for locals, likely a 16-byte spill or a local struct); the display-list writes are ordered differently (target writes the 0x06000000 word with separate lui t5 after the 0xB7 pair; the w1 stores go to +4 first in the target for the 0xB7 branch). Next step: from saved best 2facf96802cb6d554c06, add a 0x10-byte local (e.g. an unused s32 array) to reach frame 0x30, then reorder the first two p[0]/p[1] stores so the 0xB7 word is written to +4 before +0 in the fade branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087962.338082,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
- },
- {
   "function": "func_80233BA0",
   "text": "Not matched; session budget nearly used. Best measured revision is f553b8f012c3bf40d305 (score 1790, per prior notes); the clean rewrite 84a3520e6c3a8f2fc455 was the earlier best. My compile of 1f5bb350338e5e5487a1 with the 0x26 store changed to plain 1 gave 2225 (worse, rev 60ff35d59ec7f8924970). Remaining diffs: the target keeps arg0+0x18 as the base (v0) in both blocks, and the field_2C/field_2E loads are separate lhu from arg1+0xC; our version folds the offsets into $a0 and CSEs the load. Next step: start from f553b8f012c3bf40d305, make the first block use v0=arg0+0x18 for all field stores (no $a0-based stores), then split the lhu of arg1+0xC into two loads for field_2C and field_2E.",
   "by": "api-claude-haiku-5-5-20",
@@ -73492,14 +73368,6 @@
   "created_at": 1797088897.249161,
   "score_before": 1286,
   "score_after": 1286
- },
- {
-  "function": "func_802206A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. The served C is malformed (stray braces, a temp_v0_3 read before assignment). Start from the saved best rev 2facf96802cb6d554c06 (score 200), not the served C. Next step: the frame is 0x20 vs target 0x30, so test a 16-byte local (e.g. a spilled s32 *) that is live across the osVirtualToPhysical call, then fix the $v1 register order of the display-list writes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088900.926657,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_80233BA0",
@@ -103661,5 +103529,191 @@
   "created_at": 1797420234.848735,
   "score_before": 200,
   "score_after": 200
+ },
+ {
+  "function": "func_802206A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session; released unanalysed. Display-list setup: conditional on D_8024E870 > 0 it emits a G-command pair (0xB7000000 with 0x12205 or 0x2205), then 0x06000000 with &D_8024E7A0, 0xFE000000 with D_80274388 and a virtual-to-physical word, then stores 0x520FFF / -1 words into D_80274350 +0x24..0x2C, and globals D_8027434C, D_8024E848, D_8024E84C, D_8024E8A4, then func_80220534(D_8024E870). The candidate is m2c output with a garbled block; rewrite with a Gfx-style helper and the if/else first. Next step: compile a clean version.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796649147.506801,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802206A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on low effort setting. Saved C is a broken m2c draft (undeclared globals, a temp_v0_3 used before assignment, and a garbled brace block). Next step: rewrite from asm as a plain display-list setup: if (D_8024E870 > 0) emit 0xB7000000 pair (0x12205 or 0x2205), then 0x06000000 with &D_8024E7A0, 0xFE000000 with D_80274388 and its virtual address, then the constant stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694700.319351,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802206A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Saved draft has undeclared globals (D_8027434C, D_8024E848, D_8024E84C, D_8024E8A4) and a garbled brace block with temp_v0_3 used before assignment. Next step: declare the globals with their types, rewrite as plain display-list emits (if D_8024E870 > 0 emit 0xB7000000 with 0x12205, else with 0x2205; then 0x06000000 with &D_8024E7A0; 0xFE000000 with D_80274388 and its virtual address), then compare the stores to D_80274350.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796786890.9132538,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802206A0",
+  "text": "Display-list emitter: 5 DL words pairs via D_80273B90 (s32* DL head, +2 words each push), branch on D_8024E870>0 choosing 0x12205 vs 0x2205, then 0x06000000/&D_8024E7A0, 0xFE000000/D_80274388, 0xFE000000/osVirtualToPhysical(D_80274388) stored into sp1C[1], then global stores. Best candidate 4a7b2dbd9d62767f2079 scores 997 (1082 before swapping the 0x12205 store first). Remaining: target frame is 0x30 (mine 0x20) and needs a 16-byte extra frame that is actually used; pad locals (s32 pad[3]/pad[4]) did not change the frame. Also register order differs (target lui t0=0xFE000000 hoisted early, t2/t3 order). Next step: find a local whose use makes frame 0x30 (e.g. keep sp1C and a second spilled temp live across the jal, or declare the pointers per-block), then reorder register-allocation with the 0xFE000000 constant.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796813805.5802162,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
+ },
+ {
+  "function": "func_802206A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (budget nearly used). Saved best 997 (rev 4a7b2dbd9d62767f2079) is the display-list emitter with a messy brace block; the saved draft here has undeclared globals (D_8027434C, D_8024E848, D_8024E84C, D_8024E8A4 need types: s32, s32, u32, s8). Target frame 0x30. Next step: recover saved_best, declare the globals with the types above, rewrite the DL emits as plain statements in target order (D_8024E870 > 0 picks 0x12205 vs 0x2205 stored first), then compile once and read the stack offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838309.242759,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802206A0",
+  "text": "Best this session: rev 2facf96802cb6d554c06 scores 357 (saved best 200 is elsewhere). Source uses explicit t = D_80273B90 pointer pattern with t[0]/t[1] stores; the declarations in the saved draft were undefined (fixed in my candidate). Remaining: target frame is 0x30 (we get 0x20); the target stores t[0]=0xB7000000 before t[1] in the first branch. Adding an unused s32 pad[4] local did not change the frame (no effect). Next step: try the saved_best 200 revision for register order, or reconstruct the 0x30 frame by moving the osVirtualToPhysical result into a local that lives across the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842453.81189,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
+ },
+ {
+  "function": "func_802206A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn budget nearly used). Start from the best saved revision (2facf96802cb6d554c06, score 357; saved 997 at 4a7b2dbd9d62767f2079 is a messy brace block). Current draft has undeclared globals D_8027434C, D_8024E848, D_8024E84C, D_8024E8A4 (need s32/s32/u32/s8 declarations). Target frame is 0x30 vs our 0x20; the first branch's store order and temp register assignment (lui t2 vs t1, addiu t3 vs t2) are the residual. Next step: recover the 357 revision, declare the globals, then try the store-order swap in the D_80273B90 branches and check whether an extra live temp is needed to get frame 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854075.24349,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802206A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Start from the saved best (rev 2facf96802cb, score 357) rather than the current machine draft: that draft has `register`-qualified temps and a malformed brace block with a misplaced temp_v0_3 assignment. Target frame is 0x30 (ours 0x20). Untested next step: write a clean sequence of gDisplayListPtr writes (word pairs at +0/+4) with explicit s32 pointer locals per packet, then fix the frame size with one extra 4-word local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797008934.4490979,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802206A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Start from the saved best rev 2facf96802cb6d554c06 (score 357), not the current draft (register temps, malformed brace block, undeclared D_ globals). Target frame is 0x30 vs ours 0x20. Untested next step: rewrite as a clean sequence of gDisplayListPtr appends, with the two-branch G_ opcode pair (0xB7000000 / 0x12205 vs 0x2205) first, then 0x06000000 store, then the fixed 0xFE000000 pair.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016972.5358028,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802206A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used; no compile). Start from the saved best (rev 2facf96802cb6d554c06, score 357 historical) rather than the machine draft (register temps, malformed brace block, undeclared D_ globals). Target frame is 0x30 vs ours 0x20. Next step: rewrite as a clean sequence of gDisplayListPtr appends (each: temp=gDisplayListPtr; gDisplayListPtr=temp+8; store two words), with the two-branch G_ fade block as an if/else before the 0x06000000 append.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018378.150505,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802206A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Start from the saved best (rev 2facf96802cb6d554c06, score 357 historical), not the machine draft (register temps, malformed brace block, undeclared D_ globals). Target frame 0x30 vs ours 0x20. Untested next step: rewrite as a clean sequence of gDisplayListPtr appends with the two-branch fade-blend (gFadeBlendAmount > 0) setup, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030239.014956,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802206A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used; no compile). Start from the saved best (rev 2facf96802cb6d554c06, historical score 200-357), not the machine draft above (malformed brace block, register temps, undeclared D_ globals). Target frame is 0x30 vs ours 0x20. Next step: rewrite as a clean sequence of gDisplayListPtr appends (each: p = gDisplayListPtr; gDisplayListPtr = p + 2 words; store two words), with the gFadeBlendAmount branch selecting the word order of the first pair, and check whether the extra 0x10 of frame comes from a local kept across the osVirtualToPhysical call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035531.308311,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802206A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; session budget nearly used. Start from saved best rev 2facf96802cb6d554c06 (score 200), not the machine draft (malformed brace block, register temps, undeclared D_ globals). Target frame 0x30 vs ours 0x20. Next step: rewrite as a clean sequence of gDisplayListPtr appends, with the two-branch first append kept in one block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036866.7877371,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802206A0",
+  "text": "Worked this claim. Clean rewrite (rev c41f1d948e3d5b191925, score 417): sequential gDisplayListPtr appends with p=gDisplayListPtr; gDisplayListPtr=p+2; p[0]/p[1] stores, if/else for first append, sp1C=p spilled across osVirtualToPhysical call. Structure matches (81 vs 82 insns), but frame is 0x20 vs target 0x30 (stack-offset mismatch dominates the diff; the rest is register allocation: target uses $v1 as &gDisplayListPtr, loads v0 from it). Adding unused s32 pad[4] does not change frame (IDO drops unused locals). Next step: find a USED local of ~0x10 bytes (target has ra at 0x14, spill at 0x1C, locals region 0x18-0x2C), e.g. a second spill of p across the call, then check the register pattern. Saved best 200 (rev 6e3d33b2293a60167044) is the older form with temp_v0_N names and malformed braces; start from the clean rewrite instead.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077416.265656,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
+ },
+ {
+  "function": "func_802206A0",
+  "text": "Not matched; session budget nearly used. Current rev 43a10c117f81e19bb592 scores 367 (saved best rev 2facf96802cb6d554c06 scores 200 and was not reverified). Remaining: frame is 0x20 vs target 0x30 (the target has extra stack for locals, likely a 16-byte spill or a local struct); the display-list writes are ordered differently (target writes the 0x06000000 word with separate lui t5 after the 0xB7 pair; the w1 stores go to +4 first in the target for the 0xB7 branch). Next step: from saved best 2facf96802cb6d554c06, add a 0x10-byte local (e.g. an unused s32 array) to reach frame 0x30, then reorder the first two p[0]/p[1] stores so the 0xB7 word is written to +4 before +0 in the fade branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087962.338082,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
+ },
+ {
+  "function": "func_802206A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. The served C is malformed (stray braces, a temp_v0_3 read before assignment). Start from the saved best rev 2facf96802cb6d554c06 (score 200), not the served C. Next step: the frame is 0x20 vs target 0x30, so test a 16-byte local (e.g. a spilled s32 *) that is live across the osVirtualToPhysical call, then fix the $v1 register order of the display-list writes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088900.926657,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802206A0",
+  "text": "Tried: full rewrite with dl and sp1C locals (score 522, rev e3234b50083cd5030ea6); unused pad[4] (512, no change); try_local_repairs compare on rev 5f20cc862e0d63232d70 (512-522). Body matches up to the call. Remaining gap is the frame: target is 0x30 with ra at 0x14 and the osVirtualToPhysical result spilled at 0x1c; ours is 0x20 with spill at 0x18. Next step: store the jal result in a local, then write it into sp1C[1] after the call. Saved best rev 2facf96802cb6d554c06 (score 200) is the start if the rewrite gets worse.",
+  "by": "claude-haiku-60",
+  "created_at": 1797226433.010221,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
+ },
+ {
+  "function": "func_802206A0",
+  "text": "Stalled on frame size. Target frame is 0x30 (ra at 0x14, osVirtualToPhysical result's dl pointer spilled at 0x1C, nothing else visible in 0x18..0x2c). Clean straightforward C (dl/sp1C locals, no pad) scores 637 and gives a 0x20 frame; the saved best (rev 2facf96802cb6d554c06, score 200) has the same frame problem. Adding unused pads does not change the frame (compiler drops them). Untested idea: a live-across-call local that is larger than one word (e.g. a small local array or struct that is used after the call) is needed to push the frame to 0x30. Compile server was very slow this session (compile_and_diff took 7+ min, project_info needed retries).\nclean dl/sp1C version and padding locals\nscore 637, still 0x20 frame",
+  "by": "claude-haiku-61",
+  "created_at": 1797270757.606291,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
+ },
+ {
+  "function": "func_802206A0",
+  "text": "Not matched. Clean rewrite with dl pointer and sp1C local (sp1C = gDisplayListPtr for the osVirtualToPhysical result) scores 452 (rev 911d23caedcf), worse than saved best 200 (rev 2facf96802cb). Body is about 94% right. Remaining diffs: target frame is 0x30 (ours 0x20) and the constant loads are scheduled in a different order, so the register and order rows follow from the frame. Next step: from the saved best, test a local that is live across the jal (the 0x1c spill) plus one more 4-byte local to reach 0x30, and check the dl[0]/dl[1] constant order inside the if branch.",
+  "by": "claude-haiku-61",
+  "created_at": 1797351324.065744,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
+ },
+ {
+  "function": "func_802206A0",
+  "text": "Not matched. Saved best stays 200 (rev 2facf96802cb6d554c06). Best this session: rev 1a2b83424fbcc0113efd, score 367. Its C: `s32 *dl` pointer for the four display-list words, `sp1C` local for the osVirtualToPhysical result, and the -1 stores written as `((s32 *)&gMaterialStateCache)[9..11]`. Confirmed: the target's -1 stores use gMaterialStateCache as the base (lui/addiu %lo(gMaterialStateCache) then sw at 0x24/0x28/0x2c), so the struct is gMaterialStateCache-based, not gDisplayListPtr-based. Remaining diff: the target frame is 0x30 (addiu sp,-0x30 ... addiu sp,0x30) and mine is 0x20, and the lui/ori constant order differs. Tried and worse: separate globals (452/997 and up), and gDisplayListPtr-based +0x24 stores (657). Adding unused pads does not change the frame. Next step: find what forces the 0x30 frame. Try a local s32 array that is live across osVirtualToPhysical (its result goes to sp1C at 0x1c, so a second 4-byte slot may be needed), then fix the constant order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797379612.715446,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
+ },
+ {
+  "function": "func_802206A0",
+  "text": "Not matched. Saved best stays 200 (rev 2facf96802cb6d554c06, from earlier agent; get_candidate with revision= returned the current rev, so I could not recover it this session). My clean rewrite (rev 88ebf31a588c741349f3, scored 417) has the right body and -1 stores on gMaterialStateCache[9..11], but the frame is 0x20 vs target 0x30 (ra at 0x14($sp), sp1C at 0x1c). Also the target reuses $v1 as the gDisplayListPtr address base and loads dl from 0(v1), so the register rows follow the frame. Next step: from rev 2facf96802cb, first find what occupies 0x18..0x2c in the target (likely an extra 0x10 local). Try one extra s32 local live across osVirtualToPhysical, then fix the register rows.",
+  "by": "claude-haiku-61",
+  "created_at": 1797398230.687284,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
+ },
+ {
+  "function": "func_802206A0",
+  "text": "Not matched. Best this session: rev 0038bb9332d60fbb5647, score 417. Frame is 0x20 vs target 0x30. Both an unused volatile pad and an unused s32 local are dropped, so they do nothing. Making sp1C live (rev c426206ca06caa18977f) gives frame 0x28 and scores 587, so that is worse. try_local_repairs(stack_padding) found no applicable repairs. Register allocation also differs throughout (target uses $v1 as the gDisplayListPtr base). Saved historical best 200 is from an earlier agent and not recovered. Next step: reproduce the 0x30 frame with a live local that is spilled at 0x1c($sp) (target stores $v0 there and reloads into $a3), then fix registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797422044.493151,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d258026e9fdc1896529abbbd4ef51b40e30dd46446695fec19dc1e113e53b6c"
  }
 ]
