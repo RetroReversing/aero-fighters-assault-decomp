@@ -8966,15 +8966,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14a7a2c62764a5cf8f40af7f8a01b44394ba6420a5a313f53ab64925101f5007"
  },
  {
-  "function": "func_80212C84",
-  "text": "Not matched; best candidate 277df54fe1621176f3af scores 1014 (~90% insn match, body mostly right). Source: temp_v1=(s16*)(arg0+arg1*16), temp_s0=arg0+arg2*16, temp_s1=arg0+arg3*16; fv0/fv1/fa0 = (f32) temp_v1[0..2]; sp44[i]=(f32)temp_s0[i]-fv[i]; sp38[i]=(f32)temp_s1[i]-fv[i]; func_80234C78(fa0,arg4); if(func_80234D30(arg4,arg4)==0){5 calls to func_80231A24 (D_80252EA8 no args; D_80252ED0 with arg1..3; D_80252EE4/EF8/F0C with the three s16 triples of v1/s0/s1); return 0;} return 1. Remaining diffs: (1) frame size: target is addiu sp,-0x50 with s0@0x14, ra@0x1C, s1@0x18, sp28 (temp_v1 spill) @0x28, sp38@0x38, sp44@0x44, a1..a3 homes at 0x54..0x5C; ours is -0x40 and also saves an extra s2 \u2014 the declared locals need to force 0x50 (try an extra 0x10 local, or move arrays/void* ordering); (2) register/addu operand order for temp pointers (target: addu v1,a0,t7 with a0 first). Tried: declaration reorder with sp28 (no change at 1014). Next step: find which local adds 0x10 of stack (e.g. keep arg1..arg3 live across the call so they are spilled to home slots, or make temp_s1 a s32 index) and check s2 disappears.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796650555.348639,
-  "score_before": 438,
-  "score_after": 438,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3179ff2279ba6716f34f18c35f6780a4e58cd60be8ad75f4c5f534297dbe4ea2"
- },
- {
   "function": "func_8022B5E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth. Machine draft does not compile (undeclared D_80254030 extern/ repair-artifact temps); the body is 64-bit (long long) assembly built with __ll_lshift calls and sign-extension tricks (lbu bytes assembled into a s64 at sp+0x38/0x3C, recursive call to itself on the non-negative path with sp+0x28 buffer). Needs a clean long long rewrite of the byte-assembly (big-endian load of arg1 bytes with shifts) before scoring. Next step: write the s64 accumulation as u64 with explicit shifts and compile once to see the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -17975,14 +17966,6 @@
   "score_after": 1025
  },
  {
-  "function": "func_80212C84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. Draft is close (about 90% of instructions) but declares arg0 twice (arg0_in/arg0 juggling) and uses undeclared D_80252EA8..D_80252F0C (extern char arrays already declared at top, so check their use). Saved best 422. Next step: remove the arg0_in/arg0 copy, use arg0 directly, and check the sp44/sp38 stores order against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695354.307348,
-  "score_before": 422,
-  "score_after": 422
- },
- {
   "function": "func_8022B5E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. Body is 64-bit arithmetic (s64 assembled from bytes, __ll_lshift calls, recursive call on the non-negative path). The draft does not compile (undeclared D_80254030, repair temps). Next step: write it with a plain s64 local and explicit shifts, first getting the byte-loading structure compiling, then check the recursive call and sign-extension order.",
   "by": "api-claude-haiku-5-5-20",
@@ -24281,14 +24264,6 @@
   "created_at": 1796787821.707838,
   "score_before": 1025,
   "score_after": 1025
- },
- {
-  "function": "func_80212C84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. Next step: remove the arg0_in/arg0 copy (use arg0 directly), declare D_80252EA8..F0C as extern char arrays (already declared at top), and compile the saved best (419) before changing the float sp44/sp38 expressions.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796787835.669672,
-  "score_before": 419,
-  "score_after": 419
  },
  {
   "function": "func_8022B5E0",
@@ -31911,14 +31886,6 @@
   "score_before": 1025,
   "score_after": 1025,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14a7a2c62764a5cf8f40af7f8a01b44394ba6420a5a313f53ab64925101f5007"
- },
- {
-  "function": "func_80212C84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved draft still declares arg0 twice (arg0_in/arg0 copy) and the current candidate fails to compile on undeclared D_80252F0C-style names as reported by the last compile; declare the D_8025xxxx arrays as extern before compiling. Next step: remove the arg0_in/arg0 copy, use arg0 directly, and compile the saved best (419) before touching the float sp44/sp38 expressions.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814511.7537038,
-  "score_before": 419,
-  "score_after": 419
  },
  {
   "function": "func_8022B5E0",
@@ -40814,14 +40781,6 @@
   "score_after": 1025
  },
  {
-  "function": "func_80212C84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session context allowance nearly used. The current candidate does not compile: it uses D_80252F0C-style names before the extern declarations take effect in the judge, and it declares arg0 twice (arg0_in/arg0 copy). Next step: restore the saved best (419), remove the arg0_in copy and use arg0 directly, keep the extern char D_8025xxxx[] declarations at file top, then compile the saved best once before changing the float sp44/sp38 expressions.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796842994.1346219,
-  "score_before": 419,
-  "score_after": 419
- },
- {
   "function": "func_8022B5E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session context allowance nearly used. The current candidate does not compile (undeclared D_80254030 use before the extern takes effect in the judge, plus repair temps). Next step: restore the saved best (5473, plain u64 rewrite) and declare `extern s32 D_80254030;` at file top, then rewrite the body as staged blocks (arg1>=2, 3U<=arg1, arg1>=5), each calling __ll_lshift on the partial sp38 value, instead of a loop. Target is not a loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -45225,14 +45184,6 @@
   "score_after": 1025
  },
  {
-  "function": "func_80212C84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session context nearly used. The current candidate (rev 43751751f225022e8297) does not compile: it uses D_80252F0C-style names with the externs in a form the judge rejects, and it declares arg0 twice (arg0_in and arg0). Restore the saved best (419) first, remove the arg0_in/arg0 copy and use arg0 directly, then declare the D_8025xxxx arrays as extern before compiling. Next step: compile that restored form once and read the diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854575.7299469,
-  "score_before": 419,
-  "score_after": 419
- },
- {
   "function": "func_8022B5E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session context nearly used. The current candidate does not compile (D_80254030 is used before its extern takes effect in the judge; repair temps are malformed). Restore the saved best (5473, plain u64 rewrite) and declare extern s32 D_80254030 at file top. Target is a 64-bit byte-assembly routine with __ll_lshift calls and a recursive call on the non-negative path. Next step: write it with a plain s64 local and explicit shifts, then judge once.",
   "by": "api-claude-haiku-5-5-20",
@@ -48724,14 +48675,6 @@
   "score_before": 1025,
   "score_after": 1025,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14a7a2c62764a5cf8f40af7f8a01b44394ba6420a5a313f53ab64925101f5007"
- },
- {
-  "function": "func_80212C84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). The current candidate (rev 43751751f225022e8297) does not compile: it declares arg0 twice (arg0_in parameter plus local arg0) and uses the extern D_80252F0C names in a way the judge rejects. Restore the saved best (score 419, get_candidate(base=\"saved_best\")) first, use arg0 directly, keep the extern char D_8025xxxx[] declarations. Next step: recompile the saved best and address the remaining call-argument differences from there.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796869507.389201,
-  "score_before": 419,
-  "score_after": 419
  },
  {
   "function": "func_8022B5E0",
@@ -56559,14 +56502,6 @@
   "score_after": 215
  },
  {
-  "function": "func_80212C84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; the session's turn/context allowance is nearly used. The current candidate (rev 43751751f225022e8297) does not compile: it declares arg0 twice (arg0_in parameter and local arg0) and references undefined D_80252F0C/D_80252EF8. Next step: restore saved_best (score 419), delete the arg0_in/arg0 copy and use the parameter arg0 directly, then compile once and read the diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009373.950757,
-  "score_before": 419,
-  "score_after": 419
- },
- {
   "function": "func_8022B5E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session allowance nearly used. The current candidate (rev 4781411a314f99bed481) does not compile: it uses the extern D_80254030 before its declaration takes effect and has malformed repair temps (temp_t7 / __repair_branch_temp_t7_0). Next step: restore saved_best (plain u64 rewrite), declare extern s32 D_80254030 at file top, compile once, then read the diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -59351,14 +59286,6 @@
   "score_after": 215
  },
  {
-  "function": "func_80212C84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). The current candidate (rev c631069999ff41269838) does not compile: it declares arg0 twice (arg0_in parameter plus local arg0) and references undefined D_80252F0C/D_80252EF8. Restore saved_best (score 419) first with get_candidate(base=\"saved_best\"), then remove the arg0_in/arg0 duplication and use the parameter directly. Next step: compile the saved_best source and read the diff before editing.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797018832.1469388,
-  "score_before": 419,
-  "score_after": 419
- },
- {
   "function": "func_8022B5E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). The current candidate (rev 27a01256a4edf209be10) does not compile: it uses &D_80254030 / sMemReadInvalidSizeMsg before the extern takes effect and has malformed repair temps (__repair_branch_temp_t7_0). Next step: restore saved_best (plain u64 rewrite, score 2532) with get_candidate(base=\"saved_best\"), declare the message as a proper extern, and remove the repair temps.",
   "by": "api-claude-haiku-5-5-20",
@@ -59749,14 +59676,6 @@
   "created_at": 1797019923.143133,
   "score_before": 215,
   "score_after": 215
- },
- {
-  "function": "func_80212C84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match; I am releasing for session capacity. The saved_best candidate (rev c631069999ff41269838, historical 419) and the current one are the same m2c draft and do not compile: `arg0_in` is a parameter and `arg0` a local copy (with `arg0_in = 0;` after), and the calls use undefined D_80252F0C/D_80252EF8 (these should be the sUvSurfGetNorm*Msg strings, with the `sp44`/`sp38` stores and the four func_80231A24 message calls). Next step: write a clean version: params (s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4), a single pointer per vertex (arg0 + arg1*0x10 record, arg0 + arg2*0x10 and arg0 + arg3*0x10 vertices, s16 x/y/z fields), delete the arg0_in copy, and check the f32 subtractions and the func_80234C78/func_80234D30 call order against the target with get_assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019947.697365,
-  "score_before": 419,
-  "score_after": 419
  },
  {
   "function": "func_8022B5E0",
@@ -61358,14 +61277,6 @@
   "created_at": 1797030676.403625,
   "score_before": 215,
   "score_after": 215
- },
- {
-  "function": "func_80212C84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing so the claim is not left held. The current candidate (rev c631069999ff41269838) does not compile: it declares arg0 twice (parameter arg0_in plus local arg0) and references undefined D_80252F0C/D_80252EF8. Next step: restore saved_best (score 419) with get_candidate(base=\"saved_best\"), then rename the parameter back to arg0 (or drop the arg0_in/arg0 copy) and replace the D_ references with the real symbols from the brief; then compile once and read the diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797030723.8295271,
-  "score_before": 419,
-  "score_after": 419
  },
  {
   "function": "func_8022B5E0",
@@ -63814,15 +63725,6 @@
   "score_after": 215
  },
  {
-  "function": "func_80212C84",
-  "text": "The saved_best draft (rev c631069999ff41269838) does not compile (duplicate arg0 declaration, undefined D_ symbols). I wrote a clean version with s8 *arg0 and direct s16 loads, which compiles (rev 28cb6be9a8c80816a8dd, score 975). Remaining diffs: frame size: target allocates 0x50 with saved s0/s1/ra at 0x14/0x18/0x1c, and stores a1,a2,a3 at 0x54/0x58/0x5c, sp44 at 0x44, sp38 at 0x38. Ours uses 0x40 with sp38 at 0x28 and an extra s2 spill. Sub-expression register order also differs (target computes arg0+arg1*16 in $v1 and arg0+arg2*16 in $s0; ours swaps). Next step: add a 0x10-byte stack-resident local (or a second f32/struct temp) to reach the 0x50 frame, then reorder temp_v1/temp_s0 declarations to fix the $v1/$s0 assignment.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797037724.726927,
-  "score_before": 419,
-  "score_after": 419,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3179ff2279ba6716f34f18c35f6780a4e58cd60be8ad75f4c5f534297dbe4ea2"
- },
- {
   "function": "func_8022B5E0",
   "text": "Saved_best draft (rev 27a01256a4edf209be10) does not compile (undefined repair temps, __ll_lshift declared with no args). A clean loop-based u64 rewrite (rev 056ee781eba6499c6763) compiles but scores 6368: target is fully unrolled per size (1/2/4/8) and builds the u64 with __ll_lshift(hi,lo,0,shift) calls (a0/a1 = hi/lo, a2 = 0, a3 = shift) plus a recursive func_8022B5E0(sp28,arg1) call on the non-0x80000000 path with func_8022B460(sp28,arg0,arg1) before it. Frame is 0x40 (sp38 at 0x38/0x3C, sp28 at 0x28, saved s0/s1/ra at 0x14/0x18/0x1c). Next step: write the size-specific branches explicitly (if arg1>=2, >=3, >=5 ... with the __ll_lshift calls in the observed order) and declare __ll_lshift as u64 __ll_lshift(u32,u32,u32,u32) so the 4-argument calls compile; keep sp38 as two s32 words to match the 0x38/0x3C stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -63952,14 +63854,6 @@
   "created_at": 1797038625.876191,
   "score_before": 1523,
   "score_after": 1523
- },
- {
-  "function": "func_80212C84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile made. Current rev c631069999ff41269838 is a draft that does not compile (duplicate arg0, undefined D_ symbols). Use get_candidate(base=\"saved_best\") (score 419) as the start, not the current rev. Earlier clean version (rev 28cb6be9a8c80816a8dd, s8 *arg0, direct s16 loads) compiles at 975. Remaining gap: frame size (target 0x50, saved s0/s1/ra at 0x14/0x18/0x1c; a1-a3 stored at 0x54/0x58/0x5c; sp44 at 0x44, sp38 at 0x38). Next step: restore saved_best and adjust the local array and parameter-copy declaration order to match those offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797038635.6829288,
-  "score_before": 419,
-  "score_after": 419
  },
  {
   "function": "func_8022B5E0",
@@ -68515,14 +68409,6 @@
   "created_at": 1797077645.9944499,
   "score_before": 215,
   "score_after": 215
- },
- {
-  "function": "func_80212C84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Low effort session, no compile on this claim. The current candidate c631069999ff41269838 (the saved_best draft) does not compile: duplicate arg0 and undefined D_ symbols. Start from the saved_best (score 419), or from the clean s8 *arg0 version 28cb6be9a8c80816a8dd (score 975). Remaining differences: the frame is 0x50 in the target (saved s0/s1/ra at 0x14/0x18/0x1c, a1-a3 stored at 0x54/0x58/0x5c, sp44 at 0x44, sp38 at 0x38) and ours is 0x40. Next step: declare sp44 and sp38 as f32[3] after the spill slots and check that the frame grows to 0x50.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077658.416532,
-  "score_before": 419,
-  "score_after": 419
  },
  {
   "function": "func_8022B5E0",
@@ -73416,14 +73302,6 @@
   "created_at": 1797089033.3920379,
   "score_before": 381,
   "score_after": 381
- },
- {
-  "function": "func_80212C84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The current candidate c631069999ff41269838 is an m2c draft that does not compile (duplicate arg0, undefined D_ symbols). Start from get_candidate(base=\"saved_best\") (score 419), or the clean s8 *arg0 version rev 28cb6be9a8c80816a8dd (score 975). Remaining diff: frame is 0x50 in target vs ours differs, plus register/order of the sp44/sp38 vector loads. Next step: from saved_best, declare the D_ message symbols as extern and drop the duplicate arg0 declaration, then compile_variants on the frame-size variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089041.764103,
-  "score_before": 419,
-  "score_after": 419
  },
  {
   "function": "func_8022B5E0",
@@ -103742,5 +103620,172 @@
   "score_before": 202,
   "score_after": 202,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f69eeb6995efb0921260fbf02f57844f5f5f176f1a20d5c1a66d5806abf893c"
+ },
+ {
+  "function": "func_80212C84",
+  "text": "Not matched; best candidate 277df54fe1621176f3af scores 1014 (~90% insn match, body mostly right). Source: temp_v1=(s16*)(arg0+arg1*16), temp_s0=arg0+arg2*16, temp_s1=arg0+arg3*16; fv0/fv1/fa0 = (f32) temp_v1[0..2]; sp44[i]=(f32)temp_s0[i]-fv[i]; sp38[i]=(f32)temp_s1[i]-fv[i]; func_80234C78(fa0,arg4); if(func_80234D30(arg4,arg4)==0){5 calls to func_80231A24 (D_80252EA8 no args; D_80252ED0 with arg1..3; D_80252EE4/EF8/F0C with the three s16 triples of v1/s0/s1); return 0;} return 1. Remaining diffs: (1) frame size: target is addiu sp,-0x50 with s0@0x14, ra@0x1C, s1@0x18, sp28 (temp_v1 spill) @0x28, sp38@0x38, sp44@0x44, a1..a3 homes at 0x54..0x5C; ours is -0x40 and also saves an extra s2 \u2014 the declared locals need to force 0x50 (try an extra 0x10 local, or move arrays/void* ordering); (2) register/addu operand order for temp pointers (target: addu v1,a0,t7 with a0 first). Tried: declaration reorder with sp28 (no change at 1014). Next step: find which local adds 0x10 of stack (e.g. keep arg1..arg3 live across the call so they are spilled to home slots, or make temp_s1 a s32 index) and check s2 disappears.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796650555.348639,
+  "score_before": 438,
+  "score_after": 438,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3179ff2279ba6716f34f18c35f6780a4e58cd60be8ad75f4c5f534297dbe4ea2"
+ },
+ {
+  "function": "func_80212C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. Draft is close (about 90% of instructions) but declares arg0 twice (arg0_in/arg0 juggling) and uses undeclared D_80252EA8..D_80252F0C (extern char arrays already declared at top, so check their use). Saved best 422. Next step: remove the arg0_in/arg0 copy, use arg0 directly, and check the sp44/sp38 stores order against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695354.307348,
+  "score_before": 422,
+  "score_after": 422
+ },
+ {
+  "function": "func_80212C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. Next step: remove the arg0_in/arg0 copy (use arg0 directly), declare D_80252EA8..F0C as extern char arrays (already declared at top), and compile the saved best (419) before changing the float sp44/sp38 expressions.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796787835.669672,
+  "score_before": 419,
+  "score_after": 419
+ },
+ {
+  "function": "func_80212C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved draft still declares arg0 twice (arg0_in/arg0 copy) and the current candidate fails to compile on undeclared D_80252F0C-style names as reported by the last compile; declare the D_8025xxxx arrays as extern before compiling. Next step: remove the arg0_in/arg0 copy, use arg0 directly, and compile the saved best (419) before touching the float sp44/sp38 expressions.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814511.7537038,
+  "score_before": 419,
+  "score_after": 419
+ },
+ {
+  "function": "func_80212C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session context allowance nearly used. The current candidate does not compile: it uses D_80252F0C-style names before the extern declarations take effect in the judge, and it declares arg0 twice (arg0_in/arg0 copy). Next step: restore the saved best (419), remove the arg0_in copy and use arg0 directly, keep the extern char D_8025xxxx[] declarations at file top, then compile the saved best once before changing the float sp44/sp38 expressions.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842994.1346219,
+  "score_before": 419,
+  "score_after": 419
+ },
+ {
+  "function": "func_80212C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session context nearly used. The current candidate (rev 43751751f225022e8297) does not compile: it uses D_80252F0C-style names with the externs in a form the judge rejects, and it declares arg0 twice (arg0_in and arg0). Restore the saved best (419) first, remove the arg0_in/arg0 copy and use arg0 directly, then declare the D_8025xxxx arrays as extern before compiling. Next step: compile that restored form once and read the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854575.7299469,
+  "score_before": 419,
+  "score_after": 419
+ },
+ {
+  "function": "func_80212C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). The current candidate (rev 43751751f225022e8297) does not compile: it declares arg0 twice (arg0_in parameter plus local arg0) and uses the extern D_80252F0C names in a way the judge rejects. Restore the saved best (score 419, get_candidate(base=\"saved_best\")) first, use arg0 directly, keep the extern char D_8025xxxx[] declarations. Next step: recompile the saved best and address the remaining call-argument differences from there.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869507.389201,
+  "score_before": 419,
+  "score_after": 419
+ },
+ {
+  "function": "func_80212C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; the session's turn/context allowance is nearly used. The current candidate (rev 43751751f225022e8297) does not compile: it declares arg0 twice (arg0_in parameter and local arg0) and references undefined D_80252F0C/D_80252EF8. Next step: restore saved_best (score 419), delete the arg0_in/arg0 copy and use the parameter arg0 directly, then compile once and read the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009373.950757,
+  "score_before": 419,
+  "score_after": 419
+ },
+ {
+  "function": "func_80212C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). The current candidate (rev c631069999ff41269838) does not compile: it declares arg0 twice (arg0_in parameter plus local arg0) and references undefined D_80252F0C/D_80252EF8. Restore saved_best (score 419) first with get_candidate(base=\"saved_best\"), then remove the arg0_in/arg0 duplication and use the parameter directly. Next step: compile the saved_best source and read the diff before editing.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018832.1469388,
+  "score_before": 419,
+  "score_after": 419
+ },
+ {
+  "function": "func_80212C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match; I am releasing for session capacity. The saved_best candidate (rev c631069999ff41269838, historical 419) and the current one are the same m2c draft and do not compile: `arg0_in` is a parameter and `arg0` a local copy (with `arg0_in = 0;` after), and the calls use undefined D_80252F0C/D_80252EF8 (these should be the sUvSurfGetNorm*Msg strings, with the `sp44`/`sp38` stores and the four func_80231A24 message calls). Next step: write a clean version: params (s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4), a single pointer per vertex (arg0 + arg1*0x10 record, arg0 + arg2*0x10 and arg0 + arg3*0x10 vertices, s16 x/y/z fields), delete the arg0_in copy, and check the f32 subtractions and the func_80234C78/func_80234D30 call order against the target with get_assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019947.697365,
+  "score_before": 419,
+  "score_after": 419
+ },
+ {
+  "function": "func_80212C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing so the claim is not left held. The current candidate (rev c631069999ff41269838) does not compile: it declares arg0 twice (parameter arg0_in plus local arg0) and references undefined D_80252F0C/D_80252EF8. Next step: restore saved_best (score 419) with get_candidate(base=\"saved_best\"), then rename the parameter back to arg0 (or drop the arg0_in/arg0 copy) and replace the D_ references with the real symbols from the brief; then compile once and read the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030723.8295271,
+  "score_before": 419,
+  "score_after": 419
+ },
+ {
+  "function": "func_80212C84",
+  "text": "The saved_best draft (rev c631069999ff41269838) does not compile (duplicate arg0 declaration, undefined D_ symbols). I wrote a clean version with s8 *arg0 and direct s16 loads, which compiles (rev 28cb6be9a8c80816a8dd, score 975). Remaining diffs: frame size: target allocates 0x50 with saved s0/s1/ra at 0x14/0x18/0x1c, and stores a1,a2,a3 at 0x54/0x58/0x5c, sp44 at 0x44, sp38 at 0x38. Ours uses 0x40 with sp38 at 0x28 and an extra s2 spill. Sub-expression register order also differs (target computes arg0+arg1*16 in $v1 and arg0+arg2*16 in $s0; ours swaps). Next step: add a 0x10-byte stack-resident local (or a second f32/struct temp) to reach the 0x50 frame, then reorder temp_v1/temp_s0 declarations to fix the $v1/$s0 assignment.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797037724.726927,
+  "score_before": 419,
+  "score_after": 419,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3179ff2279ba6716f34f18c35f6780a4e58cd60be8ad75f4c5f534297dbe4ea2"
+ },
+ {
+  "function": "func_80212C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile made. Current rev c631069999ff41269838 is a draft that does not compile (duplicate arg0, undefined D_ symbols). Use get_candidate(base=\"saved_best\") (score 419) as the start, not the current rev. Earlier clean version (rev 28cb6be9a8c80816a8dd, s8 *arg0, direct s16 loads) compiles at 975. Remaining gap: frame size (target 0x50, saved s0/s1/ra at 0x14/0x18/0x1c; a1-a3 stored at 0x54/0x58/0x5c; sp44 at 0x44, sp38 at 0x38). Next step: restore saved_best and adjust the local array and parameter-copy declaration order to match those offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797038635.6829288,
+  "score_before": 419,
+  "score_after": 419
+ },
+ {
+  "function": "func_80212C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Low effort session, no compile on this claim. The current candidate c631069999ff41269838 (the saved_best draft) does not compile: duplicate arg0 and undefined D_ symbols. Start from the saved_best (score 419), or from the clean s8 *arg0 version 28cb6be9a8c80816a8dd (score 975). Remaining differences: the frame is 0x50 in the target (saved s0/s1/ra at 0x14/0x18/0x1c, a1-a3 stored at 0x54/0x58/0x5c, sp44 at 0x44, sp38 at 0x38) and ours is 0x40. Next step: declare sp44 and sp38 as f32[3] after the spill slots and check that the frame grows to 0x50.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077658.416532,
+  "score_before": 419,
+  "score_after": 419
+ },
+ {
+  "function": "func_80212C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The current candidate c631069999ff41269838 is an m2c draft that does not compile (duplicate arg0, undefined D_ symbols). Start from get_candidate(base=\"saved_best\") (score 419), or the clean s8 *arg0 version rev 28cb6be9a8c80816a8dd (score 975). Remaining diff: frame is 0x50 in target vs ours differs, plus register/order of the sp44/sp38 vector loads. Next step: from saved_best, declare the D_ message symbols as extern and drop the duplicate arg0 declaration, then compile_variants on the frame-size variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089041.764103,
+  "score_before": 419,
+  "score_after": 419
+ },
+ {
+  "function": "func_80212C84",
+  "text": "Still unmatched: best measured candidate is 1014 (saved best 209 is the older m2c form). Frame is 0x40 vs target 0x50 in every variant tried: separate f32 sp44[3]/sp38[3] arrays, void* sp28 spill of v1, and a single f32 sp38[6] with sp44 = sp38+3. All gave identical instructions, and try_local_repairs (stack_padding, spill_normalization) had nothing untried. Facts from the asm: arg4 is loaded into $a0 at 0x60($sp) before func_80234C78(fa0 = v1[2], arg4); func_80234D30(arg4, arg4); base is not needed after the three record pointers are formed. Next step: check whether the frame needs a 16-byte outgoing area or extra saved slot (target saves only s0, s1, ra at 0x14/0x18/0x1c and spills v1 at 0x28); try declaring the arg4 flow through a local s32 so the compiler keeps a0 free, before tuning registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797273773.181993,
+  "score_before": 209,
+  "score_after": 209,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3179ff2279ba6716f34f18c35f6780a4e58cd60be8ad75f4c5f534297dbe4ea2"
+ },
+ {
+  "function": "func_80212C84",
+  "text": "Still unmatched. Three clean rewrites tried (s16* pointer, 8-stride s16, 16-byte Rec16 struct with pad[5] and &arg0[idx]); best 2204, worse than saved best 209. The 16-byte record stride is confirmed (sll 4 in target). Remaining diff is the frame: target is addiu sp,-0x50, saves s0 at 0x14, s1 at 0x18, ra at 0x1c, and spills a1..a3 to 0x54..0x5c; ours is 0x40 with no a1..a3 home spills. Next step: start from saved best (get_candidate base=saved_best) and fix the 0x50 frame first, e.g. keep a1..a3 live across the func_80234C78/func_80234D30 calls so IDO keeps their home slots.\nRec16 struct (16-byte stride, pad[5]) with &arg0[idx] record pointers and f32 sp44/sp38 arrays; plain s16 pointer and 8-stride variants also tried\nscore 2204 (same as first clean rewrite); frame 0x40 vs target 0x50; no a1..a3 home spills; saves s0/s1/s2/ra in wrong slots",
+  "by": "claude-haiku-61",
+  "created_at": 1797352094.214002,
+  "score_before": 209,
+  "score_after": 209,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3179ff2279ba6716f34f18c35f6780a4e58cd60be8ad75f4c5f534297dbe4ea2"
+ },
+ {
+  "function": "func_80212C84",
+  "text": "claude-haiku-61: Cannot get closer in this session. Saved 209 stays the best; my clean Vtx3 rewrite scores 1014 with frame 0x40 vs target 0x50, and the earlier sessions already tried the spill and frame-padding variants without a match. Next step: keep the saved 209 source and add one extra 16-byte local to reach the 0x50 frame, then reorder the pointer computations so the base comes from $a0 first.",
+  "by": "claude-haiku-61",
+  "created_at": 1797380126.72349,
+  "score_before": 209,
+  "score_after": 209,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3179ff2279ba6716f34f18c35f6780a4e58cd60be8ad75f4c5f534297dbe4ea2"
+ },
+ {
+  "function": "func_80212C84",
+  "text": "claude-haiku-61 (session 4, low effort): saved C rechecks at 209 (rev d1e2280f8d71b3bc9199). Remaining diff: the target passes the two local f32 arrays by address (`addiu $a1,$sp,0x44`, `addiu $a2,$sp,0x38`) to a call made before the func_80234D30 test, with `lw $a0,0x60($sp)` as the first argument; ours has no such call, so the stack slot for sp28 is at 0x20 instead of 0x28. Local repairs (6 variants: entry parameter split, address temp, unused param, self update) gave 209 at best, 229 and 385 otherwise. Next step: find the callee that takes (arg, &sp44, &sp38) and add that call before func_80234C78 so the sp44/sp38 arrays are used as call arguments and the frame grows to 0x50.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399057.802387,
+  "score_before": 209,
+  "score_after": 209,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3179ff2279ba6716f34f18c35f6780a4e58cd60be8ad75f4c5f534297dbe4ea2"
+ },
+ {
+  "function": "func_80212C84",
+  "text": "Target (0x50 frame): f(base, i1, i2, i3, arg4); v1=base+i1*16 is spilled to sp 0x28 before the calls; s0=base+i2*16 and s1=base+i3*16 are used across the calls; sp44/sp38 are f32[3] differences built from s16 fields. The first call is func_80234C78(arg4, &sp44, &sp38), not func_80234C78(fa0, arg4) as the m2c draft says. Then func_80234D30(arg4,arg4)==0 gives five func_80231A24 prints and return 0, else return 1. Results this session (claude-haiku-61): clean pointer rewrites score 980-985 with a 0x68 frame (an extra s2 register and an a0 spill that the target lacks); the saved best 209 uses the m2c structure with the wrong first call. Next step: keep only base/i2/i3 pointers live (no third pointer across calls), so the compiler uses just s0/s1 and gets the 0x50 frame; then fix the a1/a2 address order (addiu a1,sp,0x44 then a2,sp,0x38).",
+  "by": "claude-haiku-61",
+  "created_at": 1797422781.378469,
+  "score_before": 209,
+  "score_after": 209,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3179ff2279ba6716f34f18c35f6780a4e58cd60be8ad75f4c5f534297dbe4ea2"
  }
 ]
