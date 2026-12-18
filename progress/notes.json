@@ -6082,14 +6082,6 @@
   "score_after": 1020
  },
  {
-  "function": "func_80238AA0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1011 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 1330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474008.5702121,
-  "score_before": 1330,
-  "score_after": 1011
- },
- {
   "function": "func_8022ECB8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2380 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2871 under its own settings (the saved C: 1362); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6668,15 +6660,6 @@
   "created_at": 1796611330.882032,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_80238AA0",
-  "text": "Best 1330 on revision ae4bf9c36e68332e6a28 (s8/s32 locals, arg1 s32, volatile char sp20). Target facts: frame 0x28; `sh $t6,0x18($sp)` (s16 7); sb at 0x20=0xFF, 0x21=0x51, 0x23=(arg1&0xFF0000)>>16, 0x24=(arg1&0xFF00)>>8, 0x25=arg1; arg1 is s32 in $a1 (no sign extension, uses lui/and). Hint: 0x22 unused and 0x18..0x25 look like one struct/array (alEvent-like), not separate locals. Tried: all locals volatile (2151, frame wrong, extra spills), s32 arg1 with u8 locals (1412, frame 0x20), the given C (1330). Next step: model as a struct { s16 f18; u8 pad[6]; u8 b20; u8 b21; u8 pad2; u8 b23; u8 b24; u8 b25; } local, or u8 buf[0x28-0x18] with indexed stores, so the frame is 0x28 and no dead-store elimination happens.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796611429.4633129,
-  "score_before": 1412,
-  "score_after": 1330,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
  },
  {
   "function": "func_802080BC",
@@ -16426,15 +16409,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7edf14aaaf7af8fb68e33ff9e0f5a6f2d8d3b06391b96ca56b017a0b7c57d1d5"
  },
  {
-  "function": "func_80238AA0",
-  "text": "Not matched. Best revision a6fdc485923a27bc6f55 scores 450 (was 1245 with the m2c draft): `typedef struct { s16 type; u8 pad[6]; u8 b1; u8 b0; u8 pad2; u8 b3; u8 b4; u8 b5; } Evt;` (offsets type 0x18, bytes 0x20,0x21,0x23,0x24,0x25 match the target). Locals: `Evt e; e.b5 = arg1;` first, then type=7, b0=0xFF, b1=0x51, b3=(arg1&0xFF0000)>>16, b4=(arg1&0xFF00)>>8; call alEvtqPostEvent(arg0+0x48,&e,0) with `void func_80238AA0(s32 arg0, s32 arg1)`. Frame 0x28 and sh at 0x18 match. Remaining: ours spills arg0 (sw $a0,0x28) which the target does not; target has `sw $ra` at 0x14 where ours matches but the extra a0 store shifts the rest; andi temp is t1 vs target t2; a few sb ordering differences. Tried: a0 as u32 (worse), arg1 as u8 (worse), a p=arg0+0x48 temp (459), call-first ordering (1715), casts on arg (worse). Next step: find why IDO spills a0 \u2014 try a version where arg0 is unused until the call (e.g. pass arg0 via a struct field or compute from a second parameter), or check whether target's arg1 is needed as s8 for the b-stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796688039.355006,
-  "score_before": 1330,
-  "score_after": 450,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
- },
- {
   "function": "func_802080BC",
   "text": "Not matched. Best saved remains 545 (machine draft). My rewrite (revision c4fddbb72a55020593de) scores 680: flattened expression `if (arg5 < (arg2-a0->0x30)*a1->0x30 + (arg3-a0->0x34)*a1->0x34 + a1->0x38*(arg4-a0->0x38)) return 0; return 1;`. Target loads arg5 from the stack (lwc1 0x10($sp)) late and a1->0x30 is loaded into $f4 before sub.s $f0 = f12 - a0->0x30; the term order (a0->0x34 fetched before a1->0x30) differs. Next step: write the three products as separate locals in the order the target uses (f0 = arg2 - a0->0x30 first, then the a1->0x30 product, then f2 = arg4-... ) and check the cross-term order with compile_patch; the stored arg5 needs a spill reload at 0x10($sp).",
   "by": "api-claude-haiku-5-5-20",
@@ -23147,15 +23121,6 @@
   "created_at": 1796779214.471788,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "func_80238AA0",
-  "text": "Not matched; saved best 450 kept. This session tried: store order variants (type/b0/b1/b3/b4/b5 first or last) 460-469; arithmetic hoisted to a s32 temp t (469, frame 0x30); void *arg0 signature (450, unchanged); try_local_repairs families (none better). Persistent diffs: target copies arg1 into a temp (move $t4,$a1) and does the b5 store last; ours stores sb $a1 directly; ours also spills arg0 to the caller home slot (sw $a0,0x28) which the target never does. Target frame 0x28 with ra at 0x14 and struct at 0x18 (type) .. 0x25. Next step: find a source shape where arg0 is not spilled (maybe arg0 used only once via addiu before the call) and arg1 is copied into a separate u8 temp before stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796779329.850424,
-  "score_before": 450,
-  "score_after": 450,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
  },
  {
   "function": "func_802080BC",
@@ -36790,14 +36755,6 @@
   "score_after": 25
  },
  {
-  "function": "func_80238AA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (stopping for capacity). Saved best 450 (rev a6fdc485923a27bc6f55); the ido-7.1 -O3 profile scores 335 on the same C. Persistent diffs: target copies arg1 into a temp (move $t4,$a1) and does the b5 store last; ours stores sb $a1 directly and spills arg0. Next step: copy arg1 into a local s32 first, then store b5 from that local after the other fields.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828052.774677,
-  "score_before": 450,
-  "score_after": 450
- },
- {
   "function": "func_80233CE8",
   "text": "Best 315 at rev 6e88ac385f7cdeab2240: i=0; if ((s32)D_80280BEC>0){p=D_80283950; loop: if(p[1]==0){p[1]=1;return i;} i++; p+=0x64; if(i<(s32)D_80280BEC) goto loop;} func_80231C58(i,D_80255214,&D_80280BEC); return -1. Whole body matches except the first two insns: target is lui v0 + lhu %lo(D_80280BEC)(v0); ours computes &D_80280BEC into a2 (lui/addiu) first and loads through (a2), because IDO CSEs the address used at the call. Tried without gain: u16 local n, (u16*)&D_80280BEC casts, *(u16*)&D_80280BEC, pointer local at call, n!=0 test, s16 n, volatile n, and try_local_repairs (hold_global_addr_across_calls etc.). Next step: find a source form where the lhu uses the symbol directly (e.g. load the bound after the address is taken, or a separate helper) and the address is rematerialised at the call.",
   "by": "api-claude-haiku-5-5-20",
@@ -38771,15 +38728,6 @@
   "created_at": 1796834692.983894,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "func_80238AA0",
-  "text": "Not matched. Key finding: Evt struct field order was wrong in the saved C. Target stores 0xFF (b0) at struct offset 8 and 0x51 (b1) at offset 9, so the struct must be s16 type; u8 pad[6]; u8 b0; u8 b1; u8 pad2; u8 b3; u8 b4; u8 b5 (b1/b0 swapped vs saved C). With that fix, ido-7.1 -O2 scores 455 (saved best 450 is from the wrong struct). Under -O3 -mips2 -G 0 (same flags otherwise), the fixed struct scores 340 with the same frame size (0x28 target, ours 0x30 from the a0 spill, which -O3 does not produce). Remaining diff: target does `move $t4,$a1` then stores b5 last (after b3/b4 stores); ours stores b5 first from $a1. Tried at O2: arg1 copied into s32 t and b5 stored last (469, frame 0x30); u8 t5 copy (459); arg0 side-effect variants (no change). Under O3: s32 t copy with b5 last gives 344 (frame 0x30 still). Next step: under -O3, find a source shape that makes b5 store last without a0 spill (e.g. compute the arg0+0x48 pointer after the stores, or use arg1 & 0xFF as the b5 value).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834749.805689,
-  "score_before": 450,
-  "score_after": 450,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
  },
  {
   "function": "func_802C12FC",
@@ -56853,14 +56801,6 @@
   "score_after": 350
  },
  {
-  "function": "func_80238AA0",
-  "text": "Profile probe: this saved C scores 335 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 450 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796997386.151123,
-  "score_before": 450,
-  "score_after": 335
- },
- {
   "function": "func_802A34E0",
   "text": "Profile probe: this saved C scores 360 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 480 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -56915,15 +56855,6 @@
   "created_at": 1796997609.614452,
   "score_before": 900,
   "score_after": 555
- },
- {
-  "function": "func_80238AA0",
-  "text": "Best 170 at rev b62a612b95a05e704b45 (struct fixed to b0@0x20,b1@0x21,b3@0x23,b4@0x24,b5@0x25; arg0 += 0x48 before call hoisted the sw/addiu so local_step_hoist gave 170). Remaining diff: register allocation of the mask chain (target: and $t9 (lui 0xFF0000), andi $t2 (0xFF00), sra t1=t9>>16, sra t3=t2>>8, move t4=a1; ours puts andi in t1 and sra in t0/t2). Tried this session and worse or equal: store-line reorder (375), b1/b5 reorder (395 or 280), b0/type reorder (280), b4 before b3 (375), (x>>8)&0xFF forms (265/370/180), arg0+0x48 inline (back to 280). Next step: try the same-line store reorder inside try_local_repairs families on b62a612b95a05e704b45, or write b4 via a u8 temp declared before b3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796997617.3979719,
-  "score_before": 450,
-  "score_after": 170,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
  },
  {
   "function": "func_802A23C0",
@@ -57187,15 +57118,6 @@
   "score_before": 472,
   "score_after": 467,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa44924f3714543c09ffe56c783c9554f4044a6d277a75d07687655745191c4"
- },
- {
-  "function": "func_80238AA0",
-  "text": "No match; best stays 170 (rev b62a612b95a05e704b45). This session: baseline compiled at 170 (rev 428b16c266dc88434125). Tried moving the e.b3/e.b4 lines before e.b5/e.b1: 371 (worse; the sra/andi registers shift and the 0x51 addiu moves). Remaining diff: target computes and $t9 (0xFF0000) and andi $t2 (0xFF00) first, then sra t1,t9,16 / sra t3,t2,8, and keeps move $t4,$a1 for b5. Next step: try the b5 store as a separate copy through a local (u8 t = arg1; e.b5 = t) to force the extra move $t4,$a1, keeping the b3/b4 order from the baseline.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797000827.9956942,
-  "score_before": 170,
-  "score_after": 170,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
  },
  {
   "function": "func_80233CE8",
@@ -57519,15 +57441,6 @@
   "score_before": 467,
   "score_after": 467,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa44924f3714543c09ffe56c783c9554f4044a6d277a75d07687655745191c4"
- },
- {
-  "function": "func_80238AA0",
-  "text": "No match. Saved best stays 170 (rev b62a612b95a05e704b45). This session: try_local_repairs gave variant 3 (global_update_weight_split, verbose do-while temp for arg0 += 0x48) at 165, but it grows the frame to 0x38 vs target 0x28, so it is not a real improvement. Variant 2 (arg0 += 36 twice) equal at 170. Variants that move arg0 += 0x48 into the call or before the stores scored 280-565. Remaining diff: target computes and $t9 = arg1 & 0xFF0000 (lui 0xff) and andi $t2 = arg1 & 0xFF00 first, then sra t1/t3, move $t4,$a1 for b5. Next step: keep the 170 baseline and find a struct layout that gives frame 0x28 with the b5 move kept in t4 (try declaring the mask temps as locals explicitly, not via the struct fields).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797004145.5878751,
-  "score_before": 170,
-  "score_after": 165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
  },
  {
   "function": "func_80233CE8",
@@ -60022,15 +59935,6 @@
   "created_at": 1797014670.790863,
   "score_before": 467,
   "score_after": 467
- },
- {
-  "function": "func_80238AA0",
-  "text": "Best stays 165 (rev b62a612b95a05e704b45, saved_best). Key finding from target: the call is alEvtqPostEvent(arg0+0x48, &e, 0) with the callee taking 3 args (a0=arg0+0x48, a1=&e at sp+0x18, a2=0); arg1 is only used for bytes (b5 = arg1 via `move $t4,$a1`). Tried: 3-arg prototype with `alEvtqPostEvent(arg0 + 0x48, &e, 0)` gives 455 (spurious `sw $a0,0x28($sp)` spill of arg0); `arg0 += 0x48` before the call with 3-arg prototype: 375 (still spill-related); `arg0 += 0x48` at top: 455-705 range. Keep the 4-arg prototype version (165/170) as the base. Next step: remove the arg0 spill by making the arg0 add happen in a temp s32 declared after e (e.g. `s32 p = arg0 + 0x48;` then `alEvtqPostEvent(p, &e, 0)`) and check whether the sb ordering (b0 0x20 first, then b1, b3 0x23, b4 0x24, b5 0x25) follows from the struct write order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014701.0909991,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
  },
  {
   "function": "func_80299FE4",
@@ -69130,15 +69034,6 @@
   "score_after": 25
  },
  {
-  "function": "func_80238AA0",
-  "text": "Best stays saved 165 (rev b62a612b95a05e704b45). Target: frame 0x28, sw ra 0x14, no arg spill; struct Evt at sp+0x18 (type 0x18, b0 0x20, b1 0x21, b3 0x23, b4 0x24, b5 0x25 from a `move t4,a1`, stored last). Ours with 3-arg prototype alEvtqPostEvent(void*,s32) style and arg0+0x48 inline: 465 (spurious sw a0,0x28 spill, andi/sra register swaps). Re-ordering b5 first: 385; arg0 += 0x48 before call: 375 (worse). Not resolved. Next step: keep the saved 4-arg prototype path and test whether the extra 'sw a0' spill disappears if arg0 is declared s32 and the struct is filled via a u8 *p = (u8*)&e pointer, to break the aliasing that forces the home store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075104.6650271,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
- },
- {
   "function": "func_80233CE8",
   "text": "Saved best 215/315 (not reverified here) stands; my attempt went to 615. Using a local n = gSprtCount for the bound gives the target's lhu into v0 and blez v0, but IDO then hoists &gSprtCount (lui a2 / addiu a2 / lhu (a2)) to entry, and the loop back-edge comes out as bne rather than the target's slt+bnez (tried `var_a0 < n` and `n > var_a0`: same). Next step: keep the saved 315 shape (its loop already matches) and only change how the final call's &gSprtCount is formed (e.g. pass (u16 *)((s8 *)&gSprtCount) or a separate extern pointer) so IDO does not CSE the lui a2 to entry; the target loads lui v0 and lhu %lo(gSprtCount)(v0) at entry.",
   "by": "api-claude-haiku-5-5-20",
@@ -72968,15 +72863,6 @@
   "score_after": 25
  },
  {
-  "function": "func_80238AA0",
-  "text": "No match. Tried this session: clean 3-arg form alEvtqPostEvent(arg0+0x48,&e,0) with stores in target order (type, b0, b1, b3, b4, b5 last): 465, with a spurious sw a0,0x28 spill and no sw ra at 0x14 in the right place. Dropping the b5 store: 375 worse; adding an unused s32 temp: 385 variant; arg0+=0x48 before the call: 375. Saved best stays 165 (rev b62a612b95a05e704b45). Next step: the target's `move $t4,$a1` suggests arg1 is copied into a fresh register before the b5 store; try a local `s32 v = arg1;` that is used only for the b5 store (not an unused temp) while keeping arg0 untouched until the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082864.893405,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
- },
- {
   "function": "func_80208650",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best 485 at rev 374cc4c30576da7109c6 (the 500-scored structure at dcfd0057835c0d9d7606 is the better base). Six try_local_repairs families on 374cc4: all 485 or 500 (merge/declaration/split variants), no improvement. Mismatch is register allocation: target loads the first word into $v1 and keeps the 0xFF000000 mask in $t0 with 0xB8 in $t1; ours loads into $a2. Next step: start from dcfd0057835c0d9d7606 (score 500) and try declaring the loaded word first with a separate u32 for the arg1 advance, to pull the first load into $v1.",
   "by": "api-claude-haiku-5-5-20",
@@ -73287,15 +73173,6 @@
   "created_at": 1797083769.09662,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "func_80238AA0",
-  "text": "No match. Target: frame 0x28, sw ra at 0x14, struct Evt at sp+0x18 (type 0x18, b0 0x20, b1 0x21, b3 0x23, b4 0x24, b5 0x25), b5 loaded via `move t4,a1` and stored last; call is alEvtqPostEvent(arg0+0x48, &e, 0) with a1=&e. Tried this session with 3-arg prototype: `e.b5=arg1` last-ish: 465 (spurious sw a0,0x28 spill, no sw ra at 0x14, register swaps on sra/andi). With `s32 t4 = arg1` local copy: 469, frame becomes 0x30 and struct moves to sp+0x20, so the struct/local layout is the blocker. Saved best stays 165 from earlier sessions. Next step: fix the struct size/alignment so the Evt lands at sp+0x18 in a 0x28 frame (e.g. split the 14-byte struct into explicit u8/s16 fields with no trailing padding, or declare e as two parts) before tuning store order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083831.942989,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
  },
  {
   "function": "func_8030A850",
@@ -76120,14 +75997,6 @@
   "created_at": 1797101384.773101,
   "score_before": 61,
   "score_after": 26
- },
- {
-  "function": "func_80238AA0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1011 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1412 under its own settings (the saved C: 165); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1797101880.575527,
-  "score_before": 165,
-  "score_after": 1011
  },
  {
   "function": "func_8028F07C",
@@ -102842,5 +102711,190 @@
   "created_at": 1797417303.07768,
   "score_before": 160,
   "score_after": 160
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1011 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 1330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474008.5702121,
+  "score_before": 1330,
+  "score_after": 1011
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Best 1330 on revision ae4bf9c36e68332e6a28 (s8/s32 locals, arg1 s32, volatile char sp20). Target facts: frame 0x28; `sh $t6,0x18($sp)` (s16 7); sb at 0x20=0xFF, 0x21=0x51, 0x23=(arg1&0xFF0000)>>16, 0x24=(arg1&0xFF00)>>8, 0x25=arg1; arg1 is s32 in $a1 (no sign extension, uses lui/and). Hint: 0x22 unused and 0x18..0x25 look like one struct/array (alEvent-like), not separate locals. Tried: all locals volatile (2151, frame wrong, extra spills), s32 arg1 with u8 locals (1412, frame 0x20), the given C (1330). Next step: model as a struct { s16 f18; u8 pad[6]; u8 b20; u8 b21; u8 pad2; u8 b23; u8 b24; u8 b25; } local, or u8 buf[0x28-0x18] with indexed stores, so the frame is 0x28 and no dead-store elimination happens.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796611429.4633129,
+  "score_before": 1412,
+  "score_after": 1330,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Not matched. Best revision a6fdc485923a27bc6f55 scores 450 (was 1245 with the m2c draft): `typedef struct { s16 type; u8 pad[6]; u8 b1; u8 b0; u8 pad2; u8 b3; u8 b4; u8 b5; } Evt;` (offsets type 0x18, bytes 0x20,0x21,0x23,0x24,0x25 match the target). Locals: `Evt e; e.b5 = arg1;` first, then type=7, b0=0xFF, b1=0x51, b3=(arg1&0xFF0000)>>16, b4=(arg1&0xFF00)>>8; call alEvtqPostEvent(arg0+0x48,&e,0) with `void func_80238AA0(s32 arg0, s32 arg1)`. Frame 0x28 and sh at 0x18 match. Remaining: ours spills arg0 (sw $a0,0x28) which the target does not; target has `sw $ra` at 0x14 where ours matches but the extra a0 store shifts the rest; andi temp is t1 vs target t2; a few sb ordering differences. Tried: a0 as u32 (worse), arg1 as u8 (worse), a p=arg0+0x48 temp (459), call-first ordering (1715), casts on arg (worse). Next step: find why IDO spills a0 \u2014 try a version where arg0 is unused until the call (e.g. pass arg0 via a struct field or compute from a second parameter), or check whether target's arg1 is needed as s8 for the b-stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688039.355006,
+  "score_before": 1330,
+  "score_after": 450,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Not matched; saved best 450 kept. This session tried: store order variants (type/b0/b1/b3/b4/b5 first or last) 460-469; arithmetic hoisted to a s32 temp t (469, frame 0x30); void *arg0 signature (450, unchanged); try_local_repairs families (none better). Persistent diffs: target copies arg1 into a temp (move $t4,$a1) and does the b5 store last; ours stores sb $a1 directly; ours also spills arg0 to the caller home slot (sw $a0,0x28) which the target never does. Target frame 0x28 with ra at 0x14 and struct at 0x18 (type) .. 0x25. Next step: find a source shape where arg0 is not spilled (maybe arg0 used only once via addiu before the call) and arg1 is copied into a separate u8 temp before stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796779329.850424,
+  "score_before": 450,
+  "score_after": 450,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (stopping for capacity). Saved best 450 (rev a6fdc485923a27bc6f55); the ido-7.1 -O3 profile scores 335 on the same C. Persistent diffs: target copies arg1 into a temp (move $t4,$a1) and does the b5 store last; ours stores sb $a1 directly and spills arg0. Next step: copy arg1 into a local s32 first, then store b5 from that local after the other fields.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828052.774677,
+  "score_before": 450,
+  "score_after": 450
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Not matched. Key finding: Evt struct field order was wrong in the saved C. Target stores 0xFF (b0) at struct offset 8 and 0x51 (b1) at offset 9, so the struct must be s16 type; u8 pad[6]; u8 b0; u8 b1; u8 pad2; u8 b3; u8 b4; u8 b5 (b1/b0 swapped vs saved C). With that fix, ido-7.1 -O2 scores 455 (saved best 450 is from the wrong struct). Under -O3 -mips2 -G 0 (same flags otherwise), the fixed struct scores 340 with the same frame size (0x28 target, ours 0x30 from the a0 spill, which -O3 does not produce). Remaining diff: target does `move $t4,$a1` then stores b5 last (after b3/b4 stores); ours stores b5 first from $a1. Tried at O2: arg1 copied into s32 t and b5 stored last (469, frame 0x30); u8 t5 copy (459); arg0 side-effect variants (no change). Under O3: s32 t copy with b5 last gives 344 (frame 0x30 still). Next step: under -O3, find a source shape that makes b5 store last without a0 spill (e.g. compute the arg0+0x48 pointer after the stores, or use arg1 & 0xFF as the b5 value).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834749.805689,
+  "score_before": 450,
+  "score_after": 450,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Profile probe: this saved C scores 335 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 450 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796997386.151123,
+  "score_before": 450,
+  "score_after": 335
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Best 170 at rev b62a612b95a05e704b45 (struct fixed to b0@0x20,b1@0x21,b3@0x23,b4@0x24,b5@0x25; arg0 += 0x48 before call hoisted the sw/addiu so local_step_hoist gave 170). Remaining diff: register allocation of the mask chain (target: and $t9 (lui 0xFF0000), andi $t2 (0xFF00), sra t1=t9>>16, sra t3=t2>>8, move t4=a1; ours puts andi in t1 and sra in t0/t2). Tried this session and worse or equal: store-line reorder (375), b1/b5 reorder (395 or 280), b0/type reorder (280), b4 before b3 (375), (x>>8)&0xFF forms (265/370/180), arg0+0x48 inline (back to 280). Next step: try the same-line store reorder inside try_local_repairs families on b62a612b95a05e704b45, or write b4 via a u8 temp declared before b3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796997617.3979719,
+  "score_before": 450,
+  "score_after": 170,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "No match; best stays 170 (rev b62a612b95a05e704b45). This session: baseline compiled at 170 (rev 428b16c266dc88434125). Tried moving the e.b3/e.b4 lines before e.b5/e.b1: 371 (worse; the sra/andi registers shift and the 0x51 addiu moves). Remaining diff: target computes and $t9 (0xFF0000) and andi $t2 (0xFF00) first, then sra t1,t9,16 / sra t3,t2,8, and keeps move $t4,$a1 for b5. Next step: try the b5 store as a separate copy through a local (u8 t = arg1; e.b5 = t) to force the extra move $t4,$a1, keeping the b3/b4 order from the baseline.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797000827.9956942,
+  "score_before": 170,
+  "score_after": 170,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "No match. Saved best stays 170 (rev b62a612b95a05e704b45). This session: try_local_repairs gave variant 3 (global_update_weight_split, verbose do-while temp for arg0 += 0x48) at 165, but it grows the frame to 0x38 vs target 0x28, so it is not a real improvement. Variant 2 (arg0 += 36 twice) equal at 170. Variants that move arg0 += 0x48 into the call or before the stores scored 280-565. Remaining diff: target computes and $t9 = arg1 & 0xFF0000 (lui 0xff) and andi $t2 = arg1 & 0xFF00 first, then sra t1/t3, move $t4,$a1 for b5. Next step: keep the 170 baseline and find a struct layout that gives frame 0x28 with the b5 move kept in t4 (try declaring the mask temps as locals explicitly, not via the struct fields).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797004145.5878751,
+  "score_before": 170,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Best stays 165 (rev b62a612b95a05e704b45, saved_best). Key finding from target: the call is alEvtqPostEvent(arg0+0x48, &e, 0) with the callee taking 3 args (a0=arg0+0x48, a1=&e at sp+0x18, a2=0); arg1 is only used for bytes (b5 = arg1 via `move $t4,$a1`). Tried: 3-arg prototype with `alEvtqPostEvent(arg0 + 0x48, &e, 0)` gives 455 (spurious `sw $a0,0x28($sp)` spill of arg0); `arg0 += 0x48` before the call with 3-arg prototype: 375 (still spill-related); `arg0 += 0x48` at top: 455-705 range. Keep the 4-arg prototype version (165/170) as the base. Next step: remove the arg0 spill by making the arg0 add happen in a temp s32 declared after e (e.g. `s32 p = arg0 + 0x48;` then `alEvtqPostEvent(p, &e, 0)`) and check whether the sb ordering (b0 0x20 first, then b1, b3 0x23, b4 0x24, b5 0x25) follows from the struct write order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014701.0909991,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Best stays saved 165 (rev b62a612b95a05e704b45). Target: frame 0x28, sw ra 0x14, no arg spill; struct Evt at sp+0x18 (type 0x18, b0 0x20, b1 0x21, b3 0x23, b4 0x24, b5 0x25 from a `move t4,a1`, stored last). Ours with 3-arg prototype alEvtqPostEvent(void*,s32) style and arg0+0x48 inline: 465 (spurious sw a0,0x28 spill, andi/sra register swaps). Re-ordering b5 first: 385; arg0 += 0x48 before call: 375 (worse). Not resolved. Next step: keep the saved 4-arg prototype path and test whether the extra 'sw a0' spill disappears if arg0 is declared s32 and the struct is filled via a u8 *p = (u8*)&e pointer, to break the aliasing that forces the home store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075104.6650271,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "No match. Tried this session: clean 3-arg form alEvtqPostEvent(arg0+0x48,&e,0) with stores in target order (type, b0, b1, b3, b4, b5 last): 465, with a spurious sw a0,0x28 spill and no sw ra at 0x14 in the right place. Dropping the b5 store: 375 worse; adding an unused s32 temp: 385 variant; arg0+=0x48 before the call: 375. Saved best stays 165 (rev b62a612b95a05e704b45). Next step: the target's `move $t4,$a1` suggests arg1 is copied into a fresh register before the b5 store; try a local `s32 v = arg1;` that is used only for the b5 store (not an unused temp) while keeping arg0 untouched until the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082864.893405,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "No match. Target: frame 0x28, sw ra at 0x14, struct Evt at sp+0x18 (type 0x18, b0 0x20, b1 0x21, b3 0x23, b4 0x24, b5 0x25), b5 loaded via `move t4,a1` and stored last; call is alEvtqPostEvent(arg0+0x48, &e, 0) with a1=&e. Tried this session with 3-arg prototype: `e.b5=arg1` last-ish: 465 (spurious sw a0,0x28 spill, no sw ra at 0x14, register swaps on sra/andi). With `s32 t4 = arg1` local copy: 469, frame becomes 0x30 and struct moves to sp+0x20, so the struct/local layout is the blocker. Saved best stays 165 from earlier sessions. Next step: fix the struct size/alignment so the Evt lands at sp+0x18 in a 0x28 frame (e.g. split the 14-byte struct into explicit u8/s16 fields with no trailing padding, or declare e as two parts) before tuning store order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083831.942989,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1011 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1412 under its own settings (the saved C: 165); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797101880.575527,
+  "score_before": 165,
+  "score_after": 1011
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "No match. Best saved remains 165. 3-arg prototype alEvtqPostEvent(s32, void*, s32) with the call alEvtqPostEvent(arg0+0x48, &e, 0) matches the call shape, but IDO spills arg0 to 0x28 (\"sw $a0,0x28($sp)\") and never emits the target's \"sw $ra,0x14\" in the 2-arg-shaped version: 465. Adding a local copy t=arg1 gives frame 0x30 (469). The 4-arg prototype (saved best 280 range) keeps the ra store at 0x14 but passes an extra arg. Target stores b5 via \"move $t4,$a1\" after b3/b4 are computed. Next step: try a signature where arg0 is not a plain s32 (e.g. pointer to the struct at arg0+0x48 declared as void*) so the a0 spill disappears while keeping 3-arg call.",
+  "by": "claude-haiku-60",
+  "created_at": 1797188433.301129,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Not matched. Saved best 165 stands. This session: flat `arg0 = arg0 + 0x48; alEvtqPostEvent(arg0, arg1, &e, 0);` = 170. Copy `s32 t = arg1` with the 4-arg call `alEvtqPostEvent(arg0 + 0x48, t, &e, 0)` = 565: the call shape is wrong (frame 0x30, ra spill), so do not use a 4-arg call with arg1 second. Target call is a0=arg0+0x48, a1=sp+0x18 (&e), a2=0, and arg1 is kept in t4 across the byte stores (`move $t4,$a1`). Next step: keep the 3-arg call shape of the 165 source and try only the byte-store order (b1/b3/b4/b5 at 0x23..0x25 with shift temps t1/t3), not the call.",
+  "by": "claude-haiku-61",
+  "created_at": 1797287643.038367,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Two more compiles this session, neither beat saved best 165. (a) Plain 3-arg proto alEvtqPostEvent(s32, void*, s32) with e.b5 = arg1 assigned directly and call alEvtqPostEvent(arg0+0x48, &e, 0): 465. Target stores arg1 to t4 first (move $t4,$a1) and writes b5 from t4, and it spills ra at 0x14 with no a0 spill; this version spills a0 to 0x28 instead of ra. (b) Local s32 t=arg1 plus arg0 += 0x48: 658, frame 0x30 (the struct lands at 0x20 and the stores shift). Next step: keep the saved 165 revision and try to make the 0x28 frame with ra at 0x14 and the e struct at sp+0x18 (type at 0x18, b0..b5 at 0x20..0x25), e.g. a struct whose first field is at offset 0x18 by making the local array or struct larger/smaller, before changing the arithmetic.",
+  "by": "claude-haiku-61",
+  "created_at": 1797339558.629604,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "This session: 3-arg prototype alEvtqPostEvent(s32, void*, s32) with call alEvtqPostEvent(arg0 + 0x48, &e, 0) is the correct call shape (target: a0=arg0+0x48, a1=sp+0x18, a2=0). But it scores 465: the candidate spills a0 to 0x28 and stores b5 as sb $a1 directly, whereas the target has sw $ra at 0x14 with `move $t4,$a1` copying arg1 early and stores b5 from t4 last. Variants: local s32 t=arg1 (469, frame 0x30, sp/store offsets wrong), arg0 += 0x48 first (658). Saved best 165 is the 4-arg/do-while form and is still the best. Next step: keep the 3-arg call shape and find a source form that produces the move $t4,$a1 and no a0 spill (e.g. declare e fields from arg1 in a different order, or try_local_repairs(compare=true) on revision 33b35104000f88fdf303 with spill_normalization and parameter_carriers families).",
+  "by": "claude-haiku-61",
+  "created_at": 1797368508.910474,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Not matched. Saved best 165 stands. This session: local t = arg1 with 3-arg prototype scored 469 (frame 0x30 vs target 0x28, sw $ra at 0x14 missing in ours, target stores the event struct at sp+0x18 with b0..b5 at 0x20..0x24 region). Target copies arg1 with move $t4,$a1 and stores b5 last. Next step: shrink the struct so the frame is 0x28 (target keeps ra at 0x14 and the event at 0x18), then reorder the byte stores to match the target's order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797414916.326599,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
+ },
+ {
+  "function": "func_80238AA0",
+  "text": "Not matched. Target: frame 0x28, ra at 0x14, struct e at sp+0x18 (type s16 at 0x18, b0 0x20 = 0xFF, b1 0x21 = 0x51, b3 0x23 = (a1&0xFF0000)>>16, b4 0x24 = (a1&0xFF00)>>8, b5 0x25 = a1), call alEvtqPostEvent(arg0+0x48, &e, 0) with a2 = 0. My best: 465 (rev 615d75dd80bd9a194b4e, byte casts): the struct layout and values are right, but the compiler spills arg0 to its home at 0x28 and never saves ra, so the frame and store order differ. The earlier saved candidate scoring 165 is in history and stands. Tried: local q = arg0+0x48 (469, frame 0x30). Next step: check whether the target keeps the arg0+0x48 address in a0 directly with arg1 kept in t4 (move $t4,$a1 before the stores), e.g. by assigning e.b5 from a copy `s32 v = arg1;` taken before the b3/b4 lines.",
+  "by": "claude-haiku-61",
+  "created_at": 1797416190.334548,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
  }
 ]
