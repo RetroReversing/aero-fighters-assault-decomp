@@ -8113,15 +8113,6 @@
   "score_after": 615
  },
  {
-  "function": "func_802C57D8",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 785 (rev 3579526da95c624ba124): switch on func_80318784(arg1) with `s32 ret` set 0/1 and `return ret`; `t = *(arg2+0x18C)+1; if (t != 0)` form needed. Remaining: IDO puts ret in v1 (target v0), loaded value in v0 (target t8); target has move v0,0 at start of each case. Tried without gain: ret hoisted, ret=0 at multiple points, decl order, multi-return (2200-2675), && form, try_local_repairs. Next: try multi-return where else-paths return 0 directly, or compiler_experiments.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796646101.300792,
-  "score_before": 2675,
-  "score_after": 785,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
- },
- {
   "function": "func_802FD264",
   "text": "Best now 2033 (c1a916b29a38436b3826: sp4C/sp48/sp44 declared in order 44,48,4C after sp38 decl). Still stack-frame mismatch: target frame 0x50 (sp38 spill at 0x38, locals sp44/48/4C at 0x44/48/4C, arg1 saved at 0x54); every candidate gets 0x58 with everything offset +8 (spill at 0x30). Tried: removing sp38 and inline &arg0+0x44 (frame 0x58/0x60, no gain), stack_padding/spill_normalization repairs (no untried), local reorders, an unused s32 pad (no change). Next step: find a source shape that leaves an extra 8 bytes out of the lower frame (e.g. a dead/unused 4-byte local, or reading arg0+0x44 as an f32 local rather than a pointer temp) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -16354,14 +16345,6 @@
   "score_after": 49
  },
  {
-  "function": "func_802C57D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: releasing for session budget. Best known is rev 3579526da95c624ba124 (score 785). Remaining: ret lives in v1 (target v0), loaded value in v0 (target t8); the target sets move v0,0 at the start of each case. Next step: try declaring ret as the first local, or write 'ret = 0' before the switch, and check the register order with try_local_repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692294.026999,
-  "score_before": 785,
-  "score_after": 785
- },
- {
   "function": "func_802FD264",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: releasing for session budget. Best known is rev c1a916b29a38436b3826 (score 2033): sp4C/sp48/sp44 declared in order 44,48,4C after sp38. Remaining: frame 0x58 instead of target 0x50, with everything offset +8 (spill at 0x30 vs 0x38). Removing sp38 and inlining &arg0+0x44 gave frame 0x58/0x60 with no gain. Next step: try a single s32 pad local (or drop the unused 'limit'/'unset_f0' temporaries) to bring the frame to 0x50, then check the arg1 save at 0x54.",
   "by": "api-claude-haiku-5-5-20",
@@ -19628,15 +19611,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6733665ac5b57af4619b6e7a70d2f369ced18cba77b4c3ee5b1d215e9f02e47f"
  },
  {
-  "function": "func_802C57D8",
-  "text": "Best 785 (rev eb307772e6bddc3de412, same as handed-in). Extra finding: the jump table D_80341CEC does not match ours (target entries 80 2c 58 b0/68/f8/20/5c/5c..., ours a8/64/ec/20/548/548), so the case-to-label mapping or case grouping differs; the dispatch is `addiu t6,v0,-1; sltiu at,t6,0xB` (cases 1..11, so the switch has 11 range entries; ours emits a different table). Tried: moving `ret = 0` before/after the call (no change), adding a dummy case 5 (985, worse). Also the target sets v0=0 in the lw/bne path before reloading; our IDO puts ret in v1. Next step: reorder case bodies (case 1/10 and case 2 blocks) to match the table entries, or write the `ret` variable as the return from each branch directly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768597.1708958,
-  "score_before": 785,
-  "score_after": 785,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
- },
- {
   "function": "func_802FD264",
   "text": "Current best this session: rev 08e1d962ace3a8c3907f (score 1637). Fixes found: arg1 must be u8* (void* gives 'Unacceptable operand' error); the 0xD8/vtable call needs temp_v1; the 0x716C check should read through `temp` (single load of D_8032AA74, not a second lw). Remaining: frame is 0x60 vs target 0x50 (target locals sp38@0x38, sp44@0x44, sp48@0x48, sp4C@0x4C, arg1 saved @0x54, ra@0x2C, s0@0x28); candidate puts everything +0x10-ish. Declaration order 38,44,48,4C improved 1640->1637 only. Removing `limit` local had no effect. try_local_repairs (stack_padding, spill_normalization) found nothing. Next step: find the extra 0x10 of frame (likely an unneeded local such as temp/unset_f0 or var_fv0 kept on stack) \u2014 try moving `void *temp` and `f32 var_fv0` out of the outer scope, or declaring temp inside the if block.",
   "by": "api-claude-haiku-5-5-20",
@@ -22394,15 +22368,6 @@
   "created_at": 1796783248.482785,
   "score_before": 49,
   "score_after": 49
- },
- {
-  "function": "func_802C57D8",
-  "text": "Best 785 (rev 0176b39b0ebc07e232db = saved C plus cases 5..9 grouped with default; the jump table now shares the default block). Remaining diff is register allocation: target keeps ret in v0 (move v0,0 at start of each case), loaded 0x18C value in t8, t+1 in t9, const 1 in t0/t4. Ours: ret in v1, loaded in v0. Jump-table entries are also 8/4/12 bytes short (target D8/90/120/184 vs ours D0/8C/114/170), so the first blocks are 2 insns shorter in ours. Tried: inlining t as `if (*(s32*)(arg2+0x18C)+1 != 0)` (2140, worse); `ret=0` hoisted before the switch (4301, worse); swapping declaration order of t/ret (no change); adding case 5..9 before default (785, kept). Next step: try a different form for the zero-init of ret per block (e.g. `ret = 0` written as the else-branch result) or a single shared t declared after ret, aiming at the v0-for-ret allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783341.829958,
-  "score_before": 785,
-  "score_after": 785,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
  },
  {
   "function": "func_802FD264",
@@ -34968,15 +34933,6 @@
   "score_after": 49
  },
  {
-  "function": "func_802C57D8",
-  "text": "Best 785 (rev 3579526da95c624ba124), reached 25 times already with this source. Diff is mostly register allocation plus control-flow order (target has 'move $v0,$zero' before each case's test and beqz on t9). Linker reports jump table D_80341CEC differs (target entries 80 2c 58 b0/68/f8/20/5c, ours a8/64/ec/20/548), so case-to-label grouping is likely wrong; fixing that first is the next step. Next step: check the jump table entries vs case bodies to determine real case grouping before any register tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830673.272213,
-  "score_before": 785,
-  "score_after": 785,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
- },
- {
   "function": "func_802FD264",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). Current candidate is the raw m2c draft, which is far from matching. Prior best per handoff: rev 08e1d962ace3a8c3907f (score 1637) or 949366caa28e068be85a (1330). Next step: start from the saved best, not the draft; fix frame size (target 0x50, ours 0x60) by checking local declarations, then the vtable call at 0xD8 with temp_v1.",
   "by": "api-claude-haiku-5-5-20",
@@ -36627,14 +36583,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6733665ac5b57af4619b6e7a70d2f369ced18cba77b4c3ee5b1d215e9f02e47f"
  },
  {
-  "function": "func_802C57D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing to avoid holding the claim while context is nearly used. Inherit the saved best (785). Per prior notes: fix jump-table case grouping first (target entries 80/2c/58/b0/68/f8/20/5c differ from ours), then register allocation (target keeps ret in v0 with move v0,0 at each case start; loaded 0x18C value in t8). Next step: compare jump-table case-to-label grouping against the target before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836707.822162,
-  "score_before": 785,
-  "score_after": 785
- },
- {
   "function": "func_802FD264",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The current candidate is the raw m2c draft, which is far from matching; start from the saved best (rev 949366caa28e068be85a, score 1330), not the draft. Key facts from the earlier handoff: D_8032AA74 is a void* global read once into a local; arg1 must be u8*; the vtable call is ((void(*)(void*,void*))(*(s32*)(v0+0x14)))(v1+(s16)*(v0+0x10), sp38) with v1=*(arg1+0xC), v0=*(v1+0xD8). Next step: fix frame size (target 0x50, ours 0x60) by checking local declarations in the saved best.",
   "by": "api-claude-haiku-5-5-20",
@@ -38105,14 +38053,6 @@
   "created_at": 1796840623.3569589,
   "score_before": 49,
   "score_after": 49
- },
- {
-  "function": "func_802C57D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Inherits saved best 785 (rev 3579526da95c624ba124); the score is far off, so the first thing to check is the switch case grouping: the jump-table entries differ from the target (target 80 2c 58 b0/68/f8/20/5c vs ours a8/64/ec/20/548). Next step: rebuild the switch so each case label maps to the target's jump-table targets (try dummy case labels to get the jump-table form, per the switch notes), then fix the register allocation (target keeps ret in v0 with move v0,0 at each case start).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840720.04387,
-  "score_before": 785,
-  "score_after": 785
  },
  {
   "function": "func_802FD264",
@@ -64440,14 +64380,6 @@
   "score_after": 2606
  },
  {
-  "function": "func_802C57D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used; no compile on this claim. Inherits saved best 785 (rev 3579526da95c624ba124). Next step: check the jump-table case grouping first (target entries 80/2c/58/b0/68/f8/20/5c differ from ours a8/64/ec/20/548), then register allocation of ret/t.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076348.25964,
-  "score_before": 785,
-  "score_after": 785
- },
- {
   "function": "func_802FD264",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Start from saved best rev 949366caa28e068be85a (score 1330), not the m2c draft at 0a86e845ae99b52bcd1f. Next step: compile the saved best once, then fix the frame layout and the D_8032AA74 global read before register work.",
   "by": "api-claude-haiku-5-5-20",
@@ -68369,14 +68301,6 @@
   "score_after": 2880
  },
  {
-  "function": "func_802C57D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget). Saved best 785 at rev 3579526da95c624ba124. Jump-table case grouping differs from target (target entries 80/2c/58/b0/68/f8/20/5c vs ours a8/64/ec/20/548), so the switch shape is the first thing to fix, then ret/t register allocation. Next step: rebuild the switch with cases 4/11, 2, 1/10, 3 in target order and check the jump table entries before touching the inner if-chains.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085817.393742,
-  "score_before": 785,
-  "score_after": 785
- },
- {
   "function": "func_802CA0CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget). Saved best 825 at rev 98e3b6aadcbf32ce1442 stands. Remaining: target loads constant 6 once into $t0 and reuses it for sb 0x19 and addiu $t1,$t0,-1; candidate reloads it. Also the D_803270F0 7-word copy should be one lui/addiu then lw/sw pairs, but the candidate re-materializes the address. A full rewrite with a loop scored 3775 (worse). Next step: write the 7-word copy as seven explicit s32 copies from one local base pointer and check the 6 constant reuse.",
   "by": "api-claude-haiku-5-5-20",
@@ -68734,15 +68658,6 @@
   "score_before": 1100,
   "score_after": 1100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14f885cef3b5d3edb8ea9094a44d11ac9fe384da7d9c3a99a25e9a0afa4f97c5"
- },
- {
-  "function": "func_802C57D8",
-  "text": "Saved best 785 (rev 3579526da95c624ba124). Target switch: sltiu 0xB on (v0-1); jump table idx0..10 = [case1: func+0xD8, case2: +0x90, case3: +0x120, case4: +0x48, default: +0x184 for idx4..8, case10 = case1 entry (idx9 = +0xD8), idx10 = case 11 = case4 entry]. Our C gives the same grouping (4/11, 1/10, 2, 3) and same source order, but our blocks are shorter: our table has 1 at +0xA8, 2 at +0x64, 3 at +0xEC, default at +0x170 (target +0xB0, +0x68, +0xF8, +0x184). So the target's case4 block is ~4 instructions longer than ours. Target 103 insns vs our 99. The extra instructions: target re-sets `move v0,$zero` (ret=0) in the then-arm after `addiu t0,zero,1` (ret = 0 again), and holds the flag constant 1 in t0 (sb t0) rather than an immediate. Tried this session: adding a redundant `ret = 0;` inside the case-4 then-branch: still 785 (no change). Register: target keeps ret in v0 and t in t8/t9; ours puts ret in v1. Next step: restructure the then-arm so the constant 1 is materialised once into a local (e.g., `s32 one = 1;` used for the flag store and ret) to get the extra addiu, and check the extra move; also compare against the case-1/10 block to see the same 4-insn gap.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086839.142426,
-  "score_before": 785,
-  "score_after": 785,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
  },
  {
   "function": "func_802FD264",
@@ -105214,5 +105129,144 @@
   "score_before": 289,
   "score_after": 289,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f299555c40259c74bd574ba320e41b11918c67604f5fe1136458ded89c78cd94"
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 785 (rev 3579526da95c624ba124): switch on func_80318784(arg1) with `s32 ret` set 0/1 and `return ret`; `t = *(arg2+0x18C)+1; if (t != 0)` form needed. Remaining: IDO puts ret in v1 (target v0), loaded value in v0 (target t8); target has move v0,0 at start of each case. Tried without gain: ret hoisted, ret=0 at multiple points, decl order, multi-return (2200-2675), && form, try_local_repairs. Next: try multi-return where else-paths return 0 directly, or compiler_experiments.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796646101.300792,
+  "score_before": 2675,
+  "score_after": 785,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: releasing for session budget. Best known is rev 3579526da95c624ba124 (score 785). Remaining: ret lives in v1 (target v0), loaded value in v0 (target t8); the target sets move v0,0 at the start of each case. Next step: try declaring ret as the first local, or write 'ret = 0' before the switch, and check the register order with try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692294.026999,
+  "score_before": 785,
+  "score_after": 785
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "Best 785 (rev eb307772e6bddc3de412, same as handed-in). Extra finding: the jump table D_80341CEC does not match ours (target entries 80 2c 58 b0/68/f8/20/5c/5c..., ours a8/64/ec/20/548/548), so the case-to-label mapping or case grouping differs; the dispatch is `addiu t6,v0,-1; sltiu at,t6,0xB` (cases 1..11, so the switch has 11 range entries; ours emits a different table). Tried: moving `ret = 0` before/after the call (no change), adding a dummy case 5 (985, worse). Also the target sets v0=0 in the lw/bne path before reloading; our IDO puts ret in v1. Next step: reorder case bodies (case 1/10 and case 2 blocks) to match the table entries, or write the `ret` variable as the return from each branch directly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768597.1708958,
+  "score_before": 785,
+  "score_after": 785,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "Best 785 (rev 0176b39b0ebc07e232db = saved C plus cases 5..9 grouped with default; the jump table now shares the default block). Remaining diff is register allocation: target keeps ret in v0 (move v0,0 at start of each case), loaded 0x18C value in t8, t+1 in t9, const 1 in t0/t4. Ours: ret in v1, loaded in v0. Jump-table entries are also 8/4/12 bytes short (target D8/90/120/184 vs ours D0/8C/114/170), so the first blocks are 2 insns shorter in ours. Tried: inlining t as `if (*(s32*)(arg2+0x18C)+1 != 0)` (2140, worse); `ret=0` hoisted before the switch (4301, worse); swapping declaration order of t/ret (no change); adding case 5..9 before default (785, kept). Next step: try a different form for the zero-init of ret per block (e.g. `ret = 0` written as the else-branch result) or a single shared t declared after ret, aiming at the v0-for-ret allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783341.829958,
+  "score_before": 785,
+  "score_after": 785,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "Best 785 (rev 3579526da95c624ba124), reached 25 times already with this source. Diff is mostly register allocation plus control-flow order (target has 'move $v0,$zero' before each case's test and beqz on t9). Linker reports jump table D_80341CEC differs (target entries 80 2c 58 b0/68/f8/20/5c, ours a8/64/ec/20/548), so case-to-label grouping is likely wrong; fixing that first is the next step. Next step: check the jump table entries vs case bodies to determine real case grouping before any register tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830673.272213,
+  "score_before": 785,
+  "score_after": 785,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing to avoid holding the claim while context is nearly used. Inherit the saved best (785). Per prior notes: fix jump-table case grouping first (target entries 80/2c/58/b0/68/f8/20/5c differ from ours), then register allocation (target keeps ret in v0 with move v0,0 at each case start; loaded 0x18C value in t8). Next step: compare jump-table case-to-label grouping against the target before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836707.822162,
+  "score_before": 785,
+  "score_after": 785
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Inherits saved best 785 (rev 3579526da95c624ba124); the score is far off, so the first thing to check is the switch case grouping: the jump-table entries differ from the target (target 80 2c 58 b0/68/f8/20/5c vs ours a8/64/ec/20/548). Next step: rebuild the switch so each case label maps to the target's jump-table targets (try dummy case labels to get the jump-table form, per the switch notes), then fix the register allocation (target keeps ret in v0 with move v0,0 at each case start).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840720.04387,
+  "score_before": 785,
+  "score_after": 785
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used; no compile on this claim. Inherits saved best 785 (rev 3579526da95c624ba124). Next step: check the jump-table case grouping first (target entries 80/2c/58/b0/68/f8/20/5c differ from ours a8/64/ec/20/548), then register allocation of ret/t.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076348.25964,
+  "score_before": 785,
+  "score_after": 785
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget). Saved best 785 at rev 3579526da95c624ba124. Jump-table case grouping differs from target (target entries 80/2c/58/b0/68/f8/20/5c vs ours a8/64/ec/20/548), so the switch shape is the first thing to fix, then ret/t register allocation. Next step: rebuild the switch with cases 4/11, 2, 1/10, 3 in target order and check the jump table entries before touching the inner if-chains.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085817.393742,
+  "score_before": 785,
+  "score_after": 785
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "Saved best 785 (rev 3579526da95c624ba124). Target switch: sltiu 0xB on (v0-1); jump table idx0..10 = [case1: func+0xD8, case2: +0x90, case3: +0x120, case4: +0x48, default: +0x184 for idx4..8, case10 = case1 entry (idx9 = +0xD8), idx10 = case 11 = case4 entry]. Our C gives the same grouping (4/11, 1/10, 2, 3) and same source order, but our blocks are shorter: our table has 1 at +0xA8, 2 at +0x64, 3 at +0xEC, default at +0x170 (target +0xB0, +0x68, +0xF8, +0x184). So the target's case4 block is ~4 instructions longer than ours. Target 103 insns vs our 99. The extra instructions: target re-sets `move v0,$zero` (ret=0) in the then-arm after `addiu t0,zero,1` (ret = 0 again), and holds the flag constant 1 in t0 (sb t0) rather than an immediate. Tried this session: adding a redundant `ret = 0;` inside the case-4 then-branch: still 785 (no change). Register: target keeps ret in v0 and t in t8/t9; ours puts ret in v1. Next step: restructure the then-arm so the constant 1 is materialised once into a local (e.g., `s32 one = 1;` used for the flag store and ret) to get the extra addiu, and check the extra move; also compare against the case-1/10 block to see the same 4-insn gap.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086839.142426,
+  "score_before": 785,
+  "score_after": 785,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "Saved best 785 (rev 3579526da95c624ba124) still stands; plateau at 785 over 4 compiles this session, and reordering `ret`/`t` declarations gives the same diff. Remaining: jump table D_80341CEC differs in every case-block length (target entries 80 2c 58 b0 / 68 / f8 / 20 / 5c; ours a8 / 64 / ec / 20 / 48). Target keeps ret in $v0 and t in $t8/$t9; ours keeps t in $v0 and ret in $v1. Dropping `t` (inline compare) scored 2140. Duplicate `ret = 0` inside the if is optimised away. Next step: find why the case-1/2/3 blocks are each 4 bytes shorter in ours (likely a missing return-value or reload instruction in each block), before changing the switch.",
+  "by": "claude-haiku-61",
+  "created_at": 1797193843.574256,
+  "score_before": 785,
+  "score_after": 785,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "Improved from saved 785 to 310 (rev 082067e8333e90c029b1). Key change: assign `ret = 0` / `ret = 1` inside each branch arm (drop the up-front `ret = 0;`), which removed the bad jump-table block sizes; the jump table now matches the target layout. Tried and rejected: folding `t` into `if (*(s32*)(arg2+0x18C)+1 != 0)` -> 940 (rev 588de8a90157fc0bac86). Local repairs on the 310 revision (6 variants: branch orientation, arg0 spill, dup arm merge, switch offset `temp_v0-1`, split temporaries) -> none better than 310. Remaining diff is register-only: the target keeps ret in $v0 and t in $t8/$t9 with `lw $t8,0x18c($a2)`, while ours puts ret in $v1 and t in $v0. Next step: try `ret` as a separate variable declared last (after `t`), or declare `s32 t` as a u32 temp to change allocation.",
+  "by": "claude-haiku-60",
+  "created_at": 1797199120.041672,
+  "score_before": 785,
+  "score_after": 310,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "Unmatched this session. Best stays at 310 (rev 082067e8333e90c029b1, the saved best; restore with get_candidate(base=\"saved_best\")). Tried: (a) up-front `ret = 0;` before the switch, inner else not setting ret -> 1420; (b) `ret = 0;` at the top of each case arm, before the if-chain -> 990. Both variants change the switch's jump-table block layout: the jump table at D_80341CEC no longer matches ROM (ROM entries start 80 2c 58 b0 / 68 / f8 / 20 / 5c, ours differ), and the beqz on $at lands at the wrong offset. So ret placement inside the arms is coupled to the switch layout. Next step: keep the 310 source; the remaining diff is the target's `move $v0,$zero` before the arg2+4 compare in the case 4/11 arm and the li of 1 hoisted before `t` is computed. Try ordering only inside the case 4/11 arm (keep other arms as in 310) and check the jump table first, before judging the score.",
+  "by": "claude-haiku-61",
+  "created_at": 1797350161.230311,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "claude-haiku-61: Not matched. Current candidate (rev 082067e8333e90c029b1, score 310, same as saved best) differs only in register allocation and one extra `move $v1,$zero`. Target keeps `ret` in $v0 and the temp `t` in $t8/$t9; mine puts `ret` in $v1 and the temp in $v0. Control flow and stores match. Next step: try_local_repairs on the register/temporary lifetimes, e.g. make `t` a block-local declared inside each `if` arm so the temp is not hoisted into $v0, which would free $v0 for `ret`.",
+  "by": "claude-haiku-61",
+  "created_at": 1797378874.168289,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "claude-haiku-61 (session 2): no match, best stays 310 (saved, rev 082067e8333e90c029b1). Re-verified the saved C: 310 (96.9%). The control flow, stores and jump table are right. The only differences are register placement: target keeps `ret` in $v0 and `t` in $t8/$t9, ours has ret in $v1 and t in $v0, plus one extra `move $v1,$zero`. Tried this session: swapping the declaration order of ret/t (310, no effect); switching on the call result directly without temp_v0 (310, no effect); try_local_repairs families (dup_arm_and_merge, switch_offset_table, case_temporary split, nested disjunction): all worse (656 to 8155), and the switch_offset_table variant changes the jump table so it no longer matches ROM. Next step: the extra `move $v1,$zero` is the remaining target-vs-ours mismatch in the case 4/11 arm. Try making the `ret = 0` in the else branch of the inner if a shared assignment (`ret = 0;` placed once before the `if (*(s32*)(arg2+4) == 0x14)` test and removed from the inner else) while keeping the jump table order unchanged.",
+  "by": "claude-haiku-61",
+  "created_at": 1797397383.762254,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
+ },
+ {
+  "function": "func_802C57D8",
+  "text": "claude-haiku-61 (session 3): not matched. Best stays 310; start_from is that best (case bodies in target order: case 4/11, case 2, case 1/10, case 3, default). Only register allocation differs: target keeps ret in $v0 and temp t in $t8/$t9; ours puts ret in $v1 and t in $v0, plus one extra `move $v1,$zero`. Tried: ret=0 at top of each case (785, worse); ret=0 at top plus inside the if (785, no change); inlining t as `if (*(s32*)(arg2+0x18C)+1 != 0)` (2845, worse). Local repairs (6 trials) found nothing better than 310.\nNext step: try a block-local `s32 t` declared inside each if-branch so IDO may assign ret to $v0.\n(The best attempt is now C that does what the game does, score 310: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-61",
+  "created_at": 1797421040.56094,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
  }
 ]
