@@ -10446,14 +10446,6 @@
   "score_after": 830
  },
  {
-  "function": "func_8020321C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. The machine draft is not compilable: D_8025B988 is used as a pointer but declared s32, and the alSndpAllocate return is stored through a casted pointer. Declare D_8025B988 as a pointer to s16 table (or u8 array) and rewrite the draft by hand before comparing. Also note the u8 arg0 parameter and the fault_assert varargs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655139.304472,
-  "score_before": 2047,
-  "score_after": 2047
- },
- {
   "function": "func_8022E044",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. The machine draft is a 600-byte object-update routine with a 0x78-stride loop over a global array, float field math, and calls to func_8020672C, func_8020802C, func_80228E64, func_8022AA40. Its draft control flow is rough (do/while(0) wrappers, a loop on var_v0*8). Recommended start: rewrite the loop by hand, then compare. The ido-5.3 profile scored 4979 but is unverified.",
   "by": "api-claude-haiku-5-5-20",
@@ -26805,14 +26797,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a50076949da032feb2910c3dee4315967fa5bfcc0f92fd7daad929fa0819dd74"
  },
  {
-  "function": "func_8020321C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget nearly used. Machine draft does not compile as-is: D_8025B988 is used as a pointer/array base but declared s32 (declare it as s16 table pointer or u8 array), and the alSndpAllocate result is stored through a s16* cast (the return is s16, so assign to a s16 local first). Also the draft's `do {} while(0)` lines are artifacts to remove. Next step: fix those declarations, compile once, then compare the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791255.914305,
-  "score_before": 1432,
-  "score_after": 1432
- },
- {
   "function": "func_8022E044",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget nearly used. Draft is rough (do/while(0) wrappers, var_v0 loop on 0x78 stride over D_802508D0). Recorded ido-5.3 profile (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) scored 3231 vs 3241 under ido-7.1. Next step: rewrite the loop cleanly (struct stride 0x78, 0x3 flag at +3, f32 fields at 0x20/0x60/0x64/0x68/0x30..0x58), compile under ido-7.1 and check the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -34719,14 +34703,6 @@
   "created_at": 1796817431.497173,
   "score_before": 788,
   "score_after": 788
- },
- {
-  "function": "func_8020321C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. Handoff: the machine draft does not compile as-is. D_8025B988 is used as a base pointer, so declare it as a pointer to s16 (or u8 array) and index it accordingly. The alSndpAllocate result is s16, so assign to an s16 local before storing. Strip the do{}while(0) wrappers and the M2C macros, then compile once. Next step: rewrite cleanly by hand (func_80234E90 / alSndpGetState / alSndpDeallocate sequence with the fault_assert calls) and compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817437.015088,
-  "score_before": 1432,
-  "score_after": 1432
  },
  {
   "function": "func_8022E044",
@@ -44281,14 +44257,6 @@
   "score_after": 788
  },
  {
-  "function": "func_8020321C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. The machine draft does not compile as-is. D_8025B988 is used as a base pointer, so declare it as an s16 table pointer or u8 array and index it. The alSndpAllocate result is s16, so assign it to an s16 local first, then store it. Strip the do{}while(0) wrappers and the M2C macros. Next step: write the clean version with those fixes and compile once for a baseline, then check the branch to alSndpStop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846503.1163242,
-  "score_before": 1432,
-  "score_after": 1432
- },
- {
   "function": "func_8022E044",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. The draft is a loop over D_802508D0 with a 0x78 stride (the loop test is var_s2 < var_v0*8, with var_v0 = count*0xF). It has do/while(0) wrappers and M2C_FIELD macros to strip. Best: ido-7.1 3241 (saved), ido-5.3 3231 (recorded). Next step: rewrite it as a plain struct loop with the 0x78 stride, the flag byte at +3, and f32 fields at 0x20, 0x60/0x64/0x68 and the 0x30..0x58 matrix block, then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -48881,15 +48849,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a50076949da032feb2910c3dee4315967fa5bfcc0f92fd7daad929fa0819dd74"
  },
  {
-  "function": "func_8020321C",
-  "text": "Progress 1432 -> 130 (99.1%). Stack frame 0x30 and all fault_assert strings/args now match (first fault_assert is (\"sndp -> target != -1\", \"_aobj.c\", 0x42C); the second is (\"snd\",\"_aobj.c\",0x43A)). Remaining: 26 register-allocation rows only. Target loads `lw t5,(s1)` (s1=&D_80256DE4) before `lui t1,%hi(D_8025B97C)`; ours loads into t1 and lui into t7. Tried: local temp for the u8 index (current, 130), volatile, arg0 as s32, s16 stores, merging temps: all equal or worse. Next step: try reordering the `temp_v` statement relative to the `alSndpGetState`/`D_8025B988` block, or a separate `s8 *base = D_80256DE4` copy declared before temp_s0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796858700.922278,
-  "score_before": 1432,
-  "score_after": 130,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d849e0bc3aa8e3537eb4437a87e1a71d0347a5913493fe0c4fa0ad622b1dc36a"
- },
- {
   "function": "func_8022E044",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. Draft still has do/while(0) wrappers and M2C_FIELD macros; the loop is over D_802508D0 with a 0x78 stride. Next step: rewrite as plain struct-pointer code and compile once to see the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -52625,14 +52584,6 @@
   "score_after": 1301
  },
  {
-  "function": "func_8020321C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (effort budget). Saved best is 130 (99.1%), 26 register-allocation rows only; frame 0x30 and fault_assert strings/args match. Target loads lw t5,(s1) (s1=&D_80256DE4) before lui t1,%hi(D_8025B97C); ours loads into t1 and lui into t7. Next step: start from saved best, not the inherited candidate; try moving the D_8025B97C read (temp_v / temp_a3 chain) after the first D_80256DE4 index so the s1 base is loaded first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872832.267647,
-  "score_before": 130,
-  "score_after": 130
- },
- {
   "function": "func_8022E044",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget); no compile made. Saved best 3241 (ido-7.1), ido-5.3 recorded 3231. Draft is a loop over D_802508D0 with 0x78 stride, loop bound var_v0*8 with var_v0 = count*0xF, and has do/while(0) wrappers and M2C_FIELD macros to strip. Next step: rewrite as plain struct-pointer code (no M2C_FIELD, no do/while(0)), compile once, then read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -53056,14 +53007,6 @@
   "created_at": 1796873735.2177548,
   "score_before": 2034,
   "score_after": 2034
- },
- {
-  "function": "func_8020321C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 130 (rev c1d9cc80), 26 register rows only. This session: try_local_repairs 6 trials on c1d9cc80 (signedness u32 temp_a3 130; declaration_order 137; callee param int 820; temp hoist 555; reassociate 135; guard_shape 950). None beat 130. Next step: the target loads lw $t5,($s1) (s1=&D_80256DE4) before lui $t1,%hi(D_8025B97C); try hoisting the D_80256DE4 load into a named s8 *s1 local declared before temp_s0, so the first load takes t5 and the D_8025B97C pair gets t1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796873750.0063329,
-  "score_before": 130,
-  "score_after": 130
  },
  {
   "function": "func_8021E400",
@@ -60357,15 +60300,6 @@
   "score_after": 788
  },
  {
-  "function": "func_8020321C",
-  "text": "Not matched. Saved best 130 (rev ab6a054a83131a20fda7 is the same source), 26 register-only rows, frame and calls match. This session: compile_variants (3 trials: extra temp_a3=0 line; reordered declarations temp_s0/temp_a3/temp_v; temp_v=0 after temp_s0) all stayed at 130. Target loads temp_v (lw t5,(s1)) before the lui of gSfxAlBank; ours loads into t1 and uses t7 for the lui. Next step: try a u32 or s32 type change on temp_v, or hoist the gEmitterPool index load into a separate local that is read once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797011684.910202,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d849e0bc3aa8e3537eb4437a87e1a71d0347a5913493fe0c4fa0ad622b1dc36a"
- },
- {
   "function": "func_8022E044",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I stopped at my effort limit before any compile, so no new findings. The saved C is still the m2c draft with do/while(0) wrappers and M2C_FIELD macros. Saved best is 3241 (ido-7.1); the ido-5.3 attempt recorded 3231. Next step: rewrite as plain struct-pointer code (drop M2C_FIELD and the do/while(0) wrappers, with a 0x78-stride loop over gEntryPool, the 0x108/0x10C/0x110 arg0 position fields and the 0x30..0x58 output fields), then compile once to see the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -63852,15 +63786,6 @@
   "score_after": 788
  },
  {
-  "function": "func_8020321C",
-  "text": "Compiled the saved best (ab6a054a8313, score 130) again: still 26 register-only rows, frame and calls match. Target loads lw $t5,($s1) before lui $t1,%hi(gSfxAlBank), while ours loads into $t1 and uses $t7 for the lui. Earlier local repairs and compile_variants (temp reorders, u32 temp_a3, hoisting temp_v) all stayed at 130 or worse. Next step: test a source form where temp_v comes from a separate load of gEmitterPool+temp_s0+0x8C that is declared before temp_s0 is used, or try the single-expression form *(s32 *)(*(s8 **)(gSfxAlBank + ...)) for the second chain, to change which register the gSfxAlBank lui gets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026697.901299,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d849e0bc3aa8e3537eb4437a87e1a71d0347a5913493fe0c4fa0ad622b1dc36a"
- },
- {
   "function": "func_8022E044",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I ended the session at my effort limit before any compile, so there are no new findings. The saved C is still the m2c draft, with do/while(0) wrappers and M2C_FIELD macros. Next step: compile a plain struct-pointer rewrite (no M2C_FIELD, no do/while(0), field offsets 0x3, 0x20, 0x30-0x58, 0x60-0x68, 0xC, 0x108-0x110 on arg0) and check the frame size against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -65333,14 +65258,6 @@
   "created_at": 1797031952.673912,
   "score_before": 788,
   "score_after": 788
- },
- {
-  "function": "func_8020321C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released because my session allowance is nearly used. Saved best rev ab6a054a83131a20fda7 (score 130) has frame and calls matching and 26 register-only rows. Target loads temp_v (lw t5,(s1)) before the lui of gSfxAlBank; ours loads into t1 and uses t7 for the lui. Earlier compile_variants and local repairs stayed at 130. Next step: try temp_v read via a separate u8 load declared after temp_a3, or swap which of gSfxAlBank and gEmitterPool is read first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031960.547339,
-  "score_before": 130,
-  "score_after": 130
  },
  {
   "function": "func_8022E044",
@@ -68007,14 +67924,6 @@
   "score_after": 898
  },
  {
-  "function": "func_8020321C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (rev ab6a054a8313, score 130), not the shown draft. Frame and calls match; 26 register-only rows remain. Target loads lw $t5,($s1) before lui $t1,%hi(gSfxAlBank), while ours loads into $t1 and uses $t7 for the lui. Next step: try a source form where temp_v is loaded from a separate statement placed before the gSfxAlBank read.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039843.638703,
-  "score_before": 130,
-  "score_after": 130
- },
- {
   "function": "func_8021E400",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (rev 0bf24d5f4e4a9fa872d0, 17054 under ido-7.1; 5999 under ido-5.3, unverified), not the m2c draft. Target frame 0x70 with s0-s7 and fp saved; sp54/sp60/sp64 at 0x54/0x60/0x64. Next step: compile the saved best once under ido-7.1 and fix the frame size before the register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -68545,14 +68454,6 @@
   "created_at": 1797040867.3704371,
   "score_before": 898,
   "score_after": 898
- },
- {
-  "function": "func_8020321C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (rev ab6a054a83131a20fda7, score 130). Frame and calls match; 26 register-only rows remain. Target loads temp_v (lw $t5,($s1)) before the lui of gSfxAlBank, while ours loads into $t1 and uses $t7 for the lui. Next step: try declaring temp_v before the gSfxAlBank use, or compile_variants on the declaration order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040874.973734,
-  "score_before": 130,
-  "score_after": 130
  },
  {
   "function": "func_8021E400",
@@ -102072,5 +101973,140 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:48cb91b30a4bb53daf1eabb66653bd31203d45987e0fd8cf853ef5b0b0b3bc19"
+ },
+ {
+  "function": "func_8020321C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. The machine draft is not compilable: D_8025B988 is used as a pointer but declared s32, and the alSndpAllocate return is stored through a casted pointer. Declare D_8025B988 as a pointer to s16 table (or u8 array) and rewrite the draft by hand before comparing. Also note the u8 arg0 parameter and the fault_assert varargs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655139.304472,
+  "score_before": 2047,
+  "score_after": 2047
+ },
+ {
+  "function": "func_8020321C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget nearly used. Machine draft does not compile as-is: D_8025B988 is used as a pointer/array base but declared s32 (declare it as s16 table pointer or u8 array), and the alSndpAllocate result is stored through a s16* cast (the return is s16, so assign to a s16 local first). Also the draft's `do {} while(0)` lines are artifacts to remove. Next step: fix those declarations, compile once, then compare the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791255.914305,
+  "score_before": 1432,
+  "score_after": 1432
+ },
+ {
+  "function": "func_8020321C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. Handoff: the machine draft does not compile as-is. D_8025B988 is used as a base pointer, so declare it as a pointer to s16 (or u8 array) and index it accordingly. The alSndpAllocate result is s16, so assign to an s16 local before storing. Strip the do{}while(0) wrappers and the M2C macros, then compile once. Next step: rewrite cleanly by hand (func_80234E90 / alSndpGetState / alSndpDeallocate sequence with the fault_assert calls) and compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817437.015088,
+  "score_before": 1432,
+  "score_after": 1432
+ },
+ {
+  "function": "func_8020321C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. The machine draft does not compile as-is. D_8025B988 is used as a base pointer, so declare it as an s16 table pointer or u8 array and index it. The alSndpAllocate result is s16, so assign it to an s16 local first, then store it. Strip the do{}while(0) wrappers and the M2C macros. Next step: write the clean version with those fixes and compile once for a baseline, then check the branch to alSndpStop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846503.1163242,
+  "score_before": 1432,
+  "score_after": 1432
+ },
+ {
+  "function": "func_8020321C",
+  "text": "Progress 1432 -> 130 (99.1%). Stack frame 0x30 and all fault_assert strings/args now match (first fault_assert is (\"sndp -> target != -1\", \"_aobj.c\", 0x42C); the second is (\"snd\",\"_aobj.c\",0x43A)). Remaining: 26 register-allocation rows only. Target loads `lw t5,(s1)` (s1=&D_80256DE4) before `lui t1,%hi(D_8025B97C)`; ours loads into t1 and lui into t7. Tried: local temp for the u8 index (current, 130), volatile, arg0 as s32, s16 stores, merging temps: all equal or worse. Next step: try reordering the `temp_v` statement relative to the `alSndpGetState`/`D_8025B988` block, or a separate `s8 *base = D_80256DE4` copy declared before temp_s0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796858700.922278,
+  "score_before": 1432,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d849e0bc3aa8e3537eb4437a87e1a71d0347a5913493fe0c4fa0ad622b1dc36a"
+ },
+ {
+  "function": "func_8020321C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (effort budget). Saved best is 130 (99.1%), 26 register-allocation rows only; frame 0x30 and fault_assert strings/args match. Target loads lw t5,(s1) (s1=&D_80256DE4) before lui t1,%hi(D_8025B97C); ours loads into t1 and lui into t7. Next step: start from saved best, not the inherited candidate; try moving the D_8025B97C read (temp_v / temp_a3 chain) after the first D_80256DE4 index so the s1 base is loaded first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872832.267647,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_8020321C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 130 (rev c1d9cc80), 26 register rows only. This session: try_local_repairs 6 trials on c1d9cc80 (signedness u32 temp_a3 130; declaration_order 137; callee param int 820; temp hoist 555; reassociate 135; guard_shape 950). None beat 130. Next step: the target loads lw $t5,($s1) (s1=&D_80256DE4) before lui $t1,%hi(D_8025B97C); try hoisting the D_80256DE4 load into a named s8 *s1 local declared before temp_s0, so the first load takes t5 and the D_8025B97C pair gets t1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873750.0063329,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_8020321C",
+  "text": "Not matched. Saved best 130 (rev ab6a054a83131a20fda7 is the same source), 26 register-only rows, frame and calls match. This session: compile_variants (3 trials: extra temp_a3=0 line; reordered declarations temp_s0/temp_a3/temp_v; temp_v=0 after temp_s0) all stayed at 130. Target loads temp_v (lw t5,(s1)) before the lui of gSfxAlBank; ours loads into t1 and uses t7 for the lui. Next step: try a u32 or s32 type change on temp_v, or hoist the gEmitterPool index load into a separate local that is read once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797011684.910202,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d849e0bc3aa8e3537eb4437a87e1a71d0347a5913493fe0c4fa0ad622b1dc36a"
+ },
+ {
+  "function": "func_8020321C",
+  "text": "Compiled the saved best (ab6a054a8313, score 130) again: still 26 register-only rows, frame and calls match. Target loads lw $t5,($s1) before lui $t1,%hi(gSfxAlBank), while ours loads into $t1 and uses $t7 for the lui. Earlier local repairs and compile_variants (temp reorders, u32 temp_a3, hoisting temp_v) all stayed at 130 or worse. Next step: test a source form where temp_v comes from a separate load of gEmitterPool+temp_s0+0x8C that is declared before temp_s0 is used, or try the single-expression form *(s32 *)(*(s8 **)(gSfxAlBank + ...)) for the second chain, to change which register the gSfxAlBank lui gets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026697.901299,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d849e0bc3aa8e3537eb4437a87e1a71d0347a5913493fe0c4fa0ad622b1dc36a"
+ },
+ {
+  "function": "func_8020321C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released because my session allowance is nearly used. Saved best rev ab6a054a83131a20fda7 (score 130) has frame and calls matching and 26 register-only rows. Target loads temp_v (lw t5,(s1)) before the lui of gSfxAlBank; ours loads into t1 and uses t7 for the lui. Earlier compile_variants and local repairs stayed at 130. Next step: try temp_v read via a separate u8 load declared after temp_a3, or swap which of gSfxAlBank and gEmitterPool is read first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031960.547339,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_8020321C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (rev ab6a054a8313, score 130), not the shown draft. Frame and calls match; 26 register-only rows remain. Target loads lw $t5,($s1) before lui $t1,%hi(gSfxAlBank), while ours loads into $t1 and uses $t7 for the lui. Next step: try a source form where temp_v is loaded from a separate statement placed before the gSfxAlBank read.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039843.638703,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_8020321C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (rev ab6a054a83131a20fda7, score 130). Frame and calls match; 26 register-only rows remain. Target loads temp_v (lw $t5,($s1)) before the lui of gSfxAlBank, while ours loads into $t1 and uses $t7 for the lui. Next step: try declaring temp_v before the gSfxAlBank use, or compile_variants on the declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040874.973734,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_8020321C",
+  "text": "Saved best 130 (rev ab6a054a83131a20fda7): frame, stack, and calls match. 26 register-only rows differ: target keeps the gEmitterPool pointer in $t5 and gSfxAlBank hi in $t1. Local repairs had no applicable family. Declaration reorder and a bank local both scored worse.\nu8 temp_v on saved best (130, no change); temp_s0 declared first (137, frame 0x38); local s8 *bank = gSfxAlBank before temp_a3 (480, worse, reordered loads and a0 regalloc)\nall three ended no better than the saved best 130; the bank local made the candidate worse",
+  "by": "claude-haiku-61",
+  "created_at": 1797279895.2961311,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d849e0bc3aa8e3537eb4437a87e1a71d0347a5913493fe0c4fa0ad622b1dc36a"
+ },
+ {
+  "function": "func_8020321C",
+  "text": "Still saved best 130 (rev ab6a054a83131a20fda7). This session: try_local_repairs on scratch_role_reuse, parameter_carriers, dead_copy_source had no applicable untried repair. Reordering the operands of the gEmitterPool index (temp_s0 + 0x8C vs (temp_s0 + 0x8C)) gives 130 again (rev a99bc29cbf7989da58e3) and changes the addu operand order, so it is not an improvement. The remaining 26 differences are register allocation only: the target keeps the gEmitterPool pointer in $t5 and gSfxAlBank hi in $t1, with temp_v in $t7. Next step: try a pointer local (s8 *pool) holding gEmitterPool + temp_s0 declared before temp_v, so the pool value's lifetime is a named variable instead of a rematerialised expression.",
+  "by": "claude-haiku-61",
+  "created_at": 1797386550.456877,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d849e0bc3aa8e3537eb4437a87e1a71d0347a5913493fe0c4fa0ad622b1dc36a"
+ },
+ {
+  "function": "func_8020321C",
+  "text": "claude-haiku-61, this session: still saved best 130 (rev ab6a054a83131a20fda7). Frame, stack and calls match; only 26 register rows differ. try_local_repairs (6 variants: pgSfxPlayer alias 137, arg0 as s32 755, inline deref 805, unused f32 param 700, temp_v*=4 210, volatile loads 130) gave nothing better. Next step: the target loads the gEmitterPool 0x8C byte into $t5 first and keeps the gSfxAlBank hi in $t1; try declaring temp_v/temp_a3 in a different order or loading the 0x8C byte before the func_802011D0 call, not via alias locals.",
+  "by": "claude-haiku-61",
+  "created_at": 1797402557.47101,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d849e0bc3aa8e3537eb4437a87e1a71d0347a5913493fe0c4fa0ad622b1dc36a"
+ },
+ {
+  "function": "func_8020321C",
+  "text": "Not matched. Saved best stays 130 (rev ab6a054a83131a20fda7). This session: hoisting the gEmitterPool 0x8C load (temp_v) to the top of the function scored 1315 (worse); the target loads it late, after the alSndpDeallocate call, so keep the original order. Target also stores a0 at 0x30(sp), and the candidate spills ra/s2 first, so the frame/prologue order differs. Next step: from the saved best, leave statement order alone and try only the register choice for gSfxAlBank (target keeps the hi half in $t1 and loads gSfxAlBank lw from ($s1) after the temp_v load).",
+  "by": "claude-haiku-61",
+  "created_at": 1797411377.107026,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d849e0bc3aa8e3537eb4437a87e1a71d0347a5913493fe0c4fa0ad622b1dc36a"
  }
 ]
