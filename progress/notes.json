@@ -7879,15 +7879,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444d58c07f9d044bfc41e8e0ada0e00a6b862098727af7ef143f99571893af79"
  },
  {
-  "function": "func_802B1DE8",
-  "text": "Rewrote with plain casts (m2c macros don't compile in this harness; externs/prototypes must be in source). Best 1057 at c2258e6b493c746ce0d4 (1059 without the pad). Remaining: (1) frame 0x38 vs target 0x30 \u2014 target sp24 at 0x24, ra 0x1C, s0 0x18; our sp24 at 0x20; adding a pad local moved frame to 0x40, so no simple local-size fix found. (2) IDO folds temp_a2+0xD8 into 0x27C($s0), so the first pointer load uses $v1 and not target's `lw $v0,0xD8($a2)`; casting the base did not change it. (3) `move $a1,$zero` vs target `addiu $a1,$zero,0` (opcode-only). Next step: try expressing the first call's pointer via a separate struct-pointer variable typed differently, or try the first-call-load CSE trick (declare second pointer first) in compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796643342.468262,
-  "score_before": 1677,
-  "score_after": 1057,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
- },
- {
   "function": "func_802A8568",
   "text": "Near match 119 at revision 3349ecb3a49abbdf9a04 (98.7%). Structure is right: 4-iteration do/while calling func_802E9B5C(arg0+0x362C) and func_8022C46C(i), flag s4, then 4 func_803...-style setup calls and infinite loop. Frame 0x90 matches with `f32 sp78[4]` plus `f32 sp48[12]` (mtx). Remaining: target puts sp48 at 0x48 (ours 0x50), and the flag var lives in $s4 while ours uses $s3 for the flag (pointer arg0+0x362C is in $s4 in ours). Tried: swapping i/s4 declaration order, a separate pointer local p, sp48/sp78 order swap: no change or worse (121/119). Next step: try making the arg0+0x362C pointer the first declared local (before i and s4) or express flag as `s32 s4` declared before `s32 i` with the pointer local, to swap which of s3/s4 gets the flag; and try sp48 declared after sp78 with [4] vs [5] to move sp48 down 8 bytes.",
   "by": "api-claude-haiku-5-5-20",
@@ -17379,15 +17370,6 @@
   "score_after": 380
  },
  {
-  "function": "func_802B1DE8",
-  "text": "Not matched. Current rev cb000d0b4ea2bee421fc (pad local removed) scores 354; saved best 352 (historical). Frame is the main issue: ours 0x48, target 0x30 (sp24 at 0x24 in target, 0x20 in ours; ra 0x1C, s0 0x18). Also register diffs: target uses v0 for the 0x1A0 pointer and 0x447A lui goes to $at (ours uses a0). Candidate C's casts produce warnings 709 (incompatible function-pointer types); fixing those to plain void(*)(s32,...) typed calls may change allocation. Next step: rewrite the five indirect calls with typed function pointers (e.g. (*(void (**)(s32,s32))(...)) variants) and reduce locals so the frame is 0x30; the frame jump from 0x30 to 0x48 likely comes from the extra t_N locals being spilled.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693853.809,
-  "score_before": 352,
-  "score_after": 352,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
- },
- {
   "function": "func_80297B90",
   "text": "Not matched. Best: score 261 at rev f72a5af738e88cd4098e. Progress: the float arg now comes through `f32 f` (declared at top, assigned `f = *(f32*)((s8*)&sp34 + D_80348B9F*4)` then passed) and the frame is 0x58 with `s32 pad2[1]` after sp34 (the 720->263 step was declaring `f32 f` and dropping the old inline arg). Remaining: (1) sp34 lands at sp+0x40 but target has it at sp+0x34 \u2014 the layout depends on where pads sit: pad[2] before sp34 gives 0x38, after gives 0x40, pad[1] before + pad[2] after gives frame 0x60 at 0x44; (2) the struct copy `sp34 = *(Blk*)D_80324204` uses lw/sw through $at in the target (lw $at,($t9); sw $at,($v0); lw $t1,4($t9)...), ours uses t1/t0 alternation. Next step: find a stack-layout that puts sp34 at 0x34 with frame 0x58 (try a 4-byte pad before sp34 and remove the pad2 after, or declare sp34 as s32 w[6] instead of Blk struct), then the copy register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -20846,15 +20828,6 @@
   "score_after": 380
  },
  {
-  "function": "func_802B1DE8",
-  "text": "Not matched. Best measured remains 354 at rev cb000d0b4ea2bee421fc (pad removed). Tried changing func_803096D8's first param to f32 (rev dafabe3ea7634be159a1): the target loads 0x447A0000 via `lui $at; mtc1 $at,$f12` (integer bit pattern moved to FPU), so a plain f32 param gives 719 (worse). Passing 1000.0f gives lwc1 from a pool instead, also wrong. Target needs an int-to-float bit move (union/bitcast-style) for that arg. Frame: target 0x30 (ra 0x1C, s0 0x18, sp24 0x24), ours 0x48/0x38; no local-size tweak fixed it. Next step: find a bit-cast form that IDO compiles to lui+mtc1 for the func_803096D8 first argument, then re-check frame with sp24 spill at 0x24.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770169.447128,
-  "score_before": 352,
-  "score_after": 352,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
- },
- {
   "function": "func_802CEF48",
   "text": "Best score 6 (saved, revision b03ed59fa8418628e154). Target frame is 0x78; sp38 at 0x38..0x74; sp34=0x34, sp2C=0x2C, sp30 should be 0x30 and sp24 (ADA8 result) should be 0x24. Current best puts sp30 at 0x24 and sp24 at 0x74 (the only remaining stack diff, 6 rows). Tried, all worse or equal: 3 declaration-order permutations of the locals (scores 9-16), removing temp_fa0/temp_fa1 (frame becomes 0x70, score 26), and substituting sp34/sp30 for temps in the calls (equal 6 or 448+). spill_normalization and stack_padding local repairs had no applicable trials. Next step: try declaring the 0x24 result local after a temp that is reloaded across the calls, or use sp30 as the target of the first ADA8 argument stores, to swap the 0x24/0x30 slot assignment while keeping frame 0x78.",
   "by": "api-claude-haiku-5-5-20",
@@ -23869,14 +23842,6 @@
   "created_at": 1796785407.87227,
   "score_before": 380,
   "score_after": 380
- },
- {
-  "function": "func_802B1DE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget low). Start from the saved best (about 352-354 per prior handoff, rev cb000d0b4ea2bee421fc). Known issues: frame 0x48 vs target 0x30 (sp24 should be at 0x24, ra 0x1C, s0 0x18); 0x447A0000 must be an integer bit move (lui $at + mtc1) not a float literal; casts to function-pointer types cause warnings. Next step: fix the frame size first by removing the extra do-while/temp locals, then retest the 0x447A0000 argument.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796785469.196168,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802BA6F8",
@@ -31275,14 +31240,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444d58c07f9d044bfc41e8e0ada0e00a6b862098727af7ef143f99571893af79"
  },
  {
-  "function": "func_802B1DE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of low-effort session; no compile by me. Start from saved best (about 352-354, rev cb000d0b4ea2bee421fc). Known issues from prior handoffs: frame 0x48 vs target 0x30 (sp24 should be at 0x24, ra 0x1C, s0 0x18); the 0x447A0000 argument must be an integer bit move (lui $at + mtc1), not a float literal; func_803096D8 with a f32 first param scores worse. Next step: from the saved best, shrink the frame by removing the pad/t_N locals and retesting the arg layout before touching the float argument.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812036.4926589,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_80299FE4",
   "text": "Saved best 20 at rev 965bae8eef83844c121f. Two more variants this session (declaring v1 first; splitting the store through a local g) scored 20, no change. Remaining 4 register rows: target uses v1 for the 0x6D0 pointer and reuses v1 for the D_8032AA80 lui; ours uses v0. Next step: make the D_8032AA80 argument a separate scoped temp (u8 *t = &D_8032AA80 style) or pass the 0x6D0 pointer through a u8 * parameter-like local declared after var_s1, so the v1 live range starts after the loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -35248,14 +35205,6 @@
   "score_after": 380
  },
  {
-  "function": "func_802B1DE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget ending). Start from saved best (about 352-354, rev cb000d0b4ea2bee421fc). Next step: fix frame 0x48 vs target 0x30 (sp24 at 0x24, ra 0x1C, s0 0x18); write 0x447A0000 as an integer bit move (lui $at + mtc1), not a float literal.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796823956.631985,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802BA6F8",
   "text": "Best this session: 2538 at rev f887426ff115bd4606a3 (m2c draft with f32 locals sp38/sp34/sp3C and f32 pointer loads). Target frame is 0x40 with a0/a2/a3 saved at 0x40/0x48/0x4c and float locals at 0x3C(&sp3C, a1), 0x38(&sp38, a2), 0x34(&sp34, a3). Our frame is 0x38 (sp at 0x34..0x3C mismatched by 4). Adding an unused s32 pad[2] gives 2531; adding f64 sp30 gives 2396 (frame 0x48, wrong); two s32 pads give frame 0x48 too. Also the float-load offsets differ in order (target loads ($s0) first then 0x10,0x20,0x30; draft starts from 0xC), so the arg1 matrix term order needs rework.\nNext step: find a local-set that yields frame 0x40 with a0 at 0x40 (e.g. an extra 8-byte struct/array local declared AFTER the three floats), then fix matrix-term order to match ($s0),0x10,0x20,0x30 for the first dot product.",
   "by": "api-claude-haiku-5-5-20",
@@ -38912,14 +38861,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444d58c07f9d044bfc41e8e0ada0e00a6b862098727af7ef143f99571893af79"
  },
  {
-  "function": "func_802B1DE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). No compile by me. Next step: from saved best (rev cb000d0b4ea2bee421fc, ~352), fix the frame 0x48 vs target 0x30 (sp24 at 0x24, ra 0x1C, s0 0x18), and write the 0x447A0000 argument as an integer bit move (lui $at + mtc1) rather than a float literal.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796837583.999548,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802BA6F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile by me. Saved best 2396 (rev from prior notes, f887426ff115bd4606a3 / 94523526a1668ffeeb28 line). Target frame is 0x40 with a0/a2/a3 at 0x40/0x48/0x4c; ours differs. Next step: start from the f32 *arg1 indexing candidate (score 2538) and add an extra 8-byte local declared after the three floats so the frame becomes 0x40, then fix the first dot-product term order to ($s0)+0x10,+0x20,+0x30.",
   "by": "api-claude-haiku-5-5-20",
@@ -40519,14 +40460,6 @@
   "score_before": 380,
   "score_after": 380,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444d58c07f9d044bfc41e8e0ada0e00a6b862098727af7ef143f99571893af79"
- },
- {
-  "function": "func_802B1DE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). No compile by me. Saved best per prior notes is rev cb000d0b4ea2bee421fc (~352). Next step: from that best, fix the frame size 0x48 vs target 0x30 (sp24 at 0x24, ra 0x1C, s0 0x18), and write the 0x447A0000 argument as an integer bit move (lui $at + mtc1) rather than a float literal.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796841537.808822,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802BA6F8",
@@ -44933,14 +44866,6 @@
   "created_at": 1796852934.412624,
   "score_before": 380,
   "score_after": 380
- },
- {
-  "function": "func_802B1DE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached). Start from saved best cb000d0b4ea2bee421fc (~352), not the m2c draft. Next step: fix the frame (0x48 vs target 0x30; sp24 at 0x24, ra 0x1C, s0 0x18) by removing the nested do{}while(0) wrappers and the extra pad local, then write 0x447A0000 as an integer bit move (lui $at + mtc1) rather than a float literal.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796852943.288599,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802BA6F8",
@@ -56514,14 +56439,6 @@
   "score_after": 565
  },
  {
-  "function": "func_802B1DE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked by me; releasing because this session's effort budget is nearly used. No compile done. Next step: start from saved best rev cb000d0b4ea2bee421fc, fix the frame (0x48 vs target 0x30; sp24 at 0x24, ra 0x1C, s0 0x18) by removing the nested do{}while(0) wrappers and the pad local, then write 0x447A0000 as an integer bit move rather than a float literal.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797008208.683,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_8028C7D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: I am stopping on session budget after two earlier claims. No compile was run on this claim. Saved best 20 at rev 990550e65516bec2b769 (4 register rows). Prior handoff: target does mfc1 $v0,$f10 then andi $a3,$v0,0xff; ours does mfc1 straight into $a3. Next step: try an s32 temp holding (s32)(f*255.0f) and then `& 0xFF` on the first update_rgba only, as in the handoff notes.",
   "by": "api-claude-haiku-5-5-20",
@@ -59027,14 +58944,6 @@
   "score_after": 565
  },
  {
-  "function": "func_802B1DE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked by me; ending the session and releasing unclaimed. Next step: start from the saved best (rev cb000d0b4ea2bee421fc, not this draft), fix the frame to 0x30 (ra 0x1C, s0 0x18, sp24 0x24) by removing the nested do{}while(0) wrappers and the pad local, then load 0x447A0000 via lui/mtc1 as the handoff says.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016470.591779,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_8028C7D4",
   "text": "Saved best stays 20 at rev 990550e6 (4 register rows). This session: one patch hoisting M2C_FIELD(arg0,f32*,0x12C) into temp_fv0 before the first update_rgba scored 255 (worse; target reloads lwc1 $f4,0x12c after mtc1 $at,$f6 and multiplies with $f4 as second operand). Not recovered in this handoff. Next step: from saved best, keep the first update_rgba float load inline and try a literal-order change of the 255.0f multiply operands, e.g. (s32)(255.0f * f) instead of (f * 255.0f).",
   "by": "api-claude-haiku-5-5-20",
@@ -59305,15 +59214,6 @@
   "score_before": 565,
   "score_after": 565,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cb8271fa70c4199e99ca2d3c14d60eb4af33ddbaa3d7a71712041ea678f9048"
- },
- {
-  "function": "func_802B1DE8",
-  "text": "Not matched. Compiled one clean rewrite (no nested do-while wrappers, no pad local): score 892, worse than saved best 200 (rev cb000d0b4ea2bee421fc). Its first mismatch is the frame: candidate uses -0x48 vs target -0x30 (sp24 at 0x24, ra 0x1C, s0 0x18). Also the target loads the 0x1A0 object pointer into v0 and reuses it, and the candidate reloads through v1 and an extra lw 0x27c. Next step: start from the saved best cb000d0b4ea2bee421fc, not this draft, and reduce its frame to 0x30 first by removing the pad local, then fix the t_1/t_2 pointer reuse order so the 0xD8 load goes into $v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797017557.8494668,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
  },
  {
   "function": "func_803021B8",
@@ -68447,14 +68347,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:444d58c07f9d044bfc41e8e0ada0e00a6b862098727af7ef143f99571893af79"
  },
  {
-  "function": "func_802B1DE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget reached); no compile done. Saved best stays 200 (rev cb000d0b4ea2bee421fc), not the current draft (945d2819..., scored 1057 in trials). Carry-over from prior notes: the first mismatch is the frame size (candidate -0x48, target -0x30; ra at 0x1C, s0 at 0x18, sp24 at 0x24). Remove the nested do{}while(0) wrappers and the pad local from the draft, and load 0x447A0000 via lui/mtc1 as the handoff says. Next step: compile the saved best with those changes once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077065.112298,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802BA6F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile done. Saved best 2396 (rev f887426ff115bd4606a3), not the current draft. Target frame is 0x40 with a0/a2/a3 homes at 0x40/0x48/0x4c; the draft's frame differs. Next step: from the saved best, add an 8-byte local declared after the three floats to reach frame 0x40, then fix the matrix-term order of the first dot product to ($s0),0x10,0x20,0x30.",
   "by": "api-claude-haiku-5-5-20",
@@ -72999,15 +72891,6 @@
   "score_after": 564
  },
  {
-  "function": "func_802B1DE8",
-  "text": "Not matched. Saved best stays 200 (rev cb000d0b4ea2bee421fc). This session's clean rewrites scored worse: 894 (rev 22d072ed) and 922 (rev 9fce5ce4 / 19a6503d). Both keep the target's shape but the frame is 0x38 vs target 0x30. Removing the sp24 local (using temp_a2 for the 802D2890 call) had no effect. The target loads 0xD8 and 0x27C through v0 directly, while the candidate reloads 0x27C through v1 for each call. Next step: start from the saved best (200), not these drafts, and find which local adds the 8 bytes of frame. Try a version with only temp_a2 (no sp24, no t_N temps) and check the spill slot at 0x24.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087354.490991,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
- },
- {
   "function": "func_802A24F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for session budget. Same family as func_802A23C0 (loop over arg0[] with 0x1305 byte test, else-branch call to func_802A5090). Handoff from the previous claim: clean rewrites measure about 1857 to 3455 (frame 0x40 vs target 0x38, sp2F at 0x3F, a2/a3 homes at 0x40/0x44). Saved best (824) is repair-polluted. Next step: start from the saved best, and drop the max local first, then check which local sets the 0x38 frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -73411,14 +73294,6 @@
   "created_at": 1797088254.827893,
   "score_before": 1875,
   "score_after": 1875
- },
- {
-  "function": "func_802B1DE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget). Saved best stays 200 at rev cb000d0b4ea2bee421fc; current draft 945d2819 scores 1057. Do not start from the draft: it has nested do{}while(0) wrappers. Known first mismatch: frame size (candidate -0x48, target -0x30; ra at 0x1C, s0 at 0x18, sp24 at 0x24). Next step: from the 200 revision, remove the sp24 local and the do-while wrappers, and check the frame size before any register work.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088259.601575,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_80218D34",
@@ -103600,5 +103475,191 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f0b7d7d6e31c7b76185abd8c8bed7a7ff2cd35c4f60262d2acfc141f2e0080"
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "Rewrote with plain casts (m2c macros don't compile in this harness; externs/prototypes must be in source). Best 1057 at c2258e6b493c746ce0d4 (1059 without the pad). Remaining: (1) frame 0x38 vs target 0x30 \u2014 target sp24 at 0x24, ra 0x1C, s0 0x18; our sp24 at 0x20; adding a pad local moved frame to 0x40, so no simple local-size fix found. (2) IDO folds temp_a2+0xD8 into 0x27C($s0), so the first pointer load uses $v1 and not target's `lw $v0,0xD8($a2)`; casting the base did not change it. (3) `move $a1,$zero` vs target `addiu $a1,$zero,0` (opcode-only). Next step: try expressing the first call's pointer via a separate struct-pointer variable typed differently, or try the first-call-load CSE trick (declare second pointer first) in compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796643342.468262,
+  "score_before": 1677,
+  "score_after": 1057,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "Not matched. Current rev cb000d0b4ea2bee421fc (pad local removed) scores 354; saved best 352 (historical). Frame is the main issue: ours 0x48, target 0x30 (sp24 at 0x24 in target, 0x20 in ours; ra 0x1C, s0 0x18). Also register diffs: target uses v0 for the 0x1A0 pointer and 0x447A lui goes to $at (ours uses a0). Candidate C's casts produce warnings 709 (incompatible function-pointer types); fixing those to plain void(*)(s32,...) typed calls may change allocation. Next step: rewrite the five indirect calls with typed function pointers (e.g. (*(void (**)(s32,s32))(...)) variants) and reduce locals so the frame is 0x30; the frame jump from 0x30 to 0x48 likely comes from the extra t_N locals being spilled.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693853.809,
+  "score_before": 352,
+  "score_after": 352,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "Not matched. Best measured remains 354 at rev cb000d0b4ea2bee421fc (pad removed). Tried changing func_803096D8's first param to f32 (rev dafabe3ea7634be159a1): the target loads 0x447A0000 via `lui $at; mtc1 $at,$f12` (integer bit pattern moved to FPU), so a plain f32 param gives 719 (worse). Passing 1000.0f gives lwc1 from a pool instead, also wrong. Target needs an int-to-float bit move (union/bitcast-style) for that arg. Frame: target 0x30 (ra 0x1C, s0 0x18, sp24 0x24), ours 0x48/0x38; no local-size tweak fixed it. Next step: find a bit-cast form that IDO compiles to lui+mtc1 for the func_803096D8 first argument, then re-check frame with sp24 spill at 0x24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770169.447128,
+  "score_before": 352,
+  "score_after": 352,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget low). Start from the saved best (about 352-354 per prior handoff, rev cb000d0b4ea2bee421fc). Known issues: frame 0x48 vs target 0x30 (sp24 should be at 0x24, ra 0x1C, s0 0x18); 0x447A0000 must be an integer bit move (lui $at + mtc1) not a float literal; casts to function-pointer types cause warnings. Next step: fix the frame size first by removing the extra do-while/temp locals, then retest the 0x447A0000 argument.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796785469.196168,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of low-effort session; no compile by me. Start from saved best (about 352-354, rev cb000d0b4ea2bee421fc). Known issues from prior handoffs: frame 0x48 vs target 0x30 (sp24 should be at 0x24, ra 0x1C, s0 0x18); the 0x447A0000 argument must be an integer bit move (lui $at + mtc1), not a float literal; func_803096D8 with a f32 first param scores worse. Next step: from the saved best, shrink the frame by removing the pad/t_N locals and retesting the arg layout before touching the float argument.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812036.4926589,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget ending). Start from saved best (about 352-354, rev cb000d0b4ea2bee421fc). Next step: fix frame 0x48 vs target 0x30 (sp24 at 0x24, ra 0x1C, s0 0x18); write 0x447A0000 as an integer bit move (lui $at + mtc1), not a float literal.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796823956.631985,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). No compile by me. Next step: from saved best (rev cb000d0b4ea2bee421fc, ~352), fix the frame 0x48 vs target 0x30 (sp24 at 0x24, ra 0x1C, s0 0x18), and write the 0x447A0000 argument as an integer bit move (lui $at + mtc1) rather than a float literal.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837583.999548,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). No compile by me. Saved best per prior notes is rev cb000d0b4ea2bee421fc (~352). Next step: from that best, fix the frame size 0x48 vs target 0x30 (sp24 at 0x24, ra 0x1C, s0 0x18), and write the 0x447A0000 argument as an integer bit move (lui $at + mtc1) rather than a float literal.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841537.808822,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached). Start from saved best cb000d0b4ea2bee421fc (~352), not the m2c draft. Next step: fix the frame (0x48 vs target 0x30; sp24 at 0x24, ra 0x1C, s0 0x18) by removing the nested do{}while(0) wrappers and the extra pad local, then write 0x447A0000 as an integer bit move (lui $at + mtc1) rather than a float literal.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852943.288599,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked by me; releasing because this session's effort budget is nearly used. No compile done. Next step: start from saved best rev cb000d0b4ea2bee421fc, fix the frame (0x48 vs target 0x30; sp24 at 0x24, ra 0x1C, s0 0x18) by removing the nested do{}while(0) wrappers and the pad local, then write 0x447A0000 as an integer bit move rather than a float literal.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797008208.683,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked by me; ending the session and releasing unclaimed. Next step: start from the saved best (rev cb000d0b4ea2bee421fc, not this draft), fix the frame to 0x30 (ra 0x1C, s0 0x18, sp24 0x24) by removing the nested do{}while(0) wrappers and the pad local, then load 0x447A0000 via lui/mtc1 as the handoff says.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016470.591779,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "Not matched. Compiled one clean rewrite (no nested do-while wrappers, no pad local): score 892, worse than saved best 200 (rev cb000d0b4ea2bee421fc). Its first mismatch is the frame: candidate uses -0x48 vs target -0x30 (sp24 at 0x24, ra 0x1C, s0 0x18). Also the target loads the 0x1A0 object pointer into v0 and reuses it, and the candidate reloads through v1 and an extra lw 0x27c. Next step: start from the saved best cb000d0b4ea2bee421fc, not this draft, and reduce its frame to 0x30 first by removing the pad local, then fix the t_1/t_2 pointer reuse order so the 0xD8 load goes into $v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797017557.8494668,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget reached); no compile done. Saved best stays 200 (rev cb000d0b4ea2bee421fc), not the current draft (945d2819..., scored 1057 in trials). Carry-over from prior notes: the first mismatch is the frame size (candidate -0x48, target -0x30; ra at 0x1C, s0 at 0x18, sp24 at 0x24). Remove the nested do{}while(0) wrappers and the pad local from the draft, and load 0x447A0000 via lui/mtc1 as the handoff says. Next step: compile the saved best with those changes once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077065.112298,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "Not matched. Saved best stays 200 (rev cb000d0b4ea2bee421fc). This session's clean rewrites scored worse: 894 (rev 22d072ed) and 922 (rev 9fce5ce4 / 19a6503d). Both keep the target's shape but the frame is 0x38 vs target 0x30. Removing the sp24 local (using temp_a2 for the 802D2890 call) had no effect. The target loads 0xD8 and 0x27C through v0 directly, while the candidate reloads 0x27C through v1 for each call. Next step: start from the saved best (200), not these drafts, and find which local adds the 8 bytes of frame. Try a version with only temp_a2 (no sp24, no t_N temps) and check the spill slot at 0x24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087354.490991,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget). Saved best stays 200 at rev cb000d0b4ea2bee421fc; current draft 945d2819 scores 1057. Do not start from the draft: it has nested do{}while(0) wrappers. Known first mismatch: frame size (candidate -0x48, target -0x30; ra at 0x1C, s0 at 0x18, sp24 at 0x24). Next step: from the 200 revision, remove the sp24 local and the do-while wrappers, and check the frame size before any register work.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088259.601575,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "Not matched. Saved best 200 (rev 945d2819) is untouched. This session's compiles: saved C re-scored 894 (rev 945d/59ce), a clean rewrite 892 (rev a529fa07, 0x50 frame), and a fully-inlined version without t_* temps 922 (rev 7a37ada7, worse: the target reads arg0+0x27c once into $v0 and reuses it; the candidate reloads into $v1 each time). Frame size 0x50 vs target 0x30 remains the first mismatch. Next step: keep the 892 structure (temp_a2 = arg0+0x1a4, t_1 = *(temp_a2+0xd8)), but have the 0x27c pointer loaded into one local t_2 reused for both calls, drop pad, and check whether sp24 can be removed (the target passes a2 to func_802D2890 directly from its spill at 0x24).",
+  "by": "claude-haiku-60",
+  "created_at": 1797204815.214016,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "Session (haiku-61): target uses a vtable-offset call pattern: t=*(s8**)(sp24+0xD8); call (*(fn*)(t+0xA4))(*(s16*)(t+0xA0)+sp24, arg0[1], sp24), and similar via arg0+0x27C / arg0+0x1A0 with lh offsets 0x18/0x98/0xB0/0xB8. Target frame 0x30 (ra 0x1c, s0 0x18, sp24 spilled 0x24). Candidate C in this form (temp t, s8 *) was submitted but compile_and_diff stalled ~9 min with no result, so no score. Next step: resubmit that clean form once to get a verdict, then fix frame size (saved_best frame 0x48 vs 0x30) by dropping extra temps.",
+  "by": "claude-haiku-61",
+  "created_at": 1797218203.5676422,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "Removed the temp_v0 local so the return of func_8021BA90 is stored straight into arg0+4 and compared via a reload; also the same C with temp_v0 kept (candidate 5e3a7e5f353a) at score 922, frame 0x38 vs target 0x30.\nNo result received: the compile of the temp_v0-removed variant stalled for more than 6 minutes and never returned a score. Unverified.",
+  "by": "claude-haiku-61",
+  "created_at": 1797219791.6948748,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "Not matched. The clean rewrite (rev bddc32670cb218baa1f2) scores 922; the saved best (200) is still the start point. The rewrite gives frame 0x38 vs target 0x30, and it reloads arg0+0x27C and arg0+0x1A0 into new registers where the target keeps the vtable pointer in a2. The target computes sp24 = arg0+0x1A4 once and keeps it in $a2, then loads 0xD8($a2) for the first vtable call. Next step: keep the 0x1A4 pointer in one local that the first call reads through, and check that the two later vtable loads reuse one temp; fix the frame size after that.",
+  "by": "claude-haiku-61",
+  "created_at": 1797348935.988508,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "Literal-zero casts at the t_3 call: (s16)0 and (u8)0 with matching fn-pointer types; try_local_repairs families fence_edge_in, explicit_loop_backedge, address_association; a separate `zero` local (needs a declaration, not yet compiled).\nScore stays 200 (97.8%). The only remaining diff is row 39: target `addiu $a1,$zero,0`, candidate `move $a1,$zero`. Casts do not change the opcode. address_association worsened to 450.",
+  "by": "claude-haiku-61",
+  "created_at": 1797378155.517034,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "Not matched. Saved best rev 945d28198affc1aab056 (score 200, 97.8%) is the start point. Only residual: target `addiu $a1,$zero,0` for the 0 argument to the t_3 vtable call (offset 0x9C), candidate `move $a1,$zero`. Tried: a separate `s32 zero` local assigned before the call (rev 6977cb): 200, no change. Casts (s16)0 and (u8)0 do not change the opcode. Moving the zero to a declaration initialiser (rev 2e50ba): 204, worse, the constant gets spilled and the frame becomes 0x48 vs 0x30. Why no closer: IDO picks addiu vs move from how the constant is scheduled, and the local forms I tried either keep move or spill. Next step: try the 0 arg in the t_4 or t_5 call slots, or a for-loop/temp form that keeps the constant in a register instead of a local.",
+  "by": "claude-haiku-61",
+  "created_at": 1797396505.64745,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
+ },
+ {
+  "function": "func_802B1DE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61: no new compile beyond re-measuring the saved best (rev 945d28198affc1aab056, score 200, 97.8%). The only residual is the 0 argument to the t_3 vtable call: target `addiu $a1,$zero,0`, ours `move $a1,$zero`. Not changed by a separate zero local, (s16)0 or (u8)0 casts, or the try_local_repairs families (fence_edge_in, explicit_loop_backedge, address_association). Untested ideas: make the call's argument order differ so the zero is materialised before the lw of t_3+0x98 (IDO emits addiu when the constant is scheduled into the delay slot of a preceding load), or type the vtable slot as taking (s8 *, s16) with the 0 as s16. Next step: compile the (s16) slot-type variant first.",
+  "by": "claude-haiku-61",
+  "created_at": 1797420234.848735,
+  "score_before": 200,
+  "score_after": 200
  }
 ]
