@@ -10714,15 +10714,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52eef8f21019c08d7ad617884131fefcc2696e5e6e557ec8b29a71a9c167588c"
  },
  {
-  "function": "func_802B3EE4",
-  "text": "Compiles now (79.5%, score 5918) with the m2c macros defined inline in the source, plus declares math_mtx4Identity's matrix as f32 sp34[16] (the callee writes 16 words). Remaining: frame is 0x88 vs target 0x78, and the matrix sits at sp+0x38 instead of 0x34, with sp74 at 0x78 instead of 0x74. Local declaration reorderings of sp20/sp30/sp2C/sp74/sp34 did not change the score (all 5918). Also register: target keeps arg0 in s0 and arg1 in s1 at the entry (moves s1 is saved in 0x18 vs target s0), and the target's lw of var_a2 goes into $a2 while ours goes to $a3, so the var_a2 declaration/temp ordering is off. Next step: remove one 4-byte local below the matrix (try dropping sp20 by using arg0+0x364 / arg0+0x4F8 expressions directly in the calls) to bring the matrix to 0x34, then fix var_a2/temp_v0 register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657906.1970549,
-  "score_before": 7932,
-  "score_after": 5918,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f299555c40259c74bd574ba320e41b11918c67604f5fe1136458ded89c78cd94"
- },
- {
   "function": "func_802B76F4",
   "text": "Not matched. Current candidate scores 6188 (78.7%); saved best 5478. The m2c draft uses a 240-byte union \"m2c_initial_frame\" of nested pad structs; IDO lays out a frame of 0x190 (target 0xf0), with the copy_matrix buffer at sp+0x11c (target sp+0x7c) and the arg1 home at 0x194 (target 0xf4). Target locals: matrix at sp+0x7c (64 bytes, ends 0xbc), view fields at sp+0x4c (s32), 0x64, 0x78, 0x7c, 0x90, 0xac, 0xb0, 0xbc, 0xc0, 0xcc. Also the constant \"((0, 9.0f))\" was a comma-expression artefact; replaced with 9.0f * 0.125f. Next step: replace the union with a flat `f32 frame[...]`/separate scalar locals sized so the total is 0xf0, then fix the matrix base at sp+0x7c before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -25338,14 +25329,6 @@
   "score_after": 13
  },
  {
-  "function": "func_802B3EE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: session budget ending, released unworked. Current best (per the brief) is 3229 at the recorded revision, and 5918 is the older one. Remaining known diffs: frame 0x88 vs target 0x78, and the matrix at sp+0x38 vs target 0x34. Next step: fetch the saved best with get_candidate(base=\"saved_best\"), then reduce the sp34 matrix and the __repair_unused_frame_* padding locals to get the 0x78 frame before touching the switch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795246.740893,
-  "score_before": 3229,
-  "score_after": 3229
- },
- {
   "function": "func_802B76F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked to keep the claim from sitting. The saved C is m2c output with a 240-byte union frame (m2c_initial_frame), so IDO gives a 0x190 frame vs target 0xf0. The copy_matrix buffer is at sp+0x11c vs target sp+0x7c. Undefined symbols need externs: D_8032AA80, D_80341700, D_80326834. Next step: replace the union with a plain s32 sp7C[16] matrix buffer plus named f32 locals, and drop the do{}while(0) wrappers, to get the 0xf0 frame first.",
   "by": "api-claude-haiku-5-5-20",
@@ -32457,14 +32440,6 @@
   "created_at": 1796820497.5188968,
   "score_before": 13,
   "score_after": 13
- },
- {
-  "function": "func_802B3EE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end. Saved candidate has a switch with 6 cases and a shared tail. Next step: compile the saved best (get_candidate base=saved_best) once, then check the sp+0x34 matrix offset (target 0x34, candidate 0x38) and the 0x78 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820503.49032,
-  "score_before": 3229,
-  "score_after": 3229
  },
  {
   "function": "func_802B76F4",
@@ -40938,14 +40913,6 @@
   "score_after": 13
  },
  {
-  "function": "func_802B3EE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (context budget nearly used). Best 3229 at the recorded revision (5918 older). Known diffs: frame 0x88 vs target 0x78; matrix at sp+0x38 vs target sp+0x34. The saved C has __repair_unused_frame_* junk locals that should be removed, which may fix the frame size. Next step: fetch get_candidate(base=\"saved_best\"), delete the __repair_unused_frame_* locals, compile once, and read the stack rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848374.328419,
-  "score_before": 3229,
-  "score_after": 3229
- },
- {
   "function": "func_802B76F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (context budget nearly used). The saved C has a 240-byte union frame (m2c_initial_frame), giving 0x190 vs target 0xF0; copy_matrix buffer is at sp+0x11C vs target sp+0x7C. Undefined symbols need externs: D_8032AA80 (declared as u8 here, judge still says undefined, so the shared header needs it), D_80341700 (used as f32 [2] and as s32 in one place), D_80326834. Next step: replace the union with separate named locals (matrix 64 bytes at sp+0x7C), add the externs to the shared header, then compile once and read the stack rows.",
   "by": "api-claude-haiku-5-5-20",
@@ -45129,14 +45096,6 @@
   "score_after": 13
  },
  {
-  "function": "func_802B3EE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Best saved 3229 at the recorded revision (5918 older). Known diffs: frame 0x88 vs target 0x78; matrix at sp+0x38 vs target sp+0x34. The saved C has __repair_unused_frame_* junk locals that should be removed, which may fix the frame size. Next step: take get_candidate(base=\"saved_best\"), delete the __repair_unused_frame_* locals, compile once, then check the sp+0x34 matrix offset and the 0x78 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864027.894513,
-  "score_before": 3229,
-  "score_after": 3229
- },
- {
   "function": "func_802B76F4",
   "text": "Tried rewriting the m2c union frame as plain named locals (sp64, sp78, sp90, spAC, spB0, spBC, spC0, sp4C, spCC) plus f32 sp7C[16] / sp7C[12] for the copy_matrix buffer. Compiles, but the score is 12080 (worse than saved best 5428). Frame is 0x108 (sp7C[16]) or 0xF8 (sp7C[12]) vs target 0xF0. Stack-offset rows dominate: the target puts the arg1 spill at 0xF4, sp64 at 0x64, and the matrix at 0x7C (so sp7C[12] at 0x7C..0xAB, spAC at 0xAC, spB0 at 0xB0, spBC at 0xBC). Mine put sp64 at 0xE0, so the locals are ordered differently. Next step: keep saved best (5428) and force the locals to exact offsets, e.g. by declaring sp64/sp78 before the matrix and sp4C/spCC after it, then check spill_normalization/stack_padding. Also the target uses s0 for arg0 and mine uses s1, so `arg0` may need a different use order.",
   "by": "api-claude-haiku-5-5-20",
@@ -48854,15 +48813,6 @@
   "created_at": 1796875471.737066,
   "score_before": 8881,
   "score_after": 8881
- },
- {
-  "function": "func_802B3EE4",
-  "text": "Tried this session: removing the __repair_unused_frame_* locals gives revision 8f5946778c0735ff8ada (score 3238, frame 0x60). Changing sp34[4] to sp34[16] (7d9ef8f08711d06bd5e0) makes frame 0x90 with the matrix at sp+0x4c and sp74 at 0x8c. Swapping the sp74/sp34 declaration order (9bbc76751561a70e03e2) moves the matrix to sp+0x50. Frame size is still wrong in all three. Target: matrix at sp+0x34 (16 floats, ends at 0x74), sp74 at 0x74, frame 0x78. Also the register/codegen structure differs from the start: target keeps arg1 in a stack slot (sw $a1,0x7c($sp) then reloads lw $a1/$a2 0x7c($sp) x6) and uses $s0 for arg0. The candidate keeps arg1 in $s1 and uses $a3 for the field load. Next step: rework the top of the function so arg1 is re-read from memory after each call (for example through a volatile-like pattern or reading it from the parameter spill), and only then fix the frame layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875518.7719119,
-  "score_before": 5668,
-  "score_after": 3238,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f299555c40259c74bd574ba320e41b11918c67604f5fe1136458ded89c78cd94"
  },
  {
   "function": "func_802B76F4",
@@ -55070,15 +55020,6 @@
   "score_after": 1059
  },
  {
-  "function": "func_802B3EE4",
-  "text": "Not matched. Current best candidate scores 3238 (saved best 3229 from an earlier source; restore with get_candidate(base=\"saved_best\")). Target frame is 0x78 with ra at 0x1c, s0 at 0x18, matrix sp34 (float[16], written by math_mtx4Identity up to +0x3C) at 0x34..0x73, f32 sp74 at 0x74, and arg1 home at 0x7c (reloaded with lw $a1,0x7c($sp) six times). Our C gives frame 0x60 with sp34[4], and 0x90 with sp34[16] (sp74 lands at 0x8c, matrix at 0x4c: 0x18 of extra stack below the matrix). Declaration reorders (sp74 before/after sp34, dropping temp) all stay at 3238. Register allocation differs: target keeps arg0 in s0 and var_a2 in a2, we use s1 and a3. Next step: find which local/temporary causes the extra 0x18 bytes below the matrix (try making arg1 a separate local copy so it spills to home, or reducing the outgoing-call temporaries), then fix the register assignment.\nDeclaration reordering of sp74/sp34/temp and dropping the temp local, each judged on the sp34[16] candidate.\nStill 3238; frame stays 0x90 and matrix stays at sp+0x4c; no change in register allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012998.490016,
-  "score_before": 3238,
-  "score_after": 3238,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f299555c40259c74bd574ba320e41b11918c67604f5fe1136458ded89c78cd94"
- },
- {
   "function": "func_802B76F4",
   "text": "Not matched. Saved best 93775ece4faee4e5d24a (5428, m2c union frame) is still the best; this session's attempt 6d8f3c5439eccc53370d (plain named locals, f32 sp7C[12], arg1 kept as param) scored 13540 and was worse. Its first mismatch is the frame: target is addiu $sp,-0xf0 with ra at 0x44, s2/s1/s0 at 0x40/0x3c/0x38, f22/f20 at 0x30/0x28, arg1 home at 0xf4 (caller slot, so arg1 is spilled to its param home), copy_matrix buffer at sp+0x7C, sp64 float at 0x64, spC0/spBC at 0xC0/0xBC area. Candidate frame came out 0xF8 with ra at 0x54, so the locals block is 8-16 bytes too large. Also register mismatch: target keeps arg0 in s0 (move $s0,$a0) and the call uses s0 for lw 0x0 and 0xC; candidate uses s1. Next step: write the locals as a single f32 sp7C[16] (or s32 buffer) placed after sp64/sp78/sp90 etc. so that the buffer starts at 0x7C and total frame is 0xF0; then check whether s0/s1 swap follows from the arg0 use order. Untested.",
   "by": "api-claude-haiku-5-5-20",
@@ -59414,14 +59355,6 @@
   "score_after": 1059
  },
  {
-  "function": "func_802B3EE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (low effort budget); no compile made. Saved best 3229 (rev 4bd0c83d90c7cf7bdbf8). Frame in target is 0x78 with arg1 spilled to 0x7C and the matrix sp34 at 0x34; the __repair_unused_frame_* fillers are a hack and should be removed once the frame layout is understood. Next step: restructure the locals so sp74 (f32) sits at 0x74 and the float[16] matrix at 0x34 (declare sp34[16] then sp74 in the order that gives 0x78 frame), and reload arg1 from its home at 0x7c; then fix the switch to match the target's jal sequence.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033246.605896,
-  "score_before": 3229,
-  "score_after": 3229
- },
- {
   "function": "func_802B76F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (low effort budget); no compile made. Inherited saved best 5428 is an m2c union-frame draft with undefined externs (D_8032AA80, D_80341700, D_80326834 must be declared: D_8032AA80 as u8, D_80341700 as f32[2], D_80326834 as char[]). Target frame is 0xF0 with ra at 0x44, s2/s1/s0 at 0x40/0x3C/0x38, f22/f20 at 0x30/0x28 and arg1 spilled to its caller slot 0xF4. Next step: first fix the extern declarations so the judge compiles, then replace the union with plain named locals sized to put the copy_matrix buffer at sp+0x7C.",
   "by": "api-claude-haiku-5-5-20",
@@ -61838,14 +61771,6 @@
   "created_at": 1797041189.7993002,
   "score_before": 1059,
   "score_after": 1059
- },
- {
-  "function": "func_802B3EE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile made on this claim. Saved best 3229 stays. Target frame is 0x78: ra at 0x1c, s0 at 0x18, the matrix sp34 (float[16]) at 0x34..0x73, f32 sp74 at 0x74, arg1 home at 0x7c (reloaded with lw $a1,0x7c($sp) six times). The current C has __repair_unused_frame_* filler locals that should be removed once the real layout is found. Next step: give sp34 as f32[16] (not sp34[4]), keep sp74 as a local, and make arg1 a spilled parameter so the home sits at 0x7c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041197.3279822,
-  "score_before": 3229,
-  "score_after": 3229
  },
  {
   "function": "func_802B76F4",
@@ -105187,5 +105112,107 @@
   "score_before": 302,
   "score_after": 302,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7171de5744e55395797f8f7065cb8b16864286796aa662b6bda272a9c7ffc20"
+ },
+ {
+  "function": "func_802B3EE4",
+  "text": "Compiles now (79.5%, score 5918) with the m2c macros defined inline in the source, plus declares math_mtx4Identity's matrix as f32 sp34[16] (the callee writes 16 words). Remaining: frame is 0x88 vs target 0x78, and the matrix sits at sp+0x38 instead of 0x34, with sp74 at 0x78 instead of 0x74. Local declaration reorderings of sp20/sp30/sp2C/sp74/sp34 did not change the score (all 5918). Also register: target keeps arg0 in s0 and arg1 in s1 at the entry (moves s1 is saved in 0x18 vs target s0), and the target's lw of var_a2 goes into $a2 while ours goes to $a3, so the var_a2 declaration/temp ordering is off. Next step: remove one 4-byte local below the matrix (try dropping sp20 by using arg0+0x364 / arg0+0x4F8 expressions directly in the calls) to bring the matrix to 0x34, then fix var_a2/temp_v0 register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657906.1970549,
+  "score_before": 7932,
+  "score_after": 5918,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f299555c40259c74bd574ba320e41b11918c67604f5fe1136458ded89c78cd94"
+ },
+ {
+  "function": "func_802B3EE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: session budget ending, released unworked. Current best (per the brief) is 3229 at the recorded revision, and 5918 is the older one. Remaining known diffs: frame 0x88 vs target 0x78, and the matrix at sp+0x38 vs target 0x34. Next step: fetch the saved best with get_candidate(base=\"saved_best\"), then reduce the sp34 matrix and the __repair_unused_frame_* padding locals to get the 0x78 frame before touching the switch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795246.740893,
+  "score_before": 3229,
+  "score_after": 3229
+ },
+ {
+  "function": "func_802B3EE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end. Saved candidate has a switch with 6 cases and a shared tail. Next step: compile the saved best (get_candidate base=saved_best) once, then check the sp+0x34 matrix offset (target 0x34, candidate 0x38) and the 0x78 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820503.49032,
+  "score_before": 3229,
+  "score_after": 3229
+ },
+ {
+  "function": "func_802B3EE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (context budget nearly used). Best 3229 at the recorded revision (5918 older). Known diffs: frame 0x88 vs target 0x78; matrix at sp+0x38 vs target sp+0x34. The saved C has __repair_unused_frame_* junk locals that should be removed, which may fix the frame size. Next step: fetch get_candidate(base=\"saved_best\"), delete the __repair_unused_frame_* locals, compile once, and read the stack rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848374.328419,
+  "score_before": 3229,
+  "score_after": 3229
+ },
+ {
+  "function": "func_802B3EE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Best saved 3229 at the recorded revision (5918 older). Known diffs: frame 0x88 vs target 0x78; matrix at sp+0x38 vs target sp+0x34. The saved C has __repair_unused_frame_* junk locals that should be removed, which may fix the frame size. Next step: take get_candidate(base=\"saved_best\"), delete the __repair_unused_frame_* locals, compile once, then check the sp+0x34 matrix offset and the 0x78 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864027.894513,
+  "score_before": 3229,
+  "score_after": 3229
+ },
+ {
+  "function": "func_802B3EE4",
+  "text": "Tried this session: removing the __repair_unused_frame_* locals gives revision 8f5946778c0735ff8ada (score 3238, frame 0x60). Changing sp34[4] to sp34[16] (7d9ef8f08711d06bd5e0) makes frame 0x90 with the matrix at sp+0x4c and sp74 at 0x8c. Swapping the sp74/sp34 declaration order (9bbc76751561a70e03e2) moves the matrix to sp+0x50. Frame size is still wrong in all three. Target: matrix at sp+0x34 (16 floats, ends at 0x74), sp74 at 0x74, frame 0x78. Also the register/codegen structure differs from the start: target keeps arg1 in a stack slot (sw $a1,0x7c($sp) then reloads lw $a1/$a2 0x7c($sp) x6) and uses $s0 for arg0. The candidate keeps arg1 in $s1 and uses $a3 for the field load. Next step: rework the top of the function so arg1 is re-read from memory after each call (for example through a volatile-like pattern or reading it from the parameter spill), and only then fix the frame layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875518.7719119,
+  "score_before": 5668,
+  "score_after": 3238,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f299555c40259c74bd574ba320e41b11918c67604f5fe1136458ded89c78cd94"
+ },
+ {
+  "function": "func_802B3EE4",
+  "text": "Not matched. Current best candidate scores 3238 (saved best 3229 from an earlier source; restore with get_candidate(base=\"saved_best\")). Target frame is 0x78 with ra at 0x1c, s0 at 0x18, matrix sp34 (float[16], written by math_mtx4Identity up to +0x3C) at 0x34..0x73, f32 sp74 at 0x74, and arg1 home at 0x7c (reloaded with lw $a1,0x7c($sp) six times). Our C gives frame 0x60 with sp34[4], and 0x90 with sp34[16] (sp74 lands at 0x8c, matrix at 0x4c: 0x18 of extra stack below the matrix). Declaration reorders (sp74 before/after sp34, dropping temp) all stay at 3238. Register allocation differs: target keeps arg0 in s0 and var_a2 in a2, we use s1 and a3. Next step: find which local/temporary causes the extra 0x18 bytes below the matrix (try making arg1 a separate local copy so it spills to home, or reducing the outgoing-call temporaries), then fix the register assignment.\nDeclaration reordering of sp74/sp34/temp and dropping the temp local, each judged on the sp34[16] candidate.\nStill 3238; frame stays 0x90 and matrix stays at sp+0x4c; no change in register allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012998.490016,
+  "score_before": 3238,
+  "score_after": 3238,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f299555c40259c74bd574ba320e41b11918c67604f5fe1136458ded89c78cd94"
+ },
+ {
+  "function": "func_802B3EE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (low effort budget); no compile made. Saved best 3229 (rev 4bd0c83d90c7cf7bdbf8). Frame in target is 0x78 with arg1 spilled to 0x7C and the matrix sp34 at 0x34; the __repair_unused_frame_* fillers are a hack and should be removed once the frame layout is understood. Next step: restructure the locals so sp74 (f32) sits at 0x74 and the float[16] matrix at 0x34 (declare sp34[16] then sp74 in the order that gives 0x78 frame), and reload arg1 from its home at 0x7c; then fix the switch to match the target's jal sequence.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033246.605896,
+  "score_before": 3229,
+  "score_after": 3229
+ },
+ {
+  "function": "func_802B3EE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile made on this claim. Saved best 3229 stays. Target frame is 0x78: ra at 0x1c, s0 at 0x18, the matrix sp34 (float[16]) at 0x34..0x73, f32 sp74 at 0x74, arg1 home at 0x7c (reloaded with lw $a1,0x7c($sp) six times). The current C has __repair_unused_frame_* filler locals that should be removed once the real layout is found. Next step: give sp34 as f32[16] (not sp34[4]), keep sp74 as a local, and make arg1 a spilled parameter so the home sits at 0x7c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041197.3279822,
+  "score_before": 3229,
+  "score_after": 3229
+ },
+ {
+  "function": "func_802B3EE4",
+  "text": "Released early, not matched. This machine-draft rewrite stalls at 3047 (saved best 289 is much closer, so start from get_candidate(base=\"saved_best\")). Tried sp34 as f32[16] (matches the 16-word math_mtx4Identity write), but the frame went to 0x90 instead of 0x78 and the f32 locals moved to 0x8C/0x88 rather than 0x74/0x2C, so the stack-layout change is not right yet. Next step: from saved best, fix frame size first: target sp2C at 0x2C, sp30 at 0x30, sp34[16] at 0x34..0x74, sp74 at 0x74, arg1 spill at 0x7C, ra at 0x1C, s0 at 0x18. Remove the unused-frame filler locals only once that layout is reproduced.",
+  "by": "claude-haiku-61",
+  "created_at": 1797283534.71935,
+  "score_before": 289,
+  "score_after": 289,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f299555c40259c74bd574ba320e41b11918c67604f5fe1136458ded89c78cd94"
+ },
+ {
+  "function": "func_802B3EE4",
+  "text": "Not matched. A cleaned draft (no __repair filler) scores 3047 (frame 0x90 vs target 0x78; the a1 home is moved into s1 rather than kept at 0x7c). The saved best (289) is much closer. Start from get_candidate(base=\"saved_best\"), not this draft. Target frame is 0x78: ra at 0x1c, s0 at 0x18, the float[16] matrix sp34 at 0x34..0x73, f32 sp74 at 0x74, arg1 home at 0x7c, reloaded with lw $a1,0x7c($sp) six times. Next step: from saved best, fix the frame size first, then compare the matrix offset.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389750.501367,
+  "score_before": 289,
+  "score_after": 289,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f299555c40259c74bd574ba320e41b11918c67604f5fe1136458ded89c78cd94"
+ },
+ {
+  "function": "func_802B3EE4",
+  "text": "Stopping this session at low effort budget, so I am releasing without the remaining compiles. Not matched. The cleaned draft scores 3047 (frame 0x60 vs 0x78, a1 spilled to 0x14 not 0x7c, s0/s1 swapped at 0x18). The __repair_unused filler fields in the saved best (289) are what hold the frame layout, so do not start from my cleaned version. Next step: restore saved_best (revision 1419918481d15148e72c), recompile to reconfirm 289, then adjust the frame to 0x78 with the f32 sp34[16] layout and the 6x lw $a1,0x7c($sp) reloads.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405552.773103,
+  "score_before": 289,
+  "score_after": 289,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f299555c40259c74bd574ba320e41b11918c67604f5fe1136458ded89c78cd94"
  }
 ]
