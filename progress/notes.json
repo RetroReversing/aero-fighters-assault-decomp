@@ -4760,15 +4760,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:050934b50d89e3a7ca5cdc4639bd6359666ca25f17a12b8c12c5f7accdad74fd"
  },
  {
-  "function": "func_802CA05C",
-  "text": "Not matched. Best revision 457807b393b75b7f411a scores 390 (saved best from history 245 is a different source). Target: `addiu $t9,$zero,5` is computed first and kept live: sb $t9 to 0x19 and 0x1A, and `addiu $t0,$t9,-1` stored to 0x32 (value 4). Target also uses a1 for &D_80327000, t7/t8 for the 0x48/0x90 hi halves, v0=2 (0x1C,0x31), t6=4 (0x18), t1=3, a2=1 (0x34,0x35). Tried: local temp_t9=5 with `temp_t9 - 1` (no change, IDO folds constant); moving the four address stores first (1595, worse). Next step: make the 5 a register value that is used for both 0x19/0x1A and (value-1) at 0x32, e.g. read it from a variable declared before the stores, or try the address stores after the byte stores with the lui order a1/t7/t8 forced via a local pointer each.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796604137.952641,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
- },
- {
   "function": "func_802D7BFC",
   "text": "Not matched. Target: v1=1 at top; flag path does `or v0,v1,zero` BEFORE the c.le.s on f5C vs f64 (so v0=1 is set early), then bc1f to shared epilogue `jr ra; or v0,v1,v0` (fall-through = clear-flag block, which does sb zero/mtc1 0/swc1 in delay slot and returns v0 directly). Second path: c.le.s f60<=f64, bc1f to epilogue, else `or v1,zero,zero` then epilogue. My C variants: separate `return 1` (915, compiler emits addiu v0,1 instead of move); ret/r local copy (695 / 655 with r=1 variant); inverted compare (2050). None matched; saved_best 535 is permuter output. Next step: try a source where the flag-path returns a copy taken before the compare (e.g. `s32 r = ret;` placed directly after the flag test, with the clear block as `if (cmp)` nested with no extra return), or try_local_repairs target_constant on revision ecc862ee021d9d1d0812.",
   "by": "api-claude-haiku-5-5-20",
@@ -14635,15 +14626,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:050934b50d89e3a7ca5cdc4639bd6359666ca25f17a12b8c12c5f7accdad74fd"
  },
  {
-  "function": "func_802CA05C",
-  "text": "Not matched. Best 390 (revision 2c0fbbbdb75bbd3b1138; saved_best 245 is a different source). The target keeps t9=5 live in a register: it is used for sb at 0x19 and 0x1A and for t0=t9-1 stored at 0x32. The C compiler constant-propagates the local, so the t9 register never appears. Tried: s8 vs s32 t9, u8 t9, do-while wrapper, literal 4 in place of t9-1 (all 390 or worse), unused-parameter insert (490), entry clobber (390). The target also loads &D_80327000 into a1 before the t6=4 store and uses a2=1 for 0x34/0x35. Next step: force t9 to stay live (e.g. a store of t9 into a struct field before the 0x32 store) and reorder stores so the first store uses t6=4 and the address load comes next.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676978.53261,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
- },
- {
   "function": "func_802D7BFC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked because this session's context budget is nearly used. No new compiles were run on this claim. Next step: start from the handoff note (flag path sets v0=1 before the c.le.s; bc1f goes to a shared epilogue `or v0,v1,v0`) and test the separate-return forms against the saved candidate 39b87f5511ea5f313545.",
   "by": "api-claude-haiku-5-5-20",
@@ -21092,15 +21074,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:050934b50d89e3a7ca5cdc4639bd6359666ca25f17a12b8c12c5f7accdad74fd"
  },
  {
-  "function": "func_802CA05C",
-  "text": "Not matched. Tried this session: local s32 t9=5 used for 0x19/0x1A and `t9 - 1` at 0x32 (score 390, same as before). IDO constant-folds t9 so the `addiu $t9,$zero,5` is still missing and `t0=t9-1` becomes literal 4. Also lui/addiu register order differs (target a1 for D_80327000, t7/t8 for 0x48/0x90). Next step: find a way to keep the 5 live across stores (e.g. store t9 into an arg-derived temp, or write the 0x19/0x1A stores before the 0x18/0x1B/0x1C stores) and check whether the target's address-of-D_80327000 is computed before the stores with a single shared pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774012.750159,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
- },
- {
   "function": "func_802D7BFC",
   "text": "Not matched. This session: plain-return rewrite with v1=1 flag (no do-while, no || tricks) scored 720, worse than saved best 480. Target shares one epilogue path: `addiu v1,zero,1` is set before the first compare and the 0x58!=0 path returns through `move v0,v1`; our version emits separate `addiu v0,zero,1` returns and a `move v0,zero` on the 0x60 path. Next step: from saved best (480), force a single return variable: `s32 ret = 1; ... ret = 0; ... return ret;` with the 0x58 branch writing ret=0 only on its inner store path, and check whether the target's `bc1f` goes to the shared `or v0,v1` epilogue.",
   "by": "api-claude-haiku-5-5-20",
@@ -21396,15 +21369,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
  },
  {
-  "function": "func_802CA05C",
-  "text": "Not matched; no improvement this session over baseline 385 (rechecked). Tried: named s32 t9=5 local for 0x19/0x1A stores (385, same as baseline; the 5 is still constant-folded), extra dummy store at 0x36 (640, worse). Target order: addiu t9,5 first, then lui a1(D_80327000), lui t7(D_80327048), lui t8(D_80327090); current compile puts lui in a2/t6/t7 \u2014 register-only mismatch plus the missing live t9. Next step: try ordering the D_80327048/D_80327090 pointer stores before the 0x20/0x24 stores, or a struct-typed initialisation of arg0 to force the 5 into a register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775000.027764,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
- },
- {
   "function": "func_802D7BFC",
   "text": "Not matched. Best kept: saved 480 (not reverified this session). This session's plain-return variant (var_v1=1; return var_v1 / return 0; no do-while) scored 720, worse. Target shares one epilogue: v1=1 set early; 0x58!=0 path ends `move v0,v1`; 0x48 path (0x60<=0x64) uses `or v1,zero,zero`; join at `jr; or v0,v1`. Compiler emits separate jr returns for each path. Next step: from the saved 480 source, force a single return point (e.g. one result variable assigned on each path, then one return) so IDO shares the epilogue.",
   "by": "api-claude-haiku-5-5-20",
@@ -21696,15 +21660,6 @@
   "score_before": 515,
   "score_after": 515,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db1363788c01adfd0fc583f39d4d6530913246cf1cc7bb75599ad5928a7d08b6"
- },
- {
-  "function": "func_802CA05C",
-  "text": "Not matched; current baseline 385 (revision 13534ec02a2735789d85). Target keeps t9=5 live: addiu t9,zero,5 first, then lui a1(D_80327000), lui t7(D_80327048), lui t8(D_80327090); t0=t9-1 (=4) stored to 0x32, so IDO's constant folding of the 5 is the blocker. Tried this session via try_local_repairs: same_line_store_reverse (385), entry_parameter_clobber (385), unused_parameter_insert (485), scalar_global_array_view with &D_80327000[0] (385/2080), stored-address-value-read (410), store reorder of 0x1B (385). None moved the addiu or the lui register order. Next step: find a non-foldable way to hold 5 (e.g. a value read from an arg-derived field) or accept the register-only lui order via reversed declaration order of the three address temps.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775939.140702,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
  },
  {
   "function": "func_802D7BFC",
@@ -27633,14 +27588,6 @@
   "score_after": 510
  },
  {
-  "function": "func_802CA05C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for capacity); no compile made. Start from saved best rev 13534ec02a2735789d85 (score 385). Per prior notes the blocker is constant folding of the 5 stored to 0x19/0x1A: target keeps t9=5 live (addiu t9,zero,5 first, then lui a1/t7/t8 for D_80327000/D_80327048/D_80327090). Next step: write the 5 through a volatile or a separate s8 variable so IDO cannot fold it, then check register order of the three lui loads.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800879.4754272,
-  "score_before": 245,
-  "score_after": 245
- },
- {
   "function": "func_802D7BFC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for capacity); no compile made. Start from saved best rev e1f0f1996e0f87bc317a (score 475). Target shares one epilogue: v1=1 set early; the 0x58!=0 path returns v1 via move v0,v1; the 0x48 path (0x60<=0x64) uses or v1,zero,zero; join at jr; or v0,v1. Compiler emits separate jr returns. Next step: from the 475 source, write a single `s32 r` result assigned on each path with one trailing `return r;` (no do/while), and compare the join shape with compile_variants.",
   "by": "api-claude-haiku-5-5-20",
@@ -27898,14 +27845,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:050934b50d89e3a7ca5cdc4639bd6359666ca25f17a12b8c12c5f7accdad74fd"
  },
  {
-  "function": "func_802CA05C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for capacity. No compile made. Start from the saved best (revision 13534ec02a2735789d85, score 385). Blocker per prior notes: IDO constant-folds the stores of 5 into 0x19/0x1A; target keeps t9=5 live (addiu t9,zero,5 first, then lui a1/t7/t8 for D_80327000/D_80327048/D_80327090). Next step: write the five stores in the order the target loads them, with the 5 kept in a local, before the pointer stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801854.7172449,
-  "score_before": 245,
-  "score_after": 245
- },
- {
   "function": "func_802D7BFC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for capacity. No compile made. Start from saved best (revision e1f0f1996e0f87bc317a, score 475). Target shares one epilogue: v1=1 set early; the 0x58!=0 path returns v1 via move v0,v1; the 0x48 path (0x60<=0x64) uses or v1,zero,zero and joins at jr; or v0,v1. Compiler emits separate jr returns. Next step: force a single shared return variable (e.g. goto-free join by assigning the result in each branch and returning once at the end).",
   "by": "api-claude-haiku-5-5-20",
@@ -28131,15 +28070,6 @@
   "score_before": 712,
   "score_after": 712,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4592f6634e8a149c6ff591d970025a217f551c945310bf47742f77d3bb056b6d"
- },
- {
-  "function": "func_802CA05C",
-  "text": "Not matched; saved best stays 245 (rev 13534ec02a2735789d85). Tried this session: s32 n = 5 local used for the 0x19/0x1A stores and n-1 for 0x32 (score 390). IDO still folds the constants, so the target's t9=5 live and t0=t9-1 (sb $t0,0x32) does not appear, and the lui order is wrong. Next step: the target keeps 5 in t9 and computes 4 as t9-1 for the 0x32 store: needs a source value that is not a compile-time constant (e.g. a 5 read back from a struct field written earlier, or a volatile-free global); otherwise try a different statement order so the first addiu is the 5.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802802.026356,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
  },
  {
   "function": "func_802D4780",
@@ -34828,14 +34758,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:050934b50d89e3a7ca5cdc4639bd6359666ca25f17a12b8c12c5f7accdad74fd"
  },
  {
-  "function": "func_802CA05C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn budget nearly used); no compile made. Start from saved best rev 13534ec02a2735789d85 (score 245 per handoff; 385 under current settings). Blocker per prior notes: IDO constant-folds the 5 stores into 0x19/0x1A; target keeps t9=5 live and computes 4 as t9-1 for the 0x32 store. Next step: write the stores through a volatile or a local s32 loaded from a non-constant source so IDO cannot fold it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796826994.140966,
-  "score_before": 245,
-  "score_after": 245
- },
- {
   "function": "func_802E54E4",
   "text": "Not matched. Calls: jalr 0xAC with (arg0+off, a1=0) -> target uses `or $a1,$zero,$zero` for call 1 (2-arg cast (void*,void*) with (void*)0 matches call 1). Calls 2 and 3 (jalr 0x54 on 0x368 / 0x458 objects) need `addiu $a1,$zero,0`; every integer-0 form tried ((s32)0, (u8)0, (s16)0, 0U, (void*)0) still emits `move $a1,$zero` (score 400). The 0.0f form gives or/move too. Saved best by score is the m2c draft rev 714fcd93 (score 100). Next step: find what makes IDO load the constant with addiu for calls 2/3 only (try a zero from a separate s16/s8 local variable, or a constant expression like (0*arg0)-free forms, or `0x0` in the first call's position with the arg order swapped).",
   "by": "api-claude-haiku-5-5-20",
@@ -36409,14 +36331,6 @@
   "score_after": 510
  },
  {
-  "function": "func_802CA05C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Start from saved best 245 (rev 13534ec02a2735789d85). Blocker: IDO constant-folds the stores of 5 into 0x19/0x1A. Next step: keep the target's t9=5 live and compute 4 as t9-1 for the 0x32 store, using a source value not known to the compiler as a constant.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832576.362684,
-  "score_before": 245,
-  "score_after": 245
- },
- {
   "function": "func_802D17B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Under ido-5.3 the __repair_home1 source scores 10 with only 2 regalloc rows (target: andi t6,a1,0xff; move a1,t6; jal func_80320CFC; move s0,a0 with the s0 copy in the delay slot; ours moves s0 before the move a1,t6). Under the function's own ido-7.1 the best is 265. Next step: verify the ido-5.3 score-10 source with suggest/try_compiler, then look for an ido-7.1 form that moves the s0 copy into the jal delay slot.",
   "by": "api-claude-haiku-5-5-20",
@@ -36753,14 +36667,6 @@
   "created_at": 1796833722.959403,
   "score_before": 510,
   "score_after": 510
- },
- {
-  "function": "func_802CA05C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for turn/context budget. Saved best stays rev 13534ec02a2735789d85 (245 per handoff; 385 under current settings). Blocker unchanged: IDO constant-folds the stores of 5 into 0x19/0x1A. Next step: keep the target's t9=5 live and compute 4 as t9-1 for the 0x32 store, using a source value the compiler cannot fold.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833726.3640451,
-  "score_before": 245,
-  "score_after": 245
  },
  {
   "function": "func_802D17B8",
@@ -65711,14 +65617,6 @@
   "score_after": 510
  },
  {
-  "function": "func_802CA05C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for budget). Saved best rev 13534ec02a2735789d85 (245). Blocker: IDO constant-folds the stores of 5 into 0x19/0x1A. Next step: keep the target's t9=5 live and compute 4 as t9-1 for the 0x32 store, using a source value the compiler does not know as a constant. Note the candidate references D_80327000/48/90 which need extern declarations in the header to compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074495.059777,
-  "score_before": 245,
-  "score_after": 245
- },
- {
   "function": "func_802D17B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under the function's own ido-7.1 profile best stays 265 (rev 3fa7d9aec6899a302f1a). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, a clean C (int *__repair_home1 = &arg1; func_80320CFC(arg0, (*__repair_home1) & 0xFF); switch on *(u8*)arg0 with cases 0 and 1 as in the brief) scores 10, with only 2 regalloc rows left: target has move a1,t6 before the delay-slot move s0,a0, and ours has them the other way around. suggest() refused because it is not exact. Next step: under ido-5.3, reorder the s0 = arg0 copy relative to the masked-arg move (e.g. declare s0 as a local copy of arg0 and use it in the switch), then run suggest once exact.",
   "by": "api-claude-haiku-5-5-20",
@@ -68957,15 +68855,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:050934b50d89e3a7ca5cdc4639bd6359666ca25f17a12b8c12c5f7accdad74fd"
  },
  {
-  "function": "func_802CA05C",
-  "text": "Not matched. Saved best (245, rev 13534ec02a2735789d85) stays. This session: the plain-stores form (one store per line, rev db4b46c3) scored 390 under current settings; target keeps t9=5 live and computes addiu t0,t9,-1 for the 0x32 store, which the candidate folds to constants. Also the target loads D_80327000 into $a1 and orders the lui's differently. Next step: keep the 245 source; try an extern-declared 5-valued local feeding 0x19/0x1A and 4 = that local minus 1 for the 0x32 store, so IDO cannot constant-fold it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081216.584539,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
- },
- {
   "function": "func_802D17B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under the function's own profile (saved best 265, rev 3fa7d9aec6899a302f1a). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the clean C with int *__repair_home1 = &arg1 scores 10 (re-verified this session with try_compiler). Only remaining diff: target emits `move $a1,$t6` before `move $s0,$a0` (after andi $t6,$a1,0xff), ours has them swapped. Next step: under ido-5.3 only, reorder so that the arg0 copy into s0 is computed after the arg1 mask (e.g. declare a u8 temp for the masked arg1 before using arg0), then check with try_compiler; if exact, use suggest with that profile.",
   "by": "api-claude-haiku-5-5-20",
@@ -69277,15 +69166,6 @@
   "score_before": 510,
   "score_after": 510,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:050934b50d89e3a7ca5cdc4639bd6359666ca25f17a12b8c12c5f7accdad74fd"
- },
- {
-  "function": "func_802CA05C",
-  "text": "No match. Saved best 245 (rev 13534ec0). Target keeps t9=5 live: 0x19/0x1A stores use t9, and 0x32 gets t0=t9-1 (=4) computed in a register, 0x33 gets t1=3, v0=2 used for 0x1C and 0x31, t6=4 for 0x18. IDO folds any local n=5 and n-1 to constants (local n version: 390, the 'addiu t9,5' disappears and lui order changes). Tried this session: 0x32 store as (s8)(*(s8*)(arg0+0x19) - 1) (355 with a reload lb; 0x19 reload breaks it); a second variant with the 0x32 store as a memory-read expression: 400. Next step: make the t9 value opaque to the folder without a memory reload, e.g. a value passed through an empty asm-free helper or read from a global the compiler cannot fold (a volatile local read once into s32 n, then n-1 for the 0x32 store), and check whether the 0x19/0x1A stores still share the register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082236.241447,
-  "score_before": 385,
-  "score_after": 355,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
  },
  {
   "function": "func_802D17B8",
@@ -104286,5 +104166,169 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f37e673358c185edbc4a4ad685842f79589b0972d5645f52ef1fbbdfa59faf52"
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "Not matched. Best revision 457807b393b75b7f411a scores 390 (saved best from history 245 is a different source). Target: `addiu $t9,$zero,5` is computed first and kept live: sb $t9 to 0x19 and 0x1A, and `addiu $t0,$t9,-1` stored to 0x32 (value 4). Target also uses a1 for &D_80327000, t7/t8 for the 0x48/0x90 hi halves, v0=2 (0x1C,0x31), t6=4 (0x18), t1=3, a2=1 (0x34,0x35). Tried: local temp_t9=5 with `temp_t9 - 1` (no change, IDO folds constant); moving the four address stores first (1595, worse). Next step: make the 5 a register value that is used for both 0x19/0x1A and (value-1) at 0x32, e.g. read it from a variable declared before the stores, or try the address stores after the byte stores with the lui order a1/t7/t8 forced via a local pointer each.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796604137.952641,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "Not matched. Best 390 (revision 2c0fbbbdb75bbd3b1138; saved_best 245 is a different source). The target keeps t9=5 live in a register: it is used for sb at 0x19 and 0x1A and for t0=t9-1 stored at 0x32. The C compiler constant-propagates the local, so the t9 register never appears. Tried: s8 vs s32 t9, u8 t9, do-while wrapper, literal 4 in place of t9-1 (all 390 or worse), unused-parameter insert (490), entry clobber (390). The target also loads &D_80327000 into a1 before the t6=4 store and uses a2=1 for 0x34/0x35. Next step: force t9 to stay live (e.g. a store of t9 into a struct field before the 0x32 store) and reorder stores so the first store uses t6=4 and the address load comes next.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676978.53261,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "Not matched. Tried this session: local s32 t9=5 used for 0x19/0x1A and `t9 - 1` at 0x32 (score 390, same as before). IDO constant-folds t9 so the `addiu $t9,$zero,5` is still missing and `t0=t9-1` becomes literal 4. Also lui/addiu register order differs (target a1 for D_80327000, t7/t8 for 0x48/0x90). Next step: find a way to keep the 5 live across stores (e.g. store t9 into an arg-derived temp, or write the 0x19/0x1A stores before the 0x18/0x1B/0x1C stores) and check whether the target's address-of-D_80327000 is computed before the stores with a single shared pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774012.750159,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "Not matched; no improvement this session over baseline 385 (rechecked). Tried: named s32 t9=5 local for 0x19/0x1A stores (385, same as baseline; the 5 is still constant-folded), extra dummy store at 0x36 (640, worse). Target order: addiu t9,5 first, then lui a1(D_80327000), lui t7(D_80327048), lui t8(D_80327090); current compile puts lui in a2/t6/t7 \u2014 register-only mismatch plus the missing live t9. Next step: try ordering the D_80327048/D_80327090 pointer stores before the 0x20/0x24 stores, or a struct-typed initialisation of arg0 to force the 5 into a register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775000.027764,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "Not matched; current baseline 385 (revision 13534ec02a2735789d85). Target keeps t9=5 live: addiu t9,zero,5 first, then lui a1(D_80327000), lui t7(D_80327048), lui t8(D_80327090); t0=t9-1 (=4) stored to 0x32, so IDO's constant folding of the 5 is the blocker. Tried this session via try_local_repairs: same_line_store_reverse (385), entry_parameter_clobber (385), unused_parameter_insert (485), scalar_global_array_view with &D_80327000[0] (385/2080), stored-address-value-read (410), store reorder of 0x1B (385). None moved the addiu or the lui register order. Next step: find a non-foldable way to hold 5 (e.g. a value read from an arg-derived field) or accept the register-only lui order via reversed declaration order of the three address temps.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775939.140702,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for capacity); no compile made. Start from saved best rev 13534ec02a2735789d85 (score 385). Per prior notes the blocker is constant folding of the 5 stored to 0x19/0x1A: target keeps t9=5 live (addiu t9,zero,5 first, then lui a1/t7/t8 for D_80327000/D_80327048/D_80327090). Next step: write the 5 through a volatile or a separate s8 variable so IDO cannot fold it, then check register order of the three lui loads.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800879.4754272,
+  "score_before": 245,
+  "score_after": 245
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for capacity. No compile made. Start from the saved best (revision 13534ec02a2735789d85, score 385). Blocker per prior notes: IDO constant-folds the stores of 5 into 0x19/0x1A; target keeps t9=5 live (addiu t9,zero,5 first, then lui a1/t7/t8 for D_80327000/D_80327048/D_80327090). Next step: write the five stores in the order the target loads them, with the 5 kept in a local, before the pointer stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801854.7172449,
+  "score_before": 245,
+  "score_after": 245
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "Not matched; saved best stays 245 (rev 13534ec02a2735789d85). Tried this session: s32 n = 5 local used for the 0x19/0x1A stores and n-1 for 0x32 (score 390). IDO still folds the constants, so the target's t9=5 live and t0=t9-1 (sb $t0,0x32) does not appear, and the lui order is wrong. Next step: the target keeps 5 in t9 and computes 4 as t9-1 for the 0x32 store: needs a source value that is not a compile-time constant (e.g. a 5 read back from a struct field written earlier, or a volatile-free global); otherwise try a different statement order so the first addiu is the 5.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802802.026356,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (turn budget nearly used); no compile made. Start from saved best rev 13534ec02a2735789d85 (score 245 per handoff; 385 under current settings). Blocker per prior notes: IDO constant-folds the 5 stores into 0x19/0x1A; target keeps t9=5 live and computes 4 as t9-1 for the 0x32 store. Next step: write the stores through a volatile or a local s32 loaded from a non-constant source so IDO cannot fold it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796826994.140966,
+  "score_before": 245,
+  "score_after": 245
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Start from saved best 245 (rev 13534ec02a2735789d85). Blocker: IDO constant-folds the stores of 5 into 0x19/0x1A. Next step: keep the target's t9=5 live and compute 4 as t9-1 for the 0x32 store, using a source value not known to the compiler as a constant.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832576.362684,
+  "score_before": 245,
+  "score_after": 245
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for turn/context budget. Saved best stays rev 13534ec02a2735789d85 (245 per handoff; 385 under current settings). Blocker unchanged: IDO constant-folds the stores of 5 into 0x19/0x1A. Next step: keep the target's t9=5 live and compute 4 as t9-1 for the 0x32 store, using a source value the compiler cannot fold.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833726.3640451,
+  "score_before": 245,
+  "score_after": 245
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for budget). Saved best rev 13534ec02a2735789d85 (245). Blocker: IDO constant-folds the stores of 5 into 0x19/0x1A. Next step: keep the target's t9=5 live and compute 4 as t9-1 for the 0x32 store, using a source value the compiler does not know as a constant. Note the candidate references D_80327000/48/90 which need extern declarations in the header to compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074495.059777,
+  "score_before": 245,
+  "score_after": 245
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "Not matched. Saved best (245, rev 13534ec02a2735789d85) stays. This session: the plain-stores form (one store per line, rev db4b46c3) scored 390 under current settings; target keeps t9=5 live and computes addiu t0,t9,-1 for the 0x32 store, which the candidate folds to constants. Also the target loads D_80327000 into $a1 and orders the lui's differently. Next step: keep the 245 source; try an extern-declared 5-valued local feeding 0x19/0x1A and 4 = that local minus 1 for the 0x32 store, so IDO cannot constant-fold it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081216.584539,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "No match. Saved best 245 (rev 13534ec0). Target keeps t9=5 live: 0x19/0x1A stores use t9, and 0x32 gets t0=t9-1 (=4) computed in a register, 0x33 gets t1=3, v0=2 used for 0x1C and 0x31, t6=4 for 0x18. IDO folds any local n=5 and n-1 to constants (local n version: 390, the 'addiu t9,5' disappears and lui order changes). Tried this session: 0x32 store as (s8)(*(s8*)(arg0+0x19) - 1) (355 with a reload lb; 0x19 reload breaks it); a second variant with the 0x32 store as a memory-read expression: 400. Next step: make the t9 value opaque to the folder without a memory reload, e.g. a value passed through an empty asm-free helper or read from a global the compiler cannot fold (a volatile local read once into s32 n, then n-1 for the 0x32 store), and check whether the 0x19/0x1A stores still share the register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082236.241447,
+  "score_before": 385,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "Not matched; saved best 245 stands. Latest trial: s8 locals five=5, two=2, one=1 with n-1 store gives 390, same diff as before: IDO does not keep 5 in t9 or emit addiu t0,t9,-1. Register allocation of 5/2/1 needs a different expression form. Next step: try writing the 0x32 value as a separate s8 temp computed from five (s8 four = five - 1) declared before the stores, and reuse 'two' for the 0x31 store to keep v0 live.",
+  "by": "claude-haiku-60",
+  "created_at": 1797178953.29898,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "Not matched. Best stays 245 (rev 13534ec02a2735789d85). This session tried a separate `s8 four = 4` temp for the 0x32 store (rev efaa0dffc3bd2ae4a881): 390, worse; IDO materializes it as addiu v0,zero,4 and loses the t9-based value. Target keeps t9=5 live for the 0x19/0x1A stores and computes 0x32 as addiu t0,t9,-1. Next step: express the 0x32 value as (s8)(five - 1) where five is a local s32 read from the same register as the 0x19 store, not as a constant temp.",
+  "by": "claude-haiku-61",
+  "created_at": 1797287424.870138,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61: Not matched; saved best 245 stands (candidate rev 13534ec02a2735789d85 scores 355). Target detail: $a1 = &D_80327000 is reused for the 0x20 and 0x24 stores (so one address load serves both), $t7/$t8 hold the other two addresses, $t9=5 stays live for 0x19/0x1A, $t0 = t9-1 for the 0x32 store, $v0=2 reused for 0x1C and 0x31, $a2=1 for 0x34/0x35, $t1=3 for 0x33. Earlier separate-temp forms (s8 four = 4, or five-1) gave 390 because IDO emits addiu v0,zero,4. Next step: write the 0x32 value as an expression of a local s32 five (five - 1) and make the 0x20/0x24 pair share one pointer variable, rather than repeating constant temps.",
+  "by": "claude-haiku-61",
+  "created_at": 1797334634.666836,
+  "score_before": 245,
+  "score_after": 245
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "Not matched. Saved best 245 (rev 13534ec02a2735789d85, plain s8/s32 stores with literal constants) is the kept attempt. Three compiles this claim, none better: (a) `s32 five = 5` for the 0x19/0x1A stores plus `(s8)(five - 1)` for 0x32 gives 390 (86%); (b) the same with a `s32 *p = (s32*)&D_80327000` alias gives 390 too. Both lose the target's shared lui for D_80327000 (target puts it in $a1 and reuses it for 0x20 and 0x24; ours uses $a2 and reorders the other lui's into $t6/$t7). The target also keeps $t9=5 live from the very first instruction, which a local temp does not reproduce. Next step: the register/hoisting of the constant 5 is the blocker. Try a volatile-free form where the 5 is written as the first store (sb $t9 path) by ordering the 0x19 store before the 0x18 store, and only then tune addresses.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368193.757944,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
+ },
+ {
+  "function": "func_802CA05C",
+  "text": "Not matched; best 390 (86%) this claim, saved best 245 remains. Stores match in value and offset; the differences are register roles and the target's lui order (t7=hi(D_80327048) then t8=hi(D_80327090), which requires storing 0x28=&D_80327048 and 0x2C=&D_80327090 as in the plain form). The extra target instruction `addiu $t0,$t9,-1` (t9=5, so 4) has no visible consumer in the C; local five/four variables did not change the score (IDO folds them). Swapping the 0x28/0x2C stores made it worse (395). Next step: the 4 value (t0 = 5-1) may be a dead store-scheduling artifact; try a loop-free form that uses a second pointer local for 0x18 so IDO keeps the t0 temp alive.",
+  "by": "claude-haiku-61",
+  "created_at": 1797414696.84971,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
  }
 ]
