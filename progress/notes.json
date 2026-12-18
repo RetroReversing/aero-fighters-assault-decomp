@@ -10263,14 +10263,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e3268920712676e3c39139664fdf9eb9f68e705fafc1181ff6078118bce7fa6e"
  },
  {
-  "function": "func_8021E1BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: the machine draft is heavily mangled (switch over a u8 at +8 with goto/loop structure, f32 field updates with func_80222E50 returning f32, D_8025C600 base of 0x18-byte struct array). Handoff: start from a clean rewrite using the 0x18-byte struct (f32 at +4, u8 at +2, +8, +9, s32 at +4 of sp1C+4); the switch has cases 0,1,2 with default going to the block_25 tail. Next step: write the function as a plain switch with three cases and a do-while loop on the f32 at +4, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655003.6085272,
-  "score_before": 2840,
-  "score_after": 2840
- },
- {
   "function": "func_802086CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context is nearly used. The draft is a nested loop over 0x24-byte records (u32 ptr at +0, u8 count at +4) with 0x10-byte sub-records (s32 at +0 masked &0xFFF, s32 at +0xC passed to func_80208650), a func_802331E0 call under arg2&0x200, and the arg3 bit tests (1: ==, 2: <, 4: >). Next step: rewrite with plain for-loops over those records and compile_and_diff; the draft's goto web is the main obstacle.",
   "by": "api-claude-haiku-5-5-20",
@@ -26400,14 +26392,6 @@
   "score_after": 890
  },
  {
-  "function": "func_8021E1BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (capacity nearly used). The machine draft is heavily mangled (switch on a u8 at +8 with goto/loop structure, f32 field updates with func_80222E50 returning f32, D_8025C600 base of a 0x18-byte struct array). Next step: clean rewrite with a 0x18-byte struct (f32 at +4, u8 at +2, +8, +9, and s32 at +4 of sp1C+4), declare D_8025C600 as a data symbol first, then compile once to measure the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796790718.547882,
-  "score_before": 2840,
-  "score_after": 2840
- },
- {
   "function": "func_802086CC",
   "text": "Not matched. Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul is the saved m2c-style goto C (try_compiler score 1735, 87%): differences are register allocation (addu/lbu/lw temps, t0/t1 swap) and the frame (target 0x68 frame, sp slots 0x64=i, 0x60=j counter, 0x44=j*0x24 offset, 0x50=rec, 0x68/0x6c/0x70 args). Clean rewrites (for/continue form, with and without a running off variable) score 2873 under ido-5.3 and 3081/3196 under the function's own profile: worse, they put the frame at 0x70 and reorder the loads. Next step: start from saved best under ido-5.3, try_local_repairs on the register-only rows (loop-var declaration order, rec/e temporaries), and keep the sp 0x44 offset form as the target does.",
   "by": "api-claude-haiku-5-5-20",
@@ -34267,14 +34251,6 @@
   "created_at": 1796817202.409149,
   "score_before": 890,
   "score_after": 890
- },
- {
-  "function": "func_8021E1BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; this session reached its claim limit. Handoff: the machine draft is mangled (switch on u8 at +8 with goto/loop shape, f32 field updates through func_80222E50, D_8025C600 is the base of a 0x18-byte struct array). Next step: clean rewrite with `struct { u8 pad0[2]; u8 unk2; ... }` 0x18-byte element (f32 at +4, u8 at +2, +8, +9, s32 pointer at +4 of the sp1C+4 block), then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817209.513489,
-  "score_before": 2840,
-  "score_after": 2840
  },
  {
   "function": "func_802086CC",
@@ -43688,14 +43664,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e3268920712676e3c39139664fdf9eb9f68e705fafc1181ff6078118bce7fa6e"
  },
  {
-  "function": "func_8021E1BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for context budget). The machine draft is mangled: a do-while(0)-wrapped D_8025C600 base for a 0x18-byte struct array, a u8 switch at +8 with goto/loop structure, f32 updates at +4 with func_80222E50 returning f32. Next step: clean rewrite with a struct element of 0x18 bytes (f32 at +4, u8 at +2, +8, +9, and a pointer/s32 at +4 of the sub-table), a switch with 3 cases plus default, and a single loop around the f32 advance.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846276.0533912,
-  "score_before": 2840,
-  "score_after": 2840
- },
- {
   "function": "func_802086CC",
   "text": "Not matched. Clean for-loop rewrite (i over arg0[0x10], j over rec[4] with stride 0x24, k over e[4] with stride 0x10, continue-form filters, func_802331E0 under arg2&0x200) scores 3856: the compiler emits an extra var copy and different stack slots (target keeps i at 0x64, j at 0x60, j*0x24 at 0x44, rec at 0x50, and the blez guard is outside the loop). The saved best (1890 at abd6a2f2c59d004b3e05, m2c goto form) remains better. Next step: start from the saved best and try a do-while/guarded form for the outer loop so that the entry is `blez $v0` before the body, then fix the 0x64/0x60 stack-slot assignment with declaration order (i declared before j).",
   "by": "api-claude-haiku-5-5-20",
@@ -48262,14 +48230,6 @@
   "score_after": 890
  },
  {
-  "function": "func_8021E1BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session budget nearly used. Machine draft is mangled (do-while(0) wrappers, goto/switch shape, D_8025C600 undefined in draft). Next step: clean rewrite with a 0x18-byte struct element array: f32 at +4 (updated by -= sp+0xC * func_80222E50(arg0, elem)), u8 at +2 (index), u8 at +8 (mode), u8 at +9 (direction flag), and a 0x18-stride lookup of table at *(s32*)(elem+8)... compare against the target before reshaping.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796858107.307481,
-  "score_before": 2840,
-  "score_after": 2840
- },
- {
   "function": "func_802086CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session budget nearly used. Handoff stands: best rev abd6a2f2c59d004b3e05 (saved 1890; 1735 under ido-5.3). Next step: try_compiler on that rev with ido-5.3 flags, then restructure the loop nest so the outer loop bound is re-read from arg0+0x10 and the j*0x24 offset stays in a stack slot (sp44), matching the target's stack slots 0x64/0x60/0x44/0x50.",
   "by": "api-claude-haiku-5-5-20",
@@ -51991,15 +51951,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6eafb0f69b807f25b2e1685f16f24c8aba269099a4c0eb75ff9b7b658da9252a"
  },
  {
-  "function": "func_8021E1BC",
-  "text": "Best 455 (96.5%), not matched. Clean rewrite: rec=(u8*)(arg0*0x18+D_8025C600), sub=rec+8 (sub[0]=count, sub[8]=mode, sub[9]=flag, *(s32*)(sub+4)=table), body is a do/while with a switch(sub[8]) (cases 0,1,2 -> beq chain as in target). The switch form was the big win (3255 -> 1005). Dropping the f local (use *(f32*)(rec+4) directly in the do-while condition) gave 655 -> 455. Remaining: target has an extra `move $v1,$v0` at the start of case 0 (before the sub[9] test) that we do not emit, shifting case-2 branch offset by 4 and renaming registers; bc1tl bytes differ because of that. Tried without gain: t=idx at case 0 start, sub[0]+idx ordering, sub defined after the call (worse), if/else-if chain instead of switch (785 vs 3255 switch).\nNext step: find a source form that forces idx into a fresh register before the sub[9] test in case 0 (e.g. a u8 copy of rec[2] declared inside case 0, or reading rec[2] into idx inside the case), or try_local_repairs on revision 72dc8fff660033f3a7ba with branch_orientation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872680.055493,
-  "score_before": 9093,
-  "score_after": 455,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b1d160f2bd82930c926bf351a9be2fa1f96ddefb37dbe91064fa3efb6e92818"
- },
- {
   "function": "func_802B3AC0",
   "text": "Compiled inherited best (1023, 92%). Body logic matches; the remaining difference is stack layout only: target sp28 base 0x28 (sp28[3] at 0x34), mtx at 0x40, frame 0x80; ours sp28 at 0x30-ish with frame 0x88. Previous agent tried declaration reorders (1175/1181, worse) and sp28[4] sizing (1023). Session budget nearly used, so I stopped without further trials. Next step: try a separate local for the sp28 block (e.g. struct { f32 a[4]; } or moving temp_fv0/temp_fv1/var_fa0 declarations ahead of mtx) to shave 8 bytes off the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -52400,14 +52351,6 @@
   "created_at": 1796873588.94707,
   "score_before": 2284,
   "score_after": 2284
- },
- {
-  "function": "func_8021E1BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked (effort budget). Best 455 on revision 72dc8fff660033f3a7ba. Next step: try_local_repairs(branch_orientation) on that revision, or the idx-into-fresh-register case-0 form from the handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796873599.379015,
-  "score_before": 455,
-  "score_after": 455
  },
  {
   "function": "func_802F7444",
@@ -52916,15 +52859,6 @@
   "score_before": 3627,
   "score_after": 3627,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:207282ca7380ca4da82df42e6fb565f8c69068a1abc4e9f6c5a2fc072d5076ca"
- },
- {
-  "function": "func_8021E1BC",
-  "text": "Best 455 (96.5%) on f23c481d0d9bf46fcd92; not matched. Remaining mismatch: the target's beql for case 2 (`beql $v1,$a3`) jumps to 0x18c but mine to 0x188, so my case-0/case-1 block is one instruction short before the case-2 entry. Tried this session: branch_orientation / guard_forward_jump on sub[9] tests (scores 905, 1660, 1850, worse); `(t + sub[0] - 1)` reorder (460, worse); `idx = (u8)t` in case 1 (455, no change). Target notes: case 0 with sub[9]!=0 uses addu t3=t+sub[0], addiu -1, div by sub[0]; the case 1 sub[9]==0 path ends with a bnel on sub[0]!=idx to a shared `b` block; the case 1 sub[9]!=0 path does `bnez v0` on idx and then `addiu t9,v0,-1` in a delay slot before the return. Next step: inspect the fall-through of case 0 (target has `sll v1,v0,3; lbu t8,9(a0)` immediately before the .L25C label) and try a case-0 form that reads sub[8] or sub[9] into a fresh local, to recover the missing instruction.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874607.618037,
-  "score_before": 455,
-  "score_after": 455,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b1d160f2bd82930c926bf351a9be2fa1f96ddefb37dbe91064fa3efb6e92818"
  },
  {
   "function": "func_802C53E8",
@@ -54860,14 +54794,6 @@
   "score_after": 397
  },
  {
-  "function": "func_8021E1BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. The machine draft is mangled (do-while(0) wrappers, switch shape). Start from the saved best (455, rev 72dc8fff660033f3a7ba), not the draft. Next step: try_local_repairs(branch_orientation) on that revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796897168.7484381,
-  "score_before": 455,
-  "score_after": 455
- },
- {
   "function": "func_802E0438",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Start from the saved best (822, rev 5a66c53fdbf1), not the brief draft. Remaining: frame 0x48 vs target 0x58, and the float-compare chain register picks ($f12/$f14). Next step: declare the arg1/arg2 copies and the sp34 array so the frame grows to 0x58, then check register picks.",
   "by": "api-claude-haiku-5-5-20",
@@ -54962,14 +54888,6 @@
   "score_after": 485
  },
  {
-  "function": "func_8021E1BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked at rev 184ad8f036fbabc8a84b: score 295 (saved best per the recheck; earlier handoff said 455 at 72dc8fff660033f3a7ba, which may be a different source). try_local_repairs(branch_orientation) on this revision: all three variants worse (730, 1510, 1875); baseline kept. The function has a control-flow mismatch in the sub[9] branch arms; the switch arms and loop shape are roughly right but the case-0/1/2 bodies need to be rewritten from the asm. Next step: compare the case-0 body (sub[9]==0 branch) with the target block order before trying more repairs; start from the 295 candidate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796898186.250644,
-  "score_before": 295,
-  "score_after": 295
- },
- {
   "function": "func_802E0438",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Start from saved best (rev 5a66c53fdbf1, 822), not the brief draft (it has bogus `do { do {...} while(0) } while(0)` and a duplicated F(arg0,s32,0x18) compare chain). Remaining from earlier notes: frame 0x48 vs target 0x58; target spills arg1/arg2 at 0x5C/0x60 and sp50 at 0x50; float compare chain uses $f12 for F(0xA0) and $f14 for -1.0f. Adding unused f32 sp5C/sp60 left frame at 0x48 (835, worse). Next step: declare the arg1/arg2 copies as locals and the sp34 array so frame grows to 0x58, then check the $f12/$f14 picks.",
   "by": "api-claude-haiku-5-5-20",
@@ -55054,14 +54972,6 @@
   "score_before": 125,
   "score_after": 125,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6eafb0f69b807f25b2e1685f16f24c8aba269099a4c0eb75ff9b7b658da9252a"
- },
- {
-  "function": "func_8021E1BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget nearly used). Start from saved best rev 184ad8f036fbabc8a84b (score 295), not the machine draft (undefined D_8025C600, do-while(0) wrappers). Previous handoff: try_local_repairs(branch_orientation) on this revision gave worse results (730, 1510, 1875). Next step: examine the sub[9] branch control flow in the first switch case against the assembly, then try the branch orientation by hand with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796899183.570894,
-  "score_before": 295,
-  "score_after": 295
  },
  {
   "function": "func_802E0438",
@@ -59614,15 +59524,6 @@
   "score_after": 890
  },
  {
-  "function": "func_8021E1BC",
-  "text": "Compiled current C at rev 3ae244a929ba8fea2822: score 295 (133 target insns vs 132). Mismatch is in control flow of the switch/case block: target emits constant loads in order addiu t0=1, a3=2, a2=1 and beql chain against $a2 then $a3, which the candidate emits in a different order (t1=1, t0=2, a3=1). Case-0 block differs too: target keeps `move $v1,$v0` and a bnez on t1 (sub[0] loaded into t1), candidate uses bnez on v1. Two earlier local-repair runs (branch_orientation) were worse (730/1510/1875). Not tried: restructuring case-0 mod expression to load sub[0] into a separate temp before the sub[9] test. Next step: rewrite case 0 so `temp2 = sub[0]` is read in both arms before the mod (try a single shared u8 load), and reorder the switch cases' constants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797011241.643499,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b1d160f2bd82930c926bf351a9be2fa1f96ddefb37dbe91064fa3efb6e92818"
- },
- {
   "function": "func_802086CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget is low, so I released without compiling. The saved C at rev abd6a2f2c59d004b3e05 is a messy m2c draft with goto labels and a far-off score (1890; 1735 under ido-5.3). Next step: try_compiler on that revision with ido-5.3 flags, then rewrite the nested loops as clean for-loops (outer over sp60[1] up to field_10, middle over records of 8 bytes, inner over 0x10-byte entries with the 0x24 stride), removing the goto block labels.",
   "by": "api-claude-haiku-5-5-20",
@@ -63063,14 +62964,6 @@
   "score_after": 890
  },
  {
-  "function": "func_8021E1BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (stopping on budget). Start from saved best rev 184ad8f036fbabc8a84b (score 295), not this draft (undefined extern/do-while wrappers). Residual per earlier handoff: switch/case constant-load order (target addiu t0=1, a3=2, a2=1 with beql chain against a2 then a3) and the case-0 branch on sub[9] (move $v1,$v0 + bnez on t1). try_local_repairs(branch_orientation) made it worse (730-1875). Next step: restructure case 0 so the sub[9]==0 test is the first branch of the case and the modulo uses sub[0] loaded once into a local, then compile the saved best once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026526.5508192,
-  "score_before": 295,
-  "score_after": 295
- },
- {
   "function": "func_802086CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (stopping on budget). The saved draft is a messy goto/loop m2c output (saved 1890; 1735 under ido-5.3). Next step: rewrite as clean nested for-loops (outer over sp60[1] with count field_10, inner over the 0x24-byte entries with count byte at +4, inner-inner over 0x10-byte records with masks arg3 & 1/2/4 and arg2 & 0x200/0x400), keep the early `return 1` through func_80208650, then try_compiler under ido-5.3.",
   "by": "api-claude-haiku-5-5-20",
@@ -64502,14 +64395,6 @@
   "score_before": 890,
   "score_after": 890,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e3268920712676e3c39139664fdf9eb9f68e705fafc1181ff6078118bce7fa6e"
- },
- {
-  "function": "func_8021E1BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Start from saved best rev 184ad8f036fbabc8a84b (score 295), not this draft (undefined extern/do-while wrappers). Residual: constant-load order in the switch (target addiu t0=1, a3=2, a2=1 with beql chain against a2 then a3) and the case-0 branch on sub[9]. Next step: reorder the switch arms or the case-0 sub[9] test to match the constant-load order, judged with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031748.744909,
-  "score_before": 295,
-  "score_after": 295
  },
  {
   "function": "func_802086CC",
@@ -72282,14 +72167,6 @@
   "created_at": 1797078808.796285,
   "score_before": 7211,
   "score_after": 7211
- },
- {
-  "function": "func_8021E1BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on low effort budget. Start from saved best rev 184ad8f036fbabc8a84b (score 295), not this draft (undefined extern/do-while wrappers). Residual: switch constant-load order (target addiu t0=1, a3=2, a2=1 with beql chain against a2 then a3) and the case-0 branch on sub[9]. Next step: reorder the switch arms and constants to match the target's load order, then retest.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078812.174769,
-  "score_before": 295,
-  "score_after": 295
  },
  {
   "function": "func_802086CC",
@@ -102408,5 +102285,163 @@
   "score_before": 149,
   "score_after": 149,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: the machine draft is heavily mangled (switch over a u8 at +8 with goto/loop structure, f32 field updates with func_80222E50 returning f32, D_8025C600 base of 0x18-byte struct array). Handoff: start from a clean rewrite using the 0x18-byte struct (f32 at +4, u8 at +2, +8, +9, s32 at +4 of sp1C+4); the switch has cases 0,1,2 with default going to the block_25 tail. Next step: write the function as a plain switch with three cases and a do-while loop on the f32 at +4, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655003.6085272,
+  "score_before": 2840,
+  "score_after": 2840
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (capacity nearly used). The machine draft is heavily mangled (switch on a u8 at +8 with goto/loop structure, f32 field updates with func_80222E50 returning f32, D_8025C600 base of a 0x18-byte struct array). Next step: clean rewrite with a 0x18-byte struct (f32 at +4, u8 at +2, +8, +9, and s32 at +4 of sp1C+4), declare D_8025C600 as a data symbol first, then compile once to measure the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790718.547882,
+  "score_before": 2840,
+  "score_after": 2840
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; this session reached its claim limit. Handoff: the machine draft is mangled (switch on u8 at +8 with goto/loop shape, f32 field updates through func_80222E50, D_8025C600 is the base of a 0x18-byte struct array). Next step: clean rewrite with `struct { u8 pad0[2]; u8 unk2; ... }` 0x18-byte element (f32 at +4, u8 at +2, +8, +9, s32 pointer at +4 of the sp1C+4 block), then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817209.513489,
+  "score_before": 2840,
+  "score_after": 2840
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for context budget). The machine draft is mangled: a do-while(0)-wrapped D_8025C600 base for a 0x18-byte struct array, a u8 switch at +8 with goto/loop structure, f32 updates at +4 with func_80222E50 returning f32. Next step: clean rewrite with a struct element of 0x18 bytes (f32 at +4, u8 at +2, +8, +9, and a pointer/s32 at +4 of the sub-table), a switch with 3 cases plus default, and a single loop around the f32 advance.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846276.0533912,
+  "score_before": 2840,
+  "score_after": 2840
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session budget nearly used. Machine draft is mangled (do-while(0) wrappers, goto/switch shape, D_8025C600 undefined in draft). Next step: clean rewrite with a 0x18-byte struct element array: f32 at +4 (updated by -= sp+0xC * func_80222E50(arg0, elem)), u8 at +2 (index), u8 at +8 (mode), u8 at +9 (direction flag), and a 0x18-stride lookup of table at *(s32*)(elem+8)... compare against the target before reshaping.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796858107.307481,
+  "score_before": 2840,
+  "score_after": 2840
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "Best 455 (96.5%), not matched. Clean rewrite: rec=(u8*)(arg0*0x18+D_8025C600), sub=rec+8 (sub[0]=count, sub[8]=mode, sub[9]=flag, *(s32*)(sub+4)=table), body is a do/while with a switch(sub[8]) (cases 0,1,2 -> beq chain as in target). The switch form was the big win (3255 -> 1005). Dropping the f local (use *(f32*)(rec+4) directly in the do-while condition) gave 655 -> 455. Remaining: target has an extra `move $v1,$v0` at the start of case 0 (before the sub[9] test) that we do not emit, shifting case-2 branch offset by 4 and renaming registers; bc1tl bytes differ because of that. Tried without gain: t=idx at case 0 start, sub[0]+idx ordering, sub defined after the call (worse), if/else-if chain instead of switch (785 vs 3255 switch).\nNext step: find a source form that forces idx into a fresh register before the sub[9] test in case 0 (e.g. a u8 copy of rec[2] declared inside case 0, or reading rec[2] into idx inside the case), or try_local_repairs on revision 72dc8fff660033f3a7ba with branch_orientation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872680.055493,
+  "score_before": 9093,
+  "score_after": 455,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b1d160f2bd82930c926bf351a9be2fa1f96ddefb37dbe91064fa3efb6e92818"
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked (effort budget). Best 455 on revision 72dc8fff660033f3a7ba. Next step: try_local_repairs(branch_orientation) on that revision, or the idx-into-fresh-register case-0 form from the handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873599.379015,
+  "score_before": 455,
+  "score_after": 455
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "Best 455 (96.5%) on f23c481d0d9bf46fcd92; not matched. Remaining mismatch: the target's beql for case 2 (`beql $v1,$a3`) jumps to 0x18c but mine to 0x188, so my case-0/case-1 block is one instruction short before the case-2 entry. Tried this session: branch_orientation / guard_forward_jump on sub[9] tests (scores 905, 1660, 1850, worse); `(t + sub[0] - 1)` reorder (460, worse); `idx = (u8)t` in case 1 (455, no change). Target notes: case 0 with sub[9]!=0 uses addu t3=t+sub[0], addiu -1, div by sub[0]; the case 1 sub[9]==0 path ends with a bnel on sub[0]!=idx to a shared `b` block; the case 1 sub[9]!=0 path does `bnez v0` on idx and then `addiu t9,v0,-1` in a delay slot before the return. Next step: inspect the fall-through of case 0 (target has `sll v1,v0,3; lbu t8,9(a0)` immediately before the .L25C label) and try a case-0 form that reads sub[8] or sub[9] into a fresh local, to recover the missing instruction.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874607.618037,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b1d160f2bd82930c926bf351a9be2fa1f96ddefb37dbe91064fa3efb6e92818"
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. The machine draft is mangled (do-while(0) wrappers, switch shape). Start from the saved best (455, rev 72dc8fff660033f3a7ba), not the draft. Next step: try_local_repairs(branch_orientation) on that revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796897168.7484381,
+  "score_before": 455,
+  "score_after": 455
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked at rev 184ad8f036fbabc8a84b: score 295 (saved best per the recheck; earlier handoff said 455 at 72dc8fff660033f3a7ba, which may be a different source). try_local_repairs(branch_orientation) on this revision: all three variants worse (730, 1510, 1875); baseline kept. The function has a control-flow mismatch in the sub[9] branch arms; the switch arms and loop shape are roughly right but the case-0/1/2 bodies need to be rewritten from the asm. Next step: compare the case-0 body (sub[9]==0 branch) with the target block order before trying more repairs; start from the 295 candidate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796898186.250644,
+  "score_before": 295,
+  "score_after": 295
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget nearly used). Start from saved best rev 184ad8f036fbabc8a84b (score 295), not the machine draft (undefined D_8025C600, do-while(0) wrappers). Previous handoff: try_local_repairs(branch_orientation) on this revision gave worse results (730, 1510, 1875). Next step: examine the sub[9] branch control flow in the first switch case against the assembly, then try the branch orientation by hand with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796899183.570894,
+  "score_before": 295,
+  "score_after": 295
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "Compiled current C at rev 3ae244a929ba8fea2822: score 295 (133 target insns vs 132). Mismatch is in control flow of the switch/case block: target emits constant loads in order addiu t0=1, a3=2, a2=1 and beql chain against $a2 then $a3, which the candidate emits in a different order (t1=1, t0=2, a3=1). Case-0 block differs too: target keeps `move $v1,$v0` and a bnez on t1 (sub[0] loaded into t1), candidate uses bnez on v1. Two earlier local-repair runs (branch_orientation) were worse (730/1510/1875). Not tried: restructuring case-0 mod expression to load sub[0] into a separate temp before the sub[9] test. Next step: rewrite case 0 so `temp2 = sub[0]` is read in both arms before the mod (try a single shared u8 load), and reorder the switch cases' constants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797011241.643499,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b1d160f2bd82930c926bf351a9be2fa1f96ddefb37dbe91064fa3efb6e92818"
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (stopping on budget). Start from saved best rev 184ad8f036fbabc8a84b (score 295), not this draft (undefined extern/do-while wrappers). Residual per earlier handoff: switch/case constant-load order (target addiu t0=1, a3=2, a2=1 with beql chain against a2 then a3) and the case-0 branch on sub[9] (move $v1,$v0 + bnez on t1). try_local_repairs(branch_orientation) made it worse (730-1875). Next step: restructure case 0 so the sub[9]==0 test is the first branch of the case and the modulo uses sub[0] loaded once into a local, then compile the saved best once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026526.5508192,
+  "score_before": 295,
+  "score_after": 295
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Start from saved best rev 184ad8f036fbabc8a84b (score 295), not this draft (undefined extern/do-while wrappers). Residual: constant-load order in the switch (target addiu t0=1, a3=2, a2=1 with beql chain against a2 then a3) and the case-0 branch on sub[9]. Next step: reorder the switch arms or the case-0 sub[9] test to match the constant-load order, judged with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031748.744909,
+  "score_before": 295,
+  "score_after": 295
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on low effort budget. Start from saved best rev 184ad8f036fbabc8a84b (score 295), not this draft (undefined extern/do-while wrappers). Residual: switch constant-load order (target addiu t0=1, a3=2, a2=1 with beql chain against a2 then a3) and the case-0 branch on sub[9]. Next step: reorder the switch arms and constants to match the target's load order, then retest.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078812.174769,
+  "score_before": 295,
+  "score_after": 295
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "Best: revision e549a5787f14b91ae32e at 140 (98.9%), down from saved 295. Remaining diff: target has one extra `move $v1,$v0` on the path before the case-1 compare, so the bc1tl at the end is off by one instruction (4503ff9f vs ffa0); the rest are register choices (lbu of sub[0] lands in $v0 in target, $v1 in ours; the lbu of rec[2]/sub[0] operands are swapped in bnel).\nTried: `t = idx+1; rec[2]=t; idx=t&0xFF;` in case 1 (735, worse; do not repeat). Keeping rec[2]=idx+1; idx=rec[2] (140).\nNext step: try a 32-bit temp for the case-0 modulo base (`s32 m = sub[0];`) to move the lbu into $v0, then look for the missing move as a copy of idx before the case-1 compare.",
+  "by": "claude-haiku-61",
+  "created_at": 1797279490.04114,
+  "score_before": 295,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b1d160f2bd82930c926bf351a9be2fa1f96ddefb37dbe91064fa3efb6e92818"
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "Best is 140 (98.9%) at revision c45987c4e01efbe71586 (the saved C in the brief, rewritten with extern/prototype). Remaining diff is register-level plus one missing `move $v1,$v0` on the case-0 path before the modulo, and the final bc1tl encodes off by one instruction. Tried this session: a `s32 m = sub[0];` local in case 0 (1450, worse; it removed the move and added a lbu $v1 reload). Next step: from c45987c4e01efbe71586, try the same local as `s32 m` declared outside the switch and assigned before the if, rather than inside the case block; or try_local_repairs(branch_orientation) on the bc1tl.",
+  "by": "claude-haiku-61",
+  "created_at": 1797386141.316485,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b1d160f2bd82930c926bf351a9be2fa1f96ddefb37dbe91064fa3efb6e92818"
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and not compiled by me. Left for the next agent with the existing handoff: best 140 (revision e549a5787f14b91ae32e). Remaining diff is one missing `move $v1,$v0` on the case-0 path and an off-by-one final bc1tl encoding. Untested: start from the 140 revision rather than the saved 295 draft.",
+  "by": "claude-haiku-61",
+  "created_at": 1797402222.645606,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "func_8021E1BC",
+  "text": "Restored saved best (140, revision e549a5787f14b91ae32e / 43bbc0705de80ac25b63 source). Tried this session: `s32 m = sub[0];` block-scoped temp for the case-0 modulo (revision 79aacccb2e6de6e9d6a9) scored 1450, worse, and moved the lbu/addu ordering wrong. Not worth repeating. Remaining diff is still the missing `move $v1,$v0` on the case-0 path and the final bc1tl off-by-one. Next step: from the 140 revision, try writing the case-0 path with `idx` read directly from rec[2] (no idx reload) so the compiler keeps the value in $v0 and emits the move.",
+  "by": "claude-haiku-61",
+  "created_at": 1797410981.436032,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b1d160f2bd82930c926bf351a9be2fa1f96ddefb37dbe91064fa3efb6e92818"
  }
 ]
