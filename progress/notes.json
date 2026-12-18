@@ -12178,15 +12178,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
  },
  {
-  "function": "func_8029A5B0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 18; 172 differing rows (2 opcode, 94 register, 13 stack, 1 branch target, 17 operand, 10 reordered, 21 inserted, 14 deleted; advisory).\nTarget: lw $v0, 0x18($s0)\nCandidate: lw $v1, 0x18($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_8028B1F8\n  = swc1 $f4, 0x10($sp)\nr T: lw $v0, 0x18($s0) | C: lw $v1, 0x18($s0)\n  = addiu $at, $zero, 0x28\nr T: bnel $v0, $at, 0x1b4 | C: bnel $v1, $at, 0x1b4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFindings: frame is 0xE0 in target; sp60 is f32[16] matrix at 0x60 (math_mtx4Identity(sp60) / func_8029BFA4(arg0,spA0,sp60)), spA0 is M2C_UNK[13] (spA0[12] gives 0xd8 frame, [13] gives matching sw/lw offsets at start). Remaining diffs at candidate b7a4f6f5b380ceb5da38 (score 5103, worse score than saved 2642 but structurally closer): (1) temp_v0 (0x18 field) gets v1 not v0 and 0x1a0 pointer v0 not v1; declaration reorder did not flip it; (2) sp28 at 0x2c not 0x28 (reordering sp28 decl had no effect); (3) an extra mtc1 $zero,$f6 in the 0x29 branch of `if (x==2.0f) ... else if (x<2.0f)` block and bc1f/branch shift; (4) the 0x14C8 block and 0x2F8/0x2FC float blocks have register/order differences. Next step: fix (3) first (the extra zero-load in the 0x4C/0x1524 block), then registers via temp declaration order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659533.050813,
-  "score_before": 2642,
-  "score_after": 2642,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
- },
- {
   "function": "func_80220C44",
   "text": "Not yet worked (session budget reached). Draft has a syntax error at the var_t1_2 line: `(var_t1 | D_8024E848) D_8024E84C` is missing `&`. Fix that first, then compile. Declared gDP/gRawWords macros are used; check the goto/label block_110/block_111 structure and the sp* stack-slot locals against the target frame. Lesson from func_80297D2C: if callee args are f32 in O32, declare them f32 (not int bit patterns).",
   "by": "api-claude-haiku-5-5-20",
@@ -28336,15 +28327,6 @@
   "score_after": 9000
  },
  {
-  "function": "func_8029A5B0",
-  "text": "Best score 149 (revision 97145347509fac2332b8 / 8ae2e6ad8220beb2b5f9 with a blank line added, same score). Remaining diff is almost entirely stack layout: target puts sp60 (the 4x4 matrix passed to math_mtx4Identity) at 0x60, spA0 (0x30 bytes, passed as a1 to the function pointer call) at 0xA0, spD0[3] at 0xD0; small float temps sp44/sp4C/sp44_a1 at 0x44/0x4c. Candidate puts sp60 at 0x9c and the small temps at 0x34/0x78/0x94. Declaration-order variants tried (sp60/spA0/spD0 in all four orders from the current source): 155, 167, 167, 167 (all worse). try_local_repairs families stack_padding and spill_normalization have no applicable untried steps. Also the candidate has cfe warnings about incompatible function-pointer types for the 0x64 call (M2C_UNK (**)(void*, M2C_UNK*)) and func_802AAB50 returns void* from spA0, which may be affecting arg types. Next step: fix the prototype of the 0x64 indirect call to match its real signature (e.g. void (*)(void*, void*)), then retry declaration order so that a 0x30-byte array sits between a 4x4 float matrix and a 3-float array, or pad with a dummy array before sp60 to push its offset from 0x9c to 0x60.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797456.866325,
-  "score_before": 149,
-  "score_after": 149,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
- },
- {
   "function": "func_80220C44",
   "text": "Syntax error from the draft is already fixed in revision 231d7eb7eea1311535f6 (the `&` is present), so it compiles. Score 14792 (369 differing rows). Frame size is wrong: target addiu $sp,-0x80, candidate -0xf0. Target entry is a leaf-ish path with `lwc1 D_8024E870`, `mtc1 $zero`, `c.lt.s`. Local repairs: word_symbol_byte_offset / loop_address_hoist / expanded_field_record_view tried; best variant 14827 (worse). Nothing usable found. Next step: rewrite the function from the target assembly rather than the m2c draft: first match the prologue and frame (-0x80, ra at 0x14), then the D_8024E870 float branch, then the gRawWords sequence. The draft's many goto/block labels and sp* locals are likely wrong; do not use the draft's extra locals.",
   "by": "api-claude-haiku-5-5-20",
@@ -36163,15 +36145,6 @@
   "created_at": 1796822315.716508,
   "score_before": 9000,
   "score_after": 9000
- },
- {
-  "function": "func_8029A5B0",
-  "text": "Best remains saved 149 (revision 97145347509fac2332b8). Tried: moving sp60 before spA0/spD0 declarations (score 167, worse; frame offsets shift to sp60=0xd8, spA0=0xa8). Remaining diff is purely stack layout: target has sp60 at 0x60, spA0 (0x30 bytes) at 0xA0, spD0[3] at 0xD0, sp44/sp4C near 0x44/0x4C; candidate frame is ~0x20 bytes too high for these. Next step: keep the saved 149 source and try moving the small float temps (sp44/sp4C/__repair_sp44_1) and the spD0 array relative to spA0 with a stack_padding/spill_normalization try_local_repairs pass, aiming for sp60 at 0x60 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822330.7145119,
-  "score_before": 149,
-  "score_after": 149,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
  },
  {
   "function": "func_80220C44",
@@ -45639,14 +45612,6 @@
   "score_after": 9000
  },
  {
-  "function": "func_8029A5B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 149 (saved best, revision 97145347509fac2332b8). Remaining diff is stack layout only. Tried this session: try_local_repairs on the saved revision (6 variants: branch_orientation, do-while flattening, goto wrapper, u32 m18, field reorder, pointer arithmetic) gave 149 (no change) or worse (179, 679, 1179). compile_variants moving sp60 to a 4x4 array and reordering spA0/spD0 gave 173-179 (worse). Target wants sp60 at 0x60, spA0 at 0xA0, spD0 at 0xD0; the candidate puts sp60 at 0x9C. Next step: keep the saved source and try declaring sp60 as a 0x40-byte char array in the first slot (before spD0 and spA0) so that it sits at the bottom of the frame, or move the sp44/sp4C floats above the arrays.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849744.1435788,
-  "score_before": 149,
-  "score_after": 149
- },
- {
   "function": "func_80220C44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; session context nearly exhausted. Nothing compiled. Target: frame 0x80 (candidate draft is 0xF0), leaf-ish entry with lwc1 D_8024E870, mtc1 $zero, c.lt.s. The draft is a Gfx display-list state update (flags from arg0 word 0 OR 0x80020000 if D_8024E870>0, masked by D_8024E84C). Saved candidate 14792 under ido-7.1; ido-5.3 probe 12987 (not exact). Next step: shrink the frame to 0x80 by removing unused sp locals (sp74/sp72/sp66/sp68/sp6C/sp50 are only partly needed), then match the 0x40000 block and the big if-ladder on temp_v0_10 (0x01E00000 & flags).",
   "by": "api-claude-haiku-5-5-20",
@@ -50155,14 +50120,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
  },
  {
-  "function": "func_8029A5B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low-effort budget); claimed and released to hand off. Saved best 149 (revision 97145347509fac2332b8) is the starting point, per earlier handoffs; the remaining diff there is stack layout only (target: sp60 at 0x60, spA0[0x30] at 0xA0, spD0[3] at 0xD0, sp44/sp4C near 0x44/0x4C; candidate frame ~0x20 bytes too high). Prior trials: moving sp60 before spA0/spD0 gave 167 (worse). Next step: from saved best, keep the declaration order and try shrinking the spA0/spD0 region (e.g. declare spD0 before spA0 with the dummy __repair_* locals removed) and check the frame size with a single compile_patch before any register work.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866271.9543822,
-  "score_before": 149,
-  "score_after": 149
- },
- {
   "function": "func_80220C44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; low-effort session. Checked with try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the saved draft: 12987 (75.7%), still not a match; frame 0xF0 vs target 0x80 (target `sw a0,0x80(sp)`, ours `sw a0,0xf0(sp)`), so the locals are far too large: the sp72/sp74/sp66/sp6C/sp68/sp50/sp1C/sp18/sp60 spill slots and the big var_* set need pruning. Also the saved C in the draft has a syntax error (`var_t1_2 = (var_t1 | D_8024E848) D_8024E84C;` missing `&`); use the saved best (14792) instead. Register diffs: target loads `lw $t1,($a0)` and ORs into t1, ours uses v0. Next step: from saved best under ido-5.3, reduce the local declarations to only those the target spills (sp80 frame: 0x80 bytes) and check the frame with one compile_patch before register tuning.",
   "by": "api-claude-haiku-5-5-20",
@@ -54203,15 +54160,6 @@
   "score_before": 9000,
   "score_after": 9000,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
- },
- {
-  "function": "func_8029A5B0",
-  "text": "Key finding: the 0x40-byte region at sp+0x60 is a 4x4 matrix passed to math_mtx4Identity. Declaring `f32 sp60[16];` and passing `sp60` (not `&sp60`) gives 538/539 instructions (score 207, revision e0720cf090be2d8f358d), with the same code shape. The remaining diff is purely frame size: candidate frame 0x118 vs target 0xE0, and sp60 sits at 0x98 instead of 0x60, so there are ~0x38 extra bytes below the matrix. Removing the sp28 local (revision 14c823b60f909c66549a) changed nothing. The saved best 149 (revision 97145347509fac2332b8) still has the scalar sp60 version. Remaining candidates for the extra bytes: the sp44/sp4C/__repair_sp44_1/__repair_fzero locals, or the outgoing-arg area. Next step: on e0720cf, delete or retype the sp44/sp4C/__repair_sp44_1 locals one at a time and check whether the frame drops to 0xE0. Also the bnel uses $v1 where the target uses $v0 for `lw ...,0x18($s0)`, which is a register-only issue to address after the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877444.534561,
-  "score_before": 149,
-  "score_after": 149,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
  },
  {
   "function": "func_80295D54",
@@ -65667,14 +65615,6 @@
   "score_after": 13140
  },
  {
-  "function": "func_8029A5B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget); releasing without a new attempt. Saved best 149 at rev 97145347509fac2332b8 (earlier notes say the 0x40 matrix passed as sp60 without & gave 538/539 instructions at rev e0720cf090be2d8f358d, score 207). The remaining diff is stack layout only: the target has sp60 at 0x60, spA0[0x30] at 0xA0, spD0[3] at 0xD0, and sp44/sp4C near 0x44/0x4C, with frame 0xE0. The candidate frame is 0x118. Next step: remove the unused __repair_* and sp44_a1 locals, then declare the locals in the target order (spD0, spA0, sp60, sp4C, sp44) so the frame shrinks to 0xE0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034167.9841962,
-  "score_before": 149,
-  "score_after": 149
- },
- {
   "function": "func_80220C44",
   "text": "Not matched. Measured cd48cc23149ff7804d5c: score 14688 (72.4%), 373 differing rows. Target frame 0x80 vs candidate 0xF0 (too many spill locals: sp18[2], sp50/sp60/sp66/sp68/sp72/sp74, temp_v0_N). Target has a sequence of `move $t1,$t7` x13 and `sh $ra,0x72($sp)` x7 that the draft does not reproduce. The draft's `temp_v0_5 = gDisplayListPtr` is an incompatible pointer type warning (gDisplayListPtr is Gfx*, use Gfx* for the temps). The ido-5.3 attempt (12903) is closer but unverified. Next step: retype gDisplayListPtr temps as Gfx*, drop the unused spill locals, then reduce the frame to 0x80 before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -68426,14 +68366,6 @@
   "score_after": 13140
  },
  {
-  "function": "func_8029A5B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Saved best 149 at rev 97145347509fac2332b8 (not re-verified). The current draft in the brief is the pre-repair m2c form, not the saved best, so start from get_candidate(base=\"saved_best\"). Known facts: the 0x40-byte sp60 region is a 4x4 f32 matrix passed to math_mtx4Identity as `sp60` (no &), which gave 538/539 instructions at rev e0720cf090be2d8f358d. The remaining diff is stack layout: candidate frame 0x118 vs target 0xE0, sp60 sits at 0x98 instead of 0x60, so roughly 0x38 extra bytes sit below it. The `__repair_fzero` and `__repair_sp44_1` hacks and the Rec_* per-line struct casts are noise to remove. Next step: shrink the locals (drop spA0 to the size the target uses, drop the unused temp_* f32 declarations) so sp60 lands at 0x60, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041883.917923,
-  "score_before": 149,
-  "score_after": 149
- },
- {
   "function": "func_80220C44",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session (low effort budget). Saved best 14688 at rev cd48cc23149ff7804d5c (373 mismatch rows; under ido-5.3 the same C scored 12903). Target frame is 0x80; candidate is 0xF0 because the draft declares too many spill locals (sp18[2], sp50, sp60, sp66, sp68, sp72, sp74 and many temp_v0_N). Target also has a run of `move $t1,$t7` x13 and `sh $ra,0x72($sp)` x7 that the draft does not reproduce. The `temp_v0_5 = gDisplayListPtr` line is an incompatible pointer warning (gDisplayListPtr is Gfx*, temp is u8*). Next step: retype the display-list temporaries as Gfx * (not u8 *), drop the unused temp_* and var_* declarations, and collapse the sp-spill assignments to only what the asm stores, then compile once to check the frame size before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -69293,14 +69225,6 @@
   "created_at": 1797043503.7720718,
   "score_before": 11814,
   "score_after": 11814
- },
- {
-  "function": "func_8029A5B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session allowance nearly used. Saved best 149 at rev 97145347509fac2332b8 is the starting point (use get_candidate(base=\"saved_best\")). Remaining diff is stack layout only per earlier notes: target has sp60 (4x4 matrix) at 0x60 and spA0[0x30] at 0xA0-ish, the candidate's frame differs. Next step: from the saved best, reorder the local declarations (sp60 and spA0 before spD0) and compile once to see whether the frame offsets move; do not change the call structure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043511.685415,
-  "score_before": 149,
-  "score_after": 149
  },
  {
   "function": "func_80220C44",
@@ -102382,5 +102306,107 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2adfcf6953838606e78788ac0bb2a962a05ce8f94e38974018b99a3209f0b9d7"
+ },
+ {
+  "function": "func_8029A5B0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 18; 172 differing rows (2 opcode, 94 register, 13 stack, 1 branch target, 17 operand, 10 reordered, 21 inserted, 14 deleted; advisory).\nTarget: lw $v0, 0x18($s0)\nCandidate: lw $v1, 0x18($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_8028B1F8\n  = swc1 $f4, 0x10($sp)\nr T: lw $v0, 0x18($s0) | C: lw $v1, 0x18($s0)\n  = addiu $at, $zero, 0x28\nr T: bnel $v0, $at, 0x1b4 | C: bnel $v1, $at, 0x1b4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFindings: frame is 0xE0 in target; sp60 is f32[16] matrix at 0x60 (math_mtx4Identity(sp60) / func_8029BFA4(arg0,spA0,sp60)), spA0 is M2C_UNK[13] (spA0[12] gives 0xd8 frame, [13] gives matching sw/lw offsets at start). Remaining diffs at candidate b7a4f6f5b380ceb5da38 (score 5103, worse score than saved 2642 but structurally closer): (1) temp_v0 (0x18 field) gets v1 not v0 and 0x1a0 pointer v0 not v1; declaration reorder did not flip it; (2) sp28 at 0x2c not 0x28 (reordering sp28 decl had no effect); (3) an extra mtc1 $zero,$f6 in the 0x29 branch of `if (x==2.0f) ... else if (x<2.0f)` block and bc1f/branch shift; (4) the 0x14C8 block and 0x2F8/0x2FC float blocks have register/order differences. Next step: fix (3) first (the extra zero-load in the 0x4C/0x1524 block), then registers via temp declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659533.050813,
+  "score_before": 2642,
+  "score_after": 2642,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
+ },
+ {
+  "function": "func_8029A5B0",
+  "text": "Best score 149 (revision 97145347509fac2332b8 / 8ae2e6ad8220beb2b5f9 with a blank line added, same score). Remaining diff is almost entirely stack layout: target puts sp60 (the 4x4 matrix passed to math_mtx4Identity) at 0x60, spA0 (0x30 bytes, passed as a1 to the function pointer call) at 0xA0, spD0[3] at 0xD0; small float temps sp44/sp4C/sp44_a1 at 0x44/0x4c. Candidate puts sp60 at 0x9c and the small temps at 0x34/0x78/0x94. Declaration-order variants tried (sp60/spA0/spD0 in all four orders from the current source): 155, 167, 167, 167 (all worse). try_local_repairs families stack_padding and spill_normalization have no applicable untried steps. Also the candidate has cfe warnings about incompatible function-pointer types for the 0x64 call (M2C_UNK (**)(void*, M2C_UNK*)) and func_802AAB50 returns void* from spA0, which may be affecting arg types. Next step: fix the prototype of the 0x64 indirect call to match its real signature (e.g. void (*)(void*, void*)), then retry declaration order so that a 0x30-byte array sits between a 4x4 float matrix and a 3-float array, or pad with a dummy array before sp60 to push its offset from 0x9c to 0x60.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797456.866325,
+  "score_before": 149,
+  "score_after": 149,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
+ },
+ {
+  "function": "func_8029A5B0",
+  "text": "Best remains saved 149 (revision 97145347509fac2332b8). Tried: moving sp60 before spA0/spD0 declarations (score 167, worse; frame offsets shift to sp60=0xd8, spA0=0xa8). Remaining diff is purely stack layout: target has sp60 at 0x60, spA0 (0x30 bytes) at 0xA0, spD0[3] at 0xD0, sp44/sp4C near 0x44/0x4C; candidate frame is ~0x20 bytes too high for these. Next step: keep the saved 149 source and try moving the small float temps (sp44/sp4C/__repair_sp44_1) and the spD0 array relative to spA0 with a stack_padding/spill_normalization try_local_repairs pass, aiming for sp60 at 0x60 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822330.7145119,
+  "score_before": 149,
+  "score_after": 149,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
+ },
+ {
+  "function": "func_8029A5B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 149 (saved best, revision 97145347509fac2332b8). Remaining diff is stack layout only. Tried this session: try_local_repairs on the saved revision (6 variants: branch_orientation, do-while flattening, goto wrapper, u32 m18, field reorder, pointer arithmetic) gave 149 (no change) or worse (179, 679, 1179). compile_variants moving sp60 to a 4x4 array and reordering spA0/spD0 gave 173-179 (worse). Target wants sp60 at 0x60, spA0 at 0xA0, spD0 at 0xD0; the candidate puts sp60 at 0x9C. Next step: keep the saved source and try declaring sp60 as a 0x40-byte char array in the first slot (before spD0 and spA0) so that it sits at the bottom of the frame, or move the sp44/sp4C floats above the arrays.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849744.1435788,
+  "score_before": 149,
+  "score_after": 149
+ },
+ {
+  "function": "func_8029A5B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low-effort budget); claimed and released to hand off. Saved best 149 (revision 97145347509fac2332b8) is the starting point, per earlier handoffs; the remaining diff there is stack layout only (target: sp60 at 0x60, spA0[0x30] at 0xA0, spD0[3] at 0xD0, sp44/sp4C near 0x44/0x4C; candidate frame ~0x20 bytes too high). Prior trials: moving sp60 before spA0/spD0 gave 167 (worse). Next step: from saved best, keep the declaration order and try shrinking the spA0/spD0 region (e.g. declare spD0 before spA0 with the dummy __repair_* locals removed) and check the frame size with a single compile_patch before any register work.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866271.9543822,
+  "score_before": 149,
+  "score_after": 149
+ },
+ {
+  "function": "func_8029A5B0",
+  "text": "Key finding: the 0x40-byte region at sp+0x60 is a 4x4 matrix passed to math_mtx4Identity. Declaring `f32 sp60[16];` and passing `sp60` (not `&sp60`) gives 538/539 instructions (score 207, revision e0720cf090be2d8f358d), with the same code shape. The remaining diff is purely frame size: candidate frame 0x118 vs target 0xE0, and sp60 sits at 0x98 instead of 0x60, so there are ~0x38 extra bytes below the matrix. Removing the sp28 local (revision 14c823b60f909c66549a) changed nothing. The saved best 149 (revision 97145347509fac2332b8) still has the scalar sp60 version. Remaining candidates for the extra bytes: the sp44/sp4C/__repair_sp44_1/__repair_fzero locals, or the outgoing-arg area. Next step: on e0720cf, delete or retype the sp44/sp4C/__repair_sp44_1 locals one at a time and check whether the frame drops to 0xE0. Also the bnel uses $v1 where the target uses $v0 for `lw ...,0x18($s0)`, which is a register-only issue to address after the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877444.534561,
+  "score_before": 149,
+  "score_after": 149,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
+ },
+ {
+  "function": "func_8029A5B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget); releasing without a new attempt. Saved best 149 at rev 97145347509fac2332b8 (earlier notes say the 0x40 matrix passed as sp60 without & gave 538/539 instructions at rev e0720cf090be2d8f358d, score 207). The remaining diff is stack layout only: the target has sp60 at 0x60, spA0[0x30] at 0xA0, spD0[3] at 0xD0, and sp44/sp4C near 0x44/0x4C, with frame 0xE0. The candidate frame is 0x118. Next step: remove the unused __repair_* and sp44_a1 locals, then declare the locals in the target order (spD0, spA0, sp60, sp4C, sp44) so the frame shrinks to 0xE0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034167.9841962,
+  "score_before": 149,
+  "score_after": 149
+ },
+ {
+  "function": "func_8029A5B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Saved best 149 at rev 97145347509fac2332b8 (not re-verified). The current draft in the brief is the pre-repair m2c form, not the saved best, so start from get_candidate(base=\"saved_best\"). Known facts: the 0x40-byte sp60 region is a 4x4 f32 matrix passed to math_mtx4Identity as `sp60` (no &), which gave 538/539 instructions at rev e0720cf090be2d8f358d. The remaining diff is stack layout: candidate frame 0x118 vs target 0xE0, sp60 sits at 0x98 instead of 0x60, so roughly 0x38 extra bytes sit below it. The `__repair_fzero` and `__repair_sp44_1` hacks and the Rec_* per-line struct casts are noise to remove. Next step: shrink the locals (drop spA0 to the size the target uses, drop the unused temp_* f32 declarations) so sp60 lands at 0x60, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041883.917923,
+  "score_before": 149,
+  "score_after": 149
+ },
+ {
+  "function": "func_8029A5B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session allowance nearly used. Saved best 149 at rev 97145347509fac2332b8 is the starting point (use get_candidate(base=\"saved_best\")). Remaining diff is stack layout only per earlier notes: target has sp60 (4x4 matrix) at 0x60 and spA0[0x30] at 0xA0-ish, the candidate's frame differs. Next step: from the saved best, reorder the local declarations (sp60 and spA0 before spD0) and compile once to see whether the frame offsets move; do not change the call structure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043511.685415,
+  "score_before": 149,
+  "score_after": 149
+ },
+ {
+  "function": "func_8029A5B0",
+  "text": "Stopping here on purpose: this session's context is long and the remaining work (stack reordering of spA0/spD0 around the 0x40-byte sp60 matrix) needs several careful compiles. Saved best 149 (rev 97145347509fac2332b8) remains. Tried: sp60 moved first (167); sp60 as f32 sp60[16] (161, rev 94c1a6b8f7744c671442; frame 0x120 vs target 0xe0, sp60 at 0xdc vs target 0x60). Next step: from the saved best, declare sp60 as f32 sp60[16], pass sp60 without &, and reorder spA0/spD0 so the frame becomes 0xe0 with sp60 at 0x60 and spA0 at 0xa0.\nf32 sp60[16] on top of the saved best's local order, and sp60 moved first in the locals list.\n161 (worse than saved 149); frame 0x120 vs target 0xe0.",
+  "by": "claude-haiku-61",
+  "created_at": 1797290228.574136,
+  "score_before": 149,
+  "score_after": 149,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
+ },
+ {
+  "function": "func_8029A5B0",
+  "text": "Releasing with a reason, not a score: this session's allowance is nearly used and a fresh 2156-byte source would need to be pasted in full for each compile. The saved best (rev 97145347509fac2332b8, score 149) stays as the start. Earlier attempts: sp60-first (167), f32 sp60[16] (161, frame 0x120 vs target 0xe0). My one compile this session sent a placeholder instead of the real C, so it measured nothing (3/4 budget left, not a real attempt). Next step: fetch get_candidate(base=\"saved_best\"), compile the complete source once, and fix the stack layout of spD0/spA0/sp60 to match the target frame 0xe0 with sp60 at 0x60.",
+  "by": "claude-haiku-61",
+  "created_at": 1797392709.137964,
+  "score_before": 149,
+  "score_after": 149
+ },
+ {
+  "function": "func_8029A5B0",
+  "text": "Not matched; saved best 149 (revision 97145347509fac2332b8, 99.7%) stays. Measured: the target has sp60 at 0x60 and spA0 at 0xa0 (sp60 is the 0x40-byte matrix spanning 0x60..0xa0, spA0 the 0x30-byte buffer above it), sp4C at 0x4c, sp44 at 0x44. The saved best has sp60 at 0x9c, sp44 at 0x34, sp4C at 0x78. Tried: swapping spA0 and sp60 declaration order gave 155 (worse). Next step: declare sp60 as f32 sp60[16] placed right after the sp44/sp4C scalars, with spA0 declared after it, then compile once and confirm the 0x60 offset before editing the arithmetic (only 6 stack-offset rows differ otherwise).",
+  "by": "claude-haiku-61",
+  "created_at": 1797407803.557314,
+  "score_before": 149,
+  "score_after": 149,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
  }
 ]
