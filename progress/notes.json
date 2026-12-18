@@ -4804,15 +4804,6 @@
   "score_after": 0
  },
  {
-  "function": "func_802DA9C4",
-  "text": "Not matched; best 760 in my attempts (saved best 225 belongs to earlier source). Target: prologue saves s0-s3 + ra (frame 0x28, sw s3 at 0x20, s2 at 0x1C, s1 at 0x18, s0 at 0x14, ra 0x24). Body: lbu t6,0(a0); s2=a0; s1=0 (i); blez t6 -> exit; loop: t7=((i<<3)+i)<<4 (sll/addu/sll, NOT multu); s0=s2+t7; a0=s0+0x14; jal func_802DA16C; sb zero,0x24(a0) (delay slot); lbu t9,0(s2); i=(i+1)&0xFF in s1; slt/bnez loop. Ours uses i in s0 and base copy in s3 (extra move s3,a0 and s0=0); the mapping of i->s1, base->s2 is what's wrong. Tried: separate base copy (760), reordering decls (no effect), i=0 hoisted (no effect), p/r temporaries (798/913). The s3 save is unexplained. Next step: find a source where the register holding the pointer after the call is the base (s2) and i is s1 \u2014 e.g. write the loop with the base loaded each iteration (arg0[0] read via base) and declare i before base, or try try_local_repairs on revision 250232052eba2f066272.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796605056.9013371,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
- },
- {
   "function": "func_802E54E4",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 400 (30 insns, 2 diffs). First call uses `or $a1,$zero,$zero` (move) which matches; 2nd and 3rd calls (after 0x368/0x458 loads) want `addiu $a1,$zero,0`. Tried: fn-pointer second-arg types u8/s16/void*, (s32)0, 0x0U, extra `s32 z=0` local: all still 400 (move). Next step: find a source shape that makes the later zero args an addiu (e.g. separate statements, or a different callee signature for those two calls).",
   "by": "api-claude-haiku-5-5-20",
@@ -14704,14 +14695,6 @@
   "score_after": 480
  },
  {
-  "function": "func_802DA9C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session context budget nearly used. No compiles on this claim. Next step: the target loop computes s0 = s2 + i*0x90 via sll/addu/sll (not multu), keeps s2=arg0 and s1=i, and stores 0 at 0x24 of the element. Build the C with an explicit (i<<3)+i then <<4 expression, and check the 0x28 frame with s0..s3 saves.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677030.318391,
-  "score_before": 225,
-  "score_after": 225
- },
- {
   "function": "func_802E54E4",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 400. Target: first call `or $a1,$zero,$zero` (matches move-from-zero form), 2nd/3rd calls `addiu $a1,$zero,0`. Tried this session: (s32)0.0f and (s32)(s8)0 for calls 2/3 (400), 3-arg fn-ptr types (compile error, arg count), try_local_repairs families entry_parameter_clobber/inline_two_use_ptr_temp/forwarded_call_contracts/m2c_value_temporaries_readback (all 400). Next step: find a source shape where calls 2/3 get a constant (not a zero-register copy) while call 1 keeps the copy, e.g. differing fn-pointer type for call 1 only.",
   "by": "api-claude-haiku-5-5-20",
@@ -15231,15 +15214,6 @@
   "created_at": 1796680639.746836,
   "score_before": 480,
   "score_after": 480
- },
- {
-  "function": "func_802DA9C4",
-  "text": "Not matched. Best 975 at revision 544090da075497225e7b (f32 unused_parameter variant of the base-copy version). That variant gives the target's 0x28 frame and ra slot, but registers are still off: target uses s2=base(arg0), s1=i, s0=element ptr, and saves s3 too, which my C never uses. Tried: s0=arg0+((i<<3)+i)<<4 with sb at s0+0x38 before the call (store is in the jal delay slot, so it comes before the call); base=arg0 copy (1053); dead s32 local, extra i=0 init, dead u8 counters (worse, 1077-2386). Frame/ra layout is only correct with the unused f32 param. Next step: find a C shape that makes i stay in s1 and the element pointer s0, likely with the unused f32 param plus a separate loop-counter variable, and check whether an extra saved s3 requires a second live local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796680816.449103,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
  },
  {
   "function": "func_802FA148",
@@ -21237,15 +21211,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5415e9bbb5d5fb2b9f680846b19f041dad237a7fb5de22ece4844465d949cd7a"
  },
  {
-  "function": "func_802DA9C4",
-  "text": "Not matched. Target: frame 0x28, saves ra,s0-s3; body: s2=arg0 (move at entry), s1=i, s0=elem=s2+((i<<3)+i)<<4 (sll/addu/sll/addu), jal func_802DA16C(s0+0x14), sb zero at 0x24($a0) in jal delay slot, loop reads lbu (s2) each iteration, andi 0xFF. Best clean C: void func_802DA9C4(u8*arg0){s32 i; u8*elem; i=0; if(arg0[0]>0){do{elem=arg0+(((i<<3)+i)<<4); func_802DA16C(elem+0x14); elem[0x38]=0; i=(i+1)&0xFF;}while(i<arg0[0]);}} scores 760-913 (registers wrong: compiler gives arg0->s1, i->s0, and a base copy adds an extra s3). The f32 unused_parameter variant gives the 0x28 frame but still wrong regs. Tried local repairs (unused_parameter, dead locals, u32 i, unsigned char cast): no gain. Next step: find a formulation that puts i in s1 and arg0 in s2 (e.g. loop counter as the byte read from arg0 via a separate pointer variable declared before i) while keeping a 5-save frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774164.6395211,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
- },
- {
   "function": "func_802E54E4",
   "text": "Not matched, score 400 (2 diffs). Clean C (rev 8d66d8ce5a7d645c7c53): three calls through function pointers with (void*, s32)0 args. Call 1 (lw 0x1A0 -> jalr 0xAC, a0=lh 0xA8+arg0) matches with `or $a1,$zero,$zero`; calls 2 and 3 (lw 0x368/0x458 -> jalr 0x54, a0=lh 0x50+arg0+0x2B8/0x3A8) need `addiu $a1,$zero,0`. Tried: (s16)0, (u8)0, 0.0f (f32 arg), (s32)0, extra zero local: all still give move in calls 2/3. Next step: find a source shape where the constant zero for calls 2/3 is a literal li (e.g. pass different pointer-typed expression or a separate prototype per call with a1 typed as a non-zero-CSE'd value).",
   "by": "api-claude-haiku-5-5-20",
@@ -22232,14 +22197,6 @@
   "created_at": 1796778874.1379142,
   "score_before": 510,
   "score_after": 510
- },
- {
-  "function": "func_802DA9C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile. Start from the saved best (revision 544090da075497225e7b, score 975 with the f32 unused_parameter form) or the clean base 355. Prior handoff: target frame 0x28 saves ra,s0-s3; s2=arg0, s1=i, s0=element pointer (s2+((i<<3)+i)<<4); jal func_802DA16C(s0+0x14) with sb zero,0x24(s0) in the delay slot. Next step: compute the element pointer once per iteration into s0 from s2 and make the sb of 0x24 come from s0 after the call, so IDO saves s3 as in the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796778890.244752,
-  "score_before": 225,
-  "score_after": 225
  },
  {
   "function": "func_802E54E4",
@@ -27869,15 +27826,6 @@
   "score_after": 1115
  },
  {
-  "function": "func_802DA9C4",
-  "text": "Clean loop (elem = arg0 + (((i<<3)+i)<<4); func_802DA16C(elem+0x14); elem[0x24]=0; i=(i+1)&0xFF; while (i < arg0[0])) scored 768 at rev 5a31c9f7694c35499386, worse than saved best 225 (permuter form, rev 391e3788f7cfafdc1661). Remaining diff: target frame 0x28 saves ra,s0,s1,s2 AND s3 (ra at 0x24, s3 at 0x20, s2 at 0x1c, s1 at 0x18, s0 at 0x14); ours saves only four regs, so the target keeps one more live value across the call (likely the element pointer or a second loop variable). Adding a dummy 'arg0 = arg0' or using *arg0 in the bound did not change the score. Next step: introduce a second live value across the jal (e.g. keep the element base in a separate s32 that is used after the call) so the callee-saved set becomes s0-s3, then match register order (move s2,a0 ; s1 = i ; s0 = elem).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801064.981487,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
- },
- {
   "function": "func_802E54E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for capacity. Saved best per the prior handoff is 100 (clean C rev 8d66d8ce5a7d645c7c53, calls 2 and 3 need addiu $a1,$zero,0 rather than the or/move the 0.0f form gives). Next step: check get_candidate(base=saved_best) to confirm the 100 revision, then keep the (void*, s32)0 arguments for calls 2 and 3 only and leave call 1 as is.",
   "by": "api-claude-haiku-5-5-20",
@@ -28124,15 +28072,6 @@
   "score_before": 270,
   "score_after": 270,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
- },
- {
-  "function": "func_802DA9C4",
-  "text": "Not matched. Clean forms judged: best clean 913 (store elem[0x38]=0 after the call's arg setup), 1162 when the store is placed before the call (target's sb sits in the jal delay slot, so the store is semantically before the call: p = elem+0x14; p[0x24]=0; func(p)). Saved best 225 (permuter form with volatile short return, rev 391e3788f7cfafdc1661) remains best. Remaining diff in all clean forms: target frame is 0x28 and also saves s3 (unused by visible code), so we get 0x20 with only ra,s0,s1,s2. Target: s2=arg0, s1=i, s0=elem=s2+((i<<3)+i)<<4, lbu reloaded from (s2) each iteration. Next step: find what occupies s3 across the call (a fourth live value, e.g. a second pointer or an arg0-derived value kept across func_802DA16C), e.g. declare an extra u8 *pair = elem; used after the loop, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802031.1758459,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
  },
  {
   "function": "func_802E54E4",
@@ -35063,15 +35002,6 @@
   "created_at": 1796826994.140966,
   "score_before": 245,
   "score_after": 245
- },
- {
-  "function": "func_802DA9C4",
-  "text": "Not matched. Target frame 0x28 saves ra(0x24), s3(0x20), s2(0x1c), s1(0x18), s0(0x14); s3 is never visibly used in the body. Body: s2=arg0, s1=i, s0=elem=arg0+i*0x90; a0=elem+0x14; sb zero,0x24(a0) in jal delay slot (so store happens BEFORE call: elem[0x38]=0; func_802DA16C(elem+0x14)); lbu t9,0(s2) reloaded each iteration; loop i=(i+1)&0xFF, slt signed. Clean forms: store-after-call 913 (rev 874963e3), store-before-call 1162 (rev 623c47f5), func before store 798 (cf2db244). Attempts to change frame layout (extra pad s32, i*0x90 form) did not add s3. Saved best 225 (volatile short permuter form, rev 391e3788) is still best. Next step: find what makes IDO keep a 5th callee-saved reg (try a second loop variable live across the call, e.g. a u8* cursor incremented each iteration in place of elem, or a s32 holding arg0[0] before the loop).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827066.687835,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
  },
  {
   "function": "func_802E54E4",
@@ -66097,14 +66027,6 @@
   "score_after": 245
  },
  {
-  "function": "func_802DA9C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for budget). Saved best 225 (permuter form) stands; clean forms 913 to 1162. Next step: keep the sb zero,0x24 store before the call with p = elem+0x14 as an explicit local pointer, and check whether the s3 spill (unused s3 in target frame 0x28) can be produced by an extra live loop-invariant variable.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074501.894449,
-  "score_before": 225,
-  "score_after": 225
- },
- {
   "function": "func_802D17B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under the function's own ido-7.1 profile best stays 265 (rev 3fa7d9aec6899a302f1a). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, a clean C (int *__repair_home1 = &arg1; func_80320CFC(arg0, (*__repair_home1) & 0xFF); switch on *(u8*)arg0 with cases 0 and 1 as in the brief) scores 10, with only 2 regalloc rows left: target has move a1,t6 before the delay-slot move s0,a0, and ours has them the other way around. suggest() refused because it is not exact. Next step: under ido-5.3, reorder the s0 = arg0 copy relative to the masked-arg move (e.g. declare s0 as a local copy of arg0 and use it in the switch), then run suggest once exact.",
   "by": "api-claude-haiku-5-5-20",
@@ -69376,15 +69298,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
  },
  {
-  "function": "func_802DA9C4",
-  "text": "Not matched. Saved best 225 (permuter form) stands. This session: clean loop with i*0x90 indexing scored 1050 (IDO uses multu/mflo for the stride, target uses sll 3 + addu + sll 4, i.e. stride as (i*9)<<4, and computes elem into s0 with the sb 0x24 store before the call). Next step: write elem = arg0 + ((i<<3)+i)<<4 explicitly as a pointer local, store 0x24 through elem+0x14 before the call, and keep i in s1 (declare i before the pointer).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081228.733793,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
- },
- {
   "function": "func_802D17B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under the function's own profile (saved best 265, rev 3fa7d9aec6899a302f1a). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the clean C with int *__repair_home1 = &arg1 scores 10 (re-verified this session with try_compiler). Only remaining diff: target emits `move $a1,$t6` before `move $s0,$a0` (after andi $t6,$a1,0xff), ours has them swapped. Next step: under ido-5.3 only, reorder so that the arg0 copy into s0 is computed after the arg1 mask (e.g. declare a u8 temp for the masked arg1 before using arg0), then check with try_compiler; if exact, use suggest with that profile.",
   "by": "api-claude-haiku-5-5-20",
@@ -69705,15 +69618,6 @@
   "score_before": 385,
   "score_after": 355,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
- },
- {
-  "function": "func_802DA9C4",
-  "text": "No match. Saved best 225 (permuter form) stays. Target: frame 0x28, saves ra(0x24), s3(0x20), s2(0x1c), s1(0x18), s0(0x14); s2 = arg0 kept across calls, s1 = i, s0 = elem = s2 + ((i<<3)+i)<<4; the sb zero,0x24(a0) sits in the jal delay slot (a0 = elem+0x14, so the store hits elem+0x38). Loop bound lbu t9,0(s2) reloaded each iteration, i = (i+1)&0xFF. Clean forms tried: with p = arg0 + i*9<<4 (1388, multu stride); with ((i<<3)+i)<<4 (1162, frame 0x20, no s3 save, no ra spill in the right slot). The target's extra saved s3 is unexplained: it is saved but no use shown in the body. Next step: make s3 live (e.g. a second loop-invariant local holding arg0 copy or the loop count) so IDO allocates s3 and produces the 0x28 frame, then tune the sb-in-delay-slot placement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082273.85904,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
  },
  {
   "function": "func_802D17B8",
@@ -104099,5 +104003,137 @@
   "score_before": 230,
   "score_after": 230,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32fe8c7207f42b82ecf10ce3dbe507592b73b2412625cf396e793dd5263b7526"
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "Not matched; best 760 in my attempts (saved best 225 belongs to earlier source). Target: prologue saves s0-s3 + ra (frame 0x28, sw s3 at 0x20, s2 at 0x1C, s1 at 0x18, s0 at 0x14, ra 0x24). Body: lbu t6,0(a0); s2=a0; s1=0 (i); blez t6 -> exit; loop: t7=((i<<3)+i)<<4 (sll/addu/sll, NOT multu); s0=s2+t7; a0=s0+0x14; jal func_802DA16C; sb zero,0x24(a0) (delay slot); lbu t9,0(s2); i=(i+1)&0xFF in s1; slt/bnez loop. Ours uses i in s0 and base copy in s3 (extra move s3,a0 and s0=0); the mapping of i->s1, base->s2 is what's wrong. Tried: separate base copy (760), reordering decls (no effect), i=0 hoisted (no effect), p/r temporaries (798/913). The s3 save is unexplained. Next step: find a source where the register holding the pointer after the call is the base (s2) and i is s1 \u2014 e.g. write the loop with the base loaded each iteration (arg0[0] read via base) and declare i before base, or try try_local_repairs on revision 250232052eba2f066272.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796605056.9013371,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session context budget nearly used. No compiles on this claim. Next step: the target loop computes s0 = s2 + i*0x90 via sll/addu/sll (not multu), keeps s2=arg0 and s1=i, and stores 0 at 0x24 of the element. Build the C with an explicit (i<<3)+i then <<4 expression, and check the 0x28 frame with s0..s3 saves.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677030.318391,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "Not matched. Best 975 at revision 544090da075497225e7b (f32 unused_parameter variant of the base-copy version). That variant gives the target's 0x28 frame and ra slot, but registers are still off: target uses s2=base(arg0), s1=i, s0=element ptr, and saves s3 too, which my C never uses. Tried: s0=arg0+((i<<3)+i)<<4 with sb at s0+0x38 before the call (store is in the jal delay slot, so it comes before the call); base=arg0 copy (1053); dead s32 local, extra i=0 init, dead u8 counters (worse, 1077-2386). Frame/ra layout is only correct with the unused f32 param. Next step: find a C shape that makes i stay in s1 and the element pointer s0, likely with the unused f32 param plus a separate loop-counter variable, and check whether an extra saved s3 requires a second live local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680816.449103,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "Not matched. Target: frame 0x28, saves ra,s0-s3; body: s2=arg0 (move at entry), s1=i, s0=elem=s2+((i<<3)+i)<<4 (sll/addu/sll/addu), jal func_802DA16C(s0+0x14), sb zero at 0x24($a0) in jal delay slot, loop reads lbu (s2) each iteration, andi 0xFF. Best clean C: void func_802DA9C4(u8*arg0){s32 i; u8*elem; i=0; if(arg0[0]>0){do{elem=arg0+(((i<<3)+i)<<4); func_802DA16C(elem+0x14); elem[0x38]=0; i=(i+1)&0xFF;}while(i<arg0[0]);}} scores 760-913 (registers wrong: compiler gives arg0->s1, i->s0, and a base copy adds an extra s3). The f32 unused_parameter variant gives the 0x28 frame but still wrong regs. Tried local repairs (unused_parameter, dead locals, u32 i, unsigned char cast): no gain. Next step: find a formulation that puts i in s1 and arg0 in s2 (e.g. loop counter as the byte read from arg0 via a separate pointer variable declared before i) while keeping a 5-save frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774164.6395211,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile. Start from the saved best (revision 544090da075497225e7b, score 975 with the f32 unused_parameter form) or the clean base 355. Prior handoff: target frame 0x28 saves ra,s0-s3; s2=arg0, s1=i, s0=element pointer (s2+((i<<3)+i)<<4); jal func_802DA16C(s0+0x14) with sb zero,0x24(s0) in the delay slot. Next step: compute the element pointer once per iteration into s0 from s2 and make the sb of 0x24 come from s0 after the call, so IDO saves s3 as in the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796778890.244752,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "Clean loop (elem = arg0 + (((i<<3)+i)<<4); func_802DA16C(elem+0x14); elem[0x24]=0; i=(i+1)&0xFF; while (i < arg0[0])) scored 768 at rev 5a31c9f7694c35499386, worse than saved best 225 (permuter form, rev 391e3788f7cfafdc1661). Remaining diff: target frame 0x28 saves ra,s0,s1,s2 AND s3 (ra at 0x24, s3 at 0x20, s2 at 0x1c, s1 at 0x18, s0 at 0x14); ours saves only four regs, so the target keeps one more live value across the call (likely the element pointer or a second loop variable). Adding a dummy 'arg0 = arg0' or using *arg0 in the bound did not change the score. Next step: introduce a second live value across the jal (e.g. keep the element base in a separate s32 that is used after the call) so the callee-saved set becomes s0-s3, then match register order (move s2,a0 ; s1 = i ; s0 = elem).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801064.981487,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "Not matched. Clean forms judged: best clean 913 (store elem[0x38]=0 after the call's arg setup), 1162 when the store is placed before the call (target's sb sits in the jal delay slot, so the store is semantically before the call: p = elem+0x14; p[0x24]=0; func(p)). Saved best 225 (permuter form with volatile short return, rev 391e3788f7cfafdc1661) remains best. Remaining diff in all clean forms: target frame is 0x28 and also saves s3 (unused by visible code), so we get 0x20 with only ra,s0,s1,s2. Target: s2=arg0, s1=i, s0=elem=s2+((i<<3)+i)<<4, lbu reloaded from (s2) each iteration. Next step: find what occupies s3 across the call (a fourth live value, e.g. a second pointer or an arg0-derived value kept across func_802DA16C), e.g. declare an extra u8 *pair = elem; used after the loop, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802031.1758459,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "Not matched. Target frame 0x28 saves ra(0x24), s3(0x20), s2(0x1c), s1(0x18), s0(0x14); s3 is never visibly used in the body. Body: s2=arg0, s1=i, s0=elem=arg0+i*0x90; a0=elem+0x14; sb zero,0x24(a0) in jal delay slot (so store happens BEFORE call: elem[0x38]=0; func_802DA16C(elem+0x14)); lbu t9,0(s2) reloaded each iteration; loop i=(i+1)&0xFF, slt signed. Clean forms: store-after-call 913 (rev 874963e3), store-before-call 1162 (rev 623c47f5), func before store 798 (cf2db244). Attempts to change frame layout (extra pad s32, i*0x90 form) did not add s3. Saved best 225 (volatile short permuter form, rev 391e3788) is still best. Next step: find what makes IDO keep a 5th callee-saved reg (try a second loop variable live across the call, e.g. a u8* cursor incremented each iteration in place of elem, or a s32 holding arg0[0] before the loop).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827066.687835,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for budget). Saved best 225 (permuter form) stands; clean forms 913 to 1162. Next step: keep the sb zero,0x24 store before the call with p = elem+0x14 as an explicit local pointer, and check whether the s3 spill (unused s3 in target frame 0x28) can be produced by an extra live loop-invariant variable.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074501.894449,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "Not matched. Saved best 225 (permuter form) stands. This session: clean loop with i*0x90 indexing scored 1050 (IDO uses multu/mflo for the stride, target uses sll 3 + addu + sll 4, i.e. stride as (i*9)<<4, and computes elem into s0 with the sb 0x24 store before the call). Next step: write elem = arg0 + ((i<<3)+i)<<4 explicitly as a pointer local, store 0x24 through elem+0x14 before the call, and keep i in s1 (declare i before the pointer).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081228.733793,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "No match. Saved best 225 (permuter form) stays. Target: frame 0x28, saves ra(0x24), s3(0x20), s2(0x1c), s1(0x18), s0(0x14); s2 = arg0 kept across calls, s1 = i, s0 = elem = s2 + ((i<<3)+i)<<4; the sb zero,0x24(a0) sits in the jal delay slot (a0 = elem+0x14, so the store hits elem+0x38). Loop bound lbu t9,0(s2) reloaded each iteration, i = (i+1)&0xFF. Clean forms tried: with p = arg0 + i*9<<4 (1388, multu stride); with ((i<<3)+i)<<4 (1162, frame 0x20, no s3 save, no ra spill in the right slot). The target's extra saved s3 is unexplained: it is saved but no use shown in the body. Next step: make s3 live (e.g. a second loop-invariant local holding arg0 copy or the loop count) so IDO allocates s3 and produces the 0x28 frame, then tune the sb-in-delay-slot placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082273.85904,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "Not matched. Saved best 225 stands. Target structure: frame 0x28, saves ra,s0,s1,s2,s3 (s3 saved but apparently unused, so a live-across-call local or dead variable is needed to force the 5th save). Loop: s2=arg0 (base); s1=i (u8 range, `(i+1)&0xFF`); index offset = ((i<<3)+i)<<4 (shifts, not *0x90: `i*0x90` gives multu and fails); s0 = base+offset; the store `sb $zero,0x24(a0)` with a0=s0+0x14 happens in the delay slot before jal func_802DA16C(a0); re-reads base[0] via lbu each iteration. Tried: simple form 1348; base/s0/unused-s32 form 1210; shift-index form 1162 (frame 0x20, wrong, needs 5 saves). Next step: force the s3 save by keeping a second pointer live across the call (e.g. `u8 *base2 = arg0` used in the loop condition in place of arg0[0] reads, or a local s32 holding the count), then rebuild with the shift index.",
+  "by": "claude-haiku-60",
+  "created_at": 1797178944.993841,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "Not matched. Best this session 1060-1181 range; the saved best (225) still stands. Target is a 0x28-frame function saving s0..s3 + ra: s1 = i (u8), s2 = arg0 kept across the loop (lbu t9,0(s2) reloads the count each iteration), s0 = q = arg0 + ((i*9)<<4) (sll/addu/sll, then addu s0,s2,t7), a0 = q+0x14 is the callee arg, and sb zero,0x24(a0) sits in the jal delay slot (so the store is at q+0x38 but through the p=q+0x14 pointer). Frame and register set match when i is s32 and p is a separate u8* (revision 2d09ca97d125e7408fb2, frame 0x28), but IDO emits multu for i*0x90 there. Next step: write the multiply as (i<<3)+i then <<4 with i declared u8 and q as the pointer that is returned/passed; check s3's use (appears to be the p pointer kept over the call).",
+  "by": "claude-haiku-61",
+  "created_at": 1797287395.247689,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "Not matched. My loop form scored 1348; saved best 225 (other source) remains. Target facts: frame 0x28 saving ra, s0-s3; s2 = arg0 (base, also source of the loop bound lbu 0(s2) reloaded each iteration); s1 = i (u8, andi 0xFF); p = s2 + i*0x90 (sll 3, addu, sll 4) into s0; the sb zero to p+0x24 is in the delay slot of jal func_802DA16C, so the store comes before the call. Mismatch: my version uses a multu/mflo for i*0x90 and an extra frame slot; the target keeps i*144 as shift/add. Next step: write p as `arg0 + ((i << 3) + i << 4)` (shift/add, not `* 0x90`), and keep the loop bound as `arg0[0]` re-read each iteration; declare the function `void func_802DA9C4(u8 *arg0)` and check whether the s3 save means a third live value before the loop.",
+  "by": "claude-haiku-61",
+  "created_at": 1797414739.952233,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
+ },
+ {
+  "function": "func_802DA9C4",
+  "text": "Not matched. Key finding: the target computes the element offset as i*0x90 via shifts, not multiply: ((i<<3)+i)<<4, so write `var_s0 = arg0 + (((var_s1 << 3) + var_s1) << 4);`. That form dropped the multu and scored 913 (the instruction shape now aligns). Remaining diff: target saves s0..s3 (frame 0x28 with sw $s3 at 0x20) and keeps arg0 in s2, i in s1, base in s0; the candidate saves only s0..s2 and shifts the stack slots. Also the target stores sb at 0x24 off a0 (= base+0x14). Saved best 225 (messy, m2c-style) stays. Next step: find a 4th live variable (perhaps the loop bound re-read via lbu each iteration in s3) so the prologue saves s3, then re-check the store offset.",
+  "by": "claude-haiku-61",
+  "created_at": 1797417759.555245,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5cf8365d9d5cbdb844424a79267cbf22b84b990a209b1d12b35cb8db677fd9f"
  }
 ]
