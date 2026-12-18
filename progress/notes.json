@@ -5060,15 +5060,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:352d262d0f4fce45aa26d702b9e468820390ecf3234a8ffa97897a03ce406613"
  },
  {
-  "function": "func_802CD504",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 42; 3 differing rows (2 opcode, 1 inserted; advisory).\nTarget: \nCandidate: mtc1 $zero, $f0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80205E0C\n  = sw $t8, 0x7168($v0)\n> T:  | C: mtc1 $zero, $f0\n  = addiu $a0, $zero, 9\n  = addiu $a1, $zero, 3\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 400 (revision 002bd137c2e3d19f099d: temp_t6 removed, `if (*(u8 *)((s8 *)D_8032AA74 + 0x8F0) != 0)`). Remaining diff: the two zero args of func_8021CEF8(9,3,0,0,0) (target addiu $a2/$a3,$zero,0; ours move). Learning: IDO loads a 0.0f float arg as addiu; but with a prototype f32 for args 3/4 the call also introduces mtc1/mfc1 extra (score 500). Untested next step: make the 0 args f32 via a prototype-free form, or try a cast-based variant of the arg that loads a float constant (e.g. `*(f32 *)&zero_word` pattern) without changing the prototype.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796608496.7536662,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
- },
- {
   "function": "func_802D18E0",
   "text": "Best 270 (rev 53027bd07f50114019bb): ptr-less form `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xDC, arg0)) != NULL)) { stores } return arg0;` with stores in ascending target order (0xC..0x28, 0x6C..0x88), then 0xB4 (D_80342BB0) store, 0xB8 (0.0f), sh 0xC4, 0xCC, 0xD0, 0xBC (D_80342BB4), then math_mtx4Identity(arg0+0x2C, arg0). Remaining: tail store ordering around the lwc1 of the BB0/BB4 globals (target: lwc1 BB0 after 0x88 store, lui BB4, swc1 B8, swc1 B4, lwc1 BB4, sh C4, swc1 CC, swc1 D0, swc1 BC). Swapping B8/B4 order in that tail scored 610 (the base mismatch means this is not conclusive). Next step: reproduce target tail exactly by using local float temporaries for D_80342BB0/BB4 loaded at the matching points, or try_local_repairs on the 270 revision.",
   "by": "api-claude-haiku-5-5-20",
@@ -15650,14 +15641,6 @@
   "score_after": 265
  },
  {
-  "function": "func_802CD504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best stays 400 at revision 002bd137c2e3d19f099d. Remaining diff (only 2 rows): target emits `addiu $a2,$zero,0` and `addiu $a3,$zero,0` for the trailing constant-0 args of func_8021CEF8(9,3,0,0,0); IDO emits `move` for them. Tried with no change (all 400): casts (s32)0 on each of the zero args, and a file-scope prototype `void func_8021CEF8(s32,s32,s16,s16,s16);`. Other rows: the compiled code otherwise matches. Untested next step: find a source form that makes IDO load the zero args as immediates, e.g. passing a named s16 local set to 0, or check whether func_8021CEF8's real arg types are narrower (u8/s16) than s32 and try that prototype instead.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796681881.5587041,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_802D18E0",
   "text": "Not matched; best 10 at revision 53af03abc4f4a60396fd. Only remaining diff: the D_80342BB4 load goes into $f2 but the target uses $f6 (and the later swc1 of 0xBC follows). Everything else matches. Tried with no change (all 10): temp_copy = D_80342BB4 + 0.0f; an unused extra f32 local; moving temp_copy's load before the 0xB4 store; dropping temp_copy and storing D_80342BB4 straight into 0xBC (score 714 worse); moving the sh 0xC4 store ahead of the load (270 worse). try_local_repairs families gave 30-825 (worse) except a no-op. Untested next step: find a float local declared earlier that makes IDO keep $f6 live, e.g. declare two f32 temps and assign the second from D_80342BB4 before the first is used, or split the 0xCC/0xD0 zero stores into a separate f32 local that occupies $f2.",
   "by": "api-claude-haiku-5-5-20",
@@ -18840,14 +18823,6 @@
   "score_after": 6
  },
  {
-  "function": "func_802CD504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for turn budget). Best 400 at revision 002bd137c2e3d19f099d. Per earlier handoff, the remaining diff is the trailing constant-0 args of func_8021CEF8(9,3,0,0,0): target uses addiu $a2,$zero,0 and addiu $a3,$zero,0, we emit move. Next step: try passing the zero args through a local s32 zero = 0 variable, or check the callee prototype's argument types.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696879.012508,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_802D18E0",
   "text": "Best remains 10 at rev 53af03abc4f4a60396fd. Only residual: D_80342BB4 load lands in $f2 (target $f6) and matching swc1 to 0xBC. Tried this session (all no better): temp_b0 separate temp for BB0 load declared at function top (compile error) and inside if-block (score 20: BB0 went to $f2, BB4 to $f12, worse); reordering B8/temp_copy load (not retested after revert). Local repairs scratch_role_reuse/parameter_carriers/dead_copy_source: no applicable trials. Next step: try declaring temp_copy as the first local inside the if block (before the 0xD8 store) so its live range starts earlier and the allocator may pick $f6, or load D_80342BB4 before the 0.0f stores at 0x6C..0x88.",
   "by": "api-claude-haiku-5-5-20",
@@ -19612,15 +19587,6 @@
   "score_before": 1035,
   "score_after": 1035,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efbd9a05197f56b3069ca45a08c2978278ed94e94b2d48511ef820073964b2f3"
- },
- {
-  "function": "func_802CD504",
-  "text": "Not matched; best 400 (revision 002bd137c2e3d19f099d or 0ae51968e4b5e563e660, equivalent). Only 2 rows differ: target `addiu $a2,$zero,0` / `addiu $a3,$zero,0` for trailing zero args of func_8021CEF8(9,3,0,0,0) (5th arg stored via sw $zero,0x10(sp)); we emit `move $a2,$zero`/`move $a3,$zero`. Tried this session (all 400 or worse): temp_a0-temp_a0 as 3rd arg (no change), 0U casts (no change), (void*)0 (1037), temp_a0*0 (1037). Note func_80205E0C(0,9) in the same function correctly emits `or a0,zero,zero`, so the addiu form is specific to func_8021CEF8's a2/a3 zero args. Next step: check the callee's real prototype (get_callers / find_similar on func_8021CEF8) for a different parameter type in slots 3-4 (e.g. a pointer or s16 type), since IDO picks addiu for a constant of a narrower/other type.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765254.012501,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
  },
  {
   "function": "func_802D18E0",
@@ -22266,15 +22232,6 @@
   "score_before": 1035,
   "score_after": 1035,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efbd9a05197f56b3069ca45a08c2978278ed94e94b2d48511ef820073964b2f3"
- },
- {
-  "function": "func_802CD504",
-  "text": "Not matched; best 400 at 002bd137c2e3d19f099d (2 rows differ). This session: (s32)0 casts on the trailing args gave 400 (no change); a local `zero` variable patch failed to compile because the declaration and use were in separate patches (not cumulative). Still emits move $a2,$zero / move $a3,$zero where target has addiu $a2,$zero,0 / addiu $a3,$zero,0. Next step: in one compile_and_diff, declare `s32 zero = 0;` at the top of the function and call func_8021CEF8(9, 3, zero, zero, zero); or try a prototype for func_8021CEF8 whose args 3 and 4 are typed s32 vs u32 to see if IDO emits addiu for literal constants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796776362.2622871,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
  },
  {
   "function": "func_802D18E0",
@@ -28594,14 +28551,6 @@
   "score_after": 1035
  },
  {
-  "function": "func_802CD504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile. Saved best 400 (rev 002bd137c2e3d19f099d). Same symptom as func_802E54E4 this session: target uses addiu $aN,$zero,0 for literal zero call arguments where we emit move $aN,$zero (both on 2 rows). Casts (s32)0, 0U, (u8)0, (s16)0 did not change it. Next step: check whether a non-literal zero (e.g. a local s32 assigned 0 before the call and then read) or a call through a function pointer typed with s32 args yields addiu; see callers of func_8021CEF8 for the arg pattern.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796802123.242761,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_802D18E0",
   "text": "Still score 10 at 53af03abc4f4a60396fd. Residual: lwc1 of D_80342BB4 allocated $f2 (target $f6), swc1 to 0xBC follows. This session tried 4 more patches, all worse or equal: hoisting `temp_copy = D_80342BB4;` to block start (equal 10), dropping temp and storing D_80342BB4 directly (190-714), moving B8 store before B4 with temp load after (equal/worse). Next step: try a float-typed local declared after the 0xB4/0xB8 stores with `register f32` in a separate statement block, or compile_family declaration_order on temp_copy to shift float register allocation toward $f6.",
   "by": "api-claude-haiku-5-5-20",
@@ -28829,14 +28778,6 @@
   "score_before": 920,
   "score_after": 920,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:47866c73c30fe34073602eee42ec9c4a7d273128a793cf22a280bcf768a1730e"
- },
- {
-  "function": "func_802CD504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile. Carry-over from previous notes: best 400, 2 rows differ, target uses addiu $aN,$zero,0 for literal zero args where ours emits move. Next step: one compile_and_diff with the zero args written so the compiler sees an explicit s32 zero constant in the call, e.g. func call with (s32)0 for a2/a3 plus a separate pass of the struct field read.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803311.432985,
-  "score_before": 400,
-  "score_after": 400
  },
  {
   "function": "func_802D18E0",
@@ -29128,15 +29069,6 @@
   "created_at": 1796804240.577599,
   "score_before": 285,
   "score_after": 285
- },
- {
-  "function": "func_802CD504",
-  "text": "Still 400 (92.4%). Only diff: the final call func_8021CEF8(9, 3, 0, 0, 0) \u2014 target uses addiu $a2,$zero,0 and addiu $a3,$zero,0 for the two zero args, we emit move $a2,$zero / move $a3,$zero. Tried with no change: (s32)0 casts, 0U, (void *)0 for args 3-4, and a no-op (void)0 line. Not tried: declaring func_8021CEF8 with an explicit prototype (its arg types may change how the zeros are materialised), or checking whether the original source passes these as non-constant values (e.g. a variable that happens to be 0). Next step: add a prototype for func_8021CEF8 with s32/void* arg types and recompile once; if still move, look at how sibling func_802E54E4 (same addiu-zero symptom) resolved it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804310.730685,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
  },
  {
   "function": "func_802D18E0",
@@ -35803,15 +35735,6 @@
   "score_after": 1035
  },
  {
-  "function": "func_802CD504",
-  "text": "Best 200 (96.2%) at rev cd1d92c4b82c710befa0. Remaining diff: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,(void*)0,0); ours emits `move $a3,$zero`. Key finding: writing the 3rd arg as 0.0f (prototype `void func_8021CEF8(s32, s32, f32, void *, s32);`) makes IDO emit addiu for $a2, and (void*)0 for the 4th arg avoids the score-400 move-vs-addiu case for a2, but a3 still gets move (CSE with a2's zero). Tried and failed: 0.0f for both f32 slots with f32 prototype (500, mfc1/mtc1 emitted); (void*)(s32)0.0f, 0U, (0.0f) casts (no change or compile error); duplicating the call (900). Next step: find a 4th-arg expression that is a non-CSE'd constant zero of an integer type that IDO loads with addiu (e.g. a value from a volatile/struct-field 0), or test whether the 3rd arg should be a different float-typed zero so that the 4th is not CSE'd.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827493.2998028,
-  "score_before": 400,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
- },
- {
   "function": "func_802D18E0",
   "text": "Best stays 10 at rev 53af03abc4f4a60396fd. Tried this session: moving `temp_copy = D_80342BB4;` after the 0xC4/0xCC/0xD0 stores (rev 294d31f6d468729bd349): worse, 415; the load then lands in $f2 and the stores reorder. Residual remains the BB4 load register ($f6 target vs $f2) and store order. Next step: keep the 10-score ordering and try declaring `f32 temp_copy;` after the 0xB4/0xB8 stores so the load of D_80342BB4 is created later, or try compiler_experiments on the 53af03ab revision.",
   "by": "api-claude-haiku-5-5-20",
@@ -39482,14 +39405,6 @@
   "created_at": 1796838846.490468,
   "score_before": 265,
   "score_after": 265
- },
- {
-  "function": "func_802CD504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (allowance nearly used). Start from best 200 at rev cd1d92c4b82c710befa0. Remaining diff: target emits addiu $a3,$zero,0 for the 4th argument of func_8021CEF8(9,3,0.0f,(void*)0,0), ours emits move $a3,$zero. Writing the 3rd arg as 0.0f with prototype void func_8021CEF8(s32, s32, f32, void *, s32) makes IDO emit addiu for $a2, but $a3 still differs. Next step: from rev cd1d92c4b82c710befa0, write the 5th argument as an explicit s32 zero constant (for example via a local s32 zero = 0) so IDO sees a literal and emits addiu for $a3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796838867.229119,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802E756C",
@@ -44460,14 +44375,6 @@
   "score_after": 265
  },
  {
-  "function": "func_802CD504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending the session for allowance. Saved best 200 (rev cd1d92c4b82c710befa0). Remaining diff per prior notes: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,(void*)0,0) while ours emits `move $a3,$zero`. Next step: from the saved best, write the 3rd arg as 0.0f with the given prototype and check whether the 5th arg (s32 0) changes the a3 materialisation; try (void *)0 vs 0 for the 4th arg in the same batch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850872.8538291,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802E756C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending the session for allowance. Saved best 430 (rev ab5242fd43a3) stands. Residuals as before: the two 0x54 calls materialise literal 0 as addiu $a1,$zero,0 in the target (ours uses move), and the 0x100 vtable load lands in $v0 instead of $v1 in the second block. Next step: from saved best, try reordering the two vtable loads (temp_v1 declared after temp_v1_2) and check the 0x100 register.",
   "by": "api-claude-haiku-5-5-20",
@@ -44695,14 +44602,6 @@
   "created_at": 1796851773.496634,
   "score_before": 265,
   "score_after": 265
- },
- {
-  "function": "func_802CD504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Saved best 200 (rev cd1d92c4b82c710befa0). Remaining diff: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,(void*)0,0) vs our `move $a3,$zero`. Next step: from the saved best, use prototype void func_8021CEF8(s32, s32, f32, void *, s32) with the 3rd arg 0.0f, and judge the argument order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851779.582477,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802E756C",
@@ -55252,14 +55151,6 @@
   "score_after": 265
  },
  {
-  "function": "func_802CD504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session allowance nearly used. Saved best is 200 (rev cd1d92c4b82c710befa0); the candidate here (13f5e70fbd5ebab395ca) is the same C with the 5th arg as 0. Remaining diff per prior notes: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,(void*)0,0) vs ours `move $a3,$zero`. Next step: from the saved best cd1d92c4b82c710befa0, check how the 4th pointer arg is materialized (e.g. a typed null pointer constant vs an integer 0 cast to void*), and whether the 5th arg should come from a separate local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796992515.402787,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802E756C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session allowance nearly used). Saved best 430 at rev ab5242fd43a3cc05004c stands. Residuals per prior notes: the two 0x54 calls materialise literal 0 as `addiu $a1,$zero,0` in the target (ours `move`), and the 0x100 vtable load lands in $v0 instead of $v1 in the second block. Next step: from the saved best, try the dependent-pointer reorder (declare the second-stage temp first with an inline nested dereference of the 0x100 load, then the first-stage temp), which is the register-creation-order trick recorded for this game.",
   "by": "api-claude-haiku-5-5-20",
@@ -55422,14 +55313,6 @@
   "created_at": 1796993622.5069811,
   "score_before": 265,
   "score_after": 265
- },
- {
-  "function": "func_802CD504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending the session for turn/context budget. Saved best 200 (rev cd1d92c4b82c710befa0) stands. Next step, from the saved best: use prototype void func_8021CEF8(s32, s32, f32, void *, s32) with the 3rd arg 0.0f, so the 4th/5th args compile as addiu $a3,$zero,0 rather than move $a3,$zero.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796993632.9285681,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802E756C",
@@ -55696,15 +55579,6 @@
   "created_at": 1796996681.1714811,
   "score_before": 280,
   "score_after": 35
- },
- {
-  "function": "func_802CD504",
-  "text": "Still 200 (96.2%, one instruction off) at rev cd1d92c4b82c710befa0. Only diff: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,<null>,0), ours `move $a3,$zero`. Tried this session: `(void *)0` (no change), `(void *)(s32)0`, `(void *)0x0`, `NULL` (all 200, no change). Next step: pass the 4th arg through a typed local (e.g. `void *p = 0;` declared at top) or change the 5th-arg literal ordering so the 0 is an immediate constant rather than a register copy.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796996721.050602,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
  },
  {
   "function": "func_8030F364",
@@ -56074,14 +55948,6 @@
   "score_after": 265
  },
  {
-  "function": "func_802CD504",
-  "text": "Still 200 (96.2%), one instruction off: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8, ours `move $a3,$zero`. This session at rev 13f5e70fbd5ebab395ca: (void *)0 / 0x0 / (s32)0 / NULL all 200 (no change); the third arg as literal 0 with the f32 prototype also 200; an all-s32 prototype (s32,s32,s32,s32,s32) with 0,0,0 gives 400. ptr - ptr is a compile error. \nNext step: the 4th arg must be a constant emitted as addiu rather than a copy of the $zero register. Try a typed s32/void* local `void *zero = 0;` declared after `ptr` and passed as the 4th arg, or move the call's 4th argument before the func_80205E0C call so the zero constant is generated separately.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797000725.918304,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802E756C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best stays 430 (rev ab5242fd43a3cc05004c). This session: (s32)(arg1 & 0) as the second arg of the first 0x54 call and a temp_v1 alias of temp_v0_2 both gave 430 (no change, and the second-pass vtable loads still land in $v0 not $v1). Residuals unchanged: literal 0 materialised as move $a1,$zero (target addiu $a1,$zero,0) on the two indirect 0x54 calls; second-pass loads of 0x100 and 0x78/0x7c go to $v0 in ours and $v1 in target.\nNext step: declare the second-pass vtable temp (temp_v1) before temp_a1 in the second block, so the register allocator puts the 0x100 load in $v1; leave the literal-0 arguments for a separate pass.",
   "by": "api-claude-haiku-5-5-20",
@@ -56385,15 +56251,6 @@
   "score_before": 510,
   "score_after": 510,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:050934b50d89e3a7ca5cdc4639bd6359666ca25f17a12b8c12c5f7accdad74fd"
- },
- {
-  "function": "func_802CD504",
-  "text": "Still 200 (96.2%), one instruction: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,<0>,0), ours `move $a3,$zero`. Tried this session: a separate `void *zp; zp = 0;` local passed as 4th arg (200, no change). Earlier tried (void*)0, NULL, (s32)0 etc. (200). Next step: try the 5th arg as the constant and the 4th as a non-constant-folded zero, e.g. a u16/s16 cast `(void *)(s16)0`, or move the func_80205E0C call so the register allocator does not reuse the $zero copy.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797003811.773661,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
  },
  {
   "function": "func_802E756C",
@@ -58825,14 +58682,6 @@
   "score_after": 265
  },
  {
-  "function": "func_802CD504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 200, one instruction: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,<0>,0); ours emits `move $a3,$zero`. This session tried, all 200 or worse: casts (void*)(s16)0, (u8)0, (s32)(s8)0, (u32)0, (s32)0 for 5th arg, (void*)(0+0); prototype 4th arg as s32, s16, u8 (all 200); (void*)(x*0) and (temp_a0-temp_a0) gave 837/compile-error-like worse. Constant-zero forms always fold to $zero. Next step: find a source shape where the 4th arg is a non-folded constant (e.g. move the call before func_80205E0C so the zero is materialized separately, or pass a 0 from a volatile-free global read). Low expected yield.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014555.060562,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802E756C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: I am stopping for session budget. Saved best 430 at rev ab5242fd43a3cc05004c stands; no new compile was run. Next step: declare temp_v1 before temp_a1 in the second block so the 0x100 load lands in $v1, per the earlier handoff.",
   "by": "api-claude-haiku-5-5-20",
@@ -59038,15 +58887,6 @@
   "score_before": 101,
   "score_after": 101,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9744de08c6a9eb12ec3e7aa662289b39145e463dedb0fb030c573a7ba920a80"
- },
- {
-  "function": "func_802CD504",
-  "text": "Still 200: only diff is target `addiu $a3,$zero,0` vs ours `move $a3,$zero` for the 4th arg of func_8021CEF8(9,3,0.0f,<0>,0). Tried this session: (void*)(ptr-ptr+0) compile error (void* arithmetic); (void*)(s32)((s8*)ptr-(s8*)ptr) = 200 (same as baseline); (void*)(s32)((s8*)ptr-(s8*)ptr)+0 compile error; (void*)(s32)(*(s8*)0) 200 or worse. Prior notes already covered casts and prototype type changes. Next step: the constant must be emitted as an addiu immediate, so try declaring the 4th parameter of the prototype as a float-pair-free type with a non-null constant source, e.g. a `static const s32 zero_c = 0;` global or passing the literal through a helper macro, or check whether a call with 0 as the 4th arg before func_80205E0C changes scheduling.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797015518.8334122,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
  },
  {
   "function": "func_8028FA98",
@@ -67627,14 +67467,6 @@
   "score_after": 1035
  },
  {
-  "function": "func_802CD504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (context nearly used). Saved best 200 (rev 13f5e70fbd5ebab395ca), one instruction off: target 'addiu $a3,$zero,0' vs ours 'move $a3,$zero' for the 4th arg of func_8021CEF8. Prior notes tried casts and zero-local variants. Next step: try a different call argument order, e.g. hoist func_8021CEF8's 4th-arg constant into a separate statement before func_80205E0C, or write the call as a separate function-pointer call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074708.7613819,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_802CA21C",
   "text": "Not matched. Best 370 (saved_best, a permuter result). Current source (rev 810699d2cc6e6ed43311) scores 510. Remaining diff: target keeps constant 8 in a register (addiu $t1,$zero,8, used for sb 0x19 and then addiu $t2,$t1,-1 for the 0x32 store), but IDO constant-folds a local n=8, so the 0x32 store becomes addiu $t0,$zero,7. Tried: n=(s32)arg0*0+8 (520), D_80327054=0 duplicate (510), extra unused local (510). Target also schedules the lui for D_8032700C first, then D_80327054, then D_8032709C. Next step: keep the 8 live across the address setup, e.g. write 0x19 and 0x32 from a value that IDO cannot fold (for example, read n from a global/struct field the target actually loads, or reorder so n is first used after the lui block), and check the register order (t8=&D_8032700C, t9=&D_80327054, t0=&D_8032709C).",
   "by": "api-claude-haiku-5-5-20",
@@ -71018,14 +70850,6 @@
   "score_after": 1035
  },
  {
-  "function": "func_802CD504",
-  "text": "Still 200 (one opcode off): target 'addiu $a3,$zero,0' for the 4th arg of func_8021CEF8, ours 'move $a3,$zero'. Tried this session (judged): duplicated call (750), explicit s32 zero local as 5th arg (200), prototype with s32 or s8* for 4th param (200, no change). Pointer-minus-self expression is a compile error. Untested next step: make the 4th argument a non-trivial constant expression that folds to 0 late (e.g. via a volatile-free temp such as `s32 z = ptr_expr_zero` from an earlier load), or move the func_8021CEF8 call before func_80205E0C so IDO schedules the addiu before the jal arguments are reused.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081408.25824,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_8030361C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still saved best 5 (rev 313f04ebe155d36190be). This session judged without gain: s32 arg1 signature (105), u8 t=arg1 temp (30-105), s32 t=arg1&0xFF store+diff (30), inline (arg1&0xFF) store and diff (30). Only remaining row: target 'sb $t6,4($a0)' stores the andi'd value; ours 'sb $a1'. Next step: a store-only cast that IDO keeps as an andi, e.g. `*(u8 *)((u8 *)arg0 + 4) = (u8)(arg1 & 0xFF)` with the diff computed from the stored byte re-read, or compile_patch on the current best trying a volatile-free u8 temp declared AFTER the diff line.",
   "by": "api-claude-haiku-5-5-20",
@@ -71356,14 +71180,6 @@
   "created_at": 1797082435.716815,
   "score_before": 1035,
   "score_after": 1035
- },
- {
-  "function": "func_802CD504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 200 (one opcode): target 'addiu $a3,$zero,0' for 4th arg of func_8021CEF8, ours 'move $a3,$zero'. This session tried 4th-arg casts (void*)0, (void*)(0*9), 0+0, (s8*)0+0: all still 200. Earlier: duplicated call (750), s32 zero local (200), s32/s8* prototype (200). Next step: check whether the target's 4th param is a float or a struct-by-value at the call site, or try compiler_experiments on the 0.0f/0 pair (the 3rd arg is f32 0.0f via a2 zero path).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082454.923344,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_802CA21C",
@@ -103485,5 +103301,251 @@
   "score_before": 220,
   "score_after": 220,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e4570fb1ccd8f1527359d709e2718da03a8615dee37be3bd2eff5c59ee0c4d6d"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 42; 3 differing rows (2 opcode, 1 inserted; advisory).\nTarget: \nCandidate: mtc1 $zero, $f0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80205E0C\n  = sw $t8, 0x7168($v0)\n> T:  | C: mtc1 $zero, $f0\n  = addiu $a0, $zero, 9\n  = addiu $a1, $zero, 3\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 400 (revision 002bd137c2e3d19f099d: temp_t6 removed, `if (*(u8 *)((s8 *)D_8032AA74 + 0x8F0) != 0)`). Remaining diff: the two zero args of func_8021CEF8(9,3,0,0,0) (target addiu $a2/$a3,$zero,0; ours move). Learning: IDO loads a 0.0f float arg as addiu; but with a prototype f32 for args 3/4 the call also introduces mtc1/mfc1 extra (score 500). Untested next step: make the 0 args f32 via a prototype-free form, or try a cast-based variant of the arg that loads a float constant (e.g. `*(f32 *)&zero_word` pattern) without changing the prototype.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796608496.7536662,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best stays 400 at revision 002bd137c2e3d19f099d. Remaining diff (only 2 rows): target emits `addiu $a2,$zero,0` and `addiu $a3,$zero,0` for the trailing constant-0 args of func_8021CEF8(9,3,0,0,0); IDO emits `move` for them. Tried with no change (all 400): casts (s32)0 on each of the zero args, and a file-scope prototype `void func_8021CEF8(s32,s32,s16,s16,s16);`. Other rows: the compiled code otherwise matches. Untested next step: find a source form that makes IDO load the zero args as immediates, e.g. passing a named s16 local set to 0, or check whether func_8021CEF8's real arg types are narrower (u8/s16) than s32 and try that prototype instead.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681881.5587041,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802CD504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for turn budget). Best 400 at revision 002bd137c2e3d19f099d. Per earlier handoff, the remaining diff is the trailing constant-0 args of func_8021CEF8(9,3,0,0,0): target uses addiu $a2,$zero,0 and addiu $a3,$zero,0, we emit move. Next step: try passing the zero args through a local s32 zero = 0 variable, or check the callee prototype's argument types.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696879.012508,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Not matched; best 400 (revision 002bd137c2e3d19f099d or 0ae51968e4b5e563e660, equivalent). Only 2 rows differ: target `addiu $a2,$zero,0` / `addiu $a3,$zero,0` for trailing zero args of func_8021CEF8(9,3,0,0,0) (5th arg stored via sw $zero,0x10(sp)); we emit `move $a2,$zero`/`move $a3,$zero`. Tried this session (all 400 or worse): temp_a0-temp_a0 as 3rd arg (no change), 0U casts (no change), (void*)0 (1037), temp_a0*0 (1037). Note func_80205E0C(0,9) in the same function correctly emits `or a0,zero,zero`, so the addiu form is specific to func_8021CEF8's a2/a3 zero args. Next step: check the callee's real prototype (get_callers / find_similar on func_8021CEF8) for a different parameter type in slots 3-4 (e.g. a pointer or s16 type), since IDO picks addiu for a constant of a narrower/other type.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765254.012501,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Not matched; best 400 at 002bd137c2e3d19f099d (2 rows differ). This session: (s32)0 casts on the trailing args gave 400 (no change); a local `zero` variable patch failed to compile because the declaration and use were in separate patches (not cumulative). Still emits move $a2,$zero / move $a3,$zero where target has addiu $a2,$zero,0 / addiu $a3,$zero,0. Next step: in one compile_and_diff, declare `s32 zero = 0;` at the top of the function and call func_8021CEF8(9, 3, zero, zero, zero); or try a prototype for func_8021CEF8 whose args 3 and 4 are typed s32 vs u32 to see if IDO emits addiu for literal constants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776362.2622871,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile. Saved best 400 (rev 002bd137c2e3d19f099d). Same symptom as func_802E54E4 this session: target uses addiu $aN,$zero,0 for literal zero call arguments where we emit move $aN,$zero (both on 2 rows). Casts (s32)0, 0U, (u8)0, (s16)0 did not change it. Next step: check whether a non-literal zero (e.g. a local s32 assigned 0 before the call and then read) or a call through a function pointer typed with s32 args yields addiu; see callers of func_8021CEF8 for the arg pattern.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796802123.242761,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802CD504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile. Carry-over from previous notes: best 400, 2 rows differ, target uses addiu $aN,$zero,0 for literal zero args where ours emits move. Next step: one compile_and_diff with the zero args written so the compiler sees an explicit s32 zero constant in the call, e.g. func call with (s32)0 for a2/a3 plus a separate pass of the struct field read.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803311.432985,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Still 400 (92.4%). Only diff: the final call func_8021CEF8(9, 3, 0, 0, 0) \u2014 target uses addiu $a2,$zero,0 and addiu $a3,$zero,0 for the two zero args, we emit move $a2,$zero / move $a3,$zero. Tried with no change: (s32)0 casts, 0U, (void *)0 for args 3-4, and a no-op (void)0 line. Not tried: declaring func_8021CEF8 with an explicit prototype (its arg types may change how the zeros are materialised), or checking whether the original source passes these as non-constant values (e.g. a variable that happens to be 0). Next step: add a prototype for func_8021CEF8 with s32/void* arg types and recompile once; if still move, look at how sibling func_802E54E4 (same addiu-zero symptom) resolved it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804310.730685,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Best 200 (96.2%) at rev cd1d92c4b82c710befa0. Remaining diff: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,(void*)0,0); ours emits `move $a3,$zero`. Key finding: writing the 3rd arg as 0.0f (prototype `void func_8021CEF8(s32, s32, f32, void *, s32);`) makes IDO emit addiu for $a2, and (void*)0 for the 4th arg avoids the score-400 move-vs-addiu case for a2, but a3 still gets move (CSE with a2's zero). Tried and failed: 0.0f for both f32 slots with f32 prototype (500, mfc1/mtc1 emitted); (void*)(s32)0.0f, 0U, (0.0f) casts (no change or compile error); duplicating the call (900). Next step: find a 4th-arg expression that is a non-CSE'd constant zero of an integer type that IDO loads with addiu (e.g. a value from a volatile/struct-field 0), or test whether the 3rd arg should be a different float-typed zero so that the 4th is not CSE'd.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827493.2998028,
+  "score_before": 400,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (allowance nearly used). Start from best 200 at rev cd1d92c4b82c710befa0. Remaining diff: target emits addiu $a3,$zero,0 for the 4th argument of func_8021CEF8(9,3,0.0f,(void*)0,0), ours emits move $a3,$zero. Writing the 3rd arg as 0.0f with prototype void func_8021CEF8(s32, s32, f32, void *, s32) makes IDO emit addiu for $a2, but $a3 still differs. Next step: from rev cd1d92c4b82c710befa0, write the 5th argument as an explicit s32 zero constant (for example via a local s32 zero = 0) so IDO sees a literal and emits addiu for $a3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838867.229119,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending the session for allowance. Saved best 200 (rev cd1d92c4b82c710befa0). Remaining diff per prior notes: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,(void*)0,0) while ours emits `move $a3,$zero`. Next step: from the saved best, write the 3rd arg as 0.0f with the given prototype and check whether the 5th arg (s32 0) changes the a3 materialisation; try (void *)0 vs 0 for the 4th arg in the same batch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850872.8538291,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Saved best 200 (rev cd1d92c4b82c710befa0). Remaining diff: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,(void*)0,0) vs our `move $a3,$zero`. Next step: from the saved best, use prototype void func_8021CEF8(s32, s32, f32, void *, s32) with the 3rd arg 0.0f, and judge the argument order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851779.582477,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session allowance nearly used. Saved best is 200 (rev cd1d92c4b82c710befa0); the candidate here (13f5e70fbd5ebab395ca) is the same C with the 5th arg as 0. Remaining diff per prior notes: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,(void*)0,0) vs ours `move $a3,$zero`. Next step: from the saved best cd1d92c4b82c710befa0, check how the 4th pointer arg is materialized (e.g. a typed null pointer constant vs an integer 0 cast to void*), and whether the 5th arg should come from a separate local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796992515.402787,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending the session for turn/context budget. Saved best 200 (rev cd1d92c4b82c710befa0) stands. Next step, from the saved best: use prototype void func_8021CEF8(s32, s32, f32, void *, s32) with the 3rd arg 0.0f, so the 4th/5th args compile as addiu $a3,$zero,0 rather than move $a3,$zero.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796993632.9285681,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Still 200 (96.2%, one instruction off) at rev cd1d92c4b82c710befa0. Only diff: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,<null>,0), ours `move $a3,$zero`. Tried this session: `(void *)0` (no change), `(void *)(s32)0`, `(void *)0x0`, `NULL` (all 200, no change). Next step: pass the 4th arg through a typed local (e.g. `void *p = 0;` declared at top) or change the 5th-arg literal ordering so the 0 is an immediate constant rather than a register copy.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796996721.050602,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Still 200 (96.2%), one instruction off: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8, ours `move $a3,$zero`. This session at rev 13f5e70fbd5ebab395ca: (void *)0 / 0x0 / (s32)0 / NULL all 200 (no change); the third arg as literal 0 with the f32 prototype also 200; an all-s32 prototype (s32,s32,s32,s32,s32) with 0,0,0 gives 400. ptr - ptr is a compile error. \nNext step: the 4th arg must be a constant emitted as addiu rather than a copy of the $zero register. Try a typed s32/void* local `void *zero = 0;` declared after `ptr` and passed as the 4th arg, or move the call's 4th argument before the func_80205E0C call so the zero constant is generated separately.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797000725.918304,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Still 200 (96.2%), one instruction: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,<0>,0), ours `move $a3,$zero`. Tried this session: a separate `void *zp; zp = 0;` local passed as 4th arg (200, no change). Earlier tried (void*)0, NULL, (s32)0 etc. (200). Next step: try the 5th arg as the constant and the 4th as a non-constant-folded zero, e.g. a u16/s16 cast `(void *)(s16)0`, or move the func_80205E0C call so the register allocator does not reuse the $zero copy.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797003811.773661,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 200, one instruction: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8(9,3,0.0f,<0>,0); ours emits `move $a3,$zero`. This session tried, all 200 or worse: casts (void*)(s16)0, (u8)0, (s32)(s8)0, (u32)0, (s32)0 for 5th arg, (void*)(0+0); prototype 4th arg as s32, s16, u8 (all 200); (void*)(x*0) and (temp_a0-temp_a0) gave 837/compile-error-like worse. Constant-zero forms always fold to $zero. Next step: find a source shape where the 4th arg is a non-folded constant (e.g. move the call before func_80205E0C so the zero is materialized separately, or pass a 0 from a volatile-free global read). Low expected yield.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014555.060562,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Still 200: only diff is target `addiu $a3,$zero,0` vs ours `move $a3,$zero` for the 4th arg of func_8021CEF8(9,3,0.0f,<0>,0). Tried this session: (void*)(ptr-ptr+0) compile error (void* arithmetic); (void*)(s32)((s8*)ptr-(s8*)ptr) = 200 (same as baseline); (void*)(s32)((s8*)ptr-(s8*)ptr)+0 compile error; (void*)(s32)(*(s8*)0) 200 or worse. Prior notes already covered casts and prototype type changes. Next step: the constant must be emitted as an addiu immediate, so try declaring the 4th parameter of the prototype as a float-pair-free type with a non-null constant source, e.g. a `static const s32 zero_c = 0;` global or passing the literal through a helper macro, or check whether a call with 0 as the 4th arg before func_80205E0C changes scheduling.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015518.8334122,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (context nearly used). Saved best 200 (rev 13f5e70fbd5ebab395ca), one instruction off: target 'addiu $a3,$zero,0' vs ours 'move $a3,$zero' for the 4th arg of func_8021CEF8. Prior notes tried casts and zero-local variants. Next step: try a different call argument order, e.g. hoist func_8021CEF8's 4th-arg constant into a separate statement before func_80205E0C, or write the call as a separate function-pointer call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074708.7613819,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Still 200 (one opcode off): target 'addiu $a3,$zero,0' for the 4th arg of func_8021CEF8, ours 'move $a3,$zero'. Tried this session (judged): duplicated call (750), explicit s32 zero local as 5th arg (200), prototype with s32 or s8* for 4th param (200, no change). Pointer-minus-self expression is a compile error. Untested next step: make the 4th argument a non-trivial constant expression that folds to 0 late (e.g. via a volatile-free temp such as `s32 z = ptr_expr_zero` from an earlier load), or move the func_8021CEF8 call before func_80205E0C so IDO schedules the addiu before the jal arguments are reused.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081408.25824,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 200 (one opcode): target 'addiu $a3,$zero,0' for 4th arg of func_8021CEF8, ours 'move $a3,$zero'. This session tried 4th-arg casts (void*)0, (void*)(0*9), 0+0, (s8*)0+0: all still 200. Earlier: duplicated call (750), s32 zero local (200), s32/s8* prototype (200). Next step: check whether the target's 4th param is a float or a struct-by-value at the call site, or try compiler_experiments on the 0.0f/0 pair (the 3rd arg is f32 0.0f via a2 zero path).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082454.923344,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Still 200 (one opcode). Target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8; every C variant emits `move $a3,$zero`. This session: (void *)zero from an s32 local (200); (void *)(u8)0 (200); s32 prototype with 0,0,0 args (400, worse, emits move for a2 and a3 too). Earlier sessions: literal and cast zeros, duplicated call (750). The target's 3rd arg (0.0f) is emitted as addiu $a2,$zero,0, so a float literal folds to a constant. Next step: the 4th arg is probably not a literal zero. Try a value that IDO folds to a constant from a different source, such as a `const` s32 local or a field read from a zeroed struct, or check whether the target's 4th param is a float that the compiler folds (f32 0.0f in a3 with a float-typed prototype).\n4th arg as (void *)(u8)0 and an s32 zero local, with the 3rd arg as 0.0f\nboth stayed at 200; s32 prototype with 0,0,0 args went to 400",
+  "by": "claude-haiku-61",
+  "created_at": 1797182935.792638,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Still 200 (96.2%); one opcode. Target emits `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8 (and `addiu $a2,$zero,0` for the 0.0f third arg); every C form emits `move $a3,$zero`. Local repairs this session (6 variants, all 200 or worse: u32 temp_a0, temp_t6 staging, 3-arg prototype 266, volatile u64 scratch, Field views, do-while around func_80231A24). Earlier: s32/void* zero locals, (u8)0 cast, duplicated call (750), s32 prototype with 0,0,0 (400). Next step: find a source form that makes IDO emit a constant addiu for the 4th arg, e.g. a call-site expression folded to 0 from a typed value, rather than more local repairs.",
+  "by": "claude-haiku-60",
+  "created_at": 1797186194.735891,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Best still 200 (96.2%), one opcode left: target `addiu $a3,$zero,0` for the 4th arg, we emit `move $a3,$zero`. Progress this run: prototype `void func_8021CEF8(s32, s32, f32, s32, s32);` with call `func_8021CEF8(9, 3, 0.0f, 0, 0);` makes the $a2 addiu match (only $a3 differs). Tried and no gain: (s32,s32,s32,s32,s32) prototype with (9,3,0,0,0) = 400; u8 4th param = 200; zero local `s32 zero=0` passed as 4th and 5th = 200.\nprototype (s32,s32,f32,s32,s32) with call (9,3,0.0f,0,0): $a2 matches, $a3 still move\nscore 200, one opcode diff remains at $a3",
+  "by": "claude-haiku-61",
+  "created_at": 1797338564.2653482,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Best 200 (96.2%), one opcode off: target `addiu $a3,$zero,0` for the 4th arg of func_8021CEF8; ours `move $a3,$zero`. Prototype (s32,s32,f32,s32,s32) with call (9,3,0.0f,0,0) matches the $a1/$a2 addiu. Tried with no change: s16 4th param, void* 4th, u8 4th, zero local, `z = 0` passed as 4th arg (all 200). The tool reports five more source variants give identical output, so the zero-copy hypothesis is exhausted. Next step: change the hypothesis, not the spelling. The 5th arg is stored with sw $zero to 0x10($sp) in the target; try making the 4th arg come from a value the compiler cannot prove is zero (e.g. a load from a global read in the same function) or check whether the call's 4th slot is a pointer-typed NULL that IDO materialises with addiu.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368393.047528,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim. Saved best 200 (96.2%) stands; the single differing instruction is the 4th argument of func_8021CEF8: target `addiu $a3,$zero,0`, ours `move $a3,$zero`. 54 explicit patches and 18 local repairs already tried the zero-copy hypotheses (s16/void*/u8 4th param, zero local, zero passed directly) without change. Untested next step: compile the call through a different caller block layout, e.g. move func_8021CEF8 before the func_80205E0C call, so the constant is materialised separately; or check whether an s32 5th-argument change alters the delay-slot scheduling.",
+  "by": "claude-haiku-61",
+  "created_at": 1797394598.449874,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Not matched. Saved best 200 (96.2%) stands; one instruction differs: the 4th arg to func_8021CEF8 is `addiu $a3,$zero,0` in the target, `move $a3,$zero` in ours. Tried this session: passing (void*)(s32)(x & 0) as the 4th arg, still 200. Earlier notes list 54 explicit patches and 18 local repairs on zero-copy hypotheses. Next step: try a different source of the zero constant, e.g. a helper-returned value, or check whether the target's arg-0 call is a float-to-int-like path where IDO emits addiu for an s32 0 rather than a void* 0.",
+  "by": "claude-haiku-61",
+  "created_at": 1797414871.869816,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
+ },
+ {
+  "function": "func_802CD504",
+  "text": "Not matched. Saved best 200 (96.2%) stands. Tried this session: (1) `void *zero = 0;` passed as 4th arg, still 200; (2) `s32 zero = 0;` passed as `(void *)zero`, still 200. Both still emit `move $a3,$zero` where the target has `addiu $a3,$zero,0`. Combined with earlier notes (54 explicit patches, 18 local repairs), zero-source tricks look exhausted and further compiles are unlikely to change the one differing instruction. Next step: test whether the 4th arg constant comes from a different expression form, or accept 200 and move on.",
+  "by": "claude-haiku-61",
+  "created_at": 1797418032.208183,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1df6ffe92f3828ae6a275a6198f44f22ca97ea1971909e1bd5f4f015cefc8586"
  }
 ]

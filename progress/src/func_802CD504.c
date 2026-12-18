@@ -1,4 +1,4 @@
-void func_8021CEF8(s32, s32, f32, void *, s32);
+void func_8021CEF8(s32, s32, f32, f32, s32);
 extern void *D_8032AA74;
 extern void *D_80327724;
 extern void *D_80327764;
