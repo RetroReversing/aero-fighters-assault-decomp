@@ -90,9 +90,8 @@ void func_80321F50(u8 *arg0) {
     func_802BD5EC(temp_s0_4, 0xD, 50.0f, 2500.0f, 170.0f);
     func_802BD5EC(temp_s0_4, 0xE, 200.0f, 2100.0f, 170.0f);
     func_80318C1C(temp_s0_4, 0.0f);
-    var_s1 = arg0;
-    var_s2 = 0;
-    do {
+    for (var_s2 = 0; var_s2 < 4; var_s2++) {
+        var_s1 = arg0 + var_s2 * 0x820;
         var_s0 = var_s1 + 0xC0C;
         temp_v0 = *(void **)(var_s1 + 0xDAC);
         ((void (*)(void *, s32))(*(s32 *)((u8 *)temp_v0 + 0xB4)))(*(s16 *)((u8 *)temp_v0 + 0xB0) + var_s1 + 0xC0C, 5);
@@ -102,8 +101,5 @@ void func_80321F50(u8 *arg0) {
         func_80318E94(var_s0, 0);
         func_80318E74(var_s0, 4);
         func_802AB22C(*(s32 *)(arg0 + 0x14), var_s0);
-        var_s2 += 0x820;
-        var_s1 += 0x820;
-        var_s0 += 0x820;
-    } while (var_s2 != 0x2080);
+    }
 }
