@@ -6563,15 +6563,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80221B2C",
-  "text": "Best 290 at revision 481ba45ad998f55adebe: three Blk (s32 f[16]) locals with dst copied from sp48 and args from dst.f[0..3]. Target frame 0xC8: dst at 0..0x40 (copied words at 0..0xC are the a0-a3 args), ra at 0x44, sp48 at 0x48, sp88 at 0x88 (sp88 is passed to func_802291F8 as arg0 of sp48 call, and as arg1 source of func_802297A8 as output). Mine has frame 0xD8 with locals at 0x18/0x58/0x98 (extra 0x10 for outgoing-arg area). Tried declaration orders of the three locals (290 each, no change), dropping dst and using a direct sp48.f[] call (1447), s32 dst[16] (compile error). Next step: find how to make the 0x40 dst overlap the outgoing-arg area (maybe dst is an s32 array at sp+0 with no separate outgoing area: try sp48/sp88 as only two locals plus dst declared as a struct field of a larger local, or check whether func_802208B4 takes its 4 args via a struct pointer).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796612995.601656,
-  "score_before": 1888,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
- },
- {
   "function": "func_80222E98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session with little context left; not yet compiled or examined. Machine draft uses D_80273B90 display-list pointer and an osVirtualToPhysical call; start from the draft and check the array index expression (D_8024E874 ^ 0) * 4 and the if(0) block, which are likely draft artifacts.",
   "by": "api-claude-haiku-5-5-20",
@@ -15671,14 +15662,6 @@
   "score_after": 177
  },
  {
-  "function": "func_80221B2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending; no compile run). Best rev 481ba45ad998f55adebe (290). Target frame 0xC8 with dst at 0..0x40, ra 0x44, sp48 at 0x48, sp88 at 0x88; ours has frame 0xD8. Next step: make the three Blk locals sized/ordered to match the 0xC8 frame (declare sp88 first or drop dst in favour of direct copy) and recheck the sp48/sp88 offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796688367.6369479,
-  "score_before": 290,
-  "score_after": 290
- },
- {
   "function": "func_80222E98",
   "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 5; 24 differing rows (23 register, 1 deleted; advisory).\nTarget: addiu $a2, $zero, 2\nCandidate: addiu $a1, $zero, 2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a1, 0x24($sp)\n  = lw $t6, 0x24($sp)\nr T: addiu $a2, $zero, 2 | C: addiu $a1, $zero, 2\n  = beqz $t6, 0x24\n  = nop\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest clean source (score 115, rev 5f2dc6b09026439f887d): func_80222CBC(arg0); if(arg1!=0){...} with var_a2 u8, temp_a0 u32*, store temp_a0[0]=((((var_a2&0xFF)<<5)<<11)|0x01000000)|0x40, D_80273BB0[D_8024E874]++. Only remaining diff: var_a2 gets $a1 instead of $a2 (all regalloc; store/order right). Tried: var=2;if(arg1)var=6 (215), ternary (115), s32 var_a2 (800), extra locals, call-after-ternary (worse). local_read_fence steering gets 105 but is scaffolding, not clean. Next step: find a declaration/param shape that keeps a2 free for var_a2 (e.g. arg1 consumed via a separate s32 local copied after the call).",
   "by": "api-claude-haiku-5-5-20",
@@ -18467,15 +18450,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9bbabcb913c5d8b6ea3a03e648d894353403b1a3113c988959a61b4794c8bbaf"
  },
  {
-  "function": "func_80221B2C",
-  "text": "Still 290 (frame-only mismatch). Declaring the locals sp88, sp48, dst in reverse order gives the same 290: frame 0xD8, sp48 at 0x58, sp88 at 0x98, dst at 0x18, ra at 0x14, outgoing args at 0. The ROM frame is 0xC8 with dst at 0..0x40, ra at 0x44, sp48 at 0x48, sp88 at 0x88, and the a0-a3 reload from 0..0xC, so the 16-byte outgoing area appears to be absent and the struct copy lands at the bottom. Untested next step: try a single 0x40-byte dst local with sp48 and sp88 declared as s32 arrays of 16, or move the copy to a plain 4-word loop with dst declared before arg copies; or try_local_repairs spill_normalization/stack_padding.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697622.733661,
-  "score_before": 290,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
- },
- {
   "function": "func_8022FE90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for session capacity. Saved best 67 is the ido-5.3 profile score; under ido-7.1 the best clean C is rev 3d13043ccb7606893aac (101). Next step: compile that revision and try the arg1 spill across the func_8022FB4C call (arg1 kept in a local live across the call, per the handoff facts: frame 0x18, arg1 at 0x1c).",
   "by": "api-claude-haiku-5-5-20",
@@ -19125,15 +19099,6 @@
   "score_before": 177,
   "score_after": 177,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9bbabcb913c5d8b6ea3a03e648d894353403b1a3113c988959a61b4794c8bbaf"
- },
- {
-  "function": "func_80221B2C",
-  "text": "Still 290, frame-only mismatch (frame 0xD8 vs target 0xC8). Target layout: no separate 16-byte outgoing-arg area; the 0x40-byte copy goes to 0..0x40 (sp=0), then a0..a3 are reloaded from 0..0xC for func_802208B4; ra at 0x44, sp48 at 0x48, sp88 at 0x88. Tried this session: local orderings (sp88/sp48/dst in 3 orders), direct sp48.f[] args without dst copy (worse, 1447 or similar), dummy stores after call, (void)arg0 \u2014 all 290 or worse. try_local_repairs stack_padding/spill_normalization: no applicable trials. Next step: the target's struct copy occupying the outgoing area suggests the callee's arg passing differs (e.g. func_802208B4 prototype with a struct/fewer args, or the copy being a by-value struct arg of a local-copy shape); try a prototype change for func_802208B4 and check get_callers for its real signature.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766152.21807,
-  "score_before": 290,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
  },
  {
   "function": "func_8022FE90",
@@ -21811,15 +21776,6 @@
   "score_before": 177,
   "score_after": 177,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9bbabcb913c5d8b6ea3a03e648d894353403b1a3113c988959a61b4794c8bbaf"
- },
- {
-  "function": "func_80221B2C",
-  "text": "Still 290, frame-only mismatch. Target frame 0xC8: struct copy dst at sp+0..0x40 (loop copy from sp+0x48 to sp+0), ra at 0x44, sp48 at 0x48, sp88 at 0x88; a0-a3 reloaded from 0..0xC for func_802208B4 (no separate 16-byte outgoing area visible). Ours: frame 0xD8, ra 0x14, locals at 0x18/0x58/0x98. try_local_repairs (stack_padding, spill_normalization) had no untried applicable repairs. Previous attempts (declaration orders, direct sp48.f args) didn't help. Next step: find a C shape where IDO places the 0x40 struct at the bottom of the frame (maybe the struct is declared so that it is the callee-arg area, or the copy is a 16-word s32 array rather than a struct), keeping the copy loop as in the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796779958.856467,
-  "score_before": 290,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
  },
  {
   "function": "func_80222E98",
@@ -28168,14 +28124,6 @@
   "score_after": 25
  },
  {
-  "function": "func_80221B2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (context budget nearly used). Saved best 290 (rev 481ba45ad998f55adebe) stands; mismatch is frame-only (ours 0xD8, target 0xC8). Next step: try a struct-copy into a single Blk local whose address is passed to func_802208B4 via a0-a3 reloads, with no separate 16-byte outgoing area; check that the 0x40-byte copy goes to sp+0 as in the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805308.3422809,
-  "score_before": 290,
-  "score_after": 290
- },
- {
   "function": "func_80222E98",
   "text": "Best candidate 962a20b572f199576674 (score 700): clean C `u8 var; s32 temp_v0; u32 *temp_a0; func_80222CBC(arg0); if (arg1!=0) var=6; else var=2; temp_v0=osVirtualToPhysical(func_80222E24()); temp_a0=D_80273B90; D_80273B90=temp_a0+2; temp_a0[0]=((u32)var<<16)|0x1000040; temp_a0[1]=temp_v0; D_80273BB0[D_8024E874]++;`. Only remaining diff is register allocation: target keeps var in $a2 (sb a2,0x1f(sp) before jal func_80222E24, reloaded by lbu after the call) and pointer in $a3; ours uses $a1 for var and $a2 for the pointer. Tried (no match): s32/u32 var, unused extra param, reordered temp_a0 load before the osVirtualToPhysical call (worse), var=2 pre-init then if, if(arg1==0) swapped branches, ternary, unused-local insertion, local_repairs families (all 700 or worse). Next step: try forcing arg1 to occupy a1 longer (e.g. read arg1 into another local after func_80222CBC) so var is allocated to $a2, or try a dummy use of a second u8 local to push allocation.",
   "by": "api-claude-haiku-5-5-20",
@@ -28331,15 +28279,6 @@
   "created_at": 1796806178.662668,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "func_80221B2C",
-  "text": "Still 290 (92%), frame-only difference. Declaration order sp88, sp48, dst (dst last) gives the same relative layout as the target: dst lowest (0x18 in ours), sp48 mid, sp88 top, so IDO's rule here is last-declared = lowest. Remaining gap: target frame 0xC8 with dst at sp+0, ra at 0x44, no visible 0x10 outgoing-arg area; ours 0xD8 with ra at 0x14 and locals from 0x18. Tried: decl orders (dst,sp48,sp88), (dst,sp88,sp48), (sp88,sp48,dst): 290 each; stack_padding and spill_normalization: no applicable repairs. Next step: find a C shape where the outgoing 16-byte area is not reserved (e.g., the 4 args come from a struct local that IDO places at sp+0), or test whether func_802208B4 takes fewer args in its real prototype.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806342.728703,
-  "score_before": 290,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
  },
  {
   "function": "func_80222E98",
@@ -34530,14 +34469,6 @@
   "score_after": 177
  },
  {
-  "function": "func_80221B2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 290 (rev 481ba45ad998f55adebe) stands; mismatch is frame-only (ours 0xD8, target 0xC8). Next step: try a single struct-copy Blk local passed by address, with no separate outgoing area, and check the 0x40-byte layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828275.832868,
-  "score_before": 290,
-  "score_after": 290
- },
- {
   "function": "func_80222E98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 35 under ido-7.1; the ido-5.3 profile reaches 105-115 with register-only diffs (target keeps var_a2 in $a2 with addiu $a2,zero,2/6 and sb $a2,0x1f(sp); pointer in $a3 via lui $a3,%hi(D_80273B90)). Next step: write the var and pointer so the target's $a2/$a3 assignment holds under ido-5.3.",
   "by": "api-claude-haiku-5-5-20",
@@ -36332,14 +36263,6 @@
   "score_after": 177
  },
  {
-  "function": "func_80221B2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 290 (rev 481ba45ad998f55adebe) stands; mismatch is frame-only (ours 0xD8, target 0xC8). Next step: try a single Blk local passed by address with no separate outgoing area, and check the 0x40-byte layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835050.257618,
-  "score_before": 290,
-  "score_after": 290
- },
- {
   "function": "func_80222E98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 35 under the function's own profile; the ido-5.3 -O2 profile reaches 105 (register-only diffs). Next step: under ido-5.3, write var_a2 and the pointer so the target's $a2/$a3 assignment holds (target: addiu $a2,zero,2/6; sb $a2,0x1f(sp); lui $a3,%hi(D_80273B90)).",
   "by": "api-claude-haiku-5-5-20",
@@ -37828,15 +37751,6 @@
   "created_at": 1796839501.59241,
   "score_before": 177,
   "score_after": 177
- },
- {
-  "function": "func_80221B2C",
-  "text": "Still score 290, frame-only. Target layout: dst at sp+0x00 (0x40 bytes, the copy target loaded as a0..a3 from 0..0xC), ra at 0x44, sp48 at 0x48, sp88 at 0x88, frame 0xC8 (no 0x10 outgoing area). Ours: sp88 at 0x18, sp48 0x58, dst 0x98, ra 0x14, frame 0xD8. Tried without gain: reordering the three Blk declarations (all 3 orders score 290), an extra s32 pad local (compile error on pad[0]; scalar pad gives 290). try_local_repairs families stack_padding and spill_normalization have no untried applicable repairs. Next step: find a shape where IDO puts the 0x40-byte struct at sp+0 with no outgoing area, e.g. dst as the only struct copied via a pointer, or the copy done through a function-typed call with the struct as the 4-word argument block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839555.4980018,
-  "score_before": 290,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
  },
  {
   "function": "func_80222E98",
@@ -52948,15 +52862,6 @@
   "score_after": 26
  },
  {
-  "function": "func_80221B2C",
-  "text": "Stalled at saved best 290 (rev 27cceeac11685a922dae, 92.3%). Re-checked this session: declaring Blk sp88, sp48, dst in that order gives the same 290 with frame 0xD8 vs target 0xC8. Target layout: dst at 0x00..0x3F, ra at 0x44, sp48 at 0x48, sp88 at 0x88; ours puts sp88 at 0x18, sp48 at 0x58, dst at 0x98, ra at 0x14. Target's dst copy is a 16-word copy loop through t6/t9 (lw/sw with +0xc steps), so dst is copied from sp48, not used as a call argument block. Next step: try a copy written as explicit s32 dst[16] loop or memcpy-like loop over 4-word chunks, so the frame has no extra 0x10 outgoing area; order of struct declarations alone has no effect.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796993375.0623538,
-  "score_before": 290,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
- },
- {
   "function": "func_802CD738",
   "text": "No match. Target: lbu v0,0x18(a0); beql v0,0 -> ret; beql v0,8 -> ret; then body. Early-return forms (`if (t==0||t==8) return;`, nested `!=0`/`!=8`) and the && form all score 920 in this session; the 920 variants lose the early `sw $a0,0x18($sp)` spill (target spills arg0 before the branch, reloads it as lw t7,0x18(sp) after the calls). Saved best 510 (&& form, callee func_80221F44(void*, s32, f32, f32) called with 0.0f,255.0f) is still the best. Next step: from saved best 9bdfc1b6a75170ffdc79, find a source form that makes IDO spill arg0 before the branch (e.g. touch arg0 in the first statement) and emit beql for both guards.",
   "by": "api-claude-haiku-5-5-20",
@@ -53039,14 +52944,6 @@
   "created_at": 1796994766.280491,
   "score_before": 177,
   "score_after": 177
- },
- {
-  "function": "func_80221B2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (no compile; stopping for capacity). Saved best 290 stands (frame 0xD8 vs target 0xC8; target has dst at sp+0x00, ra at 0x44, sp48 at 0x48, sp88 at 0x88). Next step: try a 16-word copy loop shape for dst = sp48 (lw/sw with +0xc steps) or a memcpy-like struct copy, so the frame shrinks by 0x10.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796994786.659956,
-  "score_before": 290,
-  "score_after": 290
  },
  {
   "function": "func_80222E98",
@@ -53376,14 +53273,6 @@
   "score_after": 335
  },
  {
-  "function": "func_80221B2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopping on context budget. Saved best 290 (rev 27cceeac11685a922dae) stands. Next step: the handoff's 16-word copy loop shape for dst, so the frame shrinks from 0xD8 to 0xC8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796998257.247736,
-  "score_before": 290,
-  "score_after": 290
- },
- {
   "function": "func_80222E98",
   "text": "Best 115 (rev 80d60aaf00c78dc39c04). Key fix: the store must be written as temp_a0[0] = ((((u32)var_a2) << 16) | 0x01000000) | 0x40; (the constant split matches target's sll/or/ori). Control flow matches with var_a2 = 2; if (arg1 != 0) { var_a2 = 6; } else { var_a2 = 2; } (the 'b' + delay-slot layout). Remaining diff is register-only: target keeps var in $a2 (ours $a1), gDisplayListPtr address in $a3 (ours $a2), and the sb/lbu spill of var at 0x1f(sp). Tried this round, all worse or equal: s32 var_a2 (505), arg1 reassigned to hold return (1035/115 equal), unused f32 parameter (235), fence on gDisplayListPtr (1035), explicit | 0x40 staging (455), gActiveBufferIdx unsigned-char cast (700). ido-5.3 try gave 700 with the same source. Next step: try reordering declarations (declare temp_a0 before var_a2 or move the var_a2 if/else after the func_80222E24 call) to shift which register var takes.",
   "by": "api-claude-haiku-5-5-20",
@@ -53522,14 +53411,6 @@
   "created_at": 1797001046.3807979,
   "score_before": 335,
   "score_after": 335
- },
- {
-  "function": "func_80221B2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session stopping on context budget. Saved best 290 (rev 27cceeac11685a922dae) stands; frame is 0xD8 vs target 0xC8. Next step: a 16-word copy loop or memcpy-like struct copy for dst = sp48 so the frame shrinks by 0x10.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797001061.619953,
-  "score_before": 290,
-  "score_after": 290
  },
  {
   "function": "func_80222E98",
@@ -58527,14 +58408,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:717a2824e46eb77e4df58be1c31b74dc1485d0c212466ce0ad16e22c8f193c6d"
  },
  {
-  "function": "func_80221B2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 290 (saved best rev 27cceeac11685a922dae; current revision 4093003b shows the same score). Frame 0xD8 vs target 0xC8; target copies sp48 -> dst at sp+0 with an unrolled-by-3 lw/sw loop (16 words), then loads the four args from 0..0xC(sp). Tried this session: declaration reorder of dst/sp48/sp88 (290 for two orders, no change), passing sp48.f[] directly and dropping dst (1447, worse), extra dummy `arg0 = arg0;` (290). Next step: the frame needs 0x10 bytes less; try a `Blk dst` copy from `sp48` made through a helper-free struct copy after func_802291F8 with dst declared as `s32 dst[4]`-sized local only for the 4 args, or a 4-word struct for dst since only f[0..3] are read, which may shrink the frame by 0xC0?-no: test whether IDO allocates 16 words for Blk dst regardless.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797029158.789649,
-  "score_before": 290,
-  "score_after": 290
- },
- {
   "function": "func_80231584",
   "text": "Not progressed this session. My test source omitted the m2c typedef block (M2C_UNK undefined, compile error), so no judged result. Saved best 100 stands (only diff per history: one extra nop in the trailing run after the loop's b). Next step: restore the saved best with get_candidate(base=\"saved_best\") and add or remove one empty statement before the loop's closing brace, then compile.",
   "by": "api-claude-haiku-5-5-20",
@@ -60487,14 +60360,6 @@
   "score_after": 335
  },
  {
-  "function": "func_80221B2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached); no compile on this claim. Saved best 290 (rev 27cceeac11685a922dae) stands; frame is 0xD8 vs target 0xC8. Next step: make the sp48 -> dst copy a 16-word copy loop or memcpy-like struct copy so the frame shrinks by 0x10.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034927.509857,
-  "score_before": 290,
-  "score_after": 290
- },
- {
   "function": "func_80231584",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 100 rechecked. Target: after the loop's b and delay nop there are 7 nops, then the unreachable epilogue (lw ra; addiu sp; jr; nop). Ours emits 8 nops (one extra). Tried this session: adding 'return;' after goto (score 100, no change), adding an empty ';' statement (100), while(1) form (1120, worse). Next step: find a way to get one fewer trailing nop, e.g. an extra statement that the compiler folds, or a different unreachable tail; the blocker is only that nop count.",
   "by": "api-claude-haiku-5-5-20",
@@ -60755,15 +60620,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:717a2824e46eb77e4df58be1c31b74dc1485d0c212466ce0ad16e22c8f193c6d"
- },
- {
-  "function": "func_80221B2C",
-  "text": "Saved best 290 (rev 4093003b3210ea03edf3 / 0fd5a848dc437f0ea032 same source): only stack-layout differs. Target frame 0xC8: ra at 0x44, copy target at sp+0 (16 words, 0x40 bytes, unrolled loop), sp48 at 0x48, sp88 at 0x88; the four args for func_802208B4 are reloaded from 0(sp)..0xC(sp), i.e. the copy destination is the bottom 0x40 bytes. Ours: frame 0xD8, ra at 0x14, dst at 0x18, sp48 0x58, sp88 0x98 (extra 0x10 at bottom). Tried this session: declaration-order permutations of dst/sp48/sp88 (all 290, no change). Next step: test a layout where the outgoing arg area is not separate, e.g. make the copy destination a Blk declared alone and pass dst.f[] from a second struct, or try try_local_repairs families spill_normalization / stack_padding; the target's copy is an unrolled-by-3 lw/sw loop (IDO struct copy of 64 bytes).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036094.7972941,
-  "score_before": 290,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
  },
  {
   "function": "func_80231584",
@@ -64452,14 +64308,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:717a2824e46eb77e4df58be1c31b74dc1485d0c212466ce0ad16e22c8f193c6d"
  },
  {
-  "function": "func_80221B2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Saved best 290 (rev 4093003b3210ea03edf3) stands; only stack layout differs: target frame 0xC8 with ra at 0x44 and the 16-word copy destination at sp+0; ours is 0xD8. Next step: make the sp48 -> dst copy a 16-word loop or a memcpy-like struct copy so the frame shrinks by 0x10.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075278.6707578,
-  "score_before": 290,
-  "score_after": 290
- },
- {
   "function": "func_80222E98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Keep the saved best (35 under its own profile). Next step: from the saved best, keep the (var_a2 & 0xFF) << 5 << 11 | 0x01000040 store and fix only the register roles (gDisplayListPtr loaded into a3, not a2, per the ido-5.3 probe).",
   "by": "api-claude-haiku-5-5-20",
@@ -67882,15 +67730,6 @@
   "score_after": 1500
  },
  {
-  "function": "func_80221B2C",
-  "text": "Not matched; saved best 290 (rev 4093003b3210ea03edf3) stands. Tried this session: replacing the struct copy `dst = sp48;` with a 16-word s32 loop copy -> 1677 (much worse: frame 0xF0, extra lw/sw loop, args reloaded from 0xb0). Keep the struct-assign form. Remaining diff is stack layout (target frame 0xC8, ra at 0x44, copy destination at sp+0). Next step: from saved 290, try declaring sp48/sp88 before dst, or an unrolled 16-word copy via a struct assignment with dst declared last.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082960.5685189,
-  "score_before": 290,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
- },
- {
   "function": "func_80222E98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used; no compile on this claim). Saved best stays (35 under own profile; the ido-5.3 profile gives 105). Next step: from the saved best, keep the ((var_a2 & 0xFF) << 5 << 11) | 0x01000040 store and fix only the register roles (gDisplayListPtr loaded into a3 rather than a2, per the ido-5.3 probe).",
   "by": "api-claude-haiku-5-5-20",
@@ -68143,14 +67982,6 @@
   "created_at": 1797083900.226836,
   "score_before": 485,
   "score_after": 485
- },
- {
-  "function": "func_80221B2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 290 (rev 4093003b3210ea03edf3) stands. This session: reordered declarations (3 orders) -> still 290; try_local_repairs spill_normalization/stack_padding -> no applicable repairs; extra temp copy via tmp -> 1740; 'sp48 = dst' back-copy -> 1840. Remaining diff is pure stack layout: target frame 0xC8 with ra at 0x44 (dst copy at sp+0, sp48 at 0x48, sp88 at 0x88, so locals sit below ra); ours frame 0xD8 with ra at 0x14 (locals above ra). Next step: find a declaration that makes IDO place the 16-word locals below the saved ra, e.g. make the first local the one passed as a0-a3 source with a 4-byte scalar declared before the arrays, or check whether dst is really a 16-word array of s32 with the copy done via a struct cast.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083955.158436,
-  "score_before": 290,
-  "score_after": 290
  },
  {
   "function": "func_80222E98",
@@ -105031,5 +104862,235 @@
   "score_before": 282,
   "score_after": 212,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d00834e7f4799d779b016cd15c43284965426a563a36e58930ddd4be08f19e58"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "Best 290 at revision 481ba45ad998f55adebe: three Blk (s32 f[16]) locals with dst copied from sp48 and args from dst.f[0..3]. Target frame 0xC8: dst at 0..0x40 (copied words at 0..0xC are the a0-a3 args), ra at 0x44, sp48 at 0x48, sp88 at 0x88 (sp88 is passed to func_802291F8 as arg0 of sp48 call, and as arg1 source of func_802297A8 as output). Mine has frame 0xD8 with locals at 0x18/0x58/0x98 (extra 0x10 for outgoing-arg area). Tried declaration orders of the three locals (290 each, no change), dropping dst and using a direct sp48.f[] call (1447), s32 dst[16] (compile error). Next step: find how to make the 0x40 dst overlap the outgoing-arg area (maybe dst is an s32 array at sp+0 with no separate outgoing area: try sp48/sp88 as only two locals plus dst declared as a struct field of a larger local, or check whether func_802208B4 takes its 4 args via a struct pointer).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796612995.601656,
+  "score_before": 1888,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending; no compile run). Best rev 481ba45ad998f55adebe (290). Target frame 0xC8 with dst at 0..0x40, ra 0x44, sp48 at 0x48, sp88 at 0x88; ours has frame 0xD8. Next step: make the three Blk locals sized/ordered to match the 0xC8 frame (declare sp88 first or drop dst in favour of direct copy) and recheck the sp48/sp88 offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688367.6369479,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "Still 290 (frame-only mismatch). Declaring the locals sp88, sp48, dst in reverse order gives the same 290: frame 0xD8, sp48 at 0x58, sp88 at 0x98, dst at 0x18, ra at 0x14, outgoing args at 0. The ROM frame is 0xC8 with dst at 0..0x40, ra at 0x44, sp48 at 0x48, sp88 at 0x88, and the a0-a3 reload from 0..0xC, so the 16-byte outgoing area appears to be absent and the struct copy lands at the bottom. Untested next step: try a single 0x40-byte dst local with sp48 and sp88 declared as s32 arrays of 16, or move the copy to a plain 4-word loop with dst declared before arg copies; or try_local_repairs spill_normalization/stack_padding.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697622.733661,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "Still 290, frame-only mismatch (frame 0xD8 vs target 0xC8). Target layout: no separate 16-byte outgoing-arg area; the 0x40-byte copy goes to 0..0x40 (sp=0), then a0..a3 are reloaded from 0..0xC for func_802208B4; ra at 0x44, sp48 at 0x48, sp88 at 0x88. Tried this session: local orderings (sp88/sp48/dst in 3 orders), direct sp48.f[] args without dst copy (worse, 1447 or similar), dummy stores after call, (void)arg0 \u2014 all 290 or worse. try_local_repairs stack_padding/spill_normalization: no applicable trials. Next step: the target's struct copy occupying the outgoing area suggests the callee's arg passing differs (e.g. func_802208B4 prototype with a struct/fewer args, or the copy being a by-value struct arg of a local-copy shape); try a prototype change for func_802208B4 and check get_callers for its real signature.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766152.21807,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "Still 290, frame-only mismatch. Target frame 0xC8: struct copy dst at sp+0..0x40 (loop copy from sp+0x48 to sp+0), ra at 0x44, sp48 at 0x48, sp88 at 0x88; a0-a3 reloaded from 0..0xC for func_802208B4 (no separate 16-byte outgoing area visible). Ours: frame 0xD8, ra 0x14, locals at 0x18/0x58/0x98. try_local_repairs (stack_padding, spill_normalization) had no untried applicable repairs. Previous attempts (declaration orders, direct sp48.f args) didn't help. Next step: find a C shape where IDO places the 0x40 struct at the bottom of the frame (maybe the struct is declared so that it is the callee-arg area, or the copy is a 16-word s32 array rather than a struct), keeping the copy loop as in the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796779958.856467,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (context budget nearly used). Saved best 290 (rev 481ba45ad998f55adebe) stands; mismatch is frame-only (ours 0xD8, target 0xC8). Next step: try a struct-copy into a single Blk local whose address is passed to func_802208B4 via a0-a3 reloads, with no separate 16-byte outgoing area; check that the 0x40-byte copy goes to sp+0 as in the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805308.3422809,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "Still 290 (92%), frame-only difference. Declaration order sp88, sp48, dst (dst last) gives the same relative layout as the target: dst lowest (0x18 in ours), sp48 mid, sp88 top, so IDO's rule here is last-declared = lowest. Remaining gap: target frame 0xC8 with dst at sp+0, ra at 0x44, no visible 0x10 outgoing-arg area; ours 0xD8 with ra at 0x14 and locals from 0x18. Tried: decl orders (dst,sp48,sp88), (dst,sp88,sp48), (sp88,sp48,dst): 290 each; stack_padding and spill_normalization: no applicable repairs. Next step: find a C shape where the outgoing 16-byte area is not reserved (e.g., the 4 args come from a struct local that IDO places at sp+0), or test whether func_802208B4 takes fewer args in its real prototype.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806342.728703,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 290 (rev 481ba45ad998f55adebe) stands; mismatch is frame-only (ours 0xD8, target 0xC8). Next step: try a single struct-copy Blk local passed by address, with no separate outgoing area, and check the 0x40-byte layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828275.832868,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 290 (rev 481ba45ad998f55adebe) stands; mismatch is frame-only (ours 0xD8, target 0xC8). Next step: try a single Blk local passed by address with no separate outgoing area, and check the 0x40-byte layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835050.257618,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "Still score 290, frame-only. Target layout: dst at sp+0x00 (0x40 bytes, the copy target loaded as a0..a3 from 0..0xC), ra at 0x44, sp48 at 0x48, sp88 at 0x88, frame 0xC8 (no 0x10 outgoing area). Ours: sp88 at 0x18, sp48 0x58, dst 0x98, ra 0x14, frame 0xD8. Tried without gain: reordering the three Blk declarations (all 3 orders score 290), an extra s32 pad local (compile error on pad[0]; scalar pad gives 290). try_local_repairs families stack_padding and spill_normalization have no untried applicable repairs. Next step: find a shape where IDO puts the 0x40-byte struct at sp+0 with no outgoing area, e.g. dst as the only struct copied via a pointer, or the copy done through a function-typed call with the struct as the 4-word argument block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839555.4980018,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "Stalled at saved best 290 (rev 27cceeac11685a922dae, 92.3%). Re-checked this session: declaring Blk sp88, sp48, dst in that order gives the same 290 with frame 0xD8 vs target 0xC8. Target layout: dst at 0x00..0x3F, ra at 0x44, sp48 at 0x48, sp88 at 0x88; ours puts sp88 at 0x18, sp48 at 0x58, dst at 0x98, ra at 0x14. Target's dst copy is a 16-word copy loop through t6/t9 (lw/sw with +0xc steps), so dst is copied from sp48, not used as a call argument block. Next step: try a copy written as explicit s32 dst[16] loop or memcpy-like loop over 4-word chunks, so the frame has no extra 0x10 outgoing area; order of struct declarations alone has no effect.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796993375.0623538,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (no compile; stopping for capacity). Saved best 290 stands (frame 0xD8 vs target 0xC8; target has dst at sp+0x00, ra at 0x44, sp48 at 0x48, sp88 at 0x88). Next step: try a 16-word copy loop shape for dst = sp48 (lw/sw with +0xc steps) or a memcpy-like struct copy, so the frame shrinks by 0x10.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796994786.659956,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopping on context budget. Saved best 290 (rev 27cceeac11685a922dae) stands. Next step: the handoff's 16-word copy loop shape for dst, so the frame shrinks from 0xD8 to 0xC8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796998257.247736,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session stopping on context budget. Saved best 290 (rev 27cceeac11685a922dae) stands; frame is 0xD8 vs target 0xC8. Next step: a 16-word copy loop or memcpy-like struct copy for dst = sp48 so the frame shrinks by 0x10.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797001061.619953,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 290 (saved best rev 27cceeac11685a922dae; current revision 4093003b shows the same score). Frame 0xD8 vs target 0xC8; target copies sp48 -> dst at sp+0 with an unrolled-by-3 lw/sw loop (16 words), then loads the four args from 0..0xC(sp). Tried this session: declaration reorder of dst/sp48/sp88 (290 for two orders, no change), passing sp48.f[] directly and dropping dst (1447, worse), extra dummy `arg0 = arg0;` (290). Next step: the frame needs 0x10 bytes less; try a `Blk dst` copy from `sp48` made through a helper-free struct copy after func_802291F8 with dst declared as `s32 dst[4]`-sized local only for the 4 args, or a 4-word struct for dst since only f[0..3] are read, which may shrink the frame by 0xC0?-no: test whether IDO allocates 16 words for Blk dst regardless.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797029158.789649,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached); no compile on this claim. Saved best 290 (rev 27cceeac11685a922dae) stands; frame is 0xD8 vs target 0xC8. Next step: make the sp48 -> dst copy a 16-word copy loop or memcpy-like struct copy so the frame shrinks by 0x10.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034927.509857,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "Saved best 290 (rev 4093003b3210ea03edf3 / 0fd5a848dc437f0ea032 same source): only stack-layout differs. Target frame 0xC8: ra at 0x44, copy target at sp+0 (16 words, 0x40 bytes, unrolled loop), sp48 at 0x48, sp88 at 0x88; the four args for func_802208B4 are reloaded from 0(sp)..0xC(sp), i.e. the copy destination is the bottom 0x40 bytes. Ours: frame 0xD8, ra at 0x14, dst at 0x18, sp48 0x58, sp88 0x98 (extra 0x10 at bottom). Tried this session: declaration-order permutations of dst/sp48/sp88 (all 290, no change). Next step: test a layout where the outgoing arg area is not separate, e.g. make the copy destination a Blk declared alone and pass dst.f[] from a second struct, or try try_local_repairs families spill_normalization / stack_padding; the target's copy is an unrolled-by-3 lw/sw loop (IDO struct copy of 64 bytes).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036094.7972941,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Saved best 290 (rev 4093003b3210ea03edf3) stands; only stack layout differs: target frame 0xC8 with ra at 0x44 and the 16-word copy destination at sp+0; ours is 0xD8. Next step: make the sp48 -> dst copy a 16-word loop or a memcpy-like struct copy so the frame shrinks by 0x10.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075278.6707578,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "Not matched; saved best 290 (rev 4093003b3210ea03edf3) stands. Tried this session: replacing the struct copy `dst = sp48;` with a 16-word s32 loop copy -> 1677 (much worse: frame 0xF0, extra lw/sw loop, args reloaded from 0xb0). Keep the struct-assign form. Remaining diff is stack layout (target frame 0xC8, ra at 0x44, copy destination at sp+0). Next step: from saved 290, try declaring sp48/sp88 before dst, or an unrolled 16-word copy via a struct assignment with dst declared last.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082960.5685189,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 290 (rev 4093003b3210ea03edf3) stands. This session: reordered declarations (3 orders) -> still 290; try_local_repairs spill_normalization/stack_padding -> no applicable repairs; extra temp copy via tmp -> 1740; 'sp48 = dst' back-copy -> 1840. Remaining diff is pure stack layout: target frame 0xC8 with ra at 0x44 (dst copy at sp+0, sp48 at 0x48, sp88 at 0x88, so locals sit below ra); ours frame 0xD8 with ra at 0x14 (locals above ra). Next step: find a declaration that makes IDO place the 16-word locals below the saved ra, e.g. make the first local the one passed as a0-a3 source with a 4-byte scalar declared before the arrays, or check whether dst is really a 16-word array of s32 with the copy done via a struct cast.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083955.158436,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "Not matched (best 290, 92%). Target frame 0xC8 with dst at sp+0, ra at 0x44, sp48 at 0x48, sp88 at 0x88; every local layout tried gives 0xD8 with dst at 0x18. Next step: try a 0x10 s32 pad before dst or the by-value struct form from proposal #51539607589.",
+  "by": "claude-haiku-61",
+  "created_at": 1797189197.896653,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "Not matched. Compiled saved C (rev 0fd5a848dc437f0ea032) once: score 290. Frame 0xd8 vs target 0xc8, $ra at 0x14 vs 0x44, and the sp88/sp48 locals sit at 0x18/0x58 instead of 0x88/0x48, so the local block is laid out with a different size or order. Note the dst temp copy also adds extra loads. Next step: make the three Blk locals total 0xc8-0x48 space with sp48 at the low address and sp88 above it (declare sp48 before sp88 and drop dst by reading sp48.f[] directly), then compile once to check the offsets.",
+  "by": "claude-haiku-60",
+  "created_at": 1797196285.872485,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "claude-haiku-61 (final): Saved best 290 remains best. Four frame layouts tried: three named Blk locals in three declaration orders (290 each, frame 0xd8, ra at 0x14); a Blk loc[3] array with pointers (290 at best, frame 0xe8, locals at 0x28..0xe8, ra still 0x14); direct sp48 pass without dst copy (1447, the copy loop is needed). Target: frame 0xc8, ra at 0x44, dst at sp+0 (args loaded from sp+0..0xc), sp48 at 0x48, sp88 at 0x88, so ra sits between dst and the other two locals. None of the C forms reproduced that ordering. Next step: a 0x10 s32 pad inside a struct wrapper or a struct that holds dst followed by ra-sized word, so the compiler places ra between the 0x40 dst and the 0x80 pair; or accept 290.",
+  "by": "claude-haiku-61",
+  "created_at": 1797340978.6077,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; read the target only. Target frame 0xC8: dst block at sp+0x00..0x3F (args loaded from sp+0..0xC at the end), ra at sp+0x44 (between dst and sp48, not at the top), sp48 at 0x48..0x87, sp88 at 0x88..0xC7. Calls: copy_matrix(gModelMatrix, arg0); func_802297A8(&sp88, gModelMatrix, gViewMatrix); func_802291F8(&sp48, &sp88); then 16-word copy sp48 -> dst as a 4x (lw/sw x3 + loop) unrolled-by-loop copy (pointer t6 from sp+0x48 to t8=+0x84, dst pointer t9 from sp+0), then func_802208B4 with the four dst words in a0..a3. Saved 290 (frame 0xd8, ra at 0x14) does not reproduce the 0xC8 frame or the ra at 0x44. Next step: test whether a 4-word-aligned pad local (e.g. s32 pad[2] declared between dst and sp48) moves ra to 0x44, or whether ra placement depends on the declaration order of the three Blk locals.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368598.620988,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted in this session to free the claim; no analysis recorded.",
+  "by": "claude-haiku-61",
+  "created_at": 1797376606.564693,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "Best 290 (92.3%, rev 6ad74e89bc2a55177723; equals saved 290). Body matches; only the frame differs: target 0xC8 frame with dst at sp+0, sp48 at 0x48, sp88 at 0x88, ra at 0x44; ours 0xD8 with ra at 0x14 and 0x18 bytes below the struct block. Tried: declaration orders (dst,sp48,sp88 -> sp88 low; sp88,sp48,dst -> dst low but 0xD8 frame); dst in an inner block with sp48/sp88 at function scope (290, no change). Next step: the extra 0x10 comes from something besides the three Blk locals (outgoing arg area or a temp); try making the call args come straight from sp48 via a (s32*) view and see whether the 0x18 gap under dst disappears, or check whether copy_matrix takes a different pointer type that changes the frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797415118.848692,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
+ },
+ {
+  "function": "func_80221B2C",
+  "text": "Stuck at 290 (92.3%). Only the frame differs. Target: frame 0xC8, dst at sp+0 (the 4 call args are loaded from dst at 0..0xC, so no separate outgoing-arg area), ra at 0x44, sp48 at 0x48, sp88 at 0x88. Ours always reserves 16 bytes below the locals (ra at 0x14, frame 0xD8 or 0xE0 with an extra s32 pad). Tried: declaration orders of dst/sp48/sp88, dst in an inner block, an extra unused s32 pad (frame 0xE0, worse). try_local_repairs families spill_normalization and stack_padding had no applicable repairs. Next step: the target looks like the struct copy is to the call's own argument area; try a helper that takes Blk by value, or check whether the target's 8-byte gap at 0x40..0x48 is the ra slot inside a smaller frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797418181.354037,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80a1d1bf635f797f5736192b175d8a61fab446ea041921cd4172e96c3f2af419"
  }
 ]
