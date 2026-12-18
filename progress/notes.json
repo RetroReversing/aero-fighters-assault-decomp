@@ -8197,15 +8197,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
  },
  {
-  "function": "func_802E988C",
-  "text": "Best C: revision d696820f58e8f60cb37a (score 2520). Uses `f32 one = 1.0f` local (IDO then loads 1.0 via lui 0x3f80 at the 7A store) plus f32 temp/sv/sv2 locals, and `*(s16*)(arg0+X)=(s16)(expr)` stores. Remaining diff: register allocation of the float chain (target f18/f4/f6 vs ours f2/f10/f16), and the lui 0x3f00 / 0x3f80 constants ordering in the arg3==2 and ==5 branches; target's ==5 branch loads 0.5f's lui before the 7E store. The D_8034409C/D_80344098 lwc1 operand ordering also differs. Tried: sv/sv2 temps (improved 4605->2520); try_local_repairs variant 1 (shared temp __repair_one_temp used uninitialised in the ==5 branch, scored 2244) is semantically wrong, do not take it. Next step: restructure the ==5 branch so 255.0f multiplies use a literal 255.0f per store (the target shows one lui 0x437f for the 255 and separate 0x3f80 for one), and try the sv/sv2 pattern in the ==5 branch too. Also the prologue frame is 0x28 vs target 0x20: arg2 spill goes in the frame only if declared unused beyond the copy_matrix call; check if `arg2` should be `void *`.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796646189.053188,
-  "score_before": 6475,
-  "score_after": 2244,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
- },
- {
   "function": "func_802FD264",
   "text": "Best now 2033 (c1a916b29a38436b3826: sp4C/sp48/sp44 declared in order 44,48,4C after sp38 decl). Still stack-frame mismatch: target frame 0x50 (sp38 spill at 0x38, locals sp44/48/4C at 0x44/48/4C, arg1 saved at 0x54); every candidate gets 0x58 with everything offset +8 (spill at 0x30). Tried: removing sp38 and inline &arg0+0x44 (frame 0x58/0x60, no gain), stack_padding/spill_normalization repairs (no untried), local reorders, an unused s32 pad (no change). Next step: find a source shape that leaves an extra 8 bytes out of the lower frame (e.g. a dead/unused 4-byte local, or reading arg0+0x44 as an f32 local rather than a pointer temp) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -16563,14 +16554,6 @@
   "score_after": 785
  },
  {
-  "function": "func_802E988C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: releasing for session budget. Best known is rev d696820f58e8f60cb37a (score 2520 historically; the rev 8f6dfdd7 draft here is the lower-scoring variant). Remaining: register allocation of the float chain (target f18/f4/f6 vs ours f2/f10/f16) and lui 0x3f00 / 0x3f80 constant ordering in the arg3==2 and ==5 branches. Next step: on d696820f58e8f60cb37a, use try_local_repairs for the float temporaries' declaration order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692298.077618,
-  "score_before": 1485,
-  "score_after": 1485
- },
- {
   "function": "func_802FD264",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: releasing for session budget. Best known is rev c1a916b29a38436b3826 (score 2033): sp4C/sp48/sp44 declared in order 44,48,4C after sp38. Remaining: frame 0x58 instead of target 0x50, with everything offset +8 (spill at 0x30 vs 0x38). Removing sp38 and inlining &arg0+0x44 gave frame 0x58/0x60 with no gain. Next step: try a single s32 pad local (or drop the unused 'limit'/'unset_f0' temporaries) to bring the frame to 0x50, then check the arg1 save at 0x54.",
   "by": "api-claude-haiku-5-5-20",
@@ -19914,15 +19897,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
  },
  {
-  "function": "func_802E988C",
-  "text": "Session check this claim: saved best rev 8f6dfdd7 (score 1485) retained; try_local_repairs on it (6 variants: same_line_store_reverse, float_literal_global, statement_slide, entry_parameter_clobber, unused_parameter_insert, signedness) gave no improvement. Removing the __repair_one_temp scaffolding (rev ef9791a4, score 1580) made it worse. Remaining diff is float register allocation: target uses $f0 as the 255.0 scale and $f4/$f6/$f10/$f16/$f18 for the chain; ours uses $f2 and different reuse. Next step: try ordering the D_8034409C*255 and one*255 products (sv vs sv2) and the 0.5f store relative to the trunc in the arg3==2 branch, starting from rev 8f6dfdd7.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768631.949439,
-  "score_before": 2169,
-  "score_after": 1485,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
- },
- {
   "function": "func_802FD264",
   "text": "Current best this session: rev 08e1d962ace3a8c3907f (score 1637). Fixes found: arg1 must be u8* (void* gives 'Unacceptable operand' error); the 0xD8/vtable call needs temp_v1; the 0x716C check should read through `temp` (single load of D_8032AA74, not a second lw). Remaining: frame is 0x60 vs target 0x50 (target locals sp38@0x38, sp44@0x44, sp48@0x48, sp4C@0x4C, arg1 saved @0x54, ra@0x2C, s0@0x28); candidate puts everything +0x10-ish. Declaration order 38,44,48,4C improved 1640->1637 only. Removing `limit` local had no effect. try_local_repairs (stack_padding, spill_normalization) found nothing. Next step: find the extra 0x10 of frame (likely an unneeded local such as temp/unset_f0 or var_fv0 kept on stack) \u2014 try moving `void *temp` and `f32 var_fv0` out of the outer scope, or declaring temp inside the if block.",
   "by": "api-claude-haiku-5-5-20",
@@ -22756,15 +22730,6 @@
   "score_before": 785,
   "score_after": 785,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
- },
- {
-  "function": "func_802E988C",
-  "text": "Best 470 (rev 1ca60d2f9cdb8b60cba4, 95.4%): rewrote the old __repair scaffolding out (1485 -> 470). Clean C: one=1.0f local; arg3==1 block stores 7A=(s16)(one*255), 7C=(s16)(D_80344090*255), sv=D_80344094*255 then 8E=1, 90=0.5f, 7E=(s16)sv; arg3==2 uses D_80344098 for 7A, sv=D_8034409C*255 for 7C, temp=one*255 for 7E; arg3==5 uses temp=one*255 for 7A and 7E, D_803440A0 for 7C. Remaining diff: float register allocation only (target sv in f6, 0.5 literal in f10; ours sv in f2, 0.5 in f6) plus one 'move $a1,$zero' vs 'addiu $a1,$zero,0' on the final indirect call (last arg literal 0). Tried: reordering the sv/8E/90/7E statements (530-2065, worse); (s32)0 / 0+0 for the last arg (no change); a 'half' local for 0.5f (compile error, undefined name, not retried); try_local_repairs families (no gain). Next step: declare 'half = 0.5f' as a local and assign it before the arg3==1 block, or try 'f32 sv' declared after 'temp' in the arg3==2 branch only, to change the f2/f6 allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783453.8502998,
-  "score_before": 1485,
-  "score_after": 470,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
  },
  {
   "function": "func_802FD264",
@@ -35535,15 +35500,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
  },
  {
-  "function": "func_802E988C",
-  "text": "Best 470 (rev 1ca60d2f9cdb8b60cba4); one compile this session gave same 470 (rev 162ec4a1). Remaining diff is float register allocation across the three arg3 branches (target f10/f6/f16/f18 vs ours f6/f2/f10/f8) and one 'move $a1,$zero' vs 'addiu $a1,$zero,0' (opcode). Next step: try writing the 0.5f store and the (s16) sv conversions in a different statement order per branch, or express the zero argument as literal 0 vs cast, then judge with compile_variants.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830684.8741388,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
- },
- {
   "function": "func_802FD264",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). Current candidate is the raw m2c draft, which is far from matching. Prior best per handoff: rev 08e1d962ace3a8c3907f (score 1637) or 949366caa28e068be85a (1330). Next step: start from the saved best, not the draft; fix frame size (target 0x50, ours 0x60) by checking local declarations, then the vtable call at 0xD8 with temp_v1.",
   "by": "api-claude-haiku-5-5-20",
@@ -37250,14 +37206,6 @@
   "score_after": 785
  },
  {
-  "function": "func_802E988C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 470 (rev 1ca60d2f9cdb8b60cba4) is the starting point. Remaining diff is float register allocation across the three arg3 branches (target f10/f6/f16/f18 vs ours f6/f2/f10/f8) and one 'move $a1,$zero' vs 'addiu $a1,$zero,0'. Next step: vary the statement order of the 0.5f store and the (s16) sv conversions per branch, using score_permutations on that revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836712.928024,
-  "score_before": 470,
-  "score_after": 470
- },
- {
   "function": "func_802FD264",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The current candidate is the raw m2c draft, which is far from matching; start from the saved best (rev 949366caa28e068be85a, score 1330), not the draft. Key facts from the earlier handoff: D_8032AA74 is a void* global read once into a local; arg1 must be u8*; the vtable call is ((void(*)(void*,void*))(*(s32*)(v0+0x14)))(v1+(s16)*(v0+0x10), sp38) with v1=*(arg1+0xC), v0=*(v1+0xD8). Next step: fix frame size (target 0x50, ours 0x60) by checking local declarations in the saved best.",
   "by": "api-claude-haiku-5-5-20",
@@ -38777,14 +38725,6 @@
   "created_at": 1796840720.04387,
   "score_before": 785,
   "score_after": 785
- },
- {
-  "function": "func_802E988C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort budget nearly used). Inherits saved best 470 (rev 1ca60d2f9cdb8b60cba4). Remaining diff: float register allocation across the three arg3 branches (target f10/f6/f16/f18 vs ours f6/f2/f10/f8) and 'move $a1,$zero' vs 'addiu $a1,$zero,0'. Next step: vary the statement order of the 0.5f store and the (s16) sv conversions per branch, or express the zero argument differently.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840723.4495811,
-  "score_before": 470,
-  "score_after": 470
  },
  {
   "function": "func_802FD264",
@@ -65637,14 +65577,6 @@
   "score_after": 785
  },
  {
-  "function": "func_802E988C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Target uses signed trunc.w.s/mfc1 for the (s16) casts, so the 'unsigned conversions' objective is probably a misread. Remaining known diff from history: float register allocation across the three arg3 branches (target f10/f6/f16/f18 vs ours f6/f2/f10/f8) and 'move $a1,$zero' vs 'addiu $a1,$zero,0'. Next step: compile the saved best (rev 1ca60d2f9cdb8b60cba4) once and try reordering the 0.5f store relative to the s16 stores within each branch, using score_permutations.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076362.6112692,
-  "score_before": 470,
-  "score_after": 470
- },
- {
   "function": "func_802FD264",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Start from saved best rev 949366caa28e068be85a (score 1330), not the m2c draft at 0a86e845ae99b52bcd1f. Next step: compile the saved best once, then fix the frame layout and the D_8032AA74 global read before register work.",
   "by": "api-claude-haiku-5-5-20",
@@ -69664,14 +69596,6 @@
   "score_after": 785
  },
  {
-  "function": "func_802E988C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget). Saved best 470 at rev 1ca60d2f9cdb8b60cba4. Remaining: float register allocation across the three arg3 branches (target f10/f6/f16/f18 vs ours f6/f2/f10/f8) and 'move $a1,$zero' vs 'addiu $a1,$zero,0'. Next step: reorder the 0.5f store and the (s16) float conversions per branch so the first temp in each branch is the one loaded from D_803440xx, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085822.416991,
-  "score_before": 470,
-  "score_after": 470
- },
- {
   "function": "func_802CA0CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget). Saved best 825 at rev 98e3b6aadcbf32ce1442 stands. Remaining: target loads constant 6 once into $t0 and reuses it for sb 0x19 and addiu $t1,$t0,-1; candidate reloads it. Also the D_803270F0 7-word copy should be one lui/addiu then lw/sw pairs, but the candidate re-materializes the address. A full rewrite with a loop scored 3775 (worse). Next step: write the 7-word copy as seven explicit s32 copies from one local base pointer and check the 6 constant reuse.",
   "by": "api-claude-haiku-5-5-20",
@@ -70038,15 +69962,6 @@
   "score_before": 785,
   "score_after": 785,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23dbfe111236b8a6f8d2be89cf59981d695460cd5f31eccf2cb22d62aa79748a"
- },
- {
-  "function": "func_802E988C",
-  "text": "Saved best 470 (rev 1ca60d2f9cdb8b60cba4, 95.4%). Only real non-register diff: target emits `addiu $a1,$zero,0` for the 0 argument of the function-pointer call (ours `move $a1,$zero`); casts (s32)0, 0x0 and (void*)0 gave 470 or compile error (void* constant invalid). Remaining is float register allocation: target sv/0.5f/trunc temps f6/f10/f8 vs ours f2/f6/f8. Tried: 0.65f literal change (1800), arg0 copy (1721), inline temp (1115), unused f32 parameter (470 unchanged), statement slide of 0x8E store (470 unchanged). Next step: try moving the `*(s16*)(arg0+0x8E)=1` store to after the 0x90 float store in all three branches, or declare `sv` after `temp` in the declaration block, to shift the float allocation; the addiu-vs-move argument needs a different expression for the constant 0 (e.g., a `s32 zero = 0;` local passed directly).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086861.929476,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
  },
  {
   "function": "func_802FD264",
@@ -104692,5 +104607,162 @@
   "created_at": 1797417837.363479,
   "score_before": 270,
   "score_after": 270
+ },
+ {
+  "function": "func_802E988C",
+  "text": "Best C: revision d696820f58e8f60cb37a (score 2520). Uses `f32 one = 1.0f` local (IDO then loads 1.0 via lui 0x3f80 at the 7A store) plus f32 temp/sv/sv2 locals, and `*(s16*)(arg0+X)=(s16)(expr)` stores. Remaining diff: register allocation of the float chain (target f18/f4/f6 vs ours f2/f10/f16), and the lui 0x3f00 / 0x3f80 constants ordering in the arg3==2 and ==5 branches; target's ==5 branch loads 0.5f's lui before the 7E store. The D_8034409C/D_80344098 lwc1 operand ordering also differs. Tried: sv/sv2 temps (improved 4605->2520); try_local_repairs variant 1 (shared temp __repair_one_temp used uninitialised in the ==5 branch, scored 2244) is semantically wrong, do not take it. Next step: restructure the ==5 branch so 255.0f multiplies use a literal 255.0f per store (the target shows one lui 0x437f for the 255 and separate 0x3f80 for one), and try the sv/sv2 pattern in the ==5 branch too. Also the prologue frame is 0x28 vs target 0x20: arg2 spill goes in the frame only if declared unused beyond the copy_matrix call; check if `arg2` should be `void *`.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796646189.053188,
+  "score_before": 6475,
+  "score_after": 2244,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
+ },
+ {
+  "function": "func_802E988C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: releasing for session budget. Best known is rev d696820f58e8f60cb37a (score 2520 historically; the rev 8f6dfdd7 draft here is the lower-scoring variant). Remaining: register allocation of the float chain (target f18/f4/f6 vs ours f2/f10/f16) and lui 0x3f00 / 0x3f80 constant ordering in the arg3==2 and ==5 branches. Next step: on d696820f58e8f60cb37a, use try_local_repairs for the float temporaries' declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692298.077618,
+  "score_before": 1485,
+  "score_after": 1485
+ },
+ {
+  "function": "func_802E988C",
+  "text": "Session check this claim: saved best rev 8f6dfdd7 (score 1485) retained; try_local_repairs on it (6 variants: same_line_store_reverse, float_literal_global, statement_slide, entry_parameter_clobber, unused_parameter_insert, signedness) gave no improvement. Removing the __repair_one_temp scaffolding (rev ef9791a4, score 1580) made it worse. Remaining diff is float register allocation: target uses $f0 as the 255.0 scale and $f4/$f6/$f10/$f16/$f18 for the chain; ours uses $f2 and different reuse. Next step: try ordering the D_8034409C*255 and one*255 products (sv vs sv2) and the 0.5f store relative to the trunc in the arg3==2 branch, starting from rev 8f6dfdd7.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768631.949439,
+  "score_before": 2169,
+  "score_after": 1485,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
+ },
+ {
+  "function": "func_802E988C",
+  "text": "Best 470 (rev 1ca60d2f9cdb8b60cba4, 95.4%): rewrote the old __repair scaffolding out (1485 -> 470). Clean C: one=1.0f local; arg3==1 block stores 7A=(s16)(one*255), 7C=(s16)(D_80344090*255), sv=D_80344094*255 then 8E=1, 90=0.5f, 7E=(s16)sv; arg3==2 uses D_80344098 for 7A, sv=D_8034409C*255 for 7C, temp=one*255 for 7E; arg3==5 uses temp=one*255 for 7A and 7E, D_803440A0 for 7C. Remaining diff: float register allocation only (target sv in f6, 0.5 literal in f10; ours sv in f2, 0.5 in f6) plus one 'move $a1,$zero' vs 'addiu $a1,$zero,0' on the final indirect call (last arg literal 0). Tried: reordering the sv/8E/90/7E statements (530-2065, worse); (s32)0 / 0+0 for the last arg (no change); a 'half' local for 0.5f (compile error, undefined name, not retried); try_local_repairs families (no gain). Next step: declare 'half = 0.5f' as a local and assign it before the arg3==1 block, or try 'f32 sv' declared after 'temp' in the arg3==2 branch only, to change the f2/f6 allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783453.8502998,
+  "score_before": 1485,
+  "score_after": 470,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
+ },
+ {
+  "function": "func_802E988C",
+  "text": "Best 470 (rev 1ca60d2f9cdb8b60cba4); one compile this session gave same 470 (rev 162ec4a1). Remaining diff is float register allocation across the three arg3 branches (target f10/f6/f16/f18 vs ours f6/f2/f10/f8) and one 'move $a1,$zero' vs 'addiu $a1,$zero,0' (opcode). Next step: try writing the 0.5f store and the (s16) sv conversions in a different statement order per branch, or express the zero argument as literal 0 vs cast, then judge with compile_variants.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830684.8741388,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
+ },
+ {
+  "function": "func_802E988C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 470 (rev 1ca60d2f9cdb8b60cba4) is the starting point. Remaining diff is float register allocation across the three arg3 branches (target f10/f6/f16/f18 vs ours f6/f2/f10/f8) and one 'move $a1,$zero' vs 'addiu $a1,$zero,0'. Next step: vary the statement order of the 0.5f store and the (s16) sv conversions per branch, using score_permutations on that revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836712.928024,
+  "score_before": 470,
+  "score_after": 470
+ },
+ {
+  "function": "func_802E988C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort budget nearly used). Inherits saved best 470 (rev 1ca60d2f9cdb8b60cba4). Remaining diff: float register allocation across the three arg3 branches (target f10/f6/f16/f18 vs ours f6/f2/f10/f8) and 'move $a1,$zero' vs 'addiu $a1,$zero,0'. Next step: vary the statement order of the 0.5f store and the (s16) sv conversions per branch, or express the zero argument differently.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840723.4495811,
+  "score_before": 470,
+  "score_after": 470
+ },
+ {
+  "function": "func_802E988C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Target uses signed trunc.w.s/mfc1 for the (s16) casts, so the 'unsigned conversions' objective is probably a misread. Remaining known diff from history: float register allocation across the three arg3 branches (target f10/f6/f16/f18 vs ours f6/f2/f10/f8) and 'move $a1,$zero' vs 'addiu $a1,$zero,0'. Next step: compile the saved best (rev 1ca60d2f9cdb8b60cba4) once and try reordering the 0.5f store relative to the s16 stores within each branch, using score_permutations.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076362.6112692,
+  "score_before": 470,
+  "score_after": 470
+ },
+ {
+  "function": "func_802E988C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget). Saved best 470 at rev 1ca60d2f9cdb8b60cba4. Remaining: float register allocation across the three arg3 branches (target f10/f6/f16/f18 vs ours f6/f2/f10/f8) and 'move $a1,$zero' vs 'addiu $a1,$zero,0'. Next step: reorder the 0.5f store and the (s16) float conversions per branch so the first temp in each branch is the one loaded from D_803440xx, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085822.416991,
+  "score_before": 470,
+  "score_after": 470
+ },
+ {
+  "function": "func_802E988C",
+  "text": "Saved best 470 (rev 1ca60d2f9cdb8b60cba4, 95.4%). Only real non-register diff: target emits `addiu $a1,$zero,0` for the 0 argument of the function-pointer call (ours `move $a1,$zero`); casts (s32)0, 0x0 and (void*)0 gave 470 or compile error (void* constant invalid). Remaining is float register allocation: target sv/0.5f/trunc temps f6/f10/f8 vs ours f2/f6/f8. Tried: 0.65f literal change (1800), arg0 copy (1721), inline temp (1115), unused f32 parameter (470 unchanged), statement slide of 0x8E store (470 unchanged). Next step: try moving the `*(s16*)(arg0+0x8E)=1` store to after the 0x90 float store in all three branches, or declare `sv` after `temp` in the declaration block, to shift the float allocation; the addiu-vs-move argument needs a different expression for the constant 0 (e.g., a `s32 zero = 0;` local passed directly).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086861.929476,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
+ },
+ {
+  "function": "func_802E988C",
+  "text": "Releasing now, before 6 compiles: the session's low effort budget is spent, and the remaining diff is float register allocation across three branches, which the earlier 24 local repairs and 14 patches did not move off 470. Saved best 470 (rev 1ca60d2f9cdb8b60cba4) stands. Differences: target `addiu $a1,$zero,0` vs ours `move $a1,$zero` for the 0 argument of the function-pointer call; float temps f6/f10/f8 (target) vs f2/f6/f8 (ours). The statement reorder in the arg3==1 branch scored 1640 and was reverted. Next step: change only the expression order inside the arg3==2 branch, leave arg3==1 alone.",
+  "by": "claude-haiku-60",
+  "created_at": 1797193811.776066,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
+ },
+ {
+  "function": "func_802E988C",
+  "text": "Re-verified rev 162ec4a1d6fa78978a4a: still 470 (95.4%), no change from the candidate C in the prior handoff. Remaining diffs: target `addiu $a1,$zero,0` vs ours `move $a1,$zero` for the 0 arg of the function-pointer call, and float temp registers (target f10/f6 for 0.5f/sv, ours f6/f2). Earlier 24 local repairs and 14 patches did not move it. Next step: test whether the 0 arg needs a non-constant-folded zero (e.g. a dedicated s32 zero local assigned before the call) with the float temps reordered accordingly; otherwise treat as a register-allocation dead end.",
+  "by": "claude-haiku-61",
+  "created_at": 1797199837.191747,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
+ },
+ {
+  "function": "func_802E988C",
+  "text": "Unmatched this session. Saved best stays 470 (rev 1ca60d2f9cdb8b60cba4; restore with get_candidate(base=\"saved_best\")). Tried: (a) `(s32)0` cast on the function-pointer call's 0 arg -> still 470, target's `addiu $a1,$zero,0` still shows as `move $a1,$zero`, so the cast is not the lever; (b) moving `sv = D_80344094*255.0f` after the `0x8E`/`0x90` stores -> 1135 (worse). Target order: the 0.5f store (lui 0x3f00, mtc1 f10, swc1 0x90) comes after the sv trunc/sh 0x7E, and the sh 0x8E is placed after the mul. Remaining diffs are float temp allocation (target uses f6 for sv, f10 for 0.5f, f16/f18 for the D_80344098 chain). Next step: try reordering the three arms' stores so the 0.5f store follows the sh 0x7E in arm 1 only, and check the 0x8E sh position before any register tuning.",
+  "by": "claude-haiku-61",
+  "created_at": 1797350190.760734,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
+ },
+ {
+  "function": "func_802E988C",
+  "text": "Still 470 (95.4%) after `(s16)0` on the 0 arg (candidate rev cc63b8e4327f69597e65; the addiu-vs-move row did not change with the cast alone). Remaining diffs are float temp registers: target loads the 0.5f constant (lui 0x3f00 -> mtc1 into $f10) before the mul.s for sv, and reuses $f6/$f8/$f16/$f18 in a different order. Next step: declare `f32 half = 0.5f;` at function top and store it to 0x90 in each arm, so the constant's register lifetime changes.",
+  "by": "claude-haiku-61",
+  "created_at": 1797378900.194175,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
+ },
+ {
+  "function": "func_802E988C",
+  "text": "claude-haiku-61 (session 2): not matched; new best 270 (97.3%), rev 670731b3d2433b866eb7, from the saved C with the `sv = D_80344094*255.0f` assignment kept in the first branch (saved previously 470). Remaining diff is float register allocation only, across the three branches: target mtc1 0.5f into $f10 and mul.s into $f6 in branch 1; target lwc1 D_80344098 into $f16 and D_8034409C into $f6 in branch 2. Local repairs (6 families: call_one_shot_scope, float_literal_global, assignment_at_use, argument_home_slot, statement_slide, sibling_block_head_decls) all equal or worse (270 to 1600). Next step: a float temporary reorder within branch 2 only (compute `temp = one*255.0f` before `sv = D_8034409C*255.0f`), leaving branches 1 and 3 untouched.",
+  "by": "claude-haiku-61",
+  "created_at": 1797397394.980152,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
+ },
+ {
+  "function": "func_802E988C",
+  "text": "Not matched. Best stays 270 (rev 670731b3d2433b866eb7, 97.3%). Also tried this session: a separate `f32 half = 0.5f` local stored in each branch (rev 04ee62110db0349f47f1): still 270, same float-register diff. Also tried in try_local_repairs: literal 0.35f*255 (1335), moving the `temp = one*255.0f` line (330). The remaining 34 rows are all float register allocation (branch 1: target puts 0.5f in $f10 and the mul.s product in $f6; ours uses $f6 and $f2), plus branch 2's loads of D_80344098 into $f16 and D_8034409C into $f6. Next step: try the branch-2 load order (load D_8034409C before D_80344098 via a temporary) or test a `float` typed sv/temp pair in a different declaration order with compiler_experiments.",
+  "by": "claude-haiku-61",
+  "created_at": 1797398366.2340312,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
+ },
+ {
+  "function": "func_802E988C",
+  "text": "claude-haiku-61 (session 3): not matched; best stays 270 (rev 670731b3d2433b866eb7). Tried: 0.5f store moved before `sv = D_80344094*255.0f` in branch 1 (935, discarded); per-branch float locals sv1/sv2 (270, same diff). try_local_repairs: 0.65f*255 literal (1350), temp moved (270). Remaining diff is float register allocation only: target does mtc1 0.5f into $f10 and mul.s D_80344094 into $f6 in branch 1; lwc1 D_80344098 into $f16 and D_8034409C into $f6 in branch 2. Next step: try hoisting `one*255.0f` and the 0.5f constant into a shared f32 local declared at function top, or test compiler_experiments on float temp scheduling.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399291.394082,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
+ },
+ {
+  "function": "func_802E988C",
+  "text": "claude-haiku-61 (session 3): not matched; saved best 270 kept. Tried: inlining D_80344094*255.0f into the 0x7E store (880); 0.5f stored before the sv line in branch 1 (935, the target loads 0.5f via lui/mtc1 before the 0x8E store, and the D_80344094 load is scheduled after it). Earlier: separate sv1/sv2 locals (270), 0.5f hoisting, local repairs (36 trials, best 270). The remaining diff is float register allocation and store order in branch 1.\nNext step: try the branch-1 statement order 0x7A, 0x7C, 0x8E, 0x90 (0.5f), then sv for 0x7E, with sv typed as a separate f32 in each branch.",
+  "by": "claude-haiku-61",
+  "created_at": 1797421056.622451,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
  }
 ]
