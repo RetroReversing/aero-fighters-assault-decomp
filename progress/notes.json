@@ -8724,14 +8724,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6da0292e47210c293312cc075ef2a5005fd6f6344e972925b44ff5819e915d62"
  },
  {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: stopping this session for context budget. The saved C is a machine draft with 'if (1) {}' filler and undefined symbols (D_80275F84, func_802000A0 as int, D_80349530 array). It looks like a BSS clear loop (three ranges cleared with do/while of 4-byte stores up to 0x800DA800, 0x803DA800, and a 0x80125800 range). Next step: read the target assembly, write the three zeroing loops cleanly from it, and declare func_802000A0 as a function (void f(void)) so &func_802000A0 is a pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796649391.5193422,
-  "score_before": 260,
-  "score_after": 260
- },
- {
   "function": "func_80203AA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: ending this session for context budget. The saved C is a machine draft (variadic-style arg walk over &arg0 with a loop_1 goto, 'if (1) { }' filler, undefined D_802526C0/D_802526F0/D_80256EA0/D_80257390). Next step: read the target assembly, confirm the 0x54-byte and 0x24-byte table strides, and rewrite as a plain loop over the record table with the filler removed.",
   "by": "api-claude-haiku-5-5-20",
@@ -17577,14 +17569,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6da0292e47210c293312cc075ef2a5005fd6f6344e972925b44ff5819e915d62"
  },
  {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session; releasing unchecked. The saved C is a machine draft with `if (1) {}` filler, undefined symbols (D_80275F84, func_802000A0 as int, D_80349530 array) and a 'repair_phase' variable; it is not a usable starting point. Looks like a BSS zeroing routine (three do/while 4-byte store loops over ranges ending at 0x800DA800, 0x803DA800 and 0x80125800). Next step: read the target assembly, write a fresh clean version with the three loops as plain pointer loops (s32 *p; for (p=start; p<end; p++) *p=0), and compare before adding filler.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694823.5134752,
-  "score_before": 260,
-  "score_after": 260
- },
- {
   "function": "func_80203AA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session; releasing unchecked. Saved C is a machine draft with a variadic-style walk over &arg0 (goto loop_1), `if (1) { }` filler and undefined D_802526C0/D_802526F0/D_80256EA0/D_80257390. Two table strides seen in it: 0x54 per entry (D_80257390, count at +0x50, max 0xA entries of 8 bytes) for ids below 5, and 0x24 per entry (D_80256EA0, count at +0x20, max 4) for ids 5..0x23; id 0x24 and above are skipped. Next step: confirm the strides in the target assembly, then rewrite as plain code with the two cases and no variadic walk (use arg0..arg3 as a small s32 array and copy two words per entry).",
   "by": "api-claude-haiku-5-5-20",
@@ -23676,14 +23660,6 @@
   "created_at": 1796786910.379881,
   "score_before": 595,
   "score_after": 595
- },
- {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Saved draft is a BSS-clear routine with 'if (1) {}' filler, undefined symbols (D_80275F84, func_802000A0 as int, D_80349530 array). Next step: write three plain 4-byte clear loops over the ranges ending at 0x800DA800, 0x803DA800, and 0x80125800, declaring the symbols with their real types, then compare the loop shapes with the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796786914.1682281,
-  "score_before": 260,
-  "score_after": 260
  },
  {
   "function": "func_80203AA8",
@@ -31125,15 +31101,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6da0292e47210c293312cc075ef2a5005fd6f6344e972925b44ff5819e915d62"
  },
  {
-  "function": "func_8022B088",
-  "text": "Not matched. My clean rewrite (one clear loop after a func_80204530 branch, score 7150) is a stub: the target has four separate 4-byte clear loops, with the ranges ending at 0x800DA800, 0x803DA800 and 0x80125800 (the last ends at &func_802000A0). The loops run in sequence and reload D_80275F84 between them. Saved best 260 is a messy draft with `if (1) {}` filler and undefined symbols. Next step: write all four loops as separate blocks, with D_80275F84 reloaded after each, and declare func_802000A0 as a char array or u32 address, not s32. Then tune the registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796813918.670742,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ca6e28423e9ddeb98a067d9aa949734134bd0b8a6ea9326f1d0b149a0e6b2b8"
- },
- {
   "function": "func_80203AA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget is nearly used. Saved best is rev 46772fe13503309d425c (score 1741, the clean loop) or the older 1387 draft; the 1387 draft is the better score. The C still has `if (1) { }` filler and undefined D_802526C0, D_802526F0, D_80256EA0 and D_80257390. The var-arg style walk over &arg0 needs a check against the assembly. Next step: declare the data symbols with real types, remove the filler, and compare the table-1 and table-2 branch structure with the target before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -38268,14 +38235,6 @@
   "score_after": 595
  },
  {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked to end this session with a clean handoff. Nothing compiled this claim. Saved best is rev ed16c4c20d2a2179f4b6 (score 260), a messy draft with `if (1) {}` filler and undefined symbols. Per the previous agent's analysis, the target is four 4-byte BSS-clear loops ending at 0x800DA800, 0x803DA800 and 0x80125800 (the last one ends at &func_802000A0), run in sequence, reloading D_80275F84 between them. Next step: write a plain version with three or four simple clear loops, declaring D_80275F84 as u32, D_80349530 as an array, and func_802000A0 as a function, then compile to see the diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796838341.851169,
-  "score_before": 260,
-  "score_after": 260
- },
- {
   "function": "func_80203AA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked to end this session. Nothing compiled this claim. Saved best is rev 4bd8b3edc32aef9321c6 (the handoff reports 1387 for the older draft, 1741 for the clean loop at rev 46772fe13503309d425c). Both still have undefined symbols (D_802526C0, D_802526F0, D_80256EA0, D_80257390) and `if (1) { }` filler. Next step: replace the filler with the real stores, declare the four data symbols as extern arrays or structs, and check that the variadic walk over &arg0 matches the target's loads before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -39824,14 +39783,6 @@
   "created_at": 1796842497.592787,
   "score_before": 595,
   "score_after": 595
- },
- {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: low effort budget nearly used, nothing compiled on this claim. Target is four 4-byte BSS clear loops (ends 0x800DA800, 0x803DA800, 0x80125800 = &func_802000A0), with D_80275F84 reloaded between them. Saved best 260 (rev ed16c4c20d2a2179f4b6) has `if (1) {}` filler and undefined externs. Next step: rewrite as four sequential `while` clear loops on a single u32 pointer, reloading D_80275F84 after each loop, and compile before judging.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796842502.0934558,
-  "score_before": 260,
-  "score_after": 260
  },
  {
   "function": "func_80203AA8",
@@ -44166,15 +44117,6 @@
   "score_before": 595,
   "score_after": 595,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6da0292e47210c293312cc075ef2a5005fd6f6344e972925b44ff5819e915d62"
- },
- {
-  "function": "func_8022B088",
-  "text": "Clean rewrite (rev bb17bc49153531540952, score 4975) reproduces the control flow of the four BSS clear loops (a1<0x800DA801 path, func_80204530 path, 0x80125801..func_802000A0 range with 0x80125800 fallback, D_80349530+1 / 0x803DA800 tail). Score is far worse than saved 260 because IDO emits lui+addiu of &D_80275F84 once and reuses the register (lw $a1,(a2)), where the target emits lui $a1 + lw %lo($a1) at each read, and it hoists a few sltu/moves differently. Tried: extern volatile u32 (no change), extern s32 and plain re-reads of the global at each use (5285, worse). Next step: find a source form where each read of D_80275F84 is a separate direct %lo load (e.g. read it inside each if condition, or through a helper macro); also the 0x80125800 fallback should be guarded by beqz on the address, not by a comparison.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854246.490345,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ca6e28423e9ddeb98a067d9aa949734134bd0b8a6ea9326f1d0b149a0e6b2b8"
  },
  {
   "function": "func_80203AA8",
@@ -55278,14 +55220,6 @@
   "score_after": 555
  },
  {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run on this claim. Saved best 260 (rev ed16c4c20d2a2179f4b6) has `if (1) {}` filler and undefined externs; the clean rewrite (rev bb17bc49153531540952, score 4975) is far worse because IDO reuses one lui/addiu for &D_80275F84 where the target emits lui $a1 plus lw %lo($a1). Next step: keep the four BSS clear loops, and write each reload of D_80275F84 as a fresh `*(u32 *)&gHeapResetMark` read so IDO emits a separate lui per loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009026.9189801,
-  "score_before": 260,
-  "score_after": 260
- },
- {
   "function": "func_80203AA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run on this claim. Saved best 1387 (rev 4bd8b3ed) still has `if (1) { }` filler and undefined externs D_802526C0, D_802526F0, D_80256EA0, D_80257390. The clean rewrite (rev d156b4d4fbd13d31cfae, score 2293) has the right structure: a var-arg walk over &arg2 with ap=(ap+3)&~3, id>=0x24 breaks, id<5 uses the stride-0x54 table with count at +0x50, else the stride-0x24 table with count at +0x20. Next step: remove the filler, declare the externs with real types, and judge the walk against the target before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -57744,14 +57678,6 @@
   "score_after": 555
  },
  {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Start from saved best rev ed16c4c20d2a2179f4b6 (score 260; has if(1){} filler and undefined externs), not the clean rewrite bb17bc49153531540952 (4975). The four BSS clear loops are the structure. Remaining issue: IDO reuses one lui/addiu for &D_80275F84 where the target emits lui $a1 plus lw %lo($a1). Untested next step: read gHeapResetMark through a separate expression at each use (not a hoisted pointer local) to force a separate lui per use.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797017017.21521,
-  "score_before": 260,
-  "score_after": 260
- },
- {
   "function": "func_80203AA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Start from saved best rev 4bd8b3ed (score 1387; has if(1){} filler and undefined externs), not the draft. Clean rewrite d156b4d4fbd13d31cfae (2293) has the right structure: var-arg walk over &arg2 with ap=(ap+3)&~3, id>=0x24 breaks, id<5 uses table gAudioEventCallbackLists (stride 0x54, count at +0x50, 8-byte records, error sEventCallbackOverflowFmt), else gAudioEventCallbackTable (stride 0x24, count at +0x20, error sUserEventCallbackOverflowFmt). Untested next step: remove the if(1){} filler and match the two record-copy orders, then register allocation.",
   "by": "api-claude-haiku-5-5-20",
@@ -58017,14 +57943,6 @@
   "created_at": 1797018412.500344,
   "score_before": 555,
   "score_after": 555
- },
- {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (capacity nearly used; no compile). Start from saved best rev ed16c4c20d2a2179f4b6 (score 260; has if(1){} filler and undefined externs), not the clean rewrite (4975). Four BSS clear loops are the structure. Remaining issue: IDO reuses one lui/addiu for &D_80275F84 where the target emits lui $a1 plus lw %lo($a1). Next step: declare the gHeapResetMark pointer local only in the first branch so the later uses reload the symbol directly, then compile_patch the clear loops.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797018421.9780989,
-  "score_before": 260,
-  "score_after": 260
  },
  {
   "function": "func_80203AA8",
@@ -59976,14 +59894,6 @@
   "created_at": 1797030268.9256551,
   "score_before": 555,
   "score_after": 555
- },
- {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Start from saved best rev ed16c4c20d2a2179f4b6 (score 260; has if(1){} filler and undefined externs), not the clean rewrite bb17bc491535 (4975). The four BSS clear loops are the structure. Remaining issue: IDO reuses one lui/addiu for &D_80275F84 where the target emits lui $a1 plus lw %lo($a...). Untested next step: use a separate u32 pointer for each clear loop bound so each address is materialised once per loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797030281.104806,
-  "score_before": 260,
-  "score_after": 260
  },
  {
   "function": "func_80203AA8",
@@ -62012,14 +61922,6 @@
   "score_after": 555
  },
  {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used; no compile). Start from saved best rev ed16c4c20d2a2179f4b6 (score 260; has if(1){} filler and undefined externs), not the clean rewrite bb17bc491535 (4975). The four BSS clear loops are the structure. Remaining issue: IDO reuses one lui/addiu for &D_80275F84 where the target emits lui $a1 plus lw %lo($a..) per use. Next step: declare the heap-mark address once per loop as its own pointer so each loop gets its own lui, and check the four loop bounds against the target's immediates first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035555.597729,
-  "score_before": 260,
-  "score_after": 260
- },
- {
   "function": "func_80203AA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (no compile; context budget nearly used). Start from saved best rev 4bd8b3ed (score 1387; has if(1){} filler and undefined externs), not the m2c draft above. Clean rewrite d156b4d4fbd1 (score 2293) has the right structure: var-arg walk over &arg2 with ap=(ap+3)&~3, id>=0x24 breaks, id<5 uses table gAudioEventCallbackLists (stride 0x54, count at +0x50), id>=5 uses gAudioEventCallbackTable (stride 0x24, count at +0x20). Next step: write the two appends as plain pointer stores with no fence block and compare the frame and register rows against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -62333,14 +62235,6 @@
   "created_at": 1797037047.754488,
   "score_before": 555,
   "score_after": 555
- },
- {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used, no compile in this session. Start from saved best rev ed16c4c20d2a2179f4b6 (score 260), not the clean rewrite bb17bc491535 (4975). Structure: four BSS clear loops. Next step: give the loop over &D_80275F84 its own pointer local so IDO emits the separate lui $a1 + addiu as the target does.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797037053.281106,
-  "score_before": 260,
-  "score_after": 260
  },
  {
   "function": "func_80203AA8",
@@ -66924,14 +66818,6 @@
   "score_after": 555
  },
  {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget kept low; no compile). Structure is four BSS-clear loops (sw $zero with addiu +4 and sltu/bnez), with a func_80204530 call and conditional ranges on gHeapResetMark and func_802000A0. The saved best (rev ed16c4c20d2a2179f4b6, score 260) is the better start, not the clean rewrite (4975). Next step: give the loop over &D_80275F84 its own pointer local so IDO emits the separate lui $a1 + addiu the target uses; check the first fill loop's branch layout with get_assembly(focus=\"page\") before editing.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077496.225048,
-  "score_before": 260,
-  "score_after": 260
- },
- {
   "function": "func_80203AA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (no compile; effort kept low). The saved best (rev 4bd8b3ed, score 1387) has `if (1) {}` filler and undefined externs; the clean rewrite d156b4d4fbd1 (score 2293) has the right structure. Structure: var-arg walk over &arg2 with ap=(ap+3)&~3; id 0x24 and above stop; id<5 uses gAudioEventCallbackLists (stride 0x54, count at +0x50, max 10); otherwise gAudioEventCallbackTable (stride 0x24, count at +0x20, max 4); overflow calls func_80231A24. Next step: start from d156b4d4fbd1, drop the if(1) filler, and check the fence/second-store ordering with get_assembly(focus=\"page\").",
   "by": "api-claude-haiku-5-5-20",
@@ -71441,14 +71327,6 @@
   "score_after": 555
  },
  {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget kept low; no compile). Per the previous handoff, start from the saved best rev ed16c4c20d2a2179f4b6 (score 260), not the clean rewrite in the current candidate (4975). Structure: four BSS-clear loops using sw $zero with addiu +4 and sltu/bnez. Next step: give the loop over &D_80275F84 its own pointer local so IDO emits the separate lui $a1 + addiu as the target does.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088180.163789,
-  "score_before": 260,
-  "score_after": 260
- },
- {
   "function": "func_80203AA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (no compile; effort kept low). Start from the clean rewrite d156b4d4fbd1 (score 2293), not the saved best 4bd8b3ed (1387), which carries `if (1) {}` filler and undefined externs. Structure: var-arg walk over &arg2 with ap=(ap+3)&~3; id 0x24 and above stop; id<5 uses gAudioEventCallbackLists (stride 0x54, count at +0x50). Next step: remove the `if (1) { }` filler, and write the 8-byte copies as two separate stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -71791,14 +71669,6 @@
   "created_at": 1797089082.545994,
   "score_before": 555,
   "score_after": 555
- },
- {
-  "function": "func_8022B088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, no compile). Start from the saved best ed16c4c20d2a2179f4b6 (historical 260), not the current clean rewrite (4975). Structure: four BSS-clear loops (sw $zero with addiu +4 and sltu/bnez) with a func_80204530 call and range conditions on gHeapResetMark and func_802000A0. Next step: write each loop as its own plain pointer loop starting from the exact base constant (0x800DA800 / 0x80125800 / 0x803DA800 ends) and compile the saved best first to confirm its score.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089087.7269812,
-  "score_before": 260,
-  "score_after": 260
  },
  {
   "function": "func_80203AA8",
@@ -104330,5 +104200,171 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: stopping this session for context budget. The saved C is a machine draft with 'if (1) {}' filler and undefined symbols (D_80275F84, func_802000A0 as int, D_80349530 array). It looks like a BSS clear loop (three ranges cleared with do/while of 4-byte stores up to 0x800DA800, 0x803DA800, and a 0x80125800 range). Next step: read the target assembly, write the three zeroing loops cleanly from it, and declare func_802000A0 as a function (void f(void)) so &func_802000A0 is a pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796649391.5193422,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session; releasing unchecked. The saved C is a machine draft with `if (1) {}` filler, undefined symbols (D_80275F84, func_802000A0 as int, D_80349530 array) and a 'repair_phase' variable; it is not a usable starting point. Looks like a BSS zeroing routine (three do/while 4-byte store loops over ranges ending at 0x800DA800, 0x803DA800 and 0x80125800). Next step: read the target assembly, write a fresh clean version with the three loops as plain pointer loops (s32 *p; for (p=start; p<end; p++) *p=0), and compare before adding filler.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694823.5134752,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Saved draft is a BSS-clear routine with 'if (1) {}' filler, undefined symbols (D_80275F84, func_802000A0 as int, D_80349530 array). Next step: write three plain 4-byte clear loops over the ranges ending at 0x800DA800, 0x803DA800, and 0x80125800, declaring the symbols with their real types, then compare the loop shapes with the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796786914.1682281,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "Not matched. My clean rewrite (one clear loop after a func_80204530 branch, score 7150) is a stub: the target has four separate 4-byte clear loops, with the ranges ending at 0x800DA800, 0x803DA800 and 0x80125800 (the last ends at &func_802000A0). The loops run in sequence and reload D_80275F84 between them. Saved best 260 is a messy draft with `if (1) {}` filler and undefined symbols. Next step: write all four loops as separate blocks, with D_80275F84 reloaded after each, and declare func_802000A0 as a char array or u32 address, not s32. Then tune the registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796813918.670742,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ca6e28423e9ddeb98a067d9aa949734134bd0b8a6ea9326f1d0b149a0e6b2b8"
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked to end this session with a clean handoff. Nothing compiled this claim. Saved best is rev ed16c4c20d2a2179f4b6 (score 260), a messy draft with `if (1) {}` filler and undefined symbols. Per the previous agent's analysis, the target is four 4-byte BSS-clear loops ending at 0x800DA800, 0x803DA800 and 0x80125800 (the last one ends at &func_802000A0), run in sequence, reloading D_80275F84 between them. Next step: write a plain version with three or four simple clear loops, declaring D_80275F84 as u32, D_80349530 as an array, and func_802000A0 as a function, then compile to see the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838341.851169,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: low effort budget nearly used, nothing compiled on this claim. Target is four 4-byte BSS clear loops (ends 0x800DA800, 0x803DA800, 0x80125800 = &func_802000A0), with D_80275F84 reloaded between them. Saved best 260 (rev ed16c4c20d2a2179f4b6) has `if (1) {}` filler and undefined externs. Next step: rewrite as four sequential `while` clear loops on a single u32 pointer, reloading D_80275F84 after each loop, and compile before judging.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842502.0934558,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "Clean rewrite (rev bb17bc49153531540952, score 4975) reproduces the control flow of the four BSS clear loops (a1<0x800DA801 path, func_80204530 path, 0x80125801..func_802000A0 range with 0x80125800 fallback, D_80349530+1 / 0x803DA800 tail). Score is far worse than saved 260 because IDO emits lui+addiu of &D_80275F84 once and reuses the register (lw $a1,(a2)), where the target emits lui $a1 + lw %lo($a1) at each read, and it hoists a few sltu/moves differently. Tried: extern volatile u32 (no change), extern s32 and plain re-reads of the global at each use (5285, worse). Next step: find a source form where each read of D_80275F84 is a separate direct %lo load (e.g. read it inside each if condition, or through a helper macro); also the 0x80125800 fallback should be guarded by beqz on the address, not by a comparison.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854246.490345,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ca6e28423e9ddeb98a067d9aa949734134bd0b8a6ea9326f1d0b149a0e6b2b8"
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run on this claim. Saved best 260 (rev ed16c4c20d2a2179f4b6) has `if (1) {}` filler and undefined externs; the clean rewrite (rev bb17bc49153531540952, score 4975) is far worse because IDO reuses one lui/addiu for &D_80275F84 where the target emits lui $a1 plus lw %lo($a1). Next step: keep the four BSS clear loops, and write each reload of D_80275F84 as a fresh `*(u32 *)&gHeapResetMark` read so IDO emits a separate lui per loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009026.9189801,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Start from saved best rev ed16c4c20d2a2179f4b6 (score 260; has if(1){} filler and undefined externs), not the clean rewrite bb17bc49153531540952 (4975). The four BSS clear loops are the structure. Remaining issue: IDO reuses one lui/addiu for &D_80275F84 where the target emits lui $a1 plus lw %lo($a1). Untested next step: read gHeapResetMark through a separate expression at each use (not a hoisted pointer local) to force a separate lui per use.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797017017.21521,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (capacity nearly used; no compile). Start from saved best rev ed16c4c20d2a2179f4b6 (score 260; has if(1){} filler and undefined externs), not the clean rewrite (4975). Four BSS clear loops are the structure. Remaining issue: IDO reuses one lui/addiu for &D_80275F84 where the target emits lui $a1 plus lw %lo($a1). Next step: declare the gHeapResetMark pointer local only in the first branch so the later uses reload the symbol directly, then compile_patch the clear loops.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018421.9780989,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Start from saved best rev ed16c4c20d2a2179f4b6 (score 260; has if(1){} filler and undefined externs), not the clean rewrite bb17bc491535 (4975). The four BSS clear loops are the structure. Remaining issue: IDO reuses one lui/addiu for &D_80275F84 where the target emits lui $a1 plus lw %lo($a...). Untested next step: use a separate u32 pointer for each clear loop bound so each address is materialised once per loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030281.104806,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used; no compile). Start from saved best rev ed16c4c20d2a2179f4b6 (score 260; has if(1){} filler and undefined externs), not the clean rewrite bb17bc491535 (4975). The four BSS clear loops are the structure. Remaining issue: IDO reuses one lui/addiu for &D_80275F84 where the target emits lui $a1 plus lw %lo($a..) per use. Next step: declare the heap-mark address once per loop as its own pointer so each loop gets its own lui, and check the four loop bounds against the target's immediates first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035555.597729,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used, no compile in this session. Start from saved best rev ed16c4c20d2a2179f4b6 (score 260), not the clean rewrite bb17bc491535 (4975). Structure: four BSS clear loops. Next step: give the loop over &D_80275F84 its own pointer local so IDO emits the separate lui $a1 + addiu as the target does.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797037053.281106,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget kept low; no compile). Structure is four BSS-clear loops (sw $zero with addiu +4 and sltu/bnez), with a func_80204530 call and conditional ranges on gHeapResetMark and func_802000A0. The saved best (rev ed16c4c20d2a2179f4b6, score 260) is the better start, not the clean rewrite (4975). Next step: give the loop over &D_80275F84 its own pointer local so IDO emits the separate lui $a1 + addiu the target uses; check the first fill loop's branch layout with get_assembly(focus=\"page\") before editing.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077496.225048,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget kept low; no compile). Per the previous handoff, start from the saved best rev ed16c4c20d2a2179f4b6 (score 260), not the clean rewrite in the current candidate (4975). Structure: four BSS-clear loops using sw $zero with addiu +4 and sltu/bnez. Next step: give the loop over &D_80275F84 its own pointer local so IDO emits the separate lui $a1 + addiu as the target does.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088180.163789,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, no compile). Start from the saved best ed16c4c20d2a2179f4b6 (historical 260), not the current clean rewrite (4975). Structure: four BSS-clear loops (sw $zero with addiu +4 and sltu/bnez) with a func_80204530 call and range conditions on gHeapResetMark and func_802000A0. Next step: write each loop as its own plain pointer loop starting from the exact base constant (0x800DA800 / 0x80125800 / 0x803DA800 ends) and compile the saved best first to confirm its score.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089087.7269812,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8022B088",
+  "text": "Target is four BSS-zeroing do-while loops (sw $zero, addiu +4, sltu/bnez), with gHeapResetMark reloaded between sections and a func_80204530() call in one branch. Clean C with u32 cursors scores 1925 (best this session 2315 for a nested-if variant; the clean 3-section form at 1925 is the best). Diffs: the section 2 condition is compiled as `cur >= 0x80125801 && cur < &func_802000A0` with extra sltu/beqz; the target has `cur < 0x80125801` as the outer test, then `beqz v0` on &func_802000A0 before the loop from 0x80125800. The last section (D_80349530+1 test) puts the loop bases in the wrong registers (candidate lui 0x803DA800 into v0 but target keeps D_80349530 in v1 via lui/addiu). Saved best 235 is from an earlier agent and is a different structure. Next step: start from the saved best revision, not these clean rewrites; in section 2 use the target's exact order (bnez on cur < 0x80125801 jumping to the 0x80125800 loop, then sltu against &func_802000A0 for the second loop) and keep the three D_80349530 loads as separate reloads of gHeapResetMark.",
+  "by": "claude-haiku-61",
+  "created_at": 1797271806.774092,
+  "score_before": 235,
+  "score_after": 235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ca6e28423e9ddeb98a067d9aa949734134bd0b8a6ea9326f1d0b149a0e6b2b8"
+ },
+ {
+  "function": "func_8022B088",
+  "text": "Not matched this session. Best this session: 625 (revision b49be8cb9f42e88459c3, base-pointer form `u32 *base = &gHeapResetMark`, reading *base per section). Saved historical best 235 is still better, so start from saved_best. Findings: reading the global directly gave the wrong register pattern (1545); the base pointer gets the target's lui $a1 / lw $a1 pattern. Remaining diff in 625: the section 2 condition/else ordering (target loads lui $v0 for func_802000A0 after the first range test), and the final section's else arm is laid out differently. Next step: from saved_best 235, keep the base-pointer form and rewrite only section 2 so the func_802000A0 comparison happens before the 0x80125801 test.",
+  "by": "claude-haiku-61",
+  "created_at": 1797351473.153969,
+  "score_before": 235,
+  "score_after": 235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ca6e28423e9ddeb98a067d9aa949734134bd0b8a6ea9326f1d0b149a0e6b2b8"
+ },
+ {
+  "function": "func_8022B088",
+  "text": "Not matched. Target is four BSS-zeroing do-while loops around reloads of gHeapResetMark, with func_80204530() called in one branch. Two clean rewrites this session: plain 3-section form scored 4790 (IDO reloads the global through a fresh lui/addiu pair, not the $a1 base the target uses); base-pointer form `u32 *base = &gHeapResetMark` with `*base` reloads scored 1950 (best this session). Saved best 235 is still better, so start from saved_best. Remaining diff in the 1950 form: the target keeps the mark in $a1 for the first two sections and the 3rd section's `lui $at,0x800d` constant ordering differs; the target's section-2 entry uses `b .Lfc` where ours uses `b .Lf0`, and the third section's end condition loads D_80349531 (target uses D_80349530+1 as the compare constant, ours compares D_80349530 directly). Next step: try_local_repairs on the 1950 revision e70d85116095aa71b0bc for the scratch_role_reuse family, aiming to keep the mark in $a1 across sections 1-2.\nbase-pointer form of the four zeroing loops, `u32 *base = &gHeapResetMark` with *base reloads\nscore 1950 (from 4790 for plain-global form); saved best 235 remains better",
+  "by": "claude-haiku-61",
+  "created_at": 1797398542.788043,
+  "score_before": 235,
+  "score_after": 235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ca6e28423e9ddeb98a067d9aa949734134bd0b8a6ea9326f1d0b149a0e6b2b8"
+ },
+ {
+  "function": "func_8022B088",
+  "text": "Not matched. Saved best 235 (base-pointer form) remains best. This session's plain-local rewrite (p = gHeapResetMark, reloaded per section) scored 1975: IDO puts the reloaded global in $v0/$v1, while the target keeps it in $a1 across all four sections and reuses it for the 0x80125801 check. Next step: start from saved_best and try a single named local `u32 a1 = gHeapResetMark;` reloaded once before the 0x80125801 compare, with the loop cursor as a separate variable, so the reload lands in the register the target uses.",
+  "by": "claude-haiku-61",
+  "created_at": 1797422158.725042,
+  "score_before": 235,
+  "score_after": 235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ca6e28423e9ddeb98a067d9aa949734134bd0b8a6ea9326f1d0b149a0e6b2b8"
  }
 ]
