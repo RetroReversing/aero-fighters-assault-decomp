@@ -6944,15 +6944,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4941819398303dbc2b41becf935f3184ef863754cf9fe12c8b5c67b0387cec4a"
  },
  {
-  "function": "func_8022FBDC",
-  "text": "Not matched. Best 277 (saved_best, revision 97f4e29a629792aaf823): the m2c-style aligned-pointer walk (temp_v1=((var_v1+3)&~3), temp_v1_2=temp_v1+4, case 1/2/3 each re-align). Frame is 0x20 in target, ours 0x18: arg0..arg3 stored at 0x20..0x2C. Rewrite with a `for(;;) switch` over `*ap++` scored 2098 (worse; target re-aligns the pointer per op). local_repairs on saved: variant 5 (call-arity change) 587, variant 1 (split var_v1_2) 1987, others equal 277. Next step: keep the aligned-walk form and find a used local that forces frame 0x20 (e.g. declare temp_v1_5 and use it in case 3 as a copy), then re-check the case-3 register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796637791.122578,
-  "score_before": 277,
-  "score_after": 277,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26c2fa0be8efa0b3add4c6dea7252449ab90be6ccc5d68b1140622afe10eea07"
- },
- {
   "function": "func_8031F520",
   "text": "Not matched. Best 525 (revision c891f7fd63a67e73ad6c, from try_local_repairs variant 4 on the saved 675 source: the two `*(u16*)...0xC0 = 1;` and `...0xB0 = &D_80347850;` stores merged onto one line). Target frame is 0x20 (s0 at 0x18, ra at 0x1C); its first instructions are `bnez a0` then `move s0,a0`, with the SystemHeap_Malloc(0xEC) call in the delay path. The saved 675 source is a structured `if ((arg0 != NULL) || ((temp_v0 = SystemHeap_Malloc(0xEC), var_s0 = temp_v0, temp_v0 != NULL)))` form, and the remaining mismatch is in branch orientation and the sh/sw order (target stores D_80347850 address before the 0xC0 halfword). A full rewrite with s0/v1 locals scored 1650 (worse). Next step: from revision c891f7fd63a67e73ad6c, try moving the `var_s0 = arg0` assignment to after the guard and compare the 0xB0 store order with compile_patch.",
   "by": "api-claude-haiku-5-5-20",
@@ -16029,14 +16020,6 @@
   "score_after": 15
  },
  {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Saved best 277 (revision 97f4e29a629792aaf823) is still the m2c-style aligned-pointer walk. Target is a varargs-style parser: args spill to 0x20..0x2C, the pointer is re-aligned per op ((p+3)&~3), and a 0 terminator ends it. A `for(;;) switch` over *ap++ scored 2098, so the target does not use a simple increment. Next step: build a C form whose per-case re-align matches the target's `addiu t6,v1,3; and v1,t6,a0` sequence, and check the case-2 `not/sllv` mask ordering against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796690031.981784,
-  "score_before": 272,
-  "score_after": 272
- },
- {
   "function": "func_8031F520",
   "text": "Not matched. Best stays the saved 490 (revision 82421f50a14aa19e6ce7). Target frame 0x20; prologue is `sw s0,0x18(sp); or s0,a0; bnez a0,L544; sw ra,0x1C(sp)` with sw ra sitting in the bnez delay slot. Every candidate puts `sw ra` before the bnez, so the first mismatch is that delay-slot fill, not register choice. Clean rewrite with the `||` guard and no do/while or if(1) scored 680 (worse). Variants on 490: swapping sh C0/sw B0 order -> 515; removing if(1) -> 645; removing do-while -> compile error; moving sb 0x74 -> 595; all others 490. Target constant 1 is loaded once into t7 and reused for sh C0, sb 0x74, sh A6 and sh 9C-area stores, which the candidate does not do. Next step: try the explicit `if (arg0 == NULL) { s0 = Malloc(0xEC); if (s0 == NULL) return s0; }` form (proposal 51539607568) on the 490 source to see whether the ra save lands in the delay slot; also try a single `s32 one = 1;` local reused for the 1-valued stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -18759,14 +18742,6 @@
   "score_after": 15
  },
  {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. Saved best 277 (revision 97f4e29a629792aaf823). Target frame 0x20 (args at 0x20..0x2C), ours 0x18. Next step: keep the aligned-pointer walk but make the frame grow by 8 (add a second spilled local that is live across the func_8022FB4C call), then re-run try_local_repairs on the saved revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796698039.880589,
-  "score_before": 272,
-  "score_after": 272
- },
- {
   "function": "func_80249238",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. Saved best 15 (revision db0a5f4f27993d71c921; a 20-scoring variant also exists). Remaining diff: the two loop andi temps take $t0/$t1 instead of $t6/$t7. Next step: from the saved source, one compile_patch that declares the loop temporaries in the reverse order of the target's register use.",
   "by": "api-claude-haiku-5-5-20",
@@ -19426,14 +19401,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5f9427586b6c861237bbe7d60fbd3568f0f113e7503ca88e3bbd23f8e7716a2"
- },
- {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; the current C is m2c-style and not yet clean (contains a comma expression in the default case and an oversized 64-bit mask in case 3, plus unused `int temp` declared inside the switch). Did not compile this session because context budget is nearly used. Target is a varargs-style parser over the 4 spilled register args (args at 0x20..0x2C of caller home). Next step: compile a cleaned version where var_v1 walks &arg0 (the first spilled arg) instead of &arg1, drop the comma expression and 64-bit mask (use `|= 1 << v`), and check the frame size (target 0x20) before tuning register allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766897.831852,
-  "score_before": 272,
-  "score_after": 272
  },
  {
   "function": "func_80249238",
@@ -20301,15 +20268,6 @@
   "score_before": 2936,
   "score_after": 2936,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b36f8fe32ac637f57611860f1bb2a86299d084b2888a7b9365f70f0eddbff87e"
- },
- {
-  "function": "func_8022FBDC",
-  "text": "Not matched. Best judged candidate 815 at revision 9f5c3a6e1c24793c843f (saved best stays 272). Structure is now right: frame 0x20 via varargs signature `void func_8022FBDC(s32 arg0, ...)` with `var_v1 = (s32) (&arg0 + 1);`, a while(1) loop, switch(temp_a1) with case 0 return, cases 1/2/3 each re-aligning from temp_v1_2 = temp_v1 + 4 (`temp_v1_3 = (temp_v1_2 + 3) & ~3`), default calls func_80231A24(D_80254B28, temp_a1). Remaining diff is register allocation: target keeps the loop pointer in v1 (addiu v1,sp,0x24; and v1,t6,a0 with a0=-4 mask), ours puts it in a0. Local repairs (6 families) all equal or worse (1380-2835). Earlier variants: `&arg1` with 4 named args gave frame 0x18 (wrong); `(s32)&arg0 + 4` gave move a0,sp (2965-1165 range). Next step: change the register pressure of the pointer, e.g. declare var_v1 before temp_v1 or use a separate `s32 mask = -4` local, then judge; or try the `(s8 *) &arg0 + 4` form with the case-1 `lw` before the align.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770515.180175,
-  "score_before": 272,
-  "score_after": 272,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26c2fa0be8efa0b3add4c6dea7252449ab90be6ccc5d68b1140622afe10eea07"
  },
  {
   "function": "func_803071D4",
@@ -22199,14 +22157,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5f9427586b6c861237bbe7d60fbd3568f0f113e7503ca88e3bbd23f8e7716a2"
- },
- {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session (context budget). Saved best 272 is the m2c-style varargs parser; the current C is messy (comma expression in default case, 64-bit mask in case 3, `int temp` declared inside switch before first case). Next step: rewrite cleanly as a varargs function `void func_8022FBDC(s32 arg0, ...)` with s32 var_v1 = (s32)(&arg0 + 1), keep the four case bodies as in the notes, and remove the 0xFFFFFFFFFFFFFFFF mask and the comma expression; then compile_and_diff and check frame 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796781543.594265,
-  "score_before": 272,
-  "score_after": 272
  },
  {
   "function": "func_80249708",
@@ -28716,14 +28666,6 @@
   "score_after": 15
  },
  {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget reached). No compile on this claim. Saved best 272 (rev per history); best judged 815 at 9f5c3a6e1c24793c843f was worse. Next step: rewrite the current C cleanly as a varargs function (void func_8022FBDC(s32 arg0, ...)) with the while(1)/switch structure in the 815 attempt, move the `int temp` declaration out of the switch, and remove the comma expression in default.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806986.078499,
-  "score_before": 272,
-  "score_after": 272
- },
- {
   "function": "func_80222D4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed ido-5.3 profile scores 350 (not exact). Remaining diff: target's second call (func_80228EB0) reuses a1 = D_802538D0 from the first call's setup without reloading; IDO emits lui/addiu again. Tried under ido-5.3 without gain: string-literal form, hoisting D_802538D0 into a local before the if. Next step: find a source shape where the address constant stays in a1 across the first call (e.g., pass the same symbol through a pointer variable assigned before the if, or check ido-5.3 with -O1 / the Blob param handling), and check the sw/addiu $t7 scheduling.",
   "by": "api-claude-haiku-5-5-20",
@@ -29057,14 +28999,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5f9427586b6c861237bbe7d60fbd3568f0f113e7503ca88e3bbd23f8e7716a2"
- },
- {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly spent after the earlier claims. No compile on this claim. Inherited best 272 (m2c-style varargs parser) stands; the current C has a messy switch and a 64-bit mask in case 3. Next step: rewrite cleanly as `void func_8022FBDC(s32 arg0, ...)` with an s32 var_v1 walking the varargs and a plain switch, then compare the frame first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808049.252289,
-  "score_before": 272,
-  "score_after": 272
  },
  {
   "function": "func_80249238",
@@ -34977,14 +34911,6 @@
   "score_after": 15
  },
  {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, releasing unworked. Saved best 272 (inherited varargs parser). Current C has a messy switch and a 64-bit mask in case 3. Next step: rewrite cleanly as a varargs function (void func_8022FBDC(s32 arg0, ...)) with an s32 pointer walking the varargs and the while(1)/switch structure, then compile against the 272 baseline.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796829124.9489212,
-  "score_before": 272,
-  "score_after": 272
- },
- {
   "function": "func_80249708",
   "text": "Still unmatched. Best 310 under function profile (saved best 300 from older source). Target: lw a1,8(a0); lbu v1,(a1); addiu t9,a1,1; sw t9,8(a0); lbu t6,(t9); sll t8,v1,8; addiu t9,t9,1; or v1,t8,t6; sll t7,v1,16; sra v0,t7,16; jr ra; sw t9,8(a0) (second store sunk into the delay slot). Our builds always put the pointer in v1 and hi in a1 and keep the second store before the return ops. Tried this session: clean two-store form (310), explicit q temp with store after ret (compile error/600-level), single-store with p[1] (600), store p+1 inline (505), s8*/s32 type variants (310), hi/lo declaration order (310), ido-5.3 clean form (305), local repairs scratch_role_reuse/parameter_carriers/dead_copy_source (no applicable). Next step: find a source where the final store is scheduled after the return computation (e.g. compute the return value from a separate variable before writing the pointer back), or try a u8 pointer-to-pointer local for the loaded pointer so it lands in a1.",
   "by": "api-claude-haiku-5-5-20",
@@ -36777,14 +36703,6 @@
   "score_after": 15
  },
  {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Inherited best 272 has a messy switch and a 64-bit mask in case 3 (the mask is a bogus u64 cast; use a plain s32 1 << n). Next step: rewrite as void func_8022FBDC(s32 arg0, ...) walking the varargs with an s32 pointer, keep the while/switch structure of the parser, and compile once to see the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835579.3994591,
-  "score_before": 272,
-  "score_after": 272
- },
- {
   "function": "func_8024023C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best 960 at rev a4b4b14979492d4d3f85 (-O2). Next step: as the brief says, try a fresh -O1 draft with try_compiler first, then the pointer test ordering: lw a2,0x18(a1) read early with beqz a2 at the end.",
   "by": "api-claude-haiku-5-5-20",
@@ -38310,14 +38228,6 @@
   "created_at": 1796840028.910861,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 272 is a messy varargs parser: case 3 uses a 64-bit mask cast that should be a plain s32 1 << n. Next step: rewrite as void func_8022FBDC(s32 arg0, ...) walking varargs with an s32 pointer, keep the while/switch structure, and compile before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840032.718302,
-  "score_before": 272,
-  "score_after": 272
  },
  {
   "function": "func_8024023C",
@@ -54062,14 +53972,6 @@
   "score_after": 15
  },
  {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 272 is a messy varargs parser with a bogus 64-bit mask cast in case 3 (use plain s32 1 << n) and a broken default-case call. Next step: rewrite as void func_8022FBDC(s32 arg0, ...) walking varargs via an s32 pointer, keep the while/switch structure, compile before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797002203.660661,
-  "score_before": 272,
-  "score_after": 272
- },
- {
   "function": "func_8031FF28",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best judged 847/487 at earlier revisions; the draft under ido-7.1 -O3 scores 2622 (not exact). Remaining known diffs: frame 0x40 vs target 0x28 (sw s0 at 0x18, ra at 0x1C, sp20 at 0x20), and the 255.0f constant folding. Next step: clean rewrite with the `||` guard form (rev 74cfa80c4ea01c6519a4 base, 1058 then 847), shrink locals to match the 0x28 frame before tuning constants.",
   "by": "api-claude-haiku-5-5-20",
@@ -54303,14 +54205,6 @@
   "created_at": 1797007133.693253,
   "score_before": 3198,
   "score_after": 3198
- },
- {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget). Saved best 272 is a messy varargs parser with a bogus 64-bit mask cast in case 3 and a broken default-case call; also the current candidate references undefined D_ symbols. Next step: rewrite as void func_8022FBDC(s32 arg0, ...) walking varargs with an s32 pointer, keep the while/switch structure, use plain s32 1 << n in case 3, and compile before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797007174.810261,
-  "score_before": 272,
-  "score_after": 272
  },
  {
   "function": "__osLeoResume",
@@ -56658,14 +56552,6 @@
   "created_at": 1797015376.294005,
   "score_before": 420,
   "score_after": 420
- },
- {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released unattempted at session budget end. Saved best 272 stays. The saved C is a messy varargs parser: case 3 uses a bogus 64-bit mask (use plain s32 1 << n), the default-case call has a comma expression, and D_80254AFC / D_80254B28 are undeclared (they are string format pointers, declare as char arrays). Next step: rewrite as void func_8022FBDC(s32 arg0, ...) walking the varargs with an s32 pointer, keep the while/switch structure, then compile before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797015387.931166,
-  "score_before": 272,
-  "score_after": 272
  },
  {
   "function": "__osLeoResume",
@@ -59106,15 +58992,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fca3b8b96ccce2f8063728cec9db934beb173180661afb8d33ea31fafbc44956:fc8e69a206c01a3fd941b8e0f2c0a9e14c0da890bd5b8ae301a3a9bd0020932e"
  },
  {
-  "function": "func_8022FBDC",
-  "text": "Tried a clean varargs rewrite (s32 *var_v1 walking, switch with cases 0-3, default returns): score 2913, worse than saved best 272. Target has frame 0x20 with the four a0-a3 spilled at 0x20..0x2C, var_v1 = sp+0x24, and each word-stepped pointer advance is +4 per arg (not +8 as in my rewrite: target steps by 4 with the mask-and-align sequence 'addiu t6,v1,3; and v1,t6,a0', i.e. the arg pointer is aligned to 4 each step). Saved best 272 stays (messy source, do not use the bogus 64-bit mask). Next step: keep the align-up step explicit: temp = ((s32)p + 3) & ~3 before each read, advance p = temp + 4, with arg list declared as s32 arg0..arg3 so the frame is 0x20 (add a fifth dummy local to grow it if needed).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797029715.175688,
-  "score_before": 272,
-  "score_after": 272,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26c2fa0be8efa0b3add4c6dea7252449ab90be6ccc5d68b1140622afe10eea07"
- },
- {
   "function": "__osLeoResume",
   "text": "Clean rewrite (gOsEventStateTab+0x40 as sp28, no masks) scored 4003, worse than saved best 1992 (rev 66566b75fe37b9ccdb50). Target: lui/addiu t6 = &gOsEventStateTab then lw t8,0x40(t6) (the address is formed from the symbol base, not folded to gOsEventStateTab+0x40), frame 0x30 with ra at 0x1C, s0 at 0x18, sp28 and sp2C at 0x28/0x2C. Ours folds the +0x40 into the lui, which the target does not. Next step: from the saved best (1992), write sp28 = *(void **)((char *)gOsEventStateTab + 0x40) with gOsEventStateTab declared as a struct base (not char[]) so IDO keeps the lui/addiu pair, and keep one spill for sp2C.",
   "by": "api-claude-haiku-5-5-20",
@@ -61086,14 +60963,6 @@
   "score_after": 3198
  },
  {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 272 stays. The saved C is a messy varargs parser: case 3 uses a bogus 64-bit mask (use plain s32 1 << n), the default call has a comma expression, and the format strings should be declared as char arrays. A clean rewrite scored 2913. Next step: fix the case-3 mask and default-case expression in the saved C, then compare frame size (target 0x20, a0-a3 spilled at 0x20..0x2C).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035199.2175949,
-  "score_before": 272,
-  "score_after": 272
- },
- {
   "function": "__osLeoResume",
   "text": "Not matched; best stays saved_best 1992 (rev 66566b75fe37b9ccdb50). Target: frame 0x30, ra 0x1C, s0 0x18, sp28 0x28, sp2C 0x2C, temp 0x24. Target loads sp28 = lw 0x40(t6) where t6 = &gOsEventStateTab (lui+addiu), and sp2C = t6+0x40 (addiu t7). My clean rewrites (rev 11485e4c, 38568b1f using a char *base local) fold the +0x40 into the lui/lw symbol (lui %hi(tab+0x40)) and get 4103/4308: wrong. Frame becomes 0x28/0x18. Next step: force the base to stay a separate register value, e.g. declare sp2C first as a stack-spilled pointer whose address is taken or use volatile base so IDO keeps &tab in t6 and emits addiu t7,t6,0x40 before the lw from 0x40(t6); also the second loads of sp28 fields should reload from the stack slot 0x28 (volatile sp28) to match target's repeated lw 0x28($sp).",
   "by": "api-claude-haiku-5-5-20",
@@ -61381,14 +61250,6 @@
   "created_at": 1797036372.99054,
   "score_before": 3198,
   "score_after": 3198
- },
- {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget is nearly used, so I released without new compiles. Saved best 272 (rev cddf0156a398d2174c28) stands. A clean varargs rewrite scored 2913. The target has frame 0x20 with a0-a3 spilled at 0x20..0x2C, the arg pointer at sp+0x24, and each argument advances by 4 after an align-and-mask step (addiu t6,v1,3; and v1,t6,a0), not by 8 as in the rewrite. Next step: fix the case-3 mask (plain s32 1 << n, not the 64-bit form), remove the comma-expression default call, declare the format strings as char arrays, then re-judge the saved C with the 4-byte align step.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036386.608324,
-  "score_before": 272,
-  "score_after": 272
  },
  {
   "function": "__osLeoResume",
@@ -65184,14 +65045,6 @@
   "score_after": 3198
  },
  {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] func_8022FBDC: not worked this session (context budget nearly used); saved best 272 stands. Next step: the saved C's case 3 uses a 64-bit mask (0xFFFFFFFFFFFFFFFF); replace with plain s32 (1 << n), declare format strings as char arrays, and fix the default-case comma expression, then compile to check the frame 0x20 layout with a0-a3 spilled at 0x20..0x2C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075760.9330518,
-  "score_before": 272,
-  "score_after": 272
- },
- {
   "function": "func_80249708",
   "text": "func_80249708: still 310 (saved best 300). Tried this session: clean two-store form (310, register order v1/a1 swapped vs target), and the return value computed into a local `ret` before the final store (310, same diff). Target wants the pointer in a1 and the sunk store after the return computation. Next step: force the first pointer into a1 by declaring the second temp first (the inline-nested-dereference CSE trick), then test the ret-local form.",
   "by": "api-claude-haiku-5-5-20",
@@ -68636,14 +68489,6 @@
   "score_after": 3198
  },
  {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 272 (rev cddf0156a398d2174c28) stands. Saved C has a 64-bit mask in case 3 and a broken default-case comma expression; fix those first (plain s32 1<<n, char-array format strings). Target frame 0x20 with a0-a3 spilled at 0x20..0x2C and the va pointer at sp+0x24. Next step: rewrite the varargs walk so each arg is read at an align-to-4 step, then compile and check the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083400.277745,
-  "score_before": 272,
-  "score_after": 272
- },
- {
   "function": "func_80249708",
   "text": "Not matched. Best stays at 300 (saved) / 310 current. This session: the two-store form with stores after each increment (rev 7ca7348b9a584715f2a6) scores 310 with the same register swap: our pointer lands in v1, target keeps it in a1 and the hi byte in v1. Single-store form scored 840/600. Next step: use the nested-deref declaration trick from proposal #51539607567 (declare the second pointer first with an inline *(u8**)(arg0+8) dereference, then p) so that the first pointer gets a1; also the ido-5.3 profile suggested in the earlier notes was not rechecked this session.",
   "by": "api-claude-haiku-5-5-20",
@@ -68946,14 +68791,6 @@
   "created_at": 1797084293.510161,
   "score_before": 3198,
   "score_after": 3198
- },
- {
-  "function": "func_8022FBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used); releasing free. Saved best 272 (rev cddf0156a398d2174c28). Still open: the saved C's case 3 uses a 64-bit mask (0xFFFFFFFFFFFFFFFF) and the default case has a broken comma expression; both should be plain s32 (1 << n) and a plain argument. Target frame is 0x20 with a0-a3 spilled at 0x20..0x2C and the va pointer at sp+0x24. Next step: clean those two spots, declare the format strings as char arrays, and compile to check the frame layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084303.7082949,
-  "score_before": 272,
-  "score_after": 272
  },
  {
   "function": "__osLeoResume",
@@ -104764,5 +104601,230 @@
   "score_before": 270,
   "score_after": 270,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "Not matched. Best 277 (saved_best, revision 97f4e29a629792aaf823): the m2c-style aligned-pointer walk (temp_v1=((var_v1+3)&~3), temp_v1_2=temp_v1+4, case 1/2/3 each re-align). Frame is 0x20 in target, ours 0x18: arg0..arg3 stored at 0x20..0x2C. Rewrite with a `for(;;) switch` over `*ap++` scored 2098 (worse; target re-aligns the pointer per op). local_repairs on saved: variant 5 (call-arity change) 587, variant 1 (split var_v1_2) 1987, others equal 277. Next step: keep the aligned-walk form and find a used local that forces frame 0x20 (e.g. declare temp_v1_5 and use it in case 3 as a copy), then re-check the case-3 register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796637791.122578,
+  "score_before": 277,
+  "score_after": 277,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26c2fa0be8efa0b3add4c6dea7252449ab90be6ccc5d68b1140622afe10eea07"
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Saved best 277 (revision 97f4e29a629792aaf823) is still the m2c-style aligned-pointer walk. Target is a varargs-style parser: args spill to 0x20..0x2C, the pointer is re-aligned per op ((p+3)&~3), and a 0 terminator ends it. A `for(;;) switch` over *ap++ scored 2098, so the target does not use a simple increment. Next step: build a C form whose per-case re-align matches the target's `addiu t6,v1,3; and v1,t6,a0` sequence, and check the case-2 `not/sllv` mask ordering against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690031.981784,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. Saved best 277 (revision 97f4e29a629792aaf823). Target frame 0x20 (args at 0x20..0x2C), ours 0x18. Next step: keep the aligned-pointer walk but make the frame grow by 8 (add a second spilled local that is live across the func_8022FB4C call), then re-run try_local_repairs on the saved revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796698039.880589,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; the current C is m2c-style and not yet clean (contains a comma expression in the default case and an oversized 64-bit mask in case 3, plus unused `int temp` declared inside the switch). Did not compile this session because context budget is nearly used. Target is a varargs-style parser over the 4 spilled register args (args at 0x20..0x2C of caller home). Next step: compile a cleaned version where var_v1 walks &arg0 (the first spilled arg) instead of &arg1, drop the comma expression and 64-bit mask (use `|= 1 << v`), and check the frame size (target 0x20) before tuning register allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766897.831852,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "Not matched. Best judged candidate 815 at revision 9f5c3a6e1c24793c843f (saved best stays 272). Structure is now right: frame 0x20 via varargs signature `void func_8022FBDC(s32 arg0, ...)` with `var_v1 = (s32) (&arg0 + 1);`, a while(1) loop, switch(temp_a1) with case 0 return, cases 1/2/3 each re-aligning from temp_v1_2 = temp_v1 + 4 (`temp_v1_3 = (temp_v1_2 + 3) & ~3`), default calls func_80231A24(D_80254B28, temp_a1). Remaining diff is register allocation: target keeps the loop pointer in v1 (addiu v1,sp,0x24; and v1,t6,a0 with a0=-4 mask), ours puts it in a0. Local repairs (6 families) all equal or worse (1380-2835). Earlier variants: `&arg1` with 4 named args gave frame 0x18 (wrong); `(s32)&arg0 + 4` gave move a0,sp (2965-1165 range). Next step: change the register pressure of the pointer, e.g. declare var_v1 before temp_v1 or use a separate `s32 mask = -4` local, then judge; or try the `(s8 *) &arg0 + 4` form with the case-1 `lw` before the align.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770515.180175,
+  "score_before": 272,
+  "score_after": 272,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26c2fa0be8efa0b3add4c6dea7252449ab90be6ccc5d68b1140622afe10eea07"
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session (context budget). Saved best 272 is the m2c-style varargs parser; the current C is messy (comma expression in default case, 64-bit mask in case 3, `int temp` declared inside switch before first case). Next step: rewrite cleanly as a varargs function `void func_8022FBDC(s32 arg0, ...)` with s32 var_v1 = (s32)(&arg0 + 1), keep the four case bodies as in the notes, and remove the 0xFFFFFFFFFFFFFFFF mask and the comma expression; then compile_and_diff and check frame 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796781543.594265,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget reached). No compile on this claim. Saved best 272 (rev per history); best judged 815 at 9f5c3a6e1c24793c843f was worse. Next step: rewrite the current C cleanly as a varargs function (void func_8022FBDC(s32 arg0, ...)) with the while(1)/switch structure in the 815 attempt, move the `int temp` declaration out of the switch, and remove the comma expression in default.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806986.078499,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly spent after the earlier claims. No compile on this claim. Inherited best 272 (m2c-style varargs parser) stands; the current C has a messy switch and a 64-bit mask in case 3. Next step: rewrite cleanly as `void func_8022FBDC(s32 arg0, ...)` with an s32 var_v1 walking the varargs and a plain switch, then compare the frame first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808049.252289,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, releasing unworked. Saved best 272 (inherited varargs parser). Current C has a messy switch and a 64-bit mask in case 3. Next step: rewrite cleanly as a varargs function (void func_8022FBDC(s32 arg0, ...)) with an s32 pointer walking the varargs and the while(1)/switch structure, then compile against the 272 baseline.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829124.9489212,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Inherited best 272 has a messy switch and a 64-bit mask in case 3 (the mask is a bogus u64 cast; use a plain s32 1 << n). Next step: rewrite as void func_8022FBDC(s32 arg0, ...) walking the varargs with an s32 pointer, keep the while/switch structure of the parser, and compile once to see the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835579.3994591,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 272 is a messy varargs parser: case 3 uses a 64-bit mask cast that should be a plain s32 1 << n. Next step: rewrite as void func_8022FBDC(s32 arg0, ...) walking varargs with an s32 pointer, keep the while/switch structure, and compile before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840032.718302,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited best 272 is a messy varargs parser with a bogus 64-bit mask cast in case 3 (use plain s32 1 << n) and a broken default-case call. Next step: rewrite as void func_8022FBDC(s32 arg0, ...) walking varargs via an s32 pointer, keep the while/switch structure, compile before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797002203.660661,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget). Saved best 272 is a messy varargs parser with a bogus 64-bit mask cast in case 3 and a broken default-case call; also the current candidate references undefined D_ symbols. Next step: rewrite as void func_8022FBDC(s32 arg0, ...) walking varargs with an s32 pointer, keep the while/switch structure, use plain s32 1 << n in case 3, and compile before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797007174.810261,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released unattempted at session budget end. Saved best 272 stays. The saved C is a messy varargs parser: case 3 uses a bogus 64-bit mask (use plain s32 1 << n), the default-case call has a comma expression, and D_80254AFC / D_80254B28 are undeclared (they are string format pointers, declare as char arrays). Next step: rewrite as void func_8022FBDC(s32 arg0, ...) walking the varargs with an s32 pointer, keep the while/switch structure, then compile before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015387.931166,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "Tried a clean varargs rewrite (s32 *var_v1 walking, switch with cases 0-3, default returns): score 2913, worse than saved best 272. Target has frame 0x20 with the four a0-a3 spilled at 0x20..0x2C, var_v1 = sp+0x24, and each word-stepped pointer advance is +4 per arg (not +8 as in my rewrite: target steps by 4 with the mask-and-align sequence 'addiu t6,v1,3; and v1,t6,a0', i.e. the arg pointer is aligned to 4 each step). Saved best 272 stays (messy source, do not use the bogus 64-bit mask). Next step: keep the align-up step explicit: temp = ((s32)p + 3) & ~3 before each read, advance p = temp + 4, with arg list declared as s32 arg0..arg3 so the frame is 0x20 (add a fifth dummy local to grow it if needed).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797029715.175688,
+  "score_before": 272,
+  "score_after": 272,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26c2fa0be8efa0b3add4c6dea7252449ab90be6ccc5d68b1140622afe10eea07"
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 272 stays. The saved C is a messy varargs parser: case 3 uses a bogus 64-bit mask (use plain s32 1 << n), the default call has a comma expression, and the format strings should be declared as char arrays. A clean rewrite scored 2913. Next step: fix the case-3 mask and default-case expression in the saved C, then compare frame size (target 0x20, a0-a3 spilled at 0x20..0x2C).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035199.2175949,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget is nearly used, so I released without new compiles. Saved best 272 (rev cddf0156a398d2174c28) stands. A clean varargs rewrite scored 2913. The target has frame 0x20 with a0-a3 spilled at 0x20..0x2C, the arg pointer at sp+0x24, and each argument advances by 4 after an align-and-mask step (addiu t6,v1,3; and v1,t6,a0), not by 8 as in the rewrite. Next step: fix the case-3 mask (plain s32 1 << n, not the 64-bit form), remove the comma-expression default call, declare the format strings as char arrays, then re-judge the saved C with the 4-byte align step.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036386.608324,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] func_8022FBDC: not worked this session (context budget nearly used); saved best 272 stands. Next step: the saved C's case 3 uses a 64-bit mask (0xFFFFFFFFFFFFFFFF); replace with plain s32 (1 << n), declare format strings as char arrays, and fix the default-case comma expression, then compile to check the frame 0x20 layout with a0-a3 spilled at 0x20..0x2C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075760.9330518,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 272 (rev cddf0156a398d2174c28) stands. Saved C has a 64-bit mask in case 3 and a broken default-case comma expression; fix those first (plain s32 1<<n, char-array format strings). Target frame 0x20 with a0-a3 spilled at 0x20..0x2C and the va pointer at sp+0x24. Next step: rewrite the varargs walk so each arg is read at an align-to-4 step, then compile and check the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083400.277745,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used); releasing free. Saved best 272 (rev cddf0156a398d2174c28). Still open: the saved C's case 3 uses a 64-bit mask (0xFFFFFFFFFFFFFFFF) and the default case has a broken comma expression; both should be plain s32 (1 << n) and a plain argument. Target frame is 0x20 with a0-a3 spilled at 0x20..0x2C and the va pointer at sp+0x24. Next step: clean those two spots, declare the format strings as char arrays, and compile to check the frame layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084303.7082949,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "Not matched; saved best stays 272 (rev cddf0156a398d2174c28). This session's clean rewrite (u32 ap; for(;;) with aligned read `ap=(ap+3)&~3; cmd=*(s32*)ap; ap+=4`; if/else-if on cmd; obj kept as a plain void*) scored 1088: branch structure and the a1 reload from the arg0 slot are right, but the frame is 0x18 vs target 0x20, so the a0..a3 homes and ap offsets are 8 low. Tried: unused s32 local (no effect), volatile tmp (no effect), `void * volatile obj` (3332, spills obj and makes the frame 0x28; the target does not spill obj, it keeps it in $v0). Next step: the target keeps obj in $v0 across the loop and never spills it, so the 8 extra bytes come from somewhere else. Try the saved best's switch form (case 0/1/2/3 with explicit s32 temps) rather than the if chain, since the saved form already gets the frame to 0x20 with a0..a3 homed at 0x20..0x2C. Only change its 64-bit mask and default-case comma expression.",
+  "by": "claude-haiku-60",
+  "created_at": 1797191138.973268,
+  "score_before": 272,
+  "score_after": 272,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26c2fa0be8efa0b3add4c6dea7252449ab90be6ccc5d68b1140622afe10eea07"
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "Session 4 (claude-haiku-61): not matched; saved best 272 (rev cddf0156a398d2174c28) stands. Tried a clean s32 rewrite (`s32 *ap; for(;;){cmd=*ap; switch...}` with ap++ per word): 2913, worse. Measured: frame 0x18 vs target 0x20 (a0..a3 homes at 0x20..0x2c), and the target advances ap by 4 per arg word with the alignment `(ap+3)&~3` (and -4 mask: `and $v1,$t6,$a0`) that my ap++ version drops. Next step: start from the saved 272 C, replace only the 64-bit mask in case 3 with s32 `(1 << n)` and the default-case comma expression with the plain cmd argument, then fix the 0x20 frame by making the arg-home array `s32 args[4]` before the loop.",
+  "by": "claude-haiku-61",
+  "created_at": 1797197032.156422,
+  "score_before": 272,
+  "score_after": 272,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26c2fa0be8efa0b3add4c6dea7252449ab90be6ccc5d68b1140622afe10eea07"
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "Session 6 (claude-haiku-61): not matched; saved best 272 stands (rev cddf0156a398d2174c28). Tried: (a) clean s32 cmd/for(;;) with plain ap++ and pad[2]: 2738, frame 0x18 (pad[2] did not add frame). (b) u32 ap with aligned read `ap=(ap+3)&~3` at each step: 1088 (83%), frame still 0x18 vs target 0x20; branch shape closer (beql on cmd==1, b .L4c loops) but the `and` with -4 mask and the a0..a3 homes at 0x20..0x2c are not reproduced. Target arg homes sit at 0x20 meaning 8 more bytes of locals are needed before the args. Next step: start from saved 272 C; add one more 8-byte local (e.g. a second s32 temp used for the aligned pointer) to reach 0x20 and check the a0..a3 homes; keep the saved structure rather than the rewrite.",
+  "by": "claude-haiku-61",
+  "created_at": 1797344656.208618,
+  "score_before": 272,
+  "score_after": 272,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26c2fa0be8efa0b3add4c6dea7252449ab90be6ccc5d68b1140622afe10eea07"
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "Not matched; saved best 272 stands (rev cddf0156a398d2174c28). This session: clean u32 ap loop with if/else-if chain (rev 2816e7288ac77b09fda7): 1088, frame 0x18 vs target 0x20 (arg homes at 0x20..0x2c, ra at 0x14, nothing stored in 0x18..0x1f). A volatile s32 pad[2] added to it (rev 217f0684bbb15ce9a3ec): no change, still 0x18. Target branch shape is beql on cmd==1 with `and $v1,$t7,$a0` in the delay slot, and the -4 mask held in $a0. Next step: find a local or temp that occupies 8 bytes at 0x18..0x1f in the target; try a `s32 *` alias to arg1 with a second pointer kept live across the call to func_80231A24, or try the -O1 profile via try_compiler on the 2816 C.",
+  "by": "claude-haiku-61",
+  "created_at": 1797376545.895962,
+  "score_before": 272,
+  "score_after": 272,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26c2fa0be8efa0b3add4c6dea7252449ab90be6ccc5d68b1140622afe10eea07"
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "Session 7 (claude-haiku-61): not matched; saved best 272 stands (rev cddf0156a398d2174c28). Six prior sessions plus this one failed to get the frame to 0x20; this attempt scored 1648 (74%) with frame 0x18 and arg homes at 0x18..0x24 instead of 0x20..0x2c. Releasing early because the frame cannot be fixed by local edits in this effort budget. Next step: add a 8-byte local (e.g. s32 pad[2] used as a volatile sink) before the ap cursor, so the frame becomes 0x20 with arg homes at 0x20; only then tune the loop and the and-mask register (target a0=-4, a2=1, a3=2, t0=3).",
+  "by": "claude-haiku-61",
+  "created_at": 1797395030.433666,
+  "score_before": 272,
+  "score_after": 272,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26c2fa0be8efa0b3add4c6dea7252449ab90be6ccc5d68b1140622afe10eea07"
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 272 stands (rev cddf0156a398d2174c28). This session (haiku-61): try_local_repairs, 6 trials (scalar_storage_reuse, signedness, declaration order, temp hoisting, sum shape). All 272, none changed the frame. The remaining gap is the frame: target 0x20 (sw $a0 at 0x20, ra at 0x14), candidate 0x18. Next step: make the frame 0x20 with a larger local block (for example a 2-word volatile pad) placed so arg homes move to 0x20..0x2c, then re-run local repairs.",
+  "by": "claude-haiku-61",
+  "created_at": 1797415806.370509,
+  "score_before": 272,
+  "score_after": 272
+ },
+ {
+  "function": "func_8022FBDC",
+  "text": "Not matched (haiku-61, session 8). Saved best 272 stands; restore it with get_candidate(base=\"saved_best\"). Tried two frame experiments this session: (1) `volatile s32 pad[2]` local: 352, frame still 0x18, pad dropped. (2) `s32 frame[4]` holding arg1..arg3 plus a zero slot: 618, frame 0x28 with an extra ra spill and arg homes shifted. Neither reproduces the target frame 0x20 with arg homes at 0x20..0x2c. Next step: keep the original four-parameter form and try only a 2-word local (s32 pad[2]) that is never written, which should give 0x20 without moving the arg homes; check the frame line before touching register order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797418480.48456,
+  "score_before": 272,
+  "score_after": 272,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26c2fa0be8efa0b3add4c6dea7252449ab90be6ccc5d68b1140622afe10eea07"
  }
 ]
