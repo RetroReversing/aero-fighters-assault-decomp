@@ -4384,22 +4384,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64dc4b51a5aeee38d4dbbb791c027967f56ec4921c7f35dba7ab70704ad5efda"
  },
  {
-  "function": "func_802CCD30",
-  "text": "Small-model attempt at func_802CCD30: 12 tries.\n  best 150 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 150 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 150 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1130 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 3800 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 tries. Best stays at 150 (own) and 3800 (-O1 row, down from 6249). Remaining diff: case 0 constant 6 is one register in target (hoisted into the beqz delay slot and shared by the 0x86 and D_8032AA84 stores); ours rematerializes it for the global store (extra addiu). Tried: if-chain (1780), chained assignment (260, reloads the field), shared temp in-arm (360), temp before switch (150, best), store order swapped (225), s32/u8 temp (150), array global (150), block pointer (does not compile).",
-  "by": "manual-75af2844501f4975",
-  "created_at": 1796599534.9351,
-  "score_before": 150,
-  "score_after": 150
- },
- {
-  "function": "func_802CCD30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_802CCD30: 12 tries.\n  best 150 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 150 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 150 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1130 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 3800 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 tries. Best stays at 150 (own) and 3800 (-O1 row, down from 6249). Remaining diff: case 0 constant 6 is one register in target (hoisted into the beqz delay slot and shared by the 0x86 and D_8032AA84 stores); ours rematerializes it for the global store (extra addiu). Tried: if-chain (1780), chained assignment (260, reloads the field), shared temp in-arm (360), temp before switch (150, best), store order swapped (225), s32/u8 temp (150), array global (150), block pointer (does not compile).",
-  "by": "manual-75af2844501f4975",
-  "created_at": 1796599534.950233,
-  "score_before": 150,
-  "score_after": 150
- },
- {
   "function": "func_8029E5DC",
   "text": "Best 140 (rev 391f32b2fb46354cfa18). Remaining diff: the constants are materialized in a different order. Target loads 0x199 first into t7 and stores it last to 0x1A0 (stores run 0x1A8=1, 0x1AA=0xE, 0x1A0=0x199). Permutations of the 5 short stores (64 orders) gave min 150 with the 1 loaded first. Tried: u16 vs s16 on the 0x1A0/0x1A8 stores (no change), a hoisted s32 v199 = 0x199 local (no change), signedness/declaration/goto local repairs (worse). Next step: try a source-level form that makes IDO load 0x199 before the 1 while keeping the store order, e.g. a struct-typed block assignment or a float-free initialiser of the 0x1A0..0x1AA halfwords.\nReordering the three halfword stores and the constant locals\nStore order changes the t7/t9 assignment; no order gave an exact match",
   "by": "api-claude-haiku-5-5-20",
@@ -14209,14 +14193,6 @@
   "score_after": 5
  },
  {
-  "function": "func_802CCD30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session allowance nearly used). Prior best 150 (ido-7.1 -O2 -mips2). Draft is a switch on arg0+0x1B with cases 0..2 and irregular jump table; its D_8032AA84 handling is wrong (it is a byte array, not a pointer). Next step: start from the saved best, not this draft; a sibling function func_802CCE48 (same unit, same shape) has a 4-case switch that may share the dispatch form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796669493.455549,
-  "score_before": 150,
-  "score_after": 150
- },
- {
   "function": "func_802C3ECC",
   "text": "Score 6 (one mismatch class left). Revision 0bf7e8d42d41953299ea: sp68 is s32[0x10] (0x40 bytes, matches the 0xa8 frame), decls in order sp68, sp64, sp60, sp5C, sp98[3], sp44[3]. Only remaining diff: IDO places sp98 at 0x50 but target has it at 0x98 (sp44 at 0x44 is right). Frame 0xa8 needs sp98 above the 0x30 matrix region. Tried, all worse: sp68[0xC] (frame 0x98, sp98 still at 0x50); sp98 declared first; sp44 before sp98; sp98[4] (frame 0xb0 or 0x98); sp98 after the ints. Next step: try a struct/union wrapper so sp98 sits at a high offset (e.g. one struct holding sp68 and sp98 with a 0x10 gap), or check whether the target's sp98 is really a separate f32[3] by looking at its callers' use.",
   "by": "api-claude-haiku-5-5-20",
@@ -17227,14 +17203,6 @@
   "created_at": 1796691370.741628,
   "score_before": 215,
   "score_after": 215
- },
- {
-  "function": "func_802CCD30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Handoff: start from the saved best (score 150), not the draft; the draft does not compile because D_8032AA80/D_8032AA84 are undeclared in its context. Next step: check the switch on arg0+0x1B with the sibling func_802CCE48 (same shape) and try proposal 51539607566 (dummy case labels for the jump table).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691373.979873,
-  "score_before": 150,
-  "score_after": 150
  },
  {
   "function": "func_802C22F4",
@@ -20915,15 +20883,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:43ad97c6450e4ed8aef4d4d28446e66868a95195de697f17120299a4ca006318"
  },
  {
-  "function": "func_802CCD30",
-  "text": "Candidate rev 8d8744c918e66247604d (score 360, 94.8%) rewrites the m2c draft with declared globals (extern u8 D_8032AA80, D_8032AA84) and plain *(u8*)((s8*)arg0+off) accesses; it compiles. Remaining diff: target hoists constants (addiu t9,6 before beqz on lbu 0x1B; t0=0xE and t2=7 also live across cases), mine recomputes them per case. Tried: if-else chain instead of switch (score 1780, worse); s32 temp_v0 (same 360). Next step: try writing case 0/1 shared stores as a common assignment before the dispatch (e.g. u8 k = 6; set 0x86 and D_8032AA84 from k) or try_local_repairs on rev 8d8744c918e66247604d for the switch-with-constants shape. Note the 150 historical best is from an unverified draft, not reproduced here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767839.938306,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
- },
- {
   "function": "func_802C22F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session; not worked (no compile). Start from the draft at rev 5c57bee8ae0bd6d0f6ac. Check the frame first: the 0x84 f32 local (sp84) and the 0x40 char array (sp44) against the target's stack offsets. Next step: compile the draft once, then verify the 2.5f/-2.5f selection on the (f0xF8 % 2) branch and the argument float constants 0xC1700000 / 0x44480000 / 0x40C00000 as f32 literals.",
   "by": "api-claude-haiku-5-5-20",
@@ -21661,15 +21620,6 @@
   "score_before": 9,
   "score_after": 9,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c02ef3a5dd861592bff220e53c7bdaeb0a162372459c01a7073f8cacf3b91fc0"
- },
- {
-  "function": "func_802CCD30",
-  "text": "Current best candidate 4143038f2b2e1d997dd4 scores 360 (compiles). Switch on *(u8*)(arg0+0x1B) with 3 cases compiles to beq chain (matches shape). Remaining diff: target hoists constants: addiu t7=0xE before the first beqz, t9=6 right after beqz (before case 0 body), t0=0xE and t2=7 live across cases; mine recomputes per case with v0 reused for 6/7 and t8 for 0xE. Tried: hoisting via function-scope s32 locals (compile errors due to variant independence; not re-tested as a combined patch). Next step: write case 0 and case 1 with a single shared local per constant declared at top of the if-block (e.g. s32 six=6; s32 e=0xE; used in both cases) in ONE compile_and_diff, rather than separate patches.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770811.8844428,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
  },
  {
   "function": "func_802C22F4",
@@ -24022,14 +23972,6 @@
   "score_before": 9,
   "score_after": 9,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c02ef3a5dd861592bff220e53c7bdaeb0a162372459c01a7073f8cacf3b91fc0"
- },
- {
-  "function": "func_802CCD30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session allowance reached). The machine draft does not compile: D_8032AA80 and D_8032AA84 are declared as s8 and s8[] here, but the saved best (360 at 4143038f2b2e1d997dd4 / 8d8744c918e66247604d) uses extern u8 D_8032AA80 and D_8032AA84 with plain *(u8 *)((s8 *)arg0 + off) accesses. Next step: start from that saved best, then hoist the constants the target keeps live across the cases (addiu t9=6 before the switch's beqz; t0=0xE and t2=7 live across cases).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782612.120173,
-  "score_before": 150,
-  "score_after": 150
  },
  {
   "function": "func_802C22F4",
@@ -31308,15 +31250,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c02ef3a5dd861592bff220e53c7bdaeb0a162372459c01a7073f8cacf3b91fc0"
  },
  {
-  "function": "func_802CCD30",
-  "text": "Best 360 (rev 8854525b5d346380f0fc): clean C with extern u8 D_8032AA80/D_8032AA84, switch on *(u8*)(arg0+0x1B) with 3 cases (0,1,2 beq chain, matches shape). All instructions match in kind; remaining diff is register/hoisting: target computes 0xE into t7 before the first beqz and 6 into t9 in the beqz delay slot, case 1 uses t0=0xE and t2=7 (hoisted), case 2 calls func_802CA3A8 then return path lbu $t3,0x27($sp). Mine uses t8 for 0xE and v0 for 6/7 and a nop in the delay slot. Tried: reordering stores within cases 0/1 (595-790, worse); local u8 constant temps (360, no change). Next step: try hoisting the constants via a function-scope temp declared in the order the target allocates (t7=0xE, t9=6), or a separate variable for 6 stored in case 0 only; check whether IDO wants the 0xE store moved into the header via a shared temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808745.319656,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
- },
- {
   "function": "func_802C22F4",
   "text": "Saved best stays 2 (sp84 declared first, char sp44[0x40]; only diff is spill slot: target swc1 f0 at 0x84($sp) and sp44 at 0x44; ours sp84 at 0x40, sp44 at 0x44). Tried this session (judged): array-first order -> 5 (sp44 moves to 0x48, sp84 still 0x40); sp44[0x44] -> 11; sp44[0x3C] -> 5; extra s32 pad[4] / pad before sp84 -> 11; f32 sp84[1] form does not compile (use sp84[0] needed, errors pending). IDO keeps the float spill below the array in every order tried. Next step: make the float spill sit above the 0x40 array: try a struct local `struct {char a[0x40]; f32 f;}` or try the f32 spill as a `f32 sp84[1]` with sequential patches (declaration + assignment + call in one compile_and_diff), or accept as near-match.",
   "by": "api-claude-haiku-5-5-20",
@@ -37691,15 +37624,6 @@
   "created_at": 1796830041.210266,
   "score_before": 9,
   "score_after": 9
- },
- {
-  "function": "func_802CCD30",
-  "text": "Clean C (extern u8 D_8032AA80/D_8032AA84, switch on *(u8*)(arg0+0x1B) with cases 0,1,2, case 2 calls func_802CA3A8) scores 360 at revision 15ac265d5086f97ca94d (beq chain matches shape). Remaining diff: target hoists constants: addiu t7=0xE before the first beqz, t9=6 in the beqz delay slot, t0=0xE and t2=7 hoisted; mine reloads constants per case into v0/t8/t9. try_local_repairs families (declaration/narrow/else-if/flag reset) all 360 or worse; sp27 as s32 -> 1940/385. Next step: force constants 0xE and 6 into shared locals declared before the switch (e.g. u8 a = 0xE, b = 6 in the if block) so IDO hoists them into t7/t9 before the beqz.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830087.552326,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
  },
  {
   "function": "func_802C22F4",
@@ -57861,14 +57785,6 @@
   "score_after": 15
  },
  {
-  "function": "func_802CCD30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, so no compile on this claim. Best 360 at rev 8854525b5d346380f0fc (clean C with a 3-case beq chain on *(u8*)(arg0+0x1B)). Remaining diff is constant hoisting: target loads 0xE into t7 before the first beqz and 6 into t9 in the delay slot. Next step: hoist `D_8032AA80 = 0xE` above the switch and test whether IDO then keeps the constant in a register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797002441.38373,
-  "score_before": 150,
-  "score_after": 150
- },
- {
   "function": "func_802CA7AC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, so no compile on this claim. Saved best 589 at 247b949e12b342253ca0 (m2c draft) stands; the clean rewrite 7a5ffe90bee71716e9ce scores 893 with correct control flow. Remaining diff is frame layout and register allocation: target saves ra and s0..s7 (frame 0x48, s6 at 0x34), keeps s7=0x48 across the loop. Next step: write the clean version with sp44 as an uninitialized s32 local, and try an 8-element s32 frame array so the saved registers line up.",
   "by": "api-claude-haiku-5-5-20",
@@ -58190,15 +58106,6 @@
   "score_before": 30,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
- },
- {
-  "function": "func_802CCD30",
-  "text": "Best now 360 (rev 4ffeb3d527453b466cce): clean C with extern u8 D_8032AA80/D_8032AA84 (plain scalar stores, not the m2c s8[] form) and a 3-case switch on *(u8*)(arg0+0x1B) (cases 0,1 store constants, case 2 calls func_802CA3A8). Shape matches (beqz/beq chain, lui/sb pairs). Remaining diff: target keeps constant 6 in t9 and loads it into the beqz delay slot (addiu t9,$zero,6 before the case-0 branch), and holds 0xE in t7/t0 and 7 in t2 across blocks; ours materializes constants per block (nop in delay slot, v0 reused). Variants tried: swap order of the 0x86 and AA84 stores in case 0 (430, worse); (u8) cast on the switch value (360, same); reorder 0x86 store before AA80 in case 1 (765, worse). Next step: try a source form where the 6 constant is shared (e.g. a local u8 v = 6 declared before the switch, or an if-chain 'if (v==0){..} else if (v==1)' instead of switch) to get the constant hoisted into the delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797007518.695395,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
  },
  {
   "function": "func_802CA7AC",
@@ -60742,15 +60649,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
- },
- {
-  "function": "func_802CCD30",
-  "text": "Still best 150 (rev 1b4fd271c32c78f61249, the saved best). This session: hoisting `D_8032AA80 = 0xE;` above the switch scored 615 (worse; target keeps the 0xE store inside each case arm, with addiu t7,0xE before the case-0 branch only as register allocation). Not tried: loading 6 into the beqz delay slot via a shared `temp = 6` local declared before the switch. Next step: from the saved best, add `u8 k = 6;` before the switch and use it in case 0 for the `(*__base_D_8032AA84)` store, then compile once. Note the handoff's 360 figure is not comparable (it reads as a worse score; lower is better).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797015698.4638562,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
  },
  {
   "function": "func_802CA7AC",
@@ -70163,15 +70061,6 @@
   "score_after": 900
  },
  {
-  "function": "func_802CCD30",
-  "text": "Stuck at score 150 (97.8%). Only remaining diff: the constant 6 is materialized into register t8 by my C but the target uses t9 (addiu t9,$zero,6 before the case-0 beqz). Tried this session: dropping __base_D_8032AA84 local and using D_8032AA84[0] (150, same); compile_variants/try_local_repairs families (narrow_widening, entry_parameter_clobber, flag_one_reset_decrement, call_argument_temp_inline, nested_call_local_name, arm_constant_fence_local) all worse (175-1730); hoisting 0xE above switch worse (615); u8 k6 = 6 local declared before switch (150, same register t8). Next step: try a local declared AFTER temp_v0 or as a different type/name so IDO's register allocator gives the constant t9 (e.g. declare two locals k6/k7 and reorder); or accept 150.\nshared u8 k6=6 local before switch, used in case 0 stores\nscore unchanged at 150; register still t8 instead of t9",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076140.523438,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
- },
- {
   "function": "func_802C3344",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Best stays 360 at rev 4e7613c01e1c1e956fbc (also see rev 438d1d81d4056b740f97 with local f32 keep = arg1). Next step: compile the best and diff the switch arm order against the target's compare chain (12 first) before changing the default/case-13 shape.",
   "by": "api-claude-haiku-5-5-20",
@@ -74342,14 +74231,6 @@
   "score_after": 900
  },
  {
-  "function": "func_802CCD30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; saved best 150 (rev 1b4fd271c32c78f61249) unchanged. Only remaining diff is register allocation: the constant 6 goes into t8 but the target uses t9 for the case-0 beqz path. Next step: add a shared `u8 k = 6;` declared before the switch and store it in both the field and the D_8032AA84 write, to pull the constant into the beqz delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084710.344183,
-  "score_before": 150,
-  "score_after": 150
- },
- {
   "function": "func_802C3344",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; saved best 360 (rev 4e7613c01e1c1e956fbc) unchanged. Judged earlier: default: break 2102, dropping case 13 830, if/else in source order 1225. Next step: compile rev 4e7613c01e1c1e956fbc and diff the switch arm order against the target's compare chain (case 12 first) before changing the default/case-13 shape; also try the local `f32 keep = arg1` form at rev 438d1d81d4056b740f97.",
   "by": "api-claude-haiku-5-5-20",
@@ -74747,15 +74628,6 @@
   "created_at": 1797085693.343405,
   "score_before": 900,
   "score_after": 900
- },
- {
-  "function": "func_802CCD30",
-  "text": "Saved best 150 unchanged (score stays 150 under all tried edits). Tried this session: shared `temp_v0 = 6` used for both stores (150, same, register still t8); try_local_repairs families narrow_widening/entry_parameter_clobber/flag_one_reset_decrement/call_result_local_split/nested_call_local_name/arm_constant_fence_local all worse or equal (175..1730). Remaining diff is only the register for the constant 6 (target t9, ours t8). Next step: try declaring the case-0 constant as its own u8 local declared after temp_v0 and before the switch, or move the D_8032AA80 store after the field store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085712.285662,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
  },
  {
   "function": "func_802C3344",
@@ -102647,5 +102519,187 @@
   "score_before": 495,
   "score_after": 495,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:df04dedbfa0d47d89c60ecacdddee6cc1cadb42a9a7ec74f4c8766b55a4a7dae"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "Small-model attempt at func_802CCD30: 12 tries.\n  best 150 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 150 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 150 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1130 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 3800 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 tries. Best stays at 150 (own) and 3800 (-O1 row, down from 6249). Remaining diff: case 0 constant 6 is one register in target (hoisted into the beqz delay slot and shared by the 0x86 and D_8032AA84 stores); ours rematerializes it for the global store (extra addiu). Tried: if-chain (1780), chained assignment (260, reloads the field), shared temp in-arm (360), temp before switch (150, best), store order swapped (225), s32/u8 temp (150), array global (150), block pointer (does not compile).",
+  "by": "manual-75af2844501f4975",
+  "created_at": 1796599534.9351,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_802CCD30: 12 tries.\n  best 150 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 150 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 150 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1130 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 3800 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n12 tries. Best stays at 150 (own) and 3800 (-O1 row, down from 6249). Remaining diff: case 0 constant 6 is one register in target (hoisted into the beqz delay slot and shared by the 0x86 and D_8032AA84 stores); ours rematerializes it for the global store (extra addiu). Tried: if-chain (1780), chained assignment (260, reloads the field), shared temp in-arm (360), temp before switch (150, best), store order swapped (225), s32/u8 temp (150), array global (150), block pointer (does not compile).",
+  "by": "manual-75af2844501f4975",
+  "created_at": 1796599534.950233,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session allowance nearly used). Prior best 150 (ido-7.1 -O2 -mips2). Draft is a switch on arg0+0x1B with cases 0..2 and irregular jump table; its D_8032AA84 handling is wrong (it is a byte array, not a pointer). Next step: start from the saved best, not this draft; a sibling function func_802CCE48 (same unit, same shape) has a 4-case switch that may share the dispatch form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796669493.455549,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Handoff: start from the saved best (score 150), not the draft; the draft does not compile because D_8032AA80/D_8032AA84 are undeclared in its context. Next step: check the switch on arg0+0x1B with the sibling func_802CCE48 (same shape) and try proposal 51539607566 (dummy case labels for the jump table).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691373.979873,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "Candidate rev 8d8744c918e66247604d (score 360, 94.8%) rewrites the m2c draft with declared globals (extern u8 D_8032AA80, D_8032AA84) and plain *(u8*)((s8*)arg0+off) accesses; it compiles. Remaining diff: target hoists constants (addiu t9,6 before beqz on lbu 0x1B; t0=0xE and t2=7 also live across cases), mine recomputes them per case. Tried: if-else chain instead of switch (score 1780, worse); s32 temp_v0 (same 360). Next step: try writing case 0/1 shared stores as a common assignment before the dispatch (e.g. u8 k = 6; set 0x86 and D_8032AA84 from k) or try_local_repairs on rev 8d8744c918e66247604d for the switch-with-constants shape. Note the 150 historical best is from an unverified draft, not reproduced here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767839.938306,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "Current best candidate 4143038f2b2e1d997dd4 scores 360 (compiles). Switch on *(u8*)(arg0+0x1B) with 3 cases compiles to beq chain (matches shape). Remaining diff: target hoists constants: addiu t7=0xE before the first beqz, t9=6 right after beqz (before case 0 body), t0=0xE and t2=7 live across cases; mine recomputes per case with v0 reused for 6/7 and t8 for 0xE. Tried: hoisting via function-scope s32 locals (compile errors due to variant independence; not re-tested as a combined patch). Next step: write case 0 and case 1 with a single shared local per constant declared at top of the if-block (e.g. s32 six=6; s32 e=0xE; used in both cases) in ONE compile_and_diff, rather than separate patches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770811.8844428,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session allowance reached). The machine draft does not compile: D_8032AA80 and D_8032AA84 are declared as s8 and s8[] here, but the saved best (360 at 4143038f2b2e1d997dd4 / 8d8744c918e66247604d) uses extern u8 D_8032AA80 and D_8032AA84 with plain *(u8 *)((s8 *)arg0 + off) accesses. Next step: start from that saved best, then hoist the constants the target keeps live across the cases (addiu t9=6 before the switch's beqz; t0=0xE and t2=7 live across cases).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782612.120173,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "Best 360 (rev 8854525b5d346380f0fc): clean C with extern u8 D_8032AA80/D_8032AA84, switch on *(u8*)(arg0+0x1B) with 3 cases (0,1,2 beq chain, matches shape). All instructions match in kind; remaining diff is register/hoisting: target computes 0xE into t7 before the first beqz and 6 into t9 in the beqz delay slot, case 1 uses t0=0xE and t2=7 (hoisted), case 2 calls func_802CA3A8 then return path lbu $t3,0x27($sp). Mine uses t8 for 0xE and v0 for 6/7 and a nop in the delay slot. Tried: reordering stores within cases 0/1 (595-790, worse); local u8 constant temps (360, no change). Next step: try hoisting the constants via a function-scope temp declared in the order the target allocates (t7=0xE, t9=6), or a separate variable for 6 stored in case 0 only; check whether IDO wants the 0xE store moved into the header via a shared temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808745.319656,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "Clean C (extern u8 D_8032AA80/D_8032AA84, switch on *(u8*)(arg0+0x1B) with cases 0,1,2, case 2 calls func_802CA3A8) scores 360 at revision 15ac265d5086f97ca94d (beq chain matches shape). Remaining diff: target hoists constants: addiu t7=0xE before the first beqz, t9=6 in the beqz delay slot, t0=0xE and t2=7 hoisted; mine reloads constants per case into v0/t8/t9. try_local_repairs families (declaration/narrow/else-if/flag reset) all 360 or worse; sp27 as s32 -> 1940/385. Next step: force constants 0xE and 6 into shared locals declared before the switch (e.g. u8 a = 0xE, b = 6 in the if block) so IDO hoists them into t7/t9 before the beqz.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830087.552326,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, so no compile on this claim. Best 360 at rev 8854525b5d346380f0fc (clean C with a 3-case beq chain on *(u8*)(arg0+0x1B)). Remaining diff is constant hoisting: target loads 0xE into t7 before the first beqz and 6 into t9 in the delay slot. Next step: hoist `D_8032AA80 = 0xE` above the switch and test whether IDO then keeps the constant in a register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797002441.38373,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "Best now 360 (rev 4ffeb3d527453b466cce): clean C with extern u8 D_8032AA80/D_8032AA84 (plain scalar stores, not the m2c s8[] form) and a 3-case switch on *(u8*)(arg0+0x1B) (cases 0,1 store constants, case 2 calls func_802CA3A8). Shape matches (beqz/beq chain, lui/sb pairs). Remaining diff: target keeps constant 6 in t9 and loads it into the beqz delay slot (addiu t9,$zero,6 before the case-0 branch), and holds 0xE in t7/t0 and 7 in t2 across blocks; ours materializes constants per block (nop in delay slot, v0 reused). Variants tried: swap order of the 0x86 and AA84 stores in case 0 (430, worse); (u8) cast on the switch value (360, same); reorder 0x86 store before AA80 in case 1 (765, worse). Next step: try a source form where the 6 constant is shared (e.g. a local u8 v = 6 declared before the switch, or an if-chain 'if (v==0){..} else if (v==1)' instead of switch) to get the constant hoisted into the delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797007518.695395,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "Still best 150 (rev 1b4fd271c32c78f61249, the saved best). This session: hoisting `D_8032AA80 = 0xE;` above the switch scored 615 (worse; target keeps the 0xE store inside each case arm, with addiu t7,0xE before the case-0 branch only as register allocation). Not tried: loading 6 into the beqz delay slot via a shared `temp = 6` local declared before the switch. Next step: from the saved best, add `u8 k = 6;` before the switch and use it in case 0 for the `(*__base_D_8032AA84)` store, then compile once. Note the handoff's 360 figure is not comparable (it reads as a worse score; lower is better).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015698.4638562,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "Stuck at score 150 (97.8%). Only remaining diff: the constant 6 is materialized into register t8 by my C but the target uses t9 (addiu t9,$zero,6 before the case-0 beqz). Tried this session: dropping __base_D_8032AA84 local and using D_8032AA84[0] (150, same); compile_variants/try_local_repairs families (narrow_widening, entry_parameter_clobber, flag_one_reset_decrement, call_argument_temp_inline, nested_call_local_name, arm_constant_fence_local) all worse (175-1730); hoisting 0xE above switch worse (615); u8 k6 = 6 local declared before switch (150, same register t8). Next step: try a local declared AFTER temp_v0 or as a different type/name so IDO's register allocator gives the constant t9 (e.g. declare two locals k6/k7 and reorder); or accept 150.\nshared u8 k6=6 local before switch, used in case 0 stores\nscore unchanged at 150; register still t8 instead of t9",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076140.523438,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; saved best 150 (rev 1b4fd271c32c78f61249) unchanged. Only remaining diff is register allocation: the constant 6 goes into t8 but the target uses t9 for the case-0 beqz path. Next step: add a shared `u8 k = 6;` declared before the switch and store it in both the field and the D_8032AA84 write, to pull the constant into the beqz delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084710.344183,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "Saved best 150 unchanged (score stays 150 under all tried edits). Tried this session: shared `temp_v0 = 6` used for both stores (150, same, register still t8); try_local_repairs families narrow_widening/entry_parameter_clobber/flag_one_reset_decrement/call_result_local_split/nested_call_local_name/arm_constant_fence_local all worse or equal (175..1730). Remaining diff is only the register for the constant 6 (target t9, ours t8). Next step: try declaring the case-0 constant as its own u8 local declared after temp_v0 and before the switch, or move the D_8032AA80 store after the field store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085712.285662,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "Best 150 (97.8%) at revision 1aaaf8d03b8442c90605 (saved best, same C). Measured this session: the only remaining diff is register allocation. Target loads the case-0 constant 6 into $t9 (used for the 0x86 store and the D_8032AA84 store); ours loads it into $t8, and for the base store a second `addiu $t9,6`. Tried: shared `temp_v0 = 6` for both stores (150, same, register still t8); try_local_repairs families matched_integer_prototype, narrow_widening, entry_parameter_clobber (150/1730/175, no gain). Also a separate `u8 k` local was not tried. Next step: try a distinct local `u8 k;` declared before temp_v0 and assigned `k = 6` once before both stores, so the allocator has a live value to place in $t9; otherwise accept 150 as the best.",
+  "by": "claude-haiku-60",
+  "created_at": 1797192770.068799,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "Session 61 (claude-haiku-61): best is the switch form, score 360 (rev 5cd7e71ab9d1dfeacc99; d191b596f0b461164501 is the same score with a shared `u8 k`). The shape matches; the remaining 210 points are register allocation and one hoisted constant: the target preloads $t9=6 and $t0=0xE before the branch, and ours reuses $v0/$t8 for them, with the 0x27(sp) reload in $t9 where the target uses $t3. Tried and worse: if/else-if chain on a u8 v (1780), try_local_repairs families matched_integer_prototype (360, equal), narrow_widening (1940), entry_parameter_clobber (385). Next step: a case-0 path that writes D_8032AA84 before 0x86 (store order swap) to see whether it moves the $t9 preload; a single compile is enough to decide.",
+  "by": "claude-haiku-61",
+  "created_at": 1797198297.501534,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "claude-haiku-61 session 62: best stays 150 (97.8%), revision a36c9b331109f8a6af24 (plain *((s8*)arg0+off) form; M2C_FIELD macro is not valid C, don't use it). Only remaining diff is register allocation: target keeps 6 in $t9 across the 0x86 store and the D_8032AA84 store, and loads 0xE/7 into t0/t2 in cases 0/1; ours uses t8, v0 and reloads sp27 into t1 instead of t3. Tried: plain-pointer rewrite (150); try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source (no untried applicable repairs); hoisted `u8 k6 = 6` shared by both case-0 stores (150, unchanged). Next step: try a separate local for the sp27 flag (target keeps it at 0x27($sp) and lbu's into $t3) or move the case-0 6 constant into the else-branch, via compile_and_diff.",
+  "by": "claude-haiku-61",
+  "created_at": 1797349426.858231,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "Not matched; saved best stays 150 (rev a36c9b331109f8a6af24). New this claim: hoisting the constants 6 and 0xE into s32 locals before the switch (rev 7b853a5abe1fc1564db2) gives 150, no change. The target preloads 6 into $t9 before the branch, but the candidate still reloads it in the case body, so the register choice does not change. Only register allocation remains, so local register tweaks have been exhausted.",
+  "by": "claude-haiku-61",
+  "created_at": 1797378470.254632,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "claude-haiku-61 session 63: no improvement beyond saved 150 (rev a36c9b331109f8a6af24). Tried an if/else-if chain with direct *((u8*)arg0+0x1B) reads (rev 8e8dacb009bdfc5ce334): 1780, worse. Target is a branch chain (beqz / beq $at,1 / beq $at,2) with 0xE and 6 preloaded into t7/t9 before the branch; our version keeps the constants in different registers. Only register allocation remains in the 150 form.\nswitch form plus if/else-if chain with direct byte reads\nif-chain scored 1780 (worse); switch form unchanged at 150",
+  "by": "claude-haiku-61",
+  "created_at": 1797396855.5413492,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
+ },
+ {
+  "function": "func_802CCD30",
+  "text": "Releasing now, with reason: I could not reproduce the saved 150 source in this session. get_candidate(saved_best) returned the m2c draft with undefined-symbol compile errors, and the plain rewrite scores 360. The residual is register allocation only, so the next agent needs the exact 150 source (rev a36c9b331109f8a6af24) before any edits. Next step: recover that source from history, then try compile_variants reordering the two case-0 stores (D_8032AA84 store before the arg0+0x86 store), and check whether the target's `addiu $t9,$zero,6` hoist appears.",
+  "by": "claude-haiku-61",
+  "created_at": 1797420417.65781,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d40506a97cc028908c15239251fd32ffa1cf60de9f99aa38bc73d04fe0ccfe"
  }
 ]
