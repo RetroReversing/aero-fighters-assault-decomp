@@ -49,6 +49,7 @@ typedef struct {
 void func_802E2F58(void *arg0, s32 arg1, s32 arg2)
 {
   f32 sp24;
+  f32 temp_fv1;
   f32 temp_fa0;
   f32 temp_fv0;
   f32 temp_fv0_2;
@@ -56,7 +57,6 @@ void func_802E2F58(void *arg0, s32 arg1, s32 arg2)
   s32 temp_v0;
   f32 var_fv1;
   f32 var_fv1_2;
-  f32 temp_fv1;
   temp_v0 = ((Rec_func_802E2F58_arg0 *) arg0)->m14;
   if (0)
   {
@@ -143,9 +143,8 @@ void func_802E2F58(void *arg0, s32 arg1, s32 arg2)
       {
         ((Rec_func_802E2F58_arg0 *) arg0)->m5CC = temp_fv0_3;
       }
-      ((Rec_func_802E2F58_arg0 *) arg0)->m9C = 1.0f;
-      
       ((Rec_func_802E2F58_arg0 *) arg0)->m98 = (f32) (((func_80234AF0() - 0.5f) * D_80343DD8 + D_80343DDC) * (((Rec_func_802E2F58_arg0 *) arg0)->m8C));
+      ((Rec_func_802E2F58_arg0 *) arg0)->m9C = 1.0f;
       if (func_80234AF0() > 0.5f)
       {
         ((Rec_func_802E2F58_arg0 *) arg0)->m9C = (f32) ((((Rec_func_802E2F58_arg0 *) arg0)->m9C) * (-1.0f));
