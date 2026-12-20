@@ -9514,14 +9514,6 @@
   "score_after": 6098
  },
  {
-  "function": "corrupted_init",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; session capacity nearly used. The draft does not compile (pointer-vs-int compare in do-while, sp15A/unksp159 are bogus locals). Structure: zeroes 0x100 bytes of arg1 in 4-byte steps (the 0x102/0x103/0x104/0xFD byte stores), sets arg1[0x100]=0xFF, then loops over arg0+0x64 bytes calling func_80245404 with a 16-entry u16 table (sp58[16] as u16 array), and sets bits in arg1+0x101 indexed by (value%8)<<5 and value/4. Next step: rewrite with `u16 tbl[16]` and explicit index math; check the zero-fill loop first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796654770.701277,
-  "score_before": 6064,
-  "score_after": 6064
- },
- {
   "function": "func_80204E0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 (profile 787 for the saved C), the srl-vs-sra difference is fixed by casting the call result: `(D_8025B8C8 - ((u32)func_80237720() >> 2))` gives score 587 (trial ab089d7b124a9626c099, compiler_experiments on revision 0ff26931ea934fc95b07). Under ido-7.1 (function's own profile) this exact change was not measured. Remaining ido-5.3 diffs: stack spill of sp38 at 0x30 vs target 0x38 (layout of the sp3C/sp38/sp34 locals), and register-order of the func_8024AF40-func_8024AE70 subtraction (target computes &AF40-&AE70 via a lui into t2 before the addiu; mine computes it after). Next step: apply the u32 cast in the saved C, then try declaring sp38 as an extra local (or dropping the sp38 temp so the spill lands at 0x38) and check the -(&func_8024AF40 - &func_8024AE70) operand order.",
   "by": "api-claude-haiku-5-5-20",
@@ -24228,14 +24220,6 @@
   "score_after": 3807
  },
  {
-  "function": "corrupted_init",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Draft does not compile (pointer-vs-int compare in do-while, bogus sp15A/unksp159 locals). Structure: zero 0x100 bytes of arg1 in 4-byte steps (stores at +0x102/+0x103/+0x104/+0xFD), set arg1[0x100]=0xFF, then loop over arg0+0x64 entries calling func_80245404 with a 16-entry u16 table on the stack and setting bits in arg1+0x101 per entry (bit = var_s0 % 8, row = (u8)entry % 8 << 5). Next step: rewrite cleanly from the assembly with a real u16 sp table and check the zeroing loop shape first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791769.104936,
-  "score_before": 5808,
-  "score_after": 5808
- },
- {
   "function": "func_80305A38",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. The m2c draft is a switch on arg3 with cases 0/2/5 (func_80316B10 with 0x40000000), 1 (0x3F800000), 12-15 (0x40000000), 8/10/3/6 (each subtracts a float from an arg0 field at 0xC30/0xC2C/0xC38/0xC34 and, at <=0, calls func_8021B240 twice), then the 0x4C float update and the 0xC56 flag. Next step: write the switch with the real case labels from the target jump table, compile once, and read the diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -31338,14 +31322,6 @@
   "created_at": 1796817772.198648,
   "score_before": 3807,
   "score_after": 3807
- },
- {
-  "function": "corrupted_init",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read the brief only; no compile this session. The m2c draft does not compile: a pointer-vs-int compare in the do-while (var_a0 != &sp15A), bogus sp15A/unksp159 locals, and a type error on &sp58[0][var_v0_2]. Structure: zeroes 0x100 bytes of arg1 in 4-byte steps (byte stores at +0x102/+0x103/+0x104/+0xFD), sets arg1[0x100]=0xFF, then loops over arg0+0x64 entries calling func_80245404(arg0, u16 table, 0, idx & 0xFF) and folding a 16-entry u16 table into arg1 bitmasks (|= 1<<(idx%8) at +0x101 offsets). Next step: rewrite cleanly with a u16 sp58[16]-style table and explicit index variables; compile once for a baseline before tuning registers. Depends on func_80245404 (see its notes; no matched version yet).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817779.4416351,
-  "score_before": 5808,
-  "score_after": 5808
  },
  {
   "function": "func_80315764",
@@ -39622,14 +39598,6 @@
   "score_after": 3807
  },
  {
-  "function": "corrupted_init",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget nearly used. The saved m2c draft does not compile (pointer-vs-int compare at the do-while on &sp15A, bogus sp15A/unksp159 locals, type error on &sp58[0][var_v0_2]). Structure: zeroes 0x100 bytes of arg1 in 4-byte steps (byte stores at +0x102/+0x103/+0x104/+0xFD), sets arg1[0x100]=0xFF, then loops over arg0+0x64 entries calling func_80245404 with a 16-entry u16 table on the stack; the table is then scanned in pairs setting bits in arg1 at (idx/4)+((val%8)<<5)+0x101. Next step: rewrite cleanly as one zeroing loop, one table-driven loop with explicit u16 indexing, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846960.1597598,
-  "score_before": 5808,
-  "score_after": 5808
- },
- {
   "function": "func_80315764",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly used. Keep the saved best (1528, all-scalar locals, frame 0xb0) as the starting point; the current draft has the bad `&sp9C` / `!= &spA8` pointer compare. Target frame is 0x230 with address-taken arrays at 0x5C, 0x9C (3 words), 0xA8, 0xE8, 0x128, 0x168, 0x1A8, 0x1EC. Arg1/arg2 are f32 (mtc1 at entry). Next step: write the 4 dispatch branches with explicit s32 arrays of the right sizes in declaration order, then compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -43780,15 +43748,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d819ea4ce195f79b27aa2e7bdebfd006478e3e3e63778a1089bc06151d7e045d"
  },
  {
-  "function": "corrupted_init",
-  "text": "Draft at revision 61cef561d047b1edb45b does not compile cleanly (warnings/errors on var_a1 pointer assignment and the do-while compare against &sp15A) but the no-op patch judged it at score 5808 (68.6%). Main mismatch: frame is 0x168 in target and 0xc8 in ours. Target reads 0x158($sp) (lbu/lhu) for the u16 work buffer, so the local array sp58 is too small: it spans more than 0x100 bytes. Also the zeroing loop is in $v0/$v1 in the target, and the arg0 pointer is in $s3 (ours $s2). Next step: replace sp58[16] with a u16/s32 buffer large enough to produce a 0x168 frame, remove the sp15A/unksp159 bogus locals and the do-while(0) scaffolding, and rewrite the 0x80-iteration pair loop as a plain loop before compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796859443.482274,
-  "score_before": 5813,
-  "score_after": 5808,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5dc16ef315e81286a56282f35316c33fed6027efb6745072b48097b6c5bb8a37"
- },
- {
   "function": "func_80315764",
   "text": "Best candidate revision f72b25acf285ff5cb0b6 scores 1523 (92.3%). Remaining diff is almost all stack layout: target frame 0x230 with address-taken buffers at 0x5C (16 words), 0x9C (3 words), 0xA8, 0xE8, 0x128, 0x168, 0x1A8, 0x1EC (16 words each); ours is 0xB0 because those locals are scalar s32. Tried declaring them as arrays (s32 sp5C[16]; sp9C[3]; spA8[16]; ...): compile error because the call sites still pass &spXX (pointer to array). Next step: same array declarations, but change every `&spXX` argument to `spXX` (decay) and `var_s1_2 = &sp9C` to `var_s1_2 = sp9C`, then compile_and_diff. Also the loop comparison `var_s1_2 != &spA8` should become `!= spA8 + ...` or be re-expressed as a counter; check the 0x168/0x1A8 order against the target (target's sp1EC at 0x1EC is the highest buffer).",
   "by": "api-claude-haiku-5-5-20",
@@ -47250,14 +47209,6 @@
   "score_after": 3807
  },
  {
-  "function": "corrupted_init",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (context budget). Saved drafts do not compile (pointer vs int compare at the do-while on &sp15A; bogus sp15A/unksp159 locals; incompatible pointer assignment var_a1). Frame is 0x168 in the target, ours 0xc8; the target reads the u16 work buffer at 0x158($sp), so sp58 must span more than 0x100 bytes. Next step: write a clean version with a 0x100-byte zeroing loop over arg1 (4-byte steps, byte stores at +0x102/+0x103/+0x104/+0xFD), arg1[0x100]=0xFF, then the func_80245404 loop with a u16 work array sized to cover 0x158, and check the frame first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796873312.168318,
-  "score_before": 5808,
-  "score_after": 5808
- },
- {
   "function": "func_80315764",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (context budget). Saved best 1523 at rev f72b25acf285ff5cb0b6 (92.3%) is the start; the current draft has bad &sp9C / != &spA8 pointer compares, so do not use it. The gap is stack layout: the target frame is 0x230 with address-taken buffers at 0x5C (16 words), 0x9C (3 words), 0xA8, 0xE8, 0x128, 0x168, 0x1A8, 0x1EC (16 words each), while ours is 0xB0 with scalar locals. Next step: declare the buffers as real arrays of the right size, and replace the pointer-compare loop with an index loop (var_s2 += 0x194 is the existing counter pattern) to get rid of the compile error. Check the frame first.",
   "by": "api-claude-haiku-5-5-20",
@@ -47680,14 +47631,6 @@
   "created_at": 1796874205.402987,
   "score_before": 3993,
   "score_after": 3993
- },
- {
-  "function": "corrupted_init",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not continued (low effort budget, stopping this session). The saved drafts do not compile: the do-while compares var_a0 against &sp15A (pointer vs int, 'Unacceptable operand of == or !='), there are bogus sp15A/unksp159 locals, and var_a1 is assigned an incompatible pointer type. Frame is 0x168 in the target and 0xc8 in ours; the target reads the u16 work buffer at 0x158($sp), so sp58 must span more than 0x100 bytes. Best judged score is 5808 (68.6%). Next step: rewrite the work buffer as a single u16 array at the right offset, remove the bogus locals, and compile to check the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874217.693884,
-  "score_before": 5808,
-  "score_after": 5808
  },
  {
   "function": "func_80214E7C",
@@ -48132,14 +48075,6 @@
   "score_before": 6278,
   "score_after": 6278,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7878f1591546651039a6f474394e7324505538f6d0ac3780c2ef59aa4d3e290"
- },
- {
-  "function": "corrupted_init",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget; stopping). Inherited C does not compile: do-while compares a pointer with &sp15A (int) at the inner loop, and var_a1 is assigned an incompatible pointer type. Frame is 0x168 in target vs 0xc8 in ours; target reads the u16 work buffer at 0x158($sp), so the sp58 array must span more than 0x100 bytes. Next step: write a compiling skeleton first (make the loop compare against an integer/pointer-cast end, e.g. (s32)&sp58[16]), then match the frame size via array sizing, then the loop structure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875144.700624,
-  "score_before": 5808,
-  "score_after": 5808
  },
  {
   "function": "func_802E7914",
@@ -65013,14 +64948,6 @@
   "created_at": 1797078964.366535,
   "score_before": 3807,
   "score_after": 3807
- },
- {
-  "function": "corrupted_init",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget nearly used. The saved drafts don't compile (do-while compares a pointer with &sp15A, var_a1 gets an incompatible pointer type, bogus locals). Frame is 0x168 in target vs 0xc8 in ours; the u16 work buffer is read at 0x158($sp), so the sp58 array needs to span more. Next step: rewrite from the asm with a u16 buffer local, not from these drafts.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078968.404324,
-  "score_before": 5808,
-  "score_after": 5808
  },
  {
   "function": "func_80315764",
@@ -105632,5 +105559,130 @@
   "score_before": 2065,
   "score_after": 1750,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "corrupted_init",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; session capacity nearly used. The draft does not compile (pointer-vs-int compare in do-while, sp15A/unksp159 are bogus locals). Structure: zeroes 0x100 bytes of arg1 in 4-byte steps (the 0x102/0x103/0x104/0xFD byte stores), sets arg1[0x100]=0xFF, then loops over arg0+0x64 bytes calling func_80245404 with a 16-entry u16 table (sp58[16] as u16 array), and sets bits in arg1+0x101 indexed by (value%8)<<5 and value/4. Next step: rewrite with `u16 tbl[16]` and explicit index math; check the zero-fill loop first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796654770.701277,
+  "score_before": 6064,
+  "score_after": 6064
+ },
+ {
+  "function": "corrupted_init",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Draft does not compile (pointer-vs-int compare in do-while, bogus sp15A/unksp159 locals). Structure: zero 0x100 bytes of arg1 in 4-byte steps (stores at +0x102/+0x103/+0x104/+0xFD), set arg1[0x100]=0xFF, then loop over arg0+0x64 entries calling func_80245404 with a 16-entry u16 table on the stack and setting bits in arg1+0x101 per entry (bit = var_s0 % 8, row = (u8)entry % 8 << 5). Next step: rewrite cleanly from the assembly with a real u16 sp table and check the zeroing loop shape first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791769.104936,
+  "score_before": 5808,
+  "score_after": 5808
+ },
+ {
+  "function": "corrupted_init",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read the brief only; no compile this session. The m2c draft does not compile: a pointer-vs-int compare in the do-while (var_a0 != &sp15A), bogus sp15A/unksp159 locals, and a type error on &sp58[0][var_v0_2]. Structure: zeroes 0x100 bytes of arg1 in 4-byte steps (byte stores at +0x102/+0x103/+0x104/+0xFD), sets arg1[0x100]=0xFF, then loops over arg0+0x64 entries calling func_80245404(arg0, u16 table, 0, idx & 0xFF) and folding a 16-entry u16 table into arg1 bitmasks (|= 1<<(idx%8) at +0x101 offsets). Next step: rewrite cleanly with a u16 sp58[16]-style table and explicit index variables; compile once for a baseline before tuning registers. Depends on func_80245404 (see its notes; no matched version yet).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817779.4416351,
+  "score_before": 5808,
+  "score_after": 5808
+ },
+ {
+  "function": "corrupted_init",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget nearly used. The saved m2c draft does not compile (pointer-vs-int compare at the do-while on &sp15A, bogus sp15A/unksp159 locals, type error on &sp58[0][var_v0_2]). Structure: zeroes 0x100 bytes of arg1 in 4-byte steps (byte stores at +0x102/+0x103/+0x104/+0xFD), sets arg1[0x100]=0xFF, then loops over arg0+0x64 entries calling func_80245404 with a 16-entry u16 table on the stack; the table is then scanned in pairs setting bits in arg1 at (idx/4)+((val%8)<<5)+0x101. Next step: rewrite cleanly as one zeroing loop, one table-driven loop with explicit u16 indexing, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846960.1597598,
+  "score_before": 5808,
+  "score_after": 5808
+ },
+ {
+  "function": "corrupted_init",
+  "text": "Draft at revision 61cef561d047b1edb45b does not compile cleanly (warnings/errors on var_a1 pointer assignment and the do-while compare against &sp15A) but the no-op patch judged it at score 5808 (68.6%). Main mismatch: frame is 0x168 in target and 0xc8 in ours. Target reads 0x158($sp) (lbu/lhu) for the u16 work buffer, so the local array sp58 is too small: it spans more than 0x100 bytes. Also the zeroing loop is in $v0/$v1 in the target, and the arg0 pointer is in $s3 (ours $s2). Next step: replace sp58[16] with a u16/s32 buffer large enough to produce a 0x168 frame, remove the sp15A/unksp159 bogus locals and the do-while(0) scaffolding, and rewrite the 0x80-iteration pair loop as a plain loop before compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796859443.482274,
+  "score_before": 5813,
+  "score_after": 5808,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5dc16ef315e81286a56282f35316c33fed6027efb6745072b48097b6c5bb8a37"
+ },
+ {
+  "function": "corrupted_init",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (context budget). Saved drafts do not compile (pointer vs int compare at the do-while on &sp15A; bogus sp15A/unksp159 locals; incompatible pointer assignment var_a1). Frame is 0x168 in the target, ours 0xc8; the target reads the u16 work buffer at 0x158($sp), so sp58 must span more than 0x100 bytes. Next step: write a clean version with a 0x100-byte zeroing loop over arg1 (4-byte steps, byte stores at +0x102/+0x103/+0x104/+0xFD), arg1[0x100]=0xFF, then the func_80245404 loop with a u16 work array sized to cover 0x158, and check the frame first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873312.168318,
+  "score_before": 5808,
+  "score_after": 5808
+ },
+ {
+  "function": "corrupted_init",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not continued (low effort budget, stopping this session). The saved drafts do not compile: the do-while compares var_a0 against &sp15A (pointer vs int, 'Unacceptable operand of == or !='), there are bogus sp15A/unksp159 locals, and var_a1 is assigned an incompatible pointer type. Frame is 0x168 in the target and 0xc8 in ours; the target reads the u16 work buffer at 0x158($sp), so sp58 must span more than 0x100 bytes. Best judged score is 5808 (68.6%). Next step: rewrite the work buffer as a single u16 array at the right offset, remove the bogus locals, and compile to check the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874217.693884,
+  "score_before": 5808,
+  "score_after": 5808
+ },
+ {
+  "function": "corrupted_init",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget; stopping). Inherited C does not compile: do-while compares a pointer with &sp15A (int) at the inner loop, and var_a1 is assigned an incompatible pointer type. Frame is 0x168 in target vs 0xc8 in ours; target reads the u16 work buffer at 0x158($sp), so the sp58 array must span more than 0x100 bytes. Next step: write a compiling skeleton first (make the loop compare against an integer/pointer-cast end, e.g. (s32)&sp58[16]), then match the frame size via array sizing, then the loop structure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875144.700624,
+  "score_before": 5808,
+  "score_after": 5808
+ },
+ {
+  "function": "corrupted_init",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget nearly used. The saved drafts don't compile (do-while compares a pointer with &sp15A, var_a1 gets an incompatible pointer type, bogus locals). Frame is 0x168 in target vs 0xc8 in ours; the u16 work buffer is read at 0x158($sp), so the sp58 array needs to span more. Next step: rewrite from the asm with a u16 buffer local, not from these drafts.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078968.404324,
+  "score_before": 5808,
+  "score_after": 5808
+ },
+ {
+  "function": "corrupted_init",
+  "text": "Own rewrite from the target assembly did not compile: the project header lacks OSPfs, __OSInodeCache, __OSInode and __OSInodeUnit in this context, so every line errored. Inherited candidate was not used: its comments say it copies code matched in other games' projects, which is not allowed. Target facts from the assembly: frame 0x168; cache map is zeroed for 256 bytes at offset 0x101; cache->bank (0x100) = 0xFF; the outer loop runs bank < pfs->banks (0x64); the inner loop starts at 0x60 (inode_start_page) for bank 0 and at 1 otherwise, up to 128 pages, reading tpage (2 bytes) from the inode buffer at sp+0x58; the bank byte is at tpage+0 and the page byte at tpage+1; index is page/4 + (bank%8)*32 and the bit is 1<<(bank%8). Next step: add the struct declarations (or define them in the function's context via edit_context) and compile again, then check the signed %8/ /4 sequences.",
+  "by": "claude-haiku-61",
+  "created_at": 1797280570.463857,
+  "score_before": 2510,
+  "score_after": 2510
+ },
+ {
+  "function": "corrupted_init",
+  "text": "Not matched. Best saved score 2510 (86.4%): own rewrite with a `tpage` union local, `ret` checks, and `n = page/(128/32) + (bank%8)*32`. Target frame 0x168; the u16 tpage sits at 0x158($sp), so the inode buffer is near sp+0x58. Tried: dropping tpage and indexing tmp_inode.inode_page[i] directly gave 8122, worse, and changed the spill layout (s2/s3/s4 instead of s3/s4/s2). Do not repeat. Remaining diffs of the 2510 candidate: target uses `beq $v0,$at,0xc8` and `addiu $v0,$s1,1`, so offset is likely computed in a different branch shape; loop exit is a bgez on $s0 at the bottom. Next step: restore the 2510 candidate (saved_best), then try a tpage declared as u16 copy with the bank test via tpage.inode_t only after the ipage compare, and check the 0x168 frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797387243.801769,
+  "score_before": 2510,
+  "score_after": 2510,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:5a8a6e9395b5e196a70e0556b0d134441e71ce369a5eed092b6775c1ae540ecd:9e34b74e94deccfe12bb2e9a5180b29b21a838392d55358f2c343a831bfb3c81"
+ },
+ {
+  "function": "corrupted_init",
+  "text": "Not matched. Best saved 2510 (86.4%); the current revision scores 2512 with a `s32 pad;` local. I did not use the inherited candidate: its comments say it copies code matched in other games, which is not allowed. My own rewrite is the base: a u8 bank loop over the cache map with `n = page/4 + (bank%8)*32`, OSPfs layout with inode_start_page at 0x60 and banks at 0x64, and __OSInodeUnit tpage declared before __OSInode tmp_inode. Offsets now agree: tpage at 0x158($sp) and tmp_inode at 0x58. Remaining gap: the frame is 0x170 and the target's is 0x168. Adding pad[2] gives 0x170 too, and pad[1] changes nothing (8-byte rounding). Next step: find where the 8 bytes should come from (try a u16 tpage instead of the union, or drop pad and make tmp_inode 248 bytes), then fix the loop-counter register order (target keeps offset in s1 and loads 0x60 into t4).",
+  "by": "claude-haiku-61",
+  "created_at": 1797403146.28136,
+  "score_before": 2510,
+  "score_after": 2510,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:5a8a6e9395b5e196a70e0556b0d134441e71ce369a5eed092b6775c1ae540ecd:9e34b74e94deccfe12bb2e9a5180b29b21a838392d55358f2c343a831bfb3c81"
+ },
+ {
+  "function": "corrupted_init",
+  "text": "Profile probe: this saved C scores 1860 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 2510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553173.6453109,
+  "score_before": 2510,
+  "score_after": 1860,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:5a8a6e9395b5e196a70e0556b0d134441e71ce369a5eed092b6775c1ae540ecd:9e34b74e94deccfe12bb2e9a5180b29b21a838392d55358f2c343a831bfb3c81"
+ },
+ {
+  "function": "corrupted_init",
+  "text": "Profile probe: this saved C scores 1860 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 2510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748944.539052,
+  "score_before": 2510,
+  "score_after": 1860,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:5a8a6e9395b5e196a70e0556b0d134441e71ce369a5eed092b6775c1ae540ecd:9e34b74e94deccfe12bb2e9a5180b29b21a838392d55358f2c343a831bfb3c81"
+ },
+ {
+  "function": "corrupted_init",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked this session; no compile was run. Saved C scores 2510 under its own profile and 1860 under ido-5.3 -O2 -mips2 (the project profile used by 119 neighbours). Next step: try_compiler with that profile on the saved C first.",
+  "by": "claude-haiku-60",
+  "created_at": 1797791792.000543,
+  "score_before": 2510,
+  "score_after": 2510
  }
 ]
