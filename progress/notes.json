@@ -6730,15 +6730,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8af887451a7bc7da58077c7e70a18c3c981d46545372db93c779d8ad01511954"
  },
  {
-  "function": "__osPfsGetNextPage",
-  "text": "Signature: func_80239570(void *arg0, u8 *arg1, u16 *arg2, u8 *arg3) (arg2 is a u16 table pointer, not s32). Logic from asm: if (arg3[0] != arg1[0]) { arg1[0] = arg3[0]; r = func_80245404(arg0, arg2, 0, arg1[0]); if (r) return r; } val = arg2[arg3[1]]; *(u16*)arg3 = val; if (val >= *(s32*)(arg0+0x60) && (s32)arg3[0] < (s32)*(u8*)(arg0+0x64)) { v = arg3[1]; if (v > 0 && v < 0x80) return 0; } return (val == 1) ? 5 : 3. Best-scoring trial: 2565 (src: store-before-call with t2 = arg3[0] and compare against arg1[0]), with saved_best 2529 from another source. Tried: t2 temp (2575), t1=arg1[0] loaded first (2695, worse: IDO loads arg1 into v0 instead of t7). Remaining: IDO emits beql (branch-likely) for the first if and the call's arg setup is reordered; the target keeps the pre-store byte in v0 across the store and uses t7 for arg1[0]. Next step: try a version with the call in a separate helper-style if/else so IDO does not emit beql, or compare with saved_best's structure (get_candidate base=saved_best) and fix only the lhu/sh ordering.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796615014.249939,
-  "score_before": 3821,
-  "score_after": 2565,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
- },
- {
   "function": "__osPfsRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Candidate is a raw m2c draft with undefined externs (D_80285EB0, D_80283970, D_802839B0, D_80285EB1, D_802839AC). Declare those first (D_80283970 is the start of a 0x40-byte zero-filled block, D_802839B0 its end; D_80285EB1 is a u8 loop count). Next step: read the asm, zero a table with a pointer loop, then the 8-byte store loop over a stack array of 4 bytes.",
   "by": "api-claude-haiku-5-5-20",
@@ -15627,14 +15618,6 @@
   "score_after": 750
  },
  {
-  "function": "__osPfsGetNextPage",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Signature per handoff: (void *arg0, u8 *arg1, u16 *arg2, u8 *arg3); the draft still uses s32 arg2 and odd casts (`- (-1)`, `* 0`, goto __shared_return_5). Next step: write clean C from the asm (arg3[0] vs arg1[0] compare, func_80245404 call, arg2[arg3[1]] as u16 store to arg3, then the range checks against arg0+0x60 and arg0+0x64, return 0/3/5 paths) and judge it with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689627.81812,
-  "score_before": 2529,
-  "score_after": 2529
- },
- {
   "function": "__osPfsRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked (session context budget nearly used). Draft has undefined externs (D_80285EB0 s8, D_80283970 block start, D_802839B0 block end, D_80285EB1 u8 count, D_802839AC int) and M2C_UNALIGNED32 clutter. Next step: declare the externs with the types above, write the 0x40-byte zero loop and the sp-array fill from the asm, then judge with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -18282,14 +18265,6 @@
   "score_after": 750
  },
  {
-  "function": "__osPfsGetNextPage",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity reached. Current draft uses s32 arg2 and odd casts; the handoff gives the signature func_80239570(void *arg0, u8 *arg1, u16 *arg2, u8 *arg3). Next step: write clean C from the asm with that signature (compare arg3[0] to arg1[0], call func_80245404 when different, then store arg2[arg3[1]] as u16 into arg3) and check the return-value paths.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697817.7565691,
-  "score_before": 2529,
-  "score_after": 2529
- },
- {
   "function": "__osPfsRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity reached. The draft has undefined externs (D_80285EB0 s8, D_80283970 start of a 0x40-byte zero block, D_802839B0 its end, D_80285EB1 u8 loop count, D_802839AC int) and M2C_UNALIGNED32 clutter. Next step: declare the externs with those types, write the zero loop and the sp-array fill from the asm, then judge with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -18937,15 +18912,6 @@
   "created_at": 1796766466.521541,
   "score_before": 750,
   "score_after": 750
- },
- {
-  "function": "__osPfsGetNextPage",
-  "text": "Stalled at score 2650 (saved best 2529 from an older draft). Signature (void*arg0, u8*arg1, u16*arg2, u8*arg3) is right: arg3 is written as a u16 (sh at,0(s0)), so use *(u16*)arg3 = arg2[arg3[1]]. Then: if ((s32)v>=*(s32*)(arg0+0x60) && (s32)arg3[0] < (u8)arg0[0x64]) { if (arg3[1]!=0 && arg3[1]<0x80) return 0; } if (v==1) return 5; return 3. Early part: if (arg3[0]!=arg1[0]) { arg1[0]=arg3[0]; r=func_80245404(arg0,arg2,0,arg1[0]) (reloaded through a copy t6 of arg1); if r return r; }. Mismatch: target compiles the first compare as plain beq with the copy 'move $t6,$a1' in the delay slot, and the body is laid out with beql/bnel in my output. Tried: t6 pointer copy declared before the if (no change), t6 assigned inside the condition (no change), swapped operands (no change), all 2650. Next step: try the whole early part as goto-based form (if (arg3[0]==arg1[0]) goto skip; ...) or a flag variable so the copy is assigned in the beq delay slot; then the register-level fixes (lbu t9 vs t0, sh $at vs $v1).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766511.716148,
-  "score_before": 2565,
-  "score_after": 2565,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
  },
  {
   "function": "__osPfsRequestData",
@@ -21589,15 +21555,6 @@
   "created_at": 1796780865.9399092,
   "score_before": 750,
   "score_after": 750
- },
- {
-  "function": "__osPfsGetNextPage",
-  "text": "Not matched. Best 2480 at revision 125cdc9fe02ff587c78a. Signature used: (void *arg0, u8 *arg1, u16 *arg2, u8 *arg3); arg3 is u8* view with halfword store *(u16*)arg3 = arg2[arg3[1]] (idx loaded into a u8 local after the early if-block helped: 2905->2480). Remaining diff: target uses beq (not branch-likely) for early `if (t != arg1[0])`; candidate emits beql with a hoisted load in the delay slot; register order for lbu t7/v0 swapped; target spills arg1/arg2 at entry (sw a1 0x24, sw a2 0x28) and reloads arg2 from stack before the call. Tried: passing *arg1 vs t6[0] for call arg, 'if (r)' form, reordering the sb and move t6: all 2480 (no change). Next step: try writing the early-if with the store and call under a single statement block to get beq, or a try_local_repairs(families=branch_orientation, structured_backedge) on revision 125cdc9fe02ff587c78a.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780946.479855,
-  "score_before": 2565,
-  "score_after": 2480,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
  },
  {
   "function": "__osPfsRequestData",
@@ -34082,14 +34039,6 @@
   "score_after": 750
  },
  {
-  "function": "__osPfsGetNextPage",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 2480 at rev 125cdc9fe02ff587c78a stands. Signature from the handoff: func_80239570(void *arg0, u8 *arg1, u16 *arg2, u8 *arg3). Remaining diff: the target uses beq (not branch-likely) for the early `if (t != arg1[0])`; ours emits beql with a hoisted load in the delay slot. Next step: write the early compare so the load of arg3[0] stays out of the delay slot, keeping the signature above.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828754.623853,
-  "score_before": 2480,
-  "score_after": 2480
- },
- {
   "function": "__osPfsRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Start from the saved best 2936 (typed Blk sp local, byte stores, zero loop, Blk copy). Next step: from that revision keep the sb constants at sp+0xC..0x13 with frame 0x18 and check the copy-source alignment (aligned lw source vs swl/swr destination).",
   "by": "api-claude-haiku-5-5-20",
@@ -35825,14 +35774,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8af887451a7bc7da58077c7e70a18c3c981d46545372db93c779d8ad01511954"
  },
  {
-  "function": "__osPfsGetNextPage",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: session context budget nearly used, so no compile on this claim. Saved best 2480 at rev 125cdc9fe02ff587c78a stands. Next step: compile the saved revision once and try to make the early `if (t != arg1[0])` compile as beq (non-likely) rather than beql by restructuring the store into arg1 (e.g. write through a separate u8 pointer), then check the hoisted load position in the delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835398.313605,
-  "score_before": 2480,
-  "score_after": 2480
- },
- {
   "function": "__osPfsRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used, so no compile on this claim. Saved best 2936 (typed Blk sp local, byte stores, zero loop, Blk copy) stands at rev 21c172c3d8458778ec48. Next step: compile that revision once, keep the sb constants at sp+0xC..0x13 with frame 0x18, and check the copy-source alignment (aligned lw source vs swl/swr destination).",
   "by": "api-claude-haiku-5-5-20",
@@ -37275,15 +37216,6 @@
   "created_at": 1796839872.220263,
   "score_before": 408,
   "score_after": 408
- },
- {
-  "function": "__osPfsGetNextPage",
-  "text": "Session: best 2465 at rev 0c3fabc855dd84e45ad0 (`if (t == arg1[0]) {} else {store; call; ...}` form; target uses non-likely beq there, ours emits beql). Tried this session, all no better than 2465: arg1[0]==t swap; *arg1 direct store/call args (2465 equal, no change); `if (t != arg1[0])` restored (2480); reordering `s32 v; s32 r;` (2710 worse); `arg3[0]=arg3[0]` filler (2920 worse). Remaining diff: target loads arg1[0] into $t7 before arg3[0] into $v0 (register swap), and reloads arg2 from 0x28(sp) after the store. Next step: try a version where the early compare is written as `u8 a = arg1[0];` loaded before `t = arg3[0];` to force the t7/v0 load order, then the `*arg1 = t` store and reload of arg2 from stack.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839907.228665,
-  "score_before": 2480,
-  "score_after": 2465,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
  },
  {
   "function": "__osPfsRequestData",
@@ -41727,15 +41659,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ae2b5a0f5719d1e40d26fe182b3444782136a9ea07cefbd003f595d36a796a0"
  },
  {
-  "function": "__osPfsGetNextPage",
-  "text": "Best now 2065 at rev 185156ef5cd47bd558fa: `if (arg3[0] == arg1[0]) {} else { t = arg3[0]; t6 = arg1; *t6 = t; r = func_80245404(...); if (r != 0) return r; }` loads arg1[0] first (matches target lbu t7,(a1)) and emits beq (non-likely). Tried without gain: t6=arg1 hoisted before if (2065 same / worse), *arg1 stores, return-order flip (2235), nested inner if (2355), extra `&& 1` (2065), try_local_repairs 6 families (no gain). Remaining diff: target keeps arg3[0] in v0 (ours v1); the && chain after the call is laid out with beql/bnel where target uses bnez/beqz non-likely; target's `if (v==1) return 5; return 3;` ends in a different block order. Next step: try an explicit `u8 t7 = arg1[0]`-style split of the && chain or a single-if using a bool temp, and check the arg3[1] load (target lbu t9,1(s0) before lw t8,0x28(sp)).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851090.918593,
-  "score_before": 2465,
-  "score_after": 2065,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
- },
- {
   "function": "__osPfsRequestData",
   "text": "Best stays 2741 at rev e4b087884f9b597a0d50 (no better found this session). Tried via try_local_repairs(6): volatile D_802839AC (2618), extra alias name for D_80283970 (2526, a symbol-name hack, not clean C), `if (var_v0 < __osMaxControllers)` (2741 equal), view-struct store (2916), u8 temp (2741 earlier, worse). Remaining diff is structural: target frame is 0x18 with arg0 spilled to 0x18(sp) and the 8 constant sb's at sp+0xC..0x13; ours frame 0x20 with the D_802839B0 end-pointer computed first and no arg0 spill. Target loads the loop end D_802839B0 late (after the first loop, lui $v0 after addiu $v1). Next step: try the loop end as `(u32)D_802839B0` compared against var_v1 after a separate D_80283970 base computed only once, and check whether a `temp_t6` used in both sb stores and __osContLastCmd forces the a0 spill.",
   "by": "api-claude-haiku-5-5-20",
@@ -41963,14 +41886,6 @@
   "score_before": 280,
   "score_after": 280,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1eeb45e473d50cc7feaaf2f4ef494fc57d558dbf64c5643825bafe4cacd55b2a"
- },
- {
-  "function": "__osPfsGetNextPage",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 2065 at rev 185156ef5cd47bd558fa. This session: declaration reorders (u8 t first, t6 first, idx before t6) and `arg1[0] == arg3[0]` swap all 2065 (no change). try_compiler ido-5.3 of the current C -> 1930 (65.5%), different schedule (lbu a1 first, bnel/beql forms). Remaining: the arg3[0] load lands in v1 (target v0), so the later andi/slt use v1 vs t7/at; target keeps a1 spilled as `lw a1,0x28(sp)` after the store and calls func_80245404 with arg2 from stack. Next step: write the call as func_80245404(arg0, arg2, 0, t6[0]) where arg2 is re-read from a local copy (`u16 *a2s = arg2;`) so IDO spills/reloads a1 from 0x28(sp), and check the `lbu a3,0(t6)` reload before the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796852016.28723,
-  "score_before": 2065,
-  "score_after": 2065
  },
  {
   "function": "__osPfsRequestData",
@@ -45768,15 +45683,6 @@
   "created_at": 1796867675.760384,
   "score_before": 6010,
   "score_after": 6010
- },
- {
-  "function": "__osPfsGetNextPage",
-  "text": "Not matched. Best stays 2065 at rev 44d3acafd13b516f5f81 (63.1%). Re-judged this session, no change. Remaining diff: the target's branch shape (bnez/beqz with a jump to 0xb8, no beql delay-slot forms), the arg1 store pointer kept in t6 with the func_80245404 call args loaded from the stack (target: lw a1,0x28(sp) after the call setup, ours reloads a0/a1/t9 as extra loads), and the lbu from arg3[1] in v0 (target t9). Tried earlier per the prior notes: declaration reorders, arg1[0]==arg3[0] swap, nested if, return-order flip, &&1; ido-5.3 gave 1930. Next step: since the target spills arg0 at 0x20 and arg2 at 0x28 before the call, try writing the call arguments as locals (arg2 copy, arg0 copy) declared before the first if so the saves happen up front; judge with compile_patch on the if block only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796868054.713653,
-  "score_before": 2065,
-  "score_after": 2065,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
  },
  {
   "function": "__osPfsRequestData",
@@ -63368,14 +63274,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:709f0a3b6a0af3365537c7694f48cf6d88b566ed25f07d5578ca8b42397dfaa5"
  },
  {
-  "function": "__osPfsGetNextPage",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used. Saved best 2065 (rev 185156ef5cd47bd558fa) stands; prior handoff lists the residual (arg3[0] load in v1 vs target v0; branch shape bnez/beqz to 0xb8; extra reloads of a0/a1/t9 around the func_80245404 call). Next step: from the saved best, try the ido-5.3 profile (1750 per the recorded trial) only after confirming the branch shape, or restructure the first if/else so the arg3[0] load is the first statement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075539.279163,
-  "score_before": 2065,
-  "score_after": 2065
- },
- {
   "function": "__osPfsRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used. Saved best 2036 (rev 023efdbd9fdad61f10c2) stands. Residual per prior handoff: target frame 0x18 with arg0 spilled at 0x18(sp); ours 0x20 with no spill. Next step: force the arg0 spill by taking the address of arg0 once, and copy the 8-byte block via lw/swl/swr as the target does.",
   "by": "api-claude-haiku-5-5-20",
@@ -66705,14 +66603,6 @@
   "score_after": 55
  },
  {
-  "function": "__osPfsGetNextPage",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best stays 2065 at rev 185156ef5cd47bd558fa. Residual per prior notes: target branch shape (bnez/beqz with jump to 0xb8), arg1 store pointer kept in t6 with func_80245404 call args reloaded from the stack (ours reloads a0/a1/t9 extra), and arg3[0] load in v1 vs target v0. Next step: from the saved 2065 source, check the ido-5.3 profile (1750 recorded) with try_compiler, then fix the branch shape before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083209.950804,
-  "score_before": 2065,
-  "score_after": 2065
- },
- {
   "function": "__osPfsRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best stays 2036 at rev 023efdbd9fdad61f10c2. Residual: target frame 0x18 with arg0 spilled to 0x18(sp); ours 0x20 with no spill. Next step: force the arg0 spill by taking the address of arg0 once, and copy the 8-byte Blk with lw/swl/swr as the target does.",
   "by": "api-claude-haiku-5-5-20",
@@ -66958,14 +66848,6 @@
   "created_at": 1797084137.72481,
   "score_before": 55,
   "score_after": 55
- },
- {
-  "function": "__osPfsGetNextPage",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget); releasing unworked. Saved best 2065 (rev 185156ef5cd47bd558fa) stands; the ido-5.3 trial (1750) is not exact. Residual: branch shape (bnez/beqz to 0xb8), arg3[0] load in v1 vs v0, extra reloads of a0/a1/t9 around func_80245404. Next step: from the saved best, restructure the first if as an explicit else-branch store and check the ido-5.3 profile result.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084141.7976372,
-  "score_before": 2065,
-  "score_after": 2065
  },
  {
   "function": "__osPfsRequestData",
@@ -69610,14 +69492,6 @@
   "created_at": 1797105442.021365,
   "score_before": 2015,
   "score_after": 1807
- },
- {
-  "function": "__osPfsGetNextPage",
-  "text": "Profile probe: this saved C scores 1750 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 2065 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1797105502.1825202,
-  "score_before": 2065,
-  "score_after": 1750
  },
  {
   "function": "func_80296310",
@@ -105551,5 +105425,212 @@
   "score_before": 330,
   "score_after": 330,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6da0292e47210c293312cc075ef2a5005fd6f6344e972925b44ff5819e915d62"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Signature: func_80239570(void *arg0, u8 *arg1, u16 *arg2, u8 *arg3) (arg2 is a u16 table pointer, not s32). Logic from asm: if (arg3[0] != arg1[0]) { arg1[0] = arg3[0]; r = func_80245404(arg0, arg2, 0, arg1[0]); if (r) return r; } val = arg2[arg3[1]]; *(u16*)arg3 = val; if (val >= *(s32*)(arg0+0x60) && (s32)arg3[0] < (s32)*(u8*)(arg0+0x64)) { v = arg3[1]; if (v > 0 && v < 0x80) return 0; } return (val == 1) ? 5 : 3. Best-scoring trial: 2565 (src: store-before-call with t2 = arg3[0] and compare against arg1[0]), with saved_best 2529 from another source. Tried: t2 temp (2575), t1=arg1[0] loaded first (2695, worse: IDO loads arg1 into v0 instead of t7). Remaining: IDO emits beql (branch-likely) for the first if and the call's arg setup is reordered; the target keeps the pre-store byte in v0 across the store and uses t7 for arg1[0]. Next step: try a version with the call in a separate helper-style if/else so IDO does not emit beql, or compare with saved_best's structure (get_candidate base=saved_best) and fix only the lhu/sh ordering.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796615014.249939,
+  "score_before": 3821,
+  "score_after": 2565,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Signature per handoff: (void *arg0, u8 *arg1, u16 *arg2, u8 *arg3); the draft still uses s32 arg2 and odd casts (`- (-1)`, `* 0`, goto __shared_return_5). Next step: write clean C from the asm (arg3[0] vs arg1[0] compare, func_80245404 call, arg2[arg3[1]] as u16 store to arg3, then the range checks against arg0+0x60 and arg0+0x64, return 0/3/5 paths) and judge it with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689627.81812,
+  "score_before": 2529,
+  "score_after": 2529
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity reached. Current draft uses s32 arg2 and odd casts; the handoff gives the signature func_80239570(void *arg0, u8 *arg1, u16 *arg2, u8 *arg3). Next step: write clean C from the asm with that signature (compare arg3[0] to arg1[0], call func_80245404 when different, then store arg2[arg3[1]] as u16 into arg3) and check the return-value paths.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697817.7565691,
+  "score_before": 2529,
+  "score_after": 2529
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Stalled at score 2650 (saved best 2529 from an older draft). Signature (void*arg0, u8*arg1, u16*arg2, u8*arg3) is right: arg3 is written as a u16 (sh at,0(s0)), so use *(u16*)arg3 = arg2[arg3[1]]. Then: if ((s32)v>=*(s32*)(arg0+0x60) && (s32)arg3[0] < (u8)arg0[0x64]) { if (arg3[1]!=0 && arg3[1]<0x80) return 0; } if (v==1) return 5; return 3. Early part: if (arg3[0]!=arg1[0]) { arg1[0]=arg3[0]; r=func_80245404(arg0,arg2,0,arg1[0]) (reloaded through a copy t6 of arg1); if r return r; }. Mismatch: target compiles the first compare as plain beq with the copy 'move $t6,$a1' in the delay slot, and the body is laid out with beql/bnel in my output. Tried: t6 pointer copy declared before the if (no change), t6 assigned inside the condition (no change), swapped operands (no change), all 2650. Next step: try the whole early part as goto-based form (if (arg3[0]==arg1[0]) goto skip; ...) or a flag variable so the copy is assigned in the beq delay slot; then the register-level fixes (lbu t9 vs t0, sh $at vs $v1).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766511.716148,
+  "score_before": 2565,
+  "score_after": 2565,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Not matched. Best 2480 at revision 125cdc9fe02ff587c78a. Signature used: (void *arg0, u8 *arg1, u16 *arg2, u8 *arg3); arg3 is u8* view with halfword store *(u16*)arg3 = arg2[arg3[1]] (idx loaded into a u8 local after the early if-block helped: 2905->2480). Remaining diff: target uses beq (not branch-likely) for early `if (t != arg1[0])`; candidate emits beql with a hoisted load in the delay slot; register order for lbu t7/v0 swapped; target spills arg1/arg2 at entry (sw a1 0x24, sw a2 0x28) and reloads arg2 from stack before the call. Tried: passing *arg1 vs t6[0] for call arg, 'if (r)' form, reordering the sb and move t6: all 2480 (no change). Next step: try writing the early-if with the store and call under a single statement block to get beq, or a try_local_repairs(families=branch_orientation, structured_backedge) on revision 125cdc9fe02ff587c78a.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780946.479855,
+  "score_before": 2565,
+  "score_after": 2480,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 2480 at rev 125cdc9fe02ff587c78a stands. Signature from the handoff: func_80239570(void *arg0, u8 *arg1, u16 *arg2, u8 *arg3). Remaining diff: the target uses beq (not branch-likely) for the early `if (t != arg1[0])`; ours emits beql with a hoisted load in the delay slot. Next step: write the early compare so the load of arg3[0] stays out of the delay slot, keeping the signature above.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828754.623853,
+  "score_before": 2480,
+  "score_after": 2480
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: session context budget nearly used, so no compile on this claim. Saved best 2480 at rev 125cdc9fe02ff587c78a stands. Next step: compile the saved revision once and try to make the early `if (t != arg1[0])` compile as beq (non-likely) rather than beql by restructuring the store into arg1 (e.g. write through a separate u8 pointer), then check the hoisted load position in the delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835398.313605,
+  "score_before": 2480,
+  "score_after": 2480
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Session: best 2465 at rev 0c3fabc855dd84e45ad0 (`if (t == arg1[0]) {} else {store; call; ...}` form; target uses non-likely beq there, ours emits beql). Tried this session, all no better than 2465: arg1[0]==t swap; *arg1 direct store/call args (2465 equal, no change); `if (t != arg1[0])` restored (2480); reordering `s32 v; s32 r;` (2710 worse); `arg3[0]=arg3[0]` filler (2920 worse). Remaining diff: target loads arg1[0] into $t7 before arg3[0] into $v0 (register swap), and reloads arg2 from 0x28(sp) after the store. Next step: try a version where the early compare is written as `u8 a = arg1[0];` loaded before `t = arg3[0];` to force the t7/v0 load order, then the `*arg1 = t` store and reload of arg2 from stack.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839907.228665,
+  "score_before": 2480,
+  "score_after": 2465,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Best now 2065 at rev 185156ef5cd47bd558fa: `if (arg3[0] == arg1[0]) {} else { t = arg3[0]; t6 = arg1; *t6 = t; r = func_80245404(...); if (r != 0) return r; }` loads arg1[0] first (matches target lbu t7,(a1)) and emits beq (non-likely). Tried without gain: t6=arg1 hoisted before if (2065 same / worse), *arg1 stores, return-order flip (2235), nested inner if (2355), extra `&& 1` (2065), try_local_repairs 6 families (no gain). Remaining diff: target keeps arg3[0] in v0 (ours v1); the && chain after the call is laid out with beql/bnel where target uses bnez/beqz non-likely; target's `if (v==1) return 5; return 3;` ends in a different block order. Next step: try an explicit `u8 t7 = arg1[0]`-style split of the && chain or a single-if using a bool temp, and check the arg3[1] load (target lbu t9,1(s0) before lw t8,0x28(sp)).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851090.918593,
+  "score_before": 2465,
+  "score_after": 2065,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 2065 at rev 185156ef5cd47bd558fa. This session: declaration reorders (u8 t first, t6 first, idx before t6) and `arg1[0] == arg3[0]` swap all 2065 (no change). try_compiler ido-5.3 of the current C -> 1930 (65.5%), different schedule (lbu a1 first, bnel/beql forms). Remaining: the arg3[0] load lands in v1 (target v0), so the later andi/slt use v1 vs t7/at; target keeps a1 spilled as `lw a1,0x28(sp)` after the store and calls func_80245404 with arg2 from stack. Next step: write the call as func_80245404(arg0, arg2, 0, t6[0]) where arg2 is re-read from a local copy (`u16 *a2s = arg2;`) so IDO spills/reloads a1 from 0x28(sp), and check the `lbu a3,0(t6)` reload before the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852016.28723,
+  "score_before": 2065,
+  "score_after": 2065
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Not matched. Best stays 2065 at rev 44d3acafd13b516f5f81 (63.1%). Re-judged this session, no change. Remaining diff: the target's branch shape (bnez/beqz with a jump to 0xb8, no beql delay-slot forms), the arg1 store pointer kept in t6 with the func_80245404 call args loaded from the stack (target: lw a1,0x28(sp) after the call setup, ours reloads a0/a1/t9 as extra loads), and the lbu from arg3[1] in v0 (target t9). Tried earlier per the prior notes: declaration reorders, arg1[0]==arg3[0] swap, nested if, return-order flip, &&1; ido-5.3 gave 1930. Next step: since the target spills arg0 at 0x20 and arg2 at 0x28 before the call, try writing the call arguments as locals (arg2 copy, arg0 copy) declared before the first if so the saves happen up front; judge with compile_patch on the if block only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796868054.713653,
+  "score_before": 2065,
+  "score_after": 2065,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used. Saved best 2065 (rev 185156ef5cd47bd558fa) stands; prior handoff lists the residual (arg3[0] load in v1 vs target v0; branch shape bnez/beqz to 0xb8; extra reloads of a0/a1/t9 around the func_80245404 call). Next step: from the saved best, try the ido-5.3 profile (1750 per the recorded trial) only after confirming the branch shape, or restructure the first if/else so the arg3[0] load is the first statement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075539.279163,
+  "score_before": 2065,
+  "score_after": 2065
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best stays 2065 at rev 185156ef5cd47bd558fa. Residual per prior notes: target branch shape (bnez/beqz with jump to 0xb8), arg1 store pointer kept in t6 with func_80245404 call args reloaded from the stack (ours reloads a0/a1/t9 extra), and arg3[0] load in v1 vs target v0. Next step: from the saved 2065 source, check the ido-5.3 profile (1750 recorded) with try_compiler, then fix the branch shape before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083209.950804,
+  "score_before": 2065,
+  "score_after": 2065
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget); releasing unworked. Saved best 2065 (rev 185156ef5cd47bd558fa) stands; the ido-5.3 trial (1750) is not exact. Residual: branch shape (bnez/beqz to 0xb8), arg3[0] load in v1 vs v0, extra reloads of a0/a1/t9 around func_80245404. Next step: from the saved best, restructure the first if as an explicit else-branch store and check the ido-5.3 profile result.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084141.7976372,
+  "score_before": 2065,
+  "score_after": 2065
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Profile probe: this saved C scores 1750 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 2065 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797105502.1825202,
+  "score_before": 2065,
+  "score_after": 1750
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Not matched. Saved best 2065 stands (this session's variants: 2470, 2080, and 2065 with the empty-then shape). The empty-then shape `if (arg3[0] == arg1[0]) {} else { t=arg3[0]; t6=arg1; *t6=t; r=__osPfsRWInode(arg0,arg2,0,t6[0]); if (r!=0) return r; }` fixes the branch orientation of the first test. Remaining differences: the target keeps the byte in $v0 and reloads through $t6 (= arg1) for the RWInode arg; ours reloads through an extra $t9 load of arg1 from the stack (0x24) and keeps idx in $v0; the target's idx lands in $t9 and the lhu base is reloaded from 0x28($sp). Next step: try compile_variants over the register choices of idx (u8 vs s32) and the t6 alias, keeping the empty-then shape; leave the tail alone.",
+  "by": "claude-haiku-61",
+  "created_at": 1797190374.485024,
+  "score_before": 2065,
+  "score_after": 2065,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Not matched. Saved best 2065 (ido-7.1) stands. ido-5.3 check: the same C scores 1750, not exact, so ido-5.3 is not the project compiler for this function. This session's `if (arg3[0] != arg1[0])` inversion scored 2080 (worse): the target keeps the branch as `beq $v0,$t7` to the else-skip and uses `move $t6,$a1` for the RWInode arg, while ours reloads arg0/arg2 from the stack (lw 0x24/0x28($sp)) after the call, which the target does not. Next step: keep the 2065 empty-then shape, and try passing `arg1` (not t6) to __osPfsRWInode and writing the byte copy as `*arg1 = arg3[0]` so the call's arg3 is reloaded from $a1, not from a spill.",
+  "by": "claude-haiku-60",
+  "created_at": 1797196845.852862,
+  "score_before": 2065,
+  "score_after": 2065,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Session 62: saved best 2065 re-run (unchanged). Variant hoisting `t = arg3[0]` before the compare scored 2465 (worse). The compare-first, empty-then shape is still the best. Target loads arg3[0] into $v0 and arg1[0] into $t7 and uses beq (not beql) directly; our compiles emit beql and reload arg3 after the call. Next step: try an empty-then form that reads arg3[0] twice (no temp) with `*arg1 = arg3[0]` in the else branch, and leave the RWInode call args as arg1[0] reloaded through a `u8 *t6` alias.\nempty-then compare (arg3[0]==arg1[0]) plus temp-hoist variant\nsaved best unchanged at 2065; hoisted temp variant worse at 2465",
+  "by": "claude-haiku-61",
+  "created_at": 1797343667.2265558,
+  "score_before": 2065,
+  "score_after": 2065,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Not matched. Saved best 2065 stands (restore with get_candidate base=saved_best). Three structural variants this session all scored worse: (a) `if (arg3[0] != arg1[0])` with `arg1[0] = arg3[0]` before the call: 2470; (b) same with `t6 = arg1` local and `== t6[0]` compare: 2455; (c) earlier hoisting of `t = arg3[0]`: 2465. Each one keeps the target's first-block layout wrong: the target uses plain `beq $v0,$t7` (not beql), `move $t6,$a1` for the RWInode pointer argument, and reloads arg2 from 0x28($sp) rather than 0x24. Our compiles always emit the arg2 spill at 0x24 and reorder the store. Why it is stuck: the stack-slot placement and the branch form are both fixed by the early block, and no local rearrangement has moved them. Next step: try a frame with the arg2 spill declared as a separate local before v (so the spill lands at 0x28) before any more edits to the if-shape.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368901.451107,
+  "score_before": 2065,
+  "score_after": 2065,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Not matched. I tried the handoff's suggested form: `if (arg3[0] != arg1[0]) { *arg1 = arg3[0]; r = __osPfsRWInode(arg0, arg2, 0, arg1[0]); ... }`. It scored 2470, worse than saved best 2065. The compare is emitted as beql with a reload of arg3[1] and the call args rebuilt from the stack, while the target uses a plain beq and a move $t6,$a1 that keeps the pointer live across the else. The saved best (2065) stands.\n\nNext step: keep the `t6 = arg1` form from the saved best, and try a branch-orientation change instead: `if (arg3[0] == arg1[0]) {} else {...}` with the else holding the RWInode call (the saved C), but swap the first lbu so arg3[0] is read into a local before the comparison. Earlier hoisting did worse, so change only the branch shape and not the reads.",
+  "by": "claude-haiku-61",
+  "created_at": 1797394907.776998,
+  "score_before": 2065,
+  "score_after": 2065,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Saved best 2065 stands. My clean rewrite from asm this session (if (arg3[0] != arg1[0]) { arg1[0]=arg3[0]; r=RWInode(arg0,arg2,0,arg1[0]); if (r) return r; } idx=arg3[1]; *(u16*)arg3=arg2[idx]; ...) scored 2470 (55.8%). Gaps: target branches with plain beq (not beql) on the arg3[0]==arg1[0] test and jumps over the then-block, with move $t6,$a1 holding arg1 across the store; the RWInode call's a1 comes from the arg2 spill at 0x28($sp), and arg3 stays in $s0 across the call.\nNext step: keep arg3 in a local saved across the call (so $s0 holds it), and use a u8 *t6 = arg1 local for both the store and the reload before RWInode. Frame is 0x20 with s0 saved, ra at 0x1c, arg spills at 0x20/0x24/0x28.",
+  "by": "claude-haiku-61",
+  "created_at": 1797415465.839787,
+  "score_before": 2065,
+  "score_after": 2065,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Not matched. Saved best remains 2065 (under the function's own profile). This session: compiled the candidate (2065, first mismatch is the first `if (arg3[0] == arg1[0])` branch shape: target uses `lbu $v0,($a3)` + `beq $v0,$t7` with `move $t6,$a1`, candidate emits beql/bnel forms and reloads arg2/arg0 from stack spills). Tried folding the temp into `*t6 = arg3[0]; RWInode(..., *t6)`: scored 2455, worse, reverted. Next step: start from the saved best, not the 2455 candidate, and try a branch-orientation change on the first if (e.g. `if (arg3[0] != arg1[0]) {...}` with the call inside) while keeping the `t6 = arg1` store.",
+  "by": "claude-haiku-61",
+  "created_at": 1797418374.056896,
+  "score_before": 2065,
+  "score_after": 2065,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Profile probe: this saved C scores 1750 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 2065 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553034.572792,
+  "score_before": 2065,
+  "score_after": 1750,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
+ },
+ {
+  "function": "__osPfsGetNextPage",
+  "text": "Profile probe: this saved C scores 1750 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 2065 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748869.9097579,
+  "score_before": 2065,
+  "score_after": 1750,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
  }
 ]
