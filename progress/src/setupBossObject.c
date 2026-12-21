@@ -39,7 +39,7 @@ M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
-f32 func_803096D8(f32, M2C_UNK, M2C_UNK);           /* extern */
+f32 scaleCoinValue(f32, M2C_UNK, M2C_UNK);           /* extern */
 M2C_UNK setObjBoundsRadius(void *, f32);                 /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern s8 D_803268C4;
@@ -199,12 +199,12 @@ typedef struct {
     M2C_FIELD(((((Rec_func_802BF998_arg0 *) boss)->m1A0)), M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(((((Rec_func_802BF998_arg0 *) boss)->m1A0)), s16 *, 0xB0) + boss, 1);
     (((Rec_func_802BF998_arg0 *) boss)->m44) = 5.0f;
     (((Rec_func_802BF998_arg0 *) boss)->mE20) = 9.0f;
-    setObjBoundsRadius(boss, func_803096D8(D_80341A78, 1, 1));
+    setObjBoundsRadius(boss, scaleCoinValue(D_80341A78, 1, 1));
     (((Rec_func_802BF998_arg0 *) boss)->m2EC) = (f32) (((Rec_func_802BF998_arg0 *) boss)->m4C);
-    (((Rec_func_802BF998_arg0 *) boss)->m2C0) = func_803096D8(450.0f, 1, 1);
-    (((Rec_func_802BF998_arg0 *) boss)->m2C4) = func_803096D8(450.0f, 1, 1);
-    (((Rec_func_802BF998_arg0 *) boss)->m2C8) = func_803096D8(450.0f, 1, 1);
-    (((Rec_func_802BF998_arg0 *) boss)->m2CC) = func_803096D8(450.0f, 1, 1);
+    (((Rec_func_802BF998_arg0 *) boss)->m2C0) = scaleCoinValue(450.0f, 1, 1);
+    (((Rec_func_802BF998_arg0 *) boss)->m2C4) = scaleCoinValue(450.0f, 1, 1);
+    (((Rec_func_802BF998_arg0 *) boss)->m2C8) = scaleCoinValue(450.0f, 1, 1);
+    (((Rec_func_802BF998_arg0 *) boss)->m2CC) = scaleCoinValue(450.0f, 1, 1);
     applyEntityProps((((Rec_func_802BF998_arg0 *) boss)->m4), 3, 4, 0);
     (((Rec_func_802BF998_arg0 *) boss)->m2E8) = (s32) gSlotBase;
     (((Rec_func_802BF998_arg0 *) boss)->m2A0) = 1.0f;

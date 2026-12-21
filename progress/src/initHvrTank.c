@@ -22,7 +22,7 @@ void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
 void setObjByte1C(void *, unsigned char); /* matched callee */
-void func_802D5068(void *, f32); /* matched callee */
+void setObjFloat1B0(void *, f32); /* matched callee */
 void setObjBoundsRadius(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 void uvDobjSetModel(s32, s32);                /* extern */
@@ -30,7 +30,7 @@ void uvDobjSetFlags(s32, s32);                /* extern */
 void debugPrintf(s32 *, s32 *, s32 *, s32); /* extern */
 s32 initWeaponMount(void *, s32, f32 *, s32); /* extern */
 s32 mtxRotateAxis(f32 *, s32, s32);     /* extern */
-f32 func_803096D8(float, s32, s32);       /* extern */
+f32 scaleCoinValue(float, s32, s32);       /* extern */
 extern u8 D_80326874[];
 extern s32 sNoModelAssertExpr;
 extern s32 sHvrTankFileName;
@@ -49,10 +49,10 @@ typedef struct { s16 off; s16 pad; void (*fn)(); } M2C_VTableEntry;
     (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[20].fn(hvrTank + 0x1A4 + (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[20].off, (*(s32 *)((s8 *)hvrTank + 4)));
     (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[19].fn(hvrTank + 0x1A4 + (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[19].off, 0x40A00000);
     setObjByte1C(hvrTank + 0x1A4, 1U);
-    func_802D5068(hvrTank + 0x1A4, 20.0f);
+    setObjFloat1B0(hvrTank + 0x1A4, 20.0f);
     (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x1A0))[22].fn(hvrTank + (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x1A0))[22].off, 5);
     (*(f32 *)((s8 *)hvrTank + 0x44)) = 7.0f;
-    setObjBoundsRadius(hvrTank, func_803096D8(128.0f, 5, 1));
+    setObjBoundsRadius(hvrTank, scaleCoinValue(128.0f, 5, 1));
     math_mtx4Identity(mtx);
     mtxTranslateBy(mtx, 0.0f, 10.0f, 10.0f);
     initWeaponMount((hvrTank + 0x364), 0x2E, mtx, 5);

@@ -24,7 +24,7 @@ M2C_UNK setObjFloat18Alt(void *, M2C_UNK);             /* extern */
 M2C_UNK setObjByte1E(void *, M2C_UNK);             /* extern */
 M2C_UNK setObjByte1C(void *, M2C_UNK);             /* extern */
 M2C_UNK setSubObjectTimer(void *, f32);                 /* extern */
-M2C_UNK func_802D2904(void *, f32);                 /* extern */
+M2C_UNK setObjFloat6C(void *, f32);                 /* extern */
 M2C_UNK setVehicleVelocity(void *, f32);                 /* extern */
 M2C_UNK initHudGaugeState(void *, f32);             /* extern */
 extern M2C_UNK D_80327868;
@@ -103,7 +103,7 @@ void func_802D0754(u8 *arg0, s32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f
     if (arg9 == 0x13) {
         var_fv0 = 200.0f;
     }
-    func_802D2904(sp38, f32Sqrt((var_fv0 * var_fv0) - 1.0f) * (D_80342AB0 / arg4));
+    setObjFloat6C(sp38, f32Sqrt((var_fv0 * var_fv0) - 1.0f) * (D_80342AB0 / arg4));
     if (arg10 != 0) {
         setObjByte1E(sp38, 1);
         M2C_FIELD(arg0, s32 *, 0x19C) = 0;

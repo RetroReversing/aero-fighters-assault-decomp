@@ -27,7 +27,7 @@ void math_mtx4Identity(float *); /* matched callee */
 void uvDobjSetModel(s32, s32);                /* extern */
 void uvDobjSetFlags(s32, s32);                /* extern */
 void initWeaponMount(void *, s32, f32 *, s32); /* extern */
-f32 func_803096D8(f32, M2C_UNK, M2C_UNK);       /* extern */
+f32 scaleCoinValue(f32, M2C_UNK, M2C_UNK);       /* extern */
 
 typedef struct { s16 off; s16 pad; void (*fn)(); } VEnt;
 /* Initializes a gun turret object: allocates its dobj, then sets up its weapon mount with aim limits and ranges. */ void initGunTurret(u8 *obj) {
@@ -43,7 +43,7 @@ typedef struct { s16 off; s16 pad; void (*fn)(); } VEnt;
     setObjByte1C(obj + 0x1A4, 1U);
     M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x1A0), s16 *, 0xB0) + obj, 5);
     M2C_FIELD(obj, f32 *, 0x44) = 5.0f;
-    setObjBoundsRadius(obj, func_803096D8(20.0f, 5, 1));
+    setObjBoundsRadius(obj, scaleCoinValue(20.0f, 5, 1));
     math_mtx4Identity(mtx);
     mount = obj + 0x280;
     initWeaponMount(mount, 0x2A, mtx, 5);

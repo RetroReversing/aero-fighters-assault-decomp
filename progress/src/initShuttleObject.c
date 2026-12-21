@@ -23,7 +23,7 @@ M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK setObjByte1C(void *, M2C_UNK);             /* extern */
 M2C_UNK setSubObjectTimer(void *, M2C_UNK);             /* extern */
 void storePathPoint(void *, M2C_UNK, M2C_UNK, M2C_UNK, f32); /* extern */
-f32 func_803096D8(f32, M2C_UNK, M2C_UNK);       /* extern */
+f32 scaleCoinValue(f32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK setObjBoundsRadius(void *, f32);                 /* extern */
 extern M2C_UNK D_80329318;
 extern M2C_UNK D_8032932C;
@@ -61,7 +61,7 @@ extern f32 D_80344E24;
     temp_v0_5 = M2C_FIELD(shuttle, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v0_5, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_5, s16 *, 0xB0) + shuttle, 2);
     M2C_FIELD(shuttle, f32 *, 0x44) = 2.0f;
-    setObjBoundsRadius(shuttle, func_803096D8(200.0f, 2, 1));
+    setObjBoundsRadius(shuttle, scaleCoinValue(200.0f, 2, 1));
     M2C_FIELD(shuttle, s8 *, 0x36C) = 0;
     M2C_FIELD(shuttle, s8 *, 0x3A0) = 0;
     M2C_FIELD(shuttle, s32 *, 0x364) = 1;

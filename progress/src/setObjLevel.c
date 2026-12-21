@@ -20,7 +20,7 @@ void func_802C5350(void *, s32); /* matched callee */
 void setObjLevelWeights(void *, u32); /* matched callee */
 void setObjBoundsRadius(void *, f32); /* matched callee */
 void setObjLevelSlot(void *, s32); /* matched callee */
-f32 func_803096D8(f32, s32, M2C_UNK);               /* extern */
+f32 scaleCoinValue(f32, s32, M2C_UNK);               /* extern */
 extern f32 D_80327BB4[];
 
 /* Sets an object's level (levels 3 and 4 map to 1 and 2) and passes it to its two child objects and four sub-parts, then updates the object's scale from a per-level table. */ void setObjLevel(u8 *obj, s32 level) {
@@ -50,5 +50,5 @@ extern f32 D_80327BB4[];
     func_802C5350(obj + 0x1070, M2C_FIELD(obj, s32 *, 0x14));
     func_802C5350(obj + 0x1204, M2C_FIELD(obj, s32 *, 0x14));
     func_802C5350(obj + 0x1398, M2C_FIELD(obj, s32 *, 0x14));
-    setObjBoundsRadius(obj, func_803096D8(D_80327BB4[M2C_FIELD(obj, s32 *, 0x18)], M2C_FIELD(obj, s32 *, 0x14), 0));
+    setObjBoundsRadius(obj, scaleCoinValue(D_80327BB4[M2C_FIELD(obj, s32 *, 0x18)], M2C_FIELD(obj, s32 *, 0x14), 0));
 }

@@ -1,6 +1,6 @@
 s32 addToSlotTable(s32, void *);
 f32 fastSin(f32);
-f32 func_803096D8(s32, s32, s32);
+f32 scaleCoinValue(s32, s32, s32);
 s32 func_80318C08(void *, s32);
 s32 setObjectAngle(void *, s32);
 s32 setObjectPosition(void *, f32, f32, s32);
@@ -38,7 +38,7 @@ void initRadialEffects(u8 *arg0) {
         (*(void (**)(void *, s32))((char *)temp_s0 + 0xB4))(*(s16 *)((char *)temp_s0 + 0xB0) + var_s1 + 0x2AC8, 5);
         temp_s0 = *(void **)(var_s1 + 0x2C68);
         (*(void (**)(void *, s32))((char *)temp_s0 + 0xBC))(*(s16 *)((char *)temp_s0 + 0xB8) + var_s1 + 0x2AC8, 0x17);
-        setObjBoundsRadius(var_s2, func_803096D8(0x42800000, 5, 0));
+        setObjBoundsRadius(var_s2, scaleCoinValue(0x42800000, 5, 0));
         func_80318C08(var_s2, 0x40E00000);
         setObjectPosition(var_s2, temp_fs1, temp_fs0_2, 0);
         setObjectAngle(var_s2, 0);
@@ -62,7 +62,7 @@ void initRadialEffects(u8 *arg0) {
         (*(void (**)(void *, s32))((char *)temp_s0 + 0xB4))(*(s16 *)((char *)temp_s0 + 0xB0) + var_s1_2 + 0x5B88, 5);
         temp_s0 = *(void **)(var_s1_2 + 0x5D28);
         (*(void (**)(void *, s32))((char *)temp_s0 + 0xBC))(*(s16 *)((char *)temp_s0 + 0xB8) + var_s1_2 + 0x5B88, 0x16);
-        setObjBoundsRadius(var_s2_2, func_803096D8(0x42000000, 5, 0));
+        setObjBoundsRadius(var_s2_2, scaleCoinValue(0x42000000, 5, 0));
         func_80318C08(var_s2_2, 0x40800000);
         setObjectPosition(var_s2_2, temp_fs1_2, temp_fs0_4, 0xC0000000);
         setObjectAngle(var_s2_2, 0);

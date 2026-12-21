@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void setObjFlags(void *, s32); /* matched callee */
 f32 func_802C5330(void *); /* matched callee */
 f32 func_802C5338(void *); /* matched callee */
-s32 func_802C5348(void *); /* matched callee */
+s32 getTargetMode(void *); /* matched callee */
 s32 getVehicleState(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 uvSprtGetId();                                /* extern */
@@ -146,7 +146,7 @@ if (var_a1 < 4) { do { goto __repair_rows; } while (0); }
     (*(s32 *)((s8 *)arg0 + 0x238)) = 0x11DF;
     (*(s8 *)((s8 *)arg0 + 0x74)) = 0;
     (*(s32 **)((s8 *)arg0 + 0x220)) = (void *) (*(s32 **)((s8 *)arg0 + 0x20C));
-    (*(s32 *)((s8 *)arg0 + 0x244)) = func_802C5348((*(s8 **)((s8 *)arg0 + 4)) + 0x1204);
+    (*(s32 *)((s8 *)arg0 + 0x244)) = getTargetMode((*(s8 **)((s8 *)arg0 + 4)) + 0x1204);
     (*(f32 *)((s8 *)arg0 + 0x23C)) = func_802C5330((*(s8 **)((s8 *)arg0 + 4)) + 0x1204);
     (*(f32 *)((s8 *)arg0 + 0x240)) = func_802C5338((*(s8 **)((s8 *)arg0 + 4)) + 0x1204);
     if ((getVehicleState((*(s32 **)((s8 *)arg0 + 4))) == 4) || (getVehicleState((*(s32 **)((s8 *)arg0 + 4))) == 9) || (getVehicleState((*(s32 **)((s8 *)arg0 + 4))) == 0xC)) {

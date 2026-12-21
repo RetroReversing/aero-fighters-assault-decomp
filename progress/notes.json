@@ -8809,7 +8809,7 @@
   "score_after": 1425
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. Machine draft is a chain of four identical blocks: if (flag at off X != 0) { s16 counter at Y; if (counter < limit-1) { counter += 1; D_80323650 = 0; } }, applied to arg0 and to arg0+0x76 (2*0x3A). Draft uses an undefined D_80323650 (needs extern s8 or similar). Next step: write the block once as a helper-free C with the (arg0 + 0x76) base, and check the register/branch order against the asm.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796641411.1504378,
@@ -10135,7 +10135,7 @@
   "score_after": 1755
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "Best 2082 (77.8%), rev 60169dcca0207a2e1377 (hand C: f32 loads via *(f32*)(arg0+off), 0x1D0 loop with 4-iter signed-mod index, func_80234C78/D30/C14 callees as s32 prototypes). Remaining diff is frame: target frame is 0x30 with s0-s4 + ra saved (uses s3 and s4 both = 12 constants, t8*s4 for the mod index); mine is 0x28 with only s0-s3. Tried: separate k1/k2 locals = 12 (no change, IDO folds). Also fv0 (0x130) gets f14 and 0x120 gets f4 instead of target's f0/f2 ordering. Next step: try making the second multiply use a distinct runtime value (e.g. the mod index computed as `t = (v1+1)&3`-style with signed correction written explicitly: `m = (v1 + 1) % 4;` then `m * 12`), and declare fv0/fv1 after the stores to fix f-register order; use try_local_repairs(stack_padding).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796649536.1367471,
@@ -10617,7 +10617,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5d94d28ff842c025550d93c158c5ecc652291fec34917b1e2b1321422fd950b"
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Best candidate rev 7a6bf60753791ffe2f11 (score 2565, 81.7%+): arg2 typed u8 (the target masks it with `andi $t6,$a2,0xff` and then `move $a2,$t6`). Tried: arg2 as s32 (2660, worse), arg2 masked inside temp_t6 with u8 (2870, worse). Remaining diffs: target loads 1.0f constant (`lui $at,0x3f80`) before the switch and keeps it in $f2 (mul.s $f0,$f12,$f2); mine reloads per return with mtc1 into different $f regs and spills arg2 to 8($sp). Also the switch dispatch uses `beq` chain with $v0/$v1 and target compares $v0 to $v1=1 first. Next step: write `f32 one = 1.0f;` and use `arg0 * one` in the default/`var_fv1` returns so the constant is hoisted, and try a `switch` with the case-1 body first in source order.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796652003.032533,
@@ -10778,7 +10778,7 @@
   "score_after": 1425
  },
  {
-  "function": "func_802C5974",
+  "function": "updateMountTargetLock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session capacity reached). Start point: the machine draft above, which is not compiled yet. It is a switch on func_80318784(arg1) with cases 1,2,3/10/11,4 and default, each checking a field at +4 (0x20, 0x21, 0x1F, 0x1E) and +0x18C, writing a flag byte at arg0+0x17C/0x17D/0x17B/0x17A/0x179. Its draft has bogus constructs (`(0 & 0xFFFFFFFFFFFFFFFF)`, `if (1)`, `if (0)`, unsigned long temp) to clean up. Cases 3/10/11 share a body (fallthrough). Next step: get_assembly, check the jump-table, then rewrite with plain s32 types and compile.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796652534.4108648,
@@ -11103,7 +11103,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5284e1e61a0b75cdc5576473421eae47cae2b1601d471edc354fa566e48f04a1"
  },
  {
-  "function": "func_802934B8",
+  "function": "updateLogoFade",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started; session context nearly used. Machine draft has undefined D_80347DA0 (f32 table indexed by float->int), D_80348B9F (u8 index into sp38 array) and an sp38[16] local array; needs declarations before any compile. Next step: declare D_80347DA0 as s32[] table and D_80348B9F as u8, then compile the draft as-is and diff the frame (sp5C vs sp38 layout).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796654153.434016,
@@ -11421,7 +11421,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b71815ff110480afd97334ed4c73d694227938bca2f1fdada4460df8d4f6115a"
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used; the draft does not compile (comparison of s32 with pointer-typed M2C_FIELD, incompatible assignment to var_a1). Structure is a varargs-style loop (var_t1 advances by 4 with (x+3)&~3) that dispatches on a type code; code 0x24 ends the loop, codes >=0x24 call func_80231A24 with D_80252734, codes <5 use D_80257390 with 0x54-byte records (count at +0x50), codes 5..0x23 use D_80256EA0 with 0x24-byte records (count at +0x20). Each record matches (arg0,arg1) against 8-byte entries and removes one by shifting the rest down. Next step: write it with typed struct pointers and compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796655026.202239,
@@ -14369,7 +14369,7 @@
   "score_after": 3128
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Profile probe: this saved C scores 2200 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796664653.4467258,
@@ -15113,7 +15113,7 @@
   "score_after": 3128
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Profile probe: this saved C scores 2200 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796664653.4467258,
@@ -20475,7 +20475,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e33bd0ee73e33dc9cdbd49b41d20b51cd46e8ae6a93e6559bd465d0712e39e"
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "Partial, no match. Semantics from asm: block A: if (arg0->0x1DB) { t=*(s16)(arg0+0x1D8); if (t < *(s16)(arg0+0x1A2)-1) { *(s16)(arg0+0x1D8)=t+1; D_80323650=0; } }; block B on arg0 with flag 0x215, cnt 0x212, limit 0x1DC (same shape). Then v0 = 2 on both paths and the base is p = arg0 + 0x3A*2 (IDO computes it as 58*v0 via sll/subu/addu/sll/addu, i.e. the index is a variable that merges to constant 2 on both paths, not folded). Group 2 on p: flag 0x1DB cnt 0x1D8 lim 0x1A2; flag 0x215 cnt 0x212 lim 0x1DC; flag 0x24F cnt 0x24C lim 0x216; flag 0x289 cnt 0x286 lim 0x250. Clean C (separate p = arg0 + 0x74 and v = arg0 aliases) scores 3355, since IDO folds the constant 2 and uses a0 directly instead of the v0 copy. Next step: reproduce the index as a variable: `s32 idx = 0; ... idx = 2; p = arg0 + idx*0x3A*2` (or a loop with idx) so the multiplication survives, and the first two blocks use `v0 = arg0` as a separate variable rather than arg0 itself.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796693541.805272,
@@ -21229,7 +21229,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:87b1f319906c03f45d1586c10edf8c2360ba33544d36d2580c44d7e0f97bfb41"
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session (context budget). Handoff best (1875 under ido-7.1; 1870 under ido-5.3) is a hand C with f32 field accesses through a Rec struct. Remaining diff per handoff is frame size (target 0x30 with s0-s4 + ra, mine 0x28 with s0-s3). Next step: try the func_802009A8 trick: take the address of the spilled arg (s32 *home = &arg0 declared before any local arrays) to move the saved-register count, and rewrite the modulo index with an explicit 4-entry table instead of % 4.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796695074.493691,
@@ -21711,7 +21711,7 @@
   "score_after": 1095
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked. Best known is 2200 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (2465 under its own profile, the 2565 candidate rev 7a6bf60753791ffe2f11 keeps arg2 as u8). The function is a per-level float-multiplier switch on D_80348B9A with arg1/arg2 tests. Remaining diff per the earlier note: the target loads 1.0f (lui $at,0x3f80) before the switch and keeps it in $f2 for the mul.s, while the candidates reload it. Next step: try_compiler on the saved best under ido-5.3, then hoist the 1.0f constant into a local declared before the switch (var_fv1 already does this; check whether the default arm should multiply by var_fv1 rather than 1.0f).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796695782.215557,
@@ -21861,7 +21861,7 @@
   "score_after": 855
  },
  {
-  "function": "func_802C5974",
+  "function": "updateMountTargetLock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (effort budget reached). The machine draft is not compiled and is unreadable (goto into a labelled block, bogus `(0 & 0xFFFFFFFFFFFFFFFF)` and `if (1)`/`if (0)` artifacts). Structure to recover: switch on func_80318784(arg1) with cases 2 (field +4 == 0x21, flag at arg0+0x17D), 3/10/11 (field +4 == 0x1F, uses func_802C5348 == 4 / == 1, flag at 0x17B), 1 (field +4 == 0x20, flag at 0x17C), 4 (field +4 == 0x1E, field +0xE8 == 4, flag at 0x17A), default (flag at 0x179 = 0). Each path returns 1 or 0 based on (field +0x18C) + 1 != 0. Next step: rewrite as a plain if-chain with a single return, compile under ido-7.1 -O2, and check the case-order against the jump table before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796695948.8248608,
@@ -24786,7 +24786,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e3685d6399aabb1e8605cf2c65d67b8a5832ee21c87cac3ac2c005e3962a852"
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "Not matched. Best saved C has 3355 (58%) in the current revision b7925ac009ff0830f067 (the historical best 1095 is from another source; check it). Structure from asm (80 insns): group1 on base v0=arg0 (copied with `or v0,a0,zero` at start): if (lbu 0x1DB) { h=lh 0x1D8; if (h < lh 0x1A2 - 1) { sh h+1 -> 0x1D8; sb 0 -> D_80323650 } }; then t0=lbu 0x215 (loaded on both paths); if (t0) { h=lh 0x212; if (h < lh 0x1DC - 1) { sh; sb 0 D } }. Then v0 = 2 on both paths (delay slot), p = arg0 + ((2*0x3A) computed as 58*v0 via sll/subu/sll/addu/sll), group2 on p: 0x1DB/1D8/1A2 and 0x215/212/1DC, then 0x24F/24C/216 and 0x289/286/250 (same shape). Problem: IDO folds idx=2 into a constant and hoists `p = arg0+0x74` to the top of the function, and it does not reproduce the `move v0,a0` base copy. Tried: idx variable (no effect, still hoisted), separate q base copy (no effect). Next step: find a source shape where the constant 2 is produced by a merge (e.g. a small loop or a variable assigned in both branches of the 0x215 test) so IDO keeps the 58*v0 multiply, and keep group1 on a copy of arg0 (`or v0,a0,zero`).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796769709.821973,
@@ -28951,7 +28951,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e33bd0ee73e33dc9cdbd49b41d20b51cd46e8ae6a93e6559bd465d0712e39e"
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Draft is an m2c mess (D_80323650 undefined, arg0_in reuse). The asm shows four repeated blocks on a struct pointer: if (flag@0x1DB/0x215/0x24F/0x289) { h=s16@0x1D8/0x212/0x24C/0x286; if (h < s16@0x1A2/0x1DC/0x216/0x250 - 1) { s16 h+1; D_80323650=0 } }, with the base switching from arg0 to arg0+0x76 (2*0x3A) between the first two and last two blocks. Next step: write one static helper-free C with a struct pointer for the base, then compile the four blocks and check the base offset merge; the notes from the previous agent say the base is computed as 58*v0 with v0 merged to constant 2.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796784770.229752,
@@ -29545,7 +29545,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:87b1f319906c03f45d1586c10edf8c2360ba33544d36d2580c44d7e0f97bfb41"
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "Tried this session: two variants on rev f9f67071 (an unused s32 local initialised to 12; a no-op (void)0 after the loop index update). The first failed to compile (declaration after a statement is a syntax error in this context); the second scored 1875, no change. The diff is 55 rows: register allocation (target loads 0x130 into $f0, candidate into $f14) and the frame is 0x30 with s0-s4 saved, candidate 0x28 with s0-s3. Next step: rework the loop index so that the 12-byte stride is held in s3/s4 (e.g. a separate `s32 stride = var_v1 + 1` used for the % 4 and a 0xC constant local declared before the do-loop), and check the ido-5.3 variant (1870) through try_compiler.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796787174.633805,
@@ -30172,7 +30172,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5d94d28ff842c025550d93c158c5ecc652291fec34917b1e2b1321422fd950b"
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Best saved 2465 (2565 under own profile for the candidate rev 5a875ad682a6a1f95fda; ido-5.3 variant 2360 in the brief). Target layout: the default path loads 1.0f via lui $at,0x3f80 and mul.s by $f2 (no folding of var_fv1 to constant), and every case reuses $f2 for its constant (mtc1 $at,$f2 before each mul.s), while the candidate uses $f4/$f6/$f8 per case and folds the default to mov.s. Target's first branch is beq $v0,$v1 with a long forward jump (bne $a1,$v1,0x228), so the switch is compiled as a compare chain with the case bodies after. Tried: moving var_fv1=1.0f before temp_t6 (no change), (u8) cast on temp_t6 (no change), default returning arg0*var_fv1 (no change), a variant with 2610 (worse). Next step: write the cases so one shared f32 temp receives the constant (e.g. f32 mul; mul = 12.0f; return arg0 * mul; per case) to get the single $f2 register and the lui/mtc1 sequence before each mul.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796788879.752398,
@@ -30330,7 +30330,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
  },
  {
-  "function": "func_802C5974",
+  "function": "updateMountTargetLock",
   "text": "Not matched. Structure recovered from asm: switch(func_80318784(arg1)) with jump table D_80341D18 (11 entries, indexed by v-1): idx0->case1 block, idx1->case2, idx2->case3, idx3->case4, idx4..8->default, idx9/10->case3 block (cases 10,11 share case 3). Source order must be case 2, case 3/10/11, case 1, case 4, default to get the code layout right (this alone took score 3965 -> 1875 at revision 38b3db101ff42afa2ff2, the best current). Remaining diff: in case 2 target hoists constant 1 into t0 (addiu t0,zero,1) before the field checks and stores t0, then 'b end' with v0=1 in the delay slot (shared epilogue at .L200, v0 set in delay slot); my nonzero branch becomes sb v0 with an early return. Also the jump table entries differ (my table order differs), resolved only when code order matches. Tried: a `s32 ret` shared-return variant -> worse (12175; adds 0x20 frame, stores 0 x3). Next step: at revision 38b3db101ff42afa2ff2, try writing the nonzero branch as `{ flag = 1; ret-style goto shared return }` without a local (e.g. `if (cond) { *flag=1; return 1; }` replaced by one-expression `return (*flag = 1, 1);`), or hoist a `s8 one = 1;` local into case 2 to reproduce addiu t0,1.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796789366.566473,
@@ -30611,7 +30611,7 @@
   "score_after": 987
  },
  {
-  "function": "func_802934B8",
+  "function": "updateLogoFade",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context nearly used. The machine draft has undefined symbols (D_80347DA0 f32 table indexed by float-to-int, D_80348B9F u8 index), the __repair_block7 copy hack and an sp38[16] local. Next step: declare D_80347DA0 as an s32 table and D_80348B9F as u8, drop the __repair_block7 hack, then compile and diff the frame. The ido-5.3 profile noted in the handoff (1642) is worth a try_compiler check.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796790240.7443159,
@@ -30939,7 +30939,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b71815ff110480afd97334ed4c73d694227938bca2f1fdada4460df8d4f6115a"
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "Not matched (best of mine 10813; saved best 3167 is from an earlier attempt, use it as start). Structure: varargs walk over the stack args from &arg2 (ap = (ap+3)&~3, code = *ap, ap++; code 0x24 returns; >=0x24 calls func_80231A24(D_80252734) and returns; code<5 uses table D_80257390 stride 0x54, count at +0x50; 5..0x23 uses D_80256EA0 stride 0x24, count at +0x20; each table entry is 8 bytes {s32 key0, s32 key1}; matches (arg0,arg1) are removed by shifting later entries down, zeroing the slot after the last, count--). Target is a leaf-like frame: only ra saved, frame 0x20, arg0/arg1 reloaded from 0x20($sp)/0x24($sp) inside the loop (no s-register copies). My C with `void f(s32 arg0, s32 arg1, ...)` and ap=(s32*)&arg1+1 gets the frame right except the extra s0/s1 copies and frame 0x28 (score 10813). Typed-pointer `tbl` assignments give incompatible-pointer warnings: cast with (s8 *). Next step: keep the varargs signature, remove the s-register copies (e.g. read arg0/arg1 directly in the compare) and check whether the loop-variable 'i' should be compared against n-1 via a reloaded count, to reach the 0x20 frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796790951.675783,
@@ -38211,7 +38211,7 @@
   "score_after": 10
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for budget. The asm is four repeated blocks on a struct pointer: if (flag@0x1DB/0x215/0x24F/0x289) { h=s16@0x1D8/0x212/0x24C/0x286; if (h < s16@0x1A2/0x1DC/0x216/0x250 - 1) { h+1 stored back; D_80323650 = 0 } }, with the base switching from arg0 to arg0 + 2*0x3A after the first pair. The m2c draft is messy (undefined D_80323650, arg0_in reuse). Next step: write the four blocks as a helper-free C with one base pointer reassigned after the second block, and compile to see the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796811570.3701959,
@@ -38592,7 +38592,7 @@
   "score_after": 10
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "Tried one clean rewrite (base arg0 for the 0x1DB and 0x215 blocks, then p = arg0 + 0x74 for the other four): score 3355, worse than saved best 1095. The target's first block tests 0x215($v0) with v0=arg0 and the 0x1DB block and 0x215 block share a base, so the simple split is wrong. Next step: restore saved best (1095) and check which of the four blocks use arg0 vs arg0+0x74 in the target by reading the mismatch focus before editing.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796812625.5350468,
@@ -39074,7 +39074,7 @@
   "score_after": 91
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not worked on this session (effort budget nearly used). Best is still the 1875 hand C at rev f9f67071 (ido-7.1). Under ido-5.3 the handoff says 1870. The remaining diff is the frame: target 0x30 with s0-s4 and ra saved, while ours is 0x28 with s0-s3. Register use also differs (the target loads 0x130 into $f0, ours into $f14). Next step: make the loop index var survive across the func_80234C78 call in an extra saved register (s4), for example by keeping a second loop counter, then check the frame size before tuning the float registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796813969.906548,
@@ -39641,7 +39641,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5d94d28ff842c025550d93c158c5ecc652291fec34917b1e2b1321422fd950b"
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "No match. Best saved remains 2465 (saved_best). Current rev 6495cb9ca41859c0adfa scores 2610; variant a0410c5dfae99e225c23 (default returns arg0*1.0f, temp_t6=(u8)arg2) scores 2565. Remaining diff: target does `lui $at,0x3f80; mtc1 $at,$f2` early (1.0f shared in $f2 for all cases), then `andi $t6,$a2,0xff` with `move $a2,$t6` later; candidate uses $f4/$f6/$f8/$f10 per case and an extra beq/addiu ordering at the switch entry. Ido-5.3 variant scores 2360 (closer). Next step: try making var_fv1 = 1.0f a live value used in all branches before the switch (so IDO hoists lui/mtc1 into $f2), and test a `u8 temp_t6 = arg2` local whose use is after the arg1 tests so the andi/move is scheduled into the beq delay slot.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796815463.74826,
@@ -39789,7 +39789,7 @@
   "score_after": 325
  },
  {
-  "function": "func_802C5974",
+  "function": "updateMountTargetLock",
   "text": "Not matched. Switch recovered: func_80318784(arg1) -> cases 1,2,3(=10,11),4, default; jump table D_80341D18 index v-1. Return values: case1/case2/case3/case4 return 1 only when field_18C+1 != 0 (store 1 to arg0+0x17C/0x17D/0x17B/0x17A), else 0. Case 3 first checks field_4==0x1F then func_802C5348(arg2)==4, then ==1. Asm proves case 1 returns 1 on nonzero (earlier candidates wrongly returned 0). Main remaining diff: the target hoists constant `addiu $tN,$zero,1` above the `lw`/`addiu t9,t8,1`/`beqz` test (IDO keeps the store value in a reg), and the compiler folds `x+1 != 0` into `x != -1` when written inline; using a temp `arg1 = f18C+1; if (arg1 != 0)` avoids the fold (score 1890, best attempt revision 888a6cf2ddac119cc0c4) but the jump table D_80341D18 still differs in entries (ROM entries: 5AC0,59BC,5A04,5B08,5B6C,...), so case block ordering is wrong. Saved best (1065) is a different, messy source.\nNext step: try reordering case blocks so the jump-table entries match (ROM case1 block at 0x802C5AC0, case3 block at 0x802C5A04, case4 at 0x802C5B08, default 0x802C5B6C), e.g. source order case 2, case 3/10/11, case 1, case 4, default (already used), or place the store-of-constant 1 before the test via `s8 one = 1;` local.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796815777.8326359,
@@ -40054,7 +40054,7 @@
   "score_after": 987
  },
  {
-  "function": "func_802934B8",
+  "function": "updateLogoFade",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started (session capacity nearly used). The machine draft has undefined D_80347DA0 (an f32 table indexed by float-to-int), D_80348B9F (u8 index), the __repair_block7 copy hack and an sp38[16] local. Next step: declare D_80347DA0 as an s32 table and D_80348B9F as u8, drop the __repair_block7 hack, then compile and diff the frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796816440.5417469,
@@ -40369,7 +40369,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3aaf9240efdb36526798440ce399fc404f726d6c902b0037e10fad139e1122b1"
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context is nearly used. The draft does not compile as-is (s32 compared with pointer-typed M2C_FIELD, and the var_a1 assignment from D_80256EA0 is incompatible). Structure: varargs walk from &arg2 (ap=(ap+3)&~3, code=*ap, ap+=4); code 0x24 ends the loop; code>=0x24 calls func_80231A24(D_80252734); code<5 uses table D_80257390 stride 0x54 with count at +0x50; code 5..0x23 uses D_80256EA0 stride 0x24 with count at +0x20; each entry is {key0, key1, ...} 8 bytes, and matching entries are removed by shifting the tail down. Next step: write the two table walks as separate helper-free blocks with u8*/s8* arithmetic, and start from the saved best (3167 under ido-5.3 profile).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796817322.081771,
@@ -48044,7 +48044,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e33bd0ee73e33dc9cdbd49b41d20b51cd46e8ae6a93e6559bd465d0712e39e"
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session; not compiled this time. Inherited best is 1095 (saved best; the current draft is a m2c mess, and a clean split rewrite scored 3355). Target is four repeated blocks on the struct: if (flag@0x1DB/0x215/0x24F/0x289) { h = s16@0x1D8/0x212/0x24C/0x286; if (h < s16@0x1A2/0x1DC/0x216/0x250 - 1) { store h+1; D_80323650 = 0; } }, with the base switching from arg0 to arg0 + 0x74 after the first pair. Next step: restore the saved best, verify each block's base register in the target by reading the lbu/lh offsets, then rewrite the four blocks as one helper-free sequence with the same base split.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796837386.026869,
@@ -48584,7 +48584,7 @@
   "score_after": 91
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released to end this session. Nothing new compiled this claim. Best is rev f9f67071c66a6dad7355 (ido-7.1, score 1875). Under ido-5.3 the recorded score is 1870, which is only a small gain and not a match. The remaining diff is the frame: the target is 0x30 with s0-s4 and ra saved, while ours is 0x28 with s0-s3. Register use also differs: the target loads 0x130 into $f0 and ours into $f14. The draft is mostly m2c output with pointer casts (struct Rec_func_80207260_arg0 offsets 0x120..0x214), and the loop is do/while over var_s0 with 3*4 stride. Next step: try a version with the 0x130 load as a named f32 local, and a loop counter that stays live across the calls so s0-s4 are saved (s4 may be the arg0 copy).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796838366.975897,
@@ -50213,7 +50213,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:38e33bd0ee73e33dc9cdbd49b41d20b51cd46e8ae6a93e6559bd465d0712e39e"
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; no compile. Saved best 1095 is an m2c draft. Target: four repeated blocks on the struct, each with flag byte at 0x1DB/0x215/0x24F/0x289 and a s16 counter compared to a limit minus 1 (0x1A2/0x1DC/0x216/0x250). Blocks 2-4 use the same base pointer, and block 1 uses arg0 while later blocks use arg0+0x74 (check the target load bases before writing C). A clean split rewrite scored 3355 earlier. Next step: read the target base-register loads for each block, then write the four blocks with the correct base each; declare D_80323650 as an extern s8 (it is undefined in the draft).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796841337.587713,
@@ -50734,7 +50734,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:87b1f319906c03f45d1586c10edf8c2360ba33544d36d2580c44d7e0f97bfb41"
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this claim; I am stopping for session capacity. Start from saved best rev f9f67071c66a6dad7355 (ido-7.1 score 1875). Remaining diff per prior handoff: frame. Target frame is 0x30 with s0-s4 and ra saved; ours is 0x28 with s0-s3. Target loads 0x130 into $f0 where ours differs. Next step: add an extra saved-register local (the loop counter/temp that stays live across the three func calls) so IDO saves s4, then fix the float load order. Under ido-5.3 the same C scores 1870 (try_compiler), no match yet.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796842739.846186,
@@ -51353,7 +51353,7 @@
   "score_after": 450
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Not matched. Best now 1835 at revision 6a3bd741c1d8a9e00841: arg0 is a plain f32 parameter (no arg0_in copy), each case assigns var_fv1 = constant and returns arg0*var_fv1. This removed the per-case $f4/$f6/$f8 constants that the target does not use, and it dropped the score from 2610 to 1835. Remaining diff: target does lui $at,0x3f80; mtc1 $at,$f2 BEFORE the switch beq chain and uses one shared $f2 for constants; target also does andi $t6,$a2,0xff then 'or $a2,$t6,$zero' in the delay slot of the first beq (temp_t6 lives in a2). Tried and judged: temp_t6 as u8 with (u8) cast (1835, no change); 'var_fv1 = 1.0f' initialised at declaration (2665, worse); reordering the var_fv1 init before temp_t6 (1835, no change); arg2 & 0xFF (1835). Next step: find a source shape that hoists the 1.0f constant before the switch (e.g. the default case's var_fv1 reaching the switch as a shared value) and makes temp_t6 reuse arg2's register; try_local_repairs with branch_orientation/guard_forward_jump on 6a3bd741c1d8a9e00841.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796844324.895788,
@@ -51503,7 +51503,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
  },
  {
-  "function": "func_802C5974",
+  "function": "updateMountTargetLock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without a compile. Not attempted. Start point: the saved C, whose handoff notes say to reorder the switch source as case 2, case 3/10/11, case 1, case 4, default to fix jump-table layout.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796844584.2272692,
@@ -51771,7 +51771,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8930fb797acee0d8275b58927832e51c75c497f5368a11c141f7493d94d0bc19"
  },
  {
-  "function": "func_802934B8",
+  "function": "updateLogoFade",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; session turn budget nearly used. Start from the ido-5.3 closer profile (score 1642 there). Next step: compile the draft with the ido-5.3 flags and fix the D_80347DA0 table (declare as s32 table, not f32) and D_80348B9F as u8, dropping the __repair_block7 hack.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796845688.6485288,
@@ -52094,7 +52094,7 @@
   "score_after": 135
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). Best known is 3167 (ido-5.3 profile, from the earlier handoff); the current draft does not compile as-is (s32 compared to pointer-typed M2C_FIELD; var_a1 assignment from D_80256EA0 incompatible). Structure: varargs walk from &arg2 (ap=(ap+3)&~3, code=*ap, ap+=4); code 0x24 returns; code>=0x24 calls func_80231A24(D_80252734) and returns; code<5 uses table D_80257390 stride 0x54 with count at +0x50; 5..0x23 uses D_80256EA0 stride 0x24 with count at +0x20; entries are 8-byte {key0,key1} pairs with removal by shifting. Next step: write clean typed C (struct entry {s32 k0; s32 k1;}, table pointers as typed structs), keep the two loops as one helper-free form, and fix the compare-of-pointer error before judging.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796846337.304161,
@@ -55383,7 +55383,7 @@
   "score_after": 10
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "Not matched. Structure from asm: blocks k1 (flag 0x1DB, counter s16 0x1D8, limit s16 0x1A2) and k2 (flag 0x215, counter 0x212, limit 0x1DC) on arg0; then v0=2 and base=arg0+0x3A*v0 (=arg0+0x74) gets k1,k2,k3 (flag 0x24F, counter 0x24C, limit 0x216), k4 (flag 0x289, counter 0x286, limit 0x250). Each block: if flag && counter < limit-1 { counter++; D_80323650 = 0 (sb zero). Plain straight-line C (arg0 and arg0+0x74 pointers) scored 3355: compiler keeps base in v1 and reloads arg0 fields; target keeps base in v0 (move v0,a0; addiu v0,zero,2 on both paths; the k1/k2 block code is shared by a branch-likely into the base-computation). Next step: write the base as a single loop-like variable: `u8 *v0 = arg0; ... v0 = arg0 + 2*0x3A` with the first two blocks guarded by a flag, or a loop `for (i = 0; i < 2; i++)` where index i is 0 then 2 (sll/subu/sll/addu/sll gives 58*i), and check the join at L8029068C (block 2 entry is shared).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796852747.740244,
@@ -55984,7 +55984,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:87b1f319906c03f45d1586c10edf8c2360ba33544d36d2580c44d7e0f97bfb41"
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best remains rev f9f67071c66a6dad7355 (ido-7.1, 1875). The draft is an m2c dump with a bogus `long long phantom_wide` line and `arg0_in` aliasing; discard that scaffolding. Target frame 0x30 with s0-s4 and ra saved; ours is 0x28 with s0-s3, so add one saved-register local (the 0x130 float base is loaded through $f0). Next step: rewrite cleanly with `u8 *base = arg0;` and a loop index that is live across the two func_80234C78/func_80234D30 calls, then compile before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796854335.966199,
@@ -56588,7 +56588,7 @@
   "score_after": 450
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Not matched. Best now 1435 at rev 865d7e41887b53d3b3e4 (temp_t6 = (u8)arg2; var_fv1=1.0f top; cases assign constants to var_fv1; default returns arg0*var_fv1). Tried: arg2 = temp_t6 copy (1650), reordering the temp/1.0f assignments (1435, no change), u8 temp_t6 (1730), default returning arg0*1.0f (1435, no change). Remaining diff: target loads 1.0f into $f2 right after lui/mtc1 before the beq chain and keeps andi $t6 + 'or $a2,$t6,$zero' (move a2 from t6); candidate puts 1.0 into $f14 and uses $f4/$f6 for per-case constants. Next step: find a way to make var_fv1 allocate to $f2 (e.g. make the 1.0f init the only live float before the switch, or declare var before temp_t6 with the switch on a copy), and check whether the early sw $a2,8($sp) implies arg2 is address-taken/spilled.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796855845.708521,
@@ -56728,7 +56728,7 @@
   "score_after": 324
  },
  {
-  "function": "func_802C5974",
+  "function": "updateMountTargetLock",
   "text": "Switch on func80318784(arg1)-1 (cases 1,2,3/10/11,4, default). Target ROM block order is case2 (0x59BC), case3/10/11 (0x5A04), case1 (0x5AC0), case4 (0x5B08), default (0x5B6C); source order case 2, 3/10/11, 1, 4, default fixes block order. Flag-set path in target: addiu t0,zero,1 hoisted BEFORE the beqz on (x+1), then sb t0, then b shared-ret with addiu v0,1 in delay slot. Using 'if (x+1)' truthy form instead of '!= 0' avoids beq -1 compares (ad14142 scores 1875, best this claim). Remaining: (a) the constant-1 store is not hoisted; a local 's32 one=1' did not change anything; (b) jump-table entries differ by 4 bytes (case 3 block one instruction short), so block sizes off by the missing addiu t0. Next step: find a form that materialises the 1 before the beqz (e.g. store the flag from a variable assigned before the if, or write the whole flag as 'flag = (x+1)!=0 ? 1 : 0' style), then check jump table D_80341D18 matches.\nSource order case2,3/10/11,1,4,default; truthy (x+1) test; local s32 one=1 for stored/returned constant.\nScore 5270 -> 3605 -> 1875; jump table still off by 4 bytes; constant 1 not hoisted before beqz; local one=1 no change.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796856050.634378,
@@ -56978,7 +56978,7 @@
   "score_after": 1208
  },
  {
-  "function": "func_802934B8",
+  "function": "updateLogoFade",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used; no compile on this claim. Next step: compile the draft under the ido-5.3 profile via try_compiler (score 1642 recorded there), declare D_80347DA0 as an s32 table (not f32[]), D_80348B9F as u8, and drop the __repair_block7 / sp38[16] hack in favour of the plain copy the target needs.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796856781.5857742,
@@ -57303,7 +57303,7 @@
   "score_after": 135
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session budget nearly used. The current draft does not compile (s32 vs pointer compare in M2C_FIELD, incompatible var_a1 assignment from D_80256EA0). Handoff stands: best known 3167 under ido-5.3 (3977 under own profile). Next step: rewrite with typed locals: the varargs walk from &arg2 (ap=(ap+3)&~3, code=*ap, ap+=4), code 0x24 ends the loop, code>=0x24 calls func_80231A24(D_80252734), code<5 uses table D_80257390 stride 0x54 (count at +0x50), else table D_80256EA0 stride 0x24 (count at +0x20); both tables hold 8-byte entries (s32 key0,key1) that are removed by shifting and decrementing count.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796858147.764896,
@@ -60640,7 +60640,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5d94d28ff842c025550d93c158c5ecc652291fec34917b1e2b1321422fd950b"
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "[Released without compiling it once; notes not checked by a compile.] Verified the logic of the 865d7e4 candidate against the target: every case (1/2/3 switch, arg1 in {1,2,3,4,5}, arg2 selects 7/8, 12/25, 10/20, 9/10, 11, 13/11 etc.) matches the target's constants and control flow. Remaining diff is register/order only: target does lui $at,0x3f80; mtc1 $at,$fv1 (fv1=$f2) right after `lbu v0`/before the switch branch chain, with `andi t6,a2,0xff` and `addiu v1,zero,1` after; the candidate's 1.0 constant goes to $f14 and is scheduled later. local repairs tried (signedness on temp, branch orientation, split lifetime, switch layout, unsigned switch, case order): none beat 1435; only the baseline and the u32 temp variant (1435, tie). Next step: try making the switch scrutinee an unsigned u8 load with `(u32)` and arg2 read as `u8 temp_t6 = arg2` (andi), or write the 1.0f constant as the initializer of var_fv1 in a separate statement after temp_t6 to force the mtc1 before the lbu-based switch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796870808.635175,
@@ -61050,7 +61050,7 @@
   "score_after": 947
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still 1435 at rev 865d7e41887b53d3b3e4. This session tried 4 more independent patches: swapping temp_t6/1.0f order (1435, no change), temp_t6 = arg2 without cast (1435), a dummy if on D_80348B9A (1620, worse). Remaining diff: the candidate's var_fv1 lands in $f14 and the 1.0f lui/mtc1 is emitted after the candidate's arg2 handling, while the target loads 1.0f into $fv1 ($f2) right after `lui $v0`/`lbu`, before `sw $a2,8($sp)`. Logic already matches all cases. Next step: try a variable for the float that is used across the whole function (e.g. make the default/return path reference a single shared f32 local set once), or try a fresh compile with arg2 not copied into temp_t6 but cast inline at each use (`(u8)arg2 != 0`), to shift register allocation of the float to $f2.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796871740.0009868,
@@ -61094,7 +61094,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aa9418539bb745a2098551bf5c449a7db89d55d60a76edad71da97d3ce3b6678"
  },
  {
-  "function": "func_802934B8",
+  "function": "updateLogoFade",
   "text": "Best 1662 at rev 594caaebb2e1829085e9 (ido-7.1 profile). Remaining: frame 0x98 vs target 0x60; the sp38[16] block and the __repair_block7 copy hack inflate the frame and shift every stack slot, and the func_802344F4 argument registers (a0 = 0x437E0000 literal, a1 = 0x7C field) are misassigned. Earlier note: ido-5.3 profile scored 1642 for an earlier draft. Next step: remove the sp38 block entirely and pass D_80323950 by value via a plain copy into a 7-word struct local (not 16 words), so the frame drops to 0x60; then fix argument order for func_802344F4 (the float literal goes into a0 only after the field load into a1).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796871801.5943701,
@@ -61506,7 +61506,7 @@
   "score_after": 1902
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, released without a compile. The current draft in candidate does not compile (s32 vs pointer compare on arg1 and arg3 in the M2C_FIELD walk, and the var_a1 assignment from D_80256EA0 is incompatible). Next step: retype as a struct-array walk, with a 0x54-byte element table at D_80257390 (count at +0x50) and a 0x24-byte element table at D_80256EA0 (count at +0x20). Start with a compile to get a clean baseline, then try the try_compiler ido-5.3 profile (best known 3167).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796872724.742082,
@@ -64558,7 +64558,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e56037565a3ecc9ba7adfaec9e477d99deafa41b174739cbd32408a3536298f"
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; context budget nearly used. Draft does not compile as written: the var_t1 vararg walk uses s32 vs pointer mixing, `func_80231A24(D_80252734, var_a1)` has an extra argument, and M2C_FIELD compares on arg1/arg3 are invalid. Start by retyping arg1/arg3 as s32 (or void*) and the walk as u32 pointer arithmetic, then compare with the ido-5.3 result noted in the handoff (3167).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796897469.774347,
@@ -64661,7 +64661,7 @@
   "score_after": 6868
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "Progress: removing the extra 2nd arg from the error call (func_80231A24(D_80252734);) took score 3227 -> 3217, and a char* cast on var_v0_2 (variant 3 of 583b197416c21c2d09cc) gives 3212. Still open: the candidate saves s0/s1 and ra at 0x14/0x18/0x1c, while the target saves only ra at 0x14 with no callee-saved regs; the target keeps the pointer walk in t1/t4/ra (D_80256EA0 hoisted into $ra, D_80257390 into $t4) with args homed at sp+0x20..0x2c. The s-reg use comes from variables living across the loop; the 'do{}while(0)' wrapper removal and a dummy pad local did not change the score. Next step: try restructuring so the loop uses one shared pointer per array (e.g. a single u8 *base chosen before the if/else) to drop the s0/s1 saves; the ido-5.3 variant (3167 under that profile) was not verified.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796898497.167168,
@@ -64780,7 +64780,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:17e5661eb4fdd4c68424e70fb41dcfd2f1478cb21a9a66c10b35441b08c5282d"
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "Not matched; best 1195 at revision d5aeae2dc46471a9d857. Prologue/frame now matches (frame 0x20, ra at 0x14, no s-regs) after two changes: varargs-style signature `void f(s32 arg0, s32 arg1, ...)` with `ap = (s32*)&arg0 + 2;` (makes arg0/arg1 memory-resident, reloaded from 0x20/0x24 like the target), and `*(s32*)&arg1` in the match compare. Remaining diff is register allocation: target uses base=t0 (move t0,a1), p=a3 (move a3,a1), i=a2 (move a2,zero); ours base=a0, p=t0, i=a3. Tried: declaration reorder of i/j/ap/type (no change); try_local_repairs families (best: adjacent word swap, 1195). Next step: swap which pointer is named base vs p (e.g. make the loop pointer `p = D_80257390 + type*0x54` and `base = p` after, or use base only for the counts), to push base into t0 and p into a3; then re-check i in a2 by declaring i before ap.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796899567.787186,
@@ -64856,7 +64856,7 @@
   "score_after": 6249
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best remains 1195 at d5aeae2dc46471a9d857 (prologue, frame, vararg walk and branch structure match; the diff is register allocation). Target: base=a1 (addu a1,t4,t7), p=a3 (copy of base, or a3,a1), a1-copy t0 (or t0,a1) used for the bnel-path reload of 0x50, i=a2, j=v1, q=v0. Candidate instead gives base=a2, p=t0, i=a3, plus an extra early `sll t9,a3,3` and addu v0,t9,a2 for q. Tried with no change: declaration order of i/j/base/p/q/type; s32* p; p=base vs p=D_80257390+type*0x54; try_local_repairs families (branch_orientation, pointer_walk_to_index, loop_giv_local_arm_inline, adjacent_word_load_swap, in_struct_rmw_hoist, o0_step_spelling, scratch_role_reuse, parameter_carriers, dead_copy_source) all 1195 or worse; i=0 moved inside the if (1537); p+=8 before i++ (1485); q=(s8*)base+(j<<3) (1645). Next step: force base into a1 by making the first-created copy of base the one that is reloaded in the bnel path (e.g. write the loop bound reads via a separate pointer declared before p), or try compiler_experiments on the two type branches separately.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796900544.237886,
@@ -64899,7 +64899,7 @@
   "score_after": 4564
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 1195 at d5aeae2dc46471a9d857 (prologue/frame/vararg walk match). This session: moving the `i = 0` into the type<5 branch, declaring q/base/p in different orders, and copying q=base early all gave 1195 or worse (1537). Remaining diff is register allocation: target has i in a2 (`or a2,zero,zero` before multu), base in a1, p in a3, base copy t0 for the 0x50 reload; candidate puts base in a2, i in a3. Next step: try making i/j a separate loop-counter form (e.g. count down or use `for (i = 0; i < n; i++)`) to shift which virtual register gets a2.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796901463.6550741,
@@ -70952,7 +70952,7 @@
   "score_after": 135
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "Compiled the saved candidate b41f0b3e48f2e6489a93: score 1195, still the only mismatch class is register allocation (target i=a2 set before multu, base=a1, p=a3, copy t0=a1 for the bnel reload path; candidate gives i=a3, base=a2, p=t0). Tried this session: try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source (no applicable repairs); declaration reorder of i/j/base/p/q and moving ap before type (all 1195, no change). Earlier sessions also tried i=0 placement (1537, worse). Next step: try a different source shape for the base/p copy (e.g. base as a fresh pointer computed via gAudioEventCallbackLists + type*0x54 written inline into p, keeping base only for the field loads) so the copy that lands in a1/a3 is created first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797011426.402055,
@@ -75313,7 +75313,7 @@
   "score_after": 135
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "Compiled the saved candidate b41f0b3e48f2e6489a93 once: score 1195 (91%), unchanged from the saved best. Remaining diff is register allocation and order, plus the control-flow shape: target has the `i=0` move as `or a2,zero,zero` before multu, base in a1, p in a3, and a copy t0=a1 for the bnel reload path; ours has i in a3, base in a2, p in t0. Also one extra `lw $t8,0x50($a2)` in the reload path. Earlier sessions tried declaration reorders, moving i=0, and early q=base copies (1195 or worse, 1537). Next step: try a rewrite where the type<5 and else branches each reload the count from base into a fresh local, so IDO assigns base to a1 before the multu; check the t0 copy with compile_patch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797026568.1009228,
@@ -77083,7 +77083,7 @@
   "score_after": 135
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: session effort budget reached. Saved best b41f0b3e48f2e6489a93 scores 1195; the only mismatch class is register allocation (target i=a2 set before multu, base=a1, p=a3, copy t0=a1 for the bnel reload path; candidate i=a3, base=a2, p=t0) plus one extra lw $t8,0x50($a2) in the reload path. Next step: restructure the reload path so base is re-read from arg into a fresh temp before the multu, and judge with compile_and_diff; try_local_repairs families gave nothing applicable.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797031793.786216,
@@ -80327,7 +80327,7 @@
   "score_after": 135
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; effort budget reached. Start from saved best rev b41f0b3e48f2e6489a93 (1195, 91%), not the m2c draft (its ==-on-struct and incompatible-pointer errors are not in the saved best). Remaining diff is register allocation and order: target sets i=a2 before multu with base in a1, p in a3, and copies t0=a1 for the bnel reload path; ours has i in a3, base in a2, p in t0. Also one extra lw $t8,0x50($a2) in the reload path. Next step: from the saved best, hoist base/p declarations so the loop index is created before base, then recheck the reload-path lw count.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797039789.1375868,
@@ -80908,7 +80908,7 @@
   "score_after": 135
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (budget reached). Start from saved best b41f0b3e48f2e6489a93 (score 1195), not the m2c draft. Remaining diff is register allocation: target sets i=a2 before multu with base in a1, p in a3, copy t0=a1 on the bnel reload path; ours i=a3, base=a2, p=t0; plus one extra lw $t8,0x50($a2) in the reload path. Next step: restructure the loop so the base pointer is computed before the counter, e.g. declare base first and derive p from base in the same statement.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797040758.519999,
@@ -85135,7 +85135,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "Not matched. Structure from asm: block(base,0x1DB: if flag && counter(base+0x1D8) < limit(base+0x1A2)-1 then counter++, D_80323650=0); block(base,0x215: counter 0x212, limit 0x1DC); then base=arg0+0x74 (the code computes it as v0=2 * 0x3A via sll/subu/sll/addu/sll, so IDO keeps it as a runtime value, not a folded constant) and the same two blocks again for flags 0x24F/0x289 (counters 0x24C/0x286, limits 0x216/0x250). Plain straight-line C with arg0+0x74 gives addiu 0x74 and a different shape; two tries with idx=0/2 variables scored 4275 (worse than saved 1095). Target has no loop, it is unrolled. Next step: try a loop `for (i = 0; i < 2; i++)` form or a helper that takes base and loop index with 2*(i) multiplier so IDO emits the sll chain; keep saved best 1095 as start.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797076980.639374,
@@ -85599,7 +85599,7 @@
   "score_after": 91
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached after func_80203930). Start from the saved best rev f9f67071c66a6dad7355 (score 1875, ido-7.1). Draft has m2c scaffolding (phantom_wide, arg0_in aliasing) to discard. Target frame 0x30 with s0-s4 and ra saved, ours 0x28 with s0-s3: add one saved-register local. Next step: try_local_repairs on the saved best, then the ido-5.3 profile (scored 1870 earlier).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797077564.974764,
@@ -85951,7 +85951,7 @@
   "score_after": 980
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used, so no compile on this claim. Best 1435 at rev 865d7e41887b53d3b3e4 (ido-5.3 -O2 variant scored 1320, not exact). Logic matches the target; remaining diff is register/order only: target does lui $at,0x3f80; mtc1 into $f2 (1.0f) right after lbu/before the beq chain. Next step: try_compiler on ido-5.3 flags, then move the 1.0f load to just before the switch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797078041.7004101,
@@ -86059,7 +86059,7 @@
   "score_after": 324
  },
  {
-  "function": "func_802C5974",
+  "function": "updateMountTargetLock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). No compile made. Saved best 1065. Next step: reorder the case blocks to match the jump-table order (ROM: case2 at 0x802C59BC, case3/10/11 at 0x802C5A04, case1 at 0x802C5AC0, case4 at 0x802C5B08, default at 0x802C5B6C), i.e. source order case 2, case 3/10/11, case 1, case 4, default, and compile the saved best.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797078240.528739,
@@ -86292,7 +86292,7 @@
   "score_after": 982
  },
  {
-  "function": "func_802934B8",
+  "function": "updateLogoFade",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session budget nearly used). Carry the earlier handoff: best 1662 at rev 594caaebb2e1829085e9 (ido-7.1). Frame 0x98 vs target 0x60: the sp38[16] block and the __repair_block7 copy hack inflate the frame and shift stack slots; func_802344F4 argument registers misassigned (a0 = 0x437E0000 literal, a1 = field 0x7C). ido-5.3 profile scored 1642 for an earlier draft. Next step: under ido-5.3 (try_compiler), drop the sp38[16]/__repair_block7 hack for a plain copy, declare D_80347DA0 as an s32 table and D_80348B9F as u8.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797078560.264854,
@@ -91251,7 +91251,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "Not matched. Correct structure from asm: no loop, no backedge. Block A(p): if p[0x1DB] && p16[0x1D8] < p16[0x1A2]-1 { p16[0x1D8]++; D_80323650=0 }; Block B(p): if p[0x215] && p16[0x212] < p16[0x1DC]-1 { p16[0x212]++; D_80323650=0 }. Run A,B on p=arg0 (v0 is arg0 directly, no shift), then run A,B on p=arg0+0x74. The m2c draft is wrong: it applies offsets 0x24F/0x289 to arg0+0x74 (double-counts the base); the second half should use offsets 0x1DB/0x215/0x1D8/0x1A2/0x212/0x1DC relative to base. Tried: straight-line version with p=arg0+2*0x3A (scored 6070; compiler folds 2*0x3A to addiu 0x74, target instead computes it at runtime via v0=2 with sll/subu/sll/addu/sll, i.e. the index 2 is a value merged from two branch arms, both set to 2); for-loop version i=0;i<4;i+=2 (7325, loop backedge wrong). Next step: make the index a non-folded merge, e.g. `s32 i; if (cond) { ...; i = 2; } else { i = 2; }` style or assign i=2 in both arms of block B's if/else, then keep the sll-chain form for arg0 + i*0x3A.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797086728.669292,
@@ -91805,7 +91805,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "Structure confirmed from asm: group 1 (base = arg0, no shift) does blocks 0x1DB(counter 0x1D8, limit 0x1A2) and 0x215(counter 0x212, limit 0x1DC), each: if flag && cnt < lim-1 { cnt++; D_80323650=0; }. Group 2 base = arg0 + 0x74: target computes it at runtime (v0 = const 2 set on both join paths, then sll/subu/sll/addu/sll = 2*58), NOT folded. Tried: p=arg0; i=2; p=arg0+i*0x3A (3380, folded to addiu $v0,$a0,0x74 at once); declaring i and assigning in group 1 (same 3380). Target also has extra 0x24F/0x289 blocks reading 0x216/0x24C and 0x250/0x286 with the cnt++ and D_80323650 store. Saved best 1095 is from an earlier source. Next step: force the index to survive the join, e.g. assign i=2 inside both arms of the 0x215 if (volatile-free trick: `i = flag ? 2 : 2;`) or pass the index through a non-constant source, and check whether IDO keeps the 2 in v0 across the beql.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797087686.1673868,
@@ -92165,7 +92165,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:87b1f319906c03f45d1586c10edf8c2360ba33544d36d2580c44d7e0f97bfb41"
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget). Saved best is 1875 (ido-7.1); the inherited draft has m2c scaffolding (phantom_wide, arg0_in aliasing, var_s0/var_v1 loop) to discard. Target frame 0x30 with s0-s4 and ra saved, ours 0x28 with s0-s3, so one more saved-register local is needed. Next step: clean rewrite of the do-while as a for loop over 4 entries with a single index, then compile and check the frame size first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797088254.827893,
@@ -92746,7 +92746,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:87b1f319906c03f45d1586c10edf8c2360ba33544d36d2580c44d7e0f97bfb41"
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked (session effort kept low; ending). Saved best 1875 under ido-7.1 is a messy m2c draft (phantom_wide, arg0_in aliasing). Target frame 0x30 with s0-s4 and ra saved; ours 0x28. Next step: clean rewrite with a typed struct pointer and a for-loop over 4 iterations calling func_80234C78/func_80234D30, add one saved-register local.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797089166.562492,
@@ -97202,7 +97202,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "Stopping for session budget (claude-haiku-61), not matched. Saved best 1095 remains the start; my draft (revision 7d2cd4b52342a1d6b1e0, 6070) drifted from it. Next step: start from the saved 1095 C, keep the group-1 blocks (base arg0; offsets 0x1DB/0x1D8/0x1A2 and 0x215/0x212/0x1DC), then model group 2 with a runtime base: i = 2 on both join paths, base = arg0 + i*0x3A via shifts (not folded), and add the 0x24F/0x289 blocks against that base. Check the first diff with get_assembly(focus=\"mismatch\").\nclean four-block C with folded second base (arg0 + 2*0x3A)\n6070, worse than saved 1095; first diff is base register and missing 0x24F/0x289 blocks",
   "by": "claude-haiku-61",
   "created_at": 1797195318.916376,
@@ -98361,7 +98361,7 @@
   "score_after": 200
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "Not matched. Saved best 1095 (rev 23b00037d13d4b7e2468) is still the start. Tried this session: group-2 base via a runtime-style `s32 i; i = 2; p = arg0 + i*0x3A;` (rev a9b04985b002af4baeeb, score 3380). It folds i to a constant and emits addiu $a0+0x74 x3, not the target's shift chain (sll/subu/sll/addu/sll from v0=2 on both join paths). Target also keeps arg0 in $v0 (`move $v0,$a0`) and loads group-1 fields via $v0. Budget ran out on the 3-compile limit.\nNext step: the register-carrier issue (arg0 copied to $v0 before group 1) comes first. Try an explicit `u8 *q = arg0;` used for the group-1 blocks, and build the group-2 index with a non-foldable path (e.g. assign i = 2 inside each of the two branch arms of the 0x215 block, then `p = arg0 + i * 0x3A` after the join). Do not fold i.",
   "by": "claude-haiku-60",
   "created_at": 1797204111.703715,
@@ -99348,7 +99348,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78736e94a964f0387bc89874e3bf791d2d5737f716ad87ac23bb6def419c1537"
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "Clean for-loop rewrite (struct pointer, field-by-field float stores, 4-iteration loop calling func_80234C78/func_80234D30, then func_80234C14 on arg0+0x200) scores 5102, worse than saved 1105. Frame is 0x68 vs target 0x30 (target saves only ra,s0-s4), and the float constant loads are in the wrong registers: target loads m134 into $f2 and m130 into $f0; mine uses $f0 for m134 and $f12 for m130. Loop body also differs (target does multu with s3 and a mod-4 index computed inline). Start from saved best 1105 and fix the register/float-load order before touching the frame. Next step: force the loads with a local f32 for m130 and m134 so IDO reuses $f0/$f2.",
   "by": "claude-haiku-61",
   "created_at": 1797271930.502607,
@@ -99912,7 +99912,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5d94d28ff842c025550d93c158c5ecc652291fec34917b1e2b1321422fd950b"
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Not matched. Why release now: three source variants of the switch/branch structure all stayed at 1100, and the remaining difference is a whole extra block (andi/move/beqz, lui 0x4120, mtc1 into $f2, mul.s), not a register or operand difference. Best: score 1100 (92%), single-return form: `var_fv1 = 1.0f; switch (D_80348B9A) { case 1/2/3: nested if on arg1 (2/4/3, 5, 1) and arg2 != 0; break; } return arg0 * var_fv1;`. Tried: temp_t6 = (u8)arg2 copy (1100), inline (u8)arg2 in each test (1100), the saved multi-return form (1435). Next step: the target likely has an early path for the default case returning arg0 * 1.0f and a shared multiply tail; try a `default: return arg0 * 1.0f;` case and a separate 10.0f path, then check last_diff from instruction 4 onward.",
   "by": "claude-haiku-61",
   "created_at": 1797276876.081224,
@@ -100082,7 +100082,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8930fb797acee0d8275b58927832e51c75c497f5368a11c141f7493d94d0bc19"
  },
  {
-  "function": "func_802934B8",
+  "function": "updateLogoFade",
   "text": "Not matched. Start from saved_best (1084, historical ido-7.1), not the current candidate. This session's tries: clean Rec* struct without __repair hacks scored 9295 (sp38[16]) and 7021 (sp38[16] with block copy from D_80323950); sp38[9] gave 7012 (best of this session, rev 3bb8d534f859cd3b077e). Replacing the top if/else with `field_88 = (field_90 >= 10.0f)` scored 7177 (worse, compiled to c.le.s + move). Target: frame 0x60, ret at 0x5c, local array at 0x38, `bc1f` + `move $v0,$zero` / `addiu $v0,$zero,1` then single sb to 0x88 after the join. The candidate reloads field_88 with lbu and uses $t7/$t8 instead of $v0. Next step: from saved_best, keep the if/else form and try a `u8 v` local with the sb placed after both arms (so the value lives in $v0), then fix the clamp (`t` must land in $f2 with `mov.s $f0,$f2` on the fast path).",
   "by": "claude-haiku-61",
   "created_at": 1797277505.081342,
@@ -100367,7 +100367,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
  },
  {
-  "function": "func_802C5974",
+  "function": "updateMountTargetLock",
   "text": "Not matched. Best this session: revision 1ab55ebf5401472ba82b, score 2730 (saved best 1065 still stronger). Tried: (a) stored value v=(f18C+1)!=0 (score 4115, sltu); (b) explicit if(f18C+1!=0){store 1;return 1} (3335, compiler emits beq -1 compare instead of addiu+beqz); (c) temp t=f18C+1; if(t!=0) (2730; target's shape is v0 preset to 0, t0 preset to 1, addiu t9,t8,1; beqz; store; b END with v0=1 in delay slot, else store 0 falls to shared end); (d) shared return variable r=0 per case (11276: frame grows to 0x20 vs target 0x18, bad). Jump table D_80341D18 in ROM is 5AC0,59BC,5A04,5B08,5B6C,...: case1 block must be placed last-ish (after case 2 and case 3 blocks), and case 3/10/11 block second; our layouts put the case1 block earlier so table entries differ.\ntemp t = f18C+1; if (t != 0) {store 1; return 1} else store 0; return 0 per case\nscore 2730, frame 0x18 matches target, but preset-constant and shared-return shape differ",
   "by": "claude-haiku-61",
   "created_at": 1797278619.1031199,
@@ -100654,7 +100654,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b71815ff110480afd97334ed4c73d694227938bca2f1fdada4460df8d4f6115a"
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "Compiled the saved-best source once this session: score 1090 (137 target insns vs 141 ours). Mismatch is register allocation in the type<5 branch: target has i in $a2 (move $a2,$zero), base_a1 in $a1, p_a1 in $a3, and copies base to $t0 for the bnel reload path; ours has i in $a3, base in $a2, p in $t0. Ours also has one extra `lw $t8,0x50(...)` in the reload path and an extra `sll $t9,$a3,3`. Compile warnings 709 on the gAudioEventCallbackLists/Table pointer assignments (declare them as s8 arrays or cast the sum). Next step: try declaring i before base_a1/p_a1 in the type<5 block and compute q from base_a1 via `q = base_a1 + i * 8` so the sll/addu order matches target.",
   "by": "claude-haiku-61",
   "created_at": 1797279621.547169,
@@ -104437,7 +104437,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released for budget. Saved best (1095, rev 23b00037d13d4b7e2468) is still m2c-style output with raw offsets. Next step: rewrite the two groups as struct-style accesses on arg0 (group 1 at 0x1DB/0x1D8/0x1A2, 0x215/0x212/0x1DC) and derive group 2 from a runtime base arg0 + 2*0x3A (keep the index unfolded), then compile.",
   "by": "claude-haiku-61",
   "created_at": 1797348568.04682,
@@ -105034,7 +105034,7 @@
   "score_after": 1352
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "Stopping at low effort. Three rewrites this session scored 2052, 4607, 2872; saved best 1105 stays the start. Each one that breaks the frame adds a spill: a local m134 gives a 0x58 frame, and a flat macro gives 0x28. Target frame is 0x30 with ra,s0-s4 saved, loads m134 into $f2 and m130 into $f0 before the divides, and keeps separate constant-12 registers s3 and s4.\nThree rewrites: flat F32 macro with single loop; base-pointer variant with j = i % 4; local m134 with k/j temporaries.\nScores 2052, 4607, 2872. None beats saved 1105. Local m134 spills to the frame (0x58) and the constant-12 multiplies collapse into one register.",
   "by": "claude-haiku-61",
   "created_at": 1797351590.676745,
@@ -105582,7 +105582,7 @@
   "score_after": 179
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Still 1100 (92.1%) after a fresh compile of the saved candidate and one variant. The variant copies arg2 into a local `u8 t` and back (t = arg2; arg2 = t;); no change. The target's first difference is `andi $t6,$a2,0xff` then `move $a2,$t6` before the beq chain, and the candidate has only `andi $a2,$a2,0xff`. The target also loads 0x3f80 into $at for 1.0f before the switch dispatch and the 0x4120 (10.0f) constant later, and the extra `beqz $a2` / `mul.s` block is missing from ours. Next step: check whether arg2 is a u8 used as a bool in more than one place (maybe `u8 flag = arg2 & 0xff` stored and used in the switch arms), and try the 1.0f set after the switch dispatch rather than before it.",
   "by": "claude-haiku-61",
   "created_at": 1797354460.990581,
@@ -105740,7 +105740,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aa9418539bb745a2098551bf5c449a7db89d55d60a76edad71da97d3ce3b6678"
  },
  {
-  "function": "func_802934B8",
+  "function": "updateLogoFade",
   "text": "Tried a clean rewrite (rev 4061730f7239ee021871, 3075; saved best 1084 stays). Frame now matches: `s32 sp38[8]` (block copy into the first 7 words) gives frame 0x60 with ret at 0x5C and arg1 spilled at 0x64. Using `*(f32*)&arg1` for the 1.5f compare keeps arg1 as the int-spilled bits. Remaining diff: the first `f90 < 10.0f` select. Target emits bc1f + `move v0,0` / `b` (if-else with v0 reused), mine emits bc1fl/sb-per-branch; a ternary into the byte (rev 92c9c0b) gave no change. The t<254 clamps compile as bc1tl/bc1fl with the wrong ordering (target uses bc1fl to .La8 meaning `t = (t<254)?t:254`). Next step: write the first block as explicit `if (f90 < 10) v=0; else v=1;` through a local u8 `v` (v0 register), and the clamp as `if (t >= 254.0f) t = 254.0f;` with the store to 0x8C after the clamp.",
   "by": "claude-haiku-61",
   "created_at": 1797355992.908444,
@@ -105961,7 +105961,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
  },
  {
-  "function": "func_802C5974",
+  "function": "updateMountTargetLock",
   "text": "Not matched. Best overall stays saved 1065. Best this session: revision 41cb7b69aea472eeda98, score 1875 (direct returns per block, no locals, switch cases 2,3/10/11,1,4,default in source order; frame 0x18 now matches). Each flag block returns (field_18C+1 != 0) and stores 1/0 to a byte at arg0+0x17x. Earlier variant with temp/ret locals gave 12180 (adds 0x20 frame: do not use locals). Remaining diffs: target presets `addiu t0,zero,1` before the (field_18C+1) beqz in every flag block and reuses t-registers (ours uses v0 for the 1); the ROM jump table D_80341D18 entries (5AC0,59BC,5A04,5B08,5B6C) differ from ours by block size, so the blocks are short by 12 bytes in our version. Case 1 (0x20 / 0x17C) returns the nonzero flag, not 0 as the old candidate had.\ndirect-return per-case blocks with if (field_18C + 1) store-1-return-1; source order 2,(3/10/11),1,4,default\nscore 1875 (from 12180 with temp/ret locals); the constant 1 is materialized in v0 instead of t0 and blocks are 12 bytes short of the target, so the jump table differs",
   "by": "claude-haiku-61",
   "created_at": 1797360038.6474419,
@@ -106945,7 +106945,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "Not matched. Saved best 1095 (rev 23b00037d13d4b7e2468) is still the start; the saved rev is stronger than the three clean rewrites tried this session (3355, 1315, 1315 with a q=arg0 copy, no change). Why I'm stopping: the target keeps arg0 in $v0 after `move $v0,$a0` and derives the group-2 base from a 2*0x3A chain (sll/subu/sll/addu/sll), with the constant 2 materialized in two branch arms. Plain u8*/s16 rewrites don't reproduce that register carry or the phi, and the remaining diff is register choice plus that offset arithmetic. Next step: try_local_repairs(compare=true) on candidate f0db649712693b947496 for the guard_forward_jump and branch_orientation families, then if still stuck, a phi for the group-2 index that IDO cannot fold.",
   "by": "claude-haiku-61",
   "created_at": 1797377972.486432,
@@ -107532,7 +107532,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78736e94a964f0387bc89874e3bf791d2d5737f716ad87ac23bb6def419c1537"
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "Not matched. Saved best 1105 (rev a421040c460b800a7643, 88.2%). Why I'm stopping: the next step is a clean rewrite of an m2c blob, and the handoff's three earlier rewrites scored 2052, 4607, 5102 (frame 0x68 vs 0x30, float constants in the wrong registers). One compile here confirmed the 1105 baseline with the same diff. The diff is register allocation and store order that depends on that rewrite, so more compiles at this effort won't close it. Next step for the next agent: rewrite the loop index as off = i * 0xC (s3 = 0xC, not 3), keep the 0x30 frame (ra, s0..s4), load m130 into $f0 before the divides, and move the five 0.0f stores (0x170..0x184) after the m158 divide.",
   "by": "claude-haiku-61",
   "created_at": 1797379755.801876,
@@ -108044,7 +108044,7 @@
   "score_after": 179
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Still 1100 (92%) on saved best eeb1a5a75cf6773fad06 (single var_fv1 form, per-arm breaks). This session: s32 arg2 + `t=(u8)arg2; arg2=t;` with var_fv1 scored 3065 (switch arms lost their shared 1.0f join); try_local_repairs compare on the saved best: no variant beat 1100 (goto-chain variant equal, else-chain/or-merge worse). Remaining diff is the andi $t6,$a2,0xff / move $a2,$t6 pair before the beq chain plus the 1.0f lui hoisted above the switch dispatch. Next step: test whether the 1.0f default is a separate f32 declared before the switch and used only in the trailing `return arg0 * var` (no per-arm 1.0f), keeping arg2 as u8.",
   "by": "claude-haiku-61",
   "created_at": 1797382056.707468,
@@ -108613,7 +108613,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b71815ff110480afd97334ed4c73d694227938bca2f1fdada4460df8d4f6115a"
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "Releasing without the 4-compile budget: the saved 1090 draft (67dcc6e7d09b16062145) needs a structural rewrite of the type<5 loop and the else-branch base reassignment, not local edits; prior sessions already tried 31 patches and 18 local repairs with no gain, so more single-patch compiles here would not get closer. Next step: rewrite the type<5 branch from the assembly (i in $a2, base in $a1, p in $a3, base copied to $t0 for the bnel reload), then compile once before judging the register diff.",
   "by": "claude-haiku-61",
   "created_at": 1797386231.815965,
@@ -111552,7 +111552,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "claude-haiku-61: released after 2 compiles. Saved best (rev 23b00037d13d4b7e2468, machine-draft form with M2C macros) rechecked at 1095. try_local_repairs on it: best variant 1115, none better. A plain-pointer rewrite with `temp_v1_3 = arg0 + 2*0x3A` after the first group scored 3380 (worse): the compiler keeps arg0 in $a0 throughout, while the target reads group 1 via $v0 (move $v0,$a0 at entry, then lbu/lh 0x215/0x1D8/0x1A2 off $v0) and starts group 2 with a 2*0x3A base. Next step: start from the saved 1095 candidate and try to get the entry `move $v0,$a0` by declaring the group-1 pointer as a separate local initialized from the parameter before any use; do not rewrite the group-2 blocks.",
   "by": "claude-haiku-61",
   "created_at": 1797396232.091037,
@@ -112294,7 +112294,7 @@
   "score_after": 1352
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-61), no compile of a new rewrite this session. Saved best 1105 (rev a421040c460b800a7643) stays the start; the m2c draft there is a blob with arg0 cast chains and a do/while(0) wrapper, so start from the best, not from the machine draft. Prior handoff says target frame is 0x30 with ra,s0-s4 saved, loads m134 into $f2 and m130 into $f0 before the divides, and keeps constant-12 in s3 and s4. Rewrites tried earlier scored 2052, 4607, 5102, 2872, all with wrong frame size (0x58 or 0x28 vs 0x30). Next step: try_local_repairs on rev a421040c460b800a7643 for the float-register order around the divides; do not do a flat rewrite with a local f32 temp, it changes the frame.",
   "by": "claude-haiku-61",
   "created_at": 1797398605.517922,
@@ -112859,7 +112859,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5d94d28ff842c025550d93c158c5ecc652291fec34917b1e2b1321422fd950b"
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Still 1100 (92.1%) on saved best eeb1a5a75cf6773fad06 after fresh compiles. Target starts with `andi $t6,$a2,0xff` then `move $a2,$t6` before the arg1 beq chain; candidate only has `andi $a2,$a2,0xff`. Prior: 24 explicit patches (best 1435), 9 local repairs (best 1100). This session: copying arg2 into a local u8 t and back (t=arg2; arg2=t;) gave no change (revision b4a5eabe59d88210d912, still 1100). Next step, untested: make the andi result go to a fresh temp used for the switch/arg2 tests (e.g. `u8 t = arg2 & 0xff;` then arg2 = t), not a copy of the whole arg.",
   "by": "claude-haiku-61",
   "created_at": 1797400429.500204,
@@ -113440,7 +113440,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3aaf9240efdb36526798440ce399fc404f726d6c902b0037e10fad139e1122b1"
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending at low effort. Saved best 1090 (67dcc6e7d09b16062145). Its handoff says the type<5 branch needs a structural rewrite (i in $a2, base in $a1, p in $a3, base copied to $t0 on the bnel reload path), not local edits. Next step: rewrite that branch from the assembly before retrying register tweaks.",
   "by": "claude-haiku-61",
   "created_at": 1797402274.737804,
@@ -116043,7 +116043,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3aaf9240efdb36526798440ce399fc404f726d6c902b0037e10fad139e1122b1"
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "Releasing: cannot get closer in this session. Two typed rewrites of the vararg loop (rev 064e5161d8236d84ed05 at 1591, rev 8a15678ea34018769456 at 1268) are both worse than the saved 1090 (rev 67dcc6e7d09b16062145). The remaining difference is structural: the target has no callee-saved registers and a 0x20 frame (ra at 0x14, arg spills at 0x20..0x2c, ap at sp+0x28), while every rewrite here saves $s0 and uses a 0x28 frame, and the entry-compaction loop is ordered differently (target reloads arg0/arg1 from the stack inside the compare, then b .L218 to the return). Next step: start from saved 1090, and fix the frame first by removing the $s0 use (the saved draft already compacts with `q`); then check that the compaction loop's j < count-1 test reloads count from base+0x50 each time as in the target. No repair category.",
   "by": "claude-haiku-61",
   "created_at": 1797411173.248419,
@@ -118525,7 +118525,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
-  "function": "func_80290650",
+  "function": "advanceTextRows",
   "text": "claude-haiku-61 (session 4, after restart): 2 compiles, both 1245 (saved best 1095, unchanged). The closest candidate differs only in the base register choice and in the folded `arg0 + 0x74` index; the target keeps arg0 in $v0 and computes 2*0x3A with runtime shifts at a join where i=2 on both paths. Compiler folds it, so the source must express the index as a non-constant at the join, which I could not find from the assembly. The same join wall is recorded on the 1100 notes. Why not more compiles: the remaining variants only permute the same base-register choice, which try_local_repairs already exhausted. Next step: a different index source at the join (not a literal 2) is the only untested route.",
   "by": "claude-haiku-61",
   "created_at": 1797420076.517565,
@@ -119087,7 +119087,7 @@
   "score_after": 1352
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "Not matched after 2 compiles this claim; saved best 1105 remains. Why I'm stopping: the remaining gap is the 0x30 frame with ra,s0-s4 saved and arg0 pinned to $s2, which needs a deliberate local-lifetime design that two rewrites did not reach (both gave 0x28). Arithmetic and call structure are right. Next step is in next_experiment.\nclean float rewrite (2082) and base/constant-local variant (2267)\nframe 0x28 instead of 0x30; s3/s4 not kept live",
   "by": "claude-haiku-61",
   "created_at": 1797422271.0648,
@@ -119600,7 +119600,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6012019735ac8ca92c68761b3bbab8fde98d4febbec85e04ddd400830226ab72"
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Not matched; saved best 1100 (rev eeb1a5a75cf6773fad06) rechecked at 1100. This session: `u8 t = arg2; arg2 = t;` prefix at the top of the body -> still 1100 (rev b4a5eabe59d88210d912), no change; the target's extra `andi $t6,$a2,0xff / move $a2,$t6` sits before the switch, and the diff is only that pair plus the nop/beqz at [86]-[87] (the beqz on a2 after the switch). Next step (untested): test whether the target's `if (arg2 != 0)` tests are done through a single pre-switch `u8` normalise that is then used by all three arms (e.g. `arg2 = (arg2 != 0);` before the switch), rather than the per-arm checks used here.",
   "by": "claude-haiku-61",
   "created_at": 1797432182.894559,
@@ -119755,7 +119755,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aa9418539bb745a2098551bf5c449a7db89d55d60a76edad71da97d3ce3b6678"
  },
  {
-  "function": "func_802934B8",
+  "function": "updateLogoFade",
   "text": "Best this session: rev a2c6cce16fadcbfd2f6d scores 1290 (90.8%), worse than saved best 1084. Both use sp38 and a u8 v for the field_90<10 select. The 1290 version uses if/else clamps (t<254 ? t : 254) into u; that matches the target's mov.s/c.lt.s shape. Frame is 0x68, target 0x60. Target has sp38 at 0x38 with an 8-byte gap before sp5C at 0x5C; the candidate has the array at 0x48 flush against sp5C. sp38[7] vs [8] changed nothing (array offset moves, frame stays 0x68). Next step: find the 8-byte local that sits between the block copy array and sp5C, e.g. a second s32 temp, and keep the if/else clamp form.\nif/else clamp into u, sp38[8] and sp38[7]\nscore 1290, frame 0x68 vs target 0x60; array at 0x44/0x48 not 0x38",
   "by": "claude-haiku-61",
   "created_at": 1797433870.042762,
@@ -120378,7 +120378,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Profile probe: this saved C scores 800 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797553146.1335921,
@@ -121238,7 +121238,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52f4a744d2a04bb4d8b359f0fee8b9b9440ab8dea1c6ef61f909bdc8b1ba4d66"
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Profile probe: this saved C scores 800 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797748924.473182,
@@ -121809,7 +121809,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78736e94a964f0387bc89874e3bf791d2d5737f716ad87ac23bb6def419c1537"
  },
  {
-  "function": "func_80207260",
+  "function": "buildChanCornerNormals",
   "text": "Not matched. Four whole-function rewrites this claim (scores 3245, 3666, 3966, 4546) are all worse than the saved best 1105 (rev a421040c460b800a7643). Keep the saved best as the start.\n\nTarget facts: prologue saves ra and s0-s4 (frame 0x30). s2=arg0, s0=loop index i, s3 and s4 both hold 12. Float loads go m120, m130, m124, m134 (then m128, m12C).\n\nResult: every rewrite that uses index expressions or temps gets a 0x28 frame with no s4. The rewrite with a separate k=(i+1)%4 variable gave 0x58. None produced the second live multiplier.\n\nNext step: take the saved best, keep its scalar stores, and change only the loop so that i*12 and ((i+1)%4)*12 are two separately computed live values (the target's s3 and s4). Then fix the load order.",
   "by": "claude-haiku-60",
   "created_at": 1797780745.298919,
@@ -122296,7 +122296,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6012019735ac8ca92c68761b3bbab8fde98d4febbec85e04ddd400830226ab72"
  },
  {
-  "function": "func_803096D8",
+  "function": "scaleCoinValue",
   "text": "Own profile best 1100 (92.1%). ido-5.3 -O2 gives 800 (94.3%), not exact. Missing: a tail `beqz $a2` then `lui $at,0x4120` (10.0f) / mtc1 / mul.s $f0,$f12,$f2 / jr $ra, i.e. a second return path that multiplies arg0 by 10.0f when arg2 is zero. Temp copy of arg2 (u8 temp = arg2; arg2 = temp) had no effect.",
   "by": "claude-haiku-60",
   "created_at": 1797784592.511402,
@@ -122435,7 +122435,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aa9418539bb745a2098551bf5c449a7db89d55d60a76edad71da97d3ce3b6678"
  },
  {
-  "function": "func_802934B8",
+  "function": "updateLogoFade",
   "text": "Not matched; saved best 1084 unchanged. This session's measured results: the current draft (rev 0ebdb43229a294b23fc0, with sp38[8]) scores 1084 with frame 0x70 vs target 0x60; the same draft with sp38[16] was also 1084 with frame 0x90. Frame still 0x10 too large, so the local block/array is not the only stack source. The arg1 spill lands at 0x74 instead of 0x64. Next step: shrink the frame by 0x10 first (check which of the sp5C/temp/var locals spill) before working on the select and the call-argument registers.",
   "by": "claude-haiku-60",
   "created_at": 1797785640.620901,
@@ -122621,7 +122621,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f28ce065418ecadd8e8955f16fdd07d77df2225585f7e69245715661337a07dc"
  },
  {
-  "function": "func_802C5974",
+  "function": "updateMountTargetLock",
   "text": "Not matched. Rewrite with plain returns scored 3655, worse than saved best 1065. The linker reports the jump table D_80341D18 differs: ROM entries are case blocks at 0x802C5AC0, 0x802C59BC, 0x802C5A04, 0x802C5B08, 0x802C5B6C, 0x802C5B6C, which implies a different case-block order than my source. Target uses `move $v0,$zero` for the return-0 path and `sb` of a constant 1 from a shared register. Next step: start from saved best (1065). Fix the jump table order first by reordering case bodies to match those addresses, then judge register/return-value moves. Do not add locals; they added an 0x20 frame in an earlier attempt.",
   "by": "claude-haiku-60",
   "created_at": 1797787034.286221,
@@ -122851,7 +122851,7 @@
   "score_after": 1484
  },
  {
-  "function": "func_80203DA0",
+  "function": "removeAudioEventCallbacks",
   "text": "Not matched. My one compile of a hand-rewritten draft failed to build: I omitted the M2C_FIELD macro definition from the source, so the candidate is unusable as submitted. Saved best (1090, rev 67dcc6e7d09b16062145) stands. Next step: restore saved_best, then rewrite the type<5 branch from the assembly (i in $a2, base in $a1, p in $a3, base copied to $t0 on the bnel reload path) as the handoff suggests, with the M2C_FIELD define included.",
   "by": "claude-haiku-60",
   "created_at": 1797790289.331094,
@@ -124060,6 +124060,15 @@
   "score_after": 8059
  },
  {
+  "function": "actorDispatchMode",
+  "text": "Not matched; best 7477 (the candidate as supplied, f32 params). Observations: frame is 0x20 with ra at 0x14 and `sb $zero,0x1f($sp)` (sp1F) first in the prologue; the target passes/receives arg1/arg2 as INTEGER registers $a1/$a2 and converts with mtc1 to $f12/$f14 (callers do `mfc1 $a1,$fs0` too), so f32 params are the wrong ABI view: try an s32-param signature with a float conversion, but my `*(f32*)&a1` attempt (score 8585) spilled both args to stack and was worse. The jump table D_80341C1C in ROM has entries 0x802C5448,...; ours start at 0x802C5458 (+0x10), so the prologue/early condition code is 0x10 too long: the condition should be `blez` on lw t6,0x18C first, then `move v0,0`, lwc1 0xF4/0x150 add.s, c.lt.s, bc1f, and the switch load `lw t7,4(a0)`. Next step: write the condition as an early-exit form so IDO emits blez/bc1f without the slt/beqz pair, and make sp1F a plain u8 assigned 0 at top; then fix case bodies' arg register order (func_802C18E0 gets a1/a2 from mfc1 of fa0/fa1 with a0 still the struct, so its prototype is (void*, f32?, f32?) style, not four floats).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655685.8046021,
+  "score_before": 9487,
+  "score_after": 7477,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
   "function": "mtxRotateAxis",
   "text": "Not worked on in depth. Saved best (372) is the full switch over arg2 (0x78/0x79/0x7A) building a 4x4 matrix sp20 from arg0 (f32 pairs at 0x00..0x3C) with sp6C = func_803003A4(arg1, arg1) and temp_fv0 = func_803003A4(arg1 + D_80342A6C, arg1), then copy_matrix(arg0, sp20). Frame 0x70; sp20 at 0x20. Flags check: project flags (-O2) score 512 vs -O1 35725, so the flags are right. My stub compile here is not kept. Next step: restore saved_best; keep its switch structure and fix the shared-subexpression order (the mul.s/add.s register pattern) and the saved-argument stack slots (0x74 holds sp6C, a0 at 0x70).",
   "by": "api-claude-haiku-5-5-20",
@@ -124067,6 +124076,22 @@
   "score_before": 372,
   "score_after": 372,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 16457 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 18406 under its own settings (the saved C: 7477); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796665343.4871528,
+  "score_before": 7477,
+  "score_after": 16457
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly used). Handoff: the best C is the f32-param version (7382 under the function's profile); the ido-5.3 profile probe scored 7257 but was never applied. Next step: rewrite the signature as s32 params for arg1/arg2 (target passes them in $a1/$a2 and converts with mtc1), keep sp1F as a u8 local at frame 0x20 with ra at 0x14, and check the switch against a jump table (cases 0..0x33 sparse, so expect a compare chain or a jump table with gaps).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796792329.459899,
+  "score_before": 7382,
+  "score_after": 7382
  },
  {
   "function": "mtxRotateAxis",
@@ -124078,6 +124103,14 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
  },
  {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn (session context nearly used after func_802FCA30). Handoff: the saved C (best 7382) is a large switch of calls with f32 args; start from the ido-5.3 profile probe noted in the brief (try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) and check the first mismatch before rewriting. Next step: get_assembly(focus=body) to check the jump-table dispatch (add dummy cases if the target uses a jump table with a different sltiu bound) and the f32 arg passing (mtc1/mfc1 vs direct f12/f14).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796818310.041793,
+  "score_before": 7382,
+  "score_after": 7382
+ },
+ {
   "function": "mtxRotateAxis",
   "text": "Not matched. Best measured revision 0b85765aa8ffff845879 (score 498; sp60 f64 pad fixes frame size). Remaining diffs: (1) arg1 register allocation: target keeps arg1 in $f14 (mtc1 $a1,$f14; c.eq.s $f14; mov.s $f12,$f14; swc1 $f14,0x74) while candidate uses $f12; (2) mul.s operand order in all sp20 products (target `mul $f,$f0,x` i.e. temp first, candidate reversed); (3) case 0x7A: target's first load in the beql delay slot is 0x0($a0) (sp20[4] group loaded first), candidate starts from 0x18($a0). Tried: reordering case 0x7A so sp20[4..7] come before sp20[0..3] (revision 02f942cdf4a2ab4c6d20) -> much worse (3615), discard. Next step: keep 0b85 as base; try operand-order swaps on mul.s products (temp_fv0 * x vs x * temp_fv0) via try_local_repairs, and try declaring arg1 differently to steer $f14 allocation.\nReordered case 0x7A so sp20[4..7] precede sp20[0..3] (rev 02f942cdf4a2ab4c6d20)\nWorse: score 498 -> 3615; first load now 0x10($a0) instead of 0x0($a0)",
   "by": "api-claude-haiku-5-5-20",
@@ -124085,6 +124118,15 @@
   "score_before": 372,
   "score_after": 372,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Not matched. Current best (b4a50d62, score 7727; saved best 7382 is the f32-param version, start from saved_best). Findings from the latest compile: (1) linker reports the jump-table data at D_80341C1C differs from ROM, so the case bodies/case set are not yet right (our table entries are shifted by 4 bytes from the target's, i.e. our switch bodies are shorter/longer). (2) Target frame is 0x20 with ra at 0x14 and a stack byte sp1F stored at 0x1f (sb $zero,0x1f($sp) x5, executed before the dispatch); ours keeps sp1F in a register and has ra at 0x1c. (3) Target condition is `blez $t6` on field_18C first, then the float compare, with the switch dispatch after; ours uses blezl. (4) Arg register order for the func_802C18E0-style calls: target uses mfc1 $a1,$f12 / $a2,$f14 i.e. the arg1 f32 goes in $a1 (not $a2), so the callee's first two params are probably (s32/void*, f32, f32, ...) or arg0 is passed; check the callee prototypes before guessing. Next step: make sp1F address-taken (e.g. pass &sp1F somewhere or use it as a volatile-like byte) so it lives at 0x1f, and re-check the callee signatures for arg slot order, then compare the jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847155.5745752,
+  "score_before": 7457,
+  "score_after": 7457,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
  },
  {
   "function": "mtxRotateAxis",
@@ -124095,12 +124137,137 @@
   "score_after": 372
  },
  {
+  "function": "actorDispatchMode",
+  "text": "Best 5115 (rev 47a34f3e8160b107eff2). Key findings: function returns u8 (lbu sp1F at end); callee prototypes must be (void *a0, f32, f32) and calls pass (arg0, arg1, arg2) (a0 = arg0 unchanged), 0x28-0x33 cases are (void*, f32). That gave 7382->5115. Remaining diffs: the guard. Target: blez $t6 with delay `move $v0,$zero` -> epilogue (return 0 path skips lbu), bc1f with nop to same path, then switch. Our && forms compile to slt/beqz booleans (5 extra insns, jump table at D_80341C1C is shifted +0x14 because of it). Tried: nested-&&-with-!=0 (5115 base -> 7907 with split two-ifs, 5160 with && form using blezl, 8940 with if(!(...)) return 0). Next step: find a guard form that emits direct blez/bc1f to a separate `return 0` epilogue (e.g. nested `if (field18C>0) { if (sum<arg1) {switch} }` with return 0 only on the outer path, or split the float compare into a local f32). Also frame: target ra at 0x14 with sp1F at 0x1f (0x20 frame); ido-5.3 profile gave 6544 with a 0x28 frame so 7.1 is the right profile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796860251.837557,
+  "score_before": 7457,
+  "score_after": 5115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
   "function": "mtxRotateAxis",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The current draft references undeclared D_80342A6C (declared extern here; the earlier compile error came from the pre-claim draft). Saved best is 372; measured best revision 0b85765aa8ffff845879 scores 498 (f64 sp60 pad fixes frame size). Remaining diffs: arg1 should stay in $f14 (mtc1 $a1,$f14; c.eq.s $f14; mov.s $f12,$f14; swc1 $f14,0x74) while the candidate uses $f12; mul.s operand order in the sp20 products (target has temp first); case 0x7A load order differs. Next step: start from saved_best, keep arg1 as the f32 parameter used for the compare and the swc1, and reorder the case 0x7A loads to match the target before touching the mul order.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796860984.8627799,
   "score_before": 372,
   "score_after": 372
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. Best saved is 5115 (revision 47a34f3e8160b107eff2). Remaining diffs are in the guard: the target has blez $t6 with a delay slot of move $v0,$zero going to the epilogue (the return-0 path skips lbu), then bc1f with a nop to the same path. Next step: compile the 5115 revision, then rewrite the guard so the return-0 path jumps past the lbu.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873637.583969,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Best 5115 (74.4%) on 22f74d584341 (the saved C form, one-line guard `if (A && B) { switch }`). Not matched. Target facts: the function keeps sp1F as a stack byte at 0x1f (sb zero at entry); the switch breaks go to a shared `b .L308; lbu v0,0x1f(sp)` tail, and the guard exits (blez field_18C with `or v0,zero,zero` in the delay slot, and bc1f on F4+F150<arg1) jump straight to the epilogue with v0=0 and skip the lbu. Target also does mtc1 a1->f12 and a2->f14 BEFORE the guard. Tried: splitting the guard into two early `return 0;` statements (9410, worse: IDO used bgtzl and rewrote the sum compare). Also the D_80341C1C jump table in the ROM has entries 80 2c 54 48, 54 60, 54 78, ... which should fall out once the case code matches. Next step: keep the one-line `&&` guard from 5115 and try a `u8 sp1F` declared with an explicit else branch (`else { sp1F = 0; }` or a goto-free epilogue) so that the early-exit path returns constant 0 while the switch path reads the stack byte. Do not split the guard into separate ifs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874639.8978581,
+  "score_before": 5115,
+  "score_after": 5115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Checked saved best 5115 (rev 47a34f3e8160b107eff2), not matched. Target structure: sb $zero,0x1f($sp) at entry (sp1F lives on the stack, so the return byte is address-taken or spilled), the guard loads field_18C into $t6 (not $v0) and uses blez with a delay-slot move $v0,$zero to the epilogue, then bc1f on F4+F150<arg1; switch breaks go to a shared lbu v0,0x1f(sp) tail. Tried: splitting the guard into nested ifs with a syntax error (not judged) and adding default: break (the diff stayed at 5115 with no change). Next step: write the return variable's address-taken form (e.g. pass &sp1F through a volatile-ish helper or store sp1F before the switch) so that the lbu tail appears, then compare the guard with the blez form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796953919.836679,
+  "score_before": 5115,
+  "score_after": 5115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); ending for capacity without a compile. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080). Target keeps sp1F as a stack byte (sb zero at entry); the switch breaks go to a shared lbu v0,0x1f(sp) tail; the guard exits go straight to the epilogue with v0=0. Next step: compile once under ido-5.3 with the guard split so the early-exit paths return 0 directly, then compare the stack byte placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796955433.691396,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, ending here. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080). Target keeps sp1F as a stack byte (sb zero at entry); switch breaks go to a shared lbu v0,0x1f(sp) tail; guard exits go straight to the epilogue with v0=0; the guard loads field_18C into $t6 and uses blez with a delay-slot move. Next step: write sp1F address-taken (e.g. pass &sp1F through a volatile-free dummy or restructure the return so IDO spills it), then compare the guard's register choice.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796956960.118952,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Tried on rev 47a34f3e8160b107eff2 (saved best 5115): (1) dropping the outer '!= 0' and writing the guard as plain && gives 5160, target's guard is blez on field_18C with the bc1f to the epilogue; (2) splitting the guard into two early 'return 0' ifs gives 9410 (the epilogue duplicates and the sp1F lbu tail gets duplicated). Target keeps sp1F as stack byte and all breaks jump to one shared tail (lbu v0,0x1f(sp)), guard exits set v0=0 directly. Linker data mismatch (D_80341C1C jump table) follows the code layout, not an independent issue. Next step: keep the saved 5115 form; try a 'goto done' style tail where all switch breaks go to a single label that does 'return sp1F', keeping the original guard expression unchanged.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796958318.178709,
+  "score_before": 5115,
+  "score_after": 5115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no new compile. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080). Tried earlier (judged): dropping the outer != 0 and using plain && gives 5160; splitting the guard into two early return-0 ifs gives 9410. Target keeps sp1F as a stack byte (sb zero at entry); switch breaks share one lbu v0,0x1f(sp) tail; guard exits go to the epilogue with v0=0. Next step: from saved best, write the switch so all breaks jump to one shared return tail that loads sp1F, without duplicating the epilogue.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796959233.350891,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no new compile. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080; try_compiler on that profile first). Judged earlier: plain && guard 5160; two early return-0 guards 9410 (epilogue duplicated). Target keeps sp1F as a stack byte and all breaks share one tail (lbu v0 of sp1F). Next step: keep the single guard, and try the switch with the 0x14..0x17 returns stored to sp1F via a local u8 whose address is taken, to force the stack home.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796960190.1158311,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Checked only the ido-5.3 profile via try_compiler on the saved best C: score 5080, not a match. Mismatch: target tests field_18C with blez (signed >0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with extra `move $v0,$zero` and `addiu $v0,$zero,1` and a beql, so the early-return/return-value structure differs. No new C was judged in this session. Next step: rewrite the guard as `if (field_18C > 0) { if (field_F4+field_150 < arg1) {...} }` with sp1F returned from a shared exit, and compare the ido-5.3 score.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796961193.8305202,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Best saved 5115 at revision 47a34f3e8160b107eff2 (ido-5.3 profile 5080 via try_compiler). Mismatch: the target tests field_18C with blez (signed >0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with extra `move $v0,$zero` and `addiu $v0,$zero,1` and a beql, so the early-return structure differs. Target keeps sp1F as a stack byte and all breaks share one tail. Judged earlier: plain && guard 5160; two early return-0 guards 9410 (epilogue duplicated). Next step: write the guard as `if (field_18C > 0) { f32 sum = field_F4 + field_150; if (sum < arg1) { switch... } }` with a single return sp1F, and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012144.522581,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly used); nothing compiled. Carry the earlier handoff forward: the target tests field_18C with blez (signed >0) and branches to a shared epilogue; the && guard should be restructured so the early-return and sp1F return value share one epilogue. Next step: compile the saved best (47a34f3e8160b107eff2) once and read the first mismatch around the guard.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797027180.277969,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Saved best 5115 at revision 47a34f3e8160b107eff2 (ido-5.3 profile 5080). Mismatch: target tests field_18C with blez (signed >0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with extra move/addiu of the return value. Next step: restructure the guard so the early return and sp1F share one epilogue, then compile the saved best once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032406.744816,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Saved best 5115 at revision 47a34f3e8160b107eff2 (ido-5.3 profile 5080). Mismatch: the target tests field_18C with blez (signed > 0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with an extra move/addiu of the return value. Next step: restructure the guard so the early exit and the sp1F return share one epilogue, then compile once and read the branch rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040295.734004,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Tried the nested form: `if (field_18C > 0) { if (field_F4+field_150 < arg1) { switch ... } }` (revision 26b9f9a63b888bd534b3, score 5160 vs saved 5115). It makes the target's blez-to-epilogue shape appear as blezl/bc1fl to .L30c, and the switch `break`s branch to the shared epilogue .L308 in the target, while ours go to .L30c, plus the epilogue lw $ra is duplicated in the delay slots. Under ido-5.3 the flat && form scores 5080. Next step: keep the flat && form (saved best) and only fix the switch epilogue: make the case bodies fall to a single common end (e.g. put the `return sp1F` as the switch's join point, or use `goto`-free restructuring with a `break` out of an outer do{}while(0)) so the 21 `b .L308` jumps and the `blez` to the return-0 path line up.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042771.674839,
+  "score_before": 5115,
+  "score_after": 5115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
  },
  {
   "function": "mtxRotateAxis",
@@ -124112,6 +124279,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
  },
  {
+  "function": "actorDispatchMode",
+  "text": "Own-profile (ido-7.1) compile of the nested-switch draft scores 1045 (94.7%). Linker diagnostic: the jump table D_80341C1C differs from ROM (ours 80 2c 54 58\u2026 vs ROM 80 2c 54 48\u2026), so the case-label layout is off. Under ido-5.3 -O2 the same draft scores 945, and the flattened && guard scores 5160. Target has `sb $zero,0x1f($sp)` at entry and `blez $t6` on field_18C with a shared epilogue; ours emits slt/beqz plus extra moves. Next step: the jump table mismatch first (check the case set and the 0x14..0x32 values), then the entry sb of sp1F=0 under ido-5.3. Stopped on session budget, not because the function is blocked.\nnested-switch draft on own profile (ido-7.1) and ido-5.3 try_compiler; flattened && guard variant\nido-7.1 1045 (jump table data differs from ROM); ido-5.3 945; flattened guard 5160 (worse)",
+  "by": "claude-haiku-61",
+  "created_at": 1797281573.548896,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
   "function": "mtxRotateAxis",
   "text": "Measured draft (revision 406ab01cf45b48ddf4dc) scores 498, 98% match, worse than saved best 372. Frame already 0x70 with the f64 __pad_unused line. Remaining diffs: (1) arg1 must stay in $f14 (target: mtc1 $a1,$f14; mov.s $f12,$f14), not $f12; (2) lwc1 $f8 at ($a0) with no 0x18 offset; (3) mul.s operand order (target mul.s $f6,$f0,$f4 i.e. the temp_fv0 factor first). Next step: get_candidate(base=saved_best) and start from the saved best (372), then apply the arg1/$f14 and mul operand-order fixes. Not fully worked this session (low effort).",
   "by": "claude-haiku-61",
@@ -124119,6 +124295,15 @@
   "score_before": 372,
   "score_after": 372,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Not matched. Best measured is the nested-switch draft under ido-5.3 -O2 (same flags), score 945 (95.3%); under the function's own ido-7.1 profile the best is 1045, and the linker reports the jump table D_80341C1C differs from ROM (case-label layout off). Remaining diffs in the 945 version: target clears sp1F at entry (sb $zero,0x1f($sp)) and tests field_18C with one blez to a shared epilogue; ours emits slt/beqz with extra move/addiu for the && guard. Tried: flattening the guard into nested ifs with `u8 sp1F = 0;` scores 5160 (blezl/bc1fl, 20 branch-target diffs); adding `u8 sp1F = 0;` to the && form under ido-7.1 scores 5115 (worse). Next step: under ido-5.3, keep the && form, drop the else branch, and move the `sp1F = 0` initialisation to the top so it becomes the entry sb.",
+  "by": "claude-haiku-61",
+  "created_at": 1797388175.916543,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
  },
  {
   "function": "mtxRotateAxis",
@@ -124130,6 +124315,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
  },
  {
+  "function": "actorDispatchMode",
+  "text": "Not matched. Saved best remains 1045 (own ido-7.1 profile); under ido-5.3 -O2 the nested-switch draft scores 945. Trials this session: (1) ido-5.3, same flat && guard: 945, remaining diffs are sb $zero,0x1f($sp) at entry (target) plus blez $t6 on field_18C, with bc1f .L310; (2) sp1F=0 at entry plus nested if(field_18C>0){if(F4+F150<arg1){switch}}: 5160, compiler emits blezl/bc1fl with lw $ra in delay slots and 20 branch-target mismatches; (3) flat guard plus added default: break; compiled under the own profile: 12270, worse. The jump table D_80341C1C also differs from ROM at the case-label layout (ours 80 2c 54 58..., ROM 80 2c 54 48...), so case ordering or the case-body grouping is still off. Next step: start from saved_best (945 under ido-5.3), and fix the entry sb $zero,0x1f($sp) by writing the default path as an explicit sp1F=0 at top only inside the switch's no-op cases, not at function entry.",
+  "by": "claude-haiku-61",
+  "created_at": 1797403897.96439,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
   "function": "mtxRotateAxis",
   "text": "claude-haiku-61, low effort. Rebuilt the saved draft via compile_and_diff: score 512 (97.9%), still worse than saved best 372, so the candidate was not saved as a match. Target frame is 0x70; this candidate's is 0x68, so every stack offset (sw $a0, lbu 0x7b, lwc1 0x74) is shifted by 8. Also: arg1 must stay in $f14 (target mtc1 $a1,$f14; mov.s $f12,$f14) and the mul.s operand order is reversed on lines 23-26. Next step: restore the saved best (get_candidate base=saved_best), then add one 8-byte padding local (f64 or u8 pad) to reach the 0x70 frame, and recheck stack offsets before touching register order.",
   "by": "claude-haiku-61",
@@ -124139,6 +124333,14 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
  },
  {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Released unverified at low effort. Handoff from earlier attempts stands: the ido-5.3 nested-switch draft scores 945 and the ido-7.1 saved best scores 1045. The linker reports the jump table D_80341C1C differs from ROM, so the case-label layout is the first thing to check. Next step: check the jump-table entries against the ROM before tuning the frame or branches.",
+  "by": "claude-haiku-61",
+  "created_at": 1797412682.333427,
+  "score_before": 1045,
+  "score_after": 1045
+ },
+ {
   "function": "mtxRotateAxis",
   "text": "Claimed at low effort; not matched. Changing sp20[16] to sp20[18] (on the 512-score candidate) fixes the frame to 0x70 (matches target) and drops the score to 498; saved best remains 372, so still worse. Remaining diffs: (1) arg1 stays in $f12 but target uses $f14 (mtc1 $a1,$f14; mov.s $f12,$f14); (2) mul.s operand order reversed on lines 23-26 (target is mul.s $fX,$f0,... ; ours mul.s $fX,$fY,$f0); (3) first switch lwc1 $f8 uses ($a0) with no offset, ours 0x18($a0). Next step: try_local_repairs on the register-only diffs with the frame fix kept, starting from revision e71aacf1a05bf1f4c80b; if stuck, start from saved best 372 and apply only the sp20[18] change.",
   "by": "claude-haiku-61",
@@ -124146,6 +124348,15 @@
   "score_before": 372,
   "score_after": 372,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Not matched. Saved best 1045 (ido-7.1, revision 66a0ce7405b9b92f8434). This session: (1) compiled saved best unchanged: 1045, first diff is the missing entry `sb $zero,0x1f($sp)` and target uses `blez $t6` on field_18C then `b .L308` to a shared tail where the flat guard gives `slt`/`beqz`. (2) Initializing `u8 sp1F = 0;` at top (revision 251aa708e4e3082e41b4) scored 5115, worse; reverted. Linker also reports D_80341C1C jump table entries differ, a consequence of code layout (case-label/branch targets), not a separate data bug.\nInitialize sp1F = 0 at function entry on the saved flat-guard draft\nScored 5115 (worse than 1045); the break jumps and guard branches shifted. Not an improvement.",
+  "by": "claude-haiku-60",
+  "created_at": 1797808418.019565,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
  },
  {
   "function": "mtxRotateAxis",
@@ -131061,216 +131272,5 @@
   "score_before": 1055,
   "score_after": 1771,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Not matched; best 7477 (the candidate as supplied, f32 params). Observations: frame is 0x20 with ra at 0x14 and `sb $zero,0x1f($sp)` (sp1F) first in the prologue; the target passes/receives arg1/arg2 as INTEGER registers $a1/$a2 and converts with mtc1 to $f12/$f14 (callers do `mfc1 $a1,$fs0` too), so f32 params are the wrong ABI view: try an s32-param signature with a float conversion, but my `*(f32*)&a1` attempt (score 8585) spilled both args to stack and was worse. The jump table D_80341C1C in ROM has entries 0x802C5448,...; ours start at 0x802C5458 (+0x10), so the prologue/early condition code is 0x10 too long: the condition should be `blez` on lw t6,0x18C first, then `move v0,0`, lwc1 0xF4/0x150 add.s, c.lt.s, bc1f, and the switch load `lw t7,4(a0)`. Next step: write the condition as an early-exit form so IDO emits blez/bc1f without the slt/beqz pair, and make sp1F a plain u8 assigned 0 at top; then fix case bodies' arg register order (func_802C18E0 gets a1/a2 from mfc1 of fa0/fa1 with a0 still the struct, so its prototype is (void*, f32?, f32?) style, not four floats).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655685.8046021,
-  "score_before": 9487,
-  "score_after": 7477,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 16457 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 18406 under its own settings (the saved C: 7477); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796665343.4871528,
-  "score_before": 7477,
-  "score_after": 16457
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly used). Handoff: the best C is the f32-param version (7382 under the function's profile); the ido-5.3 profile probe scored 7257 but was never applied. Next step: rewrite the signature as s32 params for arg1/arg2 (target passes them in $a1/$a2 and converts with mtc1), keep sp1F as a u8 local at frame 0x20 with ra at 0x14, and check the switch against a jump table (cases 0..0x33 sparse, so expect a compare chain or a jump table with gaps).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796792329.459899,
-  "score_before": 7382,
-  "score_after": 7382
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn (session context nearly used after func_802FCA30). Handoff: the saved C (best 7382) is a large switch of calls with f32 args; start from the ido-5.3 profile probe noted in the brief (try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) and check the first mismatch before rewriting. Next step: get_assembly(focus=body) to check the jump-table dispatch (add dummy cases if the target uses a jump table with a different sltiu bound) and the f32 arg passing (mtc1/mfc1 vs direct f12/f14).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796818310.041793,
-  "score_before": 7382,
-  "score_after": 7382
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Not matched. Current best (b4a50d62, score 7727; saved best 7382 is the f32-param version, start from saved_best). Findings from the latest compile: (1) linker reports the jump-table data at D_80341C1C differs from ROM, so the case bodies/case set are not yet right (our table entries are shifted by 4 bytes from the target's, i.e. our switch bodies are shorter/longer). (2) Target frame is 0x20 with ra at 0x14 and a stack byte sp1F stored at 0x1f (sb $zero,0x1f($sp) x5, executed before the dispatch); ours keeps sp1F in a register and has ra at 0x1c. (3) Target condition is `blez $t6` on field_18C first, then the float compare, with the switch dispatch after; ours uses blezl. (4) Arg register order for the func_802C18E0-style calls: target uses mfc1 $a1,$f12 / $a2,$f14 i.e. the arg1 f32 goes in $a1 (not $a2), so the callee's first two params are probably (s32/void*, f32, f32, ...) or arg0 is passed; check the callee prototypes before guessing. Next step: make sp1F address-taken (e.g. pass &sp1F somewhere or use it as a volatile-like byte) so it lives at 0x1f, and re-check the callee signatures for arg slot order, then compare the jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847155.5745752,
-  "score_before": 7457,
-  "score_after": 7457,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Best 5115 (rev 47a34f3e8160b107eff2). Key findings: function returns u8 (lbu sp1F at end); callee prototypes must be (void *a0, f32, f32) and calls pass (arg0, arg1, arg2) (a0 = arg0 unchanged), 0x28-0x33 cases are (void*, f32). That gave 7382->5115. Remaining diffs: the guard. Target: blez $t6 with delay `move $v0,$zero` -> epilogue (return 0 path skips lbu), bc1f with nop to same path, then switch. Our && forms compile to slt/beqz booleans (5 extra insns, jump table at D_80341C1C is shifted +0x14 because of it). Tried: nested-&&-with-!=0 (5115 base -> 7907 with split two-ifs, 5160 with && form using blezl, 8940 with if(!(...)) return 0). Next step: find a guard form that emits direct blez/bc1f to a separate `return 0` epilogue (e.g. nested `if (field18C>0) { if (sum<arg1) {switch} }` with return 0 only on the outer path, or split the float compare into a local f32). Also frame: target ra at 0x14 with sp1F at 0x1f (0x20 frame); ido-5.3 profile gave 6544 with a 0x28 frame so 7.1 is the right profile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796860251.837557,
-  "score_before": 7457,
-  "score_after": 5115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. Best saved is 5115 (revision 47a34f3e8160b107eff2). Remaining diffs are in the guard: the target has blez $t6 with a delay slot of move $v0,$zero going to the epilogue (the return-0 path skips lbu), then bc1f with a nop to the same path. Next step: compile the 5115 revision, then rewrite the guard so the return-0 path jumps past the lbu.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796873637.583969,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Best 5115 (74.4%) on 22f74d584341 (the saved C form, one-line guard `if (A && B) { switch }`). Not matched. Target facts: the function keeps sp1F as a stack byte at 0x1f (sb zero at entry); the switch breaks go to a shared `b .L308; lbu v0,0x1f(sp)` tail, and the guard exits (blez field_18C with `or v0,zero,zero` in the delay slot, and bc1f on F4+F150<arg1) jump straight to the epilogue with v0=0 and skip the lbu. Target also does mtc1 a1->f12 and a2->f14 BEFORE the guard. Tried: splitting the guard into two early `return 0;` statements (9410, worse: IDO used bgtzl and rewrote the sum compare). Also the D_80341C1C jump table in the ROM has entries 80 2c 54 48, 54 60, 54 78, ... which should fall out once the case code matches. Next step: keep the one-line `&&` guard from 5115 and try a `u8 sp1F` declared with an explicit else branch (`else { sp1F = 0; }` or a goto-free epilogue) so that the early-exit path returns constant 0 while the switch path reads the stack byte. Do not split the guard into separate ifs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874639.8978581,
-  "score_before": 5115,
-  "score_after": 5115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Checked saved best 5115 (rev 47a34f3e8160b107eff2), not matched. Target structure: sb $zero,0x1f($sp) at entry (sp1F lives on the stack, so the return byte is address-taken or spilled), the guard loads field_18C into $t6 (not $v0) and uses blez with a delay-slot move $v0,$zero to the epilogue, then bc1f on F4+F150<arg1; switch breaks go to a shared lbu v0,0x1f(sp) tail. Tried: splitting the guard into nested ifs with a syntax error (not judged) and adding default: break (the diff stayed at 5115 with no change). Next step: write the return variable's address-taken form (e.g. pass &sp1F through a volatile-ish helper or store sp1F before the switch) so that the lbu tail appears, then compare the guard with the blez form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796953919.836679,
-  "score_before": 5115,
-  "score_after": 5115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); ending for capacity without a compile. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080). Target keeps sp1F as a stack byte (sb zero at entry); the switch breaks go to a shared lbu v0,0x1f(sp) tail; the guard exits go straight to the epilogue with v0=0. Next step: compile once under ido-5.3 with the guard split so the early-exit paths return 0 directly, then compare the stack byte placement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796955433.691396,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, ending here. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080). Target keeps sp1F as a stack byte (sb zero at entry); switch breaks go to a shared lbu v0,0x1f(sp) tail; guard exits go straight to the epilogue with v0=0; the guard loads field_18C into $t6 and uses blez with a delay-slot move. Next step: write sp1F address-taken (e.g. pass &sp1F through a volatile-free dummy or restructure the return so IDO spills it), then compare the guard's register choice.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796956960.118952,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Tried on rev 47a34f3e8160b107eff2 (saved best 5115): (1) dropping the outer '!= 0' and writing the guard as plain && gives 5160, target's guard is blez on field_18C with the bc1f to the epilogue; (2) splitting the guard into two early 'return 0' ifs gives 9410 (the epilogue duplicates and the sp1F lbu tail gets duplicated). Target keeps sp1F as stack byte and all breaks jump to one shared tail (lbu v0,0x1f(sp)), guard exits set v0=0 directly. Linker data mismatch (D_80341C1C jump table) follows the code layout, not an independent issue. Next step: keep the saved 5115 form; try a 'goto done' style tail where all switch breaks go to a single label that does 'return sp1F', keeping the original guard expression unchanged.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796958318.178709,
-  "score_before": 5115,
-  "score_after": 5115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no new compile. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080). Tried earlier (judged): dropping the outer != 0 and using plain && gives 5160; splitting the guard into two early return-0 ifs gives 9410. Target keeps sp1F as a stack byte (sb zero at entry); switch breaks share one lbu v0,0x1f(sp) tail; guard exits go to the epilogue with v0=0. Next step: from saved best, write the switch so all breaks jump to one shared return tail that loads sp1F, without duplicating the epilogue.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796959233.350891,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no new compile. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080; try_compiler on that profile first). Judged earlier: plain && guard 5160; two early return-0 guards 9410 (epilogue duplicated). Target keeps sp1F as a stack byte and all breaks share one tail (lbu v0 of sp1F). Next step: keep the single guard, and try the switch with the 0x14..0x17 returns stored to sp1F via a local u8 whose address is taken, to force the stack home.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796960190.1158311,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Checked only the ido-5.3 profile via try_compiler on the saved best C: score 5080, not a match. Mismatch: target tests field_18C with blez (signed >0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with extra `move $v0,$zero` and `addiu $v0,$zero,1` and a beql, so the early-return/return-value structure differs. No new C was judged in this session. Next step: rewrite the guard as `if (field_18C > 0) { if (field_F4+field_150 < arg1) {...} }` with sp1F returned from a shared exit, and compare the ido-5.3 score.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796961193.8305202,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Best saved 5115 at revision 47a34f3e8160b107eff2 (ido-5.3 profile 5080 via try_compiler). Mismatch: the target tests field_18C with blez (signed >0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with extra `move $v0,$zero` and `addiu $v0,$zero,1` and a beql, so the early-return structure differs. Target keeps sp1F as a stack byte and all breaks share one tail. Judged earlier: plain && guard 5160; two early return-0 guards 9410 (epilogue duplicated). Next step: write the guard as `if (field_18C > 0) { f32 sum = field_F4 + field_150; if (sum < arg1) { switch... } }` with a single return sp1F, and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012144.522581,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly used); nothing compiled. Carry the earlier handoff forward: the target tests field_18C with blez (signed >0) and branches to a shared epilogue; the && guard should be restructured so the early-return and sp1F return value share one epilogue. Next step: compile the saved best (47a34f3e8160b107eff2) once and read the first mismatch around the guard.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797027180.277969,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Saved best 5115 at revision 47a34f3e8160b107eff2 (ido-5.3 profile 5080). Mismatch: target tests field_18C with blez (signed >0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with extra move/addiu of the return value. Next step: restructure the guard so the early return and sp1F share one epilogue, then compile the saved best once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032406.744816,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Saved best 5115 at revision 47a34f3e8160b107eff2 (ido-5.3 profile 5080). Mismatch: the target tests field_18C with blez (signed > 0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with an extra move/addiu of the return value. Next step: restructure the guard so the early exit and the sp1F return share one epilogue, then compile once and read the branch rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040295.734004,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Tried the nested form: `if (field_18C > 0) { if (field_F4+field_150 < arg1) { switch ... } }` (revision 26b9f9a63b888bd534b3, score 5160 vs saved 5115). It makes the target's blez-to-epilogue shape appear as blezl/bc1fl to .L30c, and the switch `break`s branch to the shared epilogue .L308 in the target, while ours go to .L30c, plus the epilogue lw $ra is duplicated in the delay slots. Under ido-5.3 the flat && form scores 5080. Next step: keep the flat && form (saved best) and only fix the switch epilogue: make the case bodies fall to a single common end (e.g. put the `return sp1F` as the switch's join point, or use `goto`-free restructuring with a `break` out of an outer do{}while(0)) so the 21 `b .L308` jumps and the `blez` to the return-0 path line up.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042771.674839,
-  "score_before": 5115,
-  "score_after": 5115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Own-profile (ido-7.1) compile of the nested-switch draft scores 1045 (94.7%). Linker diagnostic: the jump table D_80341C1C differs from ROM (ours 80 2c 54 58\u2026 vs ROM 80 2c 54 48\u2026), so the case-label layout is off. Under ido-5.3 -O2 the same draft scores 945, and the flattened && guard scores 5160. Target has `sb $zero,0x1f($sp)` at entry and `blez $t6` on field_18C with a shared epilogue; ours emits slt/beqz plus extra moves. Next step: the jump table mismatch first (check the case set and the 0x14..0x32 values), then the entry sb of sp1F=0 under ido-5.3. Stopped on session budget, not because the function is blocked.\nnested-switch draft on own profile (ido-7.1) and ido-5.3 try_compiler; flattened && guard variant\nido-7.1 1045 (jump table data differs from ROM); ido-5.3 945; flattened guard 5160 (worse)",
-  "by": "claude-haiku-61",
-  "created_at": 1797281573.548896,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Not matched. Best measured is the nested-switch draft under ido-5.3 -O2 (same flags), score 945 (95.3%); under the function's own ido-7.1 profile the best is 1045, and the linker reports the jump table D_80341C1C differs from ROM (case-label layout off). Remaining diffs in the 945 version: target clears sp1F at entry (sb $zero,0x1f($sp)) and tests field_18C with one blez to a shared epilogue; ours emits slt/beqz with extra move/addiu for the && guard. Tried: flattening the guard into nested ifs with `u8 sp1F = 0;` scores 5160 (blezl/bc1fl, 20 branch-target diffs); adding `u8 sp1F = 0;` to the && form under ido-7.1 scores 5115 (worse). Next step: under ido-5.3, keep the && form, drop the else branch, and move the `sp1F = 0` initialisation to the top so it becomes the entry sb.",
-  "by": "claude-haiku-61",
-  "created_at": 1797388175.916543,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Not matched. Saved best remains 1045 (own ido-7.1 profile); under ido-5.3 -O2 the nested-switch draft scores 945. Trials this session: (1) ido-5.3, same flat && guard: 945, remaining diffs are sb $zero,0x1f($sp) at entry (target) plus blez $t6 on field_18C, with bc1f .L310; (2) sp1F=0 at entry plus nested if(field_18C>0){if(F4+F150<arg1){switch}}: 5160, compiler emits blezl/bc1fl with lw $ra in delay slots and 20 branch-target mismatches; (3) flat guard plus added default: break; compiled under the own profile: 12270, worse. The jump table D_80341C1C also differs from ROM at the case-label layout (ours 80 2c 54 58..., ROM 80 2c 54 48...), so case ordering or the case-body grouping is still off. Next step: start from saved_best (945 under ido-5.3), and fix the entry sb $zero,0x1f($sp) by writing the default path as an explicit sp1F=0 at top only inside the switch's no-op cases, not at function entry.",
-  "by": "claude-haiku-61",
-  "created_at": 1797403897.96439,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Released unverified at low effort. Handoff from earlier attempts stands: the ido-5.3 nested-switch draft scores 945 and the ido-7.1 saved best scores 1045. The linker reports the jump table D_80341C1C differs from ROM, so the case-label layout is the first thing to check. Next step: check the jump-table entries against the ROM before tuning the frame or branches.",
-  "by": "claude-haiku-61",
-  "created_at": 1797412682.333427,
-  "score_before": 1045,
-  "score_after": 1045
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Not matched. Saved best 1045 (ido-7.1, revision 66a0ce7405b9b92f8434). This session: (1) compiled saved best unchanged: 1045, first diff is the missing entry `sb $zero,0x1f($sp)` and target uses `blez $t6` on field_18C then `b .L308` to a shared tail where the flat guard gives `slt`/`beqz`. (2) Initializing `u8 sp1F = 0;` at top (revision 251aa708e4e3082e41b4) scored 5115, worse; reverted. Linker also reports D_80341C1C jump table entries differ, a consequence of code layout (case-label/branch targets), not a separate data bug.\nInitialize sp1F = 0 at function entry on the saved flat-guard draft\nScored 5115 (worse than 1045); the break jumps and guard branches shifted. Not an improvement.",
-  "by": "claude-haiku-60",
-  "created_at": 1797808418.019565,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
  }
 ]

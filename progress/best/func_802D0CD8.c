@@ -32,7 +32,7 @@ void setSubObjectTimer(void *, f32); /* matched callee */
 void setVehicleVelocity(void *, f32); /* matched callee */
 void setSubObjectValue(void *, s32); /* matched callee */
 void setTrackerTarget(void *, s32); /* matched callee */
-void func_802D4050(void *, char); /* matched callee */
+void setObjByte100(void *, char); /* matched callee */
 M2C_UNK getEntityPartMatrix(s32, f32, M2C_UNK *);     /* extern */
 M2C_UNK spawnBlastIfClear(u8 *, M2C_UNK *);             /* extern */
 s32 spawnWeaponIfClear(u8 *, M2C_UNK *);                 /* extern */
@@ -222,7 +222,7 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
         func_80318C84((((Rec_func_802D0CD8_arg0 *) arg0)->m19C), NULL);
         (((Rec_func_802D0CD8_arg0 *) arg0)->m19C) = 0;
         (((Rec_func_802D0CD8_arg0 *) arg0)->m1A0) = 1;
-        func_802D4050(sp38, 1);
+        setObjByte100(sp38, 1);
     }
     if ((((((Rec_func_802D0CD8_arg0 *) arg0)->m5C) >= 0.5f) && ((((Rec_func_802D0CD8_arg0 *) arg0)->m1A8) == 1)) || ((((Rec_func_802D0CD8_arg0 *) arg0)->m1B1) != 0)) {
         if ((((Rec_func_802D0CD8_arg0 *) arg0)->m1A8) == 1) {
@@ -289,7 +289,7 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
                 if ((((Rec_func_802D0CD8_arg0 *) arg0)->m19C) != 0) {
                     func_80318C84((((Rec_func_802D0CD8_arg0 *) arg0)->m19C), NULL);
                 }
-                func_802D4050(sp38, 0);
+                setObjByte100(sp38, 0);
             } else {
                 goto block_52;
             }
@@ -352,7 +352,7 @@ block_52:
                     if ((((Rec_func_802D0CD8_arg0 *) arg0)->m19C) != 0) {
                         func_80318C84((((Rec_func_802D0CD8_arg0 *) arg0)->m19C), NULL);
                     }
-                    func_802D4050(sp38, 0);
+                    setObjByte100(sp38, 0);
                     if (sp330 == 0) {
                         updateObjSoundEmitter(arg0, 0);
                         updateActorShadow(arg0, 5, &sp40);
@@ -372,7 +372,7 @@ block_52:
         if ((((Rec_func_802D0CD8_arg0 *) arg0)->m19C) != 0) {
             func_80318C84((((Rec_func_802D0CD8_arg0 *) arg0)->m19C), NULL);
         }
-        func_802D4050(sp38, 0);
+        setObjByte100(sp38, 0);
         removeObjFxRecord(sp34, 0);
         if ((((Rec_func_802D0CD8_arg0 *) arg0)->m60) == 8) {
             spawnEffectAtMtx((s32) arg0, (s32) &sp2B0);

@@ -15,7 +15,7 @@ void math_mtx4Identity(float *);
 s32 uvDobjSetModel(s32, s32);
 s32 uvDobjSetFlags(s32, s32);
 s32 initWeaponMount(void *, s32, f32 *, s32);
-f32 func_803096D8(f32, s32, s32);
+f32 scaleCoinValue(f32, s32, s32);
 
 /* Starts motion motionId on an actor: plays its animation through the vtable, sets the duration and offsets for that motion, then resets the matrix and the two sub-objects at +0x364 and +0x4F8. */ void setupActorMotion(u8 *actor, s32 motionId) {
     f32 duration;
@@ -98,7 +98,7 @@ Ldone:
     setObjFlagByte(actor + 0x1A4, 1);
     vtbl = *(u8 **)(actor + 0x1A0);
     M2C_FIELD(vtbl, void (**)(void *, s32), 0xB4)(*(s16 *)(vtbl + 0xB0) + actor, 5);
-    setObjBoundsRadius(actor, func_803096D8(duration, M2C_FIELD(actor, s32 *, 0x14), 0));
+    setObjBoundsRadius(actor, scaleCoinValue(duration, M2C_FIELD(actor, s32 *, 0x14), 0));
     func_80318E7C(actor, 0);
     M2C_FIELD(actor, f32 *, 0x690) = 0.0f;
     M2C_FIELD(actor, f32 *, 0x69C) = M2C_FIELD(actor, f32 *, 0x698) = 0.01f;

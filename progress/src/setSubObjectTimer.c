@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setSubObjectTimer(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0xC) = arg1;
+/* Stores a float timer at sub-object offset 0xC. */ void setSubObjectTimer(void *subObj, f32 timer) {
+    M2C_FIELD(subObj, f32 *, 0xC) = timer;
 }

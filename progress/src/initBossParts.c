@@ -21,7 +21,7 @@ void math_mtx4Identity(float *);
 s32 uvDobjSetModel(s32, s32);
 s32 uvDobjSetFlags(s32, s32);
 s32 initWeaponMount(void *, s32, f32 *, s32);
-f32 func_803096D8(float, s32, s32);
+f32 scaleCoinValue(float, s32, s32);
 extern Vec3Block D_80327B14;
 /* Creates the boss's display objects: a main body and a head object, the attached sub-object tree, a fixed set of three rotating parts placed at table positions, and a final animation setup on the body. */ void initBossParts(u8 *boss)
 {
@@ -46,7 +46,7 @@ extern Vec3Block D_80327B14;
   obj = *((void **) (boss + 0x1A0));
   ((void (*)(void *, s32)) (*((s32 *) (((u8 *) obj) + 0xB4))))((*((s16 *) (((u8 *) obj) + 0xB0))) + boss, 5);
   *((f32 *) (boss + 0x44)) = 5.0f;
-  setObjBoundsRadius(boss, func_803096D8(128.0f, 5, 1));
+  setObjBoundsRadius(boss, scaleCoinValue(128.0f, 5, 1));
   math_mtx4Identity(mtx);
   mtxTranslateBy(mtx, 0.0f, 0.0f, 56.0f);
   obj = boss + 0x740;

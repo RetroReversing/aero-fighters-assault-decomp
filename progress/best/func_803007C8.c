@@ -1,6 +1,6 @@
 s32 setSlotMountRange(s32, s32);
 s32 addToSlotTable(s32, s32);
-f32 func_803096D8(f32, s32, s32);
+f32 scaleCoinValue(f32, s32, s32);
 void func_80318C08(s32, f32);
 void setObjectAngle(s32, f32);
 void setObjectPosition(s32, u32, u32, u32);
@@ -79,7 +79,7 @@ void func_803007C8(u8 *arg0_in_in) {
         ((void (*)(void *, s32))(*(s32 *)((s8 *)temp_s0 + 0x114)))((s8 *)var_s3 + *(s16 *)((s8 *)temp_s0 + 0x110) + 0xE10, 0x7D);
         temp_s0_2 = *(void **)(var_s3 + 0xFB0);
         ((void (*)(void *, s32))(*(s32 *)((s8 *)temp_s0_2 + 0xB4)))((s8 *)var_s3 + *(s16 *)((s8 *)temp_s0_2 + 0xB0) + 0xE10, 5);
-        setObjBoundsRadius(arg0_in, var_s2, func_803096D8(64.0f, 5, 0));
+        setObjBoundsRadius(arg0_in, var_s2, scaleCoinValue(64.0f, 5, 0));
         func_80318C08(var_s2, 4.0f);
         setObjectPosition(var_s2, *var_s4, *var_s5, *var_s1);
         setObjectAngle(var_s2, 270.0f);

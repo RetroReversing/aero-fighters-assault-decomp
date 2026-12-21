@@ -29,7 +29,7 @@ M2C_UNK setMountRange(void *, f32);             /* extern */
 M2C_UNK setMountTurnRate(void *, f32);             /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK); /* extern */
 M2C_UNK func_802E7868(void *);                      /* extern */
-f32 func_803096D8(M2C_UNK, s32, M2C_UNK);           /* extern */
+f32 scaleCoinValue(M2C_UNK, s32, M2C_UNK);           /* extern */
 M2C_UNK initWeaponMountParts(void *, M2C_UNK, M2C_UNK *, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK setObjectAngle(void *, f32);             /* extern */
 M2C_UNK setObjectPosition(void *, f32, f32, f32);   /* extern */
@@ -250,18 +250,18 @@ void func_8029B2F0(u8 *arg0) {
     setMountYawRange(sp34, 90.0f);
     setMountPitchRange(sp34, 30.0f);
     setMountRollRange(sp34, 5.0f);
-    setObjBoundsRadius(arg0, func_803096D8(0x447A0000, M2C_FIELD(arg0, s32 *, 0x14), 1));
-    M2C_FIELD(arg0, f32 *, 0x1480) = func_803096D8(0x43480000, M2C_FIELD(arg0, s32 *, 0x14), 1);
-    M2C_FIELD(arg0, f32 *, 0x14A4) = func_803096D8(0x42A00000, M2C_FIELD(arg0, s32 *, 0x14), 1);
-    M2C_FIELD(arg0, f32 *, 0x14A8) = func_803096D8(0x42A00000, M2C_FIELD(arg0, s32 *, 0x14), 1);
-    M2C_FIELD(arg0, f32 *, 0x14AC) = func_803096D8(0x42A00000, M2C_FIELD(arg0, s32 *, 0x14), 1);
-    M2C_FIELD(arg0, f32 *, 0x14B0) = func_803096D8(0x42A00000, M2C_FIELD(arg0, s32 *, 0x14), 1);
-    M2C_FIELD(arg0, f32 *, 0x149C) = func_803096D8(0x42F00000, M2C_FIELD(arg0, s32 *, 0x14), 1);
-    M2C_FIELD(arg0, f32 *, 0x14A0) = func_803096D8(0x42F00000, M2C_FIELD(arg0, s32 *, 0x14), 1);
-    M2C_FIELD(arg0, f32 *, 0x1484) = func_803096D8(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
-    M2C_FIELD(arg0, f32 *, 0x1488) = func_803096D8(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
-    M2C_FIELD(arg0, f32 *, 0x148C) = func_803096D8(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
-    M2C_FIELD(arg0, f32 *, 0x1490) = func_803096D8(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
-    M2C_FIELD(arg0, f32 *, 0x1494) = func_803096D8(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1); } while (0);
-    M2C_FIELD(arg0, f32 *, 0x1498) = func_803096D8(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    setObjBoundsRadius(arg0, scaleCoinValue(0x447A0000, M2C_FIELD(arg0, s32 *, 0x14), 1));
+    M2C_FIELD(arg0, f32 *, 0x1480) = scaleCoinValue(0x43480000, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    M2C_FIELD(arg0, f32 *, 0x14A4) = scaleCoinValue(0x42A00000, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    M2C_FIELD(arg0, f32 *, 0x14A8) = scaleCoinValue(0x42A00000, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    M2C_FIELD(arg0, f32 *, 0x14AC) = scaleCoinValue(0x42A00000, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    M2C_FIELD(arg0, f32 *, 0x14B0) = scaleCoinValue(0x42A00000, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    M2C_FIELD(arg0, f32 *, 0x149C) = scaleCoinValue(0x42F00000, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    M2C_FIELD(arg0, f32 *, 0x14A0) = scaleCoinValue(0x42F00000, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    M2C_FIELD(arg0, f32 *, 0x1484) = scaleCoinValue(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    M2C_FIELD(arg0, f32 *, 0x1488) = scaleCoinValue(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    M2C_FIELD(arg0, f32 *, 0x148C) = scaleCoinValue(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    M2C_FIELD(arg0, f32 *, 0x1490) = scaleCoinValue(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
+    M2C_FIELD(arg0, f32 *, 0x1494) = scaleCoinValue(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1); } while (0);
+    M2C_FIELD(arg0, f32 *, 0x1498) = scaleCoinValue(0x42800000, M2C_FIELD(arg0, s32 *, 0x14), 1);
 }

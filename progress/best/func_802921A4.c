@@ -36,7 +36,7 @@ M2C_UNK uvDobjSetModel(s32, s32);                    /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, f32 *, M2C_UNK); /* extern */
-f32 func_803096D8(f32, M2C_UNK, M2C_UNK);           /* extern */
+f32 scaleCoinValue(f32, M2C_UNK, M2C_UNK);           /* extern */
 extern s8 gSpeedWarnLatch;
 extern M2C_UNK D_8032381C;
 extern M2C_UNK D_80323828;
@@ -86,7 +86,7 @@ void func_802921A4(u8 *arg0) {
     temp_s0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_s0_4, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_s0_4, s16 *, 0xB0) + arg0, 1);
     M2C_FIELD(arg0, f32 *, 0x44) = 6.0f;
-    setObjBoundsRadius(arg0, func_803096D8(D_8033F278, 1, 1));
+    setObjBoundsRadius(arg0, scaleCoinValue(D_8033F278, 1, 1));
     temp_s0_5 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_s0_5, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(temp_s0_5, s16 *, 0xB8) + arg0, 0x2F);
     M2C_FIELD(arg0, s8 *, 0xAC9) = 0;
@@ -110,7 +110,7 @@ void func_802921A4(u8 *arg0) {
         mtxTranslateBy(&spD0, M2C_FIELD(var_s0, f32 *, 0), M2C_FIELD(var_s0, f32 *, 4), M2C_FIELD(var_s0, f32 *, 8));
         getEntityPartMatrix(M2C_FIELD(var_s1, s32 *, 0x28C), 0, &spD0);
         var_s0 += 3;
-        M2C_FIELD(var_s1, f32 *, 0x298) = func_803096D8(900.0f, 1, 1);
+        M2C_FIELD(var_s1, f32 *, 0x298) = scaleCoinValue(900.0f, 1, 1);
         var_s1 += 4;
         var_s2 += 1;
     } while ((u32) var_s0 < (u32) &spC0);
@@ -135,7 +135,7 @@ void func_802921A4(u8 *arg0) {
         setMountRollRange(var_s0_2, 0.0f);
         setMountRange(var_s0_2, 975.0f);
         setMountTurnRate(var_s0_2, 5.0f);
-        M2C_FIELD(var_s1_2, f32 *, 0x2B8) = func_803096D8(300.0f, 1, 1);
+        M2C_FIELD(var_s1_2, f32 *, 0x2B8) = scaleCoinValue(300.0f, 1, 1);
         var_s4 += 0x194;
         M2C_FIELD(var_s1_2, s32 *, 0xAB0) = spawnBossPart(gVehicleManager, M2C_FIELD(var_s1_2, s32 *, 0x2A4), 1, 1);
         var_s1_2 += 4;

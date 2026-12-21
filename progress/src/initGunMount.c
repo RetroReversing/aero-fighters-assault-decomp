@@ -24,7 +24,7 @@ void math_mtx4Identity(float *);
 void uvDobjSetModel(s32, s32);
 void uvDobjSetFlags(s32, s32);
 void initWeaponMount(void *, s32, f32 *, s32);
-f32 func_803096D8(f32, M2C_UNK, M2C_UNK);
+f32 scaleCoinValue(f32, M2C_UNK, M2C_UNK);
 void setPartZRotation(void *, s32);
 
 typedef struct { s16 off; s16 pad; void (*fn)(); } VEnt;
@@ -42,7 +42,7 @@ typedef struct { s16 off; s16 pad; void (*fn)(); } VEnt;
     setPartZRotation(vehicle + 0x1A4, subsysId);
     M2C_FIELD(M2C_FIELD(vehicle, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(M2C_FIELD(vehicle, M2C_UNK **, 0x1A0), s16 *, 0xB0) + vehicle, 5);
     M2C_FIELD(vehicle, f32 *, 0x44) = 4.0f;
-    setObjBoundsRadius(vehicle, func_803096D8(128.0f, 5, 1));
+    setObjBoundsRadius(vehicle, scaleCoinValue(128.0f, 5, 1));
     math_mtx4Identity(mountMtx);
     mount = vehicle + 0x280;
     mountMtx[14] = 31.0f;

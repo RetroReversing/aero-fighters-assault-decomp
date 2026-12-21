@@ -3,7 +3,7 @@ void initObjModel(void);
 void setObjFlag1C(s32, s32);
 void enableDobjParts(s32);
 void applyAnimLine(s32, s32, f32);
-f32 func_803096D8(f32, s32, s32);
+f32 scaleCoinValue(f32, s32, s32);
 void func_80318C08(void *, s32);
 void setObjBoundsRadius(void *, f32);
 extern s32 gVehicleManager;
@@ -26,7 +26,7 @@ extern f32 D_80346100;
     }
     vtblObj = *(void **)(aircraft + 0x1A0);
     ((void (*)(void *, s32))(*(s32 *)((s8 *)vtblObj + 0xBC)))(*(s16 *)((s8 *)vtblObj + 0xB8) + aircraft, 0x2A);
-    setObjBoundsRadius(aircraft, func_803096D8(D_80346100, 1, 1));
+    setObjBoundsRadius(aircraft, scaleCoinValue(D_80346100, 1, 1));
     func_80318C08(aircraft, 0x40C00000);
     *(aircraft + 0xC56) = 0;
 }

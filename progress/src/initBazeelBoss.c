@@ -15,8 +15,8 @@ s32 setMountRollRange(void *, f32);             /* extern */
 s32 func_802C57BC(void *, s32);             /* extern */
 s32 setObjByte1C(void *, s32);             /* extern */
 s32 storePathPoint(void *, s32, f32, f32, f32); /* extern */
-s32 func_802D5068(void *, f32);             /* extern */
-f32 func_803096D8(f32, s32, s32);           /* extern */
+s32 setObjFloat1B0(void *, f32);             /* extern */
+f32 scaleCoinValue(f32, s32, s32);           /* extern */
 s32 initWeaponMountParts(void *, s32, s32 *, s32, s32, s32, s32, s32); /* extern */
 s32 setObjBoundsRadius(void *, f32);                 /* extern */
 s32 math_mtx4Identity(s32 *);               /* extern */
@@ -70,7 +70,7 @@ extern f32 D_8033EA4C;
     temp_v0_4 = (*(void **)((char *)(boss) + 0x27C));
     (*(s32 (**)(void *, s32))((char *)(temp_v0_4) + 0x9C))((*(s16 *)((char *)(temp_v0_4) + 0x98)) + boss + 0x1A4, 0x40A00000);
     setObjByte1C(partObj, 1);
-    func_802D5068(partObj, 2.0f);
+    setObjFloat1B0(partObj, 2.0f);
     do { do { do { do { storePathPoint(partObj, 0, 30.0f, -3700.0f, 175.0f);
     storePathPoint(partObj, 1, 100.0f, 1400.0f, 175.0f);
     storePathPoint(partObj, 2, 80.0f, 3700.0f, 175.0f); } while (0); } while (0); } while (0); } while (0);
@@ -80,9 +80,9 @@ extern f32 D_8033EA4C;
     (*(s16 *)((char *)(boss) + 0x364)) = 0;
     (*(s32 (**)(void *, s32))((char *)(temp_v0_6) + 0xB4))((*(s16 *)((char *)(temp_v0_6) + 0xB0)) + boss, 1);
     (*(f32 *)((char *)(boss) + 0x44)) = 6.0f;
-    setObjBoundsRadius(boss, func_803096D8(D_8033EA4C, 1, 1));
-    (*(f32 *)((char *)(boss) + 0xB88)) = func_803096D8(500.0f, 1, 1);
-    (*(f32 *)((char *)(boss) + 0xB8C)) = func_803096D8(500.0f, 1, 1);
+    setObjBoundsRadius(boss, scaleCoinValue(D_8033EA4C, 1, 1));
+    (*(f32 *)((char *)(boss) + 0xB88)) = scaleCoinValue(500.0f, 1, 1);
+    (*(f32 *)((char *)(boss) + 0xB8C)) = scaleCoinValue(500.0f, 1, 1);
     spawnBossPart(gVehicleManager, (*(s32 *)((char *)(boss) + 4)), 6, 1);
     spawnBossPart(gVehicleManager, (*(s32 *)((char *)(boss) + 4)), 8, 1);
     (*(s8 *)((char *)(boss) + 0xB98)) = 0;

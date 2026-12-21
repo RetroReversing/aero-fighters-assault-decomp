@@ -35,7 +35,7 @@ s32 initWeaponMount(void *, s32, f32 *, s32); /* extern */
 s32 mtxRotateAxis(f32 *, s32, s32);     /* extern */
 s32 setVehicleAlertSound(void *, s32); /* extern */
 s32 setObjSoundEmitter(void *, s32);             /* extern */
-f32 func_803096D8(float, s32, s32);           /* extern */
+f32 scaleCoinValue(float, s32, s32);           /* extern */
 extern s32 D_8032A9C0;
 extern s32 D_8032A9D4;
 extern s32 D_8032A9F4;
@@ -109,18 +109,18 @@ void func_8030758C(u8 *arg0) {
     temp_v0_5 = (*(s32 **)((s8 *)arg0 + 0x1A0));
     (*(s32 (**)(void *, s32))((s8 *)temp_v0_5 + 0xB4))((*(s16 *)((s8 *)temp_v0_5 + 0xB0)) + arg0, 1);
     (*(f32 *)((s8 *)arg0 + 0x44)) = 5.0f;
-    setObjBoundsRadius(arg0, func_803096D8(1600.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1));
+    setObjBoundsRadius(arg0, scaleCoinValue(1600.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1));
     (*(f32 *)((s8 *)arg0 + 0x368)) = 0.0f;
-    (*(f32 *)((s8 *)arg0 + 0x41C)) = func_803096D8(50.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
-    (*(f32 *)((s8 *)arg0 + 0x420)) = func_803096D8(50.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
-    (*(f32 *)((s8 *)arg0 + 0x424)) = func_803096D8(50.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
-    (*(f32 *)((s8 *)arg0 + 0x428)) = func_803096D8(50.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
-    (*(f32 *)((s8 *)arg0 + 0x42C)) = func_803096D8(24.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
-    (*(f32 *)((s8 *)arg0 + 0x430)) = func_803096D8(24.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
-    (*(f32 *)((s8 *)arg0 + 0x434)) = func_803096D8(24.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
-    (*(f32 *)((s8 *)arg0 + 0x438)) = func_803096D8(24.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
-    (*(f32 *)((s8 *)arg0 + 0x43C)) = func_803096D8(24.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
-    (*(f32 *)((s8 *)arg0 + 0x440)) = func_803096D8(24.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
+    (*(f32 *)((s8 *)arg0 + 0x41C)) = scaleCoinValue(50.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
+    (*(f32 *)((s8 *)arg0 + 0x420)) = scaleCoinValue(50.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
+    (*(f32 *)((s8 *)arg0 + 0x424)) = scaleCoinValue(50.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
+    (*(f32 *)((s8 *)arg0 + 0x428)) = scaleCoinValue(50.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
+    (*(f32 *)((s8 *)arg0 + 0x42C)) = scaleCoinValue(24.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
+    (*(f32 *)((s8 *)arg0 + 0x430)) = scaleCoinValue(24.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
+    (*(f32 *)((s8 *)arg0 + 0x434)) = scaleCoinValue(24.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
+    (*(f32 *)((s8 *)arg0 + 0x438)) = scaleCoinValue(24.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
+    (*(f32 *)((s8 *)arg0 + 0x43C)) = scaleCoinValue(24.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
+    (*(f32 *)((s8 *)arg0 + 0x440)) = scaleCoinValue(24.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
     (*(s8 *)((s8 *)arg0 + 0x481)) = 0;
     (*(s32 *)((s8 *)arg0 + 0x48C)) = 0;
     (*(f32 *)((s8 *)arg0 + 0x444)) = 4.0f;

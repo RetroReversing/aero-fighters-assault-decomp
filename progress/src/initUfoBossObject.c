@@ -27,7 +27,7 @@ s32 uvDobjSetFlags();
 s32 debugPrintf();
 s32 spawnBossPart();
 s32 initWeaponMount();
-f32 func_803096D8(f32, s32, s32);
+f32 scaleCoinValue(f32, s32, s32);
 extern u8 D_8032B564[];
 extern u8 D_8032B57C[];
 extern u8 D_8032B6B8[];
@@ -108,7 +108,7 @@ typedef struct {
     sub = (((Rec_func_80315DDC_arg0 *) ufo)->m1A0);
     M2C_FIELD(sub, s32 (**)(void *, s32), 0xB4)((((Rec_func_80315DDC_temp_s0 *) sub)->mB0) + ufo, 1);
     (((Rec_func_80315DDC_arg0 *) ufo)->m44) = 9.0f;
-    setObjBoundsRadius(ufo, func_803096D8(3200.0f, (((Rec_func_80315DDC_arg0 *) ufo)->m14), 1));
+    setObjBoundsRadius(ufo, scaleCoinValue(3200.0f, (((Rec_func_80315DDC_arg0 *) ufo)->m14), 1));
     spawnBossPart(gVehicleManager, (((Rec_func_80315DDC_arg0 *) ufo)->m4), 1, (((Rec_func_80315DDC_arg0 *) ufo)->m14));
     spawnBossPart(gVehicleManager, (((Rec_func_80315DDC_arg0 *) ufo)->m4), 2, (((Rec_func_80315DDC_arg0 *) ufo)->m14));
     math_mtx4Identity(mtx);

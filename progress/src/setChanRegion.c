@@ -1,5 +1,5 @@
 void setFrustumMatrix(void *a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
-s32 func_80207260();
+s32 buildChanCornerNormals();
 s32 uvSysPropsCheckCapacity();
 extern f32 sProjFarPlaneDist;
 extern s32 chanRecords;
@@ -18,6 +18,6 @@ extern char chanCount[];
         *(f32 *)(chanRec + 0x128) = z0;
         setFrustumMatrix(chanRec + 8, x0, y0, z0, x1, y1, z1);
         setFrustumMatrix(chanRec + 0x48, x0, y0, z0, x1, y1, sProjFarPlaneDist);
-        func_80207260(chanRec);
+        buildChanCornerNormals(chanRec);
     }
 }

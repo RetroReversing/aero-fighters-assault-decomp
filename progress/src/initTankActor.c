@@ -6,9 +6,9 @@ void setMountRollRange(void *, f32); /* matched callee */
 void setMountRange(void *, f32); /* matched callee */
 void setObjFloat18Alt(void *, f32); /* matched callee */
 void setObjByte1C(void *, unsigned char); /* matched callee */
-void func_802D2904(void *, f32); /* matched callee */
+void setObjFloat6C(void *, f32); /* matched callee */
 void setVehicleVelocity(void *, f32); /* matched callee */
-void func_802D5068(void *, f32); /* matched callee */
+void setObjFloat1B0(void *, f32); /* matched callee */
 void setObjBoundsRadius(void *, f32); /* matched callee */
 void setVehicleState(void *, s32); /* matched callee */
 void func_80318E7C(void *, s32); /* matched callee */
@@ -17,7 +17,7 @@ s32 uvDobjSetModel(s32, s32);                    /* extern */
 void uvDobjSetFlags(s32, s32);                /* extern */
 s32 debugPrintf(s32 *, s32 *, s32 *, s32); /* extern */
 s32 initWeaponMount(void *, s32, f32 *, s32); /* extern */
-f32 func_803096D8(float, s32, s32);           /* extern */
+f32 scaleCoinValue(float, s32, s32);           /* extern */
 extern s32 D_8032AB34;
 extern s32 D_8032AB48;
 extern s32 D_8032AB68;
@@ -41,14 +41,14 @@ extern s32 D_8032AB68;
         case 0x14:
             modelId = 0x81;
             hitRadius = 3.0f;
-            speed = func_803096D8(4.0f, *(s32 *)(tank + 0x14), 0);
+            speed = scaleCoinValue(4.0f, *(s32 *)(tank + 0x14), 0);
             initWeaponMount(tank + 0x364, 0x2A, mtx, *(s32 *)(tank + 0x14));
             initWeaponMount(tank + 0x4F8, 0x2C, mtx, *(s32 *)(tank + 0x14));
             break;
         case 0x15:
             modelId = 0x82;
             hitRadius = 7.0f;
-            speed = func_803096D8(12.0f, *(s32 *)(tank + 0x14), 0);
+            speed = scaleCoinValue(12.0f, *(s32 *)(tank + 0x14), 0);
             initWeaponMount(tank + 0x364, 0x29, mtx, *(s32 *)(tank + 0x14));
             initWeaponMount(tank + 0x4F8, 0x2C, mtx, *(s32 *)(tank + 0x14));
             break;
@@ -68,9 +68,9 @@ extern s32 D_8032AB68;
     (*(void (**)(void *, s32))(*(u8 **)(tank + 0x27C) + 0xA4))(tank + 0x1A4 + *(s16 *)(*(u8 **)(tank + 0x27C) + 0xA0), *(s32 *)(tank + 4));
     setVehicleVelocity(tank + 0x1A4, 4.0f);
     setObjFloat18Alt(tank + 0x1A4, 2.0f);
-    func_802D2904(tank + 0x1A4, 0.5f);
+    setObjFloat6C(tank + 0x1A4, 0.5f);
     setObjByte1C(tank + 0x1A4, 1);
-    func_802D5068(tank + 0x1A4, 2.0f);
+    setObjFloat1B0(tank + 0x1A4, 2.0f);
     *(f32 *)(tank + 0x44) = hitRadius;
     setObjBoundsRadius(tank, speed);
     (*(void (**)(void *, s32))(*(u8 **)(tank + 0x1A0) + 0xBC))(tank + *(s16 *)(*(u8 **)(tank + 0x1A0) + 0xB8), kind);

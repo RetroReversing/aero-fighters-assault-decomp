@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 f64 getTimerSeconds(M2C_UNK);                         /* extern */
 M2C_UNK drawTextRows(s32);                         /* extern */
-M2C_UNK func_80290650(s32);                         /* extern */
+M2C_UNK advanceTextRows(s32);                         /* extern */
 extern s32 gSlotBase;
 
-/* Once the interval at +0x3C has passed since the last tick (+0x5C), runs func_80290650 on the slot's text block, then draws that block. */ void updateTimedTextRows(void *obj) {
+/* Once the interval at +0x3C has passed since the last tick (+0x5C), runs advanceTextRows on the slot's text block, then draws that block. */ void updateTimedTextRows(void *obj) {
     s32 slot;
     f32 elapsed;
 
@@ -25,7 +25,7 @@ extern s32 gSlotBase;
     elapsed = getTimerSeconds(0) - M2C_FIELD(obj, f32 *, 0x5C);
     if (M2C_FIELD(obj, f32 *, 0x3C) <= elapsed) {
         M2C_FIELD(obj, f32 *, 0x5C) = (f32) getTimerSeconds(0);
-        func_80290650(slot + 0x78);
+        advanceTextRows(slot + 0x78);
     }
     drawTextRows(slot + 0x78);
 }
