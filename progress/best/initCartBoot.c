@@ -22,7 +22,7 @@ extern s32 D_A4600010;
 extern s32 D_A5000508;
 extern s32 func_802417E0;
 extern s32 func_802482B0;
-void func_8023E3A0(void)
+void initCartBoot(void)
 {
   s32 *__base_D_80251690;
   u32 sp38;

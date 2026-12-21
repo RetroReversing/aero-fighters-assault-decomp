@@ -36,7 +36,7 @@ s32 getSubObjectF32();
 f32 func_802D25E8();
 s32 func_802D26F0();
 s32 func_802D28FC(f32, s32);                        /* extern */
-s32 func_802D298C(f32);                             /* extern */
+s32 getObjState(f32);                             /* extern */
 s32 updateEffectRamp(f32, void *);                 /* extern */
 f32 updateTargetLinkAlt();
 s32 math_mtx4Identity();
@@ -464,7 +464,7 @@ block_101:
                 setDobjProps(var_fa0_3, M2C_FIELD(arg0, f32 *, 4), 3, 6, 0);
             }
         }
-        if ((func_802D298C(sp2C) > 0) && (M2C_FIELD(arg0, u8 *, 0x19C) == 0) && (randomUnitFloat() < D_80343C88)) {
+        if ((getObjState(sp2C) > 0) && (M2C_FIELD(arg0, u8 *, 0x19C) == 0) && (randomUnitFloat() < D_80343C88)) {
             triggerVehicleRumble(gVehicleManager, arg0, 0x3F000000);
         }
     } else {

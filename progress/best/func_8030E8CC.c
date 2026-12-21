@@ -5,7 +5,7 @@ void mtxRotateAxis();
 void func_802E7838(void *, f32, f32);
 s32 func_802FA298(s32, void *);
 u8 startSoundEmitter(s32, void *, s32, s32, s32);
-s32 setEmitterPitch(s32, void *, s32);
+s32 setEmitterVolumeIfValid(s32, void *, s32);
 s32 setMixerChannelGain(s32, void *, s32);
 s32 sumVarArgs(s32, s32);
 s32 setVoicePitchAndGain(s32, void *, f32, s32, f32);
@@ -118,7 +118,7 @@ s32 func_8030E8CC(u8 *arg0, f32 arg1, f32 arg2) {
             temp_a1 = arg0 + 0x1BF8;
             sp2C = temp_a1;
             *(u8 *)(arg0 + 0x1C28) = startSoundEmitter(*(s32 *)(arg0 + 0x14) + 0x8F4, temp_a1, 0x25, temp_v0_2, 0x30);
-            setEmitterPitch(*(s32 *)(arg0 + 0x14) + 0x8F4, temp_a1, 0x3F800000);
+            setEmitterVolumeIfValid(*(s32 *)(arg0 + 0x14) + 0x8F4, temp_a1, 0x3F800000);
             setMixerChannelGain(*(s32 *)(arg0 + 0x14) + 0x8F4, temp_a1, 0x3F333333);
         }
         mtxRotateAxis(sp98, 3.141594f, 0x7A);

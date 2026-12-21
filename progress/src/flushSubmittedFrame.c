@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK waitSyncMesg(M2C_UNK);                     /* extern */
 extern s32 gFrameSubmittedFlag;
 
-void flushSubmittedFrame(void) {
+/* If a frame was submitted to the graphics task, waits for its sync message and clears the submitted flag. */ void flushSubmittedFrame(void) {
     if (gFrameSubmittedFlag != 0) {
         waitSyncMesg(4);
         gFrameSubmittedFlag = 0;

@@ -20,24 +20,25 @@ typedef struct {
     Bitmap *bitmaps;
 } FontTable;
 
-s32 func_8021EAB4(MySprite *sprite, s16 *chars, FontTable *font) {
-    Bitmap *bm = sprite->bitmap;
-    s32 count;
-    s32 width;
+/* Fills the sprite's bitmap list with one glyph per character id (-2 and -3 use the font's first glyph with no buffer), sets nbitmaps, and returns the total width. */
+s32 buildStringBitmaps(MySprite *sprite, s16 *charIds, FontTable *fontTable) {
+    Bitmap *dstBitmaps = sprite->bitmap;
+    s32 charCount;
+    s32 totalWidth;
 
-    count = 0;
-    width = 0;
-    while (chars[count] != -1) {
-        if (chars[count] == -2 || chars[count] == -3) {
-            bm[count] = font->bitmaps[0];
-            bm[count].buf = 0;
-            width += font->bitmaps[0].width;
+    charCount = 0;
+    totalWidth = 0;
+    while (charIds[charCount] != -1) {
+        if (charIds[charCount] == -2 || charIds[charCount] == -3) {
+            dstBitmaps[charCount] = fontTable->bitmaps[0];
+            dstBitmaps[charCount].buf = 0;
+            totalWidth += fontTable->bitmaps[0].width;
         } else {
-            bm[count] = font->bitmaps[chars[count]];
-            width += font->bitmaps[chars[count]].width;
+            dstBitmaps[charCount] = fontTable->bitmaps[charIds[charCount]];
+            totalWidth += fontTable->bitmaps[charIds[charCount]].width;
         }
-        count++;
+        charCount++;
     }
-    sprite->nbitmaps = count;
-    return width;
+    sprite->nbitmaps = charCount;
+    return totalWidth;
 }

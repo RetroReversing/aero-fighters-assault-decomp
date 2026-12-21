@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK f32Sqrt(f32);                         /* extern */
 
-void vec2Dist(f32 arg0, f32 arg1) {
-    f32Sqrt((arg0 * arg0) + (arg1 * arg1));
+/* Computes the 2D distance sqrt(dx*dx + dy*dy); the result is left in the float return register. */ void vec2Dist(f32 dx, f32 dy) {
+    f32Sqrt((dx * dx) + (dy * dy));
 }

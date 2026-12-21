@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 setEmitterVolume();
-s32 isEmitterRefValid(s32 arg0);
+extern char D_80275140[];
 
-void setEmitterPitch(s32 arg0, void *arg1, s32 arg2) {
-    if (isEmitterRefValid(arg0) != 0) {
-        setEmitterVolume(M2C_FIELD(arg1, u8 *, 4), arg2);
+/* Returns 1 if any bit in mask is set in the flags word of entry in the 0x1C-byte state table at D_80275140, else 0. */ s32 testStateFlags(s32 entry, s32 mask) {
+    if (*(s32 *)(D_80275140 + (entry * 0x1C)) & mask) {
+        return 1;
     }
+    return 0;
 }

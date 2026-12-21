@@ -3,9 +3,9 @@ void initStageActor();
 void releaseObjPart();
 s16 func_8028FAFC();
 void setSpathObjActive();
-void func_802916C8();
+void resetObjMtxAndCopy();
 void func_80291724();
-void func_802917CC();
+void resetSpathObjTimers();
 void func_80291800(void *, f32);
 void func_8029180C();
 s32 getActiveVehicle();
@@ -20,7 +20,7 @@ s32 setObjTotalDuration(s32, f32, s32);
 s32 func_802909F4();
 s32 func_802F8ABC();
 s32 setMusicFadeMode();
-s32 func_803048F0();
+s32 resetSpathSlots();
 extern char D_80328C1C[];
 extern char D_80328C40[];
 extern s32 gSlotBase;
@@ -66,17 +66,17 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
     case 28:
         return 1;
     case 5:
-        func_802917CC(temp_s2 + 0x20);
+        resetSpathObjTimers(temp_s2 + 0x20);
         return 1;
     case 6:
         mtxSetFromPosAngles(*(s16 *)(arg1 + 4), *(f32 *)(arg1 + 8), *(f32 *)(arg1 + 0xC), (s32)(D_803445F8 * *(f32 *)(arg1 + 0x10)), (s32)(D_803445F8 * *(f32 *)(arg1 + 0x14)), (s32)(D_803445F8 * *(f32 *)(arg1 + 0x18)), &sp6C);
-        func_802916C8(temp_s2 + 0x20, (s32) &sp6C);
+        resetObjMtxAndCopy(temp_s2 + 0x20, (s32) &sp6C);
         return 1;
     case 7:
         func_80291724(temp_s2 + 0x20);
         return 1;
     case 8:
-        func_803048F0();
+        resetSpathSlots();
     case 9:
         setSpathObjActive(temp_s2 + 0x20, arg1[7]);
         return 1;

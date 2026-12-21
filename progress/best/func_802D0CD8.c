@@ -43,7 +43,7 @@ M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 M2C_UNK func_802D405C(u8 *, void *, s32, f32);            /* extern */
 s32 startSoundEmitter(u8 *, void *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK updateEmitterMtx(u8 *, void *, M2C_UNK *);     /* extern */
-M2C_UNK setEmitterPitch(u8 *, void *, f32);       /* extern */
+M2C_UNK setEmitterVolumeIfValid(u8 *, void *, f32);       /* extern */
 M2C_UNK setVehicleSlotFlag(u8 *, void *, M2C_UNK);       /* extern */
 s32 sumVarArgs(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 s32 isSlotStateFour();                             /* extern */
@@ -194,14 +194,14 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
                     sp30 = (arg0 + 0x3A0);
                     if (startSoundEmitter(sGameState + 0x8F4, (arg0 + 0x3A0), 0x32, temp_a3, 0x30) != 0) {
                         setVehicleSlotFlag(sGameState + 0x8F4, sp30, 0);
-                        setEmitterPitch(sGameState + 0x8F4, sp30, 0.5f);
+                        setEmitterVolumeIfValid(sGameState + 0x8F4, sp30, 0.5f);
                     }
                     break;
                 default:
                     sp30 = (arg0 + 0x3A8);
                     if (startSoundEmitter(sGameState + 0x8F4, (arg0 + 0x3A8), 0x2C, temp_a3, 0x30) != 0) {
                         setVehicleSlotFlag(sGameState + 0x8F4, sp30, 0);
-                        setEmitterPitch(sGameState + 0x8F4, sp30, 0.5f);
+                        setEmitterVolumeIfValid(sGameState + 0x8F4, sp30, 0.5f);
                     }
                     break;
                 }

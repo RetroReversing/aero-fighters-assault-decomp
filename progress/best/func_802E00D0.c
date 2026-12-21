@@ -1,6 +1,6 @@
 s32 startSoundEmitter(f32, s32, void *, u8, s32, s32);
 s32 updateEmitterMtx(s32, void *, s32);
-s32 setEmitterPitch(s32, void *, f32);
+s32 setEmitterVolumeIfValid(s32, void *, f32);
 s32 setMixerChannelGain(s32, void *, f32);
 s32 setVehicleSlotFlag(s32, void *, s32);
 s32 sumVarArgs(s32, s32, s32);
@@ -54,7 +54,7 @@ void func_802E00D0(void *arg0, f32 arg1, s32 arg2)
     {
       setMixerChannelGain((*__base_D_8032B734) + 0x8F4, temp_s0, var_fv1);
     }
-    setEmitterPitch((*__base_D_8032B734) + 0x8F4, temp_s0, 0.5f);
+    setEmitterVolumeIfValid((*__base_D_8032B734) + 0x8F4, temp_s0, 0.5f);
     updateEmitterMtx((*__base_D_8032B734) + 0x8F4, temp_s0, arg2);
   }
 }

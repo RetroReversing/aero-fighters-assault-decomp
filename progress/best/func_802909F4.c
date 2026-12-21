@@ -11,7 +11,7 @@ s32 mtxTranslateBy(f32 *, s32, float, s32);
 s32 startAfterburnerSound(void *);
 s32 startDoorSound(void *);
 s32 mtxRotateAxis(f32 *, s32, s32);
-s32 func_80308C0C(void *);
+s32 resetObjSubHookF0(void *);
 extern s32 gSlotBase;
 extern f32 D_8033F0E0;
 extern f32 D_8033F0E4;
@@ -71,7 +71,7 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
             temp_v0 = *(u8 **)(sp6C + 0x71C4);
             mtxCopy(temp_v0 + 4, sp2C);
             *(s8 *)(temp_v0 + 0xAC) = 1;
-            func_80308C0C(*(void **)(sp6C + 0x71C4));
+            resetObjSubHookF0(*(void **)(sp6C + 0x71C4));
             uvDobjSetFlags(*(s32 *)(arg0 + 0x63C), 0);
             uvDobjSetFlags(*(s32 *)(arg0 + 0x414), 0);
             uvDobjSetFlags(*(s32 *)(arg0 + 0x638), 0);

@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 M2C_UNK destroyObjBase(void *, M2C_UNK);             /* extern */
 M2C_UNK destroySubObject(void *, M2C_UNK);             /* extern */
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
-M2C_UNK func_803058CC();                            /* extern */
+M2C_UNK releaseObjDobjSlot();                            /* extern */
 extern M2C_UNK D_80345FD0;
 
 /* Tears down an object: points its vtable slot at 0x1A0 at D_80345FD0, cleans up its five 0x194-byte parts at 0x448-0xA98, runs destroyObjBase, and frees the object if flags bit 0 is set. */ void destroyObjInstance(u8 *obj, s32 flags) {
     if (obj != NULL) {
         M2C_FIELD(obj, M2C_UNK **, 0x1A0) = &D_80345FD0;
-        func_803058CC();
+        releaseObjDobjSlot();
         destroySubObject(obj + 0xA98, 2);
         destroySubObject(obj + 0x904, 2);
         destroySubObject(obj + 0x770, 2);

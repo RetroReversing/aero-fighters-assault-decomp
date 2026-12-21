@@ -12,13 +12,13 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 s32 startSoundEmitter(s32, u8 *, s32, s32, s32);
 M2C_UNK updateEmitterMtx(s32, u8 *, u8 *);
-M2C_UNK setEmitterPitch(s32, u8 *, f32);
+M2C_UNK setEmitterVolumeIfValid(s32, u8 *, f32);
 M2C_UNK setMixerChannelGain(s32, u8 *, f32);
 s32 sumVarArgs(M2C_UNK, M2C_UNK);
 s32 func_80320640(u8 *arg0, M2C_UNK);
-f32 func_80320670(u8 *, M2C_UNK);
+f32 getObjSoundParam(u8 *, M2C_UNK);
 M2C_UNK getSoundRange(u8 *, M2C_UNK);
-s32 func_803206F4(u8 *, M2C_UNK);
+s32 getSoundEmitterValue(u8 *, M2C_UNK);
 f32 getSemitoneRatio(u8 *, s32);
 M2C_UNK updateObjSoundEmitter(u8 *, u8);
 extern s32 sGameState;
@@ -34,9 +34,9 @@ void setObjSoundState(u8 *obj, u8 state)
   u8 *emitterMtx;
   u8 curState;
   soundId = func_80320640(obj, 0) & 0xFF;
-  sp40 = func_80320670(obj, 0);
+  sp40 = getObjSoundParam(obj, 0);
   getSoundRange(obj, 0);
-  sp38 = getSemitoneRatio(obj, func_803206F4(obj, 0));
+  sp38 = getSemitoneRatio(obj, getSoundEmitterValue(obj, 0));
   *obj = state;
   curState = *obj;
   if ((curState == 1) && (soundId != 0xFF))
@@ -51,7 +51,7 @@ void setObjSoundState(u8 *obj, u8 state)
     if (startSoundEmitter((*__base_D_8033E63C) + 0x8F4, emitterMtx, sp2C, sumVarArgs(0x384, 0), 0x38) != 0)
     {
       updateEmitterMtx((*__base_D_8033E63C) + 0x8F4, emitterMtx, obj + 0xC);
-      setEmitterPitch((*__base_D_8033E63C) + 0x8F4, emitterMtx, sp40);
+      setEmitterVolumeIfValid((*__base_D_8033E63C) + 0x8F4, emitterMtx, sp40);
       setMixerChannelGain((*__base_D_8033E63C) + 0x8F4, emitterMtx, sp38);
     }
     curState = *obj;

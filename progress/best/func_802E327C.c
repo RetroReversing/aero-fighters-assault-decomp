@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 f32 func_80223F4C(s32, s32);                    /* extern */
-s32 func_80223F70(s32, s32);                        /* extern */
+s32 testStateFlags(s32, s32);                        /* extern */
 s32 mtxSetFromPosAngles(f32, f32, f32, s32, f32, f32, s32 *); /* extern */
 f32 approxLength3(f32, f32, f32);                   /* extern */
 s32 func_802D254C(void *);                      /* extern */
@@ -27,7 +27,7 @@ s32 func_802D644C(void *, s32);             /* extern */
 s32 func_802D6454(void *);                          /* extern */
 f32 fastSin(f32);                             /* extern */
 s32 startSoundEmitter(s32, s32 *, s32, s32, s32); /* extern */
-s32 setEmitterPitch(s32, s32 *, s32);     /* extern */
+s32 setEmitterVolumeIfValid(s32, s32 *, s32);     /* extern */
 s32 setMixerChannelGain(s32, s32 *, s32);     /* extern */
 s32 sumVarArgs(s32, s32);                /* extern */
 extern u8 sGameMode;
@@ -248,7 +248,7 @@ void func_802E327C(u8 *arg0_in, f32 arg1, f32 arg2) {
                     var_s0 = D_8032AA98;
                     break;
             }
-            if ((func_80223F70((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0) != 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m64C) == 0))
+            if ((testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0) != 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m64C) == 0))
             {
                 (((Rec_func_802E327C_arg0 *) arg0)->m64C) = 1;
                 (((Rec_func_802E327C_arg0 *) arg0)->m654) = (f32) (arg1 + 0.5f);
@@ -285,7 +285,7 @@ void func_802E327C(u8 *arg0_in, f32 arg1, f32 arg2) {
                         var_s0_2 = D_8032AA94;
                     }
                 }
-                if ((func_80223F70((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_2) != 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m64C) == 2))
+                if ((testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_2) != 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m64C) == 2))
                 {
                     (((Rec_func_802E327C_arg0 *) arg0)->m64C) = 0;
                     (((Rec_func_802E327C_arg0 *) arg0)->m648) = 1U;
@@ -313,7 +313,7 @@ void func_802E327C(u8 *arg0_in, f32 arg1, f32 arg2) {
                 var_s0_3 = D_8032AA9C;
             }
         }
-        if (func_80223F70((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_3) == 0)
+        if (testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_3) == 0)
         {
             if (((((Rec_func_802E327C_arg0 *) arg0)->m20) & 0xFF) == 0) {
                 var_a1 = D_8032AAA0;
@@ -327,7 +327,7 @@ void func_802E327C(u8 *arg0_in, f32 arg1, f32 arg2) {
                     var_a1 = D_8032AAA0;
                 }
             }
-            if (func_80223F70((((Rec_func_802E327C_arg0 *) arg0)->m20), var_a1) != 0)
+            if (testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_a1) != 0)
             {
                 goto block_48;
             }
@@ -355,7 +355,7 @@ block_48:
                     var_s0_4 = D_8032AA9C;
                 }
             }
-            if (func_80223F70((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_4) == 0)
+            if (testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_4) == 0)
             {
                 if (((((Rec_func_802E327C_arg0 *) arg0)->m20) & 0xFF) == 0) {
                     var_a1_2 = D_8032AAA0;
@@ -369,7 +369,7 @@ block_48:
                         var_a1_2 = D_8032AAA0;
                     }
                 }
-                if ((func_80223F70((((Rec_func_802E327C_arg0 *) arg0)->m20), var_a1_2) == 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m64C) == 1))
+                if ((testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_a1_2) == 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m64C) == 1))
                 {
                     (((Rec_func_802E327C_arg0 *) arg0)->m64C) = 2;
                 }
@@ -393,7 +393,7 @@ block_65:
                         var_s0_5 = D_8032AA9C;
                     }
                 }
-                if ((func_80223F70((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_5) != 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m64C) == 2))
+                if ((testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_5) != 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m64C) == 2))
                 {
                     temp_v0_7 = (((Rec_func_802E327C_arg0 *) arg0)->mC);
                     (((Rec_func_802E327C_arg0 *) arg0)->m64C) = 0;
@@ -417,7 +417,7 @@ block_65:
                             var_s0_6 = D_8032AAA0;
                         }
                     }
-                    if ((func_80223F70((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_6) != 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m64C) == 2))
+                    if ((testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_6) != 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m64C) == 2))
                     {
                         temp_v0_8 = (((Rec_func_802E327C_arg0 *) arg0)->mC);
                         (((Rec_func_802E327C_arg0 *) arg0)->m64C) = 0;
@@ -451,7 +451,7 @@ block_65:
             var_s0_7 = D_8032AA94;
         }
     }
-    if (func_80223F70((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_7) != 0)
+    if (testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_7) != 0)
     {
         sp30 = (arg0 + 0x1A4);
         sp148 = sp144;
@@ -473,7 +473,7 @@ block_65:
                 var_s0_8 = D_8032AA98;
             }
         }
-        if (func_80223F70((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_8) != 0)
+        if (testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_8) != 0)
         {
             sp148 = sp140;
             sp30 = (arg0 + 0x1A4);
@@ -535,7 +535,7 @@ block_65:
             {
                 stackBlock40.sp44 = 0xFF;
                 startSoundEmitter(gVehicleManager + 0x8F4, &stackBlock40, 0x69, sumVarArgs(0x1F40, 0), 0x30);
-                setEmitterPitch(gVehicleManager + 0x8F4, &stackBlock40, 0x3F800000);
+                setEmitterVolumeIfValid(gVehicleManager + 0x8F4, &stackBlock40, 0x3F800000);
                 setMixerChannelGain(gVehicleManager + 0x8F4, &stackBlock40, 0x3F800000);
                 (((Rec_func_802E327C_arg0 *) arg0)->m941) = 1U;
             }
@@ -602,7 +602,7 @@ block_65:
             var_s0_9 = D_8032AA9C;
         }
     }
-    if ((func_80223F70((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_9) != 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m648) == 0))
+    if ((testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_9) != 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m648) == 0))
     {
         f32 var_ft0_a1;
         temp_fv0_9 = (((Rec_func_802E327C_arg0 *) arg0)->m7BC);
@@ -627,7 +627,7 @@ if (((((Rec_func_802E327C_arg0 *) arg0)->m20) & 0xFF) == 1)
             var_s0_10 = D_8032AAA0;
         }
 }
-        if ((func_80223F70((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_10) != 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m648) == 0))
+        if ((testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_10) != 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m648) == 0))
         {
             (((Rec_func_802E327C_arg0 *) arg0)->m7BC) = (((Rec_func_802E327C_arg0 *) arg0)->m7BC) + ((-1.0f - (((Rec_func_802E327C_arg0 *) arg0)->m7BC)) * arg2);
         }

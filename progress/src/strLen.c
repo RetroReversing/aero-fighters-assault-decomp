@@ -1,19 +1,19 @@
-s32 strLen(u8 *arg0)
+/* Returns the length of a NUL-terminated string, not counting the terminator. */ s32 strLen(u8 *str)
 {
-  s32 var_v1;
-  u8 temp_v0;
-  temp_v0 = *arg0;
-  var_v1 = 0;
-  arg0 += 1;
-  if ((temp_v0 != 0) != (temp_v0 * 0))
+  s32 len;
+  u8 ch;
+  ch = *str;
+  len = 0;
+  str += 1;
+  if ((ch != 0) != (ch * 0))
   {
     do
     {
-      temp_v0 = *arg0;
-      var_v1 += 1;
-      arg0 += 1;
+      ch = *str;
+      len += 1;
+      str += 1;
     }
-    while ((temp_v0 != 0) != 0);
+    while ((ch != 0) != 0);
   }
-  return var_v1;
+  return len;
 }

@@ -16,7 +16,7 @@ void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 s32 startSoundEmitter(s32, s32, M2C_UNK, s32, s32);     /* extern */
 M2C_UNK stopEmitterSlot(s32, s32);                    /* extern */
 M2C_UNK updateEmitterMtx(s32, s32, M2C_UNK *);         /* extern */
-M2C_UNK setEmitterPitch(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK setEmitterVolumeIfValid(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK setVehicleSlotFlag(s32, s32, M2C_UNK);           /* extern */
 s32 sumVarArgs(M2C_UNK, M2C_UNK);                /* extern */
 u8 func_803173BC(void *);                           /* extern */
@@ -36,7 +36,7 @@ extern u8 D_8032B704;
     if ((getVehicleActive(slotObj) != 0) && (func_803173BC(slotObj) == 0) && (D_8032B704 != active)) {
         if (active != 0) {
             if (startSoundEmitter(slotBase + 0x8F4, obj + 0x1B8, 0x29, sumVarArgs(0x12C, 0), 8) != 0) {
-                setEmitterPitch(slotBase + 0x8F4, obj + 0x1B8, 0x3F4CCCCD);
+                setEmitterVolumeIfValid(slotBase + 0x8F4, obj + 0x1B8, 0x3F4CCCCD);
                 setVehicleSlotFlag(slotBase + 0x8F4, obj + 0x1B8, 0);
             }
             updateEmitterMtx(slotBase + 0x8F4, obj + 0x1B8, mtx);

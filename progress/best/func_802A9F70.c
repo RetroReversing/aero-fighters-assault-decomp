@@ -5,7 +5,7 @@ M2C_UNK allocSubBlockWithDefaults(void *);
 M2C_UNK allocDerivedSubObject(void *);
 M2C_UNK showResultScreenLoop(void *);
 M2C_UNK initGameState(void *);
-M2C_UNK func_802BBDF8(void *);
+M2C_UNK ensureBlockAlloc(void *);
 M2C_UNK func_802CD39C(void *);
 M2C_UNK initVehicle(void *);
 M2C_UNK func_802E9A90(void *);
@@ -23,7 +23,7 @@ M2C_UNK allocVehicleObj(void *);
 M2C_UNK initItemSubPart(void *, void *, void *, M2C_UNK);
 M2C_UNK addPartEntry(void *, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK allocInitStateBlock(void *);
-M2C_UNK func_80308F00(void *);
+M2C_UNK ensureObjRecord(void *);
 extern s32 gPoolBytesUsed;
 
 void *func_802A9F70(void *arg0) {
@@ -58,10 +58,10 @@ void *func_802A9F70(void *arg0) {
     sp24 = s0 + 0x362C;
     func_802E9A90(sp24);
     initVehicle(s0 + 0x365C);
-    func_802BBDF8(s0 + 0x4B88);
+    ensureBlockAlloc(s0 + 0x4B88);
     initVehicle(s0 + 0x4E3C);
-    func_802BBDF8(s0 + 0x6368);
-    func_80308F00(s0 + 0x70F8);
+    ensureBlockAlloc(s0 + 0x6368);
+    ensureObjRecord(s0 + 0x70F8);
     initItemSubPart(sp28, sp2C, sp30, 0x41200000);
     addPartEntry(sp28, 0x93, 0x3E99999A, 0x3F800000);
     initGameState(s0);

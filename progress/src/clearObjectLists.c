@@ -11,17 +11,17 @@ u8 func_803096B0();
 void updateControllerChannels();
 void resetSubBlockState();
 void deactivateObjDobj();
-void func_8029DB7C();
+void resetObjSubState();
 void clearFxSlots();
 void resetObjAnims();
 void resetVehicleParts();
-void func_802C1164();
+void resetObjSubHook();
 void resetObjectParts();
 void resetObjAnimPair();
 void resetVehicleSubObjects();
 void initObjAnimState();
 void stopObjAnimation();
-void func_80308C0C();
+void resetObjSubHookF0();
 void releaseObjFxSlot();
 void func_8031A63C();
 void resetObjAnimsAndCounter();
@@ -88,11 +88,11 @@ void clearObjectLists(u8 *arg0)
     *(u8 *)(arg0 + 0x68A8) = 0;
     *(s8 *)(arg0 + 0x68A9) = 0;
     CLEAR_LIST(0x68A0, 0x68A1, 0x689C, resetObjectParts)
-    CLEAR_LIST(0x68B0, 0x68B1, 0x68AC, func_8029DB7C)
+    CLEAR_LIST(0x68B0, 0x68B1, 0x68AC, resetObjSubState)
     CLEAR_LIST(0x6898, 0x6899, 0x6888, clearFxSlots)
     CLEAR_LIST(0x6824, 0x6825, 0x6810, resetObjectEffectSlots)
-    CLEAR_LIST(0x71E4, 0x71E5, 0x71C4, func_80308C0C)
-    CLEAR_LIST(0x6884, 0x6885, 0x6854, func_802C1164)
+    CLEAR_LIST(0x71E4, 0x71E5, 0x71C4, resetObjSubHookF0)
+    CLEAR_LIST(0x6884, 0x6885, 0x6854, resetObjSubHook)
     CLEAR_LIST(0x6830, 0x6831, 0x6828, resetObjAnimPair)
     CLEAR_LIST(0x6850, 0x6851, 0x6834, resetObjAnimsAndCounter)
     CLEAR_LIST(0x6648, 0x6649, 0x6600, releaseObjFxSlot)

@@ -1,5 +1,5 @@
 u8 func_80318410(void *);
-s32 func_80319260(void *);
+s32 getVehicleTimerState(void *);
 s32 spawnUniqueWeapon(s32, void *);
 s32 triggerVehicleRumble(s32, void *, s32);
 void setFireBaseChanceMode1(void);
@@ -29,7 +29,7 @@ extern f32 D_80347600;
             }
         }
         stepUsed = step;
-        if ((func_80318410(vehicle) == 0) || (func_80319260(vehicle) == 0)) {
+        if ((func_80318410(vehicle) == 0) || (getVehicleTimerState(vehicle) == 0)) {
             *(f32 *)((s8 *)vehicle + 0x4C) = *(f32 *)((s8 *)vehicle + 0x4C) - stepUsed;
         }
         if (active != 0) {

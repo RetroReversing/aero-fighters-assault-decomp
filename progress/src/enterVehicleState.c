@@ -13,7 +13,7 @@ s32 loadLevelDs(M2C_UNK);
 s32 func_80293958(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 setupVehicleModel(void *);
 s32 getObjModelId(s32);
-s32 func_803048F0();
+s32 resetSpathSlots();
 s32 fillTileMap(M2C_UNK, M2C_UNK, M2C_UNK);
 s32 loadCraftSideLevels();
 s32 math_mtx4Identity(void *);
@@ -40,7 +40,7 @@ void enterVehicleState(u8 *vehicle, s32 owner, s32 state) {
         do { uvDobjSetModel(M2C_FIELD(vehicle, s32 *, 0x78), 0x89); } while (0);
         do { M2C_FIELD(vehicle, s32 *, 0xC8) = allocEntityId(); } while (0);
         do { uvDobjSetModel(M2C_FIELD(vehicle, s32 *, 0xC8), getObjModelId(M2C_FIELD(vehicle, s32 *, 0x70))); } while (0);
-        func_803048F0();
+        resetSpathSlots();
         do { setupVehicleModel(vehicle); } while (0);
         do { M2C_FIELD(vehicle, s8 *, 0xD0) = 1; } while (0);
         do { M2C_FIELD(vehicle, f32 *, 0xB0) = 0.0f; } while (0);
@@ -56,7 +56,7 @@ void enterVehicleState(u8 *vehicle, s32 owner, s32 state) {
         fillTileMap(0, 0, 0);
         return;
     case 2:
-        func_803048F0();
+        resetSpathSlots();
         do { M2C_FIELD(vehicle, s8 *, 0x12E) = 1; } while (0);
         do { M2C_FIELD(vehicle, s8 *, 0xD0) = 0; } while (0);
         do { M2C_FIELD(vehicle, s8 *, 0xC1) = 1; } while (0);

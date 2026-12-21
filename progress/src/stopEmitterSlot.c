@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 M2C_UNK resetEmitterSlot(s32, u8);                     /* extern */
 s32 isEmitterRefValid();                                /* extern */
 
-void stopEmitterSlot(s32 arg0, void *arg1) {
+/* Resets an emitter slot if the emitter reference is still valid, using the emitter's byte at +4 as the id. */ void stopEmitterSlot(s32 slot, void *emitter) {
     if (isEmitterRefValid() != 0) {
-        resetEmitterSlot(arg0, M2C_FIELD(arg1, u8 *, 4));
+        resetEmitterSlot(slot, M2C_FIELD(emitter, u8 *, 4));
     }
 }

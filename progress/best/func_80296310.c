@@ -2,7 +2,7 @@ void initDebrisObjectState(void *, s32);
 void setSlotPoolEntry(void *, s32, s32);
 s32 func_802AEE80(s32);
 void func_802CE0A8(void *, s32);
-void func_80307D8C(void *, f32);
+void setVehicleSubObjectValue(void *, f32);
 void func_80307DC4(void *, f32);
 void func_80307DD0(void *, f32);
 void storeMetgovPathPoint(void *, s32, f32, f32, f32);
@@ -61,7 +61,7 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         storeMetgovPathPoint(temp_s0, 0, 4058.0f, -662.0f, 0.0f);
         storeMetgovPathPoint(temp_s0, 1, 3425.0f, -485.0f, 0.0f);
         storeMetgovPathPoint(temp_s0, 2, 2308.0f, -262.0f, 0.0f);
-        func_80307D8C(temp_s0, 75.0f);
+        setVehicleSubObjectValue(temp_s0, 75.0f);
         func_80307DC4(temp_s0, 0.0f);
         func_80307DD0(temp_s0, 23.0f);
         queueStageResourceList((s32) *(void **)(arg0 + 0x5B34));

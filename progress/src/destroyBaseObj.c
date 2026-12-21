@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK SystemHeap_Free();                            /* extern */
 extern M2C_UNK gBaseObjVtable;
 
-void destroyBaseObj(void *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x6C) = &gBaseObjVtable;
-        if (arg1 & 1) {
+/* Resets a base object's vtable at +0x6C and frees its memory when flags bit 0 is set. */ void destroyBaseObj(void *obj, s32 flags) {
+    if (obj != NULL) {
+        M2C_FIELD(obj, M2C_UNK **, 0x6C) = &gBaseObjVtable;
+        if (flags & 1) {
             SystemHeap_Free();
         }
     }

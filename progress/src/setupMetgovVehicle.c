@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void setSlotPoolEntry(void *, s32, s32); /* matched callee */
 void func_802CE0A8(void *, s32); /* matched callee */
-void func_80307D8C(void *, f32); /* matched callee */
+void setVehicleSubObjectValue(void *, f32); /* matched callee */
 void func_80307DC4(void *, f32); /* matched callee */
 void storeMetgovPathPoint(void *, s32, f32, f32, f32); /* matched callee */
 M2C_UNK initMetgovVehicle(void *);                      /* extern */
@@ -54,6 +54,6 @@ M2C_UNK func_8030758C(void *);                      /* extern */
     storeMetgovPathPoint(pod, 3, 1578.0f, -498.0f, 0.0f);
     storeMetgovPathPoint(pod, 4, -150.0f, 313.0f, 0.0f);
     storeMetgovPathPoint(pod, 5, -2541.0f, 313.0f, 0.0f);
-    func_80307D8C(pod, 75.0f);
+    setVehicleSubObjectValue(pod, 75.0f);
     return 1;
 }

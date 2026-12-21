@@ -38,7 +38,7 @@ s32 func_802C8FA0();
 s32 func_802C9108();
 s32 mtxRotateAxis(s32, f32, s32);
 s32 playMusicTrack();
-s32 func_80308C0C();
+s32 resetObjSubHookF0();
 s32 fillTileMap();
 extern s32 D_80326B94;
 extern s32 D_80326BAC;
@@ -150,10 +150,10 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         (*(f32 *)((s8 *)temp_v1_8 + 0x4C)) = (*(f32 *)((s8 *)temp_v1_8 + 0x48)) = (*(f32 *)((s8 *)temp_v1_8 + 0x44)) = 50.0f;
         return;
     case 3:
-        func_80308C0C((*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71C4)));
-        func_80308C0C((*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71C8)));
-        func_80308C0C((*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71CC)));
-        func_80308C0C((*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71D0)));
+        resetObjSubHookF0((*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71C4)));
+        resetObjSubHookF0((*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71C8)));
+        resetObjSubHookF0((*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71CC)));
+        resetObjSubHookF0((*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71D0)));
         (*(s8 *)((s8 *)arg0 + 0x9518)) = 0;
         loadLevelDs(0x2F);
         loadLevelDs(0x3E);

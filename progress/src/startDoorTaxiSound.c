@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 M2C_UNK startSoundEmitter(s32, s32, M2C_UNK, s32, s32); /* extern */
-M2C_UNK setEmitterPitch(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK setEmitterVolumeIfValid(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK setMixerChannelGain(s32, s32, M2C_UNK);           /* extern */
 s32 sumVarArgs(M2C_UNK, M2C_UNK);                /* extern */
 extern M2C_UNK sDoorTaxiSoundOnMsg;
@@ -36,6 +36,6 @@ extern s32 gSlotBase;
     sp2C = emitterState;
     sp24 = emitter;
     startSoundEmitter(emitter, emitterState, 0x29, emitterArg, 0);
-    setEmitterPitch(emitter, emitterState, 0x3F333333);
+    setEmitterVolumeIfValid(emitter, emitterState, 0x3F333333);
     setMixerChannelGain(emitter, emitterState, 0x3F19999A);
 }

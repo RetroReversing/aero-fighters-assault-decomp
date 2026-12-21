@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80222AA8();
+s32 setGfxWindowRectByIndex();
 s32 uvSysPropsCheckCapacity();
 extern s32 chanRecords;
 extern char chanCount[];
@@ -28,6 +28,6 @@ extern char chanCount[];
         M2C_FIELD(rec, s16 *, 0x2C4) = (s16) left;
         M2C_FIELD(rec, s16 *, 0x2C8) = (s16) right;
         M2C_FIELD(rec, s16 *, 0x2CA) = (s16) bottom;
-        func_80222AA8(chan, left, top, right, bottom);
+        setGfxWindowRectByIndex(chan, left, top, right, bottom);
     }
 }

@@ -9,7 +9,7 @@ s32 drawBossAttackScreen(void *);
 s32 drawControllerConfigMenu(void *);
 s32 drawDeleteSaveScreen(void *);
 s32 drawEraseSaveConfirm(void *);
-s32 func_802CAA44(void *);
+s32 drawConfigurationScreen(void *);
 s32 func_802CAC54(void *);
 s32 func_802CADF8(void *);
 s32 drawStageSelectMenu(void *);
@@ -46,7 +46,7 @@ s32 math_mtx4Identity(s32 *);
         drawEraseSaveConfirm(menu);
         break;
     case 4:
-        func_802CAA44(menu);
+        drawConfigurationScreen(menu);
         break;
     case 5:
         drawBossAttackScreen(menu);

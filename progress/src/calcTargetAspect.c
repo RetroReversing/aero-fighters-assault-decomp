@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, void *); /* extern */
-M2C_UNK func_802CF734(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK calcAspectAngle(M2C_UNK *, M2C_UNK *);        /* extern */
 void *getVehicleObj(s32);                           /* extern */
 extern M2C_UNK D_8032B738;
 extern M2C_UNK D_8032B74C;
 
-/* Computes the aspect between this vehicle and the target vehicle by filling both vehicles' info records and passing them to func_802CF734. */ void calcTargetAspect(void *self, s32 targetId) {
+/* Computes the aspect between this vehicle and the target vehicle by filling both vehicles' info records and passing them to calcAspectAngle. */ void calcTargetAspect(void *self, s32 targetId) {
     s32 selfInfo[0x10];
     s32 targetInfo[0x10];
     void *temp_v0;
@@ -41,5 +41,5 @@ extern M2C_UNK D_8032B74C;
     targetVehicle = getVehicleObj(targetId);
     temp_v1 = M2C_FIELD(targetVehicle, M2C_UNK **, 0xD8);
     M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + targetVehicle, targetInfo);
-    func_802CF734(selfInfo, targetInfo);
+    calcAspectAngle(selfInfo, targetInfo);
 }

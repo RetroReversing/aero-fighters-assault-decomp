@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK uvDobjFreeId(s32, void *);                 /* extern */
 
-void releaseGameDobjSlot(void *arg0) {
-    uvDobjFreeId(M2C_FIELD(arg0, s32 *, 0x64), arg0);
-    M2C_FIELD(arg0, s32 *, 0x64) = 0xFFFF;
-    M2C_FIELD(arg0, s8 *, 0x60) = 0;
+/* Frees the dobj id stored at +0x64 and clears the object's flag byte at +0x60. */ void releaseGameDobjSlot(void *obj) {
+    uvDobjFreeId(M2C_FIELD(obj, s32 *, 0x64), obj);
+    M2C_FIELD(obj, s32 *, 0x64) = 0xFFFF;
+    M2C_FIELD(obj, s8 *, 0x60) = 0;
 }

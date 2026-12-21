@@ -16,7 +16,7 @@ extern s32 gSlotBase;
 extern u8 sGameMode;
 extern s32 D_80328C5C;
 f64 getTimerSeconds(s32);
-s32 func_80223F70(s32, s32);
+s32 testStateFlags(s32, s32);
 void debugPrintf(s32 *);
 s32 func_8028E184(s32);
 s32 func_8028FAFC(s32);
@@ -81,7 +81,7 @@ s32 func_802F8CD0(void *, void *);
   {
     buildTimelineMtx(track, flags);
   }
-  if (((func_80223F70(0, 0xD000) != 0) && (sGameMode == 0x10)) && (sGameMode != 0xF))
+  if (((testStateFlags(0, 0xD000) != 0) && (sGameMode == 0x10)) && (sGameMode != 0xF))
   {
     rec->field_A = 0;
   }

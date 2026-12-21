@@ -1,4 +1,4 @@
-s32 setEmitterPitch(s32, s32, f32, s32);
+s32 setEmitterVolumeIfValid(s32, s32, f32, s32);
 s32 setMixerChannelGain(s32, s32, f32);
 extern f32 D_80346990;
 
@@ -19,6 +19,6 @@ extern f32 D_80346990;
     } else if (2.0f < gain) {
         gain = 2.0f;
     }
-    setEmitterPitch(soundCtx + 0x8F4, voiceIdx, pitch, soundCtx);
+    setEmitterVolumeIfValid(soundCtx + 0x8F4, voiceIdx, pitch, soundCtx);
     setMixerChannelGain(soundCtx + 0x8F4, voiceIdx, gain);
 }

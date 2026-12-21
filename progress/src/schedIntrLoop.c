@@ -256,7 +256,7 @@ s32 func_8022CA28(s32 arg0) {
 s32 handleRetraceRspTasks();
 s32 uvScHandleRsp();
 s32 rspOnTaskDone();
-s32 func_8022D00C(void);
+s32 blankScreenAndStopRumble(void);
 
 s32 osRecvMesg(s32 *, s32 *, s32);
 extern u8 sDbgMsgUnknownSchedIntr[];
@@ -280,7 +280,7 @@ extern M2C_UNK sSchedIntrQueue;
       rspOnTaskDone();
       break;
     case 0x29D:
-      func_8022D00C();
+      blankScreenAndStopRumble();
       break;
     default:
       debugPrintf(sDbgMsgUnknownSchedIntr, intrMesg);

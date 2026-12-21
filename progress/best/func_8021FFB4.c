@@ -1,4 +1,4 @@
-s32 func_80222AA8(s32, s16, s16, s16, s32);
+s32 setGfxWindowRectByIndex(s32, s16, s16, s16, s32);
 s32 viSetGammaEnabled(s32);
 s32 math_mtx4Identity(s32 *);
 s32 memsetBytes(s32, s32, s32);
@@ -89,7 +89,7 @@ void func_8021FFB4(void)
     {
       do
       {
-        func_80222AA8(var_s0, gDrawRectLeft, gDrawRectRight, gDrawRectTop, gDrawRectBottom);
+        setGfxWindowRectByIndex(var_s0, gDrawRectLeft, gDrawRectRight, gDrawRectTop, gDrawRectBottom);
         var_s0 += 1;
       }
       while (var_s0 < ((s32) (*((u16 *) (((char *) (&gPoolConfig)) + 0x2E)))));

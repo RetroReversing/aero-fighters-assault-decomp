@@ -26,7 +26,7 @@ extern s32 gAudioSyncMesgQueue;
 extern s32 gAudioSyncMesgBuf;
 extern u16 gPoolConfig;
 extern s32 audioThreadLoop;
-extern s32 func_80205204;
+extern s32 initAudioDmaList;
 
 void func_802048EC(void *arg0_in, s32 arg1) {
   void * arg0;
@@ -42,7 +42,7 @@ void func_802048EC(void *arg0_in, s32 arg1) {
     f32 one = 1.0f;
   arg0 = arg0_in;
 
-    *(s32 *)((s8 *)arg0 + 0x10) = &func_80205204;
+    *(s32 *)((s8 *)arg0 + 0x10) = &initAudioDmaList;
     *(s32 *)((s8 *)arg0 + 0x18) = osAiSetFrequency(0x5622);
     if (osTvType == 0) {
         sp40 = (((f32) *(s32 *)((s8 *)arg0 + 0x18) * one) / 50.0f);

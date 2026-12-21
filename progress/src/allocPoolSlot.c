@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 allocAligned8(M2C_UNK);                         /* extern */
 M2C_UNK fault_assert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_8028C1C0(s32);                         /* extern */
+M2C_UNK allocStringBuffer(s32);                         /* extern */
 extern M2C_UNK sAllocAssert10Expr;
 extern M2C_UNK sAllocAssert10File;
 extern s32 gPoolBytesUsed;
@@ -31,7 +31,7 @@ extern s32 gPoolBytesUsed;
     }
     obj = *outObj;
     if (obj != 0) {
-        func_8028C1C0(obj);
+        allocStringBuffer(obj);
     }
     gPoolBytesUsed += 0x20;
 }

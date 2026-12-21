@@ -1,13 +1,6 @@
-/* identical to func_80272440 in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80015930 in F1 WORLD GRAND PRIX (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008A7E0 in F1 POLE POSITION 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800C8AC0 in Diddy Kong Racing (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003F290 in DARK RIFT (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8031D610 in CRUIS'N WORLD (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80066C90 in AEROGAUGE (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in func_80065DF0 in AEROGAUGE (matched), with its names changed by decompdecomp */
 s32 alEvtqPostEvent(s32, s16 *, s32);
-void alSeqpSetSeq(s32 arg0, s32 arg1)
+/* Posts a set-sequence event (type 13) carrying the sequence pointer to the sequence player's event queue at +0x48. */
+void alSeqpSetSeq(s32 seqp, s32 seq)
 {
   unsigned long long pad;
   struct 
@@ -16,11 +9,10 @@ void alSeqpSetSeq(s32 arg0, s32 arg1)
     s32 f1C;
   } __repair_frame;
   __repair_frame.f18 = 13;
-  __repair_frame.f1C = arg1;
+  __repair_frame.f1C = seq;
   do
   {
-    alEvtqPostEvent(arg0 + 0x48, &__repair_frame, 0);
+    alEvtqPostEvent(seqp + 0x48, &__repair_frame, 0);
   }
   while (0);
 }
-

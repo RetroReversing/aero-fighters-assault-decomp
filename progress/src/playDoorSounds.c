@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 M2C_UNK startSoundEmitter(s32, void *, M2C_UNK, s32, s32); /* extern */
-M2C_UNK setEmitterPitch(s32, void *, M2C_UNK);        /* extern */
+M2C_UNK setEmitterVolumeIfValid(s32, void *, M2C_UNK);        /* extern */
 M2C_UNK setMixerChannelGain(s32, void *, f32);            /* extern */
 s32 sumVarArgs(M2C_UNK, M2C_UNK);                /* extern */
 extern M2C_UNK D_80323770;
@@ -28,11 +28,11 @@ extern f32 D_8033F0EC;
     emitterBase = gSlotBase;
     debugPrintf(&D_80323770);
     emitterPtr = (unsigned char *) door + 0x314;
-    setEmitterPitch(emitterBase + 0x8F4, emitterPtr, 0x3F666666);
+    setEmitterVolumeIfValid(emitterBase + 0x8F4, emitterPtr, 0x3F666666);
     setMixerChannelGain(emitterBase + 0x8F4, emitterPtr, M2C_FIELD(door, f32 *, 0x34C) * D_8033F0EC);
     M2C_FIELD(door, s8 *, 0x354) = 0;
     emitterPtr = (unsigned char *) door + 0x31C;
     startSoundEmitter(emitterBase + 0x8F4, emitterPtr, 1, sumVarArgs(0x1388, 0), 0x30);
-    setEmitterPitch(emitterBase + 0x8F4, emitterPtr, 0x3F333333);
+    setEmitterVolumeIfValid(emitterBase + 0x8F4, emitterPtr, 0x3F333333);
     setMixerChannelGain(emitterBase + 0x8F4, emitterPtr, 0.95f);
 }

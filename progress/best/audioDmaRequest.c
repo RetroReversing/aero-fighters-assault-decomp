@@ -8,7 +8,7 @@ extern char gAudioListHead[];
 extern s32 gAudioFrameCounter;
 extern s32 gAudioDmaIoMesgPool;
 extern char gAudioTaskMesgQueue[];
-s32 func_8020505C(u32 arg0_in_in, s32 arg1, s32 arg2)
+s32 audioDmaRequest(u32 arg0_in_in, s32 arg1, s32 arg2)
 {
   u32 arg0_in;
   u32 arg0;

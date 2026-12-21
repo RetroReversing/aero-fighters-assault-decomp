@@ -1,8 +1,10 @@
-void memsetBytes(u8 *arg0, u8 arg1, u32 arg2) {
+/* Fills count bytes starting at dst with value. Does nothing when count is 0. */
+void memsetBytes(u8 *dst, u8 value, u32 count)
+{
     u32 i = 0;
-    if (arg2 != 0) {
+    if (count != 0) {
         do {
-            arg0[i] = arg1;
-        } while (++i < arg2);
+            dst[i] = value;
+        } while (++i < count);
     }
 }

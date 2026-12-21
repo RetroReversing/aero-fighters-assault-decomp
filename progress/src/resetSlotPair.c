@@ -1,7 +1,7 @@
-void resetSlotPair(s32 *arg0)
+/* Clears the two s32 words at the start of a slot pair and sets the s16 field at +8 of each to -1. */ void resetSlotPair(s32 *slots)
 {
-  char *var_a1;
-  unsigned long var_v0;
-  register char *var_v1;
- do { var_v0 = 0; var_v1 = arg0; var_a1 = arg0; do { *((s32 *) var_v1) = 0; ++var_v0; *((s16 *) (((char *) var_a1) + 8)) = -1; var_v1 += 4; var_a1 += 2; } while (var_v0 != 2); } while (0);
+  char *fields;
+  unsigned long i;
+  register char *words;
+ do { i = 0; words = slots; fields = slots; do { *((s32 *) words) = 0; ++i; *((s16 *) (((char *) fields) + 8)) = -1; words += 4; fields += 2; } while (i != 2); } while (0);
 }

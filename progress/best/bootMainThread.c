@@ -30,7 +30,7 @@ extern char gBootThread[];
 extern s32 func_80231584;
 extern s32 gameThreadEntry;
 
-void func_8023169C(s32 arg0) {
+void bootMainThread(s32 arg0) {
     s32 *__base_func_80231584;
     osCreatePiManager(0x96, gPiManagerMesgQueue, gPiManagerMsgBuf, 8);
     osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf);

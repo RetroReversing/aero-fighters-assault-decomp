@@ -1,6 +1,6 @@
 /* adapted from similar verified C in destroyPartObj in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
 /* identical to destroyObjCore (matched), with its names changed by decompdecomp */
-s32 func_8029F6B0();
+s32 stopObjSoundAndFx();
 s32 SystemHeap_Free();
 s32 releaseSubObjForCoreVtbl();
 s32 destroySubObjBlockCore();
@@ -11,7 +11,7 @@ extern char D_80340700[];
   if (obj != NULL)
   {
     *((s32 **) (((char *) obj) + 124)) = D_80340700;
-    func_8029F6B0(obj);
+    stopObjSoundAndFx(obj);
     releaseSubObjForCoreVtbl(((char *) obj) + 128, 2);
     destroySubObjBlockCore(obj, 0);
     if (flags & 1)
