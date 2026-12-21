@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8021BA1C(s32, s32); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_8021ACB0(s32);                         /* extern */
+M2C_UNK uvDobjSetModel(s32);                         /* extern */
 M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8021B4B0(s32, M2C_UNK, f32 *);         /* extern */
 
@@ -29,11 +29,11 @@ void func_802E9710(void *arg0) {
     f32 sp20[16];
 
     if (M2C_FIELD(arg0, s16 *, 0x80) == 3) {
-        func_8021ACB0(M2C_FIELD(arg0, s32 *, 4));
+        uvDobjSetModel(M2C_FIELD(arg0, s32 *, 4));
         func_8021BA1C(M2C_FIELD(arg0, s32 *, 4), 1);
         if (M2C_FIELD(arg0, u8 *, 0) != 0) {
             math_mtx4Identity(sp20);
-            func_8022A0D0(sp20, 0.0f, 0.0f, -50.0f);
+            mtxTranslateBy(sp20, 0.0f, 0.0f, -50.0f);
             func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 0, sp20);
             func_8021B240(M2C_FIELD(arg0, s32 *, 4), 2, 0, 0);
         }

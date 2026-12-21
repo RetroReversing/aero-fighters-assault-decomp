@@ -26,7 +26,7 @@ s32 func_802CA0CC();
 s32 func_802CA300();
 s32 func_802CB998();
 s32 func_8030BFA0();
-extern s8 D_8032AA80;
+extern s8 sGameMode;
 extern u8 D_8032AA90;
 
 u8 func_802CC430(void *arg0) {
@@ -43,7 +43,7 @@ u8 func_802CC430(void *arg0) {
             if (D_8032AA90 != 0) {
                 func_802CA300(arg0);
             } else {
-                D_8032AA80 = 0x10;
+                sGameMode = 0x10;
                 func_802B183C(M2C_FIELD(arg0, s32 *, 8));
                 sp27 = func_802CD1F4(arg0, 8);
             }

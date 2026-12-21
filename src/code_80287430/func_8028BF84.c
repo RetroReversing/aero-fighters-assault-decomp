@@ -30,10 +30,10 @@ typedef struct {
     Sub unk1A4;
 } Obj;
 
-void func_8021ACB0(s32, s32);
-void func_8021B838(s32, s32);
-s32 func_8021BA90(void);
-void func_80231A24(void *, void *, void *, s32);
+void uvDobjSetModel(s32, s32);
+void uvDobjSetFlags(s32, s32);
+s32 uvDobjAllocId(void);
+void debugPrintf(void *, void *, void *, s32);
 void func_802D378C(Sub *);
 void func_80318E00(Obj *, f32);
 extern s32 D_80323534;
@@ -43,12 +43,12 @@ extern s32 D_80323568;
 void func_8028BF84(Obj *arg0, s32 arg1) {
     Sub *sub;
 
-    arg0->unk4 = func_8021BA90();
+    arg0->unk4 = uvDobjAllocId();
     if (arg0->unk4 == 0xFFFF) {
-        func_80231A24(&D_80323534, &D_80323548, &D_80323568, 0x43);
+        debugPrintf(&D_80323534, &D_80323548, &D_80323568, 0x43);
     }
-    func_8021ACB0(arg0->unk4, arg1);
-    func_8021B838(arg0->unk4, 3);
+    uvDobjSetModel(arg0->unk4, arg1);
+    uvDobjSetFlags(arg0->unk4, 3);
     sub = &arg0->unk1A4;
     arg0->unkC = sub;
     arg0->unkC->unkD8->unkA4(arg0->unkC->unkD8->unkA0 + (u8 *)arg0->unkC, arg0->unk4, arg0->unkC);

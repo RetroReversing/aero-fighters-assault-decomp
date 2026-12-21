@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8022C6A4();                            /* extern */
 M2C_UNK func_8022D560(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 M2C_UNK osSendMesg(s32, s32, M2C_UNK);              /* extern */
 extern M2C_UNK sDbgMsgNoAudioTask;
 extern void *gRspTaskPending;
@@ -26,7 +26,7 @@ extern s32 gRspTaskBusy;
 
 void func_8022C584(void) {
     if (gRspTaskPending == NULL) {
-        func_80231A24(&sDbgMsgNoAudioTask);
+        debugPrintf(&sDbgMsgNoAudioTask);
         return;
     }
     func_8022D560(1, 0x2C);

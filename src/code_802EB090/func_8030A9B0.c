@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern u8 D_8032AA84;
 
 s32 func_8030A9B0(void) {
-    if ((D_8032AA80 == 2) || (D_8032AA80 == 6) || (D_8032AA80 == 0xA) || ((D_8032AA80 == 0xD) && (D_8032AA84 == 3)) || ((D_8032AA80 == 0xC) && (D_8032AA84 == 2)) || ((D_8032AA80 == 0xE) && (D_8032AA84 == 3)) || ((D_8032AA80 == 0xE) && (D_8032AA84 == 1))) {
+    if ((sGameMode == 2) || (sGameMode == 6) || (sGameMode == 0xA) || ((sGameMode == 0xD) && (D_8032AA84 == 3)) || ((sGameMode == 0xC) && (D_8032AA84 == 2)) || ((sGameMode == 0xE) && (D_8032AA84 == 3)) || ((sGameMode == 0xE) && (D_8032AA84 == 1))) {
         return 1;
     }
     return 0;

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022BA58(s32); /* matched callee */
+s32 allocPoolBlock(s32); /* matched callee */
 M2C_UNK func_8022B780(s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern s32 gRecordPool24;
 extern M2C_UNK gPoolConfig;
@@ -29,7 +29,7 @@ void func_8021DD10(void) {
     s32 var_v1;
     void *temp_v0_2;
 
-    temp_v0 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x36) * 0x18);
+    temp_v0 = allocPoolBlock(M2C_FIELD(&gPoolConfig, u16 *, 0x36) * 0x18);
     gRecordPool24 = temp_v0;
     func_8022B780(temp_v0, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x36) * 0x18, &gPoolConfig);
     var_v1 = 0;

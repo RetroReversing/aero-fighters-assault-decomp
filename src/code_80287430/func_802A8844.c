@@ -1,14 +1,14 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 extern u8 D_8032AA04;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern s32 D_80348B50;
 
 void func_802A8844(void *arg0) {
     s32 pad;
     s32 sp0;
 
-    u8 idx = D_8032AA80;
+    u8 idx = sGameMode;
     switch (idx)
     {
     case 31:
@@ -100,6 +100,6 @@ void func_802A8844(void *arg0) {
         sp0 = 0x1F;
         break;
     }
-    do { D_8032AA80 = sp0; } while (0);
+    do { sGameMode = sp0; } while (0);
 }
 

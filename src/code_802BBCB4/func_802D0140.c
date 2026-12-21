@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80327808[];
+extern char selectorIndex[];
 
 void func_802D0140(s32 arg0, s32 arg1) {
-    *(s16 *)(D_80327808 + (arg0 * 2)) = arg1;
+    *(s16 *)(selectorIndex + (arg0 * 2)) = arg1;
 }
 

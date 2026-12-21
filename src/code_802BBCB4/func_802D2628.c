@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-void func_8022A0D0(void *, f32, f32, f32);
+void mtxTranslateBy(void *, f32, f32, f32);
 s32 func_8021B4B0(s32, s32, void *);
 s32 func_8021B6D4(s32, s32, void *);
 f32 func_802AEE88(s32, s32, s32);
@@ -13,7 +13,7 @@ void func_802D2628(u8 *arg0, s32 arg1, f32 arg2)
 
     func_802D19EC(arg0, arg2);
     func_8021B6D4(*(s32 *)arg0, 0, arg0 + 0x2C);
-    func_8022A0D0(arg0 + 0x2C, 0.0f, *(f32 *)(arg0 + 0x10) * arg2, 0.0f);
+    mtxTranslateBy(arg0 + 0x2C, 0.0f, *(f32 *)(arg0 + 0x10) * arg2, 0.0f);
     if (arg0[0x1E] != 0) {
         *(f32 *)(arg0 + 0x64) = *(f32 *)(arg0 + 0x64) - (10.0f * arg2);
     }

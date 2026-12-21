@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *, s32);              /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
 extern s32 gEntryPool;
 extern M2C_UNK sUvBillFreeIdInvalidIdFmt;
 extern M2C_UNK sUvBillFreeIdNotAllocatedFmt;
@@ -25,13 +25,13 @@ void func_8022EDCC(s32 arg0) {
     void *temp_v1;
 
     if ((arg0 < 0) || (arg0 >= (s32) gEntryPoolCount)) {
-        func_80231A24(&sUvBillFreeIdInvalidIdFmt, arg0);
+        debugPrintf(&sUvBillFreeIdInvalidIdFmt, arg0);
         return;
     }
     temp_v0 = arg0 * 0x78;
     temp_v1 = gEntryPool + temp_v0;
     if (M2C_FIELD(temp_v1, u8 *, 1) == 0) {
-        func_80231A24(&sUvBillFreeIdNotAllocatedFmt, arg0);
+        debugPrintf(&sUvBillFreeIdNotAllocatedFmt, arg0);
         return;
     }
     M2C_FIELD(temp_v1, s8 *, 3) = 0;

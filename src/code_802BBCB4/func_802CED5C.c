@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021F35C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_8021F4E4();                            /* extern */
-M2C_UNK func_8021FCD0();                            /* extern */
+M2C_UNK geomVtxRecAppend(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK uvVtxSavePos();                            /* extern */
+M2C_UNK uvVtxEndPoly();                            /* extern */
 
 void func_802CED5C(void) {
-    func_8021F4E4();
-    func_8021F35C(0x19, 0x3E, 0, 0, 0, 0, 0, 0, 0xCC);
-    func_8021F35C(0x126, 0x3E, 0, 0, 0, 0, 0, 0, 0xCC);
-    func_8021F35C(0x126, 0xB2, 0, 0, 0, 0, 0, 0, 0xCC);
-    func_8021F35C(0x19, 0xB2, 0, 0, 0, 0, 0, 0, 0xCC);
-    func_8021FCD0();
+    uvVtxSavePos();
+    geomVtxRecAppend(0x19, 0x3E, 0, 0, 0, 0, 0, 0, 0xCC);
+    geomVtxRecAppend(0x126, 0x3E, 0, 0, 0, 0, 0, 0, 0xCC);
+    geomVtxRecAppend(0x126, 0xB2, 0, 0, 0, 0, 0, 0, 0xCC);
+    geomVtxRecAppend(0x19, 0xB2, 0, 0, 0, 0, 0, 0, 0xCC);
+    uvVtxEndPoly();
 }

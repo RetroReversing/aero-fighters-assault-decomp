@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *, u32);              /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, u32);              /* extern */
 extern u16 gActiveBufferIdx;
 extern M2C_UNK gGfxCountType0Buf0;
 extern M2C_UNK gGfxCountType1Buf0;
@@ -35,7 +35,7 @@ s32 func_80223230(u32 arg0) {
     case 3:
         return *((M2C_UNK *)((s8 *)&gGfxCountType3Buf0 + -(gActiveBufferIdx * 4)));
     default:
-        func_80231A24("uvGfxGetCnt: no such count type %d", arg0);
+        debugPrintf("uvGfxGetCnt: no such count type %d", arg0);
         return 0;
     }
 }

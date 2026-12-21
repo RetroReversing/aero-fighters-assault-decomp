@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80233D58(s32);                         /* extern */
 M2C_UNK func_802BCE4C(void *, M2C_UNK);             /* extern */
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 void func_802BCAA8(void *arg0) {
     s32 var_v0;
 
-    if (D_8032AA80 == 0xC) {
+    if (sGameMode == 0xC) {
         var_v0 = 1;
     } else {
         var_v0 = 0;

@@ -3,7 +3,7 @@
 s32 func_80223FC4(s32, s32);
 void copy_matrix(void *, void *);
 void math_mtx4Identity(f32 *);
-void func_8022A0D0(void *, f32, f32, f32);
+void mtxTranslateBy(void *, f32, f32, f32);
 f32 func_8022AA40(f32);
 void func_8030DC9C(void *, s16);
 extern f32 D_803468B0;
@@ -55,7 +55,7 @@ s32 func_8030D9DC(UnkArg0 *arg0, f32 arg1, f32 arg2) {
         var_fv1 = -130.0f;
         var_fa0 = D_803468B4;
     }
-    func_8022A0D0(sp34, 0.0f, var_fv1, var_fa0);
+    mtxTranslateBy(sp34, 0.0f, var_fv1, var_fa0);
     ptr = arg0->field_14;
     copy_matrix((void *)(ptr + 0x4DD4), sp34);
     return 1;

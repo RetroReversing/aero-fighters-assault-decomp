@@ -4,16 +4,16 @@
 extern "C" {
 #endif
 
-void func_8021ACB0(s32, s32);
+void uvDobjSetModel(s32, s32);
 s32 func_8021B4B0(s32, s32, s32 *);
-s32 func_8021B838(s32, s32);
-s32 func_8021BA90(void);
-s32 func_8022A0D0(s32 *, s32, s32, s32);
+s32 uvDobjSetFlags(s32, s32);
+s32 uvDobjAllocId(void);
+s32 mtxTranslateBy(s32 *, s32, s32, s32);
 void *func_802AED6C(void *, s32);
 void *func_802AEDD4(void *, s32);
 s32 func_802BCEA0(void *);
 s32 func_802BCEAC(void *, s32);
-s32 func_802D0154(s32 *, f32, s32);
+s32 mtxRotateAxis(s32 *, f32, s32);
 s32 func_80313D8C(void *, s32);
 s32 math_mtx4Identity(s32 *);
 extern s16 D_8032B424;
@@ -46,23 +46,23 @@ void func_80312504(u8 *arg0) {
   var_s0 = arg0;
   do
   {
-    (*(s32 *)((s8 *)(*(s32 **)((s8 *)var_s0 + 0x550)) + 0x1C)) = func_8021BA90();
+    (*(s32 *)((s8 *)(*(s32 **)((s8 *)var_s0 + 0x550)) + 0x1C)) = uvDobjAllocId();
     if ((*(u8 *)((s8 *)((*(s32 **)((s8 *)var_s0 + 0x550))) + 0x18)) == 0)
     {
-      func_8021ACB0((*(s32 *)((s8 *)((*(s32 **)((s8 *)var_s0 + 0x550))) + 0x1C)), 0xBF);
+      uvDobjSetModel((*(s32 *)((s8 *)((*(s32 **)((s8 *)var_s0 + 0x550))) + 0x1C)), 0xBF);
       ((s16 *)((s8 *)arg0 + 0x402))[D_8032B424++] = var_s2;
     }
     else
     {
-      func_8021ACB0((*(s32 *)((s8 *)((*(s32 **)((s8 *)var_s0 + 0x550))) + 0x1C)), 0xBE);
+      uvDobjSetModel((*(s32 *)((s8 *)((*(s32 **)((s8 *)var_s0 + 0x550))) + 0x1C)), 0xBE);
     }
     math_mtx4Identity((s32 *)sp54);
-    func_8022A0D0((s32 *)sp54, (*(s32 *)((s8 *)((*(s32 **)((s8 *)var_s0 + 0x550))) + 0)), (*(s32 *)((s8 *)((*(s32 **)((s8 *)var_s0 + 0x550))) + 4)), (*(s32 *)((s8 *)((*(s32 **)((s8 *)var_s0 + 0x550))) + 8)));
-    func_802D0154((s32 *)sp54, temp_fs0 * (*(f32 *)((s8 *)(*(s32 **)((s8 *)var_s0 + 0x550)) + 0xC)), 0x7A);
-    func_802D0154((s32 *)sp54, temp_fs0 * (*(f32 *)((s8 *)(*(s32 **)((s8 *)var_s0 + 0x550)) + 0x10)), 0x78);
-    func_802D0154((s32 *)sp54, temp_fs0 * (*(f32 *)((s8 *)(*(s32 **)((s8 *)var_s0 + 0x550)) + 0x14)), 0x79);
+    mtxTranslateBy((s32 *)sp54, (*(s32 *)((s8 *)((*(s32 **)((s8 *)var_s0 + 0x550))) + 0)), (*(s32 *)((s8 *)((*(s32 **)((s8 *)var_s0 + 0x550))) + 4)), (*(s32 *)((s8 *)((*(s32 **)((s8 *)var_s0 + 0x550))) + 8)));
+    mtxRotateAxis((s32 *)sp54, temp_fs0 * (*(f32 *)((s8 *)(*(s32 **)((s8 *)var_s0 + 0x550)) + 0xC)), 0x7A);
+    mtxRotateAxis((s32 *)sp54, temp_fs0 * (*(f32 *)((s8 *)(*(s32 **)((s8 *)var_s0 + 0x550)) + 0x10)), 0x78);
+    mtxRotateAxis((s32 *)sp54, temp_fs0 * (*(f32 *)((s8 *)(*(s32 **)((s8 *)var_s0 + 0x550)) + 0x14)), 0x79);
     func_8021B4B0((*(s32 *)((s8 *)(*(s32 **)((s8 *)var_s0 + 0x550)) + 0x1C)), 0, (s32 *)sp54);
-    func_8021B838((*(s32 *)((s8 *)(*(s32 **)((s8 *)var_s0 + 0x550)) + 0x1C)), 2);
+    uvDobjSetFlags((*(s32 *)((s8 *)(*(s32 **)((s8 *)var_s0 + 0x550)) + 0x1C)), 2);
     var_s2 += 1;
     var_s0 += 4;
     (*(s16 *)((s8 *)arg0 + 0x400)) = (s16) ((*(s16 *)((s8 *)arg0 + 0x400)) + 1);

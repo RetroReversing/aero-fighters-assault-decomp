@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *, s32);   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 M2C_UNK func_802CF698(M2C_UNK *, M2C_UNK *);        /* extern */
 void *func_80318350(s32);                           /* extern */
 extern M2C_UNK D_8032B7C8;
@@ -33,7 +33,7 @@ void func_80317594(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_v1_2;
 
     if (arg1 == 0) {
-        do { func_80231A24(&D_8032B7C8, &D_8032B7DC, arg2); *(s32 *)0 = (s32)(0x29A); } while (0);
+        do { debugPrintf(&D_8032B7C8, &D_8032B7DC, arg2); *(s32 *)0 = (s32)(0x29A); } while (0);
     }
     temp_v0 = func_80318350(arg1);
     temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0xD8);

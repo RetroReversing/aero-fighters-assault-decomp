@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *, void *);
+M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, void *);
 M2C_UNK func_8028C240(s32, f32 *, f32 *, f32 *);
 M2C_UNK func_802CF768(f32 *, f32 *);
 M2C_UNK math_mtx4Identity(f32 *);
@@ -26,7 +26,7 @@ void func_80317D98(void *arg0, s32 arg1) {
 
     var_v1 = M2C_FIELD(arg0, void **, 0xC);
     if (var_v1 == NULL) {
-        func_80231A24(&D_8032B824, &D_8032B838, arg0);
+        debugPrintf(&D_8032B824, &D_8032B838, arg0);
         *((s32 *)NULL) = 0x29A;
         var_v1 = M2C_FIELD(arg0, void **, 0xC);
     }

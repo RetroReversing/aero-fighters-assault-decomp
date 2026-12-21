@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 s32 func_8021178C();
-s32 func_8021ACB0();
+s32 uvDobjSetModel();
 void func_8028D0DC(void *a);
 void func_8028D160(void *a, f32 b);
 extern char D_803235C4[];
@@ -17,8 +17,8 @@ void func_8028DBE8(void *arg0, Arg1 arg1) {
     f32 sp34;
 
     func_8021178C(arg1.a, 1, &sp34, 0);
-    func_8021ACB0(*(s32 *)((s8 *)arg0 + 0x1B0), 0xFFFF);
-    func_8021ACB0(*(s32 *)((s8 *)arg0 + 0x1B0), arg1.a);
+    uvDobjSetModel(*(s32 *)((s8 *)arg0 + 0x1B0), 0xFFFF);
+    uvDobjSetModel(*(s32 *)((s8 *)arg0 + 0x1B0), arg1.a);
     *(s32 *)((s8 *)arg0 + 0x1BC) = arg1.b;
     *(f32 *)((s8 *)arg0 + 0x1C4) = -2.0f;
     *(f32 *)((s8 *)arg0 + 0x1C8) = 20.0f;

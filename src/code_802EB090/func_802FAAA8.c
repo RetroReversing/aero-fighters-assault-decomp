@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8021BAE0(s32);                         /* extern */
 M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
 M2C_UNK func_8022BD80();                            /* extern */
-M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_80233D58(s32);                         /* extern */
 M2C_UNK func_802CFEC0(M2C_UNK);                     /* extern */
 M2C_UNK func_802FA1D4(s32);                         /* extern */
@@ -50,9 +50,9 @@ char *__repair_addr;
     func_802CFEC0(0);
     func_802FA1D4((s32)M2C_FIELD(arg0, s32 *, 0) + 0x10);
     if (M2C_FIELD(D_8032AA74, u8 *, 0x8F0) != 0) {
-        func_80231A24(&D_80328F70, &D_80328FB0);
+        debugPrintf(&D_80328F70, &D_80328FB0);
     }
-    func_80231A24(&D_80328FD0, &D_80328FE8);
+    debugPrintf(&D_80328FD0, &D_80328FE8);
     func_8022BD80();
     func_80224CA8(0x14);
 __repair_addr = (char *)(M2C_FIELD(arg0, M2C_UNK **, 0));

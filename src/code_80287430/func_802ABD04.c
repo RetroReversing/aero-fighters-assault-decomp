@@ -1,51 +1,51 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-extern u8 D_80326394[];
-extern u8 D_8032639C[];
-extern u8 D_803263B4[];
-extern u8 D_803263C4[];
-extern u8 D_803263C8[];
-extern u8 D_803263D4[];
-extern u8 D_803263E4[];
-void func_8022A848(s32 *, f32, s32, f32, f32);
+extern u8 sWarningTitle[];
+extern u8 sPowerOffMsg[];
+extern u8 sPakLine1[];
+extern u8 sPakLine2[];
+extern u8 sPakLine3[];
+extern u8 sPakLine4[];
+extern u8 sPakLine5[];
+void math_mtx4Ortho(s32 *, f32, s32, f32, f32);
 void func_80221B2C(s32 *);
 void func_8022149C(s32 *);
 void math_mtx4Identity(s32 *);
-void func_802233EC(s32);
-void func_802CEC3C(void *, s32, s32, s32, s32);
+void uvGfxStateSetFlags(s32);
+void drawLabelBox(void *, s32, s32, s32, s32);
 void func_802CEB1C(void *, s32, s32, s32, s32);
-void func_8021F4E4(void);
-void func_8021F35C(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_8021FCD0(void);
+void uvVtxSavePos(void);
+void geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void uvVtxEndPoly(void);
 void update_rgba(s32, s32, s32, s32);
-void func_8021E87C(s32, s32, void *);
-s32 func_802CE2E0(void *, s32, s32);
+void drawTextAt(s32, s32, void *);
+s32 textCenteredX(void *, s32, s32);
 void func_8021EC9C(void);
-void func_802230E4(void);
+void gfxPopMatrix(void);
 
-void func_802ABD04(s32 arg0) {
-    s32 sp38[16];
+/* Draws the controller/rumble pak warning screen: sets up a 2D orthographic view, draws the labelled box with the "Power off control deck" and "controller pak or rumble pak is defective" lines, and the "PLEASE REMOVE" prompt. */ void func_802ABD04(s32 arg0) {
+    s32 mtx[16];
 
-    func_8022A848(sp38, 16.0f, 0x43980000, 16.0f, 224.0f);
-    func_80221B2C(sp38);
-    math_mtx4Identity(sp38);
-    func_8022149C(sp38);
-    func_802233EC(0x04C20000);
-    func_802CEC3C(D_80326394, 0xFF, 0xFF, 0xFF, 0xFF);
-    func_8021F4E4();
-    func_8021F35C(0x19, 0x3E, 0, 0, 0, 0, 0, 0, 0xAA);
-    func_8021F35C(0x126, 0x3E, 0, 0, 0, 0, 0, 0, 0xAA);
-    func_8021F35C(0x126, 0xB2, 0, 0, 0, 0, 0, 0, 0xAA);
-    func_8021F35C(0x19, 0xB2, 0, 0, 0, 0, 0, 0, 0xAA);
-    func_8021FCD0();
-    func_802CEB1C(D_8032639C, 0xFF, 0xFF, 0xFF, 0xFF);
+    math_mtx4Ortho(mtx, 16.0f, 0x43980000, 16.0f, 224.0f);
+    func_80221B2C(mtx);
+    math_mtx4Identity(mtx);
+    func_8022149C(mtx);
+    uvGfxStateSetFlags(0x04C20000);
+    drawLabelBox(sWarningTitle, 0xFF, 0xFF, 0xFF, 0xFF);
+    uvVtxSavePos();
+    geomVtxRecAppend(0x19, 0x3E, 0, 0, 0, 0, 0, 0, 0xAA);
+    geomVtxRecAppend(0x126, 0x3E, 0, 0, 0, 0, 0, 0, 0xAA);
+    geomVtxRecAppend(0x126, 0xB2, 0, 0, 0, 0, 0, 0, 0xAA);
+    geomVtxRecAppend(0x19, 0xB2, 0, 0, 0, 0, 0, 0, 0xAA);
+    uvVtxEndPoly();
+    func_802CEB1C(sPowerOffMsg, 0xFF, 0xFF, 0xFF, 0xFF);
     update_rgba(0xFF, 0xFF, 0, 0xFF);
-    func_8021E87C(func_802CE2E0(D_803263B4, 0, 0x140), 0x9E, D_803263B4);
-    func_8021E87C(func_802CE2E0(D_803263C4, 0, 0x140), 0x8A, D_803263C4);
-    func_8021E87C(func_802CE2E0(D_803263C8, 0, 0x140), 0x76, D_803263C8);
-    func_8021E87C(func_802CE2E0(D_803263D4, 0, 0x140), 0x62, D_803263D4);
-    func_8021E87C(func_802CE2E0(D_803263E4, 0, 0x140), 0x4E, D_803263E4);
+    drawTextAt(textCenteredX(sPakLine1, 0, 0x140), 0x9E, sPakLine1);
+    drawTextAt(textCenteredX(sPakLine2, 0, 0x140), 0x8A, sPakLine2);
+    drawTextAt(textCenteredX(sPakLine3, 0, 0x140), 0x76, sPakLine3);
+    drawTextAt(textCenteredX(sPakLine4, 0, 0x140), 0x62, sPakLine4);
+    drawTextAt(textCenteredX(sPakLine5, 0, 0x140), 0x4E, sPakLine5);
     func_8021EC9C();
-    func_802230E4();
+    gfxPopMatrix();
 }
 

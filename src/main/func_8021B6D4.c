@@ -29,7 +29,7 @@ typedef struct {
 extern PoolConfig gPoolConfig;
 void copy_matrix(Mtx4F, Mtx4F);
 void func_8022A210(Mtx4F, f32, f32, f32);
-void func_80231A24(char *, ...);
+void debugPrintf(char *, ...);
 extern ChanState *gChanState;
 extern char sDobjPosmInvalidIdMsgCopy[];
 extern char sDobjGetPosmNullIdMsg[];
@@ -42,12 +42,12 @@ void func_8021B6D4(s32 arg0, s32 arg1, Mtx4F arg2)
     Model *model;
 
     if (arg0 > gPoolConfig.maxDobjs) {
-        func_80231A24(sDobjPosmInvalidIdMsgCopy, arg0);
+        debugPrintf(sDobjPosmInvalidIdMsgCopy, arg0);
         return;
     }
     dobj = &gEntityTable[arg0];
     if (dobj->id >= gPoolConfig.maxModels) {
-        func_80231A24(sDobjGetPosmNullIdMsg, arg0);
+        debugPrintf(sDobjGetPosmNullIdMsg, arg0);
         return;
     }
     copy_matrix(arg2, gResourceDataBase[dobj->mtxIds[arg1]]);

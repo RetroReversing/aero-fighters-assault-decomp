@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 s32 func_80205EBC(s32, s32);            /* extern */
 s32 func_80224CA8(s32);                     /* extern */
 s32 copy_matrix(void *, void *);           /* extern */
-s32 func_8022A0D0(void *, s32, f32, s32); /* extern */
+s32 mtxTranslateBy(void *, s32, f32, s32); /* extern */
 void *func_802AED6C(void *, s32);               /* extern */
 s32 func_802AFEF0(void *, void *, s32, s32, f32); /* extern */
 s32 func_802AFF60(void *, s32);             /* extern */
@@ -29,60 +29,60 @@ s32 func_80318D84(void *, s32, f32, s32); /* extern */
 s32 math_mtx4Identity(void *);               /* extern */
 
 typedef struct { unsigned char pad_0[36]; int field_24; unsigned char pad_28[76]; float field_74; short field_78; unsigned char pad_7A[182]; signed char field_130; } __repair_record_arg0;
-void func_80300FF4(u8 *arg0, s32 arg1, f32 arg2) {
+/* Advances a scripted cutscene step by frameTime: each state (1, 2, 4, 5) sets up the next beat (camera, effects, and a timed transition) once its timer at +0x74 reaches the cue time. */ void func_80300FF4(u8 *seq, s32 arg1, f32 frameTime) {
     f32 staged_value;
     
-    void *sp34;
+    void *subObj;
     u8 *temp_v0;
 
-    { { switch (((((__repair_record_arg0*)arg0)->field_78))) {
+    { { switch (((((__repair_record_arg0*)seq)->field_78))) {
         f32 temp;
     case 3:
         break;
     case 1:
         func_80224CA8(0x42);
-        (((__repair_record_arg0*)arg0)->field_24) = 8;
+        (((__repair_record_arg0*)seq)->field_24) = 8;
         func_80205EBC(0, 8);
-        sp34 = (arg0 + 0x1B4);
-        func_80318D84(sp34, 0xC54B2000, 0.0f, 0x43D48000);
-        temp_v0 = func_80318350(sp34);
+        subObj = (seq + 0x1B4);
+        func_80318D84(subObj, 0xC54B2000, 0.0f, 0x43D48000);
+        temp_v0 = func_80318350(subObj);
         (*(s32 (**)(void *, s32))((s8 *)(*(s32 **)((s8 *)temp_v0 + 0xD8)) + 0x9C))((*(s16 *)((s8 *)(*(s32 **)((s8 *)temp_v0 + 0xD8)) + 0x98)) + temp_v0, 0x43480000);
-        func_802AFEF0((*(s32 **)((s8 *)arg0 + 0x14)), sp34, 0xC49C4000, 0x42FA0000, 100.0f);
-        func_8030888C(arg0, 0xFF, 0xFF, 0xFF, 0xFF, 0, -5.0f, 0);
-        temp_v0 = (*(s32 **)((s8 *)arg0 + 0x14));
+        func_802AFEF0((*(s32 **)((s8 *)seq + 0x14)), subObj, 0xC49C4000, 0x42FA0000, 100.0f);
+        func_8030888C(seq, 0xFF, 0xFF, 0xFF, 0xFF, 0, -5.0f, 0);
+        temp_v0 = (*(s32 **)((s8 *)seq + 0x14));
         temp = *(f32 *)((s8 *)temp_v0 + 0x32AC);
         staged_value = temp;
         staged_value += 120.0f;
         func_802AFFF8(temp_v0, staged_value);
-        temp_v0 = func_802AED6C((*(s32 **)((s8 *)arg0 + 0x14)), 1);
+        temp_v0 = func_802AED6C((*(s32 **)((s8 *)seq + 0x14)), 1);
         (*(s32 *)((s8 *)temp_v0 + 0x78)) = (s32) ((*(s32 *)((s8 *)temp_v0 + 0x78)) & ~4);
         func_802BCEA0(temp_v0);
-        (((__repair_record_arg0*)arg0)->field_78) = 2;
+        (((__repair_record_arg0*)seq)->field_78) = 2;
         break;
     case 2:
-        if ((((__repair_record_arg0*)arg0)->field_74) >= 29.0f) {
+        if ((((__repair_record_arg0*)seq)->field_74) >= 29.0f) {
       f32 sp38[16];
             math_mtx4Identity(sp38);
-            func_8022A0D0(sp38, 0x444E4000, 0.0f, 0x42480000);
-            do { { sp34 = (*(s32 **)((s8 *)arg0 + 0x134)); } } while (0);
-            (*(s32 (**)(void *, f32))((s8 *)sp34 + 0x1C))((*(s16 *)((s8 *)sp34 + 0x18)) + arg0 + 0x84, 0.0f);
-            copy_matrix(arg0 + 0x88, sp38);
-            (((__repair_record_arg0*)arg0)->field_130) = 1;
-            (((__repair_record_arg0*)arg0)->field_78) = 4;
+            mtxTranslateBy(sp38, 0x444E4000, 0.0f, 0x42480000);
+            do { { subObj = (*(s32 **)((s8 *)seq + 0x134)); } } while (0);
+            (*(s32 (**)(void *, f32))((s8 *)subObj + 0x1C))((*(s16 *)((s8 *)subObj + 0x18)) + seq + 0x84, 0.0f);
+            copy_matrix(seq + 0x88, sp38);
+            (((__repair_record_arg0*)seq)->field_130) = 1;
+            (((__repair_record_arg0*)seq)->field_78) = 4;
         }
         break;
     case 4:
-        if ((((__repair_record_arg0*)arg0)->field_74) >= 32.0f) {
-            func_8030888C(arg0, 0xFF, 0xFF, 0xFF, 0, 0xFF, 5.0f, 1);
-            (((__repair_record_arg0*)arg0)->field_78) = 5;
+        if ((((__repair_record_arg0*)seq)->field_74) >= 32.0f) {
+            func_8030888C(seq, 0xFF, 0xFF, 0xFF, 0, 0xFF, 5.0f, 1);
+            (((__repair_record_arg0*)seq)->field_78) = 5;
         }
         break;
     case 5:
-        if ((((__repair_record_arg0*)arg0)->field_74) >= 37.0f) {
-            func_802AFF60((*(s32 **)((s8 *)arg0 + 0x14)), 2);
+        if ((((__repair_record_arg0*)seq)->field_74) >= 37.0f) {
+            func_802AFF60((*(s32 **)((s8 *)seq + 0x14)), 2);
         }
         break;
     } } }
-    (((__repair_record_arg0*)arg0)->field_74) = (f32) ((((__repair_record_arg0*)arg0)->field_74) + arg2);
+    (((__repair_record_arg0*)seq)->field_74) = (f32) ((((__repair_record_arg0*)seq)->field_74) + frameTime);
 }
 

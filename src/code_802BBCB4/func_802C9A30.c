@@ -16,16 +16,16 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
 M2C_UNK func_8022BD80();                            /* extern */
-M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8029025C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802A9B84(void *);                      /* extern */
+M2C_UNK initGameplayState(void *);                      /* extern */
 void *func_802AED18(void *);                        /* extern */
 extern M2C_UNK D_80326F18;
 extern M2C_UNK D_80326F58;
 extern M2C_UNK D_80326F78;
 extern M2C_UNK D_80326F90;
 extern void *D_8032AA74;
-extern s8 D_8032AA80;
+extern s8 sGameMode;
 
 s32 func_802C9A30(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     u8 *temp_s0;
@@ -46,15 +46,15 @@ s32 func_802C9A30(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
         }
         M2C_FIELD(temp_s0, s32 *, 0x65FC) = 0;
         if (M2C_FIELD(D_8032AA74, u8 *, 0x8F0) != 0) {
-            func_80231A24(&D_80326F18, &D_80326F58);
+            debugPrintf(&D_80326F18, &D_80326F58);
         }
-        func_80231A24(&D_80326F78, &D_80326F90);
+        debugPrintf(&D_80326F78, &D_80326F90);
         func_8022BD80();
         func_80224CA8(0x14);
         M2C_FIELD(temp_s0, s32 *, 0x32A4) = 0x1F;
         func_8029025C(temp_s0 + 0x78, 3);
-        D_8032AA80 = 0x1F;
-        func_802A9B84(temp_s0);
+        sGameMode = 0x1F;
+        initGameplayState(temp_s0);
     }
     return 1;
 }

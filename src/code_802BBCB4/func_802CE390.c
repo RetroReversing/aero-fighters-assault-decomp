@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802AD0C8(s32);                         /* extern */
+M2C_UNK updateGameStateFrame(s32);                         /* extern */
 extern s32 D_8032AA74;
 
 void func_802CE390(void) {
-    func_802AD0C8(D_8032AA74);
+    updateGameStateFrame(D_8032AA74);
 }
 

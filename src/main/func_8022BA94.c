@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *, s32);              /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK sMemFreeScratchNotScratchMsg;
 extern s32 gFixedBufSlot0InUse;
 extern s32 gFixedBufSlot1InUse;
@@ -32,6 +32,6 @@ void func_8022BA94(s32 arg0) {
             gFixedBufSlot2InUse = 0;
             return;
     }
-    func_80231A24(&sMemFreeScratchNotScratchMsg, arg0);
+    debugPrintf(&sMemFreeScratchNotScratchMsg, arg0);
     return;
 }

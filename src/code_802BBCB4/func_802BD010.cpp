@@ -20,7 +20,7 @@ extern "C" {
 void func_8022A210(f32 *, f32, f32, f32);
 f32 func_802AED10(void *);
 f32 func_802AED5C(void *);
-void func_802CF148(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+void mtxGetPosAndAngles(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void func_8021B4B0(s32, M2C_UNK, f32 *);
 void func_802CF03C(M2C_UNK, f32 *, f32 *, f32 *);
 extern void *D_8032AA74;
@@ -43,7 +43,7 @@ void func_802BD010(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     func_802AED10(D_8032AA74);
     temp_v0 = M2C_FIELD(arg0, void **, 0x1A0);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, f32 *), 0x64)((void *)((s32)M2C_FIELD(temp_v0, s16 *, 0x60) + (s32)arg0), sp58);
-    func_802CF148(sp58, &sp54, &sp50, &sp4C, (f32 *)((s8 *)arg0 + 0xB0), (f32 *)((s8 *)arg0 + 0xB4), &sp3C);
+    mtxGetPosAndAngles(sp58, &sp54, &sp50, &sp4C, (f32 *)((s8 *)arg0 + 0xB0), (f32 *)((s8 *)arg0 + 0xB4), &sp3C);
     func_802CF03C(0, &sp48, &sp44, &sp40);
     sp58[12] = sp54 + (D_80341920[0] * (sp48 - sp54));
     sp58[13] = sp50 + (D_80341920[0] * (sp44 - sp50));

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802D0154(void *, f32, M2C_UNK);        /* extern */
+M2C_UNK mtxRotateAxis(void *, f32, M2C_UNK);        /* extern */
 extern f32 D_80342F20;
 
 void func_802D3D4C(void *arg0, f32 arg1) {
@@ -22,13 +22,13 @@ void func_802D3D4C(void *arg0, f32 arg1) {
     void *temp_s1;
 
     temp_s1 = (unsigned char *) arg0 + 0x2C;
-    func_802D0154(temp_s1, -M2C_FIELD(arg0, f32 *, 0x28), 0x79);
-    func_802D0154(temp_s1, -M2C_FIELD(arg0, f32 *, 0x24), 0x78);
-    func_802D0154(temp_s1, -M2C_FIELD(arg0, f32 *, 0x20), 0x7A);
+    mtxRotateAxis(temp_s1, -M2C_FIELD(arg0, f32 *, 0x28), 0x79);
+    mtxRotateAxis(temp_s1, -M2C_FIELD(arg0, f32 *, 0x24), 0x78);
+    mtxRotateAxis(temp_s1, -M2C_FIELD(arg0, f32 *, 0x20), 0x7A);
     temp_fv0 = D_80342F20 * arg1;
     M2C_FIELD(arg0, f32 *, 0x20) = temp_fv0;
-    func_802D0154(temp_s1, temp_fv0, 0x7A);
-    func_802D0154(temp_s1, M2C_FIELD(arg0, f32 *, 0x24), 0x78);
-    func_802D0154(temp_s1, M2C_FIELD(arg0, f32 *, 0x28), 0x79);
+    mtxRotateAxis(temp_s1, temp_fv0, 0x7A);
+    mtxRotateAxis(temp_s1, M2C_FIELD(arg0, f32 *, 0x24), 0x78);
+    mtxRotateAxis(temp_s1, M2C_FIELD(arg0, f32 *, 0x28), 0x79);
 }
 

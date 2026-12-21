@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_802012BC(M2C_UNK *);                   /* extern */
 M2C_UNK func_8022B780(s32, M2C_UNK, s32);           /* extern */
-s32 func_8022BA58(s32);                             /* extern */
+s32 allocPoolBlock(s32);                             /* extern */
 extern s32 gEmitterPool;
 extern M2C_UNK gDefaultEmitter;
 extern M2C_UNK gPoolConfig;
@@ -27,7 +27,7 @@ void func_802011EC(void) {
     s32 var_s1;
 
     if (gEmitterPool == 0) {
-        temp_v0 = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x3A) * 0xB4);
+        temp_v0 = allocPoolBlock(M2C_FIELD(&gPoolConfig, u16 *, 0x3A) * 0xB4);
         gEmitterPool = temp_v0;
         func_8022B780(temp_v0, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x3A) * 0xB4);
     }

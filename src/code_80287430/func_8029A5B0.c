@@ -29,7 +29,7 @@ M2C_UNK func_8021B4B0(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK func_8028B1F8(void *, s32, s32, s32, f32);  /* extern */
 M2C_UNK func_8029BE5C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_8029BFA4(void *, M2C_UNK *, f32 *);    /* extern */
-M2C_UNK func_8029C248(void *);                      /* extern */
+M2C_UNK initVehicleEffectSlots(void *);                      /* extern */
 void *func_802AAB50(s32, M2C_UNK *);                /* extern */
 f32 func_803003A4(f32);                             /* extern */
 s32 func_803021B8(s32, void *, M2C_UNK, s32, s32);  /* extern */
@@ -205,7 +205,7 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
         }
         temp_fv0 = func_802AED10(D_8032AA74);
         if (((((Rec_func_8029A5B0_arg0 *) arg0_in)->m4C) <= 0.0f) && ((((Rec_func_8029A5B0_arg0 *) arg0_in)->m14CC) < temp_fv0) && ((((Rec_func_8029A5B0_arg0 *) arg0_in)->m151D) == 0)) {
-            func_8029C248((((Rec_func_8029A5B0_arg0 *) arg0_in)->m14C8));
+            initVehicleEffectSlots((((Rec_func_8029A5B0_arg0 *) arg0_in)->m14C8));
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m151D) = 1U;
         }
     } else if (temp_v0 == 0x29) {

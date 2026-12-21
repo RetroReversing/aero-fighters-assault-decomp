@@ -1,10 +1,10 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-void func_8021E66C(s32);
+void setTextFontIndex(s32);
 void func_802EA070(char *, int);
 s32 func_803032A8(s32);
 void update_rgba(u8, u8, u8, u8);
-s32 func_8021E87C(s32, s32, u8 *);
+s32 drawTextAt(s32, s32, u8 *);
 s32 func_8021EC9C();
 s32 func_8022FF90(u8 *);
 s32 func_8023072C(u8 *, u8 *, s32);
@@ -15,7 +15,7 @@ s32 func_802F3F2C(s8 *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 
     u8 sp2C[0xC];
     s32 sp28;
 
-    func_8021E66C(7);
+    setTextFontIndex(7);
     if (arg5 < 0) {
         arg5 = 0;
     }
@@ -36,7 +36,7 @@ s32 func_802F3F2C(s8 *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 
     }
     sp28 = 8 - (func_8022FF90(sp2C) % 8);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
-    func_8021E87C(arg3 + (sp28 * 9), arg4 - 7, sp2C);
+    drawTextAt(arg3 + (sp28 * 9), arg4 - 7, sp2C);
     func_8021EC9C();
     if ((*(f32 *)(arg0 + 0xC8) > 1.0f) && ((f64)*(f32 *)(arg0 + 0xCC) <= 0.0)) {
         *(s32 *)(arg0 + 8) += *(s32 *)(arg0 + 0x158);

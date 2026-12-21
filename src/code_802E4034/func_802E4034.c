@@ -1,60 +1,60 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 void copy_matrix(void *, void *);
-void func_8022A0D0(void *, f32, f32, f32);
+void mtxTranslateBy(void *, f32, f32, f32);
 void math_mtx4Identity(f32 *);
 f32 func_802AEE88(s32, f32, f32);
-s32 func_802AF29C(s32, f32 *, f32 *, f32, f32, s32, s32);
-f32 func_802D0154(f32 *, f32, s32);
+s32 lockOnTarget(s32, f32 *, f32 *, f32, f32, s32, s32);
+f32 mtxRotateAxis(f32 *, f32, s32);
 extern s32 D_8032B734;
 
-void func_802E4034(u8 *arg0, void *arg1) {
-    f32 sp98[16];
-    f32 sp58[16];
-    f32 sp4C[3];
-    s32 temp_v0_3;
-    void *temp_v0;
-    void *temp_v0_2;
-    u8 *temp_v1;
-    u8 *temp_v1_2;
-    f32 temp_fv0;
+/* Computes a vehicle's aim point: rotates the base matrix by its two parts, keeps the point above ground, tests it with lockOnTarget (falling back to two sideways offsets), and stores just the position at +0x604. */ void func_802E4034(u8 *vehicle, void *baseMtx) {
+    f32 mtx[16];
+    f32 checkMtx[16];
+    f32 aimPos[3];
+    s32 result;
+    void *partA;
+    void *partB;
+    u8 *vehicleA;
+    u8 *vehicleB;
+    f32 groundY;
 
-    copy_matrix(sp98, arg1);
-    copy_matrix(sp58, arg1);
-    do { temp_v1 = *(u8 **)(arg0 + 0xC); } while (0);
-    temp_v0 = *(void **)(temp_v1 + 0xD8);
-    func_802D0154(sp98, -((f32 (*)(void *))(*(void **)((s8 *)temp_v0 + 0x6C)))(*(s16 *)((s8 *)temp_v0 + 0x68) + temp_v1), 121);
-    do { temp_v1_2 = *(u8 **)(arg0 + 0xC); } while (0);
-    temp_v0_2 = *(void **)(temp_v1_2 + 0xD8);
-    func_802D0154(sp98, -((f32 (*)(void *))(*(void **)((s8 *)temp_v0_2 + 0x4C)))(*(s16 *)((s8 *)temp_v0_2 + 0x48) + temp_v1_2), 120);
-    func_8022A0D0(sp98, 200.0f, -300.0f, 75.0f);
-    temp_fv0 = func_802AEE88(D_8032B734, sp98[12], sp98[13]);
-    if ((sp98[14] - temp_fv0) < 50.0f) {
-        sp98[14] = temp_fv0 + 50.0f;
+    copy_matrix(mtx, baseMtx);
+    copy_matrix(checkMtx, baseMtx);
+    do { vehicleA = *(u8 **)(vehicle + 0xC); } while (0);
+    partA = *(void **)(vehicleA + 0xD8);
+    mtxRotateAxis(mtx, -((f32 (*)(void *))(*(void **)((s8 *)partA + 0x6C)))(*(s16 *)((s8 *)partA + 0x68) + vehicleA), 121);
+    do { vehicleB = *(u8 **)(vehicle + 0xC); } while (0);
+    partB = *(void **)(vehicleB + 0xD8);
+    mtxRotateAxis(mtx, -((f32 (*)(void *))(*(void **)((s8 *)partB + 0x4C)))(*(s16 *)((s8 *)partB + 0x48) + vehicleB), 120);
+    mtxTranslateBy(mtx, 200.0f, -300.0f, 75.0f);
+    groundY = func_802AEE88(D_8032B734, mtx[12], mtx[13]);
+    if ((mtx[14] - groundY) < 50.0f) {
+        mtx[14] = groundY + 50.0f;
     }
-    temp_v0_3 = func_802AF29C(D_8032B734, sp98, sp58, 0.0f, 2.0f, *(s32 *)(arg0 + 0x14), 1);
-    if ((temp_v0_3 != 0) && (temp_v0_3 != 2)) {
-        func_8022A0D0(sp98, -400.0f, 0.0f, 0.0f);
-        temp_fv0 = func_802AEE88(D_8032B734, sp98[12], sp98[13]);
-        if ((sp98[14] - temp_fv0) < 50.0f) {
-            sp98[14] = temp_fv0 + 50.0f;
+    result = lockOnTarget(D_8032B734, mtx, checkMtx, 0.0f, 2.0f, *(s32 *)(vehicle + 0x14), 1);
+    if ((result != 0) && (result != 2)) {
+        mtxTranslateBy(mtx, -400.0f, 0.0f, 0.0f);
+        groundY = func_802AEE88(D_8032B734, mtx[12], mtx[13]);
+        if ((mtx[14] - groundY) < 50.0f) {
+            mtx[14] = groundY + 50.0f;
         }
-        temp_v0_3 = func_802AF29C(D_8032B734, sp98, sp58, 0.0f, 2.0f, *(s32 *)(arg0 + 0x14), 1);
-        if ((temp_v0_3 != 0) && (temp_v0_3 != 2)) {
-            func_8022A0D0(sp98, 200.0f, 0.0f, 0.0f);
-            temp_fv0 = func_802AEE88(D_8032B734, sp98[12], sp98[13]);
-            if ((sp98[14] - temp_fv0) < 50.0f) {
-                sp98[14] = temp_fv0 + 50.0f;
+        result = lockOnTarget(D_8032B734, mtx, checkMtx, 0.0f, 2.0f, *(s32 *)(vehicle + 0x14), 1);
+        if ((result != 0) && (result != 2)) {
+            mtxTranslateBy(mtx, 200.0f, 0.0f, 0.0f);
+            groundY = func_802AEE88(D_8032B734, mtx[12], mtx[13]);
+            if ((mtx[14] - groundY) < 50.0f) {
+                mtx[14] = groundY + 50.0f;
             }
         }
     }
-    sp4C[2] = sp98[12];
-    sp4C[1] = sp98[13];
-    sp4C[0] = sp98[14];
-    math_mtx4Identity(sp98);
-    sp98[12] = sp4C[2];
-    sp98[13] = sp4C[1];
-    sp98[14] = sp4C[0];
-    copy_matrix(arg0 + 0x604, sp98);
+    aimPos[2] = mtx[12];
+    aimPos[1] = mtx[13];
+    aimPos[0] = mtx[14];
+    math_mtx4Identity(mtx);
+    mtx[12] = aimPos[2];
+    mtx[13] = aimPos[1];
+    mtx[14] = aimPos[0];
+    copy_matrix(vehicle + 0x604, mtx);
 }
 

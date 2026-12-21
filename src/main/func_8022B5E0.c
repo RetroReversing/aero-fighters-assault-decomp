@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 s32 func_8022B460(void *dst, s32 src, u32 size);
-s32 func_80231A24(void *msg);
+s32 debugPrintf(void *msg);
 extern s32 sMemReadInvalidSizeMsg;
 
 u64 func_8022B5E0(s32 arg0, u32 arg1) {
@@ -9,7 +9,7 @@ u64 func_8022B5E0(s32 arg0, u32 arg1) {
     char buf[0x10];
 
     if ((arg1 != 1) && (arg1 != 2) && (arg1 != 4) && (arg1 != 8)) {
-        func_80231A24(&sMemReadInvalidSizeMsg);
+        debugPrintf(&sMemReadInvalidSizeMsg);
         r = 0;
     } else if (arg0 & 0x80000000) {
         r = *(u8 *)arg0;

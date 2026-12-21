@@ -1,144 +1,144 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 void func_80207B64(void *, f32, void *);
-void func_802076D8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5)
+/* Emits the four items into sink in order along the bounds' lo/hi range, depending on which side of the range their keys fall. */ void func_802076D8(void *bounds, void *sink, void *item0, void *item1, void *item2, void *item3)
 {
-  s32 var_v1;
-  s32 var_v0;
-  f32 var_fv0;
-  f32 var_fv1;
-  f32 sp1C;
-  f32 var_fa1;
-  f32 temp_ft5;
-  f32 temp_ft4;
-  f32 temp_fa0;
-  var_fv0 = *((f32 *) (((char *) arg0) + 0x14));
-  var_fv1 = *((f32 *) (((char *) arg0) + 8));
-  sp1C = *((f32 *) (((char *) arg2) + 8));
-  var_v0 = 0;
-  var_v1 = 0;
-  if (var_fv0 <= sp1C)
+  s32 aboveLoCount;
+  s32 belowHiCount;
+  f32 lo;
+  f32 hi;
+  f32 key0;
+  f32 key1;
+  f32 key3;
+  f32 key2;
+  f32 sinkKey;
+  lo = *((f32 *) (((char *) bounds) + 0x14));
+  hi = *((f32 *) (((char *) bounds) + 8));
+  key0 = *((f32 *) (((char *) item0) + 8));
+  belowHiCount = 0;
+  aboveLoCount = 0;
+  if (lo <= key0)
   {
-    var_v1 = 1;
+    aboveLoCount = 1;
   }
-  else if (sp1C <= var_fv1)
+  else if (key0 <= hi)
   {
-    var_v0 = 1;
+    belowHiCount = 1;
   }
-  var_fa1 = *((f32 *) (((char *) arg3) + 8));
-  if (var_fv0 <= var_fa1)
+  key1 = *((f32 *) (((char *) item1) + 8));
+  if (lo <= key1)
   {
-    var_v1 += 1;
+    aboveLoCount += 1;
   }
-  else if (var_fa1 <= var_fv1)
+  else if (key1 <= hi)
   {
-    var_v0 += 1;
+    belowHiCount += 1;
   }
-  temp_ft4 = *((f32 *) (((char *) arg4) + 8));
-  if (var_fv0 <= temp_ft4)
+  key2 = *((f32 *) (((char *) item2) + 8));
+  if (lo <= key2)
   {
-    var_v1 += 1;
+    aboveLoCount += 1;
   }
-  else if (temp_ft4 <= var_fv1)
+  else if (key2 <= hi)
   {
-    var_v0 += 1;
+    belowHiCount += 1;
   }
-  temp_ft5 = *((f32 *) (((char *) arg5) + 8));
-  if (var_fv0 <= temp_ft5)
+  key3 = *((f32 *) (((char *) item3) + 8));
+  if (lo <= key3)
   {
-    var_v1 += 1;
+    aboveLoCount += 1;
   }
-  else if (temp_ft5 <= var_fv1)
+  else if (key3 <= hi)
   {
-    var_v0 += 1;
+    belowHiCount += 1;
   }
-  temp_fa0 = *((f32 *) (((char *) arg1) + 8));
-  if (var_fv0 < temp_fa0)
+  sinkKey = *((f32 *) (((char *) sink) + 8));
+  if (lo < sinkKey)
   {
-    if (((!(var_fv0 <= sp1C)) || (!(var_fv0 <= var_fa1)) || (!(var_fv0 <= temp_ft4)) || (!(var_fv0 <= temp_ft5))) && (var_v0 == 4))
+    if (((!(lo <= key0)) || (!(lo <= key1)) || (!(lo <= key2)) || (!(lo <= key3))) && (belowHiCount == 4))
     {
-      if (sp1C <= var_fv1)
+      if (key0 <= hi)
       {
-        func_80207B64(arg1, var_fv1, arg2);
-        var_fa1 = *((f32 *) (((char *) arg3) + 8));
+        func_80207B64(sink, hi, item0);
+        key1 = *((f32 *) (((char *) item1) + 8));
       }
-      if (var_fa1 <= var_fv1)
+      if (key1 <= hi)
       {
-        func_80207B64(arg1, var_fv1, arg3);
+        func_80207B64(sink, hi, item1);
       }
-      if ((*((f32 *) (((char *) arg4) + 8))) <= var_fv1)
+      if ((*((f32 *) (((char *) item2) + 8))) <= hi)
       {
-        func_80207B64(arg1, var_fv1, arg4);
+        func_80207B64(sink, hi, item2);
       }
-      if ((*((f32 *) (((char *) arg5) + 8))) <= var_fv1)
+      if ((*((f32 *) (((char *) item3) + 8))) <= hi)
       {
-        func_80207B64(arg1, var_fv1, arg5);
+        func_80207B64(sink, hi, item3);
       }
     }
   }
-  else if (temp_fa0 < var_fv1)
+  else if (sinkKey < hi)
   {
-    if (((!(sp1C <= var_fv1)) || (!(var_fa1 <= var_fv1)) || (!(temp_ft4 <= var_fv1)) || (!(temp_ft5 <= var_fv1))) && (var_v1 == 4))
+    if (((!(key0 <= hi)) || (!(key1 <= hi)) || (!(key2 <= hi)) || (!(key3 <= hi))) && (aboveLoCount == 4))
     {
-      if (var_fv0 <= sp1C)
+      if (lo <= key0)
       {
-        func_80207B64(arg1, var_fv0, arg2);
-        var_fa1 = *((f32 *) (((char *) arg3) + 8));
+        func_80207B64(sink, lo, item0);
+        key1 = *((f32 *) (((char *) item1) + 8));
       }
-      if (var_fv0 <= var_fa1)
+      if (lo <= key1)
       {
-        func_80207B64(arg1, var_fv0, arg3);
+        func_80207B64(sink, lo, item1);
       }
-      if (var_fv0 <= (*((f32 *) (((char *) arg4) + 8))))
+      if (lo <= (*((f32 *) (((char *) item2) + 8))))
       {
-        func_80207B64(arg1, var_fv0, arg4);
+        func_80207B64(sink, lo, item2);
       }
-      if (var_fv0 <= (*((f32 *) (((char *) arg5) + 8))))
+      if (lo <= (*((f32 *) (((char *) item3) + 8))))
       {
-        func_80207B64(arg1, var_fv0, arg5);
+        func_80207B64(sink, lo, item3);
       }
     }
   }
-  else if ((var_v1 == 0) || (var_v0 == 0))
+  else if ((aboveLoCount == 0) || (belowHiCount == 0))
   {
-    if (var_v1 == 4)
+    if (aboveLoCount == 4)
     {
-      if (var_fv0 <= sp1C)
+      if (lo <= key0)
       {
-        func_80207B64(arg1, var_fv0, arg2);
-        var_fa1 = *((f32 *) (((char *) arg3) + 8));
+        func_80207B64(sink, lo, item0);
+        key1 = *((f32 *) (((char *) item1) + 8));
       }
-      if (var_fv0 <= var_fa1)
+      if (lo <= key1)
       {
-        func_80207B64(arg1, var_fv0, arg3);
+        func_80207B64(sink, lo, item1);
       }
-      if (var_fv0 <= (*((f32 *) (((char *) arg4) + 8))))
+      if (lo <= (*((f32 *) (((char *) item2) + 8))))
       {
-        func_80207B64(arg1, var_fv0, arg4);
+        func_80207B64(sink, lo, item2);
       }
-      if (var_fv0 <= (*((f32 *) (((char *) arg5) + 8))))
+      if (lo <= (*((f32 *) (((char *) item3) + 8))))
       {
-        func_80207B64(arg1, var_fv0, arg5);
+        func_80207B64(sink, lo, item3);
       }
     }
-    else if (var_v0 == 4)
+    else if (belowHiCount == 4)
     {
-      if (sp1C <= var_fv1)
+      if (key0 <= hi)
       {
-        func_80207B64(arg1, var_fv1, arg2);
-        var_fa1 = *((f32 *) (((char *) arg3) + 8));
+        func_80207B64(sink, hi, item0);
+        key1 = *((f32 *) (((char *) item1) + 8));
       }
-      if (var_fa1 <= var_fv1)
+      if (key1 <= hi)
       {
-        func_80207B64(arg1, var_fv1, arg3);
+        func_80207B64(sink, hi, item1);
       }
-      if ((*((f32 *) (((char *) arg4) + 8))) <= var_fv1)
+      if ((*((f32 *) (((char *) item2) + 8))) <= hi)
       {
-        func_80207B64(arg1, var_fv1, arg4);
+        func_80207B64(sink, hi, item2);
       }
-      if ((*((f32 *) (((char *) arg5) + 8))) <= var_fv1)
+      if ((*((f32 *) (((char *) item3) + 8))) <= hi)
       {
-        func_80207B64(arg1, var_fv1, arg5);
+        func_80207B64(sink, hi, item3);
       }
     }
   }

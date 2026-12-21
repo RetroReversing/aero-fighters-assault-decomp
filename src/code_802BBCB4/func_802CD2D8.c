@@ -20,7 +20,7 @@ M2C_UNK func_802FAAA8(s32);                         /* extern */
 s32 func_802FB1C0(s32);                             /* extern */
 M2C_UNK func_802FC294(s32);                         /* extern */
 s32 func_802FC90C(s32);                             /* extern */
-extern s8 D_8032AA80;
+extern s8 sGameMode;
 
 u8 func_802CD2D8(void *arg0) {
     u8 sp27;
@@ -35,7 +35,7 @@ u8 func_802CD2D8(void *arg0) {
             M2C_FIELD(arg0, u8 *, 0x18) = 0U;
             sp27 = 0;
         } else {
-            D_8032AA80 = 0;
+            sGameMode = 0;
             func_80224CA8(9);
             func_802CA0CC(arg0);
         }
@@ -46,7 +46,7 @@ u8 func_802CD2D8(void *arg0) {
             M2C_FIELD(arg0, u8 *, 0x18) = 0U;
             sp27 = 0;
         } else {
-            D_8032AA80 = 0;
+            sGameMode = 0;
             func_80224CA8(9);
             func_802CA0CC(arg0);
         }

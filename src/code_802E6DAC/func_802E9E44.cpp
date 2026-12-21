@@ -4,15 +4,15 @@
 extern "C" {
 #endif
 
-void func_8022A0D0(void *, f32, f32, f32);
+void mtxTranslateBy(void *, f32, f32, f32);
 void func_8022A210(void *, f32, f32, f32);
 s32 func_8021B4B0(s32, s32, void *);
 s32 func_802AB26C(s32, s32, void *, s32);
-s32 func_802AF29C(s32, void *, void *, s32, f32, s32, s32);
+s32 lockOnTarget(s32, void *, void *, s32, f32, s32, s32);
 s32 func_802C5150(void *, void *);
 s32 func_803207A4(void *, s32);
-s32 func_803208E4(void *, s32, void *);
-extern s32 D_8033E63C;
+s32 updateActorShadow(void *, s32, void *);
+extern s32 sGameState;
 
 s32 func_802E9E44(void *arg0, s32 arg1, f32 arg2) {
     s32 spC4;
@@ -25,11 +25,11 @@ s32 func_802E9E44(void *arg0, s32 arg1, f32 arg2) {
     *(f32 *)((s8 *)arg0 + 0x5C) = *(f32 *)((s8 *)arg0 + 0x5C) + arg2;
     if (*(f32 *)((s8 *)arg0 + 0x58) < *(f32 *)((s8 *)arg0 + 0x5C)) {
         func_803207A4(arg0, 0);
-        func_803208E4(arg0, 0, sp80);
+        updateActorShadow(arg0, 0, sp80);
         spC4 = 0;
     } else {
         func_802C5150(*(void **)((s8 *)arg0 + 0x84), sp80);
-        func_8022A0D0(sp80, 0.0f, 8.5f, 0.0f);
+        mtxTranslateBy(sp80, 0.0f, 8.5f, 0.0f);
         if ((*(f32 *)((s8 *)arg0 + 0x5C) > 1.0f) && (*(u8 *)((s8 *)arg0 + 0x80) == 1)) {
             *(u8 *)((s8 *)arg0 + 0x80) = 2;
             *(f32 *)((s8 *)arg0 + 0xC8) = 1.0f;
@@ -43,9 +43,9 @@ s32 func_802E9E44(void *arg0, s32 arg1, f32 arg2) {
         }
         func_8021B4B0(*(s32 *)((s8 *)arg0 + 4), 0, sp80);
         func_802C5150(*(void **)((s8 *)arg0 + 0x84), sp40);
-        func_8022A0D0(sp40, 0.0f, 240.0f * *(f32 *)((s8 *)arg0 + 0xC8), 0.0f);
-        if (func_802AF29C(D_8033E63C, sp80, sp40, *(s32 *)((s8 *)arg0 + 0x50), *(f32 *)((s8 *)arg0 + 0x54), *(s32 *)((s8 *)arg0 + 0x4C), 1) != 0) {
-            func_802AB26C(D_8033E63C, 0, sp40, *(s32 *)((s8 *)arg0 + 0x4C));
+        mtxTranslateBy(sp40, 0.0f, 240.0f * *(f32 *)((s8 *)arg0 + 0xC8), 0.0f);
+        if (lockOnTarget(sGameState, sp80, sp40, *(s32 *)((s8 *)arg0 + 0x50), *(f32 *)((s8 *)arg0 + 0x54), *(s32 *)((s8 *)arg0 + 0x4C), 1) != 0) {
+            func_802AB26C(sGameState, 0, sp40, *(s32 *)((s8 *)arg0 + 0x4C));
         }
     }
     return spC4;

@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8022AA40(f32, f32);                    /* extern */
 M2C_UNK func_8028C240(s32, f32 *, f32 *, f32 *);    /* extern */
-M2C_UNK func_80318418(M2C_UNK, f32 *, f32 *, f32 *); /* extern */
+M2C_UNK objGetPosition(M2C_UNK, f32 *, f32 *, f32 *); /* extern */
 
 void func_8028C2F4(s32 arg0, M2C_UNK arg1) {
     f32 sp3C;
@@ -29,7 +29,7 @@ void func_8028C2F4(s32 arg0, M2C_UNK arg1) {
     f32 temp_fv0;
     f32 temp_fv1;
 
-    func_80318418(arg1, &sp30, &sp2C, &sp28);
+    objGetPosition(arg1, &sp30, &sp2C, &sp28);
     func_8028C240(arg0, &sp3C, &sp38, &sp34);
     temp_fv0 = sp3C - sp30;
     temp_fv1 = sp38 - sp2C;

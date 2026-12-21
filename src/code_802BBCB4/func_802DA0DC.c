@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021ACB0(s32, s32);                /* extern */
+s32 uvDobjSetModel(s32, s32);                /* extern */
 s32 func_8021B4B0(s32, s32, s32);           /* extern */
-s32 func_8021B838(s32, s32);                /* extern */
-s32 func_8021BA90();                                /* extern */
+s32 uvDobjSetFlags(s32, s32);                /* extern */
+s32 uvDobjAllocId();                                /* extern */
 s32 func_8022A210(s32, f32, f32, f32);          /* extern */
 s32 math_mtx4Identity(s32);                     /* extern */
 
@@ -34,15 +34,15 @@ void func_802DA0DC(void *arg0_in) {
     math_mtx4Identity(temp_a0);
     func_8022A210(temp_a0, ((*(f32 *)((s8 *)arg0 + 0))), ((*(f32 *)((s8 *)arg0 + 0))), ((*(f32 *)((s8 *)arg0 + 0))));
     (*(s32 *)((s8 *)arg0 + 0x28)) = 0xFFFF;
-    temp_v0 = func_8021BA90();
+    temp_v0 = uvDobjAllocId();
     (*(s32 *)((s8 *)arg0 + 0x28)) = temp_v0;
     if (temp_v0 != 0xFFFF) {{
 s32 __repair_call_arg0;
 __repair_call_arg0 = temp_v0;temp_v0=0;
-func_8021ACB0(__repair_call_arg0, (0xAD));
+uvDobjSetModel(__repair_call_arg0, (0xAD));
 }
         func_8021B4B0((*(s32 *)((s8 *)arg0 + 0x28)), 0, sp24);
-        func_8021B838((*(s32 *)((s8 *)arg0 + 0x28)), 2);
+        uvDobjSetFlags((*(s32 *)((s8 *)arg0 + 0x28)), 2);
         (*(s32 *)((s8 *)arg0 + 0x20)) = 0;
     }
 }

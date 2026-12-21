@@ -4,7 +4,7 @@ extern s32 gSysInitDone;
 extern s32 sUvSysPropsOrderErrorMsg[];
 extern s32 sUvSysPropsUnknownPropIdMsg[];
 extern s8 gPoolConfig[];
-void func_80231A24(void *, ...);
+void debugPrintf(void *, ...);
 
 void func_80231D58(s32 arg0, ...) {
     u8 *ap;
@@ -12,7 +12,7 @@ void func_80231D58(s32 arg0, ...) {
     s32 val;
 
     if (gSysInitDone != 0) {
-        func_80231A24(sUvSysPropsOrderErrorMsg);
+        debugPrintf(sUvSysPropsOrderErrorMsg);
     }
     key = arg0;
     ap = (u8 *)(&arg0 + 1);
@@ -88,7 +88,7 @@ void func_80231D58(s32 arg0, ...) {
             *(s16 *)(gPoolConfig + 0x18) = val;
             break;
         default:
-            func_80231A24(sUvSysPropsUnknownPropIdMsg, key);
+            debugPrintf(sUvSysPropsUnknownPropIdMsg, key);
             break;
         }
         ap = (u8 *)(((u32)ap + 3) & ~3);

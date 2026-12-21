@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 math_mtx4Identity(s32 *);                   /* extern */
-s32 func_8022A0D0(s32 *, s32, s32, s32); /* extern */
+s32 mtxTranslateBy(s32 *, s32, s32, s32); /* extern */
 s32 func_8029025C(s32, s32);        /* extern */
 s32 func_802AFFA4(s32, s32, s32 *);     /* extern */
-s32 func_802D0154(s32 *, s32, s32); /* extern */
+s32 mtxRotateAxis(s32 *, s32, s32); /* extern */
 s32 func_802F71A0(s32, s32);                /* extern */
 s32 func_802FA1D4(s32);                         /* extern */
 s32 func_80309B08(s32, s32, s32); /* extern */
@@ -38,9 +38,9 @@ int *__repair_home1 = &arg1;
         func_8029025C(temp_s0 + 0x78, 3);
         func_802FA1D4(temp_s0 + 0x10);
         math_mtx4Identity(sp24);
-        func_8022A0D0(sp24, 0x3FAF5C29, 0x448E6000, 0x43200000);
-        func_802D0154(sp24, 0x3F8B1161, 0x7A);
-        func_802D0154(sp24, 0xBDDEAFF6, 0x78);
+        mtxTranslateBy(sp24, 0x3FAF5C29, 0x448E6000, 0x43200000);
+        mtxRotateAxis(sp24, 0x3F8B1161, 0x7A);
+        mtxRotateAxis(sp24, 0xBDDEAFF6, 0x78);
         func_802AFFA4(temp_s0, 2, sp24);
         func_802F71A0(temp_s0 + 0x6D0, 0);
         return;

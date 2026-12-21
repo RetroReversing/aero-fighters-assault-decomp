@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK math_mtx4Identity(void *);                      /* extern */
-M2C_UNK func_802D0154(void *, s32, M2C_UNK);        /* extern */
+M2C_UNK mtxRotateAxis(void *, s32, M2C_UNK);        /* extern */
 
 void func_802CF1FC(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, void *arg6) {
     math_mtx4Identity(arg6);
-    func_802D0154(arg6, arg3, 0x7A);
-    func_802D0154(arg6, arg4, 0x78);
-    func_802D0154(arg6, arg5, 0x79);
+    mtxRotateAxis(arg6, arg3, 0x7A);
+    mtxRotateAxis(arg6, arg4, 0x78);
+    mtxRotateAxis(arg6, arg5, 0x79);
     M2C_FIELD(arg6, f32 *, 0x30) = arg0;
     M2C_FIELD(arg6, f32 *, 0x34) = arg1;
     M2C_FIELD(arg6, f32 *, 0x38) = arg2;

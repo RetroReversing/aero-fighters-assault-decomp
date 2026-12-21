@@ -4,7 +4,7 @@ s32 func_8020455C();
 s32 func_80205890();
 s32 func_802070A8();
 s32 func_802115D4();
-s32 func_8021BB84();
+s32 initEntityPools();
 s32 func_8021D444();
 s32 func_8021DD10();
 s32 func_8021F1B0();
@@ -15,7 +15,7 @@ s32 func_80228080();
 s32 func_8022AF68();
 s32 func_8022BD80();
 s32 func_8022D680();
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_80233224();
 s32 func_80233D90();
 s32 osEepromProbe();
@@ -53,16 +53,16 @@ extern char func_802000A0[];
 extern char func_80287430[];
 s32 func_80230D70(s32 arg0)
 {
-  func_80231A24(sBootBannerBlankLines);
-  func_80231A24(sBootBannerSeparator);
-  func_80231A24(sBootBannerTitle);
-  func_80231A24(sBootBannerCopyright);
-  func_80231A24(sBootBannerRights);
-  func_80231A24(sBootBannerKernelVersionFmt, 0x14);
-  func_80231A24(sBootBannerSeparatorBottom);
-  func_80231A24(sBootMemKernelSizeFmt, func_80287430 - func_802000A0, data_8024E5A0 - data_802000A0, data_80256D70 - gMsgQueueDrainCount, data_80287430 - gObjXformTable);
-  func_80231A24(sBootMemAppSizeFmt, D_80349530 - func_80287430, D_803233C0 - data_80287430);
-  func_80231A24(sBootMemFilesysFmt, D_66C970 - D_119530, D_119530, D_66C970);
+  debugPrintf(sBootBannerBlankLines);
+  debugPrintf(sBootBannerSeparator);
+  debugPrintf(sBootBannerTitle);
+  debugPrintf(sBootBannerCopyright);
+  debugPrintf(sBootBannerRights);
+  debugPrintf(sBootBannerKernelVersionFmt, 0x14);
+  debugPrintf(sBootBannerSeparatorBottom);
+  debugPrintf(sBootMemKernelSizeFmt, func_80287430 - func_802000A0, data_8024E5A0 - data_802000A0, data_80256D70 - gMsgQueueDrainCount, data_80287430 - gObjXformTable);
+  debugPrintf(sBootMemAppSizeFmt, D_80349530 - func_80287430, D_803233C0 - data_80287430);
+  debugPrintf(sBootMemFilesysFmt, D_66C970 - D_119530, D_119530, D_66C970);
   osViSetSpecialFeatures(0x40);
   gControllerConnectedMask = 0;
   func_8022AF68();
@@ -72,7 +72,7 @@ s32 func_80230D70(s32 arg0)
   func_80205890();
   func_8021D444();
   func_802115D4();
-  func_8021BB84();
+  initEntityPools();
   func_80223C60();
   func_8021DD10();
   func_8021F1B0();
@@ -85,7 +85,7 @@ s32 func_80230D70(s32 arg0)
   gEepromPresent = osEepromProbe(gSiMesgQueue);
   if (gEepromPresent == 0)
   {
-    func_80231A24(sEepromMissingWarning);
+    debugPrintf(sEepromMissingWarning);
   }
   gSysInitDone = 1;
   return arg0;

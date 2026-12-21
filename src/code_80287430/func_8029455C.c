@@ -2,9 +2,9 @@
 #line 1 "func.c"
 typedef struct { s32 w[6]; } Elem;
 typedef struct { Elem e[13]; } Blk;
-s32 func_8021ACB0(s32, s16);
+s32 uvDobjSetModel(s32, s16);
 s32 func_8021B4B0(s32, s32, void *);
-s32 func_8021B838(s32, s32);
+s32 uvDobjSetFlags(s32, s32);
 s32 func_80304978(void);
 void func_803049E4(s32, void *);
 extern Blk D_80323E64;
@@ -18,8 +18,8 @@ void func_8029455C(u8 *arg0) {
     *(s8 *)(arg0 + 0xCC) = 1;
     *(f32 *)(arg0 + 0x118) = 0.0f;
     *(f32 *)(arg0 + 0x11C) = D_8033FB20;
-    func_8021ACB0(*(s32 *)(arg0 + 0xC8), *(s16 *)(arg0 + 0x114));
-    func_8021B838(*(s32 *)(arg0 + 0xC8), 2);
+    uvDobjSetModel(*(s32 *)(arg0 + 0xC8), *(s16 *)(arg0 + 0x114));
+    uvDobjSetFlags(*(s32 *)(arg0 + 0xC8), 2);
     *(s32 *)(arg0 + 0x124) = func_80304978();
     for (i = 0; i < 13; i++) {
         func_803049E4(*(s32 *)(arg0 + 0x124), &sp2C.e[i]);

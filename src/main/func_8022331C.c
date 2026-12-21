@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 extern M2C_UNK sUvGfxStatePushStackFullMsg;
 extern s32 gDisplayStateFlags;
 extern M2C_UNK gDisplayStateStack;
@@ -22,7 +22,7 @@ extern u8 gDisplayStateStackDepth;
 
 void func_8022331C(void) {
     if ((s32) gDisplayStateStackDepth >= 0x1F) {
-        func_80231A24(&sUvGfxStatePushStackFullMsg);
+        debugPrintf(&sUvGfxStatePushStackFullMsg);
         return;
     }
     *((M2C_UNK *)((s8 *)&gDisplayStateStack + (gDisplayStateStackDepth * 4))) = gDisplayStateFlags;

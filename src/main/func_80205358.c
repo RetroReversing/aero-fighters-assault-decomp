@@ -7,7 +7,7 @@ s16 alSndpAllocate(void *, s32);
 s32 func_80223840(s32, s32, u16);
 s32 func_80223B30(s32, s32 *, s32 *, s32, s32, s32);
 s32 func_8022B460(void *, s32, s32);
-s32 func_80231A24(void *, s32, u16);
+s32 debugPrintf(void *, s32, u16);
 extern void *gSfxPlayer;
 extern u8 sFmtUvBankLoadSfxIdxRange[];
 extern s32 gAudioHeap;
@@ -29,7 +29,7 @@ void func_80205358(s32 arg0) {
     s32 temp_s3;
 
     if ((arg0 >= (s32) gSfxBankCount) || (temp_a0 = ((s32 *)gSfxBankStreamPtrTable)[arg0], (temp_a0 == 0))) {
-        func_80231A24(sFmtUvBankLoadSfxIdxRange, arg0, gSfxBankCount);
+        debugPrintf(sFmtUvBankLoadSfxIdxRange, arg0, gSfxBankCount);
         return;
     }
     temp_v0 = func_80223840(temp_a0, arg0, gSfxBankCount);

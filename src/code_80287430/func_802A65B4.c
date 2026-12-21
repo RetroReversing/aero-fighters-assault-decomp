@@ -4,14 +4,14 @@ s32 func_80223FC4(s32, s32);
 s32 func_802AECE0(void *, void *);
 s32 func_802AFEC8(void *, void *, s32);
 s32 func_803087A4(s32, f32);
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 void func_802A65B4(u8 *arg0) {
     s32 temp;
     s32 sp2C;
 
     if (*(f32 *)(arg0 + 0x32A8) < *(f32 *)(arg0 + 0x32B4)) {
-        temp = D_8032AA80;
+        temp = sGameMode;
         if (temp == 0xC) {
             *(f32 *)(arg0 + 0x32B4) = 1.0f;
         }

@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_802F6B00(void *, s32, void *);             /* extern */
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern s32 D_80348B54;
 
 s32 func_802AEE08(u8 *arg0, s32 arg1) {
     s32 sp1C;
 
     if (arg1 == 1) {
-        if ((D_8032AA80 != 0xE) && (D_8032AA80 != 0xD)) {
+        if ((sGameMode != 0xE) && (sGameMode != 0xD)) {
             sp1C = D_80348B54;
             return func_802F6B00(arg0 + 0x6D0, arg0 + 0x8B4, arg0) + sp1C;
         }

@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_8032AA74;
-extern s32 D_8033E63C;
+extern s32 sGameState;
 
 void func_80320C88(void) {
-    if (D_8033E63C == 0) {
-        D_8033E63C = D_8032AA74;
+    if (sGameState == 0) {
+        sGameState = D_8032AA74;
     }
 }
 

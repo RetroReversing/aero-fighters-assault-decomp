@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void func_8022D560(u8, s32); /* matched callee */
 M2C_UNK func_8022D3F0();                            /* extern */
-M2C_UNK func_80231A24();           /* extern */
+M2C_UNK debugPrintf();           /* extern */
 M2C_UNK osSendMesg(s32, s32, M2C_UNK);              /* extern */
 M2C_UNK osViSwapBuffer(s32);                        /* extern */
 extern s32 gViSwapHold;
@@ -40,14 +40,14 @@ void func_8022C480(void) {
     temp_v0 = *(&gRspTaskPtrs + gRspTaskSlotOffset);
     if (gRspTaskBusy == 0) {
         if (temp_v0 == NULL) {
-            func_80231A24(&sDbgMsgNoGfxTask);
+            debugPrintf(&sDbgMsgNoGfxTask);
             func_8022D3F0();
             return;
         }
         if (gRspTaskYieldFlag == 0) {
       void *sp1C;
             if ((gRspTaskStateChar == 0x67) || (gRspTaskPendingFlag != 0)) {
-                func_80231A24(&sDbgMsgRspRdpStatus, gRspTaskStateChar, gRspTaskPendingFlag);
+                debugPrintf(&sDbgMsgRspRdpStatus, gRspTaskStateChar, gRspTaskPendingFlag);
                 return;
             }
             sp1C = temp_v0;

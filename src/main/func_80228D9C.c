@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 extern s32 gCurEntityIndex;
 extern M2C_UNK sDbMstackPopEmptyFmt;
 
 void func_80228D9C(void) {
     if (gCurEntityIndex < 0) {
-        func_80231A24(&sDbMstackPopEmptyFmt);
+        debugPrintf(&sDbMstackPopEmptyFmt);
         return;
     }
     gCurEntityIndex -= 1;

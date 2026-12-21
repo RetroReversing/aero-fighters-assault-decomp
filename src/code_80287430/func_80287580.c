@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021BA90(void);
-void func_802C578C(void *, f32);
-void func_802C5798(void *, f32);
-void func_802C57A4(void *, f32);
+s32 uvDobjAllocId(void);
+void setMountYawRange(void *, f32);
+void setMountPitchRange(void *, f32);
+void setMountRollRange(void *, f32);
 void func_802C57B0(void *, f32);
 void func_802C57CC(void *, f32);
 void func_802D2774(void *, unsigned char);
 void func_80318E00(void *, f32);
 void math_mtx4Identity(float *);
-void func_8021ACB0(s32, s32);
-void func_8021B838(s32, s32);
-void func_802C49A0(void *, s32, f32 *, s32);
+void uvDobjSetModel(s32, s32);
+void uvDobjSetFlags(s32, s32);
+void initWeaponMount(void *, s32, f32 *, s32);
 f32 func_803096D8(f32, M2C_UNK, M2C_UNK);
 void func_802D3D4C(void *, s32);
 
@@ -34,9 +34,9 @@ void func_80287580(u8 *arg0, s32 arg1, s32 arg2) {
     f32 sp30[16];
     void *temp_s1;
 
-    M2C_FIELD(arg0, s32 *, 4) = func_8021BA90();
-    func_8021ACB0(M2C_FIELD(arg0, s32 *, 4), arg1);
-    func_8021B838(M2C_FIELD(arg0, s32 *, 4), 3);
+    M2C_FIELD(arg0, s32 *, 4) = uvDobjAllocId();
+    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 4), arg1);
+    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 3);
     M2C_FIELD(arg0, M2C_UNK **, 0xC) = (void *)(arg0 + 0x1A4);
     M2C_FIELD(arg0, VEnt **, 0x27C)[4].fn(arg0 + 0x1A4 + M2C_FIELD(arg0, VEnt **, 0x27C)[4].off, 1);
     M2C_FIELD(arg0, VEnt **, 0x27C)[20].fn(arg0 + 0x1A4 + M2C_FIELD(arg0, VEnt **, 0x27C)[20].off, M2C_FIELD(arg0, s32 *, 4));
@@ -48,10 +48,10 @@ void func_80287580(u8 *arg0, s32 arg1, s32 arg2) {
     math_mtx4Identity(sp30);
     temp_s1 = arg0 + 0x280;
     sp30[14] = 31.0f;
-    func_802C49A0(temp_s1, 0x30, sp30, 5);
-    func_802C578C(temp_s1, 90.0f);
-    func_802C5798(temp_s1, 50.0f);
-    func_802C57A4(temp_s1, -10.0f);
+    initWeaponMount(temp_s1, 0x30, sp30, 5);
+    setMountYawRange(temp_s1, 90.0f);
+    setMountPitchRange(temp_s1, 50.0f);
+    setMountRollRange(temp_s1, -10.0f);
     func_802C57B0(temp_s1, 800.0f);
     func_802C57CC(temp_s1, 3.25f);
     M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), s16 *, 0xB8) + arg0, 0x20);

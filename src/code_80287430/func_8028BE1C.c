@@ -18,25 +18,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
-void func_802C578C(void *, f32); /* matched callee */
-void func_802C5798(void *, f32); /* matched callee */
-void func_802C57A4(void *, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
+void setMountYawRange(void *, f32); /* matched callee */
+void setMountPitchRange(void *, f32); /* matched callee */
+void setMountRollRange(void *, f32); /* matched callee */
 void func_802C57B0(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_802C49A0(void *, M2C_UNK, f32 *, M2C_UNK); /* extern */
+M2C_UNK initWeaponMount(void *, M2C_UNK, f32 *, M2C_UNK); /* extern */
 
 void func_8028BE1C(u8 *arg0) {
     f32 sp28[16];
     u8 *temp_s0;
 
     math_mtx4Identity(sp28);
-    func_8022A0D0(sp28, 0.0f, 0.0f, 2.0f);
+    mtxTranslateBy(sp28, 0.0f, 0.0f, 2.0f);
     temp_s0 = arg0 + 0x2B4;
-    func_802C49A0(temp_s0, 0x31, sp28, 5);
+    initWeaponMount(temp_s0, 0x31, sp28, 5);
     func_802C57B0(temp_s0, 900.0f);
-    func_802C578C(temp_s0, 180.0f);
-    func_802C5798(temp_s0, 90.0f);
-    func_802C57A4(temp_s0, 0.0f);
+    setMountYawRange(temp_s0, 180.0f);
+    setMountPitchRange(temp_s0, 90.0f);
+    setMountRollRange(temp_s0, 0.0f);
 }
 

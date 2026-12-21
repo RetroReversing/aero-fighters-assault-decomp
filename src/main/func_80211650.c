@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80231A24();
+s32 debugPrintf();
 extern void *gChanState;
 extern char sUvSobjGetBoxModelUndefinedMsg[];
 
@@ -23,7 +23,7 @@ s32 func_80211650(s32 arg0) {
 
     temp_v1 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (arg0 * 4));
     if (temp_v1 == NULL) {
-        func_80231A24(sUvSobjGetBoxModelUndefinedMsg, arg0);
+        debugPrintf(sUvSobjGetBoxModelUndefinedMsg, arg0);
         return 0;
     }
     return *M2C_FIELD(temp_v1, s32 **, 8) + 8;

@@ -5,13 +5,13 @@ void func_80287CC0(void *, f32); /* matched callee */
 void func_80287D7C(void *, f32); /* matched callee */
 void func_80287DF8(void *, f32); /* matched callee */
 s32 func_802AA268(u8 *, s32, s32, f32); /* matched callee */
-extern u8 *D_8033E63C;
+extern u8 *sGameState;
 
 void func_802D0600(s32 arg0, s32 arg1) {
     s32 sp1C;
     s32 temp_v0;
 
-    sp1C = func_802AA268(D_8033E63C, arg1, 5, 3.0f);
+    sp1C = func_802AA268(sGameState, arg1, 5, 3.0f);
     if (sp1C != 0) {
         temp_v0 = sp1C;
         func_80287DF8((void *) sp1C, 10.0f);

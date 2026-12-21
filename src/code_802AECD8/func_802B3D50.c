@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_802C5364(void *, s32, s32, M2C_UNK *, f32); /* extern */
-M2C_UNK func_802C53E8(void *, s32, s32);            /* extern */
+M2C_UNK actorDispatchMode(void *, s32, s32);            /* extern */
 f32 func_80318194(void *);                          /* extern */
 
 void func_802B3D50(u8 *arg0, s32 arg1, s32 arg2) {
@@ -34,12 +34,12 @@ void func_802B3D50(u8 *arg0, s32 arg1, s32 arg2) {
     sp2C = (arg0 + 0x364);
     func_802C5364((arg0 + 0x364), (*(int *)((char *)&arg1)), arg2, sp38, temp_fv0);
     do {
-func_802C53E8(sp2C, (*(int *)((char *)&arg1)), arg2);
+actorDispatchMode(sp2C, (*(int *)((char *)&arg1)), arg2);
     sp2C = (arg0 + 0x4F8);
     func_802C5364((arg0 + 0x4F8), (*(int *)((char *)&arg1)), arg2, sp38, temp_fv0);
 } while (0);
     do {
-func_802C53E8(sp2C, (*(int *)((char *)&arg1)), arg2);
+actorDispatchMode(sp2C, (*(int *)((char *)&arg1)), arg2);
 } while (0);
 }
 

@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_8022BA58(s32);
+s32 allocPoolBlock(s32);
 extern s32 gActiveLightCount;
 extern s32 gRecordPool32;
 extern s32 gLightGfxBuffer0;
@@ -15,11 +15,11 @@ void func_80228080(void) {
     s32 i;
     s32 off;
 
-    gRecordPool32 = func_8022BA58((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x3E)) << 5);
-    gLightGfxBuffer0 = func_8022BA58((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x42)) * 0x10);
-    gLightGfxBuffer1 = func_8022BA58((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x42)) * 0x10);
-    gLightColorBuffer0 = func_8022BA58((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x40)) * 8);
-    gLightColorBuffer1 = func_8022BA58((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x40)) * 8);
+    gRecordPool32 = allocPoolBlock((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x3E)) << 5);
+    gLightGfxBuffer0 = allocPoolBlock((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x42)) * 0x10);
+    gLightGfxBuffer1 = allocPoolBlock((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x42)) * 0x10);
+    gLightColorBuffer0 = allocPoolBlock((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x40)) * 8);
+    gLightColorBuffer1 = allocPoolBlock((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x40)) * 8);
     if ((s32)(*(u16 *)((s8 *)&gPoolConfig + 0x3E)) > 0) {
         off = 0;
         i = 0;

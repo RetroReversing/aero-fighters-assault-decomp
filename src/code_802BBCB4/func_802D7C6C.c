@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802D7C6C(s32 arg0, s16 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
-    void *temp_v0;
+/* Stores four 0..1 float channels as bytes into the four color slots at colorBase+colorOffset+8, +0xB, +0xE and +0x11. */ void func_802D7C6C(s32 colorBase, s16 colorOffset, f32 red, f32 green, f32 blue, f32 alpha) {
+    void *slot;
 
-    temp_v0 = (void *)(arg0); temp_v0 = (void *)((char *)temp_v0 + (s32)(arg1));
-    M2C_FIELD(temp_v0, s8 *, 8) = (s8) (u32) (arg2 * 255.0f);
-    M2C_FIELD(temp_v0, s8 *, 0xB) = (s8) (u32) (arg3 * 255.0f);
-    M2C_FIELD(temp_v0, s8 *, 0xE) = (s8) (u32) (arg4 * 255.0f);
-    M2C_FIELD(temp_v0, s8 *, 0x11) = (s8) (u32) (arg5 * 255.0f);
+    slot = (void *)(colorBase); slot = (void *)((char *)slot + (s32)(colorOffset));
+    M2C_FIELD(slot, s8 *, 8) = (s8) (u32) (red * 255.0f);
+    M2C_FIELD(slot, s8 *, 0xB) = (s8) (u32) (green * 255.0f);
+    M2C_FIELD(slot, s8 *, 0xE) = (s8) (u32) (blue * 255.0f);
+    M2C_FIELD(slot, s8 *, 0x11) = (s8) (u32) (alpha * 255.0f);
 }

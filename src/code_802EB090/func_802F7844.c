@@ -1,41 +1,41 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-void func_8022331C(void);
+void uvGfxStatePush(void);
 s32 func_8021EC9C(void);
-s32 func_8022337C(void);
-s32 func_802233EC(s32);
-s32 func_8022342C(s32);
+s32 uvGfxStatePop(void);
+s32 uvGfxStateSetFlags(s32);
+s32 uvGfxStateClearFlags(s32);
 s32 func_802EB44C(void *);
-s32 func_802EC6F8(void *);
-s32 func_802ECAD8(void *);
-s32 func_802ECEC8(void *);
-s32 func_802ED2B8(void *);
+s32 drawBestFighterHud(void *);
+s32 drawBestFighterScreen(void *);
+s32 drawBestFighterPanel(void *);
+s32 drawMissionAccomplishedScreen(void *);
 s32 func_802EE150(void *);
 s32 func_802F1878(void *);
 s32 func_802F26BC(void *);
 s32 func_802F2CE4(void *);
-s32 func_802F31B0(void *);
+s32 drawResultsBonusPanel(void *);
 s32 func_802F37A0(void *);
 s32 func_802F45CC(void *);
 s32 func_802F5FF0(void *);
 s32 func_80309D6C(s32, s32, s32, s32);
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 void func_802F7844(void *arg0) {
     s32 var_v0;
     s32 var_v0_2;
 
     func_80309D6C(0, 0, 0, 0x80);
-    func_8022331C();
-    func_8022342C(0x400000);
-    func_802233EC(0x800000);
+    uvGfxStatePush();
+    uvGfxStateClearFlags(0x400000);
+    uvGfxStateSetFlags(0x800000);
 
     switch (*(u8 *)((s8 *)arg0 + 4)) {
     case 3:
         func_802EB44C(arg0);
         break;
     case 4:
-        if (D_8032AA80 == 0xC) {
+        if (sGameMode == 0xC) {
             var_v0 = 1;
         } else {
             var_v0 = 0;
@@ -50,16 +50,16 @@ void func_802F7844(void *arg0) {
         func_802F26BC(arg0);
         break;
     case 10:
-        func_802EC6F8(arg0);
+        drawBestFighterHud(arg0);
         break;
     case 5:
-        if (D_8032AA80 == 0xC) {
+        if (sGameMode == 0xC) {
             var_v0_2 = 1;
         } else {
             var_v0_2 = 0;
         }
         if (var_v0_2 != 0) {
-            func_802F31B0(arg0);
+            drawResultsBonusPanel(arg0);
         } else {
             func_802F2CE4(arg0);
         }
@@ -86,17 +86,17 @@ void func_802F7844(void *arg0) {
     case 9:
         switch (*(s32 *)((s8 *)arg0 + 0x1BC)) {
         case 6:
-            func_802ECAD8(arg0);
+            drawBestFighterScreen(arg0);
             break;
         case 7:
-            func_802ECEC8(arg0);
+            drawBestFighterPanel(arg0);
             break;
         default:
-            func_802ED2B8(arg0);
+            drawMissionAccomplishedScreen(arg0);
             break;
         }
         break;
     }
-    func_8022337C();
+    uvGfxStatePop();
     func_8021EC9C();
 }

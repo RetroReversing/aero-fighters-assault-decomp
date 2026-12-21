@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 void func_8022B780(s32, s32, s32);
-s32 func_8022BA58(s32);
+s32 allocPoolBlock(s32);
 extern s32 gPoolConfig;
 extern s32 gSpritePool;
 
@@ -12,7 +12,7 @@ void func_80233D90(void) {
     void *temp_v0_2;
 
     if (gSpritePool == 0) {
-        temp_v0 = func_8022BA58((*((u16 *) (((char *) (&gPoolConfig)) + 0x2C))) * 0x64);
+        temp_v0 = allocPoolBlock((*((u16 *) (((char *) (&gPoolConfig)) + 0x2C))) * 0x64);
         gSpritePool = temp_v0;
         func_8022B780(temp_v0, 0, (*((u16 *) (((char *) (&gPoolConfig)) + 0x2C))) * 0x64);
     }

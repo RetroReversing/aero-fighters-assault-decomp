@@ -1,12 +1,12 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 void copy_matrix(void *, void *);
-void func_8022A0D0(void *, f32, f32, f32);
+void mtxTranslateBy(void *, f32, f32, f32);
 f32 func_802D2574(void *);
 f32 func_802AEE88(void *, s32, s32);
 s32 func_802B1884(void *, void *, void *);
-void func_802D0154(void *, f32, s32);
-extern u8 D_8032AA80;
+void mtxRotateAxis(void *, f32, s32);
+extern u8 sGameMode;
 extern void *D_8032B734;
 
 u8 func_802E0228(void *arg0, void *arg1, f32 arg2, f32 arg3) {
@@ -31,15 +31,15 @@ u8 func_802E0228(void *arg0, void *arg1, f32 arg2, f32 arg3) {
     temp_v0 = *(void **)((s8 *)temp_v1 + 0xD8);
     sp40[1] = (*(f32 (**)(void *))((s8 *)temp_v0 + 0x6C))((s8 *)temp_v1 + *(s16 *)((s8 *)temp_v0 + 0x68));
     sp40[0] = func_802D2574(*(void **)((s8 *)arg0 + 0xC));
-    sp2C[1] = D_8032AA80;
+    sp2C[1] = sGameMode;
     
     sp2C[0] = *(s32 *)((s8 *)D_8032B734 + 0x7168);
     copy_matrix((sp2B = 1, sp90), arg1);
     copy_matrix(sp50, sp90);
-    func_802D0154(sp50, -sp40[1], 0x79);
-    func_802D0154(sp50, arg2 * 3.0f, 0x7A);
-    func_802D0154(sp50, arg3 * 3.0f, 0x78);
-    func_8022A0D0(sp50, 0.0f, sp40[0] * 3.0f, 0.0f);
+    mtxRotateAxis(sp50, -sp40[1], 0x79);
+    mtxRotateAxis(sp50, arg2 * 3.0f, 0x7A);
+    mtxRotateAxis(sp50, arg3 * 3.0f, 0x78);
+    mtxTranslateBy(sp50, 0.0f, sp40[0] * 3.0f, 0.0f);
     if ((sp2C[0] == 5) && (sp2C[1] != 7)) {
         var_fv1 = 0.0f;
     } else {

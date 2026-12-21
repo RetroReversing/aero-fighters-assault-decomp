@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 f32 func_802D25E0(s32);                             /* extern */
-f32 func_80317500(void *, s32);                     /* extern */
+f32 actorDistanceToObject(void *, s32);                     /* extern */
 f32 func_80318490(void *, s32);                     /* extern */
 extern f32 D_80343D68;
 extern f32 D_80343D6C;
@@ -26,7 +26,7 @@ void func_802E20A0(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
     M2C_FIELD(arg0, f32 *, 0x98) = func_802D25E0(arg0 + 0x1A4);
     M2C_FIELD(arg0, f32 *, 0x9C) = 0.0f;
-    sp24 = func_80317500(arg0, M2C_FIELD(arg0, s32 *, 0xD8));
+    sp24 = actorDistanceToObject(arg0, M2C_FIELD(arg0, s32 *, 0xD8));
     func_80318490(arg0, M2C_FIELD(arg0, s32 *, 0xD8));
     if (sp24 > 0.0f) {
         var_fv0 = sp24;

@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80231A24();
+s32 debugPrintf();
 f32 func_80302D48();
 s32 func_80302D78();
 s32 func_80302D90();
 extern char D_8032A320[];
 extern char D_8032A348[];
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 void func_80302908(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     if (arg1 == 0xFF) {
-        func_80231A24(D_8032A320);
+        debugPrintf(D_8032A320);
         return;
     }
-    if ((D_8032AA80 != 0x1E) && (M2C_FIELD(arg0, s32 *, 0x2924) != M2C_FIELD(M2C_FIELD(arg0, void **, 0x2928), s32 *, 0x1C))) {
+    if ((sGameMode != 0x1E) && (M2C_FIELD(arg0, s32 *, 0x2924) != M2C_FIELD(M2C_FIELD(arg0, void **, 0x2928), s32 *, 0x1C))) {
         if (func_80302D78() != 0) {
-            func_80231A24(D_8032A348, func_80302D90(arg0, arg1));
+            debugPrintf(D_8032A348, func_80302D90(arg0, arg1));
             return;
         }
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x2928), s32 *, 8) = arg1;

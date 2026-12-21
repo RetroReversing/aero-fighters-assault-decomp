@@ -9,88 +9,88 @@ f32 func_80320670();
 s32 func_803206A8();
 s32 func_803206F4();
 s32 func_8032072C();
-extern u8 D_8032AA80;
-extern s32 D_8033E63C;
+extern u8 sGameMode;
+extern s32 sGameState;
 extern f32 D_8034796C;
 extern f32 D_80347970;
 extern f32 D_80347974;
 extern f32 D_80347978;
-void func_803208E4(u8 *arg0, s32 arg1, s32 arg2)
+/* Picks the shadow alpha and scale for an actor's body part (from the game mode or the actor's type), then places and sizes its shadow sprite on the ground; alpha 0xFF means no shadow. */ void func_803208E4(u8 *actor, s32 bodyPart, s32 arg2)
 {
-  u8 sp47;
-  f32 sp40;
-  void *sp2C;
-  s32 temp_v0_2;
-  switch (arg1)
+  u8 shadowAlpha;
+  f32 shadowScale;
+  void *shadowPos;
+  s32 shadowId;
+  switch (bodyPart)
   {
     case 5:
-      if (((D_8032AA80 == 1) || (D_8032AA80 == 2)) || (D_8032AA80 == 6))
+      if (((sGameMode == 1) || (sGameMode == 2)) || (sGameMode == 6))
     {
-      sp47 = 0x20;
-      sp40 = D_8034796C;
+      shadowAlpha = 0x20;
+      shadowScale = D_8034796C;
     }
     else
     {
-      sp47 = func_80320640(arg0, 3);
-      sp40 = func_80320670(arg0, 3);
-      func_8032072C(arg0, func_803206F4(arg0, 3));
+      shadowAlpha = func_80320640(actor, 3);
+      shadowScale = func_80320670(actor, 3);
+      func_8032072C(actor, func_803206F4(actor, 3));
     }
-      func_803206A8(arg0, 3);
+      func_803206A8(actor, 3);
       break;
 
     case 1:
 
     case 3:
-      sp47 = func_80320640(arg0, 4);
-      sp40 = func_80320670(arg0, 4);
-      func_803206A8(arg0, 4);
-      func_8032072C(arg0, func_803206F4(arg0, 4));
+      shadowAlpha = func_80320640(actor, 4);
+      shadowScale = func_80320670(actor, 4);
+      func_803206A8(actor, 4);
+      func_8032072C(actor, func_803206F4(actor, 4));
       break;
 
     case 4:
-      sp47 = func_80320640(arg0, 5);
-      sp40 = func_80320670(arg0, 5);
-      func_803206A8(arg0, 5);
-      func_8032072C(arg0, func_803206F4(arg0, 5));
+      shadowAlpha = func_80320640(actor, 5);
+      shadowScale = func_80320670(actor, 5);
+      func_803206A8(actor, 5);
+      func_8032072C(actor, func_803206F4(actor, 5));
       break;
 
     case 2:
-      sp47 = func_80320640(arg0, 6);
-      sp40 = func_80320670(arg0, 6);
-      func_803206A8(arg0, 6);
-      func_8032072C(arg0, func_803206F4(arg0, 6));
+      shadowAlpha = func_80320640(actor, 6);
+      shadowScale = func_80320670(actor, 6);
+      func_803206A8(actor, 6);
+      func_8032072C(actor, func_803206F4(actor, 6));
       break;
 
     default:
-      if ((*((s32 *) (((s8 *) arg0) + 0x60))) == 8)
+      if ((*((s32 *) (((s8 *) actor) + 0x60))) == 8)
     {
-      sp47 = 0x12;
-      sp40 = D_80347970;
+      shadowAlpha = 0x12;
+      shadowScale = D_80347970;
     }
     else
-      if ((*((s32 *) (((s8 *) arg0) + 0x60))) == 0xC)
+      if ((*((s32 *) (((s8 *) actor) + 0x60))) == 0xC)
     {
-      sp47 = 0x18;
-      sp40 = D_80347974;
+      shadowAlpha = 0x18;
+      shadowScale = D_80347974;
     }
     else
-      if ((*((s32 *) (((s8 *) arg0) + 0x60))) == 0xE)
+      if ((*((s32 *) (((s8 *) actor) + 0x60))) == 0xE)
     {
-      sp47 = 0x12;
-      sp40 = D_80347978;
+      shadowAlpha = 0x12;
+      shadowScale = D_80347978;
     }
     else
     {
-      sp47 = func_80320640(arg0, 2);
-      sp40 = func_80320670(arg0, 2);
+      shadowAlpha = func_80320640(actor, 2);
+      shadowScale = func_80320670(actor, 2);
     }
-      func_803206A8(arg0, 2);
-      func_8032072C(arg0, func_803206F4(arg0, 2));
+      func_803206A8(actor, 2);
+      func_8032072C(actor, func_803206F4(actor, 2));
       break;
 
- } if (sp47 != 0xFF) { temp_v0_2 = func_80305E10(0x3E8, 0, sp47); sp2C = arg0 + 0x74; if (func_803021B8(D_8033E63C + 0x8F4, arg0 + 0x74, sp47, temp_v0_2, 0x38) != 0) {
-      func_80302558(D_8033E63C + 0x8F4, sp2C, arg0 + 0xC);
-      func_803025AC(D_8033E63C + 0x8F4, sp2C, sp40);
+ } if (shadowAlpha != 0xFF) { shadowId = func_80305E10(0x3E8, 0, shadowAlpha); shadowPos = actor + 0x74; if (func_803021B8(sGameState + 0x8F4, actor + 0x74, shadowAlpha, shadowId, 0x38) != 0) {
+      func_80302558(sGameState + 0x8F4, shadowPos, actor + 0xC);
+      func_803025AC(sGameState + 0x8F4, shadowPos, shadowScale);
     }
   }
 }

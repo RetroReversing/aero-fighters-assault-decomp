@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021ACB0(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
-M2C_UNK func_802C49A0(void *, M2C_UNK, void *, s32); /* extern */
+M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
+M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
+M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
 M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 
@@ -25,8 +25,8 @@ void func_802DAEBC(u8 *arg0) {
     void *temp_a2;
     void *temp_v0;
 
-    func_8021ACB0(M2C_FIELD(arg0, s32 *, 4), 0x68);
-    func_8021B838(M2C_FIELD(arg0, s32 *, 4), 3);
+    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 4), 0x68);
+    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 3);
     temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
     M2C_FIELD(arg0, f32 *, 0x44) = 3.0f;
@@ -36,8 +36,8 @@ void func_802DAEBC(u8 *arg0) {
     func_802D515C(arg0 + 0x1A4, 0x3F800000, 0x41000000);
     temp_a2 = arg0 + 0x6A8;
     sp28 = temp_a2;
-    func_802C49A0(arg0 + 0x1070, 0x29, temp_a2, M2C_FIELD(arg0, s32 *, 0x14));
-    func_802C49A0(arg0 + 0x1204, 0x2C, temp_a2, M2C_FIELD(arg0, s32 *, 0x14));
+    initWeaponMount(arg0 + 0x1070, 0x29, temp_a2, M2C_FIELD(arg0, s32 *, 0x14));
+    initWeaponMount(arg0 + 0x1204, 0x2C, temp_a2, M2C_FIELD(arg0, s32 *, 0x14));
     M2C_FIELD(arg0, s32 *, 0x664) = 0;
     M2C_FIELD(arg0, f32 *, 0x70) = 300.0f;
     M2C_FIELD(arg0, f32 *, 0x74) = 90.0f;

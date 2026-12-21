@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_80231A24(s32 *);
+s32 debugPrintf(s32 *);
 s32 func_803021B8(s32, void *, s32, s32, s32);
 s32 func_803025AC(s32, void *, s32);
 s32 func_803025E4(s32, void *, f32);
@@ -14,7 +14,7 @@ void func_80291064(void *arg0)
   s32 sp34;
   void *sp28;
   sp34 = D_8032AA74;
-  func_80231A24(&D_803237B4);
+  debugPrintf(&D_803237B4);
   sp28 = ((unsigned char *) arg0) + 0x33C;
   func_803021B8((sp34 + 0x8F4), sp28, 0x35, func_80305E10(0x1388, 0), 0);
   func_803025AC((sp34 + 0x8F4), sp28, 0x3F333333);

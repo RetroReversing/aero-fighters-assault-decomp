@@ -1,10 +1,10 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-f32 func_80234AF0();
-s32 func_802C53E8(void *, f32, f32);
-s32 func_802E7EA0(void *);
-s32 func_802E7ED8(void *);
-f32 func_80317500(void *, s32);
+f32 randomFloat();
+s32 actorDispatchMode(void *, f32, f32);
+s32 actorPartAActive(void *);
+s32 actorPartBActive(void *);
+f32 actorDistanceToObject(void *, s32);
 f32 func_80318340(s32);
 f32 func_80318348(void *);
 f32 func_80318490(void *, s32);
@@ -14,42 +14,42 @@ extern f32 D_80343B80[];
 extern f32 D_80343B84[];
 extern f32 D_80343B88[];
 
-void func_802DD5EC(u8 *arg0, f32 arg1, f32 arg2) {
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 temp_v0_6;
-    void *temp_v0;
-    s32 sp38[10];
+/* Per-frame targeting for an actor in modes 5/6: refreshes its target position, fires lock-on weapons when aligned and in range, and triggers the sub-part response when close enough. */ void func_802DD5EC(u8 *actor, f32 now, f32 aimError) {
+    s32 mode;
+    s32 mode2;
+    s32 mode3;
+    s32 type1;
+    s32 type2;
+    void *posObj;
+    s32 targetPos[10];
     s32 __repair_unused_frame_0;
-    f32 sp30;
-    f32 sp2C;
-    f32 sp28;
+    f32 distA;
+    f32 distB;
+    f32 ratio;
 
-    temp_v0 = *(void **)(arg0 + 0x1A0);
-    (*(void (**)(void *, s32 *))((u8 *)temp_v0 + 0x64))(arg0 + *(s16 *)((u8 *)temp_v0 + 0x60), &sp38);
-    temp_v0_2 = *(s32 *)(arg0 + 0x29C);
-    if (((temp_v0_2 == 5) || (temp_v0_2 == 6)) && (*(f32 *)(arg0 + 0x50) == 0.0f)) {
-        sp30 = func_80317500(arg0, *(s32 *)(arg0 + 0xD8));
-        sp2C = func_80318490(arg0, *(s32 *)(arg0 + 0xD8));
-        if ((*(s32 *)(arg0 + 0x664) > 0) && (*(f32 *)(arg0 + 0x7C4) < arg1)) {
-            *(f32 *)(arg0 + 0x7C4) = arg1 + 2.0f;
-            if ((D_80343B78 < func_80234AF0()) && (arg2 < D_80343B7C) && (sp30 < (*(f32 *)(arg0 + 0x84) * D_80343B80[0])) && (sp2C < *(f32 *)(arg0 + 0x80)) && ((((temp_v0_3 = *(s32 *)(arg0 + 0x29C)) == 6) && (*(s32 *)(arg0 + 0x2C) >= 2)) || ((temp_v0_3 == 5) && (*(s32 *)(arg0 + 0x30) >= 2))) && (func_80234AF0() < *(f32 *)(arg0 + 0x38))) {
-                func_802C53E8(arg0 + 0x1398, arg1, arg2);
-                func_802E7EA0(arg0);
-                *(s32 *)(arg0 + 0x664) = *(s32 *)(arg0 + 0x664) - 1;
+    posObj = *(void **)(actor + 0x1A0);
+    (*(void (**)(void *, s32 *))((u8 *)posObj + 0x64))(actor + *(s16 *)((u8 *)posObj + 0x60), &targetPos);
+    mode = *(s32 *)(actor + 0x29C);
+    if (((mode == 5) || (mode == 6)) && (*(f32 *)(actor + 0x50) == 0.0f)) {
+        distA = actorDistanceToObject(actor, *(s32 *)(actor + 0xD8));
+        distB = func_80318490(actor, *(s32 *)(actor + 0xD8));
+        if ((*(s32 *)(actor + 0x664) > 0) && (*(f32 *)(actor + 0x7C4) < now)) {
+            *(f32 *)(actor + 0x7C4) = now + 2.0f;
+            if ((D_80343B78 < randomFloat()) && (aimError < D_80343B7C) && (distA < (*(f32 *)(actor + 0x84) * D_80343B80[0])) && (distB < *(f32 *)(actor + 0x80)) && ((((mode2 = *(s32 *)(actor + 0x29C)) == 6) && (*(s32 *)(actor + 0x2C) >= 2)) || ((mode2 == 5) && (*(s32 *)(actor + 0x30) >= 2))) && (randomFloat() < *(f32 *)(actor + 0x38))) {
+                actorDispatchMode(actor + 0x1398, now, aimError);
+                actorPartAActive(actor);
+                *(s32 *)(actor + 0x664) = *(s32 *)(actor + 0x664) - 1;
             }
         }
-        if ((sp30 < (*(f32 *)(arg0 + 0x7C) * D_80343B84[0])) && (sp2C < (*(f32 *)(arg0 + 0x78) * 1.5f)) && ((((temp_v0_4 = *(s32 *)(arg0 + 0x29C)) == 6) && (*(s32 *)(arg0 + 0x2C) > 0)) || ((temp_v0_4 == 5) && (*(s32 *)(arg0 + 0x30) > 0))) && ((func_80234AF0() < *(f32 *)(arg0 + 0x38)) || ((temp_v0_5 = *(s32 *)(arg0 + 0x18)) == 0xE) || (temp_v0_5 == 0xF) || (temp_v0_5 == 0x10))) {
-            func_802C53E8(arg0 + 0x1204, arg1, arg2);
+        if ((distA < (*(f32 *)(actor + 0x7C) * D_80343B84[0])) && (distB < (*(f32 *)(actor + 0x78) * 1.5f)) && ((((mode3 = *(s32 *)(actor + 0x29C)) == 6) && (*(s32 *)(actor + 0x2C) > 0)) || ((mode3 == 5) && (*(s32 *)(actor + 0x30) > 0))) && ((randomFloat() < *(f32 *)(actor + 0x38)) || ((type1 = *(s32 *)(actor + 0x18)) == 0xE) || (type1 == 0xF) || (type1 == 0x10))) {
+            actorDispatchMode(actor + 0x1204, now, aimError);
         }
-        if ((sp30 < (*(f32 *)(arg0 + 0x74) * D_80343B88[0])) && (sp2C < (*(f32 *)(arg0 + 0x70) * 1.5f)) && ((func_80234AF0() < *(f32 *)(arg0 + 0x38)) || ((temp_v0_6 = *(s32 *)(arg0 + 0x18)) == 0xE) || (temp_v0_6 == 0xF) || (temp_v0_6 == 0x10))) {
-            func_802C53E8(arg0 + 0x1070, arg1, arg2);
-            if (*(s32 *)(arg0 + 0xD8) != 0) {
-                sp28 = func_80318348(arg0);
-                if (func_80318340(*(s32 *)(arg0 + 0xD8)) < (sp28 * 0.25f)) {
-                    func_802E7ED8(arg0);
+        if ((distA < (*(f32 *)(actor + 0x74) * D_80343B88[0])) && (distB < (*(f32 *)(actor + 0x70) * 1.5f)) && ((randomFloat() < *(f32 *)(actor + 0x38)) || ((type2 = *(s32 *)(actor + 0x18)) == 0xE) || (type2 == 0xF) || (type2 == 0x10))) {
+            actorDispatchMode(actor + 0x1070, now, aimError);
+            if (*(s32 *)(actor + 0xD8) != 0) {
+                ratio = func_80318348(actor);
+                if (func_80318340(*(s32 *)(actor + 0xD8)) < (ratio * 0.25f)) {
+                    actorPartBActive(actor);
                 }
             }
         }

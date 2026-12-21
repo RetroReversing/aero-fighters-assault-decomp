@@ -3,7 +3,7 @@
 s32 func_80211DA4(s32, s32, s32, s32, f32, f32, f32, s32 *, s32 *);
 short func_802141C8(s32, s32, s32, s32, f32, f32, f32, s32 *, s32 *, s32 *);
 s32 func_802151B8(f32, f32, s32, s32, f32, f32, s32 *, s32 *, s32 *);
-s32 func_8021B838(s32, s32);
+s32 uvDobjSetFlags(s32, s32);
 s32 func_8021BA1C(s32, s32);
 s32 func_802A93AC(void *, s32, s32, s32, f32, s32, s32);
 s32 func_802A9928(void *, s32, s32, void *, s32, s32);
@@ -11,61 +11,61 @@ s32 func_802B09E0(void *, s32, s32, void *);
 s32 func_80308728(s32);
 f32 func_80318340(s32);
 s32 func_803183A0(s32);
-extern s8 D_80324964;
-extern u8 D_8032AA80;
+extern s8 sRetargetRequested;
+extern u8 sGameMode;
 
-s32 func_802AF29C(void *arg0, void *arg1, void *arg2, s32 arg3, f32 arg4, s32 arg5, u8 arg6)
+/* Locks the player onto the best target near srcPos, reusing the current lock when it is still valid, and sets the lock feedback for mode 1 and 4. */ s32 func_802AF29C(void *state, void *srcActor, void *srcPos, s32 weaponId, f32 range, s32 mode, u8 flags)
 {
-    s32 sp6C;
-    s32 sp68;
-    s32 sp64;
-    s32 sp60;
-    s32 sp5C;
-    s32 sp58;
+    s32 nextTarget;
+    s32 target;
+    s32 hitInfo0;
+    s32 hitInfo1;
+    s32 hitInfo2;
+    s32 curTarget;
     s32 spPad2[2];
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
+    s32 candCount;
+    s32 candTarget;
+    s32 unusedTmp;
 
-    sp68 = 0;
-    sp58 = func_80308728(*(s32 *)((u8 *)arg0 + 0x65FC));
-    if ((*(u8 *)((u8 *)arg0 + 0x3DED) != 0) || (*(u8 *)((u8 *)arg0 + 0x3DEE) != 0) ||
-        (*(u8 *)((u8 *)arg0 + 0x3DEF) != 0) || (*(u8 *)((u8 *)arg0 + 0x3DF0) != 0)) {
-        D_80324964 = 1;
+    target = 0;
+    curTarget = func_80308728(*(s32 *)((u8 *)state + 0x65FC));
+    if ((*(u8 *)((u8 *)state + 0x3DED) != 0) || (*(u8 *)((u8 *)state + 0x3DEE) != 0) ||
+        (*(u8 *)((u8 *)state + 0x3DEF) != 0) || (*(u8 *)((u8 *)state + 0x3DF0) != 0)) {
+        sRetargetRequested = 1;
     }
-    if ((sp58 != -1) &&
-        ((temp_v0_2 = func_802141C8(sp58, *(s32 *)((u8 *)arg1 + 0x30), *(s32 *)((u8 *)arg1 + 0x34), *(s32 *)((u8 *)arg1 + 0x38),
-                                    *(f32 *)((u8 *)arg2 + 0x30), *(f32 *)((u8 *)arg2 + 0x34), *(f32 *)((u8 *)arg2 + 0x38),
-                                    &sp64, &sp60, &sp5C)) > 0) &&
-        ((temp_v0_3 = func_802A9928(arg0, temp_v0_2, sp64, arg1, arg5, arg6), sp68 = temp_v0_3) != 0)) {
-        func_802B09E0(arg0, sp68, arg5, arg1);
-        return sp68;
+    if ((curTarget != -1) &&
+        ((candCount = func_802141C8(curTarget, *(s32 *)((u8 *)srcActor + 0x30), *(s32 *)((u8 *)srcActor + 0x34), *(s32 *)((u8 *)srcActor + 0x38),
+                                    *(f32 *)((u8 *)srcPos + 0x30), *(f32 *)((u8 *)srcPos + 0x34), *(f32 *)((u8 *)srcPos + 0x38),
+                                    &hitInfo0, &hitInfo1, &hitInfo2)) > 0) &&
+        ((candTarget = func_802A9928(state, candCount, hitInfo0, srcActor, mode, flags), target = candTarget) != 0)) {
+        func_802B09E0(state, target, mode, srcActor);
+        return target;
     } else {
-        if (arg5 == 1) {
-            if ((*(s32 *)((u8 *)arg0 + 0x6FBC) != 0) && (func_80318340(*(s32 *)((u8 *)arg0 + 0x6FBC)) > 2.0f)) {
-                func_8021BA1C(func_803183A0(*(s32 *)((u8 *)arg0 + 0x6FBC)), 1);
+        if (mode == 1) {
+            if ((*(s32 *)((u8 *)state + 0x6FBC) != 0) && (func_80318340(*(s32 *)((u8 *)state + 0x6FBC)) > 2.0f)) {
+                func_8021BA1C(func_803183A0(*(s32 *)((u8 *)state + 0x6FBC)), 1);
             }
         }
-        sp6C = func_802151B8(*(f32 *)((u8 *)arg1 + 0x30), *(f32 *)((u8 *)arg1 + 0x34), *(s32 *)((u8 *)arg1 + 0x38),
-                             *(s32 *)((u8 *)arg2 + 0x30), *(f32 *)((u8 *)arg2 + 0x34), *(f32 *)((u8 *)arg2 + 0x38),
-                             &sp64, &sp60, &sp5C);
-        if (arg5 == 1) {
-            if ((*(s32 *)((u8 *)arg0 + 0x6FBC) != 0) && (func_80318340(*(s32 *)((u8 *)arg0 + 0x6FBC)) > 2.0f)) {
-                func_8021B838(func_803183A0(*(s32 *)((u8 *)arg0 + 0x6FBC)), 3);
+        nextTarget = func_802151B8(*(f32 *)((u8 *)srcActor + 0x30), *(f32 *)((u8 *)srcActor + 0x34), *(s32 *)((u8 *)srcActor + 0x38),
+                             *(s32 *)((u8 *)srcPos + 0x30), *(f32 *)((u8 *)srcPos + 0x34), *(f32 *)((u8 *)srcPos + 0x38),
+                             &hitInfo0, &hitInfo1, &hitInfo2);
+        if (mode == 1) {
+            if ((*(s32 *)((u8 *)state + 0x6FBC) != 0) && (func_80318340(*(s32 *)((u8 *)state + 0x6FBC)) > 2.0f)) {
+                uvDobjSetFlags(func_803183A0(*(s32 *)((u8 *)state + 0x6FBC)), 3);
             }
         }
-        if ((sp6C > 0) && ((sp68 = func_802A93AC(arg0, sp6C, sp64, arg3, arg4, arg5, arg6)) != 0)) {
-            func_802B09E0(arg0, sp68, arg5, arg1);
+        if ((nextTarget > 0) && ((target = func_802A93AC(state, nextTarget, hitInfo0, weaponId, range, mode, flags)) != 0)) {
+            func_802B09E0(state, target, mode, srcActor);
         } else {
-            u8 D_8032AA80_value = D_8032AA80;
-            if ((sp68 == 0) && ((D_8032AA80_value == 7) || (*(s32 *)((u8 *)arg0 + 0x7168) == 5))) {
-                sp68 = func_80211DA4(sp58, *(s32 *)((u8 *)arg1 + 0x30), *(s32 *)((u8 *)arg1 + 0x34), *(s32 *)((u8 *)arg1 + 0x38),
-                                     *(f32 *)((u8 *)arg2 + 0x30), *(f32 *)((u8 *)arg2 + 0x34), *(f32 *)((u8 *)arg2 + 0x38),
-                                     &sp64, &sp60);
+            u8 gameMode = sGameMode;
+            if ((target == 0) && ((gameMode == 7) || (*(s32 *)((u8 *)state + 0x7168) == 5))) {
+                target = func_80211DA4(curTarget, *(s32 *)((u8 *)srcActor + 0x30), *(s32 *)((u8 *)srcActor + 0x34), *(s32 *)((u8 *)srcActor + 0x38),
+                                     *(f32 *)((u8 *)srcPos + 0x30), *(f32 *)((u8 *)srcPos + 0x34), *(f32 *)((u8 *)srcPos + 0x38),
+                                     &hitInfo0, &hitInfo1);
             }
-            func_802B09E0(arg0, sp68, arg5, arg1);
+            func_802B09E0(state, target, mode, srcActor);
         }
     }
-    return sp68;
+    return target;
 }
 

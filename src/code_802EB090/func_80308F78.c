@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021ACB0(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
-s32 func_8021BA90();                                /* extern */
+M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
+M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
+s32 uvDobjAllocId();                                /* extern */
 M2C_UNK func_8022A210(void *, f32, f32, f32);       /* extern */
-M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
 extern M2C_UNK D_8032AA34;
 extern M2C_UNK D_8032AA48;
@@ -32,12 +32,12 @@ void func_80308F78(void *arg0, f32 arg1, f32 arg2) {
 
     M2C_FIELD(((void *)((unsigned char *) arg0 + 4)), s32 *, -4) = (s32) D_8032AA74;
     math_mtx4Identity(((void *)((unsigned char *) arg0 + 4)));
-    ((__repair_record_arg0*)arg0)->field_64 = func_8021BA90();
+    ((__repair_record_arg0*)arg0)->field_64 = uvDobjAllocId();
     if (((__repair_record_arg0*)arg0)->field_64 == 0xFFFF) {
-        func_80231A24((&D_8032AA34), &D_8032AA48, &D_8032AA68, 0x43);
+        debugPrintf((&D_8032AA34), &D_8032AA48, &D_8032AA68, 0x43);
     }
-    func_8021ACB0(((__repair_record_arg0*)arg0)->field_64, 0xA0);
-    func_8021B838(((__repair_record_arg0*)arg0)->field_64, 2);
+    uvDobjSetModel(((__repair_record_arg0*)arg0)->field_64, 0xA0);
+    uvDobjSetFlags(((__repair_record_arg0*)arg0)->field_64, 2);
     ((__repair_record_arg0*)arg0)->field_44 = arg1;
     ((__repair_record_arg0*)arg0)->field_48 = arg2;
     ((__repair_record_arg0*)arg0)->field_4C = (f32) D_80346594;

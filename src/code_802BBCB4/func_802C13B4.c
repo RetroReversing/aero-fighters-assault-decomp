@@ -14,39 +14,39 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021F35C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_8021F4E4();                            /* extern */
-M2C_UNK func_8021FCD0();                            /* extern */
-M2C_UNK func_802230E4();                            /* extern */
-M2C_UNK func_80223108(M2C_UNK *);                   /* extern */
-M2C_UNK func_8022331C();                            /* extern */
-M2C_UNK func_8022337C();                            /* extern */
-M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
-M2C_UNK func_8022342C(M2C_UNK);                     /* extern */
+M2C_UNK geomVtxRecAppend(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK uvVtxSavePos();                            /* extern */
+M2C_UNK uvVtxEndPoly();                            /* extern */
+M2C_UNK gfxPopMatrix();                            /* extern */
+M2C_UNK gfxMatrixHandleCreate(M2C_UNK *);                   /* extern */
+M2C_UNK uvGfxStatePush();                            /* extern */
+M2C_UNK uvGfxStatePop();                            /* extern */
+M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
+M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
 M2C_UNK func_80223468(M2C_UNK);                     /* extern */
 M2C_UNK copy_matrix(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_8022A210(M2C_UNK *, M2C_UNK, s32, M2C_UNK); /* extern */
-M2C_UNK func_802D0154(M2C_UNK *, s32, M2C_UNK);     /* extern */
+M2C_UNK mtxRotateAxis(M2C_UNK *, s32, M2C_UNK);     /* extern */
 
 void func_802C13B4(u8 *arg0) {
     char sp30[0x40];
 
-    func_8022331C();
-    func_802233EC(0xE20000);
-    func_8022342C(0x100000);
+    uvGfxStatePush();
+    uvGfxStateSetFlags(0xE20000);
+    uvGfxStateClearFlags(0x100000);
     copy_matrix(sp30, arg0 + 0xC);
-    func_802D0154(sp30, M2C_FIELD(arg0, s32 *, 0x130), 0x7A);
-    func_802D0154(sp30, M2C_FIELD(arg0, s32 *, 0x134), 0x78);
+    mtxRotateAxis(sp30, M2C_FIELD(arg0, s32 *, 0x130), 0x7A);
+    mtxRotateAxis(sp30, M2C_FIELD(arg0, s32 *, 0x134), 0x78);
     func_8022A210(sp30, 0x3FC00000, M2C_FIELD(arg0, s32 *, 0x108), 0x3F800000);
-    func_80223108(sp30);
+    gfxMatrixHandleCreate(sp30);
     func_80223468(0x1CE);
-    func_8021F4E4();
-    func_8021F35C(-2, 1, 0, 0, 0xAA0, 0xFF, 0xFF, 0x7F, 0xFF);
-    func_8021F35C(-2, 0, 0, 0, 0, 0xFF, 0xFF, 0x7F, 0xFF);
-    func_8021F35C(2, 0, 0, 0x600, 0, 0xFF, 0x40, 0x40, 0xFF);
-    func_8021F35C(2, 1, 0, 0x600, 0xAA0, 0xFF, 0x40, 0x40, 0xFF);
-    func_8021FCD0();
-    func_802230E4();
-    func_8022337C();
+    uvVtxSavePos();
+    geomVtxRecAppend(-2, 1, 0, 0, 0xAA0, 0xFF, 0xFF, 0x7F, 0xFF);
+    geomVtxRecAppend(-2, 0, 0, 0, 0, 0xFF, 0xFF, 0x7F, 0xFF);
+    geomVtxRecAppend(2, 0, 0, 0x600, 0, 0xFF, 0x40, 0x40, 0xFF);
+    geomVtxRecAppend(2, 1, 0, 0x600, 0xAA0, 0xFF, 0x40, 0x40, 0xFF);
+    uvVtxEndPoly();
+    gfxPopMatrix();
+    uvGfxStatePop();
 }
 

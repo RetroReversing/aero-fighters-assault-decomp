@@ -9,7 +9,7 @@ s32 func_802AFF60(u8 *, s32);
 s32 func_802DAA3C(s32);
 s32 func_802F6BA4(u8 *, s32);
 s32 func_802F71A0(u8 *, s32);
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 s32 func_80299FE4(u8 *arg0, f32 arg1, s32 arg2)
 {
   s32 var_s0;
@@ -42,7 +42,7 @@ s32 func_80299FE4(u8 *arg0, f32 arg1, s32 arg2)
     func_802F71A0((*((u8 **) (arg0 + 0x14))) + 0x6D0, 1);
     func_802F6BA4((*((u8 **) (arg0 + 0x14))) + 0x6D0, (*((s32 *) ((*((u8 **) (arg0 + 0x14))) + 0x89C))) + ((*((s32 *) ((*((u8 **) (arg0 + 0x14))) + 0x8A0))) + (*((s32 *) ((*((u8 **) (arg0 + 0x14))) + 0x8A4)))));
     {
-      u8 t = D_8032AA80;
+      u8 t = sGameMode;
       func_8030CAA4((s32) t);
     }
     func_802AFF60(*((u8 **) (arg0 + 0x14)), 1);

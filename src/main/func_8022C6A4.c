@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void func_8022D560(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023D92C(s32);                         /* extern */
 s32 func_8023DAE0();                                /* extern */
 s32 func_8023DB20();                                /* extern */
@@ -40,7 +40,7 @@ void func_8022C6A4(void) {
     sp20 = *(&gRspTaskPtrs + gRspTaskSlotOffset);
     if ((gRspTaskBusy == 0) || (gRspTaskYieldFlag != 0)) {
         if (sp20 == 0) {
-            func_80231A24(&sDbgMsgRunNoGfxTask);
+            debugPrintf(&sDbgMsgRunNoGfxTask);
             return;
         }
         if ((gRspTaskStateChar != 0x67) && ((gRspTaskYieldFlag != 0) || (gRspTaskPendingFlag != 0x67))) {

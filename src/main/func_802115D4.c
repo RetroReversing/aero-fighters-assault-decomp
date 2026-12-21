@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022BA58(s32);                             /* extern */
+s32 allocPoolBlock(s32);                             /* extern */
 extern M2C_UNK *gChanState;
 extern s32 gHitIdArray;
 extern s32 gHitScoreArray;
@@ -24,7 +24,7 @@ extern u16 gHitQueryCapacity;
 
 void func_802115D4(void) {
     gChanState = &D_80280B68;
-    gHitIdArray = func_8022BA58(gHitQueryCapacity * 4);
-    gHitScoreArray = func_8022BA58(gHitQueryCapacity * 4);
-    gHitPosArray = func_8022BA58(gHitQueryCapacity * 0xC);
+    gHitIdArray = allocPoolBlock(gHitQueryCapacity * 4);
+    gHitScoreArray = allocPoolBlock(gHitQueryCapacity * 4);
+    gHitPosArray = allocPoolBlock(gHitQueryCapacity * 0xC);
 }

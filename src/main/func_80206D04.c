@@ -1,13 +1,13 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-void func_802230E4(void);
-void func_8022331C(void);
+void gfxPopMatrix(void);
+void uvGfxStatePush(void);
 s32 func_8021C5AC(u16 *, s32, u8);
 s32 func_8021C9C0(u16 *, s32, u8, s32, f32);
-s32 func_80223108(s32);
-s32 func_8022337C();
-s32 func_802233EC(s32);
-s32 func_8022342C(s32);
+s32 gfxMatrixHandleCreate(s32);
+s32 uvGfxStatePop();
+s32 uvGfxStateSetFlags(s32);
+s32 uvGfxStateClearFlags(s32);
 s32 func_8022D794(u16 *);
 s32 func_8022F490(u16 *, void *, u8, s32);
 s32 func_8022F7F4(u16 *, void *, u8, s32, f32, f32);
@@ -49,80 +49,79 @@ extern PendingEntry *gPendingEntryListB;
 extern u8 gPendingCellFlags[];
 
 struct __table_0_s32 { s32 a[1]; };
-void func_80206D04(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
-    f32 temp_fv0;
-    s32 sp48;
-    TempS0 *temp_s0;
-    s32 var_s2;
-    PendingEntry *var_s1;
+/* Draws the pending entries of list A (visited through gPendingSortOrder) or list B. An entry with no cell is drawn when its depth lies in [rangeLo, rangeHi); an entry with a cell is drawn according to rangeLo (-1 draws all, 0 and others select cells by flag). Each kind dispatches to its own draw helper. */
+void func_80206D04(s32 chanRecord, s32 useListA, f32 rangeLo, f32 rangeHi) {
+    TempS0 *slot;
+    s32 entryCount;
+    s32 i;
+    PendingEntry *entry;
 
-    if (arg1 != 0) {
-        sp48 = gPendingEntryCountA;
+    if (useListA != 0) {
+        entryCount = gPendingEntryCountA;
     } else {
-        sp48 = gPendingEntryCountB;
+        entryCount = gPendingEntryCountB;
     }
-    for (var_s2 = 0; var_s2 < sp48; var_s2++) {
-        if (arg1 != 0) {
-            var_s1 = &gPendingEntryListA[gPendingSortOrder[var_s2]];
+    for (i = 0; i < entryCount; i++) {
+        if (useListA != 0) {
+            entry = &gPendingEntryListA[gPendingSortOrder[i]];
         } else {
-            var_s1 = &gPendingEntryListB[var_s2];
+            entry = &gPendingEntryListB[i];
         }
-        if (var_s1->unk18 == 0xFFFF) {
-            if (!(var_s1->unk4 < arg2)) {
-                if (arg3 <= var_s1->unk4) {
+        if (entry->unk18 == 0xFFFF) {
+            if (!(entry->unk4 < rangeLo)) {
+                if (rangeHi <= entry->unk4) {
                 } else {
                     goto block_17;
                 }
             }
-        } else if ((arg2 == -1.0f) || ((arg2 != 0.0f || gPendingCellFlags[var_s1->unk18] != 1) && (arg2 == 0.0f || gPendingCellFlags[var_s1->unk18] != 0))) {
+        } else if ((rangeLo == -1.0f) || ((rangeLo != 0.0f || gPendingCellFlags[entry->unk18] != 1) && (rangeLo == 0.0f || gPendingCellFlags[entry->unk18] != 0))) {
 block_17:
-            switch (var_s1->unk0) {
+            switch (entry->unk0) {
             case 2: {
-                u16 *t = var_s1->unk14;
-                temp_s0 = (TempS0 *)((struct __table_0_s32 *)(*(s32 *)((s8 *)gChanState + 0x1C)))->a[*t];
-                func_8021C5AC(t, (s32)temp_s0, var_s1->unk1);
+                u16 *resIdx = entry->unk14;
+                slot = (TempS0 *)((struct __table_0_s32 *)(*(s32 *)((s8 *)gChanState + 0x1C)))->a[*resIdx];
+                func_8021C5AC(resIdx, (s32)slot, entry->unk1);
                 break;
             }
             case 3: {
-                u16 *t = var_s1->unk14;
-                temp_s0 = (TempS0 *)((struct __table_0_s32 *)(*(s32 *)((s8 *)gChanState + 0x1C)))->a[*t];
-                func_8021C9C0(t, (s32)temp_s0, var_s1->unk1, var_s1->unk8, var_s1->unkC);
+                u16 *resIdx = entry->unk14;
+                slot = (TempS0 *)((struct __table_0_s32 *)(*(s32 *)((s8 *)gChanState + 0x1C)))->a[*resIdx];
+                func_8021C9C0(resIdx, (s32)slot, entry->unk1, entry->unk8, entry->unkC);
                 break;
             }
             case 1: {
-                s32 (*temp_v0_2)(u16 *, s32);
-                func_8022331C();
-                func_802233EC(0xE20FFF);
-                func_8022342C(0x99140000);
-                temp_v0_2 = var_s1->unk1C;
-                if (temp_v0_2 != NULL) {
-                    temp_v0_2(var_s1->unk14, (arg0 - gChanRecords) / 728);
+                s32 (*hook)(u16 *, s32);
+                uvGfxStatePush();
+                uvGfxStateSetFlags(0xE20FFF);
+                uvGfxStateClearFlags(0x99140000);
+                hook = entry->unk1C;
+                if (hook != NULL) {
+                    hook(entry->unk14, (chanRecord - gChanRecords) / 728);
                 }
-                func_8022337C();
+                uvGfxStatePop();
                 break;
             }
             case 5:
-                func_8022331C();
-                func_802233EC(0x04E20FFF);
-                func_8022342C(0x99140000);
-                func_8022D794(var_s1->unk14);
-                func_8022337C();
+                uvGfxStatePush();
+                uvGfxStateSetFlags(0x04E20FFF);
+                uvGfxStateClearFlags(0x99140000);
+                func_8022D794(entry->unk14);
+                uvGfxStatePop();
                 break;
             case 4: {
-                u8 temp_a2;
-                temp_s0 = (TempS0 *)((s32 *)(*(s32 *)((s8 *)gChanState + 0x1C)))[*var_s1->unk14];
-                func_80223108(var_s1->unk20);
-                temp_a2 = var_s1->unk1;
-                if (temp_s0->unk8[temp_a2].unk5 != 0) {
-                    func_8022F7F4(var_s1->unk14, temp_s0, temp_a2, var_s1->unk8, var_s1->unkC, var_s1->unk10);
+                u8 slotIdx;
+                slot = (TempS0 *)((s32 *)(*(s32 *)((s8 *)gChanState + 0x1C)))[*entry->unk14];
+                gfxMatrixHandleCreate(entry->unk20);
+                slotIdx = entry->unk1;
+                if (slot->unk8[slotIdx].unk5 != 0) {
+                    func_8022F7F4(entry->unk14, slot, slotIdx, entry->unk8, entry->unkC, entry->unk10);
                 } else {
-                    func_8022F490(var_s1->unk14, temp_s0, temp_a2, var_s1->unk20);
+                    func_8022F490(entry->unk14, slot, slotIdx, entry->unk20);
                 }
-                func_802230E4();
+                gfxPopMatrix();
                 break;
             }
             }
         }
     }
 }
-

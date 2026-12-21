@@ -8,7 +8,7 @@ void func_80302900(s32);
 void func_80302908(void *, s32, f32, f32);
 void func_803029FC(s32);
 f64 func_80207130(s32);
-void func_80231A24();
+void debugPrintf();
 
 void func_802F89A4(s8 *arg0) {
     f32 diff;
@@ -23,11 +23,11 @@ void func_802F89A4(s8 *arg0) {
     diff = (f32)(func_80207130(0) - (f64)*(f32 *)(arg0 + 0x28));
     temp_fa0 = *(f32 *)(*(s8 **)(arg0 + 0x48) + 0x18);
     if (diff > temp_fa0) {
-        func_80231A24(&D_80328BA4, (f64)diff, (f64)temp_fa0);
+        debugPrintf(&D_80328BA4, (f64)diff, (f64)temp_fa0);
         *(s8 *)(arg0 + 0x24) = 0;
         return;
     }
-    func_80231A24(&D_80328BD8);
+    debugPrintf(&D_80328BD8);
     temp_s2 = temp_s0 + 0x8F4;
     func_80302900(temp_s2);
     for (var_s0 = 0; var_s0 < 12; var_s0++) {

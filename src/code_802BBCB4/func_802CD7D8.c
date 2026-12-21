@@ -6,7 +6,7 @@ s32 func_802CC190(void *);
 s32 func_802CC2F4(void *);
 s32 func_802CC430(void *);
 s32 func_802CC538(void *);
-s32 func_802CC65C(void *);
+s32 handleMenuAction(void *);
 s32 func_802CC8B8(void *);
 s32 func_802CCAD0(void *);
 s32 func_802CCB7C(void *);
@@ -20,7 +20,7 @@ s32 func_802CD7D8(u8 *arg0) {
     *(f32 *)arg0 = func_80222E50() + *(f32 *)arg0;
     switch (arg0[0x18]) {
     case 1:
-        var_v1 = func_802CC65C(arg0);
+        var_v1 = handleMenuAction(arg0);
         break;
     case 2:
         var_v1 = func_802CC8B8(arg0);

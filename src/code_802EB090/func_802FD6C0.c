@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802AA504(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK queueStageResource(s32, M2C_UNK, M2C_UNK);       /* extern */
 
 void func_802FD6C0(void *arg0) {
-    func_802AA504(M2C_FIELD(arg0, s32 *, 0x14), 0xDC, 0xE0);
-    func_802AA504(M2C_FIELD(arg0, s32 *, 0x14), 0xDD, 0xE1);
-    func_802AA504(M2C_FIELD(arg0, s32 *, 0x14), 0xD7, 0xE2);
-    func_802AA504(M2C_FIELD(arg0, s32 *, 0x14), 0xD8, 0xDB);
+    queueStageResource(M2C_FIELD(arg0, s32 *, 0x14), 0xDC, 0xE0);
+    queueStageResource(M2C_FIELD(arg0, s32 *, 0x14), 0xDD, 0xE1);
+    queueStageResource(M2C_FIELD(arg0, s32 *, 0x14), 0xD7, 0xE2);
+    queueStageResource(M2C_FIELD(arg0, s32 *, 0x14), 0xD8, 0xDB);
 }

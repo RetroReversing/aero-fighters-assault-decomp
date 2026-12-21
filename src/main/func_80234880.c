@@ -10,7 +10,7 @@ s32 func_80223928();
 s32 func_80223B30();
 s32 func_8022B460();
 s32 func_8022B948();
-s32 func_80231A24();
+s32 debugPrintf();
 extern char sStrTooManyUserFiles[];
 extern s32 gResStreamPtrTableK;
 extern u16 gUserFileMaxCount;
@@ -26,7 +26,7 @@ s32 func_80234880(s32 arg0, s32 arg1) {
     sp30 = *(s32 *)(gResStreamPtrTableK + ((u32)arg0 * 4));
     func_802235C8();
     if (arg0 >= (s32) gUserFileMaxCount) {
-        func_80231A24(sStrTooManyUserFiles);
+        debugPrintf(sStrTooManyUserFiles);
         return 0;
     }
     temp_v0 = func_80223840(sp30);

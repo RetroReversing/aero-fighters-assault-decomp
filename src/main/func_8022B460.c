@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-extern void func_80231A24(void *);
+extern void debugPrintf(void *);
 extern void func_80231A40(s32, s32, u32);
 extern s32 osPiReadIo(u32, u32 *);
 extern u8 sMediaCopyEvenSizeAssertMsg[];
@@ -31,7 +31,7 @@ void func_8022B460(u8 *dst_in, s32 src_in, u32 len) {
     }
     if (len != 0) {
         if (((u32) src | (u32) dst | len) & 1) {
-            func_80231A24(sMediaCopyEvenSizeAssertMsg);
+            debugPrintf(sMediaCopyEvenSizeAssertMsg);
             *(u16 *) 1 = 0;
             return;
         }

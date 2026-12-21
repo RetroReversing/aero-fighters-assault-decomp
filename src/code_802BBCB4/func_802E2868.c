@@ -23,10 +23,10 @@ f32 func_802D25D8(void *); /* matched callee */
 f32 func_802D25E0(void *); /* matched callee */
 f32 func_80318194(void *); /* matched callee */
 s32 func_80318350(void *); /* matched callee */
-f32 func_80234AF0();                                /* extern */
-f32 func_802CF450(f32, f32);                        /* extern */
+f32 randomFloat();                                /* extern */
+f32 angleDelta(f32, f32);                        /* extern */
 f32 func_803173C4(void *, void *);                  /* extern */
-f32 func_80317500(void *, void *);         /* extern */
+f32 actorDistanceToObject(void *, void *);         /* extern */
 f32 func_80317E40(void *, void *);                  /* extern */
 f32 func_8031801C(void *, void *);                  /* extern */
 f32 func_80318490(void *, void *);                  /* extern */
@@ -78,93 +78,93 @@ typedef struct {
     f32 m938;
 } Rec_func_802E2868_arg0;
 
-void func_802E2868(void *arg0, f32 arg1, f32 arg2) {
-    f32 sp44;
-    f32 sp40;
-    f32 sp3C;
-    f32 sp24;
-    f32 sp34;
+/* Steers an enemy toward its target each frame, sets its speed from distance, and when lined up close enough switches it to attack state 7. */ void func_802E2868(void *enemy, f32 now, f32 dt) {
+    f32 targetDist;
+    f32 targetAngle;
+    f32 pitchInput;
+    f32 speedCap;
+    f32 turnStep;
     f32 __repair_sp24_1;
-    f32 temp_fv1;
-    f32 temp_fa1;
-    f32 var_fv1;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv0_4;
-    f32 temp_fv1_2;
-    f32 var_fa0;
-    s32 temp_v0;
+    f32 stepNorm;
+    f32 negPitch;
+    f32 lockRatio;
+    f32 speedNorm;
+    f32 unusedF0;
+    f32 angleDiff;
+    f32 yawRate;
+    f32 absYawRate;
+    s32 aiMode;
 
-    temp_v0 = (((Rec_func_802E2868_arg0 *) arg0)->m14);
-    if (temp_v0 == 2) {
-        (((Rec_func_802E2868_arg0 *) arg0)->m38) = (f32) ((D_8032AA78 * 0.5f) + ((f32) (((Rec_func_802E2868_arg0 *) arg0)->m2C) * 0.25f));
-    } else if (temp_v0 == 1) {
-        (((Rec_func_802E2868_arg0 *) arg0)->m38) = (f32) ((D_8032AA7C * 0.5f) + ((f32) (((Rec_func_802E2868_arg0 *) arg0)->m2C) * 0.25f));
+    aiMode = (((Rec_func_802E2868_arg0 *) enemy)->m14);
+    if (aiMode == 2) {
+        (((Rec_func_802E2868_arg0 *) enemy)->m38) = (f32) ((D_8032AA78 * 0.5f) + ((f32) (((Rec_func_802E2868_arg0 *) enemy)->m2C) * 0.25f));
+    } else if (aiMode == 1) {
+        (((Rec_func_802E2868_arg0 *) enemy)->m38) = (f32) ((D_8032AA7C * 0.5f) + ((f32) (((Rec_func_802E2868_arg0 *) enemy)->m2C) * 0.25f));
     }
-    (((Rec_func_802E2868_arg0 *) arg0)->m3C) = (f32) (((((Rec_func_802E2868_arg0 *) arg0)->m38) * D_80343D98) + D_80343D9C);
-    sp44 = func_80318490(arg0, (((Rec_func_802E2868_arg0 *) arg0)->mD8));
-    sp40 = func_80317E40(arg0, (((Rec_func_802E2868_arg0 *) arg0)->mD8));
-    (((Rec_func_802E2868_arg0 *) arg0)->m118) = sp44;
-    (((Rec_func_802E2868_arg0 *) arg0)->m10C) = func_802CF450((((Rec_func_802E2868_arg0 *) arg0)->mB0), sp40);
-    (((Rec_func_802E2868_arg0 *) arg0)->m40) = 1;
-    temp_fa1 = -func_8031801C(arg0, (((Rec_func_802E2868_arg0 *) arg0)->mD8));
-    sp3C = temp_fa1;
-    (((Rec_func_802E2868_arg0 *) arg0)->m114) = func_802CF450((((Rec_func_802E2868_arg0 *) arg0)->mB4), temp_fa1);
-    (((Rec_func_802E2868_arg0 *) arg0)->mA0) = sp3C;
-    if (sp3C > 1.0f) {
-        (((Rec_func_802E2868_arg0 *) arg0)->mA0) = 1.0f;
-    } else if ((((Rec_func_802E2868_arg0 *) arg0)->mA0) < -1.0f) {
-        (((Rec_func_802E2868_arg0 *) arg0)->mA0) = -1.0f;
+    (((Rec_func_802E2868_arg0 *) enemy)->m3C) = (f32) (((((Rec_func_802E2868_arg0 *) enemy)->m38) * D_80343D98) + D_80343D9C);
+    targetDist = func_80318490(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
+    targetAngle = func_80317E40(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
+    (((Rec_func_802E2868_arg0 *) enemy)->m118) = targetDist;
+    (((Rec_func_802E2868_arg0 *) enemy)->m10C) = angleDelta((((Rec_func_802E2868_arg0 *) enemy)->mB0), targetAngle);
+    (((Rec_func_802E2868_arg0 *) enemy)->m40) = 1;
+    negPitch = -func_8031801C(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
+    pitchInput = negPitch;
+    (((Rec_func_802E2868_arg0 *) enemy)->m114) = angleDelta((((Rec_func_802E2868_arg0 *) enemy)->mB4), negPitch);
+    (((Rec_func_802E2868_arg0 *) enemy)->mA0) = pitchInput;
+    if (pitchInput > 1.0f) {
+        (((Rec_func_802E2868_arg0 *) enemy)->mA0) = 1.0f;
+    } else if ((((Rec_func_802E2868_arg0 *) enemy)->mA0) < -1.0f) {
+        (((Rec_func_802E2868_arg0 *) enemy)->mA0) = -1.0f;
     }
-    sp34 = (func_802CF450((((Rec_func_802E2868_arg0 *) arg0)->m110), sp40) * arg2) + ((((Rec_func_802E2868_arg0 *) arg0)->m10C) * 5.0f);
-    temp_fv0_2 = func_802D25D8((((Rec_func_802E2868_arg0 *) arg0)->mC));
-    (((Rec_func_802E2868_arg0 *) arg0)->m110) = sp40;
-    temp_fv1 = -sp34 / temp_fv0_2;
-    (((Rec_func_802E2868_arg0 *) arg0)->m9C) = temp_fv1;
-    if (temp_fv1 > 1.0f) {
-        (((Rec_func_802E2868_arg0 *) arg0)->m9C) = 1.0f;
-    } else if ((((Rec_func_802E2868_arg0 *) arg0)->m9C) < -1.0f) {
-        (((Rec_func_802E2868_arg0 *) arg0)->m9C) = -1.0f;
+    turnStep = (angleDelta((((Rec_func_802E2868_arg0 *) enemy)->m110), targetAngle) * dt) + ((((Rec_func_802E2868_arg0 *) enemy)->m10C) * 5.0f);
+    speedNorm = func_802D25D8((((Rec_func_802E2868_arg0 *) enemy)->mC));
+    (((Rec_func_802E2868_arg0 *) enemy)->m110) = targetAngle;
+    stepNorm = -turnStep / speedNorm;
+    (((Rec_func_802E2868_arg0 *) enemy)->m9C) = stepNorm;
+    if (stepNorm > 1.0f) {
+        (((Rec_func_802E2868_arg0 *) enemy)->m9C) = 1.0f;
+    } else if ((((Rec_func_802E2868_arg0 *) enemy)->m9C) < -1.0f) {
+        (((Rec_func_802E2868_arg0 *) enemy)->m9C) = -1.0f;
     }
-    if (func_80317500(arg0, (((Rec_func_802E2868_arg0 *) arg0)->mD8)) < D_80343DA0) {
-        if (sp44 < 400.0f) {
-            (((Rec_func_802E2868_arg0 *) arg0)->m98) = (f32) ((((Rec_func_802E2868_arg0 *) arg0)->m88) + ((1.0f - (((Rec_func_802E2868_arg0 *) arg0)->m38)) * 100.0f));
-        } else if (sp44 < 500.0f) {
-            (((Rec_func_802E2868_arg0 *) arg0)->m98) = (f32) (func_80318194((((Rec_func_802E2868_arg0 *) arg0)->mD8)) + ((1.0f - (((Rec_func_802E2868_arg0 *) arg0)->m38)) * 100.0f));
+    if (actorDistanceToObject(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8)) < D_80343DA0) {
+        if (targetDist < 400.0f) {
+            (((Rec_func_802E2868_arg0 *) enemy)->m98) = (f32) ((((Rec_func_802E2868_arg0 *) enemy)->m88) + ((1.0f - (((Rec_func_802E2868_arg0 *) enemy)->m38)) * 100.0f));
+        } else if (targetDist < 500.0f) {
+            (((Rec_func_802E2868_arg0 *) enemy)->m98) = (f32) (func_80318194((((Rec_func_802E2868_arg0 *) enemy)->mD8)) + ((1.0f - (((Rec_func_802E2868_arg0 *) enemy)->m38)) * 100.0f));
         } else {
-            (((Rec_func_802E2868_arg0 *) arg0)->m98) = (f32) (func_80318194((((Rec_func_802E2868_arg0 *) arg0)->mD8)) + (D_80343DA4 * sp44) + ((1.0f - (((Rec_func_802E2868_arg0 *) arg0)->m38)) * 100.0f));
+            (((Rec_func_802E2868_arg0 *) enemy)->m98) = (f32) (func_80318194((((Rec_func_802E2868_arg0 *) enemy)->mD8)) + (D_80343DA4 * targetDist) + ((1.0f - (((Rec_func_802E2868_arg0 *) enemy)->m38)) * 100.0f));
         }
-    } else if (sp44 < 300.0f) {
-        (((Rec_func_802E2868_arg0 *) arg0)->m98) = (f32) ((((Rec_func_802E2868_arg0 *) arg0)->m88) + ((1.0f - (((Rec_func_802E2868_arg0 *) arg0)->m38)) * 100.0f));
+    } else if (targetDist < 300.0f) {
+        (((Rec_func_802E2868_arg0 *) enemy)->m98) = (f32) ((((Rec_func_802E2868_arg0 *) enemy)->m88) + ((1.0f - (((Rec_func_802E2868_arg0 *) enemy)->m38)) * 100.0f));
     } else {
-        (((Rec_func_802E2868_arg0 *) arg0)->m98) = func_802D2554((((Rec_func_802E2868_arg0 *) arg0)->mC));
+        (((Rec_func_802E2868_arg0 *) enemy)->m98) = func_802D2554((((Rec_func_802E2868_arg0 *) enemy)->mC));
     }
-    sp24 = (((Rec_func_802E2868_arg0 *) arg0)->m8C);
-    if (sp24 < (((Rec_func_802E2868_arg0 *) arg0)->m98)) {
-        (((Rec_func_802E2868_arg0 *) arg0)->m98) = sp24;
+    speedCap = (((Rec_func_802E2868_arg0 *) enemy)->m8C);
+    if (speedCap < (((Rec_func_802E2868_arg0 *) enemy)->m98)) {
+        (((Rec_func_802E2868_arg0 *) enemy)->m98) = speedCap;
     }
-    if ((((Rec_func_802E2868_arg0 *) arg0)->m938) < arg1) {
-        (((Rec_func_802E2868_arg0 *) arg0)->m938) = (f32) (arg1 + 3.0f);
-        var_fv1 = ((((Rec_func_802E2868_arg0 *) arg0)->m8C) / (func_802D25E0(func_80318350((((Rec_func_802E2868_arg0 *) arg0)->mD8))) * D_80343DA8)) - 1.0f;
-        if (var_fv1 < 0.0f) {
-            var_fv1 = 0.0f;
+    if ((((Rec_func_802E2868_arg0 *) enemy)->m938) < now) {
+        (((Rec_func_802E2868_arg0 *) enemy)->m938) = (f32) (now + 3.0f);
+        lockRatio = ((((Rec_func_802E2868_arg0 *) enemy)->m8C) / (func_802D25E0(func_80318350((((Rec_func_802E2868_arg0 *) enemy)->mD8))) * D_80343DA8)) - 1.0f;
+        if (lockRatio < 0.0f) {
+            lockRatio = 0.0f;
         }
-        __repair_sp24_1 = var_fv1;
-        if (func_80234AF0() < (var_fv1 * (((Rec_func_802E2868_arg0 *) arg0)->m38))) {
-            temp_fv0_4 = func_803173C4(arg0, (((Rec_func_802E2868_arg0 *) arg0)->mD8));
-            temp_fv1_2 = (((Rec_func_802E2868_arg0 *) arg0)->m10C);
-            if (temp_fv1_2 > 0.0f) {
-                var_fa0 = temp_fv1_2;
+        __repair_sp24_1 = lockRatio;
+        if (randomFloat() < (lockRatio * (((Rec_func_802E2868_arg0 *) enemy)->m38))) {
+            angleDiff = func_803173C4(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
+            yawRate = (((Rec_func_802E2868_arg0 *) enemy)->m10C);
+            if (yawRate > 0.0f) {
+                absYawRate = yawRate;
             } else {
-                var_fa0 = -temp_fv1_2;
+                absYawRate = -yawRate;
             }
-            if ((D_80343DAC < var_fa0) && (temp_fv0_4 < D_80343DB0) && (sp44 < 600.0f)) {
-                (((Rec_func_802E2868_arg0 *) arg0)->m29C) = 7;
-                (((Rec_func_802E2868_arg0 *) arg0)->m934) = 1;
-                (((Rec_func_802E2868_arg0 *) arg0)->m9C) = 0.0f;
-                (((Rec_func_802E2868_arg0 *) arg0)->m40) = 0;
-                (((Rec_func_802E2868_arg0 *) arg0)->m98) = (f32) (((Rec_func_802E2868_arg0 *) arg0)->m8C);
-                (((Rec_func_802E2868_arg0 *) arg0)->m5CC) = 1000.0f;
+            if ((D_80343DAC < absYawRate) && (angleDiff < D_80343DB0) && (targetDist < 600.0f)) {
+                (((Rec_func_802E2868_arg0 *) enemy)->m29C) = 7;
+                (((Rec_func_802E2868_arg0 *) enemy)->m934) = 1;
+                (((Rec_func_802E2868_arg0 *) enemy)->m9C) = 0.0f;
+                (((Rec_func_802E2868_arg0 *) enemy)->m40) = 0;
+                (((Rec_func_802E2868_arg0 *) enemy)->m98) = (f32) (((Rec_func_802E2868_arg0 *) enemy)->m8C);
+                (((Rec_func_802E2868_arg0 *) enemy)->m5CC) = 1000.0f;
             }
         }
     }

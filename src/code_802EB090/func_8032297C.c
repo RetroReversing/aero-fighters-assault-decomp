@@ -3,7 +3,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 typedef s32 M2C_UNK;
 typedef s32 M2C_UNK32;
-M2C_UNK func_80288974(void *);
+M2C_UNK initBazeelBoss(void *);
 M2C_UNK func_802AA418(s32, M2C_UNK, void *);
 M2C_UNK func_802AAD80(s32);
 void *func_802AED6C(s32, M2C_UNK);
@@ -48,7 +48,7 @@ s32 func_8032297C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     temp = arg0 + 0x70;
     temp_a2 = temp;
     sp20 = temp_a2;
-    func_80288974(temp_a2);
+    initBazeelBoss(temp_a2);
     func_802AA418(M2C_FIELD(arg0, s32 *, 0x14), 0, temp_a2);
     if (M2C_FIELD(arg0, u8 *, 0x28) == 0) {
         M2C_UNK sp24[12];

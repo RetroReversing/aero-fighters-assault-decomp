@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_802C5364(void *, s32, s32, M2C_UNK *, f32); /* extern */
-M2C_UNK func_802C53E8(void *, s32, s32);            /* extern */
+M2C_UNK actorDispatchMode(void *, s32, s32);            /* extern */
 f32 func_80318194(void *);                          /* extern */
 
 void func_802A01E0(u8 *arg0, s32 arg1, s32 arg2) {
@@ -33,10 +33,10 @@ int *__repair_home1 = &arg1;
     temp_fv0 = func_80318194(arg0);
     sp2C = (arg0 + 0x484);
     func_802C5364((arg0 + 0x484), (*__repair_home1), arg2, sp38, temp_fv0);
-    func_802C53E8(sp2C, (*__repair_home1), arg2);
+    actorDispatchMode(sp2C, (*__repair_home1), arg2);
     temp_fv0 = func_80318194(arg0);
     sp2C = (arg0 + 0x2F0);
     func_802C5364((arg0 + 0x2F0), (*__repair_home1), arg2, sp38, temp_fv0);
-    func_802C53E8(sp2C, (*__repair_home1), arg2);
+    actorDispatchMode(sp2C, (*__repair_home1), arg2);
 }
 

@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, s32, s32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK D_80325330;
 
 void func_802A4C00(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
-    func_80231A24(&D_80325330, arg0, arg1, arg2, (s32) (((f32) arg1 / (f32) arg2) * 100.0f), 0x25, (s32) arg3);
+    debugPrintf(&D_80325330, arg0, arg1, arg2, (s32) (((f32) arg1 / (f32) arg2) * 100.0f), 0x25, (s32) arg3);
 }

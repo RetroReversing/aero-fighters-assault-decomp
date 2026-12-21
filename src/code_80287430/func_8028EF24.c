@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-void func_8022331C(void);
-void func_8022337C(void);
+void uvGfxStatePush(void);
+void uvGfxStatePop(void);
 void func_8028EEAC(void *, s32, s32, s32);
 void func_8028EEC0(void *, s32, s32, s32);
 
@@ -25,7 +25,7 @@ void func_8028EF24(UnkObj *arg0) {
     s32 j;
     s32 x;
 
-    func_8022331C();
+    uvGfxStatePush();
     for (i = 0; i < 6; i++) {
         if (arg0->rows[i].unk37 != 0) {
             x = arg0->rows[i].unk0;
@@ -42,6 +42,6 @@ void func_8028EF24(UnkObj *arg0) {
             }
         }
     }
-    func_8022337C();
+    uvGfxStatePop();
 }
 

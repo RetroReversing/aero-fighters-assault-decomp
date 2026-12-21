@@ -5,7 +5,7 @@ s32 func_802AAF98(s32, s32 *, s32, f32, f32, f32, f32, f32, s32, s32, s32, s32);
 s32 func_802AD4E8(s32, void *, s32 *, s32 *, s32 *, s32, f32, f32, f32, f32); /* extern */
 s32 func_802C47CC(void *, s32, s32 *, s32 *, f32); /* extern */
 s32 func_802C5150(void *, s32 *);           /* extern */
-s32 func_802D0154(s32 *, s32, s32);     /* extern */
+s32 mtxRotateAxis(s32 *, s32, s32);     /* extern */
 s32 func_802D0C40(s32, s32);                    /* extern */
 
 void func_802C3ECC(void *arg0, f32 arg1) {
@@ -28,8 +28,8 @@ void func_802C3ECC(void *arg0, f32 arg1) {
         sp68[13] = y;
         sp68[14] = z;
         func_802C47CC(arg0, sp64, &sp60, &sp5C, 600.0f);
-        func_802D0154((s32 *)sp68, sp60, 0x7A);
-        func_802D0154((s32 *)sp68, sp5C, 0x78);
+        mtxRotateAxis((s32 *)sp68, sp60, 0x7A);
+        mtxRotateAxis((s32 *)sp68, sp5C, 0x78);
         func_802D0C40(func_802AAF98((*(s32 *)((char *)(arg0) + 0)), (s32 *)sp68, 0x5B, 0.0f, 600.0f, 2.0f, 400.0f, 4.0f, (*(s32 *)((char *)(arg0) + 0x8C)), 0x13, 0, 0), sp64);
         (*(f32 *)((char *)(arg0) + 0xF4)) = arg1;
         (*(s32 *)((char *)(arg0) + 0x18C)) = (s32) ((*(s32 *)((char *)(arg0) + 0x18C)) - 1);

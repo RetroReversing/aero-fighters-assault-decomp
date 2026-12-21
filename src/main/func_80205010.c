@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 u32 func_80237720();                                /* extern */
 extern s32 gStatusMsgBlockFlag;
 extern M2C_UNK sStrAudioAiOutOfSamples;
 
 void func_80205010(s32 arg0) {
     if (((func_80237720() >> 2) == 0) && (gStatusMsgBlockFlag == 0)) {
-        func_80231A24(&sStrAudioAiOutOfSamples);
+        debugPrintf(&sStrAudioAiOutOfSamples);
         gStatusMsgBlockFlag = 0;
     }
 }

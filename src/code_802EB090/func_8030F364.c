@@ -11,7 +11,7 @@ typedef struct {
     s16 idx;
 } Unk;
 
-void func_80231A24();
+void debugPrintf();
 s32 func_803021B8(s32, void *, s32, s32, s32);
 s32 func_80305E10(s32, s32);
 extern s8 D_8032AA90;
@@ -22,9 +22,9 @@ void func_8030F364(Unk *arg0, s16 arg1) {
     if (arg1 != arg0->arr[++arg0->idx]) {
         arg0->idx = 0;
     }
-    func_80231A24(&D_8032ABB4, arg0->idx);
+    debugPrintf(&D_8032ABB4, arg0->idx);
     if (arg0->idx == 0xA) {
-        func_80231A24(&D_8032ABCC);
+        debugPrintf(&D_8032ABCC);
         if (arg0->f1C2D == 0) {
             arg0->f1C2D = 1;
             func_803021B8(arg0->f14 + 0x8F4, arg0->f1C20, 0x31, func_80305E10(0x384, 0), 0x38);

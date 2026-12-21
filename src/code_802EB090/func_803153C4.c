@@ -7,7 +7,7 @@ extern u8 D_8032B630[];
 extern u8 D_8032B674[];
 extern u8 *D_8032B734;
 
-void func_80231A24(void *a0);
+void debugPrintf(void *a0);
 void func_802D6DC4(void *a0, s32 a1, f32 a2, void *a3);
 void func_802D6EA0(void *a0);
 void func_80302900(void *a0);
@@ -21,7 +21,7 @@ void func_803153C4(u8 *arg0) {
         arg0[0xDBA] = arg0[0xDBA] + 1;
         idx = arg0[0xDBA];
         if (idx == 0xB) {
-            func_80231A24(D_8032B674);
+            debugPrintf(D_8032B674);
             if (arg0[0xDF1] == 0) {
                 arg0[0xDF1] = 1;
                 func_80302900(D_8032B734 + 0x8F4);

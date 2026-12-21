@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_80231A24();
+s32 debugPrintf();
 extern char sDobjStateInvalidIdMsg[];
 extern s32 gEntityTable;
 extern u16 *gActiveEntityIds;
@@ -12,7 +12,7 @@ void func_8021B838(s32 arg0, s32 arg1)
   s32 j;
   if (((s32) gEntityCount) < arg0)
   {
-    func_80231A24(sDobjStateInvalidIdMsg, arg0);
+    debugPrintf(sDobjStateInvalidIdMsg, arg0);
     return;
   }
   if (arg1 & 4)

@@ -25,53 +25,53 @@ f32 func_80318340(void *);
 f32 func_80318348(void *);
 void math_mtx4Identity(float *);
 s32 func_802AF76C(s8 *);
-s32 func_802D0154(s8 *, s32, s32);
+s32 mtxRotateAxis(s8 *, s32, s32);
 s32 func_802F71A0(s8 *, s32);
 
-s32 func_80294BC0(Outer *arg0, f32 arg1, s32 arg2) {
-    Outer *arg0_copy;
-    f32 arg1_copy;
-    f32 sp2C;
-    f32 sp28;
-    f32 sp24;
+/* Updates a twin mount each frame: starts whichever side is not yet active, or once the timer is in range, picks the animation for the side with the smaller ratio. */ s32 func_80294BC0(Outer *mount, f32 time, s32 arg2) {
+    Outer *mountCopy;
+    f32 timeCopy;
+    f32 ratioA;
+    f32 ratioB;
+    f32 denom;
 
-    arg0_copy = arg0;
-    arg1_copy = arg1;
-    if (func_80317D90(arg0_copy->unk74) == 0) {
-        func_802F71A0((s8 *)arg0_copy->unk14 + 0x6D0, 0);
-        math_mtx4Identity(arg0_copy->unk14->mtx2);
-        func_802D0154((s8 *)arg0_copy->unk14->mtx2, 0x4096CBE8, 0x7A);
-        arg0_copy->unk14->mtx2[12] = -1000.0f;
-        arg0_copy->unk14->mtx2[13] = 0.0f;
-        arg0_copy->unk14->mtx2[14] = 400.0f;
-        func_802AFFA4((s8 *)arg0_copy->unk14, 6, (s32)arg0_copy->unk14->mtx2);
+    mountCopy = mount;
+    timeCopy = time;
+    if (func_80317D90(mountCopy->unk74) == 0) {
+        func_802F71A0((s8 *)mountCopy->unk14 + 0x6D0, 0);
+        math_mtx4Identity(mountCopy->unk14->mtx2);
+        mtxRotateAxis((s8 *)mountCopy->unk14->mtx2, 0x4096CBE8, 0x7A);
+        mountCopy->unk14->mtx2[12] = -1000.0f;
+        mountCopy->unk14->mtx2[13] = 0.0f;
+        mountCopy->unk14->mtx2[14] = 400.0f;
+        func_802AFFA4((s8 *)mountCopy->unk14, 6, (s32)mountCopy->unk14->mtx2);
         func_80205AA0(1, 0);
-        func_802AF76C((s8 *)arg0_copy->unk14);
-    } else if (func_80317D90(arg0_copy->unk78) == 0) {
-        func_802F71A0((s8 *)arg0_copy->unk14 + 0x6D0, 0);
-        math_mtx4Identity(arg0_copy->unk14->mtx1);
-        func_802D0154((s8 *)arg0_copy->unk14->mtx1, 0x4096CBE8, 0x7A);
-        arg0_copy->unk14->mtx1[12] = -1000.0f;
-        arg0_copy->unk14->mtx1[13] = 0.0f;
-        arg0_copy->unk14->mtx1[14] = 400.0f;
-        func_802AFFA4((s8 *)arg0_copy->unk14, 7, (s32)arg0_copy->unk14->mtx1);
+        func_802AF76C((s8 *)mountCopy->unk14);
+    } else if (func_80317D90(mountCopy->unk78) == 0) {
+        func_802F71A0((s8 *)mountCopy->unk14 + 0x6D0, 0);
+        math_mtx4Identity(mountCopy->unk14->mtx1);
+        mtxRotateAxis((s8 *)mountCopy->unk14->mtx1, 0x4096CBE8, 0x7A);
+        mountCopy->unk14->mtx1[12] = -1000.0f;
+        mountCopy->unk14->mtx1[13] = 0.0f;
+        mountCopy->unk14->mtx1[14] = 400.0f;
+        func_802AFFA4((s8 *)mountCopy->unk14, 7, (s32)mountCopy->unk14->mtx1);
         func_80205AA0(1, 0);
-        func_802AF76C((s8 *)arg0_copy->unk14);
+        func_802AF76C((s8 *)mountCopy->unk14);
     } else {
-        Inner *p = arg0_copy->unk14;
-        if (((p->unk32AC - 1.0f) <= arg1_copy) && (arg0_copy->unk14->unk32AC < 1000.0f)) {
-            sp24 = func_80318348(arg0_copy->unk74);
-            sp2C = func_80318340(arg0_copy->unk74) / sp24;
-            sp24 = func_80318348(arg0_copy->unk78);
-            sp28 = func_80318340(arg0_copy->unk78) / sp24;
-            func_802F71A0((s8 *)arg0_copy->unk14 + 0x6D0, 0);
-            if (sp28 < sp2C) {
-                func_802AFFA4((s8 *)arg0_copy->unk14, 7, (s32)arg0_copy->unk14->mtx1);
+        Inner *inner = mountCopy->unk14;
+        if (((inner->unk32AC - 1.0f) <= timeCopy) && (mountCopy->unk14->unk32AC < 1000.0f)) {
+            denom = func_80318348(mountCopy->unk74);
+            ratioA = func_80318340(mountCopy->unk74) / denom;
+            denom = func_80318348(mountCopy->unk78);
+            ratioB = func_80318340(mountCopy->unk78) / denom;
+            func_802F71A0((s8 *)mountCopy->unk14 + 0x6D0, 0);
+            if (ratioB < ratioA) {
+                func_802AFFA4((s8 *)mountCopy->unk14, 7, (s32)mountCopy->unk14->mtx1);
                 func_80205AA0(1, 0);
-            } else if (sp2C < sp28) {
-                func_802AFFA4((s8 *)arg0_copy->unk14, 6, (s32)arg0_copy->unk14->mtx2);
+            } else if (ratioA < ratioB) {
+                func_802AFFA4((s8 *)mountCopy->unk14, 6, (s32)mountCopy->unk14->mtx2);
             } else {
-                func_802AFFA4((s8 *)arg0_copy->unk14, 8, (s32)arg0_copy->unk14->mtx1);
+                func_802AFFA4((s8 *)mountCopy->unk14, 8, (s32)mountCopy->unk14->mtx1);
             }
         }
     }

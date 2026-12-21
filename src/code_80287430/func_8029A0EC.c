@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 void copy_matrix(void *, void *); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 f32 func_802CF808(f32 *, void *);               /* extern */
-M2C_UNK func_802D0154(void *, f32, M2C_UNK);        /* extern */
+M2C_UNK mtxRotateAxis(void *, f32, M2C_UNK);        /* extern */
 
 extern f32 D_80340220;
 extern f32 D_80340224;
@@ -31,10 +31,10 @@ void func_8029A0EC(void *arg0, void *arg1, f32 arg2) {
     f32 sp30[16];
     f32 sq;
     copy_matrix(sp30, arg1);
-    func_8022A0D0(arg1, 0.0f, arg2, 8.0f);
+    mtxTranslateBy(arg1, 0.0f, arg2, 8.0f);
     sq = M2C_FIELD(arg0, f32 *, 0x20) * M2C_FIELD(arg0, f32 *, 0x20);
-    func_802D0154(arg1, sq * D_80340220, 0x7A);
-    func_8022A0D0(arg1, 0.0f, sq * D_80340224, sq * D_80340228);
-    func_802D0154(arg1, func_802CF808(sp30, arg1) + D_8034022C, 0x78);
+    mtxRotateAxis(arg1, sq * D_80340220, 0x7A);
+    mtxTranslateBy(arg1, 0.0f, sq * D_80340224, sq * D_80340228);
+    mtxRotateAxis(arg1, func_802CF808(sp30, arg1) + D_8034022C, 0x78);
 }
 

@@ -1,9 +1,9 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 u8 func_8028E184(void *arg0);
-s32 func_8028F07C();
+s32 drawCoordPanel();
 s32 func_8028FA98();
-void func_80290414(void *arg0, f32 arg1);
+void updateHudAlarm(void *arg0, f32 arg1);
 s32 func_802F8470();
 void func_802F87E8(s32 arg0);
 s32 func_802F87F0();
@@ -20,8 +20,8 @@ void func_802F9470(void *arg0)
   if (func_8028FA98(p + 0x78) != 0) func_802F8BB8(arg0);
   if (*((u8 *) arg0 + 0x34) != 0) {
     f0 = *(f32 *)(p + 0x32A8);
-    func_80290414(p + 0x78, f0);
-    if (func_8028E184(p + 0x78) != 0) func_8028F07C(p + 0x78);
+    updateHudAlarm(p + 0x78, f0);
+    if (func_8028E184(p + 0x78) != 0) drawCoordPanel(p + 0x78);
   }
 }
 

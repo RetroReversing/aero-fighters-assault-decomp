@@ -8,7 +8,7 @@ typedef struct {
 } ChannelRecord;
 
 s32 func_80223F08(s32);
-void func_80231A24(char *, ...);
+void debugPrintf(char *, ...);
 extern char sIOUpdateControllerErrorMsg[];
 extern char sUnknownControllerMsg[];
 extern ChannelRecord gChannelRecords[6];
@@ -18,7 +18,7 @@ s32 func_80223E48(void) {
     s32 i;
 
     if (gControllerConnectedMask == 0) {
-        func_80231A24(sIOUpdateControllerErrorMsg);
+        debugPrintf(sIOUpdateControllerErrorMsg);
         return 1;
     }
     for (i = 0; i < 6; i++) {
@@ -32,7 +32,7 @@ s32 func_80223E48(void) {
                 }
                 break;
             default:
-                func_80231A24(sUnknownControllerMsg, i);
+                debugPrintf(sUnknownControllerMsg, i);
                 return 0;
         }
     }

@@ -27,7 +27,7 @@ void func_80308C0C();
 void func_803164D8();
 void func_8031A63C();
 void func_803204C0();
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 #define CLEAR_LIST(CNT, FLG, SLOT, FN) \
     if ((s32)*(u8 *)(arg0 + (CNT)) > 0) { \
@@ -130,10 +130,10 @@ void func_802B0AC4(u8 *arg0)
     *(s32 *)(arg0 + 0x6F00) = 0;
     *(s32 *)(arg0 + 0x6FBC) = 0;
     func_802BCAA8(arg0 + 0x4B88);
-    if ((s32)D_8032AA80 < 0x10) {
+    if ((s32)sGameMode < 0x10) {
         func_802E54E4(arg0 + 0x365C);
     }
-    if (D_8032AA80 == 0xC) {
+    if (sGameMode == 0xC) {
         flag = 1;
     } else {
         flag = 0;

@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 void copy_matrix(void *, void *);
-void func_8022A0D0(void *, f32, f32, f32);
+void mtxTranslateBy(void *, f32, f32, f32);
 f32 func_80234B48(f32);
 f32 func_8023499C();
 s32 func_802DA328(void *);
@@ -23,7 +23,7 @@ void func_802D9D18(u8 *arg0) {
 
     sp20 = arg0 + 0x2C;
     copy_matrix(sp38, sp20);
-    func_8022A0D0(sp38, 0.0f, -1.5f, 0.0f);
+    mtxTranslateBy(sp38, 0.0f, -1.5f, 0.0f);
     sp33 = (*(f32 *)(arg0 + 0x64) - func_802DA3D0(arg0, sp68, sp6C)) >= 70.0f;
     temp_v0 = func_802DA46C(arg0, sp68, sp6C);
     if (sp33 && (*(u8 *)(arg0 + 0x24) == 4)) {
@@ -37,7 +37,7 @@ void func_802D9D18(u8 *arg0) {
         *(f32 *)(arg0 + 0x18) = (func_8023499C() - 0.5f) * two * D_803439D4;
         return;
     }
-    func_8022A0D0(sp20, 0.0f, *(f32 *)(arg0 + 0x8C) * -func_80234B48(*(f32 *)(arg0 + 0xC)), 0.0f);
+    mtxTranslateBy(sp20, 0.0f, *(f32 *)(arg0 + 0x8C) * -func_80234B48(*(f32 *)(arg0 + 0xC)), 0.0f);
     *(f32 *)(arg0 + 0x64) = func_802DA3D0(arg0, *(s32 *)(arg0 + 0x5C), *(s32 *)(arg0 + 0x60));
     if ((f64)func_8023499C() < D_803439D8) {
         func_802DA328(arg0);

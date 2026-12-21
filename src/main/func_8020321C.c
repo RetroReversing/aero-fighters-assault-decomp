@@ -37,13 +37,13 @@ extern Emitter *gEmitterPool;
 extern ALBank *gSfxAlBank;
 extern s16 *gSfxSndHandles;
 
-void func_8020321C(u8 arg0) {
-    ALInstrument *inst;
-    void *snd;
+/* Starts an emitter's sound: reallocates its voice on the sound player for the emitter's sound index and plays it, or stops the voice if it is still busy. */ void func_8020321C(u8 emitterIdx) {
+    ALInstrument *instrument;
+    void *sound;
 
-    func_802011D0(&sFmtUvStartVoiceObjectVoice, arg0, gEmitterPool[arg0].voiceIdx);
-    gEmitterPool[arg0].state = 1;
-    func_80234E90(gSfxPlayer, gSfxSndHandles[gEmitterPool[arg0].voiceIdx]);
+    func_802011D0(&sFmtUvStartVoiceObjectVoice, emitterIdx, gEmitterPool[emitterIdx].voiceIdx);
+    gEmitterPool[emitterIdx].state = 1;
+    func_80234E90(gSfxPlayer, gSfxSndHandles[gEmitterPool[emitterIdx].voiceIdx]);
     if (*(s32 *)(gSfxPlayer + 0x3C) == -1) {
         fault_assert("sndp -> target != -1", "_aobj.c", 0x42C);
     }
@@ -51,22 +51,22 @@ void func_8020321C(u8 arg0) {
         alSndpStop(gSfxPlayer);
         return;
     }
-    alSndpDeallocate(gSfxPlayer, gSfxSndHandles[gEmitterPool[arg0].voiceIdx]);
-    inst = gSfxAlBank->instArray[gEmitterPool[arg0].soundIdx];
-    snd = inst->soundArray[0];
-    if (snd == 0) {
+    alSndpDeallocate(gSfxPlayer, gSfxSndHandles[gEmitterPool[emitterIdx].voiceIdx]);
+    instrument = gSfxAlBank->instArray[gEmitterPool[emitterIdx].soundIdx];
+    sound = instrument->soundArray[0];
+    if (sound == 0) {
         fault_assert("snd", "_aobj.c", 0x43A);
     }
-    gSfxSndHandles[gEmitterPool[arg0].voiceIdx] = alSndpAllocate(gSfxPlayer, snd);
-    func_80234E90(gSfxPlayer, gSfxSndHandles[gEmitterPool[arg0].voiceIdx]);
+    gSfxSndHandles[gEmitterPool[emitterIdx].voiceIdx] = alSndpAllocate(gSfxPlayer, sound);
+    func_80234E90(gSfxPlayer, gSfxSndHandles[gEmitterPool[emitterIdx].voiceIdx]);
     if (*(s32 *)(gSfxPlayer + 0x3C) == -1) {
         fault_assert("sndp -> target != -1", "_aobj.c", 0x43E);
     }
-    if (gSfxSndHandles[gEmitterPool[arg0].voiceIdx] >= 0) {
-        func_80203464(arg0);
+    if (gSfxSndHandles[gEmitterPool[emitterIdx].voiceIdx] >= 0) {
+        func_80203464(emitterIdx);
         alSndpPlay(gSfxPlayer);
-        gEmitterPool[arg0].state = 2;
-        gEmitterPool[arg0].unkA8 = 0;
+        gEmitterPool[emitterIdx].state = 2;
+        gEmitterPool[emitterIdx].unkA8 = 0;
     }
 }
 

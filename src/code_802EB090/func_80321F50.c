@@ -7,7 +7,7 @@ void func_80318E84(void *, s32);
 void func_80318E94(void *, s32);
 void func_80318F88(void *, f32);
 s32 func_802AB22C(s32, void *);
-s32 func_802BD30C(void *);
+s32 initHvrTank(void *);
 s32 func_80318C1C(void *, f32);
 
 void func_80321F50(u8 *arg0) {
@@ -21,7 +21,7 @@ void func_80321F50(u8 *arg0) {
     u8 *var_s1;
 
     temp_s0 = arg0 + 0xC0C;
-    func_802BD30C(temp_s0);
+    initHvrTank(temp_s0);
     func_802BD5EC(temp_s0, 0, 35.0f, -3460.0f, 170.0f);
     func_802BD5EC(temp_s0, 1, -43.0f, -2800.0f, 170.0f);
     func_802BD5EC(temp_s0, 2, -10.0f, -1560.0f, 170.0f);
@@ -39,7 +39,7 @@ void func_80321F50(u8 *arg0) {
     func_802BD5EC(temp_s0, 0xE, 124.0f, 3200.0f, 170.0f);
     func_80318C1C(temp_s0, 0.0f);
     temp_s0_2 = arg0 + 0x142C;
-    func_802BD30C(temp_s0_2);
+    initHvrTank(temp_s0_2);
     func_802BD5EC(temp_s0_2, 0, -100.0f, 80.0f, 170.0f);
     func_802BD5EC(temp_s0_2, 1, 60.0f, -670.0f, 170.0f);
     func_802BD5EC(temp_s0_2, 2, 240.0f, -1780.0f, 170.0f);
@@ -57,7 +57,7 @@ void func_80321F50(u8 *arg0) {
     func_802BD5EC(temp_s0_2, 0xE, -20.0f, -1365.0f, 170.0f);
     func_80318C1C(temp_s0_2, 180.0f);
     temp_s0_3 = arg0 + 0x1C4C;
-    func_802BD30C(temp_s0_3);
+    initHvrTank(temp_s0_3);
     func_802BD5EC(temp_s0_3, 0, 60.0f, -670.0f, 170.0f);
     func_802BD5EC(temp_s0_3, 1, 240.0f, -1780.0f, 170.0f);
     func_802BD5EC(temp_s0_3, 2, 150.0f, -3200.0f, 170.0f);
@@ -75,7 +75,7 @@ void func_80321F50(u8 *arg0) {
     func_802BD5EC(temp_s0_3, 0xE, 100.0f, 2000.0f, 170.0f);
     func_80318C1C(temp_s0_3, 180.0f);
     temp_s0_4 = arg0 + 0x246C;
-    func_802BD30C(temp_s0_4);
+    initHvrTank(temp_s0_4);
     func_802BD5EC(temp_s0_4, 0, -43.0f, -2800.0f, 170.0f);
     func_802BD5EC(temp_s0_4, 1, -10.0f, -1560.0f, 170.0f);
     func_802BD5EC(temp_s0_4, 2, -140.0f, -900.0f, 170.0f);

@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021F35C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_8021F4E4();                            /* extern */
-M2C_UNK func_8021FCD0();                            /* extern */
-M2C_UNK func_802230E4();                            /* extern */
-M2C_UNK func_80223108(M2C_UNK *);                   /* extern */
-M2C_UNK func_8022331C();                            /* extern */
-M2C_UNK func_8022337C();                            /* extern */
-M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
-M2C_UNK func_8022342C(M2C_UNK);                     /* extern */
+M2C_UNK geomVtxRecAppend(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK uvVtxSavePos();                            /* extern */
+M2C_UNK uvVtxEndPoly();                            /* extern */
+M2C_UNK gfxPopMatrix();                            /* extern */
+M2C_UNK gfxMatrixHandleCreate(M2C_UNK *);                   /* extern */
+M2C_UNK uvGfxStatePush();                            /* extern */
+M2C_UNK uvGfxStatePop();                            /* extern */
+M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
+M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
 M2C_UNK func_80223468(M2C_UNK);                     /* extern */
 M2C_UNK copy_matrix(M2C_UNK *, void *);           /* extern */
 M2C_UNK func_8022A210(M2C_UNK *, s32, s32, M2C_UNK); /* extern */
@@ -35,21 +35,21 @@ void func_802E8E24(u8 *arg0) {
     char sp38[0x40];
 
     if (M2C_FIELD(arg0, s16 *, 0x80) == 1) {
-        func_8022331C();
-        func_802233EC(0xE20FFF);
-        func_8022342C(0x100000);
+        uvGfxStatePush();
+        uvGfxStateSetFlags(0xE20FFF);
+        uvGfxStateClearFlags(0x100000);
         copy_matrix(sp38, arg0 + 0x88);
         func_8022A210(sp38, M2C_FIELD(arg0, s32 *, 0x110), M2C_FIELD(arg0, s32 *, 0x108), 0x3F800000);
-        func_80223108(sp38);
+        gfxMatrixHandleCreate(sp38);
         func_80223468(0x1CE);
-        func_8021F4E4();
-        func_8021F35C(-2, 1, 0, 0, 0xAA0, M2C_FIELD(arg0, s32 *, 0x114), M2C_FIELD(arg0, s32 *, 0x118), M2C_FIELD(arg0, s32 *, 0x11C), 0xFF);
-        func_8021F35C(-2, 0, 0, 0, 0, M2C_FIELD(arg0, s32 *, 0x120), M2C_FIELD(arg0, s32 *, 0x124), M2C_FIELD(arg0, s32 *, 0x128), 0xFF);
-        func_8021F35C(2, 0, 0, 0x600, 0, M2C_FIELD(arg0, s32 *, 0x120), M2C_FIELD(arg0, s32 *, 0x124), M2C_FIELD(arg0, s32 *, 0x128), 0xFF);
-        func_8021F35C(2, 1, 0, 0x600, 0xAA0, M2C_FIELD(arg0, s32 *, 0x114), M2C_FIELD(arg0, s32 *, 0x118), M2C_FIELD(arg0, s32 *, 0x11C), 0xFF);
-        func_8021FCD0();
-        func_802230E4();
-        func_8022337C();
+        uvVtxSavePos();
+        geomVtxRecAppend(-2, 1, 0, 0, 0xAA0, M2C_FIELD(arg0, s32 *, 0x114), M2C_FIELD(arg0, s32 *, 0x118), M2C_FIELD(arg0, s32 *, 0x11C), 0xFF);
+        geomVtxRecAppend(-2, 0, 0, 0, 0, M2C_FIELD(arg0, s32 *, 0x120), M2C_FIELD(arg0, s32 *, 0x124), M2C_FIELD(arg0, s32 *, 0x128), 0xFF);
+        geomVtxRecAppend(2, 0, 0, 0x600, 0, M2C_FIELD(arg0, s32 *, 0x120), M2C_FIELD(arg0, s32 *, 0x124), M2C_FIELD(arg0, s32 *, 0x128), 0xFF);
+        geomVtxRecAppend(2, 1, 0, 0x600, 0xAA0, M2C_FIELD(arg0, s32 *, 0x114), M2C_FIELD(arg0, s32 *, 0x118), M2C_FIELD(arg0, s32 *, 0x11C), 0xFF);
+        uvVtxEndPoly();
+        gfxPopMatrix();
+        uvGfxStatePop();
     }
 }
 

@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021ACB0(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
-s32 func_8021BA90();                                /* extern */
-M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
+M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
+s32 uvDobjAllocId();                                /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_802D2774(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802D2890(void *, M2C_UNK);             /* extern */
 void func_802D4F90(void *, M2C_UNK, M2C_UNK, M2C_UNK, f32); /* extern */
@@ -40,14 +40,14 @@ void func_802FFDC0(u8 *arg0) {
     void *temp_v0_4;
     void *temp_v0_5;
 
-    temp_v0 = func_8021BA90();
+    temp_v0 = uvDobjAllocId();
     temp_v0 = temp_v0;
     M2C_FIELD(arg0, s32 *, 4) = temp_v0;
     if (temp_v0 == 0xFFFF) {
-        func_80231A24(&D_80329318, &D_8032932C, &D_8032934C, 0x47);
+        debugPrintf(&D_80329318, &D_8032932C, &D_8032934C, 0x47);
     }
-    func_8021ACB0(M2C_FIELD(arg0, s32 *, 4), 0xD9);
-    do { func_8021B838(M2C_FIELD(arg0, s32 *, 4), 3); } while (0);
+    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 4), 0xD9);
+    do { uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 3); } while (0);
     temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x27C);
     temp_s1 = arg0 + 0x1A4;
     M2C_FIELD(arg0, M2C_UNK **, 0xC) = temp_s1;

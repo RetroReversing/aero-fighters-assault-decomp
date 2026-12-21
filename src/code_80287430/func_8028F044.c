@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022331C();                            /* extern */
-M2C_UNK func_8022337C();                            /* extern */
-M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
+M2C_UNK uvGfxStatePush();                            /* extern */
+M2C_UNK uvGfxStatePop();                            /* extern */
+M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 
 void func_8028F044(s32 arg0) {
-    func_8022331C();
-    func_802233EC(0x200000);
-    func_802233EC(0x800000);
-    func_8022337C();
+    uvGfxStatePush();
+    uvGfxStateSetFlags(0x200000);
+    uvGfxStateSetFlags(0x800000);
+    uvGfxStatePop();
 }
 

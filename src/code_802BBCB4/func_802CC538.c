@@ -7,7 +7,7 @@ s32 func_802B183C();
 s32 func_802CA0CC();
 s32 func_802CB998();
 u8 func_802CD1F4();
-extern s8 D_8032AA80;
+extern s8 sGameMode;
 extern u8 D_8032AA84;
 
 u8 func_802CC538(void *arg0) {
@@ -29,7 +29,7 @@ u8 func_802CC538(void *arg0) {
             (*(u8 *)((char *)(arg0) + 0x85)) = 1U;
             break;
         }
-        D_8032AA80 = 0xC;
+        sGameMode = 0xC;
         D_8032AA84 = (*(u8 *)((char *)(arg0) + 0x85));
         sp27 = 0;
     } else if (func_80223FC4(0, 0x4000) != 0) {

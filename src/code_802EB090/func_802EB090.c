@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80233CE8();                                /* extern */
+s32 uvSprtGetId();                                /* extern */
 M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK func_802F62C8(void *, M2C_UNK);             /* extern */
 extern void *D_8032AA74;
@@ -24,19 +24,19 @@ void func_802EB090(void *arg0) {
     s32 temp_v0;
 
     sp34 = D_8032AA74;
-    temp_v0 = func_80233CE8();
+    temp_v0 = uvSprtGetId();
     M2C_FIELD(arg0, s32 *, 0xC) = temp_v0;
     func_802344F4(temp_v0, 9, 0, 2, 0x14, 0xE1, 0);
-    M2C_FIELD(arg0, s32 *, 0x38) = func_80233CE8();
-    M2C_FIELD(arg0, s32 *, 0x3C) = func_80233CE8();
-    M2C_FIELD(arg0, s32 *, 0x40) = func_80233CE8();
-    M2C_FIELD(arg0, s32 *, 0x44) = func_80233CE8();
-    M2C_FIELD(arg0, s32 *, 0x48) = func_80233CE8();
-    M2C_FIELD(arg0, s32 *, 0x10) = func_80233CE8();
-    M2C_FIELD(arg0, s32 *, 0x14) = func_80233CE8();
-    M2C_FIELD(arg0, s32 *, 0x18) = func_80233CE8();
-    M2C_FIELD(arg0, s32 *, 0x1C) = func_80233CE8();
-    M2C_FIELD(arg0, s32 *, 0x20) = func_80233CE8();
+    M2C_FIELD(arg0, s32 *, 0x38) = uvSprtGetId();
+    M2C_FIELD(arg0, s32 *, 0x3C) = uvSprtGetId();
+    M2C_FIELD(arg0, s32 *, 0x40) = uvSprtGetId();
+    M2C_FIELD(arg0, s32 *, 0x44) = uvSprtGetId();
+    M2C_FIELD(arg0, s32 *, 0x48) = uvSprtGetId();
+    M2C_FIELD(arg0, s32 *, 0x10) = uvSprtGetId();
+    M2C_FIELD(arg0, s32 *, 0x14) = uvSprtGetId();
+    M2C_FIELD(arg0, s32 *, 0x18) = uvSprtGetId();
+    M2C_FIELD(arg0, s32 *, 0x1C) = uvSprtGetId();
+    M2C_FIELD(arg0, s32 *, 0x20) = uvSprtGetId();
     func_802F62C8(arg0, 4);
     if (M2C_FIELD(sp34, u8 *, 0x3624) != 1) {
         M2C_FIELD(arg0, s8 *, 4) = 0xA;

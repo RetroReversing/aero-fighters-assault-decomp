@@ -3,7 +3,7 @@
 s32 func_80200B20(s32, s32, f32);
 s32 func_8021B4B0(s32, s32, s32);
 s32 copy_matrix(s32 *, s32);
-s32 func_8022A0D0(s32 *, f32, f32, f32);
+s32 mtxTranslateBy(s32 *, f32, f32, f32);
 f32 func_8023499C();
 s32 func_802AAA80(s32, s32 *);
 f32 func_802AED10(s32);
@@ -50,7 +50,7 @@ void func_803052CC(void *arg0, s32 arg1, s32 arg2, s32 arg3)
       copy_matrix(sp3C, arg1);
       sp38 = ((func_8023499C() - 0.5f) * 2) * 75.0f;
       sp34 = func_8023499C() * 50.0f;
-      func_8022A0D0(sp3C, sp38, sp34, func_8023499C() * 15.0f);
+      mtxTranslateBy(sp3C, sp38, sp34, func_8023499C() * 15.0f);
       func_802AAA80(D_8032B734, sp3C);
       *((f32 *) (((char *) arg0) + 0xC58)) = 0.0f;
     }

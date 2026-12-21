@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *, s32, s32, s32);              /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, s32, s32, s32);              /* extern */
 extern M2C_UNK sFaultAssertFmt;
 
 void func_80231C9C(s32 arg0, s32 arg1, s32 arg2) {
-    func_80231A24(&sFaultAssertFmt, arg1, arg2, arg0);
+    debugPrintf(&sFaultAssertFmt, arg1, arg2, arg0);
 }
 

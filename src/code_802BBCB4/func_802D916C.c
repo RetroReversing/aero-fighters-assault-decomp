@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
-M2C_UNK func_802D0154(void *, f32, M2C_UNK);        /* extern */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
+M2C_UNK mtxRotateAxis(void *, f32, M2C_UNK);        /* extern */
 extern f32 D_803435C8;
 extern f32 D_803435CC;
 extern f32 D_803435D0;
@@ -30,8 +30,8 @@ void func_802D916C(void *arg0, void *arg1, f32 arg2) {
 
     temp_fv0 = M2C_FIELD(arg0, f32 *, 0x20);
     sp1C = temp_fv0 * temp_fv0;
-    func_8022A0D0(arg1, 0.0f, arg2, 8.0f);
-    func_802D0154(arg1, sp1C * D_803435C8, 0x7A);
-    func_8022A0D0(arg1, 0.0f, sp1C * D_803435CC, sp1C * D_803435D0);
+    mtxTranslateBy(arg1, 0.0f, arg2, 8.0f);
+    mtxRotateAxis(arg1, sp1C * D_803435C8, 0x7A);
+    mtxTranslateBy(arg1, 0.0f, sp1C * D_803435CC, sp1C * D_803435D0);
 }
 

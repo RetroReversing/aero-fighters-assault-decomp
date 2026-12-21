@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802CF148(s32, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32, s32, s32); /* extern */
+M2C_UNK mtxGetPosAndAngles(s32, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32, s32, s32); /* extern */
 M2C_UNK func_802D28A4();                            /* extern */
 
 void func_802D63EC(s32 arg0, s32 arg1) {
     M2C_UNK sp2C;
 
     func_802D28A4();
-    func_802CF148(arg1, &sp2C, &sp2C, &sp2C, arg0 + 0x20, arg0 + 0x24, arg0 + 0x28);
+    mtxGetPosAndAngles(arg1, &sp2C, &sp2C, &sp2C, arg0 + 0x20, arg0 + 0x24, arg0 + 0x28);
 }

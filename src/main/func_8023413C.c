@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *, s32);              /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_80233EA0(void *);                      /* extern */
 M2C_UNK func_8023A700(s32 *);                       /* extern */
 M2C_UNK func_8023CBF0(s32 *, s32, void *);          /* extern */
@@ -28,7 +28,7 @@ void func_8023413C(s32 arg0) {
     void *sp1C;
 
     if (arg0 >= (s32) gSprtCount) {
-        func_80231A24(&sUvSprtDrawInvalidIdMsg, arg0);
+        debugPrintf(&sUvSprtDrawInvalidIdMsg, arg0);
         return;
     }
     temp_a2 = (arg0 * 0x64) + gSpritePool;

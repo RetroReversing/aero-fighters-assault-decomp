@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void *func_8022BE54(s32);                           /* extern */
-M2C_UNK func_80231A24();              /* extern */
+M2C_UNK debugPrintf();              /* extern */
 extern M2C_UNK D_80328C88;
 extern M2C_UNK D_80328CB0;
 
@@ -31,12 +31,12 @@ void *func_802F9538(s32 arg0, s32 arg1) {
     temp_v0 = func_8022BE54(0x64);
     sp1C = temp_v0;
     if (temp_v0 == NULL) {
-        func_80231A24(&D_80328C88);
+        debugPrintf(&D_80328C88);
     }
     temp_v0_2 = func_8022BE54(arg1 * 0x24);
     M2C_FIELD(sp1C, M2C_UNK **, 0x54) = temp_v0_2;
     if (temp_v0_2 == NULL) {
-        func_80231A24(&D_80328CB0, arg1);
+        debugPrintf(&D_80328CB0, arg1);
     }
     return sp1C;
 }

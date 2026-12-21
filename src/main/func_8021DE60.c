@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 s32 func_8022B460(void *, void *, s32);
-void func_80231A24(s32 *, s32);
+void debugPrintf(s32 *, s32);
 extern void *gChanState;
 extern s32 sSeqModelNotInDatasetMsg;
 extern s32 gRecordPool24;
@@ -18,7 +18,7 @@ void func_8021DE60(s32 arg0, s32 arg1)
   temp_a1 = ((void **) (*((s32 *) (((u8 *) gChanState) + 0x34))))[arg1];
   if (temp_a1 == NULL)
   {
-    func_80231A24(&sSeqModelNotInDatasetMsg, arg1);
+    debugPrintf(&sSeqModelNotInDatasetMsg, arg1);
     return;
   }
   *temp_v0 = 1;

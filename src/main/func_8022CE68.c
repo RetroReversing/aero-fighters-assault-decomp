@@ -19,7 +19,7 @@ M2C_UNK func_8022C584();                            /* extern */
 M2C_UNK func_8022C620();                            /* extern */
 M2C_UNK func_8022C6A4();                            /* extern */
 M2C_UNK func_8022D560(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 s32 osSpTaskYielded(s32);                           /* extern */
 extern M2C_UNK sUvScHandleRspStateErrorMsg;
 extern s32 gRspTaskPending;
@@ -34,7 +34,7 @@ extern s32 gRspTaskBusy;
 
 void func_8022CE68(void) {
     if (gRspTaskStateChar == 0) {
-        func_80231A24(&sUvScHandleRspStateErrorMsg);
+        debugPrintf(&sUvScHandleRspStateErrorMsg);
         return;
     }
     gRspTaskTimeoutFrames = 0;

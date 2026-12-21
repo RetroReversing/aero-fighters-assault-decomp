@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8028A52C(s8 *, s32, s32, s32, f32, f32); /* extern */
+M2C_UNK initDebrisParticle(s8 *, s32, s32, s32, f32, f32); /* extern */
 s8 *func_802A2B00(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326118;
 
@@ -27,7 +27,7 @@ s8 *func_802AA5EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
     var_a0 = temp_v0;
     if (temp_v0 != NULL) {
         sp24 = temp_v0;
-        func_8028A52C(var_a0, arg1, arg2, arg3, arg4, arg5);
+        initDebrisParticle(var_a0, arg1, arg2, arg3, arg4, arg5);
         var_a0 = sp24;
         *var_a0 = 1;
     }

@@ -9,10 +9,10 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void *func_802AEDD4(s32, M2C_UNK);
 M2C_UNK func_802CF280(f32, f32, f32, void *);
-f32 func_802CF450(f32, f32);
+f32 angleDelta(f32, f32);
 f32 func_802CF768(void *, M2C_UNK *);
 f32 func_802CF808(void *, M2C_UNK *);
 extern s32 D_8032AA74;
@@ -26,7 +26,7 @@ void func_802D6698(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     if (M2C_FIELD(arg0, u8 *, 0xE5) == 0) {
         M2C_FIELD(arg0, M2C_UNK **, 0xDC) = func_802AEDD4(D_8032AA74, 1);
         M2C_FIELD(arg0, u8 *, 0xE5) = 1U;
-        func_802CF148(arg0 + 0x2C, &spB4, &spB4, &spB4, arg0 + 0x20, arg0 + 0x24, arg0 + 0x28);
+        mtxGetPosAndAngles(arg0 + 0x2C, &spB4, &spB4, &spB4, arg0 + 0x20, arg0 + 0x24, arg0 + 0x28);
     }
     if (M2C_FIELD(arg0, u8 *, 0xE4) == 0) {
         f32 sp68;
@@ -45,8 +45,8 @@ void func_802D6698(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         M2C_FIELD(vt, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(arg0, u8 **, 0xDC) + M2C_FIELD(vt, s16 *, 0x60), sp6C);
         sp68 = func_802CF768((arg0 + 0x2C), sp6C);
         sp64 = -func_802CF808((arg0 + 0x2C), sp6C);
-        sp60 = func_802CF450(M2C_FIELD(arg0, f32 *, 0x20), sp68);
-        sp48[3] = func_802CF450(M2C_FIELD(arg0, f32 *, 0x24), sp64);
+        sp60 = angleDelta(M2C_FIELD(arg0, f32 *, 0x20), sp68);
+        sp48[3] = angleDelta(M2C_FIELD(arg0, f32 *, 0x24), sp64);
         var_ft5 = sp60;
         if (M2C_FIELD(arg0, f32 *, 0xE0) * arg2 < sp60) {
             var_ft5 = M2C_FIELD(arg0, f32 *, 0xE0) * arg2;

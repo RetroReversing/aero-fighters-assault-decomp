@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 void copy_matrix(void *, void *); /* matched callee */
-void func_802D7C6C(s32, s16, f32, f32, f32, f32); /* matched callee */
+void setColorSlots4(s32, s16, f32, f32, f32, f32); /* matched callee */
 void func_802D7258(u8 *arg0, s32 arg1, void *arg2) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     copy_matrix(arg0 + 0x18, arg2);
     M2C_FIELD(arg0, f32 *, 0x60) = 0.5f;
     M2C_FIELD(arg0, f32 *, 0x64) = 0.0f;
-    func_802D7C6C((s32) arg0, 0, 1.0f, 1.0f, 1.0f, 1.0f);
-    func_802D7C6C((s32) arg0, 1, 0.0f, 1.0f, 1.0f, 1.0f);
-    func_802D7C6C((s32) arg0, 2, 0.0f, 0.5f, 1.0f, 1.0f);
+    setColorSlots4((s32) arg0, 0, 1.0f, 1.0f, 1.0f, 1.0f);
+    setColorSlots4((s32) arg0, 1, 0.0f, 1.0f, 1.0f, 1.0f);
+    setColorSlots4((s32) arg0, 2, 0.0f, 0.5f, 1.0f, 1.0f);
 }
 

@@ -13,7 +13,7 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 s32 func_80230F68();
-s32 func_80231A24();
+s32 debugPrintf();
 s32 osInvalDCache();
 s32 osPiStartDma();
 s32 osWritebackDCache(s32, u32);
@@ -30,17 +30,17 @@ void func_80231A40(s32 arg0, s32 arg1, u32 arg2)
   {
     if (arg0 % 8)
     {
-      func_80231A24(sUvDmaRamNotAlignedFmt, arg0);
+      debugPrintf(sUvDmaRamNotAlignedFmt, arg0);
       return;
     }
     if (arg1 % 2)
     {
-      func_80231A24(sUvDmaRomNotAlignedFmt, arg1);
+      debugPrintf(sUvDmaRomNotAlignedFmt, arg1);
       return;
     }
     if (((u32) D_80000318) < arg2)
     {
-      func_80231A24(sUvDmaNbytesInvalidFmt, (s32) arg2);
+      debugPrintf(sUvDmaNbytesInvalidFmt, (s32) arg2);
       return;
     }
     if (arg2 & 1)

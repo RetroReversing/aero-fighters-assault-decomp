@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
-M2C_UNK func_8028D268(void *, M2C_UNK, M2C_UNK, void *, M2C_UNK *, s32); /* extern */
+M2C_UNK initBossStage(void *, M2C_UNK, M2C_UNK, void *, M2C_UNK *, s32); /* extern */
 M2C_UNK func_8028DB0C(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_8028DD58(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_8028DE50(void *, M2C_UNK, M2C_UNK *);  /* extern */
@@ -36,7 +36,7 @@ s32 func_802C92C0(void *arg0, s32 arg1, M2C_UNK arg2) {
     func_80224CA8(0x20);
     func_80224CA8(0x4D);
     temp_s0 = (unsigned char *) arg0 + 0x70;
-    func_8028D268(temp_s0, 0xE, 5, arg0, &D_80326EC4, 4);
+    initBossStage(temp_s0, 0xE, 5, arg0, &D_80326EC4, 4);
     func_8028DD58(temp_s0, 1, 5, &D_80326DF4);
     func_8028DD58(temp_s0, 2, 8, &D_80326E08);
     func_8028DD58(temp_s0, 3, 0xD, &D_80326E28);

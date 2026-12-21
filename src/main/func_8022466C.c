@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022BA58(s32);                             /* extern */
-M2C_UNK func_8022BC40();                            /* extern */
-extern M2C_UNK gPoolConfigBuffer;
+s32 allocPoolBlock(s32);                            /* extern */
+M2C_UNK clearPoolBlocks();                          /* extern */
+extern u16 gPoolConfigBuffer[16];
 extern s32 gResStreamPtrTable;
 extern s32 gResStreamPtrTableB;
 extern s32 gResourceSlotTable;
@@ -43,109 +43,111 @@ extern s32 gPoolBlockG;
 extern s32 gPoolBlockH;
 extern s32 gPoolBlockI;
 extern s32 gPoolBlockJ;
-extern u16 gPoolConfig;
+extern u16 gPoolConfig[16];
 
+/* Copies the 16 pool counts from gPoolConfigBuffer into gPoolConfig (values below 2 become 1),
+ * then allocates the pool blocks and clears them. */
 void func_8022466C(void) {
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x10) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 0) = M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x10);
+    if ((s32) gPoolConfigBuffer[8] >= 2) {
+        gPoolConfig[0] = gPoolConfigBuffer[8];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 0) = 1;
+        gPoolConfig[0] = 1;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x1E) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x1E) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x1E);
+    if ((s32) gPoolConfigBuffer[15] >= 2) {
+        gPoolConfig[15] = (u16) gPoolConfigBuffer[15];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x1E) = 1U;
+        gPoolConfig[15] = 1U;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x16) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 2) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x16);
+    if ((s32) gPoolConfigBuffer[11] >= 2) {
+        gPoolConfig[1] = (u16) gPoolConfigBuffer[11];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 2) = 1U;
+        gPoolConfig[1] = 1U;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 4) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x12) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 4);
+    if ((s32) gPoolConfigBuffer[2] >= 2) {
+        gPoolConfig[9] = (u16) gPoolConfigBuffer[2];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x12) = 1U;
+        gPoolConfig[9] = 1U;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 2) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x10) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 2);
+    if ((s32) gPoolConfigBuffer[1] >= 2) {
+        gPoolConfig[8] = (u16) gPoolConfigBuffer[1];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x10) = 1U;
+        gPoolConfig[8] = 1U;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 6) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x16) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 6);
+    if ((s32) gPoolConfigBuffer[3] >= 2) {
+        gPoolConfig[11] = (u16) gPoolConfigBuffer[3];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x16) = 1U;
+        gPoolConfig[11] = 1U;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0xA) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 0xC) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0xA);
+    if ((s32) gPoolConfigBuffer[5] >= 2) {
+        gPoolConfig[6] = (u16) gPoolConfigBuffer[5];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 0xC) = 1U;
+        gPoolConfig[6] = 1U;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 8) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 0xE) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 8);
+    if ((s32) gPoolConfigBuffer[4] >= 2) {
+        gPoolConfig[7] = (u16) gPoolConfigBuffer[4];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 0xE) = 1U;
+        gPoolConfig[7] = 1U;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x12) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x1C) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x12);
+    if ((s32) gPoolConfigBuffer[9] >= 2) {
+        gPoolConfig[14] = (u16) gPoolConfigBuffer[9];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x1C) = 1U;
+        gPoolConfig[14] = 1U;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0xE) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x14) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0xE);
+    if ((s32) gPoolConfigBuffer[7] >= 2) {
+        gPoolConfig[10] = (u16) gPoolConfigBuffer[7];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x14) = 1U;
+        gPoolConfig[10] = 1U;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x1A) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 6) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x1A);
+    if ((s32) gPoolConfigBuffer[13] >= 2) {
+        gPoolConfig[3] = (u16) gPoolConfigBuffer[13];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 6) = 1U;
+        gPoolConfig[3] = 1U;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x1C) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 8) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x1C);
+    if ((s32) gPoolConfigBuffer[14] >= 2) {
+        gPoolConfig[4] = (u16) gPoolConfigBuffer[14];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 8) = 1U;
+        gPoolConfig[4] = 1U;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0xC) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 0xA) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0xC);
+    if ((s32) gPoolConfigBuffer[6] >= 2) {
+        gPoolConfig[5] = (u16) gPoolConfigBuffer[6];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 0xA) = 1U;
+        gPoolConfig[5] = 1U;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x14) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x1A) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x14);
+    if ((s32) gPoolConfigBuffer[10] >= 2) {
+        gPoolConfig[13] = (u16) gPoolConfigBuffer[10];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 0x1A) = 1U;
+        gPoolConfig[13] = 1U;
     }
-    if ((s32) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x18) >= 2) {
-        M2C_FIELD(&gPoolConfig, u16 *, 4) = (u16) M2C_FIELD(&gPoolConfigBuffer, u16 *, 0x18);
+    if ((s32) gPoolConfigBuffer[12] >= 2) {
+        gPoolConfig[2] = (u16) gPoolConfigBuffer[12];
     } else {
-        M2C_FIELD(&gPoolConfig, u16 *, 4) = 1U;
+        gPoolConfig[2] = 1U;
     }
-    gPoolBlockA = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xA) * 4);
-    gPoolBlockB = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xC) * 4);
-    gPoolBlockC = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xE) * 4);
-    gPoolBlockD = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x10) * 4);
-    gPoolBlockE = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x12) * 4);
-    gPoolBlockF = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
-    gPoolBlockG = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x14) * 4);
-    gPoolBlockH = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1C) * 4);
-    gPoolBlockI = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1A) * 4);
-    gPoolBlockJ = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 2) * 4);
-    gAuxPoolBuf = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
-    func_8022BC40();
-    gResStreamPtrTableH = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1C) * 4);
-    gResStreamPtrTableE = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xA) * 4);
-    gResStreamPtrTableD = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xC) * 4);
-    gResStreamPtrTableC = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0xE) * 4);
-    gResStreamPtrTable = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x10) * 4);
-    gResStreamPtrTableB = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x12) * 4);
-    gResourceSlotTable = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
-    gResStreamPtrTableF = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x14) * 4);
-    gSfxBankStreamPtrTable = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 6) * 4);
-    gMusicBankStreamPtrTable = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 8) * 4);
-    gResStreamPtrTableI = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1A) * 4);
-    gResStreamPtrTableJ = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 2) * 4);
-    gResStreamPtrTableL = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0x1E) * 4);
-    gResStreamPtrTableG = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 0) * 4);
-    gResStreamPtrTableK = func_8022BA58(M2C_FIELD(&gPoolConfig, u16 *, 4) * 4);
+    gPoolBlockA = allocPoolBlock(gPoolConfig[5] * 4);
+    gPoolBlockB = allocPoolBlock(gPoolConfig[6] * 4);
+    gPoolBlockC = allocPoolBlock(gPoolConfig[7] * 4);
+    gPoolBlockD = allocPoolBlock(gPoolConfig[8] * 4);
+    gPoolBlockE = allocPoolBlock(gPoolConfig[9] * 4);
+    gPoolBlockF = allocPoolBlock(gPoolConfig[11] * 4);
+    gPoolBlockG = allocPoolBlock(gPoolConfig[10] * 4);
+    gPoolBlockH = allocPoolBlock(gPoolConfig[14] * 4);
+    gPoolBlockI = allocPoolBlock(gPoolConfig[13] * 4);
+    gPoolBlockJ = allocPoolBlock(gPoolConfig[1] * 4);
+    gAuxPoolBuf = allocPoolBlock(gPoolConfig[11] * 4);
+    clearPoolBlocks();
+    gResStreamPtrTableH = allocPoolBlock(gPoolConfig[14] * 4);
+    gResStreamPtrTableE = allocPoolBlock(gPoolConfig[5] * 4);
+    gResStreamPtrTableD = allocPoolBlock(gPoolConfig[6] * 4);
+    gResStreamPtrTableC = allocPoolBlock(gPoolConfig[7] * 4);
+    gResStreamPtrTable = allocPoolBlock(gPoolConfig[8] * 4);
+    gResStreamPtrTableB = allocPoolBlock(gPoolConfig[9] * 4);
+    gResourceSlotTable = allocPoolBlock(gPoolConfig[11] * 4);
+    gResStreamPtrTableF = allocPoolBlock(gPoolConfig[10] * 4);
+    gSfxBankStreamPtrTable = allocPoolBlock(gPoolConfig[3] * 4);
+    gMusicBankStreamPtrTable = allocPoolBlock(gPoolConfig[4] * 4);
+    gResStreamPtrTableI = allocPoolBlock(gPoolConfig[13] * 4);
+    gResStreamPtrTableJ = allocPoolBlock(gPoolConfig[1] * 4);
+    gResStreamPtrTableL = allocPoolBlock(gPoolConfig[15] * 4);
+    gResStreamPtrTableG = allocPoolBlock(gPoolConfig[0] * 4);
+    gResStreamPtrTableK = allocPoolBlock(gPoolConfig[2] * 4);
 }

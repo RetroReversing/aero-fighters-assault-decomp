@@ -3,10 +3,10 @@
 s32 func_8021EC9C();
 s32 func_8022149C(s32 *);
 s32 func_80221B2C(s32 *);
-s32 func_8022331C();
-s32 func_8022337C();
-s32 func_802233EC(s32);
-s32 func_8022A848(s32 *, f32, f32, f32, f32);
+s32 uvGfxStatePush();
+s32 uvGfxStatePop();
+s32 uvGfxStateSetFlags(s32);
+s32 math_mtx4Ortho(s32 *, f32, f32, f32, f32);
 s32 func_802CA400(void *);
 s32 func_802CA4E8(void *);
 s32 func_802CA7AC(void *);
@@ -17,20 +17,20 @@ s32 func_802CADF8(void *);
 s32 func_802CB4E4(void *);
 s32 func_802CB5A8(void *);
 s32 func_802CB66C(void *);
-s32 func_802FABA4(s32);
-s32 func_802FC35C(s32);
+s32 drawPilotSelectScreen(s32);
+s32 drawFighterSelectMenu(s32);
 s32 math_mtx4Identity(s32 *);
 
 void func_802CD5D8(void *arg0) {
     s32 sp68[16];
     s32 sp28[16];
 
-    func_8022331C();
-    func_8022A848(&sp68, 16.0f, 304.0f, 16.0f, 224.0f);
+    uvGfxStatePush();
+    math_mtx4Ortho(&sp68, 16.0f, 304.0f, 16.0f, 224.0f);
     func_80221B2C(&sp68);
     math_mtx4Identity(&sp28);
     func_8022149C(&sp28);
-    func_802233EC(0xC20000);
+    uvGfxStateSetFlags(0xC20000);
     switch (((*(u8 *)((s8 *)arg0 + 0x18)))) {
     case 1:
         func_802CAC54(arg0);
@@ -63,13 +63,13 @@ void func_802CD5D8(void *arg0) {
         func_802CB4E4(arg0);
         break;
     case 8:
-        func_802FABA4((*(s32 *)((s8 *)arg0 + 0xC)));
+        drawPilotSelectScreen((*(s32 *)((s8 *)arg0 + 0xC)));
         break;
     case 9:
-        func_802FC35C((*(s32 *)((s8 *)arg0 + 0x10)));
+        drawFighterSelectMenu((*(s32 *)((s8 *)arg0 + 0x10)));
         break;
     }
-    func_8022337C();
+    uvGfxStatePop();
     func_8021EC9C();
 }
 

@@ -2,7 +2,7 @@
 #line 1 "func.c"
 void copy_matrix(void *, void *);
 void math_mtx4Identity(float *);
-void func_8022A0D0(void *, f32, s32, f32);
+void mtxTranslateBy(void *, f32, s32, f32);
 extern void *D_8032AA74;
 
 s32 func_80308C40(u8 *arg0, s32 arg1, s32 arg2)
@@ -20,7 +20,7 @@ s32 func_80308C40(u8 *arg0, s32 arg1, s32 arg2)
         sp5C[0] = *(f32 *)((s8 *)sp6C + 0x4C0);
         sp5C[1] = *(f32 *)((s8 *)sp6C + 0x4C4);
         sp5C[2] = *(f32 *)((s8 *)sp6C + 0x4C8);
-        func_8022A0D0(sp2C, 0.0f, 0xC1700000, 0.0f);
+        mtxTranslateBy(sp2C, 0.0f, 0xC1700000, 0.0f);
         copy_matrix(arg0 + 4, sp2C);
         *(s8 *)(arg0 + 0xAC) = 1;
     }

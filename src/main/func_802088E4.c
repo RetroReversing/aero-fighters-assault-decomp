@@ -17,42 +17,42 @@ typedef struct {
     u16 field_C;
 } Rec;
 
-s32 func_802088E4(Rec *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 i;
-    s32 id;
-    s32 r;
-    Entry *p;
+/* Returns 1 if any entry in the list passes the flag filters (0x200 compares its looked-up value, 0x400 its raw id, with cmpMode as eq/ge/le) and the target test; otherwise 0. */ s32 func_802088E4(Rec *list, s32 target, s32 filterFlags, s32 cmpMode, s32 cmpValue) {
+    s32 idx;
+    s32 entryId;
+    s32 value;
+    Entry *entry;
 
-    for (i = 0; i < arg0->field_C; i++) {
-        p = &arg0->field_8[i];
-        id = p->field_0 & 0xFFF;
-        if (arg2 & 0x200) {
-            if (id == 0xFFF) {
+    for (idx = 0; idx < list->field_C; idx++) {
+        entry = &list->field_8[idx];
+        entryId = entry->field_0 & 0xFFF;
+        if (filterFlags & 0x200) {
+            if (entryId == 0xFFF) {
                 continue;
             }
-            r = func_802331E0(id);
-            if ((arg3 & 1) && (r != arg4)) {
+            value = func_802331E0(entryId);
+            if ((cmpMode & 1) && (value != cmpValue)) {
                 continue;
             }
-            if ((arg3 & 2) && (arg4 < r)) {
+            if ((cmpMode & 2) && (cmpValue < value)) {
                 continue;
             }
-            if ((arg3 & 4) && (r < arg4)) {
-                continue;
-            }
-        }
-        if (arg2 & 0x400) {
-            if ((arg3 & 1) && (id != arg4)) {
-                continue;
-            }
-            if ((arg3 & 2) && (arg4 < id)) {
-                continue;
-            }
-            if ((arg3 & 4) && (id < arg4)) {
+            if ((cmpMode & 4) && (value < cmpValue)) {
                 continue;
             }
         }
-        if (func_80208650(arg1, p->field_C) != 0) {
+        if (filterFlags & 0x400) {
+            if ((cmpMode & 1) && (entryId != cmpValue)) {
+                continue;
+            }
+            if ((cmpMode & 2) && (cmpValue < entryId)) {
+                continue;
+            }
+            if ((cmpMode & 4) && (entryId < cmpValue)) {
+                continue;
+            }
+        }
+        if (func_80208650(target, entry->field_C) != 0) {
             return 1;
         }
     }

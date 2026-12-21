@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
-M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-s32 func_80233CE8();                                /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+s32 uvSprtGetId();                                /* extern */
 M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK D_803238A4;
 extern M2C_UNK D_803238B8;
@@ -34,16 +34,16 @@ void func_80293010(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x89) = 1;
     M2C_FIELD(arg0, s8 *, 0x88) = 0;
     M2C_FIELD(arg0, s8 *, 0x9C) = 0;
-    temp_v0 = func_80233CE8();
+    temp_v0 = uvSprtGetId();
     M2C_FIELD(arg0, s32 *, 0x7C) = temp_v0;
     if (temp_v0 == -1) {
-        func_80231A24(&D_803238A4, &D_803238B8, &D_803238D8, 0xEE);
+        debugPrintf(&D_803238A4, &D_803238B8, &D_803238D8, 0xEE);
     }
     func_802344F4(M2C_FIELD(arg0, s32 *, 0x7C), 9, 0x11, 2, 0x14, 0x86, 7, 0, 0, 0, 0, 0);
-    temp_v0_2 = func_80233CE8();
+    temp_v0_2 = uvSprtGetId();
     M2C_FIELD(arg0, s32 *, 0x80) = temp_v0_2;
     if (temp_v0_2 == -1) {
-        func_80231A24(&D_803238E8, &D_803238FC, &D_8032391C, 0xF8);
+        debugPrintf(&D_803238E8, &D_803238FC, &D_8032391C, 0xF8);
     }
     func_802344F4(M2C_FIELD(arg0, s32 *, 0x80), 9, 0x12, 2, 0x14, 0xD2, 7, 0, 0, 0, 0, 0);
 }

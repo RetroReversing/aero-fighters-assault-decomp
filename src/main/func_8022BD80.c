@@ -17,8 +17,8 @@ typedef s32 M2C_UNK32;
 s32 func_802235C8();
 s32 func_802245B8();
 s32 func_8022B088();
-s32 func_8022BC40();
-s32 func_80231A24();
+s32 clearPoolBlocks();
+s32 debugPrintf();
 s32 func_80233D90();
 s32 func_80234870();
 extern s32 D_80000318;
@@ -38,7 +38,7 @@ extern s32 gHeapOverflowBytes;
 
 void func_8022BD80(void) {
     if (gGfxBeginFlag != 0) {
-        func_80231A24(sMemResetInGfxFrameMsg);
+        debugPrintf(sMemResetInGfxFrameMsg);
     }
     func_802235C8();
     func_80233D90();
@@ -51,11 +51,11 @@ void func_8022BD80(void) {
     gMaterialCount = 0;
     gPendingListCount = 0;
     func_8022B088();
-    func_8022BC40();
+    clearPoolBlocks();
     func_80234870();
     func_802245B8();
     if (gPoolConfigBuffer != 0x14) {
-        func_80231A24(sMemVersionMismatchMsg, gPoolConfigBuffer, 0x14);
+        debugPrintf(sMemVersionMismatchMsg, gPoolConfigBuffer, 0x14);
     }
 }
 

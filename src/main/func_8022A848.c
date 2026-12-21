@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_80229CD4(void *, s32, s32);
+s32 math_mtx4RotateAxis(void *, s32, s32);
 void func_8022A848(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
 {
   f32 temp_fv1;
@@ -23,6 +23,6 @@ void func_8022A848(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
   *((f32 *) (((char *) arg0) + 0x2C)) = 0.0f;
   *((f32 *) (((char *) arg0) + 0x38)) = 0.0f;
   *((f32 *) (((char *) arg0) + 0x3C)) = 1.0f;
-  func_80229CD4(arg0, 0x3FC90FDA, 0x78);
+  math_mtx4RotateAxis(arg0, 0x3FC90FDA, 0x78);
 }
 

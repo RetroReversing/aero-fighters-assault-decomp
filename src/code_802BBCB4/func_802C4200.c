@@ -2,7 +2,7 @@
 #line 1 "func.c"
 typedef f32 Mtx[4][4];
 
-void func_8022A0D0(void *, f32, f32, f32);
+void mtxTranslateBy(void *, f32, f32, f32);
 void func_802C47B8(void *);
 void math_mtx4Identity(f32 *);
 void func_8029F9FC(void *, f32, f32, f32, f32, f32, f32);
@@ -11,7 +11,7 @@ void *func_802AB448(s32, void *, f32, f32, f32, f32, f32, s32, s32);
 s32 func_802AD4E8(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
 void func_802C47CC(void *, s32, f32 *, f32 *, f32);
 void func_802C5150(void *, void *);
-void func_802D0154(void *, f32, s32);
+void mtxRotateAxis(void *, f32, s32);
 
 typedef struct {
     int field_0;
@@ -30,29 +30,29 @@ typedef struct {
     float field_164;
 } __repair_record_arg0;
 
-void func_802C4200(void *arg0, f32 arg1) {
-    s32 spA0[2];
-    f32 sp98[2];
-    f32 sp90[2];
-    s32 n;
+/* Finds targets in range and, if any, fires a pair of projectiles from the actor's aim matrix (one straight, one offset 4 units back), then sets the actor's cooldown to arg1. */ void func_802C4200(void *actor, f32 cooldown) {
+    s32 targetIds[2];
+    f32 targetYaw[2];
+    f32 targetPitch[2];
+    s32 targetCount;
     Mtx sp4C;
-    void *sp48;
+    void *shot;
     f32 sp3C[3];
 
-    n = func_802AD4E8(
-        ((__repair_record_arg0 *)arg0)->field_0,
-        arg0,
-        spA0,
-        sp98,
-        sp90,
+    targetCount = func_802AD4E8(
+        ((__repair_record_arg0 *)actor)->field_0,
+        actor,
+        targetIds,
+        targetYaw,
+        targetPitch,
         2,
-        ((__repair_record_arg0 *)arg0)->field_154,
-        ((__repair_record_arg0 *)arg0)->field_15C,
-        ((__repair_record_arg0 *)arg0)->field_160,
-        ((__repair_record_arg0 *)arg0)->field_164
+        ((__repair_record_arg0 *)actor)->field_154,
+        ((__repair_record_arg0 *)actor)->field_15C,
+        ((__repair_record_arg0 *)actor)->field_160,
+        ((__repair_record_arg0 *)actor)->field_164
     );
-    if (n > 0) {
-        func_802C5150(arg0, &sp4C);
+    if (targetCount > 0) {
+        func_802C5150(actor, &sp4C);
         sp3C[2] = sp4C[3][0];
         sp3C[1] = sp4C[3][1];
         sp3C[0] = sp4C[3][2];
@@ -60,23 +60,23 @@ void func_802C4200(void *arg0, f32 arg1) {
         sp4C[3][0] = sp3C[2];
         sp4C[3][1] = sp3C[1];
         sp4C[3][2] = sp3C[0];
-        func_802C47CC(arg0, spA0[0], sp98, sp90, 600.0f);
-        func_802C47B8(arg0);
-        func_802D0154(&sp4C, sp98[0] + ((__repair_record_arg0 *)arg0)->field_104, 0x7A);
-        func_802D0154(&sp4C, sp90[0] + ((__repair_record_arg0 *)arg0)->field_108, 0x78);
-        func_8022A0D0(&sp4C, 2.0f, 0.0f, 0.0f);
-        sp48 = func_802AB448(((__repair_record_arg0 *)arg0)->field_0, &sp4C, 0.0f, 600.0f, 3.0f, 100.0f, 5.0f, ((__repair_record_arg0 *)arg0)->field_8C, 0x11);
-        if (sp48 != NULL) {
-            func_8029FAB4(sp48, 10.0f);
-            func_8029F9FC(sp48, 1.0f, 1.0f, 1.0f, 0.5f, 0.1f, 0.1f);
-            func_8022A0D0(&sp4C, -4.0f, 0.0f, 0.0f);
-            sp48 = func_802AB448(((__repair_record_arg0 *)arg0)->field_0, &sp4C, 0.0f, 600.0f, 3.0f, 100.0f, 5.0f, ((__repair_record_arg0 *)arg0)->field_8C, 0x11);
-            if (sp48 != NULL) {
-                func_8029FAB4(sp48, 10.0f);
-                func_8029F9FC(sp48, 1.0f, 1.0f, 1.0f, 0.5f, 0.1f, 0.1f);
+        func_802C47CC(actor, targetIds[0], targetYaw, targetPitch, 600.0f);
+        func_802C47B8(actor);
+        mtxRotateAxis(&sp4C, targetYaw[0] + ((__repair_record_arg0 *)actor)->field_104, 0x7A);
+        mtxRotateAxis(&sp4C, targetPitch[0] + ((__repair_record_arg0 *)actor)->field_108, 0x78);
+        mtxTranslateBy(&sp4C, 2.0f, 0.0f, 0.0f);
+        shot = func_802AB448(((__repair_record_arg0 *)actor)->field_0, &sp4C, 0.0f, 600.0f, 3.0f, 100.0f, 5.0f, ((__repair_record_arg0 *)actor)->field_8C, 0x11);
+        if (shot != NULL) {
+            func_8029FAB4(shot, 10.0f);
+            func_8029F9FC(shot, 1.0f, 1.0f, 1.0f, 0.5f, 0.1f, 0.1f);
+            mtxTranslateBy(&sp4C, -4.0f, 0.0f, 0.0f);
+            shot = func_802AB448(((__repair_record_arg0 *)actor)->field_0, &sp4C, 0.0f, 600.0f, 3.0f, 100.0f, 5.0f, ((__repair_record_arg0 *)actor)->field_8C, 0x11);
+            if (shot != NULL) {
+                func_8029FAB4(shot, 10.0f);
+                func_8029F9FC(shot, 1.0f, 1.0f, 1.0f, 0.5f, 0.1f, 0.1f);
             }
         }
-        ((__repair_record_arg0 *)arg0)->field_F4 = arg1;
+        ((__repair_record_arg0 *)actor)->field_F4 = cooldown;
     }
 }
 

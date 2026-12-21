@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 f64 func_80207130(M2C_UNK);                         /* extern */
 M2C_UNK func_80207210(M2C_UNK);                     /* extern */
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 s32 func_80237F60(s32);                             /* extern */
 M2C_UNK alSeqpStop(s32);                         /* extern */
 extern s32 gMusicSeqPlayer;
@@ -28,7 +28,7 @@ void func_802057FC(void) {
     if (func_80237F60(gMusicSeqPlayer) != 0) {
 loop_2:
         if (func_80207130(0x6A) > 2.0) {
-            func_80231A24(&sStrMSeqStopTimedOut);
+            debugPrintf(&sStrMSeqStopTimedOut);
             return;
         }
         if (func_80237F60(gMusicSeqPlayer) == 0) {

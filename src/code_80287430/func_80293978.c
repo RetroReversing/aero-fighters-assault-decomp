@@ -1,32 +1,32 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_8021E66C();
+s32 setTextFontIndex();
 s32 update_rgba();
-s32 func_8021E87C();
+s32 drawTextAt();
 s32 func_8021EC9C();
-s32 func_8022331C();
-s32 func_8022337C();
-extern char D_803239E8[];
-extern s32 D_80323B8C;
-extern char D_80323D30[];
-extern char D_80323E2C[];
-extern char D_80323E30[];
-extern char D_80323E34[];
-extern char D_80323E3C[];
-extern char D_80323E40[];
-void func_80293978(void *arg0)
+s32 uvGfxStatePush();
+s32 uvGfxStatePop();
+extern char sStaffRollLineText[];
+extern s32 sStaffRollLineX;
+extern char sStaffRollGlowCurve[];
+extern char sStaffRollTagLowerR[];
+extern char sStaffRollTagRA[];
+extern char sStaffRollTagStaff[];
+extern char sStaffRollTagZ[];
+extern char sStaffRollTagRD[];
+/* Draws the staff-roll rows: scrolls the scroll offset in state+4 up each frame, fades each row by its distance from the top, and draws its label (role or name) at the row's x and y. */ void func_80293978(void *state)
 {
-  f32 temp_fs0;
-  f32 temp_fv0;
-  f32 temp_fv1;
-  char *var_s1;
-  s32 var_s0;
-  s32 var_s2;
-  s32 var_s4;
-  s32 var_s5;
-  func_8022331C();
-  *((f32 *) (((char *) arg0) + 4)) = (f32) (((f64) (*((f32 *) (((char *) arg0) + 4)))) + 0.5);
- do { func_8021E66C(3); var_s2 = 0; var_s4 = 0; var_s5 = 0; if ((*((s32 *) (((char *) arg0) + 0xC))) > 0) { var_s1 = &D_80323B8C; do { temp_fs0 = (f32) var_s4; temp_fv0 = (*((f32 *) (((char *) arg0) + 4))) - temp_fs0; var_s0 = (s32) (2 * temp_fv0); if (temp_fv0 > 100.0f) {
-  float temp; temp = 230.0f - temp_fv0; var_s0 = (s32) (((unsigned short) 2.0f) * temp); } temp_fv1 = (f32) var_s0; if (temp_fv1 < 0.0f) { var_s0 = 0; } else if (temp_fv1 > 255.0f) { var_s0 = 0xFF; } if ((*((s32 *) var_s1)) == 0x88) { update_rgba(0xFF, 0xFF, 0, *(D_80323D30 + ((s32) temp_fv0))); } else { update_rgba(0xFF, 0xFF, 0xFF, *(D_80323D30 + ((s32) temp_fv0))); } if (var_s0 >= 0x28) { func_8021E87C((*((s32 *) var_s1)) - 0x37, (s32) ((*((f32 *) (((char *) arg0) + 4))) - temp_fs0), *(s32 *)(D_803239E8 + var_s5)); if (var_s2 == 0x1E) { func_8021E87C((*((s32 *) var_s1)) + 0x5F, (s32) ((*((f32 *) (((char *) arg0) + 4))) - temp_fs0), D_80323E2C); } if (var_s2 == 0x2E) { func_8021E87C((*((s32 *) var_s1)) + 0x62, (s32) ((*((f32 *) (((char *) arg0) + 4))) - temp_fs0), D_80323E30); } if (var_s2 == 0x36) { func_8021E87C((*((s32 *) var_s1)) + 0x53, (s32) ((*((f32 *) (((char *) arg0) + 4))) - temp_fs0), D_80323E34); } if (var_s2 == 0x62) { func_8021E87C((*((s32 *) var_s1)) + 0x71, (s32) ((*((f32 *) (((char *) arg0) + 4))) - temp_fs0), D_80323E3C); } if (var_s2 == 0x64) { func_8021E87C((*((s32 *) var_s1)) + 0x71, (s32) ((*((f32 *) (((char *) arg0) + 4))) - temp_fs0), D_80323E40); } } func_8021EC9C(); var_s2 += 1; var_s4 += 0x20; var_s5 += 4; var_s1 += 4; } while (var_s2 < (*((s32 *) (((char *) arg0) + 0xC)))); } func_8022337C(); } while (0);
+  f32 rowOffset;
+  f32 dist;
+  f32 alphaF;
+  char *xPtr;
+  s32 alpha;
+  s32 rowIdx;
+  s32 rowY;
+  s32 labelIdx;
+  uvGfxStatePush();
+  *((f32 *) (((char *) state) + 4)) = (f32) (((f64) (*((f32 *) (((char *) state) + 4)))) + 0.5);
+ do { setTextFontIndex(3); rowIdx = 0; rowY = 0; labelIdx = 0; if ((*((s32 *) (((char *) state) + 0xC))) > 0) { xPtr = &sStaffRollLineX; do { rowOffset = (f32) rowY; dist = (*((f32 *) (((char *) state) + 4))) - rowOffset; alpha = (s32) (2 * dist); if (dist > 100.0f) {
+  float temp; temp = 230.0f - dist; alpha = (s32) (((unsigned short) 2.0f) * temp); } alphaF = (f32) alpha; if (alphaF < 0.0f) { alpha = 0; } else if (alphaF > 255.0f) { alpha = 0xFF; } if ((*((s32 *) xPtr)) == 0x88) { update_rgba(0xFF, 0xFF, 0, *(sStaffRollGlowCurve + ((s32) dist))); } else { update_rgba(0xFF, 0xFF, 0xFF, *(sStaffRollGlowCurve + ((s32) dist))); } if (alpha >= 0x28) { drawTextAt((*((s32 *) xPtr)) - 0x37, (s32) ((*((f32 *) (((char *) state) + 4))) - rowOffset), *(s32 *)(sStaffRollLineText + labelIdx)); if (rowIdx == 0x1E) { drawTextAt((*((s32 *) xPtr)) + 0x5F, (s32) ((*((f32 *) (((char *) state) + 4))) - rowOffset), sStaffRollTagLowerR); } if (rowIdx == 0x2E) { drawTextAt((*((s32 *) xPtr)) + 0x62, (s32) ((*((f32 *) (((char *) state) + 4))) - rowOffset), sStaffRollTagRA); } if (rowIdx == 0x36) { drawTextAt((*((s32 *) xPtr)) + 0x53, (s32) ((*((f32 *) (((char *) state) + 4))) - rowOffset), sStaffRollTagStaff); } if (rowIdx == 0x62) { drawTextAt((*((s32 *) xPtr)) + 0x71, (s32) ((*((f32 *) (((char *) state) + 4))) - rowOffset), sStaffRollTagZ); } if (rowIdx == 0x64) { drawTextAt((*((s32 *) xPtr)) + 0x71, (s32) ((*((f32 *) (((char *) state) + 4))) - rowOffset), sStaffRollTagRD); } } func_8021EC9C(); rowIdx += 1; rowY += 0x20; labelIdx += 4; xPtr += 4; } while (rowIdx < (*((s32 *) (((char *) state) + 0xC)))); } uvGfxStatePop(); } while (0);
 }
 

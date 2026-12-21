@@ -23,7 +23,7 @@ M2C_UNK func_803206A8(u8 *, M2C_UNK);
 s32 func_803206F4(u8 *, M2C_UNK);
 f32 func_8032072C(u8 *, s32);
 M2C_UNK func_803207A4(u8 *, u8);
-extern s32 D_8033E63C;
+extern s32 sGameState;
 void func_80320CFC(u8 *arg0, u8 arg1)
 {
   s32 *__base_D_8033E63C;
@@ -48,7 +48,7 @@ void func_80320CFC(u8 *arg0, u8 arg1)
     ;
 
     ;
-    temp_s0_2 = arg0 + 0x6C; __base_D_8033E63C = &D_8033E63C;
+    temp_s0_2 = arg0 + 0x6C; __base_D_8033E63C = &sGameState;
     if (func_803021B8((*__base_D_8033E63C) + 0x8F4, temp_s0_2, sp2C, func_80305E10(0x384, 0), 0x38) != 0)
     {
       func_80302558((*__base_D_8033E63C) + 0x8F4, temp_s0_2, arg0 + 0xC);

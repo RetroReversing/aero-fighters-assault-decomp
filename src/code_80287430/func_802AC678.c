@@ -1,91 +1,91 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-extern char D_803265B0[];
-extern char D_803265B4[];
-extern u8 D_8032AA80;
-s32 func_8021E66C();
+extern char sDebugStageFmtValue[];
+extern char sDebugStageFmtNone[];
+extern u8 sGameMode;
+s32 setTextFontIndex();
 s32 update_rgba();
-s32 func_8021E87C();
+s32 drawTextAt();
 s32 func_8021EC9C();
-s32 func_8021F35C();
-s32 func_8021F4E4();
+s32 geomVtxRecAppend();
+s32 uvVtxSavePos();
 s32 func_8021FB54();
-s32 func_8021FCD0();
+s32 uvVtxEndPoly();
 s32 func_8022149C();
 s32 func_80221B2C();
 s32 func_80221F44(f32, f32, f32, f32);
 s32 func_80222AE0();
-s32 func_802230E4();
-s32 func_8022331C();
-s32 func_8022337C();
-s32 func_802233EC();
+s32 gfxPopMatrix();
+s32 uvGfxStatePush();
+s32 uvGfxStatePop();
+s32 uvGfxStateSetFlags();
 s32 math_mtx4Identity();
-s32 func_8022A848(void *, f32, f32, f32, f32);
+s32 math_mtx4Ortho(void *, f32, f32, f32, f32);
 s32 func_8023072C();
 f32 func_802AED64();
-s32 func_802CE2E0();
+s32 textCenteredX();
 s32 func_802CEE34();
-void func_802AC678(void *arg0, u8 arg1)
+/* Draws the screen border frame; on stage 0xC it draws a debug stage banner at the top or bottom instead. */ void func_802AC678(void *state, u8 atBottom)
 {
-  s32 sp94;
-  char sp48[0x4C];
-  s32 sp34;
-  s32 sp40;
-  if (D_8032AA80 == 0xC)
+  s32 bannerY;
+  char mtxBuf[0x4C];
+  s32 barY;
+  s32 bannerText;
+  if (sGameMode == 0xC)
   {
-    func_8022331C();
-    func_8022A848(sp48, 16.0f, 304.0f, 16.0f, 224.0f);
-    func_80221B2C(sp48);
-    math_mtx4Identity(sp48);
-    func_8022149C(sp48);
+    uvGfxStatePush();
+    math_mtx4Ortho(mtxBuf, 16.0f, 304.0f, 16.0f, 224.0f);
+    func_80221B2C(mtxBuf);
+    math_mtx4Identity(mtxBuf);
+    func_8022149C(mtxBuf);
     do
     {
-      func_802233EC(0x04820000);
+      uvGfxStateSetFlags(0x04820000);
     }
     while (0);
-    if (((*((s32 *) (((char *) arg0) + 0x32A4))) == 3) && ((*((u8 *) (((char *) arg0) + 0x35E0))) == 0))
+    if (((*((s32 *) (((char *) state) + 0x32A4))) == 3) && ((*((u8 *) (((char *) state) + 0x35E0))) == 0))
     {
-      func_8021E66C(7);
+      setTextFontIndex(7);
       update_rgba(0, 0xFF, 0, 0x96);
-      if ((*((u8 *) (((char *) arg0) + 0x4E38))) == 0)
+      if ((*((u8 *) (((char *) state) + 0x4E38))) == 0)
       {
-        if ((*((s32 *) (((char *) arg0) + 0x4C00))) & 4)
+        if ((*((s32 *) (((char *) state) + 0x4C00))) & 4)
         {
-          func_8023072C(&sp40, D_803265B0, (s32) (func_802AED64(arg0) - (*((f32 *) (((char *) arg0) + 0x32A8)))));
+          func_8023072C(&bannerText, sDebugStageFmtValue, (s32) (func_802AED64(state) - (*((f32 *) (((char *) state) + 0x32A8)))));
         }
         else
         {
-          func_8023072C(&sp40, D_803265B4);
+          func_8023072C(&bannerText, sDebugStageFmtNone);
         }
-        if (arg1 == 0)
+        if (atBottom == 0)
         {
-          sp94 = 0x1E;
-          func_8021F4E4();
-          func_8021F35C(0x89, 0x10, 0, 0, 0, 0, 0, 0, 0xFF);
-          func_8021F35C(0xB7, 0x10, 0, 0, 0, 0, 0, 0, 0xFF);
-          func_8021F35C(0xB7, 0x1E, 0, 0, 0, 0, 0, 0, 0xFF);
-          func_8021F35C(0x89, 0x1E, 0, 0, 0, 0, 0, 0, 0xFF);
-          func_8021FCD0();
-          func_8021E87C(func_802CE2E0(&sp40, 0, 0x140), 0x72, &sp40);
+          bannerY = 0x1E;
+          uvVtxSavePos();
+          geomVtxRecAppend(0x89, 0x10, 0, 0, 0, 0, 0, 0, 0xFF);
+          geomVtxRecAppend(0xB7, 0x10, 0, 0, 0, 0, 0, 0, 0xFF);
+          geomVtxRecAppend(0xB7, 0x1E, 0, 0, 0, 0, 0, 0, 0xFF);
+          geomVtxRecAppend(0x89, 0x1E, 0, 0, 0, 0, 0, 0, 0xFF);
+          uvVtxEndPoly();
+          drawTextAt(textCenteredX(&bannerText, 0, 0x140), 0x72, &bannerText);
         }
         else
         {
-          sp94 = 0xE0;
-          func_8021F4E4();
-          func_8021F35C(0x89, 0xCC, 0, 0, 0, 0, 0, 0, 0xFF);
-          func_8021F35C(0xB7, 0xCC, 0, 0, 0, 0, 0, 0, 0xFF);
-          func_8021F35C(0xB7, 0xE0, 0, 0, 0, 0, 0, 0, 0xFF);
-          func_8021F35C(0x89, 0xE0, 0, 0, 0, 0, 0, 0, 0xFF);
-          func_8021FCD0();
-          func_8021E87C(func_802CE2E0(&sp40, 0, 0x140), 0x72, &sp40);
+          bannerY = 0xE0;
+          uvVtxSavePos();
+          geomVtxRecAppend(0x89, 0xCC, 0, 0, 0, 0, 0, 0, 0xFF);
+          geomVtxRecAppend(0xB7, 0xCC, 0, 0, 0, 0, 0, 0, 0xFF);
+          geomVtxRecAppend(0xB7, 0xE0, 0, 0, 0, 0, 0, 0, 0xFF);
+          geomVtxRecAppend(0x89, 0xE0, 0, 0, 0, 0, 0, 0, 0xFF);
+          uvVtxEndPoly();
+          drawTextAt(textCenteredX(&bannerText, 0, 0x140), 0x72, &bannerText);
         }
       }
-      sp34 = sp94 + 8;
-      if (arg1 != 0)
+      barY = bannerY + 8;
+      if (atBottom != 0)
       {
-        sp34 = sp94 - 8;
-        func_802CEE34(0, sp34, 0x89, sp94, 0, 0, 0, 0xFF);
-        func_802CEE34(0xB7, sp34, 0x140, sp94, 0, 0, 0, 0xFF);
+        barY = bannerY - 8;
+        func_802CEE34(0, barY, 0x89, bannerY, 0, 0, 0, 0xFF);
+        func_802CEE34(0xB7, barY, 0x140, bannerY, 0, 0, 0, 0xFF);
         func_80222AE0(0, 0x140, 0, 0xF0);
         func_80221F44(0, 0, 0, 255.0f);
         func_8021FB54(0, 0, 0x10, 0xF0);
@@ -94,13 +94,13 @@ void func_802AC678(void *arg0, u8 arg1)
       }
       else
       {
-        func_802CEE34(0, sp34, 0x89, sp94, 0, 0, 0, 0xFF);
-        func_802CEE34(0xB7, sp34, 0x140, sp94, 0, 0, 0, 0xFF);
+        func_802CEE34(0, barY, 0x89, bannerY, 0, 0, 0, 0xFF);
+        func_802CEE34(0xB7, barY, 0x140, bannerY, 0, 0, 0, 0xFF);
       }
       func_8021EC9C();
     }
-    func_802230E4();
-    func_8022337C();
+    gfxPopMatrix();
+    uvGfxStatePop();
     return;
   }
   func_80222AE0(0, 0x140, 0, 0xF0);

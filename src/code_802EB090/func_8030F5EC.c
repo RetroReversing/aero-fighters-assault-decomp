@@ -23,7 +23,7 @@ void func_802CE0A8(void *, s32); /* matched callee */
 void func_80307D8C(void *, f32); /* matched callee */
 void func_80307DC4(void *, f32); /* matched callee */
 void func_80307DDC(void *, s32, f32, f32, f32); /* matched callee */
-M2C_UNK func_802CD9F4(void *);                      /* extern */
+M2C_UNK initMetgovVehicle(void *);                      /* extern */
 M2C_UNK func_8030758C(void *);                      /* extern */
 
 s32 func_8030F5EC(u8 *arg0) {
@@ -37,7 +37,7 @@ s32 func_8030F5EC(u8 *arg0) {
         var_s0 = arg0 + 0x71C;
         func_8030758C(var_s0);
         temp_s2 = arg0 + 0x70;
-        func_802CD9F4(temp_s2);
+        initMetgovVehicle(temp_s2);
         func_802CE0A8(temp_s2, (s32) var_s0);
         func_802AA418(M2C_FIELD(arg0, M2C_UNK **, 0x14), (s32) temp_s2, (s32) var_s0);
         func_80307DDC(var_s0, 0, 4058.0f, -662.0f, 0.0f);
@@ -45,7 +45,7 @@ s32 func_8030F5EC(u8 *arg0) {
     } else {
         func_8030758C(var_s0);
         temp_s2_2 = arg0 + 0x70;
-        func_802CD9F4(temp_s2_2);
+        initMetgovVehicle(temp_s2_2);
         func_802CE0A8(temp_s2_2, (s32) var_s0);
         func_802AA418(M2C_FIELD(arg0, M2C_UNK **, 0x14), (s32) temp_s2_2, (s32) var_s0);
         func_80307DDC(var_s0, 0, 4058.0f, -662.0f, 500.0f);

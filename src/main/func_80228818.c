@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80231A24();
+s32 debugPrintf();
 extern char sLightFreeIdErrorFmt[];
 extern s32 gActiveLightCount;
 extern s32 gRecordPool32;
@@ -24,7 +24,7 @@ void func_80228818(s32 arg0) {
     s32 temp_v0;
 
     if ((arg0 < 0) || ((s32) gRecordPoolCapacity < arg0)) {
-        func_80231A24(sLightFreeIdErrorFmt, arg0);
+        debugPrintf(sLightFreeIdErrorFmt, arg0);
         return;
     }
     temp_v0 = arg0 << 5;

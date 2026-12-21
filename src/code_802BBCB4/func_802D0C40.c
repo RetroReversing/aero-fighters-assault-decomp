@@ -22,7 +22,7 @@ M2C_UNK func_802D4034(void *, s32);                 /* extern */
 s32 func_80318350(s32);                             /* extern */
 s32 func_80318784(s32);                             /* extern */
 M2C_UNK func_80318C84(s32, void *);                 /* extern */
-extern s32 D_8033E63C;
+extern s32 sGameState;
 
 void func_802D0C40(u8 *arg0, s32 arg1) {
     u8 *temp;
@@ -34,7 +34,7 @@ void func_802D0C40(u8 *arg0, s32 arg1) {
       s32 sp20;
         temp = arg0 + 0x80;
         func_802D4034(temp, func_80318350(M2C_FIELD(arg0, s32 *, 0x19C)));
-        sp20 = func_80318784(func_802AEDD4(D_8033E63C, 1));
+        sp20 = func_80318784(func_802AEDD4(sGameState, 1));
         if (func_80318784(M2C_FIELD(arg0, s32 *, 0x19C)) == sp20) {
             func_80318C84(M2C_FIELD(arg0, s32 *, 0x19C), arg0);
         }

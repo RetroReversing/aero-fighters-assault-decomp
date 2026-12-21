@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802E93A0(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
-    M2C_FIELD(arg0, u32 *, 0x114) = (u32) (arg1 * 255.0f);
-    M2C_FIELD(arg0, u32 *, 0x118) = (u32) (arg2 * 255.0f);
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32) (arg3 * 255.0f);
-    M2C_FIELD(arg0, u32 *, 0x120) = (u32) (arg4 * 255.0f);
-    M2C_FIELD(arg0, u32 *, 0x124) = (u32) (arg5 * 255.0f);
-    M2C_FIELD(arg0, u32 *, 0x128) = (u32) (arg6 * 255.0f);
+/* Stores six 0..1 float channels at state+0x114..0x128 as 0..255 integers. */ void func_802E93A0(void *state, f32 chan0, f32 chan1, f32 chan2, f32 chan3, f32 chan4, f32 chan5) {
+    M2C_FIELD(state, u32 *, 0x114) = (u32) (chan0 * 255.0f);
+    M2C_FIELD(state, u32 *, 0x118) = (u32) (chan1 * 255.0f);
+    M2C_FIELD(state, u32 *, 0x11C) = (u32) (chan2 * 255.0f);
+    M2C_FIELD(state, u32 *, 0x120) = (u32) (chan3 * 255.0f);
+    M2C_FIELD(state, u32 *, 0x124) = (u32) (chan4 * 255.0f);
+    M2C_FIELD(state, u32 *, 0x128) = (u32) (chan5 * 255.0f);
 }

@@ -2,7 +2,7 @@
 #line 1 "func.c"
 s32 func_8022C838(s32 *, s32 *, s32, s32, s32);
 s32 func_8022CA14(s32 *, s32 *, s32 *);
-s32 func_80231A24(s32 *, s32);
+s32 debugPrintf(s32 *, s32);
 s32 osCreateMesgQueue(s32 *, s32 *, s32);
 extern s32 D_80000300;
 extern s32 sVideoModeLabelPalLan1;
@@ -25,19 +25,19 @@ void func_80230FF8(void)
   {
   case 0:
     var_s0 = 0x10;
-    func_80231A24(&sVideoModeLabelPalLan1, v);
+    debugPrintf(&sVideoModeLabelPalLan1, v);
     break;
   case 1:
     var_s0 = 2;
-    func_80231A24(&sVideoModeLabelNtscLan1, v);
+    debugPrintf(&sVideoModeLabelNtscLan1, v);
     break;
   case 2:
     var_s0 = 0x1E;
-    func_80231A24(&sVideoModeLabelMpalLan1, v);
+    debugPrintf(&sVideoModeLabelMpalLan1, v);
     break;
   default:
     var_s0 = 0x1E;
-    func_80231A24(&sUvCreateSchedulerUnknownTvTypeFmt, v);
+    debugPrintf(&sUvCreateSchedulerUnknownTvTypeFmt, v);
     var_s0 = 0x10;
     break;
   }

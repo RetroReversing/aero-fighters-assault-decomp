@@ -2,10 +2,10 @@
 #line 1 "func.c"
 void func_802AFFF8(void *, f32);
 void func_803096C0(f32);
-void func_80318418(void *, s32, s32, s32);
+void objGetPosition(void *, s32, s32, s32);
 void func_8021CEF8(s32, s32, f64, s32);
-void func_80300D94(void *, f32, s32);
-void func_80300FF4(void *, f32, s32);
+void updateEffectState(void *, f32, s32);
+void updateCutsceneStep(void *, f32, s32);
 extern f32 D_80344FAC;
 extern f32 D_80344FB0;
 extern f32 D_80344FB4;
@@ -19,7 +19,7 @@ s32 func_803015A8(void *arg0_in, f32 arg1, s32 arg2)
   s8 *p;
   s8 *temp2;
   s32 pad[2];
-  func_80318418(*((void **) (((s8 *) arg0_in) + 0x4170)), (s32) (&sp44), (s32) (&sp40), (s32) (&sp3C));
+  objGetPosition(*((void **) (((s8 *) arg0_in) + 0x4170)), (s32) (&sp44), (s32) (&sp40), (s32) (&sp3C));
   if (sp3C < 200.0f)
   {
     var_fv0 = sp3C * 0.0025f;
@@ -45,12 +45,12 @@ s32 func_803015A8(void *arg0_in, f32 arg1, s32 arg2)
   func_8021CEF8(4, 3, (f64) (0.9959f - var_fv0), 0);
   if ((*((u8 *) (((s8 *) arg0_in) + 0x70))) != 0)
   {
-    func_80300D94(arg0_in, arg1, arg2);
+    updateEffectState(arg0_in, arg1, arg2);
   }
   else
     if ((*((u8 *) (((s8 *) arg0_in) + 0x71))) != 0)
   {
-    func_80300FF4(arg0_in, arg1, arg2);
+    updateCutsceneStep(arg0_in, arg1, arg2);
   }
   else
     if ((*((u8 *) (((s8 *) arg0_in) + 0xE0A))) != 0)

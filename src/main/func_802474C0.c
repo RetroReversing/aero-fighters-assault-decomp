@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_238b9591d9ccd81c324e.h"
 #line 1 "func.c"
-void func_802474C0(void) {
+/* Swaps the VI (video interface) context: programs the VI registers from the current context's mode and scale settings, then makes the next queued context current. */ void func_802474C0(void) {
     register OSViMode* mode;
     register OSViContext* context;
     u32 origin;

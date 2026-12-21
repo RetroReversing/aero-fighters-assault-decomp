@@ -6,7 +6,7 @@ s32 func_80223840();
 void func_802238F0();
 void func_80223B30();
 void func_8022B460();
-void func_80231A24();
+void debugPrintf();
 void alSeqpSetBank();
 extern u32 gMusicSeqPlayer;
 extern char sStrBankLoadMidiIdxRange[];
@@ -23,7 +23,7 @@ void func_80205528(s32 arg0)
   s32 temp;
   if ((arg0 >= gMusicBankCount) || (gMusicBankStreamPtrTable[arg0] == 0))
   {
-    func_80231A24(sStrBankLoadMidiIdxRange, arg0, gMusicBankCount);
+    debugPrintf(sStrBankLoadMidiIdxRange, arg0, gMusicBankCount);
     return;
   }
   temp = func_80223840(gMusicBankStreamPtrTable[arg0]);

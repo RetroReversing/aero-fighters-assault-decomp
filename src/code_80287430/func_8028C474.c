@@ -14,92 +14,92 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_8021E66C();
+s32 setTextFontIndex();
 s32 update_rgba();
-s32 func_8021E87C();
-s32 func_8021F35C();
-s32 func_8021F4E4();
-s32 func_8021FCD0();
-s32 func_802233EC();
-s32 func_8022342C();
+s32 drawTextAt();
+s32 geomVtxRecAppend();
+s32 uvVtxSavePos();
+s32 uvVtxEndPoly();
+s32 uvGfxStateSetFlags();
+s32 uvGfxStateClearFlags();
 s32 func_8023413C();
 s32 func_8028C9D0();
 extern char D_80323584[];
 extern char D_8032358C[];
 extern char D_80323590[];
 
-void func_8028C474(void *arg0) {
-    s32 var_s1;
+/* Draws the mission briefing panel with its BRIEF and THREAT labels and the line list for the current page, fading with briefing alpha. */ void func_8028C474(void *briefing) {
+    s32 i;
     
-    s32 var_s1_3;
-    s32 var_s2;
-    s32 alpha;
-    void *var_s0;
+    s32 j;
+    s32 textY;
+    s32 alphaByte;
+    void *entry;
     
     
 
-    func_8028C9D0(arg0, D_80323584, M2C_FIELD(arg0, s32 *, 0x10));
-    func_8022342C(0x400000);
-    func_8021F4E4();
-    func_8021F35C(0x19, 0x15, 0, 0, 0, 0, 0x30, 0, 0xFF);
-    func_8021F35C(0xD7, 0x15, 0, 0, 0, 0, 0x30, 0, 0xFF);
-    func_8021F35C(0xD7, 0xC0, 0, 0, 0, 0, 0x30, 0, 0xFF);
-    func_8021F35C(0x19, 0xC0, 0, 0, 0, 0, 0x30, 0, 0xFF);
-    func_8021FCD0();
-    func_8021F4E4();
-    func_8021F35C(0xE3, 0x64, 0, 0, 0, 0, 0x30, 0, 0xFF);
-    func_8021F35C(0x124, 0x64, 0, 0, 0, 0, 0x30, 0, 0xFF);
-    func_8021F35C(0x124, 0x7D, 0, 0, 0, 0, 0x30, 0, 0xFF);
-    func_8021F35C(0xE3, 0x7D, 0, 0, 0, 0, 0x30, 0, 0xFF);
-    func_8021FCD0();
-    func_802233EC(0x400000);
-    alpha = M2C_FIELD(arg0, f32 *, 0x12C) * 255.0f;
-    update_rgba(0, 0xFF, 0, alpha & 0xFF);
-    func_8021E66C(1);
-    var_s2 = 0xB1;
-    if (M2C_FIELD(arg0, s16 *, 0x12A) == 0) {
-        var_s1 = 0;
-        var_s0 = arg0;
-        if (M2C_FIELD(arg0, s16 *, 0x124) > 0) {
+    func_8028C9D0(briefing, D_80323584, M2C_FIELD(briefing, s32 *, 0x10));
+    uvGfxStateClearFlags(0x400000);
+    uvVtxSavePos();
+    geomVtxRecAppend(0x19, 0x15, 0, 0, 0, 0, 0x30, 0, 0xFF);
+    geomVtxRecAppend(0xD7, 0x15, 0, 0, 0, 0, 0x30, 0, 0xFF);
+    geomVtxRecAppend(0xD7, 0xC0, 0, 0, 0, 0, 0x30, 0, 0xFF);
+    geomVtxRecAppend(0x19, 0xC0, 0, 0, 0, 0, 0x30, 0, 0xFF);
+    uvVtxEndPoly();
+    uvVtxSavePos();
+    geomVtxRecAppend(0xE3, 0x64, 0, 0, 0, 0, 0x30, 0, 0xFF);
+    geomVtxRecAppend(0x124, 0x64, 0, 0, 0, 0, 0x30, 0, 0xFF);
+    geomVtxRecAppend(0x124, 0x7D, 0, 0, 0, 0, 0x30, 0, 0xFF);
+    geomVtxRecAppend(0xE3, 0x7D, 0, 0, 0, 0, 0x30, 0, 0xFF);
+    uvVtxEndPoly();
+    uvGfxStateSetFlags(0x400000);
+    alphaByte = M2C_FIELD(briefing, f32 *, 0x12C) * 255.0f;
+    update_rgba(0, 0xFF, 0, alphaByte & 0xFF);
+    setTextFontIndex(1);
+    textY = 0xB1;
+    if (M2C_FIELD(briefing, s16 *, 0x12A) == 0) {
+        i = 0;
+        entry = briefing;
+        if (M2C_FIELD(briefing, s16 *, 0x124) > 0) {
             do {
-                func_8021E87C(0x1E, var_s2, M2C_FIELD(var_s0, s32 **, 0x70));
-                var_s1 += 1;
-                var_s2 -= 0xA;
-                var_s0 = (unsigned char *) var_s0 + 4;
-            } while (var_s1 < M2C_FIELD(arg0, s16 *, 0x124));
+                drawTextAt(0x1E, textY, M2C_FIELD(entry, s32 **, 0x70));
+                i += 1;
+                textY -= 0xA;
+                entry = (unsigned char *) entry + 4;
+            } while (i < M2C_FIELD(briefing, s16 *, 0x124));
         }
     }
-    if (M2C_FIELD(arg0, s16 *, 0x12A) == 1) {
-        var_s1 = 0;
-        var_s0 = arg0;
-        if (M2C_FIELD(arg0, s16 *, 0x126) > 0) {
+    if (M2C_FIELD(briefing, s16 *, 0x12A) == 1) {
+        i = 0;
+        entry = briefing;
+        if (M2C_FIELD(briefing, s16 *, 0x126) > 0) {
             do {
-                func_8021E87C(0x1E, var_s2, M2C_FIELD(var_s0, s32 **, 0xAC));
-                var_s1 += 1;
-                var_s2 -= 0xA;
-                var_s0 = (unsigned char *) var_s0 + 4;
-            } while (var_s1 < M2C_FIELD(arg0, s16 *, 0x126));
+                drawTextAt(0x1E, textY, M2C_FIELD(entry, s32 **, 0xAC));
+                i += 1;
+                textY -= 0xA;
+                entry = (unsigned char *) entry + 4;
+            } while (i < M2C_FIELD(briefing, s16 *, 0x126));
         }
     }
-    if (M2C_FIELD(arg0, s16 *, 0x12A) == 2) {
-        var_s1_3 = 0;
-        var_s0 = arg0;
-        if (M2C_FIELD(arg0, s16 *, 0x128) > 0) {
+    if (M2C_FIELD(briefing, s16 *, 0x12A) == 2) {
+        j = 0;
+        entry = briefing;
+        if (M2C_FIELD(briefing, s16 *, 0x128) > 0) {
             do {
-                func_8021E87C(0x1E, var_s2, M2C_FIELD(var_s0, s32 **, 0xE8));
-                var_s1_3 += 1;
-                var_s2 -= 0xA;
-                var_s0 = (unsigned char *) var_s0 + 4;
-            } while (var_s1_3 < M2C_FIELD(arg0, s16 *, 0x128));
+                drawTextAt(0x1E, textY, M2C_FIELD(entry, s32 **, 0xE8));
+                j += 1;
+                textY -= 0xA;
+                entry = (unsigned char *) entry + 4;
+            } while (j < M2C_FIELD(briefing, s16 *, 0x128));
         }
     }
-    if (M2C_FIELD(arg0, u8 *, 0x230) != 0) {
-        func_8023413C(M2C_FIELD(arg0, s32 *, 0x234));
+    if (M2C_FIELD(briefing, u8 *, 0x230) != 0) {
+        func_8023413C(M2C_FIELD(briefing, s32 *, 0x234));
     }
-    func_8021E66C(0);
+    setTextFontIndex(0);
     update_rgba(0, 0xFF, 0, 0xFF);
-    func_8021E87C(0x1E, 0x18, D_8032358C);
-    func_8021E87C(0xBE, 0x18, D_80323590);
+    drawTextAt(0x1E, 0x18, D_8032358C);
+    drawTextAt(0xBE, 0x18, D_80323590);
 }
 
 

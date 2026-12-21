@@ -7,8 +7,8 @@ void *func_802AAE40(s32, void *, s32, s32, f32, f32, s32, s32, s32);
 s32 func_802AD4E8(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
 void func_802C47B8(void *);
 void func_802C5150(void *, void *);
-void func_802D0154(void *, f32, s32);
-void func_802E93A0(void *, f32, f32, f32, f32, f32, f32);
+void mtxRotateAxis(void *, f32, s32);
+void setColorChannels(void *, f32, f32, f32, f32, f32, f32);
 void func_802E97AC(void *, s32);
 
 typedef struct {
@@ -59,8 +59,8 @@ void func_802C35B8(void *arg0, f32 arg1) {
         sp4C[3][1] = sp3C[1];
         sp4C[3][2] = sp3C[0];
         func_802C47B8(arg0);
-        func_802D0154(&sp4C, sp98[0] + ((__repair_record_arg0 *)arg0)->field_104, 0x7A);
-        func_802D0154(&sp4C, sp90[0] + ((__repair_record_arg0 *)arg0)->field_108, 0x78);
+        mtxRotateAxis(&sp4C, sp98[0] + ((__repair_record_arg0 *)arg0)->field_104, 0x7A);
+        mtxRotateAxis(&sp4C, sp90[0] + ((__repair_record_arg0 *)arg0)->field_108, 0x78);
         sp48 = func_802AAE40(
             ((__repair_record_arg0 *)arg0)->field_0,
             &sp4C,
@@ -73,7 +73,7 @@ void func_802C35B8(void *arg0, f32 arg1) {
             1
         );
         if (sp48 != NULL) {
-            func_802E93A0(sp48, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+            setColorChannels(sp48, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f);
             func_802E97AC(sp48, 0x3EA8F5C3);
         }
         ((__repair_record_arg0 *)arg0)->field_F4 = arg1;

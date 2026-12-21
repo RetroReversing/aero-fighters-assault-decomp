@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8021E87C(s32, s32, s32);               /* extern */
+M2C_UNK drawTextAt(s32, s32, s32);               /* extern */
 
 void func_80312714(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     update_rgba(0, 0, 0, 0x96);
-    func_8021E87C(arg1 + 1, arg2 - 1, arg3);
+    drawTextAt(arg1 + 1, arg2 - 1, arg3);
     update_rgba(0, 0xFF, 0, 0x96);
-    func_8021E87C(arg1, arg2, arg3);
+    drawTextAt(arg1, arg2, arg3);
 }

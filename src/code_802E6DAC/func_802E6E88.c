@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80234AF0(void);                          /* extern */
+f32 randomFloat(void);                          /* extern */
 s32 func_802AEDD4(s32, M2C_UNK);                    /* extern */
-s32 func_802C53E8(void *, f32, s32, void *);        /* extern */
+s32 actorDispatchMode(void *, f32, s32, void *);        /* extern */
 s32 func_80318784(s32);                             /* extern */
 extern f32 D_8032AA78;
 extern f32 D_8032AA7C;
@@ -41,7 +41,7 @@ void func_802E6E88(u8 *arg0, f32 arg1, s32 arg2) {
         }
         do { do { M2C_FIELD(arg0, f32 *, 0x3C) = (f32) ((M2C_FIELD(arg0, f32 *, 0x38) * D_80343F6C) + D_80343F70); } while (0); } while (0);
         if ((M2C_FIELD(arg0, s32 *, 0xF4) != 0) && ((M2C_FIELD(arg0, f32 *, 0x768) + 3.0f) < arg1)) {
-            if ((func_80234AF0() < M2C_FIELD(arg0, f32 *, 0x38)) && (func_80318784(func_802AEDD4(D_8032B734, 1)) == M2C_FIELD(arg0, s32 *, 0x18)) && (func_802C53E8(arg0 + 0xEDC, arg1, arg2, arg0) != 0)) {
+            if ((randomFloat() < M2C_FIELD(arg0, f32 *, 0x38)) && (func_80318784(func_802AEDD4(D_8032B734, 1)) == M2C_FIELD(arg0, s32 *, 0x18)) && (actorDispatchMode(arg0 + 0xEDC, arg1, arg2, arg0) != 0)) {
                 M2C_FIELD(arg0, s8 *, 0xF9) = 1;
             }
             M2C_FIELD(arg0, f32 *, 0x768) = arg1;

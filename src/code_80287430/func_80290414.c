@@ -23,69 +23,69 @@ M2C_UNK func_802344F4(s32, M2C_UNK, s32, M2C_UNK);  /* extern */
 f32 func_8023499C();                                /* extern */
 extern M2C_UNK D_80323610;
 
-void func_80290414(void *arg0, f32 arg1) {
-    f32 temp_fv1;
+/* Runs the HUD alarm: while the HUD is active it steps an alert blink sequence through the sound table and then drives the alarm's phase machine. Guessed from the sound calls, not confirmed. */ void func_80290414(void *hud, f32 time) {
+    f32 elapsed;
     f32 sp24;
-    f32 temp_fv0;
-    s32 temp_v0;
+    f32 clock;
+    s32 phase;
 
-    if (M2C_FIELD(arg0, u8 *, 0x10) != 0) {
-        if (M2C_FIELD(arg0, f32 *, 0x18C) < 0.0f) {
-            M2C_FIELD(arg0, f32 *, 0x18C) = arg1;
+    if (M2C_FIELD(hud, u8 *, 0x10) != 0) {
+        if (M2C_FIELD(hud, f32 *, 0x18C) < 0.0f) {
+            M2C_FIELD(hud, f32 *, 0x18C) = time;
         }
-        temp_fv1 = arg1 - M2C_FIELD(arg0, f32 *, 0x18C);
-        sp24 = temp_fv1;
-        func_8023413C(M2C_FIELD(arg0, s32 *, 0x358));
-        if (M2C_FIELD(arg0, f32 *, 0x194) > 0.0f) {
-            if (M2C_FIELD(arg0, f32 *, 0x190) < 0.0f) {
-                M2C_FIELD(arg0, f32 *, 0x190) = temp_fv1;
+        elapsed = time - M2C_FIELD(hud, f32 *, 0x18C);
+        sp24 = elapsed;
+        func_8023413C(M2C_FIELD(hud, s32 *, 0x358));
+        if (M2C_FIELD(hud, f32 *, 0x194) > 0.0f) {
+            if (M2C_FIELD(hud, f32 *, 0x190) < 0.0f) {
+                M2C_FIELD(hud, f32 *, 0x190) = elapsed;
             }
-            if (M2C_FIELD(arg0, f32 *, 0x180) < 0.0f) {
-                M2C_FIELD(arg0, f32 *, 0x180) = temp_fv1;
+            if (M2C_FIELD(hud, f32 *, 0x180) < 0.0f) {
+                M2C_FIELD(hud, f32 *, 0x180) = elapsed;
             }
-            if (M2C_FIELD(arg0, f32 *, 0x194) <= (temp_fv1 - M2C_FIELD(arg0, f32 *, 0x190))) {
-                M2C_FIELD(arg0, f32 *, 0x194) = 0.0f;
+            if (M2C_FIELD(hud, f32 *, 0x194) <= (elapsed - M2C_FIELD(hud, f32 *, 0x190))) {
+                M2C_FIELD(hud, f32 *, 0x194) = 0.0f;
                 return;
             }
-            if (M2C_FIELD(arg0, f32 *, 0x184) <= (temp_fv1 - M2C_FIELD(arg0, f32 *, 0x180))) {
-                M2C_FIELD(arg0, f32 *, 0x180) = temp_fv1;
-                M2C_FIELD(arg0, s16 *, 0x17C) = (s16) (M2C_FIELD(arg0, s16 *, 0x17C) + 1);
-                M2C_FIELD(arg0, s16 *, 0x17C) = (s16) ((s16) M2C_FIELD(arg0, s16 *, 0x17C) % 12);
+            if (M2C_FIELD(hud, f32 *, 0x184) <= (elapsed - M2C_FIELD(hud, f32 *, 0x180))) {
+                M2C_FIELD(hud, f32 *, 0x180) = elapsed;
+                M2C_FIELD(hud, s16 *, 0x17C) = (s16) (M2C_FIELD(hud, s16 *, 0x17C) + 1);
+                M2C_FIELD(hud, s16 *, 0x17C) = (s16) ((s16) M2C_FIELD(hud, s16 *, 0x17C) % 12);
             }
-            sp24 = temp_fv1;
-            func_802344F4(M2C_FIELD(arg0, s32 *, 0x360), 9, *((M2C_UNK *)((s8 *)&D_80323610 + (M2C_FIELD(arg0, s16 *, 0x17C) * 4))) + 0xB, 0);
-            func_8023413C(M2C_FIELD(arg0, s32 *, 0x360));
+            sp24 = elapsed;
+            func_802344F4(M2C_FIELD(hud, s32 *, 0x360), 9, *((M2C_UNK *)((s8 *)&D_80323610 + (M2C_FIELD(hud, s16 *, 0x17C) * 4))) + 0xB, 0);
+            func_8023413C(M2C_FIELD(hud, s32 *, 0x360));
             goto block_13;
         }
 block_13:
-        sp24 = temp_fv1;
-        temp_fv0 = func_8023499C();
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0x130);
-        if ((temp_v0 == 0) && (((s32) (temp_fv0 * 1000.0f) % 90) == 0)) {
-            M2C_FIELD(arg0, s32 *, 0x130) = 4;
+        sp24 = elapsed;
+        clock = func_8023499C();
+        phase = M2C_FIELD(hud, s32 *, 0x130);
+        if ((phase == 0) && (((s32) (clock * 1000.0f) % 90) == 0)) {
+            M2C_FIELD(hud, s32 *, 0x130) = 4;
             return;
         }
-        if (temp_v0 != 0) {
-            if (M2C_FIELD(arg0, f32 *, 0x138) <= (temp_fv1 - M2C_FIELD(arg0, f32 *, 0x134))) {
-                M2C_FIELD(arg0, f32 *, 0x134) = temp_fv1;
-                if (temp_v0 == 4) {
-                    M2C_FIELD(arg0, s32 *, 0x130) = 2;
-                    func_802344F4(M2C_FIELD(arg0, s32 *, 0x35C), 9, 0x10, 0);
+        if (phase != 0) {
+            if (M2C_FIELD(hud, f32 *, 0x138) <= (elapsed - M2C_FIELD(hud, f32 *, 0x134))) {
+                M2C_FIELD(hud, f32 *, 0x134) = elapsed;
+                if (phase == 4) {
+                    M2C_FIELD(hud, s32 *, 0x130) = 2;
+                    func_802344F4(M2C_FIELD(hud, s32 *, 0x35C), 9, 0x10, 0);
                     goto block_24;
                 }
-                if (temp_v0 == 2) {
-                    M2C_FIELD(arg0, s32 *, 0x130) = 3;
-                    func_802344F4(M2C_FIELD(arg0, s32 *, 0x35C), 9, 0xF, 0);
+                if (phase == 2) {
+                    M2C_FIELD(hud, s32 *, 0x130) = 3;
+                    func_802344F4(M2C_FIELD(hud, s32 *, 0x35C), 9, 0xF, 0);
                     goto block_24;
                 }
-                if (temp_v0 == 3) {
-                    M2C_FIELD(arg0, s32 *, 0x130) = 0;
+                if (phase == 3) {
+                    M2C_FIELD(hud, s32 *, 0x130) = 0;
                     return;
                 }
                 goto block_24;
             }
 block_24:
-            func_8023413C(M2C_FIELD(arg0, s32 *, 0x35C));
+            func_8023413C(M2C_FIELD(hud, s32 *, 0x35C));
         }
     }
 }

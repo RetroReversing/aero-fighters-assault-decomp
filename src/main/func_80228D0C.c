@@ -2,8 +2,8 @@
 #line 1 "func.c"
 typedef f32 MtxF[4][4];
 void copy_matrix(MtxF *dst, MtxF *src);
-void func_802297A8(MtxF *dst, MtxF *a, MtxF *b);
-void func_80231A24(char *, ...);
+void math_mtx4Mult(MtxF *dst, MtxF *a, MtxF *b);
+void debugPrintf(char *, ...);
 extern s32 gCurEntityIndex;
 extern char sDbMstackPushFullFmt[];
 extern MtxF *gEntityMatrixArray;
@@ -13,12 +13,12 @@ void func_80228D0C(MtxF *m) {
 
     gCurEntityIndex++;
     if (gCurEntityIndex >= gEntityCount) {
-        func_80231A24(sDbMstackPushFullFmt);
+        debugPrintf(sDbMstackPushFullFmt);
     } else if (gCurEntityIndex == 0) {
         copy_matrix((MtxF *)((s32)gEntityMatrixArray + (gCurEntityIndex << 6)), m);
     } else {
         p = (MtxF *)((s32)gEntityMatrixArray + (gCurEntityIndex << 6));
-        func_802297A8(p, p - 1, m);
+        math_mtx4Mult(p, p - 1, m);
     }
 }
 

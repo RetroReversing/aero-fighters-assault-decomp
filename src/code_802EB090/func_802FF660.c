@@ -1,11 +1,11 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_8021ACB0(s32, s32);
+s32 uvDobjSetModel(s32, s32);
 s32 func_8021B240(s32, s32, s32, s32);
 s32 func_8021B4B0(s32, s32, s32 *);
-s32 func_8021BA90();
+s32 uvDobjAllocId();
 s32 func_80224CA8(s32);
-s32 func_8028D268(void *, s32, s32, void *, s32 *, s32);
+s32 initBossStage(void *, s32, s32, void *, s32 *, s32);
 s32 func_8028DB0C(void *, s32 *);
 s32 func_8028DD58(void *, s32, s32, s32 *);
 s32 func_8028DE50(void *, s32, s32 *);
@@ -28,15 +28,15 @@ s32 func_802FF660(void *arg0, s32 arg1, s32 arg2)
   func_80224CA8(0x20);
   func_80224CA8(0x1F);
   temp_s0 = ((unsigned char *) arg0) + 0x70;
-  func_8028D268(temp_s0, 0xB, 7, arg0, &D_803292FC, 4);
+  initBossStage(temp_s0, 0xB, 7, arg0, &D_803292FC, 4);
   func_8028DD58(temp_s0, 1, 0xC, &D_80329214);
   func_8028DD58(temp_s0, 2, 0xA, &D_80329244);
   func_8028DD58(temp_s0, 3, 7, &D_8032926C);
   func_8028DB0C(temp_s0, &D_80329288);
   func_8028DE50(temp_s0, 3, &D_803292D8);
-  temp_v0 = func_8021BA90();
+  temp_v0 = uvDobjAllocId();
   *((s32 *) (((char *) arg0) + 0x2A8)) = temp_v0;
-  func_8021ACB0(temp_v0, 0xD9);
+  uvDobjSetModel(temp_v0, 0xD9);
   math_mtx4Identity(sp30);
   sp60[0] = -200.0f;
   sp60[1] = -270.0f;

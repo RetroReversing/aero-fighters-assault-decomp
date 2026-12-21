@@ -2,7 +2,7 @@
 #line 1 "func.c"
 f32 func_80318194(void *);
 void func_802C5364(void *, f32, f32, s32 *, f32);
-void func_802C53E8(void *, f32, f32);
+void actorDispatchMode(void *, f32, f32);
 
 void func_803054F8(u8 *arg0, f32 arg1, f32 arg2) {
     void *sp3C;
@@ -17,30 +17,30 @@ void func_803054F8(u8 *arg0, f32 arg1, f32 arg2) {
             f = func_80318194(arg0);
             sp3C = arg0 + 0x448;
             func_802C5364(sp3C, arg1, arg2, sp48, f);
-            func_802C53E8(sp3C, arg1, arg2);
+            actorDispatchMode(sp3C, arg1, arg2);
         }
         if (*(f32 *)(arg0 + 0xC30) > 0.0f) {
             f = func_80318194(arg0);
             sp3C = arg0 + 0x5DC;
             func_802C5364(sp3C, arg1, arg2, sp48, f);
-            func_802C53E8(sp3C, arg1, arg2);
+            actorDispatchMode(sp3C, arg1, arg2);
         }
         if (*(f32 *)(arg0 + 0xC34) > 0.0f) {
             f = func_80318194(arg0);
             sp3C = arg0 + 0x770;
             func_802C5364(sp3C, arg1, arg2, sp48, f);
-            func_802C53E8(sp3C, arg1, arg2);
+            actorDispatchMode(sp3C, arg1, arg2);
         }
         if (*(f32 *)(arg0 + 0xC38) > 0.0f) {
             f = func_80318194(arg0);
             sp3C = arg0 + 0x904;
             func_802C5364(sp3C, arg1, arg2, sp48, f);
-            func_802C53E8(sp3C, arg1, arg2);
+            actorDispatchMode(sp3C, arg1, arg2);
         }
     }
     f = func_80318194(arg0);
     sp3C = arg0 + 0xA98;
     func_802C5364(sp3C, arg1, arg2, sp48, f);
-    func_802C53E8(sp3C, arg1, arg2);
+    actorDispatchMode(sp3C, arg1, arg2);
 }
 

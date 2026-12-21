@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 f32 func_803003A4(f32, f32);                        /* extern */
 f32 func_803173C4(s32, s32);                        /* extern */
-f32 func_80317500(s32);                             /* extern */
+f32 actorDistanceToObject(s32);                             /* extern */
 f32 func_80318194(s32);                             /* extern */
 f32 func_80318490(s32, s32);                        /* extern */
 extern f32 D_803417FC;
@@ -33,7 +33,7 @@ s32 func_802BCEBC(void *arg0, s32 arg1) {
     s32 var_v0;
     f32 temp_fv1;
 
-    sp34 = func_80317500(M2C_FIELD(arg0, s32 *, 4)) * D_803417FC;
+    sp34 = actorDistanceToObject(M2C_FIELD(arg0, s32 *, 4)) * D_803417FC;
     sp30 = func_803173C4(M2C_FIELD(arg0, s32 *, 4), arg1);
     sp2C = func_80318490(M2C_FIELD(arg0, s32 *, 4), arg1);
     temp_fa1 = func_80318194(arg1);

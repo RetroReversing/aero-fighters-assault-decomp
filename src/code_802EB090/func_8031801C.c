@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-void func_80231A24(void *, void *, void *);
+void debugPrintf(void *, void *, void *);
 s32 func_802AECD8(s32);
 s32 func_802AEE00(s32);
 void func_802CF808(void *, void *);
@@ -19,7 +19,7 @@ void func_8031801C(u8 *arg0, s32 arg1) {
 
     var_v1 = *(u8 **)(arg0 + 0xC);
     if (var_v1 == NULL) {
-        func_80231A24(D_8032B8D4, D_8032B8E8, arg0);
+        debugPrintf(D_8032B8D4, D_8032B8E8, arg0);
         *(s32 *)0 = 0x29A;
         var_v1 = *(u8 **)(arg0 + 0xC);
     }

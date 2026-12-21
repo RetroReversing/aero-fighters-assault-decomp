@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8021B6D4(s32, s32, M2C_UNK *);         /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);                   /* extern */
-M2C_UNK func_802297A8(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK math_mtx4Mult(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 
 void func_80314640(void *arg0, M2C_UNK *arg1, s32 arg2, s32 arg3) {
 int *__repair_home2 = &arg2;
@@ -32,7 +32,7 @@ int *__repair_home2 = &arg2;
         var_s1 = (*__repair_home2);
         do {
             func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), var_s1, sp38);
-            func_802297A8(arg1, arg1, sp38);
+            math_mtx4Mult(arg1, arg1, sp38);
             var_s0 += 1;
             var_s1 += 1;
         } while (var_s0 != arg3);

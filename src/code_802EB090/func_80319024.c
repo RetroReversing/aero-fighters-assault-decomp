@@ -5,7 +5,7 @@ s32 func_80319260(void *);
 s32 func_802AB150(s32, void *);
 s32 func_802AB584(s32, void *, s32);
 void func_80309964(void);
-f32 func_80316B10(void *, s32, f32, f32);
+f32 scaleByLevelGap(void *, s32, f32, f32);
 extern s32 D_8032B734;
 extern f64 D_803475F8;
 extern f32 D_80347600;
@@ -22,7 +22,7 @@ s32 func_80319024(void *arg0, f32 arg1, f32 arg2, s32 arg3, u8 arg4) {
 
     sp24 = 0;
     if ((*(f32 *)((s8 *)arg0 + 0x50) == 0.0f) && (arg1 > 0.0f)) {
-        temp_fv0 = func_80316B10(arg0, *(s32 *)((s8 *)arg0 + 0x44), arg2, arg1);
+        temp_fv0 = scaleByLevelGap(arg0, *(s32 *)((s8 *)arg0 + 0x44), arg2, arg1);
         var_fa0 = temp_fv0;
         if (*(s32 *)((s8 *)arg0 + 0x14) != 5) {
             temp_fv1 = (f64)*(f32 *)((s8 *)arg0 + 0x48) * D_803475F8;

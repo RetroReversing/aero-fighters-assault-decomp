@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_802D257C();
 extern char D_8032B95C[];
 extern char D_8032B970[];
@@ -25,7 +25,7 @@ void func_803181E8(void *arg0) {
 
     var_a1 = M2C_FIELD(arg0, s32 *, 0xC);
     if (var_a1 == 0) {
-        func_80231A24(D_8032B95C, D_8032B970, arg0);
+        debugPrintf(D_8032B95C, D_8032B970, arg0);
         *(s32 *)NULL = 0x29A;
         var_a1 = M2C_FIELD(arg0, s32 *, 0xC);
     }

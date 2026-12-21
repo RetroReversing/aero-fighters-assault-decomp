@@ -20,58 +20,58 @@ typedef struct {
     u8 count3;
 } UnkArg0;
 
-void func_802A79A0(UnkArg0 *arg0) {
-    u8 i;
-    u8 *p1;
-    u8 *p2;
-    u8 *p3;
-    u8 *vt;
+/* Runs each live object in the three object pools for one frame: calls its update method and releases any object whose status check reports it finished (pool 3 also clears the slot). */ void func_802A79A0(UnkArg0 *pools) {
+    u8 idx;
+    u8 *obj1;
+    u8 *obj2;
+    u8 *obj3;
+    u8 *vtbl;
 
-    for (i = 0; i < arg0->count1; i++) {
-        p1 = arg0->arr1[i];
-        if (p1 != NULL && func_80317D90(p1) != 0 && func_802E4544(arg0->arr1[i]) != 0) {
-            p1 = arg0->arr1[i];
-            vt = *(u8 **)(p1 + 0x1A0);
-            ((void (*)(void *, s32, s32, void *))(*(s32 *)(vt + 0x54)))(*(s16 *)(vt + 0x50) + p1, arg0->unk_32A8, arg0->unk_32B0, p1);
-            func_80319E80(arg0->arr1[i]);
-            p1 = arg0->arr1[i];
-            vt = *(u8 **)(p1 + 0x1A0);
-            if ((((s32 (*)(void *, s32, s32, void *))(*(s32 *)(vt + 0x9C)))(*(s16 *)(vt + 0x98) + p1, arg0->unk_32A8, arg0->unk_32B0, p1) & 0xFF) == 0) {
-                p1 = arg0->arr1[i];
-                vt = *(u8 **)(p1 + 0x1A0);
-                ((void (*)(void *, s32))(*(s32 *)(vt + 0xAC)))(*(s16 *)(vt + 0xA8) + p1, 0);
+    for (idx = 0; idx < pools->count1; idx++) {
+        obj1 = pools->arr1[idx];
+        if (obj1 != NULL && func_80317D90(obj1) != 0 && func_802E4544(pools->arr1[idx]) != 0) {
+            obj1 = pools->arr1[idx];
+            vtbl = *(u8 **)(obj1 + 0x1A0);
+            ((void (*)(void *, s32, s32, void *))(*(s32 *)(vtbl + 0x54)))(*(s16 *)(vtbl + 0x50) + obj1, pools->unk_32A8, pools->unk_32B0, obj1);
+            func_80319E80(pools->arr1[idx]);
+            obj1 = pools->arr1[idx];
+            vtbl = *(u8 **)(obj1 + 0x1A0);
+            if ((((s32 (*)(void *, s32, s32, void *))(*(s32 *)(vtbl + 0x9C)))(*(s16 *)(vtbl + 0x98) + obj1, pools->unk_32A8, pools->unk_32B0, obj1) & 0xFF) == 0) {
+                obj1 = pools->arr1[idx];
+                vtbl = *(u8 **)(obj1 + 0x1A0);
+                ((void (*)(void *, s32))(*(s32 *)(vtbl + 0xAC)))(*(s16 *)(vtbl + 0xA8) + obj1, 0);
             }
         }
     }
-    for (i = 0; i < arg0->count2; i++) {
-        p2 = arg0->arr2[i];
-        if (p2 != NULL && func_80317D90(p2) != 0 && func_802E4544(arg0->arr2[i]) != 0) {
-            p2 = arg0->arr2[i];
-            vt = *(u8 **)(p2 + 0x1A0);
-            ((void (*)(void *, s32, s32))(*(s32 *)(vt + 0x54)))(*(s16 *)(vt + 0x50) + p2, arg0->unk_32A8, arg0->unk_32B0);
-            p2 = arg0->arr2[i];
-            vt = *(u8 **)(p2 + 0x1A0);
-            if ((((s32 (*)(void *, s32, s32))(*(s32 *)(vt + 0x9C)))(*(s16 *)(vt + 0x98) + p2, arg0->unk_32A8, arg0->unk_32B0) & 0xFF) == 0) {
-                p2 = arg0->arr2[i];
-                vt = *(u8 **)(p2 + 0x1A0);
-                ((void (*)(void *, s32))(*(s32 *)(vt + 0xAC)))(*(s16 *)(vt + 0xA8) + p2, 0);
+    for (idx = 0; idx < pools->count2; idx++) {
+        obj2 = pools->arr2[idx];
+        if (obj2 != NULL && func_80317D90(obj2) != 0 && func_802E4544(pools->arr2[idx]) != 0) {
+            obj2 = pools->arr2[idx];
+            vtbl = *(u8 **)(obj2 + 0x1A0);
+            ((void (*)(void *, s32, s32))(*(s32 *)(vtbl + 0x54)))(*(s16 *)(vtbl + 0x50) + obj2, pools->unk_32A8, pools->unk_32B0);
+            obj2 = pools->arr2[idx];
+            vtbl = *(u8 **)(obj2 + 0x1A0);
+            if ((((s32 (*)(void *, s32, s32))(*(s32 *)(vtbl + 0x9C)))(*(s16 *)(vtbl + 0x98) + obj2, pools->unk_32A8, pools->unk_32B0) & 0xFF) == 0) {
+                obj2 = pools->arr2[idx];
+                vtbl = *(u8 **)(obj2 + 0x1A0);
+                ((void (*)(void *, s32))(*(s32 *)(vtbl + 0xAC)))(*(s16 *)(vtbl + 0xA8) + obj2, 0);
             }
         }
     }
-    for (i = 0; i < arg0->count3; i++) {
-        p3 = arg0->arr3[i];
-        if (p3 == NULL) {
+    for (idx = 0; idx < pools->count3; idx++) {
+        obj3 = pools->arr3[idx];
+        if (obj3 == NULL) {
             continue;
         }
-        vt = *(u8 **)(p3 + 0x1A0);
-        ((void (*)(void *, s32, s32))(*(s32 *)(vt + 0x54)))(*(s16 *)(vt + 0x50) + p3, arg0->unk_32A8, arg0->unk_32B0);
-        p3 = arg0->arr3[i];
-        vt = *(u8 **)(p3 + 0x1A0);
-        if ((((s32 (*)(void *, s32, s32))(*(s32 *)(vt + 0x9C)))(*(s16 *)(vt + 0x98) + p3, arg0->unk_32A8, arg0->unk_32B0) & 0xFF) == 0) {
-            p3 = arg0->arr3[i];
-            vt = *(u8 **)(p3 + 0x1A0);
-            ((void (*)(void *, s32))(*(s32 *)(vt + 0xAC)))(*(s16 *)(vt + 0xA8) + p3, 0);
-            arg0->arr3[i] = NULL;
+        vtbl = *(u8 **)(obj3 + 0x1A0);
+        ((void (*)(void *, s32, s32))(*(s32 *)(vtbl + 0x54)))(*(s16 *)(vtbl + 0x50) + obj3, pools->unk_32A8, pools->unk_32B0);
+        obj3 = pools->arr3[idx];
+        vtbl = *(u8 **)(obj3 + 0x1A0);
+        if ((((s32 (*)(void *, s32, s32))(*(s32 *)(vtbl + 0x9C)))(*(s16 *)(vtbl + 0x98) + obj3, pools->unk_32A8, pools->unk_32B0) & 0xFF) == 0) {
+            obj3 = pools->arr3[idx];
+            vtbl = *(u8 **)(obj3 + 0x1A0);
+            ((void (*)(void *, s32))(*(s32 *)(vtbl + 0xAC)))(*(s16 *)(vtbl + 0xA8) + obj3, 0);
+            pools->arr3[idx] = NULL;
         }
     }
 }

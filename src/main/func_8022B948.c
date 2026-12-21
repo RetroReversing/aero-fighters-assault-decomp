@@ -3,7 +3,7 @@
 s32 func_8022B2F4(s32, s32);
 s32 func_8022B374(s32 *);
 s32 func_8022B80C(s32, s32);
-s32 func_80231A24(s32 *);
+s32 debugPrintf(s32 *);
 extern s32 sMemAllocOutOfMemMsg;
 extern s32 gImgMemBlockIdx;
 extern u32 gImgMemBlockTable;
@@ -26,7 +26,7 @@ s32 func_8022B948(s32 arg0, s32 arg1) {
     temp_t2 = sp24 + arg0;
     gHeapCurPtr[0] = temp_t2;
     if (gHeapCurPtr[0] >= gHeapEndAddr[0]) {
-        do { func_80231A24(&sMemAllocOutOfMemMsg); } while (0);
+        do { debugPrintf(&sMemAllocOutOfMemMsg); } while (0);
         gHeapCurPtr[0] = gImgMemBlockTable;
         gHeapOverflowBytes += arg0;
         gImgMemBlockIdx = 0;

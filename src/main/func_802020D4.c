@@ -9,7 +9,7 @@ typedef struct {
 } Emitter;
 
 s32 func_80201FB8(u8);
-void func_80231A24(s32 a0, ...);
+void debugPrintf(s32 a0, ...);
 extern char sFmtEmittersStatus[];
 extern char sFmtEmittersOnPlaylist[];
 extern s32 gActiveEmitterCount;
@@ -32,10 +32,10 @@ void func_802020D4(u8 arg0) {
         }
     }
     if (count > 0) {
-        func_80231A24((s32)sFmtEmittersStatus, count, arg0 ? sStrReleased : sStrStillInUse);
+        debugPrintf((s32)sFmtEmittersStatus, count, arg0 ? sStrReleased : sStrStillInUse);
     }
     if (gActiveEmitterCount > 0) {
-        func_80231A24((s32)sFmtEmittersOnPlaylist, gActiveEmitterCount);
+        debugPrintf((s32)sFmtEmittersOnPlaylist, gActiveEmitterCount);
     }
 }
 

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *);        /* extern */
 extern M2C_UNK D_8032BA04;
 extern M2C_UNK D_8032BA18;
 
@@ -28,7 +28,7 @@ void func_80318418(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
     if (var_v1 == NULL) {
-        func_80231A24(&D_8032BA04, &D_8032BA18);
+        debugPrintf(&D_8032BA04, &D_8032BA18);
         *(s32 *)0 = (s32)(0x29A);
         var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
     }

@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80233CE8();                                /* extern */
+s32 uvSprtGetId();                                /* extern */
 M2C_UNK func_80233D58(s32);                         /* extern */
 M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_802FA5F0(s32, s32);                    /* extern */
-M2C_UNK func_802FBF74(s32, s32);                    /* extern */
+M2C_UNK initBriefingScreen(s32, s32);                    /* extern */
+M2C_UNK initFighterSelectScreen(s32, s32);                    /* extern */
 
 s32 func_802CD1F4(void *arg0, s32 arg1) {
     s32 temp_a0;
@@ -37,7 +37,7 @@ s32 func_802CD1F4(void *arg0, s32 arg1) {
             func_80233D58(temp_a0);
             M2C_FIELD(arg0, s32 *, 0x14) = -1;
         }
-        func_802FA5F0(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 8));
+        initBriefingScreen(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 8));
         break;
     case 9:
         temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x14);
@@ -45,10 +45,10 @@ s32 func_802CD1F4(void *arg0, s32 arg1) {
             func_80233D58(temp_a0_2);
             M2C_FIELD(arg0, s32 *, 0x14) = -1;
         }
-        temp_v0_2 = func_80233CE8();
+        temp_v0_2 = uvSprtGetId();
         M2C_FIELD(arg0, s32 *, 0x14) = temp_v0_2;
         func_802344F4(temp_v0_2, 9, 0x15, 2, 0x10, 0xE0, 0);
-        func_802FBF74(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 8));
+        initFighterSelectScreen(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 8));
         break;
     }
     return 1;

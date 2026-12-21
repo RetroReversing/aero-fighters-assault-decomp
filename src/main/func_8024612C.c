@@ -1,22 +1,22 @@
 #include "decompdecomp_sync_31eb6415bad75466b4e1.h"
 #line 1 "func.c"
-/* Same-name source lead: corrupted_init in I.S.S.98; verified ROM source. Destination verification required. */
-/* identical to corrupted_init in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
+/* Same-name source lead: osPfsRebuildInodeCache in I.S.S.98; verified ROM source. Destination verification required. */
+/* identical to osPfsRebuildInodeCache in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006446C in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80077630 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001D13C in Forsaken (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsRebuildInodeCache in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsRebuildInodeCache in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsRebuildInodeCache in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsRebuildInodeCache in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsRebuildInodeCache in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A633C in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsRebuildInodeCache in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003D07C in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to osPfsRebuildInodeCache in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsRebuildInodeCache in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsRebuildInodeCache in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsRebuildInodeCache in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -5398,14 +5398,14 @@ s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
 s32 osPfsChecker(OSPfs* pfs);
 
 s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
-s32 func_8024612C(OSPfs* pfs, __OSInodeCache* cache) {
+/* Rebuilds the controller-pak inode cache by scanning each bank's inode pages and marking, per page, the banks that hold inode-referenced pages. */ s32 func_8024612C(OSPfs* pfs, __OSInodeCache* cache) {
     int i;
-    int n;
-    int offset;
+    int mapIdx;
+    int firstPage;
     u8 bank;
-    __OSInodeUnit tpage;
-    __OSInode tmp_inode;
-    s32 ret;
+    __OSInodeUnit inodePage;
+    __OSInode inodeBuf;
+    s32 err;
 
     for (i = 0; i < (8  * 32 ) ; i++) {
         cache->map[i] = 0;
@@ -5413,23 +5413,23 @@ s32 func_8024612C(OSPfs* pfs, __OSInodeCache* cache) {
 
     cache->bank = -1;
     for (bank = 0; bank < pfs->banks; bank++) {
-        offset = bank > 0 ? 1 : pfs->inode_start_page;
+        firstPage = bank > 0 ? 1 : pfs->inode_start_page;
 
-        ret = __osPfsRWInode(pfs, &tmp_inode, 0 , bank);
+        err = __osPfsRWInode(pfs, &inodeBuf, 0 , bank);
 
-        if (ret != 0 && ret != 3 ) {
-            return ret;
+        if (err != 0 && err != 3 ) {
+            return err;
         }
 
-        for (i = offset; i < ((s32) (sizeof( tmp_inode.inode_page ) / sizeof( tmp_inode.inode_page [0]))) ; i++) {
-            tpage = tmp_inode.inode_page[i];
+        for (i = firstPage; i < ((s32) (sizeof( inodeBuf.inode_page ) / sizeof( inodeBuf.inode_page [0]))) ; i++) {
+            inodePage = inodeBuf.inode_page[i];
 
-            if (tpage.ipage >= pfs->inode_start_page && tpage.inode_t.bank != bank) {
+            if (inodePage.ipage >= pfs->inode_start_page && inodePage.inode_t.bank != bank) {
 
-                n = ((tpage.inode_t.page) / (128 / 32 ) ) +
-                    ((tpage.inode_t.bank % 8 ) * 32 );
+                mapIdx = ((inodePage.inode_t.page) / (128 / 32 ) ) +
+                    ((inodePage.inode_t.bank % 8 ) * 32 );
 
-                cache->map[n] |= 1 << (bank % 8 );
+                cache->map[mapIdx] |= 1 << (bank % 8 );
             }
         }
     }

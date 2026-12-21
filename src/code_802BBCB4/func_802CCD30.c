@@ -19,7 +19,7 @@ s32 func_802CA0CC();
 s32 func_802CA3A8();
 s32 func_802CB998();
 u8 func_802CD1F4();
-extern s8 D_8032AA80;
+extern s8 sGameMode;
 extern u8 D_8032AA84;
 
 u8 func_802CCD30(void *arg0) {
@@ -32,13 +32,13 @@ u8 func_802CCD30(void *arg0) {
         temp_v0 = M2C_FIELD(arg0, u8 *, 0x1B);
         switch (temp_v0) {                          /* irregular */
         case 0:
-            D_8032AA80 = 0xE;
+            sGameMode = 0xE;
             M2C_FIELD(arg0, u8 *, 0x86) = 6;
             D_8032AA84 = M2C_FIELD(arg0, u8 *, 0x86);
             sp27 = 0;
             break;
         case 1:
-            D_8032AA80 = 0xE;
+            sGameMode = 0xE;
             M2C_FIELD(arg0, u8 *, 0x86) = 7;
             D_8032AA84 = M2C_FIELD(arg0, u8 *, 0x86);
             sp27 = 0;

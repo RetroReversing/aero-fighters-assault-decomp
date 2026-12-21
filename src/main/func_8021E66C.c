@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *, s32);              /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
 extern void *gChanState;
 extern s32 gCurFontIndex;
 extern s32 gCurFontSpacing;
@@ -31,7 +31,7 @@ void func_8021E66C(s32 arg0) {
     if (*(s32 *)(M2C_FIELD(gChanState, s32 *, 0x44) + (arg0 * 4)) != 0) {
         gCurFontIndex = arg0;
     } else {
-        func_80231A24(sFontNotInDatasetMsg, arg0);
+        debugPrintf(sFontNotInDatasetMsg, arg0);
     }
     gCurFontSpacing = (s32) *M2C_FIELD(*(s32 *)(M2C_FIELD(gChanState, s32 *, 0x44) + (gCurFontIndex * 4)), s16 **, 0xC);
 }

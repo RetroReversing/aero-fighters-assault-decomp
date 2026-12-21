@@ -14,39 +14,39 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021F35C(s32, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_8021F4E4();                            /* extern */
-M2C_UNK func_8021FCD0();                            /* extern */
-M2C_UNK func_8022331C();                            /* extern */
-M2C_UNK func_8022337C();                            /* extern */
-M2C_UNK func_8022342C(M2C_UNK);                     /* extern */
+M2C_UNK geomVtxRecAppend(s32, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK uvVtxSavePos();                            /* extern */
+M2C_UNK uvVtxEndPoly();                            /* extern */
+M2C_UNK uvGfxStatePush();                            /* extern */
+M2C_UNK uvGfxStatePop();                            /* extern */
+M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
 
-void func_802CE7E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_8022331C();
-    func_8022342C(0x400000);
-    func_8021F4E4();
-    func_8021F35C(0, 0, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(arg0, 0, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(arg0, 0xF0, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(0, 0xF0, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021FCD0();
-    func_8021F4E4();
-    func_8021F35C(arg0, 0, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(arg2, 0, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(arg2, arg1, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(arg0, arg1, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021FCD0();
-    func_8021F4E4();
-    func_8021F35C(arg0, arg3, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(arg2, arg3, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(arg2, 0xF0, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(arg0, 0xF0, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021FCD0();
-    func_8021F4E4();
-    func_8021F35C(arg2, 0, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(0x140, 0, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(0x140, 0xF0, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(arg2, 0xF0, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021FCD0();
-    func_8022337C();
+/* Draws four quads that cover the 320x240 screen except the rectangle (left, top)-(right, bottom), masking that area out. */ void func_802CE7E0(s32 left, s32 top, s32 right, s32 bottom) {
+    uvGfxStatePush();
+    uvGfxStateClearFlags(0x400000);
+    uvVtxSavePos();
+    geomVtxRecAppend(0, 0, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(left, 0, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(left, 0xF0, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(0, 0xF0, 0, 0, 0, 0, 0, 0, 0xFF);
+    uvVtxEndPoly();
+    uvVtxSavePos();
+    geomVtxRecAppend(left, 0, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(right, 0, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(right, top, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(left, top, 0, 0, 0, 0, 0, 0, 0xFF);
+    uvVtxEndPoly();
+    uvVtxSavePos();
+    geomVtxRecAppend(left, bottom, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(right, bottom, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(right, 0xF0, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(left, 0xF0, 0, 0, 0, 0, 0, 0, 0xFF);
+    uvVtxEndPoly();
+    uvVtxSavePos();
+    geomVtxRecAppend(right, 0, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(0x140, 0, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(0x140, 0xF0, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(right, 0xF0, 0, 0, 0, 0, 0, 0, 0xFF);
+    uvVtxEndPoly();
+    uvGfxStatePop();
 }

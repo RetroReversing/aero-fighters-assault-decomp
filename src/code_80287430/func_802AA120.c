@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 M2C_UNK func_8028DF00(void *, M2C_UNK);             /* extern */
 M2C_UNK func_8029DD84(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802A9170();                            /* extern */
+M2C_UNK teardownStageState();                            /* extern */
 M2C_UNK func_802BBE2C(void *, M2C_UNK);             /* extern */
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK func_802CD3C8(void *, M2C_UNK);             /* extern */
@@ -43,8 +43,8 @@ void func_802AA120(u8 *arg0, s32 arg1) {
     u8 *temp_v1;
 
     if (arg0 != NULL) {
-        func_802A9170();
-        func_80231A24(&D_80326048);
+        teardownStageState();
+        debugPrintf(&D_80326048);
         do { temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x65FC); } while (0);
         temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 0x6C);
         M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x54)(M2C_FIELD(temp_v0, s16 *, 0x50) + temp_v1);

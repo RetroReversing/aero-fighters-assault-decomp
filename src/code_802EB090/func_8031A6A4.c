@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 func_8020664C();
 f64 func_80207130();
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_8031A360();
 void *func_8031A36C();
 s32 func_8031A38C();
@@ -43,7 +43,7 @@ void func_8031A6A4(void) {
             temp_v0 = func_8031A36C(var_s1);
             { u8 *__fence_temp_v0; do { __fence_temp_v0 = temp_v0; } while (0); temp_v1 = M2C_FIELD(__fence_temp_v0, s16 *, 0); }
             if ((temp_v1 < 0) || (temp_v1 >= 0x21)) {
-                func_80231A24(D_8032BCDC, temp_v0, M2C_FIELD(temp_v0, s16 *, 0));
+                debugPrintf(D_8032BCDC, temp_v0, M2C_FIELD(temp_v0, s16 *, 0));
             } else if ((func_8031A38C(temp_v0, D_80348BC0) != 0) && (D_80348BC0 == 0)) {
                 { u8 *__fence_temp_v0; do { __fence_temp_v0 = temp_v0; } while (0); temp_v0_2 = M2C_FIELD(__fence_temp_v0, s32 **, 0xB0); }
                 { u8 *__fence_temp_v0; do { __fence_temp_v0 = temp_v0; } while (0); M2C_FIELD(temp_v0_2, s32 (**)(void *), 0xC)(M2C_FIELD(temp_v0_2, s16 *, 8) + __fence_temp_v0); }

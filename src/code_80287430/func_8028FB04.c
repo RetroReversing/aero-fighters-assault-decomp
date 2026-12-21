@@ -3,13 +3,13 @@
 s32 func_8029025C(s32, s32);
 s32 func_802F9668(s32, s32);
 s32 func_802FA148(s32, s32);
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 void func_8028FB04(s32 *arg0) {
-    if (D_8032AA80 == 24) {
+    if (sGameMode == 24) {
         goto blockA;
     }
-    if (D_8032AA80 != 15) {
+    if (sGameMode != 15) {
         goto end;
     }
     goto blockB;

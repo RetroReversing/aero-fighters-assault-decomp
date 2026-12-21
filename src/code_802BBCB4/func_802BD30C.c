@@ -18,63 +18,63 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021BA90(void); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
-void func_802C578C(void *, f32); /* matched callee */
-void func_802C5798(void *, f32); /* matched callee */
-void func_802C57A4(void *, f32); /* matched callee */
+s32 uvDobjAllocId(void); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
+void setMountYawRange(void *, f32); /* matched callee */
+void setMountPitchRange(void *, f32); /* matched callee */
+void setMountRollRange(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
 void func_802D5068(void *, f32); /* matched callee */
 void func_80318E00(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-void func_8021ACB0(s32, s32);                /* extern */
-void func_8021B838(s32, s32);                /* extern */
-void func_80231A24(s32 *, s32 *, s32 *, s32); /* extern */
-s32 func_802C49A0(void *, s32, f32 *, s32); /* extern */
-s32 func_802D0154(f32 *, s32, s32);     /* extern */
+void uvDobjSetModel(s32, s32);                /* extern */
+void uvDobjSetFlags(s32, s32);                /* extern */
+void debugPrintf(s32 *, s32 *, s32 *, s32); /* extern */
+s32 initWeaponMount(void *, s32, f32 *, s32); /* extern */
+s32 mtxRotateAxis(f32 *, s32, s32);     /* extern */
 f32 func_803096D8(float, s32, s32);       /* extern */
 extern u8 D_80326874[];
-extern s32 D_80326888;
-extern s32 D_803268A8;
+extern s32 sNoModelAssertExpr;
+extern s32 sHvrTankFileName;
 
 typedef struct { s16 off; s16 pad; void (*fn)(); } M2C_VTableEntry;
-void func_802BD30C(u8 *arg0) {
-    f32 sp30[16];
+/* Sets up a hover tank actor: allocates its model object, attaches the two vtable-driven sub-objects and three weapon mounts, and starts its idle motion. */ void func_802BD30C(u8 *hvrTank) {
+    f32 mtx[16];
 
-    if (((*(s32 *)((s8 *)arg0 + 4)) = func_8021BA90()) == 0xFFFF) {
-        func_80231A24(D_80326874, &D_80326888, &D_803268A8, 0x42);
+    if (((*(s32 *)((s8 *)hvrTank + 4)) = uvDobjAllocId()) == 0xFFFF) {
+        debugPrintf(D_80326874, &sNoModelAssertExpr, &sHvrTankFileName, 0x42);
     }
-    func_8021ACB0((*(s32 *)((s8 *)arg0 + 4)), 0x7F);
-    func_8021B838((*(s32 *)((s8 *)arg0 + 4)), 3);
-    (*(s32 **)((s8 *)arg0 + 0xC)) = arg0 + 0x1A4;
-    (*(M2C_VTableEntry **)((s8 *)arg0 + 0x27C))[4].fn(arg0 + 0x1A4 + (*(M2C_VTableEntry **)((s8 *)arg0 + 0x27C))[4].off, 1);
-    (*(M2C_VTableEntry **)((s8 *)arg0 + 0x27C))[20].fn(arg0 + 0x1A4 + (*(M2C_VTableEntry **)((s8 *)arg0 + 0x27C))[20].off, (*(s32 *)((s8 *)arg0 + 4)));
-    (*(M2C_VTableEntry **)((s8 *)arg0 + 0x27C))[19].fn(arg0 + 0x1A4 + (*(M2C_VTableEntry **)((s8 *)arg0 + 0x27C))[19].off, 0x40A00000);
-    func_802D2774(arg0 + 0x1A4, 1U);
-    func_802D5068(arg0 + 0x1A4, 20.0f);
-    (*(M2C_VTableEntry **)((s8 *)arg0 + 0x1A0))[22].fn(arg0 + (*(M2C_VTableEntry **)((s8 *)arg0 + 0x1A0))[22].off, 5);
-    (*(f32 *)((s8 *)arg0 + 0x44)) = 7.0f;
-    func_80318E00(arg0, func_803096D8(128.0f, 5, 1));
-    math_mtx4Identity(sp30);
-    func_8022A0D0(sp30, 0.0f, 10.0f, 10.0f);
-    func_802C49A0((arg0 + 0x364), 0x2E, sp30, 5);
-    func_802C578C(arg0 + 0x364, 120.0f);
-    func_802C5798(arg0 + 0x364, 80.0f);
-    func_802C57A4(arg0 + 0x364, 5.0f);
-    math_mtx4Identity(sp30);
-    func_8022A0D0(sp30, 0.0f, -18.5f, 7.1f);
-    func_802D0154(sp30, 0x40490FE0, 0x7A);
-    func_802C49A0(arg0 + 0x4F8, 0x2E, sp30, 5);
-    func_802C578C(arg0 + 0x4F8, 160.0f);
-    func_802C5798(arg0 + 0x4F8, 80.0f);
-    func_802C57A4(arg0 + 0x4F8, 5.0f);
-    math_mtx4Identity(sp30);
-    func_8022A0D0(sp30, 0.0f, -15.0f, 15.0f);
-    func_802D0154(sp30, 0x40490FE0, 0x7A);
-    func_802C49A0(arg0 + 0x68C, 0x30, sp30, 5);
-    func_802C578C(arg0 + 0x68C, 15.0f);
-    func_802C5798(arg0 + 0x68C, 60.0f);
-    func_802C57A4(arg0 + 0x68C, 7.0f);
-    (*(M2C_VTableEntry **)((s8 *)arg0 + 0x1A0))[23].fn(arg0 + (*(M2C_VTableEntry **)((s8 *)arg0 + 0x1A0))[23].off, 0x19);
+    uvDobjSetModel((*(s32 *)((s8 *)hvrTank + 4)), 0x7F);
+    uvDobjSetFlags((*(s32 *)((s8 *)hvrTank + 4)), 3);
+    (*(s32 **)((s8 *)hvrTank + 0xC)) = hvrTank + 0x1A4;
+    (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[4].fn(hvrTank + 0x1A4 + (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[4].off, 1);
+    (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[20].fn(hvrTank + 0x1A4 + (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[20].off, (*(s32 *)((s8 *)hvrTank + 4)));
+    (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[19].fn(hvrTank + 0x1A4 + (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[19].off, 0x40A00000);
+    func_802D2774(hvrTank + 0x1A4, 1U);
+    func_802D5068(hvrTank + 0x1A4, 20.0f);
+    (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x1A0))[22].fn(hvrTank + (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x1A0))[22].off, 5);
+    (*(f32 *)((s8 *)hvrTank + 0x44)) = 7.0f;
+    func_80318E00(hvrTank, func_803096D8(128.0f, 5, 1));
+    math_mtx4Identity(mtx);
+    mtxTranslateBy(mtx, 0.0f, 10.0f, 10.0f);
+    initWeaponMount((hvrTank + 0x364), 0x2E, mtx, 5);
+    setMountYawRange(hvrTank + 0x364, 120.0f);
+    setMountPitchRange(hvrTank + 0x364, 80.0f);
+    setMountRollRange(hvrTank + 0x364, 5.0f);
+    math_mtx4Identity(mtx);
+    mtxTranslateBy(mtx, 0.0f, -18.5f, 7.1f);
+    mtxRotateAxis(mtx, 0x40490FE0, 0x7A);
+    initWeaponMount(hvrTank + 0x4F8, 0x2E, mtx, 5);
+    setMountYawRange(hvrTank + 0x4F8, 160.0f);
+    setMountPitchRange(hvrTank + 0x4F8, 80.0f);
+    setMountRollRange(hvrTank + 0x4F8, 5.0f);
+    math_mtx4Identity(mtx);
+    mtxTranslateBy(mtx, 0.0f, -15.0f, 15.0f);
+    mtxRotateAxis(mtx, 0x40490FE0, 0x7A);
+    initWeaponMount(hvrTank + 0x68C, 0x30, mtx, 5);
+    setMountYawRange(hvrTank + 0x68C, 15.0f);
+    setMountPitchRange(hvrTank + 0x68C, 60.0f);
+    setMountRollRange(hvrTank + 0x68C, 7.0f);
+    (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x1A0))[23].fn(hvrTank + (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x1A0))[23].off, 0x19);
 }
 

@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80223C3C();
 u64 func_8022B5E0();
-s32 func_80231A24();
+s32 debugPrintf();
 extern s32 gStreamCursorTable;
 
 s32 func_80223840(s32 arg0) {
@@ -34,7 +34,7 @@ loop_1:
         }
     }
     if (var_a3 == 2) {
-        func_80231A24("Ran out of IFF file ids.  (IFF_NIFFS==%d)", 2, var_a2);
+        debugPrintf("Ran out of IFF file ids.  (IFF_NIFFS==%d)", 2, var_a2);
         return -1;
     }
     M2C_FIELD(var_a2, s32 *, 0) = arg0;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *, s16, s16 *);  /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, s16, s16 *);  /* extern */
 extern f32 D_8032BCD4;
 extern M2C_UNK D_8032BE74;
 extern s16 D_80348BC2;
@@ -41,7 +41,7 @@ loop_2:
     }
 block_5:
     if (D_80348BC2 >= 0x200) {
-        func_80231A24(&D_8032BE74, D_80348BC2, &D_80348BC2);
+        debugPrintf(&D_8032BE74, D_80348BC2, &D_80348BC2);
         return;
     }
     (&D_80348BC8)[D_80348BC2] = arg0;

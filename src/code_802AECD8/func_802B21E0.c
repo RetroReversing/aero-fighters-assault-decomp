@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-f32 func_80316B10(void *, s32, f32, f32);
+f32 scaleByLevelGap(void *, s32, f32, f32);
 s32 func_80289BDC(s32, s32);
 s32 func_80289DF8(s32, f32, s32, f32, f32, f32, f32);
 s32 func_802AA9B0(s32, void *);
@@ -19,7 +19,7 @@ s32 func_802B21E0(u8 *arg0_in, f32 arg1, f32 arg2, s32 arg3)
   s32 var_v0;
   f32 temp;
   arg0 = arg0_in;
-  *((f32 *) (arg0 + 0x4C)) = (*((f32 *) (arg0 + 0x4C))) - func_80316B10(arg0, *((s32 *) (arg0 + 0x44)), arg2, arg1);
+  *((f32 *) (arg0 + 0x4C)) = (*((f32 *) (arg0 + 0x4C))) - scaleByLevelGap(arg0, *((s32 *) (arg0 + 0x44)), arg2, arg1);
   if ((*((f32 *) (arg0 + 0x4C))) < 2.0f)
   {
     *((f32 *) (arg0 + 0x4C)) = 2.0f;

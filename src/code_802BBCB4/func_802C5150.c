@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802297A8(M2C_UNK, s32, s32, s32);      /* extern */
+M2C_UNK math_mtx4Mult(M2C_UNK, s32, s32, s32);      /* extern */
 
 void func_802C5150(s32 arg0, M2C_UNK arg1) {
-    func_802297A8(arg1, arg0 + 8, arg0 + 0x48, arg0);
+    math_mtx4Mult(arg1, arg0 + 8, arg0 + 0x48, arg0);
 }
 

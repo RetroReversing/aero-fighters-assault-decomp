@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80231A24();
+s32 debugPrintf();
 extern char sUvClkUnknownClockFmt[];
 extern char gClockRecordTable[];
 extern char gClockRecordTableHigh[];
@@ -24,7 +24,7 @@ void *func_80207040(s32 arg0) {
         return (arg0 * 8) - 0x320 + gClockRecordTableHigh;
     }
     if (arg0 >= 3) {
-        func_80231A24(sUvClkUnknownClockFmt, arg0);
+        debugPrintf(sUvClkUnknownClockFmt, arg0);
         return NULL;
     }
     return (arg0 * 8) + gClockRecordTable;

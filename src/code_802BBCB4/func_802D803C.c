@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8029C248(void *);                      /* extern */
+M2C_UNK initVehicleEffectSlots(void *);                      /* extern */
 M2C_UNK func_8029C46C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_8029C89C(void *, void *);              /* extern */
 M2C_UNK func_802AA418(s32, void *, void *);         /* extern */
@@ -42,7 +42,7 @@ void func_802D803C(u8 *arg0) {
     func_80318D84(temp_s2, 0x45098000, 0x43160000, 0xC0400000);
     func_80318C1C(temp_s2, 0.0f);
     func_80318F88(temp_s2, 0x41000000);
-    func_8029C248(temp_s2);
+    initVehicleEffectSlots(temp_s2);
     temp_s0 = arg0 + 0x159C;
     func_8029C46C(temp_s0, 0xB0);
     temp_v0_3 = M2C_FIELD(arg0, M2C_UNK **, 0x173C);

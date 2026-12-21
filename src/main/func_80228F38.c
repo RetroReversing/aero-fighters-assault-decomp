@@ -2,34 +2,34 @@
 #line 1 "func.c"
 void copy_matrix(void *, f32 *);
 
-void func_80228F38(f32 *arg0, s64 arg2) {
-    s16 *src;
-    f32 *var_v0;
-    f32 sp18[16];
+/* Converts a 4x4 fixed-point (16.16) matrix stored as 32 s16 halves into a float matrix, writing to dst; when dst is the source itself the result is copied back. */ void func_80228F38(f32 *dst, s64 fixedIn) {
+    s16 *fixedHalves;
+    f32 *out;
+    f32 tmp[16];
 
-    src = (s16 *)&arg2;
-    var_v0 = arg0;
-    if (arg0 == (f32 *)&arg2) {
-        var_v0 = sp18;
+    fixedHalves = (s16 *)&fixedIn;
+    out = dst;
+    if (dst == (f32 *)&fixedIn) {
+        out = tmp;
     }
-    var_v0[0] = (f32)((src[0] << 16) | (src[16] & 0xFFFF)) / 65536.0f;
-    var_v0[1] = (f32)((src[1] << 16) | (src[17] & 0xFFFF)) / 65536.0f;
-    var_v0[2] = (f32)((src[2] << 16) | (src[18] & 0xFFFF)) / 65536.0f;
-    var_v0[3] = (f32)((src[3] << 16) | (src[19] & 0xFFFF)) / 65536.0f;
-    var_v0[4] = (f32)((src[4] << 16) | (src[20] & 0xFFFF)) / 65536.0f;
-    var_v0[5] = (f32)((src[5] << 16) | (src[21] & 0xFFFF)) / 65536.0f;
-    var_v0[6] = (f32)((src[6] << 16) | (src[22] & 0xFFFF)) / 65536.0f;
-    var_v0[7] = (f32)((src[7] << 16) | (src[23] & 0xFFFF)) / 65536.0f;
-    var_v0[8] = (f32)((src[8] << 16) | (src[24] & 0xFFFF)) / 65536.0f;
-    var_v0[9] = (f32)((src[9] << 16) | (src[25] & 0xFFFF)) / 65536.0f;
-    var_v0[10] = (f32)((src[10] << 16) | (src[26] & 0xFFFF)) / 65536.0f;
-    var_v0[11] = (f32)((src[11] << 16) | (src[27] & 0xFFFF)) / 65536.0f;
-    var_v0[12] = (f32)((src[12] << 16) | (src[28] & 0xFFFF)) / 65536.0f;
-    var_v0[13] = (f32)((src[13] << 16) | (src[29] & 0xFFFF)) / 65536.0f;
-    var_v0[14] = (f32)((src[14] << 16) | (src[30] & 0xFFFF)) / 65536.0f;
-    var_v0[15] = (f32)((src[15] << 16) | (src[31] & 0xFFFF)) / 65536.0f;
-    if (var_v0 == (f32 *)&arg2) {
-        copy_matrix(arg0, sp18);
+    out[0] = (f32)((fixedHalves[0] << 16) | (fixedHalves[16] & 0xFFFF)) / 65536.0f;
+    out[1] = (f32)((fixedHalves[1] << 16) | (fixedHalves[17] & 0xFFFF)) / 65536.0f;
+    out[2] = (f32)((fixedHalves[2] << 16) | (fixedHalves[18] & 0xFFFF)) / 65536.0f;
+    out[3] = (f32)((fixedHalves[3] << 16) | (fixedHalves[19] & 0xFFFF)) / 65536.0f;
+    out[4] = (f32)((fixedHalves[4] << 16) | (fixedHalves[20] & 0xFFFF)) / 65536.0f;
+    out[5] = (f32)((fixedHalves[5] << 16) | (fixedHalves[21] & 0xFFFF)) / 65536.0f;
+    out[6] = (f32)((fixedHalves[6] << 16) | (fixedHalves[22] & 0xFFFF)) / 65536.0f;
+    out[7] = (f32)((fixedHalves[7] << 16) | (fixedHalves[23] & 0xFFFF)) / 65536.0f;
+    out[8] = (f32)((fixedHalves[8] << 16) | (fixedHalves[24] & 0xFFFF)) / 65536.0f;
+    out[9] = (f32)((fixedHalves[9] << 16) | (fixedHalves[25] & 0xFFFF)) / 65536.0f;
+    out[10] = (f32)((fixedHalves[10] << 16) | (fixedHalves[26] & 0xFFFF)) / 65536.0f;
+    out[11] = (f32)((fixedHalves[11] << 16) | (fixedHalves[27] & 0xFFFF)) / 65536.0f;
+    out[12] = (f32)((fixedHalves[12] << 16) | (fixedHalves[28] & 0xFFFF)) / 65536.0f;
+    out[13] = (f32)((fixedHalves[13] << 16) | (fixedHalves[29] & 0xFFFF)) / 65536.0f;
+    out[14] = (f32)((fixedHalves[14] << 16) | (fixedHalves[30] & 0xFFFF)) / 65536.0f;
+    out[15] = (f32)((fixedHalves[15] << 16) | (fixedHalves[31] & 0xFFFF)) / 65536.0f;
+    if (out == (f32 *)&fixedIn) {
+        copy_matrix(dst, tmp);
     }
 }
 

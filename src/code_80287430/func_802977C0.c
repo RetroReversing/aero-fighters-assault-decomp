@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021ACB0(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
-s32 func_8021BA90();                                /* extern */
-M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
+M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
+s32 uvDobjAllocId();                                /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_80324100;
 extern M2C_UNK D_80324114;
 extern M2C_UNK D_80324134;
@@ -37,32 +37,32 @@ void func_802977C0(void *arg0) {
     s32 temp_v0_3;
     s32 temp_v0_4;
 
-    temp_v0 = func_8021BA90();
+    temp_v0 = uvDobjAllocId();
     M2C_FIELD(arg0, s32 *, 0) = temp_v0;
     if (temp_v0 == 0xFFFF) {
-        func_80231A24(&D_80324100, &D_80324114, &D_80324134, 0x3C);
+        debugPrintf(&D_80324100, &D_80324114, &D_80324134, 0x3C);
     }
-    func_8021ACB0(M2C_FIELD(arg0, s32 *, 0), 0x8A);
-    func_8021B838(M2C_FIELD(arg0, s32 *, 0), 2);
-    temp_v0_2 = func_8021BA90();
+    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0), 0x8A);
+    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0), 2);
+    temp_v0_2 = uvDobjAllocId();
     M2C_FIELD(arg0, s32 *, 4) = temp_v0_2;
     if (temp_v0_2 == 0xFFFF) {
-        func_80231A24(&D_80324140, &D_80324154, &D_80324174, 0x43);
+        debugPrintf(&D_80324140, &D_80324154, &D_80324174, 0x43);
     }
-    func_8021ACB0(M2C_FIELD(arg0, s32 *, 4), 0x8A);
-    func_8021B838(M2C_FIELD(arg0, s32 *, 4), 2);
-    temp_v0_3 = func_8021BA90();
+    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 4), 0x8A);
+    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 2);
+    temp_v0_3 = uvDobjAllocId();
     M2C_FIELD(arg0, s32 *, 8) = temp_v0_3;
     if (temp_v0_3 == 0xFFFF) {
-        func_80231A24(&D_80324180, &D_80324194, &D_803241B4, 0x4A);
+        debugPrintf(&D_80324180, &D_80324194, &D_803241B4, 0x4A);
     }
-    func_8021ACB0(M2C_FIELD(arg0, s32 *, 8), 0x8A);
-    func_8021B838(M2C_FIELD(arg0, s32 *, 8), 2);
-    temp_v0_4 = func_8021BA90();
+    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 8), 0x8A);
+    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 8), 2);
+    temp_v0_4 = uvDobjAllocId();
     M2C_FIELD(arg0, s32 *, 0xC) = temp_v0_4;
     if (temp_v0_4 == 0xFFFF) {
-        func_80231A24(&D_803241C0, &D_803241D4, &D_803241F4, 0x51);
+        debugPrintf(&D_803241C0, &D_803241D4, &D_803241F4, 0x51);
     }
-    func_8021ACB0(M2C_FIELD(arg0, s32 *, 0xC), 0x8A);
-    func_8021B838(M2C_FIELD(arg0, s32 *, 0xC), 2);
+    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0xC), 0x8A);
+    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0xC), 2);
 }

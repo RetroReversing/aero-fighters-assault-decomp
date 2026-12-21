@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 update_rgba();
-s32 func_8021E87C();
+s32 drawTextAt();
 s32 func_802CB860();
 s32 func_802CB914();
 extern s32 D_80327604;
@@ -37,7 +37,7 @@ void func_802CB4E4(void *arg0) {
         } else {
             update_rgba(0, 0x80, 0, 0xFF);
         }
-        func_8021E87C(0x64, var_s1, *(s32 *)var_s2);
+        drawTextAt(0x64, var_s1, *(s32 *)var_s2);
         var_s0 += 1;
         var_s1 -= 0xD;
         var_s2 += 4;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_802D2730();
 extern char D_8032BC74[];
 extern char D_8032BC88[];
@@ -27,7 +27,7 @@ s32 __repair_result_var_a3;
     __repair_result_var_a3 = ((__repair_field_C *)arg0)->value;
     M2C_FIELD(arg0, u16 *, 0x10) = (arg1 & 0xFFFF);
     if (__repair_result_var_a3 == 0) {
-        func_80231A24(D_8032BC74, D_8032BC88, arg0, __repair_result_var_a3);
+        debugPrintf(D_8032BC74, D_8032BC88, arg0, __repair_result_var_a3);
         *(s32 *)NULL = 0x29A;
         __repair_result_var_a3 = ((__repair_field_C *)arg0)->value;
     }

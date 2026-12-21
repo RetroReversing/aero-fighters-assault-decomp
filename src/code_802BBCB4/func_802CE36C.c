@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802ABD04(s32);                         /* extern */
+M2C_UNK drawPakWarningScreen(s32);                         /* extern */
 extern s32 D_8032AA74;
 
 void func_802CE36C(void) {
-    func_802ABD04(D_8032AA74);
+    drawPakWarningScreen(D_8032AA74);
 }
 

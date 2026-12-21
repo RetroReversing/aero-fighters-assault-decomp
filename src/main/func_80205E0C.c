@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_80231C58();
 extern void *gChanState;
 extern char sStrChanEnvNotInDataset[];
@@ -24,7 +24,7 @@ extern char gChanCount[];
 void func_80205E0C(s32 arg0, s32 arg1) {
     if (func_80231C58(arg0, "CHAN_NCHANS", gChanCount, arg1) == 0) {
         if ((arg1 != 0xFFFF) && (*(s32 *)(M2C_FIELD(gChanState, s32 *, 0x14) + (arg1 * 4)) == 0)) {
-            func_80231A24(sStrChanEnvNotInDataset, arg1);
+            debugPrintf(sStrChanEnvNotInDataset, arg1);
             return;
         }
         M2C_FIELD((gChanRecords + (arg0 * 0x2D8)), s16 *, 2) = (s16) arg1;

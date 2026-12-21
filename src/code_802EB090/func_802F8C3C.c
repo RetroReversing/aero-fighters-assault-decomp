@@ -3,7 +3,7 @@
 f64 func_80207130(s32);
 s32 math_mtx4Identity(void *);
 s32 func_8028FBA4(s32, f32);
-s32 func_802D0154(void *, s32, s32);
+s32 mtxRotateAxis(void *, s32, s32);
 extern s32 D_8032AA74;
 void func_802F8C3C(void *arg0, void *arg1)
 {
@@ -16,7 +16,7 @@ void func_802F8C3C(void *arg0, void *arg1)
   *((f32 *) (((char *) arg1) + 0x30)) = -25.0f;
   *((f32 *) (((char *) arg1) + 0x34)) = __repair_fzero;
   *((f32 *) (((char *) arg1) + 0x38)) = 300.0f;
-  func_802D0154(arg1, 0xBFC90FE0, 0x78);
+  mtxRotateAxis(arg1, 0xBFC90FE0, 0x78);
   func_8028FBA4(sp1C + 0x78, sp24);
 }
 

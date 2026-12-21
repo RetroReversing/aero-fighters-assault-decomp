@@ -16,55 +16,55 @@ typedef s32 M2C_UNK32;
 
 s32 func_8021B240();
 
-void func_8029C4F4(s32 arg0, s32 arg1) {
-    if (arg1 == 0x28) {
-        func_8021B240(arg0, 3, 9, 0);
-        func_8021B240(arg0, 3, 0xA, 0);
-        func_8021B240(arg0, 3, 0xB, 0);
-        func_8021B240(arg0, 3, 0xC, 0);
-        func_8021B240(arg0, 3, 0xD, 0);
-        func_8021B240(arg0, 3, 0xE, 0);
-        func_8021B240(arg0, 3, 0xF, 0);
-        func_8021B240(arg0, 3, 0x10, 0);
-        func_8021B240(arg0, 3, 1, 0);
-        func_8021B240(arg0, 3, 2, 0);
-        func_8021B240(arg0, 3, 3, 0);
-        func_8021B240(arg0, 3, 4, 0);
-        func_8021B240(arg0, 3, 5, 0);
-        func_8021B240(arg0, 3, 6, 0);
-        func_8021B240(arg0, 3, 7, 0);
-        func_8021B240(arg0, 3, 8, 0);
-        func_8021B240(arg0, 3, 0x13, 0);
-        func_8021B240(arg0, 3, 0x16, 0);
-        func_8021B240(arg0, 3, 0x1A, 0);
-        func_8021B240(arg0, 3, 0x1E, 0);
-        func_8021B240(arg0, 3, 0x17, 0);
-        func_8021B240(arg0, 3, 0x1B, 0);
-        func_8021B240(arg0, 3, 0x1F, 0);
+/* For stage 0x28 or 0x29, clears the type-3 resource entries that stage uses; each id is passed to func_8021B240 with flag 0. */ void func_8029C4F4(s32 state, s32 stageId) {
+    if (stageId == 0x28) {
+        func_8021B240(state, 3, 9, 0);
+        func_8021B240(state, 3, 0xA, 0);
+        func_8021B240(state, 3, 0xB, 0);
+        func_8021B240(state, 3, 0xC, 0);
+        func_8021B240(state, 3, 0xD, 0);
+        func_8021B240(state, 3, 0xE, 0);
+        func_8021B240(state, 3, 0xF, 0);
+        func_8021B240(state, 3, 0x10, 0);
+        func_8021B240(state, 3, 1, 0);
+        func_8021B240(state, 3, 2, 0);
+        func_8021B240(state, 3, 3, 0);
+        func_8021B240(state, 3, 4, 0);
+        func_8021B240(state, 3, 5, 0);
+        func_8021B240(state, 3, 6, 0);
+        func_8021B240(state, 3, 7, 0);
+        func_8021B240(state, 3, 8, 0);
+        func_8021B240(state, 3, 0x13, 0);
+        func_8021B240(state, 3, 0x16, 0);
+        func_8021B240(state, 3, 0x1A, 0);
+        func_8021B240(state, 3, 0x1E, 0);
+        func_8021B240(state, 3, 0x17, 0);
+        func_8021B240(state, 3, 0x1B, 0);
+        func_8021B240(state, 3, 0x1F, 0);
         return;
     }
-    if (arg1 == 0x29) {
-        func_8021B240(arg0, 3, 9, 0);
-        func_8021B240(arg0, 3, 0xA, 0);
-        func_8021B240(arg0, 3, 0xB, 0);
-        func_8021B240(arg0, 3, 0xC, 0);
-        func_8021B240(arg0, 3, 0xD, 0);
-        func_8021B240(arg0, 3, 0xE, 0);
-        func_8021B240(arg0, 3, 0xF, 0);
-        func_8021B240(arg0, 3, 0x10, 0);
-        func_8021B240(arg0, 3, 1, 0);
-        func_8021B240(arg0, 3, 2, 0);
-        func_8021B240(arg0, 3, 3, 0);
-        func_8021B240(arg0, 3, 4, 0);
-        func_8021B240(arg0, 3, 5, 0);
-        func_8021B240(arg0, 3, 6, 0);
-        func_8021B240(arg0, 3, 7, 0);
-        func_8021B240(arg0, 3, 8, 0);
-        func_8021B240(arg0, 3, 0x15, 0);
-        func_8021B240(arg0, 3, 0x18, 0);
-        func_8021B240(arg0, 3, 0x1C, 0);
-        func_8021B240(arg0, 3, 0x19, 0);
-        func_8021B240(arg0, 3, 0x1D, 0);
+    if (stageId == 0x29) {
+        func_8021B240(state, 3, 9, 0);
+        func_8021B240(state, 3, 0xA, 0);
+        func_8021B240(state, 3, 0xB, 0);
+        func_8021B240(state, 3, 0xC, 0);
+        func_8021B240(state, 3, 0xD, 0);
+        func_8021B240(state, 3, 0xE, 0);
+        func_8021B240(state, 3, 0xF, 0);
+        func_8021B240(state, 3, 0x10, 0);
+        func_8021B240(state, 3, 1, 0);
+        func_8021B240(state, 3, 2, 0);
+        func_8021B240(state, 3, 3, 0);
+        func_8021B240(state, 3, 4, 0);
+        func_8021B240(state, 3, 5, 0);
+        func_8021B240(state, 3, 6, 0);
+        func_8021B240(state, 3, 7, 0);
+        func_8021B240(state, 3, 8, 0);
+        func_8021B240(state, 3, 0x15, 0);
+        func_8021B240(state, 3, 0x18, 0);
+        func_8021B240(state, 3, 0x1C, 0);
+        func_8021B240(state, 3, 0x19, 0);
+        func_8021B240(state, 3, 0x1D, 0);
     }
 }
 

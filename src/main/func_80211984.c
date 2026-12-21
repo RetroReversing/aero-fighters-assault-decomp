@@ -25,7 +25,7 @@ typedef struct {
     Terra **terras;
 } Dataset;
 
-void func_80231A24(char *, ...);
+void debugPrintf(char *, ...);
 extern Dataset *D_8024E710;
 extern char D_80252D7C[];
 
@@ -39,7 +39,7 @@ s32 func_80211984(s32 arg0, f32 arg1, f32 arg2, f32 *arg3, f32 *arg4) {
     *arg4 = arg2;
     terra = D_8024E710->terras[arg0];
     if (terra == NULL) {
-        func_80231A24(D_80252D7C, arg0);
+        debugPrintf(D_80252D7C, arg0);
         return 0;
     }
     tx = (s32)(arg1 - terra->x0) / (s32)terra->sx;

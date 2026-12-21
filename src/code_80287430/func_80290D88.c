@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-void func_80231A24(s32 *);
+void debugPrintf(s32 *);
 void func_803021B8(s32, s32, s32, s32, s32);
 void func_803025AC(s32, s32, f32);
 void func_803025E4(s32, s32, f32);
@@ -13,7 +13,7 @@ void func_80290D88(s32 arg0) {
     s32 id;
 
     base = D_8032AA74;
-    func_80231A24(&D_80323758);
+    debugPrintf(&D_80323758);
     id = func_80305E10(5000, 0);
     func_803021B8(base + 0x8F4, arg0 + 0x32C, 0x39, id, 0x20);
     func_803025AC(base + 0x8F4, arg0 + 0x32C, 1.0f);

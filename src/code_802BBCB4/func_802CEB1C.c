@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021E66C(M2C_UNK);                     /* extern */
+M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
 M2C_UNK update_rgba(u8, u8, u8, u8);              /* extern */
-M2C_UNK func_8021E87C(s32, M2C_UNK, s32);           /* extern */
-M2C_UNK func_8021F35C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_8021F4E4();                            /* extern */
-M2C_UNK func_8021FCD0();                            /* extern */
-s32 func_802CE2E0(s32, M2C_UNK, M2C_UNK);           /* extern */
+M2C_UNK drawTextAt(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK geomVtxRecAppend(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK uvVtxSavePos();                            /* extern */
+M2C_UNK uvVtxEndPoly();                            /* extern */
+s32 textCenteredX(s32, M2C_UNK, M2C_UNK);           /* extern */
 
 void func_802CEB1C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
-    func_8021F4E4();
-    func_8021F35C(0x19, 0x1F, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(0x126, 0x1F, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(0x126, 0x31, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021F35C(0x19, 0x31, 0, 0, 0, 0, 0, 0, 0xFF);
-    func_8021FCD0();
+    uvVtxSavePos();
+    geomVtxRecAppend(0x19, 0x1F, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(0x126, 0x1F, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(0x126, 0x31, 0, 0, 0, 0, 0, 0, 0xFF);
+    geomVtxRecAppend(0x19, 0x31, 0, 0, 0, 0, 0, 0, 0xFF);
+    uvVtxEndPoly();
     update_rgba(arg1, arg2, arg3, arg4);
-    func_8021E66C(0);
-    func_8021E87C(func_802CE2E0(arg0, 0x19, 0x126), 0x22, arg0);
+    setTextFontIndex(0);
+    drawTextAt(textCenteredX(arg0, 0x19, 0x126), 0x22, arg0);
 }
