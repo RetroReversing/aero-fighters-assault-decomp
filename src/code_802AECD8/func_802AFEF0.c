@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,26 +13,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802E7874(void *arg0);
+void resetVehicleAudio(void *arg0);
 
-void func_802AFEF0(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
-    void *temp_a2;
+/* Sets the vehicle's move target position (x, y, z) and mode 0xD; when target is not the vehicle's default slot, it also resets the fallback sub-state. */
+void func_802AFEF0(u8 *vehicle, s32 target, f32 x, f32 y, f32 z) {
+    void *fallbackTarget;
 
-    if ((s32)arg1 == (s32)(arg0 + 0x4E3C)) {
-        M2C_FIELD(arg0, f32 *, 0x4E2C) = arg2;
-        M2C_FIELD(arg0, f32 *, 0x4E30) = arg3;
-        M2C_FIELD(arg0, f32 *, 0x4E34) = arg4;
-        M2C_FIELD(arg0, s32 *, 0x65B4) = 0xD;
+    if ((s32)target == (s32)(vehicle + 0x4E3C)) {
+        M2C_FIELD(vehicle, f32 *, 0x4E2C) = x;
+        M2C_FIELD(vehicle, f32 *, 0x4E30) = y;
+        M2C_FIELD(vehicle, f32 *, 0x4E34) = z;
+        M2C_FIELD(vehicle, s32 *, 0x65B4) = 0xD;
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x4E1C) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x4E20) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x4E24) = arg3;
-    M2C_FIELD(arg0, f32 *, 0x4E28) = arg4;
-    temp_a2 = arg0 + 0x365C;
-    M2C_FIELD(arg0, s32 *, 0x4E18) = 0xD;
-    if ((s32)arg1 != (s32)temp_a2) {
-        func_802E7874(temp_a2);
+    M2C_FIELD(vehicle, s32 *, 0x4E1C) = target;
+    M2C_FIELD(vehicle, f32 *, 0x4E20) = x;
+    M2C_FIELD(vehicle, f32 *, 0x4E24) = y;
+    M2C_FIELD(vehicle, f32 *, 0x4E28) = z;
+    fallbackTarget = vehicle + 0x365C;
+    M2C_FIELD(vehicle, s32 *, 0x4E18) = 0xD;
+    if ((s32)target != (s32)fallbackTarget) {
+        resetVehicleAudio(fallbackTarget);
     }
 }
 

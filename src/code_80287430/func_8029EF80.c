@@ -1,20 +1,21 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_8031F780(void *, f32);
+void removeObjFxRecord(void *, f32);
 
-void func_8029EF80(void *arg0)
+/* Clears the 10 fixed-size (0x1DC-byte) slots that follow the object base, and resets the count at +0x1390 to zero. */
+void func_8029EF80(void *base)
 {
-    s32 var_s0;
-    void *var_s1;
+    s32 offset;
+    void *slot;
     f32 zero;
 
     zero = 0.0f;
-    *((s16 *)((s8 *)arg0 + 0x1390)) = 0;
-    var_s0 = 0;
-    var_s1 = arg0;
+    *((s16 *)((s8 *)base + 0x1390)) = 0;
+    offset = 0;
+    slot = base;
     do {
-        func_8031F780(var_s1, zero);
-        var_s0 += 0x1DC;
-        var_s1 = (s8 *)var_s1 + 0x1DC;
-    } while (var_s0 != 0x1298);
+        removeObjFxRecord(slot, zero);
+        offset += 0x1DC;
+        slot = (s8 *)slot + 0x1DC;
+    } while (offset != 0x1298);
 }

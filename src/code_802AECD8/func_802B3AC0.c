@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 extern void *gVehicleManager;
 extern f32 D_80341640[];
 
 void math_mtx4Identity(f32 *);
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 f32 func_802D2574(void *);
 void mtxRotateAxis(f32 *, f32, u8);
 void uvDobjGetPosm(s32, s32, f32 *);
@@ -55,7 +55,7 @@ void getEntityPartMatrix(s32, s32, f32 *);
     } } while (0);
     *(f32 *)(vehicle + 0x690) = targetAngle;
     *(f32 *)(vehicle + 0x694) = bank;
-    copy_matrix(partMtx, outMtx);
+    mtxCopy(partMtx, outMtx);
     mtxRotateAxis(partMtx, D_80341640[0] * (bank * -50.0f), 0x78);
     getEntityPartMatrix(*(s32 *)(vehicle + 4), 0, partMtx);
 }

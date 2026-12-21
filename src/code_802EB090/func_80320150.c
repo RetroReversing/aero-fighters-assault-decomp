@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,27 +15,27 @@ typedef s32 M2C_UNK32;
 #endif
 
 f32 func_8023CE00(f32, f32);                        /* extern */
-extern f32 D_8033D9C0;
+extern f32 vecNormalizeEpsilon;
 
-f32 func_80320150(void *arg0) {
-    f32 temp_fa1;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv1;
+/* Normalizes the f32 vector at vec in place and returns its length; a vector shorter than vecNormalizeEpsilon is zeroed instead. */ f32 func_80320150(void *vec) {
+    f32 x;
+    f32 len;
+    f32 y;
+    f32 z;
 
-    temp_fa1 = M2C_FIELD(arg0, f32 *, 0);
-    temp_fv0_2 = M2C_FIELD(arg0, f32 *, 4);
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 8);
-    temp_fv0 = func_8023CE00((temp_fa1 * temp_fa1) + (temp_fv0_2 * temp_fv0_2) + (temp_fv1 * temp_fv1), temp_fa1);
-    if (temp_fv0 < D_8033D9C0) {
-        M2C_FIELD(arg0, f32 *, 0) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 4) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 8) = 0.0f;
+    x = M2C_FIELD(vec, f32 *, 0);
+    y = M2C_FIELD(vec, f32 *, 4);
+    z = M2C_FIELD(vec, f32 *, 8);
+    len = func_8023CE00((x * x) + (y * y) + (z * z), x);
+    if (len < vecNormalizeEpsilon) {
+        M2C_FIELD(vec, f32 *, 0) = 0.0f;
+        M2C_FIELD(vec, f32 *, 4) = 0.0f;
+        M2C_FIELD(vec, f32 *, 8) = 0.0f;
     } else {
-        M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0) / temp_fv0);
-        M2C_FIELD(arg0, f32 *, 4) = (f32) (M2C_FIELD(arg0, f32 *, 4) / temp_fv0);
-        M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 8) / temp_fv0);
+        M2C_FIELD(vec, f32 *, 0) = (f32) (M2C_FIELD(vec, f32 *, 0) / len);
+        M2C_FIELD(vec, f32 *, 4) = (f32) (M2C_FIELD(vec, f32 *, 4) / len);
+        M2C_FIELD(vec, f32 *, 8) = (f32) (M2C_FIELD(vec, f32 *, 8) / len);
     }
-    return temp_fv0;
+    return len;
 }
 

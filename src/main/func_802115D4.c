@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocPoolBlock(s32);                             /* extern */
-extern M2C_UNK *gChanState;
+extern M2C_UNK *chanState;
 extern s32 gHitIdArray;
 extern s32 gHitScoreArray;
 extern s32 gHitPosArray;
 extern M2C_UNK D_80280B68;
 extern u16 gHitQueryCapacity;
 
-void func_802115D4(void) {
-    gChanState = &D_80280B68;
+/* Points the channel state at its static block and allocates the hit id, score and position arrays, each sized for the query capacity. */ void func_802115D4(void) {
+    chanState = &D_80280B68;
     gHitIdArray = allocPoolBlock(gHitQueryCapacity * 4);
     gHitScoreArray = allocPoolBlock(gHitQueryCapacity * 4);
     gHitPosArray = allocPoolBlock(gHitQueryCapacity * 0xC);

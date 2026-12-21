@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct {
     u8 type;
@@ -7,32 +7,32 @@ typedef struct {
     u8 pad19[3];
 } ChannelRecord;
 
-s32 func_80223F08(s32);
+s32 readPadChannel(s32);
 void debugPrintf(char *, ...);
 extern char sIOUpdateControllerErrorMsg[];
 extern char sUnknownControllerMsg[];
 extern ChannelRecord gChannelRecords[6];
 extern s32 gControllerConnectedMask;
 
-s32 func_80223E48(void) {
-    s32 i;
+/* Polls each active controller channel; returns 0 if a pad read fails or a channel type is unknown, otherwise 1 (1 also after reporting that no controller is connected). */ s32 func_80223E48(void) {
+    s32 channel;
 
     if (gControllerConnectedMask == 0) {
         debugPrintf(sIOUpdateControllerErrorMsg);
         return 1;
     }
-    for (i = 0; i < 6; i++) {
-        if (!gChannelRecords[i].active) {
+    for (channel = 0; channel < 6; channel++) {
+        if (!gChannelRecords[channel].active) {
             continue;
         }
-        switch (gChannelRecords[i].type) {
+        switch (gChannelRecords[channel].type) {
             case 1:
-                if (!func_80223F08(i)) {
+                if (!readPadChannel(channel)) {
                     return 0;
                 }
                 break;
             default:
-                debugPrintf(sUnknownControllerMsg, i);
+                debugPrintf(sUnknownControllerMsg, channel);
                 return 0;
         }
     }

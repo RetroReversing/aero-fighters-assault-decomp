@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8022BE54(M2C_UNK);                       /* extern */
+void *allocAligned8(M2C_UNK);                       /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK, s32);     /* extern */
 f32 randomUnitFloat();                                /* extern */
 void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
-M2C_UNK func_803085E8(void *);                      /* extern */
-M2C_UNK func_80311A44(void *);                      /* extern */
+M2C_UNK allocInitSubObjectHdr(void *);                      /* extern */
+M2C_UNK initParticleSlotBlock(void *);                      /* extern */
 extern M2C_UNK D_8032B488;
 extern M2C_UNK D_80346FD0;
 
@@ -33,15 +33,15 @@ extern M2C_UNK D_80346FD0;
     u8 *slot;
 
     if ((obj != NULL) || ((obj = SystemHeap_Malloc(0x61C)) != NULL)) {
-        func_803085E8(obj);
+        allocInitSubObjectHdr(obj);
         M2C_FIELD(obj, M2C_UNK **, 0x6C) = &D_80346FD0;
-        func_80311A44(obj + 0x70);
+        initParticleSlotBlock(obj + 0x70);
         M2C_FIELD(obj, s32 *, 0x3F8) = 0;
         M2C_FIELD(obj, s8 *, 0x548) = 0;
         M2C_FIELD(obj, s8 *, 0x549) = 0;
         for (i = 0, slot = obj; i != 0x32; i += 1, slot += 4) {
             M2C_FIELD(slot, M2C_UNK **, 0x550) = NULL;
-            M2C_FIELD(slot, M2C_UNK **, 0x550) = func_8022BE54(0x2C);
+            M2C_FIELD(slot, M2C_UNK **, 0x550) = allocAligned8(0x2C);
             if (obj == (void *)-0x550) {
                 debugPrintf(&D_8032B488, 0x2C, i);
             } else {

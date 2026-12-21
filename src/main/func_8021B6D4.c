@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef f32 Mtx4F[4][4];
 
@@ -27,10 +27,10 @@ typedef struct {
 } ChanState;
 
 extern PoolConfig gPoolConfig;
-void copy_matrix(Mtx4F, Mtx4F);
+void mtxCopy(Mtx4F, Mtx4F);
 void scaleMatrix(Mtx4F, f32, f32, f32);
 void debugPrintf(char *, ...);
-extern ChanState *gChanState;
+extern ChanState *chanState;
 extern char sDobjPosmInvalidIdMsgCopy[];
 extern char sDobjGetPosmNullIdMsg[];
 extern Dobj *gEntityTable;
@@ -50,8 +50,8 @@ extern Mtx4F *gResourceDataBase;
         debugPrintf(sDobjGetPosmNullIdMsg, objId);
         return;
     }
-    copy_matrix(arg2, gResourceDataBase[dobj->mtxIds[part]]);
-    model = gChanState->models[dobj->id];
+    mtxCopy(arg2, gResourceDataBase[dobj->mtxIds[part]]);
+    model = chanState->models[dobj->id];
     if (part == 0) {
         if (model->scale != 1.0f) {
             scaleMatrix(arg2, model->scale, model->scale, model->scale);

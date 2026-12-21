@@ -1,22 +1,22 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 update_rgba();
+s32 setTextRgba();
 s32 drawTextAt();
-s32 func_8022FFC8();
+s32 strCompare();
 extern char D_8032767C[];
-void func_802CB7C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+/* Draws one option label unless it is "."; bright yellow if col is the row's selected column, dim yellow otherwise. */ void func_802CB7C8(void *menu, s32 label, s32 x, s32 y, s32 row, s32 col)
 {
-  if (func_8022FFC8(arg1, D_8032767C) != 0)
+  if (strCompare(label, D_8032767C) != 0)
   {
-    if (arg5 == ((char) (*((u8 *) ((*((s32 *) (((char *) arg0) + 0x2C))) + arg4)))))
+    if (col == ((char) (*((u8 *) ((*((s32 *) (((char *) menu) + 0x2C))) + row)))))
     {
-      update_rgba(0xFF, 0xFF, 0, 0xFF);
+      setTextRgba(0xFF, 0xFF, 0, 0xFF);
     }
     else
     {
-      update_rgba(0x80, 0x80, 0, 0xFF);
+      setTextRgba(0x80, 0x80, 0, 0xFF);
     }
-    drawTextAt(arg2, arg3, arg1);
+    drawTextAt(x, y, label);
   }
 }
 

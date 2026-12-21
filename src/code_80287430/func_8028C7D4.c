@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void setTextFontIndex(s32);
-void update_rgba(u8, u8, u8, u8);
+void setTextRgba(u8, u8, u8, u8);
 void drawTextAt(s32, s32, void *);
 s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void uvVtxSavePos(void);
@@ -41,13 +41,13 @@ extern char D_803235A4[];
     uvGfxStateSetFlags(0x400000);
     setTextFontIndex(2);
     alpha = M2C_FIELD(hud, f32 *, 0x12C) * 255.0f;
-    update_rgba(0, 0xFF, 0, alpha);
+    setTextRgba(0, 0xFF, 0, alpha);
     drawTextAt(textCenteredX(M2C_FIELD(hud, s32 **, 0x1C0), 0xE3, 0x124), 0xAA, M2C_FIELD(hud, s32 **, 0x1C0));
     alpha = M2C_FIELD(hud, f32 *, 0x12C) * M2C_FIELD(hud, f32 *, 0x12C) * 255.0f;
-    update_rgba(0, 0xFF, 0, alpha);
+    setTextRgba(0, 0xFF, 0, alpha);
     drawTextAt(textCenteredX(M2C_FIELD(hud, s32 **, 0x1BC), 0xE3, 0x124), 0x9B, M2C_FIELD(hud, s32 **, 0x1BC));
     setTextFontIndex(0);
-    update_rgba(0, 0xFF, 0, 0xFF);
+    setTextRgba(0, 0xFF, 0, 0xFF);
     drawTextAt(0x1E, 0x18, D_803235A0);
     drawTextAt(0xBE, 0x18, D_803235A4);
 }

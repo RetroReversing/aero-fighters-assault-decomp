@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -36,19 +36,21 @@ typedef struct {
     f32 mA0;
     u16 mA4;
     s16 mA6;
-} Rec_func_8031E118_arg0;
+} BlockPoolObjC;
 
-void func_8031E118(void *arg0) {
-    (((Rec_func_8031E118_arg0 *) arg0)->m0) = 0x1C;
-    (((Rec_func_8031E118_arg0 *) arg0)->m9C) = 0x18D; (((Rec_func_8031E118_arg0 *) arg0)->mA6) = 0xC; (((Rec_func_8031E118_arg0 *) arg0)->mA4) = 1;
-    (((Rec_func_8031E118_arg0 *) arg0)->m98) = 0x20;
-    (((Rec_func_8031E118_arg0 *) arg0)->m9A) = 0x20;
-    (((Rec_func_8031E118_arg0 *) arg0)->m44) = 100.0f;
-    (((Rec_func_8031E118_arg0 *) arg0)->m48) = 100.0f;
-    (((Rec_func_8031E118_arg0 *) arg0)->m4C) = 100.0f;
-    (((Rec_func_8031E118_arg0 *) arg0)->mA0) = 12.0f;
-    (((Rec_func_8031E118_arg0 *) arg0)->m64) = 15.0f;
-    (((Rec_func_8031E118_arg0 *) arg0)->m6C) = (f32) D_80347830;
-    (((Rec_func_8031E118_arg0 *) arg0)->m74) = 1;
+/* Sets the default field values of a new block pool object of type C: a type id of 0x1C, the 0x18D
+   sound id, 100.0f extents, a 12.0f value and a 15.0f value, and a default limit from D_80347830. */
+/* Sets the default field values of a new block pool object (type C): fields at +0x00, +0x98..+0xA6, 100.0f extents, and 12.0f and 15.0f values, with a limit from D_80347830. */ void func_8031E118(void *obj)
+{
+    (((BlockPoolObjC *) obj)->m0) = 0x1C;
+    (((BlockPoolObjC *) obj)->m9C) = 0x18D; (((BlockPoolObjC *) obj)->mA6) = 0xC; (((BlockPoolObjC *) obj)->mA4) = 1;
+    (((BlockPoolObjC *) obj)->m98) = 0x20;
+    (((BlockPoolObjC *) obj)->m9A) = 0x20;
+    (((BlockPoolObjC *) obj)->m44) = 100.0f;
+    (((BlockPoolObjC *) obj)->m48) = 100.0f;
+    (((BlockPoolObjC *) obj)->m4C) = 100.0f;
+    (((BlockPoolObjC *) obj)->mA0) = 12.0f;
+    (((BlockPoolObjC *) obj)->m64) = 15.0f;
+    (((BlockPoolObjC *) obj)->m6C) = (f32) D_80347830;
+    (((BlockPoolObjC *) obj)->m74) = 1;
 }
-

@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-extern void func_8021B240(s32, s32, s32, s32);
+extern void setDobjProps(s32, s32, s32, s32);
 extern f32 scaleByLevelGap(s8 *, s32, f32, f32);
 extern s32 vehicleAllocSlot(s32, s32 *);
 extern void randomizeVehicleJitter(s32, s32);
@@ -47,8 +47,8 @@ typedef struct {
             damage = scaleByLevelGap(vehicle, veh->m44, fB, fA);
             veh->mB88 = veh->mB88 - damage;
             if (veh->mB88 <= 0.0f) {
-                func_8021B240(veh->m4, 2, 10, 0);
-                func_8021B240(veh->m4, 3, 6, 0);
+                setDobjProps(veh->m4, 2, 10, 0);
+                setDobjProps(veh->m4, 3, 6, 0);
             }
         }
         break;
@@ -58,8 +58,8 @@ typedef struct {
             damage = scaleByLevelGap(vehicle, veh->m44, fB, fA);
             veh->mB8C = veh->mB8C - damage;
             if (veh->mB8C <= 0.0f) {
-                func_8021B240(veh->m4, 2, 12, 0);
-                func_8021B240(veh->m4, 3, 8, 0);
+                setDobjProps(veh->m4, 2, 12, 0);
+                setDobjProps(veh->m4, 3, 8, 0);
             }
         }
         break;

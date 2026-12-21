@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
-void *func_803172C4(void *);
-s32 func_802D4780(void *);
-s32 func_802C490C(void *);
-extern s32 D_80341810;
+void *initObjectBase(void *);
+s32 initActorSubObject(void *);
+s32 initSubObjectSlot(void *);
+extern s32 turretPartVtable;
 
-void *func_802BD20C(void *arg0) {
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x820)) != NULL)) {
-        func_803172C4(arg0);
-        *((s32 **)((char *)arg0 + 0x1A0)) = &D_80341810;
-        func_802D4780((char *)arg0 + 0x1A4);
-        func_802C490C((char *)arg0 + 0x364);
-        func_802C490C((char *)arg0 + 0x4F8);
-        func_802C490C((char *)arg0 + 0x68C);
+/* Initializes a turret part (allocating it if NULL): object base, turret vtable and its three sub-object slots; returns the part. */ void *func_802BD20C(void *part) {
+    if ((part != NULL) || ((part = SystemHeap_Malloc(0x820)) != NULL)) {
+        initObjectBase(part);
+        *((s32 **)((char *)part + 0x1A0)) = &turretPartVtable;
+        initActorSubObject((char *)part + 0x1A4);
+        initSubObjectSlot((char *)part + 0x364);
+        initSubObjectSlot((char *)part + 0x4F8);
+        initSubObjectSlot((char *)part + 0x68C);
     }
-    return arg0;
+    return part;
 }

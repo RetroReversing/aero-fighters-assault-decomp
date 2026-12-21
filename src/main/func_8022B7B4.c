@@ -1,12 +1,22 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 func_8022B7B4(u8 *arg0, u8 *arg1, u32 arg2)
-{
-    u32 i; u8 c, d;
-    if (arg2 != 0) {
+/* Compares the first count bytes of a and b. Returns -1 or 1 at the first differing byte, or 0 if they match. */
+s32 func_8022B7B4(u8 *a, u8 *b, u32 count) {
+    u32 i;
+
+    if (count != 0) {
         i = 0;
-        for (;;) { if (arg0[i] != arg1[i]) { if (arg0[i] < arg1[i]) return -1; return 1; } if (++i >= arg2) break; }
+        for (;;) {
+            if (a[i] != b[i]) {
+                if (a[i] < b[i]) {
+                    return -1;
+                }
+                return 1;
+            }
+            if (++i >= count) {
+                break;
+            }
+        }
     }
     return 0;
 }
-

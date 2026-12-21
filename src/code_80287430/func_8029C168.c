@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,27 +19,27 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK uvDobjFreeId(s32);                         /* extern */
-M2C_UNK func_8028BA48(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8028BBD8();                            /* extern */
+M2C_UNK destroyObjCore(void *, M2C_UNK);             /* extern */
+M2C_UNK freeObjDobjIdsAndReset();                            /* extern */
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
 extern M2C_UNK D_803403F0;
-extern void func_802C4950(void);
-extern M2C_UNK func_8031426C;
+extern void destroySubObject(void);
+extern M2C_UNK destroySubObjectAndFree;
 
 /* Tears down an object: resets its vtable, frees its dobj id and the two block tables, and frees the object itself when flags bit 0 is set. */ void func_8029C168(u8 *obj, s32 flags) {
 
     if (obj != NULL) {
         M2C_FIELD(obj, M2C_UNK **, 0x1A0) = &D_803403F0;
-        func_8028BBD8();
+        freeObjDobjIdsAndReset();
         if ((M2C_FIELD(obj, s32 *, 0x1518)) != 0xFFFF) {
             uvDobjFreeId((M2C_FIELD(obj, s32 *, 0x1518)));
             M2C_FIELD(obj, s32 *, 0x1518) = 0xFFFF;
         }
-        SystemHeap_RunBlockFunc1Reverse(obj + 0xFA0, 3, 0x1A0, &func_8031426C, 0, 0);
-        SystemHeap_RunBlockFunc1Reverse(obj + 0xC78, 2, 0x194, &func_802C4950, 0, 0);
-        SystemHeap_RunBlockFunc1Reverse(obj + 0x300, 6, 0x194, &func_802C4950, 0, 0);
-        func_8028BA48(obj, 0);
+        SystemHeap_RunBlockFunc1Reverse(obj + 0xFA0, 3, 0x1A0, &destroySubObjectAndFree, 0, 0);
+        SystemHeap_RunBlockFunc1Reverse(obj + 0xC78, 2, 0x194, &destroySubObject, 0, 0);
+        SystemHeap_RunBlockFunc1Reverse(obj + 0x300, 6, 0x194, &destroySubObject, 0, 0);
+        destroyObjCore(obj, 0);
         if (flags & 1) {
             SystemHeap_Free(obj);
         }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 void func_802C5350(void *, s32); /* matched callee */
-void func_8031694C(void *, u32); /* matched callee */
+void setObjLevelWeights(void *, u32); /* matched callee */
 void func_80318E00(void *, f32); /* matched callee */
-void func_80318EA4(void *, s32); /* matched callee */
+void setObjLevelSlot(void *, s32); /* matched callee */
 f32 func_803096D8(f32, s32, M2C_UNK);               /* extern */
 extern f32 D_80327BB4[];
 
@@ -31,7 +31,7 @@ extern f32 D_80327BB4[];
     void *subObjA;
     void *subObjB;
 
-    func_80318EA4(obj, level);
+    setObjLevelSlot(obj, level);
     if (level == 4) {
         subLevel = 2;
     } else if (level == 3) {
@@ -42,11 +42,11 @@ extern f32 D_80327BB4[];
     subObjA = M2C_FIELD(obj, M2C_UNK **, 0x770);
     if (subObjA != NULL) {
         sp24 = (u32) subLevel;
-        func_8031694C(subObjA, (u32) subLevel);
+        setObjLevelWeights(subObjA, (u32) subLevel);
     }
     subObjB = M2C_FIELD(obj, M2C_UNK **, 0x774);
     if (subObjB != NULL) {
-        func_8031694C(subObjB, (u32) subLevel);
+        setObjLevelWeights(subObjB, (u32) subLevel);
     }
     func_802C5350(obj + 0xEDC, M2C_FIELD(obj, s32 *, 0x14));
     func_802C5350(obj + 0x1070, M2C_FIELD(obj, s32 *, 0x14));

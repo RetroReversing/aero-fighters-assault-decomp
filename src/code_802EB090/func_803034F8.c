@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,25 +15,25 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK debugPrintf(M2C_UNK *, s32, void *);      /* extern */
-s32 func_80303034(s32);                     /* extern */
-s32 func_803032EC(void *);                          /* extern */
-extern M2C_UNK D_8032A4E8;
-extern M2C_UNK D_8032A4EC;
+s32 triggerAudioTimer(s32);                     /* extern */
+s32 queueSentenceClips(void *);                          /* extern */
+extern M2C_UNK sSentenceClipDebugFmt;
+extern M2C_UNK sSentenceStateDebugFmt;
 
-s32 func_803034F8(u8 *arg0) {
-    s32 temp_a1;
-    s32 temp_a1_2;
+/* If the sentence's state (at +0x58) is 2, queues its clips and returns the result; otherwise logs the failing id and returns 0. */ s32 func_803034F8(u8 *sentence) {
+    s32 clipId;
+    s32 stateId;
 
-    if (func_80303034(arg0 + 0x58) == 2) {
-        temp_a1 = M2C_FIELD(arg0, s32 *, 0x50);
-        if (temp_a1 != 0) {
-            debugPrintf(&D_8032A4E8, temp_a1, arg0);
+    if (triggerAudioTimer(sentence + 0x58) == 2) {
+        clipId = M2C_FIELD(sentence, s32 *, 0x50);
+        if (clipId != 0) {
+            debugPrintf(&sSentenceClipDebugFmt, clipId, sentence);
         }
-        return func_803032EC(arg0);
+        return queueSentenceClips(sentence);
     }
-    temp_a1_2 = M2C_FIELD(arg0, s32 *, 0x54);
-    if (temp_a1_2 != 0) {
-        debugPrintf(&D_8032A4EC, temp_a1_2, arg0);
+    stateId = M2C_FIELD(sentence, s32 *, 0x54);
+    if (stateId != 0) {
+        debugPrintf(&sSentenceStateDebugFmt, stateId, sentence);
     }
     return 0;
 }

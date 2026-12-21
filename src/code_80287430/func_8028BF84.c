@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct {
     u8 pad0[0xA0];
@@ -32,7 +32,7 @@ typedef struct {
 
 void uvDobjSetModel(s32, s32);
 void uvDobjSetFlags(s32, s32);
-s32 uvDobjAllocId(void);
+s32 allocEntityId(void);
 void debugPrintf(void *, void *, void *, s32);
 void func_802D378C(Sub *);
 void func_80318E00(Obj *, f32);
@@ -43,7 +43,7 @@ extern s32 D_80323568;
 /* Allocates a display object for the model, sets its flags and sub-object, and applies the default scale and the model's extra animation call for ids 0x7D and 0x8C. */ void func_8028BF84(Obj *obj, s32 modelId) {
     Sub *sub;
 
-    obj->unk4 = uvDobjAllocId();
+    obj->unk4 = allocEntityId();
     if (obj->unk4 == 0xFFFF) {
         debugPrintf(&D_80323534, &D_80323548, &D_80323568, 0x43);
     }

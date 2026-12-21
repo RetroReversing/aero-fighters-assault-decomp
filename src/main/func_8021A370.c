@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-f32 func_8022AA40(f32);
+f32 f32Sqrt(f32);
 
 /* Writes the unit direction from the target to the point at fraction t along start→end into outDir (defaults to +Z when the distance is zero). */ void func_8021A370(f32 startX, f32 startY, f32 startZ, f32 endX, f32 endY, f32 endZ, f32 t, f32 targetX, f32 targetY, f32 targetZ, f32 *outDir) {
     f32 dx;
@@ -11,7 +11,7 @@ f32 func_8022AA40(f32);
     dx = (((endX - startX) * t) + startX) - targetX;
     dy = (((endY - startY) * t) + startY) - targetY;
     dz = (((endZ - startZ) * t) + startZ) - targetZ;
-    len = func_8022AA40((dx * dx) + (dy * dy) + (dz * dz));
+    len = f32Sqrt((dx * dx) + (dy * dy) + (dz * dz));
     if (len != 0.0f) {
         dx /= len;
         dy /= len;

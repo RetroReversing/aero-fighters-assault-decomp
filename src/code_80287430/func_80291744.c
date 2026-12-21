@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,20 +17,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void math_mtx4Identity(float *); /* matched callee */
-s32 func_80304B04(f32 *, s32, f32, void *);     /* extern */
+void math_mtx4Identity(float *);
+s32 setSpathPosmtx(f32 *, s32, f32, void *);
 
-void func_80291744(u8 *arg0) {
-    f32 *temp_a0;
+/* Steps a spline-path follower: while it is active, resets its progress at the end of the path, moves the path matrix to the current point, then advances the progress by its speed. */
+void func_80291744(u8 *follower) {
+    f32 *mtx;
 
-    temp_a0 = (arg0 + 0x10);
-    if (M2C_FIELD(arg0, u8 *, 0xC) != 0) {
-        math_mtx4Identity(temp_a0);
-        func_80304B04(temp_a0, M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, f32 *, 8), arg0);
-        if (M2C_FIELD(arg0, f32 *, 8) >= 1.0f) {
-            M2C_FIELD(arg0, f32 *, 8) = 0.0f;
+    mtx = (f32 *)(follower + 0x10);
+    if (*(u8 *)(follower + 0xC) != 0) {
+        math_mtx4Identity(mtx);
+        setSpathPosmtx(mtx, *(s32 *)(follower + 0x50), *(f32 *)(follower + 8), follower);
+        if (*(f32 *)(follower + 8) >= 1.0f) {
+            *(f32 *)(follower + 8) = 0.0f;
         }
-        M2C_FIELD(arg0, f32 *, 8) += M2C_FIELD(arg0, f32 *, 0x54);
+        *(f32 *)(follower + 8) += *(f32 *)(follower + 0x54);
     }
 }
 

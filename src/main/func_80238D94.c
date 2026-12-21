@@ -1,31 +1,31 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 __osPfsGetStatus();
 s32 func_802450E8();
-void func_80245AD0();
-void func_80245B14();
+void osSiGetAccess();
+void osSiRelAccess();
 s32 osPfsChecker();
 
-s32 func_80238D94(s32 arg0, void *arg1, s32 arg2)
+/* Initialises the controller-pak handle pfs on channel: reads the pak status under the SI lock, sets up the handle, then checks the pak and returns the first error (0 on success). */ s32 func_80238D94(s32 mq, void *pfs, s32 channel)
 {
-    s32 sp24;
-    s32 temp;
+    s32 status;
+    s32 err;
 
-    func_80245AD0();
-    sp24 = __osPfsGetStatus(arg0, arg2);
-    func_80245B14();
-    if (sp24 != 0) {
-        return sp24;
+    osSiGetAccess();
+    status = __osPfsGetStatus(mq, channel);
+    osSiRelAccess();
+    if (status != 0) {
+        return status;
     }
-    ((s32 *)arg1)[1] = arg0;
-    ((s32 *)arg1)[2] = arg2;
-    ((s32 *)arg1)[0] = 0;
-    *((u8 *)arg1 + 0x65) = 0xFF;
-    temp = func_802450E8(arg1);
-    if (temp != 0) {
-        return temp;
+    ((s32 *)pfs)[1] = mq;
+    ((s32 *)pfs)[2] = channel;
+    ((s32 *)pfs)[0] = 0;
+    *((u8 *)pfs + 0x65) = 0xFF;
+    err = func_802450E8(pfs);
+    if (err != 0) {
+        return err;
     }
-    temp = osPfsChecker(arg1);
-    ((s32 *)arg1)[0] |= 1;
-    return temp;
+    err = osPfsChecker(pfs);
+    ((s32 *)pfs)[0] |= 1;
+    return err;
 }

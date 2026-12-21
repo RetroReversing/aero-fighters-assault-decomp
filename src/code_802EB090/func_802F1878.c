@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 setTextFontIndex();
-s32 update_rgba();
+s32 setTextRgba();
 s32 drawTextAt();
 s32 flushSpriteDrawRequests();
-s32 func_8023413C();
+s32 uvSprtDraw();
 s32 func_802344CC();
-s32 func_802344F4();
+s32 applySpriteProps();
 s32 drawCountLabel();
 s32 drawTargetCounter();
 s32 updateFighterSelectRows();
@@ -55,18 +55,18 @@ void func_802F1878(void *arg0) {
     s32 k_2710;
 
     setTextFontIndex(1);
-    func_802344F4(M2C_FIELD(arg0, s32 *, 0x38), 9, 0x14, 0xB, 1, 2, 0x9C, 0xD4, 0);
-    func_8023413C(M2C_FIELD(arg0, s32 *, 0x38));
-    func_802344F4(M2C_FIELD(arg0, s32 *, 0x3C), 9, 0x14, 0xB, 1, 2, 0x9C, 0xC0, 0);
-    func_8023413C(M2C_FIELD(arg0, s32 *, 0x3C));
-    func_802344F4(M2C_FIELD(arg0, s32 *, 0x40), 9, 0x14, 0xB, 1, 2, 0x9C, 0xAC, 0);
-    func_8023413C(M2C_FIELD(arg0, s32 *, 0x40));
-    func_802344F4(M2C_FIELD(arg0, s32 *, 0x44), 9, 0x14, 0xB, 1, 2, 0x9C, 0x69, 0);
-    func_8023413C(M2C_FIELD(arg0, s32 *, 0x44));
-    func_802344F4(M2C_FIELD(arg0, s32 *, 0x48), 9, 0x14, 0xB, 1, 2, 0x9C, 0x55, 0);
-    func_8023413C(M2C_FIELD(arg0, s32 *, 0x48));
-    func_802344F4(M2C_FIELD(arg0, s32 *, 0x4C), 9, 0x14, 0xB, 1, 2, 0x9C, 0x41, 0);
-    func_8023413C(M2C_FIELD(arg0, s32 *, 0x4C));
+    applySpriteProps(M2C_FIELD(arg0, s32 *, 0x38), 9, 0x14, 0xB, 1, 2, 0x9C, 0xD4, 0);
+    uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x38));
+    applySpriteProps(M2C_FIELD(arg0, s32 *, 0x3C), 9, 0x14, 0xB, 1, 2, 0x9C, 0xC0, 0);
+    uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x3C));
+    applySpriteProps(M2C_FIELD(arg0, s32 *, 0x40), 9, 0x14, 0xB, 1, 2, 0x9C, 0xAC, 0);
+    uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x40));
+    applySpriteProps(M2C_FIELD(arg0, s32 *, 0x44), 9, 0x14, 0xB, 1, 2, 0x9C, 0x69, 0);
+    uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x44));
+    applySpriteProps(M2C_FIELD(arg0, s32 *, 0x48), 9, 0x14, 0xB, 1, 2, 0x9C, 0x55, 0);
+    uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x48));
+    applySpriteProps(M2C_FIELD(arg0, s32 *, 0x4C), 9, 0x14, 0xB, 1, 2, 0x9C, 0x41, 0);
+    uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x4C));
     
     switch (M2C_FIELD(arg0, u8 *, 0x1CA)) {
     case 0:
@@ -163,22 +163,22 @@ void func_802F1878(void *arg0) {
         drawCountLabel(arg0, 0xA8, 0x38, M2C_FIELD(arg0, s32 *, 0x90), 0x1869F, 0x2710, 0x4E20);
         break;
     }
-    func_802344F4(M2C_FIELD(arg0, s32 *, 0xC), 9, 0x13, 2, 0x10F, func_802344CC(M2C_FIELD(arg0, s32 *, 0xC)) + 0xC8, 0xB, 1, 0);
-    func_802344F4(M2C_FIELD(arg0, s32 *, 0x10), 9, 0x13, 0xB, 1, 2, 0x10F, func_802344CC(M2C_FIELD(arg0, s32 *, 0x10)) + 0xB4, 0);
-    func_802344F4(M2C_FIELD(arg0, s32 *, 0x14), 9, 0x13, 2, 0x10F, func_802344CC(M2C_FIELD(arg0, s32 *, 0x10)) + 0xA0, 0xB, 1, 0);
-    func_802344F4(M2C_FIELD(arg0, s32 *, 0x18), 9, 0x13, 0xB, 1, 2, 0x10F, func_802344CC(M2C_FIELD(arg0, s32 *, 0xC)) + 0x60, 0);
-    func_802344F4(M2C_FIELD(arg0, s32 *, 0x1C), 9, 0x13, 0xB, 1, 2, 0x10F, func_802344CC(M2C_FIELD(arg0, s32 *, 0x10)) + 0x4C, 0);
-    func_802344F4(M2C_FIELD(arg0, s32 *, 0x20), 9, 0x13, 0xB, 1, 2, 0x10F, func_802344CC(M2C_FIELD(arg0, s32 *, 0x20)) + 0x38, 0);
+    applySpriteProps(M2C_FIELD(arg0, s32 *, 0xC), 9, 0x13, 2, 0x10F, func_802344CC(M2C_FIELD(arg0, s32 *, 0xC)) + 0xC8, 0xB, 1, 0);
+    applySpriteProps(M2C_FIELD(arg0, s32 *, 0x10), 9, 0x13, 0xB, 1, 2, 0x10F, func_802344CC(M2C_FIELD(arg0, s32 *, 0x10)) + 0xB4, 0);
+    applySpriteProps(M2C_FIELD(arg0, s32 *, 0x14), 9, 0x13, 2, 0x10F, func_802344CC(M2C_FIELD(arg0, s32 *, 0x10)) + 0xA0, 0xB, 1, 0);
+    applySpriteProps(M2C_FIELD(arg0, s32 *, 0x18), 9, 0x13, 0xB, 1, 2, 0x10F, func_802344CC(M2C_FIELD(arg0, s32 *, 0xC)) + 0x60, 0);
+    applySpriteProps(M2C_FIELD(arg0, s32 *, 0x1C), 9, 0x13, 0xB, 1, 2, 0x10F, func_802344CC(M2C_FIELD(arg0, s32 *, 0x10)) + 0x4C, 0);
+    applySpriteProps(M2C_FIELD(arg0, s32 *, 0x20), 9, 0x13, 0xB, 1, 2, 0x10F, func_802344CC(M2C_FIELD(arg0, s32 *, 0x20)) + 0x38, 0);
     updateFighterSelectRows(arg0, 3);
     M2C_FIELD(arg0, s32 *, 8) += M2C_FIELD(arg0, s32 *, 0x158);
-    update_rgba(0xA8, 0xCA, 0xF8, 0xFF);
+    setTextRgba(0xA8, 0xCA, 0xF8, 0xFF);
     drawTextAt(0x28, 0xC8, D_80328650);
     drawTextAt(0x28, 0xB4, D_8032865C);
     drawTextAt(0x28, 0xA0, D_8032866C);
     drawTextAt(0x28, 0x60, D_8032867C);
     drawTextAt(0x28, 0x4C, D_80328688);
     drawTextAt(0x28, 0x38, D_80328698);
-    update_rgba(0xF8, 0xC0, 0x28, 0xFF);
+    setTextRgba(0xF8, 0xC0, 0x28, 0xFF);
     drawTextAt(0x28, 0x18, D_803286A8);
     drawTextAt(0x28, 0x80, D_803286B0);
     flushSpriteDrawRequests();

@@ -1,10 +1,11 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-extern s32 D_8033E800;
+extern s32 sVehicleBaseVtbl;
 
-s32 func_802C490C(void *arg0);
+s32 initSubObjectSlot(void *arg0);
 void *SystemHeap_Malloc(s32 arg0);
-s32 func_802D3CB0(void *arg0);
-s32 func_803172C4(void *arg0);
+s32 initSubPartObj(void *arg0);
+s32 initObjectBase(void *arg0);
 
-void *func_802874AC(void *arg0) { void *temp_v0; void *var_s0; var_s0 = arg0; if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x414), var_s0 = temp_v0, (temp_v0 != NULL))) { func_803172C4(var_s0); *(s32 **)((s8 *)var_s0 + 0x1A0) = &D_8033E800; func_802D3CB0((s8 *)var_s0 + 0x1A4); func_802C490C((s8 *)var_s0 + 0x280); } return var_s0; }
+/* Returns obj initialised as a vehicle base object. When obj is NULL, a new 0x414-byte object is first allocated from the system heap. */
+void *func_802874AC(void *obj) { void *newObj; void *vehicle; vehicle = obj; if ((obj != NULL) || (newObj = SystemHeap_Malloc(0x414), vehicle = newObj, (newObj != NULL))) { initObjectBase(vehicle); *(s32 **)((s8 *)vehicle + 0x1A0) = &sVehicleBaseVtbl; initSubPartObj((s8 *)vehicle + 0x1A4); initSubObjectSlot((s8 *)vehicle + 0x280); } return vehicle; }

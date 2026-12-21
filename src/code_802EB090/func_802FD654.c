@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802AA418(void *, s32, s32); /* matched callee */
+void setSlotPoolEntry(void *, s32, s32); /* matched callee */
 f32 getStatMax(void *); /* matched callee */
 M2C_UNK initShuttleObject(s32);                         /* extern */
 
@@ -30,13 +30,13 @@ typedef struct {
     f32 m9B04;
 } Rec_func_802FD654_arg0;
 
-void func_802FD654(u8 *arg0) {
-    f32 f;
+/* Initializes a shuttle object, attaches its slot pool entry, and sets its max stat and a max-100 threshold. */ void func_802FD654(u8 *shuttle) {
+    f32 statMax;
 
-    initShuttleObject((s32)(arg0 + 0x70));
-    func_802AA418(((Rec_func_802FD654_arg0 *) arg0)->m14, (s32)(arg0 + 0x70), 0);
-    f = getStatMax(arg0 + 0x70);
-    ((Rec_func_802FD654_arg0 *) arg0)->m9B00 = f;
-    ((Rec_func_802FD654_arg0 *) arg0)->m9B04 = f - 100.0f;
+    initShuttleObject((s32)(shuttle + 0x70));
+    setSlotPoolEntry(((Rec_func_802FD654_arg0 *) shuttle)->m14, (s32)(shuttle + 0x70), 0);
+    statMax = getStatMax(shuttle + 0x70);
+    ((Rec_func_802FD654_arg0 *) shuttle)->m9B00 = statMax;
+    ((Rec_func_802FD654_arg0 *) shuttle)->m9B04 = statMax - 100.0f;
 }
 

@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 func_8020455C();
 s32 func_80205890();
 s32 func_802070A8();
-s32 func_802115D4();
+s32 initHitQueryBuffers();
 s32 initEntityPools();
 s32 func_8021D444();
-s32 func_8021DD10();
+s32 initTSeqRecords();
 s32 func_8021F1B0();
 s32 func_8021FFB4();
 s32 func_80223C60();
 s32 func_80224010();
 s32 initLightPools();
 s32 initMemBlockRanges();
-s32 func_8022BD80();
+s32 resetGameMemory();
 s32 initEntryPools();
 s32 debugPrintf();
 s32 initAudioPools();
@@ -50,7 +50,7 @@ extern s32 gControllerConnectedMask;
 extern char D_803233C0[];
 extern char D_80349530[];
 extern char func_802000A0[];
-extern char func_80287430[];
+extern char tickActorBursts[];
 /* Boot-time system setup: prints the boot banner and memory sizes, initialises the subsystems and entity pools, probes the EEPROM, sets gSysInitDone, and returns its argument unchanged. */ s32 func_80230D70(s32 status)
 {
   debugPrintf(sBootBannerBlankLines);
@@ -60,8 +60,8 @@ extern char func_80287430[];
   debugPrintf(sBootBannerRights);
   debugPrintf(sBootBannerKernelVersionFmt, 0x14);
   debugPrintf(sBootBannerSeparatorBottom);
-  debugPrintf(sBootMemKernelSizeFmt, func_80287430 - func_802000A0, data_8024E5A0 - data_802000A0, data_80256D70 - gAudioMsgPending, data_80287430 - gObjXformTable);
-  debugPrintf(sBootMemAppSizeFmt, D_80349530 - func_80287430, D_803233C0 - data_80287430);
+  debugPrintf(sBootMemKernelSizeFmt, tickActorBursts - func_802000A0, data_8024E5A0 - data_802000A0, data_80256D70 - gAudioMsgPending, data_80287430 - gObjXformTable);
+  debugPrintf(sBootMemAppSizeFmt, D_80349530 - tickActorBursts, D_803233C0 - data_80287430);
   debugPrintf(sBootMemFilesysFmt, D_66C970 - D_119530, D_119530, D_66C970);
   osViSetSpecialFeatures(0x40);
   gControllerConnectedMask = 0;
@@ -71,17 +71,17 @@ extern char func_80287430[];
   func_802070A8();
   func_80205890();
   func_8021D444();
-  func_802115D4();
+  initHitQueryBuffers();
   initEntityPools();
   func_80223C60();
-  func_8021DD10();
+  initTSeqRecords();
   func_8021F1B0();
   initAudioPools();
   initSpritePool();
   initEntryPools();
   initLightPools();
   func_8020455C();
-  func_8022BD80();
+  resetGameMemory();
   gEepromPresent = osEepromProbe(gSiMesgQueue);
   if (gEepromPresent == 0)
   {

@@ -1,24 +1,24 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void clearSpriteSlot(s32);
-void func_80205E0C(s32, s32, void *);
+void setChanEnvId(s32, s32, void *);
 s32 initSelectorTable(void *);
 extern u8 gCraftSideFlag;
-extern s8 D_80348B9A;
+extern s8 gCoinPresetIndex;
 
-void func_80296714(void *arg0) {
-    s32 temp_a1;
-    s8 *temp_v0;
+/* Clears the craft's sprite slot, copies its channel and side state into the audio state, sets the channel env when valid, and resets the selector table. */ void func_80296714(void *craft) {
+    s32 envId;
+    s8 *audioState;
 
-    clearSpriteSlot(*(s32 *)((s8 *)arg0 + 0x5B44));
-    *(s32 *)((s8 *)arg0 + 0x5B44) = -1;
-    D_80348B9A = *(s32 *)((s8 *)arg0 + 0x5B3C);
-    temp_a1 = *(s32 *)((s8 *)arg0 + 0x5B38);
-    temp_v0 = *(s8 **)((s8 *)arg0 + 0x5B34);
-    *(s32 *)(temp_v0 + 0x7168) = temp_a1;
-    if (temp_a1 >= 0) {
-        func_80205E0C(0, temp_a1, arg0);
+    clearSpriteSlot(*(s32 *)((s8 *)craft + 0x5B44));
+    *(s32 *)((s8 *)craft + 0x5B44) = -1;
+    gCoinPresetIndex = *(s32 *)((s8 *)craft + 0x5B3C);
+    envId = *(s32 *)((s8 *)craft + 0x5B38);
+    audioState = *(s8 **)((s8 *)craft + 0x5B34);
+    *(s32 *)(audioState + 0x7168) = envId;
+    if (envId >= 0) {
+        setChanEnvId(0, envId, craft);
     }
-    gCraftSideFlag = *(u8 *)((s8 *)arg0 + 0x5B20);
-    initSelectorTable(*(s8 **)((s8 *)arg0 + 0x5B34) + 0x8F4);
+    gCraftSideFlag = *(u8 *)((s8 *)craft + 0x5B20);
+    initSelectorTable(*(s8 **)((s8 *)craft + 0x5B34) + 0x8F4);
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct {
     u8 unk0;
@@ -10,7 +10,7 @@ typedef struct {
 } Sprite;
 
 void drawSpriteObject(void *);
-void func_8023A700(s32 *);
+void emitSpriteRenderState(s32 *);
 void spResetRenderState(s32 *);
 extern s32 gDisplayListPtr;
 extern u16 gSprtCount;
@@ -31,7 +31,7 @@ extern Sprite *gSpritePool;
         }
         drawSpriteObject(sprite);
     }
-    func_8023A700(&gDisplayListPtr);
+    emitSpriteRenderState(&gDisplayListPtr);
     gDisplayListPtr -= 8;
 }
 

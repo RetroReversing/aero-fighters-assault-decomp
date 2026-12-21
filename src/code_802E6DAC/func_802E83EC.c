@@ -1,34 +1,34 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 func_802E830C();
 s32 queueAnimClip(s32, s32, s32, s32);
 extern s32 gSlotBase;
-s32 func_802E83EC(void *arg0)
+/* When the defeat flag at +0x968 is set, runs its update and queues the three defeat clips (skipping unused 0xFF slots); returns 1 if it did. */ s32 func_802E83EC(void *obj)
 {
   
-  s32 sp24;
-  s32 temp_a1;
-  s32 temp_a1_3;
+  s32 slotBase;
+  s32 clipId;
+  s32 clipIdC;
   do
   {
-    if ((*((u8 *) (((char *) arg0) + 0x968))) != ((*((s32 *) (((char *) arg0) + 0x948))) * 0))
+    if ((*((u8 *) (((char *) obj) + 0x968))) != ((*((s32 *) (((char *) obj) + 0x948))) * 0))
     {
-      sp24 = gSlotBase;
+      slotBase = gSlotBase;
       func_802E830C();
-      temp_a1 = *((s32 *) (((char *) arg0) + 0x944));
-      if (temp_a1 != 0xFF)
+      clipId = *((s32 *) (((char *) obj) + 0x944));
+      if (clipId != 0xFF)
       {
-        queueAnimClip(sp24 + 0x8F4, temp_a1, 0x3D4CCCCD, 0x3F800000);
+        queueAnimClip(slotBase + 0x8F4, clipId, 0x3D4CCCCD, 0x3F800000);
       }
-      temp_a1 = *((s32 *) (((char *) arg0) + 0x948));
-      if (temp_a1 != 0xFF)
+      clipId = *((s32 *) (((char *) obj) + 0x948));
+      if (clipId != 0xFF)
       {
-        queueAnimClip(sp24 + 0x8F4, temp_a1, 0x3D4CCCCD, 0x3F800000);
+        queueAnimClip(slotBase + 0x8F4, clipId, 0x3D4CCCCD, 0x3F800000);
       }
-      temp_a1_3 = *((s32 *) (((char *) arg0) + 0x94C));
-      if (temp_a1_3 != 0xFF)
+      clipIdC = *((s32 *) (((char *) obj) + 0x94C));
+      if (clipIdC != 0xFF)
       {
-        queueAnimClip(sp24 + 0x8F4, temp_a1_3, 0x3D4CCCCD, 0x3F800000);
+        queueAnimClip(slotBase + 0x8F4, clipIdC, 0x3D4CCCCD, 0x3F800000);
       }
       return 1;
     }

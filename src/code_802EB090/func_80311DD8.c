@@ -1,50 +1,50 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 uvDobjFreeId(s32);
-void func_80311DD8(void *arg0)
+/* Frees the display-object IDs owned by an object: its main ID, the extra ID at 0x280, and the two ID arrays at 0x290 and 0x304 (0xFFFF means unused). */ void func_80311DD8(void *obj)
 {
-  s32 temp_a0;
+  s32 extraId;
   long long pad;
   s32 temp_a0_2;
   s32 temp_a0_3;
-  s32 var_s0;
-  void *var_s1;
-  void *var_s1_2;
-  uvDobjFreeId(*((s32 *) (((char *) arg0) + 4)));
-  temp_a0 = *((s32 *) (((char *) arg0) + 0x280));
-  if ((*((s32 *) (((char *) arg0) + 0x280))) != 0xFFFF)
+  s32 i;
+  void *idPtr;
+  void *idPtr2;
+  uvDobjFreeId(*((s32 *) (((char *) obj) + 4)));
+  extraId = *((s32 *) (((char *) obj) + 0x280));
+  if ((*((s32 *) (((char *) obj) + 0x280))) != 0xFFFF)
   {
-    uvDobjFreeId(temp_a0);
+    uvDobjFreeId(extraId);
   }
-  var_s0 = 0;
-  var_s1 = arg0;
-  if ((*((s32 *) (((char *) arg0) + 0x300))) > 0)
+  i = 0;
+  idPtr = obj;
+  if ((*((s32 *) (((char *) obj) + 0x300))) > 0)
   {
     do
     {
-      if (((*((s32 *) (((char *) var_s1) + 0x290))) ^ 0) != 0xFFFF)
+      if (((*((s32 *) (((char *) idPtr) + 0x290))) ^ 0) != 0xFFFF)
       {
-        uvDobjFreeId((*((s32 *) (((char *) var_s1) + 0x290))));
+        uvDobjFreeId((*((s32 *) (((char *) idPtr) + 0x290))));
       }
-      var_s0 += 1;
-      var_s1 = ((unsigned char *) var_s1) + 4;
+      i += 1;
+      idPtr = ((unsigned char *) idPtr) + 4;
     }
-    while (var_s0 < (*((s32 *) (((char *) arg0) + 0x300))));
-    var_s0 = 0;
+    while (i < (*((s32 *) (((char *) obj) + 0x300))));
+    i = 0;
   }
-  var_s1_2 = arg0;
-  if ((*((s32 *) (((char *) arg0) + 0x370))) > 0)
+  idPtr2 = obj;
+  if ((*((s32 *) (((char *) obj) + 0x370))) > 0)
   {
     do
     {
-      if ((*((s32 *) (((char *) var_s1_2) + 0x304))) != 0xFFFF)
+      if ((*((s32 *) (((char *) idPtr2) + 0x304))) != 0xFFFF)
       {
-        uvDobjFreeId((*((s32 *) (((char *) var_s1_2) + 0x304))));
+        uvDobjFreeId((*((s32 *) (((char *) idPtr2) + 0x304))));
       }
-      var_s0 += 1;
-      var_s1_2 = ((unsigned char *) var_s1_2) + 4;
+      i += 1;
+      idPtr2 = ((unsigned char *) idPtr2) + 4;
     }
-    while (var_s0 < (*((s32 *) (((char *) arg0) + 0x370))));
+    while (i < (*((s32 *) (((char *) obj) + 0x370))));
   }
 }
 

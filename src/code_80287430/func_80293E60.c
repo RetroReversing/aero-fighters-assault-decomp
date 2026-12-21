@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_80205AA0(s32, s32);
-void func_80205E0C(s32, s32);
-void func_80205EBC(s32, s32);
-void func_80223E48(void);
+void setChanRecordState(s32, s32);
+void setChanEnvId(s32, s32);
+void setChanTerraId(s32, s32);
+void updateControllerChannels(void);
 void loadLevelDs(s32);
-void func_8028FB04(void *);
-void func_8029025C(void *, s32);
+void initModeStreams(void *);
+void setSubSlotState(void *, s32);
 void playMusicTrack(void *, s32, f32);
 void fillTileMap(s32, s32, s32);
 typedef struct { s32 w[7]; } Copy7;
@@ -28,15 +28,15 @@ extern u8 sTuningIndex;
     loadLevelDs(0xD);
     loadLevelDs(8);
     loadLevelDs(0x23);
-    func_80205AA0(0, 3);
-    func_80205EBC(0, *(s32 *)((s8 *)boss + 0x24));
+    setChanRecordState(0, 3);
+    setChanTerraId(0, *(s32 *)((s8 *)boss + 0x24));
     {
         void *t70 = *(void **)((s8 *)boss + 0x70);
         *(s32 *)((s8 *)t70 + 0x7168) = 0xD;
     }
-    func_80205E0C(0, 0xD);
-    func_8029025C((s8 *)*(void **)((s8 *)boss + 0x70) + 0x78, 2);
-    func_8028FB04((s8 *)*(void **)((s8 *)boss + 0x70) + 0x78);
+    setChanEnvId(0, 0xD);
+    setSubSlotState((s8 *)*(void **)((s8 *)boss + 0x70) + 0x78, 2);
+    initModeStreams((s8 *)*(void **)((s8 *)boss + 0x70) + 0x78);
     curve = *(Copy7 *)sTuningCurveAlt;
     tuneValue = *(f32 *)((s8 *)&curve + sTuningIndex * 4);
     playMusicTrack((s8 *)*(void **)((s8 *)boss + 0x70) + 0x6B8, 0x1D, tuneValue);
@@ -46,6 +46,6 @@ extern u8 sTuningIndex;
     *(s8 *)((s8 *)boss + 0x12F) = 0;
     *(f32 *)((s8 *)boss + 0xC4) = 1.0f;
     fillTileMap(0, 0, 0);
-    func_80223E48();
+    updateControllerChannels();
     return 1;
 }

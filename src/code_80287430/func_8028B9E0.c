@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
-s32 func_802D2A10(void *, void *);
-s32 func_803172C4(void *);
+s32 initDebrisObj(void *, void *);
+s32 initObjectBase(void *);
 extern s32 D_8033EB40;
 
-void *func_8028B9E0(void *arg0) {
-    void *temp_v0;
+/* Constructor for the 0x2F0-byte derived object: allocates it when obj is NULL, runs the base init, sets the derived vtable, and returns the object. */ void *func_8028B9E0(void *obj) {
+    void *newObj;
 
-    if ((arg0 != NULL) || ((temp_v0 = SystemHeap_Malloc(0x2F0)), arg0 = temp_v0, (temp_v0 != NULL))) {
-        func_803172C4(arg0);
-        *((s32 **)((char *)arg0 + 0x1A0)) = &D_8033EB40;
-        func_802D2A10((char *)arg0 + 0x1A4, arg0);
-        *((s32 *)((char *)arg0 + 4)) = 0xFFFF;
-        *((s32 *)((char *)arg0 + 0x2D4)) = 0xFFFF;
+    if ((obj != NULL) || ((newObj = SystemHeap_Malloc(0x2F0)), obj = newObj, (newObj != NULL))) {
+        initObjectBase(obj);
+        *((s32 **)((char *)obj + 0x1A0)) = &D_8033EB40;
+        initDebrisObj((char *)obj + 0x1A4, obj);
+        *((s32 *)((char *)obj + 4)) = 0xFFFF;
+        *((s32 *)((char *)obj + 0x2D4)) = 0xFFFF;
     }
-    return arg0;
+    return obj;
 }

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 u16 func_802331E0(s32);
-s32 func_80208650(s32, s32);
+s32 addrInRangeList(s32, s32);
 
 typedef struct {
     s32 field_0;
@@ -52,7 +52,7 @@ typedef struct {
                 continue;
             }
         }
-        if (func_80208650(target, entry->field_C) != 0) {
+        if (addrInRangeList(target, entry->field_C) != 0) {
             return 1;
         }
     }

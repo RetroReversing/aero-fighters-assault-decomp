@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,7 +23,7 @@ s32 func_802CA350();
 s32 updateMenuNavigation();
 u8 setMenuState();
 extern s8 sGameMode;
-extern u8 sMenuSelectedMode;
+extern u8 menuSelectedMode;
 
 /* Mode-select menu update. A/Start on an item stores the chosen mode and switches to game mode 0xE; B goes back. Returns 1 while the menu stays open. */
 u8 func_802CCE48(void *menu) {
@@ -47,7 +47,7 @@ u8 func_802CCE48(void *menu) {
             break;
         }
         sGameMode = 0xE;
-        sMenuSelectedMode = (*(u8 *)((s8 *)menu + 0x86));
+        menuSelectedMode = (*(u8 *)((s8 *)menu + 0x86));
         result = 0;
     } else if (isButtonJustPressed(0, 0x4000) != 0) {
         playMenuClickSound((*(s32 *)((s8 *)menu + 8)));

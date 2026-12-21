@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,19 +17,19 @@ typedef s32 M2C_UNK32;
 s32 debugPrintf();
 extern char sLightFreeIdErrorFmt[];
 extern s32 gActiveLightCount;
-extern s32 gRecordPool32;
-extern u16 gRecordPoolCapacity;
+extern s32 gLightPool;
+extern u16 gLightPoolCapacity;
 
-void func_80228818(s32 arg0) {
-    s32 temp_v0;
+/* Frees the light slot lightId: clears the first two bytes of its 32-byte pool record and decrements the active light count. Out-of-range ids are reported and ignored. */
+void func_80228818(s32 lightId) {
+    s32 recordOffset;
 
-    if ((arg0 < 0) || ((s32) gRecordPoolCapacity < arg0)) {
-        debugPrintf(sLightFreeIdErrorFmt, arg0);
+    if ((lightId < 0) || ((s32) gLightPoolCapacity < lightId)) {
+        debugPrintf(sLightFreeIdErrorFmt, lightId);
         return;
     }
-    temp_v0 = arg0 << 5;
-    *(s8 *)(gRecordPool32 + temp_v0) = 0;
-    M2C_FIELD((gRecordPool32 + temp_v0), s8 *, 1) = 0;
+    recordOffset = lightId << 5;
+    *(s8 *)(gLightPool + recordOffset) = 0;
+    M2C_FIELD((gLightPool + recordOffset), s8 *, 1) = 0;
     gActiveLightCount -= 1;
 }
-

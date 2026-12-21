@@ -1,25 +1,28 @@
 #include "decompdecomp_sync_84ffcc36dfc246a27f78.h"
 #line 1 "func.c"
-void func_802C6980(void* blk, u32 nBlk, u32 blkSize, arg3_800FCA18 arg3, s32 arg4) {
+/* Walks a block array from the last element back to the first, calling
+   callback(block, 2) on each one. If freeArray is set, frees the whole array
+   afterwards with SystemHeap_Free. Runs with interrupts disabled. */
+void func_802C6980(void* blocks, u32 count, u32 stride, arg3_800FCA18 callback, s32 freeArray) {
     DECLARE_INTERRUPT_MASK
-    u32 pos;
-    u32 end;
+    u32 cur;
+    u32 base;
 
     DISABLE_INTERRUPTS();
 
-    if (blk != NULL) {
-        if (arg3 != NULL) {
-            end = (u32)blk;
-            pos = (u32)end + (nBlk * blkSize);
+    if (blocks != NULL) {
+        if (callback != NULL) {
+            base = (u32)blocks;
+            cur = (u32)base + (count * stride);
 
-            while (pos > end) {
-                pos -= (s32)(blkSize & ~0);
-                arg3((void*)pos, 2);
+            while (cur > base) {
+                cur -= (s32)(stride & ~0);
+                callback((void*)cur, 2);
             }
         }
 
-        if (arg4 != 0) {
-            D_802C679C(blk);
+        if (freeArray != 0) {
+            SystemHeap_Free(blocks);
         }
     }
 

@@ -1,38 +1,38 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* identical to func_80227CAC (matched), with its names changed by decompdecomp */
-s32 allocStreamCursor();
+/* identical to loadModelFromStream (matched), with its names changed by decompdecomp */
+s32 allocIffFileSlot();
 s32 freeStreamCursor();
 s32 readStreamChunk();
-s32 func_80225EFC();
+s32 parseCommChunkData();
 extern s16 gResStreamPtrTableB;
-s32 func_802279FC(s32 arg0)
+/* Opens a resource's stream, scans its chunks for the COMM chunk, parses it, and returns the parsed result (0 if none). */ s32 func_802279FC(s32 resIndex)
 {
-  s32 var_s1;
-  s32 temp_v0;
-  s32 sp3C;
-  s32 sp38;
-  s32 var_v0;
-  var_s1 = 0;
-  temp_v0 = allocStreamCursor(*((s32 *) ((*((s32 *) (&gResStreamPtrTableB))) + (arg0 * 4))));
-  var_v0 = readStreamChunk(temp_v0, &sp3C, &sp38, 1);
-  if (var_v0 != 0)
+  s32 commResult;
+  s32 cursor;
+  s32 chunkSize;
+  s32 chunkData;
+  s32 chunkTag;
+  commResult = 0;
+  cursor = allocIffFileSlot(*((s32 *) ((*((s32 *) (&gResStreamPtrTableB))) + (resIndex * 4))));
+  chunkTag = readStreamChunk(cursor, &chunkSize, &chunkData, 1);
+  if (chunkTag != 0)
   {
     do
     {
-      if (var_v0 == 0x434F4D4D)
+      if (chunkTag == 0x434F4D4D)
       {
-        var_s1 = func_80225EFC(sp38);
+        commResult = parseCommChunkData(chunkData);
       }
       if (1)
       {
       }
-      var_v0 = readStreamChunk(temp_v0, &sp3C, &sp38, 1);
+      chunkTag = readStreamChunk(cursor, &chunkSize, &chunkData, 1);
     }
-    while (var_v0 != 0);
+    while (chunkTag != 0);
   }
-  freeStreamCursor(temp_v0);
-  return var_s1;
+  freeStreamCursor(cursor);
+  return commResult;
 }
 
 

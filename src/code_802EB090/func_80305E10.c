@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 func_80305E10(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+/* Sums the variadic word list that starts at arg0 and ends at a zero word (a word equal to 1 is skipped, not summed). */ s32 func_80305E10(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   int *__repair_home0 = &arg0;
   unsigned long var_v1;

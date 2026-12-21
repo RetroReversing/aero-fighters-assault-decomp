@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 s32 startSoundEmitter();
-s32 func_80302394();
+s32 stopEmitterSlot();
 s32 setMixerChannelGain();
-s32 func_80305E10();
+s32 sumVarArgs();
 extern s32 gVehicleManager;
 
 /* Starts (active != 0) or stops the sound emitter for a vehicle's event slot (0x28 or 0x29), using the slot's sound id and position. */ void func_8029BE5C(u8 *obj, u8 active) {
   s32 falloff;
-  falloff = func_80305E10(0x1F4, 0xFA, 0);
+  falloff = sumVarArgs(0x1F4, 0xFA, 0);
   switch ((M2C_FIELD(obj, s32 *, 0x18)))
   {
     case 0x28:
@@ -41,7 +41,7 @@ extern s32 gVehicleManager;
       }
       else
       {
-        func_80302394(gVehicleManager + 0x8F4, obj + 0x14F4, (M2C_FIELD(obj, u8 *, 0x14E9)), falloff);
+        stopEmitterSlot(gVehicleManager + 0x8F4, obj + 0x14F4, (M2C_FIELD(obj, u8 *, 0x14E9)), falloff);
       }
     }
     break;
@@ -57,7 +57,7 @@ extern s32 gVehicleManager;
       }
       else
       {
-        func_80302394(gVehicleManager + 0x8F4, obj + 0x1508, (M2C_FIELD(obj, u8 *, 0x14FD)), falloff);
+        stopEmitterSlot(gVehicleManager + 0x8F4, obj + 0x1508, (M2C_FIELD(obj, u8 *, 0x14FD)), falloff);
       }
     }
     break;

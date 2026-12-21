@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,33 +14,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 update_rgba();
+s32 setTextRgba();
 s32 drawTextAt();
 s32 func_802CB860();
-s32 func_802CB914();
+s32 drawMenuTitleBar();
 extern s32 D_80327640;
 extern char D_8032764C[];
 
-void func_802CB5A8(void *arg0) {
-    char *var_s2;
-    s32 var_s0;
-    s32 var_s1;
+/* Draws the PRACTICE menu: its title, then 3 entries spaced 18 apart, with the entry at the cursor index (menu+0x1B) in bright green and the rest dim green. */
+void func_802CB5A8(void *menu) {
+    char *labelPtr;
+    s32 index;
+    s32 y;
 
-    func_802CB914(arg0, D_8032764C);
-    func_802CB860(arg0, 0x62);
-    var_s1 = 0x9D;
-    var_s2 = &D_80327640;
-    var_s0 = 0;
+    drawMenuTitleBar(menu, D_8032764C);
+    func_802CB860(menu, 0x62);
+    y = 0x9D;
+    labelPtr = &D_80327640;
+    index = 0;
     do {
-        if (var_s0 == M2C_FIELD(arg0, u8 *, 0x1B)) {
-            update_rgba(0, 0xFF, 0, 0xFF);
+        if (index == M2C_FIELD(menu, u8 *, 0x1B)) {
+            setTextRgba(0, 0xFF, 0, 0xFF);
         } else {
-            update_rgba(0, 0x80, 0, 0xFF);
+            setTextRgba(0, 0x80, 0, 0xFF);
         }
-        drawTextAt(0x52, var_s1, *(s32 *)var_s2);
-        var_s0 += 1;
-        var_s1 -= 0x12;
-        var_s2 += 4;
-    } while (var_s0 != 3);
+        drawTextAt(0x52, y, *(s32 *)labelPtr);
+        index += 1;
+        y -= 0x12;
+        labelPtr += 4;
+    } while (index != 3);
 }
-

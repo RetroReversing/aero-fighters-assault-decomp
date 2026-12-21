@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef f32 Mtx[4][4];
 
 void mtxTranslateBy(void *, f32, f32, f32);
 void func_802C47B8(void *);
 void math_mtx4Identity(f32 *);
-void func_8029F9FC(void *, f32, f32, f32, f32, f32, f32);
-void func_8029FAB4(void *, f32);
-void *func_802AB448(s32, void *, f32, f32, f32, f32, f32, s32, s32);
+void setActorColors(void *, f32, f32, f32, f32, f32, f32);
+void stepObjBehaviour(void *, f32);
+void *spawnPooledShot(s32, void *, f32, f32, f32, f32, f32, s32, s32);
 s32 findAimTargets(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
 void computeAimAngles(void *, s32, f32 *, f32 *, f32);
 void getActorWorldMatrix(void *, void *);
@@ -65,15 +65,15 @@ typedef struct {
         mtxRotateAxis(&sp4C, targetYaw[0] + ((__repair_record_arg0 *)actor)->field_104, 0x7A);
         mtxRotateAxis(&sp4C, targetPitch[0] + ((__repair_record_arg0 *)actor)->field_108, 0x78);
         mtxTranslateBy(&sp4C, 2.0f, 0.0f, 0.0f);
-        shot = func_802AB448(((__repair_record_arg0 *)actor)->field_0, &sp4C, 0.0f, 600.0f, 3.0f, 100.0f, 5.0f, ((__repair_record_arg0 *)actor)->field_8C, 0x11);
+        shot = spawnPooledShot(((__repair_record_arg0 *)actor)->field_0, &sp4C, 0.0f, 600.0f, 3.0f, 100.0f, 5.0f, ((__repair_record_arg0 *)actor)->field_8C, 0x11);
         if (shot != NULL) {
-            func_8029FAB4(shot, 10.0f);
-            func_8029F9FC(shot, 1.0f, 1.0f, 1.0f, 0.5f, 0.1f, 0.1f);
+            stepObjBehaviour(shot, 10.0f);
+            setActorColors(shot, 1.0f, 1.0f, 1.0f, 0.5f, 0.1f, 0.1f);
             mtxTranslateBy(&sp4C, -4.0f, 0.0f, 0.0f);
-            shot = func_802AB448(((__repair_record_arg0 *)actor)->field_0, &sp4C, 0.0f, 600.0f, 3.0f, 100.0f, 5.0f, ((__repair_record_arg0 *)actor)->field_8C, 0x11);
+            shot = spawnPooledShot(((__repair_record_arg0 *)actor)->field_0, &sp4C, 0.0f, 600.0f, 3.0f, 100.0f, 5.0f, ((__repair_record_arg0 *)actor)->field_8C, 0x11);
             if (shot != NULL) {
-                func_8029FAB4(shot, 10.0f);
-                func_8029F9FC(shot, 1.0f, 1.0f, 1.0f, 0.5f, 0.1f, 0.1f);
+                stepObjBehaviour(shot, 10.0f);
+                setActorColors(shot, 1.0f, 1.0f, 1.0f, 0.5f, 0.1f, 0.1f);
             }
         }
         ((__repair_record_arg0 *)actor)->field_F4 = cooldown;

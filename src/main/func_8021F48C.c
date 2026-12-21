@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,15 +20,15 @@ extern s16 gRecordCursor;
 extern s16 gRecordRangeStart;
 extern s16 gRecordRangeEnd;
 
-void func_8021F48C(s32 arg0, s32 arg1) {
-    s32 temp_v0;
+/* Sets the vertex load range to start..start+count and warns when the record cursor is behind the range end. */ void func_8021F48C(s32 start, s32 count) {
+    s32 end;
     s32 sp1C;
 
-    temp_v0 = arg0;/*__repair_loop_weight*/do { temp_v0 += arg1;} while (0);
-    if (gRecordCursor < temp_v0) {
-        sp1C = temp_v0;
+    end = start;/*__repair_loop_weight*/do { end += count;} while (0);
+    if (gRecordCursor < end) {
+        sp1C = end;
         debugPrintf(sVtxLoadNotEnoughMsg);
     }
-    gRecordRangeStart = (s16) arg0;
-    gRecordRangeEnd = (s16) temp_v0;
+    gRecordRangeStart = (s16) start;
+    gRecordRangeEnd = (s16) end;
 }

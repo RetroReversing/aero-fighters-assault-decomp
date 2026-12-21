@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 uvDobjAllocId(void);
+s32 allocEntityId(void);
 void debugPrintf(void *, void *, void *, s32);
 void uvDobjSetModel(s32, s32);
 void uvDobjSetFlags(s32, s32);
@@ -13,7 +13,7 @@ void func_802C57CC(void *, s32);
 void setMountYawRange(void *, s32);
 void setMountPitchRange(void *, s32);
 void setMountRollRange(void *, s32);
-void func_802D3D4C(void *, s32);
+void setPartZRotation(void *, s32);
 void func_802D2774(void *, s32);
 f32 func_803096D8(float, s32, s32);
 void func_80318E00(void *, f32);
@@ -26,7 +26,7 @@ extern s32 D_803277E8;
     f32 mountMtx[16];
     s32 dobjId;
 
-    dobjId = uvDobjAllocId();
+    dobjId = allocEntityId();
     *(s32 *)(vehicle + 4) = dobjId;
     if (dobjId == 0xFFFF) {
         debugPrintf(&D_803277B4, &D_803277C8, &D_803277E8, 0x47);
@@ -41,7 +41,7 @@ extern s32 D_803277E8;
     ((void (*)(void *, s32))(*(s32 *)((s8 *)*(void **)(vehicle + 0x27C) + 0xA4)))((s8 *)vehicle + *(s16 *)((s8 *)*(void **)(vehicle + 0x27C) + 0xA0) + 0x1A4, *(s32 *)(vehicle + 4));
     ((void (*)(void *, f32 *))(*(s32 *)((s8 *)*(void **)(vehicle + 0x27C) + 0xAC)))((s8 *)vehicle + *(s16 *)((s8 *)*(void **)(vehicle + 0x27C) + 0xA8) + 0x1A4, bodyMtx);
     ((void (*)(void *, f32))(*(s32 *)((s8 *)*(void **)(vehicle + 0x27C) + 0x9C)))((s8 *)vehicle + *(s16 *)((s8 *)*(void **)(vehicle + 0x27C) + 0x98) + 0x1A4, 0.0f);
-    func_802D3D4C(vehicle + 0x1A4, 0x43870000);
+    setPartZRotation(vehicle + 0x1A4, 0x43870000);
     func_802D2774(vehicle + 0x1A4, 1);
     *(f32 *)(vehicle + 0x44) = 2.0f;
     func_80318E00(vehicle, func_803096D8(1000.0f, 2, 1));

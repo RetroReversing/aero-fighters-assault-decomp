@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-extern s32 func_802C5364(void *a0, f32 a1, f32 a2, void *a3, f32 a4);
+extern s32 updateObjectBursts(void *a0, f32 a1, f32 a2, void *a3, f32 a4);
 extern s32 actorDispatchMode(void *a0, f32 a1, f32 a2);
 extern f32 updateTargetLink(void *a0);
 
@@ -19,23 +19,23 @@ extern f32 updateTargetLink(void *a0);
         scale = updateTargetLink(arg0);
         if (arg0[0x47D] != 0) {
             subPart = arg0 + 0xC78;
-            func_802C5364(subPart, drawX, drawY, mtx, scale);
+            updateObjectBursts(subPart, drawX, drawY, mtx, scale);
             actorDispatchMode(subPart, drawX, drawY);
         }
         if (arg0[0x47E] != 0) {
             subPart = arg0 + 0xAE4;
-            func_802C5364(subPart, drawX, drawY, mtx, scale);
+            updateObjectBursts(subPart, drawX, drawY, mtx, scale);
             actorDispatchMode(subPart, drawX, drawY);
         }
         if (arg0[0x47F] != 0) {
             subPart = arg0 + 0x494;
-            func_802C5364(subPart, drawX, drawY, mtx, scale);
+            updateObjectBursts(subPart, drawX, drawY, mtx, scale);
             subPart2 = arg0 + 0x628;
-            func_802C5364(subPart2, drawX, drawY, mtx, scale);
+            updateObjectBursts(subPart2, drawX, drawY, mtx, scale);
             subPart3 = arg0 + 0x7BC;
-            func_802C5364(subPart3, drawX, drawY, mtx, scale);
+            updateObjectBursts(subPart3, drawX, drawY, mtx, scale);
             subPart4 = arg0 + 0x950;
-            func_802C5364(subPart4, drawX, drawY, mtx, scale);
+            updateObjectBursts(subPart4, drawX, drawY, mtx, scale);
             actorDispatchMode(subPart, drawX, drawY);
             actorDispatchMode(subPart2, drawX, drawY);
             actorDispatchMode(subPart3, drawX, drawY);

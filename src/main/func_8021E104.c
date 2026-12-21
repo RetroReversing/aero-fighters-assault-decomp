@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct {
     u8 field0;
@@ -16,17 +16,17 @@ extern char sSeqNObjsLabel[];
 extern SeqObj *uvTSeqRecords;
 extern PoolConfig gPoolConfig;
 
-s32 func_8021E104(void) {
-    s32 i;
+/* Finds the first free entry in uvTSeqRecords, marks it active and returns its index; if the pool is full it reports the capacity error and returns 0xFF. */ s32 func_8021E104(void) {
+    s32 idx;
 
-    for (i = 0; i < gPoolConfig.nseqobjs; i++) {
-        if (uvTSeqRecords[i].active == 0) {
-            uvTSeqRecords[i].active = 1;
-            uvTSeqRecords[i].field0 = 1;
-            return i;
+    for (idx = 0; idx < gPoolConfig.nseqobjs; idx++) {
+        if (uvTSeqRecords[idx].active == 0) {
+            uvTSeqRecords[idx].active = 1;
+            uvTSeqRecords[idx].field0 = 1;
+            return idx;
         }
     }
-    uvSysPropsCheckCapacity(i, sSeqNObjsLabel, &gPoolConfig.nseqobjs);
+    uvSysPropsCheckCapacity(idx, sSeqNObjsLabel, &gPoolConfig.nseqobjs);
     return 0xFF;
 }
 

@@ -1,21 +1,21 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 debugPrintf();
 extern char D_80326270[];
-extern u8 D_80348B98;
+extern u8 gCoinCount;
 
-s32 func_802AB7A0(volatile s32 arg0) {
-    u8 temp_a1;
-    u8 var_v1;
+/* Prints the coin count and, if any coins are left, removes one and returns 1; otherwise returns 0. */ s32 func_802AB7A0(volatile s32 arg0) {
+    u8 coins;
+    u8 consumed;
 
-    temp_a1 = D_80348B98;
-    debugPrintf(D_80326270, temp_a1);
-    if ((s32) temp_a1 > 0) {
-        D_80348B98 = (unsigned)temp_a1 - 1;
-        var_v1 = 1;
+    coins = gCoinCount;
+    debugPrintf(D_80326270, coins);
+    if ((s32) coins > 0) {
+        gCoinCount = (unsigned)coins - 1;
+        consumed = 1;
     } else {
-        var_v1 = 0;
+        consumed = 0;
     }
-    return var_v1 & 0xFF;
+    return consumed & 0xFF;
 }
 

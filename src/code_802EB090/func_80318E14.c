@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,22 +15,22 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 debugPrintf();
-s32 func_802D2730();
+s32 setVehicleStateWord();
 extern char D_8032BC74[];
 extern char D_8032BC88[];
 
 typedef struct { unsigned char pad[12]; int value; } __repair_field_C;
-void func_80318E14(void *arg0, u16 arg1) {
+/* Stores controlState in obj+0x10 and forwards it to the vehicle at obj+0xC; asserts and logs if that vehicle pointer is null. */ void func_80318E14(void *obj, u16 controlState) {
     s32 var_a3;
 s32 __repair_result_var_a3;
 
-    __repair_result_var_a3 = ((__repair_field_C *)arg0)->value;
-    M2C_FIELD(arg0, u16 *, 0x10) = (arg1 & 0xFFFF);
+    __repair_result_var_a3 = ((__repair_field_C *)obj)->value;
+    M2C_FIELD(obj, u16 *, 0x10) = (controlState & 0xFFFF);
     if (__repair_result_var_a3 == 0) {
-        debugPrintf(D_8032BC74, D_8032BC88, arg0, __repair_result_var_a3);
+        debugPrintf(D_8032BC74, D_8032BC88, obj, __repair_result_var_a3);
         *(s32 *)NULL = 0x29A;
-        __repair_result_var_a3 = ((__repair_field_C *)arg0)->value;
+        __repair_result_var_a3 = ((__repair_field_C *)obj)->value;
     }
-    func_802D2730(__repair_result_var_a3, M2C_FIELD(arg0, u16 *, 0x10), arg0);
+    setVehicleStateWord(__repair_result_var_a3, M2C_FIELD(obj, u16 *, 0x10), obj);
 }
 

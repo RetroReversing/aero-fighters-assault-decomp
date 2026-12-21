@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,29 +16,29 @@ typedef s32 M2C_UNK32;
 
 s32 debugPrintf();
 s32 func_802CF938();
-void *func_80318350();
+void *getVehicleObj();
 extern char D_8032B900[];
 extern char D_8032B914[];
 
-void func_80318100(void *arg0, s32 arg1) {
-    s32 sp68[16];
-    s32 sp28[16];
+/* Gets the elevation from this vehicle to the target by filling both vehicles' info records and passing them to func_802CF938. */ void func_80318100(void *self, s32 targetId) {
+    s32 selfInfo[16];
+    s32 targetInfo[16];
     void *temp_v0;
-    u8 *temp_v0_2;
+    u8 *targetVehicle;
     void *temp_v1;
-    u8 *var_v1;
+    u8 *vehicle;
 
-    var_v1 = M2C_FIELD(arg0, s32 **, 0xC);
-    if (var_v1 == NULL) {
-        debugPrintf(D_8032B900, D_8032B914, arg0);
+    vehicle = M2C_FIELD(self, s32 **, 0xC);
+    if (vehicle == NULL) {
+        debugPrintf(D_8032B900, D_8032B914, self);
         *(s32 *)NULL = 0x29A;
-        var_v1 = M2C_FIELD(arg0, s32 **, 0xC);
+        vehicle = M2C_FIELD(self, s32 **, 0xC);
     }
-    temp_v0 = M2C_FIELD(var_v1, s32 **, 0xD8);
-    M2C_FIELD(temp_v0, s32 (**)(void *, s32 *, void *), 0x14)(M2C_FIELD(temp_v0, s16 *, 0x10) + var_v1, sp68, arg0);
-    temp_v0_2 = func_80318350(arg1);
-    temp_v1 = M2C_FIELD(temp_v0_2, s32 **, 0xD8);
-    M2C_FIELD(temp_v1, s32 (**)(void *, s32 *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + temp_v0_2, sp28);
-    func_802CF938(sp68, sp28);
+    temp_v0 = M2C_FIELD(vehicle, s32 **, 0xD8);
+    M2C_FIELD(temp_v0, s32 (**)(void *, s32 *, void *), 0x14)(M2C_FIELD(temp_v0, s16 *, 0x10) + vehicle, selfInfo, self);
+    targetVehicle = getVehicleObj(targetId);
+    temp_v1 = M2C_FIELD(targetVehicle, s32 **, 0xD8);
+    M2C_FIELD(temp_v1, s32 (**)(void *, s32 *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + targetVehicle, targetInfo);
+    func_802CF938(selfInfo, targetInfo);
 }
 

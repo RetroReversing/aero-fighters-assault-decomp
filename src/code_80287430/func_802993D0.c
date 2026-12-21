@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 uvDobjSetModel(s32, s32);
 s32 getEntityPartMatrix(s32, s32, s32 *);
 s32 uvDobjSetFlags(s32, s32);
-s32 uvDobjAllocId();
+s32 allocEntityId();
 s32 loadLevelDs(s32);
 s32 initBossStage(void *, s32, s32, void *, s32 *, s32);
 s32 func_8028DB0C(void *, s32 *);
@@ -31,7 +31,7 @@ extern s32 sAirDockingName;
   setObjValueList(boss, 2, 8, &D_803243E0);
   setObjValueList(boss, 3, 3, &D_80324400);
   func_8028DB0C(boss, &D_8032440C);
-  dobjId = uvDobjAllocId();
+  dobjId = allocEntityId();
   *((s32 *) (((char *) stage) + 0x2A8)) = dobjId;
   uvDobjSetModel(dobjId, 0x89);
   uvDobjSetFlags(*((s32 *) (((char *) stage) + 0x2A8)), 2);

@@ -1,23 +1,24 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
-volatile unsigned long func_8031C3FC(void *);
-s32 func_8031C844(void *);
+volatile unsigned long initSubObjectBlock(void *);
+s32 initSubObjectDefaults(void *);
 extern s32 D_8032C120;
 
-void *func_8031C778(void *arg0) {
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xF0), arg0 != NULL))) {
-        func_8031C3FC(arg0);
-        *(s32 *)((s8 *)arg0 + 0xB4) = 0;
-        *(s16 *)((s8 *)arg0 + 0xBC) = 8;
-        *(s32 **)((s8 *)arg0 + 0xB8) = &D_8032C120;
-        *(s16 *)((s8 *)arg0 + 0xE4) = 0;
-        *(s16 *)((s8 *)arg0 + 0xE6) = 0xF;
-        *(f32 *)((s8 *)arg0 + 0xD4) = 2.0f;
-        *(f32 *)((s8 *)arg0 + 0x64) = 2.0f;
-        *(f32 *)((s8 *)arg0 + 0xE0) = 2.5f;
-        func_8031C844(arg0);
+/* Like allocSubObjectDefaults, with different defaults (timers 2.0 and 2.5, rate 0xF): uses the given 0xF0-byte block or allocates one, then returns it. */
+void *func_8031C778(void *block) {
+    if ((block != NULL) || ((block = SystemHeap_Malloc(0xF0)), block != NULL)) {
+        initSubObjectBlock(block);
+        *(s32 *)((s8 *)block + 0xB4) = 0;
+        *(s16 *)((s8 *)block + 0xBC) = 8;
+        *(s32 **)((s8 *)block + 0xB8) = &D_8032C120;
+        *(s16 *)((s8 *)block + 0xE4) = 0;
+        *(s16 *)((s8 *)block + 0xE6) = 0xF;
+        *(f32 *)((s8 *)block + 0xD4) = 2.0f;
+        *(f32 *)((s8 *)block + 0x64) = 2.0f;
+        *(f32 *)((s8 *)block + 0xE0) = 2.5f;
+        initSubObjectDefaults(block);
     }
-    return arg0;
+    return block;
 }
 

@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void func_802AFEC8(u8 *, s32, s32);
 unsigned short func_803096C0(f32);
 void setModeFlagBit(s32);
 u8 getVehicleActive(void *);
 s32 getObjectSlot(u8 *, s32);
-s32 func_802AFF60(u8 *, s32);
-s32 func_802DAA3C(s32);
+s32 setupDefaultStageSlot(u8 *, s32);
+s32 updateNearbyItems(s32);
 s32 func_802F6BA4(u8 *, s32);
 s32 func_802F71A0(u8 *, s32);
 extern u8 sGameMode;
@@ -19,7 +19,7 @@ s32 func_80299FE4(u8 *obj, f32 progress, s32 unk2)
   u8 *slot;
   u8 *v1;
   allIdle = 1;
-  func_802DAA3C((s32) (obj + 0x4004));
+  updateNearbyItems((s32) (obj + 0x4004));
   i = 0;
   slot = obj;
   do
@@ -47,7 +47,7 @@ s32 func_80299FE4(u8 *obj, f32 progress, s32 unk2)
       u8 t = sGameMode;
       setModeFlagBit((s32) t);
     }
-    func_802AFF60(*((u8 **) (obj + 0x14)), 1);
+    setupDefaultStageSlot(*((u8 **) (obj + 0x14)), 1);
   }
   return 1;
 }

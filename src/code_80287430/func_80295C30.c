@@ -1,23 +1,23 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
-void func_8029C0AC(void *);
-void func_802CD8F0(void *);
-void func_80307418(void *);
-void func_803085E8(void *);
-s32 SystemHeap_RunBlockFunc8(void *, s32, s32, void *);
-extern u8 D_8033FC50;
-extern void func_802A0378(void);
+void allocGameState(void *);
+void initPoolObject(void *);
+void initCompositeObject(void *);
+void allocInitSubObjectHdr(void *);
+s32 systemHeapForEachBlock(void *, s32, s32, void *);
+extern u8 stageObjectVtable;
+extern void allocInitDerivedObj(void);
 
-void *func_80295C30(void *arg0) {
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x5B54)) != NULL)) {
-        func_803085E8(arg0);
-        *(s32 *)((u8 *)arg0 + 0x6C) = (s32)&D_8033FC50;
-        func_80307418((u8 *)arg0 + 0x70);
-        func_802CD8F0((u8 *)arg0 + 0xE80);
-        func_8029C0AC((u8 *)arg0 + 0x152C);
-        SystemHeap_RunBlockFunc8((u8 *)arg0 + 0x2A58, 8, 0x618, func_802A0378);
-        *(s32 *)((u8 *)arg0 + 0x5B44) = -1;
+/* Allocates (or reuses the given) 0x5B54-byte stage object, sets its vtable, initialises its sub-systems at +0x70, +0xE80, +0x152C and +0x2A58, and sets its id at +0x5B44 to -1. */ /* Allocates (or reuses the given) 0x5B54-byte stage object, sets its vtable, initialises its sub-systems at +0x70, +0xE80, +0x152C and +0x2A58, and clears its id at +0x5B44. */ void *func_80295C30(void *stage) {
+    if ((stage != NULL) || ((stage = SystemHeap_Malloc(0x5B54)) != NULL)) {
+        allocInitSubObjectHdr(stage);
+        *(s32 *)((u8 *)stage + 0x6C) = (s32)&stageObjectVtable;
+        initCompositeObject((u8 *)stage + 0x70);
+        initPoolObject((u8 *)stage + 0xE80);
+        allocGameState((u8 *)stage + 0x152C);
+        systemHeapForEachBlock((u8 *)stage + 0x2A58, 8, 0x618, allocInitDerivedObj);
+        *(s32 *)((u8 *)stage + 0x5B44) = -1;
     }
-    return arg0;
+    return stage;
 }

@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,14 +18,14 @@ extern char sUvClkUnknownClockFmt[];
 extern char gClockRecordTable[];
 extern char gClockRecordTableHigh[];
 
-void *func_80207040(s32 arg0) {
-    if (arg0 >= 0x64) {
-        return (arg0 * 8) - 0x320 + gClockRecordTableHigh;
+/* Returns the 8-byte record for clock clockId: ids 0-2 index gClockRecordTable, ids from 100 index gClockRecordTableHigh, and any other id logs an error and returns NULL. */
+void *func_80207040(s32 clockId) {
+    if (clockId >= 0x64) {
+        return (clockId * 8) - 0x320 + gClockRecordTableHigh;
     }
-    if (arg0 >= 3) {
-        debugPrintf(sUvClkUnknownClockFmt, arg0);
+    if (clockId >= 3) {
+        debugPrintf(sUvClkUnknownClockFmt, clockId);
         return NULL;
     }
-    return (arg0 * 8) + gClockRecordTable;
+    return (clockId * 8) + gClockRecordTable;
 }
-

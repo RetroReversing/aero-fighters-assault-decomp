@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 spawnVehiclePart(void *, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32);
 s32 func_802AB22C(s32, void *);
 s32 setObjectAngle(void *, f32);
 s32 setObjectPosition(void *, s32, s32, s32);
-s32 func_80318E74(void *, s32);
+s32 setVehicleState(void *, s32);
 s32 func_80318E7C(void *, s32);
 s32 func_80318E84(void *, s32);
 s32 func_80318E94(void *, s32);
@@ -37,7 +37,7 @@ typedef struct {
         ((void (*)(void *, s32))(*(s32 *)((u8 *)subCtrl + 0xAC)))(vehicle + idx * 0x152C + 0x70 + *(s16 *)((u8 *)subCtrl + 0xA8), 1);
         subCtrl = *(void **)(vehicle + idx * 0x152C + 0x210);
         ((void (*)(void *, s32))(*(s32 *)((u8 *)subCtrl + 0xB4)))(vehicle + idx * 0x152C + 0x70 + *(s16 *)((u8 *)subCtrl + 0xB0), 1);
-        func_80318E74(vehicle + 0x70 + idx * 0x152C, 4);
+        setVehicleState(vehicle + 0x70 + idx * 0x152C, 4);
         func_80318E7C(vehicle + 0x70 + idx * 0x152C, 2);
         func_80318E84(vehicle + 0x70 + idx * 0x152C, 2);
         func_80318E94(vehicle + 0x70 + idx * 0x152C, 2);

@@ -1,27 +1,29 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 func_802F91C4(void *arg0);
+s32 isScriptTrackActive(void *arg0);
 
-s32 func_802FA208(s32 *arg0)
+/* Returns 1 if any of up to two non-NULL script tracks in the 0-terminated list is active, else 0. */
+s32 func_802FA208(s32 *tracks)
 {
-    s32 ret;
-    s32 i;
-    s32 *p;
-    s32 val;
+    s32 anyActive;
+    s32 byteOffset;
+    s32 *trackSlot;
+    s32 track;
 
-    ret = 0;
-    i = 0;
-    p = arg0;
+    anyActive = 0;
+    byteOffset = 0;
+    trackSlot = tracks;
     do {
-        val = *p;
-        if (val == 0) {
+        track = *trackSlot;
+        if (track == 0) {
             break;
         }
-        if (func_802F91C4((void *)val) != 0) {
-            ret = 1;
+        if (isScriptTrackActive((void *)track) != 0) {
+            anyActive = 1;
         }
-        i += 4;
-        p++;
-    } while (i != 8);
-    return ret;
+        byteOffset += 4;
+        trackSlot++;
+    } while (byteOffset != 8);
+    return anyActive;
 }
+

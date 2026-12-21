@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8031F780(void *, f32);
+void removeObjFxRecord(void *, f32);
 
-void func_8028AD1C(s8 *arg0) {
-    s32 var_s0;
-    void *temp_s0;
-    s8 *var_s1;
+/* Clears the object's effect count, resets its 15 effect slots (0x11C bytes each, from +0xF0) and calls the object's vtable reset method. */ void func_8028AD1C(s8 *obj) {
+    s32 i;
+    void *vtbl;
+    s8 *slot;
 
-    M2C_FIELD(arg0, s16 *, 0x1304) = 0;
-    for (var_s0 = 0, var_s1 = arg0 + 0xF0; var_s0 != 0x10A4; var_s0 += 0x11C, var_s1 += 0x11C)
-        func_8031F780(var_s1, 0.0f);
-    temp_s0 = M2C_FIELD(arg0, void **, 0xB0);
-    M2C_FIELD(temp_s0, M2C_UNK (**)(void *, f32), 0x54)(M2C_FIELD(temp_s0, s16 *, 0x50) + arg0, 0.0f);
+    M2C_FIELD(obj, s16 *, 0x1304) = 0;
+    for (i = 0, slot = obj + 0xF0; i != 0x10A4; i += 0x11C, slot += 0x11C)
+        removeObjFxRecord(slot, 0.0f);
+    vtbl = M2C_FIELD(obj, void **, 0xB0);
+    M2C_FIELD(vtbl, M2C_UNK (**)(void *, f32), 0x54)(M2C_FIELD(vtbl, s16 *, 0x50) + obj, 0.0f);
 }
 

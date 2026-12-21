@@ -1,38 +1,38 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-f32 func_802D054C(f32 arg0, f32 arg1, f32 arg2)
+/* Approximates the length of (x, y, z) as max + (mid + min) / 4 using absolute values, avoiding a sqrt. */ f32 func_802D054C(f32 x, f32 y, f32 z)
 {
-  f32 var_fa0;
-  f32 var_fa1;
-  f32 var_fv0_3;
-  f32 var_fv1;
-  f32 tmp;
-  var_fv1 = (0, (arg0 > 0.0f) ? ((f32) arg0) : ((f32) (-arg0)));
-  var_fa0 = ((arg1 > (((0, (arg0 > 0.0f) ? ((f32) arg0) : ((f32) (-arg0)))) * 0.0f)) ? ((f32) arg1) : ((f32) (-arg1))) * 1.0f;
-  if (arg2 > 0.0f)
+  f32 midAbs;
+  f32 minAbs;
+  f32 zAbs;
+  f32 maxAbs;
+  f32 swap;
+  maxAbs = (0, (x > 0.0f) ? ((f32) x) : ((f32) (-x)));
+  midAbs = ((y > (((0, (x > 0.0f) ? ((f32) x) : ((f32) (-x)))) * 0.0f)) ? ((f32) y) : ((f32) (-y))) * 1.0f;
+  if (z > 0.0f)
   {
     f32 var_fv0_3_a1;
-    var_fv0_3_a1 = arg2;
-    var_fv0_3 = var_fv0_3_a1;
+    var_fv0_3_a1 = z;
+    zAbs = var_fv0_3_a1;
   }
   else
   {
     f32 var_fv0_3_a2;
-    var_fv0_3_a2 = -arg2;
-    var_fv0_3 = var_fv0_3_a2;
+    var_fv0_3_a2 = -z;
+    zAbs = var_fv0_3_a2;
   }
-  var_fa1 = ((0, var_fv0_3)) * ((0, 1.0f));
-  if (var_fv1 < var_fa0)
+  minAbs = ((0, zAbs)) * ((0, 1.0f));
+  if (maxAbs < midAbs)
   {
-    tmp = var_fv1;
-    var_fv1 = var_fa0;
-    var_fa0 = tmp;
+    swap = maxAbs;
+    maxAbs = midAbs;
+    midAbs = swap;
   }
-  if (var_fv1 < var_fv0_3)
+  if (maxAbs < zAbs)
   {
-    var_fa1 = var_fv1;
-    var_fv1 = var_fv0_3;
+    minAbs = maxAbs;
+    maxAbs = zAbs;
   }
-  return (var_fv1 * 1.0f) + ((var_fa0 + var_fa1) * 0.25f);
+  return (maxAbs * 1.0f) + ((midAbs + minAbs) * 0.25f);
 }
 

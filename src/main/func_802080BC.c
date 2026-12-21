@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct {
     char pad0[0x30];
@@ -7,17 +7,17 @@ typedef struct {
     f32 m38;
 } Rec_func_802080BC;
 
-s32 func_802080BC(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
+/* Returns 1 if the dot product of normal (at +0x30) with the offset from origin (at +0x30) to point (x, y, z) is at most maxDist, otherwise 0. */ s32 func_802080BC(void *origin, void *normal, f32 x, f32 y, f32 z, f32 maxDist)
 {
-  f32 d2;
-  f32 d3;
-  f32 d4;
-  f32 t;
-  d2 = arg2 - ((Rec_func_802080BC *) arg0)->m30;
-  d3 = arg3 - ((Rec_func_802080BC *) arg0)->m34;
-  d4 = arg4 - ((Rec_func_802080BC *) arg0)->m38;
-  t = ((Rec_func_802080BC *) arg1)->m30 * d2 + ((Rec_func_802080BC *) arg1)->m34 * d3 + ((Rec_func_802080BC *) arg1)->m38 * d4;
-  if (arg5 < t)
+  f32 dx;
+  f32 dy;
+  f32 dz;
+  f32 dot;
+  dx = x - ((Rec_func_802080BC *) origin)->m30;
+  dy = y - ((Rec_func_802080BC *) origin)->m34;
+  dz = z - ((Rec_func_802080BC *) origin)->m38;
+  dot = ((Rec_func_802080BC *) normal)->m30 * dx + ((Rec_func_802080BC *) normal)->m34 * dy + ((Rec_func_802080BC *) normal)->m38 * dz;
+  if (maxDist < dot)
   {
     return 0;
   }

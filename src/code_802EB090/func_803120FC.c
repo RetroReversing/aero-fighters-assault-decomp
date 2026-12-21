@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct {
     u8 pad0[0x280];
@@ -11,30 +11,30 @@ typedef struct {
     s32 f374;
 } S_803120FC;
 
-u8 func_803120FC(S_803120FC *arg0, s32 arg1) {
-    s32 mask = arg1 & 0xFFFFFF;
-    s32 found = 0;
-    s32 i;
-    for (i = 0; i < arg0->count1; i++) {
-        if (mask == arg0->arr1[i]) {
-            found = 1;
-            arg0->f374 = arg1;
+/* Looks up the entry whose low 24-bit id matches entryId in the table's two id lists, records the full entryId in table->f374 on a hit, and returns 1 if found. */ u8 func_803120FC(S_803120FC *table, s32 entryId) {
+    s32 keyId = entryId & 0xFFFFFF;
+    s32 isFound = 0;
+    s32 idx;
+    for (idx = 0; idx < table->count1; idx++) {
+        if (keyId == table->arr1[idx]) {
+            isFound = 1;
+            table->f374 = entryId;
             break;
         }
     }
-    if (!found && mask == arg0->f280) {
-        arg0->f374 = arg1;
-        found = 1;
+    if (!isFound && keyId == table->f280) {
+        table->f374 = entryId;
+        isFound = 1;
     }
-    if (!found) {
-        for (i = 0; i < arg0->count2; i++) {
-            if (mask == arg0->arr2[i]) {
-                found = 1;
-                arg0->f374 = arg1;
+    if (!isFound) {
+        for (idx = 0; idx < table->count2; idx++) {
+            if (keyId == table->arr2[idx]) {
+                isFound = 1;
+                table->f374 = entryId;
                 break;
             }
         }
     }
-    return found;
+    return isFound;
 }
 

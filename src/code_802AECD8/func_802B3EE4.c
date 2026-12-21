@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-void func_8021BA1C(s32, s32);
-s32 uvDobjAllocId(void);
+void clearEntityFlags(s32, s32);
+s32 allocEntityId(void);
 void mtxTranslateBy(void *, f32, f32, f32);
 void setMountYawRange(void *, f32);
 void setMountPitchRange(void *, f32);
@@ -27,11 +27,11 @@ f32 func_803096D8(f32, s32, s32);
     u8 *vtbl;
 
     if (M2C_FIELD(actor, s32 *, 4) == 0xFFFF) {
-        M2C_FIELD(actor, s32 *, 4) = uvDobjAllocId();
+        M2C_FIELD(actor, s32 *, 4) = allocEntityId();
     }
     uvDobjSetModel(M2C_FIELD(actor, s32 *, 4), motionId);
     if (motionId == 0x54) {
-        func_8021BA1C(M2C_FIELD(actor, s32 *, 4), 3);
+        clearEntityFlags(M2C_FIELD(actor, s32 *, 4), 3);
     } else {
         uvDobjSetFlags(M2C_FIELD(actor, s32 *, 4), 3);
     }

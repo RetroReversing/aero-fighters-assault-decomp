@@ -1,16 +1,17 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 func_802C490C(s32);
+s32 initSubObjectSlot(s32);
 void *SystemHeap_Malloc(s32);
-s32 func_8028B9E0(void *);
+s32 initDerivedObj(void *);
 extern s32 D_80346470;
 
-void *func_80308E24(void *arg0)
+/* Returns the given object, or allocates a 0x484-byte derived object from the system heap and runs its init, then sets its vtable slot and initializes the first sub-object slot. */
+void *func_80308E24(void *obj)
 {
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x484)) != NULL)) {
-        func_8028B9E0(arg0);
-        *((s32 *)((s8 *)arg0 + 0x1A0)) = (s32)&D_80346470;
-        func_802C490C((s32)((s8 *)arg0 + 0x2F0));
+    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0x484)) != NULL)) {
+        initDerivedObj(obj);
+        *((s32 *)((s8 *)obj + 0x1A0)) = (s32)&D_80346470;
+        initSubObjectSlot((s32)((s8 *)obj + 0x2F0));
     }
-    return arg0;
+    return obj;
 }

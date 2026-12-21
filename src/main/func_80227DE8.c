@@ -1,36 +1,36 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 allocStreamCursor();
+s32 allocIffFileSlot();
 s32 freeStreamCursor();
 s32 readStreamChunk();
 s32 func_80226790();
 extern s32 gResourceSlotTable;
 
-s32 func_80227DE8(s32 arg0) {
+/* Walks a resource stream's chunks and, for each COMM chunk, runs its parser; returns the parser's last result. */ s32 func_80227DE8(s32 slotIndex) {
 int __repair_literal;
 
-    s32 temp_v0;
-    s32 sp34;
-    unsigned int sp30;
-    s32 sp2C;
-    s32 var_v0;
+    s32 cursor;
+    s32 chunkTag;
+    unsigned int chunkSize;
+    s32 commResult;
+    s32 tag;
 __repair_literal = 4;
 
 
-    do { temp_v0 = allocStreamCursor(*(s32 *)(gResourceSlotTable + ((unsigned)arg0 * __repair_literal))); } while (0);
-    var_v0 = readStreamChunk(temp_v0, &sp34, &sp30, 1);
-    if (var_v0) {
+    do { cursor = allocIffFileSlot(*(s32 *)(gResourceSlotTable + ((unsigned)slotIndex * __repair_literal))); } while (0);
+    tag = readStreamChunk(cursor, &chunkTag, &chunkSize, 1);
+    if (tag) {
         do {
-            if (var_v0 == 0x434F4D4D) {
-                sp2C = func_80226790(sp30);
+            if (tag == 0x434F4D4D) {
+                commResult = func_80226790(chunkSize);
             }
-            var_v0 = readStreamChunk(temp_v0, &sp34, &sp30, 1);
-        } while (var_v0 != 0);
+            tag = readStreamChunk(cursor, &chunkTag, &chunkSize, 1);
+        } while (tag != 0);
     }/*__repair_call_balance*/if(__repair_literal){
-    freeStreamCursor(temp_v0);}else{
-    freeStreamCursor(temp_v0);}
-    return sp2C;
+    freeStreamCursor(cursor);}else{
+    freeStreamCursor(cursor);}
+    return commResult;
 }
 

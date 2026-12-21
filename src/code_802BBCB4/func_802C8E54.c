@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 s32 setChanRegion(s32, f32, f32, f32, f32, f32, f32);
 f32 getVertAngleBetween(f32 *, void *);
@@ -23,7 +23,7 @@ typedef struct {
     f32 saved[16];
     f32 progressSq;
 
-    copy_matrix(saved, mtx);
+    mtxCopy(saved, mtx);
     mtxTranslateBy(mtx, 0.0f, yOffset, 8.0f);
     progressSq = ((f32)((((Rec_func_802C8E54_arg0 *) obj)->m20))) * ((f32)((((Rec_func_802C8E54_arg0 *) obj)->m20)));
     mtxTranslateBy(mtx, 0.0f, progressSq * -100.0f, progressSq * 10.0f);

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 SystemHeap_Free();
-s32 func_802E8BFC();
-extern char D_80341AA0[];
+s32 destroyBeamObj();
+extern char gBeamObjVtableAlt[];
 
-void func_802C12A8(void *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 **, 0x7C) = D_80341AA0;
-        func_802E8BFC(arg0, 0);
-        if (arg1 & 1) {
-            SystemHeap_Free(arg0);
+/* Points the object's handler table at the beam-object vtable, destroys its beam state, and frees the block when flags bit 0 is set. */ void func_802C12A8(void *obj, s32 flags) {
+    if (obj != NULL) {
+        M2C_FIELD(obj, s32 **, 0x7C) = gBeamObjVtableAlt;
+        destroyBeamObj(obj, 0);
+        if (flags & 1) {
+            SystemHeap_Free(obj);
         }
     }
 }

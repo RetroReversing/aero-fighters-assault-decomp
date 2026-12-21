@@ -14,7 +14,7 @@ typedef struct MenuState {
 
 s32 uvSprtGetId(void);
 s32 clearSpriteSlot(s32);
-s32 func_802344F4(s32, s32, s32, s32, s32, s32, s32);
+s32 applySpriteProps(s32, s32, s32, s32, s32, s32, s32);
 s32 initBriefingScreen(s32, s32);
 s32 initFighterSelectScreen(s32, s32);
 
@@ -43,7 +43,7 @@ s32 func_802CD1F4(MenuState *menu, s32 newState) {
         }
         newSprite = uvSprtGetId();
         menu->spriteId = newSprite;
-        func_802344F4(newSprite, 9, 0x15, 2, 0x10, 0xE0, 0);
+        applySpriteProps(newSprite, 9, 0x15, 2, 0x10, 0xE0, 0);
         initFighterSelectScreen(menu->arg10, menu->arg08);
         break;
     }

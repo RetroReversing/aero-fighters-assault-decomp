@@ -1,19 +1,20 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 func_802E9BFC(s32, s32, f32);
-void func_802AB584(s32 arg0, s32 arg1, f32 arg2)
+s32 triggerRumble(s32, s32, f32);
+
+/* Starts rumble on the controller slot for vehicle: slot 0 for the player-one vehicle, slot 1 for the second one. Does nothing for other vehicles. */
+void func_802AB584(s32 manager, s32 vehicle, f32 strength)
 {
-  s32 temp;
-  temp = arg0 + 0x365C;
-  if (arg1 == temp)
+  s32 playerOneVehicle;
+  playerOneVehicle = manager + 0x365C;
+  if (vehicle == playerOneVehicle)
   {
-    func_802E9BFC(arg0 + 0x362C, 0, arg2);
+    triggerRumble(manager + 0x362C, 0, strength);
     return;
   }
-  if (arg1 == ((arg0 & 0xFFFFFFFFu) + 0x4E3C))
+  if (vehicle == ((manager & 0xFFFFFFFFu) + 0x4E3C))
   {
-    func_802E9BFC(arg0 + 0x362C, 1, arg2);
+    triggerRumble(manager + 0x362C, 1, strength);
   }
 }
-
 

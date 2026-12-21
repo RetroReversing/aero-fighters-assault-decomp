@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -28,7 +28,7 @@ M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
 M2C_UNK gfxSetRenderMode(M2C_UNK);                     /* extern */
-M2C_UNK copy_matrix(M2C_UNK *, void *);           /* extern */
+M2C_UNK mtxCopy(M2C_UNK *, void *);           /* extern */
 M2C_UNK scaleMatrix(M2C_UNK *, s32, s32, M2C_UNK); /* extern */
 
 /* Draws a beam as a quad between two stored points when the beam is active (flag at 0x80 is 1), saving and restoring the GFX state and matrix around it. */ void func_802E8E24(u8 *beam) {
@@ -38,7 +38,7 @@ M2C_UNK scaleMatrix(M2C_UNK *, s32, s32, M2C_UNK); /* extern */
         uvGfxStatePush();
         uvGfxStateSetFlags(0xE20FFF);
         uvGfxStateClearFlags(0x100000);
-        copy_matrix(sp38, beam + 0x88);
+        mtxCopy(sp38, beam + 0x88);
         scaleMatrix(sp38, M2C_FIELD(beam, s32 *, 0x110), M2C_FIELD(beam, s32 *, 0x108), 0x3F800000);
         gfxMatrixHandleCreate(sp38);
         gfxSetRenderMode(0x1CE);

@@ -1,19 +1,20 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 debugPrintf(s32 *, s32 *, void *);
-extern s32 D_8032BBC8;
-extern s32 D_8032BBDC;
+extern s32 sNullPtrFmt;
+extern s32 sSetHeadingFuncName;
 
-void func_80318C1C(void *arg0, s32 arg1) {
-    void *temp_v0;
-    u8 *var_v1;
+/* Sets the heading of the vehicle that owns obj by calling its heading control's setter. Logs and traps if the vehicle pointer is NULL. */
+void func_80318C1C(void *obj, s32 heading) {
+    void *ctrl;
+    u8 *vehicle;
 
-    var_v1 = *(u8 **)((s8 *)arg0 + 0xC);
-    if (var_v1 == NULL) {
-        debugPrintf(&D_8032BBC8, &D_8032BBDC, arg0);
+    vehicle = *(u8 **)((s8 *)obj + 0xC);
+    if (vehicle == NULL) {
+        debugPrintf(&sNullPtrFmt, &sSetHeadingFuncName, obj);
         *(s32 *)0 = (s32)(0x29A);
-        var_v1 = *(u8 **)((s8 *)arg0 + 0xC);
+        vehicle = *(u8 **)((s8 *)obj + 0xC);
     }
-    temp_v0 = *(void **)(var_v1 + 0xD8);
-    ((void (*)(void *, s32))(*(s32 *)((s8 *)temp_v0 + 0x7C)))((s8 *)(*(s16 *)((s8 *)temp_v0 + 0x78)) + (s32)var_v1, arg1);
+    ctrl = *(void **)(vehicle + 0xD8);
+    ((void (*)(void *, s32))(*(s32 *)((s8 *)ctrl + 0x7C)))((s8 *)(*(s16 *)((s8 *)ctrl + 0x78)) + (s32)vehicle, heading);
 }

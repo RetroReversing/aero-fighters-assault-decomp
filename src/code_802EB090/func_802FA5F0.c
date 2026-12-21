@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -9,22 +9,22 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-void copy_matrix(void *, void *);
-s32 uvDobjAllocId(void);
+void mtxCopy(void *, void *);
+s32 allocEntityId(void);
 void mtxTranslateBy(void *, f32, f32, f32);
 void math_mtx4Identity(float *);
 M2C_UNK uvDobjSetModel(s32, s32);
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);
-M2C_UNK func_8021B9AC(s32, M2C_UNK);
+M2C_UNK setEntityDobjFlags(s32, M2C_UNK);
 M2C_UNK loadLevelDs(M2C_UNK);
 s32 uvSprtGetId();
-M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
+M2C_UNK applySpriteProps(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 void setSelectorParams(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32);
 M2C_UNK mtxRotateAxis(f32 *, M2C_UNK, M2C_UNK);
 void playMusicTrack(void *, s32, f32);
 void fillTileMap(M2C_UNK, M2C_UNK, M2C_UNK);
-u8 func_8030A814(M2C_UNK);
+u8 getCraftSideFlagBit(M2C_UNK);
 extern s32 D_80328E7C;
 extern s32 D_80328E94;
 extern s32 D_80328EAC;
@@ -60,7 +60,7 @@ extern u8 sTuningIndex;
     loadLevelDs(4);
     loadLevelDs(0x18);
     loadLevelDs(0xB);
-    objId = uvDobjAllocId();
+    objId = allocEntityId();
     M2C_FIELD(screen, s32 *, 0x10) = objId;
     uvDobjSetModel(objId, 0x51);
     uvDobjSetFlags(M2C_FIELD(screen, s32 *, 0x10), 2);
@@ -72,10 +72,10 @@ extern u8 sTuningIndex;
     M2C_FIELD(screen, f32 *, 0xB4) = 1.0f;
     rowY = 100.0f;
     do {
-        objId = uvDobjAllocId();
+        objId = allocEntityId();
         M2C_FIELD(rowObj, s32 *, 0x14) = objId;
         uvDobjSetModel(objId, *rowSrc);
-        func_8021B9AC(M2C_FIELD(rowObj, s32 *, 0x14), 2);
+        setEntityDobjFlags(M2C_FIELD(rowObj, s32 *, 0x14), 2);
         math_mtx4Identity(mtx);
         mtxTranslateBy(mtx, 0.0f, rowY, 5.0f);
         mtxRotateAxis(mtx, 0x407B53D8, 0x7A);
@@ -93,24 +93,24 @@ extern u8 sTuningIndex;
     M2C_FIELD(screen, s32 *, 0x44) = (s32) D_80328EAC;
     objId = uvSprtGetId();
     M2C_FIELD(screen, s32 *, 0x48) = objId;
-    func_802344F4(objId, 9, 2, 2, 0xE5, 0x62, 0);
+    applySpriteProps(objId, 9, 2, 2, 0xE5, 0x62, 0);
     objId = uvSprtGetId();
     M2C_FIELD(screen, s32 *, 0xAC) = objId;
-    func_802344F4(objId, 9, 0x20, 2, 0xE5, 0xC0, 0);
+    applySpriteProps(objId, 9, 0x20, 2, 0xE5, 0xC0, 0);
     objId = uvSprtGetId();
     M2C_FIELD(screen, s32 *, 0xA0) = objId;
-    func_802344F4(objId, 9, 0x1D, 2, 0xCC, 0xC0, 0);
+    applySpriteProps(objId, 9, 0x1D, 2, 0xCC, 0xC0, 0);
     objId = uvSprtGetId();
     M2C_FIELD(screen, s32 *, 0xA8) = objId;
-    func_802344F4(objId, 9, 0x1E, 2, 0xE5, 0x7D, 0);
+    applySpriteProps(objId, 9, 0x1E, 2, 0xE5, 0x7D, 0);
     objId = uvSprtGetId();
     M2C_FIELD(screen, s32 *, 0xA4) = objId;
-    func_802344F4(objId, 9, 0x1F, 2, 0x125, 0xC0, 0);
+    applySpriteProps(objId, 9, 0x1F, 2, 0x125, 0xC0, 0);
     objId = uvSprtGetId();
     M2C_FIELD(screen, s32 *, 0xB0) = objId;
-    func_802344F4(objId, 9, 0x1C, 2, 0xE5, 0x1B, 0);
-    M2C_FIELD(screen, u8 *, 0x4C) = func_8030A814(0xA);
-    M2C_FIELD(screen, u8 *, 0x4D) = func_8030A814(0xB);
+    applySpriteProps(objId, 9, 0x1C, 2, 0xE5, 0x1B, 0);
+    M2C_FIELD(screen, u8 *, 0x4C) = getCraftSideFlagBit(0xA);
+    M2C_FIELD(screen, u8 *, 0x4D) = getCraftSideFlagBit(0xB);
     if (M2C_FIELD(screen, u8 *, 0x4C) == 0) {
         uvDobjSetFlags(M2C_FIELD(screen, s32 *, 0x24), 0);
     }
@@ -144,7 +144,7 @@ extern u8 sTuningIndex;
     mtx[10] = D_8034482C;
     mtx[13] = 106.0f;
     mtx[15] = 1.0f;
-    copy_matrix((0, *(u8 **)screen) + 0x4DD4, mtx);
+    mtxCopy((0, *(u8 **)screen) + 0x4DD4, mtx);
     return 1;
 }
 

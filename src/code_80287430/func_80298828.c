@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80205AA0(s32, s32); /* matched callee */
-void func_80205E0C(s32, s32); /* matched callee */
-void func_80205EBC(s32, s32); /* matched callee */
+void setChanRecordState(s32, s32); /* matched callee */
+void setChanEnvId(s32, s32); /* matched callee */
+void setChanTerraId(s32, s32); /* matched callee */
 void scaleMatrix(void *, f32, f32, f32); /* matched callee */
 void initStageDobjs(void *); /* matched callee */
-void func_802AA418(void *, s32, s32); /* matched callee */
+void setSlotPoolEntry(void *, s32, s32); /* matched callee */
 void func_802B21A4(void *, s32, f32, f32, f32); /* matched callee */
 void setSubObjectLink(void *); /* matched callee */
 s32 getVehicleState(void *); /* matched callee */
@@ -49,12 +49,12 @@ M2C_UNK setObjectAngle(void *, f32);             /* extern */
     M2C_UNK *temp;
 
     loadLevelDs(0x4E);
-    func_80205AA0(0, 3);
-    func_80205E0C(0, 4);
-    func_80205EBC(0, 9);
+    setChanRecordState(0, 3);
+    setChanEnvId(0, 4);
+    setChanTerraId(0, 9);
     stageInfo = M2C_FIELD(stage, M2C_UNK **, 0x14);
     M2C_FIELD(stageInfo, s32 *, 0x7168) = 4;
-    func_80205E0C(0, 4);
+    setChanEnvId(0, 4);
     cameraSub = stage + 0x61C;
     subObj = cameraSub;
     initGoliathObject(cameraSub);
@@ -63,7 +63,7 @@ M2C_UNK setObjectAngle(void *, f32);             /* extern */
     setObjectAngle(cameraSub, 180.0f);
     func_802B21A4(cameraSub, 0, 0.0f, 0.0f, 500.0f);
     func_802B21A4(cameraSub, 1, 1000.0f, 0.0f, 500.0f);
-    func_802AA418(M2C_FIELD(stage, M2C_UNK **, 0x14), (s32) subObj, 0);
+    setSlotPoolEntry(M2C_FIELD(stage, M2C_UNK **, 0x14), (s32) subObj, 0);
     trackSub = stage + 0xCF0;
     subObj = trackSub;
     initStageDobjs(trackSub);

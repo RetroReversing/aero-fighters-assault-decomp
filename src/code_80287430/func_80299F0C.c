@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -27,19 +27,19 @@ M2C_UNK setFireBaseChanceMode2();                            /* extern */
 M2C_UNK setObjectAngle(void *, M2C_UNK);             /* extern */
 M2C_UNK setObjectPosition(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-s32 func_80299F0C(s32 arg0, s32 arg1, M2C_UNK arg2, u8 *arg3) {
-    void *temp_v0;
-    void *temp_v1;
+/* Sets up a vehicle's sub-objects and mounts, places it at its spawn position and angle, and clears the aux slot's flag bits. */ s32 func_80299F0C(s32 subObjectMode, s32 auxSlotId, M2C_UNK arg2, u8 *vehicle) {
+    void *auxSlot;
+    void *vtable;
 
     addVehicleMounts();
-    initVehicleSubObjects(arg0);
-    temp_v1 = M2C_FIELD(arg3, M2C_UNK **, 0x1A0);
-    do { do { M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK, void *), 0xB4)(M2C_FIELD(temp_v1, s16 *, 0xB0) + arg3, 4, arg3); } while (0); } while (0);
-    do { do { setObjectPosition(arg3, 0xC59C4000, 0xC2B40000, 0x41A00000); } while (0); } while (0);
-    do { do { setObjectAngle(arg3, 0x43870000); } while (0); } while (0);
-    temp_v0 = getAuxSlot(arg1, 1);
-    M2C_FIELD(temp_v0, s32 *, 0x78) = (s32) (M2C_FIELD(temp_v0, s32 *, 0x78) & ~0x3004);
-    setSubObjectLink(temp_v0);
+    initVehicleSubObjects(subObjectMode);
+    vtable = M2C_FIELD(vehicle, M2C_UNK **, 0x1A0);
+    do { do { M2C_FIELD(vtable, M2C_UNK (**)(void *, M2C_UNK, void *), 0xB4)(M2C_FIELD(vtable, s16 *, 0xB0) + vehicle, 4, vehicle); } while (0); } while (0);
+    do { do { setObjectPosition(vehicle, 0xC59C4000, 0xC2B40000, 0x41A00000); } while (0); } while (0);
+    do { do { setObjectAngle(vehicle, 0x43870000); } while (0); } while (0);
+    auxSlot = getAuxSlot(auxSlotId, 1);
+    M2C_FIELD(auxSlot, s32 *, 0x78) = (s32) (M2C_FIELD(auxSlot, s32 *, 0x78) & ~0x3004);
+    setSubObjectLink(auxSlot);
     setFireBaseChanceMode2();
     setFireBaseChanceMode1();
     return 1;

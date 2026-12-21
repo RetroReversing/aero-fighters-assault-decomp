@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 uvSysPropsCheckCapacity(s32, char *, void *);
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
@@ -6,7 +6,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #define gDma1p(pkt, c, s, l, p) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL((c), 24, 8) | _SHIFTL((p), 16, 8) | _SHIFTL((l), 0, 16)); _g->words.w1 = (unsigned int)(s); }
 #define gSPLight(pkt, l, n) gDma1p((pkt), 0x03, (l), 16, ((n) - 1) * 2 + 0x86)
 typedef struct { u8 col[3]; s8 pad1; u8 colc[3]; s8 pad2; } Ambient_t;
-extern u16 gActiveBufferIdx;
+extern u16 gActiveDrawBuf;
 extern Gfx *gDisplayListPtr;
 extern s32 gActiveLightCount;
 extern f32 gActiveRecordCentroid[3];
@@ -39,7 +39,7 @@ extern u16 gSceneLightCapacity;
         } else if (b >= 0x100) {
             b = 0xFF;
         }
-        lightColor = &gLightColorBuffer0[gActiveBufferIdx][gSceneLightCount++];
+        lightColor = &gLightColorBuffer0[gActiveDrawBuf][gSceneLightCount++];
         lightColor->col[0] = lightColor->colc[0] = r;
         lightColor->col[1] = lightColor->colc[1] = g;
         lightColor->col[2] = lightColor->colc[2] = b;

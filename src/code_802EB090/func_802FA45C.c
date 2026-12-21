@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,23 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802F91C4();
-s32 func_802F9470();
+s32 isScriptTrackActive();
+s32 drawHudElements();
 
-void func_802FA45C(s32 *arg0) {
+/* Draws the HUD element for each of the two script-track handles in trackIds
+ * (slots 0 and 1) whose track is currently active. */
+void func_802FA45C(s32 *trackIds) {
     char *var_s0;
     s32 temp_a0;
     s32 var_s1;
 
-    var_s0 = arg0;
+    var_s0 = (char *)trackIds;
     var_s1 = 0;
     do {
         temp_a0 = *(s32 *)var_s0;
-        if ((temp_a0 != 0) && (func_802F91C4(temp_a0) != 0)) {
-            func_802F9470(*(s32 *)var_s0);
+        if ((temp_a0 != 0) && (isScriptTrackActive(temp_a0) != 0)) {
+            drawHudElements(*(s32 *)var_s0);
         }
         var_s1 += 4;
         var_s0 += 4;
     } while (var_s1 != 8);
 }
-

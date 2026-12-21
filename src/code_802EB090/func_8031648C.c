@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_8031648C(u8 *arg0, s32 arg1) {
-    void *temp_v0;
+/* Stores value in obj, calls the part-init method from the ops table with obj's sub-part, then clears the flag byte at 0x1B6 and the word at 0x1C0. */ void func_8031648C(u8 *obj, s32 value) {
+    void *ops;
 
-    temp_v0 = *(void **)(arg0 + 0x100);
-    *(s32 *)arg0 = arg1;
-    ((void (*)(void *, f32, void *))(*(void **)((s8 *)temp_v0 + 0x1C)))((s8 *)arg0 + *(s16 *)((s8 *)temp_v0 + 0x18) + 0x50, 0, arg0);
-    *(s8 *)(arg0 + 0x1B6) = 0;
-    *(s32 *)(arg0 + 0x1C0) = 0;
+    ops = *(void **)(obj + 0x100);
+    *(s32 *)obj = value;
+    ((void (*)(void *, f32, void *))(*(void **)((s8 *)ops + 0x1C)))((s8 *)obj + *(s16 *)((s8 *)ops + 0x18) + 0x50, 0, obj);
+    *(s8 *)(obj + 0x1B6) = 0;
+    *(s32 *)(obj + 0x1C0) = 0;
 }

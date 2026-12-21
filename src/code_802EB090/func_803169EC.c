@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* cand4: cand3 with D_8032B704 != arg1 */
 #ifndef M2C_DEFINES
@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 s32 startSoundEmitter(s32, s32, M2C_UNK, s32, s32);     /* extern */
-M2C_UNK func_80302394(s32, s32);                    /* extern */
+M2C_UNK stopEmitterSlot(s32, s32);                    /* extern */
 M2C_UNK updateEmitterMtx(s32, s32, M2C_UNK *);         /* extern */
 M2C_UNK setEmitterPitch(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_803026EC(s32, s32, M2C_UNK);           /* extern */
-s32 func_80305E10(M2C_UNK, M2C_UNK);                /* extern */
+M2C_UNK setVehicleSlotFlag(s32, s32, M2C_UNK);           /* extern */
+s32 sumVarArgs(M2C_UNK, M2C_UNK);                /* extern */
 u8 func_803173BC(void *);                           /* extern */
 u8 getVehicleActive(void *);                           /* extern */
 extern s32 gSlotBase;
@@ -37,13 +37,13 @@ extern u8 D_8032B704;
         M2C_FIELD(M2C_FIELD(slotObj, M2C_UNK **, 0x1A0), s16 *, 0x60) + (u8 *)slotObj, mtx);
     if ((getVehicleActive(slotObj) != 0) && (func_803173BC(slotObj) == 0) && (D_8032B704 != active)) {
         if (active != 0) {
-            if (startSoundEmitter(slotBase + 0x8F4, obj + 0x1B8, 0x29, func_80305E10(0x12C, 0), 8) != 0) {
+            if (startSoundEmitter(slotBase + 0x8F4, obj + 0x1B8, 0x29, sumVarArgs(0x12C, 0), 8) != 0) {
                 setEmitterPitch(slotBase + 0x8F4, obj + 0x1B8, 0x3F4CCCCD);
-                func_803026EC(slotBase + 0x8F4, obj + 0x1B8, 0);
+                setVehicleSlotFlag(slotBase + 0x8F4, obj + 0x1B8, 0);
             }
             updateEmitterMtx(slotBase + 0x8F4, obj + 0x1B8, mtx);
         } else {
-            func_80302394(slotBase + 0x8F4, obj + 0x1B8);
+            stopEmitterSlot(slotBase + 0x8F4, obj + 0x1B8);
         }
         D_8032B704 = active;
     }

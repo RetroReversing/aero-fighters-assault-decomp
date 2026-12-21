@@ -1,24 +1,25 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct {
     u8 pad[0xC];
-    f32 *arr;
+    f32 *values;
     u8 count;
-} S;
+} FloatTable;
 
-u8 func_8021C52C(S *arg0, f32 arg1) {
-    f32 *arr = arg0->arr;
-    u8 n = arg0->count;
+/* Scans a float table from the end for the last entry below threshold.
+ * Returns its 1-based index, 0 if none is below, or 0xFF if the final entry is not below. */
+u8 func_8021C52C(FloatTable *table, f32 threshold) {
+    f32 *values = table->values;
+    u8 n = table->count;
     u8 i;
 
-    if (arr[n - 1] <= arg1) {
+    if (values[n - 1] <= threshold) {
         return 0xFF;
     }
     for (i = n; i > 0; i--) {
-        if (arr[i - 1] < arg1) {
+        if (values[i - 1] < threshold) {
             return i;
         }
     }
     return 0;
 }
-

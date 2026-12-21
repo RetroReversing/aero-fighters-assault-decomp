@@ -1,22 +1,24 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 uvDobjFreeId(s32);
 
-void func_80297910(void *arg0) {
-    if (*(s32 *)((s8 *)arg0 + 0) != 0xFFFF) {
-        uvDobjFreeId(*(s32 *)((s8 *)arg0 + 0));
-        *(s32 *)((s8 *)arg0 + 0) = 0xFFFF;
+/* Frees the four dobj IDs in ids[0..3], resetting each used slot to 0xFFFF. */
+void func_80297910(s32 *ids) {
+    if (ids[0] != 0xFFFF) {
+        uvDobjFreeId(ids[0]);
+        ids[0] = 0xFFFF;
     }
-    if (*(s32 *)((s8 *)arg0 + 4) != 0xFFFF) {
-        uvDobjFreeId(*(s32 *)((s8 *)arg0 + 4));
-        *(s32 *)((s8 *)arg0 + 4) = 0xFFFF;
+    if (ids[1] != 0xFFFF) {
+        uvDobjFreeId(ids[1]);
+        ids[1] = 0xFFFF;
     }
-    if (*(s32 *)((s8 *)arg0 + 8) != 0xFFFF) {
-        uvDobjFreeId(*(s32 *)((s8 *)arg0 + 8));
-        *(s32 *)((s8 *)arg0 + 8) = 0xFFFF;
+    if (ids[2] != 0xFFFF) {
+        uvDobjFreeId(ids[2]);
+        ids[2] = 0xFFFF;
     }
-    if (*(s32 *)((s8 *)arg0 + 0xC) != 0xFFFF) {
-        uvDobjFreeId(*(s32 *)((s8 *)arg0 + 0xC));
-        *(s32 *)((s8 *)arg0 + 0xC) = 0xFFFF;
+    if (ids[3] != 0xFFFF) {
+        uvDobjFreeId(ids[3]);
+        ids[3] = 0xFFFF;
     }
 }
+

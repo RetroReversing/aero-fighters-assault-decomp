@@ -1,22 +1,22 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 uvDobjFreeId(s32);
 void setObjSoundState(void *, u8);
-void func_802E9330(void *arg0, u8 arg1)
+/* Sets an object's sound state. For state 0 on an object of type 3 (at 0x80), it also frees the object's dobj id (at +4) and clears it to 0xFFFF. */
+void func_802E9330(void *obj, u8 state)
 {
-    s16 temp;
+    s16 objType;
 
-    setObjSoundState(arg0, arg1);
-    switch (arg1 & 0xFF) {
+    setObjSoundState(obj, state);
+    switch (state & 0xFF) {
     case 0:
-        temp = *((s16 *) (((char *) arg0) + 0x80));
-        if (temp == 3) {
-            uvDobjFreeId(*((s32 *) (((char *) arg0) + 4)));
-            *((s32 *) (((char *) arg0) + 4)) = 0xFFFF;
+        objType = *((s16 *) (((char *) obj) + 0x80));
+        if (objType == 3) {
+            uvDobjFreeId(*((s32 *) (((char *) obj) + 4)));
+            *((s32 *) (((char *) obj) + 4)) = 0xFFFF;
         }
         break;
     case 1:
         break;
     }
 }
-

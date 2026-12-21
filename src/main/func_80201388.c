@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct {
     u8 pad0[0xAC];
@@ -19,7 +19,7 @@ extern Emitter *gEmitterPool;
 extern PoolConfig gPoolConfig;
 extern char sStrAudNEmitters[];
 
-u8 func_80201388(void) {
+/* Finds the first unused audio emitter in the pool, marks it in use and returns its index; returns 0xFF and reports the capacity error if the pool is full. */ u8 func_80201388(void) {
     u8 i;
 
     debugPrint(sMsgLookingForEmitter);

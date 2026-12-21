@@ -1,32 +1,33 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-f32 func_8022ADA8(f32, f32);
+f32 vec2Dist(f32, f32);
 s32 debugPrintf();
-s32 objGetPosition();
+s32 vehicleGetPosition();
 extern char D_8032BB10[];
 extern f32 D_8032BB24;
 extern char D_8032BB3C[];
-f32 func_803185F8(s32 arg0, s32 arg1)
+
+/* Returns the horizontal (ground-plane) distance from obj to target; a null target reports an error and yields 1.0f. */
+f32 func_803185F8(s32 obj, s32 target)
 {
-  f32 sp3C;
-  f32 sp38;
-  unsigned int sp34;
-  f32 sp30;
-  f32 sp2C;
-  unsigned int sp28;
+  f32 objX;
+  f32 objZ;
+  unsigned int objY;
+  f32 targetX;
+  f32 targetZ;
+  unsigned int targetY;
   char sp18[16];
-  if (arg1 == 0)
+  if (target == 0)
   {
     debugPrintf(D_8032BB10, &D_8032BB24);
     *((s32 *) NULL) = 0x29A;
   }
-  if (!arg1)
+  if (!target)
   {
     debugPrintf(D_8032BB3C);
     return 1.0f;
   }
-  objGetPosition(arg1, &sp30, &sp2C, &sp28);
-  objGetPosition(arg0, &sp3C, &sp38, &sp34);
-  return func_8022ADA8(sp3C - sp30, sp38 - sp2C);
+  vehicleGetPosition(target, &targetX, &targetZ, &targetY);
+  vehicleGetPosition(obj, &objX, &objZ, &objY);
+  return vec2Dist(objX - targetX, objZ - targetZ);
 }
-

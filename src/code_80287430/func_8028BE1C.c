@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -26,17 +26,17 @@ void setMountRange(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK initWeaponMount(void *, M2C_UNK, f32 *, M2C_UNK); /* extern */
 
-void func_8028BE1C(u8 *arg0) {
-    f32 sp28[16];
-    u8 *temp_s0;
+/* Sets up the weapon mount at obj+0x2B4 with a (0,0,2) offset and 900 range, 180 yaw, 90 pitch and 0 roll limits. */ void func_8028BE1C(u8 *obj) {
+    f32 mtx[16];
+    u8 *mount;
 
-    math_mtx4Identity(sp28);
-    mtxTranslateBy(sp28, 0.0f, 0.0f, 2.0f);
-    temp_s0 = arg0 + 0x2B4;
-    initWeaponMount(temp_s0, 0x31, sp28, 5);
-    setMountRange(temp_s0, 900.0f);
-    setMountYawRange(temp_s0, 180.0f);
-    setMountPitchRange(temp_s0, 90.0f);
-    setMountRollRange(temp_s0, 0.0f);
+    math_mtx4Identity(mtx);
+    mtxTranslateBy(mtx, 0.0f, 0.0f, 2.0f);
+    mount = obj + 0x2B4;
+    initWeaponMount(mount, 0x31, mtx, 5);
+    setMountRange(mount, 900.0f);
+    setMountYawRange(mount, 180.0f);
+    setMountPitchRange(mount, 90.0f);
+    setMountRollRange(mount, 0.0f);
 }
 

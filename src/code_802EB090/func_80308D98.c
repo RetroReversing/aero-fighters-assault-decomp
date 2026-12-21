@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,18 +25,18 @@ void func_802C57CC(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK initWeaponMount(void *, M2C_UNK, f32 *, M2C_UNK); /* extern */
 
-void func_80308D98(s32 arg0) {
+/* Sets up the owner's gun mount at +0x2F0: an identity matrix offset to the mount point, then a weapon mount of type 5 with yaw, pitch and roll limits and a 60.0 range. */ void func_80308D98(s32 owner) {
     f64 sp28[8];
-    int *__repair_home0 = &arg0;
-    void *temp_s0;
+    int *__repair_home0 = &owner;
+    void *mount;
 
     math_mtx4Identity((f32 *)sp28);
     mtxTranslateBy((f32 *)sp28, 0.0f, 40.0f, 10.0f);
-    temp_s0 = (*__repair_home0) + 0x2F0;
-    initWeaponMount(temp_s0, 0x30, (f32 *)sp28, 5);
-    setMountYawRange(temp_s0, 180.0f);
-    setMountPitchRange(temp_s0, 90.0f);
-    setMountRollRange(temp_s0, 0.0f);
-    func_802C57CC(temp_s0, 60.0f);
+    mount = (*__repair_home0) + 0x2F0;
+    initWeaponMount(mount, 0x30, (f32 *)sp28, 5);
+    setMountYawRange(mount, 180.0f);
+    setMountPitchRange(mount, 90.0f);
+    setMountRollRange(mount, 0.0f);
+    func_802C57CC(mount, 60.0f);
 }
 

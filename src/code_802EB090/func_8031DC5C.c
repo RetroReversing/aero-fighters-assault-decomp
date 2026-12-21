@@ -1,26 +1,26 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
-s32 func_8031C3FC(void *);
-s32 func_8031DD28(void *);
-extern s32 D_8033805C;
+s32 initSubObjectBlock(void *);
+s32 initAuxSubObjectParams(void *);
+extern s32 gAuxSubObjectVtable;
 extern f32 D_8034780C;
 extern f32 D_80347810;
 
-void *func_8031DC5C(void *arg0) {
-    f32 temp_f;
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xF0)) != NULL)) {
-        func_8031C3FC(arg0);
-        temp_f = D_8034780C;
-        *(s32 *)((s8 *)arg0 + 0xB4) = 0;
-        *(s16 *)((s8 *)arg0 + 0xBC) = 8;
-        *(s32 **)((s8 *)arg0 + 0xB8) = &D_8033805C;
-        *(s16 *)((s8 *)arg0 + 0xE4) = 1;
-        *(s16 *)((s8 *)arg0 + 0xE6) = 1;
-        *(f32 *)((s8 *)arg0 + 0xD4) = temp_f;
-        *(f32 *)((s8 *)arg0 + 0x64) = temp_f;
-        *(f32 *)((s8 *)arg0 + 0xE0) = D_80347810;
-        func_8031DD28(arg0);
+/* Initializes a 0xF0-byte auxiliary sub-object in place, or allocates one when obj is NULL: sets its vtable and default scale fields, then runs its setup. */ void *func_8031DC5C(void *obj) {
+    f32 scale;
+    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0xF0)) != NULL)) {
+        initSubObjectBlock(obj);
+        scale = D_8034780C;
+        *(s32 *)((s8 *)obj + 0xB4) = 0;
+        *(s16 *)((s8 *)obj + 0xBC) = 8;
+        *(s32 **)((s8 *)obj + 0xB8) = &gAuxSubObjectVtable;
+        *(s16 *)((s8 *)obj + 0xE4) = 1;
+        *(s16 *)((s8 *)obj + 0xE6) = 1;
+        *(f32 *)((s8 *)obj + 0xD4) = scale;
+        *(f32 *)((s8 *)obj + 0x64) = scale;
+        *(f32 *)((s8 *)obj + 0xE0) = D_80347810;
+        initAuxSubObjectParams(obj);
     }
-    return arg0;
+    return obj;
 }

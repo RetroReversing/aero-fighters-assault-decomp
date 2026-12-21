@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* identical to func_80007A70 in AEROGAUGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003BD50 in 1080 SNOWBOARDING (local match library) (matched), with its names changed by decompdecomp */

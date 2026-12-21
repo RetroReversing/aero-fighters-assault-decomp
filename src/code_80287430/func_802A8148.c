@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 extern u8 sGameMode;
-extern u8 D_8032AA90;
-extern s16 D_80348BA2;
+extern u8 gMenuCheatEnabled;
+extern s16 gStageProgressFlags;
 
-s32 func_8022C314(void);
-s32 func_8029025C(void *, s32);
+s32 stopAllPortRumble(void);
+s32 setSubSlotState(void *, s32);
 s32 selectNextGameMode(void *);
 void *func_802A8C48(void *);
 s32 teardownStageState(void *);
@@ -32,7 +32,7 @@ void func_802A8148(u8 *gameState)
                 resetStageState(((u8 *) loaderOrScreen));
                 gameState[0x78C] = 0;
                 teardownStageState(gameState);
-                if (D_8032AA90 != 0) {
+                if (gMenuCheatEnabled != 0) {
                     *(s32 *)(gameState + 0x32A4) = 2;
                     initMenuState(gameState + 0x32BC, gameState, gameState + 0x3350, gameState + 0x340C);
                     gameState[0x3343] = 1;
@@ -53,7 +53,7 @@ void func_802A8148(u8 *gameState)
                     if (stageObj != NULL) {
                         ((void (*)(void *, s32))*(s32 *)(*(s32 *)((u8 *)stageObj + 0x6C) + 0xC))(*(s16 *)(*(s32 *)((u8 *)stageObj + 0x6C) + 8) + (u8 *)stageObj, 3);
                     }
-                    func_8022C314();
+                    stopAllPortRumble();
                     *(s32 **)(gameState + 0x65FC) = NULL;
                     initGameState(gameState);
                     selectNextGameMode(gameState);
@@ -61,7 +61,7 @@ void func_802A8148(u8 *gameState)
                     *(s32 **)(gameState + 0x65FC) = func_802A8C48(gameState);
                     if (sGameMode == 0xC || sGameMode == 0xD || sGameMode == 0xE || sGameMode == 0x22) {
                         if (sGameMode == 0x22) {
-                            D_80348BA2 = 0;
+                            gStageProgressFlags = 0;
                         }
                         initGameplayState(gameState);
                         return;
@@ -72,7 +72,7 @@ void func_802A8148(u8 *gameState)
                         stageTime = *(f32 *)(gameState + 0x32A8);
                         ((void (*)(void *, void *, f32))*(s32 *)(*(s32 *)((u8 *)stageObj + 0x6C) + 0x24))(*(s16 *)(*(s32 *)((u8 *)stageObj + 0x6C) + 0x20) + (u8 *)stageObj, gameState, stageTime);
                     }
-                    func_8029025C(gameState + 0x78, 2);
+                    setSubSlotState(gameState + 0x78, 2);
                     return;
                 }
                 *(s32 *)(gameState + 0x32A4) = 2;

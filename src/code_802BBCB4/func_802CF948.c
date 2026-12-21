@@ -1,27 +1,27 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void vec3Cross(void *, void *, void *);
 s32 vec3Normalize(void *, void *);
 
-void func_802CF948(void *arg0) {
-    f32 sp3C[3];
-    f32 sp30[3];
-    f32 sp24[3];
-    f32 sp18[3];
+/* Builds an orthonormal basis from the forward vector at +0x10 (world up is +Z) and writes the right and up axes into the matrix. */ void func_802CF948(void *mtx) {
+    f32 right[3];
+    f32 forward[3];
+    f32 up[3];
+    f32 worldUp[3];
 
-    sp30[0] = *(f32 *)((s8 *)arg0 + 0x10);
-    sp30[1] = *(f32 *)((s8 *)arg0 + 0x14);
-    sp30[2] = *(f32 *)((s8 *)arg0 + 0x18);
-    sp18[0] = 0.0f;
-    sp18[1] = 0.0f;
-    sp18[2] = 1.0f;
-    vec3Cross(sp3C, sp30, sp18);
-    vec3Normalize(sp3C, sp3C);
-    vec3Cross(sp24, sp3C, sp30);
-    *(f32 *)((s8 *)arg0 + 0) = sp3C[0];
-    *(f32 *)((s8 *)arg0 + 4) = sp3C[1];
-    *(f32 *)((s8 *)arg0 + 8) = sp3C[2];
-    *(f32 *)((s8 *)arg0 + 0x20) = sp24[0];
-    *(f32 *)((s8 *)arg0 + 0x24) = sp24[1];
-    *(f32 *)((s8 *)arg0 + 0x28) = sp24[2];
+    forward[0] = *(f32 *)((s8 *)mtx + 0x10);
+    forward[1] = *(f32 *)((s8 *)mtx + 0x14);
+    forward[2] = *(f32 *)((s8 *)mtx + 0x18);
+    worldUp[0] = 0.0f;
+    worldUp[1] = 0.0f;
+    worldUp[2] = 1.0f;
+    vec3Cross(right, forward, worldUp);
+    vec3Normalize(right, right);
+    vec3Cross(up, right, forward);
+    *(f32 *)((s8 *)mtx + 0) = right[0];
+    *(f32 *)((s8 *)mtx + 4) = right[1];
+    *(f32 *)((s8 *)mtx + 8) = right[2];
+    *(f32 *)((s8 *)mtx + 0x20) = up[0];
+    *(f32 *)((s8 *)mtx + 0x24) = up[1];
+    *(f32 *)((s8 *)mtx + 0x28) = up[2];
 }

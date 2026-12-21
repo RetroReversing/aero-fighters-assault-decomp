@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void copy_matrix(void *, void *);
-void func_80205B0C(s32, s32, s32);
-void func_80205BBC(s32, void *);
-void func_80205E0C(s32, s32);
+void mtxCopy(void *, void *);
+void setChanCallback(s32, s32, s32);
+void setChanRecord(s32, void *);
+void setChanEnvId(s32, s32);
 void func_80205F60(s32);
-s32 uvDobjAllocId(void);
+s32 allocEntityId(void);
 void setTextFontIndex(s32);
 void mtxTranslateBy(void *, f32, f32, f32);
 void math_mtx4Identity(float *);
@@ -34,7 +34,7 @@ void func_8030F150(s32 screenArg)
   angle = 0.0f;
   loadLevelDs(0xF);
   loadLevelDs(6);
-  dobjId = uvDobjAllocId();
+  dobjId = allocEntityId();
   uvDobjSetModel(dobjId, 0x57);
   math_mtx4Identity(spB0);
   mtxTranslateBy(spB0, 0.0f, -220.0f, 10.0f);
@@ -44,10 +44,10 @@ void func_8030F150(s32 screenArg)
   sp120[1] = -404.45f;
   sp120[2] = 20.19f;
   setTextFontIndex(0);
-  func_80205E0C(0, 2);
+  setChanEnvId(0, 2);
   func_80309CC8(0, 0, 0);
   func_8030888C(screenArg, 0xFF, 0xFF, 0xFF, 0xFF, 0, -7.0f, 0);
-  func_80205B0C(0, 1, (s32) (&func_8030DE3C));
+  setChanCallback(0, 1, (s32) (&func_8030DE3C));
   while (1) {
     angle += 0.06283186f;
     if (3.1415927f < angle) {
@@ -55,11 +55,11 @@ void func_8030F150(s32 screenArg)
     } else if (angle < -3.1415927f) {
       angle += 6.2831855f;
     }
-    copy_matrix(sp70, spB0);
+    mtxCopy(sp70, spB0);
     mtxRotateAxis(sp70, angle, 0x7A);
     getEntityPartMatrix(dobjId, 0, sp70);
     gfxBegin();
-    func_80205BBC(0, spF0);
+    setChanRecord(0, spF0);
     func_80205F60(0);
     updateScreenFade(screenArg);
     func_80221BC4();

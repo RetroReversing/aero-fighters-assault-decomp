@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 s32 func_80205FA0();
 s32 uvSysPropsCheckCapacity();
-extern char gChanCount[];
+extern char chanCount[];
 
 void func_80205F60(s32 arg0) {
-    if (uvSysPropsCheckCapacity(arg0, "CHAN_NCHANS", gChanCount) == 0) {
+    if (uvSysPropsCheckCapacity(arg0, "CHAN_NCHANS", chanCount) == 0) {
         func_80205FA0(arg0);
     }
 }

@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-f32 func_8022AA40(f32, f32);
+f32 f32Sqrt(f32, f32);
 f32 randomUnitFloat();
 typedef struct 
 {
@@ -31,7 +31,7 @@ typedef struct
     sign = -1.0f;
   }
   sp1C = sign;
-  *outY = (func_8022AA40((sp24 * radius) - (dx * dx), dx) * sign) + ((__repair_record_arg0 *) spread)->field_C;
+  *outY = (f32Sqrt((sp24 * radius) - (dx * dx), dx) * sign) + ((__repair_record_arg0 *) spread)->field_C;
 }
 
 

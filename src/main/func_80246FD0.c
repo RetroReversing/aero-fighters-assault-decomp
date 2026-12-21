@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,16 +21,16 @@ extern s32 D_A4040004;
 extern s32 D_A4040008;
 extern s32 D_A404000C;
 
-s32 func_80246FD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Starts an RSP DMA: sets SP_MEM_ADDR and SP_DRAM_ADDR, then SP_RD_LEN (direction 0) or SP_WR_LEN with length - 1. Returns -1 if the DMA engine is busy. */ s32 func_80246FD0(s32 direction, s32 memAddr, s32 dramAddr, s32 length) {
     if (func_80247060() != 0) {
         return -1;
     }
-    *(volatile s32 *)0xA4040000 = arg1;
-    *(volatile s32 *)0xA4040004 = osVirtualToPhysical(arg2);
-    if (arg0 == 0) {
-        *(volatile s32 *)0xA404000C = arg3 - 1;
+    *(volatile s32 *)0xA4040000 = memAddr;
+    *(volatile s32 *)0xA4040004 = osVirtualToPhysical(dramAddr);
+    if (direction == 0) {
+        *(volatile s32 *)0xA404000C = length - 1;
     } else {
-        *(volatile s32 *)0xA4040008 = arg3 - 1;
+        *(volatile s32 *)0xA4040008 = length - 1;
     }
     return 0;
 }

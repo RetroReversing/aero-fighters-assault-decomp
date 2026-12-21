@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* Partial candidate from function #1322849927226 in project #308; rechecked locally. */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
@@ -31,19 +31,19 @@ extern s32 gMusicAlSeqFile;
 extern s32 gMusicSeqDataBuf;
 extern M2C_UNK gMusicCSeq;
 
-void func_80205640(s32 arg0) {
-    s32 temp_v1;
-    s32 var_a2;
+/* Loads music sequence seqIdx from the sequence file table into the data buffer (rounding the size up to even), stops the current sequence if one is playing, and points the player at the new sequence and bank. */ void func_80205640(s32 seqIdx) {
+    s32 entryOfs;
+    s32 seqSize;
 
-    temp_v1 = (arg0 * 8);
-    var_a2 = (M2C_FIELD((gMusicAlSeqFile + temp_v1), s32 *, 8));
-    if ((M2C_FIELD((gMusicAlSeqFile + temp_v1), s32 *, 8)) & 1) {
-        var_a2 = (M2C_FIELD((gMusicAlSeqFile + temp_v1), s32 *, 8)) + 1;
+    entryOfs = (seqIdx * 8);
+    seqSize = (M2C_FIELD((gMusicAlSeqFile + entryOfs), s32 *, 8));
+    if ((M2C_FIELD((gMusicAlSeqFile + entryOfs), s32 *, 8)) & 1) {
+        seqSize = (M2C_FIELD((gMusicAlSeqFile + entryOfs), s32 *, 8)) + 1;
     }
     if (func_80237F60(gMusicSeqPlayer) != 0) {
         stopMusicSequence();
     }
-    copyStreamData(gMusicSeqDataBuf, M2C_FIELD((gMusicAlSeqFile + temp_v1), s32 *, 4), var_a2);
+    copyStreamData(gMusicSeqDataBuf, M2C_FIELD((gMusicAlSeqFile + entryOfs), s32 *, 4), seqSize);
     alCSeqNew(&gMusicCSeq, gMusicSeqDataBuf);
     alSeqpSetBank((s32) gMusicSeqPlayer, gMusicAlBank);
     alSeqpSetSeq((s32) gMusicSeqPlayer, (s32) &gMusicCSeq);

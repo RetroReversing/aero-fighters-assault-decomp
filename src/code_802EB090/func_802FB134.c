@@ -1,18 +1,18 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct { s32 w[6]; } Blk;
-extern Blk D_80329020;
+extern Blk sVehicleStateCodes;
 
-s32 func_802FB134(void *arg0, s32 arg1) {
-    Blk sp8;
-    s32 sp4;
+/* Returns the vehicle state code selected by the vehicle's index byte (at 0xC) from sVehicleStateCodes, for modes 1 and 2. */ s32 func_802FB134(void *vehicle, s32 mode) {
+    Blk codes;
+    s32 code;
 
-    sp8 = D_80329020;
-    if (arg1 == 1) {
-        sp4 = sp8.w[*(s8 *)((s8 *)arg0 + 0xC)];
-    } else if (arg1 == 2) {
-        sp4 = sp8.w[*(s8 *)((s8 *)arg0 + 0xC)];
+    codes = sVehicleStateCodes;
+    if (mode == 1) {
+        code = codes.w[*(s8 *)((s8 *)vehicle + 0xC)];
+    } else if (mode == 2) {
+        code = codes.w[*(s8 *)((s8 *)vehicle + 0xC)];
     }
-    return sp4;
+    return code;
 }
 

@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 extern s32 D_8032700C;
 extern u8 D_80327054[];
 extern s32 D_8032709C;
 extern s32 gCurrentMusicTrack;
-extern u8 D_80348B50[];
+extern u8 menuCursorFlags[];
 
 typedef struct S_802CA21C {
     u8 unk_00[0x18];
@@ -42,10 +42,10 @@ typedef struct S_802CA21C {
     for (idx = 0; idx < 13; idx++) {
         menu->f28[idx] = 0;
     }
-    menu->f28[0] = D_80348B50[0x4A] - 1;
-    menu->f28[1] = D_80348B50[0x4B];
-    menu->f28[2] = D_80348B50[0x4E];
-    menu->f28[3] = D_80348B50[0x4F];
+    menu->f28[0] = menuCursorFlags[0x4A] - 1;
+    menu->f28[1] = menuCursorFlags[0x4B];
+    menu->f28[2] = menuCursorFlags[0x4E];
+    menu->f28[3] = menuCursorFlags[0x4F];
     menu->f28[4] = gCurrentMusicTrack;
     menu->f89 = 1;
 }

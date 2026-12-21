@@ -1,48 +1,48 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 getVehicleActive(s32);
-s32 func_80318E74(s32, s32);
-void func_802FEA78(s32 arg0)
+s32 setVehicleState(s32, s32);
+/* Sets vehicle state 3 on every active vehicle in the three vehicle pools of the manager. */ void func_802FEA78(s32 manager)
 {
   int __repair_constant = 0x68C;
-  s32 var_s0;
-  s32 var_s0_3;
-  s32 var_s1;
-  s32 var_s1_2;
-  s32 var_s1_3;
-  var_s0 = 0;
-  var_s1 = arg0 + 0x5FF8;
+  s32 offset;
+  s32 vehicle3;
+  s32 vehicle;
+  s32 vehicle2;
+  s32 offset3;
+  offset = 0;
+  vehicle = manager + 0x5FF8;
   do
   {
-    if (getVehicleActive(var_s1) != 0)
+    if (getVehicleActive(vehicle) != 0)
     {
-      func_80318E74(var_s1, 3);
+      setVehicleState(vehicle, 3);
     }
-    var_s0 += __repair_constant;
-    var_s1 += __repair_constant;
+    offset += __repair_constant;
+    vehicle += __repair_constant;
   }
-  while (var_s0 < 0x3AEC);
-  var_s0 = 0;
-  var_s1_2 = arg0 + 0x17F4;
+  while (offset < 0x3AEC);
+  offset = 0;
+  vehicle2 = manager + 0x17F4;
   do
   {
-    if (getVehicleActive(var_s1_2) != 0)
+    if (getVehicleActive(vehicle2) != 0)
     {
-      func_80318E74(var_s1_2, 3);
+      setVehicleState(vehicle2, 3);
     }
-    var_s0 += __repair_constant;
-    var_s1_2 += __repair_constant;
+    offset += __repair_constant;
+    vehicle2 += __repair_constant;
   }
-  while (var_s0 < 0x4804);
-  var_s0_3 = arg0 + 0x414;
- var_s1_3 = 0; do {
-    if (getVehicleActive(var_s0_3) != 0)
+  while (offset < 0x4804);
+  vehicle3 = manager + 0x414;
+ offset3 = 0; do {
+    if (getVehicleActive(vehicle3) != 0)
     {
-      func_80318E74(var_s0_3, 3);
+      setVehicleState(vehicle3, 3);
     }
-    var_s1_3 += 0x6A0;
-    var_s0_3 += 0x6A0;
+    offset3 += 0x6A0;
+    vehicle3 += 0x6A0;
   }
-  while (var_s1_3 != 0x13E0);
+  while (offset3 != 0x13E0);
 }
 

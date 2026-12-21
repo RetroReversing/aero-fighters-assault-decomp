@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,26 +18,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021A468(f32, f32, f32, void *); /* matched callee */
-void func_8022A4F4(void *, void *, void *); /* matched callee */
+s32 isPointInBox(f32, f32, f32, void *); /* matched callee */
+void mtxTransformPoint(void *, void *, void *); /* matched callee */
 M2C_UNK mtxInvertRigid(M2C_UNK *, M2C_UNK);          /* extern */
 extern f32 sUnsetDistSentinel;
 
-s32 func_80216534(f32 arg0, f32 arg1, f32 arg2, M2C_UNK arg3, u8 *arg4) {
-    char sp28[0x40];
-    f32 sp1C[3];
+/* Transforms world point (x, y, z) into the zone's space with the inverse of worldMtx and tests it against the zone's box at +8. Returns 0 if inside, -1 if outside or the zone is unset (its +8 field equals sUnsetDistSentinel). */ s32 func_80216534(f32 x, f32 y, f32 z, M2C_UNK worldMtx, u8 *zone) {
+    char invMtx[0x40];
+    f32 local[3];
 
-    if (sUnsetDistSentinel == M2C_FIELD(arg4, f32 *, 8)) {
+    if (sUnsetDistSentinel == M2C_FIELD(zone, f32 *, 8)) {
         {
 return -1;
 }
     }
-    sp1C[0] = arg0;
-    sp1C[1] = arg1;
-    sp1C[2] = arg2;
-    mtxInvertRigid(sp28, arg3);
-    func_8022A4F4(sp28, sp1C, sp1C);
-    if (func_8021A468(sp1C[0], sp1C[1], sp1C[2], arg4 + 8) != 0) {
+    local[0] = x;
+    local[1] = y;
+    local[2] = z;
+    mtxInvertRigid(invMtx, worldMtx);
+    mtxTransformPoint(invMtx, local, local);
+    if (isPointInBox(local[0], local[1], local[2], zone + 8) != 0) {
         return 0;
     }
 

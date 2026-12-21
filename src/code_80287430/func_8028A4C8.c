@@ -1,17 +1,19 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 func_8028A790(s32);
+/* Destructor: tears down the base part of obj, then the sub-objects at +0xF4 and +4 with flag 2, and frees obj when bit 0 of flags is set. */
+s32 deactivateObjDobj(s32);
 s32 SystemHeap_Free(s32);
-s32 func_8031C5B8(s32, s32);
-s32 func_8031E504(s32, s32);
+s32 destroyPartSubObjAndFree(s32, s32);
+s32 destroyDerivedSubObjIfFlagged(s32, s32);
 
-void func_8028A4C8(s32 arg0, s32 arg1) {
-    if (arg0 != 0) {
-        func_8028A790(arg0);
-        func_8031C5B8(arg0 + 0xF4, 2);
-        func_8031E504(arg0 + 4, 2);
-        if (arg1 & 1) {
-            SystemHeap_Free(arg0);
+void func_8028A4C8(s32 obj, s32 flags) {
+    if (obj != 0) {
+        deactivateObjDobj(obj);
+        destroyPartSubObjAndFree(obj + 0xF4, 2);
+        destroyDerivedSubObjIfFlagged(obj + 4, 2);
+        if (flags & 1) {
+            SystemHeap_Free(obj);
         }
     }
 }
+

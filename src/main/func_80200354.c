@@ -1,16 +1,16 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_802057A0(f32);
+void setMusicVolume(f32);
 void flushEmitters(u16);
 void fault_assert(s32, s32, s32);
 extern s8 sAssertMsgEarIdLtAudNears2[];
 extern s8 sAssertFileAear3[];
 extern s8 gAudEar0[];
 
-void func_80200354(volatile u16 arg0) {
-    if ((s32) arg0 > 0) {
+/* Asserts the ear index is below AUD_NEARS, flushes that ear's emitters and applies the ear's stored 0x50-byte record value. */ void func_80200354(volatile u16 earId) {
+    if ((s32) earId > 0) {
         fault_assert((s32) sAssertMsgEarIdLtAudNears2, (s32) sAssertFileAear3, 0x7E);
     }
-    flushEmitters(arg0);
-    func_802057A0(*(f32 *)(gAudEar0 + arg0 * 0x50));
+    flushEmitters(earId);
+    setMusicVolume(*(f32 *)(gAudEar0 + earId * 0x50));
 }

@@ -1,18 +1,20 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
 s32 initBarGauge(void *, void *);
-s32 func_80320BB8(void *);
+s32 initSubObjBlock(void *);
 extern s32 D_80340700;
 
-void *func_8029F470(void *arg0) {
+/* Initializes a bar gauge object: uses obj when given, otherwise allocates 0x1B0 bytes. Returns the object, or NULL if allocation failed. */
+void *func_8029F470(void *obj) {
     void *temp_v0;
 
-    if ((arg0 != NULL) || ((temp_v0 = SystemHeap_Malloc(0x1B0)), arg0 = temp_v0, (temp_v0 != NULL))) {
-        func_80320BB8(arg0);
-        *((s32 **)((char *)arg0 + 0x7C)) = &D_80340700;
-        initBarGauge((char *)arg0 + 0x80, arg0);
-        *((s32 *)((char *)arg0 + 4)) = 0xFFFF;
+    if ((obj != NULL) || ((temp_v0 = SystemHeap_Malloc(0x1B0)), obj = temp_v0, (temp_v0 != NULL))) {
+        initSubObjBlock(obj);
+        *((s32 **)((char *)obj + 0x7C)) = &D_80340700;
+        initBarGauge((char *)obj + 0x80, obj);
+        *((s32 *)((char *)obj + 4)) = 0xFFFF;
     }
-    return arg0;
+    return obj;
 }
+

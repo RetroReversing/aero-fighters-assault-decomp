@@ -1,20 +1,20 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef union { s64 align; s32 w[16]; } Blob;
-s32 func_80228EB0();
+s32 storeDrawCmd();
 s32 uvSysPropsCheckCapacity();
-extern s16 gDrawSlotIndex;
-extern u16 gActiveBufferIdx;
-extern s32 gDrawSlotBuffers[];
+extern s16 gDrawCmdIndex;
+extern u16 gActiveDrawBuf;
+extern s32 gDrawCmdBuffers[];
 extern char gDlQueryValues[];
 extern char sDlNdbmtxsStr2[];
 
-void func_80222D4C(Blob b) {
-    gDrawSlotIndex += 1;
-    if (uvSysPropsCheckCapacity(gDrawSlotIndex, sDlNdbmtxsStr2, gDlQueryValues + 2) != 0) {
-        gDrawSlotIndex -= 1;
+/* Appends one 64-byte display command to the active draw buffer, unless the DL_NDBMTXS capacity check fails, in which case the index is rolled back. */ void func_80222D4C(Blob cmd) {
+    gDrawCmdIndex += 1;
+    if (uvSysPropsCheckCapacity(gDrawCmdIndex, sDlNdbmtxsStr2, gDlQueryValues + 2) != 0) {
+        gDrawCmdIndex -= 1;
         return;
     }
-    func_80228EB0(gDrawSlotBuffers[gActiveBufferIdx] + (gDrawSlotIndex << 6), b);
+    storeDrawCmd(gDrawCmdBuffers[gActiveDrawBuf] + (gDrawCmdIndex << 6), cmd);
 }
 

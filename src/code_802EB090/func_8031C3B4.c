@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8031AC94(void *, s32);                 /* extern */
+M2C_UNK removeFxRecord(void *, s32);                 /* extern */
 
-void func_8031C3B4(u8 *arg0, s32 arg1) {
-    void *temp_v0;
+/* Releases an FX object: calls its type's release hook through the ops table at +0xB0, then removes its FX record. */ /* Releases an FX object: calls its type's release hook through the ops table at +0xB0, then removes its FX record. */ void func_8031C3B4(u8 *obj, s32 hookArg) {
+    void *ops;
 
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0xB0);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, void *), 0x4C)(M2C_FIELD(temp_v0, s16 *, 0x48) + arg0, arg1);
-    func_8031AC94(arg0, arg1);
+    ops = M2C_FIELD(obj, M2C_UNK **, 0xB0);
+    M2C_FIELD(ops, M2C_UNK (**)(void *, void *), 0x4C)(M2C_FIELD(ops, s16 *, 0x48) + obj, hookArg);
+    removeFxRecord(obj, hookArg);
 }
 

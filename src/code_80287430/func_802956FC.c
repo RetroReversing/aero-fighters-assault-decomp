@@ -1,23 +1,23 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void setObjSoundState(void *, u8);
-void func_802956FC(void *arg0, u8 arg1) {
+/* Sets an object's sound state; when the state is 0 (stopped), releases the resource tied to the object's type: a sound emitter for type 1, or the dobj id for type 2. */ void func_802956FC(void *obj, u8 state) {
     u8 t;
-    s16 temp_v0;
+    s16 objType;
 
-    setObjSoundState(arg0, arg1);
-    if (arg1 != 0) {
-        if (arg1 != 1) {
+    setObjSoundState(obj, state);
+    if (state != 0) {
+        if (state != 1) {
         }
     } else {
-        temp_v0 = *(s16 *)((s8 *)arg0 + 0x80);
-        switch (temp_v0) {
+        objType = *(s16 *)((s8 *)obj + 0x80);
+        switch (objType) {
         case 1:
-            func_80287C54(*(s32 *)((s8 *)arg0 + 0xF0), 0, arg0);
+            setObjActiveState(*(s32 *)((s8 *)obj + 0xF0), 0, obj);
             break;
         case 2:
-            uvDobjFreeId(*(s32 *)((s8 *)arg0 + 4));
-            *(s32 *)((s8 *)arg0 + 4) = 0xFFFF;
+            uvDobjFreeId(*(s32 *)((s8 *)obj + 4));
+            *(s32 *)((s8 *)obj + 4) = 0xFFFF;
             break;
         }
     }

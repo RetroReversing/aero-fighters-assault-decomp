@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80302F9C(void *, void *, f32); /* matched callee */
-void func_803031EC(u8 *arg0, void *arg1, s32 arg2, f32 arg3) {
-    func_80302F9C(arg0 + 0x20, arg1, arg3);
-    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0x3E8;
+void setSubRecordRef(void *, void *, f32); /* matched callee */
+/* Initialises the sub-block at +0x20 from source, stores kind at +0x14, and sets the timer at +0xC to 1000. */ void func_803031EC(u8 *obj, void *source, s32 kind, f32 scale) {
+    setSubRecordRef(obj + 0x20, source, scale);
+    M2C_FIELD(obj, s32 *, 0x14) = kind;
+    M2C_FIELD(obj, s32 *, 0xC) = 0x3E8;
 }
 

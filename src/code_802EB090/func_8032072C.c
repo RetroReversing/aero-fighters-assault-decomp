@@ -1,26 +1,26 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-extern f32 D_8033E670[];
-f32 func_8032072C(s32 arg0, s32 arg1)
+extern f32 sSemitoneRatios[];
+/* Returns the frequency ratio for semitones (12 per octave), folding the count into octaves; arg0 is unused. */ f32 func_8032072C(s32 arg0, s32 semitones)
 {
-    f32 fv1;
-    f32 h;
+    f32 ratio;
+    f32 octaveFactor;
 
-    fv1 = 1.0f;
-    if (arg1 >= 0xC) {
-        h = 2.0f;
+    ratio = 1.0f;
+    if (semitones >= 0xC) {
+        octaveFactor = 2.0f;
         do {
-            arg1 -= 0xC;
-            fv1 *= h;
-        } while (arg1 >= 0xC);
+            semitones -= 0xC;
+            ratio *= octaveFactor;
+        } while (semitones >= 0xC);
     }
-    if (arg1 < -0xB) {
-        h = 0.5f;
+    if (semitones < -0xB) {
+        octaveFactor = 0.5f;
         do {
-            arg1 += 0xC;
-            fv1 *= h;
-        } while (arg1 < -0xB);
+            semitones += 0xC;
+            ratio *= octaveFactor;
+        } while (semitones < -0xB);
     }
-    return D_8033E670[arg1] * (&fv1)[0];
+    return sSemitoneRatios[semitones] * (&ratio)[0];
 }
 

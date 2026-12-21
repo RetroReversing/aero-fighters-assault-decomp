@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8021BA1C(s32, s32); /* matched callee */
-s32 uvDobjAllocId(void); /* matched callee */
+void clearEntityFlags(s32, s32); /* matched callee */
+s32 allocEntityId(void); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 spawnBossPart(s32, s32, s32, s32); /* matched callee */
 void func_802C5358(void *, char); /* matched callee */
@@ -32,10 +32,10 @@ void func_802C57BC(void *, s32); /* matched callee */
 void func_802C57CC(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
 void func_802D68AC(void *, unsigned short); /* matched callee */
-void func_803142B4(void *, s32, s32, s32, s32, s16, s16, s16); /* matched callee */
-void func_80200B20(s32, M2C_UNK, f32);     /* extern */
+void initWeaponMountParts(void *, s32, s32, s32, s32, s16, s16, s16); /* matched callee */
+void applyAnimLine(s32, M2C_UNK, f32);     /* extern */
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
@@ -132,40 +132,40 @@ void func_802BF998(u8 *arg0) {
     D_803268D0 = 0;
     D_803268D4 = 0;
     D_803268D8 = 0;
-    (((Rec_func_802BF998_arg0 *) arg0)->m4) = uvDobjAllocId();
+    (((Rec_func_802BF998_arg0 *) arg0)->m4) = allocEntityId();
     if ((((Rec_func_802BF998_arg0 *) arg0)->m4) == 0xFFFF) {
         debugPrintf(&D_803268DC, &D_803268F0, &D_80326910, 0x6C);
     }
     uvDobjSetModel((((Rec_func_802BF998_arg0 *) arg0)->m4), 0xFD);
     uvDobjSetFlags((((Rec_func_802BF998_arg0 *) arg0)->m4), 3);
-    (((Rec_func_802BF998_arg0 *) arg0)->mE0C) = uvDobjAllocId();
+    (((Rec_func_802BF998_arg0 *) arg0)->mE0C) = allocEntityId();
     if ((((Rec_func_802BF998_arg0 *) arg0)->mE0C) == 0xFFFF) {
         debugPrintf(&D_80326918, &D_8032692C, &D_8032694C, 0x73);
     }
     uvDobjSetModel((((Rec_func_802BF998_arg0 *) arg0)->mE0C), 0x108);
     uvDobjSetFlags((((Rec_func_802BF998_arg0 *) arg0)->mE0C), 3);
-    if (((((Rec_func_802BF998_arg0 *) arg0)->mE10) = uvDobjAllocId()) == 0xFFFF) {
+    if (((((Rec_func_802BF998_arg0 *) arg0)->mE10) = allocEntityId()) == 0xFFFF) {
         debugPrintf(&D_80326954, &D_80326968, &D_80326988, 0x7A);
     }
     uvDobjSetModel((((Rec_func_802BF998_arg0 *) arg0)->mE10), 0xFE);
     uvDobjSetFlags((((Rec_func_802BF998_arg0 *) arg0)->mE10), 3);
-    if (((((Rec_func_802BF998_arg0 *) arg0)->mE14) = uvDobjAllocId()) == 0xFFFF) {
+    if (((((Rec_func_802BF998_arg0 *) arg0)->mE14) = allocEntityId()) == 0xFFFF) {
         debugPrintf(&D_80326990, &D_803269A4, &D_803269C4, 0x81);
     }
     uvDobjSetModel((((Rec_func_802BF998_arg0 *) arg0)->mE14), 0x104);
-    func_8021BA1C((((Rec_func_802BF998_arg0 *) arg0)->mE14), 3);
-    if (((((Rec_func_802BF998_arg0 *) arg0)->mE18) = uvDobjAllocId()) == 0xFFFF) {
+    clearEntityFlags((((Rec_func_802BF998_arg0 *) arg0)->mE14), 3);
+    if (((((Rec_func_802BF998_arg0 *) arg0)->mE18) = allocEntityId()) == 0xFFFF) {
         debugPrintf(&D_803269CC, &D_803269E0, &D_80326A00, 0x88);
     }
     uvDobjSetModel((((Rec_func_802BF998_arg0 *) arg0)->mE18), 0x105);
-    func_8021BA1C((((Rec_func_802BF998_arg0 *) arg0)->mE18), 3);
-    if (((((Rec_func_802BF998_arg0 *) arg0)->mE1C) = uvDobjAllocId()) == 0xFFFF) {
+    clearEntityFlags((((Rec_func_802BF998_arg0 *) arg0)->mE18), 3);
+    if (((((Rec_func_802BF998_arg0 *) arg0)->mE1C) = allocEntityId()) == 0xFFFF) {
         debugPrintf(&D_80326A08, &D_80326A1C, &D_80326A3C, 0x8F);
     }
     uvDobjSetModel((((Rec_func_802BF998_arg0 *) arg0)->mE1C), 0x106);
-    func_8021BA1C((((Rec_func_802BF998_arg0 *) arg0)->mE1C), 3);
-    (((Rec_func_802BF998_arg0 *) arg0)->mF20) = uvDobjAllocId();
-    (((Rec_func_802BF998_arg0 *) arg0)->mF24) = uvDobjAllocId();
+    clearEntityFlags((((Rec_func_802BF998_arg0 *) arg0)->mE1C), 3);
+    (((Rec_func_802BF998_arg0 *) arg0)->mF20) = allocEntityId();
+    (((Rec_func_802BF998_arg0 *) arg0)->mF24) = allocEntityId();
     uvDobjSetModel((((Rec_func_802BF998_arg0 *) arg0)->mF20), 0xFF);
     uvDobjSetModel((((Rec_func_802BF998_arg0 *) arg0)->mF24), 0x100);
     uvDobjSetFlags((((Rec_func_802BF998_arg0 *) arg0)->mF20), 3);
@@ -177,8 +177,8 @@ void func_802BF998(u8 *arg0) {
     (((Rec_func_802BF998_arg0 *) arg0)->mF28) = 1;
     (((Rec_func_802BF998_arg0 *) arg0)->mF29) = 0;
     (((Rec_func_802BF998_arg0 *) arg0)->mF2C) = 0.0f;
-    func_80200B20((((Rec_func_802BF998_arg0 *) arg0)->mF20), 0x4E, (((Rec_func_802BF998_arg0 *) arg0)->m298));
-    func_80200B20((((Rec_func_802BF998_arg0 *) arg0)->mF24), 0x4F, (((Rec_func_802BF998_arg0 *) arg0)->m298));
+    applyAnimLine((((Rec_func_802BF998_arg0 *) arg0)->mF20), 0x4E, (((Rec_func_802BF998_arg0 *) arg0)->m298));
+    applyAnimLine((((Rec_func_802BF998_arg0 *) arg0)->mF24), 0x4F, (((Rec_func_802BF998_arg0 *) arg0)->m298));
     (((Rec_func_802BF998_arg0 *) arg0)->mC) = (arg0 + 0x1A4);
     
     M2C_FIELD(((((Rec_func_802BF998_arg0 *) arg0)->m27C)), M2C_UNK (**)(void *, M2C_UNK), 0x24)(M2C_FIELD(((((Rec_func_802BF998_arg0 *) arg0)->m27C)), s16 *, 0x20) + arg0 + 0x1A4, 1);
@@ -207,7 +207,7 @@ void func_802BF998(u8 *arg0) {
     (((Rec_func_802BF998_arg0 *) arg0)->m2C4) = func_803096D8(450.0f, 1, 1);
     (((Rec_func_802BF998_arg0 *) arg0)->m2C8) = func_803096D8(450.0f, 1, 1);
     (((Rec_func_802BF998_arg0 *) arg0)->m2CC) = func_803096D8(450.0f, 1, 1);
-    func_8021B240((((Rec_func_802BF998_arg0 *) arg0)->m4), 3, 4, 0);
+    setDobjProps((((Rec_func_802BF998_arg0 *) arg0)->m4), 3, 4, 0);
     (((Rec_func_802BF998_arg0 *) arg0)->m2E8) = (s32) gSlotBase;
     (((Rec_func_802BF998_arg0 *) arg0)->m2A0) = 1.0f;
     (((Rec_func_802BF998_arg0 *) arg0)->m298) = 0.0f;
@@ -215,7 +215,7 @@ void func_802BF998(u8 *arg0) {
     (((Rec_func_802BF998_arg0 *) arg0)->mE24) = 300.0f;
     math_mtx4Identity(sp40_rows[0]);
     
-    func_803142B4((arg0 + 0x2F0), 0x32, (s32) sp40_rows[0], 1, (((Rec_func_802BF998_arg0 *) arg0)->m4), 4, 0, 0);
+    initWeaponMountParts((arg0 + 0x2F0), 0x32, (s32) sp40_rows[0], 1, (((Rec_func_802BF998_arg0 *) arg0)->m4), 4, 0, 0);
     setMountRange((arg0 + 0x2F0), 2000.0f);
     setMountYawRange((arg0 + 0x2F0), 15.0f);
     setMountPitchRange((arg0 + 0x2F0), 90.0f);

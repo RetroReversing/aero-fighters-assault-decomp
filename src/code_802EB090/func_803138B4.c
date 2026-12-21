@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 func_803138B4(u8 *arg0, s32 arg1) {
+/* Returns 1 when id appears in the 50-entry s16 list at +0x402 of obj, else 0. */ s32 func_803138B4(u8 *obj, s32 id) {
     s32 i;
 
     for (i = 0; i < 50; i++) {
-        if (arg1 == ((s16 *)(arg0 + 0x402))[i]) {
+        if (id == ((s16 *)(obj + 0x402))[i]) {
             return 1;
         }
     }

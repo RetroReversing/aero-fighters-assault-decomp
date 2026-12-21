@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void setTextFontIndex(s32);
 void func_802EA070(char *, int);
-s32 func_803032A8(s32);
-void update_rgba(u8, u8, u8, u8);
+s32 tickSoundEmitter(s32);
+void setTextRgba(u8, u8, u8, u8);
 s32 drawTextAt(s32, s32, u8 *);
 s32 flushSpriteDrawRequests();
 s32 strLen(u8 *);
@@ -35,13 +35,13 @@ extern u8 D_803287D8[];
         func_8023072C(text, D_803287D8, shownCount);
     }
     textPad = 8 - (strLen(text) % 8);
-    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     drawTextAt(x + (textPad * 9), y - 7, text);
     flushSpriteDrawRequests();
     if ((*(f32 *)(counter + 0xC8) > 1.0f) && ((f64)*(f32 *)(counter + 0xCC) <= 0.0)) {
         *(s32 *)(counter + 8) += *(s32 *)(counter + 0x158);
         if (*(u8 *)(counter + 0xC0) != 0) {
-            func_803032A8((s32)(counter + 0x180));
+            tickSoundEmitter((s32)(counter + 0x180));
         }
         *(s32 *)(counter + 0xA0) += *(s32 *)(counter + 0x158);
         *(f32 *)(counter + 0xCC) = *(f32 *)(counter + 0xD0);

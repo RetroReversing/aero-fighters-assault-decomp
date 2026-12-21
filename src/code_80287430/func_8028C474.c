@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
 s32 setTextFontIndex();
-s32 update_rgba();
+s32 setTextRgba();
 s32 drawTextAt();
 s32 geomVtxRecAppend();
 s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
 s32 uvGfxStateSetFlags();
 s32 uvGfxStateClearFlags();
-s32 func_8023413C();
+s32 uvSprtDraw();
 s32 drawCenteredTextPair();
 extern char D_80323584[];
 extern char D_8032358C[];
@@ -54,7 +54,7 @@ extern char D_80323590[];
     uvVtxEndPoly();
     uvGfxStateSetFlags(0x400000);
     alphaByte = M2C_FIELD(briefing, f32 *, 0x12C) * 255.0f;
-    update_rgba(0, 0xFF, 0, alphaByte & 0xFF);
+    setTextRgba(0, 0xFF, 0, alphaByte & 0xFF);
     setTextFontIndex(1);
     textY = 0xB1;
     if (M2C_FIELD(briefing, s16 *, 0x12A) == 0) {
@@ -94,10 +94,10 @@ extern char D_80323590[];
         }
     }
     if (M2C_FIELD(briefing, u8 *, 0x230) != 0) {
-        func_8023413C(M2C_FIELD(briefing, s32 *, 0x234));
+        uvSprtDraw(M2C_FIELD(briefing, s32 *, 0x234));
     }
     setTextFontIndex(0);
-    update_rgba(0, 0xFF, 0, 0xFF);
+    setTextRgba(0, 0xFF, 0, 0xFF);
     drawTextAt(0x1E, 0x18, D_8032358C);
     drawTextAt(0xBE, 0x18, D_80323590);
 }

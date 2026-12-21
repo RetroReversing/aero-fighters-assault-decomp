@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,33 +14,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 update_rgba();
+s32 setTextRgba();
 s32 drawTextAt();
 s32 func_802CB860();
-s32 func_802CB914();
+s32 drawMenuTitleBar();
 extern s32 D_80327604;
 extern char D_80327630[];
 
-void func_802CB4E4(void *arg0) {
-    char *var_s2;
-    s32 var_s0;
-    s32 var_s1;
+/* Draws the STAGE SELECT list: a title, then 11 entries spaced 13 apart, with the entry at the cursor index (menu+0x1B) in bright green and the rest dim green. */
+void func_802CB4E4(void *menu) {
+    char *labelPtr;
+    s32 index;
+    s32 y;
 
-    func_802CB914(arg0, D_80327630);
-    func_802CB860(arg0, 0x19);
-    var_s1 = 0xA0;
-    var_s2 = &D_80327604;
-    var_s0 = 0;
+    drawMenuTitleBar(menu, D_80327630);
+    func_802CB860(menu, 0x19);
+    y = 0xA0;
+    labelPtr = &D_80327604;
+    index = 0;
     do {
-        if (var_s0 == M2C_FIELD(arg0, u8 *, 0x1B)) {
-            update_rgba(0, 0xFF, 0, 0xFF);
+        if (index == M2C_FIELD(menu, u8 *, 0x1B)) {
+            setTextRgba(0, 0xFF, 0, 0xFF);
         } else {
-            update_rgba(0, 0x80, 0, 0xFF);
+            setTextRgba(0, 0x80, 0, 0xFF);
         }
-        drawTextAt(0x64, var_s1, *(s32 *)var_s2);
-        var_s0 += 1;
-        var_s1 -= 0xD;
-        var_s2 += 4;
-    } while (var_s0 != 0xB);
+        drawTextAt(0x64, y, *(s32 *)labelPtr);
+        index += 1;
+        y -= 0xD;
+        labelPtr += 4;
+    } while (index != 0xB);
 }
-

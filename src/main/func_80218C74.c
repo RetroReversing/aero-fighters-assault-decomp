@@ -1,33 +1,33 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_80218C74(s16 arg0, f32 *arg1, f32 *arg2)
+/* Rotates the 2D offset (*x, *y) by quarterTurns * 90 degrees, with quarterTurns wrapped to 0..3. */ void func_80218C74(s16 quarterTurns, f32 *x, f32 *y)
 {
-  f32 temp_fv0;
-  f32 temp_fv1;
-  s16 var_a0;
-  temp_fv0 = *arg1; temp_fv1 = *arg2;
+  f32 origX;
+  f32 origY;
+  s16 unusedA0;
+  origX = *x; origY = *y;
   
-  if (arg0 < 0) {
-    arg0 += 4;
-  } else if (arg0 >= 4) {
-    arg0 = arg0 % 4;
+  if (quarterTurns < 0) {
+    quarterTurns += 4;
+  } else if (quarterTurns >= 4) {
+    quarterTurns = quarterTurns % 4;
   }
-  switch (arg0) {
+  switch (quarterTurns) {
     case 0:
-      *arg1 = temp_fv0;
-      *arg2 = temp_fv1;
+      *x = origX;
+      *y = origY;
       return;
     case 1:
-      *arg1 = temp_fv1;
-      *arg2 = -temp_fv0;
+      *x = origY;
+      *y = -origX;
       return;
     case 2:
-      *arg1 = -temp_fv0;
-      *arg2 = -temp_fv1;
+      *x = -origX;
+      *y = -origY;
       return;
     case 3:
-      *arg1 = -temp_fv1;
-      *arg2 = temp_fv0;
+      *x = -origY;
+      *y = origX;
       return;
   }
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 flushSubmittedFrame();
-s32 func_802245B8();
+s32 loadPoolConfig();
 s32 zeroHeapFromResetMark();
 s32 clearPoolBlocks();
 s32 debugPrintf();
 s32 initSpritePool();
-s32 func_80234870();
+s32 resetPtrListCount();
 extern s32 gOsMemSize;
 extern s32 gGfxBeginFlag;
 extern char sMemResetInGfxFrameMsg[];
@@ -36,7 +36,7 @@ extern s32 gHeapEndAddr;
 extern s32 gHeapResetMark;
 extern s32 gHeapOverflowBytes;
 
-void func_8022BD80(void) {
+/* Resets the heap, sprite pool and image block state for a fresh level, then checks the pool config version. */ void func_8022BD80(void) {
     if (gGfxBeginFlag != 0) {
         debugPrintf(sMemResetInGfxFrameMsg);
     }
@@ -52,8 +52,8 @@ void func_8022BD80(void) {
     gPendingListCount = 0;
     zeroHeapFromResetMark();
     clearPoolBlocks();
-    func_80234870();
-    func_802245B8();
+    resetPtrListCount();
+    loadPoolConfig();
     if (gPoolConfigBuffer != 0x14) {
         debugPrintf(sMemVersionMismatchMsg, gPoolConfigBuffer, 0x14);
     }

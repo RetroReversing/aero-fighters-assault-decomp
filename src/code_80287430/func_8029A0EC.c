@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 f32 getVertAngleBetween(f32 *, void *);               /* extern */
 M2C_UNK mtxRotateAxis(void *, f32, M2C_UNK);        /* extern */
@@ -30,7 +30,7 @@ extern f32 kPitchBias2;
 /* Alternate of applySpeedTiltMtx: smaller roll and a different drop (kSpeedDropY/Z) for the same speed-based tilt, with the pitch aimed from savedMtx toward mtx. */ /* Same as applySpeedTiltMtx with smaller tilt and a fixed drop: rolls by speed, moves down by speed-scaled kSpeedDropY/Z, then pitches toward savedMtx. */ void func_8029A0EC(void *obj, void *mtx, f32 yOffset) {
     f32 savedMtx[16];
     f32 speedSq;
-    copy_matrix(savedMtx, mtx);
+    mtxCopy(savedMtx, mtx);
     mtxTranslateBy(mtx, 0.0f, yOffset, 8.0f);
     speedSq = M2C_FIELD(obj, f32 *, 0x20) * M2C_FIELD(obj, f32 *, 0x20);
     mtxRotateAxis(mtx, speedSq * kSmallSpeedRollScale, 0x7A);

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,21 +16,21 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK mtxSetFromPosAngles(f32, f32, s32, f32, f32, f32, s32); /* extern */
 M2C_UNK math_mtx4Identity(s32);                     /* extern */
-extern f32 D_803471A0[];
+extern f32 gDegToRadTable[];
 
 struct __table_550_M2C_UNK_p { char pad[0x550]; M2C_UNK * a[1]; };
-void func_8031414C(u8 *arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
-    void *temp_v0_2;
+/* When the bank is in mode 6, builds mtx from the selected entry's position and angles (angles converted from degrees); otherwise sets mtx to identity. */ void func_8031414C(u8 *bank, s32 mtx) {
+    s32 index;
+    s32 clampedIndex;
+    void *entry;
 
-    if (M2C_FIELD(arg0, s32 *, 0x3F8) == 6) {
-        temp_v0 = M2C_FIELD(arg0, s16 *, 0x3FC);
-        if (temp_v0 < 0) var_v1 = temp_v0 = 0; else var_v1 = temp_v0;
-        temp_v0_2 = ((struct __table_550_M2C_UNK_p *)(arg0))->a[var_v1];
-        mtxSetFromPosAngles(M2C_FIELD(temp_v0_2, f32 *, 0), M2C_FIELD(temp_v0_2, f32 *, 4), M2C_FIELD(temp_v0_2, s32 *, 8), M2C_FIELD(temp_v0_2, f32 *, 0xC) * D_803471A0[0], M2C_FIELD(temp_v0_2, f32 *, 0x10) * D_803471A0[0], M2C_FIELD(temp_v0_2, f32 *, 0x14) * D_803471A0[0], arg1);
+    if (M2C_FIELD(bank, s32 *, 0x3F8) == 6) {
+        index = M2C_FIELD(bank, s16 *, 0x3FC);
+        if (index < 0) clampedIndex = index = 0; else clampedIndex = index;
+        entry = ((struct __table_550_M2C_UNK_p *)(bank))->a[clampedIndex];
+        mtxSetFromPosAngles(M2C_FIELD(entry, f32 *, 0), M2C_FIELD(entry, f32 *, 4), M2C_FIELD(entry, s32 *, 8), M2C_FIELD(entry, f32 *, 0xC) * gDegToRadTable[0], M2C_FIELD(entry, f32 *, 0x10) * gDegToRadTable[0], M2C_FIELD(entry, f32 *, 0x14) * gDegToRadTable[0], mtx);
         return;
     }
-    math_mtx4Identity(arg1);
+    math_mtx4Identity(mtx);
 }
 

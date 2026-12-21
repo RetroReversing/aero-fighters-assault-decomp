@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 getEntityPartMatrix(s32, s32, void *);     /* extern */
 
@@ -10,10 +10,10 @@ s32 getEntityPartMatrix(s32, s32, void *);     /* extern */
     f32 mtxFrontLeft[16];
     f32 mtxFrontRight[16];
 
-    copy_matrix(mtxBackLeft, baseMtx);
-    copy_matrix(mtxBackRight, baseMtx);
-    copy_matrix(mtxFrontLeft, baseMtx);
-    copy_matrix(mtxFrontRight, baseMtx);
+    mtxCopy(mtxBackLeft, baseMtx);
+    mtxCopy(mtxBackRight, baseMtx);
+    mtxCopy(mtxFrontLeft, baseMtx);
+    mtxCopy(mtxFrontRight, baseMtx);
     mtxTranslateBy(mtxBackLeft, -5.0f, 0.0f, -5.0f);
     mtxTranslateBy(mtxBackRight, 5.0f, 0.0f, -5.0f);
     mtxTranslateBy(mtxFrontLeft, -5.0f, 0.0f, 5.0f);

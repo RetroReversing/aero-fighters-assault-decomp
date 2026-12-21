@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802DA9C4(void *);                      /* extern */
+M2C_UNK resetAllElemSlots(void *);                      /* extern */
 
 void func_80299FB8(u8 *arg0) {
     void *temp_8;
     temp_8 = M2C_FIELD(arg0, M2C_UNK **, 0x14);
     M2C_FIELD(temp_8, s32 *, 0x7168) = -1;
-    func_802DA9C4(arg0 + 0x4004);
+    resetAllElemSlots(arg0 + 0x4004);
 }
 

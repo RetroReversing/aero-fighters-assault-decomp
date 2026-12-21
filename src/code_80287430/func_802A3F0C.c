@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,30 +16,30 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void *func_8022BE54();
+void *allocAligned8();
 void fault_assert();
 void *SystemHeap_Malloc();
-void func_803085E8();
+void allocInitSubObjectHdr();
 void func_8028D20C();
 extern u8 D_803251B0[];
 extern u8 D_803251B8[];
-extern u8 D_803435E0[];
-extern s32 D_803481C0;
+extern u8 smallObjectVtable[];
+extern s32 gPoolBytesUsed;
 
-void func_802A3F0C(void **arg0) {
+/* Allocates a 0x2A8-byte object into *slot (from the pool, else the system heap), initialises it with its vtable and sub-object, and counts the bytes in gPoolBytesUsed. */ void func_802A3F0C(void **slot) {
     void *obj;
 
-    *arg0 = NULL;
-    *arg0 = func_8022BE54(0x2A8);
-    if (*arg0 == NULL) {
+    *slot = NULL;
+    *slot = allocAligned8(0x2A8);
+    if (*slot == NULL) {
         fault_assert(D_803251B0, D_803251B8, 0x2E);
     }
-    obj = *arg0;
+    obj = *slot;
     if (obj != NULL && (obj != NULL || (obj = SystemHeap_Malloc(0x2A8)) != NULL)) {
-        func_803085E8(obj);
-        *(void **)((char *)obj + 0x6C) = D_803435E0;
+        allocInitSubObjectHdr(obj);
+        *(void **)((char *)obj + 0x6C) = smallObjectVtable;
         func_8028D20C((char *)obj + 0x70);
     }
-    D_803481C0 += 0x2A8;
+    gPoolBytesUsed += 0x2A8;
 }
 

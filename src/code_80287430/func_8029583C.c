@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_80287C54(s32, s32);
+void setObjActiveState(s32, s32);
 void setEffectKind(s32, s32);
 
 typedef struct {
@@ -11,11 +11,11 @@ typedef struct {
     int field_F0;
 } Obj;
 
-void func_8029583C(Obj *arg0, s32 arg1, s32 arg2) {
-    if (arg0->field_80 == 1) {
-        setEffectKind(arg0->field_F0, arg1);
-        if (arg0->field_0 != 0) {
-            func_80287C54(arg0->field_F0, 1);
+/* If the object is of type 1, sets its sub-object's effect kind and, when the object is active, re-activates that sub-object. */ void func_8029583C(Obj *obj, s32 effectKind, s32 unusedArg) {
+    if (obj->field_80 == 1) {
+        setEffectKind(obj->field_F0, effectKind);
+        if (obj->field_0 != 0) {
+            setObjActiveState(obj->field_F0, 1);
         }
     }
 }

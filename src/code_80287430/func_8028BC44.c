@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,24 +17,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80318BFC(void *, unsigned short); /* matched callee */
+void setDobjHandleActiveFlag(void *, unsigned short); /* matched callee */
 M2C_UNK uvDobjFreeId(s32);                         /* extern */
 
-void func_8028BC44(void *arg0, u8 arg1) {
-  func_80318BFC(arg0, (u16) arg1);
-  if (arg1 == 0)
+/* Resets the object's dobj state for the given mode; when mode is 0, also frees its two dobj ids. */
+void func_8028BC44(void *obj, u8 mode) {
+  setDobjHandleActiveFlag(obj, (u16) mode);
+  if (mode == 0)
   {
-    if ((M2C_FIELD(arg0, s32 *, 4)) != 0xFFFF)
+    if ((M2C_FIELD(obj, s32 *, 4)) != 0xFFFF)
     {
-      uvDobjFreeId((M2C_FIELD(arg0, s32 *, 4)));
-      M2C_FIELD(arg0, s32 *, 4) = 0xFFFF;
+      uvDobjFreeId((M2C_FIELD(obj, s32 *, 4)));
+      M2C_FIELD(obj, s32 *, 4) = 0xFFFF;
     }
-    if ((M2C_FIELD(arg0, s32 *, 0x2D4)) != 0xFFFF)
+    if ((M2C_FIELD(obj, s32 *, 0x2D4)) != 0xFFFF)
     {
-      uvDobjFreeId((M2C_FIELD(arg0, s32 *, 0x2D4)));
-      M2C_FIELD(arg0, s32 *, 0x2D4) = 0xFFFF;
+      uvDobjFreeId((M2C_FIELD(obj, s32 *, 0x2D4)));
+      M2C_FIELD(obj, s32 *, 0x2D4) = 0xFFFF;
     }
   }
 }
-
-

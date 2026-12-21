@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,19 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8031736C(s32 *, s32); /* matched callee */
-void func_80318F00(s32 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
-    switch (arg1) {
+void setVehicleStateCounted(s32 *, s32); /* matched callee */
+
+/* Stores the object's new state at +0x18 and passes the matching group id (1..5) for that state to setVehicleStateCounted. States with no group return without a call. */
+void func_80318F00(s32 *obj, s32 state) {
+    *(s32 *)((s8 *)obj + 0x18) = state;
+    switch (state) {
     case 5:
     case 7:
     case 8:
     case 9:
     case 12:
-        func_8031736C(arg0, 3);
+        setVehicleStateCounted(obj, 3);
         return;
     case 6:
-        func_8031736C(arg0, 4);
+        setVehicleStateCounted(obj, 4);
         return;
     case 17:
     case 20:
@@ -41,7 +43,7 @@ void func_80318F00(s32 *arg0, s32 arg1) {
     case 29:
     case 30:
     case 32:
-        func_8031736C(arg0, 1);
+        setVehicleStateCounted(obj, 1);
         return;
     case 13:
     case 14:
@@ -52,7 +54,7 @@ void func_80318F00(s32 *arg0, s32 arg1) {
     case 24:
     case 25:
     case 31:
-        func_8031736C(arg0, 2);
+        setVehicleStateCounted(obj, 2);
         return;
     case 40:
     case 41:
@@ -62,7 +64,7 @@ void func_80318F00(s32 *arg0, s32 arg1) {
     case 45:
     case 46:
     case 47:
-        func_8031736C(arg0, 5);
+        setVehicleStateCounted(obj, 5);
         /* fallthrough */
     default:
         return;

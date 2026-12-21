@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 struct Sub {
   u8 pad[0x170];
@@ -26,14 +26,14 @@ struct Obj {
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_803039A0(void *, f32);
+s32 updateHitSequence(void *, f32);
 s32 func_80303A74(void *, f32);
 void func_803096C0(f32);
 extern f32 D_80345C68;
 /* Hit/death state machine: dispatches to the active sub-state handler; in state 0 applies damage and picks the next state. */ s32 func_803040B0(Obj *arg0, f32 arg1, f32 arg2) {
   s32 hitState = arg0->state;
   if (hitState == 2) {
-    func_803039A0(arg0, arg2);
+    updateHitSequence(arg0, arg2);
   } else if ((hitState ^ 0) == 1) {
     func_80303A74(arg0, arg2);
   } else if (hitState == 0) {

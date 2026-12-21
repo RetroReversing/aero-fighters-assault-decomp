@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-s32 func_80302FBC(void *, f32); /* matched callee */
-s32 func_803032EC(void *); /* matched callee */
-s32 func_803034AC(u8 *arg0, f32 arg1) {
-    if (func_80302FBC(arg0 + 0x58, arg1) == 2) {
-        return func_803032EC(arg0);
+s32 advanceEvent(void *, f32); /* matched callee */
+s32 queueSentenceClips(void *); /* matched callee */
+/* Advances the sentence timer's event by dt; when the event fires (returns 2), queues the sentence's clips. Returns the queue result, or 0. */ s32 func_803034AC(u8 *timer, f32 dt) {
+    if (advanceEvent(timer + 0x58, dt) == 2) {
+        return queueSentenceClips(timer);
     }
     return 0;
 }

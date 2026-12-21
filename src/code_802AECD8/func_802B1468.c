@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_8029025C(void *, unsigned short); /* matched callee */
+void setSubSlotState(void *, unsigned short); /* matched callee */
 s16 func_802AED98(void *); /* matched callee */
 void setupStageViewport(u8 *); /* matched callee */
 s16 func_802FB12C(void *); /* matched callee */
 s32 getStatusFlagCode(void); /* matched callee */
-s32 func_8030A2A8(void); /* matched callee */
-void func_8030CDE0(s32); /* matched callee */
+s32 getFurthestStageIndex(void); /* matched callee */
+void setCraftSelectCodeFromKey(s32); /* matched callee */
 void *func_802A8C48(u8 *);                          /* extern */
 void initGameState(u8 *);                        /* extern */
 void initGameplayState(u8 *);                        /* extern */
@@ -42,7 +42,7 @@ typedef struct {
     char pad5C[0x10];
     s8 m6C;
 } Rec_func_802B1468_D_80348B50;
-extern Rec_func_802B1468_D_80348B50 D_80348B50;
+extern Rec_func_802B1468_D_80348B50 menuCursorFlags;
 typedef struct {
     char pad0[0x6C];
     void *m6C;
@@ -63,28 +63,28 @@ typedef struct {
             switch (((Rec_func_802B1468_arg0 *) obj)->m362A) {
             case 0x6D:
             case 0x72:
-                D_80348B50.m6C = 3;
+                menuCursorFlags.m6C = 3;
                 break;
             case 0x6F:
             case 0x71:
-                D_80348B50.m6C = 2;
+                menuCursorFlags.m6C = 2;
                 break;
             case 0x6E:
             case 0x74:
-                D_80348B50.m6C = 1;
+                menuCursorFlags.m6C = 1;
                 break;
             case 0x70:
             case 0x73:
-                D_80348B50.m6C = 4;
+                menuCursorFlags.m6C = 4;
                 break;
             case 0x7C:
-                D_80348B50.m6C = 0xA;
+                menuCursorFlags.m6C = 0xA;
                 break;
             case 0x75:
-                D_80348B50.m6C = 0xB;
+                menuCursorFlags.m6C = 0xB;
                 break;
             }
-            func_8030CDE0((s32) (((Rec_func_802B1468_arg0 *) obj)->m362A));
+            setCraftSelectCodeFromKey((s32) (((Rec_func_802B1468_arg0 *) obj)->m362A));
         }
         if ((mode == 0xC) || (mode == 0xD) || (mode == 0xE) || (mode == 0x22)) {
             initGameplayState(obj);
@@ -93,36 +93,36 @@ typedef struct {
         (((Rec_func_802B1468_arg0 *) obj)->m32A4) = 3;
         do { fillTileMap(0, 0, 0); } while (0);
         initGameState(obj);
-        D_80348B50.m4C = (u8) D_80348B50.m4A;
-        D_80348B50.m4D = (u8) D_80348B50.m4B;
+        menuCursorFlags.m4C = (u8) menuCursorFlags.m4A;
+        menuCursorFlags.m4D = (u8) menuCursorFlags.m4B;
         (((Rec_func_802B1468_arg0 *) obj)->m65FC) = func_802A8C48(obj);
         if ((sGameMode == 0xF) || (sGameMode == 0xB)) {
-            func_8029025C(obj + 0x78, 2U);
+            setSubSlotState(obj + 0x78, 2U);
         } else {
-            func_8029025C(obj + 0x78, 1U);
+            setSubSlotState(obj + 0x78, 1U);
         }
         if (sGameMode == 0x10) {
-            func_8029025C(obj + 0x78, 1U);
+            setSubSlotState(obj + 0x78, 1U);
             do { temp_v1_2 = (((Rec_func_802B1468_arg0 *) obj)->m65FC); } while (0);
             (*(void (**)(void *, u8 *))((s8 *)(((Rec_func_802B1468_temp_v1_2 *) temp_v1_2)->m6C) + 0x2C))((((Rec_func_802B1468_temp_v0 *)(((Rec_func_802B1468_temp_v1_2 *) temp_v1_2)->m6C))->m28) + temp_v1_2, obj);
         }
     } else {
         (((Rec_func_802B1468_arg0 *) obj)->m362A) = func_802AED98(obj);
-        D_80348B50.m4A = (u8) D_80348B50.m4C;
-        D_80348B50.m4B = (u8) D_80348B50.m4D;
-        D_80348B50.m4 = (s32) D_80348B50.m54;
-        D_80348B50.m48 = (u8) D_80348B50.m49;
-        if (D_80348B50.m58 < 1400.0f) {
+        menuCursorFlags.m4A = (u8) menuCursorFlags.m4C;
+        menuCursorFlags.m4B = (u8) menuCursorFlags.m4D;
+        menuCursorFlags.m4 = (s32) menuCursorFlags.m54;
+        menuCursorFlags.m48 = (u8) menuCursorFlags.m49;
+        if (menuCursorFlags.m58 < 1400.0f) {
             D_8032AA04 = 0;
         } else {
             D_8032AA04 = 1;
         }
-        if (func_8030A2A8() != 0x10) {
-            if ((func_8030A2A8() == 2) && (D_80348B50.m4 >= 0x19F0A1)) {
+        if (getFurthestStageIndex() != 0x10) {
+            if ((getFurthestStageIndex() == 2) && (menuCursorFlags.m4 >= 0x19F0A1)) {
                 sGameMode = 0x18;
-            } else if ((func_8030A2A8() == 4) && (D_8032AA04 == 0)) {
+            } else if ((getFurthestStageIndex() == 4) && (D_8032AA04 == 0)) {
                 sGameMode = 0x17;
-            } else if ((func_8030A2A8() == 5) && (D_80348B50.m52 & 0x80) && (D_80348B50.m52 & 0x100)) {
+            } else if ((getFurthestStageIndex() == 5) && (menuCursorFlags.m52 & 0x80) && (menuCursorFlags.m52 & 0x100)) {
                 sGameMode = 0x19;
             } else {
                 sGameMode = getStatusFlagCode();
@@ -134,7 +134,7 @@ typedef struct {
         (((Rec_func_802B1468_arg0 *) obj)->m3343) = 0;
         initGameState(obj);
         (((Rec_func_802B1468_arg0 *) obj)->m65FC) = func_802A8C48(obj);
-        func_8029025C(obj + 0x78, 1U);
+        setSubSlotState(obj + 0x78, 1U);
     }
 }
 

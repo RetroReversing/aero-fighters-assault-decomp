@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 setTextFontIndex();
-s32 update_rgba();
+s32 setTextRgba();
 s32 drawTextAt();
 s32 func_8023072C();
 f32 getActorDistSq();
@@ -45,10 +45,10 @@ extern u8 sGameMode[];
       }
       if (gameMode == 0xE)
       {
-        update_rgba(0, 0, 0, 0x96);
+        setTextRgba(0, 0, 0, 0x96);
         drawTextAt(textCenteredX(text, 0, 0x140) + 1, 0xD3, text);
       }
-      update_rgba(0, 0xFF, 0, 0x96);
+      setTextRgba(0, 0xFF, 0, 0x96);
       drawTextAt(textCenteredX(text, 0, 0x140), 0xD3, text);
     }
   }

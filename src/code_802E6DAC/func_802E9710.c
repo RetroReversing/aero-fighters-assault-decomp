@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8021BA1C(s32, s32); /* matched callee */
+void clearEntityFlags(s32, s32); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvDobjSetModel(s32);                         /* extern */
-M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
 
-void func_802E9710(void *arg0) {
-    f32 sp20[16];
+/* When the state at 0x80 is 3, shows the object's display object (at 0x4) and, if the byte at 0 is set, places it 50 units back along z from part 0's matrix. */ void func_802E9710(void *obj) {
+    f32 mtx[16];
 
-    if (M2C_FIELD(arg0, s16 *, 0x80) == 3) {
-        uvDobjSetModel(M2C_FIELD(arg0, s32 *, 4));
-        func_8021BA1C(M2C_FIELD(arg0, s32 *, 4), 1);
-        if (M2C_FIELD(arg0, u8 *, 0) != 0) {
-            math_mtx4Identity(sp20);
-            mtxTranslateBy(sp20, 0.0f, 0.0f, -50.0f);
-            getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 4), 0, sp20);
-            func_8021B240(M2C_FIELD(arg0, s32 *, 4), 2, 0, 0);
+    if (M2C_FIELD(obj, s16 *, 0x80) == 3) {
+        uvDobjSetModel(M2C_FIELD(obj, s32 *, 4));
+        clearEntityFlags(M2C_FIELD(obj, s32 *, 4), 1);
+        if (M2C_FIELD(obj, u8 *, 0) != 0) {
+            math_mtx4Identity(mtx);
+            mtxTranslateBy(mtx, 0.0f, 0.0f, -50.0f);
+            getEntityPartMatrix(M2C_FIELD(obj, s32 *, 4), 0, mtx);
+            setDobjProps(M2C_FIELD(obj, s32 *, 4), 2, 0, 0);
         }
     }
 }

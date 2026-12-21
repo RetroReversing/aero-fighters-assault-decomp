@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ s32 func_802AECD8();
 s32 func_802AEE00();
 extern s32 gVehicleManager;
 
-void func_80318EA4(void *arg0, s32 arg1) {
+/* Stores the level at +0x14 and picks the matching vehicle-manager slot for +0xD4: level 2 uses the 0x6F00 slot, other levels the 0x6FBC slot. */ void func_80318EA4(void *arg0, s32 arg1) {
 
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
     if (arg1 == 2) {

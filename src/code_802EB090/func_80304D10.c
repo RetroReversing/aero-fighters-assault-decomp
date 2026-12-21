@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,12 +16,14 @@ typedef s32 M2C_UNK32;
 
 s32 debugPrintf();
 extern char D_8032A94C[];
-extern char D_803485F0[];
+extern char spathPosmtxSlots[];
 
-void func_80304D10(s32 arg0) {
-    if ((arg0 < 0) || (arg0 >= 2)) {
-        debugPrintf(D_8032A94C, arg0);
+/* Marks spath position-matrix slot pathId (0 or 1) as active; logs an error for an invalid id. */
+void func_80304D10(s32 pathId) {
+    if ((pathId < 0) || (pathId >= 2)) {
+        debugPrintf(D_8032A94C, pathId);
         return;
     }
-    *(s32 *)(D_803485F0 + (arg0 * 0x354)) = 1;
+    *(s32 *)(spathPosmtxSlots + (pathId * 0x354)) = 1;
 }
+

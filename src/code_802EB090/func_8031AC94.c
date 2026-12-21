@@ -1,32 +1,32 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 extern f32 D_80347704;
-extern s16 gFxCount;
-extern s32 gFxRecords[];
+extern s16 fxRecordCount;
+extern s32 fxRecords[];
 
-void func_8031AC94(void *arg0, f32 unused_parameter, s32 arg1) {
-    s32 *p;
+/* Removes fx from the fxRecords list by shifting the later entries down, then resets its fields. */
+void func_8031AC94(void *fx, f32 unused_parameter, s32 count) {
+    s32 *slot;
     s32 found;
 
-    arg1 = gFxCount;
+    count = fxRecordCount;
     found = 0;
-    if (arg1 > 0) {
-        p = gFxRecords;
+    if (count > 0) {
+        slot = fxRecords;
         do {
-            if ((s32)arg0 == *p) {
-                gFxCount = arg1 - 1;
-                arg1 = gFxCount;
+            if ((s32)fx == *slot) {
+                fxRecordCount = count - 1;
+                count = fxRecordCount;
                 found = 1;
-                *p = p[1];
+                *slot = slot[1];
             } else if (found != 0) {
-                *p = p[1];
+                *slot = slot[1];
             }
-            p++;
-        } while ((u32)p < (u32)(gFxRecords + arg1));
+            slot++;
+        } while ((u32)slot < (u32)(fxRecords + count));
     }
-    *(f32 *)((s8 *)arg0 + 0x60) = D_80347704;
-    *(s16 *)((s8 *)arg0 + 0x68) = -2;
-    *(s8 *)((s8 *)arg0 + 0xAC) = 0;
-    *(f32 *)((s8 *)arg0 + 0xA8) = 0.0f;
+    *(f32 *)((s8 *)fx + 0x60) = D_80347704;
+    *(s16 *)((s8 *)fx + 0x68) = -2;
+    *(s8 *)((s8 *)fx + 0xAC) = 0;
+    *(f32 *)((s8 *)fx + 0xA8) = 0.0f;
 }
-

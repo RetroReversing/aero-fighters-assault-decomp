@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,7 +13,7 @@ void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void *getObjectSlot(s32, M2C_UNK);
 M2C_UNK buildEulerRotMtx(f32, f32, f32, void *);
 f32 angleDelta(f32, f32);
-f32 func_802CF768(void *, M2C_UNK *);
+f32 getPlanarAngleBetween(void *, M2C_UNK *);
 f32 getVertAngleBetween(void *, M2C_UNK *);
 extern s32 gSlotBase;
 extern f32 D_8034336C;
@@ -43,7 +43,7 @@ extern f32 D_80343370;
         sp48[0] = M2C_FIELD(turret, f32 *, 0x64);
         vtbl = M2C_FIELD(M2C_FIELD(turret, u8 **, 0xDC), void **, 0x1A0);
         M2C_FIELD(vtbl, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(turret, u8 **, 0xDC) + M2C_FIELD(vtbl, s16 *, 0x60), sp6C);
-        targetYaw = func_802CF768((turret + 0x2C), sp6C);
+        targetYaw = getPlanarAngleBetween((turret + 0x2C), sp6C);
         targetPitch = -getVertAngleBetween((turret + 0x2C), sp6C);
         yawDelta = angleDelta(M2C_FIELD(turret, f32 *, 0x20), targetYaw);
         sp48[3] = angleDelta(M2C_FIELD(turret, f32 *, 0x24), targetPitch);

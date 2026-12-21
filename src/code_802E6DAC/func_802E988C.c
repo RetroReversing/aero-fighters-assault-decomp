@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 extern f32 D_80344090;
 extern f32 D_80344094;
 extern f32 D_80344098;
@@ -34,7 +34,7 @@ extern f32 D_803440A0;
     }
     owner = *(void **)(effect + 0xB4);
     ((void (*)(void *, f32))(*(s32 *)((s8 *)owner + 0x1C)))((s8 *)effect + *(s16 *)((s8 *)owner + 0x18) + 4, 0.0f);
-    copy_matrix(effect + 8, (void *)transform);
+    mtxCopy(effect + 8, (void *)transform);
     *(u8 *)(effect + 0xB0) = 1;
 }
 

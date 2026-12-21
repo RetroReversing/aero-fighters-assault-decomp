@@ -1,20 +1,20 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_802C67D0(u32 arg0, s32 arg1, s32 arg2, s32 (*arg3)(u32))
+/* Calls blockFunc on each of count blocks of stride bytes, starting at start. */
+void func_802C67D0(u32 start, s32 count, s32 stride, s32 (*blockFunc)(u32))
 {
-  u32 temp_s1;
-  u32 var_s0;
-  var_s0 = arg0;
-  temp_s1 = arg0; temp_s1 += arg1 * arg2;
-  if (arg0 < temp_s1)
+  u32 end;
+  u32 block;
+  block = start;
+  end = start; end += count * stride;
+  if (start < end)
   {
     do
     {
-      arg3(var_s0);
-      var_s0 += arg2 ^ 0;
+      blockFunc(block);
+      block += stride ^ 0;
     }
-    while (var_s0 < temp_s1);
+    while (block < end);
   }
 }
-
 

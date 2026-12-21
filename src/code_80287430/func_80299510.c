@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void uvDobjFreeId(s32);
-void func_8028D608(void *);
+void resetObjState(void *);
 
 void func_80299510(void *arg0) {
     uvDobjFreeId(*(s32 *)((char *)arg0 + 0x2A8));
-    func_8028D608((char *)arg0 + 0x70);
+    resetObjState((char *)arg0 + 0x70);
 }
 

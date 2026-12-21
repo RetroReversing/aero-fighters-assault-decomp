@@ -1,26 +1,26 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
-void func_8031D79C(void *);
-void func_8031D8D0(void *);
-void func_8031D9FC(void *);
-void func_8031DB28(void *);
-void func_8031DC5C(void *);
-void func_8031DD80(void *);
-void func_8031DED8(void *);
-void func_8031E028(void *);
+void allocDefaultSubObject(void *);
+void allocDefaultSubObjectAlt(void *);
+void allocDefaultSubObjectAlt2(void *);
+void createSubObjectPreset3(void *);
+void initAuxSubObject(void *);
+void allocBlockPoolObj(void *);
+void allocBlockPoolObjB(void *);
+void allocBlockPoolObjC(void *);
 
-void *func_802B3500(void *arg0) {
+/* Uses the given pool block, or allocates a 0x1594-byte one, then initializes its sub-objects at fixed offsets. */ void *func_802B3500(void *block) {
     
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x1594)) != NULL)) {
-        func_8031DD80(arg0);
-        func_8031DED8((char *)arg0 + 0x5A0);
-        func_8031DB28((char *)arg0 + 0xB40);
-        func_8031E028((char *)arg0 + 0xC30);
-        func_8031D79C((char *)arg0 + 0x11D0);
-        func_8031D8D0((char *)arg0 + 0x12C0);
-        func_8031D9FC((char *)arg0 + 0x13B0);
-        func_8031DC5C((char *)arg0 + 0x14A0);
+    if ((block != NULL) || ((block = SystemHeap_Malloc(0x1594)) != NULL)) {
+        allocBlockPoolObj(block);
+        allocBlockPoolObjB((char *)block + 0x5A0);
+        createSubObjectPreset3((char *)block + 0xB40);
+        allocBlockPoolObjC((char *)block + 0xC30);
+        allocDefaultSubObject((char *)block + 0x11D0);
+        allocDefaultSubObjectAlt((char *)block + 0x12C0);
+        allocDefaultSubObjectAlt2((char *)block + 0x13B0);
+        initAuxSubObject((char *)block + 0x14A0);
     }
-    return arg0;
+    return block;
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 uvDobjAllocId(void); /* matched callee */
+s32 allocEntityId(void); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
@@ -36,7 +36,7 @@ typedef struct { s16 off; s16 pad; void (*fn)(); } VEnt;
     f32 mtx[16];
     void *mount;
 
-    M2C_FIELD(obj, s32 *, 4) = uvDobjAllocId();
+    M2C_FIELD(obj, s32 *, 4) = allocEntityId();
     uvDobjSetModel(M2C_FIELD(obj, s32 *, 4), 0x107);
     uvDobjSetFlags(M2C_FIELD(obj, s32 *, 4), 3);
     M2C_FIELD(obj, M2C_UNK **, 0xC) = (void *)(obj + 0x1A4);

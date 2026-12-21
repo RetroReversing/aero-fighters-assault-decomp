@@ -1,15 +1,21 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* draft from the matched look-alike func_8030D7A4 (100% similar), tried by autopilot */
-/* adapted from similar verified C in func_802D36F0 in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
 void *SystemHeap_Malloc(s32);
-s32 func_803085E8(void *);
-extern s32 D_80342220;
-void *func_802C9690(void *arg0)
+s32 allocInitSubObjectHdr(void *);
+extern s32 gObjBlockVtable;
+/* Returns obj, or a newly allocated 120-byte object header when obj is null; initialises it and sets gObjBlockVtable at +0x6C. */
+void *func_802C9690(void *obj)
 {
-    s32 *__base_D_80342D50;
- do {
-  if ((arg0 != 0) || (arg0 = SystemHeap_Malloc(120))) { arg0 = arg0; func_803085E8(arg0); arg0 = arg0; __base_D_80342D50 = &D_80342220;
- *((s32 **) (((char *) arg0) + 108)) = __base_D_80342D50; } return arg0; } while (0);
-}
+    s32 *vtable;
 
+    do {
+        if ((obj != 0) || (obj = SystemHeap_Malloc(120))) {
+            obj = obj;
+            allocInitSubObjectHdr(obj);
+            obj = obj;
+            vtable = &gObjBlockVtable;
+            *((s32 **)((char *)obj + 108)) = vtable;
+        }
+        return obj;
+    } while (0);
+}

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void setTextFontIndex(s32);
-void update_rgba(u8, u8, u8, u8);
+void setTextRgba(u8, u8, u8, u8);
 void drawTextAt(s32, s32, char *);
 s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void uvVtxSavePos(void);
@@ -33,10 +33,10 @@ extern u8 sGameMode;
     uvVtxEndPoly();
     modeIdx = sGameMode - 0x10;
     setTextFontIndex(0);
-    update_rgba(0, 0, 0, 0xFF);
+    setTextRgba(0, 0, 0, 0xFF);
     drawTextAt(textCenteredX(sCoordTitles[modeIdx], 0, 0x140), 0xCE, sCoordTitles[modeIdx]);
     setTextFontIndex(0);
-    update_rgba(0, 0xFF, 0, 0xFF);
+    setTextRgba(0, 0xFF, 0, 0xFF);
     drawTextAt(0xEB, 0xAA, sLatLabel);
     drawTextAt(0xEB, 0x8C, sLonLabel);
     setTextFontIndex(2);

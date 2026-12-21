@@ -1,17 +1,17 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_802B3320 in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in allocInitSubObject in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
 s32 SystemHeap_Malloc();
-s32 func_8031CC18();
-s32 func_8031CEA0();
+s32 createSubObject();
+s32 allocSubObjectWithPool();
 
-s32 func_803202F0(s32 arg0) {
-    s32 temp_v0;
+/* Uses obj if given, otherwise allocates a 784-byte host object; initializes it and its embedded sub-object at +0xF0, then returns it. */ s32 func_803202F0(s32 obj) {
+    s32 newObj;
 
-    if ((arg0) || (temp_v0 = SystemHeap_Malloc(784), arg0 = temp_v0, (temp_v0 != 0))) {
-        func_8031CC18(arg0);
-        func_8031CEA0(arg0 + 0xF0, arg0);
+    if ((obj) || (newObj = SystemHeap_Malloc(784), obj = newObj, (newObj != 0))) {
+        createSubObject(obj);
+        allocSubObjectWithPool(obj + 0xF0, obj);
     }
-    return arg0;
+    return obj;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8032316C in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
 /* identical to func_802995A0 (matched), with its names changed by decompdecomp */

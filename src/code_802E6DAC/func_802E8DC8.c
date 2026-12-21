@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,15 +17,16 @@ typedef s32 M2C_UNK32;
 s32 uvDobjFreeId();
 s32 setObjSoundState();
 
-void func_802E8DC8(void *arg0) {
-    s32 temp_a0;
+/* If the object's type field (+0x80) is 3 and it holds a dobj id other than 0xFFFF, frees that dobj and clears the id; then sets the object's sound state to 0. */
+void func_802E8DC8(void *obj) {
+    s32 dobjId;
 
-    if (M2C_FIELD(arg0, s16 *, 0x80) == 3) {
-        temp_a0 = M2C_FIELD(arg0, s32 *, 4);
-        if (temp_a0 != 0xFFFF) {
-            uvDobjFreeId(temp_a0);
-            M2C_FIELD(arg0, s32 *, 4) = 0xFFFF;
+    if (M2C_FIELD(obj, s16 *, 0x80) == 3) {
+        dobjId = M2C_FIELD(obj, s32 *, 4);
+        if (dobjId != 0xFFFF) {
+            uvDobjFreeId(dobjId);
+            M2C_FIELD(obj, s32 *, 4) = 0xFFFF;
         }
     }
-    setObjSoundState(arg0, 0);
+    setObjSoundState(obj, 0);
 }

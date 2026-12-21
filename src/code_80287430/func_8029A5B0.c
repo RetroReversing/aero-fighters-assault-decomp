@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_802AED10(void *); /* matched callee */
-f32 func_802AED5C(void *); /* matched callee */
+f32 getSlotBaseFloat(void *); /* matched callee */
+f32 getVehicleFrameTime(void *); /* matched callee */
 s32 func_802D2544(void *); /* matched callee */
 void setObjRadius(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_80200B20(s32, M2C_UNK, f32);           /* extern */
-M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK applyAnimLine(s32, M2C_UNK, f32);           /* extern */
+M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK func_8028B1F8(void *, s32, s32, s32, f32);  /* extern */
 M2C_UNK setVehicleSoundActive(void *, M2C_UNK);             /* extern */
@@ -34,9 +34,9 @@ void *spawnWeaponIfClear(s32, M2C_UNK *);                /* extern */
 f32 fastSin(f32);                             /* extern */
 s32 startSoundEmitter(s32, void *, M2C_UNK, s32, s32);  /* extern */
 M2C_UNK setMixerChannelGain(s32, void *, f32);        /* extern */
-s32 func_80305E10(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
+s32 sumVarArgs(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, f32, M2C_UNK, s32); /* extern */
-M2C_UNK func_80320520(void *, f32);             /* extern */
+M2C_UNK setTimingFromRate(void *, f32);             /* extern */
 extern void *gSlotBase;
 extern s32 gVehicleManager;
 extern f32 D_80340510;
@@ -191,7 +191,7 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
         M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x64)((((Rec_func_8029A5B0_temp_v1 *) temp_v1)->m60) + arg0_in, spA0);
         syncVehicleEmitters(arg0_in, spA0, sp60);
         if ((func_802D2544((((Rec_func_8029A5B0_arg0 *) arg0_in)->mC)) == 4) && ((((Rec_func_8029A5B0_arg0 *) arg0_in)->m151E) == 0)) {
-            temp = func_80305E10(0x1F4, 0xFA, 0);
+            temp = sumVarArgs(0x1F4, 0xFA, 0);
             temp_a1 = arg0_in + 0x1510;
             if (startSoundEmitter(gVehicleManager + 0x8F4, temp_a1, 0x20, temp, 0x38) != 0) {
                 setMixerChannelGain(gVehicleManager + 0x8F4, temp_a1, 0.89f);
@@ -203,13 +203,13 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
         } else {
             func_80317114(arg0_in, 0xFF, 1.0f, 0xFF, 0xFF);
         }
-        temp_fv0 = func_802AED10(gSlotBase);
+        temp_fv0 = getSlotBaseFloat(gSlotBase);
         if (((((Rec_func_8029A5B0_arg0 *) arg0_in)->m4C) <= 0.0f) && ((((Rec_func_8029A5B0_arg0 *) arg0_in)->m14CC) < temp_fv0) && ((((Rec_func_8029A5B0_arg0 *) arg0_in)->m151D) == 0)) {
             initVehicleEffectSlots((((Rec_func_8029A5B0_arg0 *) arg0_in)->m14C8));
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m151D) = 1U;
         }
     } else if (temp_v0 == 0x29) {
-        temp_fv0_2 = func_802AED5C(gSlotBase);
+        temp_fv0_2 = getVehicleFrameTime(gSlotBase);
         if (((((Rec_func_8029A5B0_arg0 *) arg0_in)->m4C)) == 2.0f) {
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m1524) = 0.0f;
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m4C) = (f32) D_80340510;
@@ -234,25 +234,25 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
     }
     if ((func_802D2544((((Rec_func_8029A5B0_arg0 *) arg0_in)->mC)) == 0) && ((((Rec_func_8029A5B0_arg0 *) arg0_in)->m14B8) == 0) && ((((Rec_func_8029A5B0_arg0 *) arg0_in)->m14B9) == 0)) {
         (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14B8) = 1U;
-        (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14B4) = func_802AED10(gSlotBase);
+        (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14B4) = getSlotBaseFloat(gSlotBase);
         if (((((Rec_func_8029A5B0_arg0 *) arg0_in)->m18)) == 0x28) {
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 9, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xA, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xB, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xC, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xD, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xE, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xF, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0x10, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 9, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xA, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xB, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xC, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xD, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xE, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xF, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0x10, 0);
         } else if (((((Rec_func_8029A5B0_arg0 *) arg0_in)->m18)) == 0x29) {
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 9, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xA, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xB, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xC, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xD, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xE, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xF, 0);
-            func_8021B240((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0x10, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 9, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xA, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xB, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xC, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xD, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xE, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0xF, 0);
+            setDobjProps((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 2, 0x10, 0);
         }
     }
     if (func_802D2544((((Rec_func_8029A5B0_arg0 *) arg0_in)->mC)) == 4) {
@@ -275,7 +275,7 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
             temp_v0_3 = spawnWeaponIfClear(gVehicleManager, spA0);
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m2F8) = temp_v0_3;
             setObjRadius(temp_v0_3, 100.0f, 150.0f, 150.0f);
-            func_80320520((((Rec_func_8029A5B0_arg0 *) arg0_in)->m2F8), 0.3f);
+            setTimingFromRate((((Rec_func_8029A5B0_arg0 *) arg0_in)->m2F8), 0.3f);
         }
         if (((((Rec_func_8029A5B0_arg0 *) arg0_in)->m2FC) == NULL) && (spA0[14] > 0.0f) && (sp4C < 0.0f)) {
             temp_v0_5 = (((Rec_func_8029A5B0_arg0 *) arg0_in)->mC);
@@ -294,11 +294,11 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
             temp_v0_3 = spawnWeaponIfClear(gVehicleManager, spA0);
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m2FC) = temp_v0_3;
             setObjRadius(temp_v0_3, 100.0f, 200.0f, 50.0f);
-            func_80320520((((Rec_func_8029A5B0_arg0 *) arg0_in)->m2FC), 0.5f);
+            setTimingFromRate((((Rec_func_8029A5B0_arg0 *) arg0_in)->m2FC), 0.5f);
         }
     }
     if (((((Rec_func_8029A5B0_arg0 *) arg0_in)->m14B8) != 0) && ((((Rec_func_8029A5B0_arg0 *) arg0_in)->m14B9) == 0)) {
-        temp_fv1_3 = (func_802AED10(gSlotBase) - (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14B4)) / 6.0f;
+        temp_fv1_3 = (getSlotBaseFloat(gSlotBase) - (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14B4)) / 6.0f;
         (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14BC) = temp_fv1_3;
         if (temp_fv1_3 >= 1.0f) {
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14BC) = 1.0f;
@@ -307,9 +307,9 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
         }
         temp_v0 = (((Rec_func_8029A5B0_arg0 *) arg0_in)->m18);
         if (temp_v0 == 0x28) {
-            func_80200B20((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 0x43, (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14BC));
+            applyAnimLine((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 0x43, (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14BC));
         } else if (temp_v0 == 0x29) {
-            func_80200B20((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 0x45, (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14BC));
+            applyAnimLine((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1518), 0x45, (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14BC));
         }
     }
     if ((((Rec_func_8029A5B0_arg0 *) arg0_in)->m14B9) & (((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1520) != 0) == 0)) {

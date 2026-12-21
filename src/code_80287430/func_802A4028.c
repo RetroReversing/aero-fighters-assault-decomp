@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* identical to func_802A3F0C (matched), with its names changed by decompdecomp */
+/* identical to allocPoolObject (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,30 +17,30 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void *func_8022BE54();
+void *allocAligned8();
 void fault_assert();
 void *SystemHeap_Malloc();
-void func_803085E8();
+void allocInitSubObjectHdr();
 void func_8028D20C();
 extern u8 D_803251D0[];
 extern u8 D_803251D8[];
 extern u8 D_80344FC0[];
-extern s32 D_803481C0;
+extern s32 gPoolBytesUsed;
 
-void func_802A4028(void **arg0) {
+/* Same as allocPoolObject for a different object class: allocates a 0x2A8-byte object into *slot, sets its vtable and sub-object, and adds the size to gPoolBytesUsed. */ void func_802A4028(void **slot) {
     void *obj;
 
-    *arg0 = NULL;
-    *arg0 = func_8022BE54(0x2A8);
-    if (*arg0 == NULL) {
+    *slot = NULL;
+    *slot = allocAligned8(0x2A8);
+    if (*slot == NULL) {
         fault_assert(D_803251D0, D_803251D8, 0x2E);
     }
-    obj = *arg0;
+    obj = *slot;
     if (obj != NULL && (obj != NULL || (obj = SystemHeap_Malloc(0x2A8)) != NULL)) {
-        func_803085E8(obj);
+        allocInitSubObjectHdr(obj);
         *(void **)((char *)obj + 0x6C) = D_80344FC0;
         func_8028D20C((char *)obj + 0x70);
     }
-    D_803481C0 += 0x2A8;
+    gPoolBytesUsed += 0x2A8;
 }
 

@@ -1,25 +1,25 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 uvDobjFreeId(s32);
-s32 func_8029025C(s32, s32);
-s32 func_8029166C(s32, s32);
+s32 setSubSlotState(s32, s32);
+s32 setSpathObjActive(s32, s32);
 void *getObjectSlot(s32, s32);
 extern s32 gSlotBase;
-extern s32 D_80348B50;
+extern s32 menuCursorFlags;
 
-void func_80293FB8(void *arg0) {
-    s32 sp1C;
-    s8 *temp_v0;
-    s32 *temp_v1;
+/* Tears down the global slot state: runs the slot teardown calls, clears menu cursor flags, then frees the dobj ids of obj. */ void func_80293FB8(void *obj) {
+    s32 slots;
+    s8 *slot;
+    s32 *slotVtbl;
 
-    sp1C = gSlotBase;
-    func_8029025C(sp1C + 0x78, 3);
-    func_8029166C(sp1C + 0x20, 0);
-    temp_v0 = getObjectSlot(sp1C, 1);
-    temp_v1 = *(s32 **)(temp_v0 + 0x1A0);
-    ((void (*)(s32, s32))(*(s32 *)((s8 *)temp_v1 + 0xBC)))(*(s16 *)((s8 *)temp_v1 + 0xB8) + (s32)temp_v0, 0xFFFF);
-    *(s16 *)((s8 *)&D_80348B50 + 0x52) = 0;
-    *(s8 *)((s8 *)&D_80348B50 + 0x65) = 1;
-    uvDobjFreeId(*(s32 *)((s8 *)arg0 + 0xC8));
-    uvDobjFreeId(*(s32 *)((s8 *)arg0 + 0x78));
+    slots = gSlotBase;
+    setSubSlotState(slots + 0x78, 3);
+    setSpathObjActive(slots + 0x20, 0);
+    slot = getObjectSlot(slots, 1);
+    slotVtbl = *(s32 **)(slot + 0x1A0);
+    ((void (*)(s32, s32))(*(s32 *)((s8 *)slotVtbl + 0xBC)))(*(s16 *)((s8 *)slotVtbl + 0xB8) + (s32)slot, 0xFFFF);
+    *(s16 *)((s8 *)&menuCursorFlags + 0x52) = 0;
+    *(s8 *)((s8 *)&menuCursorFlags + 0x65) = 1;
+    uvDobjFreeId(*(s32 *)((s8 *)obj + 0xC8));
+    uvDobjFreeId(*(s32 *)((s8 *)obj + 0x78));
 }

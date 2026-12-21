@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-extern void *gChanState;
+extern void *chanState;
 extern u8 *gDisplayListPtr;
 extern s32 gDisplayStateFlags;
 /* Emits a 2-word texture-scale display command for channel chanId. A nonzero scale is written
@@ -40,7 +40,7 @@ void func_802234A4(unsigned long chanId, s32 scale)
     {
         s32 *cmd;
         cmd = (s32 *)gDisplayListPtr;
-        cmd[0] = ((dl = *(s32 **)(*(s32 *)(((char *)(*(s32 *)((s8 *)gChanState + 0x2C) + chan * 4))) + 4))[0] & 0xFF00FFFF) | ((scale & 0xFF) << 16);
+        cmd[0] = ((dl = *(s32 **)(*(s32 *)(((char *)(*(s32 *)((s8 *)chanState + 0x2C) + chan * 4))) + 4))[0] & 0xFF00FFFF) | ((scale & 0xFF) << 16);
         cmd[1] = dl[1];
         gDisplayListPtr += 8;
         return;
@@ -48,7 +48,7 @@ void func_802234A4(unsigned long chanId, s32 scale)
     if (toggle != 0)
     {
         s32 *cmd;
-        srcEntry = *(s32 **)(*(s32 *)(*(s32 *)((s8 *)gChanState + 0x2C) + chan * 4) + 4);
+        srcEntry = *(s32 **)(*(s32 *)(*(s32 *)((s8 *)chanState + 0x2C) + chan * 4) + 4);
         dl = srcEntry;
         cmd = (s32 *)gDisplayListPtr;
         cmd[0] = srcEntry[0] & 0xFF00FFFF;

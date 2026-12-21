@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 copyStreamData();
 u64 readStreamValue();
 s32 freeScratchBuf();
 s32 allocScratchBuf();
 s32 func_80234DF0();
-extern u16 gActiveBufferIdx;
+extern u16 gActiveDrawBuf;
 extern char *gPerBufferWorkPtrs[];
-extern char gStreamCursorTable[];
+extern char iffFileSlots[];
 typedef struct {
   s32 base;
   u32 pad_4;
@@ -25,7 +25,7 @@ typedef struct {
   s32 workBuf;
   s32 scratchTmp;
 
-  cursor = (Rec393C *) (gStreamCursorTable + streamIdx * 0x10);
+  cursor = (Rec393C *) (iffFileSlots + streamIdx * 0x10);
   if (cursor->off >= cursor->limit) {
     return 0;
   }
@@ -40,7 +40,7 @@ typedef struct {
     if (!(flags & 2)) {
       s32 sp38 = uncompSize;
       scratchBuf = allocScratchBuf(uncompSize);
-      workBuf = (s32) gPerBufferWorkPtrs[gActiveBufferIdx];
+      workBuf = (s32) gPerBufferWorkPtrs[gActiveDrawBuf];
       copyStreamData(workBuf, *outData, *outSize);
       func_80234DF0(workBuf + 8, scratchBuf);
       freeScratchBuf(scratchBuf);

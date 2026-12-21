@@ -1,32 +1,32 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 f32 fastSin(f32);
-extern f32 D_80343480;
-extern f32 D_80343484;
-extern f32 D_803481E0;
-extern f32 D_80348208;
-void func_802D71AC(void)
+extern f32 sWaveBaseAngle;
+extern f32 sWaveStepAngle;
+extern f32 sWaveTableA;
+extern f32 sWaveTableB;
+/* Fills two 9-entry tables with fastSin values: sWaveTableA gets sin(baseAngle + i*stepAngle), sWaveTableB gets sin(i*stepAngle). */ void func_802D71AC(void)
 {
-  f32 *var_s1;
-  f32 *var_s2;
+  f32 *outA;
+  f32 *outB;
   f32 temp_fs0;
-  f32 temp_fs1;
-  f32 temp_fs2;
-  register s32 var_s0;
+  f32 stepAngle;
+  f32 baseAngle;
+  register s32 i;
   do
   {
-    temp_fs2 = D_80343480;
- do { var_s1 = &D_803481E0; if (1) { var_s2 = &D_80348208; } temp_fs1 = D_80343484; var_s0 = 0; } while (0);
+    baseAngle = sWaveBaseAngle;
+ do { outA = &sWaveTableA; if (1) { outB = &sWaveTableB; } stepAngle = sWaveStepAngle; i = 0; } while (0);
     __repair_rows:
     {
       ;
-      *var_s1 = fastSin(((temp_fs1 * 1.0f) * ((f32) var_s0)) + temp_fs2);
-      *var_s2 = fastSin(temp_fs1 * ((f32) var_s0)); var_s0 += 1; var_s1 += 1; var_s2 += 1;
+      *outA = fastSin(((stepAngle * 1.0f) * ((f32) i)) + baseAngle);
+      *outB = fastSin(stepAngle * ((f32) i)); i += 1; outA += 1; outB += 1;
     }
 
   }
   while (0);
-  if (var_s0 != 9)
+  if (i != 9)
   {
     goto __repair_rows;
   }

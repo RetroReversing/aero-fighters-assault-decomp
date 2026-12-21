@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-void objGetPosition(void *, s32, s32, s32);
+void vehicleGetPosition(void *, s32, s32, s32);
 void math_mtx4Identity(float *);
 s32 debugPrintf();
 s32 mtxRotateAxis(f32 *, f32, s32);
@@ -27,7 +27,7 @@ extern s32 sRestartXyzAfterFmt;
     f32 objZ;
 
     mtxGetPosAndAngles(mtx, &restartX, &restartY, &restartZ, &angleZ, &angleY, &angleX);
-    objGetPosition((void *)(obj + 0x70), (s32)&objX, (s32)&objY, (s32)&objZ);
+    vehicleGetPosition((void *)(obj + 0x70), (s32)&objX, (s32)&objY, (s32)&objZ);
     debugPrintf(&sRestartXyzBeforeFmt, (f64)restartX, (f64)restartY, (f64)restartZ,
                   (f64)(57.29578f * angleZ), (f64)(57.29578f * angleY), (f64)(57.29578f * angleX));
     restartZ = 1100.0f;

@@ -1,31 +1,32 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void uvDobjFreeId(s32);
-void func_80291524(void *);
+void stopObjEmitters(void *);
 
-void func_8028EDBC(u8 *arg0) {
-    s32 temp;
-    s32 temp_a0;
+/* Frees the object's three dobj ids (if set), stops two sub-object effects, then stops its emitters. */
+void func_8028EDBC(u8 *obj) {
+    s32 dobjId;
+    s32 dobjIdB;
 
-    temp = *(s32 *)(arg0 + 0x63C);
-    if (temp != 0xFFFF) {
-        uvDobjFreeId(temp);
+    dobjId = *(s32 *)(obj + 0x63C);
+    if (dobjId != 0xFFFF) {
+        uvDobjFreeId(dobjId);
     }
-    temp_a0 = *(s32 *)(arg0 + 0x414);
-    if (temp_a0 != 0xFFFF) {
-        uvDobjFreeId(temp_a0);
+    dobjIdB = *(s32 *)(obj + 0x414);
+    if (dobjIdB != 0xFFFF) {
+        uvDobjFreeId(dobjIdB);
     }
-    temp_a0 = *(s32 *)(arg0 + 0x638);
-    if (temp_a0 != 0xFFFF) {
-        uvDobjFreeId(temp_a0);
+    dobjIdB = *(s32 *)(obj + 0x638);
+    if (dobjIdB != 0xFFFF) {
+        uvDobjFreeId(dobjIdB);
     }
     {
-        void **v = *(void ***)(arg0 + 0x508);
-        ((void (*)(void *, f32))(*(s32 *)((u8 *)v + 0x54)))((u8 *)arg0 + *(s16 *)((u8 *)v + 0x50) + 0x458, 0.0f);
+        void **v = *(void ***)(obj + 0x508);
+        ((void (*)(void *, f32))(*(s32 *)((u8 *)v + 0x54)))((u8 *)obj + *(s16 *)((u8 *)v + 0x50) + 0x458, 0.0f);
     }
     {
-        void **v = *(void ***)(arg0 + 0x5F8);
-        ((void (*)(void *, f32))(*(s32 *)((u8 *)v + 0x54)))((u8 *)arg0 + *(s16 *)((u8 *)v + 0x50) + 0x548, 0.0f);
+        void **v = *(void ***)(obj + 0x5F8);
+        ((void (*)(void *, f32))(*(s32 *)((u8 *)v + 0x54)))((u8 *)obj + *(s16 *)((u8 *)v + 0x50) + 0x548, 0.0f);
     }
-    func_80291524(arg0);
+    stopObjEmitters(obj);
 }

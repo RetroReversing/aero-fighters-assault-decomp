@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,22 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK copy_matrix(s32, M2C_UNK);                /* extern */
+M2C_UNK mtxCopy(s32, M2C_UNK);                /* extern */
 M2C_UNK updateMarkerBurst(void *, s32);                 /* extern */
-M2C_UNK func_802C3468(void *, s32);                 /* extern */
-M2C_UNK func_802C34D8(void *, s32);                 /* extern */
+M2C_UNK fireObjectBurst(void *, s32);                 /* extern */
+M2C_UNK updateMissileBurst(void *, s32);                 /* extern */
 
-void func_802C5364(u8 *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3, f32 arg4) {
-    copy_matrix(arg0 + 8, arg3);
-    M2C_FIELD(arg0, f32 *, 0xE0) = arg4;
-    if (M2C_FIELD(arg0, s32 *, 0xE4) > 0) {
-        updateMarkerBurst(arg0, arg1);
+/* Copies mtx into the object, stores its level, and runs each burst updater (marker, unnamed, missile) whose count is above zero. */ void func_802C5364(u8 *obj, s32 frames, M2C_UNK unused2, M2C_UNK mtx, f32 level) {
+    mtxCopy(obj + 8, mtx);
+    M2C_FIELD(obj, f32 *, 0xE0) = level;
+    if (M2C_FIELD(obj, s32 *, 0xE4) > 0) {
+        updateMarkerBurst(obj, frames);
     }
-    if (M2C_FIELD(arg0, s32 *, 0xE8) > 0) {
-        func_802C3468(arg0, arg1);
+    if (M2C_FIELD(obj, s32 *, 0xE8) > 0) {
+        fireObjectBurst(obj, frames);
     }
-    if (M2C_FIELD(arg0, s32 *, 0xEC) > 0) {
-        func_802C34D8(arg0, arg1);
+    if (M2C_FIELD(obj, s32 *, 0xEC) > 0) {
+        updateMissileBurst(obj, frames);
     }
 }
 

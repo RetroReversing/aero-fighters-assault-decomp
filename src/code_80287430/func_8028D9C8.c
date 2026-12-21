@@ -2,11 +2,11 @@
 #line 1 "func.c"
 s32 func_8028CB5C();
 s32 func_8028CDB4(void *, f32);
-s32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2)
+/* Runs one frame of an enemy's state logic: the state handler, button-driven state changes, then advances its timer (+0xC) by dt. Returns 1. */ s32 func_8028D9C8(void *enemy, f32 param, f32 dt)
 {
-  func_8028CDB4(arg0, arg1);
-  func_8028CB5C(arg0);
-  *((f32 *) (((char *) arg0) - (-0xC))) = (f32) (((0, arg2)) + (*((f32 *) (((char *) arg0) + 0xC))));
+  func_8028CDB4(enemy, param);
+  func_8028CB5C(enemy);
+  *((f32 *) (((char *) enemy) - (-0xC))) = (f32) (((0, dt)) + (*((f32 *) (((char *) enemy) + 0xC))));
   return 1;
 }
 

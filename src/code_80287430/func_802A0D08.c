@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 func_802921A4(void *);
 s32 spawnPresetVehicleParts(void *);
 s32 func_802A05EC(void *);
 s32 spawnExtraVehicleParts(void *);
-s32 func_802AA418(s32, s32, void *);
+s32 setSlotPoolEntry(s32, s32, void *);
 void *getAuxSlot(s32, s32);
 s32 setSubObjectLink(void *);
 s32 setFireBaseChanceMode1(void);
@@ -19,7 +19,7 @@ s32 setObjectPosition(void *, s32, s32, s32);
     *(s32 *)(vehicle + 0x14) = vehicleId;
     *(s32 *)(vehicle + 0x24) = 0xF;
     func_802921A4(vehicle + 0x70);
-    func_802AA418(*(s32 *)(vehicle + 0x14), 0, vehicle + 0x70);
+    setSlotPoolEntry(*(s32 *)(vehicle + 0x14), 0, vehicle + 0x70);
     spawnPresetVehicleParts(vehicle);
     spawnExtraVehicleParts(vehicle);
     func_802A05EC(vehicle);

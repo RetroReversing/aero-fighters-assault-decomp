@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8031E258(void *arg0) {
-    M2C_FIELD(arg0, u16 *, 0) = 0x20;
-    M2C_FIELD(arg0, s16 *, 0x9C) = 0x18D; M2C_FIELD(arg0, s16 *, 0xA6) = 0xC; M2C_FIELD(arg0, u16 *, 0xA4) = 1;
-    M2C_FIELD(arg0, u16 *, 0x98) = 0x20;
-    M2C_FIELD(arg0, u16 *, 0x9A) = 0x20;
-    M2C_FIELD(arg0, s8 *, 0x74) = 1;
-    M2C_FIELD(arg0, f32 *, 0x44) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x48) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x4C) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0xA0) = 15.0f;
-    M2C_FIELD(arg0, f32 *, 0x6C) = 4000.0f;
+/* Sets the default flags, scales and range values on a subsystem sub-object block. */ void func_8031E258(void *subObj) {
+    M2C_FIELD(subObj, u16 *, 0) = 0x20;
+    M2C_FIELD(subObj, s16 *, 0x9C) = 0x18D; M2C_FIELD(subObj, s16 *, 0xA6) = 0xC; M2C_FIELD(subObj, u16 *, 0xA4) = 1;
+    M2C_FIELD(subObj, u16 *, 0x98) = 0x20;
+    M2C_FIELD(subObj, u16 *, 0x9A) = 0x20;
+    M2C_FIELD(subObj, s8 *, 0x74) = 1;
+    M2C_FIELD(subObj, f32 *, 0x44) = 1.0f;
+    M2C_FIELD(subObj, f32 *, 0x48) = 1.0f;
+    M2C_FIELD(subObj, f32 *, 0x4C) = 1.0f;
+    M2C_FIELD(subObj, f32 *, 0xA0) = 15.0f;
+    M2C_FIELD(subObj, f32 *, 0x6C) = 4000.0f;
 }
 
 

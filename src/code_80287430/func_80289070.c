@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
-s32 func_80320BB8(void *);
-extern s32 D_8033EA80;
-void *func_80289070(void *arg0)
+s32 initSubObjBlock(void *);
+extern s32 gPoolSlotVtable;
+/* Initializes a pool slot, allocating a 0xE0-byte object when none is given; sets the vtable at +0x7C and marks the id at +4 as unassigned (0xFFFF). */ void *func_80289070(void *obj)
 {
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xE0)) != NULL)) {
-        func_80320BB8(arg0);
-        *((s32 **)(((char *)arg0) + 0x7C)) = &D_8033EA80;
-        *((s32 *)(((char *)arg0) + 4)) = 0xFFFF;
+    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0xE0)) != NULL)) {
+        initSubObjBlock(obj);
+        *((s32 **)(((char *)obj) + 0x7C)) = &gPoolSlotVtable;
+        *((s32 *)(((char *)obj) + 4)) = 0xFFFF;
     }
-    return arg0;
+    return obj;
 }

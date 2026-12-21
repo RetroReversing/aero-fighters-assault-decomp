@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 s32 getVehicleState();                                /* extern */
 
+/* Reads the vehicle state and dispatches on states 1-11 through a jump table; every case is empty in this build. */
 void func_802E7DB4(void) {
-    s32 temp_v0;
+    s32 state;
 
-    temp_v0 = getVehicleState();
-    switch (temp_v0) {
+    state = getVehicleState();
+    switch (state) {
     case 1:
     case 2:
     case 3:

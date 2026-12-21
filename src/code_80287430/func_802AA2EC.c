@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,16 +22,16 @@ M2C_UNK initBeamShot(void *, s32, s32, u8, s32, s32); /* extern */
 void *acquirePoolSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326074;
 
-void *func_802AA2EC(s32 arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, s32 arg5) {
-    u8 *temp_v0;
-    void *temp_v0_2;
+/* Takes a free beam shot from the owner's "Beams" pool (max 5), initializes it, and notifies its vtable; returns the shot or NULL if the pool is full. */ void *func_802AA2EC(s32 owner, s32 tag, s32 speedBits, u8 kind, s32 modelKind, s32 extra) {
+    u8 *shot;
+    void *vtbl;
 
-    temp_v0 = acquirePoolSlot(arg0 + 0x6E28, arg0 + 0x6E3C, 5, arg0 + 0x6E3D, &D_80326074);
-    if (temp_v0 != NULL) {
-        do { initBeamShot(temp_v0, arg1, arg2, arg3, arg4, arg5); } while (0);
-        temp_v0_2 = M2C_FIELD(temp_v0, M2C_UNK **, 0x7C);
-        M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(temp_v0_2, s16 *, 0x28) + temp_v0, 1);
+    shot = acquirePoolSlot(owner + 0x6E28, owner + 0x6E3C, 5, owner + 0x6E3D, &D_80326074);
+    if (shot != NULL) {
+        do { initBeamShot(shot, tag, speedBits, kind, modelKind, extra); } while (0);
+        vtbl = M2C_FIELD(shot, M2C_UNK **, 0x7C);
+        M2C_FIELD(vtbl, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(vtbl, s16 *, 0x28) + shot, 1);
     }
-    return temp_v0;
+    return shot;
 }
 

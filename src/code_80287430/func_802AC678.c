@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 extern char sDebugStageFmtValue[];
 extern char sDebugStageFmtNone[];
 extern u8 sGameMode;
 s32 setTextFontIndex();
-s32 update_rgba();
+s32 setTextRgba();
 s32 drawTextAt();
 s32 flushSpriteDrawRequests();
 s32 geomVtxRecAppend();
@@ -14,7 +14,7 @@ s32 uvVtxEndPoly();
 s32 func_8022149C();
 s32 uploadModelMtx();
 s32 func_80221F44(f32, f32, f32, f32);
-s32 func_80222AE0();
+s32 gfxAddWindow();
 s32 gfxPopMatrix();
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
@@ -46,7 +46,7 @@ s32 emitQuadPoly();
     if (((*((s32 *) (((char *) state) + 0x32A4))) == 3) && ((*((u8 *) (((char *) state) + 0x35E0))) == 0))
     {
       setTextFontIndex(7);
-      update_rgba(0, 0xFF, 0, 0x96);
+      setTextRgba(0, 0xFF, 0, 0x96);
       if ((*((u8 *) (((char *) state) + 0x4E38))) == 0)
       {
         if ((*((s32 *) (((char *) state) + 0x4C00))) & 4)
@@ -86,7 +86,7 @@ s32 emitQuadPoly();
         barY = bannerY - 8;
         emitQuadPoly(0, barY, 0x89, bannerY, 0, 0, 0, 0xFF);
         emitQuadPoly(0xB7, barY, 0x140, bannerY, 0, 0, 0, 0xFF);
-        func_80222AE0(0, 0x140, 0, 0xF0);
+        gfxAddWindow(0, 0x140, 0, 0xF0);
         func_80221F44(0, 0, 0, 255.0f);
         drawFillRect(0, 0, 0x10, 0xF0);
         drawFillRect(0x12F, 0, 0x140, 0xF0);
@@ -103,7 +103,7 @@ s32 emitQuadPoly();
     uvGfxStatePop();
     return;
   }
-  func_80222AE0(0, 0x140, 0, 0xF0);
+  gfxAddWindow(0, 0x140, 0, 0xF0);
   func_80221F44(0, 0, 0, 255.0f);
   drawFillRect(0, 0, 0x10, 0xF0);
   drawFillRect(0, 0, 0x140, 0xF);

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -24,11 +24,11 @@ s32 func_8028E184(s32);
 s32 func_8028FAFC(s32);
 void func_8028FC18(s32, f32, f32);
 s32 func_80291664(s32);
-void func_80291744(s32);
+void advanceSpathFollower(s32);
 s32 func_80291818(s32);
-void *func_802AED18(s32);
-void func_802F8B60(void *);
-void func_802F8C3C(void *, s32);
+void *getActiveVehicle(s32);
+void checkScriptTimeout(void *);
+void buildTimelineMtx(void *, s32);
 s32 func_802F8CD0(void *, void *);
 /* Advances a script timeline by the current time: runs the pending actions for each passed entry and stops the track when its entries run out or the game leaves play mode. */ void func_802F926C(void *track, s32 flags)
 {
@@ -49,9 +49,9 @@ s32 func_802F8CD0(void *, void *);
   elapsed = now - rec->field_0;
   if ((func_80291664(sub) != 0) || (func_80291818(sub) != 0))
   {
-    func_80291744(sub);
+    advanceSpathFollower(sub);
   }
-  if (func_802AED18(base) != NULL)
+  if (getActiveVehicle(base) != NULL)
   {
     sub = base + 0x78;
     if (func_8028FAFC(sub) == 1)
@@ -60,13 +60,13 @@ s32 func_802F8CD0(void *, void *);
     }
     else
     {
-      actor = func_802AED18(base);
+      actor = getActiveVehicle(base);
       (*((void (**)(void *, f32, f32)) (((s8 *) (*((s32 **) (actor + 0x6C)))) + 0x94)))(((s8 *) actor) + (*((s16 *) (((s8 *) (*((s32 **) (actor + 0x6C)))) + 0x90))), now, elapsed);
     }
   }
   if (rec->field_2D != 0)
   {
-    func_802F8B60(track);
+    checkScriptTimeout(track);
   }
   while (rec->field_54[rec->field_8].f0 <= elapsed)
   {
@@ -81,7 +81,7 @@ s32 func_802F8CD0(void *, void *);
   }
   if ((rec->field_34 != 0) && (func_8028E184(base + 0x78) != 0))
   {
-    func_802F8C3C(track, flags);
+    buildTimelineMtx(track, flags);
   }
   if (((func_80223F70(0, 0xD000) != 0) && (sGameMode == 0x10)) && (sGameMode != 0xF))
   {

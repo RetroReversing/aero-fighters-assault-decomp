@@ -1,13 +1,13 @@
 #include "decompdecomp_sync_2679ea609d698dac7045.h"
 #line 1 "func.c"
-s32 func_8023E640(u32 arg0, u32* arg1) {
+/* Waits for the PI controller to go idle, then reads one 32-bit word from cartridge address devAddr into out. */ s32 func_8023E640(u32 devAddr, u32* out) {
     char pad[4];
-    register u32 s;
-    s = (*(volatile u32*)0xA4600010) ;
-    if (s & 3) {
-        do { s = (*(volatile u32*)0xA4600010) ; } while (s & 3);
+    register u32 status;
+    status = (*(volatile u32*)0xA4600010) ;
+    if (status & 3) {
+        do { status = (*(volatile u32*)0xA4600010) ; } while (status & 3);
     }
-    *arg1 = *(u32*)((osRomBase | arg0) | 0xA0000000);
+    *out = *(u32*)((osRomBase | devAddr) | 0xA0000000);
     return 0;
 }
 

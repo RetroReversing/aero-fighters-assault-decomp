@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern void *SystemHeap_Malloc(s32);
-extern s32 SystemHeap_RunBlockFunc8(void *, s32, s32, void *);
+extern s32 systemHeapForEachBlock(void *, s32, s32, void *);
 extern s32 func_8031F520(void *);
 extern f32 D_80347908;
 extern f32 D_8034790C;
@@ -19,7 +19,7 @@ void *func_8031F81C(u8 *gauge) {
     s32 s16d;
     if ((gauge != NULL) || ((gauge = (u8 *)SystemHeap_Malloc(0x1DC)) != NULL)) {
         func_8031F520(gauge);
-        SystemHeap_RunBlockFunc8(gauge + 0xEC, 0x14, 0xC, (void *)&func_8028A440);
+        systemHeapForEachBlock(gauge + 0xEC, 0x14, 0xC, (void *)&func_8028A440);
         *(s16 *)(gauge + 0) = 0x1D;
         *(void **)(gauge + 0xDC) = gauge + 0xEC;
         *(s16 *)(gauge + 0xB4) = 0x14;

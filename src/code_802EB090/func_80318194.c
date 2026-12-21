@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,15 +19,15 @@ s32 func_802D2574();
 extern char D_8032B92C[];
 extern char D_8032B940[];
 
-void func_80318194(void *arg0) {
-    s32 var_a1;
+/* Passes the object's linked target (at +0xC) to the link update routine; if the link is null it logs the error and faults deliberately. */ void func_80318194(void *obj) {
+    s32 linkedObj;
 
-    var_a1 = M2C_FIELD(arg0, s32 *, 0xC);
-    if (var_a1 == 0) {
-        debugPrintf(D_8032B92C, D_8032B940, arg0);
+    linkedObj = M2C_FIELD(obj, s32 *, 0xC);
+    if (linkedObj == 0) {
+        debugPrintf(D_8032B92C, D_8032B940, obj);
         *(s32 *)NULL = 0x29A;
-        var_a1 = M2C_FIELD(arg0, s32 *, 0xC);
+        linkedObj = M2C_FIELD(obj, s32 *, 0xC);
     }
-    func_802D2574(var_a1);
+    func_802D2574(linkedObj);
 }
 

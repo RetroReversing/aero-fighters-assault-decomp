@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 f32 angleDelta(f32, f32);
-f32 func_80317E40();
+f32 getTargetBearing();
 f32 randomFloat();
 f32 objDistanceToTarget();
 extern f32 gFireBaseChanceMode2;
@@ -76,7 +76,7 @@ void func_802E2F58(SwayObj *obj, s32 unused1, s32 unused2)
   obj->swayRange = (f32) (((obj->swayAmp) * D_80343DC4) + D_80343DC8);
   obj->swayTicks = 0;
   distToTarget = objDistanceToTarget(obj, obj->target);
-  obj->headingOffset = angleDelta(obj->heading, func_80317E40(obj, obj->target));
+  obj->headingOffset = angleDelta(obj->heading, getTargetBearing(obj, obj->target));
   if ((obj->swayActive) != 0)
   {
     swayError = (obj->headingOffset) - (obj->swayGoal);

@@ -1,37 +1,37 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 allocStreamCursor();
+s32 allocIffFileSlot();
 s32 freeStreamCursor();
 s32 readStreamChunk();
-s32 func_8022573C();
+s32 parseModelCommChunk();
 extern s16 gResStreamPtrTable;
-s32 func_80227CAC(s32 arg0)
+/* Opens the stream for resource resIndex, reads its chunks, and returns the model parsed from its COMM chunk (or 0 if none). */ s32 func_80227CAC(s32 resIndex)
 {
-  s32 var_s1;
-  s32 temp_v0;
-  s32 sp3C;
-  s32 sp38;
-  s32 var_v0;
-  var_s1 = 0;
-  temp_v0 = allocStreamCursor(*((s32 *) ((*((s32 *) (&gResStreamPtrTable))) + (arg0 * 4))));
-  var_v0 = readStreamChunk(temp_v0, &sp3C, &sp38, 1);
-  if (var_v0 != 0)
+  s32 model;
+  s32 stream;
+  s32 chunkSize;
+  s32 chunkData;
+  s32 magic;
+  model = 0;
+  stream = allocIffFileSlot(*((s32 *) ((*((s32 *) (&gResStreamPtrTable))) + (resIndex * 4))));
+  magic = readStreamChunk(stream, &chunkSize, &chunkData, 1);
+  if (magic != 0)
   {
     do
     {
-      if (var_v0 == 0x434F4D4D)
+      if (magic == 0x434F4D4D)
       {
-        var_s1 = func_8022573C(sp38);
+        model = parseModelCommChunk(chunkData);
       }
       if (1)
       {
       }
-      var_v0 = readStreamChunk(temp_v0, &sp3C, &sp38, 1);
+      magic = readStreamChunk(stream, &chunkSize, &chunkData, 1);
     }
-    while (var_v0 != 0);
+    while (magic != 0);
   }
-  freeStreamCursor(temp_v0);
-  return var_s1;
+  freeStreamCursor(stream);
+  return model;
 }
 
 

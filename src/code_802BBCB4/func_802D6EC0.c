@@ -1,17 +1,16 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_802B3320 in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
 s32 SystemHeap_Malloc();
-s32 func_8031D650();
-s32 func_8031D51C();
+s32 initBlockPoolObj();
+s32 createSubObjectPreset2();
 
-s32 func_802D6EC0(s32 arg0) {
-    s32 temp_v0;
+/* Uses the given 852-byte pool block, or allocates one if none is given; inits the block and its sub-object at +600. */
+s32 func_802D6EC0(s32 block) {
+    s32 allocated;
 
-    if ((arg0) || (temp_v0 = SystemHeap_Malloc(852), arg0 = temp_v0, (temp_v0 != 0))) {
-        func_8031D650(arg0);
-        func_8031D51C(arg0 + 600, arg0);
+    if ((block) || (allocated = SystemHeap_Malloc(852), block = allocated, (allocated != 0))) {
+        initBlockPoolObj(block);
+        createSubObjectPreset2(block + 600, block);
     }
-    return arg0;
+    return block;
 }
-

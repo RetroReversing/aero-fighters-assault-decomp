@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_802CF60C(f32 arg0, s16 arg1) {
-    if ((arg0 == 0.0f) || (arg1 == 0)) {
+/* Raises a float to a signed integer power by recursion; a negative exponent gives the reciprocal, and a zero base or exponent returns 1. */ f32 func_802CF60C(f32 base, s16 exp) {
+    if ((base == 0.0f) || (exp == 0)) {
         return 1.0f;
     }
-    if (arg1 < 0) {
-        return func_802CF60C(arg0, (s16) (arg1 + 1)) / arg0;
+    if (exp < 0) {
+        return func_802CF60C(base, (s16) (exp + 1)) / base;
     }
-    return func_802CF60C(arg0, (s16) (arg1 - 1)) * arg0;
+    return func_802CF60C(base, (s16) (exp - 1)) * base;
 }
 

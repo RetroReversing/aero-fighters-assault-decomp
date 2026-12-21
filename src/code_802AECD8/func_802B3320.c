@@ -1,16 +1,16 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 SystemHeap_Malloc();
-s32 func_8031C530();
-s32 func_8031CB04();
+s32 allocSubObjectBlock();
+s32 initDerivedSubObject();
 
-s32 func_802B3320(s32 arg0) {
-    s32 temp_v0;
+/* Uses obj if given, otherwise allocates a 0x1E4-byte sub-object; sets up its sub-object block and initializes the derived sub-object at +0xF0. */ s32 func_802B3320(s32 obj) {
+    s32 newObj;
 
-    if ((arg0) || (temp_v0 = SystemHeap_Malloc(0x1E4), arg0 = temp_v0, (temp_v0 != 0))) {
-        func_8031C530(arg0);
-        func_8031CB04(arg0 + 0xF0, arg0);
+    if ((obj) || (newObj = SystemHeap_Malloc(0x1E4), obj = newObj, (newObj != 0))) {
+        allocSubObjectBlock(obj);
+        initDerivedSubObject(obj + 0xF0, obj);
     }
-    return arg0;
+    return obj;
 }
 

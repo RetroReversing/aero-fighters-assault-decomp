@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 startSoundEmitter(s32, void *, u8, s32, s32);
 void updateEmitterMtx(s32, void *, f32 *);
-void func_803026EC(s32, void *, u8);
+void setVehicleSlotFlag(s32, void *, u8);
 void animQueueBegin(s32);
 void queueAnimClip(s32, s32, f32, f32);
 void animQueueEnd(s32);
-s32 func_80305E10(s32, s32, s32);
+s32 sumVarArgs(s32, s32, s32);
 void math_mtx4Identity(f32 *);
 extern u8 gSpeedWarnLatch;
 extern s32 gVehicleManager;
@@ -32,9 +32,9 @@ void func_80291BF0(void *vehicle, f32 speed, s32 unused)
   if ((*((u8 *) (((char *) vehicle) + 0xAD0))) != 0xFF)
   {
     math_mtx4Identity(mtx);
-    if (startSoundEmitter(gVehicleManager + 0x8F4, ((u8 *) vehicle) + 0xAD4, *((u8 *) (((char *) vehicle) + 0xAD0)), func_80305E10(0x1F4, 0x1388, 0), 8))
+    if (startSoundEmitter(gVehicleManager + 0x8F4, ((u8 *) vehicle) + 0xAD4, *((u8 *) (((char *) vehicle) + 0xAD0)), sumVarArgs(0x1F4, 0x1388, 0), 8))
     {
-      func_803026EC(gVehicleManager + 0x8F4, ((u8 *) vehicle) + 0xAD4, 0);
+      setVehicleSlotFlag(gVehicleManager + 0x8F4, ((u8 *) vehicle) + 0xAD4, 0);
     }
     updateEmitterMtx(gVehicleManager + 0x8F4, ((u8 *) vehicle) + 0xAD4, mtx);
   }

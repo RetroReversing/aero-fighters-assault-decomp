@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 startSoundEmitter();
 s32 updateEmitterMtx();
 s32 setEmitterPitch(s32, void *, f32);
-s32 func_80305E10();
+s32 sumVarArgs();
 u8 func_80320640();
 f32 func_80320670();
-s32 func_803206A8();
+s32 getSoundRange();
 s32 func_803206F4();
-s32 func_8032072C();
+s32 getSemitoneRatio();
 extern u8 sGameMode;
 extern s32 sGameState;
 extern f32 D_8034796C;
@@ -33,9 +33,9 @@ extern f32 D_80347978;
     {
       shadowAlpha = func_80320640(actor, 3);
       shadowScale = func_80320670(actor, 3);
-      func_8032072C(actor, func_803206F4(actor, 3));
+      getSemitoneRatio(actor, func_803206F4(actor, 3));
     }
-      func_803206A8(actor, 3);
+      getSoundRange(actor, 3);
       break;
 
     case 1:
@@ -43,22 +43,22 @@ extern f32 D_80347978;
     case 3:
       shadowAlpha = func_80320640(actor, 4);
       shadowScale = func_80320670(actor, 4);
-      func_803206A8(actor, 4);
-      func_8032072C(actor, func_803206F4(actor, 4));
+      getSoundRange(actor, 4);
+      getSemitoneRatio(actor, func_803206F4(actor, 4));
       break;
 
     case 4:
       shadowAlpha = func_80320640(actor, 5);
       shadowScale = func_80320670(actor, 5);
-      func_803206A8(actor, 5);
-      func_8032072C(actor, func_803206F4(actor, 5));
+      getSoundRange(actor, 5);
+      getSemitoneRatio(actor, func_803206F4(actor, 5));
       break;
 
     case 2:
       shadowAlpha = func_80320640(actor, 6);
       shadowScale = func_80320670(actor, 6);
-      func_803206A8(actor, 6);
-      func_8032072C(actor, func_803206F4(actor, 6));
+      getSoundRange(actor, 6);
+      getSemitoneRatio(actor, func_803206F4(actor, 6));
       break;
 
     default:
@@ -84,11 +84,11 @@ extern f32 D_80347978;
       shadowAlpha = func_80320640(actor, 2);
       shadowScale = func_80320670(actor, 2);
     }
-      func_803206A8(actor, 2);
-      func_8032072C(actor, func_803206F4(actor, 2));
+      getSoundRange(actor, 2);
+      getSemitoneRatio(actor, func_803206F4(actor, 2));
       break;
 
- } if (shadowAlpha != 0xFF) { shadowId = func_80305E10(0x3E8, 0, shadowAlpha); shadowPos = actor + 0x74; if (startSoundEmitter(sGameState + 0x8F4, actor + 0x74, shadowAlpha, shadowId, 0x38) != 0) {
+ } if (shadowAlpha != 0xFF) { shadowId = sumVarArgs(0x3E8, 0, shadowAlpha); shadowPos = actor + 0x74; if (startSoundEmitter(sGameState + 0x8F4, actor + 0x74, shadowAlpha, shadowId, 0x38) != 0) {
       updateEmitterMtx(sGameState + 0x8F4, shadowPos, actor + 0xC);
       setEmitterPitch(sGameState + 0x8F4, shadowPos, shadowScale);
     }

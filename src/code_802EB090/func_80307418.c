@@ -1,32 +1,32 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 func_802C490C(void *);
+s32 initSubObjectSlot(void *);
 void *SystemHeap_Malloc(s32);
-s32 func_802D4780(void *);
-s32 func_803172C4(void *);
-extern s32 D_80346150;
+s32 initActorSubObject(void *);
+s32 initObjectBase(void *);
+extern s32 compositeObjectVtable;
 
-void *func_80307418(void *arg0) {
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xE10)) != NULL)) {
-        func_803172C4(arg0);
-        *(s32 *)((u8 *)arg0 + 0x1A0) = (s32)&D_80346150;
-        func_802D4780((u8 *)arg0 + 0x1A4);
-        func_802C490C((u8 *)arg0 + 0x494);
-        func_802C490C((u8 *)arg0 + 0x628);
-        func_802C490C((u8 *)arg0 + 0x7BC);
-        func_802C490C((u8 *)arg0 + 0x950);
-        func_802C490C((u8 *)arg0 + 0xAE4);
-        func_802C490C((u8 *)arg0 + 0xC78);
-        *(s8 *)((u8 *)arg0 + 0x470) = 0;
-        *(s8 *)((u8 *)arg0 + 0xE0C) = 0;
-        *(s8 *)((u8 *)arg0 + 0x47C) = 0;
-        *(f32 *)((u8 *)arg0 + 0x368) = 0.0f;
-        *(f32 *)((u8 *)arg0 + 0x370) = 0.0f;
-        *(f32 *)((u8 *)arg0 + 0x474) = 0.0f;
-        *(f32 *)((u8 *)arg0 + 0x490) = 0.0f;
-        *(f32 *)((u8 *)arg0 + 0x378) = 0.0f;
-        *(f32 *)((u8 *)arg0 + 0x374) = 7.0f;
-        *(f32 *)((u8 *)arg0 + 0x37C) = 35.0f;
+/* Allocates (if obj is NULL) and initializes a composite object: base, actor sub-object, six sub-object slots, then zeroes its state fields and sets default values. */ void *func_80307418(void *obj) {
+    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0xE10)) != NULL)) {
+        initObjectBase(obj);
+        *(s32 *)((u8 *)obj + 0x1A0) = (s32)&compositeObjectVtable;
+        initActorSubObject((u8 *)obj + 0x1A4);
+        initSubObjectSlot((u8 *)obj + 0x494);
+        initSubObjectSlot((u8 *)obj + 0x628);
+        initSubObjectSlot((u8 *)obj + 0x7BC);
+        initSubObjectSlot((u8 *)obj + 0x950);
+        initSubObjectSlot((u8 *)obj + 0xAE4);
+        initSubObjectSlot((u8 *)obj + 0xC78);
+        *(s8 *)((u8 *)obj + 0x470) = 0;
+        *(s8 *)((u8 *)obj + 0xE0C) = 0;
+        *(s8 *)((u8 *)obj + 0x47C) = 0;
+        *(f32 *)((u8 *)obj + 0x368) = 0.0f;
+        *(f32 *)((u8 *)obj + 0x370) = 0.0f;
+        *(f32 *)((u8 *)obj + 0x474) = 0.0f;
+        *(f32 *)((u8 *)obj + 0x490) = 0.0f;
+        *(f32 *)((u8 *)obj + 0x378) = 0.0f;
+        *(f32 *)((u8 *)obj + 0x374) = 7.0f;
+        *(f32 *)((u8 *)obj + 0x37C) = 35.0f;
     }
-    return arg0;
+    return obj;
 }

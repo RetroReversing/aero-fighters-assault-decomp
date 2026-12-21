@@ -1,24 +1,24 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_80311B04 in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
-/* identical to func_8028BA48 (matched), with its names changed by decompdecomp */
-s32 func_803135FC();
+/* adapted from similar verified C in destroyPartObj in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
+/* identical to destroyObjCore (matched), with its names changed by decompdecomp */
+s32 freeSlotDobjIds();
 s32 SystemHeap_Free();
-s32 func_80311B04();
-s32 func_80308654();
+s32 destroyPartObj();
+s32 destroyBaseObj();
 extern char D_80346FD0[];
 
-void func_80312F74(void *arg0, s32 arg1)
+/* Core vehicle teardown: resets its vtable, frees its dobj ids and sub-block, and frees the vehicle itself when flags bit 0 is set. */ void func_80312F74(void *vehicle, s32 flags)
 {
-  if (arg0 != NULL)
+  if (vehicle != NULL)
   {
-    *((s32 **) (((char *) arg0) + 108)) = D_80346FD0;
-    func_803135FC(arg0);
-    func_80311B04(((char *) arg0) + 112, 2);
-    func_80308654(arg0, 0);
-    if (arg1 & 1)
+    *((s32 **) (((char *) vehicle) + 108)) = D_80346FD0;
+    freeSlotDobjIds(vehicle);
+    destroyPartObj(((char *) vehicle) + 112, 2);
+    destroyBaseObj(vehicle, 0);
+    if (flags & 1)
     {
-      SystemHeap_Free(arg0);
+      SystemHeap_Free(vehicle);
     }
   }
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -7,8 +7,8 @@ typedef s32 M2C_UNK;
 #endif
 
 M2C_UNK setTextFontIndex(M2C_UNK);
-M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-s32 func_8021E83C(M2C_UNK *);
+M2C_UNK setTextRgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+s32 getCurFontTextWidth(M2C_UNK *);
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);
 M2C_UNK flushSpriteDrawRequests();
 M2C_UNK func_8022149C(M2C_UNK *);
@@ -42,8 +42,8 @@ extern M2C_UNK sStrToBeContinued;
     setTextFontIndex(0);
     drawPlayfieldOverlay(0, 0, 0, (s32) M2C_FIELD(screen, f32 *, 0x74));
     __base_D_80326EF0 = &D_80326EF0;
-    textX = (s32) (0x140 - func_8021E83C(__base_D_80326EF0)) >> 1;
-    update_rgba(0, 0x80, 0, 0xFF);
+    textX = (s32) (0x140 - getCurFontTextWidth(__base_D_80326EF0)) >> 1;
+    setTextRgba(0, 0x80, 0, 0xFF);
     drawTextAt(textX, 0x74, &sStrToBeContinued);
     flushSpriteDrawRequests();
     uvGfxStatePop();

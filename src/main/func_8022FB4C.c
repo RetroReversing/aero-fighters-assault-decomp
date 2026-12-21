@@ -1,28 +1,28 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 debugPrintf();
-extern void *gChanState;
+extern void *chanState;
 extern char sSobjContourNotInDatasetFmt[];
 extern char sSobjBadIdNotInContourFmt[];
-s32 func_8022FB4C(u32 arg0)
+/* Converts a packed sobj id (contour in the high 12 bits, index in the low 12) to its sobj address; logs and returns 0 if the contour or index is missing. */ s32 func_8022FB4C(u32 id)
 {
-  u32 t6;
-  void *v0;
-  u32 a1;
-  s32 v1;
-  t6 = (arg0 & 0xFFF000) >> 12;
-  v0 = *(void **)((*(s32 *)((s8 *)gChanState + 0x24)) + t6 * 4);
-  if (v0 == NULL)
+  u32 contour;
+  void *contourData;
+  u32 index;
+  s32 sobj;
+  contour = (id & 0xFFF000) >> 12;
+  contourData = *(void **)((*(s32 *)((s8 *)chanState + 0x24)) + contour * 4);
+  if (contourData == NULL)
   {
-    debugPrintf(sSobjContourNotInDatasetFmt, t6);
+    debugPrintf(sSobjContourNotInDatasetFmt, contour);
     return 0;
   }
-  a1 = arg0 & 0xFFF;
-  v1 = (a1 << 5) + *(s32 *)((s8 *)v0 + 0x10);
-  if (v1 == 0)
+  index = id & 0xFFF;
+  sobj = (index << 5) + *(s32 *)((s8 *)contourData + 0x10);
+  if (sobj == 0)
   {
-    debugPrintf(sSobjBadIdNotInContourFmt, a1, t6);
+    debugPrintf(sSobjBadIdNotInContourFmt, index, contour);
     return 0;
   }
-  return v1;
+  return sobj;
 }

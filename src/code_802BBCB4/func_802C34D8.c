@@ -1,20 +1,20 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 func_802C3084(void *, f32, f32);
-s32 func_802C48A0();
+s32 acquireMissileTarget();
 
-void func_802C34D8(u8 *arg0, f32 arg1) {
-    s32 var_v0;
+/* Fires the next missile burst when its interval has elapsed. A state of 5 first re-acquires a target; each shot consumes one of the remaining bursts. */ void func_802C34D8(u8 *actor, f32 now) {
+    s32 burstsLeft;
 
-    var_v0 = *(s32 *)(arg0 + 0xEC);
-    if (var_v0 == 5) {
-        func_802C48A0();
-        var_v0 = *(s32 *)(arg0 + 0xEC);
+    burstsLeft = *(s32 *)(actor + 0xEC);
+    if (burstsLeft == 5) {
+        acquireMissileTarget();
+        burstsLeft = *(s32 *)(actor + 0xEC);
     }
-    if ((var_v0 > 0) && ((*(f32 *)(arg0 + 0x168) + *(f32 *)(arg0 + 0xF0)) <= arg1)) {
-        func_802C3084(arg0, arg1, 0.0f);
-        *(s32 *)(arg0 + 0xEC) = *(s32 *)(arg0 + 0xEC) - 1;
-        *(f32 *)(arg0 + 0xF0) = arg1;
+    if ((burstsLeft > 0) && ((*(f32 *)(actor + 0x168) + *(f32 *)(actor + 0xF0)) <= now)) {
+        func_802C3084(actor, now, 0.0f);
+        *(s32 *)(actor + 0xEC) = *(s32 *)(actor + 0xEC) - 1;
+        *(f32 *)(actor + 0xF0) = now;
     }
 }
 

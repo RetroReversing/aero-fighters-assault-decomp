@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -13,10 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
-s32 uvDobjAllocId();                                /* extern */
+s32 allocEntityId();                                /* extern */
 M2C_UNK scaleMatrix(void *, f32, f32, f32);       /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
@@ -27,22 +25,34 @@ extern s32 gSlotBase;
 extern f32 D_80346590;
 extern f32 D_80346594;
 
-typedef struct { unsigned char pad_0[68]; float field_44; float field_48; float field_4C; unsigned char pad_50[12]; float field_5C; signed char field_60; unsigned char pad_61[3]; int field_64; } __repair_record_arg0;
-void func_80308F78(void *arg0, f32 arg1, f32 arg2) {
+/* Per-part display object: slot base, local matrix, position and scale, and the uvDobj id it owns. */
+typedef struct PartObj {
+    s32 slotBase;
+    f32 mtx[16];
+    f32 posX;
+    f32 posY;
+    f32 scale;
+    unsigned char pad50[12];
+    f32 timer;
+    s8 active;
+    unsigned char pad61[3];
+    s32 objId;
+} PartObj;
 
-    M2C_FIELD(((void *)((unsigned char *) arg0 + 4)), s32 *, -4) = (s32) gSlotBase;
-    math_mtx4Identity(((void *)((unsigned char *) arg0 + 4)));
-    ((__repair_record_arg0*)arg0)->field_64 = uvDobjAllocId();
-    if (((__repair_record_arg0*)arg0)->field_64 == 0xFFFF) {
+/* Initialises a part object: identity matrix, allocates its uvDobj with model 0xA0, and sets position and scale 0.075. */
+void func_80308F78(PartObj *part, f32 x, f32 y) {
+    part->slotBase = (s32)gSlotBase;
+    math_mtx4Identity(part->mtx);
+    part->objId = allocEntityId();
+    if (part->objId == 0xFFFF) {
         debugPrintf((&D_8032AA34), &D_8032AA48, &D_8032AA68, 0x43);
     }
-    uvDobjSetModel(((__repair_record_arg0*)arg0)->field_64, 0xA0);
-    uvDobjSetFlags(((__repair_record_arg0*)arg0)->field_64, 2);
-    ((__repair_record_arg0*)arg0)->field_44 = arg1;
-    ((__repair_record_arg0*)arg0)->field_48 = arg2;
-    ((__repair_record_arg0*)arg0)->field_4C = (f32) D_80346594;
-    ((__repair_record_arg0*)arg0)->field_60 = 1;
-    ((__repair_record_arg0*)arg0)->field_5C = 0.0f;
-    scaleMatrix(((void *)((unsigned char *) arg0 + 4)), 0.075f, 0.075f, 0.075f);
+    uvDobjSetModel(part->objId, 0xA0);
+    uvDobjSetFlags(part->objId, 2);
+    part->posX = x;
+    part->posY = y;
+    part->scale = (f32)D_80346594;
+    part->active = 1;
+    part->timer = 0.0f;
+    scaleMatrix(part->mtx, 0.075f, 0.075f, 0.075f);
 }
-

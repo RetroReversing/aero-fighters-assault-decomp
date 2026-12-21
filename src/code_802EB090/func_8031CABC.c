@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -13,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-
-void func_8031CABC(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0) = 7;
-    M2C_FIELD(arg0, s16 *, 0x9C) = 0x1E9; M2C_FIELD(arg0, s16 *, 0xA6) = 1;
-    M2C_FIELD(arg0, s16 *, 0x98) = 0x40;
-    M2C_FIELD(arg0, s16 *, 0x9A) = 0x40;
-    M2C_FIELD(arg0, s16 *, 0xA4) = 0;
-    M2C_FIELD(arg0, f32 *, 0x44) = 10.0f;
-    M2C_FIELD(arg0, f32 *, 0x48) = 10.0f;
-    M2C_FIELD(arg0, f32 *, 0x4C) = 10.0f;
-    M2C_FIELD(arg0, f32 *, 0xA0) = 0.0f;
+/* Sets a sub-object's default fields: kind 7, id 0x1E9 at +0x9C, 0x40 sizes at +0x98/+0x9A, and 10.0 for the floats at +0x44..+0x4C. */
+void func_8031CABC(void *obj) {
+    M2C_FIELD(obj, s16 *, 0) = 7;
+    M2C_FIELD(obj, s16 *, 0x9C) = 0x1E9; M2C_FIELD(obj, s16 *, 0xA6) = 1;
+    M2C_FIELD(obj, s16 *, 0x98) = 0x40;
+    M2C_FIELD(obj, s16 *, 0x9A) = 0x40;
+    M2C_FIELD(obj, s16 *, 0xA4) = 0;
+    M2C_FIELD(obj, f32 *, 0x44) = 10.0f;
+    M2C_FIELD(obj, f32 *, 0x48) = 10.0f;
+    M2C_FIELD(obj, f32 *, 0x4C) = 10.0f;
+    M2C_FIELD(obj, f32 *, 0xA0) = 0.0f;
 }
 

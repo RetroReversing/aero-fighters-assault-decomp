@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
-M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setTextRgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK flushSpriteDrawRequests();                            /* extern */
 M2C_UNK func_8022149C(M2C_UNK *);                   /* extern */
@@ -24,7 +24,7 @@ M2C_UNK uvGfxStatePush();                            /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK math_mtx4Ortho(M2C_UNK *, f32, f32, f32, f32); /* extern */
-M2C_UNK func_8023413C(s32);                         /* extern */
+M2C_UNK uvSprtDraw(s32);                         /* extern */
 s32 textCenteredX(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK emitQuadPoly(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
@@ -49,36 +49,36 @@ void func_802FC35C(u8 *menu) {
     func_8022149C(viewMtx);
     uvGfxStateSetFlags(0xC20000);
     emitQuadPoly(0x19, 0x70, 0x126, 0x81, 0, 0, 0, 0xFF);
-    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     setTextFontIndex(0);
     drawTextAt(0x52, 0x74, &sFighterSelectTitle);
     emitQuadPoly(0xB9, 0x98, 0x122, 0xC5, 0, 0, 0, 0xCC);
     do { temp = M2C_FIELD(menu, s16 *, 4); } while (0);
     p1Mode = temp;
     if (p1Mode == 1) {
-        func_8023413C(M2C_FIELD(menu, s32 *, 0xC));
+        uvSprtDraw(M2C_FIELD(menu, s32 *, 0xC));
         if (M2C_FIELD(menu, s32 *, 0xB4) != M2C_FIELD(menu, s16 *, 0xAA)) {
-            update_rgba(0, 0x80, 0, 0xFF);
+            setTextRgba(0, 0x80, 0, 0xFF);
             drawTextAt(textCenteredX(((struct __table_B8_M2C_UNK_p *)(menu))->a[M2C_FIELD(menu, s16 *, 0xAA)], 0xB9, 0x122), 0xB8, ((struct __table_B8_M2C_UNK_p *)(menu))->a[M2C_FIELD(menu, s16 *, 0xAA)]);
         }
-        update_rgba(0, 0xFF, 0, 0xFF);
+        setTextRgba(0, 0xFF, 0, 0xFF);
         drawTextAt(textCenteredX(((struct __table_B8_M2C_UNK_p *)(menu))->a[M2C_FIELD(menu, s16 *, 0xA8)], 0xB9, 0x122), 0xAA, ((struct __table_B8_M2C_UNK_p *)(menu))->a[M2C_FIELD(menu, s16 *, 0xA8)]);
         if (M2C_FIELD(menu, s16 *, 0xA6) != -1) {
-            update_rgba(0, 0x80, 0, 0xFF);
+            setTextRgba(0, 0x80, 0, 0xFF);
             drawTextAt(textCenteredX(((struct __table_B8_M2C_UNK_p *)(menu))->a[M2C_FIELD(menu, s16 *, 0xA6)], 0xB9, 0x122), 0x9C, ((struct __table_B8_M2C_UNK_p *)(menu))->a[M2C_FIELD(menu, s16 *, 0xA6)]);
         }
-        func_8023413C(M2C_FIELD(menu, s32 *, 0x10));
+        uvSprtDraw(M2C_FIELD(menu, s32 *, 0x10));
     } else if ((p1Mode == 2) || (p1Mode == 3)) {
         if (M2C_FIELD(menu, s16 *, 0x160) == 0) {
-            update_rgba(0, 0xFF, 0, 0xFF);
+            setTextRgba(0, 0xFF, 0, 0xFF);
         } else {
-            update_rgba(0, 0x80, 0, 0xFF);
+            setTextRgba(0, 0x80, 0, 0xFF);
         }
         drawTextAt(textCenteredX(&sDifficultyNovice, 0xB9, 0x122), 0xB8, &sDifficultyNovice);
         if (M2C_FIELD(menu, s16 *, 0x160) == 1) {
-            update_rgba(0, 0xFF, 0, 0xFF);
+            setTextRgba(0, 0xFF, 0, 0xFF);
         } else {
-            update_rgba(0, 0x80, 0, 0xFF);
+            setTextRgba(0, 0x80, 0, 0xFF);
         }
         drawTextAt(textCenteredX(&sDifficultyNormal, 0xB9, 0x122), 0x9C, &sDifficultyNormal);
     }
@@ -89,29 +89,29 @@ void func_802FC35C(u8 *menu) {
     }
     while (0);
     if (p2Mode == 1) {
-        func_8023413C(M2C_FIELD(menu, s32 *, 0x14));
+        uvSprtDraw(M2C_FIELD(menu, s32 *, 0x14));
         if (M2C_FIELD(menu, s32 *, 0xB4) != M2C_FIELD(menu, s16 *, 0xB0)) {
-            update_rgba(0, 0x80, 0, 0xFF);
+            setTextRgba(0, 0x80, 0, 0xFF);
             drawTextAt(textCenteredX(((struct __table_B8_M2C_UNK_p *)(menu))->a[M2C_FIELD(menu, s16 *, 0xB0)], 0xB9, 0x122), 0x48, ((struct __table_B8_M2C_UNK_p *)(menu))->a[M2C_FIELD(menu, s16 *, 0xB0)]);
         }
-        update_rgba(0, 0xFF, 0, 0xFF);
+        setTextRgba(0, 0xFF, 0, 0xFF);
         drawTextAt(textCenteredX(((struct __table_B8_M2C_UNK_p *)(menu))->a[M2C_FIELD(menu, s16 *, 0xAE)], 0xB9, 0x122), 0x3A, ((struct __table_B8_M2C_UNK_p *)(menu))->a[M2C_FIELD(menu, s16 *, 0xAE)]);
         if (M2C_FIELD(menu, s16 *, 0xAC) != -1) {
-            update_rgba(0, 0x80, 0, 0xFF);
+            setTextRgba(0, 0x80, 0, 0xFF);
             drawTextAt(textCenteredX(((struct __table_B8_M2C_UNK_p *)(menu))->a[M2C_FIELD(menu, s16 *, 0xAC)], 0xB9, 0x122), 0x2C, ((struct __table_B8_M2C_UNK_p *)(menu))->a[M2C_FIELD(menu, s16 *, 0xAC)]);
         }
-        func_8023413C(M2C_FIELD(menu, s32 *, 0x18));
+        uvSprtDraw(M2C_FIELD(menu, s32 *, 0x18));
     } else if ((p2Mode == 2) || (p2Mode == 3)) {
         if (M2C_FIELD(menu, s16 *, 0x162) == 0) {
-            update_rgba(0, 0xFF, 0, 0xFF);
+            setTextRgba(0, 0xFF, 0, 0xFF);
         } else {
-            update_rgba(0, 0x80, 0, 0xFF);
+            setTextRgba(0, 0x80, 0, 0xFF);
         }
         drawTextAt(textCenteredX(&sDifficultyNovice, 0xB9, 0x122), 0x48, &sDifficultyNovice);
         if (M2C_FIELD(menu, s16 *, 0x162) == 1) {
-            update_rgba(0, 0xFF, 0, 0xFF);
+            setTextRgba(0, 0xFF, 0, 0xFF);
         } else {
-            update_rgba(0, 0x80, 0, 0xFF);
+            setTextRgba(0, 0x80, 0, 0xFF);
         }
         drawTextAt(textCenteredX(&sDifficultyNormal, 0xB9, 0x122), 0x2C, &sDifficultyNormal);
     }

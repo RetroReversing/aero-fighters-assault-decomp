@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,15 +14,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK copy_matrix(M2C_UNK *, s32);              /* extern */
+M2C_UNK mtxCopy(M2C_UNK *, s32);              /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, s32, M2C_UNK);     /* extern */
 
-void func_802D9F60(u8 *arg0) {
-    char sp18[0x40];
+/* Builds an item's part matrix: copies its base matrix at +0x2C, applies the z and y rotations from its angle fields at +0x10 and +0x14, then fetches entity part 0 (entity id at +0x28) into it. */
+void func_802D9F60(u8 *item) {
+    char mtx[0x40];
 
-    copy_matrix(sp18, arg0 + 0x2C);
-    mtxRotateAxis(sp18, M2C_FIELD(arg0, s32 *, 0x10), 0x7A);
-    mtxRotateAxis(sp18, M2C_FIELD(arg0, s32 *, 0x14), 0x79);
-    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x28), 0, sp18);
+    mtxCopy(mtx, item + 0x2C);
+    mtxRotateAxis(mtx, M2C_FIELD(item, s32 *, 0x10), 0x7A);
+    mtxRotateAxis(mtx, M2C_FIELD(item, s32 *, 0x14), 0x79);
+    getEntityPartMatrix(M2C_FIELD(item, s32 *, 0x28), 0, mtx);
 }
-

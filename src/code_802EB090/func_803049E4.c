@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,25 +16,25 @@ typedef s32 M2C_UNK32;
 
 s32 debugPrintf();
 extern char D_8032A8B0[];
-extern char D_803482A0[];
+extern char spathSlots[];
 
-void func_803049E4(s32 arg0, void *arg1) {
-    u8 *temp_a2;
-    u8 *temp_v0;
+/* Appends a 6-float point to a spline path (max 30 points), or prints an error when the path is full. */ void func_803049E4(s32 pathIndex, void *point) {
+    u8 *path;
+    u8 *dstPoint;
 
-    temp_a2 = (arg0 * 0x354) + D_803482A0;
-    temp_v0 = temp_a2;
-    temp_v0 += ((*(u32 *)((s8 *)temp_a2 + 0x348))) * 0x1C;
-    if (((*(u32 *)((s8 *)temp_a2 + 0x348))) >= 0x1EU) {
+    path = (pathIndex * 0x354) + spathSlots;
+    dstPoint = path;
+    dstPoint += ((*(u32 *)((s8 *)path + 0x348))) * 0x1C;
+    if (((*(u32 *)((s8 *)path + 0x348))) >= 0x1EU) {
         debugPrintf(D_8032A8B0);
         return;
     }
-    (*(f32 *)((s8 *)temp_v0 + 0)) = (f32) (*(f32 *)((s8 *)arg1 + 0));
-    (*(f32 *)((s8 *)temp_v0 + 4)) = (f32) (*(f32 *)((s8 *)arg1 + 4));
-    (*(f32 *)((s8 *)temp_v0 + 8)) = (f32) (*(f32 *)((s8 *)arg1 + 8));
-    (*(f32 *)((s8 *)temp_v0 + 0xC)) = (f32) (*(f32 *)((s8 *)arg1 + 0xC));
-    (*(f32 *)((s8 *)temp_v0 + 0x10)) = (f32) (*(f32 *)((s8 *)arg1 + 0x10));
-    (*(f32 *)((s8 *)temp_v0 + 0x14)) = (f32) (*(f32 *)((s8 *)arg1 + 0x14));
-    (*(u32 *)((s8 *)temp_a2 + 0x348)) += 1;
+    (*(f32 *)((s8 *)dstPoint + 0)) = (f32) (*(f32 *)((s8 *)point + 0));
+    (*(f32 *)((s8 *)dstPoint + 4)) = (f32) (*(f32 *)((s8 *)point + 4));
+    (*(f32 *)((s8 *)dstPoint + 8)) = (f32) (*(f32 *)((s8 *)point + 8));
+    (*(f32 *)((s8 *)dstPoint + 0xC)) = (f32) (*(f32 *)((s8 *)point + 0xC));
+    (*(f32 *)((s8 *)dstPoint + 0x10)) = (f32) (*(f32 *)((s8 *)point + 0x10));
+    (*(f32 *)((s8 *)dstPoint + 0x14)) = (f32) (*(f32 *)((s8 *)point + 0x14));
+    (*(u32 *)((s8 *)path + 0x348)) += 1;
 }
 

@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void uvGfxStatePush(void);
 void uvGfxStatePop(void);
 void func_8028EEAC(void *, s32, s32, s32);
-void func_8028EEC0(void *, s32, s32, s32);
+void drawTextGlyph(void *, s32, s32, s32);
 
 typedef struct {
     s16 unk0;
@@ -32,7 +32,7 @@ typedef struct {
             for (ch = 0; ch <= obj->rows[row].unk34; ch++) {
                 if (obj->rows[row].unk36 != 0) {
                     if (obj->rows[row].unk4[ch] != '_') {
-                        func_8028EEC0(obj, penX, obj->rows[row].unk2, obj->rows[row].unk4[ch]);
+                        drawTextGlyph(obj, penX, obj->rows[row].unk2, obj->rows[row].unk4[ch]);
                     }
                     penX += 8;
                 } else {

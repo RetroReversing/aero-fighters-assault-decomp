@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 f32 getFrameTime(void);
 s32 updateControllerConfigMenu(void *);
@@ -8,7 +8,7 @@ s32 updateMainMenuInput(void *);
 s32 updateMainMenu(void *);
 s32 handleMenuAction(void *);
 s32 func_802CC8B8(void *);
-s32 func_802CCAD0(void *);
+s32 stepMenuState(void *);
 s32 updateVehicleSelectInput(void *);
 s32 menuHandleInput(void *);
 s32 updateModeSelectMenu(void *);
@@ -51,7 +51,7 @@ s32 updateModeSelectMenu(void *);
         break;
     case 8:
     case 9:
-        result = func_802CCAD0(menu);
+        result = stepMenuState(menu);
         break;
     }
     return result;

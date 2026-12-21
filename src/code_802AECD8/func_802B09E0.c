@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct {
     s16 unk0;
@@ -13,8 +13,8 @@ typedef struct {
 
 s32 func_802AEFE8(void);
 f32 approxPosDistance(s32, f32 *);
-void func_803034F8(s32);
-void *func_80318350(s32);
+void tryQueueSentence(s32);
+void *getVehicleObj(s32);
 s32 func_8031877C(s32);
 void math_mtx4Identity(f32 *);
 
@@ -27,10 +27,10 @@ void math_mtx4Identity(f32 *);
     if ((lockObj != 0) && (mode == 4) && (targetId != 0) && (targetId != 1) && (targetId != 5)) {
         if ((func_8031877C(lockObj) != 2) && (func_8031877C(lockObj) != 4)) {
             math_mtx4Identity(mtx);
-            comp = func_80318350(state + 0x365C);
+            comp = getVehicleObj(state + 0x365C);
             (*(VTable **)((u8 *)comp + 0xD8))->unk14((u8 *)comp + (*(VTable **)((u8 *)comp + 0xD8))->unk10, mtx);
             if (approxPosDistance(srcActor, mtx) > 1000.0f) {
-                func_803034F8(state + 0x3230);
+                tryQueueSentence(state + 0x3230);
             }
         }
     }

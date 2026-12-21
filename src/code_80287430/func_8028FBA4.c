@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 func_80290790(s32 *, f32);
+s32 smoothEntityPartTilt(s32 *, f32);
 s32 startSoundEmitter();
-s32 func_80305E10();
-extern u8 D_80323650;
+s32 sumVarArgs();
+extern u8 sPartSoundStarted;
 
-void func_8028FBA4(s32 *arg0, f32 arg1) {
-    func_80290790(arg0, arg1);
-    if (D_80323650 == 0) {
-        startSoundEmitter(*arg0 + 0x8F4, (s8 *)arg0 + 0x300, 0x28, func_80305E10(0x3A98, 0), 0x38);
-        D_80323650 = 1;
+/* Advances an entity part's tilt, then starts its sound emitter the first time it runs. */ void func_8028FBA4(s32 *obj, f32 dt) {
+    smoothEntityPartTilt(obj, dt);
+    if (sPartSoundStarted == 0) {
+        startSoundEmitter(*obj + 0x8F4, (s8 *)obj + 0x300, 0x28, sumVarArgs(0x3A98, 0), 0x38);
+        sPartSoundStarted = 1;
     }
 }

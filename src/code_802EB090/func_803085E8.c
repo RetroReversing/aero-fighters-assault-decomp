@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,24 +16,24 @@ typedef s32 M2C_UNK32;
 
 s32 loadLevelDs();
 void *SystemHeap_Malloc();
-extern char D_80346390[];
+extern char gBaseObjVtable[];
 
-void *func_803085E8(void *arg0) {
-    void *temp_v0;
-    void *var_a1;
+/* Allocates a 0x70-byte sub-object header if obj is NULL, sets its vtable and clears its fields, then loads its level data; returns the header. */ void *func_803085E8(void *obj) {
+    void *newSub;
+    void *sub;
 
-    var_a1 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x70), var_a1 = temp_v0, (temp_v0 != NULL))) {
-        M2C_FIELD(var_a1, s32 **, 0x6C) = D_80346390;
-        M2C_FIELD(var_a1, s32 *, 0x14) = 0;
-        M2C_FIELD(var_a1, s32 *, 0x24) = 0;
-        M2C_FIELD(var_a1, s8 *, 0x28) = 0;
-        M2C_FIELD(var_a1, s8 *, 0) = 0;
-        M2C_FIELD(var_a1, f32 *, 0x18) = 0.0f;
-        M2C_FIELD(var_a1, f32 *, 0x1C) = 0.0f;
-        arg0 = var_a1;
-        loadLevelDs(0x14, var_a1);
-        var_a1 = arg0;
+    sub = obj;
+    if ((obj != NULL) || (newSub = SystemHeap_Malloc(0x70), sub = newSub, (newSub != NULL))) {
+        M2C_FIELD(sub, s32 **, 0x6C) = gBaseObjVtable;
+        M2C_FIELD(sub, s32 *, 0x14) = 0;
+        M2C_FIELD(sub, s32 *, 0x24) = 0;
+        M2C_FIELD(sub, s8 *, 0x28) = 0;
+        M2C_FIELD(sub, s8 *, 0) = 0;
+        M2C_FIELD(sub, f32 *, 0x18) = 0.0f;
+        M2C_FIELD(sub, f32 *, 0x1C) = 0.0f;
+        obj = sub;
+        loadLevelDs(0x14, sub);
+        sub = obj;
     }
-    return var_a1;
+    return sub;
 }

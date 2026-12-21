@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,18 +16,18 @@ typedef s32 M2C_UNK32;
 
 s32 debugPrintf();
 s32 uvSysPropsCheckCapacity();
-extern void *gChanState;
+extern void *chanState;
 extern char sStrChanEnvNotInDataset[];
-extern s32 gChanRecords;
-extern char gChanCount[];
+extern s32 chanRecords;
+extern char chanCount[];
 
-void func_80205E0C(s32 arg0, s32 arg1) {
-    if (uvSysPropsCheckCapacity(arg0, "CHAN_NCHANS", gChanCount, arg1) == 0) {
-        if ((arg1 != 0xFFFF) && (*(s32 *)(M2C_FIELD(gChanState, s32 *, 0x14) + (arg1 * 4)) == 0)) {
-            debugPrintf(sStrChanEnvNotInDataset, arg1);
+/* Sets the environment ID of a channel record after checking that the channel index and env ID are valid. */ void func_80205E0C(s32 chanIndex, s32 envId) {
+    if (uvSysPropsCheckCapacity(chanIndex, "CHAN_NCHANS", chanCount, envId) == 0) {
+        if ((envId != 0xFFFF) && (*(s32 *)(M2C_FIELD(chanState, s32 *, 0x14) + (envId * 4)) == 0)) {
+            debugPrintf(sStrChanEnvNotInDataset, envId);
             return;
         }
-        M2C_FIELD((gChanRecords + (arg0 * 0x2D8)), s16 *, 2) = (s16) arg1;
+        M2C_FIELD((chanRecords + (chanIndex * 0x2D8)), s16 *, 2) = (s16) envId;
     }
 }
 

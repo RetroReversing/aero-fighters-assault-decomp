@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 void math_mtx4Identity(f32 *);
 f32 getStageMaxValue(s32, f32, f32);
@@ -19,8 +19,8 @@ extern s32 gVehicleManager;
     u8 *vehicleB;
     f32 groundY;
 
-    copy_matrix(mtx, baseMtx);
-    copy_matrix(checkMtx, baseMtx);
+    mtxCopy(mtx, baseMtx);
+    mtxCopy(checkMtx, baseMtx);
     do { vehicleA = *(u8 **)(vehicle + 0xC); } while (0);
     partA = *(void **)(vehicleA + 0xD8);
     mtxRotateAxis(mtx, -((f32 (*)(void *))(*(void **)((s8 *)partA + 0x6C)))(*(s16 *)((s8 *)partA + 0x68) + vehicleA), 121);
@@ -55,6 +55,6 @@ extern s32 gVehicleManager;
     mtx[12] = aimPos[2];
     mtx[13] = aimPos[1];
     mtx[14] = aimPos[0];
-    copy_matrix(vehicle + 0x604, mtx);
+    mtxCopy(vehicle + 0x604, mtx);
 }
 

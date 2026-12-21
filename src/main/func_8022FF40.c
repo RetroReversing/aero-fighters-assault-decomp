@@ -1,23 +1,23 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-u8 *func_8022FF40(u8 *arg0, u8 arg1) {
-    s32 temp_t6;
-    s32 var_v0;
+/* Returns a pointer to the first occurrence of ch in the NUL-terminated string str, or NULL if absent. */ u8 *func_8022FF40(u8 *str, u8 ch) {
+    s32 wanted;
+    s32 c;
 
-    var_v0 = *arg0;
-    temp_t6 = arg1;
-    if ((var_v0 != 0) && (temp_t6 != var_v0)) {
+    c = *str;
+    wanted = ch;
+    if ((c != 0) && (wanted != c)) {
 loop_2:
-        var_v0 = *(arg0 + 1);
-        arg0 += 1;
-        if (var_v0 != 0) {
-            if (temp_t6 != var_v0) {
+        c = *(str + 1);
+        str += 1;
+        if (c != 0) {
+            if (wanted != c) {
                 goto loop_2;
             }
         }
     }
-    if (var_v0 != 0) {
-        return arg0;
+    if (c != 0) {
+        return str;
     }
     return NULL;
 }

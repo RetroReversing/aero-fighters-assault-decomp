@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *func_802A2FF0(void *, void *, s32, void *, s32 *);
-void func_802B33C8(void *, s32);
+void setObjectMatrices(void *, s32);
 s32 func_802B344C(void *, s32 *);
 f32 approxPosDistance(s32 *, s32);
 extern s32 D_80326154;
@@ -35,7 +35,7 @@ extern s32 D_80326154;
     names = &D_80326154;
     blast = func_802A2FF0(owner + 0x6794, owner + 0x67A8, 5, owner + 0x67A9, names);
     if (blast != NULL) {
-        func_802B33C8(blast, target);
+        setObjectMatrices(blast, target);
         *(s16 *)((u8 *)blast + 0x1E0) = 1;
     }
     return blast;

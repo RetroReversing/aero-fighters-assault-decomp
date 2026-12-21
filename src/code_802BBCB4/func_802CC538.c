@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
@@ -8,7 +8,7 @@ s32 resetMainMenu();
 s32 updateMenuNavigation();
 u8 setMenuState();
 extern s8 sGameMode;
-extern u8 sMenuSelectedMode;
+extern u8 menuSelectedMode;
 
 /* Per-frame main menu update: moves the cursor, starts the selected mode on A/Start (sets game mode 0xC), resets the menu on B, and otherwise updates the menu state. */ u8 func_802CC538(void *menu) {
     u8 stillActive;
@@ -30,7 +30,7 @@ extern u8 sMenuSelectedMode;
             break;
         }
         sGameMode = 0xC;
-        sMenuSelectedMode = (*(u8 *)((char *)(menu) + 0x85));
+        menuSelectedMode = (*(u8 *)((char *)(menu) + 0x85));
         stillActive = 0;
     } else if (isButtonJustPressed(0, 0x4000) != 0) {
         playMenuClickSound((*(s32 *)((char *)(menu) + 8)));

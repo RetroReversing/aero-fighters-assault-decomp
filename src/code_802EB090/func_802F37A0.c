@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 setTextFontIndex(s32);
 s32 func_8021E6EC(f64, f64);
-s32 update_rgba(s32, s32, s32, s32);
+s32 setTextRgba(s32, s32, s32, s32);
 s32 drawTextAt(s32, s32, s32 *);
 s32 flushSpriteDrawRequests();
 s32 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -19,7 +19,7 @@ s32 math_mtx4Ortho(s32 *, f32, f32, f32, f32);
 s32 copyStreamData(s32 *, s32 *, s32);
 s32 func_8023072C(s32 *, s32 *, s32);
 s32 clearSpriteSlot(s32);
-s32 func_8023413C(s32);
+s32 uvSprtDraw(s32);
 s32 drawBannerQuad(void *);
 s32 func_802F1444(void *, s32, s32, s32);
 s32 func_802F62C8(void *, s32);
@@ -86,12 +86,12 @@ void func_802F37A0(void *arg0_in)
   uvGfxStatePop();
   setTextFontIndex(0);
   func_8021E6EC(0.8999999761581421, 0.8999999761581421);
-  update_rgba(0, 0, 0, 0xFF);
+  setTextRgba(0, 0, 0, 0xFF);
   drawTextAt(0x64, 0xCC, &D_80328794);
   drawTextAt(0x64, 0x26, &D_803287A4);
   flushSpriteDrawRequests();
   func_8021E6EC(1.0, 1.0);
-  update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+  setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
   drawTextAt(0x1F, 0xB4, &D_803287B0);
   drawTextAt(0x1F, 0x84, &D_803287B4);
   drawTextAt(0x1F, 0x54, &D_803287B8);
@@ -99,38 +99,38 @@ void func_802F37A0(void *arg0_in)
   func_8023072C(&D_8034823C, &D_803287BC, D_80348B58);
   drawTextAt(0xD5, 0xA0, &D_8034823C);
   setTextFontIndex(0);
-  update_rgba(0xFF, 0xCA, 7, 0xFF);
+  setTextRgba(0xFF, 0xCA, 7, 0xFF);
   copyStreamData(&sp7C, D_80348B64, 3);
   drawTextAt(0xF0, 0xB1, &sp7C);
   func_802F1444(arg0, 0x52, 0xA8, 0);
-  func_8023413C(*((s32 *) (((char *) arg0) + 0x50)));
+  uvSprtDraw(*((s32 *) (((char *) arg0) + 0x50)));
   if (((s32) D_80348BB7) >= 2)
   {
     setTextFontIndex(7);
-    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8023072C(&D_8034823C, &D_803287C4, D_80348B5C);
     drawTextAt(0xD5, 0x70, &D_8034823C);
     setTextFontIndex(0);
-    update_rgba(0xFF, 0xCA, 7, 0xFF);
+    setTextRgba(0xFF, 0xCA, 7, 0xFF);
     copyStreamData(&sp7C, D_80348B64 + 3, 3);
     drawTextAt(0xF0, 0x81, &sp7C);
-    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_802F1444(arg0, 0x52, 0x78, 1);
-    func_8023413C(*((s32 *) (((char *) arg0) + 0x54)));
+    uvSprtDraw(*((s32 *) (((char *) arg0) + 0x54)));
   }
   if (((s32) D_80348BB7) >= 3)
   {
     setTextFontIndex(7);
-    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8023072C(&D_8034823C, &D_803287CC, D_80348B60);
     drawTextAt(0xD5, 0x40, &D_8034823C);
-    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_802F1444(arg0, 0x52, 0x48, 2);
     setTextFontIndex(0);
-    update_rgba(0xFF, 0xCA, 7, 0xFF);
+    setTextRgba(0xFF, 0xCA, 7, 0xFF);
     copyStreamData(&sp7C, D_80348B6A, 3);
     drawTextAt(0xF0, 0x51, &sp7C);
-    func_8023413C(*((s32 *) (((char *) arg0) + 0x58)));
+    uvSprtDraw(*((s32 *) (((char *) arg0) + 0x58)));
   }
   clearSpriteSlot(*((s32 *) (((char *) arg0) + 0x50)));
   clearSpriteSlot(*((s32 *) (((char *) arg0) + 0x54)));

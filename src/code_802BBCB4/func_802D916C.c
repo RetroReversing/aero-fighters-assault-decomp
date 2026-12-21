@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,18 +20,18 @@ extern f32 m2c_fbits;
 
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 M2C_UNK mtxRotateAxis(void *, f32, M2C_UNK);        /* extern */
-extern f32 D_803435C8;
+extern f32 degToRad;
 extern f32 D_803435CC;
 extern f32 D_803435D0;
 
-void func_802D916C(void *arg0, void *arg1, f32 arg2) {
-    f32 sp1C;
-    f32 temp_fv0;
+/* Offsets mtx by height, then applies a Z-axis roll of speedSq*degToRad and a translation scaled by speedSq, where speed is the float at +0x20 of obj. */ void func_802D916C(void *obj, void *mtx, f32 height) {
+    f32 speedSq;
+    f32 speed;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x20);
-    sp1C = temp_fv0 * temp_fv0;
-    mtxTranslateBy(arg1, 0.0f, arg2, 8.0f);
-    mtxRotateAxis(arg1, sp1C * D_803435C8, 0x7A);
-    mtxTranslateBy(arg1, 0.0f, sp1C * D_803435CC, sp1C * D_803435D0);
+    speed = M2C_FIELD(obj, f32 *, 0x20);
+    speedSq = speed * speed;
+    mtxTranslateBy(mtx, 0.0f, height, 8.0f);
+    mtxRotateAxis(mtx, speedSq * degToRad, 0x7A);
+    mtxTranslateBy(mtx, 0.0f, speedSq * D_803435CC, speedSq * D_803435D0);
 }
 

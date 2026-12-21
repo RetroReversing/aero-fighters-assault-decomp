@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK initBossStage(void *, M2C_UNK, M2C_UNK, void *, M2C_UNK *, s32); /* extern */
 M2C_UNK func_8028DB0C(void *, M2C_UNK *);           /* extern */
 M2C_UNK setObjValueList(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_8028DE50(void *, M2C_UNK, M2C_UNK *);  /* extern */
+M2C_UNK setObjVec3Table(void *, M2C_UNK, M2C_UNK *);  /* extern */
 extern M2C_UNK D_80326DF4;
 extern M2C_UNK D_80326E08;
 extern M2C_UNK D_80326E28;
@@ -41,7 +41,7 @@ extern M2C_UNK D_80326EC4;
     setObjValueList(stageObjs, 2, 8, &D_80326E08);
     setObjValueList(stageObjs, 3, 0xD, &D_80326E28);
     func_8028DB0C(stageObjs, &D_80326E5C);
-    func_8028DE50(stageObjs, 2, &D_80326EAC);
+    setObjVec3Table(stageObjs, 2, &D_80326EAC);
     return 1;
 }
 

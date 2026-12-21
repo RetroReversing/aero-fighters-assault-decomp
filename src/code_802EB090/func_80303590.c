@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,16 +20,17 @@ extern f32 m2c_fbits;
 
 void *SystemHeap_Malloc();
 
-void *func_80303590(void *arg0) {
+/* Uses the given 0x18-byte block, or allocates one if NULL, and sets its default state (mode 0x1E, flags 0xFF, cleared timer). */
+void *func_80303590(void *block) {
     void *temp_v0;
-    
-    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x18), arg0 = temp_v0, (temp_v0 != NULL))) {
-        M2C_FIELD(arg0, s32 *, 0) = 0x1E;
-        M2C_FIELD(arg0, u8 *, 4) = 0xFF;
-        M2C_FIELD(arg0, s8 *, 0x10) = 0;
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
-        M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
+
+    if ((block != NULL) || (temp_v0 = SystemHeap_Malloc(0x18), block = temp_v0, (temp_v0 != NULL))) {
+        M2C_FIELD(block, s32 *, 0) = 0x1E;
+        M2C_FIELD(block, u8 *, 4) = 0xFF;
+        M2C_FIELD(block, s8 *, 0x10) = 0;
+        M2C_FIELD(block, s32 *, 0x14) = 0;
+        M2C_FIELD(block, f32 *, 0xC) = 0.0f;
     }
-    return arg0;
+    return block;
 }
 

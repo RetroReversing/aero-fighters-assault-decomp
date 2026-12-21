@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef f32 Mtx[4][4];
 
@@ -19,7 +19,7 @@ typedef struct {
     f32 pitchDeg;
 } ActorRecord;
 
-void *func_802AAEF0(s32, s32, s32, s32, f32, f32, s32, s32);
+void *spawnPooledEffect(s32, s32, s32, s32, f32, f32, s32, s32);
 void setColorChannels(void *, f32, f32, f32, f32, f32, f32);
 void setEffectAlpha(void *, f32);
 void math_mtx4Identity(float *);
@@ -55,7 +55,7 @@ void func_802C4624(void *mount, f32 now)
     mtx[3][2] = translation[0];
     mtxRotateAxis(&mtx, (((ActorRecord *)mount)->yawDeg) * (&D_80341B24)[0], 0x7A);
     mtxRotateAxis(&mtx, (((ActorRecord *)mount)->pitchDeg) * (&D_80341B28)[0], 0x78);
-    flash = func_802AAEF0(((ActorRecord *)mount)->ownerId, (s32) (&mtx), 0x44160000, 0x40000000, 200.0f, 1.0f, ((ActorRecord *)mount)->flashParam, (s32) mount);
+    flash = spawnPooledEffect(((ActorRecord *)mount)->ownerId, (s32) (&mtx), 0x44160000, 0x40000000, 200.0f, 1.0f, ((ActorRecord *)mount)->flashParam, (s32) mount);
     if (flash != NULL)
     {
       setColorChannels(flash, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f);

@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-f32 func_802AED5C(void *);
+f32 getVehicleFrameTime(void *);
 void setObjRadius(void *, f32, f32, f32);
 void math_mtx4Identity(f32 *);
 s32 spawnWeaponIfClear(s32, f32 *);
 void mtxRotateAxis(f32 *, f32, s32, void *);
-void func_80320520(s32, s32);
+void setTimingFromRate(s32, s32);
 extern void *gSlotBase;
 extern u8 sGameMode;
 extern s32 gVehicleManager;
@@ -21,7 +21,7 @@ struct __table_54C_void_p { char pad[0x54C]; void * a[1]; };
     f32 slotF;
 
     if ((*(u8 *)(vehicle + 0x555) != 0) && (sGameMode != 9)) {
-        heightScale = func_802AED5C(gSlotBase);
+        heightScale = getVehicleFrameTime(gSlotBase);
         math_mtx4Identity(mtx);
         mtx[12] = *(f32 *)((s8 *)target + 0x30);
         mtx[13] = *(f32 *)((s8 *)target + 0x34);
@@ -38,7 +38,7 @@ struct __table_54C_void_p { char pad[0x54C]; void * a[1]; };
             mtx[14] = 10.0f;
             ((struct __table_54C_s32 *)(vehicle))->a[*(u8 *)(vehicle + 0x554)] = spawnWeaponIfClear(gVehicleManager, mtx);
             setObjRadius(((struct __table_54C_void_p *)(vehicle))->a[*(u8 *)(vehicle + 0x554)], 150.0f, 300.0f, 75.0f);
-            func_80320520(((struct __table_54C_s32 *)(vehicle))->a[*(u8 *)(vehicle + 0x554)], 0x3F000000);
+            setTimingFromRate(((struct __table_54C_s32 *)(vehicle))->a[*(u8 *)(vehicle + 0x554)], 0x3F000000);
             *(u8 *)(vehicle + 0x554) = *(u8 *)(vehicle + 0x554) + 1;
         }
     }

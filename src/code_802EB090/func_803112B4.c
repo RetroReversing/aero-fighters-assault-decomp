@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,29 +18,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80205AA0(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80205E0C(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setChanRecordState(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setChanEnvId(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK loadLevelDs();             /* extern */
-M2C_UNK func_8028E3B0(void *);                      /* extern */
-M2C_UNK func_8030A92C();                            /* extern */
+M2C_UNK initCraftObject(void *);                      /* extern */
+M2C_UNK loadCraftSideLevels();                            /* extern */
 
-s32 func_803112B4(void *arg0, void *arg1) {
+/* Loads the level resources for a mission, stores the craft object pointer in the stage, and initializes the craft's model state. */ s32 func_803112B4(void *stage, void *craftObj) {
 char *__repair_addr;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0x14) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(stage, M2C_UNK **, 0x14) = craftObj;
+    M2C_FIELD(stage, s32 *, 0x24) = 0;
     do { do { do { loadLevelDs(0x2D); } while (0); } while (0); } while (0);
-    func_8030A92C();
+    loadCraftSideLevels();
     loadLevelDs(0x3F);
     loadLevelDs(0x4E);
     loadLevelDs(0xA);
     loadLevelDs(0x26);
-    func_80205AA0(0, 1);
-__repair_addr = (char *)(M2C_FIELD(arg0, M2C_UNK **, 0x14));
+    setChanRecordState(0, 1);
+__repair_addr = (char *)(M2C_FIELD(stage, M2C_UNK **, 0x14));
 
     M2C_FIELD(__repair_addr, s32 *, 0x7168) = 3;
-    func_80205E0C(0, 3);
-    do { do { do { func_8028E3B0(M2C_FIELD(arg0, s8 **, 0x14) + 0x78); } while (0); } while (0); } while (0);
+    setChanEnvId(0, 3);
+    do { do { do { initCraftObject(M2C_FIELD(stage, s8 **, 0x14) + 0x78); } while (0); } while (0); } while (0);
     return 1;
 }
 

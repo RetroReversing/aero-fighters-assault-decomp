@@ -1,30 +1,30 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 f64 getTimerSeconds(s32);
 s32 debugPrintf(void *, s16, s16, void *);
 f32 func_802F91CC(s32, s16, s16, void *);
 extern s32 D_80328E04;
 
-f32 func_802FA2B8(u8 *arg0, s16 arg1) {
-    u8 *v1;
-    s32 i;
-    f32 sp1C;
-    s16 a2;
+/* Finds a script's ID in the two-slot script list and returns the seconds since that script started; returns -1 and logs if the ID is not found. */ f32 func_802FA2B8(u8 *scriptList, s16 scriptId) {
+    u8 *entry;
+    s32 slot;
+    f32 startTime;
+    s16 foundSlot;
 
-    v1 = arg0;
-    a2 = -1;
-    for (i = 0; i != 2; i++) {
-        if (arg1 == *(s16 *)(v1 + 8)) {
-            a2 = i;
+    entry = scriptList;
+    foundSlot = -1;
+    for (slot = 0; slot != 2; slot++) {
+        if (scriptId == *(s16 *)(entry + 8)) {
+            foundSlot = slot;
             break;
         }
-        v1 += 2;
+        entry += 2;
     }
-    if (a2 == -1) {
-        debugPrintf(&D_80328E04, arg1, a2, arg0);
+    if (foundSlot == -1) {
+        debugPrintf(&D_80328E04, scriptId, foundSlot, scriptList);
         return -1.0f;
     }
-    sp1C = func_802F91CC(*(s32 *)((s8 *)arg0 + a2 * 4), arg1, a2, arg0);
-    return (f32)(getTimerSeconds(0) - (f64)sp1C);
+    startTime = func_802F91CC(*(s32 *)((s8 *)scriptList + foundSlot * 4), scriptId, foundSlot, scriptList);
+    return (f32)(getTimerSeconds(0) - (f64)startTime);
 }
 

@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 addPartEntry(void *, s32, s32, s32);
 s32 func_8030347C(void *);
-s32 func_803034F8(void *);
+s32 tryQueueSentence(void *);
 s32 getVehicleState(void *);
 
 /* Refreshes the object's part list when its enabled flag (+0x968) is set: adds the entry for its current state, and returns whether the object stays enabled. */ s32 func_802E7F80(u8 *obj, u8 useAltEntry) {
@@ -31,12 +31,12 @@ s32 getVehicleState(void *);
                 addPartEntry(partList, 0x6A, 0x3DCCCCCD, 0x3F800000);
             }
         }
-        func_803034F8(partList);
+        tryQueueSentence(partList);
         enabled = *(u8 *)(obj + 0x968);
     }
     var_a0 = (enabled != 0);
     if (var_a0 != 0) {
-        var_a0 = func_803034F8(obj + 0xC98) != 0;
+        var_a0 = tryQueueSentence(obj + 0xC98) != 0;
     }
     return var_a0 & 0xFF;
 }

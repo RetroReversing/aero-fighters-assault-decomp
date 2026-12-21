@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,21 +19,21 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
-M2C_UNK func_802D0B9C();                            /* extern */
-M2C_UNK func_802D3E78(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8031F9C0(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80320C08(void *, M2C_UNK);             /* extern */
-extern M2C_UNK D_80342A70;
+M2C_UNK releaseGaugeResources();                            /* extern */
+M2C_UNK destroyHudGaugeObj(void *, M2C_UNK);             /* extern */
+M2C_UNK releaseSubObjAndFreeAlt(void *, M2C_UNK);             /* extern */
+M2C_UNK destroySubObjBlockCore(void *, M2C_UNK);             /* extern */
+extern M2C_UNK gHudGaugeVtable;
 
-void func_802D06DC(u8 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x7C) = &D_80342A70;
-        func_802D0B9C();
-        func_8031F9C0(arg0 + 0x1C0, 2);
-        func_802D3E78(arg0 + 0x80, 2);
-        func_80320C08(arg0, 0);
-        if (arg1 & 1) {
-            SystemHeap_Free(arg0);
+/* Destroys a HUD gauge: resets its vtable, tears down its sub-objects, and frees it if flags bit 0 is set. */ void func_802D06DC(u8 *gauge, s32 flags) {
+    if (gauge != NULL) {
+        M2C_FIELD(gauge, M2C_UNK **, 0x7C) = &gHudGaugeVtable;
+        releaseGaugeResources();
+        releaseSubObjAndFreeAlt(gauge + 0x1C0, 2);
+        destroyHudGaugeObj(gauge + 0x80, 2);
+        destroySubObjBlockCore(gauge, 0);
+        if (flags & 1) {
+            SystemHeap_Free(gauge);
         }
     }
 }

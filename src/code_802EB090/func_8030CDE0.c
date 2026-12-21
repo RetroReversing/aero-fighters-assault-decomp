@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 extern u8 gCraftSelectCode;
 
-void func_8030CDE0(s32 arg0) {
-    switch (arg0) {
+/* Maps a typed ASCII key (m, r, q, o, t, n, p, s, |, u) to the craft-select code; unknown keys leave the code unchanged. */ void func_8030CDE0(s32 key) {
+    switch (key) {
     case 0x6D:
         gCraftSelectCode = 0x41;
         return;

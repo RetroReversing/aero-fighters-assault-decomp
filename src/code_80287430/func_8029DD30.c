@@ -1,16 +1,16 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
-s32 func_803085E8(void *);
-extern s32 D_803405A0;
-void *func_8029DD30(void *arg0)
+s32 allocInitSubObjectHdr(void *);
+extern s32 gDerivedSubObjVtable;
+/* Allocates a 0xB8-byte sub-object if obj is NULL, runs the base header init, sets the derived vtable and clears its flag bytes. Returns the sub-object. */ void *func_8029DD30(void *obj)
 {
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xB8)) != NULL)) {
-        func_803085E8(arg0);
-        *((s32 **)((char *)arg0 + 0x6C)) = &D_803405A0;
-        *((s8 *)((char *)arg0 + 0x70)) = 0;
-        *((s8 *)((char *)arg0 + 0xB4)) = 0;
-        *((s8 *)((char *)arg0 + 0xB7)) = 0;
+    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0xB8)) != NULL)) {
+        allocInitSubObjectHdr(obj);
+        *((s32 **)((char *)obj + 0x6C)) = &gDerivedSubObjVtable;
+        *((s8 *)((char *)obj + 0x70)) = 0;
+        *((s8 *)((char *)obj + 0xB4)) = 0;
+        *((s8 *)((char *)obj + 0xB7)) = 0;
     }
-    return arg0;
+    return obj;
 }

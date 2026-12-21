@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 uvDobjAllocId();
-s32 copy_matrix();
+s32 allocEntityId();
+s32 mtxCopy();
 s32 debugPrintf();
 s32 mtxGetPosAndAngles();
 s32 mtxRotateAxis(void *, f32, s32);
@@ -19,11 +19,11 @@ extern char D_803281E8[];
 
     mtx = arg0 + 0xC;
     *(s16 *)(arg0 + 0x80) = arg8;
-    copy_matrix(mtx, arg1);
+    mtxCopy(mtx, arg1);
     mtxGetPosAndAngles(mtx, &unusedPos, &unusedPos, &unusedPos, &sp48, &sp44, &sp40);
     mtxRotateAxis(mtx, -sp40, 0x79);
-    copy_matrix(arg0 + 0x88, mtx);
-    copy_matrix(arg0 + 0xC8, mtx);
+    mtxCopy(arg0 + 0x88, mtx);
+    mtxCopy(arg0 + 0xC8, mtx);
     *(f32 *)(arg0 + 0x84) = arg2;
     *(f32 *)(arg0 + 0x54) = arg3;
     *(f32 *)(arg0 + 0x50) = arg4;
@@ -41,7 +41,7 @@ extern char D_803281E8[];
     *(f32 *)(arg0 + 0x110) = 0.5f;
     kind = *(s16 *)(arg0 + 0x80);
     if (kind == 3) {
-        kind = uvDobjAllocId();
+        kind = allocEntityId();
         *(s32 *)(arg0 + 4) = kind;
         if (kind == 0xFFFF) {
             debugPrintf(D_803281B4, D_803281C8, D_803281E8, 0xB7);

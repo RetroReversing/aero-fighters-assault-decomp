@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_8023413C(s32);
+void uvSprtDraw(s32);
 s16 func_802344CC(s32);
-void func_802F6270(s32);
-s32 func_802344F4(s32, s32, s32, s32, s32, s32, s32);
+void startFighterSelectSound(s32);
+s32 applySpriteProps(s32, s32, s32, s32, s32, s32, s32);
 extern u8 sGameMode;
 /* Updates the fighter select rows for the current phase: pressed rows set their timers and draw their text, then the slot objects are drawn (slotCount of them, or the paired lists in the 0xC mode). */ void func_802F40CC(void *menu, u8 slotCount)
 {
@@ -38,10 +38,10 @@ extern u8 sGameMode;
       if ((sGameMode != 0xC) && ((*((s32 *) (((s8 *) menu) + 0x60))) & 8))
     {
       *((s32 *) (((s8 *) menu) + 0x10C)) = 0x493E0;
-      func_802344F4(*((s32 *) (((s8 *) menu) + 0xC)), 9, 0, 2, 0x112, 0x73, 0);
+      applySpriteProps(*((s32 *) (((s8 *) menu) + 0xC)), 9, 0, 2, 0x112, 0x73, 0);
       if ((*((u8 *) (((s8 *) menu) + 0x174))) != 0)
       {
-        func_802F6270((s32) menu);
+        startFighterSelectSound((s32) menu);
         *((u8 *) (((s8 *) menu) + 0x174)) = 0U;
       }
     }
@@ -53,10 +53,10 @@ extern u8 sGameMode;
       {
         scratch = 0x9C40;
         *((s32 *) (((s8 *) menu) + 0x108)) = scratch;
-        func_802344F4(*((s32 *) (((s8 *) menu) + 0x10)), 9, 0, 2, 0x112, 0x8B, 0);
+        applySpriteProps(*((s32 *) (((s8 *) menu) + 0x10)), 9, 0, 2, 0x112, 0x8B, 0);
         if ((*((u8 *) (((s8 *) menu) + 0x175))) != 0)
         {
-          func_802F6270((s32) menu);
+          startFighterSelectSound((s32) menu);
           *((u8 *) (((s8 *) menu) + 0x175)) = 0U;
         }
       }
@@ -67,16 +67,16 @@ extern u8 sGameMode;
       {
         scratch = 0x9C40;
         *((s32 *) (((s8 *) menu) + 0x108)) = scratch;
-        func_802344F4(*((s32 *) (((s8 *) menu) + 0x10)), 9, 0, 2, 0x10F, func_802344CC(*((s32 *) (((s8 *) menu) + 0x14))) + 0xA0, 0);
+        applySpriteProps(*((s32 *) (((s8 *) menu) + 0x10)), 9, 0, 2, 0x10F, func_802344CC(*((s32 *) (((s8 *) menu) + 0x14))) + 0xA0, 0);
       }
       if ((*((s32 *) (((s8 *) menu) + 0x90))) == 0x4E20)
       {
         scratch = 0x9C40;
         *((s32 *) (((s8 *) menu) + 0x108)) = scratch;
-        func_802344F4(*((s32 *) (((s8 *) menu) + 0x20)), 9, 0, 2, 0x10F, func_802344CC(*((s32 *) (((s8 *) menu) + 0x20))) + 0x38, 0);
+        applySpriteProps(*((s32 *) (((s8 *) menu) + 0x20)), 9, 0, 2, 0x10F, func_802344CC(*((s32 *) (((s8 *) menu) + 0x20))) + 0x38, 0);
         if ((*((u8 *) (((s8 *) menu) + 0x176))) != 0)
         {
-          func_802F6270((s32) menu);
+          startFighterSelectSound((s32) menu);
           *((u8 *) (((s8 *) menu) + 0x176)) = 0U;
         }
       }
@@ -88,10 +88,10 @@ extern u8 sGameMode;
       if ((*((s32 *) (((s8 *) menu) + 0x60))) & 2)
       {
         *((s32 *) (((s8 *) menu) + 0x104)) = 0x4E20;
-        func_802344F4(*((s32 *) (((s8 *) menu) + 0x14)), 9, 0, 2, 0x112, 0xA3, 0);
+        applySpriteProps(*((s32 *) (((s8 *) menu) + 0x14)), 9, 0, 2, 0x112, 0xA3, 0);
         if ((*((u8 *) (((s8 *) menu) + 0x177))) != 0)
         {
-          func_802F6270((s32) menu);
+          startFighterSelectSound((s32) menu);
           *((u8 *) (((s8 *) menu) + 0x177)) = 0U;
         }
       }
@@ -101,20 +101,20 @@ extern u8 sGameMode;
       if ((*((s32 *) (((s8 *) menu) + 0x68))) == 0x2710)
       {
         *((s32 *) (((s8 *) menu) + 0x104)) = 0x4E20;
-        func_802344F4(*((s32 *) (((s8 *) menu) + 0x14)), 9, 0, 2, 0x10F, func_802344CC(*((s32 *) (((s8 *) menu) + 0x10))) + 0xB4, 0);
+        applySpriteProps(*((s32 *) (((s8 *) menu) + 0x14)), 9, 0, 2, 0x10F, func_802344CC(*((s32 *) (((s8 *) menu) + 0x10))) + 0xB4, 0);
         if ((*((u8 *) (((s8 *) menu) + 0x178))) != 0)
         {
-          func_802F6270((s32) menu);
+          startFighterSelectSound((s32) menu);
           *((u8 *) (((s8 *) menu) + 0x178)) = 0U;
         }
       }
       if ((*((s32 *) (((s8 *) menu) + 0x8C))) == 0x2710)
       {
         *((s32 *) (((s8 *) menu) + 0x104)) = 0x4E20;
-        func_802344F4(*((s32 *) (((s8 *) menu) + 0x1C)), 9, 0, 2, 0x10F, func_802344CC(*((s32 *) (((s8 *) menu) + 0x10))) + 0x4C, 0);
+        applySpriteProps(*((s32 *) (((s8 *) menu) + 0x1C)), 9, 0, 2, 0x10F, func_802344CC(*((s32 *) (((s8 *) menu) + 0x10))) + 0x4C, 0);
         if ((*((u8 *) (((s8 *) menu) + 0x179))) != 0)
         {
-          func_802F6270((s32) menu);
+          startFighterSelectSound((s32) menu);
           *((u8 *) (((s8 *) menu) + 0x179)) = 0U;
         }
       }
@@ -126,10 +126,10 @@ extern u8 sGameMode;
       if ((*((s32 *) (((s8 *) menu) + 0x60))) & 1)
       {
         *((s32 *) (((s8 *) menu) + 0x100)) = 0x186A0;
-        func_802344F4(*((s32 *) (((s8 *) menu) + 0x18)), 9, 0, 2, 0x112, 0xBB, 0);
+        applySpriteProps(*((s32 *) (((s8 *) menu) + 0x18)), 9, 0, 2, 0x112, 0xBB, 0);
         if ((*((u8 *) (((s8 *) menu) + 0x17A))) != 0)
         {
-          func_802F6270((s32) menu);
+          startFighterSelectSound((s32) menu);
           *((u8 *) (((s8 *) menu) + 0x17A)) = 0U;
         }
       }
@@ -139,20 +139,20 @@ extern u8 sGameMode;
       if ((*((s32 *) (((s8 *) menu) + 0x60))) & 1)
       {
         *((s32 *) (((s8 *) menu) + 0x100)) = 0x186A0;
-        func_802344F4(*((s32 *) (((s8 *) menu) + 0xC)), 9, 0, 2, 0x10F, func_802344CC(*((s32 *) (((s8 *) menu) + 0xC))) + 0xC8, 0);
+        applySpriteProps(*((s32 *) (((s8 *) menu) + 0xC)), 9, 0, 2, 0x10F, func_802344CC(*((s32 *) (((s8 *) menu) + 0xC))) + 0xC8, 0);
         if ((*((u8 *) (((s8 *) menu) + 0x17B))) != 0)
         {
-          func_802F6270((s32) menu);
+          startFighterSelectSound((s32) menu);
           *((u8 *) (((s8 *) menu) + 0x17B)) = 0U;
         }
       }
       if ((*((s32 *) (((s8 *) menu) + 0x84))) & 1)
       {
         *((s32 *) (((s8 *) menu) + 0x100)) = 0x186A0;
-        func_802344F4(*((s32 *) (((s8 *) menu) + 0x18)), 9, 0, 2, 0x10F, func_802344CC(*((s32 *) (((s8 *) menu) + 0xC))) + 0x60, 0);
+        applySpriteProps(*((s32 *) (((s8 *) menu) + 0x18)), 9, 0, 2, 0x10F, func_802344CC(*((s32 *) (((s8 *) menu) + 0xC))) + 0x60, 0);
         if ((*((u8 *) (((s8 *) menu) + 0x17C))) != 0)
         {
-          func_802F6270((s32) menu);
+          startFighterSelectSound((s32) menu);
           *((u8 *) (((s8 *) menu) + 0x17C)) = 0U;
         }
       }
@@ -165,14 +165,14 @@ extern u8 sGameMode;
   {
     for (slotPtr = lowSlots; slotPtr != highSlots; slotPtr++)
     {
-      func_8023413C(slotPtr[0]);
-      func_8023413C(slotPtr[3]);
+      uvSprtDraw(slotPtr[0]);
+      uvSprtDraw(slotPtr[3]);
     }
     return;
   }
   for (scratch = 0; scratch < slotCount; scratch++)
   {
-    func_8023413C(slotObjs[scratch]);
+    uvSprtDraw(slotObjs[scratch]);
   }
 }
 

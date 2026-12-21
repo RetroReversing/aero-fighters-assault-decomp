@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
-s32 uvDobjAllocId();                                /* extern */
+s32 allocEntityId();                                /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
 extern M2C_UNK D_80328204;
@@ -29,7 +29,7 @@ extern M2C_UNK D_80328238;
 
     dobjId = M2C_FIELD(obj, s32 *, 4);
     if (dobjId == 0xFFFF) {
-        newId = uvDobjAllocId();
+        newId = allocEntityId();
         M2C_FIELD(obj, s32 *, 4) = newId;
         if (newId == 0xFFFF) {
             debugPrintf(&D_80328204, &D_80328218, &D_80328238, 0x45);

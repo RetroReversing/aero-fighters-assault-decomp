@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void func_802AFFF8(void *, f32);
 void func_803096C0(f32);
-void objGetPosition(void *, s32, s32, s32);
+void vehicleGetPosition(void *, s32, s32, s32);
 void func_8021CEF8(s32, s32, f64, s32);
 void updateEffectState(void *, f32, s32);
 void updateCutsceneStep(void *, f32, s32);
@@ -19,7 +19,7 @@ extern f32 D_80344FB8;
   s8 *subObj;
   s8 *subPart;
   s32 pad[2];
-  objGetPosition(*((void **) (((s8 *) self) + 0x4170)), (s32) (&posX), (s32) (&posY), (s32) (&distance));
+  vehicleGetPosition(*((void **) (((s8 *) self) + 0x4170)), (s32) (&posX), (s32) (&posY), (s32) (&distance));
   if (distance < 200.0f)
   {
     fade = distance * 0.0025f;

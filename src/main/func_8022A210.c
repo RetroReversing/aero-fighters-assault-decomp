@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* Partial candidate from function #1322849927503 in project #308; rechecked locally. */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 /* Scales the first three rows of the 4x4 matrix mtx by sx, sy and sz (each group of four floats), leaving the translation row alone, then writes it back. */ void func_8022A210(void *mtx, f32 sx, f32 sy, f32 sz) {
     f32 scaled[18];
 
@@ -39,6 +39,6 @@ void copy_matrix(void *, void *); /* matched callee */
     scaled[13] = M2C_FIELD(mtx, f32 *, 0x34);
     scaled[14] = M2C_FIELD(mtx, f32 *, 0x38);
     scaled[15] = M2C_FIELD(mtx, f32 *, 0x3C);
-    copy_matrix(mtx, scaled);
+    mtxCopy(mtx, scaled);
 }
 

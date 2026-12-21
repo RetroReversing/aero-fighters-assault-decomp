@@ -1,11 +1,14 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 SystemHeap_Malloc(s32);
-s32 func_80302F68(s32, s32);
-s32 func_80302EE0(s32 arg0, s32 arg1)
+s32 initSubRecordRef(s32, s32);
+
+/* Uses the given sub-record, or allocates a 0x1C-byte one when it is NULL, then initialises it with the reference value. */
+s32 func_80302EE0(s32 record, s32 refValue)
 {
-    if ((arg0 != 0) || ((arg0 = SystemHeap_Malloc(0x1C)) != 0)) {
-        func_80302F68(arg0, arg1);
+    if ((record != 0) || ((record = SystemHeap_Malloc(0x1C)) != 0)) {
+        initSubRecordRef(record, refValue);
     }
-    return arg0;
+    return record;
 }
+

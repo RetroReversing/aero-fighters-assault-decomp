@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 func_80208230();
+s32 initSaveFileSystem();
 s32 osPfsFindFile();
 s32 osPfsFileState();
 s32 osPfsReadWriteFile();
@@ -9,27 +9,27 @@ extern char gSaveRecordIds[];
 extern s32 gSaveHeaderParams;
 extern char gSiSaveBuf[];
 
-void func_80208260(s32 arg0, s32 arg1, u32 arg2, u32 *arg3)
+/* Reads the save file for a slot from the controller pak into dest, copying at most maxSize bytes and storing the size read in outSize (or a scratch value when outSize is NULL); outSize is 0 when the slot has no pak. */ void func_80208260(s32 slot, s32 dest, u32 maxSize, u32 *outSize)
 {
-    u32 sp4C;
+    u32 zeroSize;
     u32 pad[7];
-    u32 sp2C;
-    s32 sp28;
+    u32 fileSize;
+    s32 fileNo;
 
-    sp4C = 0;
-    if (arg3 == NULL) {
-        arg3 = &sp4C;
+    zeroSize = 0;
+    if (outSize == NULL) {
+        outSize = &zeroSize;
     }
-    if (func_80208230(arg0) != 0) {
-        *arg3 = 0;
+    if (initSaveFileSystem(slot) != 0) {
+        *outSize = 0;
         return;
     }
-    osPfsFindFile(gSiSaveBuf, 0x1000, gSaveHeaderParams, gSaveFileIdTag, gSaveRecordIds, &sp28);
-    osPfsFileState(gSiSaveBuf, sp28, &sp2C);
-    if (arg2 < sp2C) {
-        *arg3 = arg2;
+    osPfsFindFile(gSiSaveBuf, 0x1000, gSaveHeaderParams, gSaveFileIdTag, gSaveRecordIds, &fileNo);
+    osPfsFileState(gSiSaveBuf, fileNo, &fileSize);
+    if (maxSize < fileSize) {
+        *outSize = maxSize;
     } else {
-        *arg3 = sp2C;
+        *outSize = fileSize;
     }
-    osPfsReadWriteFile(gSiSaveBuf, sp28, 0, 0, *arg3, arg1);
+    osPfsReadWriteFile(gSiSaveBuf, fileNo, 0, 0, *outSize, dest);
 }

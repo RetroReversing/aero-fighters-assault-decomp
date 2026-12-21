@@ -1,21 +1,22 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_8030D26C (matched), with its names changed by decompdecomp */
 extern s32 D_80341000;
 
-s32 func_803172C4(void *arg0);
-void *SystemHeap_Malloc(s32 arg0);
-s32 func_802D4780(void *arg0);
-s32 func_8031C658(void *arg0);
+s32 initObjectBase(void *obj);
+void *SystemHeap_Malloc(s32 size);
+s32 initActorSubObject(void *sub);
+s32 allocSubObjectDefaults(void *sub);
 
-void *func_802B1D00(void *arg0)
+/* Initializes a vehicle object (0x558 bytes): uses obj when given, otherwise allocates one. Sets the vehicle vtable and initializes its sub-objects. Returns obj, or NULL if allocation failed. */
+void *func_802B1D00(void *obj)
 {
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x558)) != NULL)) {
-        func_803172C4(arg0);
-        *((s32 **)((s8 *)arg0 + 0x1A0)) = &D_80341000;
-        func_802D4780((s8 *)arg0 + 0x1A4);
-        func_8031C658((s8 *)arg0 + 0x368);
-        func_8031C658((s8 *)arg0 + 0x458);
+    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0x558)) != NULL)) {
+        initObjectBase(obj);
+        *((s32 **)((s8 *)obj + 0x1A0)) = &D_80341000;
+        initActorSubObject((s8 *)obj + 0x1A4);
+        allocSubObjectDefaults((s8 *)obj + 0x368);
+        allocSubObjectDefaults((s8 *)obj + 0x458);
     }
-    return arg0;
+    return obj;
 }
+

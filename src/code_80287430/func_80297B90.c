@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 extern s32 D_80324204[6];
 extern u8 sTuningIndex;
-void func_80205AA0(s32, s32);
-void func_80205EBC(s32, s32);
-void func_80205E0C(s32, s32);
+void setChanRecordState(s32, s32);
+void setChanTerraId(s32, s32);
+void setChanEnvId(s32, s32);
 void loadLevelDs(s32);
 void func_802AFFF8(void *, s32);
-void func_8030A92C(void);
+void loadCraftSideLevels(void);
 void playMusicTrack(void *, s32, f32);
 void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 void fillTileMap(s32, s32, s32);
@@ -30,7 +30,7 @@ typedef struct { s32 w[7]; } Blk;
     *(f32 *)(stage + 0x1C) = 0.0f;
     loadLevelDs(0x44);
     loadLevelDs(0x2E);
-    func_8030A92C();
+    loadCraftSideLevels();
     loadLevelDs(0x22);
     loadLevelDs(0x15);
     loadLevelDs(0x3F);
@@ -38,9 +38,9 @@ typedef struct { s32 w[7]; } Blk;
     loadLevelDs(0x40);
     loadLevelDs(0x11);
     loadLevelDs(0x13);
-    func_80205AA0(0, 3);
-    func_80205EBC(0, *(s32 *)(stage + 0x24));
-    func_80205E0C(0, 4);
+    setChanRecordState(0, 3);
+    setChanTerraId(0, *(s32 *)(stage + 0x24));
+    setChanEnvId(0, 4);
     func_802AFFF8(*(void **)(stage + 0x14), 0x43960000);
     {
         u8 *t = *(u8 **)(stage + 0x14);

@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_80287C54(s8 *arg0, u8 arg1) {
-    void *temp_v0;
+/* Stores the active flag at obj+0x18, then calls the sub-object's state handler: the on-handler at 0x1C/0x18 when active, the off-handler at 0x54/0x50 when not. */ void func_80287C54(s8 *obj, u8 active) {
+    void *subObj;
 
-    *(u8 *)(arg0 + 0x18) = arg1;
-    if (!(arg1 & 0xFF)) {
-        temp_v0 = *(void **)(arg0 + 0x11C);
-        ((void (*)(s8 *, f32, void *))(*(s32 **)((s8 *)temp_v0 + 0x54)))(*(s16 *)((s8 *)temp_v0 + 0x50) + arg0 + 0x6C, 0.0f, arg0);
+    *(u8 *)(obj + 0x18) = active;
+    if (!(active & 0xFF)) {
+        subObj = *(void **)(obj + 0x11C);
+        ((void (*)(s8 *, f32, void *))(*(s32 **)((s8 *)subObj + 0x54)))(*(s16 *)((s8 *)subObj + 0x50) + obj + 0x6C, 0.0f, obj);
         return;
     }
-    temp_v0 = *(void **)(arg0 + 0x11C);
-    ((void (*)(s8 *, f32, void *))(*(s32 **)((s8 *)temp_v0 + 0x1C)))(*(s16 *)((s8 *)temp_v0 + 0x18) + arg0 + 0x6C, 0.0f, arg0);
+    subObj = *(void **)(obj + 0x11C);
+    ((void (*)(s8 *, f32, void *))(*(s32 **)((s8 *)subObj + 0x1C)))(*(s16 *)((s8 *)subObj + 0x18) + obj + 0x6C, 0.0f, obj);
 }

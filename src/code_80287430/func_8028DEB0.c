@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_80296F20(s32);
-void func_8031C658(s32);
+void allocShadowObj(s32);
+void allocSubObjectDefaults(s32);
 void *SystemHeap_Malloc(s32);
 
-void *func_8028DEB0(void *arg0)
+/* Allocates a 0x640-byte sub-object block if none is given, then initializes its three embedded sub-objects at +0x364, +0x458 and +0x548. */ void *func_8028DEB0(void *block)
 {
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x640)) != NULL)) {
-        func_80296F20((s32)arg0 + 0x364);
-        func_8031C658((s32)arg0 + 0x458);
-        func_8031C658((s32)arg0 + 0x548);
+    if ((block != NULL) || ((block = SystemHeap_Malloc(0x640)) != NULL)) {
+        allocShadowObj((s32)block + 0x364);
+        allocSubObjectDefaults((s32)block + 0x458);
+        allocSubObjectDefaults((s32)block + 0x548);
     }
-    return arg0;
+    return block;
 }

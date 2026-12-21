@@ -1,18 +1,18 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_802AA418(void *, s32, s32);
+void setSlotPoolEntry(void *, s32, s32);
 void func_802B21A4(void *, s32, f32, f32, f32);
 void initGoliathObject(void *);
 void setObjectAngle(void *, f32);
 
-void func_802B2310(u8 *arg0) {
-    void *temp_s0;
+/* Initializes the Goliath sub-object at base+0x70, sets its angle and three fixed positions, and attaches it to the base's parent at +0x14. */ void func_802B2310(u8 *base) {
+    void *goliath;
 
-    temp_s0 = arg0 + 0x70;
-    initGoliathObject(temp_s0);
-    setObjectAngle(temp_s0, 0);
-    func_802B21A4(temp_s0, 0, 0.0f, 0.0f, 125.0f);
-    func_802B21A4(temp_s0, 1, 0.0f, 2000.0f, -350.0f);
-    func_802B21A4(temp_s0, 2, 0.0f, 3500.0f, -2000.0f);
-    func_802AA418(*(void **)(arg0 + 0x14), temp_s0, 0);
+    goliath = base + 0x70;
+    initGoliathObject(goliath);
+    setObjectAngle(goliath, 0);
+    func_802B21A4(goliath, 0, 0.0f, 0.0f, 125.0f);
+    func_802B21A4(goliath, 1, 0.0f, 2000.0f, -350.0f);
+    func_802B21A4(goliath, 2, 0.0f, 3500.0f, -2000.0f);
+    setSlotPoolEntry(*(void **)(base + 0x14), goliath, 0);
 }

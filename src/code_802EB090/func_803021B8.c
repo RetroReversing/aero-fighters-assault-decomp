@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 assignModelToEmitter(s32, s32);
 s32 setEmitterVolume(s32, s32);
 s32 setEmitterPlaybackRate(s32, s32);
 s32 setEmitterPriority(s32, s32);
 s32 func_80201CE0(s32, s32, s32, s32, f64, s32, f64, s32);
-s32 func_80201F14(s32);
+s32 triggerEmitter(s32);
 unsigned int debugPrintf(void *, ...);
 s32 allocSoundSlot(s32, void *, s32, s32, s32);
 s32 isEmitterRefValid(s32, void *);
@@ -63,7 +63,7 @@ extern f64 D_80345808;
     setEmitterVolume(emitter[4], *((s32 *) ((((s8 *) pool) + (emitter[4] << 5)) + ((0, 0x10)))));
     setEmitterPlaybackRate(emitter[4], (*((s32 *) ((((s8 *) pool) + (emitter[4] << 5)) + 0xC))) ^ (emitter[4] * 0));
     setEmitterPriority(emitter[4], *((s32 *) ((((s8 *) pool) + (emitter[4] << 5)) + ((0, 0x18)))));
-    func_80201F14(emitter[4]);
+    triggerEmitter(emitter[4]);
   }
   return 1;
 }

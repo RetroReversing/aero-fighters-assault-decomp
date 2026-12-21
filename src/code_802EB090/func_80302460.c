@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,7 +22,7 @@ s32 setEmitterMtx();
 s32 isEmitterActive();
 s32 getChanMatrix();
 s32 resetEmitterSlot();
-s32 func_80302A04();
+s32 advanceSoundQueue();
 
 /* Per-frame pass over the 255 emitter slots: refreshes the active slots' matrices and recycles dead ones. */ void func_80302460(u8 *pool) {
     f32 __repair_pin_0;
@@ -32,7 +32,7 @@ s32 func_80302A04();
     void *entry;
     int temp;
 
-    func_80302A04();
+    advanceSoundQueue();
     mtx = pool + 0x1FE0;
     getChanMatrix(0, 1, mtx);
     slot = 0;

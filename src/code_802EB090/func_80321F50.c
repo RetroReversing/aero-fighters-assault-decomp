@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void func_802BD5EC(void *, s32, f32, f32, f32);
-void func_80318E74(void *, s32);
+void setVehicleState(void *, s32);
 void func_80318E7C(void *, s32);
 void func_80318E84(void *, s32);
 void func_80318E94(void *, s32);
-void func_80318F88(void *, f32);
+void setVehicleVelocityChecked(void *, f32);
 s32 func_802AB22C(s32, void *);
 s32 initHvrTank(void *);
 s32 setObjectAngle(void *, f32);
@@ -97,11 +97,11 @@ void func_80321F50(u8 *arg0) {
         var_s0 = var_s1 + 0xC0C;
         temp_v0 = *(void **)(var_s1 + 0xDAC);
         ((void (*)(void *, s32))(*(s32 *)((u8 *)temp_v0 + 0xB4)))(*(s16 *)((u8 *)temp_v0 + 0xB0) + var_s1 + 0xC0C, 5);
-        func_80318F88(var_s0, 20.0f);
+        setVehicleVelocityChecked(var_s0, 20.0f);
         func_80318E7C(var_s0, 0);
         func_80318E84(var_s0, 0);
         func_80318E94(var_s0, 0);
-        func_80318E74(var_s0, 4);
+        setVehicleState(var_s0, 4);
         func_802AB22C(*(s32 *)(arg0 + 0x14), var_s0);
     }
 }

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 f32 func_80223F4C(s32, s32);
-void func_802B17F4(s32);
+void playMenuSound(s32);
 extern s16 selectorCount[];
 extern s16 selectorIndex[];
 extern u8 selectorWraps[];
@@ -29,12 +29,12 @@ u8 func_802CFEC8(s32 i)
   state = selectorState[i];
   if (selectorHighThreshold < axis && state == 0) {
     selectorState[i] = 1;
-    func_802B17F4(D_80327818);
+    playMenuSound(D_80327818);
     state = selectorState[i];
   }
   if (axis < selectorLowThreshold && state == 0) {
     selectorState[i] = 2;
-    func_802B17F4(D_80327818);
+    playMenuSound(D_80327818);
     state = selectorState[i];
   }
   if (state == 1) {

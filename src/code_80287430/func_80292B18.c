@@ -1,24 +1,24 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 startSoundEmitter(s32, void *, s32, s32, s32);
-void func_80302394(s32, void *);
+void stopEmitterSlot(s32, void *);
 void updateEmitterMtx(s32, void *, s32);
 void setMixerChannelGain(s32, void *, f32);
-s32 func_80305E10(s32, s32, s32);
+s32 sumVarArgs(s32, s32, s32);
 extern void *gVehicleManager;
 
-void func_80292B18(u8 *arg0, u8 arg1, s32 arg2) {
-    if (arg0[0xAD1] != 0xFF) {
-        if (arg1 != 0) {
+/* Starts, updates or stops a vehicle's engine sound emitter. Engine on starts the sound if needed and refreshes its state; engine off stops it. */ void func_80292B18(u8 *vehicle, u8 engineOn, s32 emitterParam) {
+    if (vehicle[0xAD1] != 0xFF) {
+        if (engineOn != 0) {
             if (startSoundEmitter((s32)((s8 *)gVehicleManager + 0x8F4),
-                              arg0 + 0xADC,
-                              arg0[0xAD1],
-                              func_80305E10(0x1F4, 0xFA, 0), 8) != 0) {
-                setMixerChannelGain((s32)((s8 *)gVehicleManager + 0x8F4), arg0 + 0xADC, 0.89f);
+                              vehicle + 0xADC,
+                              vehicle[0xAD1],
+                              sumVarArgs(0x1F4, 0xFA, 0), 8) != 0) {
+                setMixerChannelGain((s32)((s8 *)gVehicleManager + 0x8F4), vehicle + 0xADC, 0.89f);
             }
-            updateEmitterMtx((s32)((s8 *)gVehicleManager + 0x8F4), arg0 + 0xADC, arg2);
+            updateEmitterMtx((s32)((s8 *)gVehicleManager + 0x8F4), vehicle + 0xADC, emitterParam);
         } else {
-            func_80302394((s32)((s8 *)gVehicleManager + 0x8F4), arg0 + 0xADC);
+            stopEmitterSlot((s32)((s8 *)gVehicleManager + 0x8F4), vehicle + 0xADC);
         }
     }
 }

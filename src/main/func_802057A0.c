@@ -19,8 +19,8 @@ M2C_UNK alSeqpSetVol(s32, s16);                    /* extern */
 extern s32 gMusicSeqPlayer;
 extern f32 sMusicVolumeMaxScale;
 
-void func_802057A0(f32 arg0) {
+/* Sets the music sequence player's volume to volume scaled by sMusicVolumeMaxScale, if a music sequence player is active. */ void func_802057A0(f32 volume) {
     if (func_80237F60(gMusicSeqPlayer) != 0) {
-        alSeqpSetVol(gMusicSeqPlayer, (s16) (s32) (arg0 * sMusicVolumeMaxScale));
+        alSeqpSetVol(gMusicSeqPlayer, (s16) (s32) (volume * sMusicVolumeMaxScale));
     }
 }

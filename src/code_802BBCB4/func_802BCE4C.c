@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80302394(s32, void *, void *);         /* extern */
+M2C_UNK stopEmitterSlot(s32, void *, void *);         /* extern */
 
-void func_802BCE4C(u8 *arg0, s32 arg1) {
-int *__repair_home1 = &arg1;
+/* Stores the active flag (low byte) at +0x08; when it changes to off, stops the emitter slot at +0x22C in the world's sound pool. */ void func_802BCE4C(u8 *emitterObj, s32 active) {
+int *__repair_home1 = &active;
 
-    s32 temp_t6;
-    int temp;
+    s32 newActive;
+    int flagByte;
 
-    temp = (*__repair_home1) & 0xFF;
-    temp_t6 = temp;
-    if (temp_t6 != M2C_FIELD(arg0, u8 *, 8)) {
-        M2C_FIELD(arg0, u8 *, 8) = temp_t6;
-        if (!(temp_t6 & 0xFF)) {
-            func_80302394(M2C_FIELD(arg0, s32 *, 0) + 0x8F4, arg0 + 0x22C, arg0);
+    flagByte = (*__repair_home1) & 0xFF;
+    newActive = flagByte;
+    if (newActive != M2C_FIELD(emitterObj, u8 *, 8)) {
+        M2C_FIELD(emitterObj, u8 *, 8) = newActive;
+        if (!(newActive & 0xFF)) {
+            stopEmitterSlot(M2C_FIELD(emitterObj, s32 *, 0) + 0x8F4, emitterObj + 0x22C, emitterObj);
         }
     }
 }

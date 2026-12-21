@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void setTextFontIndex(s32);
 void func_8021E6EC(f64, f64);
-void update_rgba(s32, s32, s32, s32);
+void setTextRgba(s32, s32, s32, s32);
 void drawTextAt(s32, s32, s32 *);
 void flushSpriteDrawRequests(void);
 void geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -45,7 +45,7 @@ extern f64 D_803442E8;
     uvGfxStatePop();
     setTextFontIndex(0);
     func_8021E6EC(D_803442E8, D_803442E8);
-    update_rgba(0, 0, 0, 0xFF);
+    setTextRgba(0, 0, 0, 0xFF);
     drawTextAt(0x40, 0xCC, &D_80328548);
     flushSpriteDrawRequests();
     func_8021E6EC(1.0, 1.0);

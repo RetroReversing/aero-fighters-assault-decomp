@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,10 +17,10 @@ typedef s32 M2C_UNK32;
 s16 func_802AD9D0(s32, s32 *, void *, void *, void *, s32, f32, f32, s32); /* extern */
 s32 getActorWorldMatrix();
 
-void func_802C48A0(u8 *arg0) {
-    char sp38[0x40];
+/* Computes the missile's world matrix and stores the target index found by func_802AD9D0 in its +0x10E slot. */ void func_802C48A0(u8 *missile) {
+    char worldMtx[0x40];
 
-    getActorWorldMatrix(arg0, sp38);
-    M2C_FIELD(arg0, s16 *, 0x10E) = func_802AD9D0(M2C_FIELD(arg0, s32 *, 0), sp38, arg0 + 0x128, arg0 + 0x114, arg0 + 0x13C, 5, M2C_FIELD(arg0, f32 *, 0x154), M2C_FIELD(arg0, f32 *, 0x158), M2C_FIELD(arg0, s32 *, 0x8C));
+    getActorWorldMatrix(missile, worldMtx);
+    M2C_FIELD(missile, s16 *, 0x10E) = func_802AD9D0(M2C_FIELD(missile, s32 *, 0), worldMtx, missile + 0x128, missile + 0x114, missile + 0x13C, 5, M2C_FIELD(missile, f32 *, 0x154), M2C_FIELD(missile, f32 *, 0x158), M2C_FIELD(missile, s32 *, 0x8C));
 }
 

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 setTextFontIndex(s32);
-s32 update_rgba(s32, s32, s32, s32);
+s32 setTextRgba(s32, s32, s32, s32);
 s32 drawTextAt(s32, s32, s32 *);
 s32 flushSpriteDrawRequests();
 s32 strLen(s32 *);
@@ -14,7 +14,7 @@ extern s32 D_80328790;
   register s32 labelValue;
   s32 text;
   setTextFontIndex(7);
-  update_rgba(0xFF, 0xCA, 7, 0xFF);
+  setTextRgba(0xFF, 0xCA, 7, 0xFF);
   shownCount = countCap;
   if (count < shownCount)
   {

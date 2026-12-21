@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 mtxTranslateBy(s32 *, f32, f32, f32);
-s32 func_802C5364(void *, s32, s32, s32 *, f32);
+s32 updateObjectBursts(void *, s32, s32, s32 *, f32);
 s32 actorDispatchMode(void *, s32, s32);
 s32 mtxRotateAxis(s32 *, f32, s32);
 f32 getStatCurrent(s32);
@@ -22,7 +22,7 @@ s32 math_mtx4Identity(s32 *);
     mtxRotateAxis(mtx, -0.06544987f, 0x78);
     mtxTranslateBy(mtx, -50.0f, 300.0f, 160.0f);
     subPart = (((unsigned char *) actor) + 0x294);
-    func_802C5364((((unsigned char *) actor) + 0x294), arg1, arg2, mtx, 0.0f);
+    updateObjectBursts((((unsigned char *) actor) + 0x294), arg1, arg2, mtx, 0.0f);
     actorDispatchMode(subPart, arg1, arg2);
     math_mtx4Identity(mtx);
     mtxTranslateBy(mtx, -3249.5f, 342.2f, 0.0f);
@@ -30,7 +30,7 @@ s32 math_mtx4Identity(s32 *);
     mtxRotateAxis(mtx, -0.06544987f, 0x78);
     mtxTranslateBy(mtx, 50.0f, 300.0f, 160.0f);
     subPart = (((unsigned char *) actor) + 0x428);
-    func_802C5364((((unsigned char *) actor) + 0x428), arg1, arg2, mtx, 0.0f);
+    updateObjectBursts((((unsigned char *) actor) + 0x428), arg1, arg2, mtx, 0.0f);
     actorDispatchMode(subPart, arg1, arg2);
     if (getStatCurrent(*((s32 *) (((char *) actor) + 0x280))) <= 5.0f)
     {

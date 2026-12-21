@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 uvMemAlloc();
 s32 debugPrintf();
-extern void *gChanState;
+extern void *chanState;
 extern char sUvSprtSetBlitSizeWarnMsg[];
 extern char sSpriteUnsupportedFormatMsg[];
 extern s32 gSpritePool;
@@ -13,7 +13,7 @@ extern s32 gSpritePool;
     s32 n;
 
     n = 12;
-    entry = *(s16 **)(*(s32 *)((u8 *)gChanState + 0x4C) + datasetIdx * 4);
+    entry = *(s16 **)(*(s32 *)((u8 *)chanState + 0x4C) + datasetIdx * 4);
     if ((*(u16 *)(sprite + 0xC) == 0xFFFF || *(u16 *)(sprite + 0xC) != 0xFFF) &&
         (entry[3] != *(s16 *)(sprite + 4) || entry[4] != *(s16 *)(sprite + 6))) {
         debugPrintf(sUvSprtSetBlitSizeWarnMsg, ((s32)gSpritePool - (s32)sprite) / 100);

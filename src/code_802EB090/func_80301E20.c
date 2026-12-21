@@ -1,21 +1,25 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 func_80302074(s32);
-s32 func_80302B48(void);
-struct __rows_arg0_20 { struct { f32 m0; char p4[0x1c]; } e[1]; };
-s32 func_80301E20(s32 arg0, void *arg1)
+s32 dumpWordEventList(void);
+typedef struct EmitterSlotTable { struct { f32 m0; char p4[0x1c]; } e[1]; } EmitterSlotTable;
+
+/* Checks that an emitter reference still points at its slot: index 0xFF means no slot,
+ * and a stored value that matches the slot's first float means the reference is valid. */
+s32 func_80301E20(s32 slotTable, void *ref)
 {
-    u8 t;
-    t = *((u8 *)arg1 + 4);
-    if (t == 0xFF) {
+    u8 slotIdx;
+
+    slotIdx = *((u8 *)ref + 4);
+    if (slotIdx == 0xFF) {
         return 0;
     }
-    if (t >= 0x80) {
-        func_80302B48();
-        func_80302074(arg0);
+    if (slotIdx >= 0x80) {
+        dumpWordEventList();
+        func_80302074(slotTable);
         return 0;
     }
-    if (*(f32 *)arg1 == (((struct __rows_arg0_20 *)arg0)->e[t].m0)) {
+    if (*(f32 *)ref == (((EmitterSlotTable *)slotTable)->e[slotIdx].m0)) {
         return 1;
     }
     return 0;

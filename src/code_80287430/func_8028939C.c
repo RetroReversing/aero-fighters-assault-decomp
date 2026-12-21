@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void func_8028939C(s8 *arg0) {
     void *temp_v0 = *(void **)(arg0 + 0x7C);

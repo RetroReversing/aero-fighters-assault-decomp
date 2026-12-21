@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,13 +20,13 @@ extern M2C_UNK gPiDmaMesgQueue;
 extern M2C_UNK gSysCtxSyncMesgQueue;
 extern M2C_UNK gFrameDoneMesgQueue;
 
-void func_80230F68(s32 arg0) {
-int *__repair_home0 = &arg0;
+/* Waits for one of the sync messages from the PI DMA, system-context, or frame-done queues; clearing the submitted-frame flag when the frame-done message arrives. */ void func_80230F68(s32 syncType) {
+int *__repair_home0 = &syncType;
 
-    s32 temp_t6;
+    s32 syncKind;
 
-    temp_t6 = (*__repair_home0) & 0xFF;
-    switch (temp_t6) {                              /* irregular */
+    syncKind = (*__repair_home0) & 0xFF;
+    switch (syncKind) {                              /* irregular */
     case 0:
         osRecvMesg(&gPiDmaMesgQueue, 0, 1);
         return;

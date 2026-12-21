@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 func_80213490(s32, s32, s32, s32, f32, s32 *, s32 *, s32 *);
 s32 func_80213BA8(s32, s32, s32, s32, f32, s32 *, s32 *, s32 *);
 s32 func_80214E7C(f32, f32, s32, f32, s32 *, s32 *, s32 *);
 s32 func_802A93AC(void *, s32, s32, s32, f32, s32, s32);
-s32 func_802A9928(void *, s32, s32, void *, s32, s32);
+s32 trySpawnPartEntry(void *, s32, s32, void *, s32, s32);
 f32 approxPosDistance(void *, void *);
-s32 func_803034F8(void *);
+s32 tryQueueSentence(void *);
 s32 func_80308728(s32);
-void *func_80318350(void *);
+void *getVehicleObj(void *);
 void math_mtx4Identity(void *);
 extern u8 sGameMode;
 
@@ -29,7 +29,7 @@ s32 func_802AF580(u8 *obj, void *pos, f32 radius, s32 extra, f32 extraF, s32 kin
     if (slot != -1) {
         count = func_80213BA8(func_80308728(*(s32 *)(obj + 0x65FC)), *(s32 *)((u8 *)pos + 0x30), *(s32 *)((u8 *)pos + 0x34), *(s32 *)((u8 *)pos + 0x38), radius, &hitIdx, &hitA, &hitB);
         if (count > 0) {
-            result = func_802A9928(obj, count, hitIdx, pos, kind, (s32) flags);
+            result = trySpawnPartEntry(obj, count, hitIdx, pos, kind, (s32) flags);
         }
     }
     count = func_80214E7C(*(f32 *)((u8 *)pos + 0x30), *(f32 *)((u8 *)pos + 0x34), *(s32 *)((u8 *)pos + 0x38), radius, &hitIdx, &hitA, &hitB);
@@ -44,11 +44,11 @@ s32 func_802AF580(u8 *obj, void *pos, f32 radius, s32 extra, f32 extraF, s32 kin
     }
     if ((kind == 4) && (result != 0) && (result != 1) && (result != 5)) {
         math_mtx4Identity(mtx);
-        sub = func_80318350(obj + 0x365C);
+        sub = getVehicleObj(obj + 0x365C);
         vt = *(void **)(sub + 0xD8);
         (*(void (**)(void *, void *))((u8 *)vt + 0x14))(sub + *(s16 *)((u8 *)vt + 0x10), mtx);
         if (approxPosDistance(pos, mtx) > 1000.0f) {
-            func_803034F8(obj + 0x3230);
+            tryQueueSentence(obj + 0x3230);
         }
     }
     return result;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 
 f64 getTimerSeconds(M2C_UNK, void *);
 
-void func_802F8B60(void *arg0) {
-    f32 e;
-    e = getTimerSeconds(0, arg0) - (f64) M2C_FIELD(arg0, f32 *, 0x30);
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x50), f32 *, 4) < e) {
-        M2C_FIELD(arg0, s8 *, 0x2D) = 0;
+/* Measures the time since the timeline started (+0x30); when it exceeds the limit stored in the timeline's config (+0x50, +4), clears the active flag at +0x2D. */ void func_802F8B60(void *timeline) {
+    f32 elapsed;
+    elapsed = getTimerSeconds(0, timeline) - (f64) M2C_FIELD(timeline, f32 *, 0x30);
+    if (M2C_FIELD(M2C_FIELD(timeline, void **, 0x50), f32 *, 4) < elapsed) {
+        M2C_FIELD(timeline, s8 *, 0x2D) = 0;
     }
 }
 

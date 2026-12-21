@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80205EBC(s32, s32);            /* extern */
+s32 setChanTerraId(s32, s32);            /* extern */
 s32 loadLevelDs(s32);                     /* extern */
-s32 copy_matrix(void *, void *);           /* extern */
+s32 mtxCopy(void *, void *);           /* extern */
 s32 mtxTranslateBy(void *, s32, f32, s32); /* extern */
 void *getAuxSlot(void *, s32);               /* extern */
-s32 func_802AFEF0(void *, void *, s32, s32, f32); /* extern */
-s32 func_802AFF60(void *, s32);             /* extern */
+s32 setVehicleMoveTarget(void *, void *, s32, s32, f32); /* extern */
+s32 setupDefaultStageSlot(void *, s32);             /* extern */
 s32 func_802AFFF8(void *, f32);                 /* extern */
 s32 setSubObjectLink(void *);                      /* extern */
 s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32); /* extern */
-void *func_80318350(void *);                        /* extern */
+void *getVehicleObj(void *);                        /* extern */
 s32 setObjectPosition(void *, s32, f32, s32); /* extern */
 s32 math_mtx4Identity(void *);               /* extern */
 
@@ -42,12 +42,12 @@ typedef struct { unsigned char pad_0[36]; int field_24; unsigned char pad_28[76]
     case 1:
         loadLevelDs(0x42);
         (((__repair_record_arg0*)seq)->field_24) = 8;
-        func_80205EBC(0, 8);
+        setChanTerraId(0, 8);
         subObj = (seq + 0x1B4);
         setObjectPosition(subObj, 0xC54B2000, 0.0f, 0x43D48000);
-        temp_v0 = func_80318350(subObj);
+        temp_v0 = getVehicleObj(subObj);
         (*(s32 (**)(void *, s32))((s8 *)(*(s32 **)((s8 *)temp_v0 + 0xD8)) + 0x9C))((*(s16 *)((s8 *)(*(s32 **)((s8 *)temp_v0 + 0xD8)) + 0x98)) + temp_v0, 0x43480000);
-        func_802AFEF0((*(s32 **)((s8 *)seq + 0x14)), subObj, 0xC49C4000, 0x42FA0000, 100.0f);
+        setVehicleMoveTarget((*(s32 **)((s8 *)seq + 0x14)), subObj, 0xC49C4000, 0x42FA0000, 100.0f);
         func_8030888C(seq, 0xFF, 0xFF, 0xFF, 0xFF, 0, -5.0f, 0);
         temp_v0 = (*(s32 **)((s8 *)seq + 0x14));
         temp = *(f32 *)((s8 *)temp_v0 + 0x32AC);
@@ -66,7 +66,7 @@ typedef struct { unsigned char pad_0[36]; int field_24; unsigned char pad_28[76]
             mtxTranslateBy(sp38, 0x444E4000, 0.0f, 0x42480000);
             do { { subObj = (*(s32 **)((s8 *)seq + 0x134)); } } while (0);
             (*(s32 (**)(void *, f32))((s8 *)subObj + 0x1C))((*(s16 *)((s8 *)subObj + 0x18)) + seq + 0x84, 0.0f);
-            copy_matrix(seq + 0x88, sp38);
+            mtxCopy(seq + 0x88, sp38);
             (((__repair_record_arg0*)seq)->field_130) = 1;
             (((__repair_record_arg0*)seq)->field_78) = 4;
         }
@@ -79,7 +79,7 @@ typedef struct { unsigned char pad_0[36]; int field_24; unsigned char pad_28[76]
         break;
     case 5:
         if ((((__repair_record_arg0*)seq)->field_74) >= 37.0f) {
-            func_802AFF60((*(s32 **)((s8 *)seq + 0x14)), 2);
+            setupDefaultStageSlot((*(s32 **)((s8 *)seq + 0x14)), 2);
         }
         break;
     } } }

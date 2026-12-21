@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,18 +15,19 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 debugPrintf();
-extern char D_8032B9B0[];
-extern char D_8032B9C4[];
+extern char gNullPtrFmt[];
+extern char gGetMotionFuncName[];
 
-s32 func_80318350(void *arg0) {
-    s32 var_v1;
+/* Returns the vehicle pointer stored at motion+0xC. A NULL vehicle is reported through debugPrintf and then faults on purpose (line 0x29A). */
+s32 func_80318350(void *motion) {
+    s32 vehicle;
 
-    var_v1 = M2C_FIELD(arg0, s32 *, 0xC);
-    if (var_v1 == 0) {
-        debugPrintf(D_8032B9B0, D_8032B9C4, arg0);
+    vehicle = M2C_FIELD(motion, s32 *, 0xC);
+    if (vehicle == 0) {
+        debugPrintf(gNullPtrFmt, gGetMotionFuncName, motion);
         *(s32 *)NULL = 0x29A;
-        var_v1 = M2C_FIELD(arg0, s32 *, 0xC);
+        vehicle = M2C_FIELD(motion, s32 *, 0xC);
     }
-    return var_v1;
+    return vehicle;
 }
 

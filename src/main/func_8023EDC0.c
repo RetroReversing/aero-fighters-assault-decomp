@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9087bebee51bd9cb70bc.h"
 #line 1 "func.c"
-s32 func_8023EDC0(OSMesgQueue* mq) {
-    s32 ret = 0;
+/* Starts a controller poll: if the last PIF command was not a read, packs a read request and waits for it on mq; then sends the PIF command block and marks the last command as a read. */ s32 func_8023EDC0(OSMesgQueue* mq) {
+    s32 dmaResult = 0;
 
     int i;
 
@@ -10,7 +10,7 @@ s32 func_8023EDC0(OSMesgQueue* mq) {
 
     if (__osContLastCmd != 1 ) {
         __osPackReadData();
-        ret = __osSiRawStartDma(1 , __osContPifRam.ramarray);
+        dmaResult = __osSiRawStartDma(1 , __osContPifRam.ramarray);
         osRecvMesg(mq, 0 , 1 );
     }
 
@@ -22,11 +22,11 @@ s32 func_8023EDC0(OSMesgQueue* mq) {
     __osContPifRam.pifstatus = 0;
 
 
-    ret = __osSiRawStartDma(0 , __osContPifRam.ramarray);
+    dmaResult = __osSiRawStartDma(0 , __osContPifRam.ramarray);
     __osContLastCmd = 1 ;
     D_80245B14();
 
-    return ret;
+    return dmaResult;
 }
 
 void osContGetReadData(OSContPad* data) ;

@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,37 +13,37 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80205AA0(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80205E0C(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setChanRecordState(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setChanEnvId(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK uvDobjFreeId(s32);                         /* extern */
 
-void func_8028E0E0(void *arg0, M2C_UNK arg1, s32 arg2) {
+/* Turns a part on or off: on sets audio channel 0's state and env id and marks the part's entity active; off clears the entity flags and frees its entity id. */
+void func_8028E0E0(void *part, M2C_UNK arg1, s32 active) {
 char *__repair_addr;
 
-int *__repair_home2 = &arg2;
+int *__repair_home2 = &active;
 
-    s32 temp_a0;
-    int temp;
+    s32 entityId;
+    int activeFlag;
 
-    temp = *__repair_home2;
-    if (temp & 0xFF) {
-        M2C_FIELD(arg0, s8 *, 0xC4) = 1;
-        func_80205AA0(0, 1);
-__repair_addr = (char *)(M2C_FIELD(arg0, void **, 0));
+    activeFlag = *__repair_home2;
+    if (activeFlag & 0xFF) {
+        M2C_FIELD(part, s8 *, 0xC4) = 1;
+        setChanRecordState(0, 1);
+__repair_addr = (char *)(M2C_FIELD(part, void **, 0));
 
         M2C_FIELD(__repair_addr, s32 *, 0x7168) = 9;
-        func_80205E0C(0, 9);
-        uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0xC8), 2);
-        M2C_FIELD(arg0, s8 *, 0x129) = 0;
+        setChanEnvId(0, 9);
+        uvDobjSetFlags(M2C_FIELD(part, s32 *, 0xC8), 2);
+        M2C_FIELD(part, s8 *, 0x129) = 0;
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0xC4) = 0;
-    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0xC8), 0);
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xC8);
-    if (temp_a0 != 0xFFFF) {
-        uvDobjFreeId(temp_a0);
+    M2C_FIELD(part, s8 *, 0xC4) = 0;
+    uvDobjSetFlags(M2C_FIELD(part, s32 *, 0xC8), 0);
+    entityId = M2C_FIELD(part, s32 *, 0xC8);
+    if (entityId != 0xFFFF) {
+        uvDobjFreeId(entityId);
     }
-    M2C_FIELD(arg0, s8 *, 0x129) = 1;
+    M2C_FIELD(part, s8 *, 0x129) = 1;
 }
-

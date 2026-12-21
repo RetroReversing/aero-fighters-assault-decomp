@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -23,19 +23,19 @@ M2C_UNK func_802E837C(s32);                         /* extern */
 s32 func_80318764(s32);                             /* extern */
 s32 getVehicleState(s32);                             /* extern */
 
-void func_802B0954(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
+/* On event type 4, if the vehicle's target is valid and the owner is not busy, runs the follow-up handler for vehicles in an active state. */ /* On event type 4, if the vehicle's target is valid and the owner is not busy, runs the follow-up handler for vehicles in an active state. */ void func_802B0954(s32 owner, s32 vehicle, s32 eventType) {
+    s32 vehicleState;
 
-    if ((arg2 == 4) && (func_80318764(arg1) != 0) && (func_802AB800(arg0, arg1) == 0)) {
-        temp_v0 = getVehicleState(func_80318764(arg1));
-        switch (temp_v0) {
+    if ((eventType == 4) && (func_80318764(vehicle) != 0) && (func_802AB800(owner, vehicle) == 0)) {
+        vehicleState = getVehicleState(func_80318764(vehicle));
+        switch (vehicleState) {
         case 1:
         case 2:
         case 3:
         case 4:
         case 10:
         case 11:
-            func_802E837C(func_80318764(arg1));
+            func_802E837C(func_80318764(vehicle));
             break;
         }
     }

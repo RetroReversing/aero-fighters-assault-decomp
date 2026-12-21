@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,18 +20,18 @@ extern f32 m2c_fbits;
 
 M2C_UNK initObjFromMatrix(void *, s32, s32, s32, f32, f32, s32, s32); /* extern */
 void *acquirePoolSlotC(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
-extern M2C_UNK D_8032621C;
+extern M2C_UNK projectileNames;
 
-void *func_802AB448(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3, s32 arg4, f32 arg5, f32 arg6, s32 arg7, s32 arg8) {
-    u8 *temp_v0;
-    void *temp_v0_2;
+/* Takes a slot from the projectile pool (named by projectileNames), initialises it from a matrix via initObjFromMatrix and starts it. */ void *func_802AB448(s32 gameState, s32 arg1, M2C_UNK arg2, s32 arg3, s32 arg4, f32 arg5, f32 arg6, s32 arg7, s32 arg8) {
+    u8 *shot;
+    void *shotClass;
 
-    temp_v0 = acquirePoolSlotC(arg0 + 0x6DAC, arg0 + 0x6E24, 0x1E, arg0 + 0x6E25, &D_8032621C);
-    if (temp_v0 != NULL) {
-        do { initObjFromMatrix(temp_v0, arg1, arg3, arg4, arg5, arg6, arg7, arg8); } while (0);
-        temp_v0_2 = M2C_FIELD(temp_v0, M2C_UNK **, 0x7C);
-        M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(temp_v0_2, s16 *, 0x28) + temp_v0, 1);
+    shot = acquirePoolSlotC(gameState + 0x6DAC, gameState + 0x6E24, 0x1E, gameState + 0x6E25, &projectileNames);
+    if (shot != NULL) {
+        do { initObjFromMatrix(shot, arg1, arg3, arg4, arg5, arg6, arg7, arg8); } while (0);
+        shotClass = M2C_FIELD(shot, M2C_UNK **, 0x7C);
+        M2C_FIELD(shotClass, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(shotClass, s16 *, 0x28) + shot, 1);
     }
-    return temp_v0;
+    return shot;
 }
 

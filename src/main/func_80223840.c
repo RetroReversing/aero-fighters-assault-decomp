@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,30 +17,30 @@ typedef s32 M2C_UNK32;
 s32 func_80223C3C();
 u64 readStreamValue();
 s32 debugPrintf();
-extern s32 gStreamCursorTable;
+extern s32 iffFileSlots;
 
-s32 func_80223840(s32 arg0) {
-    char *var_a2;
-    s32 var_a3;
+/* Claims a free IFF file slot (of IFF_NIFFS), stores the file offset and reads its two header values, or returns -1 when none are free. */ s32 func_80223840(s32 fileOffset) {
+    char *slot;
+    s32 slotIndex;
 
-    var_a2 = &gStreamCursorTable;
-    var_a3 = 0;
+    slot = &iffFileSlots;
+    slotIndex = 0;
 loop_1:
-    if (*(s32 *)var_a2 != 0) {
-        var_a3 += 1;
-        var_a2 += 0x10;
-        if (var_a3 != 2) {
+    if (*(s32 *)slot != 0) {
+        slotIndex += 1;
+        slot += 0x10;
+        if (slotIndex != 2) {
             goto loop_1;
         }
     }
-    if (var_a3 == 2) {
-        debugPrintf("Ran out of IFF file ids.  (IFF_NIFFS==%d)", 2, var_a2);
+    if (slotIndex == 2) {
+        debugPrintf("Ran out of IFF file ids.  (IFF_NIFFS==%d)", 2, slot);
         return -1;
     }
-    M2C_FIELD(var_a2, s32 *, 0) = arg0;
-    M2C_FIELD(var_a2, s32 *, 8) = (s32) ((u32) readStreamValue(arg0 + 4, 4, var_a2) + 8);
-    M2C_FIELD(var_a2, u32 *, 4) = (u32) readStreamValue((arg0 + 8), 4, var_a2);
-    func_80223C3C(var_a3);
-    return var_a3;
+    M2C_FIELD(slot, s32 *, 0) = fileOffset;
+    M2C_FIELD(slot, s32 *, 8) = (s32) ((u32) readStreamValue(fileOffset + 4, 4, slot) + 8);
+    M2C_FIELD(slot, u32 *, 4) = (u32) readStreamValue((fileOffset + 8), 4, slot);
+    func_80223C3C(slotIndex);
+    return slotIndex;
 }
 

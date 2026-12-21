@@ -1,44 +1,44 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-f32 func_8022AA40(f32, f32);
-f32 func_8022ADA8(f32, f32);
-s32 func_8028C240(s32, f32 *, f32 *, f32 *);
+f32 f32Sqrt(f32, f32);
+f32 vec2Dist(f32, f32);
+s32 getPartWorldPos(s32, f32 *, f32 *, f32 *);
 
-f32 func_802D3F44(void *arg0) {
-  f32 x;
-  f32 temp_fa1;
-  f32 temp_ft4;
-  f32 sp40;
-  f32 sp3C;
-  f32 sp38;
-  f32 sp34;
-  f32 var_fv0;
-  u8 *temp_v1;
-  f32 y;
-  f32 z;
-  if (((*(s32 *)((s8 *)arg0 + 0xE0))) != 0)
+/* Returns the distance from an actor to its target, taking the target position from the target id or its owner. Flag 0x1C picks a 2D distance ignoring dz; otherwise full 3D. */ /* Returns the distance from an actor to its target, taking the target position from the target id or its owner. Flag 0x1C picks a flat (XZ) distance; otherwise full 3D. */ f32 func_802D3F44(void *actor) {
+  f32 actorX;
+  f32 dy;
+  f32 dz;
+  f32 targetX;
+  f32 targetY;
+  f32 targetZ;
+  f32 dx;
+  f32 dist;
+  u8 *owner;
+  f32 actorY;
+  f32 actorZ;
+  if (((*(s32 *)((s8 *)actor + 0xE0))) != 0)
   {
-    func_8028C240(((*(s32 *)((s8 *)arg0 + 0xE0))), &sp40, &sp3C, &sp38);
+    getPartWorldPos(((*(s32 *)((s8 *)actor + 0xE0))), &targetX, &targetY, &targetZ);
   }
   else
   {
-    do { temp_v1 = (*(s32 **)((s8 *)arg0 + 0xDC)); } while (0);
-    (*(s32 (**)(void *, f32 *, f32 *, f32 *))((s8 *)(*(s32 **)((s8 *)temp_v1 + 0xD8)) + 0x54))((*(s16 *)((s8 *)(*(s32 **)((s8 *)temp_v1 + 0xD8)) + 0x50)) + temp_v1, &sp40, &sp3C, &sp38);
+    do { owner = (*(s32 **)((s8 *)actor + 0xDC)); } while (0);
+    (*(s32 (**)(void *, f32 *, f32 *, f32 *))((s8 *)(*(s32 **)((s8 *)owner + 0xD8)) + 0x54))((*(s16 *)((s8 *)(*(s32 **)((s8 *)owner + 0xD8)) + 0x50)) + owner, &targetX, &targetY, &targetZ);
   }
-  x = (*(f32 *)((s8 *)arg0 + 0x5C));
-  y = (*(f32 *)((s8 *)arg0 + 0x60));
-  z = (*(f32 *)((s8 *)arg0 + 0x64));
-  sp34 = x - sp40;
-  temp_fa1 = y - sp3C;
-  temp_ft4 = z - sp38;
-  if ((*(u8 *)((s8 *)arg0 + 0x1C)) != 0)
+  actorX = (*(f32 *)((s8 *)actor + 0x5C));
+  actorY = (*(f32 *)((s8 *)actor + 0x60));
+  actorZ = (*(f32 *)((s8 *)actor + 0x64));
+  dx = actorX - targetX;
+  dy = actorY - targetY;
+  dz = actorZ - targetZ;
+  if ((*(u8 *)((s8 *)actor + 0x1C)) != 0)
   {
-    var_fv0 = func_8022ADA8(sp34, temp_fa1);
+    dist = vec2Dist(dx, dy);
   }
   else
   {
-    var_fv0 = func_8022AA40((sp34 * sp34) + (temp_fa1 * temp_fa1) + (temp_ft4 * temp_ft4), temp_fa1);
+    dist = f32Sqrt((dx * dx) + (dy * dy) + (dz * dz), dy);
   }
-  return var_fv0;
+  return dist;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80304920();
+s32 findFreeSlot();
 extern char D_803485EC[];
 
-s32 func_80304978(void) {
-    s32 temp_v0;
+/* Finds a free slot with findFreeSlot, marks it in use (flag at +0x34C of its 0x354-byte entry) and returns its index, or -1 if none is free. */ s32 func_80304978(void) {
+    s32 slot;
 
-    temp_v0 = func_80304920();
-    if (temp_v0 == -1) {
+    slot = findFreeSlot();
+    if (slot == -1) {
         return -1;
     }
-    *(D_803485EC + (temp_v0 * 0x354)) = 1;
-    return temp_v0;
+    *(D_803485EC + (slot * 0x354)) = 1;
+    return slot;
 }
 

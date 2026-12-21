@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* Initializes a debris particle at a source matrix: gives it randomized velocity, a minimum size, and an RGB tint scaled from 0..1 (brighter in the high-detail case), then starts its emitter. */
 s32 copy_matrix_placeholder_unused;
-void copy_matrix(void *dst, void *src);
+void mtxCopy(void *dst, void *src);
 f32 randomUnitFloat();
-void *func_802AAA80(s32 arg0, s32 arg1);
+void *vehicleAllocSecondarySlot(s32 arg0, s32 arg1);
 extern s32 gSlotBase;
 extern u8 sGameMode;
 extern f32 D_8033EAF0;
@@ -27,8 +27,8 @@ char func_8028A52C(s8 *particle, s32 sourceId, void *srcMtx, f32 extentX, f32 ex
   f32 sizeZ;
 
   stateSeed = gSlotBase;
-  copy_matrix(particle + 0x1EC, srcMtx);
-  func_802AAA80(stateSeed, sourceId);
+  mtxCopy(particle + 0x1EC, srcMtx);
+  vehicleAllocSecondarySlot(stateSeed, sourceId);
   *((f32 *) (((char *) particle) + 0x238)) = (f32) ((randomUnitFloat() - 0.5f) * D_8033EAF0);
   *((f32 *) (((char *) particle) + 0x23C)) = (f32) ((randomUnitFloat() - 0.5f) * D_8033EAF4);
   *((f32 *) (((char *) particle) + 0x240)) = (f32) ((randomUnitFloat() - 0.5f) * D_8033EAF8);
@@ -50,7 +50,7 @@ char func_8028A52C(s8 *particle, s32 sourceId, void *srcMtx, f32 extentX, f32 ex
   }
   emitter = *((void **) (((char *) particle) + 0xB4));
   (*((void (**)(void *, s32)) (((char *) emitter) + 0x1C)))(((*((s16 *) (((char *) emitter) + 0x18))) + particle) + 4, 0xBF800000);
-  copy_matrix(particle + 8, srcMtx);
+  mtxCopy(particle + 8, srcMtx);
   *((s8 *) (((char *) particle) + 0xB0)) = 1;
   sizeX = (f32) (*((f32 *) (((char *) particle) + 0x22C)));
   *((f32 *) (((char *) particle) + 0x48)) = sizeX;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,27 +13,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802915B0();
+s32 initObjMtxBlock();
 s32 *SystemHeap_Malloc();
 
-s32 *func_802F95A8(s32 *arg0) {
-    s32 var_v1;
-    char *var_a0;
-    char *var_a1;
+/* Returns obj, allocating a 0x68-byte object if obj is NULL; inits the matrix block at +0x10, clears two s32 fields, and sets two s16 fields to -1. */ s32 *func_802F95A8(s32 *obj) {
+    s32 i;
+    char *zeroField;
+    char *negField;
 
-    if ((arg0 != NULL) || (arg0 = SystemHeap_Malloc(0x68), (arg0 != NULL))) {
-        func_802915B0((s8 *) arg0 + 0x10);
-        var_v1 = 0;
-        var_a0 = (char *) arg0;
-        var_a1 = (char *) arg0;
+    if ((obj != NULL) || (obj = SystemHeap_Malloc(0x68), (obj != NULL))) {
+        initObjMtxBlock((s8 *) obj + 0x10);
+        i = 0;
+        zeroField = (char *) obj;
+        negField = (char *) obj;
         do {
-            *(s32 *)var_a0 = 0;
-            var_v1 += 1;
-            (*(s16 *)(var_a1 + 8)) = -1;
-            var_a0 += 4;
-            var_a1 += 2;
-        } while (var_v1 != 2);
+            *(s32 *)zeroField = 0;
+            i += 1;
+            (*(s16 *)(negField + 8)) = -1;
+            zeroField += 4;
+            negField += 2;
+        } while (i != 2);
     }
-    return arg0;
+    return obj;
 }
 

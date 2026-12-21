@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_80207210(s32);
-void func_8022D4EC(void);
+void sampleClockRecord(s32);
+void advanceRspLog(void);
 void osCreateMesgQueue(void *, void *, s32);
 void osCreateThread(void *, s32, void *, void *, s32, s32);
 void osCreateViManager(s32);
@@ -13,7 +13,7 @@ void osViSetMode(void *);
 void osViSwapBuffer(s32);
 typedef struct { u8 pad[0x50]; } OSViMode;
 extern OSViMode gViModeTable[];
-extern s32 gRspTaskPending;
+extern s32 gPendingAudioTask;
 extern s32 gRspTaskPtrs;
 extern s8 gRspTaskSentFlag;
 extern s8 gRspTaskStateChar;
@@ -32,11 +32,11 @@ extern s32 gRspLogRingValid;
 extern s32 gRspLogEnabled;
 extern void schedIntrLoop(void);
 
-/* Resets the RSP task state, creates the message queues, VI manager and graphics thread, then starts that thread and runs the follow-up init (func_80207210, func_8022D4EC). */ void func_8022C838(u8 *gfxState, s32 stackTop, s32 priority, u8 viModeIndex, u8 retraceCount) {
+/* Resets the RSP task state, creates the message queues, VI manager and graphics thread, then starts that thread and runs the follow-up init (sampleClockRecord, advanceRspLog). */ void func_8022C838(u8 *gfxState, s32 stackTop, s32 priority, u8 viModeIndex, u8 retraceCount) {
     void *eventQueue;
     void *gfxThread;
 
-    gRspTaskPending = *(s32 *)((s8 *)&gRspTaskPtrs + 0) = *(s32 *)((s8 *)&gRspTaskPtrs + 4) = 0;
+    gPendingAudioTask = *(s32 *)((s8 *)&gRspTaskPtrs + 0) = *(s32 *)((s8 *)&gRspTaskPtrs + 4) = 0;
     gRspTaskSentFlag = 0;
     gRspTaskStateChar = 0;
     gRspTaskPendingFlag = 0;
@@ -76,7 +76,7 @@ extern void schedIntrLoop(void);
     gfxThread = gfxState + 0xB0;
     osCreateThread(gfxThread, 4, schedIntrLoop, gfxState, stackTop, priority);
     osStartThread(gfxThread);
-    func_80207210(0x69);
-    func_8022D4EC();
+    sampleClockRecord(0x69);
+    advanceRspLog();
 }
 

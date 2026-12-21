@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,20 +14,20 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 debugPrintf();
-s32 func_80302FBC(void *, f32);
+s32 advanceEvent(void *, f32);
 extern char D_8032A42C[];
 extern char D_8032A470[];
 
-void func_80303034(void *arg0) {
-    f32 temp_fv0;
+/* Triggers an audio timer: a negative stored time is reported and replaced by a 10-second default before advancing the event. */
+void func_80303034(void *timer) {
+    f32 time;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 8);
-    if ((f64) temp_fv0 < 0.0) {
+    time = M2C_FIELD(timer, f32 *, 8);
+    if ((f64) time < 0.0) {
         debugPrintf(D_8032A42C);
         debugPrintf(D_8032A470);
-        func_80302FBC(arg0, 10.0f);
+        advanceEvent(timer, 10.0f);
         return;
     }
-    func_80302FBC(arg0, temp_fv0);
+    advanceEvent(timer, time);
 }
-

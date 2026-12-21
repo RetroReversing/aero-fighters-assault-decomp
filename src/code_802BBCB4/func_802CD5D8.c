@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 flushSpriteDrawRequests();
 s32 func_8022149C(s32 *);
@@ -14,9 +14,9 @@ s32 drawEraseSaveConfirm(void *);
 s32 func_802CAA44(void *);
 s32 func_802CAC54(void *);
 s32 func_802CADF8(void *);
-s32 func_802CB4E4(void *);
-s32 func_802CB5A8(void *);
-s32 func_802CB66C(void *);
+s32 drawStageSelectMenu(void *);
+s32 drawPracticeMenu(void *);
+s32 drawBossSelectMenu(void *);
 s32 drawPilotSelectScreen(s32);
 s32 drawFighterSelectMenu(s32);
 s32 math_mtx4Identity(s32 *);
@@ -54,13 +54,13 @@ s32 math_mtx4Identity(s32 *);
         drawBossAttackScreen(menu);
         break;
     case 6:
-        func_802CB5A8(menu);
+        drawPracticeMenu(menu);
         break;
     case 7:
-        func_802CB66C(menu);
+        drawBossSelectMenu(menu);
         break;
     case 10:
-        func_802CB4E4(menu);
+        drawStageSelectMenu(menu);
         break;
     case 8:
         drawPilotSelectScreen((*(s32 *)((s8 *)menu + 0xC)));

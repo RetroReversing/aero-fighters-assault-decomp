@@ -1,15 +1,16 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* draft from the matched look-alike func_8030D7A4 (100% similar), tried by autopilot */
-/* adapted from similar verified C in func_802D36F0 in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
 void *SystemHeap_Malloc(s32);
-s32 func_80320BB8(void *);
-extern s32 D_80340740;
-void *func_8029FC40(void *arg0)
+void *initSubObjBlock(void *);
+extern s32 gTrackedObjVtable;
+
+/* Initializes a 0x310-byte pool sub-block: uses obj if given, otherwise allocates one. Runs the base sub-object init, then installs gTrackedObjVtable at +0x7C. Returns the block, or NULL if the allocation failed. */
+void *func_8029FC40(void *obj)
 {
-    s32 *__base_D_80342D50;
- do {
-  if ((arg0 != 0) || (arg0 = SystemHeap_Malloc(784))) { arg0 = arg0; func_80320BB8(arg0); arg0 = arg0; __base_D_80342D50 = &D_80340740;
- *((s32 **) (((char *) arg0) + 124)) = __base_D_80342D50; } return arg0; } while (0);
+    if ((obj != NULL) || (obj = SystemHeap_Malloc(0x310))) {
+        initSubObjBlock(obj);
+        *((s32 **)((char *)obj + 0x7C)) = &gTrackedObjVtable;
+    }
+    return obj;
 }
 

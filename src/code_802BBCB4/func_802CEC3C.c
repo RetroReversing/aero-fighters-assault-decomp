@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
-M2C_UNK update_rgba(u8, u8, u8, u8);              /* extern */
+M2C_UNK setTextRgba(u8, u8, u8, u8);              /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK geomVtxRecAppend(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK uvVtxSavePos();                            /* extern */
@@ -30,7 +30,7 @@ void func_802CEC3C(s32 textId, u8 r, u8 g, u8 b, u8 a) {
     geomVtxRecAppend(0x126, 0xD1, 0, 0, 0, 0, 0, 0, 0xFF);
     geomVtxRecAppend(0x19, 0xD1, 0, 0, 0, 0, 0, 0, 0xFF);
     uvVtxEndPoly();
-    update_rgba(r, g, b, a);
+    setTextRgba(r, g, b, a);
     setTextFontIndex(0);
     drawTextAt(textCenteredX(textId, 0x19, 0x126), 0xC3, textId);
 }

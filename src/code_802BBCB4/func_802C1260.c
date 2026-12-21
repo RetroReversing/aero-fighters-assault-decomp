@@ -1,15 +1,21 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* draft from the matched look-alike func_8030D7A4 (100% similar), tried by autopilot */
-/* adapted from similar verified C in func_802D36F0 in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
 void *SystemHeap_Malloc(s32);
-s32 func_802E8BA8(void *);
-extern s32 D_80341AA0;
-void *func_802C1260(void *arg0)
+s32 initBeamObjBlock(void *);
+extern s32 gBeamObjVtableAlt;
+/* Returns obj, or a newly allocated 312-byte beam object when obj is null; initialises it and sets its vtable at +0x7C. */
+void *func_802C1260(void *obj)
 {
-    s32 *__base_D_80342D50;
- do {
-  if ((arg0 != 0) || (arg0 = SystemHeap_Malloc(312))) { arg0 = arg0; func_802E8BA8(arg0); arg0 = arg0; __base_D_80342D50 = &D_80341AA0;
- *((s32 **) (((char *) arg0) + 124)) = __base_D_80342D50; } return arg0; } while (0);
-}
+    s32 *vtable;
 
+    do {
+        if ((obj != 0) || (obj = SystemHeap_Malloc(312))) {
+            obj = obj;
+            initBeamObjBlock(obj);
+            obj = obj;
+            vtable = &gBeamObjVtableAlt;
+            *((s32 **)((char *)obj + 124)) = vtable;
+        }
+        return obj;
+    } while (0);
+}

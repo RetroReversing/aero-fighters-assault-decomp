@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,17 +22,17 @@ M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *);        /* extern */
 extern M2C_UNK D_8032BA04;
 extern M2C_UNK D_8032BA18;
 
-void func_80318418(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *temp_v0;
-    u8 *var_v1;
+/* Reports the vehicle's position through its body sub-object's vtable; logs and faults if the body is missing. */ void func_80318418(void *vehicle, s32 outX, s32 outY, s32 outZ) {
+    void *bodyVt;
+    u8 *body;
 
-    var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
-    if (var_v1 == NULL) {
+    body = M2C_FIELD(vehicle, M2C_UNK **, 0xC);
+    if (body == NULL) {
         debugPrintf(&D_8032BA04, &D_8032BA18);
         *(s32 *)0 = (s32)(0x29A);
-        var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
+        body = M2C_FIELD(vehicle, M2C_UNK **, 0xC);
     }
-    temp_v0 = M2C_FIELD(var_v1, M2C_UNK **, 0xD8);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, s32, s32, s32), 0x54)(M2C_FIELD(temp_v0, s16 *, 0x50) + var_v1, arg1, arg2, arg3);
+    bodyVt = M2C_FIELD(body, M2C_UNK **, 0xD8);
+    M2C_FIELD(bodyVt, M2C_UNK (**)(void *, s32, s32, s32), 0x54)(M2C_FIELD(bodyVt, s16 *, 0x50) + body, outX, outY, outZ);
 }
 

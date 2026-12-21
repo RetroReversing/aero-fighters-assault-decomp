@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct Item Item;
 typedef struct List List;
@@ -19,7 +19,7 @@ struct List {
     Item items[1];
 };
 
-f32 func_8022ADA8(f32, f32);
+f32 vec2Dist(f32, f32);
 
 /* Returns 1 if the item at obj overlaps any other item in its list (distance under the sum of half-radii), 0 otherwise. */
 s32 func_802DA46C(void *obj, f32 x, f32 y) {
@@ -45,7 +45,7 @@ s32 func_802DA46C(void *obj, f32 x, f32 y) {
                 sp54[1] = item->x;
                 sp54[0] = item->y;
                 otherHalfRadius = item->radius * 0.5f;
-                if (func_8022ADA8(sp54[1] - x, sp54[0] - y) < (selfHalfRadius + otherHalfRadius)) {
+                if (vec2Dist(sp54[1] - x, sp54[0] - y) < (selfHalfRadius + otherHalfRadius)) {
                     return 1;
                 }
             }

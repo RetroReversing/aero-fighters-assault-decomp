@@ -1,41 +1,41 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
-s32 func_802D18E0(void *);
-extern s32 D_80343290;
+s32 initActorBase(void *);
+extern s32 gTurretPartVtable;
 extern f32 D_80343360;
 extern f32 D_80343364;
 extern f32 D_80343368;
-extern u8 D_80348B9A;
-void *func_802D65A0(void *arg0)
+extern u8 gCoinPresetIndex;
+/* Allocates an 0xE8-byte actor if none is given, initialises its base and vtable, and sets the 0xE0 parameter from the mode byte gCoinPresetIndex (1-3). */ void *func_802D65A0(void *actor)
 {
-  void *temp_v0;
+  void *newActor;
  goto dummy_label_782702; dummy_label_782702: ;
   
-  if ((arg0 != NULL) || ((temp_v0 = SystemHeap_Malloc(0xE8), arg0 = temp_v0, temp_v0 != NULL)))
+  if ((actor != NULL) || ((newActor = SystemHeap_Malloc(0xE8), actor = newActor, newActor != NULL)))
   {
     
     
-    func_802D18E0(arg0);
-    *((s32 **) (((char *) arg0) + 0xD8)) = &D_80343290;
-    *((s32 *) (((char *) arg0) + 0xDC)) = 0;
-    *((u8 *) (((char *) arg0) + 0xE4)) = 1;
-    *((u8 *) (((char *) arg0) + 0xE5)) = 0;
-    if (D_80348B9A == 1)
+    initActorBase(actor);
+    *((s32 **) (((char *) actor) + 0xD8)) = &gTurretPartVtable;
+    *((s32 *) (((char *) actor) + 0xDC)) = 0;
+    *((u8 *) (((char *) actor) + 0xE4)) = 1;
+    *((u8 *) (((char *) actor) + 0xE5)) = 0;
+    if (gCoinPresetIndex == 1)
     {
-      *((f32 *) (((char *) arg0) + 0xE0)) = (f32) D_80343360;
+      *((f32 *) (((char *) actor) + 0xE0)) = (f32) D_80343360;
     }
     else
-      if (D_80348B9A == 2)
+      if (gCoinPresetIndex == 2)
     {
-      *((f32 *) (((char *) arg0) + 0xE0)) = (f32) D_80343364;
+      *((f32 *) (((char *) actor) + 0xE0)) = (f32) D_80343364;
     }
     else
-      if (D_80348B9A == 3)
+      if (gCoinPresetIndex == 3)
     {
-      *((f32 *) (((char *) arg0) + 0xE0)) = (f32) D_80343368;
+      *((f32 *) (((char *) actor) + 0xE0)) = (f32) D_80343368;
     }
   }
-  return arg0;
+  return actor;
 }
 

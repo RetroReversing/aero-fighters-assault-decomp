@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,26 +18,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802888C8(void *, M2C_UNK);             /* extern */
+M2C_UNK destroyDobjWithParts(void *, M2C_UNK);             /* extern */
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
-M2C_UNK func_80308654(void *, M2C_UNK);             /* extern */
+M2C_UNK destroyBaseObj(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80322BA0();                            /* extern */
-extern M2C_UNK D_80347980;
-extern M2C_UNK func_802B3E60;
-extern M2C_UNK func_802BD278;
+extern M2C_UNK gVehicleObjectVtable;
+extern M2C_UNK destroyVehicleBase;
+extern M2C_UNK destroyTurretPart;
 
-void func_8032271C(u8 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x6C) = &D_80347980;
+/* Destroys a vehicle object: resets its vtable, destroys its sub-object arrays and parts, and frees the block when flags bit 0 is set. */
+void func_8032271C(u8 *vehicle, s32 flags) {
+    if (vehicle != NULL) {
+        M2C_FIELD(vehicle, M2C_UNK **, 0x6C) = &gVehicleObjectVtable;
         func_80322BA0();
-        SystemHeap_RunBlockFunc1Reverse(arg0 + 0x2C8C, 6, 0x6A0, &func_802B3E60, 0, 0);
-        SystemHeap_RunBlockFunc1Reverse(arg0 + 0xC0C, 4, 0x820, &func_802BD278, 0, 0);
-        func_802888C8(arg0 + 0x70, 2);
-        func_80308654(arg0, 0);
-        if (arg1 & 1) {
-            SystemHeap_Free(arg0);
+        SystemHeap_RunBlockFunc1Reverse(vehicle + 0x2C8C, 6, 0x6A0, &destroyVehicleBase, 0, 0);
+        SystemHeap_RunBlockFunc1Reverse(vehicle + 0xC0C, 4, 0x820, &destroyTurretPart, 0, 0);
+        destroyDobjWithParts(vehicle + 0x70, 2);
+        destroyBaseObj(vehicle, 0);
+        if (flags & 1) {
+            SystemHeap_Free(vehicle);
         }
     }
 }
-

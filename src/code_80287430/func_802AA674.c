@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80287988(s32);                         /* extern */
+M2C_UNK resetSubBlockState(s32);                         /* extern */
 M2C_UNK initDobjObject(void *, s32, s32, s32, f32, f32, s32, s32, s32); /* extern */
 s32 func_802A1A30(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 void *acquireTertiaryPoolSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
@@ -34,7 +34,7 @@ extern M2C_UNK D_80326138;
     dobj = NULL;
     allocIdx = func_802A1A30(arg0 + 0x6678, arg0 + 0x6768, 0x3C, arg0 + 0x6769, &D_80326128);
     if (allocIdx != 0) {
-        func_80287988(allocIdx);
+        resetSubBlockState(allocIdx);
         slot = acquireTertiaryPoolSlot(arg0 + 0x6E64, arg0 + 0x6EDC, 0x1E, arg0 + 0x6EDD, &D_80326138);
         dobj = slot;
         if (slot != NULL) {

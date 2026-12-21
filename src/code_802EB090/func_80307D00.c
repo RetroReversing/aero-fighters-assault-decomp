@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,17 +19,17 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK uvDobjFreeId(s32);                    /* extern */
-M2C_UNK func_80302394(s32, void *);                 /* extern */
+M2C_UNK stopEmitterSlot(s32, void *);                 /* extern */
 extern s32 gVehicleManager;
 
-void func_80307D00(u8 *arg0) {
-    s32 temp_a1;
+/* Frees the vehicle's dobj id (if assigned) and stops its two emitter slots in the vehicle manager's table. */ void func_80307D00(u8 *vehicle) {
+    s32 dobjId;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_a1 != 0xFFFF) {
-        uvDobjFreeId(temp_a1);
+    dobjId = M2C_FIELD(vehicle, s32 *, 4);
+    if (dobjId != 0xFFFF) {
+        uvDobjFreeId(dobjId);
     }
-    func_80302394(gVehicleManager + 0x8F4, arg0 + 0x384);
-    func_80302394(gVehicleManager + 0x8F4, arg0 + 0x38C);
+    stopEmitterSlot(gVehicleManager + 0x8F4, vehicle + 0x384);
+    stopEmitterSlot(gVehicleManager + 0x8F4, vehicle + 0x38C);
 }
 

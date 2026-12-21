@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,19 +19,19 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
-M2C_UNK func_8031C5B8(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8031DCE0(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80320C08(void *, M2C_UNK);             /* extern */
-extern M2C_UNK D_803406B0;
+M2C_UNK destroyPartSubObjAndFree(void *, M2C_UNK);             /* extern */
+M2C_UNK destroyOwnedSubObjAndFree(void *, M2C_UNK);             /* extern */
+M2C_UNK destroySubObjBlockCore(void *, M2C_UNK);             /* extern */
+extern M2C_UNK sPartObjVtable;
 
-void func_8029E690(u8 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x7C) = &D_803406B0;
-        func_8031DCE0(arg0 + 0x1F4, 2);
-        func_8031C5B8(arg0 + 0x104, 2);
-        func_80320C08(arg0, 0);
-        if (arg1 & 1) {
-            SystemHeap_Free(arg0);
+/* Destructor for a part object: resets its vtable, destroys its two sub-objects and the base, and frees the object if flags bit 0 is set. */ void func_8029E690(u8 *obj, s32 flags) {
+    if (obj != NULL) {
+        M2C_FIELD(obj, M2C_UNK **, 0x7C) = &sPartObjVtable;
+        destroyOwnedSubObjAndFree(obj + 0x1F4, 2);
+        destroyPartSubObjAndFree(obj + 0x104, 2);
+        destroySubObjBlockCore(obj, 0);
+        if (flags & 1) {
+            SystemHeap_Free(obj);
         }
     }
 }

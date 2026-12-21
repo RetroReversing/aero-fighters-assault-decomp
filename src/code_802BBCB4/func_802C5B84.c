@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 getVehicleState(s32);
 /* Sets the lock flag for a mount slot: 1 when the target's type matches the slot's kind and the target is valid, otherwise 0. */ s32 func_802C5B84(u8 *mount, s32 slot, u8 *target)

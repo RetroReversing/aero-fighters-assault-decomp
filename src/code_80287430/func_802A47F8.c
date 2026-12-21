@@ -1,34 +1,34 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void *func_8022BE54(s32);
+void *allocAligned8(s32);
 s32 fault_assert(s32 *, s32 *, s32);
 s32 func_8028D20C(void *);
 void *SystemHeap_Malloc(s32);
-s32 func_803085E8(void *);
+s32 allocInitSubObjectHdr(void *);
 extern s32 D_803252B0;
 extern s32 D_803252B8;
-extern s32 D_8033FF50;
-extern s32 D_803481C0;
-void func_802A47F8(void **arg0)
+extern s32 poolObjectVtableC;
+extern s32 gPoolBytesUsed;
+/* Allocates a 0x2AC-byte object into *slot (from the pool, else the system heap), sets its vtable poolObjectVtableC and initialises its sub-object at +0x70, and counts the bytes in gPoolBytesUsed. */ void func_802A47F8(void **slot)
 {
-  u8 *var_a1;
-  void *temp_v0;
-  void *temp_v0_2;
-  *arg0 = NULL;
-  temp_v0 = func_8022BE54(0x2AC);
-  *arg0 = temp_v0;
-  if (temp_v0 == NULL)
+  u8 *obj;
+  void *pooled;
+  void *heapObj;
+  *slot = NULL;
+  pooled = allocAligned8(0x2AC);
+  *slot = pooled;
+  if (pooled == NULL)
   {
     fault_assert(&D_803252B0, &D_803252B8, 0x2E);
   }
-  var_a1 = *arg0;
-  if ((var_a1 != NULL) && ((var_a1 != NULL) || ((temp_v0_2 = SystemHeap_Malloc(0x2AC), var_a1 = temp_v0_2, temp_v0_2 != NULL))))
+  obj = *slot;
+  if ((obj != NULL) && ((obj != NULL) || ((heapObj = SystemHeap_Malloc(0x2AC), obj = heapObj, heapObj != NULL))))
   {
-    func_803085E8(var_a1);
-    *((s32 **) (((char *) var_a1) + 0x6C)) = &D_8033FF50;
-    func_8028D20C(var_a1 + 0x70);
+    allocInitSubObjectHdr(obj);
+    *((s32 **) (((char *) obj) + 0x6C)) = &poolObjectVtableC;
+    func_8028D20C(obj + 0x70);
   }
-  D_803481C0 += 0x2AC;
+  gPoolBytesUsed += 0x2AC;
 }
 
 

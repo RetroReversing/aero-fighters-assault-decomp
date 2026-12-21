@@ -1,29 +1,15 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-f32 func_8031AD38(void *arg0, s16 arg1) {
-    switch (arg1) {                                 /* irregular */
+/* Returns one component of the object's vector at +0x5C: 1 = x, 2 = y, 3 = z; any other axis gives 0. */
+f32 func_8031AD38(void *obj, s16 axis) {
+    switch (axis) {
     case 1:
-        return M2C_FIELD(arg0, f32 *, 0x5C);
+        return *(f32 *)((s8 *)obj + 0x5C);
     case 2:
-        return M2C_FIELD(arg0, f32 *, 0x60);
+        return *(f32 *)((s8 *)obj + 0x60);
     case 3:
-        return M2C_FIELD(arg0, f32 *, 0x64);
+        return *(f32 *)((s8 *)obj + 0x64);
     default:
         return 0.0f;
     }
 }
-

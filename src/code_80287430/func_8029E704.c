@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 extern s32 D_803246D4;
 extern f32 D_803406E8;
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void rescaleTimingPair(void *, f32);
 
 /* Resets an effect slot: copies the source matrix, sets its scale, offsets and kind, then clears the sub-object timers and colour. */ void func_8029E704(u8 *obj, void *srcMtx, f32 rate, f32 yOffset, f32 xOffset, f32 zOffset, s32 kind) {
@@ -10,7 +10,7 @@ void rescaleTimingPair(void *, f32);
     s32 i;
     f32 alpha;
 
-    copy_matrix(obj + 0x80, srcMtx);
+    mtxCopy(obj + 0x80, srcMtx);
     *(f32 *)(obj + 0x100) = rate;
     *(f32 *)(obj + 0x54) = yOffset;
     *(f32 *)(obj + 0x50) = xOffset;
@@ -38,9 +38,9 @@ void rescaleTimingPair(void *, f32);
     ((void (*)(u8 *, s32, f32))(*(s32 **)(*(u8 **)(obj + 0x2A4) + 0x24)))(obj + *(s16 *)(*(u8 **)(obj + 0x2A4) + 0x20) + 0x1F4, 3, (f32)1.0);
     subObj = obj + 0x1F4;
     rescaleTimingPair(subObj, 5.0f);
-    copy_matrix(obj + 0x1F8, srcMtx);
+    mtxCopy(obj + 0x1F8, srcMtx);
     subObj[0xAC] = 1;
-    copy_matrix(obj + 0x108, srcMtx);
+    mtxCopy(obj + 0x108, srcMtx);
     *(u8 *)(obj + 0x1B0) = 1;
     alpha = (f32)1.0;
     i = (s32)(alpha * 255.0f);

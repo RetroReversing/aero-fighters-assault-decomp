@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,22 +16,22 @@ typedef s32 M2C_UNK32;
 M2C_UNK queueAnimClip(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern s32 gSlotBase;
 
-s32 func_802E8138(void *arg0) {
+/* Queues the two start animation clips once per actor, when its flag at +0x968 is set and +0x7D1 is clear; otherwise clears +0x7D1. */ s32 func_802E8138(void *actor) {
     s32 __repair_operand;
-    s32 temp_a0;
+    s32 animQueue;
 
-    if ((M2C_FIELD(arg0, u8 *, 0x968) != 0) && (M2C_FIELD(arg0, u8 *, 0x7D1) == 0)) {
+    if ((M2C_FIELD(actor, u8 *, 0x968) != 0) && (M2C_FIELD(actor, u8 *, 0x7D1) == 0)) {
         __repair_operand = gSlotBase;
-        temp_a0 = __repair_operand + 0x8F4;
-        __repair_operand = temp_a0;
-        queueAnimClip(temp_a0, 0x4C, 0x3D4CCCCD, 0x3F800000);
-        queueAnimClip(temp_a0, 0x47, 0x3D4CCCCD, 0x3F800000);
-        M2C_FIELD(arg0, s8 *, 0x7D0) = 0;
-        M2C_FIELD(arg0, u8 *, 0x7D1) = 1;
-        M2C_FIELD(arg0, s8 *, 0x7D2) = 0;
-        M2C_FIELD(arg0, s8 *, 0x7D3) = 0;
-        return M2C_FIELD(arg0, u8 *, 0x7D1);
+        animQueue = __repair_operand + 0x8F4;
+        __repair_operand = animQueue;
+        queueAnimClip(animQueue, 0x4C, 0x3D4CCCCD, 0x3F800000);
+        queueAnimClip(animQueue, 0x47, 0x3D4CCCCD, 0x3F800000);
+        M2C_FIELD(actor, s8 *, 0x7D0) = 0;
+        M2C_FIELD(actor, u8 *, 0x7D1) = 1;
+        M2C_FIELD(actor, s8 *, 0x7D2) = 0;
+        M2C_FIELD(actor, s8 *, 0x7D3) = 0;
+        return M2C_FIELD(actor, u8 *, 0x7D1);
     }
-    return M2C_FIELD(arg0, u8 *, 0x7D1) = 0;
+    return M2C_FIELD(actor, u8 *, 0x7D1) = 0;
 }
 

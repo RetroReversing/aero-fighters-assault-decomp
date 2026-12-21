@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 f32 func_80234B48(f32);
 f32 randomUnitFloat();
@@ -22,7 +22,7 @@ extern f64 D_803439D8;
     s32 probeHit;
 
     bodyMtx = hover + 0x2C;
-    copy_matrix(hoverMtx, bodyMtx);
+    mtxCopy(hoverMtx, bodyMtx);
     mtxTranslateBy(hoverMtx, 0.0f, -1.5f, 0.0f);
     nearGround = (*(f32 *)(hover + 0x64) - probeGroundHeight(hover, sp68, sp6C)) >= 70.0f;
     probeHit = checkItemCollision(hover, sp68, sp6C);

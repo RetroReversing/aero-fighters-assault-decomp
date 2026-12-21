@@ -1,15 +1,16 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
-s32 func_803085E8(void *);
-extern s32 D_8033FB30;
-void *func_80294680(void *arg0)
-{
-  if (arg0 != NULL || (arg0 = SystemHeap_Malloc(0x7C)) != NULL) {
-      func_803085E8(arg0);
-      *((s32 **) (((char *) arg0) + 0x6C)) = &D_8033FB30;
-      *((s32 *) (((char *) arg0) + 0x70)) = 1;
-    }
-    return arg0;
-}
+s32 allocInitSubObjectHdr(void *);
+extern s32 gSmallPoolVtable;
 
+/* Uses the given 0x7C-byte pool object, or allocates one if none is given; sets its base header, vtable and type field. */
+void *func_80294680(void *obj)
+{
+    if (obj != NULL || (obj = SystemHeap_Malloc(0x7C)) != NULL) {
+        allocInitSubObjectHdr(obj);
+        *((s32 **)((char *)obj + 0x6C)) = &gSmallPoolVtable;
+        *((s32 *)((char *)obj + 0x70)) = 1;
+    }
+    return obj;
+}

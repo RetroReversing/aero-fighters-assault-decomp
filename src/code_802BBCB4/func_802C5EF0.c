@@ -1,17 +1,19 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
-extern void func_8031D2C4(void *arg0);
-extern void func_8031D408(void *arg0);
-extern void initHudGauge(void *arg0);
+extern void initHudBar(void *hudBar);
+extern void allocSubObjectDefaultsSlow(void *subObj);
+extern void initHudGauge(void *hudGauge);
 
-void *func_802C5EF0(void *arg0)
+/* Initializes a 0x690-byte HUD object in place, or allocates one if hud is NULL: sets up the gauge at +4, two bars at +0x1E0 and +0x3C0, and a sub-object at +0x5A0. */
+void *func_802C5EF0(void *hud)
 {
-    if (arg0 != NULL || (arg0 = SystemHeap_Malloc(0x690)) != NULL) {
-        initHudGauge((s8 *)arg0 + 4);
-        func_8031D2C4((s8 *)arg0 + 0x1E0);
-        func_8031D2C4((s8 *)arg0 + 0x3C0);
-        func_8031D408((s8 *)arg0 + 0x5A0);
+    if (hud != NULL || (hud = SystemHeap_Malloc(0x690)) != NULL) {
+        initHudGauge((s8 *)hud + 4);
+        initHudBar((s8 *)hud + 0x1E0);
+        initHudBar((s8 *)hud + 0x3C0);
+        allocSubObjectDefaultsSlow((s8 *)hud + 0x5A0);
     }
-    return arg0;
+    return hud;
 }
+

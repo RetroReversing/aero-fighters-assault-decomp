@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct {
     u8 pad0[1];
@@ -16,16 +16,16 @@ extern char sSprtNsprtsLabel[];
 extern Sprite *gSpritePool;
 extern PoolConfig gPoolConfig;
 
-s32 func_80233CE8(void) {
-    s32 i;
+/* Claims the first free sprite in the pool, marks it active and returns its index; reports a capacity error and returns -1 when the pool is full. */ s32 func_80233CE8(void) {
+    s32 spriteId;
 
-    for (i = 0; i < gPoolConfig.nsprts; i++) {
-        if (gSpritePool[i].active == 0) {
-            gSpritePool[i].active = 1;
-            return i;
+    for (spriteId = 0; spriteId < gPoolConfig.nsprts; spriteId++) {
+        if (gSpritePool[spriteId].active == 0) {
+            gSpritePool[spriteId].active = 1;
+            return spriteId;
         }
     }
-    uvSysPropsCheckCapacity(i, sSprtNsprtsLabel, &gPoolConfig.nsprts);
+    uvSysPropsCheckCapacity(spriteId, sSprtNsprtsLabel, &gPoolConfig.nsprts);
     return -1;
 }
 

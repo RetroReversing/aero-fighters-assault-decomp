@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8033DEA0;
+extern M2C_UNK soundRangeTable;
 
-f32 func_803206A8(void *arg0, s32 arg1) {
-    f32 var_fv1;
-    s32 temp_v0;
+/* Returns the audible range of obj's sound: 3x the soundRangeTable entry for its sound id and level, or 3x 500 when the id is -1. */ f32 func_803206A8(void *obj, s32 level) {
+    f32 range;
+    s32 soundId;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x60);
-    var_fv1 = 500.0f;
-    if (temp_v0 != -1) {
-        var_fv1 = *((f32 *)((s8 *)&D_8033DEA0 + ((temp_v0 * 0x24) + (arg1 * 4))));
+    soundId = M2C_FIELD(obj, s32 *, 0x60);
+    range = 500.0f;
+    if (soundId != -1) {
+        range = *((f32 *)((s8 *)&soundRangeTable + ((soundId * 0x24) + (level * 4))));
     }
-    return var_fv1 * 3.0f;
+    return range * 3.0f;
 }
 

@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 getChanMatrix();
-void func_802CF03C(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3)
+/* Gets channel chanIndex's matrix and returns its translation (position) row through outX, outY and outZ. */ void func_802CF03C(s32 chanIndex, f32 *outX, f32 *outY, f32 *outZ)
 {
-    f32 sp18[4][4];
+    f32 mtx[4][4];
 
-    getChanMatrix(arg0, 1, sp18);
-    *arg1 = sp18[3][0];
-    *arg2 = sp18[3][1];
-    *arg3 = sp18[3][2];
+    getChanMatrix(chanIndex, 1, mtx);
+    *outX = mtx[3][0];
+    *outY = mtx[3][1];
+    *outZ = mtx[3][2];
 }
 

@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_802DA16C(void *);
+void releaseElemSlot(void *);
 
 typedef struct {
     u8 pad[0x24];
@@ -14,23 +14,23 @@ typedef struct {
     Elem elems[1];
 } Obj;
 
-void func_802DA9C4(Obj *arg0) {
+/* Clears the active flag of each of obj->count elements and releases its slot. */ void func_802DA9C4(Obj *obj) {
     u8 i;
-    Elem *p;
+    Elem *elem;
     s32 x = 0;
 
-    for (i = 0; i < arg0->count; i++) {
-        p = &arg0->elems[i];
+    for (i = 0; i < obj->count; i++) {
+        elem = &obj->elems[i];
         do {
-            p->unk24 = 0;
-            func_802DA16C(p);
+            elem->unk24 = 0;
+            releaseElemSlot(elem);
         } while ((long long)0);
         if ((long long)0) {
             x++;
         }
     }
     if ((long long)0) {
-        func_802DA16C((void *)x);
+        releaseElemSlot((void *)x);
     }
 }
 

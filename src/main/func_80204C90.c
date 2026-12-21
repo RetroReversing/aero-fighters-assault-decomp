@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 alClose();
 s32 func_80204E0C();
-s32 func_80205010();
+s32 reportAiOutOfSamples();
 s32 func_8022CA14();
 s32 rspLogEvent();
 s32 osRecvMesg();
@@ -36,7 +36,7 @@ typedef struct { short field_0; unsigned char pad_2[2]; int field_4; } __repair_
         case 1:
             if (func_80204E0C((*(s32 *)((char *)((gAudioPoolBufs + (((u32) gAudioFrameCounter % 3U) * 4))) + 8)), lastValue) != 0) {
                 osRecvMesg(gAudioMesgQueue, &msg, 1);
-                func_80205010((((__repair_record_sp54*)msg)->field_4));
+                reportAiOutOfSamples((((__repair_record_sp54*)msg)->field_4));
                 lastValue = (((__repair_record_sp54*)msg)->field_4);
             }
             break;

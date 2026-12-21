@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* identical to acquirePoolSlot (matched), with its names changed by decompdecomp */
 s32 debugPrintf();
 s32 getVehicleActive();
-s32 func_802A51EC();
+s32 allocVehicleBlockMem();
 extern char D_80324CD0[];
 extern char D_80324CF0[];
 
@@ -32,7 +32,7 @@ extern char D_80324CF0[];
         *failCount += 1;
     } else {
         slotPtr = (s32 *)((u32)handles + (u32)i * 4);
-        func_802A51EC(slotPtr);
+        allocVehicleBlockMem(slotPtr);
         handle = *slotPtr;
         result = handle;
         if (handle == 0) {

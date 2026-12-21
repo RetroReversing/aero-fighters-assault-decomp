@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,10 +20,11 @@ extern char sDobjSetStateNoDobjMsgCopy[];
 extern s16 gEntityTable;
 extern u16 gEntityCount;
 
-void func_8021BA1C(s32 arg0, s32 arg1) {
-    if ((s32) gEntityCount < arg0) {
-        debugPrintf(sDobjSetStateNoDobjMsgCopy, arg0);
+/* Clears the given flag bits on entity index in the entity table; reports and does nothing when the index is past the entity count. */
+void func_8021BA1C(s32 index, s32 mask) {
+    if ((s32) gEntityCount < index) {
+        debugPrintf(sDobjSetStateNoDobjMsgCopy, index);
         return;
     }
-    uvDobjSetFlags(arg0, M2C_FIELD(((*(s32 *)&gEntityTable) + (arg0 * 0x24)), u8 *, 8) & ~arg1);
+    uvDobjSetFlags(index, M2C_FIELD(((*(s32 *)&gEntityTable) + (index * 0x24)), u8 *, 8) & ~mask);
 }

@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 getEntityPartMatrix();
-s32 copy_matrix();
+s32 mtxCopy();
 
-void func_802D28A4(s32 *arg0) {
-    copy_matrix((s32)arg0 + 0x2C);
-    getEntityPartMatrix(*arg0, 0, (s32)arg0 + 0x2C);
+/* Copies the matrix stored at the object's +0x2C field and fetches the entity part matrix into it. */ void func_802D28A4(s32 *obj) {
+    mtxCopy((s32)obj + 0x2C);
+    getEntityPartMatrix(*obj, 0, (s32)obj + 0x2C);
 }
 

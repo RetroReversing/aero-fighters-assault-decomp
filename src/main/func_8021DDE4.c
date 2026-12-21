@@ -1,23 +1,23 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 advanceKeyframeSequence();
 extern s32 uvTSeqRecords;
 extern u16 gSeqObjCapacity;
 
-void func_8021DDE4(void)
+/* Steps every keyframe sequence record (0x18 bytes each, up to gSeqObjCapacity) whose active byte is set. */ void func_8021DDE4(void)
 {
-    s32 var_s1;
+    s32 i;
 
-    var_s1 = 0;
+    i = 0;
     if ((s32) gSeqObjCapacity > 0) {
         
         do {
-            if (*(u8 *) ((s8 *) uvTSeqRecords + var_s1 * 0x18) != 0) {
-                advanceKeyframeSequence(var_s1);
+            if (*(u8 *) ((s8 *) uvTSeqRecords + i * 0x18) != 0) {
+                advanceKeyframeSequence(i);
             }
-            var_s1 += 1;
+            i += 1;
             
-        } while (var_s1 < (s32) gSeqObjCapacity);
+        } while (i < (s32) gSeqObjCapacity);
     }
 }
 

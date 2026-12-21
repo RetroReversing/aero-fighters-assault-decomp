@@ -1,20 +1,21 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-extern s32 D_803466D0;
+extern s32 gVehiclePartVtable;
 
-s32 func_803172C4(void *arg0);
-void *SystemHeap_Malloc(s32 arg0);
-s32 func_802D4780(void *arg0);
-s32 func_802C490C(void *arg0);
+s32 initObjectBase(void *obj);
+void *SystemHeap_Malloc(s32 size);
+s32 initActorSubObject(void *obj);
+s32 initSubObjectSlot(void *obj);
 
-void *func_8030D26C(void *arg0)
+/* Allocates a 0x68C-byte vehicle part object unless one is passed in, then sets up its base, vtable and three sub-objects. */
+void *func_8030D26C(void *obj)
 {
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x68C)) != NULL)) {
-        func_803172C4(arg0);
-        *((s32 **)((s8 *)arg0 + 0x1A0)) = &D_803466D0;
-        func_802D4780((s8 *)arg0 + 0x1A4);
-        func_802C490C((s8 *)arg0 + 0x364);
-        func_802C490C((s8 *)arg0 + 0x4F8);
+    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0x68C)) != NULL)) {
+        initObjectBase(obj);
+        *((s32 **)((s8 *)obj + 0x1A0)) = &gVehiclePartVtable;
+        initActorSubObject((s8 *)obj + 0x1A4);
+        initSubObjectSlot((s8 *)obj + 0x364);
+        initSubObjectSlot((s8 *)obj + 0x4F8);
     }
-    return arg0;
+    return obj;
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 copy_matrix();
+s32 mtxCopy();
 s32 debugPrintf();
-extern void *gChanState;
+extern void *chanState;
 extern char sUvModelGetPosModelUndefinedMsg[];
 extern char sUvModelGetPosPartCountMsg[];
 
@@ -24,7 +24,7 @@ extern char sUvModelGetPosPartCountMsg[];
     void *model;
     void *sp1C;
 
-    model = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (modelId * 4));
+    model = *(s32 *)(M2C_FIELD(chanState, s32 *, 0x1C) + (modelId * 4));
     if (model == NULL) {
         debugPrintf(sUvModelGetPosModelUndefinedMsg, modelId);
         return;
@@ -34,7 +34,7 @@ extern char sUvModelGetPosPartCountMsg[];
         return;
     }
     sp1C = model;
-    copy_matrix(outMtx, M2C_FIELD(model, s32 *, 0x14) + (partIndex << 6));
+    mtxCopy(outMtx, M2C_FIELD(model, s32 *, 0x14) + (partIndex << 6));
     M2C_FIELD(outMtx, f32 *, 0x30) = (f32) (M2C_FIELD(outMtx, f32 *, 0x30) / M2C_FIELD(model, f32 *, 0x20));
     M2C_FIELD(outMtx, f32 *, 0x34) = (f32) (M2C_FIELD(outMtx, f32 *, 0x34) / M2C_FIELD(model, f32 *, 0x20));
     M2C_FIELD(outMtx, f32 *, 0x38) = (f32) (M2C_FIELD(outMtx, f32 *, 0x38) / M2C_FIELD(model, f32 *, 0x20));

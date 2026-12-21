@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 copy_matrix(void *, f32 *);
+s32 mtxCopy(void *, f32 *);
 f32 mathSinf(f32);
 f32 func_8022AC20(f32);
 s32 debugPrintf(s32 *);
@@ -80,7 +80,7 @@ extern s32 sUvFMtxRotUnknownAxisMsg;
 
     }
 
-    copy_matrix(mtx, result);
+    mtxCopy(mtx, result);
   }
 }
 

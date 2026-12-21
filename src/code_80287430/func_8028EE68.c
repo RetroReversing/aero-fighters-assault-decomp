@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,10 +15,11 @@ typedef s32 M2C_UNK32;
 
 s32 clearSpriteSlot();
 
-void func_8028EE68(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x10) = 0;
-    clearSpriteSlot(M2C_FIELD(arg0, s32 *, 0x358));
-    clearSpriteSlot(M2C_FIELD(arg0, s32 *, 0x35C));
-    clearSpriteSlot(M2C_FIELD(arg0, s32 *, 0x360));
+/* Clears an object's sprite-active byte at 0x10, then marks its three sprite slots (at 0x358, 0x35C, 0x360) inactive. */
+void func_8028EE68(void *obj) {
+    M2C_FIELD(obj, s8 *, 0x10) = 0;
+    clearSpriteSlot(M2C_FIELD(obj, s32 *, 0x358));
+    clearSpriteSlot(M2C_FIELD(obj, s32 *, 0x35C));
+    clearSpriteSlot(M2C_FIELD(obj, s32 *, 0x360));
 }
 

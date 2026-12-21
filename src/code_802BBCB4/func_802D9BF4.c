@@ -1,17 +1,19 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void math_mtx4Identity(float *);
 s32 getEntityPartMatrix(s32, s32, f32 *);
-void func_802D9BF4(u8 *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    f32 sp20[16];
-    void *temp_v0;
-    void *__repair_home0 = &arg0;
 
-    temp_v0 = *(void **)(arg0 + 0x27C);
-    ((void (*)(void *))(*(s32 **)((s8 *)temp_v0 + 0x94)))(((s8 *)*(s16 *)((s8 *)temp_v0 + 0x90)) + (s32)arg0 + 0x1A4);
-    math_mtx4Identity(sp20);
-    sp20[12] = arg1;
-    sp20[13] = arg2;
-    sp20[14] = arg3 + 3.0f;
-    getEntityPartMatrix(*(s32 *)(arg0 + 0x280), 0, sp20);
+/* Refreshes the sub-object at +0x27C, then places the entity part at +0x280 at offset (x, y, z + 3.0) using an identity matrix. */
+void func_802D9BF4(u8 *obj, f32 x, f32 y, f32 z) {
+    f32 mtx[16];
+    void *sub;
+    void *__repair_home0 = &obj;
+
+    sub = *(void **)(obj + 0x27C);
+    ((void (*)(void *))(*(s32 **)((s8 *)sub + 0x94)))(((s8 *)*(s16 *)((s8 *)sub + 0x90)) + (s32)obj + 0x1A4);
+    math_mtx4Identity(mtx);
+    mtx[12] = x;
+    mtx[13] = y;
+    mtx[14] = z + 3.0f;
+    getEntityPartMatrix(*(s32 *)(obj + 0x280), 0, mtx);
 }

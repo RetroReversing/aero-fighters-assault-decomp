@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 uvDobjSetModel(s32, s32);
-s32 func_8021B240(s32, s32, s32, s32);
+s32 setDobjProps(s32, s32, s32, s32);
 s32 getEntityPartMatrix(s32, s32, s32 *);
-s32 uvDobjAllocId();
+s32 allocEntityId();
 s32 loadLevelDs(s32);
 s32 mtxTranslateBy(s32 *, s32, s32, s32);
 s32 initBossStage(void *, s32, s32, void *, s32 *, s32);
 s32 func_8028DB0C(void *, s32 *);
 s32 setObjValueList(void *, s32, s32, s32 *);
-s32 func_8028DE50(void *, s32, s32 *);
+s32 setObjVec3Table(void *, s32, s32 *);
 s32 mtxRotateAxis(s32 *, s32, s32);
 s32 math_mtx4Identity(s32 *);
 extern s32 sTokyoLimbTableA;
@@ -33,15 +33,15 @@ extern s32 sTokyoBossName;
   setObjValueList(parts, 2, 0xB, &sTokyoLimbTableB);
   setObjValueList(parts, 3, 0xD, &sTokyoLimbTableC);
   func_8028DB0C(parts, &sTokyoBossParams);
-  func_8028DE50(parts, 5, &sTokyoBossPartTable);
-  dobjId = uvDobjAllocId();
+  setObjVec3Table(parts, 5, &sTokyoBossPartTable);
+  dobjId = allocEntityId();
   *((s32 *) (((char *) boss) + 0x2A8)) = dobjId;
   uvDobjSetModel(dobjId, 0x11);
   math_mtx4Identity(mtx);
   mtxTranslateBy(mtx, 0xC54B1800, 0x43AB199A, 0x41C80000);
   mtxRotateAxis(mtx, 0x4096CBE8, 0x7A);
   getEntityPartMatrix(*((s32 *) (((char *) boss) + 0x2A8)), 0, mtx);
-  func_8021B240(*((s32 *) (((char *) boss) + 0x2A8)), 3, 0, 0);
+  setDobjProps(*((s32 *) (((char *) boss) + 0x2A8)), 3, 0, 0);
   *((s32 *) (((char *) boss) + 0x29C)) = (s32) (*((s32 *) (((char *) boss) + 0x2A8)));
   return 1;
 }

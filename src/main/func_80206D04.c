@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void gfxPopMatrix(void);
 void uvGfxStatePush(void);
@@ -39,8 +39,8 @@ typedef struct {
     SubEntry8 *unk8;
 } TempS0;
 
-extern void *gChanState;
-extern s32 gChanRecords;
+extern void *chanState;
+extern s32 chanRecords;
 extern s32 gPendingEntryCountA;
 extern s32 gPendingEntryCountB;
 extern u8 *gPendingSortOrder;
@@ -79,13 +79,13 @@ block_17:
             switch (entry->unk0) {
             case 2: {
                 u16 *resIdx = entry->unk14;
-                slot = (TempS0 *)((struct __table_0_s32 *)(*(s32 *)((s8 *)gChanState + 0x1C)))->a[*resIdx];
+                slot = (TempS0 *)((struct __table_0_s32 *)(*(s32 *)((s8 *)chanState + 0x1C)))->a[*resIdx];
                 func_8021C5AC(resIdx, (s32)slot, entry->unk1);
                 break;
             }
             case 3: {
                 u16 *resIdx = entry->unk14;
-                slot = (TempS0 *)((struct __table_0_s32 *)(*(s32 *)((s8 *)gChanState + 0x1C)))->a[*resIdx];
+                slot = (TempS0 *)((struct __table_0_s32 *)(*(s32 *)((s8 *)chanState + 0x1C)))->a[*resIdx];
                 func_8021C9C0(resIdx, (s32)slot, entry->unk1, entry->unk8, entry->unkC);
                 break;
             }
@@ -96,7 +96,7 @@ block_17:
                 uvGfxStateClearFlags(0x99140000);
                 hook = entry->unk1C;
                 if (hook != NULL) {
-                    hook(entry->unk14, (chanRecord - gChanRecords) / 728);
+                    hook(entry->unk14, (chanRecord - chanRecords) / 728);
                 }
                 uvGfxStatePop();
                 break;
@@ -110,7 +110,7 @@ block_17:
                 break;
             case 4: {
                 u8 slotIdx;
-                slot = (TempS0 *)((s32 *)(*(s32 *)((s8 *)gChanState + 0x1C)))[*entry->unk14];
+                slot = (TempS0 *)((s32 *)(*(s32 *)((s8 *)chanState + 0x1C)))[*entry->unk14];
                 gfxMatrixHandleCreate(entry->unk20);
                 slotIdx = entry->unk1;
                 if (slot->unk8[slotIdx].unk5 != 0) {

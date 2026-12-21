@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,17 +14,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 debugPrintf();
-extern void *gChanState;
+extern void *chanState;
 extern char sUvSobjGetBoxModelUndefinedMsg[];
 
-s32 func_80211650(s32 arg0) {
-    void *temp_v1;
+/* Returns the bounds block for model modelId (min/max x, y, z floats), or 0 with a debug message if the model is not loaded. */
+s32 func_80211650(s32 modelId) {
+    void *model;
 
-    temp_v1 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (arg0 * 4));
-    if (temp_v1 == NULL) {
-        debugPrintf(sUvSobjGetBoxModelUndefinedMsg, arg0);
+    model = *(s32 *)(M2C_FIELD(chanState, s32 *, 0x1C) + (modelId * 4));
+    if (model == NULL) {
+        debugPrintf(sUvSobjGetBoxModelUndefinedMsg, modelId);
         return 0;
     }
-    return *M2C_FIELD(temp_v1, s32 **, 8) + 8;
+    return *M2C_FIELD(model, s32 **, 8) + 8;
 }
 

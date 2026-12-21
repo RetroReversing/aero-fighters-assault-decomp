@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,21 +16,21 @@ typedef s32 M2C_UNK32;
 
 s32 func_80222AA8();
 s32 uvSysPropsCheckCapacity();
-extern s32 gChanRecords;
-extern char gChanCount[];
+extern s32 chanRecords;
+extern char chanCount[];
 
-void func_80205D70(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void *temp_v1;
-    void *sp24;
+/* Stores four s16 values (left, top, right, bottom) in channel record chan of chanRecords, then refreshes it, when the channel count check passes. */ void func_80205D70(s32 chan, s32 left, s32 top, s32 right, s32 bottom) {
+    void *rec;
+    void *recCopy;
 
-    temp_v1 = (arg0 * 0x2D8) + gChanRecords;
-    sp24 = temp_v1;
-    if (uvSysPropsCheckCapacity(arg0, "CHAN_NCHANS", gChanCount) == 0) {
-        M2C_FIELD(temp_v1, s16 *, 0x2C6) = (s16) arg2;
-        M2C_FIELD(temp_v1, s16 *, 0x2C4) = (s16) arg1;
-        M2C_FIELD(temp_v1, s16 *, 0x2C8) = (s16) arg3;
-        M2C_FIELD(temp_v1, s16 *, 0x2CA) = (s16) arg4;
-        func_80222AA8(arg0, arg1, arg2, arg3, arg4);
+    rec = (chan * 0x2D8) + chanRecords;
+    recCopy = rec;
+    if (uvSysPropsCheckCapacity(chan, "CHAN_NCHANS", chanCount) == 0) {
+        M2C_FIELD(rec, s16 *, 0x2C6) = (s16) top;
+        M2C_FIELD(rec, s16 *, 0x2C4) = (s16) left;
+        M2C_FIELD(rec, s16 *, 0x2C8) = (s16) right;
+        M2C_FIELD(rec, s16 *, 0x2CA) = (s16) bottom;
+        func_80222AA8(chan, left, top, right, bottom);
     }
 }
 

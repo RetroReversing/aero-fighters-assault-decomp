@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8031AC94(void *, s32);                 /* extern */
+M2C_UNK removeFxRecord(void *, s32);                 /* extern */
 
-void func_8031F780(u8 *arg0, s32 arg1) {
-    u8 *sp18;
-    void *temp_v0;
+/* Calls the sub-object's vtable hook at +0x7C with obj's fx offset, then removes obj from the fx record list. */ void func_8031F780(u8 *obj, s32 unused) {
+    u8 *fx;
+    void *subObj;
 
-    sp18 = arg0;
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0xB0);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x7C)(M2C_FIELD(temp_v0, s16 *, 0x78) + arg0);
-    func_8031AC94(sp18, arg1);
+    fx = obj;
+    subObj = M2C_FIELD(obj, M2C_UNK **, 0xB0);
+    M2C_FIELD(subObj, M2C_UNK (**)(void *), 0x7C)(M2C_FIELD(subObj, s16 *, 0x78) + obj);
+    removeFxRecord(fx, unused);
 }
 

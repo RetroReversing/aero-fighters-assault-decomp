@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,21 +21,21 @@ extern f32 m2c_fbits;
 M2C_UNK destroyObject(void *, M2C_UNK);             /* extern */
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
-M2C_UNK func_80308654(void *, M2C_UNK);             /* extern */
+M2C_UNK destroyBaseObj(void *, M2C_UNK);             /* extern */
 extern M2C_UNK D_80343490;
-extern M2C_UNK func_802A03D4;
-extern M2C_UNK func_80308E80;
+extern M2C_UNK destroyStageObjBlock;
+extern M2C_UNK destroyObjAndFreeMem;
 
-void func_802D9254(u8 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x6C) = &D_80343490;
-        SystemHeap_RunBlockFunc1Reverse(arg0 + 0x5B88, 8, 0x484, &func_80308E80, 0, 0);
-        SystemHeap_RunBlockFunc1Reverse(arg0 + 0x2AC8, 8, 0x618, &func_802A03D4, 0, 0);
-        destroyObject(arg0 + 0x159C, 2);
-        destroyObject(arg0 + 0x70, 2);
-        func_80308654(arg0, 0);
-        if (arg1 & 1) {
-            SystemHeap_Free(arg0);
+/* Destroys a scene object: runs its block pools' destructors and its sub-objects, then frees the block when flags bit 0 is set. */ void func_802D9254(u8 *object, s32 flags) {
+    if (object != NULL) {
+        M2C_FIELD(object, M2C_UNK **, 0x6C) = &D_80343490;
+        SystemHeap_RunBlockFunc1Reverse(object + 0x5B88, 8, 0x484, &destroyObjAndFreeMem, 0, 0);
+        SystemHeap_RunBlockFunc1Reverse(object + 0x2AC8, 8, 0x618, &destroyStageObjBlock, 0, 0);
+        destroyObject(object + 0x159C, 2);
+        destroyObject(object + 0x70, 2);
+        destroyBaseObj(object, 0);
+        if (flags & 1) {
+            SystemHeap_Free(object);
         }
     }
 }

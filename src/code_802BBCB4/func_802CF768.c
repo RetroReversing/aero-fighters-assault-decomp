@@ -1,28 +1,28 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-f32 func_8022ADA8(f32, f32);
+f32 vec2Dist(f32, f32);
 f32 approxAtan2(f32, f32);
-extern f32 D_80342A3C;
+extern f32 angleBackward;
 
-f32 func_802CF768(void *arg0, void *arg1) {
-    f32 sp18[2];
-    f32 temp_fa0;
-    f32 temp_fa1;
-    f32 temp_fv1;
+/* Returns the heading angle in the x/z plane from object `to` toward object `from`; falls back to 0 or pi when the z delta is zero. */ f32 func_802CF768(void *from, void *to) {
+    f32 dir[2];
+    f32 negDz;
+    f32 dx;
+    f32 invLen;
 
-    temp_fa1 = (*(f32 *)((char *)(arg0) + 0x30)) - (*(f32 *)((char *)(arg1) + 0x30)); temp_fa0 = -((*(f32 *)((char *)(arg0) + 0x34)) - (*(f32 *)((char *)(arg1) + 0x34)));
-    if (temp_fa0 == 0.0f) {
+    dx = (*(f32 *)((char *)(from) + 0x30)) - (*(f32 *)((char *)(to) + 0x30)); negDz = -((*(f32 *)((char *)(from) + 0x34)) - (*(f32 *)((char *)(to) + 0x34)));
+    if (negDz == 0.0f) {
         f32 ret;
-        if (temp_fa1 >= 0.0f) {
+        if (dx >= 0.0f) {
             ret = 0.0f;
         } else {
-            ret = D_80342A3C;
+            ret = angleBackward;
         }
         return ret;
     }
-    sp18[1] = temp_fa0;
-    sp18[0] = temp_fa1;
-    temp_fv1 = 1.0f / func_8022ADA8(temp_fa0, temp_fa1);
-    return approxAtan2(sp18[0] * temp_fv1, sp18[1] * temp_fv1);
+    dir[1] = negDz;
+    dir[0] = dx;
+    invLen = 1.0f / vec2Dist(negDz, dx);
+    return approxAtan2(dir[0] * invLen, dir[1] * invLen);
 }
 

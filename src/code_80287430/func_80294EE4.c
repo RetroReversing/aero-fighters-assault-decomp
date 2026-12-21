@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,21 +16,21 @@ typedef s32 M2C_UNK32;
 
 s32 uvDobjFreeId();
 s32 SystemHeap_Free();
-s32 func_80320C08();
-extern char D_8033FC10[];
+s32 destroySubObjBlockCore();
+extern char gDobjObjectVtable[];
 
-void func_80294EE4(void *arg0, s32 arg1) {
-    s16 temp_v0;
+/* Destroys an object: frees its dobj id when state is 2, resets its vtable, runs the base destroy, and frees the block when freeFlags bit 0 is set. */ void func_80294EE4(void *obj, s32 freeFlags) {
+    s16 state;
 
-    if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, s16 *, 0x80);
-        M2C_FIELD(arg0, s32 **, 0x7C) = D_8033FC10;
-        if ((temp_v0 != 1) && (temp_v0 == 2)) {
-            uvDobjFreeId(M2C_FIELD(arg0, s32 *, 4));
+    if (obj != NULL) {
+        state = M2C_FIELD(obj, s16 *, 0x80);
+        M2C_FIELD(obj, s32 **, 0x7C) = gDobjObjectVtable;
+        if ((state != 1) && (state == 2)) {
+            uvDobjFreeId(M2C_FIELD(obj, s32 *, 4));
         }
-        func_80320C08(arg0, 0);
-        if (arg1 & 1) {
-            SystemHeap_Free(arg0);
+        destroySubObjBlockCore(obj, 0);
+        if (freeFlags & 1) {
+            SystemHeap_Free(obj);
         }
     }
 }

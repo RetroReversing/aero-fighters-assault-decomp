@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_802B3CD0(void *arg0, s32 arg1, s32 arg2) {
-    void *v;
-    v = *(void **)((s8 *)arg0 + 0x27C);
-    *(f32 *)((s8 *)arg0 + 0xAC) = (*(f32 (**)(void *))((s8 *)v + 0x3C))((s8 *)arg0 + *(s16 *)((s8 *)v + 0x38) + 0x1A4);
-    v = *(void **)((s8 *)arg0 + 0x27C);
-    *(f32 *)((s8 *)arg0 + 0xB4) = (*(f32 (**)(void *))((s8 *)v + 0x4C))((s8 *)arg0 + *(s16 *)((s8 *)v + 0x48) + 0x1A4);
-    v = *(void **)((s8 *)arg0 + 0x27C);
-    *(f32 *)((s8 *)arg0 + 0xB0) = (*(f32 (**)(void *))((s8 *)v + 0x44))((s8 *)arg0 + *(s16 *)((s8 *)v + 0x40) + 0x1A4);
+/* Asks the sub-object at +0x27C (through its vtable) for three float metrics and stores them in the object at +0xAC, +0xB0 and +0xB4. arg1 and arg2 are unused. */ void func_802B3CD0(void *obj, s32 arg1, s32 arg2) {
+    void *sub;
+    sub = *(void **)((s8 *)obj + 0x27C);
+    *(f32 *)((s8 *)obj + 0xAC) = (*(f32 (**)(void *))((s8 *)sub + 0x3C))((s8 *)obj + *(s16 *)((s8 *)sub + 0x38) + 0x1A4);
+    sub = *(void **)((s8 *)obj + 0x27C);
+    *(f32 *)((s8 *)obj + 0xB4) = (*(f32 (**)(void *))((s8 *)sub + 0x4C))((s8 *)obj + *(s16 *)((s8 *)sub + 0x48) + 0x1A4);
+    sub = *(void **)((s8 *)obj + 0x27C);
+    *(f32 *)((s8 *)obj + 0xB0) = (*(f32 (**)(void *))((s8 *)sub + 0x44))((s8 *)obj + *(s16 *)((s8 *)sub + 0x40) + 0x1A4);
 }
 

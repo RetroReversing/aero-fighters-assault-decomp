@@ -18,15 +18,15 @@ s32 getFxCount();
 s32 getFxRecord();
 s32 debugPrintVsfxName();
 
-void func_8031A648(void) {
-    s16 var_s0;
+/* Debug helper: prints the name of every sound effect record in the fx table, in order. */ void func_8031A648(void) {
+    s16 index;
 
-    var_s0 = 0;
+    index = 0;
     if (getFxCount() > 0) {
         do {
-            debugPrintVsfxName(getFxRecord(var_s0));
-            var_s0 += 1;
-        } while (var_s0 < getFxCount());
+            debugPrintVsfxName(getFxRecord(index));
+            index += 1;
+        } while (index < getFxCount());
     }
 }
 

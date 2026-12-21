@@ -1,34 +1,36 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void math_mtx4Identity(float *);
 void mtxTranslateBy(void *, f32, s32, f32);
 extern void *gSlotBase;
 
-s32 func_80308C40(u8 *arg0, s32 arg1, s32 arg2)
+/* Sets up a part's transform on first use from the slot base, then sets its alpha to full and returns 0 once its state is -1. */
+s32 func_80308C40(u8 *part, s32 unused1, s32 unused2)
 {
-    void *sp6C;
+    void *slotBase;
     s32 pad;
-    f32 sp5C[3];
-    f32 sp2C[12];
-    s32 var_v0;
-    s32 one;
+    f32 slotPos[3];
+    f32 mtx[12];
+    s32 result;
+    s32 alphaScale;
 
-    sp6C = gSlotBase;
-    if (*(s16 *)(arg0 + 0xF2) == 0) {
-        math_mtx4Identity(sp2C);
-        sp5C[0] = *(f32 *)((s8 *)sp6C + 0x4C0);
-        sp5C[1] = *(f32 *)((s8 *)sp6C + 0x4C4);
-        sp5C[2] = *(f32 *)((s8 *)sp6C + 0x4C8);
-        mtxTranslateBy(sp2C, 0.0f, 0xC1700000, 0.0f);
-        copy_matrix(arg0 + 4, sp2C);
-        *(s8 *)(arg0 + 0xAC) = 1;
+    slotBase = gSlotBase;
+    if (*(s16 *)(part + 0xF2) == 0) {
+        math_mtx4Identity(mtx);
+        slotPos[0] = *(f32 *)((s8 *)slotBase + 0x4C0);
+        slotPos[1] = *(f32 *)((s8 *)slotBase + 0x4C4);
+        slotPos[2] = *(f32 *)((s8 *)slotBase + 0x4C8);
+        mtxTranslateBy(mtx, 0.0f, 0xC1700000, 0.0f);
+        mtxCopy(part + 4, mtx);
+        *(s8 *)(part + 0xAC) = 1;
     }
-    one = (s32)sp6C * 0 + 1;
-    *(s16 *)(arg0 + 0x7C) = (s16)(one * 255.0f);
-    var_v0 = 1;
-    if (*(s16 *)(arg0 + 0x68) == -1) {
+    alphaScale = (s32)slotBase * 0 + 1;
+    *(s16 *)(part + 0x7C) = (s16)(alphaScale * 255.0f);
+    result = 1;
+    if (*(s16 *)(part + 0x68) == -1) {
         return 0;
     }
-    return var_v0;
+    return result;
 }
+

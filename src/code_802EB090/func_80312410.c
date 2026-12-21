@@ -1,40 +1,25 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+void *getAuxSlot(s32, s32);
+s32 setSlotPoolEntry(s32, s32, void *);
+s32 setSubObjectLink(void *);
+void setObjFlags(void *, s32);
+void func_80311B70(void *, s32);
 
-M2C_UNK func_802AA418(s32, M2C_UNK, void *);        /* extern */
-void *getAuxSlot(s32, M2C_UNK);                  /* extern */
-M2C_UNK setSubObjectLink(void *);                      /* extern */
-M2C_UNK func_802BCEAC(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80311B70(void *, s32);         /* extern */
+/* Sets up the aux slot and sub-object of an enemy object: sets its flags, links it and registers it in the slot pool. */
+void func_80312410(void *obj) {
+    void *aux;
+    void *slot;
 
-void func_80312410(void *arg0) {
-    void *sp2C;
-    
-    void *temp_a2;
-    
-
-    temp_a2 = getAuxSlot(M2C_FIELD(arg0, s32 *, 0x14), 1);
-    sp2C = temp_a2;
-    func_802BCEAC(temp_a2, -1);
-    M2C_FIELD(sp2C, s32 *, 0x78) = (s32) (M2C_FIELD(sp2C, s32 *, 0x78) & 0xFFFF7FE7);
-    setSubObjectLink(sp2C);
-    temp_a2 = (unsigned char *) arg0 + 0x70;
-    sp2C = temp_a2;
-    func_80311B70(temp_a2, M2C_FIELD(arg0, s32 *, 0x3F8));
-    func_802AA418(M2C_FIELD(arg0, s32 *, 0x14), 0, temp_a2);
-    M2C_FIELD(arg0, s16 *, 0x400) = 0;
+    slot = getAuxSlot(*(s32 *)((s8 *)obj + 0x14), 1);
+    aux = slot;
+    setObjFlags(slot, -1);
+    *(s32 *)((s8 *)aux + 0x78) = (s32) (*(s32 *)((s8 *)aux + 0x78) & 0xFFFF7FE7);
+    setSubObjectLink(aux);
+    slot = (u8 *)obj + 0x70;
+    aux = slot;
+    func_80311B70(slot, *(s32 *)((s8 *)obj + 0x3F8));
+    setSlotPoolEntry(*(s32 *)((s8 *)obj + 0x14), 0, slot);
+    *(s16 *)((s8 *)obj + 0x400) = 0;
 }
 

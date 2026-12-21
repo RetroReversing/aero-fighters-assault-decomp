@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void debugPrintf(void *, f64);
-extern s32 D_803293A4;
+extern s32 sSinTableDumpFmt;
 extern f32 sSinTable[];
-void func_803005DC(void)
+/* Debug helper: prints the 16 entries of the sine table, one per line, using sSinTableDumpFmt. */ void func_803005DC(void)
 {
-    s16 i;
-    for (i = 0; i < 0x10; i++) {
-        debugPrintf(&D_803293A4, (f64)sSinTable[i]);
+    s16 entryIdx;
+    for (entryIdx = 0; entryIdx < 0x10; entryIdx++) {
+        debugPrintf(&sSinTableDumpFmt, (f64)sSinTable[entryIdx]);
     }
 }

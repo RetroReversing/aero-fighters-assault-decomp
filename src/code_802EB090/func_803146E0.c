@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void math_mtx4Identity(float *);
 s32 getEntityPartMatrix(s32, s32, f32 *);
@@ -6,23 +6,23 @@ void getAimAnglesToPoint(s32, f32, f32, f32, f32 *, s32 *);
 void mtxRotateAxis(f32 *, f32, s32);
 extern f32 D_803472D0;
 
-void func_803146E0(u8 *arg0) {
-    f32 sp38[16];
-    f32 sp28[4];
-    s32 sp24;
-    void *temp_v0;
+/* Rebuilds an object part's matrix so it points at its aim target: aims at the part's translation, then rotates about axis 0x7A by the aim angle plus pi. */ void func_803146E0(u8 *obj) {
+    f32 mtx[16];
+    f32 aimVec[4];
+    s32 unusedAngle;
+    void *partOps;
 
-    temp_v0 = *(void **)(arg0 + 0x27C);
-    ((void (*)(u8 *, f32 *, u8 *))(*(s32 *)((s8 *)temp_v0 + 0x14)))(arg0 + *(s16 *)((s8 *)temp_v0 + 0x10) + 0x1A4, sp38, arg0);
-    sp28[3] = sp38[12];
-    sp28[2] = sp38[13];
-    sp28[1] = sp38[14];
-    getAimAnglesToPoint(0, sp38[12], sp38[13], sp38[14], sp28, &sp24);
-    math_mtx4Identity(sp38);
-    sp38[12] = sp28[3];
-    sp38[13] = sp28[2];
-    sp38[14] = sp28[1];
-    mtxRotateAxis(sp38, sp28[0] + D_803472D0, 0x7A);
-    getEntityPartMatrix(*(s32 *)(arg0 + 4), 0, sp38);
+    partOps = *(void **)(obj + 0x27C);
+    ((void (*)(u8 *, f32 *, u8 *))(*(s32 *)((s8 *)partOps + 0x14)))(obj + *(s16 *)((s8 *)partOps + 0x10) + 0x1A4, mtx, obj);
+    aimVec[3] = mtx[12];
+    aimVec[2] = mtx[13];
+    aimVec[1] = mtx[14];
+    getAimAnglesToPoint(0, mtx[12], mtx[13], mtx[14], aimVec, &unusedAngle);
+    math_mtx4Identity(mtx);
+    mtx[12] = aimVec[3];
+    mtx[13] = aimVec[2];
+    mtx[14] = aimVec[1];
+    mtxRotateAxis(mtx, aimVec[0] + D_803472D0, 0x7A);
+    getEntityPartMatrix(*(s32 *)(obj + 4), 0, mtx);
 }
 

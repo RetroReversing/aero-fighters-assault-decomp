@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 setTextFontIndex(s32);
 s32 func_8021E6EC(f64, f64);
-s32 update_rgba(s32, s32, s32, s32);
+s32 setTextRgba(s32, s32, s32, s32);
 s32 drawTextAt(s32, s32, s32 *);
 s32 flushSpriteDrawRequests();
 s32 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -18,7 +18,7 @@ s32 math_mtx4Identity(s32 *);
 s32 math_mtx4Ortho(s32 *, f32, f32, f32, f32);
 s32 copyStreamData(s32 *, s32 *, s32);
 s32 func_8023072C(s32 *, s32 *, s32);
-s32 func_8023413C(s32);
+s32 uvSprtDraw(s32);
 s32 drawBannerQuad();
 s32 func_802F1444(void *, s32, s32, s32);
 extern s32 *D_803284C4;
@@ -61,10 +61,10 @@ extern u8 D_80348BB8;
   gfxPopMatrix();
   uvGfxStatePop();
   setTextFontIndex(0);
-  update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+  setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
   drawTextAt(0x1F, 0x84, &D_803284C8);
   func_8021E6EC(0.8999999761581421, 0.8999999761581421);
-  update_rgba(0, 0, 0, 0xFF);
+  setTextRgba(0, 0, 0, 0xFF);
   drawTextAt(0x64, 0xCC, &D_803284CC);
   drawTextAt(0x64, 0x26, &D_803284DC);
   flushSpriteDrawRequests();
@@ -74,15 +74,15 @@ extern u8 D_80348BB8;
   {
     func_8021E6EC(1.0, 1.0);
     setTextFontIndex(7);
-    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8023072C(D_803284C4, &D_803284E8, D_80348B78);
     drawTextAt(0xD5, 0x70, D_803284C4);
     setTextFontIndex(0);
-    update_rgba(0xFF, 0xCA, 7, 0xFF);
-    update_rgba(0xFF, 0xCA, 7, 0xFF);
+    setTextRgba(0xFF, 0xCA, 7, 0xFF);
+    setTextRgba(0xFF, 0xCA, 7, 0xFF);
     drawTextAt(0xF0, 0x81, &scoreBuf);
-    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_802F1444(state, 0x52, 0x78, 0);
-    func_8023413C(*((s32 *) (((char *) state) + 0x50)));
+    uvSprtDraw(*((s32 *) (((char *) state) + 0x50)));
   }
 }

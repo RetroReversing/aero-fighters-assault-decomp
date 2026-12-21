@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef union {
     struct {
@@ -16,27 +16,27 @@ typedef union {
     _g->words.w1 = (unsigned int)(m); \
 }
 
-void func_80222CBC(s32 arg0);
-s32 func_80222E24(void);
+void storeDrawMtx(s32 mtx);
+s32 getDrawCmdSlot(void);
 s32 osVirtualToPhysical(s32);
-extern u16 gActiveBufferIdx;
+extern u16 gActiveDrawBuf;
 extern Gfx *gDisplayListPtr;
 extern s32 gDrawItemCount[];
 extern s32 gDrawItemCountB[];
 
-void func_80222F30(s32 arg0, s32 arg1) {
-    u8 flags;
-    s32 phys;
+/* Stores a matrix in the next draw slot and appends a G_MTX display list command for it (projection or modelview). */
+void func_80222F30(s32 mtx, s32 isProjection) {
+    u8 mtxParams;
+    s32 mtxPhysAddr;
 
-    func_80222CBC(arg0);
-    if (arg1 != 0) {
-        flags = 4;
+    storeDrawMtx(mtx);
+    if (isProjection != 0) {
+        mtxParams = 4;
     } else {
-        flags = 0;
+        mtxParams = 0;
     }
-    phys = osVirtualToPhysical(func_80222E24());
-    gSPMatrix(gDisplayListPtr++, phys, flags);
-    gDrawItemCount[gActiveBufferIdx]++;
-    gDrawItemCountB[gActiveBufferIdx]++;
+    mtxPhysAddr = osVirtualToPhysical(getDrawCmdSlot());
+    gSPMatrix(gDisplayListPtr++, mtxPhysAddr, mtxParams);
+    gDrawItemCount[gActiveDrawBuf]++;
+    gDrawItemCountB[gActiveDrawBuf]++;
 }
-

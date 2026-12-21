@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,19 +20,19 @@ extern f32 m2c_fbits;
 
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
-M2C_UNK func_80308654(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8031DCE0(void *, M2C_UNK);             /* extern */
+M2C_UNK destroyBaseObj(void *, M2C_UNK);             /* extern */
+M2C_UNK destroyOwnedSubObjAndFree(void *, M2C_UNK);             /* extern */
 extern M2C_UNK D_803468C0;
-extern M2C_UNK func_802B3E60;
+extern M2C_UNK destroyVehicleBase;
 
-void func_8030E334(u8 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x6C) = &D_803468C0;
-        func_8031DCE0(arg0 + 0x1B00, 2);
-        SystemHeap_RunBlockFunc1Reverse(arg0 + 0x80, 4, 0x6A0, &func_802B3E60, 0, 0);
-        func_80308654(arg0, 0);
-        if (arg1 & 1) {
-            SystemHeap_Free(arg0);
+/* Destroys an object with a smaller block array: installs its vtable, runs the block and sub-object teardown, then frees the object when bit 0 of flags is set. */ void func_8030E334(u8 *obj, s32 flags) {
+    if (obj != NULL) {
+        M2C_FIELD(obj, M2C_UNK **, 0x6C) = &D_803468C0;
+        destroyOwnedSubObjAndFree(obj + 0x1B00, 2);
+        SystemHeap_RunBlockFunc1Reverse(obj + 0x80, 4, 0x6A0, &destroyVehicleBase, 0, 0);
+        destroyBaseObj(obj, 0);
+        if (flags & 1) {
+            SystemHeap_Free(obj);
         }
     }
 }

@@ -1,17 +1,15 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
-s32 func_80320BB8(void *);
-extern s32 D_80344050;
-void *func_802E8BA8(void *arg0)
-{
-  if (arg0 != NULL || (arg0 = SystemHeap_Malloc(0x12C)) != NULL) {
-      func_80320BB8(arg0);
-      *((s32 **) (((char *) arg0) + 0x7C)) = &D_80344050;
-      *((s32 *) (((char *) arg0) + 4)) = 0xFFFF;
-      *((s16 *) (((char *) arg0) + 0x80)) = 0;
- dummy_label_19327: ;
-    }
-    return arg0;
-}
+s32 initSubObjBlock(void *);
+extern s32 gBeamObjVtable;
 
+/* Allocates a 0x12C-byte beam object if none is given, initializes its base block, and sets the beam vtable and default fields. */ void *func_802E8BA8(void *obj) {
+    if (obj != NULL || (obj = SystemHeap_Malloc(0x12C)) != NULL) {
+        initSubObjBlock(obj);
+        *((s32 **) (((char *) obj) + 0x7C)) = &gBeamObjVtable;
+        *((s32 *) (((char *) obj) + 4)) = 0xFFFF;
+        *((s16 *) (((char *) obj) + 0x80)) = 0;
+    }
+    return obj;
+}

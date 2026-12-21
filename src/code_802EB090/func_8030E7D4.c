@@ -1,16 +1,17 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_80302394(s32 arg0, void *arg1);
-extern s8 D_80348B9A;
+void stopEmitterSlot(s32 arg0, void *arg1);
+extern s8 gCoinPresetIndex;
 
-void func_8030E7D4(u8 *arg0)
+/* Marks the actor's emitter state as idle, saves the actor's byte at 0x1C30 to gCoinPresetIndex, and stops the four emitter slots at 0x1C00-0x1C18. */
+void func_8030E7D4(u8 *actor)
 {
-    s8 *p;
-    p = *(s8 **)(arg0 + 0x14);
-    *(s32 *)(p + 0x7168) = -1;
-    D_80348B9A = (s8)*(s32 *)(arg0 + 0x1C30);
-    func_80302394((s32)(*(s8 **)(arg0 + 0x14) + 0x8F4), arg0 + 0x1C00);
-    func_80302394((s32)(*(s8 **)(arg0 + 0x14) + 0x8F4), arg0 + 0x1C08);
-    func_80302394((s32)(*(s8 **)(arg0 + 0x14) + 0x8F4), arg0 + 0x1C10);
-    func_80302394((s32)(*(s8 **)(arg0 + 0x14) + 0x8F4), arg0 + 0x1C18);
+    s8 *state;
+    state = *(s8 **)(actor + 0x14);
+    *(s32 *)(state + 0x7168) = -1;
+    gCoinPresetIndex = (s8)*(s32 *)(actor + 0x1C30);
+    stopEmitterSlot((s32)(*(s8 **)(actor + 0x14) + 0x8F4), actor + 0x1C00);
+    stopEmitterSlot((s32)(*(s8 **)(actor + 0x14) + 0x8F4), actor + 0x1C08);
+    stopEmitterSlot((s32)(*(s8 **)(actor + 0x14) + 0x8F4), actor + 0x1C10);
+    stopEmitterSlot((s32)(*(s8 **)(actor + 0x14) + 0x8F4), actor + 0x1C18);
 }

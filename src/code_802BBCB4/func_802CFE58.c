@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 extern u16 selectorCount[];
 extern u16 selectorIndex[];
@@ -7,6 +7,15 @@ extern u8 selectorReverse[];
 extern u8 selectorState[];
 extern s32 D_80327818;
 extern s32 gSlotBase;
-void func_802CFE58(u16 arg0, u16 arg1, u8 arg2, s32 arg3, u8 arg4)
-{ selectorCount[arg3] = arg0; selectorIndex[arg3] = arg1; selectorWraps[arg3] = arg2; selectorReverse[arg3] = ((((arg4 & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF; selectorState[arg3] = 3; D_80327818 = gSlotBase; }
 
+/* Stores the count, start index, wrap flag and direction flag for selector slot
+ * `slot`, marks its state as 3 (active), and records the current slot base. */
+void func_802CFE58(u16 count, u16 index, u8 wraps, s32 slot, u8 reverse)
+{
+  selectorCount[slot] = count;
+  selectorIndex[slot] = index;
+  selectorWraps[slot] = wraps;
+  selectorReverse[slot] = ((((reverse & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF;
+  selectorState[slot] = 3;
+  D_80327818 = gSlotBase;
+}

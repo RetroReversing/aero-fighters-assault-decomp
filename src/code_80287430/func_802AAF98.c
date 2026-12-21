@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,19 +19,19 @@ M2C_UNK func_802D0754(void *, s32, s32, s32, f32, f32, f32, f32, s32, s32, s32);
 M2C_UNK func_802D1848(void *, u8);                  /* extern */
 extern M2C_UNK D_803261E4;
 
-void *func_802AAF98(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, s32 arg8, s32 arg9, u8 arg10, u8 arg11) {
-    u8 *temp_v0;
-    void *temp_v0_2;
-    s32 temp;
+/* Takes a free missile slot from the owner's pool, initialises it with the given launch parameters and flag, and returns it (NULL if the pool is full). */ void *func_802AAF98(s32 owner, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, s32 arg8, s32 arg9, u8 missileFlag, u8 arg11) {
+    u8 *missile;
+    void *missileOps;
+    s32 poolBase;
 
-    temp = arg0 + 0x6C3C;
-    temp_v0 = acquireMissileSlot(temp, arg0 + 0x6CDC, 0x28, arg0 + 0x6CDD, &D_803261E4);
-    if (temp_v0 != NULL) {
-        do { func_802D0754(temp_v0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, (s32) arg11); } while (0);
-        temp_v0_2 = M2C_FIELD(temp_v0, M2C_UNK **, 0x7C);
-        M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(temp_v0_2, s16 *, 0x28) + temp_v0, 1);
-        func_802D1848(temp_v0, arg10);
+    poolBase = owner + 0x6C3C;
+    missile = acquireMissileSlot(poolBase, owner + 0x6CDC, 0x28, owner + 0x6CDD, &D_803261E4);
+    if (missile != NULL) {
+        do { func_802D0754(missile, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, (s32) arg11); } while (0);
+        missileOps = M2C_FIELD(missile, M2C_UNK **, 0x7C);
+        M2C_FIELD(missileOps, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(missileOps, s16 *, 0x28) + missile, 1);
+        func_802D1848(missile, missileFlag);
     }
-    return temp_v0;
+    return missile;
 }
 

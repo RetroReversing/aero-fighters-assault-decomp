@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,21 +16,21 @@ typedef s32 M2C_UNK32;
 
 s32 math_mtx4Identity(s32);             /* extern */
 
-void func_802D3ECC(u8 *arg0, u8 arg1) {
-    math_mtx4Identity(arg0 + 0x2C);
-    (*(volatile f32 *)((s8 *)arg0 + 0x20)) = 0.0f;
-    (*(volatile f32 *)((s8 *)arg0 + 0x24)) = 0.0f;
-    (*(volatile f32 *)((s8 *)arg0 + 0x28)) = 0.0f;
-    (*(u8 *)((s8 *)arg0 + 0x1C)) = arg1;
-    (*(volatile s8 *)((s8 *)arg0 + 0x100)) = 0;
-    (*(s32 *)((s8 *)arg0 + 0xDC)) = 0;
-    (*(s32 *)((s8 *)arg0 + 0xE0)) = 0;
-    (*(s32 *)((s8 *)arg0 + 0xFC)) = 0;
-    (*(f32 *)((s8 *)arg0 + 0x104)) = 0.0f;
-    (*(f32 *)((s8 *)arg0 + 0xE4)) = 0.0f;
-    (*(f32 *)((s8 *)arg0 + 0x110)) = 0.0f;
-    (*(f32 *)((s8 *)arg0 + 0xF0)) = -1000.0f;
-    (*(f32 *)((s8 *)arg0 + 0xF4)) = -1000.0f;
-    (*(f32 *)((s8 *)arg0 + 0xF8)) = -1000.0f;
+/* Initializes a HUD gauge: identity transform, zeroed position and state, and far-off-screen (-1000) target coordinates. */ void func_802D3ECC(u8 *gauge, u8 kind) {
+    math_mtx4Identity(gauge + 0x2C);
+    (*(volatile f32 *)((s8 *)gauge + 0x20)) = 0.0f;
+    (*(volatile f32 *)((s8 *)gauge + 0x24)) = 0.0f;
+    (*(volatile f32 *)((s8 *)gauge + 0x28)) = 0.0f;
+    (*(u8 *)((s8 *)gauge + 0x1C)) = kind;
+    (*(volatile s8 *)((s8 *)gauge + 0x100)) = 0;
+    (*(s32 *)((s8 *)gauge + 0xDC)) = 0;
+    (*(s32 *)((s8 *)gauge + 0xE0)) = 0;
+    (*(s32 *)((s8 *)gauge + 0xFC)) = 0;
+    (*(f32 *)((s8 *)gauge + 0x104)) = 0.0f;
+    (*(f32 *)((s8 *)gauge + 0xE4)) = 0.0f;
+    (*(f32 *)((s8 *)gauge + 0x110)) = 0.0f;
+    (*(f32 *)((s8 *)gauge + 0xF0)) = -1000.0f;
+    (*(f32 *)((s8 *)gauge + 0xF4)) = -1000.0f;
+    (*(f32 *)((s8 *)gauge + 0xF8)) = -1000.0f;
 }
 

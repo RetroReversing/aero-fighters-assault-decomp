@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* identical to func_80227DE8 (matched), with its names changed by decompdecomp */
+/* identical to loadResourceComm (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 allocStreamCursor();
+s32 allocIffFileSlot();
 s32 freeStreamCursor();
 s32 readStreamChunk();
-s32 func_80226C48();
+s32 uvExpandTextureImg();
 extern s32 gResourceSlotTable;
 
 s32 func_80227E9C(s32 arg0) {
@@ -20,12 +20,12 @@ int __repair_literal;
 __repair_literal = 4;
 
 
-    do { temp_v0 = allocStreamCursor(*(s32 *)(gResourceSlotTable + ((unsigned)arg0 * __repair_literal))); } while (0);
+    do { temp_v0 = allocIffFileSlot(*(s32 *)(gResourceSlotTable + ((unsigned)arg0 * __repair_literal))); } while (0);
     var_v0 = readStreamChunk(temp_v0, &sp34, &sp30, 1);
     if (var_v0) {
         do {
             if (var_v0 == 0x434F4D4D) {
-                sp2C = func_80226C48(sp30);
+                sp2C = uvExpandTextureImg(sp30);
             }
             var_v0 = readStreamChunk(temp_v0, &sp34, &sp30, 1);
         } while (var_v0 != 0);

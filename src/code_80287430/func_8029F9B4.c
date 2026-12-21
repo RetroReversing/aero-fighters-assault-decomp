@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 void setObjSoundState(void *, u8);
-void func_8029F9B4(u8 *arg0, u8 arg1) {
-    void *temp_v0;
-    setObjSoundState(arg0, arg1);
-    temp_v0 = M2C_FIELD(arg0, s32 **, 0x130);
-    M2C_FIELD(temp_v0, s32 (**)(void *), 0x7C)(M2C_FIELD(temp_v0, s16 *, 0x78) + arg0 + 0x80);
+/* Sets the object's sound state, then calls the update method from the part at +0x130 with the object's sub-block at +0x80 (offset from +0x78). */ void func_8029F9B4(u8 *obj, u8 state) {
+    void *part;
+    setObjSoundState(obj, state);
+    part = M2C_FIELD(obj, s32 **, 0x130);
+    M2C_FIELD(part, s32 (**)(void *), 0x7C)(M2C_FIELD(part, s16 *, 0x78) + obj + 0x80);
 }
 

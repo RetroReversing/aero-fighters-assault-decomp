@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void debugPrintf(void *, void *, void *);
 s32 func_802AECD8(s32);
 s32 func_802AEE00(s32);
 void getVertAngleBetween(void *, void *);
-void *func_80318350(s32);
+void *getVehicleObj(s32);
 extern s32 gVehicleManager;
 extern u8 D_8032B8D4[];
 extern u8 D_8032B8E8[];
@@ -25,7 +25,7 @@ extern u8 D_8032B8E8[];
     }
     ownerComp = *(u8 **)(vehicle + 0xD8);
     ((void (*)(void *, void *, void *))(*(s32 *)(ownerComp + 0x14)))(*(s16 *)(ownerComp + 0x10) + vehicle, ownerMtx, owner);
-    targetVehicle = func_80318350(target);
+    targetVehicle = getVehicleObj(target);
     targetComp = *(u8 **)(targetVehicle + 0xD8);
     ((void (*)(void *, void *))(*(s32 *)(targetComp + 0x14)))(*(s16 *)(targetComp + 0x10) + targetVehicle, targetMtx);
     if (func_802AECD8(gVehicleManager) == target) {

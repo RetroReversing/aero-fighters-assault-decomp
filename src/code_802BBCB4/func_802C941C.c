@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* identical to func_80299580 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8007E2A4 in 1080 SNOWBOARDING (matched), with its names changed by decompdecomp */
@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8028D934(s32);                         /* extern */
+M2C_UNK setObjMtxByType(s32);                         /* extern */
 
 void func_802C941C(s32 arg0) {
-    func_8028D934(arg0 + 112);
+    setObjMtxByType(arg0 + 112);
 }

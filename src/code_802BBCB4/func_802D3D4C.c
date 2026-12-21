@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,18 +17,18 @@ typedef s32 M2C_UNK32;
 M2C_UNK mtxRotateAxis(void *, f32, M2C_UNK);        /* extern */
 extern f32 D_80342F20;
 
-void func_802D3D4C(void *arg0, f32 arg1) {
-    f32 temp_fv0;
-    void *temp_s1;
+/* Undoes the part's stored X/Y/Z rotations on its matrix at +0x2C, stores the new Z angle (degrees converted to radians) and reapplies all three rotations. */ void func_802D3D4C(void *part, f32 angleDeg) {
+    f32 angleRad;
+    void *mtx;
 
-    temp_s1 = (unsigned char *) arg0 + 0x2C;
-    mtxRotateAxis(temp_s1, -M2C_FIELD(arg0, f32 *, 0x28), 0x79);
-    mtxRotateAxis(temp_s1, -M2C_FIELD(arg0, f32 *, 0x24), 0x78);
-    mtxRotateAxis(temp_s1, -M2C_FIELD(arg0, f32 *, 0x20), 0x7A);
-    temp_fv0 = D_80342F20 * arg1;
-    M2C_FIELD(arg0, f32 *, 0x20) = temp_fv0;
-    mtxRotateAxis(temp_s1, temp_fv0, 0x7A);
-    mtxRotateAxis(temp_s1, M2C_FIELD(arg0, f32 *, 0x24), 0x78);
-    mtxRotateAxis(temp_s1, M2C_FIELD(arg0, f32 *, 0x28), 0x79);
+    mtx = (unsigned char *) part + 0x2C;
+    mtxRotateAxis(mtx, -M2C_FIELD(part, f32 *, 0x28), 0x79);
+    mtxRotateAxis(mtx, -M2C_FIELD(part, f32 *, 0x24), 0x78);
+    mtxRotateAxis(mtx, -M2C_FIELD(part, f32 *, 0x20), 0x7A);
+    angleRad = D_80342F20 * angleDeg;
+    M2C_FIELD(part, f32 *, 0x20) = angleRad;
+    mtxRotateAxis(mtx, angleRad, 0x7A);
+    mtxRotateAxis(mtx, M2C_FIELD(part, f32 *, 0x24), 0x78);
+    mtxRotateAxis(mtx, M2C_FIELD(part, f32 *, 0x28), 0x79);
 }
 

@@ -1,13 +1,15 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 loadLevelDs(s32);
-u8 func_8030A814(s32);
+u8 getCraftSideFlagBit(s32);
 extern u8 gCraftSideFlag;
+
+/* Loads the level datasets for the craft side: the side-specific set, plus the extra sets for the flag bits 0x10 and 0x20. */
 void func_8030A92C(void)
 {
-  u8 sp1F;
-  u8 temp_v1;
-  u8 sp1E;
+  u8 hasBit10;
+  u8 hasBit20;
+
   if (gCraftSideFlag == 0)
   {
     loadLevelDs(0x1D);
@@ -16,14 +18,13 @@ void func_8030A92C(void)
   {
     loadLevelDs(0x1E);
   }
-  sp1F = func_8030A814(0xA);
-  temp_v1 = func_8030A814(0xB);
-  if (sp1F != (temp_v1 * 0))
+  hasBit10 = getCraftSideFlagBit(0xA);
+  hasBit20 = getCraftSideFlagBit(0xB);
+  if (hasBit10 != (hasBit20 * 0))
   {
-    sp1E = temp_v1;
     loadLevelDs(0x2C);
   }
-  if (temp_v1 != 0)
+  if (hasBit20 != 0)
   {
     loadLevelDs(0x2B);
   }

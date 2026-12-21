@@ -1,17 +1,17 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-u16 func_80244AC0(u8 *ptr, s32 length) {
+/* Returns the 16-bit byte-sum checksum of len bytes starting at data (libultra). */ u16 func_80244AC0(u8 *data, s32 len) {
     s32 i;
-    u32 sum;
-    u8 *tmp;
+    u32 checksum;
+    u8 *cursor;
 
-    sum = 0;
-    tmp = ptr;
+    checksum = 0;
+    cursor = data;
 
-    for (i = 0; i < length; i++) {
-        sum += *tmp++;
-        sum &= 0xffff;
+    for (i = 0; i < len; i++) {
+        checksum += *cursor++;
+        checksum &= 0xffff;
     }
-    return sum;
+    return checksum;
 }
 

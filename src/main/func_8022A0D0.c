@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 
 /* Translates the 4x4 f32 matrix mtx in place by (x, y, z): the last column becomes mtx * (x, y, z, 1). */
 void func_8022A0D0(f32 *mtx, f32 x, f32 y, f32 z)
@@ -26,6 +26,6 @@ void func_8022A0D0(f32 *mtx, f32 x, f32 y, f32 z)
     result[13] = x * mtx[1] + y * mtx[5] + z * mtx[9] + mtx[13];
     result[14] = x * mtx[2] + y * mtx[6] + z * mtx[10] + mtx[14];
     result[15] = x * mtx[3] + y * mtx[7] + z * mtx[11] + mtx[15];
-    copy_matrix(mtx, result);
+    mtxCopy(mtx, result);
 }
 

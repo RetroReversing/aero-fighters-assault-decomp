@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-f32 func_8022ADA8(f32, f32);
+f32 vec2Dist(f32, f32);
 void *getObjectSlot(s32, s32);
 void updateItemState(void *);
 extern s32 gSlotBase;
@@ -12,24 +12,25 @@ typedef struct {
     f32 y;
     u8 pad2[4];
     u8 items[1][0x90];
-} Arg0;
+} ItemGroup;
 
-void func_802DAA3C(Arg0 *arg0) {
+/* Updates every item in the group unless the group is at least 1000 units from the slot 1 object's target point. */
+void func_802DAA3C(ItemGroup *group) {
     u8 i;
-    f32 sp3C[4][4];
-    u8 *temp_v0;
-    s16 *temp_v1;
+    f32 targetMtx[4][4];
+    u8 *slotObj;
+    s16 *slotModel;
     f32 dx;
     f32 dy;
 
-    temp_v0 = getObjectSlot(gSlotBase, 1);
-    temp_v1 = *(s16 **)(temp_v0 + 0x1A0);
-    ((void (*)(void *, void *))(*(s32 *)((s8 *)temp_v1 + 0x64)))(temp_v0 + *(s16 *)((s8 *)temp_v1 + 0x60), sp3C);
-    dx = arg0->x - sp3C[3][0];
-    dy = arg0->y - sp3C[3][1];
-    if (!(1000.0f <= func_8022ADA8(dx, dy))) {
-        for (i = 0; i < arg0->count; i++) {
-            updateItemState(&arg0->items[i]);
+    slotObj = getObjectSlot(gSlotBase, 1);
+    slotModel = *(s16 **)(slotObj + 0x1A0);
+    ((void (*)(void *, void *))(*(s32 *)((s8 *)slotModel + 0x64)))(slotObj + *(s16 *)((s8 *)slotModel + 0x60), targetMtx);
+    dx = group->x - targetMtx[3][0];
+    dy = group->y - targetMtx[3][1];
+    if (!(1000.0f <= vec2Dist(dx, dy))) {
+        for (i = 0; i < group->count; i++) {
+            updateItemState(&group->items[i]);
         }
     }
 }

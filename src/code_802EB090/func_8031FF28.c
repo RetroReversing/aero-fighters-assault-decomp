@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 extern void *SystemHeap_Malloc(s32);
-extern s32 SystemHeap_RunBlockFunc8(void *, s32, s32, void *);
+extern s32 systemHeapForEachBlock(void *, s32, s32, void *);
 extern s32 initHudBase(void *);
 extern f32 D_8034791C;
 extern void func_8028A440(void);
@@ -10,7 +10,7 @@ extern void func_8028A440(void);
     f32 unit;
     if ((gauge != NULL) || ((gauge = (u8 *)SystemHeap_Malloc(0x11C)) != NULL)) {
         initHudBase(gauge);
-        SystemHeap_RunBlockFunc8(gauge + 0xEC, 4, 0xC, (void *)&func_8028A440);
+        systemHeapForEachBlock(gauge + 0xEC, 4, 0xC, (void *)&func_8028A440);
         *(s16 *)(gauge + 0) = 0x1E;
         *(void **)(gauge + 0xDC) = gauge + 0xEC;
         *(s16 *)(gauge + 0xB4) = 4;

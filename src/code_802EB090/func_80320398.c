@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxGetPosAndAngles(void *, void *, void *, void *, void *, void *, void *);
 void setObjRadius(void *, f32, f32, f32);
 void math_mtx4Identity(float *);
@@ -24,9 +24,9 @@ void mtxRotateAxis(void *, s32, s32);
     ((void (*)(void *, f32))(*(s32 **)((s8 *)sub + 0x1C)))(obj + *(s16 *)((s8 *)sub + 0x18), 0.0f);
     subB = *(void **)(obj + 0x1A0);
     ((void (*)(void *, f32))(*(s32 **)((s8 *)subB + 0x1C)))(obj + *(s16 *)((s8 *)subB + 0x18) + 0xF0, 0.0f);
-    copy_matrix(obj + 4, mtx);
+    mtxCopy(obj + 4, mtx);
     *(s8 *)(obj + 0xAC) = 1;
-    copy_matrix(obj + 0xF4, mtx);
+    mtxCopy(obj + 0xF4, mtx);
     *(s8 *)(obj + 0x19C) = 1;
     setObjRadius(obj, 20.0f, 20.0f, 20.0f);
 }

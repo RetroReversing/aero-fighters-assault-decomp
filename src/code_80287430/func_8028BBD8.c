@@ -1,25 +1,25 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 uvDobjFreeId();
-s32 func_80317D20();
-void func_8028BBD8(void *arg0)
+s32 noopObjHandler();
+/* Calls noopObjHandler, frees the dobj ids at obj+4 and obj+0x2D4 (setting each to 0xFFFF), and clears the flag at obj+8. */ void func_8028BBD8(void *obj)
 {
-  s32 temp_a0;
-  s32 temp_a0_2;
-  func_80317D20();
-  temp_a0 = *((s32 *) (((char *) arg0) + 4));
-  if ((temp_a0 ^ 0) != 0xFFFF)
+  s32 dobjId;
+  s32 dobjId2;
+  noopObjHandler();
+  dobjId = *((s32 *) (((char *) obj) + 4));
+  if ((dobjId ^ 0) != 0xFFFF)
   {
-    uvDobjFreeId(temp_a0);
-    *((s32 *) (((char *) arg0) + 4)) = 0xFFFF;
+    uvDobjFreeId(dobjId);
+    *((s32 *) (((char *) obj) + 4)) = 0xFFFF;
   }
-  temp_a0_2 = *((s32 *) (((char *) arg0) + 0x2D4));
-  if ((*((s32 *) (((char *) arg0) + 0x2D4))) != 0xFFFF)
+  dobjId2 = *((s32 *) (((char *) obj) + 0x2D4));
+  if ((*((s32 *) (((char *) obj) + 0x2D4))) != 0xFFFF)
   {
-    uvDobjFreeId((*((s32 *) (((char *) arg0) + 0x2D4))));
-    *((s32 *) (((char *) arg0) + 0x2D4)) = 0xFFFF;
+    uvDobjFreeId((*((s32 *) (((char *) obj) + 0x2D4))));
+    *((s32 *) (((char *) obj) + 0x2D4)) = 0xFFFF;
   }
-  *((s8 *) (((char *) arg0) + 8)) = 0;
+  *((s8 *) (((char *) obj) + 8)) = 0;
 }
 
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef union {
     struct {
@@ -20,16 +20,16 @@ typedef struct {
     _g->words.w1 = (unsigned int)(m); \
 }
 
-void func_80222D4C(Buf64 sp);
-s32 func_80222E24(void);
+void pushDrawCmd(Buf64 sp);
+s32 getDrawCmdSlot(void);
 s32 osVirtualToPhysical(s32);
-extern u16 gActiveBufferIdx;
+extern u16 gActiveDrawBuf;
 extern Gfx *gDisplayListPtr;
 extern s32 gDrawItemCount[];
 
-void func_802207E8(Buf64 sp) {
-    func_80222D4C(sp);
-    gSPMatrix(gDisplayListPtr++, osVirtualToPhysical(func_80222E24()), 2);
-    gDrawItemCount[gActiveBufferIdx]++;
+/* Queues a 64-byte draw command, then emits a G_MTX display-list entry that points at that command slot's physical address, and counts the draw item for the active buffer. */
+void func_802207E8(Buf64 cmd) {
+    pushDrawCmd(cmd);
+    gSPMatrix(gDisplayListPtr++, osVirtualToPhysical(getDrawCmdSlot()), 2);
+    gDrawItemCount[gActiveDrawBuf]++;
 }
-

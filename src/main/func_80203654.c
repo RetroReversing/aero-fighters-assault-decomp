@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 alSndpGetState(void *);
 void alSndpSetVol(void *, s16);
@@ -14,10 +14,10 @@ extern s16 *gSfxSndHandles;
 extern char sFileNameAobjC8[];
 extern char sAssertSndpTargetNotMinusOne2[];
 
-void func_80203654(u8 arg0) {
-    if (arg0 < 0x10) {
-        debugPrint(sDebugStoppingVoiceFmt, arg0);
-        func_80234E90(gSfxPlayer, gSfxSndHandles[arg0]);
+/* Stops one of the 16 sound-effect voices: logs it, stops its sndp handle, and silences the voice's volume first if it is playing. Logs an error for an invalid voice index. */ void func_80203654(u8 voice) {
+    if (voice < 0x10) {
+        debugPrint(sDebugStoppingVoiceFmt, voice);
+        func_80234E90(gSfxPlayer, gSfxSndHandles[voice]);
         if (*(s32 *)((u8 *)gSfxPlayer + 0x3C) == -1) {
             fault_assert(sAssertSndpTargetNotMinusOne2, sFileNameAobjC8, 0x469);
         }
@@ -27,6 +27,6 @@ void func_80203654(u8 arg0) {
         alSndpStop(gSfxPlayer);
         return;
     }
-    debugPrint(sDebugInvalidVoiceFmt, arg0);
+    debugPrint(sDebugInvalidVoiceFmt, voice);
 }
 

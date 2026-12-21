@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct {
     s32 unk0;
@@ -29,7 +29,7 @@ typedef struct {
     s16 unk162;
 } Struct802FBF74;
 
-s32 uvDobjAllocId(void);
+s32 allocEntityId(void);
 void mtxTranslateBy(void *, f32, f32, f32);
 void scaleMatrix(void *, f32, f32, f32);
 void math_mtx4Identity(float *);
@@ -38,7 +38,7 @@ s32 getEntityPartMatrix(s32, s32, f32 *);
 s32 uvDobjSetFlags(s32, s32);
 s32 loadLevelDs(s32);
 s32 uvSprtGetId(void);
-s32 func_802344F4(s32, s32, s32, s32, s32, s32, s32);
+s32 applySpriteProps(s32, s32, s32, s32, s32, s32, s32);
 s32 setSelectorParams(s16, s32, s32, s32, s32);
 s32 mtxRotateAxis(f32 *, s32, s32);
 s32 func_802FBC84(void);
@@ -65,14 +65,14 @@ s32 fillTileMap(s32, s32, s32);
     loadLevelDs(0x18);
     loadLevelDs(9);
     screen->unkC = uvSprtGetId();
-    func_802344F4(screen->unkC, 9, 7, 2, 0xE6, 0xD4, 0);
+    applySpriteProps(screen->unkC, 9, 7, 2, 0xE6, 0xD4, 0);
     screen->unk10 = uvSprtGetId();
-    func_802344F4(screen->unk10, 9, 8, 2, 0xE6, 0x96, 0);
+    applySpriteProps(screen->unk10, 9, 8, 2, 0xE6, 0x96, 0);
     screen->unk14 = uvSprtGetId();
-    func_802344F4(screen->unk14, 9, 7, 2, 0xE6, 0x64, 0);
+    applySpriteProps(screen->unk14, 9, 7, 2, 0xE6, 0x64, 0);
     screen->unk18 = uvSprtGetId();
-    func_802344F4(screen->unk18, 9, 8, 2, 0xE6, 0x26, 0);
-    screen->unk1C = uvDobjAllocId();
+    applySpriteProps(screen->unk18, 9, 8, 2, 0xE6, 0x26, 0);
+    screen->unk1C = allocEntityId();
     uvDobjSetModel(screen->unk1C, screen->unk100[screen->unkA4]);
     uvDobjSetFlags(screen->unk1C, 2);
     panelMtx = screen->mtx1;
@@ -83,7 +83,7 @@ s32 fillTileMap(s32, s32, s32);
     mtxRotateAxis(panelMtx, 0xBF060A95, 0x79);
     scaleMatrix(panelMtx, 0.5f, 0.5f, 0.5f);
     getEntityPartMatrix(screen->unk1C, 0, panelMtx);
-    screen->unk20 = uvDobjAllocId();
+    screen->unk20 = allocEntityId();
     uvDobjSetModel(screen->unk20, screen->unk100[screen->unkA5]);
     uvDobjSetFlags(screen->unk20, 2);
     panelMtx = screen->mtx2;

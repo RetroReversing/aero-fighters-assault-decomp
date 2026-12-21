@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 extern u8 sWarningTitle[];
 extern u8 sPowerOffMsg[];
@@ -17,7 +17,7 @@ void drawTitleBanner(void *, s32, s32, s32, s32);
 void uvVtxSavePos(void);
 void geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void uvVtxEndPoly(void);
-void update_rgba(s32, s32, s32, s32);
+void setTextRgba(s32, s32, s32, s32);
 void drawTextAt(s32, s32, void *);
 s32 textCenteredX(void *, s32, s32);
 void flushSpriteDrawRequests(void);
@@ -39,7 +39,7 @@ void gfxPopMatrix(void);
     geomVtxRecAppend(0x19, 0xB2, 0, 0, 0, 0, 0, 0, 0xAA);
     uvVtxEndPoly();
     drawTitleBanner(sPowerOffMsg, 0xFF, 0xFF, 0xFF, 0xFF);
-    update_rgba(0xFF, 0xFF, 0, 0xFF);
+    setTextRgba(0xFF, 0xFF, 0, 0xFF);
     drawTextAt(textCenteredX(sPakLine1, 0, 0x140), 0x9E, sPakLine1);
     drawTextAt(textCenteredX(sPakLine2, 0, 0x140), 0x8A, sPakLine2);
     drawTextAt(textCenteredX(sPakLine3, 0, 0x140), 0x76, sPakLine3);

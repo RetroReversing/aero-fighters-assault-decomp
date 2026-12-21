@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 math_mtx4Identity(s32 *);
 s32 spawnMissile(s32, s32 *, s32, s32, f32, f32, f32, f32, s32, s32, s32, s32);

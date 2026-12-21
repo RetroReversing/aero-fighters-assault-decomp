@@ -1,22 +1,22 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct {
-    u8 unk0;
-    s8 unk1;
-    f32 unk4;
-    f32 unk8;
-} UnkRumble;
+    u8 active;
+    s8 state;
+    f32 startTime;
+    f32 strength;
+} RumbleSlot;
 
 f64 getTimerSeconds(s32);
-void func_8022C254(s32);
+void startRumbleMotor(s32);
 
-void func_802E9BFC(UnkRumble *arg0, u8 arg1, f32 arg2) {
-    if (arg0[arg1].unk0 == 0) {
-        arg0[arg1].unk8 = arg2;
-        arg0[arg1].unk4 = (f32)getTimerSeconds(0);
-        arg0[arg1].unk1 = 0;
-        arg0[arg1].unk0 = 1;
-        func_8022C254(arg1);
+/* Starts a rumble on a controller slot if it is idle: stores the strength, records the start time and marks the slot active, then starts the motor when the slot has a rumble pak. */
+void func_802E9BFC(RumbleSlot *slots, u8 index, f32 strength) {
+    if (slots[index].active == 0) {
+        slots[index].strength = strength;
+        slots[index].startTime = (f32)getTimerSeconds(0);
+        slots[index].state = 0;
+        slots[index].active = 1;
+        startRumbleMotor(index);
     }
 }
-

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct Gfx {
     unsigned int w0;
@@ -8,8 +8,8 @@ typedef struct Gfx {
 void func_8023CD40(void *, s32, s32);
 s32 spDraw(void *);
 void spScale(void *, f32, f32);
-extern void *gChanState;
-extern u16 gActiveBufferIdx;
+extern void *chanState;
+extern u16 gActiveDrawBuf;
 extern Gfx *gDisplayListPtr;
 extern s32 gDisplayStateFlags;
 extern s32 gDisplayStateFlagsShadow;
@@ -23,11 +23,11 @@ extern s32 gDisplayStateFlagsShadow;
     s32 dlWord;
     Gfx *gfx;
 
-    *(s32 *)(sprite + 0x50) = *(s32 *)((sprite + 0x5C) + (gActiveBufferIdx * 4));
+    *(s32 *)(sprite + 0x50) = *(s32 *)((sprite + 0x5C) + (gActiveDrawBuf * 4));
     *(s32 *)(sprite + 0x54) = *(s32 *)(sprite + 0x50);
     refIndex = *(u16 *)(sprite + 0xC);
     if (refIndex != 0xFFFF) {
-        refObj = ((void **)(*(s32 *)((s8 *)gChanState + 0x2C)))[refIndex];
+        refObj = ((void **)(*(s32 *)((s8 *)chanState + 0x2C)))[refIndex];
         scaleX = (f32)*(s16 *)(sprite + 4) / (f32)*(u16 *)((u8 *)refObj + 0xA);
         scaleY = (f32)*(s16 *)(sprite + 6) / (f32)*(u16 *)((u8 *)refObj + 0xC);
         spriteState = sprite + 0x18;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,15 +17,17 @@ typedef s32 M2C_UNK32;
 s32 SystemHeap_Malloc();
 s32 func_8031FB94();
 
-s32 func_803163F8(s32 arg0) {
-    s32 temp_v0;
-    s32 var_a1;
+/* Uses the given medium object, or allocates a 0x1C4-byte one when it is NULL, initialises its sub-block at +0x50 and returns it. */
+s32 func_803163F8(s32 obj) {
+    s32 mallocResult;
+    s32 objPtr;
 
-    var_a1 = arg0;
-    if ((arg0 != 0) || (temp_v0 = SystemHeap_Malloc(0x1C4), var_a1 = temp_v0, (temp_v0 != 0))) {
-        arg0 = var_a1;
-        func_8031FB94(var_a1 + 0x50, var_a1);
-        var_a1 = arg0;
+    objPtr = obj;
+    if ((obj != 0) || (mallocResult = SystemHeap_Malloc(0x1C4), objPtr = mallocResult, (mallocResult != 0))) {
+        obj = objPtr;
+        func_8031FB94(objPtr + 0x50, objPtr);
+        objPtr = obj;
     }
-    return var_a1;
+    return objPtr;
 }
+

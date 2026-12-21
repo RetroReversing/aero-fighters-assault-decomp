@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -9,11 +9,11 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-void func_8029DB34(void *arg0) {
-    void *temp_v0;
+/* Starts an effect object: calls its ops start hook with a zero time offset, then marks it active (flag at +0x86 set to 1). */ void func_8029DB34(void *obj) {
+    void *ops;
 
-    temp_v0 = M2C_FIELD(arg0, void **, 0xB0);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(s8 *, f32, void *), 0x1C)((s8 *)arg0 + M2C_FIELD(temp_v0, s16 *, 0x18), 0.0f, arg0);
-    M2C_FIELD(arg0, s16 *, 0x86) = 1;
+    ops = M2C_FIELD(obj, void **, 0xB0);
+    M2C_FIELD(ops, M2C_UNK (**)(s8 *, f32, void *), 0x1C)((s8 *)obj + M2C_FIELD(ops, s16 *, 0x18), 0.0f, obj);
+    M2C_FIELD(obj, s16 *, 0x86) = 1;
 }
 

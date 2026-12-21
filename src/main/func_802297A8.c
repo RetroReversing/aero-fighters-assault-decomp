@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* Partial candidate from function #1322849927500 in project #308; rechecked locally. */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 typedef struct {
     f32 m0;
     f32 m4;
@@ -100,7 +100,7 @@ typedef struct {
     (((Rec_func_80228E30_var_v0 *) dstMtx)->m38) = (f32) (((((Rec_func_80228E30_arg1 *) lhsMtx)->m38) * (((Rec_func_80228E30_arg2 *) rhsMtx)->m3C)) + (((((Rec_func_80228E30_arg2 *) rhsMtx)->m30) * (((Rec_func_80228E30_arg1 *) lhsMtx)->m8)) + ((((Rec_func_80228E30_arg2 *) rhsMtx)->m34) * (((Rec_func_80228E30_arg1 *) lhsMtx)->m18)) + ((((Rec_func_80228E30_arg2 *) rhsMtx)->m38) * (((Rec_func_80228E30_arg1 *) lhsMtx)->m28))));
     (((Rec_func_80228E30_var_v0 *) dstMtx)->m3C) = (f32) (((((Rec_func_80228E30_arg1 *) lhsMtx)->m3C) * (((Rec_func_80228E30_arg2 *) rhsMtx)->m3C)) + (((((Rec_func_80228E30_arg2 *) rhsMtx)->m30) * (((Rec_func_80228E30_arg1 *) lhsMtx)->mC)) + ((((Rec_func_80228E30_arg2 *) rhsMtx)->m34) * (((Rec_func_80228E30_arg1 *) lhsMtx)->m1C)) + ((((Rec_func_80228E30_arg2 *) rhsMtx)->m38) * (((Rec_func_80228E30_arg1 *) lhsMtx)->m2C))));
     if ((lhsMtx == outMtx) || (rhsMtx == outMtx)) {
-        copy_matrix(outMtx, tmpMtx);
+        mtxCopy(outMtx, tmpMtx);
     }
 }
 

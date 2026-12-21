@@ -1,27 +1,27 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 queueAnimClip(s32, s32, s32, s32);
 extern s32 gSlotBase;
-s32 func_802E84A0(void *arg0)
+/* If the object's active flag is set, queues its two stored animation clips (slots 0x944 and 0x948; 0xFF means none) and returns 1; otherwise returns 0. */ s32 func_802E84A0(void *obj)
 {
-  s32 temp_v0;
+  s32 slotBase;
   s32 sp1C;
-  s32 temp_a1;
+  s32 clipB;
   s32 __repair_result_temp_a1;
-  s32 temp_a1_2;
-  if ((*((u8 *) (((char *) arg0) + 0x968))) != 0)
+  s32 clipB2;
+  if ((*((u8 *) (((char *) obj) + 0x968))) != 0)
   {
-    __repair_result_temp_a1 = *((s32 *) (((char *) arg0) + 0x944));
-    temp_v0 = gSlotBase;
+    __repair_result_temp_a1 = *((s32 *) (((char *) obj) + 0x944));
+    slotBase = gSlotBase;
     if (__repair_result_temp_a1 != 0xFF)
     {
-      sp1C = temp_v0;
-      queueAnimClip(temp_v0 + 0x8F4, __repair_result_temp_a1, 0x3D4CCCCD, 0x3F800000);
+      sp1C = slotBase;
+      queueAnimClip(slotBase + 0x8F4, __repair_result_temp_a1, 0x3D4CCCCD, 0x3F800000);
     }
-    temp_a1 = *((s32 *) (((char *) arg0) + 0x948));
-    if (temp_a1 != 0xFF)
+    clipB = *((s32 *) (((char *) obj) + 0x948));
+    if (clipB != 0xFF)
     {
-      queueAnimClip(temp_v0 + 0x8F4, temp_a1, 0x3D4CCCCD, 0x3F800000);
+      queueAnimClip(slotBase + 0x8F4, clipB, 0x3D4CCCCD, 0x3F800000);
     }
     return 1;
   }

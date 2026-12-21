@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_8021BA1C(s32 arg0, s32 arg1);
+void clearEntityFlags(s32 arg0, s32 arg1);
 void uvDobjFreeId(s32 arg0);
 void releaseObjectSlots(void *arg0, s32 arg1, s32 arg2);
 f32 func_803116F0(u8 *arg0);
@@ -29,7 +29,7 @@ extern f32 D_80346FC4;
                 *(f32 *)(((u8 *) (arg0) + i * 4) + 0x2AC) = *(f32 *)(((u8 *) (arg0) + i * 4) + 0x2AC) - scaleByLevelGap(arg0, *(s32 *)(((u8 *) (arg0) + i * 4) + 0x2C8), arg2, arg1);
                 if (*(f32 *)(((u8 *) (arg0) + i * 4) + 0x2AC) <= 0.0f) {
                     *(f32 *)(((u8 *) (arg0) + i * 4) + 0x2AC) = 0.0f;
-                    func_8021BA1C(*(s32 *)(((u8 *) (arg0) + i * 4) + 0x290), 3);
+                    clearEntityFlags(*(s32 *)(((u8 *) (arg0) + i * 4) + 0x290), 3);
                     event = 2;
                     releaseObjectSlots(gVehicleManager, *(s32 *)(((u8 *) (arg0) + i * 4) + 0x2E4), 1);
                     *(s32 *)(arg0 + 0x378) -= 1;
@@ -44,7 +44,7 @@ extern f32 D_80346FC4;
         *(f32 *)(arg0 + 0x284) = *(f32 *)(arg0 + 0x284) - scaleByLevelGap(arg0, *(s32 *)(arg0 + 0x288), arg2, arg1);
         if (*(f32 *)(arg0 + 0x284) <= 0.0f) {
             *(f32 *)(arg0 + 0x284) = 0.0f;
-            func_8021BA1C(*(s32 *)(arg0 + 0x280), 3);
+            clearEntityFlags(*(s32 *)(arg0 + 0x280), 3);
             event = 2;
             releaseObjectSlots(gVehicleManager, *(s32 *)(arg0 + 0x28C), 1);
             *(s32 *)(arg0 + 0x378) -= 1;

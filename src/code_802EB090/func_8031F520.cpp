@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
 s32 func_8031A4DC(void *);
 s32 func_8031F684(void *, s32 *, s32);
 extern s32 D_8033D980;
-extern s32 D_80347850;
+extern s32 gSubObjectBaseVtable;
 /* Initialises a HUD element to its default state, allocating the HUD block and its bar sub-block from the system heap when not supplied. */ void *func_8031F520(void *hud)
 {
   void *allocHud;
@@ -14,7 +14,7 @@ extern s32 D_80347850;
   if ((hud != NULL) || ((allocHud = SystemHeap_Malloc(0xEC), hud = allocHud, allocHud != NULL)))
   {
     func_8031A4DC(hud);
-    *((s32 **) (((char *) hud) + 0xB0)) = &D_80347850; *((u16 *) (((char *) hud) + 0xC0)) = 1;
+    *((s32 **) (((char *) hud) + 0xB0)) = &gSubObjectBaseVtable; *((u16 *) (((char *) hud) + 0xC0)) = 1;
     *((s16 *) (((char *) hud) - (-0xB4))) = 0;
     *((s16 *) (((char *) hud) + 0xBE)) = 0;
     *((s16 *) (((char *) hud) + 0xC4)) = 0;

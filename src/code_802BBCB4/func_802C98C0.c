@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,15 +17,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *getObjectSlot(s32, M2C_UNK);                  /* extern */
+s32 getObjectSlot(s32, s32);
 extern s32 gSlotBase;
 
-void func_802C98C0(s32 arg0) {
-    u8 *temp_v0;
-    void *temp_v1;
+typedef struct SlotSubObj {
+    u8 pad_0[0xB8];
+    s16 slotOffset;
+    s16 pad_BA;
+    void (*method)(void *, s32);
+} SlotSubObj;
 
-    temp_v0 = getObjectSlot(gSlotBase, 1);
-    temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
-    M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(temp_v1, s16 *, 0xB8) + temp_v0, 0xFFFF);
+/* Calls the method at +0xBC of the sub-object at +0x1A0 of object slot 1, passing that slot's base plus slotOffset and 0xFFFF. */
+void func_802C98C0(s32 unused) {
+    u8 *slot;
+    SlotSubObj *subObj;
+
+    slot = (u8 *)getObjectSlot(gSlotBase, 1);
+    subObj = *(SlotSubObj **)(slot + 0x1A0);
+    subObj->method(subObj->slotOffset + slot, 0xFFFF);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,8 +17,9 @@ typedef s32 M2C_UNK32;
 s32 readPadInput();
 extern char gChannelRecords[];
 
-s32 func_80223F08(s32 arg0) {
-    if (readPadInput((arg0 * 0x1C) + gChannelRecords, arg0) < 0) {
+/* Reads the controller on the given port into its 0x1C-byte channel record. Returns 1 on success, 0 if the read failed. */
+s32 func_80223F08(s32 port) {
+    if (readPadInput((port * 0x1C) + gChannelRecords, port) < 0) {
         return 0;
     }
     return 1;

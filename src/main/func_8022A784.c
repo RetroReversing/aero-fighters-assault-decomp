@@ -1,30 +1,30 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void func_8022A784(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
-    f32 temp_fv0;
-    f32 temp_fv1;
-    f32 temp_ft4;
-    f32 temp_ft5;
+/* Writes a 4x4 f32 perspective frustum matrix (glFrustum layout) into mtx from the left/right/bottom/top/near/far planes. */ void func_8022A784(void *mtx, f32 left, f32 right, f32 bottom, f32 top, f32 nearDist, f32 farDist) {
+    f32 twoNear;
+    f32 width;
+    f32 height;
+    f32 depth;
 
-    temp_fv0 = 2.0f * arg5;
-    temp_fv1 = arg2 - arg1;
-    temp_ft4 = arg4 - arg3;
-    temp_ft5 = arg6 - arg5;
-    *(f32 *)((char *)arg0 + 0x0) = temp_fv0 / temp_fv1;
-    *(f32 *)((char *)arg0 + 0x14) = temp_fv0 / temp_ft4;
-    *(f32 *)((char *)arg0 + 0x20) = (arg2 + arg1) / temp_fv1;
-    *(f32 *)((char *)arg0 + 0x24) = (arg4 + arg3) / temp_ft4;
-    *(f32 *)((char *)arg0 + 0x28) = -(arg6 + arg5) / temp_ft5;
-    *(f32 *)((char *)arg0 + 0x2C) = -1.0f;
-    *(f32 *)((char *)arg0 + 0x38) = -(temp_fv0 * arg6) / temp_ft5;
-    *(f32 *)((char *)arg0 + 0x3C) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x34) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x30) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x1C) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x18) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x10) = 0.0f;
-    *(f32 *)((char *)arg0 + 0xC) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x8) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x4) = 0.0f;
+    twoNear = 2.0f * nearDist;
+    width = right - left;
+    height = top - bottom;
+    depth = farDist - nearDist;
+    *(f32 *)((char *)mtx + 0x0) = twoNear / width;
+    *(f32 *)((char *)mtx + 0x14) = twoNear / height;
+    *(f32 *)((char *)mtx + 0x20) = (right + left) / width;
+    *(f32 *)((char *)mtx + 0x24) = (top + bottom) / height;
+    *(f32 *)((char *)mtx + 0x28) = -(farDist + nearDist) / depth;
+    *(f32 *)((char *)mtx + 0x2C) = -1.0f;
+    *(f32 *)((char *)mtx + 0x38) = -(twoNear * farDist) / depth;
+    *(f32 *)((char *)mtx + 0x3C) = 0.0f;
+    *(f32 *)((char *)mtx + 0x34) = 0.0f;
+    *(f32 *)((char *)mtx + 0x30) = 0.0f;
+    *(f32 *)((char *)mtx + 0x1C) = 0.0f;
+    *(f32 *)((char *)mtx + 0x18) = 0.0f;
+    *(f32 *)((char *)mtx + 0x10) = 0.0f;
+    *(f32 *)((char *)mtx + 0xC) = 0.0f;
+    *(f32 *)((char *)mtx + 0x8) = 0.0f;
+    *(f32 *)((char *)mtx + 0x4) = 0.0f;
 }
 

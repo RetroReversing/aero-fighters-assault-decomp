@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,22 +21,22 @@ extern f32 m2c_fbits;
 M2C_UNK destroyObject(void *, M2C_UNK);             /* extern */
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
-M2C_UNK func_802CD964(void *, M2C_UNK);             /* extern */
-M2C_UNK func_803074D8(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80308654(void *, M2C_UNK);             /* extern */
-extern M2C_UNK D_8033FC50;
-extern M2C_UNK func_802A03D4;
+M2C_UNK destroyPoolObject(void *, M2C_UNK);             /* extern */
+M2C_UNK destroyCompositeObject(void *, M2C_UNK);             /* extern */
+M2C_UNK destroyBaseObj(void *, M2C_UNK);             /* extern */
+extern M2C_UNK stageObjectVtable;
+extern M2C_UNK destroyStageObjBlock;
 
-void func_80295CB4(u8 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x6C) = &D_8033FC50;
-        SystemHeap_RunBlockFunc1Reverse(arg0 + 0x2A58, 8, 0x618, &func_802A03D4, 0, 0);
-        destroyObject(arg0 + 0x152C, 2);
-        func_802CD964(arg0 + 0xE80, 2);
-        func_803074D8(arg0 + 0x70, 2);
-        func_80308654(arg0, 0);
-        if (arg1 & 1) {
-            SystemHeap_Free(arg0);
+/* Tears down a large stage object: resets its vtable, runs the block destructor over its array, destroys the sub-objects at +0x70, +0x152C and +0xE80, and frees the block when flags bit 0 is set. */ void func_80295CB4(u8 *obj, s32 flags) {
+    if (obj != NULL) {
+        M2C_FIELD(obj, M2C_UNK **, 0x6C) = &stageObjectVtable;
+        SystemHeap_RunBlockFunc1Reverse(obj + 0x2A58, 8, 0x618, &destroyStageObjBlock, 0, 0);
+        destroyObject(obj + 0x152C, 2);
+        destroyPoolObject(obj + 0xE80, 2);
+        destroyCompositeObject(obj + 0x70, 2);
+        destroyBaseObj(obj, 0);
+        if (flags & 1) {
+            SystemHeap_Free(obj);
         }
     }
 }

@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void initStageObject(void *, s32);
-void func_8029E4CC(void *, s32);
+void setObjStatus(void *, s32);
 
-void func_802AFFA4(s8 *arg0, s32 arg1, s32 arg2)
+/* Initialises the stage object at ctx+0x3570 from srcMtx, stores mode at ctx+0x3624, sets the state to 5 and marks the object active. */ void func_802AFFA4(s8 *ctx, s32 mode, s32 srcMtx)
 {
-    s8 *temp_a0;
+    s8 *stageObj;
 
-    temp_a0 = arg0 + 0x3570;
-    initStageObject(temp_a0, arg2);
-    *((u8 *)(arg0 + 0x3624)) = (u8)arg1;
-    *((s32 *)(arg0 + 0x32A4)) = 5;
-    func_8029E4CC(temp_a0, 1);
+    stageObj = ctx + 0x3570;
+    initStageObject(stageObj, srcMtx);
+    *((u8 *)(ctx + 0x3624)) = (u8)mode;
+    *((s32 *)(ctx + 0x32A4)) = 5;
+    setObjStatus(stageObj, 1);
 }

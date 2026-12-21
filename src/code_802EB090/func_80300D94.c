@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 f32 randomUnitFloat();                                /* extern */
-M2C_UNK func_802AFEF0(s32, void *, f32, f32, f32);  /* extern */
+M2C_UNK setVehicleMoveTarget(s32, void *, f32, f32, f32);  /* extern */
 M2C_UNK animQueueBegin(s32);                         /* extern */
 M2C_UNK queueAnimClip(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK animQueueEnd(s32);                         /* extern */
@@ -38,7 +38,7 @@ extern f32 D_80344F94;
         M2C_FIELD(effect, u8 *, 0x72) = 1U;
         M2C_FIELD(effect, f32 *, 0x1AC) = (f32) (M2C_FIELD(effect, f32 *, 0x1AC) + 250.0f);
     }
-    func_802AFEF0(M2C_FIELD(effect, s32 *, 0x14), effect + 0x1B4, M2C_FIELD(effect, f32 *, 0x1A4), M2C_FIELD(effect, f32 *, 0x1A8), M2C_FIELD(effect, f32 *, 0x1AC));
+    setVehicleMoveTarget(M2C_FIELD(effect, s32 *, 0x14), effect + 0x1B4, M2C_FIELD(effect, f32 *, 0x1A4), M2C_FIELD(effect, f32 *, 0x1A8), M2C_FIELD(effect, f32 *, 0x1AC));
     state = M2C_FIELD(effect, s16 *, 0x78);
     switch (state) {
         case 0xa:

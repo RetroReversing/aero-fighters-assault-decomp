@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,20 +18,18 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
-extern void *gChanState;
+extern void *chanState;
 extern s32 gCurFontIndex;
 extern s32 gCurFontSpacing;
 extern u8 sFontNotInDatasetMsg[];
 
-void func_8021E66C(s32 arg0) {
-    void *temp_v0;
-
-    temp_v0 = gChanState;
-    if (*(s32 *)(M2C_FIELD(gChanState, s32 *, 0x44) + (arg0 * 4)) != 0) {
-        gCurFontIndex = arg0;
+/* Selects a font by index from the channel's font table, warning if the slot is empty,
+ * then caches the selected font's spacing. */
+void func_8021E66C(s32 fontIndex) {
+    if (*(s32 *)(M2C_FIELD(chanState, s32 *, 0x44) + (fontIndex * 4)) != 0) {
+        gCurFontIndex = fontIndex;
     } else {
-        debugPrintf(sFontNotInDatasetMsg, arg0);
+        debugPrintf(sFontNotInDatasetMsg, fontIndex);
     }
-    gCurFontSpacing = (s32) *M2C_FIELD(*(s32 *)(M2C_FIELD(gChanState, s32 *, 0x44) + (gCurFontIndex * 4)), s16 **, 0xC);
+    gCurFontSpacing = (s32) *M2C_FIELD(*(s32 *)(M2C_FIELD(chanState, s32 *, 0x44) + (gCurFontIndex * 4)), s16 **, 0xC);
 }
-

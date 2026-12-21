@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct {
     u8 pad[0x46];
     u16 numBills;
 } PoolConfig;
 
-f32 func_8022AA40(f32);
+f32 f32Sqrt(f32);
 s32 uvSysPropsCheckCapacity();
 s32 math_mtx4Identity();
 extern void *gEntryPool;
@@ -32,7 +32,7 @@ extern PoolConfig gPoolConfig;
             *(f32 *)(bill + 0x1C) = 1.0f;
             *(f32 *)(bill + 0x18) = 1.0f;
             *(f32 *)(bill + 0x14) = 1.0f;
-            *(f32 *)(bill + 0xC) = func_8022AA40(5.0f);
+            *(f32 *)(bill + 0xC) = f32Sqrt(5.0f);
             *(u8 *)(bill + 5) = 0;
             *(u8 *)(bill + 6) = 0;
             *(f32 *)(bill + 0x10) = 0.0f;

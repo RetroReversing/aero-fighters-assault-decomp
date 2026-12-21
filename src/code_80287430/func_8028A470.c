@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_803163F8 in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,16 +16,17 @@ typedef s32 M2C_UNK32;
 
 s32 SystemHeap_Malloc();
 s32 func_8031E3DC();
-s32 func_8031C530();
+s32 allocSubObjectBlock();
 
-s32 func_8028A470(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a 0x244-byte block if block is NULL, then sets up its two sub-objects (at +4 and +0xF4) and marks field 0x1E4 as unset (0xFFFF). */
+s32 func_8028A470(s32 block) {
+    s32 newBlock;
 
-    if ((arg0 != 0) || (temp_v0 = SystemHeap_Malloc(0x244), arg0 = temp_v0, (temp_v0 != 0))) {
-        func_8031E3DC(arg0 + 4, arg0);
-        func_8031C530(arg0 + 0xF4, arg0);
-        M2C_FIELD(arg0, s32 *, 0x1E4) = 0xFFFF;
+    if ((block != 0) || (newBlock = SystemHeap_Malloc(0x244), block = newBlock, (newBlock != 0))) {
+        func_8031E3DC(block + 4, block);
+        allocSubObjectBlock(block + 0xF4, block);
+        M2C_FIELD(block, s32 *, 0x1E4) = 0xFFFF;
     }
-    return arg0;
+    return block;
 }
 

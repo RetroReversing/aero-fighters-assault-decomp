@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_80292C9C (matched), with its names changed by decompdecomp */
-/* identical to func_802874AC (matched), with its names changed by decompdecomp */
-extern s32 D_80345B80;
+/* adapted from similar verified C in allocInitBaseObj (matched), with its names changed by decompdecomp */
+/* identical to allocVehicleBase (matched), with its names changed by decompdecomp */
+extern s32 craftObjVtable;
 
-s32 func_8031DC5C(void *arg0);
+s32 initAuxSubObject(void *arg0);
 void *SystemHeap_Malloc(s32 arg0);
-s32 func_80315C64(void *arg0);
-s32 func_803085E8(void *arg0);
+s32 initPartObject(void *arg0);
+s32 allocInitSubObjectHdr(void *arg0);
 
-void *func_80303C60(void *arg0) { void *temp_v0; void *var_s0; var_s0 = arg0; if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x1500), var_s0 = temp_v0, (temp_v0 != NULL))) { func_803085E8(var_s0); *(s32 **)((s8 *)var_s0 + 0x6C) = &D_80345B80; func_80315C64((s8 *)var_s0 + 0x70); func_8031DC5C((s8 *)var_s0 + 0x1410); } return var_s0; }
+/* Allocates a 0x1500-byte craft block when given NULL, inits its object header and part and aux sub-objects, sets the craft vtable, and returns the block. */ void *func_80303C60(void *arg0) { void *newBlock; void *craft; craft = arg0; if ((arg0 != NULL) || (newBlock = SystemHeap_Malloc(0x1500), craft = newBlock, (newBlock != NULL))) { allocInitSubObjectHdr(craft); *(s32 **)((s8 *)craft + 0x6C) = &craftObjVtable; initPartObject((s8 *)craft + 0x70); initAuxSubObject((s8 *)craft + 0x1410); } return craft; }

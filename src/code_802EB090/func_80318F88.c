@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_40e7ce6c378ce2bcd5b8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,19 +14,19 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 debugPrintf();
-s32 func_802D2910();
+s32 setVehicleVelocity();
 extern char D_8032BCA4[];
 extern char D_8032BCB8[];
 
-void func_80318F88(void *arg0, s32 arg1) {
-    s32 var_a2;
+/* Sets a vehicle's velocity. A null vehicle pointer is reported through debugPrintf and then trips a deliberate null write. */
+/* Sets a vehicle's velocity. If the vehicle's sub-object at +0xC is null, reports it through debugPrintf and then trips a deliberate null write. */ void func_80318F88(void *vehicle, s32 velocity) {
+    s32 subObj;
 
-    var_a2 = M2C_FIELD(arg0, s32 *, 0xC);
-    if (var_a2 == 0) {
+    subObj = M2C_FIELD(vehicle, s32 *, 0xC);
+    if (subObj == 0) {
         debugPrintf(D_8032BCA4,  D_8032BCB8);
         *(s32 *)NULL = 0x29A;
-        var_a2 = M2C_FIELD(arg0, s32 *, 0xC);
+        subObj = M2C_FIELD(vehicle, s32 *, 0xC);
     }
-    func_802D2910(var_a2,  arg1);
+    setVehicleVelocity(subObj,  velocity);
 }
-

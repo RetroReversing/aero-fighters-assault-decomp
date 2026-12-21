@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,39 +19,39 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
-M2C_UNK func_8022BD80();                            /* extern */
+M2C_UNK resetGameMemory();                            /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_8029E4CC(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802B0AC4(void *);                      /* extern */
+M2C_UNK setObjStatus(void *, M2C_UNK);             /* extern */
+M2C_UNK clearObjectLists(void *);                      /* extern */
 extern M2C_UNK D_80325FB0;
 extern M2C_UNK D_80325FF0;
 extern M2C_UNK D_80326004;
 extern M2C_UNK D_8032601C;
 extern void *gSlotBase;
-extern s32 D_803481C0;
+extern s32 gPoolBytesUsed;
 
-void func_802A9170(u8 *arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    u8 *temp_v1;
-    u8 *temp_v1_2;
+/* Destroys the active game object and its vtable-driven state, clears the object lists, resets game memory, reloads the level data and zeroes the stage's remaining state. */ void func_802A9170(u8 *stage) {
+    void *gameVtbl;
+    void *gameVtbl2;
+    u8 *game;
+    u8 *game2;
 
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x65FC);
-    { u8 *__fence_temp_v1; do { __fence_temp_v1 = temp_v1; } while (0); temp_v0 = M2C_FIELD(__fence_temp_v1, M2C_UNK **, 0x6C); }
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x54)(M2C_FIELD(temp_v0, s16 *, 0x50) + temp_v1);
-    do { temp_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 0x65FC); } while (0);
-    temp_v0_2 = M2C_FIELD(temp_v1_2, M2C_UNK **, 0x6C);
-    M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0xC)(M2C_FIELD(temp_v0_2, s16 *, 8) + temp_v1_2, 2);
-    M2C_FIELD(arg0, M2C_UNK **, 0x65FC) = NULL;
-    func_802B0AC4(arg0);
+    game = M2C_FIELD(stage, M2C_UNK **, 0x65FC);
+    { u8 *__fence_temp_v1; do { __fence_temp_v1 = game; } while (0); gameVtbl = M2C_FIELD(__fence_temp_v1, M2C_UNK **, 0x6C); }
+    M2C_FIELD(gameVtbl, M2C_UNK (**)(void *), 0x54)(M2C_FIELD(gameVtbl, s16 *, 0x50) + game);
+    do { game2 = M2C_FIELD(stage, M2C_UNK **, 0x65FC); } while (0);
+    gameVtbl2 = M2C_FIELD(game2, M2C_UNK **, 0x6C);
+    M2C_FIELD(gameVtbl2, M2C_UNK (**)(void *, M2C_UNK), 0xC)(M2C_FIELD(gameVtbl2, s16 *, 8) + game2, 2);
+    M2C_FIELD(stage, M2C_UNK **, 0x65FC) = NULL;
+    clearObjectLists(stage);
     if (M2C_FIELD(gSlotBase, u8 *, 0x8F0) != 0) {
         debugPrintf(&D_80325FB0, &D_80325FF0);
     }
     debugPrintf(&D_80326004, &D_8032601C);
-    func_8022BD80();
+    resetGameMemory();
     loadLevelDs(0x14);
-    D_803481C0 = 0;
-    func_8029E4CC(arg0 + 0x3570, 0);
-    M2C_FIELD(arg0, s8 *, 0x3627) = 0;
+    gPoolBytesUsed = 0;
+    setObjStatus(stage + 0x3570, 0);
+    M2C_FIELD(stage, s8 *, 0x3627) = 0;
 }
 

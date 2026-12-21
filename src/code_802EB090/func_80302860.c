@@ -1,36 +1,36 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 setEmitterPlaybackRate(u8, f32, void *);
 s32 isEmitterRefValid();
-extern f32 D_80345814;
-void func_80302860(s32 arg0, void *arg1, f32 arg2)
+extern f32 emitterMinRate;
+/* Scales the playback rate of an emitter by `scale`, clamped to [emitterMinRate, 2.0], and pushes the result to the emitter. */ void func_80302860(s32 entries, void *emitter, f32 scale)
 {
-  f32 var_fv0;
-  f32 var_fv1;
-  void *temp_v0;
-  int temp;
+  f32 rate;
+  f32 limit;
+  void *entry;
+  int entryOffset;
   if (isEmitterRefValid() != 0)
   {
-    u8 temp2;
-    temp2 = *((u8 *) (((char *) arg1) + 4));
-    temp = (temp2 << 4) << 1;
-    do { temp_v0 = arg0 + temp; } while (0);
-    var_fv1 = D_80345814;
-    var_fv0 = (*((f32 *) (((char *) temp_v0) + 0xC))) * arg2;
-    if (var_fv0 < var_fv1)
+    u8 emitterId;
+    emitterId = *((u8 *) (((char *) emitter) + 4));
+    entryOffset = (emitterId << 4) << 1;
+    do { entry = entries + entryOffset; } while (0);
+    limit = emitterMinRate;
+    rate = (*((f32 *) (((char *) entry) + 0xC))) * scale;
+    if (rate < limit)
     {
-      var_fv0 = var_fv1;
+      rate = limit;
     }
     else
     {
-      var_fv1 = 2.0f;
-      if (var_fv0 > 2.0f)
+      limit = 2.0f;
+      if (rate > 2.0f)
       {
-        var_fv0 = var_fv1;
+        rate = limit;
       }
     }
-    *((f32 *) (((char *) temp_v0) + 0xC)) = var_fv0;
-    setEmitterPlaybackRate(*((u8 *) (((char *) arg1) + 4)), var_fv0, arg1);
+    *((f32 *) (((char *) entry) + 0xC)) = rate;
+    setEmitterPlaybackRate(*((u8 *) (((char *) emitter) + 4)), rate, emitter);
   }
 }
 

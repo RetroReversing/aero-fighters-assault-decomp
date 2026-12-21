@@ -1,16 +1,16 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 vec3Normalize(f32 *, f32 *);
-void func_80207B64(void *arg0, f32 arg1, void *arg2)
+/* Moves the end point of the segment from->to onto the z = zPlane plane and writes the result into to. */ void func_80207B64(void *from, f32 zPlane, void *to)
 {
-  f32 temp_fv0;
-  f32 sp18[3];
-  sp18[0] = (*((f32 *) (((char *) arg2) + 0))) - (*((f32 *) (((char *) arg0) + 0)));
- sp18[1] = (*((f32 *) (((char *) arg2) + 4))) - (*((f32 *) (((char *) arg0) + 4))); sp18[2] = (*((f32 *) (((char *) arg2) + 8))) - (*((f32 *) (((char *) arg0) + 8)));
-  vec3Normalize(sp18, sp18);
-  temp_fv0 = (arg1 - (*((f32 *) (((char *) arg0) + 8)))) / sp18[2];
-  *((f32 *) (((char *) arg2) + 0)) = (f32) ((sp18[0] * temp_fv0) + (*((f32 *) (((char *) arg0) + 0))));
-  *((f32 *) (((char *) arg2) + 4)) = (f32) ((sp18[1] * temp_fv0) + (*((f32 *) (((char *) arg0) + 4))));
-  *((f32 *) (((char *) arg2) + 8)) = (f32) ((sp18[2] * temp_fv0) + (*((f32 *) (((char *) arg0) + 8))));
+  f32 t;
+  f32 dir[3];
+  dir[0] = (*((f32 *) (((char *) to) + 0))) - (*((f32 *) (((char *) from) + 0)));
+ dir[1] = (*((f32 *) (((char *) to) + 4))) - (*((f32 *) (((char *) from) + 4))); dir[2] = (*((f32 *) (((char *) to) + 8))) - (*((f32 *) (((char *) from) + 8)));
+  vec3Normalize(dir, dir);
+  t = (zPlane - (*((f32 *) (((char *) from) + 8)))) / dir[2];
+  *((f32 *) (((char *) to) + 0)) = (f32) ((dir[0] * t) + (*((f32 *) (((char *) from) + 0))));
+  *((f32 *) (((char *) to) + 4)) = (f32) ((dir[1] * t) + (*((f32 *) (((char *) from) + 4))));
+  *((f32 *) (((char *) to) + 8)) = (f32) ((dir[2] * t) + (*((f32 *) (((char *) from) + 8))));
 }
 

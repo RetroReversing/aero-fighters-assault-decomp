@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void copy_matrix(void *arg0, s32 arg1);
+void mtxCopy(void *arg0, s32 arg1);
 void mtxGetPosAndAngles(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6);
 void mtxRotateAxis(void *arg0, f32 arg1, s32 arg2);
 
@@ -11,7 +11,7 @@ void mtxRotateAxis(void *arg0, f32 arg1, s32 arg2);
     f32 sp38;
     f32 k_255p0;
 
-    copy_matrix((arg0 + 0xC), arg1);
+    mtxCopy((arg0 + 0xC), arg1);
     mtxGetPosAndAngles((arg0 + 0xC), &unusedPos, &unusedPos, &unusedPos, &yaw, &pitch, &sp38);
     mtxRotateAxis((arg0 + 0xC), -sp38, 0x79);
     *(f32 *)(arg0 + 0x19C) = arg2;

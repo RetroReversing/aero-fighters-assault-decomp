@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,26 +17,26 @@ typedef s32 M2C_UNK32;
 s32 loadMusicBank();
 void *SystemHeap_Malloc();
 
-void *func_802F9120(void *arg0) {
-    void *temp_v0;
-    void *var_a1;
+/* Returns a zeroed music player state (reusing existingState or allocating 0x64 bytes), then loads music bank 0 into it. */ void *func_802F9120(void *existingState) {
+    void *newState;
+    void *state;
 
-    var_a1 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x64), var_a1 = temp_v0, (temp_v0 != NULL))) {
-        M2C_FIELD(var_a1, s16 *, 8) = 0;
-        M2C_FIELD(var_a1, s8 *, 0xA) = 0;
-        M2C_FIELD(var_a1, s8 *, 0xB) = 0;
-        M2C_FIELD(var_a1, s8 *, 0x14) = 0;
-        M2C_FIELD(var_a1, s8 *, 0x1C) = 0;
-        M2C_FIELD(var_a1, s8 *, 0x24) = 0;
-        M2C_FIELD(var_a1, s8 *, 0x2C) = 0;
-        M2C_FIELD(var_a1, s8 *, 0x2D) = 0;
-        M2C_FIELD(var_a1, s8 *, 0x60) = 0;
-        M2C_FIELD(var_a1, f32 *, 0) = 0.0f;
-        M2C_FIELD(var_a1, f32 *, 4) = 0.0f;
-        arg0 = var_a1;
-        loadMusicBank(0, var_a1);
-        var_a1 = arg0;
+    state = existingState;
+    if ((existingState != NULL) || (newState = SystemHeap_Malloc(0x64), state = newState, (newState != NULL))) {
+        M2C_FIELD(state, s16 *, 8) = 0;
+        M2C_FIELD(state, s8 *, 0xA) = 0;
+        M2C_FIELD(state, s8 *, 0xB) = 0;
+        M2C_FIELD(state, s8 *, 0x14) = 0;
+        M2C_FIELD(state, s8 *, 0x1C) = 0;
+        M2C_FIELD(state, s8 *, 0x24) = 0;
+        M2C_FIELD(state, s8 *, 0x2C) = 0;
+        M2C_FIELD(state, s8 *, 0x2D) = 0;
+        M2C_FIELD(state, s8 *, 0x60) = 0;
+        M2C_FIELD(state, f32 *, 0) = 0.0f;
+        M2C_FIELD(state, f32 *, 4) = 0.0f;
+        existingState = state;
+        loadMusicBank(0, state);
+        state = existingState;
     }
-    return var_a1;
+    return state;
 }

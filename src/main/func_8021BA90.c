@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,21 +16,22 @@ typedef s32 M2C_UNK32;
 extern void *gEntityTable;
 extern u16 gEntityCount;
 
+/* Finds the first free entity slot (its in-use byte at +9 is 0), marks it used and returns its index; returns 0xFFFF when the table is full. Slots are 0x24 bytes. */
 s32 func_8021BA90(void) {
-    s32 var_v1;
-    void *var_a0;
+    s32 id;
+    void *entry;
 
-    var_v1 = 0;
+    id = 0;
     if ((s32) gEntityCount > 0) {
-        var_a0 = gEntityTable;
+        entry = gEntityTable;
 loop_2:
-        if (M2C_FIELD(var_a0, u8 *, 9) == 0) {
-            M2C_FIELD(var_a0, u8 *, 9) = 1U;
-            return var_v1;
+        if (M2C_FIELD(entry, u8 *, 9) == 0) {
+            M2C_FIELD(entry, u8 *, 9) = 1U;
+            return id;
         }
-        var_v1 += 1;
-        var_a0 = (unsigned char *) var_a0 + 0x24;
-        if (var_v1 >= (s32) gEntityCount) {
+        id += 1;
+        entry = (unsigned char *) entry + 0x24;
+        if (id >= (s32) gEntityCount) {
             /* Duplicate return node #5. Try simplifying control flow for better match */
             goto __shared_return_65535;
         }

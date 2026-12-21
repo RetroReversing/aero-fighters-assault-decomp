@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 fault_assert(char *, char *, s32);
 typedef struct {
@@ -11,14 +11,14 @@ extern u16 gNumEmitters;
 extern char sMsgAssertEmitIdLimitCopy5[];
 extern char sStrSourceFileAobjCopy7[];
 
-f32 func_80201880(u8 arg0)
+/* Returns the volume stored on an emitter, or 0 when emitterId is out of range (asserts in that case). */ f32 func_80201880(u8 emitterId)
 {
-    if (!(arg0 < gNumEmitters)) {
+    if (!(emitterId < gNumEmitters)) {
         fault_assert(sMsgAssertEmitIdLimitCopy5, sStrSourceFileAobjCopy7, 0x184);
     }
-    if (arg0 >= gNumEmitters) {
+    if (emitterId >= gNumEmitters) {
         return 0.0f;
     }
-    return gEmitterPool[arg0].vol;
+    return gEmitterPool[emitterId].vol;
 }
 

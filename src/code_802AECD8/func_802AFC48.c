@@ -1,32 +1,32 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 f64 getTimerSeconds(s32);
 void debugPrintf(void *, ...);
-extern s32 D_803265FC;
-extern s32 D_80326600;
+extern s32 gActiveIterations;
+extern s32 gActiveMinutes;
 extern s32 D_80326604;
-extern s32 D_803481C4;
-extern f32 D_803481C8;
-extern f32 D_803481CC;
+extern s32 sActiveTimerInit;
+extern f32 sMinuteStartSec;
+extern f32 sMinuteElapsedSec;
 
-void func_802AFC48(s32 arg0)
+/* Counts active play time: called every frame, it bumps the iteration counter and, once a full 60 seconds have passed since the last minute mark, bumps the minute counter, logs both counters, and restarts the minute. */ void func_802AFC48(s32 unusedArg)
 {
-    f32 temp_fa1;
+    f32 nowSec;
 
-    if (D_803481C4 == 0)
+    if (sActiveTimerInit == 0)
     {
-        D_803481C4 = 1;
-        D_803481C8 = (f32) getTimerSeconds(0);
+        sActiveTimerInit = 1;
+        sMinuteStartSec = (f32) getTimerSeconds(0);
     }
-    temp_fa1 = (f32) getTimerSeconds(0);
-    D_803481CC = temp_fa1 - D_803481C8;
-    if (D_803481CC >= 60.0f)
+    nowSec = (f32) getTimerSeconds(0);
+    sMinuteElapsedSec = nowSec - sMinuteStartSec;
+    if (sMinuteElapsedSec >= 60.0f)
     {
-        D_80326600 += 1;
-        D_803481CC -= 60.0f;
-        debugPrintf(&D_80326604, D_80326600, D_803265FC);
-        D_803481C8 = temp_fa1;
+        gActiveMinutes += 1;
+        sMinuteElapsedSec -= 60.0f;
+        debugPrintf(&D_80326604, gActiveMinutes, gActiveIterations);
+        sMinuteStartSec = nowSec;
     }
-    D_803265FC += 1;
+    gActiveIterations += 1;
 }
 

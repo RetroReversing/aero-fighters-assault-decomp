@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-void copy_matrix(void *, f32 *);
+void mtxCopy(void *, f32 *);
 
 /* Converts a 4x4 fixed-point (16.16) matrix stored as 32 s16 halves into a float matrix, writing to dst; when dst is the source itself the result is copied back. */ void func_80228F38(f32 *dst, s64 fixedIn) {
     s16 *fixedHalves;
@@ -29,7 +29,7 @@ void copy_matrix(void *, f32 *);
     out[14] = (f32)((fixedHalves[14] << 16) | (fixedHalves[30] & 0xFFFF)) / 65536.0f;
     out[15] = (f32)((fixedHalves[15] << 16) | (fixedHalves[31] & 0xFFFF)) / 65536.0f;
     if (out == (f32 *)&fixedIn) {
-        copy_matrix(dst, tmp);
+        mtxCopy(dst, tmp);
     }
 }
 

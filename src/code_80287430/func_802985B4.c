@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80200B20(s32, s32, s32);       /* extern */
+s32 applyAnimLine(s32, s32, s32);       /* extern */
 s32 uvDobjSetModel(s32, s16);                    /* extern */
 s32 getEntityPartMatrix(s32, s32, void *);        /* extern */
 s32 uvDobjSetFlags(s32, s32);                /* extern */
-s32 uvDobjAllocId();                                /* extern */
+s32 allocEntityId();                                /* extern */
 s32 loadLevelDs(s32);                     /* extern */
 s16 func_802AED98(void *);                          /* extern */
 s32 mtxRotateAxis(void *, s32, s32);    /* extern */
@@ -42,15 +42,15 @@ extern f32 D_8033FEB8;
     math_mtx4Identity(item + 0xCB0);
     (*(s8 *)((s8 *)state + 0x716D)) = 0x64;
     (*(s16 *)((s8 *)item + 0xC22)) = 0;
-    (*(s32 *)((s8 *)item + 0xB7C)) = uvDobjAllocId();
+    (*(s32 *)((s8 *)item + 0xB7C)) = allocEntityId();
     uvDobjSetModel((*(s32 *)((s8 *)item + 0xB7C)), 0x51);
     uvDobjSetFlags((*(s32 *)((s8 *)item + 0xB7C)), 0);
     math_mtx4Identity((item + 0xC70));
     getEntityPartMatrix((*(s32 *)((s8 *)item + 0xB7C)), 0, (item + 0xC70));
     uvDobjSetFlags((*(s32 *)((s8 *)item + 0xB7C)), 2);
-    (*(s32 *)((s8 *)item + 0xBD0)) = uvDobjAllocId();
+    (*(s32 *)((s8 *)item + 0xBD0)) = allocEntityId();
     uvDobjSetFlags((*(s32 *)((s8 *)item + 0xBD0)), 2);
-    (*(s32 *)((s8 *)item + 0xB88)) = uvDobjAllocId();
+    (*(s32 *)((s8 *)item + 0xB88)) = allocEntityId();
     (*(s16 *)((s8 *)item + 0xC14)) = func_802AED98(state);
     uvDobjSetModel((*(s32 *)((s8 *)item + 0xB88)), (*(s16 *)((s8 *)item + 0xC14)));
     uvDobjSetFlags((*(s32 *)((s8 *)item + 0xB88)), 2);
@@ -64,8 +64,8 @@ extern f32 D_8033FEB8;
     (*(s8 *)((s8 *)item + 0xC6C)) = 0;
     (*(s16 *)((s8 *)item + 0xC20)) = 4;
     (*(s16 *)((s8 *)item + 0xB82)) = 7;
-    func_80200B20((*(s32 *)((s8 *)item + 0xB7C)), 0x10, 0x3F800000);
-    func_80200B20((*(s32 *)((s8 *)item + 0xB7C)), 0xF, 0x3F800000);
+    applyAnimLine((*(s32 *)((s8 *)item + 0xB7C)), 0x10, 0x3F800000);
+    applyAnimLine((*(s32 *)((s8 *)item + 0xB7C)), 0xF, 0x3F800000);
     switch (((*(s16 *)((s8 *)item + 0xC14)))) {
     case 0x72:
         uvDobjSetModel((*(s32 *)((s8 *)item + 0xBD0)), 0x93);

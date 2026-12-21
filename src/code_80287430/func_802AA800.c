@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,18 +15,18 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initEffectSlot(void *, s32, s32, s32, f32, f32, s32); /* extern */
 void *acquireQuaternaryPoolSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
-extern M2C_UNK D_80326150;
+extern M2C_UNK blastEffectNames;
 
-void *func_802AA800(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, s32 arg6) {
-    u8 *temp_v0;
-    void *temp_v0_2;
+/* Takes a slot from the quaternary effect pool (gameState+0x6EE0), initialises it with initEffectSlot and starts its timer. Used for blast effects such as ground and big blasts. */
+void *func_802AA800(s32 gameState, s32 srcMtx, s32 rate, s32 yOffset, f32 xOffset, f32 zOffset, s32 kind) {
+    u8 *effect;
+    void *effectClass;
 
-    temp_v0 = acquireQuaternaryPoolSlot(arg0 + 0x6EE0, arg0 + 0x6EE8, 2, arg0 + 0x6EE9, &D_80326150);
-    if (temp_v0 != NULL) {
-        do { initEffectSlot(temp_v0, arg1, arg2, arg3, arg4, arg5, arg6); } while (0);
-        temp_v0_2 = M2C_FIELD(temp_v0, M2C_UNK **, 0x7C);
-        M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(temp_v0_2, s16 *, 0x28) + temp_v0, 1);
+    effect = acquireQuaternaryPoolSlot(gameState + 0x6EE0, gameState + 0x6EE8, 2, gameState + 0x6EE9, &blastEffectNames);
+    if (effect != NULL) {
+        do { initEffectSlot(effect, srcMtx, rate, yOffset, xOffset, zOffset, kind); } while (0);
+        effectClass = M2C_FIELD(effect, M2C_UNK **, 0x7C);
+        M2C_FIELD(effectClass, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(effectClass, s16 *, 0x28) + effect, 1);
     }
-    return temp_v0;
+    return effect;
 }
-

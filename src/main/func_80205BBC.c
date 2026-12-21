@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,22 +18,22 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8020670C(void *, void *);
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 s32 uvSysPropsCheckCapacity();
-extern u8 *gChanRecords;
-extern char gChanCount[];
+extern u8 *chanRecords;
+extern char chanCount[];
 
-void func_80205BBC(s32 arg0, void *arg1) {
-    if (uvSysPropsCheckCapacity(arg0, "CHAN_NCHANS", gChanCount) == 0) {
-        u8 *temp_v0 = ((arg0 * 0x2D8) + gChanRecords);
-        copy_matrix(temp_v0 + 0x88, arg1);
-        func_8020670C(temp_v0 + 0xC8, arg1);
-        M2C_FIELD(temp_v0, f32 *, 0x108) = (f32) M2C_FIELD(arg1, f32 *, 0x30);
-        M2C_FIELD(temp_v0, f32 *, 0x10C) = (f32) M2C_FIELD(arg1, f32 *, 0x34);
-        M2C_FIELD(temp_v0, f32 *, 0x110) = (f32) M2C_FIELD(arg1, f32 *, 0x38);
-        M2C_FIELD(temp_v0, f32 *, 0x114) = (f32) M2C_FIELD(arg1, f32 *, 0x10);
-        M2C_FIELD(temp_v0, f32 *, 0x118) = (f32) M2C_FIELD(arg1, f32 *, 0x14);
-        M2C_FIELD(temp_v0, f32 *, 0x11C) = (f32) M2C_FIELD(arg1, f32 *, 0x18);
+/* Stores the source matrix, its transform, and the position/scale values for channel chanIndex in chanRecords, if the channel count check passes. */ void func_80205BBC(s32 chanIndex, void *src) {
+    if (uvSysPropsCheckCapacity(chanIndex, "CHAN_NCHANS", chanCount) == 0) {
+        u8 *chan = ((chanIndex * 0x2D8) + chanRecords);
+        mtxCopy(chan + 0x88, src);
+        func_8020670C(chan + 0xC8, src);
+        M2C_FIELD(chan, f32 *, 0x108) = (f32) M2C_FIELD(src, f32 *, 0x30);
+        M2C_FIELD(chan, f32 *, 0x10C) = (f32) M2C_FIELD(src, f32 *, 0x34);
+        M2C_FIELD(chan, f32 *, 0x110) = (f32) M2C_FIELD(src, f32 *, 0x38);
+        M2C_FIELD(chan, f32 *, 0x114) = (f32) M2C_FIELD(src, f32 *, 0x10);
+        M2C_FIELD(chan, f32 *, 0x118) = (f32) M2C_FIELD(src, f32 *, 0x14);
+        M2C_FIELD(chan, f32 *, 0x11C) = (f32) M2C_FIELD(src, f32 *, 0x18);
     }
 }
 

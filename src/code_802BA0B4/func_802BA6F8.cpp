@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-s32 func_8028C240(s32, f32 *, f32 *, f32 *);
+s32 getPartWorldPos(s32, f32 *, f32 *, f32 *);
 
 /**
  * Names and comment for projectNodeToScreen.
@@ -14,7 +14,7 @@ s32 func_802BA6F8(s32 unused, f32 *viewProj, s32 nodeId, s32 *screenX, s32 *scre
     f32 clipZ;
     f32 clipW;
 
-    func_8028C240(nodeId, &nodeX, &nodeY, &nodeZ);
+    getPartWorldPos(nodeId, &nodeX, &nodeY, &nodeZ);
     clipX = nodeX * viewProj[0] + nodeY * viewProj[4] + nodeZ * viewProj[8] + viewProj[12];
     clipY = nodeX * viewProj[1] + nodeY * viewProj[5] + nodeZ * viewProj[9] + viewProj[13];
     clipZ = nodeX * viewProj[2] + nodeY * viewProj[6] + nodeZ * viewProj[10] + viewProj[14];

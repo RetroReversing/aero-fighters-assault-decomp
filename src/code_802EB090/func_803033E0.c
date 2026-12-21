@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80302F9C(void *, void *, f32); /* matched callee */
-void func_803033E0(u8 *arg0, void *arg1, s32 arg2, f32 arg3) {
-    M2C_FIELD(arg0, s8 *, 0x48) = 0;
-    func_80302F9C(arg0 + 0x58, arg1, arg3);
-    M2C_FIELD(arg0, s32 *, 0x4C) = arg2;
+void setSubRecordRef(void *, void *, f32); /* matched callee */
+/* Clears the part's flag byte at +0x48, points its sub-record at +0x58 to src with the given value, and stores kind at +0x4C. */ void func_803033E0(u8 *part, void *src, s32 kind, f32 value) {
+    M2C_FIELD(part, s8 *, 0x48) = 0;
+    setSubRecordRef(part + 0x58, src, value);
+    M2C_FIELD(part, s32 *, 0x4C) = kind;
 }
 

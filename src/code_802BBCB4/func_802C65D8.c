@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 typedef struct Blk {
     s16 magic;
@@ -10,33 +10,33 @@ typedef struct Blk {
 
 void func_802C64A0(Blk **arg0);
 
-void *func_802C65D8(Blk **arg0, u32 arg1) {
-    Blk *b;
-    Blk *newBlk;
-    void *ret = NULL;
+/* First-fit allocator: rounds size up to 16 bytes, splits the first free block that fits, and returns its payload or NULL. */
+void *func_802C65D8(Blk **heap, u32 size) {
+    Blk *blk;
+    Blk *rest;
+    void *result = NULL;
 
-    arg1 = (arg1 + 0xF) & ~0xF;
-    func_802C64A0(arg0);
-    b = *arg0;
-    while (b != NULL) {
-        if (b->used != 0 && (arg1 + 0x10) < b->size) {
-            newBlk = (Blk *)((u8 *)b + arg1 + 0x10);
-            newBlk->next = b->next;
-            newBlk->prev = b;
-            newBlk->size = b->size - arg1 - 0x10;
-            newBlk->used = 1;
-            newBlk->magic = 0x7373;
-            if (newBlk->next != NULL) {
-                newBlk->next->prev = newBlk;
+    size = (size + 0xF) & ~0xF;
+    func_802C64A0(heap);
+    blk = *heap;
+    while (blk != NULL) {
+        if (blk->used != 0 && (size + 0x10) < blk->size) {
+            rest = (Blk *)((u8 *)blk + size + 0x10);
+            rest->next = blk->next;
+            rest->prev = blk;
+            rest->size = blk->size - size - 0x10;
+            rest->used = 1;
+            rest->magic = 0x7373;
+            if (rest->next != NULL) {
+                rest->next->prev = rest;
             }
-            b->next = newBlk;
-            b->size = arg1;
-            b->used = 0;
-            ret = b + 1;
+            blk->next = rest;
+            blk->size = size;
+            blk->used = 0;
+            result = blk + 1;
             break;
         }
-        b = b->next;
+        blk = blk->next;
     }
-    return ret;
+    return result;
 }
-

@@ -1,18 +1,18 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_80299C3C (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in createVehicleSet (matched), with its names changed by decompdecomp */
 void *SystemHeap_Malloc(s32);
-void *SystemHeap_RunBlockFunc8(void *, s32, s32, void *);
-s32 func_8031DC5C(void *);
-void *func_803085E8(void *);
+void *systemHeapForEachBlock(void *, s32, s32, void *);
+s32 initAuxSubObject(void *);
+void *allocInitSubObjectHdr(void *);
 extern s32 D_803468C0;
-void func_802B3DFC();
+void allocInitVehicleObject();
 
-void *func_8030E2C8(void *arg0) {
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x1C4C)) != NULL)) {
-        do { func_803085E8(arg0); } while (0);
-        do { *((s32 **)((char *)arg0 + 0x6C)) = &D_803468C0; SystemHeap_RunBlockFunc8((char *)arg0 + 0x80, 4, 0x6A0, func_802B3DFC); } while (0);
-        func_8031DC5C((char *)arg0 + 0x1B00);
+/* Allocates a 0x1C4C-byte part pool if pool is NULL, initializes its header and 4 part blocks at +0x80, and sets up the auxiliary sub-object at +0x1B00. */ void *func_8030E2C8(void *pool) {
+    if ((pool != NULL) || ((pool = SystemHeap_Malloc(0x1C4C)) != NULL)) {
+        do { allocInitSubObjectHdr(pool); } while (0);
+        do { *((s32 **)((char *)pool + 0x6C)) = &D_803468C0; systemHeapForEachBlock((char *)pool + 0x80, 4, 0x6A0, allocInitVehicleObject); } while (0);
+        initAuxSubObject((char *)pool + 0x1B00);
     }
-    return arg0;
+    return pool;
 }

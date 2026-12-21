@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 s32 isButtonJustPressed(s32, s32); /* matched callee */
 void func_802333A0(u8); /* matched callee */
 void playMenuClickSound(s32); /* matched callee */
@@ -57,7 +57,7 @@ extern s32 gSlotBase;
     if (stillActive == 0) {
         playMenuClickSound(slotBase);
     }
-    copy_matrix(slotBase + 0x4DD4, prompt + 0x74);
+    mtxCopy(slotBase + 0x4DD4, prompt + 0x74);
     return stillActive;
 }
 

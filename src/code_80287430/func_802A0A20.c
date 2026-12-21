@@ -1,21 +1,21 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_80322698 (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in createVehicleObject (matched), with its names changed by decompdecomp */
 void *SystemHeap_Malloc(s32);
-s32 func_803085E8(void *);
-s32 func_8029206C(void *);
-s32 SystemHeap_RunBlockFunc8(void *, s32, s32, void *);
+s32 allocInitSubObjectHdr(void *);
+s32 initOrAllocVehicle(void *);
+s32 systemHeapForEachBlock(void *, s32, s32, void *);
 extern s32 D_803408A0;
-extern s32 func_802874AC;
-extern s32 func_802D9764;
+extern s32 allocVehicleBase;
+extern s32 initVehicleObj;
 
-void *func_802A0A20(void *arg0) {
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x5AE0)) != NULL)) {
-        func_803085E8(arg0);
-        *(s32 *)((s8 *)arg0 + 0x6C) = (s32)&D_803408A0;
-        func_8029206C((s8 *)arg0 + 0x70);
-        SystemHeap_RunBlockFunc8((s8 *)arg0 + 0xE94, 4, 0x8D4, &func_802D9764);
-        SystemHeap_RunBlockFunc8((s8 *)arg0 + 0x31E4, 10, 0x414, &func_802874AC);
+/* Allocates (or reuses the given) 0x5AE0-byte vehicle object, sets its vtable, initialises the vehicle at +0x70 and two block arrays at +0xE94 and +0x31E4. */ void *func_802A0A20(void *vehicle) {
+    if ((vehicle != NULL) || ((vehicle = SystemHeap_Malloc(0x5AE0)) != NULL)) {
+        allocInitSubObjectHdr(vehicle);
+        *(s32 *)((s8 *)vehicle + 0x6C) = (s32)&D_803408A0;
+        initOrAllocVehicle((s8 *)vehicle + 0x70);
+        systemHeapForEachBlock((s8 *)vehicle + 0xE94, 4, 0x8D4, &initVehicleObj);
+        systemHeapForEachBlock((s8 *)vehicle + 0x31E4, 10, 0x414, &allocVehicleBase);
     }
-    return arg0;
+    return vehicle;
 }

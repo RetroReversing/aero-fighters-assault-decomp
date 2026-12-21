@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void alBnkfNew();
 void *alHeapDBAlloc();
-s32 allocStreamCursor();
+s32 allocIffFileSlot();
 void freeStreamCursor();
 void readStreamSegments();
 void copyStreamData();
@@ -26,7 +26,7 @@ extern u16 gMusicBankCount;
     debugPrintf(sStrBankLoadMidiIdxRange, bankIdx, gMusicBankCount);
     return;
   }
-  stream = allocStreamCursor(gMusicBankStreamPtrTable[bankIdx]);
+  stream = allocIffFileSlot(gMusicBankStreamPtrTable[bankIdx]);
   readStreamSegments(stream, &ctlSize, &ctlOffset, 0x2E43544C, 0, 2);
   readStreamSegments(stream, NULL, &tblSize, 0x2E54424C, 0, 2);
   freeStreamCursor(stream);

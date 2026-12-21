@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 uvDobjFreeId(s32);
 
-void func_8028A790(s8 *arg0) {
-    void *temp_v0 = *(void **)(arg0 + 0xB4);
-    arg0[0] = 0;
-    ((void (*)(s8 *, f32))(*(s32 **)((s8 *)temp_v0 + 0x54)))(*(s16 *)((s8 *)temp_v0 + 0x50) + arg0 + 4, 0.0f);
+/* Deactivates the object: clears its active flag, stops its anim sub-object, and frees its dobj id if one is set. */ void func_8028A790(s8 *obj) {
+    void *anim = *(void **)(obj + 0xB4);
+    obj[0] = 0;
+    ((void (*)(s8 *, f32))(*(s32 **)((s8 *)anim + 0x54)))(*(s16 *)((s8 *)anim + 0x50) + obj + 4, 0.0f);
     {
-        s32 temp_a0 = *(s32 *)(arg0 + 0x1E4);
-        if (temp_a0 != 0xFFFF)
-            uvDobjFreeId(temp_a0);
+        s32 dobjId = *(s32 *)(obj + 0x1E4);
+        if (dobjId != 0xFFFF)
+            uvDobjFreeId(dobjId);
     }
 }

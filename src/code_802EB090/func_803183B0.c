@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,17 +22,17 @@ M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, void *); /* extern */
 extern M2C_UNK D_8032B9DC;
 extern M2C_UNK D_8032B9F0;
 
-void func_803183B0(void *arg0) {
-    void *temp_v0;
-    u8 *var_v1;
+/* Returns the vehicle's pitch by calling its physics ops getPitch method; asserts if the physics pointer is null. */ void func_803183B0(void *vehicle) {
+    void *ops;
+    u8 *physics;
 
-    var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
-    if (var_v1 == NULL) {
-        debugPrintf(&D_8032B9DC, &D_8032B9F0, arg0);
+    physics = M2C_FIELD(vehicle, M2C_UNK **, 0xC);
+    if (physics == NULL) {
+        debugPrintf(&D_8032B9DC, &D_8032B9F0, vehicle);
         *(s32 *)0 = (s32)(0x29A);
-        var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
+        physics = M2C_FIELD(vehicle, M2C_UNK **, 0xC);
     }
-    temp_v0 = M2C_FIELD(var_v1, M2C_UNK **, 0xD8);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x4C)(M2C_FIELD(temp_v0, s16 *, 0x48) + var_v1);
+    ops = M2C_FIELD(physics, M2C_UNK **, 0xD8);
+    M2C_FIELD(ops, M2C_UNK (**)(void *), 0x4C)(M2C_FIELD(ops, s16 *, 0x48) + physics);
 }
 

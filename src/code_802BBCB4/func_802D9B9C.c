@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80318BFC(void *, unsigned short); /* matched callee */
+void setDobjHandleActiveFlag(void *, unsigned short); /* matched callee */
 M2C_UNK uvDobjFreeId(s32);                         /* extern */
 
-void func_802D9B9C(void *arg0, u8 arg1) {
-    func_80318BFC(arg0, (u16) arg1);
-    if (arg1 == 0) {
-        uvDobjFreeId(M2C_FIELD(arg0, s32 *, 4));
-        uvDobjFreeId(M2C_FIELD(arg0, s32 *, 0x280));
-        M2C_FIELD(arg0, s32 *, 4) = 0xFFFF;
-        M2C_FIELD(arg0, s32 *, 0x280) = 0xFFFF;
+/* Sets the dobj handle's active flag; when deactivating (active == 0), frees its two dobj ids (+0x4 and +0x280) and marks them 0xFFFF. */ void func_802D9B9C(void *dobj, u8 active) {
+    setDobjHandleActiveFlag(dobj, (u16) active);
+    if (active == 0) {
+        uvDobjFreeId(M2C_FIELD(dobj, s32 *, 4));
+        uvDobjFreeId(M2C_FIELD(dobj, s32 *, 0x280));
+        M2C_FIELD(dobj, s32 *, 4) = 0xFFFF;
+        M2C_FIELD(dobj, s32 *, 0x280) = 0xFFFF;
     }
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,23 +16,24 @@ typedef s32 M2C_UNK32;
 
 s32 SystemHeap_Free();
 s32 SystemHeap_RunBlockFunc1Reverse();
-s32 func_8031C5B8();
-s32 func_8031C924();
-s32 func_8031DCE0();
-extern s32 func_8031CA74;
+s32 destroyPartSubObjAndFree();
+s32 destroyBlockPoolSubObjAndFree();
+s32 destroyOwnedSubObjAndFree();
+extern s32 deleteDerivedSubObj;
 extern s32 func_8031FD48;
 
-void func_802897D4(s32 arg0, s32 arg1) {
+/* Tears down a block-pool object: releases its pools and, if flags bit 0 is set, frees the object itself. */
+void func_802897D4(s32 obj, s32 flags) {
     s32 *__base_func_8031FD48;
-    if (arg0 != 0) {
-        func_8031DCE0(arg0 + 0x16E4, 2);
+    if (obj != 0) {
+        destroyOwnedSubObjAndFree(obj + 0x16E4, 2);
         __base_func_8031FD48 = &func_8031FD48;
-        SystemHeap_RunBlockFunc1Reverse(arg0 + 0xD98, 5, 0x1DC, __base_func_8031FD48 + 0x66, 0, 0);
-        func_8031C5B8(arg0 + 0xCA8, 2);
-        SystemHeap_RunBlockFunc1Reverse(arg0 + 0xF0, 5, 0x258, &func_8031CA74, 0, 0);
-        func_8031C924(arg0, 2);
-        if (arg1 & 1) {
-            SystemHeap_Free(arg0);
+        SystemHeap_RunBlockFunc1Reverse(obj + 0xD98, 5, 0x1DC, __base_func_8031FD48 + 0x66, 0, 0);
+        destroyPartSubObjAndFree(obj + 0xCA8, 2);
+        SystemHeap_RunBlockFunc1Reverse(obj + 0xF0, 5, 0x258, &deleteDerivedSubObj, 0, 0);
+        destroyBlockPoolSubObjAndFree(obj, 2);
+        if (flags & 1) {
+            SystemHeap_Free(obj);
         }
     }
 }

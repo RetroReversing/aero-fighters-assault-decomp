@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 s32 uvDobjSetModel(s32, s32);
-s32 func_8021B240(s32, s32, s32, s32);
+s32 setDobjProps(s32, s32, s32, s32);
 s32 getEntityPartMatrix(s32, s32, s32 *);
-s32 uvDobjAllocId();
+s32 allocEntityId();
 s32 loadLevelDs(s32);
 s32 initBossStage(void *, s32, s32, void *, s32 *, s32);
 s32 func_8028DB0C(void *, s32 *);
 s32 setObjValueList(void *, s32, s32, s32 *);
-s32 func_8028DE50(void *, s32, s32 *);
+s32 setObjVec3Table(void *, s32, s32 *);
 s32 math_mtx4Identity(s32 *);
 extern s32 sShuttleDefenseGroup1;
 extern s32 sShuttleDefenseGroup2;
@@ -33,8 +33,8 @@ extern s32 sShuttleDefenseName;
   setObjValueList(stage, 2, 0xA, &sShuttleDefenseGroup2);
   setObjValueList(stage, 3, 7, &sShuttleDefenseGroup3);
   func_8028DB0C(stage, &sShuttleDefenseWaypoints);
-  func_8028DE50(stage, 3, &sShuttleDefenseRefs);
-  dobjId = uvDobjAllocId();
+  setObjVec3Table(stage, 3, &sShuttleDefenseRefs);
+  dobjId = allocEntityId();
   *((s32 *) (((char *) boss) + 0x2A8)) = dobjId;
   uvDobjSetModel(dobjId, 0xD9);
   math_mtx4Identity(matrix);
@@ -42,7 +42,7 @@ extern s32 sShuttleDefenseName;
   pos[1] = -270.0f;
   pos[2] = 100.0f;
   getEntityPartMatrix(*((s32 *) (((char *) boss) + 0x2A8)), 0, matrix);
-  func_8021B240(*((s32 *) (((char *) boss) + 0x2A8)), 3, 0, 0);
+  setDobjProps(*((s32 *) (((char *) boss) + 0x2A8)), 3, 0, 0);
   *((s32 *) (((char *) boss) + 0x29C)) = (s32) (*((s32 *) (((char *) boss) + 0x2A8)));
   return 1;
 }

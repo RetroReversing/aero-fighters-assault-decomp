@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 uvSysPropsCheckCapacity();
-extern s32 gChanRecords;
-extern char gChanCount[];
+extern s32 chanRecords;
+extern char chanCount[];
 
-void func_80205AA0(s32 arg0, s32 arg1) {
-    s8 *sp1C;
+/* Sets the state byte at the start of channel record chanIndex (0x2D8 bytes each), if chanIndex is within the CHAN_NCHANS capacity. */ void func_80205AA0(s32 chanIndex, s32 state) {
+    s8 *record;
 
-    sp1C = (arg0 * 0x2D8) + gChanRecords;
-    if (uvSysPropsCheckCapacity(arg0, "CHAN_NCHANS", gChanCount) == 0) {
-        *sp1C = (s8) arg1;
+    record = (chanIndex * 0x2D8) + chanRecords;
+    if (uvSysPropsCheckCapacity(chanIndex, "CHAN_NCHANS", chanCount) == 0) {
+        *record = (s8) state;
     }
 }
 

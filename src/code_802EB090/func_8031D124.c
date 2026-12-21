@@ -1,23 +1,23 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
 void *SystemHeap_Malloc(s32);
-s32 func_8031C3FC(void *);
-s32 func_8031D1F0(void *);
-extern s32 D_80330E38;
-extern f32 D_803477CC;
+s32 initSubObjectBlock(void *);
+s32 initParticleDefaults(void *);
+extern s32 gParticleSubObjectVtable;
+extern f32 gParticleSubObjectDefault;
 
-void *func_8031D124(void *arg0) {
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xF0)) != NULL)) {
-        func_8031C3FC(arg0);
-        *(s32 *)((s8 *)arg0 + 0xB4) = 0;
-        *(s16 *)((s8 *)arg0 + 0xBC) = 8;
-        *(s32 **)((s8 *)arg0 + 0xB8) = &D_80330E38;
-        *(s16 *)((s8 *)arg0 + 0xE4) = 0;
-        *(s16 *)((s8 *)arg0 + 0xE6) = 0xF;
-        *(f32 *)((s8 *)arg0 + 0xD4) = 2.5f;
-        *(f32 *)((s8 *)arg0 + 0x64) = 2.5f;
-        *(f32 *)((s8 *)arg0 + 0xE0) = D_803477CC;
-        func_8031D1F0(arg0);
+/* Initializes a 0xF0-byte particle sub-object in place, or allocates one when obj is NULL: sets its vtable and default fields, then sets up its particle defaults. */ void *func_8031D124(void *obj) {
+    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0xF0)) != NULL)) {
+        initSubObjectBlock(obj);
+        *(s32 *)((s8 *)obj + 0xB4) = 0;
+        *(s16 *)((s8 *)obj + 0xBC) = 8;
+        *(s32 **)((s8 *)obj + 0xB8) = &gParticleSubObjectVtable;
+        *(s16 *)((s8 *)obj + 0xE4) = 0;
+        *(s16 *)((s8 *)obj + 0xE6) = 0xF;
+        *(f32 *)((s8 *)obj + 0xD4) = 2.5f;
+        *(f32 *)((s8 *)obj + 0x64) = 2.5f;
+        *(f32 *)((s8 *)obj + 0xE0) = gParticleSubObjectDefault;
+        initParticleDefaults(obj);
     }
-    return arg0;
+    return obj;
 }

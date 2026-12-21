@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
+#include "decompdecomp_sync_012f82423897b01ea5e3.h"
 #line 1 "func.c"
-/* identical to func_802B3CD0 (matched), with its names changed by decompdecomp */
-void func_8030D130(void *arg0, s32 arg1, s32 arg2) {
-    void *v;
-    v = *(void **)((s8 *)arg0 + 0x27C);
-    *(f32 *)((s8 *)arg0 + 0xAC) = (*(f32 (**)(void *))((s8 *)v + 0x3C))((s8 *)arg0 + *(s16 *)((s8 *)v + 0x38) + 0x1A4);
-    v = *(void **)((s8 *)arg0 + 0x27C);
-    *(f32 *)((s8 *)arg0 + 0xB4) = (*(f32 (**)(void *))((s8 *)v + 0x4C))((s8 *)arg0 + *(s16 *)((s8 *)v + 0x48) + 0x1A4);
-    v = *(void **)((s8 *)arg0 + 0x27C);
-    *(f32 *)((s8 *)arg0 + 0xB0) = (*(f32 (**)(void *))((s8 *)v + 0x44))((s8 *)arg0 + *(s16 *)((s8 *)v + 0x40) + 0x1A4);
+/* identical to cacheSubObjectMetrics (matched), with its names changed by decompdecomp */
+/* Copies three float metrics (0xAC, 0xB0, 0xB4) from the object's sub-object via its vtable accessors. */ void func_8030D130(void *obj, s32 unusedA, s32 unusedB) {
+    void *subObj;
+    subObj = *(void **)((s8 *)obj + 0x27C);
+    *(f32 *)((s8 *)obj + 0xAC) = (*(f32 (**)(void *))((s8 *)subObj + 0x3C))((s8 *)obj + *(s16 *)((s8 *)subObj + 0x38) + 0x1A4);
+    subObj = *(void **)((s8 *)obj + 0x27C);
+    *(f32 *)((s8 *)obj + 0xB4) = (*(f32 (**)(void *))((s8 *)subObj + 0x4C))((s8 *)obj + *(s16 *)((s8 *)subObj + 0x48) + 0x1A4);
+    subObj = *(void **)((s8 *)obj + 0x27C);
+    *(f32 *)((s8 *)obj + 0xB0) = (*(f32 (**)(void *))((s8 *)subObj + 0x44))((s8 *)obj + *(s16 *)((s8 *)subObj + 0x40) + 0x1A4);
 }
 
