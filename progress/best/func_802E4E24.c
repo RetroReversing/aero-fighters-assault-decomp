@@ -27,7 +27,7 @@ void func_80316F94(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK initHvrTankState2(u8 *);                        /* extern */
-M2C_UNK func_802DAFB4(u8 *);                        /* extern */
+M2C_UNK initTurretMounts(u8 *);                        /* extern */
 M2C_UNK initHvrTankVariant5(u8 *);                        /* extern */
 M2C_UNK initTwinEngineVehicleAlt(u8 *);                        /* extern */
 M2C_UNK initHvrTankVariant6(u8 *);                        /* extern */
@@ -317,7 +317,7 @@ case 28: goto switch_1_28;
             func_802DAEBC(arg0);
             goto block_28;
         case 14:                                    /* switch 1 */
-            func_802DAFB4(arg0);
+            initTurretMounts(arg0);
             goto block_28;
         case 15:                                    /* switch 1 */
             func_802DB0FC(arg0);

@@ -20,7 +20,7 @@ void copy_matrix(void *, void *); /* matched callee */
 f32 math_mtx4Mult(void *, void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void scaleMatrix(void *, f32, f32, f32); /* matched callee */
-void func_80287DF8(void *, f32); /* matched callee */
+void setObjScale(void *, f32); /* matched callee */
 s32 func_802AA268(u8 *, s32, s32, f32); /* matched callee */
 void * func_802AAA80(s32, s32); /* matched callee */
 void func_802CF8D4(void *, void *); /* matched callee */
@@ -283,7 +283,7 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
                                 var_fv0_2 = (35.0f);
                             }
                         }
-                        func_80287DF8((void *) temp_v0_3, var_fv0_2);
+                        setObjScale((void *) temp_v0_3, var_fv0_2);
                     }
                 }
                 if ((((Rec_func_802D0CD8_arg0 *) arg0)->m19C) != 0) {
@@ -312,7 +312,7 @@ block_52:
                                 var_fv0_3 = (35.0f);
                             }
                         }
-                        func_80287DF8((void *) temp_v0_4, var_fv0_3);
+                        setObjScale((void *) temp_v0_4, var_fv0_3);
                     }
                 }
                 if (sp328 <= 0.0f) {

@@ -1,6 +1,6 @@
 void func_8021BA1C(s32 arg0, s32 arg1);
 void uvDobjFreeId(s32 arg0);
-void func_802AFD80(void *arg0, s32 arg1, s32 arg2);
+void releaseObjectSlots(void *arg0, s32 arg1, s32 arg2);
 f32 func_803116F0(u8 *arg0);
 f32 scaleByLevelGap(u8 *arg0, s32 arg1, f32 arg2, f32 arg3);
 extern void *D_8032B734;
@@ -29,7 +29,7 @@ extern f32 D_80346FC4;
                     *(f32 *)(((u8 *) (arg0) + i * 4) + 0x2AC) = 0.0f;
                     func_8021BA1C(*(s32 *)(((u8 *) (arg0) + i * 4) + 0x290), 3);
                     event = 2;
-                    func_802AFD80(D_8032B734, *(s32 *)(((u8 *) (arg0) + i * 4) + 0x2E4), 1);
+                    releaseObjectSlots(D_8032B734, *(s32 *)(((u8 *) (arg0) + i * 4) + 0x2E4), 1);
                     *(s32 *)(arg0 + 0x378) -= 1;
                 }
                 count = *(s32 *)(arg0 + 0x300);
@@ -44,7 +44,7 @@ extern f32 D_80346FC4;
             *(f32 *)(arg0 + 0x284) = 0.0f;
             func_8021BA1C(*(s32 *)(arg0 + 0x280), 3);
             event = 2;
-            func_802AFD80(D_8032B734, *(s32 *)(arg0 + 0x28C), 1);
+            releaseObjectSlots(D_8032B734, *(s32 *)(arg0 + 0x28C), 1);
             *(s32 *)(arg0 + 0x378) -= 1;
         }
     }

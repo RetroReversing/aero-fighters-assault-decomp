@@ -28,7 +28,7 @@ void func_802C57CC(void *, f32); /* matched callee */
 void setObjectAngle(void *, f32); /* matched callee */
 void setObjectPosition(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_80292D74(void *);                      /* extern */
+M2C_UNK initGunTurret(void *);                      /* extern */
 M2C_UNK func_802AB22C(void *, void *);              /* extern */
 void *getAuxSlot(void *, M2C_UNK);               /* extern */
 M2C_UNK setupActorMotion(void *, M2C_UNK);             /* extern */
@@ -148,14 +148,14 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     
     var_s1 = arg0 + 0x2634;
     do {
-        do { func_80292D74((var_s0 = 0, var_s1)); } while (0);
+        do { initGunTurret((var_s0 = 0, var_s1)); } while (0);
         func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), var_s1);
         var_s0 += 0x414;
         do { do { do { var_s1 += 0x414; } while (0); } while (0); } while (0);
     } while (var_s0 < 0x1878);
     
     loop_1: {
-        do { func_80292D74((var_s0_2 = 0, var_s1_2)); } while (0);
+        do { initGunTurret((var_s0_2 = 0, var_s1_2)); } while (0);
         func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), var_s1_2);
         var_s0_2 += 0x414;
         var_s1_2 += 0x414;

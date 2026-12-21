@@ -22,7 +22,7 @@ u8 func_80317D90(void *);
 f32 func_80318340(void *);
 f32 func_80318348(void *);
 void math_mtx4Identity(float *);
-s32 func_802AF76C(s8 *);
+s32 setupStageViewport(s8 *);
 s32 mtxRotateAxis(s8 *, s32, s32);
 s32 func_802F71A0(s8 *, s32);
 
@@ -44,7 +44,7 @@ s32 func_802F71A0(s8 *, s32);
         mountCopy->unk14->mtx2[14] = 400.0f;
         func_802AFFA4((s8 *)mountCopy->unk14, 6, (s32)mountCopy->unk14->mtx2);
         func_80205AA0(1, 0);
-        func_802AF76C((s8 *)mountCopy->unk14);
+        setupStageViewport((s8 *)mountCopy->unk14);
     } else if (func_80317D90(mountCopy->unk78) == 0) {
         func_802F71A0((s8 *)mountCopy->unk14 + 0x6D0, 0);
         math_mtx4Identity(mountCopy->unk14->mtx1);
@@ -54,7 +54,7 @@ s32 func_802F71A0(s8 *, s32);
         mountCopy->unk14->mtx1[14] = 400.0f;
         func_802AFFA4((s8 *)mountCopy->unk14, 7, (s32)mountCopy->unk14->mtx1);
         func_80205AA0(1, 0);
-        func_802AF76C((s8 *)mountCopy->unk14);
+        setupStageViewport((s8 *)mountCopy->unk14);
     } else {
         Inner *inner = mountCopy->unk14;
         if (((inner->unk32AC - 1.0f) <= timeCopy) && (mountCopy->unk14->unk32AC < 1000.0f)) {

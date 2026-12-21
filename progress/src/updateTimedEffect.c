@@ -1,6 +1,6 @@
 s32 copy_matrix(void *, s32 *);
-f32 func_8023499C(void);
-s32 func_80287DF8(s32, f32);
+f32 randomUnitFloat(void);
+s32 setObjScale(s32, f32);
 s32 func_802AA268(s32, s32 *, s32, s32);
 s32 math_mtx4Identity(s32 *);
 extern s32 gSlotBase;
@@ -25,16 +25,16 @@ extern s32 gSlotBase;
       f32 burstDelay;
       f32 localMtx[16];
       s32 burstSfxId;
-        *(f32 *)(effect + 0x100) = *(f32 *)(effect + 0xF8) + (func_8023499C() * 1.5f);
+        *(f32 *)(effect + 0x100) = *(f32 *)(effect + 0xF8) + (randomUnitFloat() * 1.5f);
         burstSfxId = gSlotBase;
-        burstDelay = (func_8023499C() * 5.0f) + 3.5f;
+        burstDelay = (randomUnitFloat() * 5.0f) + 3.5f;
         math_mtx4Identity((s32 *)localMtx);
         localMtx[12] = worldMtx[12];
         localMtx[13] = worldMtx[13];
         localMtx[14] = worldMtx[14];
         burstHandle = func_802AA268(burstSfxId, (s32 *)worldMtx, 0, 0x3F666666);
         do { if (burstHandle != 0) {
-            func_80287DF8(burstHandle, burstDelay);
+            setObjScale(burstHandle, burstDelay);
         } } while (0);
     } } while (0);
 join_0:

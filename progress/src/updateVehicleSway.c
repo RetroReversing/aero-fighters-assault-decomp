@@ -17,7 +17,7 @@ extern "C" {
 #endif
 
 void getEntityPartMatrix(s32, M2C_UNK, f32 *);
-void func_8021B6D4(s32, M2C_UNK, f32 *);
+void uvDobjGetPosm(s32, M2C_UNK, f32 *);
 void scaleMatrix(f32 *, f32, f32, f32);
 void func_802AED10(void *);
 f32 func_802AED5C(void *);
@@ -46,10 +46,10 @@ extern f32 vehicleSwayScale;
     void *vehicleFuncs;
 
     sp50[1] = func_802AED5C((void *)D_8032B734);
-    func_8021B6D4(M2C_FIELD(vehicle, s32 *, 4), 6, mtx);
+    uvDobjGetPosm(M2C_FIELD(vehicle, s32 *, 4), 6, mtx);
     mtxRotateAxis(mtx, D_8033EA30[0] * (15.0f * sp50[1]), 0x7A);
     getEntityPartMatrix(M2C_FIELD(vehicle, s32 *, 4), 6, mtx);
-    func_8021B6D4(M2C_FIELD(vehicle, s32 *, 4), 8, mtx);
+    uvDobjGetPosm(M2C_FIELD(vehicle, s32 *, 4), 8, mtx);
     mtxRotateAxis(mtx, D_8033EA34[0] * (-10.0f * sp50[1]), 0x7A);
     getEntityPartMatrix(M2C_FIELD(vehicle, s32 *, 4), 8, mtx);
     func_802AED10((void *)gSlotBase);

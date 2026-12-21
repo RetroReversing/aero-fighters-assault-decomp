@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8021CD80(f32);         /* extern */
-M2C_UNK func_80220534(f32);         /* extern */
+M2C_UNK setFadeFog(f32);         /* extern */
 M2C_UNK debugPrintf(); /* extern */
 extern void *gChanState;
 extern M2C_UNK sUvEnvNotInDatasetMsg;
@@ -78,7 +78,7 @@ loop_3:
         if ((temp_fs0 > 1.0f) || (temp_fs0 < 0.0f)) {
             debugPrintf(&sUvEnvFogFactOutOfRangeMsg, temp_a1, 0.0, (f64) temp_fs0);
         } else {
-            func_80220534(temp_fs0);
+            setFadeFog(temp_fs0);
             if (temp_fs0 == 0.0f) {
                 M2C_FIELD(temp_s1, s8 *, 0x1C) = 0;
             } else {

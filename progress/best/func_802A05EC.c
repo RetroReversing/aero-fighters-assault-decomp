@@ -17,7 +17,7 @@ M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 s32 uvDobjAllocId();                                /* extern */
 M2C_UNK mtxTranslateBy(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80287580(void *, s32, s32);            /* extern */
+M2C_UNK initGunMount(void *, s32, s32);            /* extern */
 M2C_UNK func_802AB22C(s32, void *);                 /* extern */
 M2C_UNK initBossParts(void *);                      /* extern */
 M2C_UNK func_802D9BF4(void *, s32, s32, s32);       /* extern */
@@ -72,7 +72,7 @@ s32 func_802A05EC(void *arg0) {
     var_s0_2 = &spDC;
     M2C_FIELD(&sp8C, s32 *, 0x24) = (s32) M2C_FIELD(&D_803247F8, s32 *, 0x24);
     do {
-        func_80287580(var_s1_2, *var_s2_2, *var_s3_2);
+        initGunMount(var_s1_2, *var_s2_2, *var_s3_2);
         setObjectPosition(var_s1_2, M2C_FIELD(var_s0_2, s32 *, 0), M2C_FIELD(var_s0_2, s32 *, 4), M2C_FIELD(var_s0_2, s32 *, 8));
         func_802AB22C(M2C_FIELD(arg0, s32 *, 0x14), var_s1_2);
         var_s0_2 += 0xC;

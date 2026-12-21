@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802230E4(void); /* matched callee */
+void gfxPopMatrix(void); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_80220534(); /* extern */
+M2C_UNK setFadeFog(); /* extern */
 M2C_UNK func_80220C44(s32);                         /* extern */
 M2C_UNK func_80221B2C(void *);                      /* extern */
 M2C_UNK func_80222228(u8, u8, u8);                  /* extern */
-M2C_UNK func_80223108(f32 *);                       /* extern */
+M2C_UNK gfxMatrixHandleCreate(f32 *);                       /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, u16, void *); /* extern */
 extern void *gChanState;
 extern M2C_UNK sUvEnvDrawModelNotInDatasetMsg;
@@ -124,7 +124,7 @@ s32 func_8021D9E0(s32 arg0_in, s32 arg1) {
     } else {
         var_fs0 = 0.0f;
     }
-    func_80220534(arg0, var_fs0);
+    setFadeFog(arg0, var_fs0);
     if ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m2E) != 0) {
         func_80222228((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m0), (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m1), (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m2));
     }
@@ -148,9 +148,9 @@ loop_11:
         (((Rec_func_8021D9E0_temp_v1 *) temp_v1)->m0) = 0xF8000000;
         (((Rec_func_8021D9E0_temp_v1 *) temp_v1)->m4) = (s32) (((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m4) << 0x18) | ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m5) << 0x10) | ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m6) << 8) | 0xFF);
         if (temp_s1 & 4) {
-            func_80220534(var_fs0, temp_a1, temp_a2, &gDisplayListPtr);
+            setFadeFog(var_fs0, temp_a1, temp_a2, &gDisplayListPtr);
         } else {
-            func_80220534(0.0f, temp_a1, temp_a2, &gDisplayListPtr);
+            setFadeFog(0.0f, temp_a1, temp_a2, &gDisplayListPtr);
         }
         temp_s6 = temp_s1 & 2;
         if (temp_s6 != 0) {
@@ -165,7 +165,7 @@ loop_11:
         sp98 = temp_fv0;
         sp84 = temp_fv0;
         sp70 = temp_fv0;
-        func_80223108(&sp70);
+        gfxMatrixHandleCreate(&sp70);
         var_s0 = 0;
         if ((((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m4) != 0) {
             do {
@@ -184,7 +184,7 @@ loop_11:
         if (temp_s6 != 0) {
             func_80221B2C(temp_fp + 8);
         }
-        func_802230E4();
+        gfxPopMatrix();
         temp_t4 = arg0 + 1;
         sp60 += 4;
         arg0 = temp_t4;
@@ -194,7 +194,7 @@ loop_11:
         goto loop_11;
     }
 block_27:
-    func_80220534(var_fs0);
+    setFadeFog(var_fs0);
     temp_v0_2 = M2C_FIELD(temp_s7, M2C_UNK (**)(), 0x38);
     if (temp_v0_2 != NULL) {
         temp_v0_2();

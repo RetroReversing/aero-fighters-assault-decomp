@@ -1,6 +1,6 @@
 void *math_mtx4Identity(f32 *);
 s32 mtxTranslateBy(f32 *, f32, f32, f32);
-f32 func_8023499C();
+f32 randomUnitFloat();
 s32 func_802AB22C(s32, void *);
 s32 setupActorMotion(void *, s32);
 s32 setPathPoint(void *, s32, f32, f32, f32);
@@ -36,9 +36,9 @@ void func_802B23C8(u8 *arg0) {
         s0 = p + 0x5C8;
         fz = 0.0f;
         do {
-            fa = (func_8023499C() - 0.5f) * 2.0f * 2000.0f;
-            fb = (func_8023499C() - 0.5f) * 2.0f * 2000.0f;
-            fc = func_8023499C() * 600.0f;
+            fa = (randomUnitFloat() - 0.5f) * 2.0f * 2000.0f;
+            fb = (randomUnitFloat() - 0.5f) * 2.0f * 2000.0f;
+            fc = randomUnitFloat() * 600.0f;
             math_mtx4Identity(mtx);
             mtxRotateAxis(mtx, 0x3FA0D980, 0x7A);
             mtxTranslateBy(mtx, fa, fb, fc);

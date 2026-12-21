@@ -1,5 +1,5 @@
 extern s32 D_80324204[6];
-extern u8 D_80348B9F;
+extern u8 sTuningIndex;
 void func_80205AA0(s32, s32);
 void func_80205EBC(s32, s32);
 void func_80205E0C(s32, s32);
@@ -48,7 +48,7 @@ typedef struct { s32 w[7]; } Blk;
     *(u8 *)(stage + 0xB75) = 0;
     func_8030888C(stage, 0, 0, 0, 0xFF, 0, -7.0f, 0);
     table = *(Blk *)D_80324204;
-    tableValue = *(f32 *)((s8 *)&table + D_80348B9F * 4);
+    tableValue = *(f32 *)((s8 *)&table + sTuningIndex * 4);
     func_803036F8(*(u8 **)(stage + 0x14) + 0x6B8, 0x10, tableValue);
     func_80309B08(0, 0, 0);
     return 1;

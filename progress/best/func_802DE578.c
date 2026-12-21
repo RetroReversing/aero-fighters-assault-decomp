@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 s32 func_80200B20();
 s32 func_8021B240(f32, f32, s32, s32, s32); /* extern */
 s32 getEntityPartMatrix(f32, s32, s32 *);     /* extern */
-s32 func_8021B6D4(f32, s32, s32 *);     /* extern */
+s32 uvDobjGetPosm(f32, s32, s32 *);     /* extern */
 f32 func_80223F4C();
 s32 copy_matrix();
 s32 mtxTranslateBy(s32 *, f32, f32, f32);    /* extern */
-f32 func_8023499C();
+f32 randomUnitFloat();
 f32 randomFloat();
 s32 func_802AB584();
 f32 func_802AED10();
@@ -464,7 +464,7 @@ block_101:
                 func_8021B240(var_fa0_3, M2C_FIELD(arg0, f32 *, 4), 3, 6, 0);
             }
         }
-        if ((func_802D298C(sp2C) > 0) && (M2C_FIELD(arg0, u8 *, 0x19C) == 0) && (func_8023499C() < D_80343C88)) {
+        if ((func_802D298C(sp2C) > 0) && (M2C_FIELD(arg0, u8 *, 0x19C) == 0) && (randomUnitFloat() < D_80343C88)) {
             func_802AB584(D_8032B734, arg0, 0x3F000000);
         }
     } else {
@@ -545,7 +545,7 @@ block_101:
         copy_matrix(&sp40, arg1);
         mtxRotateAxis(&sp40, -0.174533f, (s32 *)0x78);
         getEntityPartMatrix(M2C_FIELD(arg0, f32 *, 4), 0, &sp40);
-        func_8021B6D4(M2C_FIELD(arg0, f32 *, 4), 1, &sp40);
+        uvDobjGetPosm(M2C_FIELD(arg0, f32 *, 4), 1, &sp40);
         sp38 = sp70;
         sp34 = sp74;
         sp30 = sp78;

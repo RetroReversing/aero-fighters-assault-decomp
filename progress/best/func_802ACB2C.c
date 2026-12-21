@@ -29,7 +29,7 @@ M2C_UNK drawPauseMenu(void *, M2C_UNK);             /* extern */
 M2C_UNK drawScreenFrame(void *, M2C_UNK);             /* extern */
 s32 func_802AFD20(void *);                          /* extern */
 M2C_UNK func_802BCC34(void *, s32, s32, M2C_UNK);   /* extern */
-M2C_UNK func_802CD5D8(void *);                      /* extern */
+M2C_UNK drawMenuScreen(void *);                      /* extern */
 M2C_UNK func_802D7314(void *);                      /* extern */
 M2C_UNK drawResultsScreenByMode(void *);                      /* extern */
 s32 func_802FA208(s32 *);                           /* extern */
@@ -311,7 +311,7 @@ void func_802ACB2C(u8 *arg0) {
         }
         if (M2C_FIELD(arg0, u8 *, 0x3343) != 0)
         {
-            func_802CD5D8(arg0 + 0x32BC);
+            drawMenuScreen(arg0 + 0x32BC);
         }
     }
 }

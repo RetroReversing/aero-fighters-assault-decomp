@@ -1,6 +1,6 @@
 void math_mtx4Identity(f32 *);
 void getEntityPartMatrix(s32, s32, f32 *);
-void func_8021B6D4(s32, s32, f32 *);
+void uvDobjGetPosm(s32, s32, f32 *);
 void math_mtx4Mult(f32 *, f32 *, f32 *);
 void mtxRotateAxis(f32 *, f32, s32);
 extern f64 D_8033F0B0;
@@ -19,7 +19,7 @@ void func_80290790(u8 *arg0, s32 arg1) {
     f32 sp3C[3];
 
     if (arg0[0xC4] != 0) {
-        func_8021B6D4(*(s32 *)(arg0 + 0xC8), 0, spC8);
+        uvDobjGetPosm(*(s32 *)(arg0 + 0xC8), 0, spC8);
         sp3C[0] = spC8[14];
         vx = spC8[13];
         if ((f64)spC8[12] < ((f64)*(f32 *)(arg0 + 0xE8) - 1.0)) {

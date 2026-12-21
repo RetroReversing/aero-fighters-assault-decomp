@@ -33,7 +33,7 @@ s32 func_80318C8C(void *); /* matched callee */
 void func_80319220(s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 func_80214E7C(f32,  f32,  s32,  M2C_UNK,  s32 *); /* extern */
-f32 func_8023499C();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 void *getObjectSlot(u8 *, M2C_UNK);                 /* extern */
 s32 func_802B01E0(u8 *, M2C_UNK);                   /* extern */
 M2C_UNK classifyOffsetBand(u8 *, M2C_UNK, s32 *, s32 *); /* extern */
@@ -211,7 +211,7 @@ loop_24:
         M2C_FIELD(arg0, f32 *, 0x4A2C) = (f32) (M2C_FIELD(arg0, f32 *, 0x4A2C) + D_80346B20);
         if ((D_80346B24 <= M2C_FIELD(arg0, f32 *, 0x4A2C)) && (D_8032AC38 == 0)) {
             D_8032AC38 = 1;
-            if (func_8023499C() > 0.5f) {
+            if (randomUnitFloat() > 0.5f) {
                 func_80302900((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
                 func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xCC, temp_fs0_2, 1.0f);
                 func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xC6, temp_fs0_2, 1.0f);

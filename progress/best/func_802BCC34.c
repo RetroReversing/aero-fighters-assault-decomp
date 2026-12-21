@@ -28,7 +28,7 @@ M2C_UNK math_mtx4Mult(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK math_mtx4Ortho(M2C_UNK *, f32, f32, f32, f32); /* extern */
 M2C_UNK func_802B4848(void *, f32);                 /* extern */
 M2C_UNK func_802B4C6C(void *);                      /* extern */
-M2C_UNK func_802B4F08(void *, s32);                 /* extern */
+M2C_UNK drawTargetDistanceLabel(void *, s32);                 /* extern */
 M2C_UNK func_802B5064(void *, f32);                 /* extern */
 M2C_UNK func_802B5A88(void *, f32, f32);            /* extern */
 M2C_UNK func_802B6664(void *, M2C_UNK *);           /* extern */
@@ -71,7 +71,7 @@ void func_802BCC34(u8 *arg0_in, s32 arg1, M2C_UNK arg2, u8 arg3) {
     func_8022149C(spF8);
     uvGfxStateSetFlags(0xC20FFF);
     func_802B4C6C(arg0);
-    func_802B4F08(arg0, arg1);
+    drawTargetDistanceLabel(arg0, arg1);
     if (arg3 != 0) {
       f32 sp34;
         func_802B8B98(arg0, sp38);

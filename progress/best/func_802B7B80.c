@@ -18,7 +18,7 @@ s32 func_8023413C(s32);
 s32 getObjectSlot();
 u8 func_802AEE08(s32, s32);
 s32 func_802B8708(void *, f32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, s32);
-f32 func_802C51C4(s32);
+f32 getPhaseProgress(s32);
 f32 func_80318340(s32);
 f32 func_80318348(s32);
 s32 math_mtx4Identity(f32 *);
@@ -248,7 +248,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
                 uvVtxEndPoly();
             }
         }
-        temp_fs0_2 = func_802C51C4(*(s32 *)((u8 *)arg0 + 4) + 0x1204);
+        temp_fs0_2 = getPhaseProgress(*(s32 *)((u8 *)arg0 + 4) + 0x1204);
         if (sGameMode == 0xC) {
             var_v0_4 = 1;
         } else {
@@ -261,7 +261,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
             var_s4_4 = 0xED;
         }
         func_802B8708(arg0, temp_fs0_2, var_s4_4, 0x54, 5, 0x50, 0.0f, 1.0f, 0.0f, __ptr_D_80341720->field_0, 0.0f, 0.0f, 0.0f, __ptr_D_80341720->field_0, 3);
-        temp_fs0_3 = func_802C51C4(*(s32 *)((u8 *)arg0 + 4) + 0x1070);
+        temp_fs0_3 = getPhaseProgress(*(s32 *)((u8 *)arg0 + 4) + 0x1070);
         if (sGameMode == 0xC) {
             var_v0_5 = 1;
         } else {

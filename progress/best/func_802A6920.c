@@ -4,7 +4,7 @@ extern u8 D_80348B9B;
 extern u8 D_80348BBC;
 
 void teardownStageState(u8 *);
-void func_802AF76C(u8 *);
+void setupStageViewport(u8 *);
 void initGameplayState(u8 *);
 void objGetPosition(u8 *, s32 *, s32 *, s32 *);
 void func_802E54E4(u8 *);
@@ -33,7 +33,7 @@ void func_802A6920(u8 *arg0) {
     temp_s0 = arg0 + 0x365C;
     if (arg0[0x3628] == 5) {
         teardownStageState(arg0);
-        func_802AF76C(arg0);
+        setupStageViewport(arg0);
         initGameplayState(arg0);
     } else {
         __repair_byte_address = &sGameMode; do { } while (0);

@@ -1,6 +1,6 @@
 typedef struct { s32 w[7]; } Blk;
 extern Blk D_80324820;
-extern u8 D_80348B9F;
+extern u8 sTuningIndex;
 void func_80205AA0(s32, s32);
 void func_80205EBC(s32, s32);
 void func_80205E0C(s32, s32);
@@ -47,7 +47,7 @@ void func_80309B08(s32, s32, s32);
     func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -7.0f, 0);
     *(f32 *)((0, *(u8 **)(arg0 + 0x14)) + 0x7160) = 9.0f;
     levelTable = D_80324820;
-    startLevel = *(f32 *)((s8 *)&levelTable + D_80348B9F * 4);
+    startLevel = *(f32 *)((s8 *)&levelTable + sTuningIndex * 4);
     func_803036F8(*(u8 **)(arg0 + 0x14) + 0x6B8, 9, startLevel);
     func_80309B08(0, 0, 0);
     return 1;

@@ -20,7 +20,7 @@ void copy_matrix(void *, void *); /* matched callee */
 void func_8021BA1C();
 void math_mtx4Mult();
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-void func_80287DF8(void *, f32); /* matched callee */
+void setObjScale(void *, f32); /* matched callee */
 s32 func_802AA268(u8 *, s32, s32, f32); /* matched callee */
 s32 func_802AECE0();
 s32 func_802AED18();
@@ -101,7 +101,7 @@ extern f32 D_80343F5C;
 extern f32 D_80343F60[];
 extern f32 D_80343F64[];
 extern u8 D_80348B9A;
-extern u8 D_80348B9F;
+extern u8 sTuningIndex;
 
 typedef struct {
     char pad0[0x4];
@@ -637,7 +637,7 @@ s32 __repair_phase_temp_s0;
                     M2C_FIELD(&sp1C0[0], s32 *, 0x10) = (s32) (((Rec_func_802E557C_hoist_D_80327C38 *) hoist_D_80327C38)->m10);
                     M2C_FIELD(&sp1C0[0], s32 *, 0x14) = (s32) (((Rec_func_802E557C_hoist_D_80327C38 *) hoist_D_80327C38)->m14);
                     M2C_FIELD(&sp1C0[0], s32 *, 0x18) = (s32) (((Rec_func_802E557C_hoist_D_80327C38 *) hoist_D_80327C38)->m18);
-                    func_803036F8(D_8032B734 + 0x6B8, 0x1A, (&sp1C0[0])[D_80348B9F]);
+                    func_803036F8(D_8032B734 + 0x6B8, 0x1A, (&sp1C0[0])[sTuningIndex]);
                 }
                 if (getObjectSlot(D_8032B734, 1) != arg0)
                 {
@@ -854,7 +854,7 @@ s32 __repair_phase_temp_s0;
                 temp_v0_12 = func_802AA268(D_8032B734, (s32) &sp5C, 2, 0.1f);
                 if (temp_v0_12 != 0)
                 {
-                    func_80287DF8((void *) temp_v0_12, (((Rec_func_802E557C_arg0 *) arg0)->mA8) * 0.5f);
+                    setObjScale((void *) temp_v0_12, (((Rec_func_802E557C_arg0 *) arg0)->mA8) * 0.5f);
                 }
             }
             if ((sp4C[0] == 0) || ((((Rec_func_802E557C_arg0 *) arg0)->m5F0) < arg1))

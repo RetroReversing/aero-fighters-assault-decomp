@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8023499C();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 M2C_UNK func_802AFEF0(s32, void *, f32, f32, f32);  /* extern */
 M2C_UNK func_80302900(s32);                         /* extern */
 M2C_UNK func_80302908(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
@@ -41,7 +41,7 @@ extern f32 D_80344F94;
     switch (state) {
         case 0xa:
             if (M2C_FIELD(effect, f32 *, 0x74) >= 2.5f) {
-                if (func_8023499C() > 0.5f) {
+                if (randomUnitFloat() > 0.5f) {
                     func_80302900(M2C_FIELD(effect, s32 *, 0x14) + 0x8F4);
                     func_80302908(M2C_FIELD(effect, s32 *, 0x14) + 0x8F4, 0xCC, 0x3D4CCCCD, 0x3F800000);
                     func_80302908(M2C_FIELD(effect, s32 *, 0x14) + 0x8F4, 0xC6, 0x3D4CCCCD, 0x3F800000);

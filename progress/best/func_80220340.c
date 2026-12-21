@@ -3,7 +3,7 @@ void func_8022975C(void *);
 void dispatchAudioEvent(s32, s32);
 void func_8021DDE4(void);
 void func_8021F440(s32);
-void func_802206A0(void);
+void resetRdpDisplayState(void);
 void func_802207E8(s32, s32, s32, s32);
 void debugPrintf(void *);
 void func_802333B0(void);
@@ -57,7 +57,7 @@ void func_80220340(void)
     temp = &gDisplayListPtr;
     temp = osVirtualToPhysical(gCurFrameBufferAddr, temp);
     q[1] = temp;
-    func_802206A0();
+    resetRdpDisplayState();
     func_8021DDE4();
     func_802333B0();
     func_8021F440(1);

@@ -4,7 +4,7 @@ extern f32 D_80341AE0;
 
 s32 getActorWorldMatrix(void *arg0, f32 *arg1);
 s32 mtxTranslateBy(f32 *, f32, f32, f32);
-f32 func_8023499C(void);
+f32 randomUnitFloat(void);
 s32 func_802AA674(s32, f32 *, f32, f32, f32, f32, s32, s32, s32);
 s32 func_8029583C(s32, s32, s32);
 s32 func_80295804(s32, f32);
@@ -45,7 +45,7 @@ void func_802C1660(u8 *arg0, f32 arg1, s32 arg2)
     loop_1: { loop_goto_1:
     {
       f32 __repair_pin_0;
-        temp_v0_2 = func_802AA674(*(s32 *)arg0, spD0, *(f32 *)(arg0 + 0xE0) / (__repair_pin_0 = 2.0f), 1.0f, 600.0f, func_8023499C() + 20.0f, *(s32 *)(arg0 + 0x8C), 0xE, 2);
+        temp_v0_2 = func_802AA674(*(s32 *)arg0, spD0, *(f32 *)(arg0 + 0xE0) / (__repair_pin_0 = 2.0f), 1.0f, 600.0f, randomUnitFloat() + 20.0f, *(s32 *)(arg0 + 0x8C), 0xE, 2);
         *var_s0 = temp_v0_2;
         if (temp_v0_2 != 0)
         {

@@ -1,5 +1,5 @@
 extern void debugPrintf(void *, u8, f64, f64);
-extern void func_8021B6D4(s32, s32, void *);
+extern void uvDobjGetPosm(s32, s32, void *);
 extern void scaleMatrix(void *, f32, f32, f32);
 extern void copy_matrix(void *, void *);
 extern void rescaleTimingPair(void *, s32);
@@ -23,7 +23,7 @@ void func_80315224(u8 *arg0) {
             *(f32 *)(arg0 + 0xDD0) = 0.0f;
             *(u8 *)(arg0 + 0xDB9) = 2;
             *(f32 *)(arg0 + 0xDC0) = 4.75f;
-            func_8021B6D4(*(s32 *)(arg0 + 4), 0, sp34);
+            uvDobjGetPosm(*(s32 *)(arg0 + 4), 0, sp34);
             lit_255p0 = 255.0f;
             lit_1p0 = 1.0f;
             lit_0p0 = 0.0f;

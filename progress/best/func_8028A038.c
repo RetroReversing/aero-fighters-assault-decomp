@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK copy_matrix(M2C_UNK *, M2C_UNK *);
-f32 func_8023499C();
+f32 randomUnitFloat();
 M2C_UNK randomizeVehicleJitter(void *, f32);
 void *func_802AEE00(s32);
 M2C_UNK startSoundEmitter(s32, void *, M2C_UNK, s32, s32);
@@ -112,9 +112,9 @@ s32 func_8028A038(s8 *arg0, M2C_UNK arg1, f32 arg2) {
             M2C_FIELD(var_s0_3, f32 *, 0x1850) = spCC[1];
             M2C_FIELD(var_s0_3, f32 *, 0x1854) = spCC[2];
             M2C_FIELD(var_s0_3, f32 *, 0x184C) = spCC[0];
-            M2C_FIELD(var_s0_3, f32 *, 0x184C) = (f32) (M2C_FIELD(var_s0_3, f32 *, 0x184C) + ((func_8023499C() - 0.5f) * M2C_FIELD(arg0, f32 *, 0x188C)));
-            M2C_FIELD(var_s0_3, f32 *, 0x1850) = (f32) (M2C_FIELD(var_s0_3, f32 *, 0x1850) + ((func_8023499C() - 0.5f) * M2C_FIELD(arg0, f32 *, 0x188C)));
-            M2C_FIELD(var_s0_3, f32 *, 0x1854) = (f32) (M2C_FIELD(var_s0_3, f32 *, 0x1854) + (func_8023499C() * M2C_FIELD(arg0, f32 *, 0x188C)));
+            M2C_FIELD(var_s0_3, f32 *, 0x184C) = (f32) (M2C_FIELD(var_s0_3, f32 *, 0x184C) + ((randomUnitFloat() - 0.5f) * M2C_FIELD(arg0, f32 *, 0x188C)));
+            M2C_FIELD(var_s0_3, f32 *, 0x1850) = (f32) (M2C_FIELD(var_s0_3, f32 *, 0x1850) + ((randomUnitFloat() - 0.5f) * M2C_FIELD(arg0, f32 *, 0x188C)));
+            M2C_FIELD(var_s0_3, f32 *, 0x1854) = (f32) (M2C_FIELD(var_s0_3, f32 *, 0x1854) + (randomUnitFloat() * M2C_FIELD(arg0, f32 *, 0x188C)));
         }
         spCC[0] = M2C_FIELD(var_s0_3, f32 *, 0x184C);
         spCC[1] = M2C_FIELD(var_s0_3, f32 *, 0x1850);

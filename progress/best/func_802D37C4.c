@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 f32 func_8022AA40(void); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-f32 func_8023499C();                        /* extern */
+f32 randomUnitFloat();                        /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 f32 fastSin(f32);                             /* extern */
 extern f32 D_80342E24[];
@@ -70,9 +70,9 @@ void func_802D37C4(u8 *arg0, f32 arg1_in, f32 arg2) {
         sp48[0] = (D_80342E24[0] * (50.0f - (((Rec_func_802D37C4_arg0 *) arg0)->mEC))) - (((Rec_func_802D37C4_arg0 *) arg0)->mF8);
         sp48[1] = (D_80342E24[0] * (50.0f - (((Rec_func_802D37C4_arg0 *) arg0)->mF0))) - (((Rec_func_802D37C4_arg0 *) arg0)->mFC);
         sp48[2] = temp_fa0 - (((Rec_func_802D37C4_arg0 *) arg0)->m100);
-        (((Rec_func_802D37C4_arg0 *) arg0)->m104) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->m104) + (func_8023499C(arg0, temp_fa0, D_80342E24[0]) - 0.5f));
-        (((Rec_func_802D37C4_arg0 *) arg0)->m108) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->m108) + (func_8023499C() - 0.5f));
-        (((Rec_func_802D37C4_arg0 *) arg0)->m10C) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->m10C) + (func_8023499C() - 0.5f));
+        (((Rec_func_802D37C4_arg0 *) arg0)->m104) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->m104) + (randomUnitFloat(arg0, temp_fa0, D_80342E24[0]) - 0.5f));
+        (((Rec_func_802D37C4_arg0 *) arg0)->m108) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->m108) + (randomUnitFloat() - 0.5f));
+        (((Rec_func_802D37C4_arg0 *) arg0)->m10C) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->m10C) + (randomUnitFloat() - 0.5f));
         do { temp_fa0 = (((Rec_func_802D37C4_arg0 *) arg0)->m104); } while (0);
         if (sp48[0] < temp_fa0) {
 {

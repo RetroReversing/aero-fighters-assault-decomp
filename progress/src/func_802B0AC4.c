@@ -1,7 +1,7 @@
 typedef struct { s16 off; s16 pad; void (*fn)(); } M2C_VTableEntry;
 void func_80289B20();
 void func_8028AD1C();
-void func_8028C218();
+void releaseSlot();
 void func_8029166C();
 void freeSpriteSet();
 void func_802D730C();
@@ -123,8 +123,8 @@ void func_802B0AC4(u8 *arg0)
     }
     *(u8 *)(arg0 + 0x70F0) = 0;
     *(s8 *)(arg0 + 0x70F1) = 0;
-    CLEAR_LIST(0x704C, 0x704D, 0x6FC0, func_8028C218)
-    CLEAR_LIST(0x6F90, 0x6F91, 0x6F04, func_8028C218)
+    CLEAR_LIST(0x704C, 0x704D, 0x6FC0, releaseSlot)
+    CLEAR_LIST(0x6F90, 0x6F91, 0x6F04, releaseSlot)
     *(s32 *)(arg0 + 0x6F00) = 0;
     *(s32 *)(arg0 + 0x6FBC) = 0;
     freeSpriteSet(arg0 + 0x4B88);

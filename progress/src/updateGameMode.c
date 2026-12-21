@@ -1,6 +1,6 @@
 void func_8029025C(void *, unsigned short); /* matched callee */
 s16 func_802AED98(void *); /* matched callee */
-void func_802AF76C(u8 *); /* matched callee */
+void setupStageViewport(u8 *); /* matched callee */
 s16 func_802FB12C(void *); /* matched callee */
 s32 func_8030A18C(void); /* matched callee */
 s32 func_8030A2A8(void); /* matched callee */
@@ -53,7 +53,7 @@ typedef struct {
 /* Per-frame mode update: on the first frame it sets up the stage, otherwise it picks the next game mode from the result. */ void updateGameMode(u8 *obj) {
     u8 *temp_v1_2;
 
-    func_802AF76C(obj);
+    setupStageViewport(obj);
     if ((((Rec_func_802B1468_arg0 *) obj)->m3344) == 0) {
         s32 mode = sGameMode;
         (((Rec_func_802B1468_arg0 *) obj)->m362A) = func_802FB12C(obj + 0x3350);

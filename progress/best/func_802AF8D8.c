@@ -28,7 +28,7 @@ M2C_UNK func_80221BC4();                            /* extern */
 s32 func_80223E48();                                /* extern */
 M2C_UNK func_802A5EC8(u8 *);                        /* extern */
 M2C_UNK updateBriefingPhase(u8 *);                        /* extern */
-M2C_UNK func_802A65B4(u8 *);                        /* extern */
+M2C_UNK updateSkippableTimer(u8 *);                        /* extern */
 M2C_UNK updateStageEndState(u8 *);                        /* extern */
 M2C_UNK func_802A6B2C(u8 *);                        /* extern */
 M2C_UNK func_802A71CC(u8 *);                        /* extern */
@@ -107,7 +107,7 @@ void func_802AF8D8(u8 *arg0_in) {
                     func_802A6B2C(arg0);
                     func_802A5EC8(arg0);
                     updateObjectPools(arg0);
-                    func_802A65B4(arg0);
+                    updateSkippableTimer(arg0);
                     updateSubObjectPair(arg0);
                     func_802A7C08(arg0);
                     if (M2C_FIELD(arg0, M2C_UNK **, 0x65FC) != NULL) {

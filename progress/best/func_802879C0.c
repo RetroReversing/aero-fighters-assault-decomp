@@ -2,7 +2,7 @@ extern f32 D_8033E914;
 extern f32 D_8033E918[];
 extern f32 D_8033E91C;
 
-void func_80287DF8(s8 *arg0, f32 arg1);
+void setObjScale(s8 *arg0, f32 arg1);
 
 s32 func_802879C0(s8 *arg0, s32 arg1, f32 arg2) {
     f32 sp1C;
@@ -64,7 +64,7 @@ s32 func_802879C0(s8 *arg0, s32 arg1, f32 arg2) {
     }
     if (*(u8 *)(arg0 + 8) != 0) {
         *(f32 *)(arg0 + 0x10) = (f32)((*(f32 *)(arg0 + 0x14) * arg2) + *(f32 *)(arg0 + 0x10));
-        func_80287DF8(arg0, *(f32 *)(arg0 + 0x10));
+        setObjScale(arg0, *(f32 *)(arg0 + 0x10));
         var_v1 = 1;
         if (*(f32 *)(arg0 + 0x68) <= (*(f32 *)(arg0 + 0x60) * D_8033E914)) {
             sp1C = 6.0f * temp_ft5;

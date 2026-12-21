@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 M2C_UNK func_80200B20(); /* extern */
 M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_8021B6D4(s32, M2C_UNK, M2C_UNK *);     /* extern */
+M2C_UNK uvDobjGetPosm(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK math_mtx4Mult(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK mtxTranslateBy(M2C_UNK *, f32, f32, f32);    /* extern */
-f32 func_8023499C();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 f32 func_802AED10(s32);                             /* extern */
 f32 func_802AED5C(s32);                             /* extern */
 s32 getObjectSlot(s32, M2C_UNK);                    /* extern */
@@ -176,7 +176,7 @@ f32 __repair_var_fv0_2;
         {
             M2C_FIELD(arg0, u8 *, 0x28D) = 3U;
             M2C_FIELD(arg0, u8 *, 0x291) = 0U;
-            M2C_FIELD(arg0, f32 *, 0x2A4) = (f32) ((func_8023499C() * 8.0f) + sp348);
+            M2C_FIELD(arg0, f32 *, 0x2A4) = (f32) ((randomUnitFloat() * 8.0f) + sp348);
         }
         temp_v0_6 = M2C_FIELD(arg0, u8 *, 0x28D);
         if (temp_v0_6 == 2)
@@ -204,7 +204,7 @@ f32 __repair_var_fv0_2;
                 M2C_FIELD(arg0, u8 *, 0x28C) = 4U;
                 M2C_FIELD(arg0, u8 *, 0x28D) = 0U;
                 M2C_FIELD(arg0, f32 *, 0x2A0) = 0.0f;
-                M2C_FIELD(arg0, f32 *, 0x2A4) = (f32) ((func_8023499C() * 8.0f) + sp348);
+                M2C_FIELD(arg0, f32 *, 0x2A4) = (f32) ((randomUnitFloat() * 8.0f) + sp348);
                 func_8021B240(M2C_FIELD(arg0, s32 *, 4), 3, 2, 0);
                 func_8021B240(M2C_FIELD(arg0, s32 *, 4), 3, 3, 0);
             }
@@ -276,7 +276,7 @@ f32 __repair_var_fv0_2;
             if (temp_fv1_2 > 0.5f)
             {
                 M2C_FIELD(arg0, f32 *, 0x2A0) = 0.5f;
-                temp_ft4 = func_8023499C();
+                temp_ft4 = randomUnitFloat();
                 temp_ft4 = temp_ft4 * 3.0f;
                 M2C_FIELD(arg0, u8 *, 0x293) = 1U;
                 M2C_FIELD(arg0, f32 *, 0x2A8) = (f32) (temp_ft4 + (sp348 + 2.0f));
@@ -408,7 +408,7 @@ f32 __repair_var_fv0_2;
             sp30 = temp_a0_7;
             if ((func_802C5340(temp_a0_7) != 0) && (M2C_FIELD(arg0, f32 *, 0x29C) == -1.0f))
             {
-                func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 4, &sp178);
+                uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 4, &sp178);
                 math_mtx4Mult(&sp178, arg1, &sp178);
                 mtxTranslateBy(&sp178, 0.0f, 50.0f, 0.0f);
                 func_802C5364(sp30, sp348, sp34C, &sp178, 0.0f);
@@ -624,7 +624,7 @@ f32 __repair_var_fv0_2;
         }
         if ((M2C_FIELD(arg0, u8 *, 0x28E) == 4) && (M2C_FIELD(arg0, f32 *, 0x29C) == -1.0f))
         {
-            func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 4, &sp34);
+            uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 4, &sp34);
             math_mtx4Mult(&sp34, arg1, &sp34);
             mtxTranslateBy(&sp34, 0.0f, 50.0f, 0.0f);
             temp_a0_11 = arg0 + 0xC74;

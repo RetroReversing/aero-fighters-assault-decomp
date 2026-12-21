@@ -4,7 +4,7 @@ void teardownStageState(void *);
 void debugPrintf(void *);
 s32 func_8029E39C(void *, s32, s32, void *);
 void func_802A6920(void *);
-void func_802AF76C(void *);
+void setupStageViewport(void *);
 void func_802CD3F8(void *, void *, void *, void *);
 void func_802F6BA4(void *, s32);
 void func_8030BFA0(s32);
@@ -23,7 +23,7 @@ extern u8 D_80348B50;
         if (mode == 0xC) {
             *(s32 *)(arg0 + 0x65B4) = 5;
             func_80205AA0(1, 0);
-            func_802AF76C(arg0);
+            setupStageViewport(arg0);
         }
         
         if (mode != 0xC && (s32)remaining <= 0) {

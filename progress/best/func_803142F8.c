@@ -1,5 +1,5 @@
 s32 getEntityPartMatrix(s32, s16, s32 *);
-s32 func_8021B6D4(s32, s16, s32 *);
+s32 uvDobjGetPosm(s32, s16, s32 *);
 s32 math_mtx4Identity(s32 *, s32);
 s32 findAimTargets(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
 s32 getActorWorldMatrix(void *, s32 *);
@@ -35,7 +35,7 @@ s32 func_803142F8(void *arg0, s32 arg1, f32 arg2)
   if (findAimTargets(((__repair_record_arg0*)arg0)->field_0, arg0, sp184, &sp17C, &sp174, 2, ((__repair_record_arg0*)arg0)->field_154, ((__repair_record_arg0*)arg0)->field_15C, ((__repair_record_arg0*)arg0)->field_160, ((__repair_record_arg0*)arg0)->field_164) > 0) {
     getActorWorldMatrix(arg0, m130);
     mtxGetPosAndAngles(m130, &sp6C, &sp6C, &sp6C, &sp68, &sp64, &sp60);
-    func_8021B6D4(((__repair_record_arg0*)arg0)->field_194, ((__repair_record_arg0*)arg0)->field_198, (s32 *)mF0);
+    uvDobjGetPosm(((__repair_record_arg0*)arg0)->field_194, ((__repair_record_arg0*)arg0)->field_198, (s32 *)mF0);
     mtxGetPosAndAngles((s32 *)mF0, &sp6C, &sp6C, &sp6C, &sp5C, &sp6C, &sp6C);
     sp54 = angleDelta((sp68 + sp5C) - (((__repair_record_arg0*)arg0)->field_88), sp17C);
     sp4C = mF0[12];
@@ -50,7 +50,7 @@ s32 func_803142F8(void *arg0, s32 arg1, f32 arg2)
     }
     if ((((__repair_record_arg0*)arg0)->field_19A) != 0) {
       f32 temp_fv0;
-      func_8021B6D4(((__repair_record_arg0*)arg0)->field_194, (((__repair_record_arg0*)arg0)->field_19A), mB0);
+      uvDobjGetPosm(((__repair_record_arg0*)arg0)->field_194, (((__repair_record_arg0*)arg0)->field_19A), mB0);
       mtxGetPosAndAngles(mB0, &sp6C, &sp6C, &sp6C, &sp6C, &sp58, &sp6C);
       temp_fv0 = angleDelta(sp64 + sp58, sp174);
       var_fa0 = temp_fv0;
@@ -70,7 +70,7 @@ s32 func_803142F8(void *arg0, s32 arg1, f32 arg2)
       getEntityPartMatrix(((__repair_record_arg0*)arg0)->field_194, ((__repair_record_arg0*)arg0)->field_19A, mB0);
     }
     if ((((__repair_record_arg0*)arg0)->field_19C) != 0) {
-      func_8021B6D4(((__repair_record_arg0*)arg0)->field_194, (((__repair_record_arg0*)arg0)->field_19C), m70);
+      uvDobjGetPosm(((__repair_record_arg0*)arg0)->field_194, (((__repair_record_arg0*)arg0)->field_19C), m70);
       mtxRotateAxis(m70, sp50, 0x78);
       getEntityPartMatrix(((__repair_record_arg0*)arg0)->field_194, ((__repair_record_arg0*)arg0)->field_19C, m70);
     }

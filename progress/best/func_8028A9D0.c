@@ -1,5 +1,5 @@
 extern void copy_matrix(void *arg0, void *arg1);
-extern f32 func_8023499C(void);
+extern f32 randomUnitFloat(void);
 extern void func_8028AD9C(void *arg0, s8 *, s32 arg1);
 extern s32 D_803234A4;
 extern s32 gSlotBase;
@@ -56,7 +56,7 @@ void func_8028A9D0(s8 *arg0, s8 *arg1) {
     var_s5 = temp_s1 + 0xF4;
     loop_literal0 = 0xB4;
     do {
-        temp_fa1 = func_8023499C() * D_8033EB20;
+        temp_fa1 = randomUnitFloat() * D_8033EB20;
         var_fs2 += temp_fa1;
         var_fs5 += temp_fa1;
         if (var_fs2 > one) {

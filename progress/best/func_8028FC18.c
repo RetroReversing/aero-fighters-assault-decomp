@@ -23,11 +23,11 @@ void func_802FA298(s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_80200B20(M2C_UNK, s32, M2C_UNK, f32);  /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *);        /* extern */
-M2C_UNK func_8021B6D4(s32, M2C_UNK, void *);        /* extern */
-M2C_UNK func_8022A614(M2C_UNK *, void *, M2C_UNK *); /* extern */
+M2C_UNK uvDobjGetPosm(s32, M2C_UNK, void *);        /* extern */
+M2C_UNK buildFacingMatrix(M2C_UNK *, void *, M2C_UNK *); /* extern */
 M2C_UNK updatePulseIntensity(void *, s16);                 /* extern */
 M2C_UNK updateChannelLevels(void *);                      /* extern */
-M2C_UNK func_802975F0(void *, void *);              /* extern */
+M2C_UNK initAttachedObj(void *, void *);              /* extern */
 M2C_UNK mtxRotateAxis(void *, f32, M2C_UNK);        /* extern */
 extern M2C_UNK D_80323720;
 extern void *gSlotBase;
@@ -144,7 +144,7 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         func_80200B20(0, M2C_FIELD(arg0, s32 *, 0x414), 0x10, M2C_FIELD(arg0, f32 *, 0x38));
         temp_a2 = arg0 + 0x418;
         sp34 = temp_a2;
-        func_8021B6D4(M2C_FIELD(arg0, s32 *, 0x414), 1, temp_a2);
+        uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 0x414), 1, temp_a2);
         M2C_FIELD(arg0, f32 *, 0x450) = (f32) (M2C_FIELD(arg0, f32 *, 0x450) + (3.0f + sp180));
         getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x63C), 0, temp_a2);
         getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x638), 0, temp_a2);
@@ -197,7 +197,7 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
       if (M2C_FIELD(arg0, u8 *, 0x80) != 0) {
           sp30 = temp_a3_2;
           func_802FA278((s32) temp_a3_2);
-          func_8022A614(&sp190, sp34, &sp3C);
+          buildFacingMatrix(&sp190, sp34, &sp3C);
           func_802FA298((s32) sp30);
       }
       if (M2C_FIELD(arg0, s16 *, 0x1A) == 6) {
@@ -232,7 +232,7 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
           }
       }
       copy_matrix(&sp104, sp34);
-      func_802975F0(arg0 + 0x364, sp34);
+      initAttachedObj(arg0 + 0x364, sp34);
       copy_matrix(arg0 + 0x45C, &sp104);
       M2C_FIELD(arg0, s8 *, 0x504) = 1;
       copy_matrix(arg0 + 0x54C, &sp104);

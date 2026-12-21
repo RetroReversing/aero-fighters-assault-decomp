@@ -14,7 +14,7 @@ void objGetPosition(void *, s32, s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 void func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
-M2C_UNK func_8021B6D4(s32, M2C_UNK, M2C_UNK *);     /* extern */
+M2C_UNK uvDobjGetPosm(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK randomizeVehicleJitter(void *, f32);             /* extern */
 M2C_UNK func_80289DF8(void *, f32, f32, f32, f32, f32, f32); /* extern */
 f32 scaleByLevelGap(void *, f32, f32, f32); /* extern */
@@ -30,7 +30,7 @@ extern f32 D_80340588;
     M2C_FIELD(arg0, f32 *, off) = (f32) (M2C_FIELD(arg0, f32 *, off) - t);
 #define ARM(off) if (M2C_FIELD(arg0, f32 *, off) > 0.0f) { TICK(off, K_TICK) }
 #define FIRE(idx) { \
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), idx, sp490); \
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), idx, sp490); \
     vt = M2C_FIELD(arg0, void **, 0x1A0); \
     M2C_FIELD(vt, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(vt, s16 *, 0x60) + arg0, sp4D0); \
     math_mtx4Mult(sp4D0, sp4D0, sp490); \

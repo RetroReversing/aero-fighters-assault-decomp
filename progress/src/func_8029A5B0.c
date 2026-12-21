@@ -25,7 +25,7 @@ M2C_UNK func_80200B20(s32, M2C_UNK, f32);           /* extern */
 M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK func_8028B1F8(void *, s32, s32, s32, f32);  /* extern */
-M2C_UNK func_8029BE5C(void *, M2C_UNK);             /* extern */
+M2C_UNK setVehicleSoundActive(void *, M2C_UNK);             /* extern */
 M2C_UNK func_8029BFA4(void *, M2C_UNK *, f32 *);    /* extern */
 M2C_UNK initVehicleEffectSlots(void *);                      /* extern */
 void *func_802AAB50(s32, M2C_UNK *);                /* extern */
@@ -301,7 +301,7 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
         if (temp_fv1_3 >= 1.0f) {
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14BC) = 1.0f;
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14B9) = 1U;
-            func_8029BE5C(arg0_in, 1);
+            setVehicleSoundActive(arg0_in, 1);
         }
         temp_v0 = (((Rec_func_8029A5B0_arg0 *) arg0_in)->m18);
         if (temp_v0 == 0x28) {
@@ -311,7 +311,7 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
         }
     }
     if ((((Rec_func_8029A5B0_arg0 *) arg0_in)->m14B9) & (((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1520) != 0) == 0)) {
-        func_8029BE5C(arg0_in, 0);
+        setVehicleSoundActive(arg0_in, 0);
         if ((((Rec_func_8029A5B0_arg0 *) arg0_in)->m1520) == 0) {
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m1520) = 1U;
         }

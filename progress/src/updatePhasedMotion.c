@@ -1,6 +1,6 @@
 extern s32 sGameState;
 void getEntityPartMatrix(s32, s32, void *);
-void func_8021B6D4(s32, s32, void *);
+void uvDobjGetPosm(s32, s32, void *);
 void copy_matrix(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 void scaleMatrix(void *, f32, f32, f32);
@@ -22,7 +22,7 @@ void updateActorShadow(void *, s32, void *);
   void *actorMtx;
   keepAlive = 1;
   *(f32 *)((s8 *)actor + 0x5C) = *(f32 *)((s8 *)actor + 0x5C) + dt;
-  func_8021B6D4(*(s32 *)((s8 *)actor + 4), 1, tmpMtx);
+  uvDobjGetPosm(*(s32 *)((s8 *)actor + 4), 1, tmpMtx);
   phase = *(u8 *)((s8 *)actor + 0x80);
   if (phase == 1) {
     duration = *(f32 *)((s8 *)actor + 0x58);

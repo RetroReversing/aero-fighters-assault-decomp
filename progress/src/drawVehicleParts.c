@@ -1,4 +1,4 @@
-void func_8021B6D4(s32, s32, void *);
+void uvDobjGetPosm(s32, s32, void *);
 void math_mtx4Mult(void *, void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 void func_802C5364(void *, f32, f32, void *, f32);
@@ -13,7 +13,7 @@ void func_803142F8(void *, f32, f32);
 
     subInfo = *(void **)((char *)vehicle + 0x1A0);
     (*(void (**)(char *, u8 *))((char *)subInfo + 0x64))((char *)vehicle + *(s16 *)((char *)subInfo + 0x60), baseMtx);
-    func_8021B6D4(*(s32 *)((char *)vehicle + 4), 1, partMtx);
+    uvDobjGetPosm(*(s32 *)((char *)vehicle + 4), 1, partMtx);
     math_mtx4Mult(partMtx, baseMtx, partMtx);
 
     if (0.0f < *(f32 *)((char *)vehicle + 0xB88)) {
@@ -28,13 +28,13 @@ void func_803142F8(void *, f32, f32);
         func_802C5364((char *)vehicle + 0x6C0, drawX, drawY, baseMtx, 0.0f);
         func_803142F8((char *)vehicle + 0x6C0, drawX, drawY);
 
-        func_8021B6D4(*(s32 *)((char *)vehicle + 4), 2, sideMtx);
+        uvDobjGetPosm(*(s32 *)((char *)vehicle + 4), 2, sideMtx);
         mtxTranslateBy(sideMtx, 3.0f, 0.0f, 0.5f);
         math_mtx4Mult(sideMtx, partMtx, sideMtx);
         func_802C5364((char *)vehicle + 0x860, drawX, drawY, sideMtx, 0.0f);
         actorDispatchMode((char *)vehicle + 0x860, drawX, drawY);
 
-        func_8021B6D4(*(s32 *)((char *)vehicle + 4), 4, sideMtx);
+        uvDobjGetPosm(*(s32 *)((char *)vehicle + 4), 4, sideMtx);
         mtxTranslateBy(sideMtx, -3.0f, 0.0f, 0.5f);
         math_mtx4Mult(sideMtx, partMtx, sideMtx);
         func_802C5364((char *)vehicle + 0x9F4, drawX, drawY, sideMtx, 0.0f);

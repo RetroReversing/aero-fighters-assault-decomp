@@ -18,16 +18,16 @@ M2C_UNK func_803036F8(s32, M2C_UNK, M2C_UNK32);
 M2C_UNK func_80308F78(s32, M2C_UNK, f32);
 M2C_UNK func_80309964();
 M2C_UNK func_80309A98();
-M2C_UNK func_8030F480(void *);
+M2C_UNK spawnVehicleAltPartSet(void *);
 M2C_UNK setupMetgovVehicle();
 M2C_UNK queueStageResourceList(s32);
 M2C_UNK func_8030FBC8(void *);
-M2C_UNK func_803102CC(void *);
+M2C_UNK spawnVehicleExtraParts(void *);
 M2C_UNK setObjectAngle(void *, M2C_UNK);
 M2C_UNK setObjectPosition(void *, M2C_UNK, M2C_UNK, M2C_UNK);
 extern M2C_UNK D_8032AC00;
 extern M2C_UNK D_8032AC1C;
-extern u8 D_80348B9F;
+extern u8 sTuningIndex;
 
 typedef struct { s32 w[6]; } __repair_block6;
 typedef struct { s32 w[7]; } __repair_block7;
@@ -42,8 +42,8 @@ s32 func_803106A8(void *arg0, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     queueStageResourceList(M2C_FIELD(arg0, s32 *, 0x14));
     temp2 = M2C_FIELD(arg0, u8 *, 0x28);
     if ((M2C_FIELD(arg0, u8 *, 0x28)) == 0) {
-        func_8030F480(arg0);
-        func_803102CC(arg0);
+        spawnVehicleAltPartSet(arg0);
+        spawnVehicleExtraParts(arg0);
         func_8030FBC8(arg0);
     }
     temp_v0 = M2C_FIELD(arg3, M2C_UNK **, 0x1A0);
@@ -52,12 +52,12 @@ s32 func_803106A8(void *arg0, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
         do { setObjectPosition(arg3, 0x43AF0000, 0xC3E10000, 0x43960000);
         setObjectAngle(arg3, 0xC2B40000); } while (0);
         *(__repair_block7 *) &sp3C[0] = *(__repair_block7 *) &D_8032AC00;
-        func_803036F8(M2C_FIELD(arg0, s32 *, 0x14) + 0x6B8, 0x13, (&sp3C[0])[D_80348B9F]);
+        func_803036F8(M2C_FIELD(arg0, s32 *, 0x14) + 0x6B8, 0x13, (&sp3C[0])[sTuningIndex]);
     } else {
         setObjectPosition(arg3, 0xC57A0000, 0x441B0000, 0x436B0000);
         do { do { setObjectAngle(arg3, 0x43840000); } while (0); } while (0);
         *(__repair_block7 *) &sp20[0] = *(__repair_block7 *) &D_8032AC1C;
-        do { do { func_803036F8(M2C_FIELD(arg0, s32 *, 0x14) + 0x6B8, 5, (&sp20[0])[D_80348B9F]); } while (0); } while (0);
+        do { do { func_803036F8(M2C_FIELD(arg0, s32 *, 0x14) + 0x6B8, 5, (&sp20[0])[sTuningIndex]); } while (0); } while (0);
     }
     temp_v0_2 = getAuxSlot(M2C_FIELD(arg0, s32 *, 0x14), 1);
     if (M2C_FIELD(arg0, u8 *, 0x28) != 0) {

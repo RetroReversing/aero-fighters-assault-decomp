@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_8023413C(s32); /* matched callee */
 M2C_UNK func_802344F4(s32, M2C_UNK, s32, M2C_UNK);  /* extern */
-f32 func_8023499C();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 extern M2C_UNK D_80323610;
 
 /* Runs the HUD alarm: while the HUD is active it steps an alert blink sequence through the sound table and then drives the alarm's phase machine. Guessed from the sound calls, not confirmed. */ void updateHudAlarm(void *hud, f32 time) {
@@ -57,7 +57,7 @@ extern M2C_UNK D_80323610;
         }
 block_13:
         sp24 = elapsed;
-        clock = func_8023499C();
+        clock = randomUnitFloat();
         phase = M2C_FIELD(hud, s32 *, 0x130);
         if ((phase == 0) && (((s32) (clock * 1000.0f) % 90) == 0)) {
             M2C_FIELD(hud, s32 *, 0x130) = 4;

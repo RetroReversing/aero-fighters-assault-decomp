@@ -1,7 +1,7 @@
 void copy_matrix(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 f32 func_80234B48(f32);
-f32 func_8023499C();
+f32 randomUnitFloat();
 s32 resetHoverParams(void *);
 f32 probeGroundHeight(void *, s32, s32);
 s32 func_802DA46C(void *, s32, s32);
@@ -30,14 +30,14 @@ extern f64 D_803439D8;
         return;
     }
     bounceScale = 2.0f;
-    if (nearGround || (probeHit != 0) || (func_8023499C() < *(f32 *)(hover + 0x88))) {
+    if (nearGround || (probeHit != 0) || (randomUnitFloat() < *(f32 *)(hover + 0x88))) {
         *(u8 *)(hover + 0x24) = 5;
-        *(f32 *)(hover + 0x18) = (func_8023499C() - 0.5f) * bounceScale * D_803439D4;
+        *(f32 *)(hover + 0x18) = (randomUnitFloat() - 0.5f) * bounceScale * D_803439D4;
         return;
     }
     mtxTranslateBy(bodyMtx, 0.0f, *(f32 *)(hover + 0x8C) * -func_80234B48(*(f32 *)(hover + 0xC)), 0.0f);
     *(f32 *)(hover + 0x64) = probeGroundHeight(hover, *(s32 *)(hover + 0x5C), *(s32 *)(hover + 0x60));
-    if ((f64)func_8023499C() < D_803439D8) {
+    if ((f64)randomUnitFloat() < D_803439D8) {
         resetHoverParams(hover);
         *(u8 *)(hover + 0x24) = 4;
     }

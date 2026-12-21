@@ -27,7 +27,7 @@ typedef struct {
 } Rec_func_802D2C08_arg0;
 
 void math_mtx4Identity(float *);
-f32 func_8023499C();
+f32 randomUnitFloat();
 void mtxRotateAxis(f32 *, f32, s32);
 f32 fastSin(f32);
 extern f32 D_80342CD4;
@@ -57,11 +57,11 @@ void func_802D2C08(u8 *arg0, f32 arg1, f32 arg2) {
         temp_v0 = p->mDC;
         p->m124 = arg1;
         if ((temp_v0 == 0x28) || (temp_v0 == 0x29)) {
-            p->mFC = func_8023499C();
+            p->mFC = randomUnitFloat();
         } else {
-            p->mFC = (f32) ((func_8023499C() - 0.5f) * D_80342CD4);
+            p->mFC = (f32) ((randomUnitFloat() - 0.5f) * D_80342CD4);
         }
-        p->m100 = (f32) ((func_8023499C() - 0.5f) * D_80342CD8);
+        p->m100 = (f32) ((randomUnitFloat() - 0.5f) * D_80342CD8);
         var_fv1 = arg1;
     }
     temp_fv0 = (f64) (arg1 - var_fv1);

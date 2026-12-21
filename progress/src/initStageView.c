@@ -20,7 +20,7 @@ void func_80205AA0(s32, s32); /* matched callee */
 void func_80205E0C(s32, s32); /* matched callee */
 void func_80205EBC(s32, s32); /* matched callee */
 void scaleMatrix(void *, f32, f32, f32); /* matched callee */
-void func_802977C0(void *); /* matched callee */
+void initStageDobjs(void *); /* matched callee */
 void func_802AA418(void *, s32, s32); /* matched callee */
 void func_802B21A4(void *, s32, f32, f32, f32); /* matched callee */
 void setSubObjectLink(void *); /* matched callee */
@@ -64,7 +64,7 @@ M2C_UNK setObjectAngle(void *, f32);             /* extern */
     func_802AA418(M2C_FIELD(stage, M2C_UNK **, 0x14), (s32) subObj, 0);
     trackSub = stage + 0xCF0;
     subObj = trackSub;
-    func_802977C0(trackSub);
+    initStageDobjs(trackSub);
     math_mtx4Identity(viewMtx);
     mtxTranslateBy(viewMtx, 0x42F80000, -360.0f, 528.0f);
     mtxRotateAxis(viewMtx, 0x40490FE0, 0x7A);

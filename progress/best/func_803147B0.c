@@ -24,8 +24,8 @@ void func_80315C0C(s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_80200B20(s32, M2C_UNK, f32);           /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
-M2C_UNK func_8021B6D4(s32, M2C_UNK, f32 *);         /* extern */
-f32 func_8023499C();                                /* extern */
+M2C_UNK uvDobjGetPosm(s32, M2C_UNK, f32 *);         /* extern */
+f32 randomUnitFloat();                                /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 M2C_UNK func_803146E0(void *);                      /* extern */
 M2C_UNK func_80315A84(void *, M2C_UNK, u8);         /* extern */
@@ -113,7 +113,7 @@ void func_803147B0(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
         case 5:
         case 6:
             M2C_FIELD(arg0, f32 *, 0xDC8) = (f32) (M2C_FIELD(arg0, f32 *, 0xDC8) + (M2C_FIELD(arg0, f32 *, 0xDC4) * sp250[3]));
-            func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0, sp260);
+            uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0, sp260);
             mtxRotateAxis(sp260, M2C_FIELD(arg0, f32 *, 0xDC8), 0x79);
             getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 4), 0, sp260);
             func_80317114(arg0, 0x3A, 0x3F800000, 0xFF, 0xFF);
@@ -137,8 +137,8 @@ ladder_body_4:
         temp_fv0_3 = M2C_FIELD(arg0, f32 *, 0xDD0);
         if ((temp_fv0_3 * D_803472F0) < M2C_FIELD(arg0, f32 *, 0xDBC)) {
             M2C_FIELD(arg0, f32 *, 0xDD0) = (f32) (temp_fv0_3 + 1.0f);
-            sp148 = (func_8023499C() - 0.5f) * 2.0f;
-            func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0, sp14C);
+            sp148 = (randomUnitFloat() - 0.5f) * 2.0f;
+            uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0, sp14C);
             math_mtx4Identity(sp18C);
             sp1BC[0] = sp17C[0] + (50.0f * sp148);
             sp1BC[1] = sp17C[1] + (100.0f * sp148);
@@ -170,9 +170,9 @@ ladder_done_4:;
         temp_fv0_4 = M2C_FIELD(arg0, f32 *, 0xDD0);
         if ((temp_fv0_4 * 0.75f) < M2C_FIELD(arg0, f32 *, 0xDBC)) {
             M2C_FIELD(arg0, f32 *, 0xDD0) = (f32) (temp_fv0_4 + 1.0f);
-            sp7C[1] = (func_8023499C() - 0.5f) * 2.0f;
-            sp7C[0] = (func_8023499C() - 0.5f) * 2.0f;
-            func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0, sp84);
+            sp7C[1] = (randomUnitFloat() - 0.5f) * 2.0f;
+            sp7C[0] = (randomUnitFloat() - 0.5f) * 2.0f;
+            uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0, sp84);
             math_mtx4Identity(spC4);
             spF4[2] = spB4[0] + (125.0f * sp7C[1]);
             spF4[0] = spB4[2];

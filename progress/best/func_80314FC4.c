@@ -1,6 +1,6 @@
 s32 uvDobjSetModel();
 s32 getEntityPartMatrix();
-s32 func_8021B6D4();
+s32 uvDobjGetPosm();
 s32 uvDobjSetFlags();
 s32 mtxTranslateBy();
 s32 func_802AA424();
@@ -37,7 +37,7 @@ void func_80314FC4(u8 *arg0_in)
       arg0[0xDB9] = sPhaseModeTable[0];
       *(f32 *)(arg0 + 0xDBC) = 0.0f;
       *(f32 *)(arg0 + 0xDC0) = sPhaseDurationTable[0];
-      func_8021B6D4(*(s32 *)(arg0 + 4), 0, sp34);
+      uvDobjGetPosm(*(s32 *)(arg0 + 4), 0, sp34);
       uvDobjSetModel(*(s32 *)(arg0 + 4), 0x130);
       uvDobjSetFlags(*(s32 *)(arg0 + 4), 3);
       getEntityPartMatrix(*(s32 *)(arg0 + 4), 0, sp34);

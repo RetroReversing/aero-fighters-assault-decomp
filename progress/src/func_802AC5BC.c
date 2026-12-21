@@ -5,7 +5,7 @@ s32 func_80205528();
 s32 func_8023072C();
 s32 debugPrintf();
 s32 initGameplayState();
-s32 func_802AF76C();
+s32 setupStageViewport();
 s32 func_8030ACCC();
 s32 func_8030BEE8();
 extern char D_80326518[];
@@ -21,7 +21,7 @@ void func_802AC5BC(void *arg0) {
 
     func_8023072C(sp1C, D_80326518, D_80326548, D_80326554);
     debugPrintf(D_80326560, sp1C);
-    func_802AF76C(arg0);
+    setupStageViewport(arg0);
     sGameMode = 1;
     func_8030BEE8();
     loadSfxBank(0);

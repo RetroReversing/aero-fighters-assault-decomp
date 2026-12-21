@@ -12,7 +12,7 @@ void setObjectAngle(void *, s32);
 void setObjectPosition(void *, s32, s32, s32);
 void func_80318E00(void *, f32);
 s32 func_80224CA8(s32);
-f32 func_8023499C(void);
+f32 randomUnitFloat(void);
 void *func_80295B30(void *, s32, u8);
 s32 initVehicleEffectSlots(void *);
 s32 func_802AB22C(void *, void *);
@@ -121,7 +121,7 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_v0 = func_80295B30(arg0, 1, 4U);
     *(void **)(arg0 + 0x5B1C) = temp_v0;
     ((void (*)(void *, s32 *))(*(void **)((s8 *)(*(void **)((s8 *)temp_v0 + 0x1A0)) + 0x64)))((s8 *)temp_v0 + *(s16 *)((s8 *)(*(void **)((s8 *)temp_v0 + 0x1A0)) + 0x60), &sp98);
-    if (func_8023499C() > 0.5f)
+    if (randomUnitFloat() > 0.5f)
     {
         var_t0 = 1;
     }

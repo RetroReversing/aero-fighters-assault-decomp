@@ -19,7 +19,7 @@ s32 func_8021EC9C();
 s32 func_8023413C();
 s32 func_802344CC();
 s32 func_802344F4();
-s32 func_802F3634();
+s32 drawCountLabel();
 s32 drawTargetCounter();
 s32 updateFighterSelectRows();
 extern char D_80328650[];
@@ -75,12 +75,12 @@ void func_802F1878(void *arg0) {
         drawTargetCounter(arg0, 2, M2C_FIELD(arg0, s32 *, 0x8C), 0xC8, 0x5B, 0, 0);
         drawTargetCounter(arg0, 3, M2C_FIELD(arg0, s32 *, 0x6C), 0xC8, 0xAF, 0, 0);
         drawTargetCounter(arg0, 3, M2C_FIELD(arg0, s32 *, 0x90), 0xC8, 0x47, 0, 0);
-        func_802F3634(arg0, 0xA8, 0xC8, M2C_FIELD(arg0, s32 *, 0x64), M2C_FIELD(arg0, s32 *, 8), 0x1F4, 0xC350);
-        func_802F3634(arg0, 0xA8, 0x60, M2C_FIELD(arg0, s32 *, 0x88), M2C_FIELD(arg0, s32 *, 8), 0x1F4, 0xC350);
-        func_802F3634(arg0, 0xA8, 0xB4, M2C_FIELD(arg0, s32 *, 0x68), -1, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0xA8, 0x4C, M2C_FIELD(arg0, s32 *, 0x8C), -1, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0xA8, 0xA0, M2C_FIELD(arg0, s32 *, 0x6C), -1, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0xA8, 0x38, M2C_FIELD(arg0, s32 *, 0x90), -1, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0xA8, 0xC8, M2C_FIELD(arg0, s32 *, 0x64), M2C_FIELD(arg0, s32 *, 8), 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0xA8, 0x60, M2C_FIELD(arg0, s32 *, 0x88), M2C_FIELD(arg0, s32 *, 8), 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0xA8, 0xB4, M2C_FIELD(arg0, s32 *, 0x68), -1, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0xA8, 0x4C, M2C_FIELD(arg0, s32 *, 0x8C), -1, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0xA8, 0xA0, M2C_FIELD(arg0, s32 *, 0x6C), -1, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0xA8, 0x38, M2C_FIELD(arg0, s32 *, 0x90), -1, 0x2710, 0x4E20);
         break;
     case 1:
         temp_a2 = M2C_FIELD(arg0, s32 *, 0x64);
@@ -92,12 +92,12 @@ void func_802F1878(void *arg0) {
         drawTargetCounter(arg0, 2, M2C_FIELD(arg0, s32 *, 0x8C), 0xC8, 0x5B, M2C_FIELD(arg0, s32 *, 8), 0);
         drawTargetCounter(arg0, 3, M2C_FIELD(arg0, s32 *, 0x6C), 0xC8, 0xAF, 0, 0);
         drawTargetCounter(arg0, 3, M2C_FIELD(arg0, s32 *, 0x90), 0xC8, 0x47, 0, 0);
-        func_802F3634(arg0, 0xA8, 0xC8, M2C_FIELD(arg0, s32 *, 0x64), 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0xA8, 0x60, M2C_FIELD(arg0, s32 *, 0x88), 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0xA8, 0xB4, M2C_FIELD(arg0, s32 *, 0x68), M2C_FIELD(arg0, s32 *, 8), 0x3E8, 0x2710);
-        func_802F3634(arg0, 0xA8, 0x4C, M2C_FIELD(arg0, s32 *, 0x8C), M2C_FIELD(arg0, s32 *, 8), 0x3E8, 0x2710);
-        func_802F3634(arg0, 0xA8, 0xA0, M2C_FIELD(arg0, s32 *, 0x6C), -1, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0xA8, 0x38, M2C_FIELD(arg0, s32 *, 0x90), -1, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0xA8, 0xC8, M2C_FIELD(arg0, s32 *, 0x64), 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0xA8, 0x60, M2C_FIELD(arg0, s32 *, 0x88), 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0xA8, 0xB4, M2C_FIELD(arg0, s32 *, 0x68), M2C_FIELD(arg0, s32 *, 8), 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0xA8, 0x4C, M2C_FIELD(arg0, s32 *, 0x8C), M2C_FIELD(arg0, s32 *, 8), 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0xA8, 0xA0, M2C_FIELD(arg0, s32 *, 0x6C), -1, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0xA8, 0x38, M2C_FIELD(arg0, s32 *, 0x90), -1, 0x2710, 0x4E20);
         break;
     case 2:
         temp_a2_3 = M2C_FIELD(arg0, s32 *, 0x64);
@@ -111,12 +111,12 @@ void func_802F1878(void *arg0) {
         drawTargetCounter(arg0, 2, temp_a2_6, 0xC8, 0x5B, temp_a2_6, 0);
         drawTargetCounter(arg0, 3, M2C_FIELD(arg0, s32 *, 0x6C), 0xC8, 0xAF, M2C_FIELD(arg0, s32 *, 8), 0);
         drawTargetCounter(arg0, 3, M2C_FIELD(arg0, s32 *, 0x90), 0xC8, 0x47, M2C_FIELD(arg0, s32 *, 8), 0);
-        func_802F3634(arg0, 0xA8, 0xC8, M2C_FIELD(arg0, s32 *, 0x64), 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0xA8, 0x60, M2C_FIELD(arg0, s32 *, 0x88), 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0xA8, 0xB4, M2C_FIELD(arg0, s32 *, 0x68), 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0xA8, 0x4C, M2C_FIELD(arg0, s32 *, 0x8C), 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0xA8, 0xA0, M2C_FIELD(arg0, s32 *, 0x6C), M2C_FIELD(arg0, s32 *, 8), 0x2710, 0x4E20);
-        func_802F3634(arg0, 0xA8, 0x38, M2C_FIELD(arg0, s32 *, 0x90), M2C_FIELD(arg0, s32 *, 8), 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0xA8, 0xC8, M2C_FIELD(arg0, s32 *, 0x64), 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0xA8, 0x60, M2C_FIELD(arg0, s32 *, 0x88), 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0xA8, 0xB4, M2C_FIELD(arg0, s32 *, 0x68), 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0xA8, 0x4C, M2C_FIELD(arg0, s32 *, 0x8C), 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0xA8, 0xA0, M2C_FIELD(arg0, s32 *, 0x6C), M2C_FIELD(arg0, s32 *, 8), 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0xA8, 0x38, M2C_FIELD(arg0, s32 *, 0x90), M2C_FIELD(arg0, s32 *, 8), 0x2710, 0x4E20);
         break;
     case 3:
         temp_a2_7 = M2C_FIELD(arg0, s32 *, 0x64);
@@ -132,12 +132,12 @@ void func_802F1878(void *arg0) {
         drawTargetCounter(arg0, 3, temp_a2_11, 0xC8, 0xAF, temp_a2_11, 0);
         temp_a2_12 = M2C_FIELD(arg0, s32 *, 0x90);
         drawTargetCounter(arg0, 3, temp_a2_12, 0xC8, 0x47, temp_a2_12, 0);
-        func_802F3634(arg0, 0xA8, 0xC8, M2C_FIELD(arg0, s32 *, 0x64), 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0xA8, 0x60, M2C_FIELD(arg0, s32 *, 0x88), 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0xA8, 0xB4, M2C_FIELD(arg0, s32 *, 0x68), 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0xA8, 0x4C, M2C_FIELD(arg0, s32 *, 0x8C), 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0xA8, 0xA0, M2C_FIELD(arg0, s32 *, 0x6C), 0x1869F, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0xA8, 0x38, M2C_FIELD(arg0, s32 *, 0x90), 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0xA8, 0xC8, M2C_FIELD(arg0, s32 *, 0x64), 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0xA8, 0x60, M2C_FIELD(arg0, s32 *, 0x88), 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0xA8, 0xB4, M2C_FIELD(arg0, s32 *, 0x68), 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0xA8, 0x4C, M2C_FIELD(arg0, s32 *, 0x8C), 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0xA8, 0xA0, M2C_FIELD(arg0, s32 *, 0x6C), 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0xA8, 0x38, M2C_FIELD(arg0, s32 *, 0x90), 0x1869F, 0x2710, 0x4E20);
         break;
      default:
         temp_a2_13 = M2C_FIELD(arg0, s32 *, 0x64);
@@ -153,12 +153,12 @@ void func_802F1878(void *arg0) {
         drawTargetCounter(arg0, 3, temp_a2_17, 0xC8, 0xAF, temp_a2_17, 0);
         temp_a2_18 = M2C_FIELD(arg0, s32 *, 0x90);
         drawTargetCounter(arg0, 3, temp_a2_18, 0xC8, 0x47, temp_a2_18, 0);
-        func_802F3634(arg0, 0xA8, 0xC8, M2C_FIELD(arg0, s32 *, 0x64), 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0xA8, 0x60, M2C_FIELD(arg0, s32 *, 0x88), 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0xA8, 0xB4, M2C_FIELD(arg0, s32 *, 0x68), 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0xA8, 0x4C, M2C_FIELD(arg0, s32 *, 0x8C), 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0xA8, 0xA0, M2C_FIELD(arg0, s32 *, 0x6C), 0x1869F, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0xA8, 0x38, M2C_FIELD(arg0, s32 *, 0x90), 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0xA8, 0xC8, M2C_FIELD(arg0, s32 *, 0x64), 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0xA8, 0x60, M2C_FIELD(arg0, s32 *, 0x88), 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0xA8, 0xB4, M2C_FIELD(arg0, s32 *, 0x68), 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0xA8, 0x4C, M2C_FIELD(arg0, s32 *, 0x8C), 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0xA8, 0xA0, M2C_FIELD(arg0, s32 *, 0x6C), 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0xA8, 0x38, M2C_FIELD(arg0, s32 *, 0x90), 0x1869F, 0x2710, 0x4E20);
         break;
     }
     func_802344F4(M2C_FIELD(arg0, s32 *, 0xC), 9, 0x13, 2, 0x10F, func_802344CC(M2C_FIELD(arg0, s32 *, 0xC)) + 0xC8, 0xB, 1, 0);

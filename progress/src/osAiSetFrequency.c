@@ -1,4 +1,4 @@
-s32 osAiSetFrequency(u32 frequency) {
+/* Sets the audio DAC rate closest to the requested frequency (Hz) and returns the actual rate, or -1 if it is too low. */ s32 osAiSetFrequency(u32 frequency) {
     register u32 dacRate;
     register u8 bitRate;
     register f32 value;

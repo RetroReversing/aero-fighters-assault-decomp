@@ -1,13 +1,13 @@
 void copy_matrix(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_80287D64(void *, unsigned char);
-void func_80287D70(void *, unsigned short);
+void setObjFlag4(void *, unsigned char);
+void setObjFlag5(void *, unsigned short);
 void func_80287DC8(s8 *);
 void func_80287E1C(void *, f32, f32, f32);
 s32 func_802AA268(u8 *,  s32, s32);
 void func_80302558(s32, void *, s32);
 s32 func_80309D2C(void);
-f32 func_8023499C();
+f32 randomUnitFloat();
 s32 func_8029FB20(void *);
 f32 func_802AEE88(u8 *, s32, s32);
 s32 func_803207A4(void *, s32);
@@ -96,7 +96,7 @@ s32 __repair_phase_sp7C;
             sp68 = var_v1;
             do { temp_v0 += 1; } while (0);
             var_v1 += 4;
-            do { do { (((Rec_func_8029FDA4_var_v1 *) var_v1)->m17C) = (f32) ((func_8023499C() * 0.5f) + arg1); } while (0); } while (0);
+            do { do { (((Rec_func_8029FDA4_var_v1 *) var_v1)->m17C) = (f32) ((randomUnitFloat() * 0.5f) + arg1); } while (0); } while (0);
         } while (temp_v0 != loop_literal0);
         (((Rec_func_8029FDA4_arg0 *) arg0)->m30C) = 1;
     }
@@ -125,19 +125,19 @@ s32 __repair_phase_sp7C;
                 (((Rec_func_8029FDA4_arg0 *) arg0)->mB8) = (f32) (temp_fv0 + (__repair_pin_1 = 10.0f) + ((__repair_pin_1 = 10.0f) * temp_fs0));
             }
         }
-        temp_fs1 = (func_8023499C() * (30.0f + ((((Rec_func_8029FDA4_arg0 *) arg0)->m5C) * 60.0f))) + (__repair_pin_0 = 20.0f);
+        temp_fs1 = (randomUnitFloat() * (30.0f + ((((Rec_func_8029FDA4_arg0 *) arg0)->m5C) * 60.0f))) + (__repair_pin_0 = 20.0f);
         if ((((Rec_func_8029FDA4_var_s0 *) var_s0)->m180) < arg1) {
-            temp_fs2 = (func_8023499C() * D_80340778) + D_8034077C;
+            temp_fs2 = (randomUnitFloat() * D_80340778) + D_8034077C;
             (((Rec_func_8029FDA4_var_s0 *) var_s0)->m180) = (f32) (arg1 + temp_fs2);
-            (((Rec_func_8029FDA4_var_s0 *) var_s0)->m1E0) = (f32) ((func_8023499C() * ((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_1 = 10.0f)) - (((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_2 = 5.0f)));
-            (((Rec_func_8029FDA4_var_s0 *) var_s0)->m240) = (f32) ((func_8023499C() * ((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_1 = 10.0f)) - (((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_2 = 5.0f)));
+            (((Rec_func_8029FDA4_var_s0 *) var_s0)->m1E0) = (f32) ((randomUnitFloat() * ((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_1 = 10.0f)) - (((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_2 = 5.0f)));
+            (((Rec_func_8029FDA4_var_s0 *) var_s0)->m240) = (f32) ((randomUnitFloat() * ((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_1 = 10.0f)) - (((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_2 = 5.0f)));
             temp_fs0_4 = (((Rec_func_8029FDA4_arg0 *) arg0)->m5C);
-            (((Rec_func_8029FDA4_var_s0 *) var_s0)->m2A0) = (f32) ((func_8023499C() * temp_fs0_4 * (__repair_pin_1 = 10.0f)) - (temp_fs0_4 * (__repair_pin_2 = 5.0f)));
+            (((Rec_func_8029FDA4_var_s0 *) var_s0)->m2A0) = (f32) ((randomUnitFloat() * temp_fs0_4 * (__repair_pin_1 = 10.0f)) - (temp_fs0_4 * (__repair_pin_2 = 5.0f)));
             do { temp_v0 = func_802AA268(sGameState,  (s32) spA0, 3); } while (0);
             (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0) = temp_v0;
             if (temp_v0 != 0) {
-                func_80287D64((void *) temp_v0, 1U);
-                func_80287D70((void *) (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0), 1U);
+                setObjFlag4((void *) temp_v0, 1U);
+                setObjFlag5((void *) (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0), 1U);
                 func_80287E1C((void *) (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0), temp_fs1, temp_fs1, temp_fs1 * 0.75f);
             }
         }

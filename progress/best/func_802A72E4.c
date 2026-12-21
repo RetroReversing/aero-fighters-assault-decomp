@@ -2,7 +2,7 @@ extern u8 sGameMode[];
 extern u8 D_80325E74[];
 extern f32 D_80325E78[];
 extern f32 D_80325E94[];
-extern u8 D_80348B9F[];
+extern u8 sTuningIndex[];
 extern f64 D_80340D48[];
 extern void *gSlotBase[];
 extern u8 D_80325EB0[], D_80325EF0[], D_80325F10[], D_80325F28[];
@@ -29,7 +29,7 @@ void func_8030BFA0(s32);
 void func_8030CDE0(s32);
 s32 func_802AED98(void *);
 void getObjectSlot(void *, s32);
-void func_802AF76C(void *);
+void setupStageViewport(void *);
 void func_802CD3F8(void *, void *, void *, void *);
 void func_802BCE4C(void *, s32);
 void math_mtx4Identity(void *);
@@ -61,7 +61,7 @@ void func_802A72E4(u8 *arg0) {
       W8 sp58;
             D_80325E74[0] = 1;
             sp58 = *(W8 *)D_80325E78;
-            func_8030363C(arg0 + 0x6B8, (f32)((f64)((f32 *)sp58.w)[D_80348B9F[0]] * D_80340D48[0]));
+            func_8030363C(arg0 + 0x6B8, (f32)((f64)((f32 *)sp58.w)[sTuningIndex[0]] * D_80340D48[0]));
             func_80302AB0(arg0 + 0x8F4);
             func_803023CC(arg0, arg0 + 0x8F4);
             func_802CFE58(2, *(u8 *)(arg0 + 0x8DE), 1, 0, 1);
@@ -73,7 +73,7 @@ void func_802A72E4(u8 *arg0) {
       W8 sp3C;
             D_80325E74[0] = 0;
             sp3C = *(W8 *)D_80325E94;
-            { f32 fv; fv = ((f32 *)sp3C.w)[D_80348B9F[0]]; func_8030363C(arg0 + 0x6B8, fv); }
+            { f32 fv; fv = ((f32 *)sp3C.w)[sTuningIndex[0]]; func_8030363C(arg0 + 0x6B8, fv); }
             temp_v0 = *(u8 *)(arg0 + 0x8DD);
             if (temp_v0 == 1) {
                 if (sGameMode[0] == 0xC) {
@@ -108,7 +108,7 @@ void func_802A72E4(u8 *arg0) {
                 }
                 func_8030BFA0(0);
                 *(s32 *)(arg0 + 0x32A4) = 2;
-                func_802AF76C(arg0);
+                setupStageViewport(arg0);
                 func_802CD3F8(arg0 + 0x32BC, arg0, arg0 + 0x3350, arg0 + 0x340C);
                 *(u8 *)(arg0 + 0x3343) = 1;
                 func_80223E48();

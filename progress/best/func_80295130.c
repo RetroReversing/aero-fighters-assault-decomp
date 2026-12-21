@@ -3,14 +3,14 @@ void func_8022A590(void *, void *, void *);
 void func_8022AA40(void);
 void func_80234D04(void *, void *, f32);
 void func_80287DC8(s8 *);
-void func_80287DF8(void *, f32);
+void setObjScale(void *, f32);
 void func_802957F8(void *, f32);
 void func_80295804(void *, f32);
 s32 func_802AA268(u8 *, s32, s32, f32);
 void func_80302558(s32, void *, s32);
 s32 getEntityPartMatrix(s32, s32, void *);
 s32 mtxTranslateBy(void *, s32, f32, s32);
-f32 func_8023499C();
+f32 randomUnitFloat();
 s32 func_8029583C(void *, s32, s32);
 void *func_802AA674(u8 *, void *, f32, s32, f32, f32, s32, s32, s32);
 f32 func_802AEE88(u8 *, f32, f32);
@@ -68,12 +68,12 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
                 case 0xD:
                   func_80287DC8(*(s8 **)(arg0 + 0xF0));
                   func_8022AA40();
-                  func_80287DF8(*(s8 **)(arg0 + 0xF0), *(f32 *)(arg0 + 0xC8) * arg2);
+                  setObjScale(*(s8 **)(arg0 + 0xF0), *(f32 *)(arg0 + 0xC8) * arg2);
                   break;
                 case 0x16:
                   func_80287DC8(*(s8 **)(arg0 + 0xF0));
                   func_8022AA40();
-                  func_80287DF8(*(s8 **)(arg0 + 0xF0), *(f32 *)(arg0 + 0xC8) * arg2);
+                  setObjScale(*(s8 **)(arg0 + 0xF0), *(f32 *)(arg0 + 0xC8) * arg2);
                   spD0 = func_802AF580(sGameState, sp40, 0x42000000, *(s32 *)(arg0 + 0x50), *(f32 *)(arg0 + 0x54), *(s32 *)(arg0 + 0x4C), 1);
                   break;
               }
@@ -148,7 +148,7 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
                       case 0xf:
                           temp_v0_6 = func_802AA268(sGameState, (s32) sp40, 0, 0.7f);
                           if (temp_v0_6 != 0) {
-                              func_80287DF8((void *) temp_v0_6, 12.0f + (func_8023499C(*(s32 *)(arg0 + 0x4)) * 2.0f));
+                              setObjScale((void *) temp_v0_6, 12.0f + (randomUnitFloat(*(s32 *)(arg0 + 0x4)) * 2.0f));
                           }
                           break;
                   }

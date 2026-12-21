@@ -1,7 +1,7 @@
 typedef struct { s32 w[6]; } Blk;
 
 void mtxTranslateBy(void *, f32, f32, f32);
-f32 func_8023499C(void);
+f32 randomUnitFloat(void);
 void func_80295794(s32, s32);
 void func_802957F8(s32, f32);
 void func_80295804(s32, f32);
@@ -43,7 +43,7 @@ void func_802C1CE4(u8 *arg0, s32 arg1, s32 arg2) {
     }
     fs2 = 0.05f;
     for (i = 0; i < 6; i++) {
-        temp_v0_2 = func_802AA674(*(s32 *)arg0, (s32 *)&spF0, *(f32 *)(arg0 + 0xE0), 7.0f, 160.0f, func_8023499C() + 5.0f, *(s32 *)(arg0 + 0x8C), 0xF, 2);
+        temp_v0_2 = func_802AA674(*(s32 *)arg0, (s32 *)&spF0, *(f32 *)(arg0 + 0xE0), 7.0f, 160.0f, randomUnitFloat() + 5.0f, *(s32 *)(arg0 + 0x8C), 0xF, 2);
         spD4[i] = temp_v0_2;
         if (temp_v0_2 != 0) {
             if (*(s32 *)(arg0 + 0x8C) == 1) {
@@ -54,11 +54,11 @@ void func_802C1CE4(u8 *arg0, s32 arg1, s32 arg2) {
             func_80295898(spD4[i], spA4.w[i], 0.0f, spBC.w[i]);
             func_802958C0(spD4[i], 7.0f);
             func_802958CC(spD4[i], 0.07f);
-            fs3 = func_8023499C();
-            fs1 = func_8023499C();
+            fs3 = randomUnitFloat();
+            fs1 = randomUnitFloat();
             {
             f32 *global_address = &D_80341AF0;
-            f2 = func_8023499C();
+            f2 = randomUnitFloat();
             func_802958D8(spD4[i], fs3 * *global_address, -fs1 * fs2, -f2 * fs2);
             }
         }

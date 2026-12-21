@@ -28,7 +28,7 @@ void func_802FFF68(void *); /* matched callee */
 void func_803096C0(f32); /* matched callee */
 M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK mtxTranslateBy(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8022A614(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK buildFacingMatrix(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_8022FBDC(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 void *getAuxSlot(s32, M2C_UNK);                  /* extern */
 void *getObjectSlot(s32, M2C_UNK);                  /* extern */
@@ -38,7 +38,7 @@ M2C_UNK func_802F71A0(s32, M2C_UNK);                /* extern */
 M2C_UNK func_802F9668(s32, M2C_UNK);                /* extern */
 M2C_UNK func_802FA148(s32, M2C_UNK);                /* extern */
 s32 func_802FA208(s32);                             /* extern */
-M2C_UNK func_802FD4E4(u8 *);                        /* extern */
+M2C_UNK updateSpawnZones(u8 *);                        /* extern */
 s32 func_802FFF38(u8 *);                       /* extern */
 M2C_UNK setModeFlagBit(u8);                          /* extern */
 s32 func_80317D90(u8 *);                            /* extern */
@@ -170,7 +170,7 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
             (((Rec_func_802FEF48_arg0 *) arg0)->m9B29) = 1U;
         }
         func_802FA278((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10);
-        func_8022A614(sp8C, spCC, &sp10C);
+        buildFacingMatrix(sp8C, spCC, &sp10C);
         func_802FA298((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10);
         if (func_802FA208((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10) == 0) {
             func_80318E00(arg0 + 0x70, 0.0f);
@@ -178,7 +178,7 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
             func_8029025C((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x78, 3U);
         }
     }
-    func_802FD4E4(arg0);
+    updateSpawnZones(arg0);
     if ((((Rec_func_802FEF48_arg0 *) arg0)->m3DC) == 0) {
         if ((((Rec_func_802FEF48_arg0 *) arg0)->m9B28) == 0) {
             if (arg1 >= 314.0f) {

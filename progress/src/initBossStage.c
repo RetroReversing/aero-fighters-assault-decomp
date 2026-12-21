@@ -58,7 +58,7 @@ extern UnkF32 D_803235A8;
 extern SubObj *gSlotBase;
 extern u8 sGameMode;
 extern f32 D_8033EDFC;
-extern u8 D_80348B9F;
+extern u8 sTuningIndex;
 
 /* Boss-stage setup: resets the boss object, sets up the camera and sprite handles, then configures the HUD. */ void initBossStage(MainObj *boss, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     boss->f0 = gSlotBase;
@@ -78,7 +78,7 @@ extern u8 D_80348B9F;
     func_8028E18C(&boss->f0->f78, 1);
     { UnkF32 sp34; sp34 = D_803235A8;
     {
-        f32 fv = sp34.f[D_80348B9F];
+        f32 fv = sp34.f[sTuningIndex];
         func_803036F8(&boss->f0->f6B8, arg5, fv);
     }
     if (sGameMode == 0x10) {

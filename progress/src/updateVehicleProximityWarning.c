@@ -2,7 +2,7 @@ s32 func_80200B20(s32, s32, f32);
 s32 getEntityPartMatrix(s32, s32, s32);
 s32 copy_matrix(s32 *, s32);
 s32 mtxTranslateBy(s32 *, f32, f32, f32);
-f32 func_8023499C();
+f32 randomUnitFloat();
 s32 func_802AAA80(s32, s32 *);
 f32 func_802AED10(s32);
 f32 func_802AED5C(s32);
@@ -49,12 +49,12 @@ void updateVehicleProximityWarning(u8 *vehicle, s32 baseMtx, s32 unusedArg2, s32
   if (vehicle[0xC56] != 0)
   {
     *((f32 *) (vehicle + 0xC58)) = (f32) ((*((f32 *) (vehicle + 0xC58))) + watchRate);
-    if (((*((f32 *) (vehicle + 0xC58))) > 5.0f) && (((f64) func_8023499C()) < D_803460F8))
+    if (((*((f32 *) (vehicle + 0xC58))) > 5.0f) && (((f64) randomUnitFloat()) < D_803460F8))
     {
       copy_matrix(effectMtx, baseMtx);
-      offsetX = ((func_8023499C() - 0.5f) * 2) * 75.0f;
-      offsetY = func_8023499C() * 50.0f;
-      mtxTranslateBy(effectMtx, offsetX, offsetY, func_8023499C() * 15.0f);
+      offsetX = ((randomUnitFloat() - 0.5f) * 2) * 75.0f;
+      offsetY = randomUnitFloat() * 50.0f;
+      mtxTranslateBy(effectMtx, offsetX, offsetY, randomUnitFloat() * 15.0f);
       func_802AAA80(D_8032B734, effectMtx);
       *((f32 *) (vehicle + 0xC58)) = 0.0f;
     }

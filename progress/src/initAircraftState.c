@@ -1,7 +1,7 @@
 typedef struct { s32 w[7]; } Blk7;
 extern Blk7 D_803293B4;
 extern Blk7 D_803293D0;
-extern u8 D_80348B9F;
+extern u8 sTuningIndex;
 void func_802AA418(void *, s32, void *);
 void func_803036F8(u8 *, s32, f32);
 void func_803057D8(void *, s32);
@@ -18,11 +18,11 @@ void setObjectPosition(void *, s32, f32, s32);
     if (*(u8 *)(aircraft + 0x28) != 0) {
         *(s8 *)(aircraft + 0xE08) = 1;
         *(Blk7 *)sp44 = *(Blk7 *)&D_803293B4;
-        progress = sp44[D_80348B9F];
+        progress = sp44[sTuningIndex];
         func_803036F8(*(u8 **)(aircraft + 0x14) + 0x6B8, 0x13, progress);
     } else {
         *(Blk7 *)sp28 = *(Blk7 *)&D_803293D0;
-        progress = sp28[D_80348B9F];
+        progress = sp28[sTuningIndex];
         func_803036F8(*(u8 **)(aircraft + 0x14) + 0x6B8, 7, progress);
     }
     modelObj = aircraft + 0x1B4;

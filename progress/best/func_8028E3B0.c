@@ -27,7 +27,7 @@ void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_80200B20(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK uvDobjSetModel(s32, s16);                    /* extern */
 M2C_UNK getEntityPartMatrix(s32, f32, f32 *);         /* extern */
-M2C_UNK func_8021B6D4(s32, M2C_UNK, f32 *);         /* extern */
+M2C_UNK uvDobjGetPosm(s32, M2C_UNK, f32 *);         /* extern */
 M2C_UNK uvDobjSetFlags(s32, f32);                /* extern */
 M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
@@ -130,7 +130,7 @@ void func_8028E3B0(u8 *arg0) {
     uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x63C), M2C_FIELD(arg0, s16 *, 0x1E));
     uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0x63C), 0);
     temp_s0_3 = arg0 + 0x418;
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 0x414), 1, temp_s0_3);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 0x414), 1, temp_s0_3);
     getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x63C), 0, temp_s0_3);
     M2C_FIELD(arg0, s8 *, 0x80) = 0;
     M2C_FIELD(arg0, s16 *, 0x34) = 0;

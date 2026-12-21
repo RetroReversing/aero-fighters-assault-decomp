@@ -31,7 +31,7 @@ void math_mtx4Identity(float *); /* matched callee */
 s32 func_80200B20(s32, s32, f32);               /* extern */
 s32 func_80213BA8(s32, f32, f32, f32, f32, s32 *, s32 *, s32 *); /* extern */
 s32 func_8021B240();
-s32 func_8021B6D4();
+s32 uvDobjGetPosm();
 s32 randomizeVehicleJitter();
 s32 func_80289DF8(s8 *, s32, s32, f32, f32, f32, f32); /* extern */
 void *func_802AAB50();
@@ -327,13 +327,13 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     temp_v0_12 = M2C_FIELD(arg0, s32 **, 0x1A0);
     M2C_FIELD(temp_v0_12, s32 (**)(u8 *, s32 *), 0x64)(&arg0[M2C_FIELD(temp_v0_12, s16 *, 0x60)], &spD4);
     func_8030717C((s32) arg0, (s32) &spD4);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 1, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 1, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x12, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0x12, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x13, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0x13, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x14, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0x14, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
     if (sp10C > 10.0f) {
         D_8032A9B0 = NULL;
@@ -349,13 +349,13 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     }
     temp_v0_14 = M2C_FIELD(arg0, s32 **, 0x1A0);
     M2C_FIELD(temp_v0_14, s32 (**)(u8 *, s32 *), 0x64)(&arg0[M2C_FIELD(temp_v0_14, s16 *, 0x60)], &spD4);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 1, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 1, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x1E, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0x1E, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x1F, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0x1F, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x20, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0x20, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
     if (sp10C > 10.0f) {
         D_8032A9B4 = NULL;
@@ -371,13 +371,13 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     }
     temp_v0_16 = M2C_FIELD(arg0, s32 **, 0x1A0);
     M2C_FIELD(temp_v0_16, s32 (**)(u8 *, s32 *), 0x64)(&arg0[M2C_FIELD(temp_v0_16, s16 *, 0x60)], &spD4);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 1, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 1, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x18, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0x18, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x19, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0x19, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x1A, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0x1A, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
     if (sp10C > 10.0f) {
         D_8032A9B8 = NULL;
@@ -393,13 +393,13 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     }
     temp_v0_18 = M2C_FIELD(arg0, s32 **, 0x1A0);
     M2C_FIELD(temp_v0_18, s32 (**)(u8 *, s32 *), 0x64)(&arg0[M2C_FIELD(temp_v0_18, s16 *, 0x60)], &spD4);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 1, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 1, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x24, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0x24, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x25, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0x25, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x26, &sp114);
+    uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0x26, &sp114);
     math_mtx4Mult(&spD4, &spD4, &sp114);
     if (sp10C > 10.0f) {
         D_8032A9BC = NULL;

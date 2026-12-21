@@ -20,7 +20,7 @@
         } \
     }
 
-u8 func_8028C238(u8 *);
+u8 getSlotState(u8 *);
 void func_8028C240(void *, f32 *, f32 *, f32 *);
 u8 func_8028C3D0(void *);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
@@ -247,7 +247,7 @@ block_5:
         if ((s32) FLD(arg0, u8, 0x704C) > 0) {
             do {
                 a0 = FLD(var_s3_3, void *, 0x6FC0);
-                if ((a0 != NULL) && (func_8028C238((u8 *) a0) != 0)) {
+                if ((a0 != NULL) && (getSlotState((u8 *) a0) != 0)) {
                     func_8028C240(FLD(var_s3_3, void *, 0x6FC0), &spA4, &spA0, &sp9C);
                     math_mtx4Identity(spE0);
                     spE0[12] = spA4;

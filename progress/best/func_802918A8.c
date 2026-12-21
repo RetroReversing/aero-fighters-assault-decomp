@@ -24,8 +24,8 @@ f32 func_802AED5C(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_80200B20(s32, M2C_UNK, f32);           /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
-M2C_UNK func_8021B6D4(s32, M2C_UNK, M2C_UNK *);     /* extern */
-f32 func_8023499C();                                /* extern */
+M2C_UNK uvDobjGetPosm(s32, M2C_UNK, M2C_UNK *);     /* extern */
+f32 randomUnitFloat();                                /* extern */
 M2C_UNK randomizeVehicleJitter(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80289DF8(void *, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32, f32); /* extern */
 M2C_UNK func_80292B18(void *, M2C_UNK, f32 *);      /* extern */
@@ -89,7 +89,7 @@ void func_802918A8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
         temp_fv1 = M2C_FIELD(arg0, f32 *, 0xACC);
         if (temp_fv1 < M2C_FIELD(arg0, f32 *, 0xE1C)) {
             M2C_FIELD(arg0, f32 *, 0xACC) = (f32) ((f64) temp_fv1 + 0.75);
-            func_8021B6D4(((s32 *)(arg0 + 0x2A4))[(s32) (func_8023499C() * 4.0f)], 0, sp7C);
+            uvDobjGetPosm(((s32 *)(arg0 + 0x2A4))[(s32) (randomUnitFloat() * 4.0f)], 0, sp7C);
             scaleMatrix(sp7C, 40.0f, 40.0f, 40.0f);
             func_802AA8A4(D_8032B734, sp7C);
         }

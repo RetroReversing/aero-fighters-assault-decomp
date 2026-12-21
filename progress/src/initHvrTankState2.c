@@ -22,7 +22,7 @@ M2C_UNK mtxTranslateBy(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
 M2C_UNK updateMountTargetFlag(void *, void *, void *);      /* extern */
 M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_802DCEEC(void *);                      /* extern */
+M2C_UNK initHvrTankSlots(void *);                      /* extern */
 M2C_UNK func_802FD400(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD40C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD418(void *, M2C_UNK);             /* extern */
@@ -84,5 +84,5 @@ extern u8 D_8032AA88;
     mtxTranslateBy(mtxRight, 0x410CED91, 0x4012C083, 0xBD851EB8);
     func_80316920(M2C_FIELD(tank, s32 *, 0x770), scratch);
     func_80316920(M2C_FIELD(tank, s32 *, 0x774), mtxRight);
-    func_802DCEEC(tank);
+    initHvrTankSlots(tank);
 }

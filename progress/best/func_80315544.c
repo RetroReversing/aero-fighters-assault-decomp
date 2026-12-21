@@ -1,6 +1,6 @@
 s32 uvDobjSetModel();
 s32 getEntityPartMatrix();
-s32 func_8021B6D4();
+s32 uvDobjGetPosm();
 s32 uvDobjSetFlags();
 s32 func_802AA424();
 s32 func_802D6DC4();
@@ -32,7 +32,7 @@ void func_80315544(u8 *arg0) {
             (*(u8 *)((s8 *)arg0 + 0xDB9)) = ((u8) temp_t0_1);
             (*(f32 *)((s8 *)arg0 + 0xDBC)) = 0.0f;
             (*(f32 *)((s8 *)arg0 + 0xDC0)) = ((f32) (u32) D_8032B5B4[((u8) temp_t0_1)]); (*(f32 *)((s8 *)arg0 + 0xDC4)) = D_8034730C; (*(f32 *)((s8 *)arg0 + 0xDC8)) = 0.0f;
-            func_8021B6D4((*(s32 *)((s8 *)arg0 + 4)), 0, sp2C);
+            uvDobjGetPosm((*(s32 *)((s8 *)arg0 + 4)), 0, sp2C);
             uvDobjSetModel((*(s32 *)((s8 *)arg0 + 4)), 0x12F);
             uvDobjSetFlags((*(s32 *)((s8 *)arg0 + 4)), 3);
             getEntityPartMatrix((*(s32 *)((s8 *)arg0 + 4)), 0, sp2C);

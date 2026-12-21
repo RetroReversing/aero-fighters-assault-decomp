@@ -45,7 +45,7 @@ extern s32 D_80326BAC;
 extern f32 D_80341F98;
 extern f32 D_80341F9C;
 extern f32 D_80341FA0;
-extern u8 D_80348B9F;
+extern u8 sTuningIndex;
 
 void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
   f32 lit_0p5_2;
@@ -84,7 +84,7 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         (*(s32 *)((s8 *)(&sp3C[0]) + 0x10)) = (s32) (*(s32 *)((s8 *)D_80326BAC + 0x10));
         (*(s32 *)((s8 *)(&sp3C[0]) + 0x14)) = (s32) (*(s32 *)((s8 *)D_80326BAC + 0x14));
         (*(s32 *)((s8 *)(&sp3C[0]) + 0x18)) = (s32) (*(s32 *)((s8 *)D_80326BAC + 0x18));
-        func_803036F8((*(s32 **)((s8 *)arg0 + 0x14)) + 0x6B8, 0xE, (&sp3C[0])[D_80348B9F]);
+        func_803036F8((*(s32 **)((s8 *)arg0 + 0x14)) + 0x6B8, 0xE, (&sp3C[0])[sTuningIndex]);
         temp_a0 = arg0 + 0x94D4;
         sp28 = temp_a0;
         math_mtx4Identity(temp_a0);

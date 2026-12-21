@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_80214E7C(f32, f32, s32, float, s32 *, s32 *, s32 *); /* extern */
 s32 uvDobjSetModel();
 s32 getEntityPartMatrix();
-s32 func_8021B6D4();
+s32 uvDobjGetPosm();
 s32 uvDobjSetFlags();
 s32 uvDobjFreeId();
 s32 mtxTranslateBy();
@@ -43,7 +43,7 @@ int func_80312BA8(u8 *arg0, s32 arg1, u8 arg2) {
         var_s0 = arg0;
 loop_2:
         if (M2C_FIELD((M2C_FIELD(var_s0, s32 **, 0x550)), s32 *, 0x20) == 0) {
-            func_8021B6D4(M2C_FIELD((M2C_FIELD(var_s0, s32 **, 0x550)), s32 *, 0x1C), 0, spC0);
+            uvDobjGetPosm(M2C_FIELD((M2C_FIELD(var_s0, s32 **, 0x550)), s32 *, 0x1C), 0, spC0);
             if (func_80214E7C(arg1, arg1, arg1, 40.0f, spB8, &spB4, &spB0) & 0xFF) {
                 uvDobjFreeId(M2C_FIELD(M2C_FIELD(var_s0, s32 **, 0x550), s32 *, 0x1C));
                 M2C_FIELD(M2C_FIELD(var_s0, s32 **, 0x550), s32 *, 0x1C) = 0xFFFF;

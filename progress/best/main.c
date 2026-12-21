@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022B088();                            /* extern */
+M2C_UNK zeroHeapFromResetMark();                            /* extern */
 M2C_UNK func_8023E3A0();                            /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, s32, M2C_UNK *, s32); /* extern */
 M2C_UNK osPiRawReadIo(s32, u8 *);                   /* extern */
@@ -63,7 +63,7 @@ void main(s32 arg0) {
         if (var_s1 == 0x64) {
             gBootAltModeFlag = 1;
         } else if (var_s1 == 0x7A) {
-            func_8022B088();
+            zeroHeapFromResetMark();
         }
     }
     osCreateThread(&gBootThreadBlock, 1, &func_8023169C, arg0, &gBootThreadStack, 0xC);

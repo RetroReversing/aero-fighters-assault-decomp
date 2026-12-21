@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void *getAuxSlot(s32, s32);                  /* extern */
 s32 setSubObjectLink(void *);                      /* extern */
-s32 func_80300660(void *);                      /* extern */
+s32 spawnDamageParts(void *);                      /* extern */
 s32 func_803007C8(void *);                      /* extern */
 s32 initAircraftState(void *arg0);                            /* extern */
 s32 spawnStandardVehicleParts(void *);                      /* extern */
@@ -34,7 +34,7 @@ s32 func_803014CC(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     initAircraftState(arg0);
     if ((*(u8 *)((s8 *)arg0 + 0x28)) == 0) {
         func_803007C8(arg0);
-        func_80300660(arg0);
+        spawnDamageParts(arg0);
         spawnStandardVehicleParts(arg0);
     }
     temp_v0 = (*(s32 **)((s8 *)arg3 + 0x1A0));

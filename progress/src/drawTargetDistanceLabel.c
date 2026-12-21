@@ -1,0 +1,55 @@
+s32 setTextFontIndex();
+s32 update_rgba();
+s32 drawTextAt();
+s32 func_8023072C();
+f32 getActorDistSq();
+s32 textCenteredX();
+s32 func_802CEE34();
+extern char sDistanceTextFormat[];
+extern char D_8032680C[];
+extern u8 sGameMode[];
+/* Draws the target's distance label at the bottom of the screen when the actor's flag 0x8000 is set, except in game mode 0xC. */ void drawTargetDistanceLabel(void *actor, f32 distOffset)
+{
+  s32 gameMode;
+  char text[0x8];
+  s32 hideLabel;
+  u8 *__base_D_8032AA80;
+  __base_D_8032AA80 = sGameMode;
+  if ((*((s32 *) (((char *) actor) + 0x78))) & 0x8000)
+  {
+    if ((*sGameMode) == 0xC)
+    {
+      hideLabel = 1;
+    }
+    else
+    {
+      hideLabel = 0;
+    }
+    if (hideLabel == 0)
+    {
+      gameMode = (s32) (*sGameMode);
+      if (gameMode != 0xE)
+      {
+        func_802CEE34(0x89, 0xD1, 0xB7, 0xDD, 0, 0, 0, 0x96);
+      }
+      setTextFontIndex(7);
+      if ((*((s32 *) (((char *) actor) + 0x78))) & 4)
+      {
+        func_8023072C(text, sDistanceTextFormat, (s32) (getActorDistSq(*((s32 *) (((char *) actor) + 0))) - distOffset));
+      }
+      else
+      {
+        func_8023072C(text, D_8032680C);
+      }
+      if (gameMode == 0xE)
+      {
+        update_rgba(0, 0, 0, 0x96);
+        drawTextAt(textCenteredX(text, 0, 0x140) + 1, 0xD3, text);
+      }
+      update_rgba(0, 0xFF, 0, 0x96);
+      drawTextAt(textCenteredX(text, 0, 0x140), 0xD3, text);
+    }
+  }
+}
+
+

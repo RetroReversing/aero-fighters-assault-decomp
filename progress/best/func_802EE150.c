@@ -9,7 +9,7 @@ void func_8023072C();
 void func_802344F4(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void drawMissionResultPanel(void *);
 void drawBannerQuad();
-void func_802F3634(void *, s32, s32, s32, s32, s32, s32);
+void drawCountLabel(void *, s32, s32, s32, s32, s32, s32);
 void drawTargetCounter(void *, s32, s32, s32, s32, s32, s32);
 void updateFighterSelectRows(void *, s32);
 extern s32 D_80328560;
@@ -102,11 +102,11 @@ void func_802EE150(void *arg0)
       case 0:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x1F4;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = 0.0f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0, 0xC350, 0x249F0);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m8, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, 0, 0);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, 0, 0);
@@ -117,11 +117,11 @@ void func_802EE150(void *arg0)
       case 1:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x3E8;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0, 0xC350, 0x249F0);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m8, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, 0, 0);
@@ -132,11 +132,11 @@ void func_802EE150(void *arg0)
       case 2:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x2710;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0, 0xC350, 0x249F0);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m8, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -147,11 +147,11 @@ void func_802EE150(void *arg0)
       case 3:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0xC350;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0xC350, 0x249F0);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -162,11 +162,11 @@ void func_802EE150(void *arg0)
       case 4:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x64;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = 0.0f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0xF423F, 0xC350, 0x249F0);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x64, 0x3D090);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0xF423F, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x64, 0x3D090);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -177,11 +177,11 @@ void func_802EE150(void *arg0)
       case 5:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x64;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = 0.0f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0xF423F, 0xC350, 0x249F0);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0xF423F, 0x64, 0x3D090);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0xF423F, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0xF423F, 0x64, 0x3D090);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -192,11 +192,11 @@ void func_802EE150(void *arg0)
       default:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x64;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = 0.0f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0xF423F, 0xC350, 0x249F0);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0xF423F, 0x64, 0x3D090);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0xF423F, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0xF423F, 0x64, 0x3D090);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -216,10 +216,10 @@ void func_802EE150(void *arg0)
       case 0:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x1F4;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = 0.0f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m8, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, 0, 0);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, 0, 0);
@@ -229,10 +229,10 @@ void func_802EE150(void *arg0)
       case 1:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x3E8;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m8, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, 0, 0);
@@ -242,10 +242,10 @@ void func_802EE150(void *arg0)
       case 2:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x2710;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0, 0x64, 0x3D090);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m8, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -257,10 +257,10 @@ void func_802EE150(void *arg0)
       case 4:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0xC350;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m74, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x64, 0x3D090);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m74, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x64, 0x3D090);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -270,10 +270,10 @@ void func_802EE150(void *arg0)
       case 5:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x64;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = 0.0f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0xF423F, 0x64, 0x3D090);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0xF423F, 0x64, 0x3D090);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -283,10 +283,10 @@ void func_802EE150(void *arg0)
       default:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x64;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = 0.0f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0xF423F, 0x64, 0x3D090);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m74, 0xF423F, 0x64, 0x3D090);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -304,10 +304,10 @@ void func_802EE150(void *arg0)
       case 0:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x1F4;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = 0.0f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0, 0xC350, 0x249F0);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m8, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, 0, 0);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, 0, 0);
@@ -317,10 +317,10 @@ void func_802EE150(void *arg0)
       case 1:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x3E8;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0, 0xC350, 0x249F0);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m8, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, 0, 0);
@@ -330,10 +330,10 @@ void func_802EE150(void *arg0)
       case 2:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x2710;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0, 0xC350, 0x249F0);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m8, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -343,10 +343,10 @@ void func_802EE150(void *arg0)
       case 3:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0xC350;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0xC350, 0x249F0);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -356,10 +356,10 @@ void func_802EE150(void *arg0)
       case 4:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x64;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = 0.0f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0xF423F, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0xF423F, 0xC350, 0x249F0);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -369,10 +369,10 @@ void func_802EE150(void *arg0)
       case 5:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x64;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = 0.0f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0xF423F, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0xF423F, 0xC350, 0x249F0);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -382,10 +382,10 @@ void func_802EE150(void *arg0)
       default:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x64;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = 0.0f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0xF423F, 0xC350, 0x249F0);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0x1869F, 0x1F4, 0xC350);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0x1869F, 0x3E8, 0x2710);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0x1869F, 0x2710, 0x4E20);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m70, 0xF423F, 0xC350, 0x249F0);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m64, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m64, ((Rec_func_802EE150_arg0 *) arg0)->m64 + ((Rec_func_802EE150_arg0 *) arg0)->m100);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m68, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m68, ((Rec_func_802EE150_arg0 *) arg0)->m68 + ((Rec_func_802EE150_arg0 *) arg0)->m104);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m6C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m6C, ((Rec_func_802EE150_arg0 *) arg0)->m6C + ((Rec_func_802EE150_arg0 *) arg0)->m108);
@@ -403,11 +403,11 @@ void func_802EE150(void *arg0)
       case 0:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x7D0;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, 0, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, 0, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, 0, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, 0, 0x7D0, 0x30D40);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m8, ((Rec_func_802EE150_arg0 *) arg0)->m134);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xC8, 0x9F, 0, 0);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xC8, 0x87, 0, 0);
@@ -418,11 +418,11 @@ void func_802EE150(void *arg0)
       case 1:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x7D0;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, 0, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, 0, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, 0, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, 0, 0x7D0, 0x30D40);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m134, ((Rec_func_802EE150_arg0 *) arg0)->m134);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m8, ((Rec_func_802EE150_arg0 *) arg0)->m138);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xC8, 0x87, 0, 0);
@@ -433,11 +433,11 @@ void func_802EE150(void *arg0)
       case 2:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x7D0;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, 0, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, 0, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, 0, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, 0, 0x7D0, 0x30D40);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m134, ((Rec_func_802EE150_arg0 *) arg0)->m134);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m138, ((Rec_func_802EE150_arg0 *) arg0)->m138);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m8, ((Rec_func_802EE150_arg0 *) arg0)->m13C);
@@ -448,11 +448,11 @@ void func_802EE150(void *arg0)
       case 3:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x7D0;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, 0, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, 0, 0x7D0, 0x30D40);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m134, ((Rec_func_802EE150_arg0 *) arg0)->m134);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m138, ((Rec_func_802EE150_arg0 *) arg0)->m138);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m13C, ((Rec_func_802EE150_arg0 *) arg0)->m13C);
@@ -463,11 +463,11 @@ void func_802EE150(void *arg0)
       case 4:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x7D0;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, ((Rec_func_802EE150_arg0 *) arg0)->m8, 0x7D0, 0x30D40);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m134, ((Rec_func_802EE150_arg0 *) arg0)->m134);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m138, ((Rec_func_802EE150_arg0 *) arg0)->m138);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m13C, ((Rec_func_802EE150_arg0 *) arg0)->m13C);
@@ -478,11 +478,11 @@ void func_802EE150(void *arg0)
       case 5:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x7D0;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, 0xF423F, 0x7D0, 0x30D40);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m134, ((Rec_func_802EE150_arg0 *) arg0)->m134);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m138, ((Rec_func_802EE150_arg0 *) arg0)->m138);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m13C, ((Rec_func_802EE150_arg0 *) arg0)->m13C);
@@ -493,11 +493,11 @@ void func_802EE150(void *arg0)
       default:
         ((Rec_func_802EE150_arg0 *) arg0)->m158 = 0x7D0;
         ((Rec_func_802EE150_arg0 *) arg0)->mD0 = (f32) 0.45f;
-        func_802F3634(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, 0xF423F, 0x7D0, 0x30D40);
-        func_802F3634(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0xA8, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x90, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x78, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x60, ((Rec_func_802EE150_arg0 *) arg0)->m140, 0xF423F, 0x7D0, 0x30D40);
+        drawCountLabel(arg0, 0x98, 0x48, ((Rec_func_802EE150_arg0 *) arg0)->m144, 0xF423F, 0x7D0, 0x30D40);
         drawTargetCounter(arg0, 1, ((Rec_func_802EE150_arg0 *) arg0)->m134, 0xC8, 0xB7, ((Rec_func_802EE150_arg0 *) arg0)->m134, ((Rec_func_802EE150_arg0 *) arg0)->m134);
         drawTargetCounter(arg0, 2, ((Rec_func_802EE150_arg0 *) arg0)->m138, 0xC8, 0x9F, ((Rec_func_802EE150_arg0 *) arg0)->m138, ((Rec_func_802EE150_arg0 *) arg0)->m138);
         drawTargetCounter(arg0, 3, ((Rec_func_802EE150_arg0 *) arg0)->m13C, 0xC8, 0x87, ((Rec_func_802EE150_arg0 *) arg0)->m13C, ((Rec_func_802EE150_arg0 *) arg0)->m13C);

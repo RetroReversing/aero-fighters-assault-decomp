@@ -3,7 +3,7 @@ typedef struct
   s32 w[7];
 } Blk7;
 extern Blk7 D_80324498;
-extern u8 D_80348B9F;
+extern u8 sTuningIndex;
 s32 func_80224CA8(s32);
 s32 func_8030A92C(void);
 s32 func_80205AA0(s32, s32);
@@ -47,7 +47,7 @@ s32 func_80309B08(s32, s32, s32);
   func_8030888C(stage, 0, 0, 0, 0xFF, 0, -7.0f, 0);
   *((f32 *) (((0, *((u8 **) (stage + 0x14)))) + 0x7160)) = 8.0f;
   table = D_80324498;
-  tableValue = *((f32 *) (((u8 *) (&table)) + (D_80348B9F * 4)));
+  tableValue = *((f32 *) (((u8 *) (&table)) + (sTuningIndex * 4)));
   func_803036F8(*((u8 **) (stage + 0x14)) + 0x6B8, 0xA, tableValue);
   func_802DA744(stage + 0x4004, 0xA, 1504.86f, 2350.03f, 65.0f);
   func_80309B08(0, 0, 0);

@@ -2,7 +2,7 @@ void copy_matrix(void *, void *);
 void func_80205AA0(s32, s32);
 void func_80205E0C(s32, s32);
 void func_80290E78(void *);
-void func_80291064(void *);
+void startLaunchSounds(void *);
 void * func_802AADE0(s32);
 void math_mtx4Identity(float *);
 s32 getEntityPartMatrix(s32, s32, f32 *);
@@ -111,7 +111,7 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
             *(s16 *)(arg0 + 0x19E) = 1;
             break;
         case 0x12:
-            func_80291064(arg0);
+            startLaunchSounds(arg0);
             *(s16 *)(arg0 + 0x1A) = 5;
             *(f32 *)(arg0 + 0xC) = 0.0f;
             func_802AADE0(sp6C);
