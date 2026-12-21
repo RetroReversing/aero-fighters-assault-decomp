@@ -7866,14 +7866,6 @@
   "score_after": 1160
  },
  {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; session context nearly used. The m2c draft has unaligned 32-bit reads (M2C_UNALIGNED32) of table entries at D_80283970 (stride 8) and spE/sp10-sp12 stack byte fields; needs a struct/array declaration for the table and a hand-written copy of the 4-byte-packed fields. Next step: read the assembly first (lwl/lwr pairs), declare the table as u8[] and copy bytes explicitly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796613515.41997,
-  "score_before": 5751,
-  "score_after": 5751
- },
- {
   "function": "initControllers",
   "text": "Best score 10 (revision a7b3af293b240ff1b4a9). Frame and call arguments now match. Working shape: locals declared in order `s32 sp68[2]; s32 sp50[6]; s32 sp30[8]; s32 sp2C;` and `osSetTimer` prototype `s32 osSetTimer(s32 *, u64, u64, s32 *, s32 *)` called as `osSetTimer(sp30, 0x1388, 0, sp50, sp68)`. The a1 register is untouched because the u64 pair lands in a2:a3. Only remaining diff: target does `lui $v1,%hi(D_80280D04)` then `lbu $v0,%lo(..)($v1)` for the final return; mine reuses v0 for both. Tried and not better: `return *(u8*)&D_80280D04;`, a `u8 *p` temp, `return D_80280D04 + 0;`, and try_local_repairs families (score 10 kept, others 15-19). Next step: try making the final read go through a separately computed address (e.g. a shared pointer variable declared before the osContInit call, or a volatile-free second reference to D_80280D04 that the compiler CSEs) to force the lui into a different register.",
   "by": "api-claude-haiku-5-5-20",
@@ -19258,15 +19250,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f484d29e83390941495d73f3ee89267e5d82f2a6b3ae522ddc52e34ff52b6fe7"
  },
  {
-  "function": "contParsePifStatus",
-  "text": "Best 2096 (rev 9840b1f055f8bc84e33f). Decoded: table D_80283970 is 8-byte Ent8 struct of u8 b0..b7, copied to local spC (sp+0xC) via lwl/lwr pairs (align-1 source struct), then uses spC.b2 (&0xC0 >>4), b4/b5 as halfword (b5<<8|b4) stored at arg1+0, b6 stored at arg1+2, t2 stored at arg1+3; loop count D_80285EB1; accumulates bit (1<<a2) into v0, stores v0 to *arg0 at end. Struct-based C reproduces this shape. Remaining diffs: target frame 0x18 with no a0 spill, my C gets frame 0x20 with `sw $a0,0x20($sp)` and an extra `move $v0,$a1` (arg1 copy), and register assignment (target uses a3 for D_80285EB1, v1 for table ptr, a2 for index, t0 for spC address). Tried: removing var_a1 copy (2296, worse), local-scope variants (no change), try_local_repairs families (only 5 worse, no gain). Next step: try declaring the local as a u8 array/ s32 pair and copying via two s32 halves, or make arg0 unused until end via a local 'u8 v0' typed s32 to eliminate the a0 spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796688985.4964669,
-  "score_before": 5751,
-  "score_after": 2096,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
- },
- {
   "function": "findFreeEmitter",
   "text": "Best 189 (rev 29583c12f0614307877c, unchanged). Local repairs tried (6 trials): s8 i (396/689), s32 pad reorder (189 equal), explicit loop backedge goto form (589), s32 store width (589), temp hoist (396), dropping third arg to func_80231C58 (689). None improved. Remaining mismatch: target frame 0x28 with ra at 0x14, mine 0x30, so the local/spill layout is wrong (the extra 8 bytes come from the pad local and the call-arity/arg homes). Next step: try removing `s32 pad;` and keeping `u8 i` only, then check whether the a0 spill slot moves to 0x28; or compile with the tail call func_80231C58 arguments in the other order.",
   "by": "api-claude-haiku-5-5-20",
@@ -22828,15 +22811,6 @@
   "score_after": 85
  },
  {
-  "function": "contParsePifStatus",
-  "text": "Not matched. Target hoists &D_80285EB1 into $a3 (lui/addiu at top) and reloads the bound via lbu 0($a3) at loop bottom; our C puts the address in $t0, which collides with the spC copy dest (target: sp+0xC via $t0). Local repair variant 6 (inline temp_t2 into var_a1[3]: `var_a1[3] = (spC.b2 & 0xC0) >> 4; if (!(var_a1[3] & 0xFF))`) improves 2096 -> 1336 (rev a8dbf751e08c7d6fd357). Variant 5 (arg1 instead of var_a1) gives 2066. Next step: on a8dbf751e08c7d6fd357, try the struct copy as explicit lwl/lwr-friendly form or a separate loop-bound local so the global address stays in a3; also the target's struct copy is 8 bytes via two 4-byte lwl/lwr pairs into sp+0xC/sp+0x10, check spC layout vs frame 0x18.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697667.071908,
-  "score_before": 2096,
-  "score_after": 1336,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
- },
- {
   "function": "findFreeEmitter",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of this session (low remaining effort budget). Carry-over: best 189 at rev 29583c12f0614307877c. Remaining mismatch is stack frame 0x30 vs target 0x28 (ra at 0x14); the spill layout is wrong. Next step: try removing the pad local and using a single u8 loop index with the func_80231C58 tail, then compare frame size in last_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -23734,14 +23708,6 @@
   "score_before": 85,
   "score_after": 85,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
- },
- {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for session capacity). Best recorded 2096 -> 1336 at rev a8dbf751e08c7d6fd357 per previous handoff. Target hoists &D_80285EB1 into $a3 at the top and reloads the bound with lbu 0($a3) at the loop bottom; our C puts the address in $t0, colliding with the spC copy destination. Next step: from rev a8dbf751e08c7d6fd357, declare the loop bound address as a local pointer (u8 *bound = &D_80285EB1) before the loop so IDO allocates it to $a3, then recheck the spC copy registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766345.719291,
-  "score_before": 1336,
-  "score_after": 1336
  },
  {
   "function": "findFreeEmitter",
@@ -25045,14 +25011,6 @@
   "created_at": 1796770319.949424,
   "score_before": 67,
   "score_after": 67
- },
- {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this claim; released to end the session cleanly. Best saved is 1336 at revision a8dbf751e08c7d6fd357. Target hoists &D_80285EB1 into $a3 at the top and reloads the bound with lbu 0($a3) at the loop bottom; the C puts the address in $t0, which collides with the spC copy destination. Next step: from a8dbf751e08c7d6fd357, try hoisting the bound address into a local pointer (u8 *bound = &D_80285EB1) so IDO keeps it in a separate register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770324.719993,
-  "score_before": 1336,
-  "score_after": 1336
  },
  {
   "function": "__osPfsRequestData",
@@ -27787,14 +27745,6 @@
   "score_before": 1160,
   "score_after": 1160,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f484d29e83390941495d73f3ee89267e5d82f2a6b3ae522ddc52e34ff52b6fe7"
- },
- {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used). No compile run on this claim. Saved best 1336 at rev a8dbf751e08c7d6fd357 stands. Next step: from that revision, hoist &D_80285EB1 into a dedicated register ($a3 in target) and reload the bound with lbu at the loop bottom, avoiding the $t0 collision with the spC copy.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796780519.012683,
-  "score_before": 1336,
-  "score_after": 1336
  },
  {
   "function": "findFreeEmitter",
@@ -36204,15 +36154,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f484d29e83390941495d73f3ee89267e5d82f2a6b3ae522ddc52e34ff52b6fe7"
  },
  {
-  "function": "contParsePifStatus",
-  "text": "Checked saved best a8dbf751e08c7d6fd357 (score 1336, same as recompile). Target: arg1 stays in $a1 (no copy), spC at sp+0xC (ours 0x10), &D_80285EB1 hoisted into $a3 at the top and bound reloaded with lbu 0($a3) at loop bottom; var_a2 in $a2 via move; loop pointer $v1 with lwl/lwr on $at. Ours loads the bound via $t0 and keeps var_a1 in $v0 (extra move), so the register set differs throughout. No new variant improved on 1336 in this session. Next step (unchanged from earlier handoff): from a8dbf751e08c7d6fd357, make arg1 the loop pointer directly (no var_a1 copy) so the stack slot moves to 0xC, then check the $a3 hoist.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805568.695235,
-  "score_before": 1336,
-  "score_after": 1336,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
- },
- {
   "function": "findFreeEmitter",
   "text": "Saved best remains 189 (rev 29583c12f0614307877c). This session's clean form (u8 i; u16 cnt = D_80280BFA; if (cnt>0) do-while; func_80231C58 tail) scored 301 at fd919b7c09b7d6458c7b: frame 0x30 vs target 0x28 (ra at 0x14), target loads D_80280BFA via v0 directly and does multu with a1=0xB4 (ours uses a3 for 0xB4). Variants: adding s32 pad (301, same), dropping cnt local (585), pad+direct D_80280BFA bound (396). Next step: from the saved 189 revision, drop the pad local and keep the single u8 loop index so the frame becomes 0x28.",
   "by": "api-claude-haiku-5-5-20",
@@ -36496,15 +36437,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26175ce97eba400aa755a81ace2f76de78d0c25ddd01e9a0e95a5ff0effd0e2c"
- },
- {
-  "function": "contParsePifStatus",
-  "text": "Saved best 1336 (rev a8dbf751e08c7d6fd357) is a 70% structural mismatch (44 rows: register, operand, inserted/deleted). Tried (void)&D_80285EB1 at top (rev f0ec1cd56731bcdb03bb): no change; IDO still uses $t0 for the hoisted address, target uses $a3 with addiu $t0,$sp,0xc for spC. Next step: rewrite the loop so the byte compare and the spC copy are separate statements, and try declaring spC before the arg1 copy to move sp offset 0x10 to 0xC.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806505.151168,
-  "score_before": 1336,
-  "score_after": 1336,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
  },
  {
   "function": "readSaveFile",
@@ -44345,15 +44277,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f484d29e83390941495d73f3ee89267e5d82f2a6b3ae522ddc52e34ff52b6fe7"
  },
  {
-  "function": "contParsePifStatus",
-  "text": "Not matched. Saved best stays 1336 (rev a8dbf751e08c7d6fd357). This session: hoisting &D_80285EB1 into a pointer var_a3 with the bound read through it (rev e3a77a57a8175fa48b43) gives 1483. The target does hoist it (lui/addiu into $a3, lbu 0($a3) for the first check and again at the loop bottom), but IDO picks $t1/$v0 for it and we lose the t0=sp+0xC register. Frame: target 0x18 with spC at sp+0xC (b2 read at 0xE, b4 at 0x10, b5 0x11, b6 0x12); ours 0x20 with spC at 0x18. Adding a pad s32 gives no change. A u8 var_a2 variant scored 1972 (worse). Next step: the 8-byte struct copy is lwl/lwr at (v1) into $at with sw to a t0 base; check whether copying spC via a u8[8] array or via two u32 halves removes the extra 8 stack bytes and frees the t0 register, before touching the bound pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828453.377502,
-  "score_before": 1336,
-  "score_after": 1336,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
- },
- {
   "function": "findFreeEmitter",
   "text": "Not matched. Saved best stays 189 (rev 29583c12f0614307877c, frame 0x30 vs 0x28). This session: clean form with no pad and no off local (rev be6d0dff7af9ff3fdb67) scores 291: it matches the loop body and the multu/lbu/sb sequence closely, but the frame is 0x30 vs 0x28 with spills at 0x1c (off) and 0x2f (i) where the target has 0x18 and 0x27. A hoisted off = i*0xB4 local (rev 7e3d1b06c33b9dff0c17) scores 351 and changes the loop to multu a1,a3 with a3=0xB4. Adding s32 pad (349), i as s32 (worse), u16 off (worse) did not move the frame. Next step: find the 8-byte extra in our frame (an extra slot in 0x20..0x2F), e.g. by removing the func_80231C58 tail to see whether its &D_80280BFA argument causes the extra slot, then reapply the no-off loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -47219,14 +47142,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
  },
  {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached after six functions). No new compile on this claim. Inherited saved best 1336 (rev a8dbf751e08c7d6fd357) stays; the 1483 hoisted-pointer variant is worse. Next step: per the previous handoff, split the byte compare and the spC copy into separate statements and declare spC before the pointer locals so the spC address lands in $t0 and the hoisted &D_80285EB1 in $a3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835248.559606,
-  "score_before": 1336,
-  "score_after": 1336
- },
- {
   "function": "updateControllerChannels",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still best 30 at e155e2388b23d064a22f. Only diff: constant registers swapped (ours s3=6,s2=1; target s3=1,s2=6). Tried this session, all no gain or worse: try_local_repairs families (m2c_field_record_view, signedness, declaration_order, shared_return, unused_frame_padding, call_one_shot_scope) all 30; swapping var_s0/var_s1 init order (90); reversing increment order (90); if(var_s0!=6)continue form (85); while(1) (30); do-while rewrite with else (30); 0x6 literal (30); extra leading var_s0==7 check (891). Next step: try an explicit `(s32)` cast on the loop counter or a separate `u8` local for the field0 value so the field0==1 compare is materialised before the bound constant; or reorder the if(field18) and if(field0) tests with the 6-compare placed inside the field0 branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -49431,14 +49346,6 @@
   "created_at": 1796839650.900256,
   "score_before": 85,
   "score_after": 85
- },
- {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Inherited best 1336 (rev a8dbf751e08c7d6fd357); the hoisted-pointer variant (rev e3a77a57a8175fa48b43, 1483) is worse. Next step: per the previous handoff, split the byte compare and the spC copy into separate statements and declare spC before the pointer variables, then try local repairs on register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839654.434495,
-  "score_before": 1336,
-  "score_after": 1336
  },
  {
   "function": "updateControllerChannels",
@@ -54976,14 +54883,6 @@
   "score_after": 100
  },
  {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget). Inherited best 1336 stands at a8dbf751e08c7d6fd357; hoisted-pointer variant 1483 is worse. Next step: split the byte compare and the spC copy into separate statements, declare spC before the pointer variables, then try_local_repairs on the best revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850956.1215749,
-  "score_before": 1336,
-  "score_after": 1336
- },
- {
   "function": "rotateVec2ByQuarterTurns",
   "text": "Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, via try_compiler) the best source is score 10 (99.8%): decls `f32 temp_fv1; f32 temp_fv0;` then `temp_fv0 = *arg1; temp_fv1 = *arg2;` and the body with arg0 normalisation (if arg0<0 arg0+=4; else if arg0>=4 arg0%=4) and the 4-case switch exactly as in the saved C. Remaining 2 diffs are f0/f2 register swap on the two lwc1 loads and the neg.s operand. Swapping the load order gives 55 under ido-5.3, and compile_and_diff under the function's own ido-7.1 profile gives 210, so the function's profile needs the ido-5.3 setup to match. Next step: keep the ido-5.3 source above and try f32 locals declared as the loaded values (e.g. temp_fv0 from arg1 declared after temp_fv1), or check whether the 2 regalloc diffs come from the switch-case order under ido-5.3.",
   "by": "api-claude-haiku-5-5-20",
@@ -55351,14 +55250,6 @@
   "created_at": 1796851859.793809,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Inherited best 1336 at a8dbf751e08c7d6fd357 stands; hoisted-pointer variant 1483 is worse. Next step: split the byte compare and the spC copy into separate statements, declare spC before the pointer variables, then try_local_repairs on the best revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851863.108178,
-  "score_before": 1336,
-  "score_after": 1336
  },
  {
   "function": "func_802C8444",
@@ -67680,14 +67571,6 @@
   "score_after": 1160
  },
  {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget). Saved best 1336 (rev a8dbf751e08c7d6fd357) stays; hoisted-pointer variant 1483 is worse. Next step: split the byte compare and the spC copy into separate statements, declare spC before the pointer variables, then try_local_repairs on the best revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796992663.612119,
-  "score_before": 1336,
-  "score_after": 1336
- },
- {
   "function": "findFreeEmitter",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget). Saved best 189 (rev 29583c12f0614307877c, frame 0x30 vs target 0x28) stays. Clean form rev be6d0dff7af9ff3fdb67 scores 291: loop body close, frame 0x30 with spills at 0x1c (off) and 0x2f (i) vs target 0x18 and 0x27. Next step: remove the pad local from the clean form and try the 0x28 frame via declaration-order repairs on i and the off temp.",
   "by": "api-claude-haiku-5-5-20",
@@ -68261,14 +68144,6 @@
   "created_at": 1796995266.248113,
   "score_before": 1160,
   "score_after": 1160
- },
- {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 1336 (rev a8dbf751e08c7d6fd357) stands; hoisted-pointer variant 1483 is worse. Next step: split the byte compare and the spC copy into separate statements, declare spC before the pointer variables, then try_local_repairs on the best revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796995328.684244,
-  "score_before": 1336,
-  "score_after": 1336
  },
  {
   "function": "func_80231584",
@@ -68964,15 +68839,6 @@
   "created_at": 1796999589.203485,
   "score_before": 675,
   "score_after": 105
- },
- {
-  "function": "contParsePifStatus",
-  "text": "Best now 1320 (rev e5b4fae4af63121c1320: `u8 var_v0;` declared before `Ent8 spC;`, other decls unchanged). Remaining diff: target keeps __osMaxControllers address in $a3 (hoisted, lui/addiu first) and spC stack at sp+0xc (ours sp+0x10, frame 0x18 target). Register allocation and stack offset mismatch. Tried decl reorders (1336/1320/1336), moving var_a1/var_a2/var_v0 init order (1326). Next step: try making spC 8 bytes declared as separate u8 locals or a u16/u32 pair so the stack slot lands at sp+0xc, then try_local_repairs on the best revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796999855.864691,
-  "score_before": 1336,
-  "score_after": 1320,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
  },
  {
   "function": "findThresholdIndex",
@@ -69753,14 +69619,6 @@
   "created_at": 1797005720.0953002,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Tried this session: moving `u8 var_v0;` after `Ent8 spC;` (no change, 1320), and replacing (s32)__osMaxControllers casts with plain __osMaxControllers in the if and do-while (1336, worse). Best stays 1320 at e5b4fae4af63121c1320. Remaining diff: target hoists &__osMaxControllers into $a3 first (lui/addiu before the loop) and reads lbu from $a3 each iteration; ours uses $t0 and spC at sp+0x10 vs target sp+0xc with frame 0x18. Next step: try a local `u8 *maxp = &__osMaxControllers;` declared before var_v1 with the loop bound read via *maxp, plus try_local_repairs(scratch_role_reuse, parameter_carriers) on the best revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797006129.76985,
-  "score_before": 1320,
-  "score_after": 1320
  },
  {
   "function": "findFreeEmitter",
@@ -72758,14 +72616,6 @@
   "created_at": 1797014932.2077172,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 1320 (rev e5b4fae4af63121c1320) stands. Remaining diff: target hoists &__osMaxControllers into $a3 before the loop and keeps spC at sp+0xc (frame 0x18); ours uses sp+0x10. Next step: hoist the __osMaxControllers compare value into a local before the loop, then fix the spC offset by moving the Ent8 declaration relative to u8 var_v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014942.0240672,
-  "score_before": 1320,
-  "score_after": 1320
  },
  {
   "function": "findFreeEmitter",
@@ -84408,14 +84258,6 @@
   "score_after": 1160
  },
  {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session allowance nearly used). Saved best 1320 at rev e5b4fae4af63121c1320 stands. Remaining diff per earlier handoff: target hoists &__osMaxControllers into $a3 before the loop and keeps spC at sp+0xc (frame 0x18); candidate uses sp+0x10. Next step: hoist the __osMaxControllers compare value into a local before the loop, then fix the spC offset by declaration order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075341.594021,
-  "score_before": 1320,
-  "score_after": 1320
- },
- {
   "function": "findFreeEmitter",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session allowance nearly used). Saved best 189 at rev dbdf89533af7d99559ea stands. Remaining blocker: frame 0x30 (or 0x48) vs target 0x28; ra at 0x14, a2 spill at 0x18, i spill at 0x27. Extra `move $a3,$zero` and multu register shift also differ. Next step: find a local layout that keeps the frame at 0x28, e.g. remove the i*0xB4 recomputation in the printf-style call so the a2 spill goes away.",
   "by": "api-claude-haiku-5-5-20",
@@ -89529,14 +89371,6 @@
   "score_after": 1160
  },
  {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile on this claim. Saved best 1320 (rev e5b4fae4af63121c1320) stands; a local-repair run reached 1336. Remaining diff: target hoists &__osMaxControllers into $a3 before the loop and keeps spC at sp+0xc (frame 0x18); ours uses sp+0x10. Next step: from rev e5b4fae4af63121c1320, read __osMaxControllers into a local s32 before the loop and compare it in the do/while, then fix the spC offset by reordering the struct local declaration.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083068.712961,
-  "score_before": 1320,
-  "score_after": 1320
- },
- {
   "function": "findFreeEmitter",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile on this claim. Saved best 189 (rev dbdf89533af7d99559ea) stands. Blocker: our frame is 0x30 (or 0x48 with some pads) against the target's 0x28 (ra at 0x14, a2 spill at 0x18, i spill at 0x27). Body also has an extra `move $a3,$zero` and a multu register shift. Next step: from rev dbdf89533af7d99559ea, drop the pad and declare the u8 i after the first call, then check whether the frame drops to 0x28 before touching the index arithmetic.",
   "by": "api-claude-haiku-5-5-20",
@@ -90081,14 +89915,6 @@
   "created_at": 1797084042.510562,
   "score_before": 1160,
   "score_after": 1160
- },
- {
-  "function": "contParsePifStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Saved best 1320 (rev e5b4fae4af63121c1320); local-repair best 1336. Remaining diff: target hoists &__osMaxControllers into $a3 before the loop and keeps spC at sp+0xc (frame 0x18); ours uses sp+0x10. Next step: from rev e5b4fae4af63121c1320, read __osMaxControllers into a local before the loop and compare against that local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084046.1678,
-  "score_before": 1320,
-  "score_after": 1320
  },
  {
   "function": "findFreeEmitter",
@@ -96481,15 +96307,6 @@
   "score_before": 80,
   "score_after": 80,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:55f63ddc81b282f2731a3dcb8e5a9c3d7c2e3705407684e32f30c77a5b2e82b6"
- },
- {
-  "function": "contParsePifStatus",
-  "text": "Clean rewrite (do/while, spC = *src struct copy, ret/i/maxp locals) scores 1227 under ido-7.1, worse than saved 692. Mismatches are stack and register only: target spC sits at sp+0xC in a 0x18 frame; the clean form puts spC at sp+4 (no pad) with frame 0x18, sp+8 with s32 pad[1] (frame 0x20) and sp+8 with pad[3] (frame 0x28). Register allocation also differs: target uses a3 for the __osMaxControllers pointer, v0 for ret, v1 for src, a2 for i. Next step: find a local set that puts an 8-byte struct at sp+0xC in a 0x18 frame (e.g. a 12-byte prefix of s32 locals declared after spC, or a union of spC with a s32[2]), then fix the register order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797189565.953603,
-  "score_before": 1320,
-  "score_after": 1227,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
  },
  {
   "function": "func_80249708",
@@ -104298,15 +104115,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26175ce97eba400aa755a81ace2f76de78d0c25ddd01e9a0e95a5ff0effd0e2c"
  },
  {
-  "function": "contParsePifStatus",
-  "text": "Tried 2 clean rewrites from the assembly: for-loop and do-while with Ent8 spC = *p, ret |= 1<<i. Both score 1167, worse than saved best 692 (not kept). Both give stack spC at sp+0x10 (target sp+0xC, frame 0x18) and reload the struct into $t8/$t7 instead of $at pairs. Next step: the struct local is 4 bytes too far up; try declaring spC as a u32 pair (or reading the 8 bytes via two u32 temps) so the frame drops to 0x18, then re-check the lwl/lwr copy order before touching the loop.",
-  "by": "claude-haiku-61",
-  "created_at": 1797342028.38827,
-  "score_before": 1227,
-  "score_after": 1167,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
- },
- {
   "function": "findFreeEmitter",
   "text": "Tried two rewrites. (a) for-loop with u8 i and no pad: 291 (frame 0x30 vs target 0x28; a stack slot at 0x2f vs 0x27). (b) while-loop with s32 i: 1610, worse (loop counter kept in $a3 instead of $v1, pointer math reordered). Saved best 189 is still the starting point and was not beaten. Next step: start from the saved best (get_candidate base=saved_best) and only shrink the frame by 8 (the target's u8 return temp sits at sp+0x27, so drop one 8-byte local); keep i as u8 since the u8 version got closer.",
   "by": "claude-haiku-61",
@@ -106885,15 +106693,6 @@
   "score_before": 1160,
   "score_after": 1160,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f484d29e83390941495d73f3ee89267e5d82f2a6b3ae522ddc52e34ff52b6fe7"
- },
- {
-  "function": "contParsePifStatus",
-  "text": "Best kept: saved 692 (not reverified here). This session's compile of a byte-array/`Ent8 e` copy rewrite scored 7752 (wrong: the loop body was rewritten and IDO unrolled it with an andi/beql pair, and the frame was 0x28). Target facts: frame 0x18; the 8-byte struct copy from gContPifBuffer is lwl/lwr pairs at offsets 0,3 and -4,-1 from v1; spC spilled bytes read from 0xE..0x12(sp); the output pointer arg1 steps +4; `*arg0 = var_v0` at the end; loop exit compares var_a2 < maxp. Next step: keep the earlier loop shape (do/while with spC=*var_v1 and the (1<<i) bit accumulate) and fix only the spC slot: declare it as a 2-word union so the lwl/lwr copy lands at sp+0xC.",
-  "by": "claude-haiku-61",
-  "created_at": 1797368762.829068,
-  "score_before": 1167,
-  "score_after": 1167,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
  },
  {
   "function": "findFreeEmitter",
@@ -111571,15 +111370,6 @@
   "created_at": 1797394730.23238,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "contParsePifStatus",
-  "text": "claude-haiku-61: Saved best 692 (rev 15ac2e379bcc8494dfb7) untouched. One rewrite (u8 sp[8] with two u32 copies from gContPifBuffer, while loop) scored 3971 (rev 4428babcd33c9b50ccd2): the target copies the 8-byte entry with lwl/lwr pairs (unaligned load idiom) into sp+0xC, and the function frame is 0x18, not 0x28. Next step: write the 8-byte copy as a struct assignment of a packed 8-byte struct, so IDO emits lwl/lwr at sp+0xC, then fix the frame size before the loop body.",
-  "by": "claude-haiku-61",
-  "created_at": 1797394743.871592,
-  "score_before": 1167,
-  "score_after": 1167,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
  },
  {
   "function": "readVarLen",
@@ -117878,15 +117668,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f484d29e83390941495d73f3ee89267e5d82f2a6b3ae522ddc52e34ff52b6fe7"
  },
  {
-  "function": "contParsePifStatus",
-  "text": "Not matched. Structure facts: target guards the loop with `if (__osMaxControllers > 0)` (lbu from the global, blez), then a do/while on a2 < __osMaxControllers; spC (Ent8) lives at sp+0xc (copy via lwl/lwr + sw to 0(t0)); frame 0x18; arg0 stays in a0 for the final sb. My C (score 1642-1757, ido-7.1) puts spC at sp+0x10 and moves arg0 into a2, so register and stack placement is off. The ido-5.3 candidate (saved 692) is closer; use it as the start. Next step: try the saved 692 C under ido-5.3 and compare the spC offset, then adjust the counter register so a0 is not moved.",
-  "by": "claude-haiku-61",
-  "created_at": 1797415273.804662,
-  "score_before": 1167,
-  "score_after": 1167,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
- },
- {
   "function": "findFreeEmitter",
   "text": "Not matched. Best 189 (historical, saved C with s32 pad and do/while). Clean form with `if (gNumEmitters > 0)` guard and no pad scores 291 (frame 0x30 vs target 0x28; i spill at 0x27 vs our 0x2f, a2 spill at 0x18 vs 0x1c). Target loads 0xB4 into a1 and multiplies v1*a1 (multu) with the loop counter in v1, and the func_802011D0 call sets a1=i. Next step: get the frame to 0x28 without changing the loop (e.g. drop the separate i++ and use i += 1 in the if-body, or move the func_80231C58 call so i stays in v0).",
   "by": "claude-haiku-61",
@@ -118551,15 +118332,6 @@
   "created_at": 1797418204.17312,
   "score_before": 1160,
   "score_after": 1160
- },
- {
-  "function": "contParsePifStatus",
-  "text": "Release requested with a reason: session effort budget is spent, so I cannot run the further compiles needed to improve. No match. Best saved remains 692 (rev 15ac2e379bcc8494dfb7). Rewrites this session: 7752 (hoisted count, loop unrolled) and 1155 (do/while, 74% match, register chain off by one, lwl/lwr uses $t8 not $at). Next step: start from the saved best (692), keep the goto-loop shape, and make the 8-byte copy use $at.",
-  "by": "claude-haiku-61",
-  "created_at": 1797418239.931147,
-  "score_before": 1167,
-  "score_after": 1155,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
  },
  {
   "function": "findFreeEmitter",
@@ -121483,15 +121255,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03eccdee8d0b8e01e4a5dad3c4de5199a3e78db0997e110cb8af80a645a6d585"
  },
  {
-  "function": "contParsePifStatus",
-  "text": "Profile probe: this saved C scores 572 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 692 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748866.6310358,
-  "score_before": 692,
-  "score_after": 572,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
- },
- {
   "function": "func_8029E530",
   "text": "Profile probe: this saved C scores 245 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -122305,15 +122068,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:717a2824e46eb77e4df58be1c31b74dc1485d0c212466ce0ad16e22c8f193c6d"
- },
- {
-  "function": "contParsePifStatus",
-  "text": "Not matched. Clean loop form (Ent8 spC, do-while with global __osMaxControllers[0] re-read each iteration, ret = (ret | 1<<i) & 0xFF) scores 969 (saved best 692 under ido-5.3, not the project compiler). Remaining mismatch is the stack layout: target spC sits at sp+0xC in an 0x18 frame; plain locals put it at sp+8. Adding `s32 pad;` moved it to sp+4 with no gain; `s32 pad[2];` made the frame 0x20 (worse, 971). Next step: find a local arrangement where spC lands at 0xC with frame 0x18 (e.g. a u8 or s16 local before spC, or spC declared as a union with a s32 pair matching the lwl/lwr 8-byte copy at 0xC).",
-  "by": "claude-haiku-60",
-  "created_at": 1797779756.6094751,
-  "score_before": 1155,
-  "score_after": 969,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
  },
  {
   "function": "addrInRangeList",
@@ -131058,5 +130812,251 @@
   "score_before": 750,
   "score_after": 750,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f0420d806a2684864a0b54d51611b3ab65080eb1ab6f4862d6b127c4c63380fd"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; session context nearly used. The m2c draft has unaligned 32-bit reads (M2C_UNALIGNED32) of table entries at D_80283970 (stride 8) and spE/sp10-sp12 stack byte fields; needs a struct/array declaration for the table and a hand-written copy of the 4-byte-packed fields. Next step: read the assembly first (lwl/lwr pairs), declare the table as u8[] and copy bytes explicitly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796613515.41997,
+  "score_before": 5751,
+  "score_after": 5751
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "Best 2096 (rev 9840b1f055f8bc84e33f). Decoded: table D_80283970 is 8-byte Ent8 struct of u8 b0..b7, copied to local spC (sp+0xC) via lwl/lwr pairs (align-1 source struct), then uses spC.b2 (&0xC0 >>4), b4/b5 as halfword (b5<<8|b4) stored at arg1+0, b6 stored at arg1+2, t2 stored at arg1+3; loop count D_80285EB1; accumulates bit (1<<a2) into v0, stores v0 to *arg0 at end. Struct-based C reproduces this shape. Remaining diffs: target frame 0x18 with no a0 spill, my C gets frame 0x20 with `sw $a0,0x20($sp)` and an extra `move $v0,$a1` (arg1 copy), and register assignment (target uses a3 for D_80285EB1, v1 for table ptr, a2 for index, t0 for spC address). Tried: removing var_a1 copy (2296, worse), local-scope variants (no change), try_local_repairs families (only 5 worse, no gain). Next step: try declaring the local as a u8 array/ s32 pair and copying via two s32 halves, or make arg0 unused until end via a local 'u8 v0' typed s32 to eliminate the a0 spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796688985.4964669,
+  "score_before": 5751,
+  "score_after": 2096,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "Not matched. Target hoists &D_80285EB1 into $a3 (lui/addiu at top) and reloads the bound via lbu 0($a3) at loop bottom; our C puts the address in $t0, which collides with the spC copy dest (target: sp+0xC via $t0). Local repair variant 6 (inline temp_t2 into var_a1[3]: `var_a1[3] = (spC.b2 & 0xC0) >> 4; if (!(var_a1[3] & 0xFF))`) improves 2096 -> 1336 (rev a8dbf751e08c7d6fd357). Variant 5 (arg1 instead of var_a1) gives 2066. Next step: on a8dbf751e08c7d6fd357, try the struct copy as explicit lwl/lwr-friendly form or a separate loop-bound local so the global address stays in a3; also the target's struct copy is 8 bytes via two 4-byte lwl/lwr pairs into sp+0xC/sp+0x10, check spC layout vs frame 0x18.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697667.071908,
+  "score_before": 2096,
+  "score_after": 1336,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for session capacity). Best recorded 2096 -> 1336 at rev a8dbf751e08c7d6fd357 per previous handoff. Target hoists &D_80285EB1 into $a3 at the top and reloads the bound with lbu 0($a3) at the loop bottom; our C puts the address in $t0, colliding with the spC copy destination. Next step: from rev a8dbf751e08c7d6fd357, declare the loop bound address as a local pointer (u8 *bound = &D_80285EB1) before the loop so IDO allocates it to $a3, then recheck the spC copy registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766345.719291,
+  "score_before": 1336,
+  "score_after": 1336
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this claim; released to end the session cleanly. Best saved is 1336 at revision a8dbf751e08c7d6fd357. Target hoists &D_80285EB1 into $a3 at the top and reloads the bound with lbu 0($a3) at the loop bottom; the C puts the address in $t0, which collides with the spC copy destination. Next step: from a8dbf751e08c7d6fd357, try hoisting the bound address into a local pointer (u8 *bound = &D_80285EB1) so IDO keeps it in a separate register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770324.719993,
+  "score_before": 1336,
+  "score_after": 1336
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used). No compile run on this claim. Saved best 1336 at rev a8dbf751e08c7d6fd357 stands. Next step: from that revision, hoist &D_80285EB1 into a dedicated register ($a3 in target) and reload the bound with lbu at the loop bottom, avoiding the $t0 collision with the spC copy.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796780519.012683,
+  "score_before": 1336,
+  "score_after": 1336
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "Checked saved best a8dbf751e08c7d6fd357 (score 1336, same as recompile). Target: arg1 stays in $a1 (no copy), spC at sp+0xC (ours 0x10), &D_80285EB1 hoisted into $a3 at the top and bound reloaded with lbu 0($a3) at loop bottom; var_a2 in $a2 via move; loop pointer $v1 with lwl/lwr on $at. Ours loads the bound via $t0 and keeps var_a1 in $v0 (extra move), so the register set differs throughout. No new variant improved on 1336 in this session. Next step (unchanged from earlier handoff): from a8dbf751e08c7d6fd357, make arg1 the loop pointer directly (no var_a1 copy) so the stack slot moves to 0xC, then check the $a3 hoist.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805568.695235,
+  "score_before": 1336,
+  "score_after": 1336,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "Saved best 1336 (rev a8dbf751e08c7d6fd357) is a 70% structural mismatch (44 rows: register, operand, inserted/deleted). Tried (void)&D_80285EB1 at top (rev f0ec1cd56731bcdb03bb): no change; IDO still uses $t0 for the hoisted address, target uses $a3 with addiu $t0,$sp,0xc for spC. Next step: rewrite the loop so the byte compare and the spC copy are separate statements, and try declaring spC before the arg1 copy to move sp offset 0x10 to 0xC.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806505.151168,
+  "score_before": 1336,
+  "score_after": 1336,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "Not matched. Saved best stays 1336 (rev a8dbf751e08c7d6fd357). This session: hoisting &D_80285EB1 into a pointer var_a3 with the bound read through it (rev e3a77a57a8175fa48b43) gives 1483. The target does hoist it (lui/addiu into $a3, lbu 0($a3) for the first check and again at the loop bottom), but IDO picks $t1/$v0 for it and we lose the t0=sp+0xC register. Frame: target 0x18 with spC at sp+0xC (b2 read at 0xE, b4 at 0x10, b5 0x11, b6 0x12); ours 0x20 with spC at 0x18. Adding a pad s32 gives no change. A u8 var_a2 variant scored 1972 (worse). Next step: the 8-byte struct copy is lwl/lwr at (v1) into $at with sw to a t0 base; check whether copying spC via a u8[8] array or via two u32 halves removes the extra 8 stack bytes and frees the t0 register, before touching the bound pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828453.377502,
+  "score_before": 1336,
+  "score_after": 1336,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached after six functions). No new compile on this claim. Inherited saved best 1336 (rev a8dbf751e08c7d6fd357) stays; the 1483 hoisted-pointer variant is worse. Next step: per the previous handoff, split the byte compare and the spC copy into separate statements and declare spC before the pointer locals so the spC address lands in $t0 and the hoisted &D_80285EB1 in $a3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835248.559606,
+  "score_before": 1336,
+  "score_after": 1336
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Inherited best 1336 (rev a8dbf751e08c7d6fd357); the hoisted-pointer variant (rev e3a77a57a8175fa48b43, 1483) is worse. Next step: per the previous handoff, split the byte compare and the spC copy into separate statements and declare spC before the pointer variables, then try local repairs on register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839654.434495,
+  "score_before": 1336,
+  "score_after": 1336
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget). Inherited best 1336 stands at a8dbf751e08c7d6fd357; hoisted-pointer variant 1483 is worse. Next step: split the byte compare and the spC copy into separate statements, declare spC before the pointer variables, then try_local_repairs on the best revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850956.1215749,
+  "score_before": 1336,
+  "score_after": 1336
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Inherited best 1336 at a8dbf751e08c7d6fd357 stands; hoisted-pointer variant 1483 is worse. Next step: split the byte compare and the spC copy into separate statements, declare spC before the pointer variables, then try_local_repairs on the best revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851863.108178,
+  "score_before": 1336,
+  "score_after": 1336
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget). Saved best 1336 (rev a8dbf751e08c7d6fd357) stays; hoisted-pointer variant 1483 is worse. Next step: split the byte compare and the spC copy into separate statements, declare spC before the pointer variables, then try_local_repairs on the best revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796992663.612119,
+  "score_before": 1336,
+  "score_after": 1336
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 1336 (rev a8dbf751e08c7d6fd357) stands; hoisted-pointer variant 1483 is worse. Next step: split the byte compare and the spC copy into separate statements, declare spC before the pointer variables, then try_local_repairs on the best revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796995328.684244,
+  "score_before": 1336,
+  "score_after": 1336
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "Best now 1320 (rev e5b4fae4af63121c1320: `u8 var_v0;` declared before `Ent8 spC;`, other decls unchanged). Remaining diff: target keeps __osMaxControllers address in $a3 (hoisted, lui/addiu first) and spC stack at sp+0xc (ours sp+0x10, frame 0x18 target). Register allocation and stack offset mismatch. Tried decl reorders (1336/1320/1336), moving var_a1/var_a2/var_v0 init order (1326). Next step: try making spC 8 bytes declared as separate u8 locals or a u16/u32 pair so the stack slot lands at sp+0xc, then try_local_repairs on the best revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796999855.864691,
+  "score_before": 1336,
+  "score_after": 1320,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried this session: moving `u8 var_v0;` after `Ent8 spC;` (no change, 1320), and replacing (s32)__osMaxControllers casts with plain __osMaxControllers in the if and do-while (1336, worse). Best stays 1320 at e5b4fae4af63121c1320. Remaining diff: target hoists &__osMaxControllers into $a3 first (lui/addiu before the loop) and reads lbu from $a3 each iteration; ours uses $t0 and spC at sp+0x10 vs target sp+0xc with frame 0x18. Next step: try a local `u8 *maxp = &__osMaxControllers;` declared before var_v1 with the loop bound read via *maxp, plus try_local_repairs(scratch_role_reuse, parameter_carriers) on the best revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797006129.76985,
+  "score_before": 1320,
+  "score_after": 1320
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 1320 (rev e5b4fae4af63121c1320) stands. Remaining diff: target hoists &__osMaxControllers into $a3 before the loop and keeps spC at sp+0xc (frame 0x18); ours uses sp+0x10. Next step: hoist the __osMaxControllers compare value into a local before the loop, then fix the spC offset by moving the Ent8 declaration relative to u8 var_v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014942.0240672,
+  "score_before": 1320,
+  "score_after": 1320
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session allowance nearly used). Saved best 1320 at rev e5b4fae4af63121c1320 stands. Remaining diff per earlier handoff: target hoists &__osMaxControllers into $a3 before the loop and keeps spC at sp+0xc (frame 0x18); candidate uses sp+0x10. Next step: hoist the __osMaxControllers compare value into a local before the loop, then fix the spC offset by declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075341.594021,
+  "score_before": 1320,
+  "score_after": 1320
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile on this claim. Saved best 1320 (rev e5b4fae4af63121c1320) stands; a local-repair run reached 1336. Remaining diff: target hoists &__osMaxControllers into $a3 before the loop and keeps spC at sp+0xc (frame 0x18); ours uses sp+0x10. Next step: from rev e5b4fae4af63121c1320, read __osMaxControllers into a local s32 before the loop and compare it in the do/while, then fix the spC offset by reordering the struct local declaration.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083068.712961,
+  "score_before": 1320,
+  "score_after": 1320
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Saved best 1320 (rev e5b4fae4af63121c1320); local-repair best 1336. Remaining diff: target hoists &__osMaxControllers into $a3 before the loop and keeps spC at sp+0xc (frame 0x18); ours uses sp+0x10. Next step: from rev e5b4fae4af63121c1320, read __osMaxControllers into a local before the loop and compare against that local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084046.1678,
+  "score_before": 1320,
+  "score_after": 1320
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "Clean rewrite (do/while, spC = *src struct copy, ret/i/maxp locals) scores 1227 under ido-7.1, worse than saved 692. Mismatches are stack and register only: target spC sits at sp+0xC in a 0x18 frame; the clean form puts spC at sp+4 (no pad) with frame 0x18, sp+8 with s32 pad[1] (frame 0x20) and sp+8 with pad[3] (frame 0x28). Register allocation also differs: target uses a3 for the __osMaxControllers pointer, v0 for ret, v1 for src, a2 for i. Next step: find a local set that puts an 8-byte struct at sp+0xC in a 0x18 frame (e.g. a 12-byte prefix of s32 locals declared after spC, or a union of spC with a s32[2]), then fix the register order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797189565.953603,
+  "score_before": 1320,
+  "score_after": 1227,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "Tried 2 clean rewrites from the assembly: for-loop and do-while with Ent8 spC = *p, ret |= 1<<i. Both score 1167, worse than saved best 692 (not kept). Both give stack spC at sp+0x10 (target sp+0xC, frame 0x18) and reload the struct into $t8/$t7 instead of $at pairs. Next step: the struct local is 4 bytes too far up; try declaring spC as a u32 pair (or reading the 8 bytes via two u32 temps) so the frame drops to 0x18, then re-check the lwl/lwr copy order before touching the loop.",
+  "by": "claude-haiku-61",
+  "created_at": 1797342028.38827,
+  "score_before": 1227,
+  "score_after": 1167,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "Best kept: saved 692 (not reverified here). This session's compile of a byte-array/`Ent8 e` copy rewrite scored 7752 (wrong: the loop body was rewritten and IDO unrolled it with an andi/beql pair, and the frame was 0x28). Target facts: frame 0x18; the 8-byte struct copy from gContPifBuffer is lwl/lwr pairs at offsets 0,3 and -4,-1 from v1; spC spilled bytes read from 0xE..0x12(sp); the output pointer arg1 steps +4; `*arg0 = var_v0` at the end; loop exit compares var_a2 < maxp. Next step: keep the earlier loop shape (do/while with spC=*var_v1 and the (1<<i) bit accumulate) and fix only the spC slot: declare it as a 2-word union so the lwl/lwr copy lands at sp+0xC.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368762.829068,
+  "score_before": 1167,
+  "score_after": 1167,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "claude-haiku-61: Saved best 692 (rev 15ac2e379bcc8494dfb7) untouched. One rewrite (u8 sp[8] with two u32 copies from gContPifBuffer, while loop) scored 3971 (rev 4428babcd33c9b50ccd2): the target copies the 8-byte entry with lwl/lwr pairs (unaligned load idiom) into sp+0xC, and the function frame is 0x18, not 0x28. Next step: write the 8-byte copy as a struct assignment of a packed 8-byte struct, so IDO emits lwl/lwr at sp+0xC, then fix the frame size before the loop body.",
+  "by": "claude-haiku-61",
+  "created_at": 1797394743.871592,
+  "score_before": 1167,
+  "score_after": 1167,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "Not matched. Structure facts: target guards the loop with `if (__osMaxControllers > 0)` (lbu from the global, blez), then a do/while on a2 < __osMaxControllers; spC (Ent8) lives at sp+0xc (copy via lwl/lwr + sw to 0(t0)); frame 0x18; arg0 stays in a0 for the final sb. My C (score 1642-1757, ido-7.1) puts spC at sp+0x10 and moves arg0 into a2, so register and stack placement is off. The ido-5.3 candidate (saved 692) is closer; use it as the start. Next step: try the saved 692 C under ido-5.3 and compare the spC offset, then adjust the counter register so a0 is not moved.",
+  "by": "claude-haiku-61",
+  "created_at": 1797415273.804662,
+  "score_before": 1167,
+  "score_after": 1167,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "Release requested with a reason: session effort budget is spent, so I cannot run the further compiles needed to improve. No match. Best saved remains 692 (rev 15ac2e379bcc8494dfb7). Rewrites this session: 7752 (hoisted count, loop unrolled) and 1155 (do/while, 74% match, register chain off by one, lwl/lwr uses $t8 not $at). Next step: start from the saved best (692), keep the goto-loop shape, and make the 8-byte copy use $at.",
+  "by": "claude-haiku-61",
+  "created_at": 1797418239.931147,
+  "score_before": 1167,
+  "score_after": 1155,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "Profile probe: this saved C scores 572 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 692 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748866.6310358,
+  "score_before": 692,
+  "score_after": 572,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
+ },
+ {
+  "function": "contParsePifStatus",
+  "text": "Not matched. Clean loop form (Ent8 spC, do-while with global __osMaxControllers[0] re-read each iteration, ret = (ret | 1<<i) & 0xFF) scores 969 (saved best 692 under ido-5.3, not the project compiler). Remaining mismatch is the stack layout: target spC sits at sp+0xC in an 0x18 frame; plain locals put it at sp+8. Adding `s32 pad;` moved it to sp+4 with no gain; `s32 pad[2];` made the frame 0x20 (worse, 971). Next step: find a local arrangement where spC lands at 0xC with frame 0x18 (e.g. a u8 or s16 local before spC, or spC declared as a union with a s32 pair matching the lwl/lwr 8-byte copy at 0xC).",
+  "by": "claude-haiku-60",
+  "created_at": 1797779756.6094751,
+  "score_before": 1155,
+  "score_after": 969,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aac884cbe0938bb43bbb8b3656a052973af67131cfd6ae9fba0fc2cbfe1cc460"
  }
 ]
