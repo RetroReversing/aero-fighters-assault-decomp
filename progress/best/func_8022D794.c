@@ -10,7 +10,7 @@ s32 gfxSetRenderMode(u16, void *);
 s32 mtxCopy(s32 *, void *);
 s32 scaleMatrix(s32 *, s32, s32, s32);
 f32 mathSinf(f32, void *);
-f32 func_8022AC20(f32);
+f32 mathSinApprox(f32);
 extern void *chanState;
 extern f32 kDegToRad;
 extern s32 gPendingListCount;
@@ -101,7 +101,7 @@ void func_8022D794(u8 *arg0) {
                     temp_fv0 = temp_fv0 * kDegToRad;
                     spA0 = temp_fv0;
                     spA8 = mathSinf(temp_fv0, var_a1);
-                    temp_fa0 = func_8022AC20(temp_fv0);
+                    temp_fa0 = mathSinApprox(temp_fv0);
                     temp_t8 = *(u16 *)((u8 *)var_a1 + 0xA);
                     var_ft2 = (f32)temp_t8;
                     if ((s32)temp_t8 < 0) {

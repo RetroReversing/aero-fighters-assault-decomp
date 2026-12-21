@@ -1,7 +1,7 @@
 void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 void setVehicleMoveTarget(void *, void *, f32, f32, f32);
-void func_802AFFF8(void *, f32);
+void setObjFloat32AC(void *, f32);
 void animQueueBegin(s32);
 void queueAnimClip(void *, s32, f32, f32);
 void animQueueEnd(s32);
@@ -59,7 +59,7 @@ extern f32 doorTimerLimit;
                 *(f32 *)(gameTimerData + 0x170) = timer - elapsed;
                 if (*(f32 *)(*(u8 **)(state + 0x14) + 0x32AC) < 3600.0f) {
                     timer = *(volatile f32 *)(*(u8 **)(state + 0x14) + 0x32AC);
-                    func_802AFFF8(*(u8 **)(state + 0x14), timer + 60.0f);
+                    setObjFloat32AC(*(u8 **)(state + 0x14), timer + 60.0f);
                 }
             }
         } else if (((elapsed - *(f32 *)(state + 0x5454)) >= 5.0f) && (*(u8 *)(state + 0x5450) == 0)) {
@@ -71,7 +71,7 @@ extern f32 doorTimerLimit;
         game = *(u8 **)(state + 0x14);
         if (doorTimerLimit <= *(f32 *)(game + 0x32A8)) {
             *(u8 *)(state + 0x5458) = 1;
-            func_802AFFF8(game, 3600.0f);
+            setObjFloat32AC(game, 3600.0f);
             slot = getAuxSlot(*(u8 **)(state + 0x14), 1);
             *(s32 *)((s8 *)slot + 0x78) = *(s32 *)((s8 *)slot + 0x78) & ~4;
             *(s32 *)((s8 *)slot + 0x248) = *(s32 *)((s8 *)slot + 0x248) & ~4;

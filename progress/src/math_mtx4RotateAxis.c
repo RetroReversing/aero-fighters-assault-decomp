@@ -1,6 +1,6 @@
 s32 mtxCopy(void *, f32 *);
 f32 mathSinf(f32);
-f32 func_8022AC20(f32);
+f32 mathSinApprox(f32);
 s32 debugPrintf(s32 *);
 extern s32 sUvFMtxRotUnknownAxisMsg;
 /* Rotates the 4x4 matrix mtx about axis ('x'=0x78, 'y'=0x79, 'z'=0x7A) by angle, then copies the result back into mtx. */ int math_mtx4RotateAxis(void *mtx, f32 angle, u8 axis)
@@ -12,7 +12,7 @@ extern s32 sUvFMtxRotUnknownAxisMsg;
   if (angle != 0.0f)
   {
     sinAngle = mathSinf(angle);
-    cosAngle = func_8022AC20(angle);
+    cosAngle = mathSinApprox(angle);
     switch (axis)
     {
       case 0x78:

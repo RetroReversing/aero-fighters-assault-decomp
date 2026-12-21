@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void setSubSlotState(void *, unsigned short); /* matched callee */
 void * initNamedSinglePart(s32, s32); /* matched callee */
-void func_802AFFF8(void *, f32); /* matched callee */
+void setObjFloat32AC(void *, f32); /* matched callee */
 void setSubObjectLink(void *); /* matched callee */
 void copyObjMatrixFrom20(s32); /* matched callee */
 void resetSubObjMtxAndCopy(s32); /* matched callee */
@@ -161,7 +161,7 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
             sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 2, 3, 0);
             resetActiveVehicleStates((s32) arg0);
             temp_a0 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);
-            func_802AFFF8((void *) temp_a0, (((Rec_func_802FEF48_temp_a0 *) temp_a0)->m32AC) + 60.0f);
+            setObjFloat32AC((void *) temp_a0, (((Rec_func_802FEF48_temp_a0 *) temp_a0)->m32AC) + 60.0f);
             temp_v0_2 = getAuxSlot((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1);
             (((Rec_func_802FEF48_temp_v0_2 *) temp_v0_2)->m78) = 0;
             setSubObjectLink(temp_v0_2);
@@ -187,7 +187,7 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
                 temp_a0_2 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);
                 M2C_FIELD((temp_a0_2 + 0x6D0), f32 *, 0x170) = (f32) ((((Rec_func_802FEF48_temp_a0_2 *) temp_a0_2)->m32AC) - arg1);
                 temp_a0_2 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);
-                func_802AFFF8((void *) temp_a0_2, (((Rec_func_802FEF48_temp_a0_3 *) temp_a0_2)->m32AC) + 60.0f);
+                setObjFloat32AC((void *) temp_a0_2, (((Rec_func_802FEF48_temp_a0_3 *) temp_a0_2)->m32AC) + 60.0f);
                 temp_v0_4 = getAuxSlot((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1);
                 (((Rec_func_802FEF48_temp_v0_4 *) temp_v0_4)->m78) = (s32) ((((Rec_func_802FEF48_temp_v0_4 *) temp_v0_4)->m78) & ~4);
                 setSubObjectLink(temp_v0_4);
@@ -236,7 +236,7 @@ var_v1 += 1;
                         temp_a0_4 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);
                         M2C_FIELD((temp_a0_4 + 0x6D0), f32 *, 0x170) = (f32) ((((Rec_func_802FEF48_temp_a0_4 *) temp_a0_4)->m32AC) - arg1);
                         temp_a0_4 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);
-                        func_802AFFF8((void *) temp_a0_4, (((Rec_func_802FEF48_temp_a0_5 *) temp_a0_4)->m32AC) + 60.0f);
+                        setObjFloat32AC((void *) temp_a0_4, (((Rec_func_802FEF48_temp_a0_5 *) temp_a0_4)->m32AC) + 60.0f);
                         startVehicleMoveToGoal(arg0 + 0x70);
                         (((Rec_func_802FEF48_arg0 *) arg0)->m9B28) = 1U;
                     } else {

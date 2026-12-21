@@ -22,7 +22,7 @@ void setChanTerraId(s32, s32); /* matched callee */
 s32 controllerIsConnected(s32); /* matched callee */
 void func_80234990(s32); /* matched callee */
 void setSpathObjActive(void *, u8); /* matched callee */
-void func_802AFFF8(void *, f32); /* matched callee */
+void setObjFloat32AC(void *, f32); /* matched callee */
 void setPathPoint(void *, s32, f32, f32, f32); /* matched callee */
 void setSubObjState(s32, s32); /* matched callee */
 void setObjectAngle(void *, f32); /* matched callee */
@@ -84,7 +84,7 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     temp_v0_4 = M2C_FIELD(state, M2C_UNK **, 0x14);
     M2C_FIELD(temp_v0_4, s32 *, 0x7168) = 4;
     setChanEnvId(0, 4);
-    func_802AFFF8(M2C_FIELD(state, M2C_UNK **, 0x14), 14.5f);
+    setObjFloat32AC(M2C_FIELD(state, M2C_UNK **, 0x14), 14.5f);
     temp_v0_2 = M2C_FIELD(state, M2C_UNK **, 0x14);
     M2C_FIELD(temp_v0_2, s8 *, 0x716C) = 1;
     temp_v0_2 = M2C_FIELD(state, M2C_UNK **, 0x14);

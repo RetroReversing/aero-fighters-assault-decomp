@@ -1,7 +1,7 @@
 void setChanRecordState();
 void setChanEnvId();
 void setChanTerraId();
-void func_802AFFF8(void *, f32);
+void setObjFloat32AC(void *, f32);
 s32 func_8021CEF8();
 s32 loadLevelDs();
 s32 debugPrintf();
@@ -51,7 +51,7 @@ s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
     (*(s8 *)((s8 *)arg0 + 0x5B21)) = 0;
     (*(f32 *)((s8 *)arg0 + 0x5B24)) = 120.0f / (f32)(u8)temp_t;
     (*(f32 *)((s8 *)arg0 + 0x5B28)) = 0.0f;
-    func_802AFFF8((*(s32 **)((s8 *)arg0 + 0x5B34)), 120.0f);
+    setObjFloat32AC((*(s32 **)((s8 *)arg0 + 0x5B34)), 120.0f);
     (*(s32 *)((s8 *)arg0 + 0x5B3C)) = (*(u8 *)((s8 *)&menuCursorFlags + 0x4A));
     (*(u8 *)((s8 *)&menuCursorFlags + 0x4A)) = 2U;
     setFireBaseChanceMode2();

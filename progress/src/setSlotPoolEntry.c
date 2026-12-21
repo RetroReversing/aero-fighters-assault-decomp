@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setSlotPoolEntry(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x6F00) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x6FBC) = arg2;
+/* Stores two per-slot values in the state block: slotId at +0x6F00 and slotParam at +0x6FBC. */ void setSlotPoolEntry(void *state, s32 slotId, s32 slotParam) {
+    M2C_FIELD(state, s32 *, 0x6F00) = slotId;
+    M2C_FIELD(state, s32 *, 0x6FBC) = slotParam;
 }

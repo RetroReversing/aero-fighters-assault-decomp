@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 f32 fastSin(f32); /* matched callee */
-void func_802BCE94(void *); /* matched callee */
+void copyObjField248To78(void *); /* matched callee */
 f32 func_802D2574(void *); /* matched callee */
 f32 func_802D25E8(void *); /* matched callee */
 u8 func_802D26F0(void *); /* matched callee */
@@ -146,9 +146,9 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 *arg2) {
         M2C_FIELD(temp_v1_2, M2C_UNK (**)(void *, f32 *, f32), 0xB4)(M2C_FIELD(temp_v1_2, s16 *, 0xB0) + temp_v0_4, arg2, spE0);
         return;
     case 11:
-        func_802BCE94((void *) spFC);
+        copyObjField248To78((void *) spFC);
         if (spF4 != 0) {
-            func_802BCE94((void *) spF8);
+            copyObjField248To78((void *) spF8);
         }
         temp_v0_5 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v0_5, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_5, s16 *, 0x60) + arg0, arg2);
@@ -198,13 +198,13 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 *arg2) {
         }
         spD4 = 8.0f - M2C_FIELD(arg0, f32 *, 0x644);
         if (spF4 == 0) {
-            func_802BCE94((void *) spFC);
+            copyObjField248To78((void *) spFC);
         } else if ((s32)getObjectSlot(gVehicleManager, 1) == (s32)arg0) {
             spD4 -= 5.0f;
-            func_802BCE94((void *) spFC);
+            copyObjField248To78((void *) spFC);
         } else {
             spD4 -= 3.5f;
-            func_802BCE94((void *) spF8);
+            copyObjField248To78((void *) spF8);
         }
         spE8 = func_802D2574(M2C_FIELD(arg0, M2C_UNK **, 0xC));
         temp_fv1 = D_80343BD0 - (0.25f * (spE8 - func_802D25E8(M2C_FIELD(arg0, M2C_UNK **, 0xC))));

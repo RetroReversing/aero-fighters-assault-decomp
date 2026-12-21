@@ -2,7 +2,7 @@ s32 setChanRecordState(s32, s32);
 s32 setChanEnvId(s32, s32);
 s32 setChanTerraId(s32, s32);
 s32 loadLevelDs(s32);
-s32 func_802AFFF8(void *, s32);
+s32 setObjFloat32AC(void *, s32);
 s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 s32 fillTileMap(s32, s32, s32);
 s32 loadCraftSideLevels(void);
@@ -46,7 +46,7 @@ extern f32 D_80348BA8;
     setChanEnvId(0, 7);
     D_8032AA04 = 1;
   }
-  func_802AFFF8(*((void **) (((s8 *) vehicle) + 0x14)), 0x44160000);
+  setObjFloat32AC(*((void **) (((s8 *) vehicle) + 0x14)), 0x44160000);
   parentObj = *((void **) (((s8 *) vehicle) + 0x14));
   *((s8 *) (((s8 *) parentObj) + 0x716C)) = 1;
   parentObj = *((void **) (((s8 *) vehicle) + 0x14));

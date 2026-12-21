@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 allocEntityId(void); /* matched callee */
 s32 func_802AEE00(void *); /* matched callee */
 void setVehicleMoveTarget(u8 *,  s32,  f32); /* matched callee */
-void func_802AFFF8(void *, f32); /* matched callee */
+void setObjFloat32AC(void *, f32); /* matched callee */
 void animQueueBegin(s32); /* matched callee */
 void queueAnimClip(void *, s32, f32, f32); /* matched callee */
 void animQueueEnd(s32); /* matched callee */
@@ -100,7 +100,7 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
         M2C_FIELD((temp_a0 + 0x6D0), f32 *, 0x170) = (f32) (M2C_FIELD(temp_a0, f32 *, 0x32AC) - arg1);
         temp_a0 = M2C_FIELD(arg0, u8 **, 0x14);
         if (M2C_FIELD(temp_a0, f32 *, 0x32AC) < 3600.0f) {
-            func_802AFFF8(temp_a0, M2C_FIELD(temp_a0, f32 *, 0x32AC) + 60.0f);
+            setObjFloat32AC(temp_a0, M2C_FIELD(temp_a0, f32 *, 0x32AC) + 60.0f);
         }
         M2C_FIELD(arg0, u8 *, 0x5AD4) = 1U;
         M2C_FIELD(arg0, f32 *, 0x5AD8) = 0.0f;
@@ -132,7 +132,7 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
     } } while (0);
     if ((M2C_FIELD(arg0, u8 *, 0x5ADC) == 0) && (D_803409AC <= arg1)) {
         M2C_FIELD(arg0, u8 *, 0x5ADC) = 1U;
-        func_802AFFF8(M2C_FIELD(arg0, u8 **, 0x14), 3600.0f);
+        setObjFloat32AC(M2C_FIELD(arg0, u8 **, 0x14), 3600.0f);
         temp_v0 = getAuxSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
         M2C_FIELD(temp_v0, s32 *, 0x78) = M2C_FIELD(temp_v0, s32 *, 0x78) & ~4;
         M2C_FIELD(temp_v0, s32 *, 0x248) = M2C_FIELD(temp_v0, s32 *, 0x248) & ~4;

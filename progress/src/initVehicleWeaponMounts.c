@@ -21,7 +21,7 @@ void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
 void setMountRange(void *, f32); /* matched callee */
-void func_802C57CC(void *, f32); /* matched callee */
+void setMountTurnRate(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK initWeaponMount(void *, M2C_UNK, f32 *, M2C_UNK); /* extern */
 M2C_UNK mtxRotateAxis(f32 *, M2C_UNK, M2C_UNK);     /* extern */
@@ -44,5 +44,5 @@ M2C_UNK mtxRotateAxis(f32 *, M2C_UNK, M2C_UNK);     /* extern */
     mtxRotateAxis(mtx, 0x40490FE0, 0x7A);
     mountB = vehicle + 0x484;
     initWeaponMount(mountB, 0x30, mtx, 5);
-    func_802C57CC(mountB, 40.0f);
+    setMountTurnRate(mountB, 40.0f);
 }

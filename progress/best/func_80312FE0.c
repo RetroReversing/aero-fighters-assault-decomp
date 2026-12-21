@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void setChanRecordState(s32, s32); /* matched callee */
 void setChanEnvId(s32, s32); /* matched callee */
 void setChanTerraId(s32, s32); /* matched callee */
-void func_802AFFF8(void *, f32); /* matched callee */
+void setObjFloat32AC(void *, f32); /* matched callee */
 f32 getTuningLimit(s32); /* matched callee */
 M2C_UNK loadLevelDs();          /* extern */
 void *getObjectSlot(void *, M2C_UNK);      /* extern */
@@ -117,7 +117,7 @@ s32 func_80312FE0(u8 *arg0, void *arg1, M2C_UNK32 arg2) {
     if (sp7C >= 0) {
         setChanEnvId(0, sp7C);
     }
-    func_802AFFF8(M2C_FIELD(arg0, M2C_UNK **, 0x14), sp78);
+    setObjFloat32AC(M2C_FIELD(arg0, M2C_UNK **, 0x14), sp78);
     M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), s8 *, 0x716C) = 1;
     var_a0 = 1;
     M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), s8 *, 0x716D) = 0x64;

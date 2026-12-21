@@ -1,89 +1,100 @@
+typedef struct {
+    f32 x, y, z;
+} Vec3f;
+
+typedef struct {
+    u8 pad0[4];
+    u16 idx;
+    u8 pad6[0x82];
+    f32 mtx[16];
+    u8 padC8[0x18];
+    f32 valE0;
+    u8 padE4[0x5C];
+    Vec3f in1[6];
+    Vec3f out1[6];
+    Vec3f in2[6];
+    Vec3f out2[6];
+    Vec3f dst[6];
+    u8 count;
+} Obj;
+
+typedef struct {
+    u8 pad0[4];
+    s32 *tbl;
+} ChanState;
+
 void mtxCopy(void *, void *);
 void mtxTransformPoint(void *, void *, void *);
 s32 pickNearestOfFour(void *, void *, void *, void *);
 void emitQuadItemsInRange(s32, void *, void *, void *, void *, void *);
 void func_80207C20(void **, u8 *);
-extern void *chanState;
+extern ChanState *chanState;
 extern f32 sNearZeroEpsilon;
 
-void func_802073D8(u8 *arg0) {
-    f32 mtx[16];
-    void *pts[5];
-    u8 count;
-    s32 i;
-    s32 r;
+void func_802073D8(Obj *arg0) {
+    Vec3f *v;
     f32 fv;
-    f32 fv1;
-    u8 *v;
-    s32 *tbl;
+    void *pts[5];
+    f32 mtx[16];
+    u8 i;
+    u8 count;
 
-    mtxCopy(mtx, arg0 + 0x88);
-    i = 0;
-    do {
-        mtxTransformPoint(mtx, arg0 + i * 0xC + 0x188, arg0 + i * 0xC + 0x140);
-        i = (i + 1) & 0xFF;
-    } while (i < 6);
-    mtx[12] = 0.0f;
+    mtxCopy(mtx, arg0->mtx);
+    for (i = 0; i < 6; i++) {
+        mtxTransformPoint(mtx, &arg0->out1[i], &arg0->in1[i]);
+    }
     mtx[13] = 0.0f;
+    mtx[12] = 0.0f;
     mtx[14] = 0.0f;
-    i = 0;
-    do {
-        mtxTransformPoint(mtx, arg0 + i * 0xC + 0x218, arg0 + i * 0xC + 0x1D0);
-        i = (i + 1) & 0xFF;
-    } while (i < 6);
+    for (i = 0; i < 6; i++) {
+        mtxTransformPoint(mtx, &arg0->out2[i], &arg0->in2[i]);
+    }
 
-    tbl = *(s32 **)((u8 *)chanState + 4);
-    if (tbl[*(u16 *)(arg0 + 4)] != 0) {
-        fv1 = *(f32 *)(arg0 + 0xE0);
-        v = arg0 + 0x188;
-        if (fv1 > 0.0f) {
-            fv = fv1;
+    if (chanState->tbl[arg0->idx] != 0) {
+        v = arg0->out1;
+        if (arg0->valE0 > 0.0f) {
+            fv = arg0->valE0;
         } else {
-            fv = -fv1;
+            fv = -arg0->valE0;
         }
         if (fv <= sNearZeroEpsilon) {
-            r = pickNearestOfFour(v, v + 0xC, v + 0x18, v + 0x24);
-            switch (r) {
+            switch (pickNearestOfFour(&v[0], &v[1], &v[2], &v[3])) {
                 case 0:
-                    pts[0] = v + 0x3C;
-                    pts[1] = v + 0xC;
-                    pts[2] = v + 0x24;
+                    pts[0] = &v[5];
+                    pts[1] = &v[1];
+                    pts[2] = &v[3];
                     break;
                 case 1:
-                    pts[0] = v + 0x3C;
-                    pts[1] = v + 0x18;
-                    pts[2] = v;
+                    pts[0] = &v[5];
+                    pts[1] = &v[2];
+                    pts[2] = &v[0];
                     break;
                 case 2:
-                    pts[0] = v + 0x3C;
-                    pts[1] = v + 0x24;
-                    pts[2] = v + 0xC;
+                    pts[0] = &v[5];
+                    pts[1] = &v[3];
+                    pts[2] = &v[1];
                     break;
                 case 3:
-                    pts[0] = v + 0x3C;
-                    pts[1] = v;
-                    pts[2] = v + 0x18;
+                    pts[0] = &v[5];
+                    pts[1] = &v[0];
+                    pts[2] = &v[2];
                     break;
             }
             count = 3;
         } else {
-            pts[0] = v;
-            pts[1] = v + 0xC;
-            pts[2] = v + 0x18;
-            pts[3] = v + 0x24;
-            pts[4] = v + 0x3C;
+            pts[0] = &v[0];
+            pts[1] = &v[1];
+            pts[2] = &v[2];
+            pts[3] = &v[3];
+            pts[4] = &v[5];
             count = 5;
-            emitQuadItemsInRange(tbl[*(u16 *)(arg0 + 4)], v + 0x3C, v, v + 0xC, v + 0x18, v + 0x24);
-            func_80207C20((void **)pts, &count);
+            emitQuadItemsInRange(chanState->tbl[arg0->idx], &v[5], &v[0], &v[1], &v[2], &v[3]);
+            func_80207C20(pts, &count);
         }
-        i = 0;
-        if ((s32)count > 0) {
-            do {
-                *(f32 *)(arg0 + i * 0xC + 0x260) = *(f32 *)pts[i];
-                *(f32 *)(arg0 + i * 0xC + 0x264) = *(f32 *)((u8 *)pts[i] + 4);
-                i = (i + 1) & 0xFF;
-            } while (i < (s32)count);
+        for (i = 0; i < count; i++) {
+            arg0->dst[i].x = ((Vec3f *)pts[i])->x;
+            arg0->dst[i].y = ((Vec3f *)pts[i])->y;
         }
-        arg0[0x2A8] = count;
+        arg0->count = count;
     }
 }

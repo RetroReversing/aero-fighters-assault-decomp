@@ -8,7 +8,7 @@ s32 debugPrintf(s32 *, s32 *, s32 *, s32); /* extern */
 s32 zeroDobjProps(s32);                         /* extern */
 s32 spawnBossPart(s32, s32, s32, s32);  /* extern */
 s32 initWeaponMount(void *, s32, s32 *, s32); /* extern */
-s32 func_802C5708(void *, s32);             /* extern */
+s32 setObjByte90(void *, s32);             /* extern */
 s32 setMountYawRange(void *, f32);             /* extern */
 s32 setMountPitchRange(void *, f32);             /* extern */
 s32 setMountRollRange(void *, f32);             /* extern */
@@ -118,7 +118,7 @@ extern f32 D_8033EA4C;
     setMountPitchRange(partObj, 10.0f);
     setMountRollRange(partObj, -10.0f);
     func_802C57BC(partObj, 0x3E8);
-    func_802C5708(partObj, 2);
+    setObjByte90(partObj, 2);
     math_mtx4Identity(&partMtx);
     temp_a0_5 = boss + 0x9F4;
     partObj = temp_a0_5;
@@ -127,7 +127,7 @@ extern f32 D_8033EA4C;
     setMountPitchRange(partObj, 10.0f);
     setMountRollRange(partObj, -10.0f);
     func_802C57BC(partObj, 0x3E8);
-    func_802C5708(partObj, 2);
+    setObjByte90(partObj, 2);
     sWarningPlayed = 0;
     do { temp_v0_7 = (*(void **)((char *)(boss) + 0x1A0)); } while (0);
     (*(s32 *)((char *)(boss) + 0xB94)) = 0;

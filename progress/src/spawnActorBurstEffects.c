@@ -7,8 +7,8 @@ void setObjFloatC8(s32, f32);
 void scaleChildObjIfKind1(s32, f32);
 void setObjEffectKind(s32, s32, s32);
 void setObjVec4Xyz(s32, f32, f32, f32);
-void func_802958C0(s32, f32);
-void func_802958CC(s32, f32);
+void setObjFloatDC(s32, f32);
+void setObjFloatE0(s32, f32);
 void setObjVec3(s32, f32, f32, f32);
 s32 spawnEffectDobj(s32, void *, f32, f32, f32, f32, s32, s32, s32);
 void getActorWorldMatrix(u8 *, void *);
@@ -47,8 +47,8 @@ void spawnActorBurstEffects(u8 *actor, f32 time, f32 unused)
                 refreshObjDobjState(sparks[i], 0x5D);
             }
             setObjVec4Xyz(sparks[i], offsetsX.w[i], 0.0f, offsetsZ.w[i]);
-            func_802958C0(sparks[i], 7.0f);
-            func_802958CC(sparks[i], 0.07f);
+            setObjFloatDC(sparks[i], 7.0f);
+            setObjFloatE0(sparks[i], 0.07f);
             r0 = randomUnitFloat();
             r1 = randomUnitFloat();
             setObjVec3(sparks[i], r0 * 0.4f, -r1 * 0.05f, -randomUnitFloat() * 0.05f);

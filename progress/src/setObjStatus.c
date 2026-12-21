@@ -1,5 +1,5 @@
-void setObjStatus(void *arg0, char arg1)
+/* Stores the status byte at obj+0x70. */ void setObjStatus(void *obj, char status)
 {
-  *((s8 *) (((char *) arg0) + 0x70)) = arg1;
+  *((s8 *) (((char *) obj) + 0x70)) = status;
 }
 

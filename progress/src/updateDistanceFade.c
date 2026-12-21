@@ -1,4 +1,4 @@
-void func_802AFFF8(void *, f32);
+void setObjFloat32AC(void *, f32);
 void accumulateFadeTimer(f32);
 void vehicleGetPosition(void *, s32, s32, s32);
 void func_8021CEF8(s32, s32, f64, s32);
@@ -59,7 +59,7 @@ extern f32 D_80344FB8;
     subPart = ((s8 *) (*((s8 **) (((s8 *) self) + 0x14)))) + 0x6D0;
     *((f32 *) (subPart + 0x170)) = fade - dt;
     fade = *((f32 *) ((*((s8 **) (((s8 *) self) + 0x14))) + 0x32AC));
-    func_802AFFF8(*((void **) (((s8 *) self) + 0x14)), fade + 240.0f);
+    setObjFloat32AC(*((void **) (((s8 *) self) + 0x14)), fade + 240.0f);
     *((u8 *) (((s8 *) self) + 0x70)) = 1;
     *((s16 *) (((s8 *) self) + 0x78)) = 10;
   }

@@ -4,7 +4,7 @@ void setChanRecordState(s32, s32);
 void setChanTerraId(s32, s32);
 void setChanEnvId(s32, s32);
 void setChanRegion(s32, f32, f32, f32, f32, f32, f32);
-void func_802AFFF8(void *, f32);
+void setObjFloat32AC(void *, f32);
 void playMusicTrack(void *, s32, f32);
 void initPlacementTable(void *);
 void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
@@ -43,7 +43,7 @@ s32 func_802C6C84(u8 *arg0, s32 arg1, f32 arg2) {
     *(s32 *)(temp + 0x7168) = 5;
     setChanEnvId(0, 5);
     setChanRegion(0, D_80341E90 * 10.0f, D_80341E94 * 10.0f, D_80341E98 * 10.0f, D_80341E9C * 10.0f, 10.0f, D_80341EA0);
-    func_802AFFF8(*(void **)(arg0 + 0x14), 600.0f);
+    setObjFloat32AC(*(void **)(arg0 + 0x14), 600.0f);
     *(s32 *)(arg0 + 0x1124) = 1;
     sp30 = D_80326B24;
     arg0[0x9519] = 0;

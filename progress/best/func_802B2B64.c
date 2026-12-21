@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802AFFF8(void *, f32); /* matched callee */
+void setObjFloat32AC(void *, f32); /* matched callee */
 void accumulateFadeTimer(f32); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
 M2C_UNK func_802B23C8();                            /* extern */
@@ -107,7 +107,7 @@ s32 func_802B2B64(u8 *arg0, f32 arg1, f32 arg2, f32 unused_parameter) {
                 temp_a0 = (((Rec_func_802B2B64_arg0 *) arg0)->m14);
                 M2C_FIELD((temp_a0 + 0x6D0), f32 *, 0x170) = (f32) ((((Rec_func_802B2B64_temp_a0 *) temp_a0)->m32AC) - arg1);
                 temp_a0_2 = (((Rec_func_802B2B64_arg0 *) arg0)->m14);
-                func_802AFFF8(temp_a0_2, (((Rec_func_802B2B64_temp_a0_2 *) temp_a0_2)->m32AC) + 60.0f);
+                setObjFloat32AC(temp_a0_2, (((Rec_func_802B2B64_temp_a0_2 *) temp_a0_2)->m32AC) + 60.0f);
                 (((Rec_func_802B2B64_arg0 *) arg0)->mEDB5) = 2U;
                 (((Rec_func_802B2B64_arg0 *) arg0)->mEDB6) = 0xA;
             } else {
@@ -129,7 +129,7 @@ block_16:
             temp_a0_3 = (((Rec_func_802B2B64_arg0 *) arg0)->m14);
             M2C_FIELD((temp_a0_3 + 0x6D0), f32 *, 0x170) = (f32) ((((Rec_func_802B2B64_temp_a0_3 *) temp_a0_3)->m32AC) - arg1);
             temp_a0_4 = (((Rec_func_802B2B64_arg0 *) arg0)->m14);
-            func_802AFFF8(temp_a0_4, (((Rec_func_802B2B64_temp_a0_4 *) temp_a0_4)->m32AC) + 60.0f);
+            setObjFloat32AC(temp_a0_4, (((Rec_func_802B2B64_temp_a0_4 *) temp_a0_4)->m32AC) + 60.0f);
             (((Rec_func_802B2B64_arg0 *) arg0)->mEDB5) = 2U;
             (((Rec_func_802B2B64_arg0 *) arg0)->mEDB6) = 0xA;
         }

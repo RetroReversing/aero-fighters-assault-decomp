@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setMountRollRange(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x164) = arg1;
+/* Stores the mount's roll range as a float at object offset 0x164. */ void setMountRollRange(void *obj, f32 rollRange) {
+    M2C_FIELD(obj, f32 *, 0x164) = rollRange;
 }

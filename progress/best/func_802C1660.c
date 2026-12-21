@@ -12,7 +12,7 @@ s32 setObjFloatC8(s32, f32);
 s32 refreshObjDobjState(s32, s32);
 s32 setObjVec4Xyz(s32, f32, f32, s32);
 s32 setObjFloatDC(s32, f32);
-s32 func_802958CC(s32, f32);
+s32 setObjFloatE0(s32, f32);
 s32 setObjVec3(s32, f32, f32, f32);
 
 void func_802C1660(u8 *arg0, f32 arg1, s32 arg2)
@@ -52,7 +52,7 @@ void func_802C1660(u8 *arg0, f32 arg1, s32 arg2)
             refreshObjDobjState(temp_v0_2, 0x63);
             setObjVec4Xyz(*var_s0, *(f32 *)((s8 *)sp9C[0] + var_s1) * (__repair_pin_0 = 2.0f), 0.0f, *(s32 *)((s8 *)sp9C[1] + var_s1));
             setObjFloatDC(*var_s0, 5.0f);
-            func_802958CC(*var_s0, 5.0f);
+            setObjFloatE0(*var_s0, 5.0f);
             setObjVec3(*var_s0, 0.0f, 0.0f, temp_fs5);
         }
         var_s1 += 4;

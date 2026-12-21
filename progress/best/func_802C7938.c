@@ -5,7 +5,7 @@ extern f32 D_80341EC0, D_80341EC4, D_80341EC8, D_80341ECC, D_80341ED0, D_80341ED
 extern u8 sMusicVolumeLevel;
 void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_802AFFF8(void *, f32);
+void setObjFloat32AC(void *, f32);
 void resetSubObjMtxAndCopy(s32);
 s32 getVehicleObj(void *);
 void math_mtx4Identity(float *);
@@ -95,7 +95,7 @@ s32 func_802C7938(u8 *arg0, s32 arg1, f32 arg2, f32 unused_parameter) {
             temp_a0_4 = *(void **) (arg0 + 0x14);
             if (D_80341EEC <= *(f32 *) ((u8 *) temp_a0_4 + 0x32A8)) {
                 ((PtrRec_arg0 *) arg0)->f95B5 = 1;
-                func_802AFFF8(temp_a0_4, 3600.0f);
+                setObjFloat32AC(temp_a0_4, 3600.0f);
                 temp_v0_3 = getAuxSlot(*(void **) (arg0 + 0x14), 1);
                 *(s32 *) ((u8 *) temp_v0_3 + 0x78) &= ~4;
                 *(s32 *) ((u8 *) temp_v0_3 + 0x248) &= ~4;

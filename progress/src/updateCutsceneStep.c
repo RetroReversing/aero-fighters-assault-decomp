@@ -19,7 +19,7 @@ s32 mtxTranslateBy(void *, s32, f32, s32); /* extern */
 void *getAuxSlot(void *, s32);               /* extern */
 s32 setVehicleMoveTarget(void *, void *, s32, s32, f32); /* extern */
 s32 setupDefaultStageSlot(void *, s32);             /* extern */
-s32 func_802AFFF8(void *, f32);                 /* extern */
+s32 setObjFloat32AC(void *, f32);                 /* extern */
 s32 setSubObjectLink(void *);                      /* extern */
 s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32); /* extern */
 void *getVehicleObj(void *);                        /* extern */
@@ -51,7 +51,7 @@ typedef struct { unsigned char pad_0[36]; int field_24; unsigned char pad_28[76]
         temp = *(f32 *)((s8 *)temp_v0 + 0x32AC);
         staged_value = temp;
         staged_value += 120.0f;
-        func_802AFFF8(temp_v0, staged_value);
+        setObjFloat32AC(temp_v0, staged_value);
         temp_v0 = getAuxSlot((*(s32 **)((s8 *)seq + 0x14)), 1);
         (*(s32 *)((s8 *)temp_v0 + 0x78)) = (s32) ((*(s32 *)((s8 *)temp_v0 + 0x78)) & ~4);
         setSubObjectLink(temp_v0);

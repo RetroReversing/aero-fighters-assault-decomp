@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setObjFloatDC(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0xDC) = arg1;
+/* Stores a float at object offset 0xDC (paired with the 0xE0 setter in burst effects). */ void setObjFloatDC(void *obj, f32 value) {
+    M2C_FIELD(obj, f32 *, 0xDC) = value;
 }

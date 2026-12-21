@@ -4,7 +4,7 @@ void setChanRecordState(s32, s32);
 void setChanTerraId(s32, s32);
 void setChanEnvId(s32, s32);
 void loadLevelDs(s32);
-void func_802AFFF8(void *, s32);
+void setObjFloat32AC(void *, s32);
 void loadCraftSideLevels(void);
 void playMusicTrack(void *, s32, f32);
 void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
@@ -39,7 +39,7 @@ typedef struct { s32 w[7]; } Blk;
     setChanRecordState(0, 3);
     setChanTerraId(0, *(s32 *)(stage + 0x24));
     setChanEnvId(0, 4);
-    func_802AFFF8(*(void **)(stage + 0x14), 0x43960000);
+    setObjFloat32AC(*(void **)(stage + 0x14), 0x43960000);
     {
         u8 *t = *(u8 **)(stage + 0x14);
         t[0x716C] = 0;

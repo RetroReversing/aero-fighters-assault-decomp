@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 
 s32 allocEntityId();
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_802C5708();
+void setObjByte90();
 void setMountYawRange(void *, f32);
 void setMountPitchRange(void *, f32);
 void setMountRollRange(void *, f32);
 void setMountRange(void *, f32);
-void func_802C57CC(void *, f32);
+void setMountTurnRate(void *, f32);
 void func_802D2774();
 void setObjBoundsRadius(void *, f32);
 void math_mtx4Identity(float *);
@@ -115,7 +115,7 @@ typedef struct {
     mtxTranslateBy(mtx, 0.0f, 0.0f, 35.0f);
     for (idx = 0; idx < 3; idx++) {
         initWeaponMount(&(((Rec_func_80315DDC_arg0 *) ufo)->mountsA[idx]), 0x2E, mtx, (((Rec_func_80315DDC_arg0 *) ufo)->m14));
-        func_802C57CC(&(((Rec_func_80315DDC_arg0 *) ufo)->mountsA[idx]), 0.2f);
+        setMountTurnRate(&(((Rec_func_80315DDC_arg0 *) ufo)->mountsA[idx]), 0.2f);
         setMountYawRange(&(((Rec_func_80315DDC_arg0 *) ufo)->mountsA[idx]), 180.0f);
         setMountPitchRange(&(((Rec_func_80315DDC_arg0 *) ufo)->mountsA[idx]), 45.0f);
         setMountRollRange(&(((Rec_func_80315DDC_arg0 *) ufo)->mountsA[idx]), -45.0f);
@@ -123,7 +123,7 @@ typedef struct {
     }
     for (idx = 0; idx < 3; idx++) {
         initWeaponMount(&(((Rec_func_80315DDC_arg0 *) ufo)->mountsB[idx]), 0x2D, mtx, (((Rec_func_80315DDC_arg0 *) ufo)->m14));
-        func_802C57CC(&(((Rec_func_80315DDC_arg0 *) ufo)->mountsB[idx]), 0.33f);
+        setMountTurnRate(&(((Rec_func_80315DDC_arg0 *) ufo)->mountsB[idx]), 0.33f);
         setMountYawRange(&(((Rec_func_80315DDC_arg0 *) ufo)->mountsB[idx]), 180.0f);
         setMountPitchRange(&(((Rec_func_80315DDC_arg0 *) ufo)->mountsB[idx]), 45.0f);
         setMountRollRange(&(((Rec_func_80315DDC_arg0 *) ufo)->mountsB[idx]), -45.0f);
@@ -131,11 +131,11 @@ typedef struct {
     }
     sub = &(((Rec_func_80315DDC_arg0 *) ufo)->mountC);
     initWeaponMount(sub, 0x16, mtx, (((Rec_func_80315DDC_arg0 *) ufo)->m14));
-    func_802C57CC(sub, 1.1f);
+    setMountTurnRate(sub, 1.1f);
     setMountYawRange(sub, 180.0f);
     setMountPitchRange(sub, 45.0f);
     setMountRollRange(sub, -45.0f);
-    func_802C5708(sub, 2U);
+    setObjByte90(sub, 2U);
     setMountRange(sub, 4000.0f);
     (((Rec_func_80315DDC_arg0 *) ufo)->mDB8) = 1;
     (((Rec_func_80315DDC_arg0 *) ufo)->mDBA) = 0;

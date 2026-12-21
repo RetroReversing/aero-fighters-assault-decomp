@@ -22,7 +22,7 @@ s32 fireMountedWeapon(void *, f32);
 s32 fireTargetedShots(void *, f32);
 s32 updateTargetingBeam(void *, f32);
 s32 spawnYellowMuzzleFlash(void *, f32);
-s32 func_802C47AC(void *, f32);
+s32 setObjFloatF4(void *, f32);
 
 u8 actorDispatchMode(void *arg0, f32 arg1, f32 arg2)
 {
@@ -122,7 +122,7 @@ u8 actorDispatchMode(void *arg0, f32 arg1, f32 arg2)
         spawnYellowMuzzleFlash(arg0, arg1);
         break;
       case 0x32:
-        func_802C47AC(arg0, arg1);
+        setObjFloatF4(arg0, arg1);
         break;
     }
   }

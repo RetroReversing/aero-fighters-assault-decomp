@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setSubObjectLink(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x248) = (s32) M2C_FIELD(arg0, s32 *, 0x78);
+/* Copies the word at object offset 0x78 into the link slot at offset 0x248. */ void setSubObjectLink(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x248) = (s32) M2C_FIELD(obj, s32 *, 0x78);
 }

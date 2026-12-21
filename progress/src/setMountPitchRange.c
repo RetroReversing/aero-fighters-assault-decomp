@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setMountPitchRange(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x160) = arg1;
+/* Stores the pitch range value (float) at offset 0x160 of a gun mount object. */ void setMountPitchRange(void *mount, f32 pitchRange) {
+    M2C_FIELD(mount, f32 *, 0x160) = pitchRange;
 }

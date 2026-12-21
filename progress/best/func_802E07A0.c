@@ -34,7 +34,7 @@ s32 func_80318774(void *); /* matched callee */
 s32 func_8031877C(void *); /* matched callee */
 void func_80318E8C(void *, s32); /* matched callee */
 M2C_UNK func_802DF5EC();                            /* extern */
-M2C_UNK func_802E1D30(u8 *, f32, s32);              /* extern */
+M2C_UNK updateEnemyTargeting(u8 *, f32, s32);              /* extern */
 M2C_UNK updateTargetLock(u8 *, f32, s32);              /* extern */
 M2C_UNK func_802E2164(u8 *, f32, s32);              /* extern */
 M2C_UNK func_802E256C(u8 *, f32, s32);              /* extern */
@@ -630,7 +630,7 @@ block_214:
             }
             break;
         case 4:                                     /* switch 2 */
-            func_802E1D30(arg0, arg1, arg2);
+            updateEnemyTargeting(arg0, arg1, arg2);
             break;
         case 5:                                     /* switch 2 */
             if (M2C_FIELD(arg0, s32 *, 0xD8) != 0) {

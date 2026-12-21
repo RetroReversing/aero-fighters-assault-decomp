@@ -7,7 +7,7 @@ void loadCraftSideLevels(void);
 void setChanRecordState(s32, s32);
 void setChanTerraId(s32, s32);
 void setChanEnvId(s32, s32);
-void func_802AFFF8(void *, f32);
+void setObjFloat32AC(void *, f32);
 u8 playMusicTrack(void *, s32, f32);
 void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 void func_80309CC8(s32, s32, s32);
@@ -55,7 +55,7 @@ typedef struct
   m14 = ((Rec_func_802B28E4 *) actor)->m14;
   ((Rec_func_802B28E4 *) m14)->m7168 = 6;
   setChanEnvId(0, 6);
-  func_802AFFF8(((Rec_func_802B28E4 *) actor)->m14, 300.0f);
+  setObjFloat32AC(((Rec_func_802B28E4 *) actor)->m14, 300.0f);
   m14 = ((Rec_func_802B28E4 *) actor)->m14;
   ((Rec_func_802B28E4 *) m14)->m716C = 1;
   m14 = ((Rec_func_802B28E4 *) actor)->m14;

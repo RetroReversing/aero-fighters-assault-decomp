@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setMountYawRange(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x15C) = arg1;
+/* Stores the mount's yaw range as a float at object offset 0x15C. */ void setMountYawRange(void *obj, f32 yawRange) {
+    M2C_FIELD(obj, f32 *, 0x15C) = yawRange;
 }

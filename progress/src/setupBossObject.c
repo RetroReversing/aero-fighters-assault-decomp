@@ -20,14 +20,14 @@ void clearEntityFlags(s32, s32); /* matched callee */
 s32 allocEntityId(void); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 spawnBossPart(s32, s32, s32, s32); /* matched callee */
-void func_802C5358(void *, char); /* matched callee */
-void func_802C5708(void *, unsigned char); /* matched callee */
+void setObjByteFC(void *, char); /* matched callee */
+void setObjByte90(void *, unsigned char); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
 void setMountRange(void *, f32); /* matched callee */
 void func_802C57BC(void *, s32); /* matched callee */
-void func_802C57CC(void *, f32); /* matched callee */
+void setMountTurnRate(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
 void func_802D68AC(void *, unsigned short); /* matched callee */
 void initWeaponMountParts(void *, s32, s32, s32, s32, s16, s16, s16); /* matched callee */
@@ -225,23 +225,23 @@ typedef struct {
     setMountPitchRange((boss + 0x490), 90.0f);
     setMountRollRange((boss + 0x490), -90.0f);
     func_802C57BC((boss + 0x490), 3);
-    func_802C57CC((boss + 0x490), 0.5f);
+    setMountTurnRate((boss + 0x490), 0.5f);
     
     initWeaponMount((boss + 0x624), 0xB, sp40_rows[0], 1);
     setMountRange((boss + 0x624), 1200.0f);
     setMountYawRange((boss + 0x624), 60.0f);
     setMountPitchRange((boss + 0x624), 60.0f);
     setMountRollRange((boss + 0x624), -60.0f);
-    func_802C57CC((boss + 0x624), 0.8f);
-    func_802C5358((boss + 0x624), 1);
+    setMountTurnRate((boss + 0x624), 0.8f);
+    setObjByteFC((boss + 0x624), 1);
     
     initWeaponMount((boss + 0x7B8), 0xB, sp40_rows[0], 1);
     setMountRange((boss + 0x7B8), 1200.0f);
     setMountYawRange((boss + 0x7B8), 60.0f);
     setMountPitchRange((boss + 0x7B8), 60.0f);
     setMountRollRange((boss + 0x7B8), -60.0f);
-    func_802C57CC((boss + 0x7B8), 0.8f);
-    func_802C5358((boss + 0x7B8), 1);
+    setMountTurnRate((boss + 0x7B8), 0.8f);
+    setObjByteFC((boss + 0x7B8), 1);
     
     initWeaponMount((boss + 0x94C), 0x2D, sp40_rows[0], 1);
     setMountRange((boss + 0x94C), 1200.0f);
@@ -249,7 +249,7 @@ typedef struct {
     setMountPitchRange((boss + 0x94C), 90.0f);
     setMountRollRange((boss + 0x94C), -90.0f);
     func_802C57BC((boss + 0x94C), 3);
-    func_802C57CC((boss + 0x94C), 0.2f);
+    setMountTurnRate((boss + 0x94C), 0.2f);
     
     initWeaponMount((boss + 0xAE0), 0x2D, sp40_rows[0], 1);
     setMountRange((boss + 0xAE0), 1200.0f);
@@ -257,7 +257,7 @@ typedef struct {
     setMountPitchRange((boss + 0xAE0), 90.0f);
     setMountRollRange((boss + 0xAE0), -90.0f);
     func_802C57BC((boss + 0xAE0), 3);
-    func_802C57CC((boss + 0xAE0), 0.2f);
+    setMountTurnRate((boss + 0xAE0), 0.2f);
     
     initWeaponMount((boss + 0xC74), 0x16, sp40_rows[0], 1);
     setMountRange((boss + 0xC74), 1200.0f);
@@ -265,8 +265,8 @@ typedef struct {
     setMountPitchRange((boss + 0xC74), 90.0f);
     setMountRollRange((boss + 0xC74), -90.0f);
     func_802C57BC((boss + 0xC74), 0x3E8);
-    func_802C57CC((boss + 0xC74), 5.0f);
-    func_802C5708((boss + 0xC74), 2U);
+    setMountTurnRate((boss + 0xC74), 5.0f);
+    setObjByte90((boss + 0xC74), 2U);
     spawnBossPart((((Rec_func_802BF998_arg0 *) boss)->m2E8), (((Rec_func_802BF998_arg0 *) boss)->m4), 4, 1);
     M2C_FIELD(((((Rec_func_802BF998_arg0 *) boss)->m1A0)), M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(((((Rec_func_802BF998_arg0 *) boss)->m1A0)), s16 *, 0xB8) + boss, 0x2C);
     (((Rec_func_802BF998_arg0 *) boss)->mF30) = 0;

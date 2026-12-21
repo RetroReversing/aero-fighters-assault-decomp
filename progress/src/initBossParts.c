@@ -14,7 +14,7 @@ void setMountYawRange(void *, f32);
 void setMountPitchRange(void *, f32);
 void setMountRollRange(void *, f32);
 void setMountRange(void *, f32);
-void func_802C57CC(void *, f32);
+void setMountTurnRate(void *, f32);
 void func_802D2774(void *, unsigned char);
 void setObjBoundsRadius(void *, f32);
 void math_mtx4Identity(float *);
@@ -55,7 +55,7 @@ extern Vec3Block D_80327B14;
   setMountPitchRange(obj, 75.0f);
   setMountRollRange(obj, 0.0f);
   setMountRange(obj, 1000.0f);
-  func_802C57CC(obj, 12.5f);
+  setMountTurnRate(obj, 12.5f);
   posTable = D_80327B14;
   i = 0;
   do
@@ -67,7 +67,7 @@ extern Vec3Block D_80327B14;
     setMountPitchRange(((u8 *) (boss + 0x284)) + (i * 0x194), 75.0f);
     setMountRollRange(((u8 *) (boss + 0x284)) + (i * 0x194), 10.0f);
     setMountRange(((u8 *) (boss + 0x284)) + (i * 0x194), 875.0f);
-    func_802C57CC(((u8 *) (boss + 0x284)) + (i * 0x194), (0, 3.0f) + (((f32)i) * 3.0f));
+    setMountTurnRate(((u8 *) (boss + 0x284)) + (i * 0x194), (0, 3.0f) + (((f32)i) * 3.0f));
     i += 1;
   }
   while (i != 3);

@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setMountRange(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x154) = arg1;
+/* Stores the range value (float) at offset 0x154 of a gun mount object. */ void setMountRange(void *mount, f32 range) {
+    M2C_FIELD(mount, f32 *, 0x154) = range;
 }

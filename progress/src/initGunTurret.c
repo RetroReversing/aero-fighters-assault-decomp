@@ -20,7 +20,7 @@ void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
 void setMountRange(void *, f32); /* matched callee */
-void func_802C57CC(void *, f32); /* matched callee */
+void setMountTurnRate(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
 void setObjBoundsRadius(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
@@ -51,6 +51,6 @@ typedef struct { s16 off; s16 pad; void (*fn)(); } VEnt;
     setMountPitchRange(mount, 20.0f);
     setMountRollRange(mount, -20.0f);
     setMountRange(mount, 500.0f);
-    func_802C57CC(mount, 0.5f);
+    setMountTurnRate(mount, 0.5f);
     M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x1A0), s16 *, 0xB8) + obj, 0x20);
 }

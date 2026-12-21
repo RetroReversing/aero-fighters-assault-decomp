@@ -24,7 +24,7 @@ s32 readIndexedByte(void *, s32);
 s32 readObjByteTable(void *, s32);
 void func_802E7DA0(void *, s32);
 void func_802E790C(void *, s32);
-void func_802AFFF8(void *, f32);
+void setObjFloat32AC(void *, f32);
 void debugPrintf(void *);
 
 /* Resets the per-match gameplay state for the current game mode: timers, player and CPU setup, and the stage/actor objects, then runs the stage's init hook. */ void initGameplayState(u8 *arg0_in) {
@@ -112,7 +112,7 @@ void debugPrintf(void *);
         default:
             break;
         }
-        func_802AFFF8(state, (f32)timerFrames);
+        setObjFloat32AC(state, (f32)timerFrames);
     }
     if (*(void **)(state + 0x65FC) != NULL) {
         ((void (*)(void *, void *, f32, void *))(*(s32 **)((s8 *)*(void **)(state + 0x65FC) + 0x6C))[19])((s8 *)*(void **)(state + 0x65FC) + *(s16 *)((s8 *)*(void **)((s8 *)*(void **)(state + 0x65FC) + 0x6C) + 0x48), state, *(f32 *)(state + 0x32A8), (state + 0x365C));

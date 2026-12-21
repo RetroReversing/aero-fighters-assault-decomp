@@ -7,7 +7,7 @@ void setMountPitchRange(void *, f32);
 void setMountRollRange(void *, f32);
 void setMountRange(void *, f32);
 void func_802C57BC(void *, s32);
-void func_802C57CC(void *, f32);
+void setMountTurnRate(void *, f32);
 void setObjFlagByte(void *, char);
 void setObjBoundsRadius(void *, f32);
 void func_80318E7C(void *, s32);
@@ -119,7 +119,7 @@ Ldone:
     } else {
         func_802C57BC(actor + 0x4F8, 0x3E8);
     }
-    func_802C57CC(actor + 0x4F8, 4.0f);
+    setMountTurnRate(actor + 0x4F8, 4.0f);
     setMountYawRange(actor + 0x4F8, 180.0f);
     setMountPitchRange(actor + 0x4F8, 75.0f);
     setMountRollRange(actor + 0x4F8, -75.0f);

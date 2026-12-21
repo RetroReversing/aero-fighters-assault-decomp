@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 mtxCopy(void *, s32 *);           /* extern */
 s32 setVehicleMoveTarget(void *, void *, s32, s32, f32); /* extern */
 s32 setupDefaultStageSlot(void *, s32);             /* extern */
-s32 func_802AFFF8(void *, f32);                 /* extern */
+s32 setObjFloat32AC(void *, f32);                 /* extern */
 s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32); /* extern */
 s32 resetPhaseTimer(void *);                      /* extern */
 s32 setObjectPosition(void *, s32, s32, s32); /* extern */
@@ -45,7 +45,7 @@ void func_80303A74(u8 *arg0_in, f32 arg1) {
         temp = *(f32 *)((s8 *)temp_a0 + 0x32AC);
         staged_value = temp;
         staged_value += 60.0f;
-        func_802AFFF8(temp_a0, staged_value);
+        setObjFloat32AC(temp_a0, staged_value);
         temp_a1 = (arg0 + 0x70);
         sp30 = temp_a1;
         setVehicleMoveTarget((*(s32 **)((s8 *)arg0 + 0x14)), temp_a1, 0x44FA0000, 0xC4FA0000, 300.0f);

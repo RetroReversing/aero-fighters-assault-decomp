@@ -19,7 +19,7 @@ void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
-void func_802C57CC(void *, f32); /* matched callee */
+void setMountTurnRate(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK initWeaponMount(void *, M2C_UNK, f32 *, M2C_UNK); /* extern */
 
@@ -35,5 +35,5 @@ M2C_UNK initWeaponMount(void *, M2C_UNK, f32 *, M2C_UNK); /* extern */
     setMountYawRange(mount, 180.0f);
     setMountPitchRange(mount, 90.0f);
     setMountRollRange(mount, 0.0f);
-    func_802C57CC(mount, 60.0f);
+    setMountTurnRate(mount, 60.0f);
 }
