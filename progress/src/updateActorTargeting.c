@@ -3,8 +3,8 @@ s32 actorDispatchMode(void *, f32, f32);
 s32 actorPartAActive(void *);
 s32 actorPartBActive(void *);
 f32 actorDistanceToObject(void *, s32);
-f32 func_80318340(s32);
-f32 func_80318348(void *);
+f32 getStatCurrent(s32);
+f32 getStatMax(void *);
 f32 func_80318490(void *, s32);
 extern f32 D_80343B78;
 extern f32 D_80343B7C;
@@ -45,8 +45,8 @@ extern f32 D_80343B88[];
         if ((distA < (*(f32 *)(actor + 0x74) * D_80343B88[0])) && (distB < (*(f32 *)(actor + 0x70) * 1.5f)) && ((randomFloat() < *(f32 *)(actor + 0x38)) || ((type2 = *(s32 *)(actor + 0x18)) == 0xE) || (type2 == 0xF) || (type2 == 0x10))) {
             actorDispatchMode(actor + 0x1070, now, aimError);
             if (*(s32 *)(actor + 0xD8) != 0) {
-                ratio = func_80318348(actor);
-                if (func_80318340(*(s32 *)(actor + 0xD8)) < (ratio * 0.25f)) {
+                ratio = getStatMax(actor);
+                if (getStatCurrent(*(s32 *)(actor + 0xD8)) < (ratio * 0.25f)) {
                     actorPartBActive(actor);
                 }
             }

@@ -38,7 +38,7 @@ M2C_UNK spawnBlastIfClear(u8 *, M2C_UNK *);             /* extern */
 s32 spawnWeaponIfClear(u8 *, M2C_UNK *);                 /* extern */
 s32 getObjectSlot(u8 *, M2C_UNK);                   /* extern */
 s32 lockOnTarget(u8 *, M2C_UNK *, M2C_UNK *, f32, f32, s32, s32); /* extern */
-s32 func_802AF580(u8 *, M2C_UNK *, f32, f32, f32, s32, s32); /* extern */
+s32 checkObjectContact(u8 *, M2C_UNK *, f32, f32, f32, s32, s32); /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 M2C_UNK func_802D405C(u8 *, void *, s32, f32);            /* extern */
 s32 startSoundEmitter(u8 *, void *, M2C_UNK, s32, s32); /* extern */
@@ -253,7 +253,7 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
         if (var_fv0 == 0.0f) {
             var_v0 = lockOnTarget(sGameState, &sp2B0, &sp2F0, (((Rec_func_802D0CD8_arg0 *) arg0)->m50), (((Rec_func_802D0CD8_arg0 *) arg0)->m54), (((Rec_func_802D0CD8_arg0 *) arg0)->m4C), 1);
         } else {
-            var_v0 = func_802AF580(sGameState, &sp2F0, var_fv0, (((Rec_func_802D0CD8_arg0 *) arg0)->m50), (((Rec_func_802D0CD8_arg0 *) arg0)->m54), (((Rec_func_802D0CD8_arg0 *) arg0)->m4C), 1);
+            var_v0 = checkObjectContact(sGameState, &sp2F0, var_fv0, (((Rec_func_802D0CD8_arg0 *) arg0)->m50), (((Rec_func_802D0CD8_arg0 *) arg0)->m54), (((Rec_func_802D0CD8_arg0 *) arg0)->m4C), 1);
         }
         sp330 = var_v0;
         if (var_v0 != 0) {

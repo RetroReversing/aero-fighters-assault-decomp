@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 f32 func_80223F4C(s32, s32);                    /* extern */
 s32 func_80223F70(s32, s32);                        /* extern */
 s32 mtxSetFromPosAngles(f32, f32, f32, s32, f32, f32, s32 *); /* extern */
-f32 func_802D054C(f32, f32, f32);                   /* extern */
+f32 approxLength3(f32, f32, f32);                   /* extern */
 s32 func_802D254C(void *);                      /* extern */
 f32 func_802D2574(void *);                          /* extern */
 f32 func_802D25E0(void *);                          /* extern */
@@ -531,7 +531,7 @@ block_65:
         temp_v0_10 = (((Rec_func_802E327C_arg0 *) arg0)->m650);
         if ((temp_v0_10 == 0) || (temp_v0_10 == 1))
         {
-            if (((((Rec_func_802E327C_arg0 *) arg0)->m18) == 2) && (sGameMode == 0xE) && ((((Rec_func_802E327C_arg0 *) arg0)->m941) == 0) && ((temp_s0_7 = (((Rec_func_802E327C_arg0 *) arg0)->m1A0), (*(s32 (**)(void *, s32 *))((s8 *)temp_s0_7 + 0x64))((((Rec_func_802E327C_temp_s0_7 *) temp_s0_7)->m60) + arg0, &sp84), sp78 = spBC, sp80 = spB4, sp7C = spB8, sp50 = func_802D054C(spB4 - D_80343E00, spB8 - D_80343E04, spBC - 177.0f), temp_fv1_3 = sp78 - 177.0f, sp38 = temp_fv1_3, sp4C = func_802D054C(sp80 - D_80343E08, sp7C - D_80343E0C, temp_fv1_3), temp_fv0_4 = func_802D054C(sp80 - D_80343E10, sp7C - D_80343E14, sp38), (sp50 < 35.0f)) || (sp4C < 35.0f) || (temp_fv0_4 < 35.0f)))
+            if (((((Rec_func_802E327C_arg0 *) arg0)->m18) == 2) && (sGameMode == 0xE) && ((((Rec_func_802E327C_arg0 *) arg0)->m941) == 0) && ((temp_s0_7 = (((Rec_func_802E327C_arg0 *) arg0)->m1A0), (*(s32 (**)(void *, s32 *))((s8 *)temp_s0_7 + 0x64))((((Rec_func_802E327C_temp_s0_7 *) temp_s0_7)->m60) + arg0, &sp84), sp78 = spBC, sp80 = spB4, sp7C = spB8, sp50 = approxLength3(spB4 - D_80343E00, spB8 - D_80343E04, spBC - 177.0f), temp_fv1_3 = sp78 - 177.0f, sp38 = temp_fv1_3, sp4C = approxLength3(sp80 - D_80343E08, sp7C - D_80343E0C, temp_fv1_3), temp_fv0_4 = approxLength3(sp80 - D_80343E10, sp7C - D_80343E14, sp38), (sp50 < 35.0f)) || (sp4C < 35.0f) || (temp_fv0_4 < 35.0f)))
             {
                 stackBlock40.sp44 = 0xFF;
                 startSoundEmitter(gVehicleManager + 0x8F4, &stackBlock40, 0x69, func_80305E10(0x1F40, 0), 0x30);

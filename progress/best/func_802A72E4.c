@@ -22,7 +22,7 @@ u8 updateSelectorChannel(u8);
 s32 func_802FA208(void *);
 void initSelectorTable(u8 *, void *);
 void func_80302418(void *, s32, void *);
-void func_80302460(void *);
+void updateEmitterSlots(void *);
 void resetSelectorBank(void *);
 void updateMusicVolume(void *, f32);
 void func_8030BFA0(s32);
@@ -82,7 +82,7 @@ void func_802A72E4(u8 *arg0) {
                     func_802BCE4C(arg0 + 0x6368, 0);
                 }
                 math_mtx4Identity(sp80);
-                func_80302460(arg0 + 0x8F4);
+                updateEmitterSlots(arg0 + 0x8F4);
                 func_80302418(arg0 + 0x8F4, 0, sp80);
                 temp_v1 = *(void **)(arg0 + 0x65FC);
                 { void *__fence_temp_v1; do { __fence_temp_v1 = temp_v1; } while (0); temp_v0_2 = *(void **)((s8 *)__fence_temp_v1 + 0x6C); }

@@ -1,7 +1,7 @@
 s32 func_80205AA0(s32, s32);
 s32 func_80205B0C(s32, s32, s32 *);
 s32 func_80205BBC(s32, f32 *);
-s32 func_80205C7C(s32, s32, s32, s32, f32, f32, f32);
+s32 setChanRegion(s32, s32, s32, s32, f32, f32, f32);
 s32 func_80205D70(s32, s32, s32, s32, s32);
 s32 func_80205E0C(s32, s32);
 s32 func_80205F60(s32);
@@ -44,7 +44,7 @@ extern s32 func_802CE36C;
         sp78[2] = D_80340D68;
         setTextFontIndex(0);
         func_80205AA0(0, 1);
-        func_80205C7C(0, -0x3F800000, 0x40800000, -0x3FC00000, 3.0f, 10.0f, D_80340D6C);
+        setChanRegion(0, -0x3F800000, 0x40800000, -0x3FC00000, 3.0f, 10.0f, D_80340D6C);
         func_80205D70(0, 0x10, 0x130, 0x10, 0xE0);
         func_80205E0C(0, 2);
         func_80309CC8(0, 0, 0);

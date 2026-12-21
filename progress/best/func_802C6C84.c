@@ -3,7 +3,7 @@ void func_8030A92C(void);
 void func_80205AA0(s32, s32);
 void func_80205EBC(s32, s32);
 void func_80205E0C(s32, s32);
-void func_80205C7C(s32, f32, f32, f32, f32, f32, f32);
+void setChanRegion(s32, f32, f32, f32, f32, f32, f32);
 void func_802AFFF8(void *, f32);
 void playMusicTrack(void *, s32, f32);
 void initPlacementTable(void *);
@@ -42,7 +42,7 @@ s32 func_802C6C84(u8 *arg0, s32 arg1, f32 arg2) {
     temp = *(s8 **)(arg0 + 0x14);
     *(s32 *)(temp + 0x7168) = 5;
     func_80205E0C(0, 5);
-    func_80205C7C(0, D_80341E90 * 10.0f, D_80341E94 * 10.0f, D_80341E98 * 10.0f, D_80341E9C * 10.0f, 10.0f, D_80341EA0);
+    setChanRegion(0, D_80341E90 * 10.0f, D_80341E94 * 10.0f, D_80341E98 * 10.0f, D_80341E9C * 10.0f, 10.0f, D_80341EA0);
     func_802AFFF8(*(void **)(arg0 + 0x14), 600.0f);
     *(s32 *)(arg0 + 0x1124) = 1;
     sp30 = D_80326B24;

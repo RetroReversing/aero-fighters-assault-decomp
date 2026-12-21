@@ -25,7 +25,7 @@ void func_8022AA40(void); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
-f32 func_8022AE1C(f32, f32);                        /* extern */
+f32 approxAtan2(f32, f32);                        /* extern */
 s32 getObjectSlot(M2C_UNK);                 /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 extern u8 sGameMode;
@@ -85,7 +85,7 @@ __repair_addr = (char *)(M2C_FIELD(arg0, M2C_UNK **, 0));
             var_ft5 = D_803416DC;
         }
         spD8 = var_ft5;
-        var_fv1_2 = (func_8022AE1C(temp_ft4 / var_ft5, var_fv1 / var_ft5) - *arg3) + D_803416E0;
+        var_fv1_2 = (approxAtan2(temp_ft4 / var_ft5, var_fv1 / var_ft5) - *arg3) + D_803416E0;
         if (D_803416E4 < var_fv1_2) {
             var_fv1_2 -= D_803416E8;
         }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_802AA418(void *, s32, s32); /* matched callee */
-f32 func_80318348(void *); /* matched callee */
+f32 getStatMax(void *); /* matched callee */
 M2C_UNK initShuttleObject(s32);                         /* extern */
 
 typedef struct {
@@ -33,7 +33,7 @@ void func_802FD654(u8 *arg0) {
 
     initShuttleObject((s32)(arg0 + 0x70));
     func_802AA418(((Rec_func_802FD654_arg0 *) arg0)->m14, (s32)(arg0 + 0x70), 0);
-    f = func_80318348(arg0 + 0x70);
+    f = getStatMax(arg0 + 0x70);
     ((Rec_func_802FD654_arg0 *) arg0)->m9B00 = f;
     ((Rec_func_802FD654_arg0 *) arg0)->m9B04 = f - 100.0f;
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 memsetBytes(u8 *, s32, s32);      /* extern */
-s32 func_80230B80(u8 *, s32, s32);      /* extern */
+s32 eepromFileWrite(u8 *, s32, s32);      /* extern */
 s32 debugPrintf(s32 *, s8); /* extern */
 s32 func_802AED98(s32);                             /* extern */
 s32 func_8030CDE0(s32);                         /* extern */
@@ -325,7 +325,7 @@ s32 func_8030BFA0(s32 arg0) {
     if (D_8032AA90 != 0) {
 
     } else {
-        func_80230B80(&D_80348950, 0, 0x100);
+        eepromFileWrite(&D_80348950, 0, 0x100);
     }
     return 1;
 }

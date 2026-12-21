@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80230C78(u8 *, M2C_UNK, M2C_UNK);      /* extern */
+M2C_UNK eepromFileRead(u8 *, M2C_UNK, M2C_UNK);      /* extern */
 M2C_UNK func_8030AA50();        /* extern */
 M2C_UNK func_8030BEE8();                            /* extern */
 M2C_UNK func_8030BF18();                        /* extern */
@@ -366,7 +366,7 @@ s32 func_8030ACCC(s32 arg0) {
     u8 temp_t9;
     u8 temp_t9_14;
 
-    do { func_80230C78(&D_80348950, 0, 0x200); } while (0);
+    do { eepromFileRead(&D_80348950, 0, 0x200); } while (0);
     var_v0 = &D_80348952;
     var_v1 = D_80348951 + D_80348950;
     loop_0: {

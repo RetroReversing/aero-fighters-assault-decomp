@@ -10,7 +10,7 @@ extern void getEntityPartMatrix(s32 arg0, s32 arg1, void *arg2);
 extern void func_8021B240(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void math_mtx4Identity(f32 *arg0);
 extern void mtxRotateAxis(void *arg0, f32 arg1, s32 arg2);
-extern f32 func_80318340(void *arg0);
+extern f32 getStatCurrent(void *arg0);
 extern f32 fastSin(f32 arg0);
 extern s32 gSlotBase;
 extern f32 D_8033EC60, D_8033EC64, D_8033EC68, D_8033EC6C, D_8033EC70, D_8033EC74, D_8033EC78;
@@ -47,7 +47,7 @@ void func_8028B1F8(s8 *arg0, void *arg1, s32 arg2, s32 arg3) {
   getEntityPartMatrix(M2C_FIELD(temp_v0, s32 (**)(s8 *), 0xF4)(M2C_FIELD(temp_v0, s16 *, 0xF0) + arg0), 0, sp70);
   math_mtx4Identity(sp70);
   mtxRotateAxis(sp70, ((__repair_record_arg0*)arg0)->field_B0, 0x7A);
-  if (func_80318340(arg0) < D_8033EC68)
+  if (getStatCurrent(arg0) < D_8033EC68)
   {
     sp6C += ((__repair_record_arg0*)arg0)->field_2DC * fastSin(-((__repair_record_arg0*)arg0)->field_B0);
     sp68 += ((__repair_record_arg0*)arg0)->field_2DC * fastSin(((__repair_record_arg0*)arg0)->field_B0 + D_8033EC6C);

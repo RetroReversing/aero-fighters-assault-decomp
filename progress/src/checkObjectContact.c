@@ -1,0 +1,53 @@
+s32 func_80213490(s32, s32, s32, s32, f32, s32 *, s32 *, s32 *);
+s32 func_80213BA8(s32, s32, s32, s32, f32, s32 *, s32 *, s32 *);
+s32 func_80214E7C(f32, f32, s32, f32, s32 *, s32 *, s32 *);
+s32 func_802A93AC(void *, s32, s32, s32, f32, s32, s32);
+s32 func_802A9928(void *, s32, s32, void *, s32, s32);
+f32 func_802CF8D4(void *, void *);
+s32 func_803034F8(void *);
+s32 func_80308728(s32);
+void *func_80318350(void *);
+void math_mtx4Identity(void *);
+extern u8 sGameMode;
+
+/* Probes the stage around the object's position for a contact and applies the hit it finds. Returns the contact kind, or 0 for none. */
+s32 checkObjectContact(u8 *obj, void *pos, f32 radius, s32 extra, f32 extraF, s32 kind, u8 flags) {
+    s32 result;
+    s32 count;
+    s32 hitIdx;
+    s32 hitA;
+    s32 hitB;
+    s32 slot;
+    u8 *sub;
+    void *vt;
+    f32 mtx[16];
+
+    result = 0;
+    slot = func_80308728(*(s32 *)(obj + 0x65FC));
+    if (slot != -1) {
+        count = func_80213BA8(func_80308728(*(s32 *)(obj + 0x65FC)), *(s32 *)((u8 *)pos + 0x30), *(s32 *)((u8 *)pos + 0x34), *(s32 *)((u8 *)pos + 0x38), radius, &hitIdx, &hitA, &hitB);
+        if (count > 0) {
+            result = func_802A9928(obj, count, hitIdx, pos, kind, (s32) flags);
+        }
+    }
+    count = func_80214E7C(*(f32 *)((u8 *)pos + 0x30), *(f32 *)((u8 *)pos + 0x34), *(s32 *)((u8 *)pos + 0x38), radius, &hitIdx, &hitA, &hitB);
+    if (count > 0) {
+        result = func_802A93AC(obj, count, hitIdx, extra, extraF, kind, (s32) flags);
+    }
+    if (result == 0) {
+        u8 mode = sGameMode;
+        if (mode == 7) {
+            result = func_80213490(slot, *(s32 *)((u8 *)pos + 0x30), *(s32 *)((u8 *)pos + 0x34), *(s32 *)((u8 *)pos + 0x38), radius, &hitIdx, &hitA, &hitB);
+        }
+    }
+    if ((kind == 4) && (result != 0) && (result != 1) && (result != 5)) {
+        math_mtx4Identity(mtx);
+        sub = func_80318350(obj + 0x365C);
+        vt = *(void **)(sub + 0xD8);
+        (*(void (**)(void *, void *))((u8 *)vt + 0x14))(sub + *(s16 *)((u8 *)vt + 0x10), mtx);
+        if (func_802CF8D4(pos, mtx) > 1000.0f) {
+            func_803034F8(obj + 0x3230);
+        }
+    }
+    return result;
+}

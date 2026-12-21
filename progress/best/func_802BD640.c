@@ -32,7 +32,7 @@ M2C_UNK actorDispatchMode(void *, f32, f32);            /* extern */
 M2C_UNK func_802C57BC(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802CF03C(M2C_UNK, f32 *, f32 *, f32 *); /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
-f32 func_802D054C(f32, f32, f32);                   /* extern */
+f32 approxLength3(f32, f32, f32);                   /* extern */
 M2C_UNK startSoundEmitter(s32, void *, M2C_UNK, s32, s32); /* extern */
 s32 func_80305E10(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK func_803142F8(void *, f32, f32);            /* extern */
@@ -143,7 +143,7 @@ f32 __repair_var_fv0_2;
         temp_fa1 = sp318 - sp29C;
         sp340 = temp_fa0;
         sp33C = temp_fa1;
-        temp_fv0_2 = func_802D054C(temp_fa0, temp_fa1, temp_fv0);
+        temp_fv0_2 = approxLength3(temp_fa0, temp_fa1, temp_fv0);
         sp334 = temp_fv0_2;
         if ((temp_fv0_2 > 500.0f) && (temp_fv0_2 < 2000.0f))
         {

@@ -31,7 +31,7 @@ M2C_UNK func_802BA0B4(void *, s32, s32, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK
 f32 func_80317D28(void *);                          /* extern */
 s32 getVehicleActive(void *);                          /* extern */
 f32 getTargetAngle(void *);                          /* extern */
-f32 func_80318340(void *);                          /* extern */
+f32 getStatCurrent(void *);                          /* extern */
 f32 func_80318490(void *, void *);                  /* extern */
 M2C_UNK math_mtx4Identity(f32 *);                   /* extern */
 extern u8 sGameMode;
@@ -198,7 +198,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
             do
             {
                 temp_a3_3 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + (var_s3 * 4)), M2C_UNK **, 0x6EEC);
-                if ((temp_a3_3 != NULL) && (getVehicleActive(temp_a3_3) != 0) && (D_803416C4 < func_80318340(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + (var_s3 * 4)), M2C_UNK **, 0x6EEC))))
+                if ((temp_a3_3 != NULL) && (getVehicleActive(temp_a3_3) != 0) && (D_803416C4 < getStatCurrent(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + (var_s3 * 4)), M2C_UNK **, 0x6EEC))))
                 {
                     temp_fs0 = func_80318490(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + (var_s3 * 4)), M2C_UNK **, 0x6EEC), M2C_FIELD(arg0, M2C_UNK **, 4));
                     if (func_80317D28(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + (var_s3 * 4)), M2C_UNK **, 0x6EEC)) < sp114)
@@ -241,7 +241,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
             do
             {
                 temp_a3_7 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94);
-                if ((temp_a3_7 != NULL) && (getVehicleActive(temp_a3_7) != 0) && (D_803416C8 < func_80318340(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94))))
+                if ((temp_a3_7 != NULL) && (getVehicleActive(temp_a3_7) != 0) && (D_803416C8 < getStatCurrent(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94))))
                 {
                     s32 var_s1_2_c;
                     temp_fs0 = func_80318490(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94), M2C_FIELD(arg0, M2C_UNK **, 4));
@@ -272,7 +272,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
         do
         {
             temp_a3_9 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x7050);
-            if ((temp_a3_9 != NULL) && (D_803416CC < func_80318340(temp_a3_9)))
+            if ((temp_a3_9 != NULL) && (D_803416CC < getStatCurrent(temp_a3_9)))
             {
                 temp_fs0 = func_80318490(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x7050), M2C_FIELD(arg0, M2C_UNK **, 4));
                 var_s1_3 = 1;
@@ -300,7 +300,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
             if (getVehicleActive(M2C_FIELD(arg0, s8 **, 0) + 0x365C) != 0)
             {
                 temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C;
-                if ((temp_a0 != M2C_FIELD(arg0, M2C_UNK **, 4)) && (D_803416D0 < func_80318340(temp_a0)))
+                if ((temp_a0 != M2C_FIELD(arg0, M2C_UNK **, 4)) && (D_803416D0 < getStatCurrent(temp_a0)))
                 {
                     temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0);
                     temp_fs0 = func_80318490(temp_v0_2 + 0x365C, temp_v0_2 + 0x4E3C);
@@ -325,7 +325,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
             if (getVehicleActive(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C) != 0)
             {
                 temp_a0_2 = M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C;
-                if ((temp_a0_2 != M2C_FIELD(arg0, M2C_UNK **, 4)) && (D_803416D4 < func_80318340(temp_a0_2)))
+                if ((temp_a0_2 != M2C_FIELD(arg0, M2C_UNK **, 4)) && (D_803416D4 < getStatCurrent(temp_a0_2)))
                 {
                     temp_v0_5 = M2C_FIELD(arg0, M2C_UNK **, 0);
                     temp_fs0 = func_80318490(temp_v0_5 + 0x4E3C, temp_v0_5 + 0x365C);

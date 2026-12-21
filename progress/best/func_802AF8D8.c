@@ -34,7 +34,7 @@ M2C_UNK func_802A6B2C(u8 *);                        /* extern */
 M2C_UNK menuUpdateState(u8 *);                        /* extern */
 M2C_UNK func_802A72E4(u8 *);                        /* extern */
 M2C_UNK updateSubObjectPair(u8 *);                        /* extern */
-M2C_UNK func_802A78B0(u8 *);                        /* extern */
+M2C_UNK updateFacingMatrices(u8 *);                        /* extern */
 M2C_UNK updateObjectPools(u8 *);                        /* extern */
 M2C_UNK func_802A7C08(u8 *);                        /* extern */
 M2C_UNK updateStageTransition(u8 *);                        /* extern */
@@ -48,12 +48,12 @@ M2C_UNK initMenuState(u8 *, u8 *, u8 *, u8 *);      /* extern */
 M2C_UNK func_802E9B5C(s32);                         /* extern */
 M2C_UNK func_802FA278(u8 *, u8 *);                  /* extern */
 M2C_UNK func_80302418(s32, M2C_UNK, u8 *);          /* extern */
-M2C_UNK func_80302460(s32);                         /* extern */
+M2C_UNK updateEmitterSlots(s32);                         /* extern */
 M2C_UNK func_80302E54(s32, f32);                    /* extern */
 M2C_UNK func_8031762C(u8 *, u8 *, u8 *);            /* extern */
 s32 getVehicleActive(u8 *);                            /* extern */
-f32 func_80318340(u8 *);                            /* extern */
-M2C_UNK func_8031A6A4();                            /* extern */
+f32 getStatCurrent(u8 *);                            /* extern */
+M2C_UNK updateAllFx();                            /* extern */
 extern u8 sGameMode;
 
 void func_802AF8D8(u8 *arg0_in) {
@@ -86,11 +86,11 @@ void func_802AF8D8(u8 *arg0_in) {
                 M2C_FIELD(arg0, f32 *, 0x32B0) = temp_fv0;
                 M2C_FIELD(arg0, f32 *, 0x32A8) = (f32) (M2C_FIELD(arg0, f32 *, 0x32A8) + temp_fv0);
             }
-            func_80302460((arg0_in + 0x8F4));
+            updateEmitterSlots((arg0_in + 0x8F4));
             func_80302E54((arg0_in_2 + 0x3228), (f32) getTimerSeconds(0));
             if (func_802AFD50(arg0) != 0) {
                 func_802A89E0(arg0);
-                if (func_80318340(arg0 + 0x365C) > 0.0f) {
+                if (getStatCurrent(arg0 + 0x365C) > 0.0f) {
                     func_802A72E4(arg0);
                 }
             }
@@ -113,13 +113,13 @@ void func_802AF8D8(u8 *arg0_in) {
                     if (M2C_FIELD(arg0, M2C_UNK **, 0x65FC) != NULL) {
                         advanceStageGameMode(arg0);
                         if (M2C_FIELD(arg0, s32 *, 0x4E1C) != 0) {
-                            func_802A78B0(arg0);
+                            updateFacingMatrices(arg0);
                         }
                         goto block_14;
                     }
                 } else {
 block_14:
-                    func_8031A6A4();
+                    updateAllFx();
                     if (M2C_FIELD(arg0, M2C_UNK **, 0x65FC) != NULL) {
                         if ((((u8) temp_s3) != 0x1E) && (((u8) temp_s3) != 0x20)) {
                             if (((u8) temp_s3) != 0x21) {

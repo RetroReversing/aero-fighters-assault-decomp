@@ -2,9 +2,9 @@ s32 mtxTranslateBy(s32 *, f32, f32, f32);
 s32 func_802C5364(void *, s32, s32, s32 *, f32);
 s32 actorDispatchMode(void *, s32, s32);
 s32 mtxRotateAxis(s32 *, f32, s32);
-f32 func_80318340(s32);
+f32 getStatCurrent(s32);
 s32 math_mtx4Identity(s32 *);
-/* When the actor is in state 4, positions its two side sub-parts (left and right, offset by 50 units in x), dispatches each one, and moves the actor to state 5 once the value from func_80318340 drops to 5.0 or below. */ void updateTwinSubParts(void *actor, s32 arg1, s32 arg2)
+/* When the actor is in state 4, positions its two side sub-parts (left and right, offset by 50 units in x), dispatches each one, and moves the actor to state 5 once the value from getStatCurrent drops to 5.0 or below. */ void updateTwinSubParts(void *actor, s32 arg1, s32 arg2)
 {
   char mtx[0x40];
   if ((*((s16 *) (((char *) actor) + 0x284))) == 4)
@@ -30,7 +30,7 @@ s32 math_mtx4Identity(s32 *);
     subPart = (((unsigned char *) actor) + 0x428);
     func_802C5364((((unsigned char *) actor) + 0x428), arg1, arg2, mtx, 0.0f);
     actorDispatchMode(subPart, arg1, arg2);
-    if (func_80318340(*((s32 *) (((char *) actor) + 0x280))) <= 5.0f)
+    if (getStatCurrent(*((s32 *) (((char *) actor) + 0x280))) <= 5.0f)
     {
       *((s16 *) (((char *) actor) + 0x284)) = 5;
     }

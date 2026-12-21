@@ -23,7 +23,7 @@ f32 func_802AED10(void *); /* matched callee */
 s32 func_802BCEBC(void *, s32); /* matched callee */
 s32 func_802BCF98(void *); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
-f32 func_80318340(void *); /* matched callee */
+f32 getStatCurrent(void *); /* matched callee */
 s32 func_8031877C(void *); /* matched callee */
 f32 func_8031A328(void *); /* matched callee */
 void func_8031A330(void *, f32); /* matched callee */
@@ -164,7 +164,7 @@ void func_802B8B98(void *arg0, s32 arg1) {
                 {
                     temp_a0_2 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0), M2C_UNK **, 0x6EEC);
                     spD4 = temp_a0_2;
-                    if ((0.01f < func_80318340(temp_a0_2)) && (func_802BA0B4(arg0, arg1, spD4, &sp170, &sp16C, &sp168, &sp164, &sp160, &sp15C) != 0))
+                    if ((0.01f < getStatCurrent(temp_a0_2)) && (func_802BA0B4(arg0, arg1, spD4, &sp170, &sp16C, &sp168, &sp164, &sp160, &sp15C) != 0))
                     {
                         func_802BA8A4(arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, NULL, 0, 0xFF, 0x80, 0x3F800000);
                     }
@@ -184,7 +184,7 @@ void func_802B8B98(void *arg0, s32 arg1) {
                 {
                     temp_a0_4 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94);
                     spD4 = temp_a0_4;
-                    if ((0.01f < func_80318340(temp_a0_4)) && (func_802BA0B4(arg0, arg1, spD4, &sp170, &sp16C, &sp168, &sp164, &sp160, &sp15C) != 0))
+                    if ((0.01f < getStatCurrent(temp_a0_4)) && (func_802BA0B4(arg0, arg1, spD4, &sp170, &sp16C, &sp168, &sp164, &sp160, &sp15C) != 0))
                     {
                         sp168 = (void *)0x71;
                         var_a0 = 0;
@@ -294,7 +294,7 @@ block_46:
         do
         {
             temp_a0_6 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x7050);
-            if ((temp_a0_6 != NULL) && (D_80341738 < func_80318340(temp_a0_6)) && (func_802BA0B4(arg0, arg1, temp_a0_6, &sp170, &sp16C, &sp168, &sp164, &sp160, &sp15C) != 0))
+            if ((temp_a0_6 != NULL) && (D_80341738 < getStatCurrent(temp_a0_6)) && (func_802BA0B4(arg0, arg1, temp_a0_6, &sp170, &sp16C, &sp168, &sp164, &sp160, &sp15C) != 0))
             {
                 sp168 = (void *)0x71;
                 var_a0_2 = 0;
@@ -519,7 +519,7 @@ block_135:
                 if (temp_a0_9 != M2C_FIELD(arg0, M2C_UNK **, 4))
                 {
                     spD4 = temp_a0_9;
-                    if ((D_8034174C < func_80318340(temp_a0_9)) && (func_802BA0B4(arg0, arg1, spD4, &sp170, &sp16C, &sp168, &sp164, &sp160, &sp15C) != 0))
+                    if ((D_8034174C < getStatCurrent(temp_a0_9)) && (func_802BA0B4(arg0, arg1, spD4, &sp170, &sp16C, &sp168, &sp164, &sp160, &sp15C) != 0))
                     {
                         sp168 = (void *)0x71;
                         var_a0_4 = 0;
@@ -628,7 +628,7 @@ block_182:
                 if (temp_a0_11 != M2C_FIELD(arg0, M2C_UNK **, 4))
                 {
                     spD4 = temp_a0_11;
-                    if ((D_80341758 < func_80318340(temp_a0_11)) && (func_802BA0B4(arg0, arg1, spD4, &sp170, &sp16C, &sp168, &sp164, &sp160, &sp15C) != 0))
+                    if ((D_80341758 < getStatCurrent(temp_a0_11)) && (func_802BA0B4(arg0, arg1, spD4, &sp170, &sp16C, &sp168, &sp164, &sp160, &sp15C) != 0))
                     {
                         sp168 = (void *)0x71;
                         var_a0_5 = 0;

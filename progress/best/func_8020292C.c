@@ -1,6 +1,6 @@
 s32 alSndpGetState();
 s32 debugPrint();
-s32 func_802012BC();
+s32 initEmitterDefaults();
 s32 func_80202E78();
 s32 stopSoundVoice();
 s32 fault_assert();
@@ -102,7 +102,7 @@ void func_8020292C(u8 arg0)
       if (((__repair_record_temp_s0 *) temp_s0)->field_98 & 0x20)
       {
         debugPrint(sFmtObjectExpunged, arg0);
-        func_802012BC(temp_s0);
+        initEmitterDefaults(temp_s0);
       }
     }
     else

@@ -1,6 +1,6 @@
 void math_mtx4Identity(f32 *);
 s32 spawnWeaponEffect(s32, s32, f32 *, s32);
-s32 func_802CEF48(s32, s32, s32, s32, s32 *, s32 *);
+s32 getAimAnglesToPoint(s32, s32, s32, s32, s32 *, s32 *);
 s32 mtxRotateAxis(f32 *, s32, s32);
 extern s32 sGameState;
 
@@ -9,7 +9,7 @@ void func_8029F3C0(u8 *arg0, s32 arg1, u8 *arg2) {
     s32 sp2C;
     s32 sp28;
 
-    func_802CEF48(0, *(s32 *)(arg2 + 0x30), *(s32 *)(arg2 + 0x34), *(s32 *)(arg2 + 0x38), &sp2C, &sp28);
+    getAimAnglesToPoint(0, *(s32 *)(arg2 + 0x30), *(s32 *)(arg2 + 0x34), *(s32 *)(arg2 + 0x38), &sp2C, &sp28);
     math_mtx4Identity(sp30);
     sp30[12] = *(f32 *)(arg2 + 0x30);
     sp30[13] = *(f32 *)(arg2 + 0x34);

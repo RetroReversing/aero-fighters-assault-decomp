@@ -24,7 +24,7 @@ void animQueueBegin(s32); /* matched callee */
 void queueAnimClip(void *, s32, f32, f32); /* matched callee */
 void animQueueEnd(s32); /* matched callee */
 u8 func_803173BC(void *); /* matched callee */
-f32 func_80318340(void *); /* matched callee */
+f32 getStatCurrent(void *); /* matched callee */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK getObjectSlot(s32, M2C_UNK);                /* extern */
 M2C_UNK func_802F6BA4(s32, s32);                    /* extern */
@@ -149,7 +149,7 @@ s32 func_80313950(u8 *arg0, f32 arg1, f32 arg2) {
     case 5:
         temp_v0 = (((Rec_func_80313950_arg0 *) arg0)->m3F8);
         if (temp_v0 == 7) {
-            if ((func_803173BC((((Rec_func_80313950_arg0 *) arg0)->m3F0)) != 0) && (func_80318340((((Rec_func_80313950_arg0 *) arg0)->m3F0)) <= 0.0f)) {
+            if ((func_803173BC((((Rec_func_80313950_arg0 *) arg0)->m3F0)) != 0) && (getStatCurrent((((Rec_func_80313950_arg0 *) arg0)->m3F0)) <= 0.0f)) {
                 (((Rec_func_80313950_arg0 *) arg0)->m3F4) = (s16) ((((Rec_func_80313950_arg0 *) arg0)->m3F4) + 1);
                 if ((((Rec_func_80313950_arg0 *) arg0)->m3F4) == 6) {
                     func_802F71A0((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x6D0, 1);
@@ -168,7 +168,7 @@ s32 func_80313950(u8 *arg0, f32 arg1, f32 arg2) {
                 func_802F6BA4(temp_v0_3 + 0x6D0, (((Rec_func_80313950_temp_v0_3 *) temp_v0_3)->m8A4) + (((Rec_func_80313950_temp_v0_3 *) temp_v0_3)->m8A0) + (((Rec_func_80313950_temp_v0_3 *) temp_v0_3)->m89C));
                 func_802AFF60((((Rec_func_80313950_arg0 *) arg0)->m14), 1);
             }
-            if (((M2C_FIELD((((Rec_func_80313950_arg0 *) arg0)->m14), f32 *, 0x32AC) - arg1) < 1.0f) && (func_80318340(arg0 + 0x70) < 2.0f)) {
+            if (((M2C_FIELD((((Rec_func_80313950_arg0 *) arg0)->m14), f32 *, 0x32AC) - arg1) < 1.0f) && (getStatCurrent(arg0 + 0x70) < 2.0f)) {
                 func_802F71A0((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x6D0, 1);
                 temp_v0_4 = (((Rec_func_80313950_arg0 *) arg0)->m14);
                 func_802F6BA4(temp_v0_4 + 0x6D0, (((Rec_func_80313950_temp_v0_4 *) temp_v0_4)->m8A4) + (((Rec_func_80313950_temp_v0_4 *) temp_v0_4)->m8A0) + (((Rec_func_80313950_temp_v0_4 *) temp_v0_4)->m89C));

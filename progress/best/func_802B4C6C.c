@@ -5,8 +5,8 @@ s32 uvGfxStatePop();                            /* extern */
 s32 uvGfxStateClearFlags(s32);                     /* extern */
 s32 func_802B8708(f32, f32, void *, f32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, s32); /* extern */
 s32 emitQuadPoly(s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
-f32 func_80318340(s32);                             /* extern */
-f32 func_80318348(s32);                             /* extern */
+f32 getStatCurrent(s32);                             /* extern */
+f32 getStatMax(s32);                             /* extern */
 extern f32 D_8034167C;
 extern f32 D_80341680;
 extern f32 D_80341684;
@@ -41,9 +41,9 @@ void func_802B4C6C(void *arg0) {
         uvGfxStatePush();
         uvGfxStateClearFlags(0x400000);
         if ((*(s32 *)((char *)(arg0) + 0x78)) & 0x2000) {
-            sp5C = func_80318348((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6F00)));
+            sp5C = getStatMax((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6F00)));
             var_ft4 = sp5C;
-            temp_fv0 = func_80318340((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6F00)));
+            temp_fv0 = getStatCurrent((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6F00)));
             if (temp_fv0 < 0.0f) {
                 goto block_6;
             }
@@ -61,9 +61,9 @@ block_6:
         emitQuadPoly(0x17, 0xD9, 0x89, 0xDD, 0xC, 0x11, 0xA5, 0x96);
         temp2 = (*(s32 *)((char *)(arg0) + 0x78)) & 0x1000;
         if (temp2) {
-            sp50 = func_80318348((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6FBC)));
+            sp50 = getStatMax((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6FBC)));
             var_ft4_2 = sp50;
-            temp_fv0 = func_80318340((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6FBC)));
+            temp_fv0 = getStatCurrent((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6FBC)));
             if (temp_fv0 < 0.0f) {
                 goto block_15;
             }

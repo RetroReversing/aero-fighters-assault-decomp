@@ -26,7 +26,7 @@ void animQueueEnd(s32); /* matched callee */
 void func_803096C0(f32); /* matched callee */
 u8 func_803173BC(void *); /* matched callee */
 void func_80318100(void *, s32); /* matched callee */
-f32 func_80318340(void *); /* matched callee */
+f32 getStatCurrent(void *); /* matched callee */
 void objGetPosition(void *, s32, s32, s32); /* matched callee */
 void func_80318490(void *, s32); /* matched callee */
 void func_80319220(s32, s32); /* matched callee */
@@ -141,7 +141,7 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
     do {
         if (M2C_FIELD(((u8 *) (arg0) + var_s2 * 1), u8 *, 0x5AAC) != 0) {
             temp_s0_5 = (void *)((char *)arg0 + (s32)((var_s2 * 0x8D4) + 0xE94));
-            if ((func_803173BC(temp_s0_5) != 0) && (func_80318340(temp_s0_5) <= 0.0f)) {
+            if ((func_803173BC(temp_s0_5) != 0) && (getStatCurrent(temp_s0_5) <= 0.0f)) {
                 M2C_FIELD(((u8 *) (arg0) + var_s2 * 1), u8 *, 0x5AAC) = 0U;
                 temp_s1_2 = (void *)(arg0); temp_s1_2 = (void *)((char *)temp_s1_2 + (s32)((var_s2 * 4)));
                 M2C_FIELD(arg0, f32 *, 0x5AC8) = (f32) (M2C_FIELD(arg0, f32 *, 0x5AC8) - 2.5f);

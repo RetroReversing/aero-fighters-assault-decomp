@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_8022AA40(void); /* matched callee */
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-f32 func_8022AE1C(f32, f32);                        /* extern */
+f32 approxAtan2(f32, f32);                        /* extern */
 M2C_UNK mtxRotateAxis();    /* extern */
 f32 fastSin(f32);                             /* extern */
 extern f32 D_80342CF8;
@@ -83,7 +83,7 @@ void func_802D2ED0(u8 *arg0, f32 arg1, f32 arg2) {
         sp74[1] = temp_ft4;
         func_8022AA40();
         M2C_FIELD(arg0, f32 *, 0xE0) = (f32) unset_f0;
-        M2C_FIELD(arg0, f32 *, 0xE4) = func_8022AE1C(temp_ft4 / unset_f0, temp_fv1 / unset_f0);
+        M2C_FIELD(arg0, f32 *, 0xE4) = approxAtan2(temp_ft4 / unset_f0, temp_fv1 / unset_f0);
         M2C_FIELD(arg0, f32 *, 0x108) = sp74[0];
         if (M2C_FIELD(arg0, s32 *, 0xDC) == 0x16) {
             M2C_FIELD(arg0, u32 *, 0xC0) = 1U;

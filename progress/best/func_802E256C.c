@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 f32 func_8022ADA8(f32, f32); /* matched callee */
-f32 func_8022AE1C(f32, f32);                        /* extern */
-f32 func_802CF450(f32, f32);                        /* extern */
-f32 func_802D054C(f32, f32, f32, void *);           /* extern */
+f32 approxAtan2(f32, f32);                        /* extern */
+f32 angleDelta(f32, f32);                        /* extern */
+f32 approxLength3(f32, f32, f32, void *);           /* extern */
 extern f32 D_80343D84;
 extern f32 D_80343D88;
 extern f32 D_80343D8C;
@@ -63,7 +63,7 @@ void func_802E256C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
           M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_v0, s16 *, 0x60) + arg0, &sp38);
           sp84[1] = sp68;
           sp84[0] = sp6C;
-          temp_fv0 = func_802D054C(M2C_FIELD(arg0, f32 *, 0x8D8) - sp68, M2C_FIELD(arg0, f32 *, 0x8DC) - sp6C, M2C_FIELD(arg0, f32 *, 0x8E0) - sp70, arg0);
+          temp_fv0 = approxLength3(M2C_FIELD(arg0, f32 *, 0x8D8) - sp68, M2C_FIELD(arg0, f32 *, 0x8DC) - sp6C, M2C_FIELD(arg0, f32 *, 0x8E0) - sp70, arg0);
           var_fv1 = temp_fv0;
           if (temp_fv0 <= 0.0f) {
               var_fv1 = D_80343D84;
@@ -83,9 +83,9 @@ void func_802E256C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
                   var_fa1 = D_80343D8C;
               }
           } else {
-              var_fa1 = func_8022AE1C(temp_fv0_2 / var_fv1_2, temp_ft4 / var_fv1_2);
+              var_fa1 = approxAtan2(temp_fv0_2 / var_fv1_2, temp_ft4 / var_fv1_2);
           }
-          temp_fv1 = -func_802CF450(M2C_FIELD(arg0, f32 *, 0xB0), var_fa1);
+          temp_fv1 = -angleDelta(M2C_FIELD(arg0, f32 *, 0xB0), var_fa1);
           var_fa0 = temp_fv1;
           if (temp_fv1 > 0.0f) {
               var_fv0 = temp_fv1;

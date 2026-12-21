@@ -2,9 +2,9 @@ s32 math_mtx4Identity(void *);
 s32 mtxTranslateBy(void *, s32, s32, s32);
 f32 func_8022AA40(f32);
 f32 func_8022ADA8(f32, f32);
-f32 func_8022AE1C(f32, f32);
+f32 approxAtan2(f32, f32);
 s32 mtxRotateAxis(void *, f32, s32);
-f32 func_802D054C(f32, f32, f32);
+f32 approxLength3(f32, f32, f32);
 extern f32 D_80342A48;
 extern f32 D_80342A4C;
 extern f32 D_80342A50;
@@ -29,9 +29,9 @@ void func_802CF9F8(void *arg0, void *arg1, void *arg2)
   temp_fv0 = *((f32 *) (((char *) arg1) + 0x10));
   temp_fv1 = *((f32 *) (((char *) arg1) + 0x14));
   sp2C = func_8022AA40((temp_fv0 * temp_fv0) + (temp_fv1 * temp_fv1));
-  func_8022AE1C(-(*((f32 *) (((char *) arg1) + 0x10))), *((f32 *) (((char *) arg1) + 0x14)));
-  func_8022AE1C(*((f32 *) (((char *) arg1) - (-0x18))), sp2C);
-  func_8022AE1C(-(*((f32 *) (((char *) arg1) + 8))), *((f32 *) (((char *) arg1) + 0x28)));
+  approxAtan2(-(*((f32 *) (((char *) arg1) + 0x10))), *((f32 *) (((char *) arg1) + 0x14)));
+  approxAtan2(*((f32 *) (((char *) arg1) - (-0x18))), sp2C);
+  approxAtan2(-(*((f32 *) (((char *) arg1) + 8))), *((f32 *) (((char *) arg1) + 0x28)));
   temp_fv0 = *((f32 *) (((char *) arg1) + 0x38));
   sp60 = *((f32 *) (((char *) arg1) + 0x34));
   sp64 = *((f32 *) (((char *) arg1) + 0x30));
@@ -40,7 +40,7 @@ void func_802CF9F8(void *arg0, void *arg1, void *arg2)
   sp20 = (temp_fv0 - (*((f32 *) (((char *) arg2) + 0x38))));
   sp28 = sp2C;
   sp24 = temp_fa1;
-  sp34 = func_802D054C(sp2C, temp_fa1, (temp_fv0 - (*((f32 *) (((char *) arg2) + 0x38)))));
+  sp34 = approxLength3(sp2C, temp_fa1, (temp_fv0 - (*((f32 *) (((char *) arg2) + 0x38)))));
   temp_fv1 = func_8022ADA8(sp2C, temp_fa1);
   if ((sp24 == 0.0f) && (sp28 >= 0.0f))
   {
@@ -53,7 +53,7 @@ void func_802CF9F8(void *arg0, void *arg1, void *arg2)
   }
   else
   {
-    var_ft5 = func_8022AE1C(sp28 / temp_fv1, sp24 / temp_fv1);
+    var_ft5 = approxAtan2(sp28 / temp_fv1, sp24 / temp_fv1);
   }
   if ((temp_fv1 == 0.0f) && (sp20 >= 0.0f))
   {
@@ -67,7 +67,7 @@ void func_802CF9F8(void *arg0, void *arg1, void *arg2)
   }
   else
   {
-    sp6C = var_ft5; var_fv1 = -func_8022AE1C(sp20 / sp34, temp_fv1 / sp34);
+    sp6C = var_ft5; var_fv1 = -approxAtan2(sp20 / sp34, temp_fv1 / sp34);
   }
   sp68 = var_fv1; sp6C = var_ft5;
   math_mtx4Identity(arg0);

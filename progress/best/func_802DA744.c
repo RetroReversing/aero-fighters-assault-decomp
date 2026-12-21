@@ -21,7 +21,7 @@ s32 func_802DA0DC(void *);                      /* extern */
 s32 func_802DA378(void *);                      /* extern */
 f32 probeGroundHeight(void *, s32, s32);    /* extern */
 s32 checkItemCollision(void *);    /* extern */
-s32 func_802DA584(void *, s32 *, s32 *); /* extern */
+s32 randomCirclePoint(void *, s32 *, s32 *); /* extern */
 extern s32 D_80327B4C;
 extern s32 D_80327B78;
 extern f32 D_80343A38;
@@ -62,7 +62,7 @@ void func_802DA744(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
             (*(s8 *)((s8 *)temp_s2 + 0x80)) = 0;
             (*(f32 *)((s8 *)temp_s2 + 0x1C)) = (f32) ((temp_fs2 / (*(f32 *)((s8 *)temp_s2 + 0x14))) + (*(f32 *)((s8 *)temp_s2 + 0x88)));
 do {
-            func_802DA584(arg0, &sp88, &sp84);
+            randomCirclePoint(arg0, &sp88, &sp84);
             if (!(checkItemCollision(temp_s1) != 0))
       break;
 

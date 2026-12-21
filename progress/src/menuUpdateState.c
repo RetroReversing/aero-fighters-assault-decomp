@@ -5,7 +5,7 @@ void updateGameMode(u8 *);
 void initMenuState(void *, void *, void *, void *);
 s32 menuRunState(void *);
 void func_80302418(void *, s32, void *);
-void func_80302460(void *);
+void updateEmitterSlots(void *);
 void math_mtx4Identity(void *);
 extern u8 D_80325DA4[];
 extern u8 D_80325DB8[];
@@ -26,7 +26,7 @@ extern u8 *gSlotBase;
             debugPrintf(D_80325DA4);
             math_mtx4Identity(identityMtx);
             menuObj = game + 0x8F4;
-            func_80302460(menuObj);
+            updateEmitterSlots(menuObj);
             func_80302418(menuObj, 0, identityMtx);
             *(u8 *)(game + 0x3343) = 0;
             if (*(u8 *)(gSlotBase + 0x8F0) != 0) {

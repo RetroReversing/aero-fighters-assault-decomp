@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 uvDobjAllocId(void); /* matched callee */
 void func_802D2730(void *, unsigned short); /* matched callee */
-void func_802DAEBC(u8 *); /* matched callee */
+void initVehicleWithWeaponMounts(u8 *); /* matched callee */
 void initTurretMountsA(u8 *); /* matched callee */
 void initTurretMountsB(u8 *); /* matched callee */
 void initItemSubParts(u8 *); /* matched callee */
@@ -314,7 +314,7 @@ case 28: goto switch_1_28;
             initHvrTankState2(arg0);
             goto block_28;
         case 17:                                    /* switch 1 */
-            func_802DAEBC(arg0);
+            initVehicleWithWeaponMounts(arg0);
             goto block_28;
         case 14:                                    /* switch 1 */
             initTurretMounts(arg0);

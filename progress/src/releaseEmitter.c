@@ -13,7 +13,7 @@ typedef struct {
 } Emitter;
 
 s32 debugPrint();
-s32 func_802012BC();
+s32 initEmitterDefaults();
 s32 stopSoundVoice();
 s32 fault_assert();
 extern char sFmtReleasingTriggerOn[];
@@ -34,7 +34,7 @@ extern u16 gNumEmitters;
         gEmitterPool[emitId].unkA0 = 0;
         gEmitterPool[emitId].unkB0 = 0;
         if (gEmitterPool[emitId].unk98 & 0x20) {
-            func_802012BC(&gEmitterPool[emitId]);
+            initEmitterDefaults(&gEmitterPool[emitId]);
         }
     }
 }

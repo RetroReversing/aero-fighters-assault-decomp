@@ -1,5 +1,5 @@
 void func_80205AA0();
-void func_80205C7C(s32, s32, s32, s32, f32, f32, f32);
+void setChanRegion(s32, s32, s32, s32, f32, f32, f32);
 void func_80205D70();
 void func_80205E0C();
 void func_80205EBC();
@@ -63,7 +63,7 @@ s32 func_80294724(void *arg0, void *arg1, f32 arg2) {
     if (sp5C >= 0) {
         func_80205E0C(0, sp5C);
     }
-    func_80205C7C(0, 0xC0800000, 0x40800000, 0xBFE00000, 1.75f, 10.0f, D_8033FC00);
+    setChanRegion(0, 0xC0800000, 0x40800000, 0xBFE00000, 1.75f, 10.0f, D_8033FC00);
     func_80205D70(0, 0x10, 0x130, 0x78, 0xE0);
     (*(f32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71B4)) = 0.5f;
     (*(f32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71B8)) = 0.5f;
@@ -73,7 +73,7 @@ s32 func_80294724(void *arg0, void *arg1, f32 arg2) {
     if (sp5C >= 0) {
         func_80205E0C(1, sp5C);
     }
-    func_80205C7C(1, 0xC0800000, 0x40800000, 0xBFE00000, 1.75f, 10.0f, D_8033FC04);
+    setChanRegion(1, 0xC0800000, 0x40800000, 0xBFE00000, 1.75f, 10.0f, D_8033FC04);
     func_80205D70(1, 0x10, 0x130, 0x10, 0x78);
     (*(f32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71BC)) = 0.5f;
     (*(f32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71C0)) = 0.5f;

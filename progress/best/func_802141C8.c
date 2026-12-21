@@ -20,7 +20,7 @@ M2C_UNK clipLineToRect(f32, f32, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32)
 M2C_UNK func_80218884(f32, f32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
 u16 func_80218EAC(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
 s32 func_80219210(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32 *); /* extern */
-M2C_UNK func_8021A370(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
+M2C_UNK calcDirToLerpedPoint(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
 M2C_UNK uvSysPropsCheckCapacity(s32, M2C_UNK *, M2C_UNK *);   /* extern */
 extern void *gChanState;
@@ -325,7 +325,7 @@ block_34:
                                             if (!((((Rec_func_802141C8_temp_s1 *) temp_s1)->m11) & 6)) {
                                                 gHitIdArray[gHitCount] = gLastHitPacked;
                                                 gHitScoreArray[gHitCount] = sp108;
-                                                do { do { func_8021A370(arg1, arg2, arg3, arg4, arg5, arg6, sp108, (((Rec_func_802141C8_temp_s2 *) temp_s2)->m30) + (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->mC), (((Rec_func_802141C8_temp_s2 *) temp_s2)->m34) + (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m10), (((Rec_func_802141C8_temp_s2 *) temp_s2)->m38) + (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m14), (gHitCount * 0xC) + gHitPosArray); } while (0); } while (0);
+                                                do { do { calcDirToLerpedPoint(arg1, arg2, arg3, arg4, arg5, arg6, sp108, (((Rec_func_802141C8_temp_s2 *) temp_s2)->m30) + (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->mC), (((Rec_func_802141C8_temp_s2 *) temp_s2)->m34) + (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m10), (((Rec_func_802141C8_temp_s2 *) temp_s2)->m38) + (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m14), (gHitCount * 0xC) + gHitPosArray); } while (0); } while (0);
                                                 temp_a0 = gHitCount + 1;
                                                 gHitCount = temp_a0;
                                                 if (temp_a0 >= (s32) gPoolConfig.m18) {

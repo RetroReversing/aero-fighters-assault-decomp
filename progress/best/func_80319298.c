@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_802AECD8(void *); /* matched callee */
 s32 func_802AEE00(void *); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
-f32 func_80318340(void *); /* matched callee */
+f32 getStatCurrent(void *); /* matched callee */
 f32 func_80318490(void *, s32);                     /* extern */
 extern u8 sGameMode;
 extern u8 *gVehicleManager;
@@ -79,7 +79,7 @@ s32 __block_var_s1;
         if ((s32) M2C_FIELD(gVehicleManager, u8 *, 0x6FB8) > 0) {
             do {
                 temp_a0 = M2C_FIELD((gVehicleManager + __block_var_s0), M2C_UNK **, 0x6F94);
-                if ((temp_a0 != NULL) && (getVehicleActive(temp_a0) != 0) && (func_80318340(M2C_FIELD((gVehicleManager + __block_var_s0), M2C_UNK **, 0x6F94)) > 0.0f)) {
+                if ((temp_a0 != NULL) && (getVehicleActive(temp_a0) != 0) && (getStatCurrent(M2C_FIELD((gVehicleManager + __block_var_s0), M2C_UNK **, 0x6F94)) > 0.0f)) {
                     temp_fv0 = func_80318490(arg0, M2C_FIELD((gVehicleManager + __block_var_s0), s32 *, 0x6F94));
                     if (temp_fv0 < var_fs0) {
                         k_1 = 1;
@@ -108,7 +108,7 @@ s32 __block_var_s1;
         loop_literal0 = 0xA0;
     do {
             temp_a1 = M2C_FIELD((gVehicleManager + var_s0_2), M2C_UNK **, 0x7050);
-            if ((temp_a1 != NULL) && (func_80318340(temp_a1) > 0.0f)) {
+            if ((temp_a1 != NULL) && (getStatCurrent(temp_a1) > 0.0f)) {
                 temp_fv0_2 = func_80318490(arg0, M2C_FIELD((gVehicleManager + var_s0_2), s32 *, 0x7050));
                 if (temp_fv0_2 < var_fs0_2) {
                     var_fs0_2 = temp_fv0_2;

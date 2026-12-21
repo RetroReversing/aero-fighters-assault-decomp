@@ -1,6 +1,6 @@
 void copy_matrix(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
-s32 func_80205C7C(s32, f32, f32, f32, f32, f32, f32);
+s32 setChanRegion(s32, f32, f32, f32, f32, f32, f32);
 f32 func_802CF808(f32 *, void *);
 s32 mtxRotateAxis(void *, f32, s32);
 extern f32 D_80341FA4;
@@ -28,6 +28,6 @@ typedef struct {
     mtxRotateAxis(mtx, func_802CF808(saved, mtx) + D_80341FA4, 0x78);
     if (((((Rec_func_802C8E54_arg0 *) obj)->m95B4) == 0) && ((((Rec_func_802C8E54_arg0 *) obj)->m20) < D_80341FA8)) {
         (((Rec_func_802C8E54_arg0 *) obj)->m95B4) = 1U;
-        func_80205C7C(0, D_80341FAC * 10.0f, D_80341FB0 * 10.0f, D_80341FB4 * 10.0f, D_80341FB8 * 10.0f, 10.0f, 2000.0f);
+        setChanRegion(0, D_80341FAC * 10.0f, D_80341FB0 * 10.0f, D_80341FB4 * 10.0f, D_80341FB8 * 10.0f, 10.0f, 2000.0f);
     }
 }

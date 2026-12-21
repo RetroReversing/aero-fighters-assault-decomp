@@ -8,7 +8,7 @@ void queueAnimClip(void *, s32, f32, f32); /* matched callee */
 void animQueueEnd(s32); /* matched callee */
 s32 func_80318350(void *); /* matched callee */
 void func_80200B20(s32, s32, f32);           /* extern */
-void func_80205C7C(s32, f32, f32, f32, f32, f32, f32); /* extern */
+void setChanRegion(s32, f32, f32, f32, f32, f32, f32); /* extern */
 void func_8021B240(s32, s32, s32, s32); /* extern */
 void uvDobjSetFlags(s32, s32);                /* extern */
 void uvDobjFreeId(s32);                         /* extern */
@@ -377,7 +377,7 @@ block_90:
     }
     if (((((Rec_func_802BEAD0_arg0 *) arg0)->mF30) == 0) && (func_80318490(arg0, getObjectSlot((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1)) < D_80341A58)) {
         (((Rec_func_802BEAD0_arg0 *) arg0)->mF30) = 1U;
-        func_80205C7C(0, D_80341A5C * 10.0f, D_80341A60 * 10.0f, D_80341A64 * 10.0f, D_80341A68 * 10.0f, 10.0f, D_80341A6C);
+        setChanRegion(0, D_80341A5C * 10.0f, D_80341A60 * 10.0f, D_80341A64 * 10.0f, D_80341A68 * 10.0f, 10.0f, D_80341A6C);
     }
     if (((((Rec_func_802BEAD0_arg0 *) arg0)->mF28) != 0) && (func_80318490(arg0, getObjectSlot((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1)) < D_80341A70)) {
         (((Rec_func_802BEAD0_arg0 *) arg0)->mF29) = 1U;

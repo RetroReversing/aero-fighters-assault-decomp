@@ -19,37 +19,37 @@ M2C_UNK func_80241F54();                            /* extern */
 extern void *__osActiveQueue;
 extern void *__osRunningThread;
 
-void osDestroyThread(void *arg0) {
-    register s32 temp_s0;
-    register void *var_s1;
-    register void *var_s2;
+/* Unlinks a thread from its run queue and the active-thread list, then reschedules if it was running; a NULL thread means the current thread. */ void osDestroyThread(void *thread) {
+    register s32 savedIntMask;
+    register void *prevThread;
+    register void *curThread;
 
-    temp_s0 = func_80241760();
-    if (arg0 == NULL) {
-        arg0 = __osRunningThread;
-    } else if (M2C_FIELD(arg0, u16 *, 0x10) != 1) {
-        __osDequeueThread(M2C_FIELD(arg0, s32 *, 8), arg0);
+    savedIntMask = func_80241760();
+    if (thread == NULL) {
+        thread = __osRunningThread;
+    } else if (M2C_FIELD(thread, u16 *, 0x10) != 1) {
+        __osDequeueThread(M2C_FIELD(thread, s32 *, 8), thread);
     }
-    if (__osActiveQueue == arg0) {
+    if (__osActiveQueue == thread) {
         __osActiveQueue = M2C_FIELD(__osActiveQueue, void **, 0xC);
     } else {
-        var_s1 = __osActiveQueue;
-        var_s2 = M2C_FIELD(var_s1, void **, 0xC);
-        if (var_s2 != NULL) {
+        prevThread = __osActiveQueue;
+        curThread = M2C_FIELD(prevThread, void **, 0xC);
+        if (curThread != NULL) {
 loop_7:
-            if (var_s2 == arg0) {
-                M2C_FIELD(var_s1, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
+            if (curThread == thread) {
+                M2C_FIELD(prevThread, s32 *, 0xC) = (s32) M2C_FIELD(thread, s32 *, 0xC);
             } else {
-                var_s1 = var_s2;
-                var_s2 = M2C_FIELD(var_s1, void **, 0xC);
-                if (var_s2 != NULL) {
+                prevThread = curThread;
+                curThread = M2C_FIELD(prevThread, void **, 0xC);
+                if (curThread != NULL) {
                     goto loop_7;
                 }
             }
         }
     }
-    if (arg0 == __osRunningThread) {
+    if (thread == __osRunningThread) {
         func_80241F54();
     }
-    func_80241780(temp_s0);
+    func_80241780(savedIntMask);
 }

@@ -36,7 +36,7 @@ M2C_UNK func_803026EC(void *, void *, M2C_UNK);     /* extern */
 s32 func_80305E10(M2C_UNK, M2C_UNK);                /* extern */
 s32 getVehicleActive(s32);                             /* extern */
 f32 updateTargetLink(void *);                          /* extern */
-f32 func_80318340(s32);                             /* extern */
+f32 getStatCurrent(s32);                             /* extern */
 M2C_UNK objGetPosition(void *, f32 *, f32 *, f32 *); /* extern */
 f32 func_80318490();          /* extern */
 s32 func_80318774(s32);                             /* extern */
@@ -239,7 +239,7 @@ block_14:
 loop_19:
             temp_a0 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s1), s32 *, 0x6F94);
             sp2A4 = var_v1;
-            if ((temp_a0 != 0) && (sp2A4 = var_v1, (getVehicleActive(temp_a0) != 0)) && (D_803417EC < func_80318340(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s1), s32 *, 0x6F94))) && (func_80318490(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s1), M2C_UNK **, 0x6F94), M2C_FIELD(arg0, M2C_UNK **, 4)) < sp14C)) {
+            if ((temp_a0 != 0) && (sp2A4 = var_v1, (getVehicleActive(temp_a0) != 0)) && (D_803417EC < getStatCurrent(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s1), s32 *, 0x6F94))) && (func_80318490(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s1), M2C_UNK **, 0x6F94), M2C_FIELD(arg0, M2C_UNK **, 4)) < sp14C)) {
                 sp15C = func_80318490(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s1), M2C_UNK **, 0x6F94), M2C_FIELD(arg0, M2C_UNK **, 4));
                 temp_s0_5 = M2C_FIELD(arg0, M2C_UNK **, 4);
                 if ((s32)func_80318774(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s1), s32 *, 0x6F94)) == (s32)temp_s0_5) {

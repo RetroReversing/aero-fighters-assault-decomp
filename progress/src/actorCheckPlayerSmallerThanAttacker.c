@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802D054C();                            /* extern */
+void approxLength3();                            /* extern */
 
 void actorCheckPlayerSmallerThanAttacker(s32 arg0, s32 arg1, M2C_UNK arg2) {
-    func_802D054C(arg0, arg1);
+    approxLength3(arg0, arg1);
 }

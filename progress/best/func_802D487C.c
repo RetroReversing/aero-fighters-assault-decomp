@@ -22,13 +22,13 @@ void func_802CF8D4(void *, void *); /* matched callee */
 void func_802D19EC(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
-f32 func_8022AE1C(f32, f32);                        /* extern */
+f32 approxAtan2(f32, f32);                        /* extern */
 void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 f32 getStageMaxValue(s32, f32, f32);                   /* extern */
 f32 angleDelta(f32, f32);                        /* extern */
 f32 func_802CF768(f32 *, f32 *);                    /* extern */
 M2C_UNK mtxRotateAxis();    /* extern */
-f32 func_802D054C(f32, f32, f32);                   /* extern */
+f32 approxLength3(f32, f32, f32);                   /* extern */
 extern s32 D_803278B4;
 extern u8 sGameMode;
 extern f32 D_803430F8;
@@ -122,7 +122,7 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 M2C_FIELD(arg0, f32 *, 0x14) = (f32) M2C_FIELD(arg0, f32 *, 0xC);
                 M2C_FIELD(arg0, f32 *, 0x18) = 5.0f;
             }
-            temp_fv0 = func_802D054C(M2C_FIELD(arg0, f32 *, 0x1A4) - spAC[5], M2C_FIELD(arg0, f32 *, 0x1A8) - spAC[4], M2C_FIELD(arg0, f32 *, 0x1AC) - spAC[3]);
+            temp_fv0 = approxLength3(M2C_FIELD(arg0, f32 *, 0x1A4) - spAC[5], M2C_FIELD(arg0, f32 *, 0x1A8) - spAC[4], M2C_FIELD(arg0, f32 *, 0x1AC) - spAC[3]);
             var_fv1_2 = temp_fv0;
             if (temp_fv0 <= 0.0f) {
                 var_fv1_2 = D_803430FC;
@@ -145,7 +145,7 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             } else {
                 spAC[1] = var_ft4;
                 spAC[0] = temp_ft5;
-                temp_fv0_3 = func_8022AE1C(temp_fv0_2 / var_ft4, temp_fv1 / var_ft4);
+                temp_fv0_3 = approxAtan2(temp_fv0_2 / var_ft4, temp_fv1 / var_ft4);
                 var_fv1_3 = temp_fv0_3;
             }
             var_fa1 = var_fv1_3;

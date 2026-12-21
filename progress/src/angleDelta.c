@@ -3,39 +3,39 @@ extern f32 D_80342A28;
 extern f32 D_80342A2C;
 extern f32 D_80342A30;
 
-f32 angleDelta(f32 arg0, f32 arg1) {
-    f32 temp_fv0;
-    f32 var_fv1;
+/* Returns the shortest signed rotation in radians from fromAngle to toAngle, with both angles wrapped into [-pi, pi]. */ f32 angleDelta(f32 fromAngle, f32 toAngle) {
+    f32 rawDiff;
+    f32 diff;
     f32 wrap;
-    f32 step;
+    f32 twoPi;
 
-    if (3.1415927f < arg0) {
+    if (3.1415927f < fromAngle) {
         do {
-            arg0 -= 6.2831855f;
-        } while (3.1415927f < arg0);
+            fromAngle -= 6.2831855f;
+        } while (3.1415927f < fromAngle);
     }
-    step = 6.2831855f;
-    do { if (arg0 < (-3.1415927f)) {
+    twoPi = 6.2831855f;
+    do { if (fromAngle < (-3.1415927f)) {
         do {
-            arg0 += step;
-        } while (arg0 < (-3.1415927f));
+            fromAngle += twoPi;
+        } while (fromAngle < (-3.1415927f));
     } } while (0);
-    if (3.1415927f < arg1) {
+    if (3.1415927f < toAngle) {
         do {
-            arg1 -= step;
-        } while (3.1415927f < arg1);
+            toAngle -= twoPi;
+        } while (3.1415927f < toAngle);
     }
-    if (arg1 < (-3.1415927f)) {
+    if (toAngle < (-3.1415927f)) {
         do {
-            arg1 += step;
-        } while (arg1 < (-3.1415927f));
+            toAngle += twoPi;
+        } while (toAngle < (-3.1415927f));
     }
-    temp_fv0 = arg1 - arg0;
-    var_fv1 = temp_fv0;
-    if (3.1415927f < temp_fv0) {
-        var_fv1 = temp_fv0 - step;
-    } else if (temp_fv0 < (-3.1415927f)) {
-        var_fv1 = temp_fv0 + step;
+    rawDiff = toAngle - fromAngle;
+    diff = rawDiff;
+    if (3.1415927f < rawDiff) {
+        diff = rawDiff - twoPi;
+    } else if (rawDiff < (-3.1415927f)) {
+        diff = rawDiff + twoPi;
     }
-    return var_fv1;
+    return diff;
 }

@@ -1,6 +1,6 @@
 void math_mtx4Identity(float *);
 s32 getEntityPartMatrix(s32, s32, f32 *);
-void func_802CEF48(s32, f32, f32, f32, f32 *, s32 *);
+void getAimAnglesToPoint(s32, f32, f32, f32, f32 *, s32 *);
 void mtxRotateAxis(f32 *, f32, s32);
 extern f32 D_803472D0;
 
@@ -15,7 +15,7 @@ void func_803146E0(u8 *arg0) {
     sp28[3] = sp38[12];
     sp28[2] = sp38[13];
     sp28[1] = sp38[14];
-    func_802CEF48(0, sp38[12], sp38[13], sp38[14], sp28, &sp24);
+    getAimAnglesToPoint(0, sp38[12], sp38[13], sp38[14], sp28, &sp24);
     math_mtx4Identity(sp38);
     sp38[12] = sp28[3];
     sp38[13] = sp28[2];

@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 f32 func_8022AA40(f32, f32);                        /* extern */
-f32 func_8022AE1C(f32, f32);                        /* extern */
+f32 approxAtan2(f32, f32);                        /* extern */
 
 void mtxGetPosAndAngles(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6) {
     f32 temp_fa1;
     f32 temp_fv1;
 
-    *arg4 = func_8022AE1C(-M2C_FIELD(arg0, f32 *, 0x10), M2C_FIELD(arg0, f32 *, 0x14));
+    *arg4 = approxAtan2(-M2C_FIELD(arg0, f32 *, 0x10), M2C_FIELD(arg0, f32 *, 0x14));
     temp_fv1 = M2C_FIELD(arg0, f32 *, 0x10);
     temp_fa1 = M2C_FIELD(arg0, f32 *, 0x14);
-    *arg5 = func_8022AE1C(M2C_FIELD(arg0, f32 *, 0x18), func_8022AA40((temp_fv1 * temp_fv1) + (temp_fa1 * temp_fa1), temp_fa1));
-    *arg6 = func_8022AE1C(-M2C_FIELD(arg0, f32 *, 8), M2C_FIELD(arg0, f32 *, 0x28));
+    *arg5 = approxAtan2(M2C_FIELD(arg0, f32 *, 0x18), func_8022AA40((temp_fv1 * temp_fv1) + (temp_fa1 * temp_fa1), temp_fa1));
+    *arg6 = approxAtan2(-M2C_FIELD(arg0, f32 *, 8), M2C_FIELD(arg0, f32 *, 0x28));
     *arg1 = M2C_FIELD(arg0, f32 *, 0x30);
     *arg2 = M2C_FIELD(arg0, f32 *, 0x34);
     *arg3 = M2C_FIELD(arg0, f32 *, 0x38);

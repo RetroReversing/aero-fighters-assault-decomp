@@ -1,4 +1,4 @@
-s32 func_80201A18(u8, f32, void *);
+s32 setEmitterPlaybackRate(u8, f32, void *);
 s32 isEmitterRefValid();
 extern f32 D_80345814;
 void func_80302860(s32 arg0, void *arg1, f32 arg2)
@@ -28,7 +28,7 @@ void func_80302860(s32 arg0, void *arg1, f32 arg2)
       }
     }
     *((f32 *) (((char *) temp_v0) + 0xC)) = var_fv0;
-    func_80201A18(*((u8 *) (((char *) arg1) + 4)), var_fv0, arg1);
+    setEmitterPlaybackRate(*((u8 *) (((char *) arg1) + 4)), var_fv0, arg1);
   }
 }
 

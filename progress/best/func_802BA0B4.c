@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 f32 func_802E6E74(void *); /* matched callee */
-f32 func_80318340(void *); /* matched callee */
-f32 func_80318348(void *); /* matched callee */
+f32 getStatCurrent(void *); /* matched callee */
+f32 getStatMax(void *); /* matched callee */
 void objGetPosition(void *, s32, s32, s32); /* matched callee */
 s32 func_8031877C(void *); /* matched callee */
 s32 getVehicleState(void *); /* matched callee */
@@ -190,8 +190,8 @@ block_21:
         sp28 = temp_fa0;
         sp2C = var_a2;
         sp34 = var_v1;
-        sp1C = func_80318348(arg2);
-        *arg8 = (s32) ((func_80318340(arg2) * 21.0f) / sp1C);
+        sp1C = getStatMax(arg2);
+        *arg8 = (s32) ((getStatCurrent(arg2) * 21.0f) / sp1C);
     }
     if (var_a2 == 1) {
         if ((var_v1 == 1) || (var_v1 == 3)) {

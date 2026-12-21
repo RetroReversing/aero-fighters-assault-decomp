@@ -8,7 +8,7 @@ extern s32 alHeapInit();
 extern s32 alSeqFileNew();
 extern s32 alSndpNew();
 extern s32 func_802000A0();
-extern s32 func_80203930();
+extern s32 initAudioEventCallbacks();
 extern s32 func_802048EC();
 extern s32 allocStreamCursor();
 extern s32 readStreamSegments();
@@ -61,7 +61,7 @@ void func_8020455C(void) {
     memsetBytes(gAudioTaskMesgBuf, 0, gAudioDmaSlotCount * 4);
     func_802011EC();
     func_802000A0();
-    func_80203930();
+    initAudioEventCallbacks();
     memsetBytes(gAudioHeapBase, 0, calcPoolReserveBytes());
     alHeapInit(gAudioHeap, gAudioHeapBase, calcPoolReserveBytes());
     *(s32 *)(gAudioInitConfig + 0) = 0x20;

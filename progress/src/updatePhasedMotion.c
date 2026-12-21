@@ -5,7 +5,7 @@ void copy_matrix(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 void scaleMatrix(void *, f32, f32, f32);
 s32 lockOnTarget(s32, void *, void *, s32, f32, s32, s32);
-s32 func_802AF580(s32, void *, s32, s32, f32, s32, s32);
+s32 checkObjectContact(s32, void *, s32, s32, f32, s32, s32);
 void getActorWorldMatrix(s32, void *);
 void updateObjSoundEmitter(void *, s32);
 void updateActorShadow(void *, s32, void *);
@@ -60,7 +60,7 @@ void updateActorShadow(void *, s32, void *);
   actorMtx = (s8 *)actor + 0x88;
   copy_matrix(mtx, actorMtx);
   mtxTranslateBy(mtx, 0, *(f32 *)((s8 *)actor + 0xD8), 0.0f);
-  shadowId = func_802AF580(sGameState, mtx, *(s32 *)((s8 *)actor + 0xDC), *(s32 *)((s8 *)actor + 0x50), *(f32 *)((s8 *)actor + 0x54), *(s32 *)((s8 *)actor + 0x4C), 1);
+  shadowId = checkObjectContact(sGameState, mtx, *(s32 *)((s8 *)actor + 0xDC), *(s32 *)((s8 *)actor + 0x50), *(f32 *)((s8 *)actor + 0x54), *(s32 *)((s8 *)actor + 0x4C), 1);
   if (shadowId != 0) {
     updateActorShadow(actor, shadowId, actorMtx);
   }

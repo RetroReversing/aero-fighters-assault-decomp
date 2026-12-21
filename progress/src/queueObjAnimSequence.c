@@ -7,19 +7,19 @@ M2C_UNK queueAnimClip(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK animQueueEnd(s32);
 f32 getParamTableValue(s32, M2C_UNK);
 
-void queueObjAnimSequence(void *arg0, s32 arg1, M2C_UNK arg2) {
-    f32 sp24;
-    f32 sp20;
+/* Sets the total duration of the object's animation slot from three clip durations, then queues the clips (0x7A, 0xB0, 0x7B) on the object's animation queue between animQueueBegin and animQueueEnd. */ void queueObjAnimSequence(void *obj, s32 animSlot, M2C_UNK unusedArg) {
+    f32 durFirst;
+    f32 durSecond;
 
-    sp24 = getParamTableValue(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x7A);
-    sp20 = getParamTableValue(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0xAB);
+    durFirst = getParamTableValue(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7A);
+    durSecond = getParamTableValue(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0xAB);
     {
-        f32 t3 = getParamTableValue(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x7B);
-        setObjTotalDuration(M2C_FIELD(arg0, s32 *, 0x14) + 0x78, arg1, sp24 + sp20 + t3);
+        f32 durThird = getParamTableValue(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7B);
+        setObjTotalDuration(M2C_FIELD(obj, s32 *, 0x14) + 0x78, animSlot, durFirst + durSecond + durThird);
     }
-    animQueueBegin(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4);
-    queueAnimClip(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x7A, 0x3D4CCCCD, 0x3F800000);
-    queueAnimClip(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0xB0, 0x3D4CCCCD, 0x3F800000);
-    queueAnimClip(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x7B, 0x3D4CCCCD, 0x3F800000);
-    animQueueEnd(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4);
+    animQueueBegin(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4);
+    queueAnimClip(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7A, 0x3D4CCCCD, 0x3F800000);
+    queueAnimClip(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0xB0, 0x3D4CCCCD, 0x3F800000);
+    queueAnimClip(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7B, 0x3D4CCCCD, 0x3F800000);
+    animQueueEnd(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4);
 }

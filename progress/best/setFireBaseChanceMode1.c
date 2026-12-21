@@ -1,6 +1,6 @@
 s32 getObjectSlot();
-f32 func_80318340();
-f32 func_80318348();
+f32 getStatCurrent();
+f32 getStatMax();
 extern s32 gSlotBase;
 extern f32 gFireBaseChanceMode1;
 extern u8 sGameMode;
@@ -31,8 +31,8 @@ void setFireBaseChanceMode1(void)
     if (once_0 < 0xF) {
 s32 __repair_branch_sp30_0;
 
-        __repair_branch_sp30_0 = getObjectSlot(gSlotBase, 1); sp24 = func_80318348(getObjectSlot(gSlotBase, 1));
-        fv1 = ((func_80318340(__repair_branch_sp30_0) / sp24) - D_803465C4);
+        __repair_branch_sp30_0 = getObjectSlot(gSlotBase, 1); sp24 = getStatMax(getObjectSlot(gSlotBase, 1));
+        fv1 = ((getStatCurrent(__repair_branch_sp30_0) / sp24) - D_803465C4);
         fv1 *= D_803465C8;
     } else {
         fv1 = 1.0f;

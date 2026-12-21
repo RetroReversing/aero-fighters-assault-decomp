@@ -4,7 +4,7 @@ extern Blk7 D_803293D0;
 extern u8 sTuningIndex;
 void func_802AA418(void *, s32, void *);
 void playMusicTrack(u8 *, s32, f32);
-void func_803057D8(void *, s32);
+void initAircraftModelState(void *, s32);
 void setObjectAngle(void *, s32);
 void setObjectPosition(void *, s32, f32, s32);
 
@@ -26,7 +26,7 @@ void setObjectPosition(void *, s32, f32, s32);
         playMusicTrack(*(u8 **)(aircraft + 0x14) + 0x6B8, 7, progress);
     }
     modelObj = aircraft + 0x1B4;
-    func_803057D8(modelObj, 0x8C);
+    initAircraftModelState(modelObj, 0x8C);
     modelPtr = *(u8 **)(aircraft + 0x354);
     ((void (*)(void *, s32))(*(void **)(modelPtr + 0xB4)))((aircraft + *(s16 *)(modelPtr + 0xB0)) + 0x1B4, 1);
     setObjectPosition(modelObj, 0xC5BB8000, 0.0f, 0x43C80000);

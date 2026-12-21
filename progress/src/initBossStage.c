@@ -1,5 +1,5 @@
 void func_80205AA0(s32, s32);
-void func_80205C7C(s32, f32, f32, f32, f32, f32, f32);
+void setChanRegion(s32, f32, f32, f32, f32, f32, f32);
 void func_80205D70(s32, s32, s32, s32, s32);
 void func_80205E0C(s32, s32);
 void func_80205EBC(s32, s32);
@@ -94,7 +94,7 @@ extern u8 sTuningIndex;
         func_80205EBC(1, arg1);
         func_80205E0C(1, arg2);
         func_80205AA0(1, 0xA);
-        func_80205C7C(1, -3.0f, 3.0f, -3.0f, 3.0f, 10.0f, D_8033EDFC);
+        setChanRegion(1, -3.0f, 3.0f, -3.0f, 3.0f, 10.0f, D_8033EDFC);
         func_80205D70(1, 0xE5, 0x125, 0x7D, 0xB9);
         func_80205AA0(1, 0);
     }

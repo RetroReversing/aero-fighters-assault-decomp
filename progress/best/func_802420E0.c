@@ -1,6 +1,6 @@
 s32 __osViSwapContext();
 s32 func_802481C0(s32 *, s32);
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 gOsViContextBufA;
 extern s32 *gOsViNextContext;
 extern void *__osViCurr;
@@ -22,7 +22,7 @@ void func_802420E0(void)
   *__base_D_80251774 = __base_D_80251710 + 0x30;
   *((s16 *) (((char *) gOsViNextContext) + 2)) = 1;
   *((s16 *) (((char *) __base_D_80251710) + 0x32)) = 1;
-  __base_D_80000300 = &D_80000300;
+  __base_D_80000300 = &osTvType;
   if ((*__base_D_80000300) == 0)
   {
     *((s32 **) (((char *) (*__base_D_80251774)) + 8)) = &gOsViModePal;

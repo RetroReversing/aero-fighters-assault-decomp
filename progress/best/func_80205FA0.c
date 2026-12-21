@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80205C7C(s32, f32, f32, f32, f32, f32, f32); /* matched callee */
+void setChanRegion(s32, f32, f32, f32, f32, f32, f32); /* matched callee */
 s32 sortPendingEntries();                            /* extern */
 s32 drawPendingEntries(void *, s32, f32, f32);   /* extern */
 s32 func_802073D8(void *);                      /* extern */
@@ -211,7 +211,7 @@ void func_80205FA0(s32 arg0) {
             sp80[6] = var_fa1;
             sp80[5] = temp_ft4;
             sp80[4] = temp_ft5;
-            func_80205C7C((s32) ((s32) temp_s0 - (s32) gChanRecords) / 728, temp_ft4 * temp_fv1, temp_ft5 * temp_fv1, sp80[3] * (&temp_fv1)[0], sp80[2] * temp_fv1, temp_fa0 * temp_fv1, sp80[0]);
+            setChanRegion((s32) ((s32) temp_s0 - (s32) gChanRecords) / 728, temp_ft4 * temp_fv1, temp_ft5 * temp_fv1, sp80[3] * (&temp_fv1)[0], sp80[2] * temp_fv1, temp_fa0 * temp_fv1, sp80[0]);
             uploadModelMtx(sp30);
             func_80231EE0(temp_s0, spA0, sp80[6]);
             setFadeFog(0);
@@ -221,7 +221,7 @@ void func_80205FA0(s32 arg0) {
             drawPendingEntries(temp_s0, 1, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24), 1e12f);
             resetRdpDisplayState();
             func_802223E0(arg0);
-            func_80205C7C((s32) ((s32) temp_s0 - (s32) gChanRecords) / 728, sp80[5], sp80[4], sp80[3], sp80[2], sp80[1], sp80[0]);
+            setChanRegion((s32) ((s32) temp_s0 - (s32) gChanRecords) / 728, sp80[5], sp80[4], sp80[3], sp80[2], sp80[1], sp80[0]);
             uploadModelMtx(sp30);
             func_80232004(temp_s0, spA0, sp80[6]);
             if (sp74[1] != gPendingEntryCountA) {

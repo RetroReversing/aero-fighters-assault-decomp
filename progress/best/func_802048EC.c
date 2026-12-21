@@ -5,7 +5,7 @@ s32 osAiSetFrequency(s32);
 s32 osCreateMesgQueue(void *, void *, u16);
 s32 osCreateThread(void *, s32, void *, s32, void *, s32);
 s32 osStartThread(void *);
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 gAudioPoolBufs;
 extern s32 D_80257630;
 extern s32 D_80257634;
@@ -44,11 +44,11 @@ void func_802048EC(void *arg0_in, s32 arg1) {
 
     *(s32 *)((s8 *)arg0 + 0x10) = &func_80205204;
     *(s32 *)((s8 *)arg0 + 0x18) = osAiSetFrequency(0x5622);
-    if (D_80000300 == 0) {
+    if (osTvType == 0) {
         sp40 = (((f32) *(s32 *)((s8 *)arg0 + 0x18) * one) / 50.0f);
-    } else if (D_80000300 == 1) {
+    } else if (osTvType == 1) {
         sp40 = (((f32) *(s32 *)((s8 *)arg0 + 0x18) * one) / 60.0f);
-    } else if (D_80000300 == 2) {
+    } else if (osTvType == 2) {
         sp40 = (((f32) *(s32 *)((s8 *)arg0 + 0x18) * one) / 60.0f);
     }
     gAudioSamplesPerFrame = (s32) sp40;

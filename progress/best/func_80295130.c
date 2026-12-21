@@ -14,7 +14,7 @@ f32 randomUnitFloat();
 s32 func_8029583C(void *, s32, s32);
 void *func_802AA674(u8 *, void *, f32, s32, f32, f32, s32, s32, s32);
 f32 getStageMaxValue(u8 *, f32, f32);
-s32 func_802AF580(u8 *, void *, s32, s32, f32, s32, s32);
+s32 checkObjectContact(u8 *, void *, s32, s32, f32, s32, s32);
 s32 mtxRotateAxis(void *, f32, s32);
 s32 updateObjSoundEmitter(void *, s32);
 s32 updateActorShadow(void *, s32, void *);
@@ -74,7 +74,7 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
                   func_80287DC8(*(s8 **)(arg0 + 0xF0));
                   func_8022AA40();
                   setObjScale(*(s8 **)(arg0 + 0xF0), *(f32 *)(arg0 + 0xC8) * arg2);
-                  spD0 = func_802AF580(sGameState, sp40, 0x42000000, *(s32 *)(arg0 + 0x50), *(f32 *)(arg0 + 0x54), *(s32 *)(arg0 + 0x4C), 1);
+                  spD0 = checkObjectContact(sGameState, sp40, 0x42000000, *(s32 *)(arg0 + 0x50), *(f32 *)(arg0 + 0x54), *(s32 *)(arg0 + 0x4C), 1);
                   break;
               }
               break;
@@ -129,7 +129,7 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
               *(f32 *)(arg0 + 0xB8) = *(f32 *)(arg0 + 0xB8) + sp84;
               *(f32 *)(arg0 + 0xBC) = *(f32 *)(arg0 + 0xBC) + sp88;
               *(f32 *)(arg0 + 0xC0) = *(f32 *)(arg0 + 0xC0) + sp8C;
-              temp_v0_9 = func_802AF580(sGameState, sp40, 0x41800000, *(s32 *)(arg0 + 0x50), *(f32 *)(arg0 + 0x54), *(s32 *)(arg0 + 0x4C), 1);
+              temp_v0_9 = checkObjectContact(sGameState, sp40, 0x41800000, *(s32 *)(arg0 + 0x50), *(f32 *)(arg0 + 0x54), *(s32 *)(arg0 + 0x4C), 1);
               spD0 = temp_v0_9;
               if (temp_v0_9 != 0) {
                   *(f32 *)(arg0 + 0x5C) = *(f32 *)(arg0 + 0x58);

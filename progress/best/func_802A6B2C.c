@@ -16,7 +16,7 @@ s32 func_802879C0(void *, s32, s32);                /* extern */
 M2C_UNK func_80287C54(void *, M2C_UNK);             /* extern */
 s32 func_8028A038(void *, s32, s32);                /* extern */
 s32 func_8028A7EC(u8 *, s32, s32);                  /* extern */
-s32 func_8028B070(void *, s32, s32);                /* extern */
+s32 updateFallingParts(void *, s32, s32);                /* extern */
 s32 updateTargetReticle(void *, s32, s32);                /* extern */
 s32 updateSlotTrajectories(void *, s32, s32);                /* extern */
 s32 func_802B34D4(void *, s32, s32);                /* extern */
@@ -138,7 +138,7 @@ void func_802A6B2C(u8 *arg0) {
         do {
             temp_s0_5 = (void *) ((s32) arg0 + ((var_s1 * 4)));
             temp_a0_5 = M2C_FIELD(temp_s0_5, M2C_UNK **, 0x6810);
-            if ((temp_a0_5 != NULL) && (M2C_FIELD(temp_a0_5, u8 *, 0x1305) != 0) && !(func_8028B070(temp_a0_5, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
+            if ((temp_a0_5 != NULL) && (M2C_FIELD(temp_a0_5, u8 *, 0x1305) != 0) && !(updateFallingParts(temp_a0_5, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
                 M2C_FIELD(M2C_FIELD(temp_s0_5, M2C_UNK **, 0x6810), s16 *, 0x1304) = 0;
             }
             temp_t4 = (var_s1 + 1) & 0xFF;

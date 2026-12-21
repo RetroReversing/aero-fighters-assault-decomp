@@ -28,7 +28,7 @@ void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* ma
 void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK quatToMatrix(M2C_UNK *, f32, f32, f32, f32); /* extern */
-f32 func_8022AE1C(f32, f32);                        /* extern */
+f32 approxAtan2(f32, f32);                        /* extern */
 f32 getStageMaxValue(void *, f32, f32);                /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 f32 fastSin();                        /* extern */
@@ -348,7 +348,7 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             temp_fa1_4 = 1.0f / unset_f0;
             temp_ft5_3 = (((Rec_func_802D53A8_arg0 *) arg0)->m28);
             temp_fa0_4 = (((Rec_func_802D53A8_arg0 *) arg0)->mA4);
-            var_fv1_2 = (func_8022AE1C(temp_ft5_2 * temp_fa1_4, temp_fa1_4) - temp_ft5_3) * temp_fa0_4;
+            var_fv1_2 = (approxAtan2(temp_ft5_2 * temp_fa1_4, temp_fa1_4) - temp_ft5_3) * temp_fa0_4;
             if (temp_fa0_4 < var_fv1_2) {
                 var_fv1_2 = temp_fa0_4;
             } else {

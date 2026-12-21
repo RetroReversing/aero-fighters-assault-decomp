@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_8020178C();
+s32 setEmitterVolume();
 s32 isEmitterRefValid(s32 arg0);
 
 void setEmitterPitch(s32 arg0, void *arg1, s32 arg2) {
     if (isEmitterRefValid(arg0) != 0) {
-        func_8020178C(M2C_FIELD(arg1, u8 *, 4), arg2);
+        setEmitterVolume(M2C_FIELD(arg1, u8 *, 4), arg2);
     }
 }

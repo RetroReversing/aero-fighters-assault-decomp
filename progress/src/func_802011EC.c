@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802012BC(M2C_UNK *);                   /* extern */
+M2C_UNK initEmitterDefaults(M2C_UNK *);                   /* extern */
 M2C_UNK memsetBytes(s32, M2C_UNK, s32);           /* extern */
 s32 allocPoolBlock(s32);                             /* extern */
 extern s32 gEmitterPool;
@@ -33,10 +33,10 @@ void func_802011EC(void) {
     var_s1 = 0;
     if ((s32) M2C_FIELD(&gPoolConfig, u16 *, 0x3A) > 0) {
         do {
-            func_802012BC(var_s1 + gEmitterPool);
+            initEmitterDefaults(var_s1 + gEmitterPool);
             var_s0 += 1;
             var_s1 += 0xB4;
         } while (var_s0 < (s32) M2C_FIELD(&gPoolConfig, u16 *, 0x3A));
     }
-    func_802012BC(&gDefaultEmitter);
+    initEmitterDefaults(&gDefaultEmitter);
 }

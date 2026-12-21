@@ -22,8 +22,8 @@ s32 func_802E6DAC();                  /* extern */
 s32 func_802E6E54();                  /* extern */
 s32 func_802F6B00();  /* extern */
 s32 func_803173BC(s32,  s32);       /* extern */
-f32 func_80318340(s32);                             /* extern */
-f32 func_80318348();       /* extern */
+f32 getStatCurrent(s32);                             /* extern */
+f32 getStatMax();       /* extern */
 extern u8 *D_80328244;
 extern M2C_UNK D_80328248;
 extern M2C_UNK D_80328254;
@@ -175,15 +175,15 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
         (((Rec_func_802EA078_arg0 *) arg0)->mE8) = 0U;
         temp = (s32) temp_a1;
         sp4C = temp;
-        sp44 = func_80318348(arg9, temp_a1);
-        temp_t5 = (s32) ((func_80318340(arg9) * 100.0f) / sp44) * 0x1F4;
+        sp44 = getStatMax(arg9, temp_a1);
+        temp_t5 = (s32) ((getStatCurrent(arg9) * 100.0f) / sp44) * 0x1F4;
         *arg1 = temp_t5;
         if (temp_t5 < 0) {
             *arg1 = 0;
         }
         sp4C = (s32) temp_a1;
-        sp44 = func_80318348(arg9, temp_a1);
-        if (func_80318340(arg9) == sp44) {
+        sp44 = getStatMax(arg9, temp_a1);
+        if (getStatCurrent(arg9) == sp44) {
             *arg7 += 0x186A0;
             sp54 = 1;
         }
@@ -292,8 +292,8 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
         }
         wide_sum = (((Rec_func_802EA078_temp_a0_2 *) temp_a0_2)->m24); *arg8 = wide_sum * 0x3E8;
         if ((sGameMode == 1) || (sGameMode == 8)) {
-            sp44 = func_80318348((((Rec_func_802EA078_D_80328244 *) D_80328244)->m6F00), (u8) arg7, 0x186A0, &D_80328244);
-            if (func_80318340((((Rec_func_802EA078_D_80328244 *) D_80328244)->m6F00)) == sp44) {
+            sp44 = getStatMax((((Rec_func_802EA078_D_80328244 *) D_80328244)->m6F00), (u8) arg7, 0x186A0, &D_80328244);
+            if (getStatCurrent((((Rec_func_802EA078_D_80328244 *) D_80328244)->m6F00)) == sp44) {
                 sp54 |= 0x40;
                 (((Rec_func_802EA078_arg0 *) arg0)->mFC) = 0x186A0;
                 *arg7 += 0x186A0;
@@ -319,14 +319,14 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
     } else if ((((Rec_func_802EA078_arg0 *) arg0)->m1BC) == 7) {
         f32 sp44;
         *arg7 = 0;
-        sp44 = func_80318348(arg9, temp_a1);
-        temp_t5_2 = (s32) ((func_80318340(arg9) * 100.0f) / sp44) * 0x1F4;
+        sp44 = getStatMax(arg9, temp_a1);
+        temp_t5_2 = (s32) ((getStatCurrent(arg9) * 100.0f) / sp44) * 0x1F4;
         *arg1 = temp_t5_2;
         if (temp_t5_2 < 0) {
             *arg1 = 0;
         }
-        sp44 = func_80318348(arg9);
-        if (func_80318340(arg9) == sp44) {
+        sp44 = getStatMax(arg9);
+        if (getStatCurrent(arg9) == sp44) {
             *arg7 += 0x186A0;
             sp54 = 1;
         }

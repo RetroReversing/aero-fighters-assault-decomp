@@ -1,4 +1,4 @@
-s32 func_8020178C(u8, f32, void *);
+s32 setEmitterVolume(u8, f32, void *);
 s32 isEmitterRefValid();
 void scaleMixerChannelLevel(s32 arg0, void *arg1, f32 arg2)
 {
@@ -27,7 +27,7 @@ void scaleMixerChannelLevel(s32 arg0, void *arg1, f32 arg2)
       }
     }
     *((f32 *) (((char *) temp_v0) + 0x10)) = var_fv0;
-    func_8020178C(*((u8 *) (((char *) arg1) + 4)), var_fv0, arg1);
+    setEmitterVolume(*((u8 *) (((char *) arg1) + 4)), var_fv0, arg1);
   }
 }
 

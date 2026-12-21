@@ -19,8 +19,8 @@ s32 getObjectSlot();
 u8 func_802AEE08(s32, s32);
 s32 func_802B8708(void *, f32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, s32);
 f32 getPhaseProgress(s32);
-f32 func_80318340(s32);
-f32 func_80318348(s32);
+f32 getStatCurrent(s32);
+f32 getStatMax(s32);
 s32 math_mtx4Identity(f32 *);
 s32 update_rgba(s32, s32, s32, s32);
 extern s32 D_80326838;
@@ -100,8 +100,8 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
         math_mtx4Identity(&sp134);
         sp134 = sp174;
         func_80222E98(&sp134, 1);
-        temp_fs0 = func_80318348(*(s32 *)((u8 *)arg0 + 4));
-        temp_fv0 = func_80318340(*(s32 *)((u8 *)arg0 + 4));
+        temp_fs0 = getStatMax(*(s32 *)((u8 *)arg0 + 4));
+        temp_fv0 = getStatCurrent(*(s32 *)((u8 *)arg0 + 4));
         temp_fs0 = temp_fv0 / temp_fs0;
         var_fa0 = temp_fs0;
         if (temp_fs0 < 0.0f) {
